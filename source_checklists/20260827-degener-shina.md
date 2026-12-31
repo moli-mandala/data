@@ -1,12 +1,12 @@
 # Source ingestion checklist — 20260827-degener-shina
 
 - Installed input: `data/other/forms/20260827-degener-shina.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source, Etymological/comparative source
 - Installed rows: 1577
-- Compiled rows carrying this unit's citation keys: 1668
+- Compiled rows carrying this unit's citation keys: 1667
 - Input rows with checked grammatical evidence: 1264
-- Compiled rows with canonical grammatical tags: 1264
+- Compiled rows with canonical grammatical tags: 1263
 - Source keys: degener-shina2008
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1577 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1577}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1264 input rows carry checked grammatical evidence; 1264 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1264 input rows carry checked grammatical evidence; 1263 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/degener-shina.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1577 installed records; 1668 compiled citation attestations.
+- Counts: 1577 installed records; 1667 compiled citation attestations.
 - Exclusions: the proverb and folk-belief texts, attestation numbers and inflected forms in indented sub-paragraphs, non-Shina comparanda, the bibliography, and eight cross-reference records whose targets are not uniquely resolvable remain audit-only.
 - Unresolved cases: eight printed cross-references remain unlinked; sixteen uncertain readings across fifteen headword records remain explicitly marked, primarily in Burushaski and Indus Kohistani comparanda; no systematic parser error class remains.
 - Transcription: `conversion/degener-shina.txt`; doubled vowels map to macrons and mora-positioned acute marks map to the house pitch accents, while Original preserves Degener's Berger-style spelling; the rising/falling pitch interpretation remains identified for linguistic review.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

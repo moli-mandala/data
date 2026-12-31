@@ -1,36 +1,36 @@
 # Source ingestion checklist — 20260925-bailey-rampur
 
 - Installed input: `data/other/forms/20260925-bailey-rampur.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary
-- Installed rows: 288
-- Compiled rows carrying this unit's citation keys: 288
-- Input rows with checked grammatical evidence: 22
-- Compiled rows with canonical grammatical tags: 22
+- Installed rows: 647
+- Compiled rows carrying this unit's citation keys: 647
+- Input rows with checked grammatical evidence: 425
+- Compiled rows with canonical grammatical tags: 425
 - Source keys: bailey1920rampur
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: bailey1920rampur; 288 installed records
+- [x] 1. Establish the source and scope — source keys: bailey1920rampur; 647 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/20260925-bailey-rampur.csv
-- [x] 3. Plan the installed files and identifiers — 288 unique immutable Entry_Key values
-- [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 288}; blank forms 0
-- [x] 6. Parse structured linguistic information — 22 input rows carry checked grammatical evidence; 22 compiled rows carry canonical grammatical tags
+- [x] 3. Plan the installed files and identifiers — 647 unique immutable Entry_Key values
+- [x] 4. Model languages and dialects before emitting forms — 2 input language/lect IDs; registry gaps: none
+- [x] 5. Emit the rich import schema — row widths {'15': 647}; blank forms 0
+- [x] 6. Parse structured linguistic information — 425 input rows carry checked grammatical evidence; 425 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/bailey-rampur-1920.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_bailey_baghi_1920.py, tests/test_bailey_bhadrawahi_1908.py, tests/test_bailey_bhadrawahi_full_stage.py, tests/test_bailey_bhalesi_1908.py, tests/test_bailey_bhalesi_full_stage.py, tests/test_bailey_bilaspuri_1920.py, tests/test_bailey_inner_siraji_1908.py, tests/test_bailey_kagani_1920.py, tests/test_bailey_kiunthali_1908.py, tests/test_bailey_kotguru_1908.py, tests/test_bailey_kotguru_full_stage.py, tests/test_bailey_kotkhai_1908.py, tests/test_bailey_kotkhai_full_stage.py, tests/test_bailey_north_jubbal_1920.py, tests/test_bailey_outer_siraji_1908.py, tests/test_bailey_outer_siraji_full_stage.py, tests/test_bailey_padari_1908.py, tests/test_bailey_padari_full_stage.py, tests/test_bailey_poguli_1908.py, tests/test_bailey_poguli_full_stage.py, tests/test_bailey_rambani_1908.py, tests/test_bailey_rambani_full_stage.py, tests/test_bailey_rampur_1920.py, tests/test_bailey_rohru_1920.py, tests/test_bailey_sainji_1908.py, tests/test_bailey_sainji_full_stage.py, tests/test_bailey_surkhuli_1920.py, tests/test_bailey_surkhuli_whole_recovery.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_bailey_bhadrawahi_1908.py, tests/test_bailey_bhadrawahi_full_stage.py, tests/test_bailey_bhalesi_1908.py, tests/test_bailey_bhalesi_full_stage.py, tests/test_bailey_bilaspuri_1920.py, tests/test_bailey_bilaspuri_whole_recovery.py, tests/test_bailey_inner_siraji_1908.py, tests/test_bailey_kagani_1920.py, tests/test_bailey_kagani_installed_whole.py, tests/test_bailey_kagani_revision2.py, tests/test_bailey_kagani_whole_proposal.py, tests/test_bailey_kiunthali_1908.py, tests/test_bailey_kotguru_1908.py, tests/test_bailey_kotguru_full_stage.py, tests/test_bailey_kotkhai_1908.py, tests/test_bailey_kotkhai_full_stage.py, tests/test_bailey_north_jubbal_1920.py, tests/test_bailey_north_jubbal_reviewed_preview.py, tests/test_bailey_north_jubbal_whole_preview.py, tests/test_bailey_outer_siraji_1908.py, tests/test_bailey_outer_siraji_full_stage.py, tests/test_bailey_padari_1908.py, tests/test_bailey_padari_full_stage.py, tests/test_bailey_paired_installed_whole.py, tests/test_bailey_poguli_1908.py, tests/test_bailey_poguli_full_stage.py, tests/test_bailey_rambani_1908.py, tests/test_bailey_rambani_full_stage.py, tests/test_bailey_rampur_baghi_whole_recovery.py, tests/test_bailey_rohru_1920.py, tests/test_bailey_rohru_whole_recovery.py, tests/test_bailey_sainji_1908.py, tests/test_bailey_sainji_full_stage.py, tests/test_bailey_surkhuli_1920.py, tests/test_bailey_surkhuli_whole_recovery.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 288 installed records; 288 compiled citation attestations.
+- Counts: 647 installed records; 647 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/bailey-rampur-1920.txt`.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
