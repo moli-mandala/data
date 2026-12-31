@@ -63,7 +63,8 @@ by `make all`. The stages, for when you need to run one by hand:
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
-   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Approximate/computed layer. Reads unified
+   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
+   `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
    `Origin_ID` relationships, so it **must run last** (before `make_refs.py`).
 7. `sound_changes/derive.py` — Indo-Aryan: rule-based derivations. Runs each form's lect chain
    (all lects in one file, `sound_changes/rules/chains.sc`, a lect's lines selected by `[…]` with the families as `%set`s; dialects without one borrow a sister chain via
@@ -140,6 +141,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   `grouping:cdial` in the edge Note and `etymology-group` in Tags. They assert neither inheritance
   nor borrowing. `nuristani_grouping.py`, called after curated assignments, keeps mapped PNur
   reconstructions and attestations as siblings under CDIAL; obsolete blank PII nodes redirect.
+- A Dravidian word is never a `reflex` of an Indo-Aryan entry. `dravidian_loans.py`, called after
+  the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
+  to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
+  turns any other such `reflex` link into `borrowed`. Settle a set in that table, not in a sidecar.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
@@ -152,7 +157,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   a row belongs to the sidecar of the source that owns its *child*. Read them with
   `etymology_assignments.read_assignments()`, write with `write_assignments(rows, SidecarResolver())`,
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
-  generated hypothesis edge.
+  generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
+  ("prob. < IA") and tags the child `uncertain`.
 - `make_cldf.py` merge-joins are **order-deterministic** (dict.fromkeys) — set-based joins
   once re-minted ~650 durable f_ ids per rebuild; `reconcile_form_ids.py` repaired the
   historic drift once and is a no-op on current builds.

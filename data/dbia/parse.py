@@ -1,16 +1,28 @@
-"""Parse Emeneau & Burrow's *Dravidian Borrowings from Indo-Aryan*.
+"""Import Emeneau & Burrow's *Dravidian Borrowings from Indo-Aryan* (1962).
 
-The checked-in text is OCR extracted from a two-column scan.  Most dictionary
-entries are linear; a small set of entry numbers were placed after their text
+``citations.csv`` is a reading of all Dravidian citations of the book against a scan.  It has one row
+for each language of an article, in this notation:
+
+    udi- (udip-, udic-) = to rise | (K also) kūsamu, (S) kumbra = potter // < Te.
+
+``|`` separates words with meanings of their own, ``,`` words that share one, and ``//`` introduces
+the book's remark on their origin.  A bracket before a word names its source or use and also holds
+for the words after it, up to the next such bracket or ``|``.  A bracket after a word gives its stems
+or grammar, or a note on the form.  ``?`` before a word is the book's doubt that it belongs here.
+Words without a meaning, such as ``gollata, golladi (fem.)``, are forms of the word before them, and
+the bracket after the last of them holds for all.  ``Note`` says where a row differs from the print.
+The first word of a citation has its ``Source_Key``, which must stay as it is because permanent IDs
+depend on it; the others have ``:2``, ``:3`` ... after it.
+
+``dbia.txt`` is OCR text extracted from a two-column scan, and only the article texts come from it.
+Most dictionary entries are linear; a small set of entry numbers were placed after their text
 by the PDF extractor.  Exact, unique opening phrases repair those boundaries,
-and ``parse_audit.csv`` records the result of every extraction and match.
+and ``parse_audit.csv`` records the result of every extraction.
 
-Outputs are ordinary Jambu raw-data tables and article-level cross-family loan
-comparisons.  Each DBIA article is represented as a form-less Proto-Dravidian
-grouping entry: DBIA supplies loan sets, not Proto-Dravidian reconstructions.
-When the printed IA comparison can be reconciled with a canonical CDIAL entry,
-the comparison points there.  Otherwise a source-local IA comparison entry is
-preserved rather than pretending that the Dravidian set itself is IA.
+Each DBIA article, or each lettered part of one, is a form-less loan set.
+``data/dravidian-loan-sets.csv`` holds the donor of every set; the build links the words of a settled
+set to that donor as loans (see ``dravidian_loans.py``).  Only the sets left open there get a loan
+comparison here, if they name an Indo-Aryan entry.
 """
 
 from __future__ import annotations
@@ -18,13 +30,24 @@ from __future__ import annotations
 import csv
 import html
 import re
+import sys
 import unicodedata
-from collections import defaultdict
+from itertools import count
 from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-CDIAL_PARAMS = HERE.parent / "cdial" / "params.csv"
+ROOT = HERE.parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from data.dedr.parser_utils import GRAMMATICAL_MARKERS, resolve_idem  # noqa: E402
+from dedr_variants import (  # noqa: E402
+    expand_attached_sound_variants, expand_length_variants,
+)
+from tamil_morphology import extract_tamil_verb_morphology  # noqa: E402
+
+LOAN_SETS = ROOT / "data/dravidian-loan-sets.csv"
 
 BORROWER_LANGUAGES = {
     "Ta": "Tam",
@@ -47,9 +70,15 @@ BORROWER_LANGUAGES = {
     "Kur": "Kurux",
     "Malt": "Malto",
     "Br": "Brahui",
-    # The addendum's Koi item is explicitly compared with DED 256 and belongs
-    # with the Koya material conventionally represented under Gondi here.
-    "Koi": "Gondi",
+}
+
+# DBIA uses the source labels of DED, for which DEDR's importer has these dialects
+# (``data/dedr/abbrevs.py``).
+DIALECTS = {
+    ("Ga", "S"): "salur", ("Go", "A"): "adil", ("Go", "Koya"): "koya", ("Go", "L"): "maria",
+    ("Go", "M"): "maria", ("Go", "Muria"): "muria", ("Go", "Muria, etc."): "muria",
+    ("Go", "Pat."): "chanda", ("Go", "Ph"): "mandla", ("Go", "Ph."): "mandla",
+    ("Go", "W"): "mandla", ("Go", "W, Ph."): "mandla", ("Kol", "Kin."): "kinwat",
 }
 
 DONOR_LABELS = (
@@ -57,10 +86,6 @@ DONOR_LABELS = (
     "OMar", "Or", "Panj", "Bihari",
 )
 
-_BORROWER_RE = re.compile(
-    r"(?<![\w])(" + "|".join(map(re.escape, sorted(BORROWER_LANGUAGES, key=len, reverse=True)))
-    + r")[.,]\s*"
-)
 _DONOR_RE = re.compile(
     r"(?<![\w])(" + "|".join(map(re.escape, sorted(DONOR_LABELS, key=len, reverse=True)))
     + r")[.,]?\s+"
@@ -69,6 +94,17 @@ _ENTRY_RE = re.compile(
     r"(?m)^(\d{1,3})\s*([a-z])?\s+"
     r"(?=(?:" + "|".join(map(re.escape, sorted(BORROWER_LANGUAGES, key=len, reverse=True)))
     + r")\b[.,]?)"
+)
+# Six articles have parts a and b, each with its own words and donor.
+_PART_B_RE = re.compile(r"(?<=\. )b (?=(?:Ta|Ka)\. )")
+
+# The notation of citations.csv (see above).  A separator inside a bracket separates nothing.
+_COMMA_RE = re.compile(r", (?![^()]*\))")
+_EQUALS_RE = re.compile(r" = (?![^()]*\))")
+_BRACKET_RE = re.compile(r" \(((?:[^()]|\([^()]*\))*)\)")
+_WORD_RE = re.compile(
+    r"(?P<doubt>\? )?(?:\((?P<label>[^()]+)\) )?(?P<form>\S.*?)"
+    r"(?P<brackets>(?: \((?:[^()]|\([^()]*\))*\))*)"
 )
 
 # The PDF's two-column text layer displaced these numbers to the end of a neighbouring column.
@@ -84,6 +120,7 @@ BOUNDARY_REPAIRS = {
     "Ta. (Irawati Karve": "135 Ta. (Irawati Karve",
     "Ta. tuti (-pp-, -tt-)": "212 Ta. tuti (-pp-, -tt-)",
     "30 Ta. mutta-kkācu": "300 Ta. mutta-kkācu",
+    "337 Koi ay] ba'vn": "337 Ko. ayḷ ba·vn",
 }
 
 ENGLISH_STARTERS = {
@@ -115,15 +152,6 @@ def folded(value: str) -> str:
         if unicodedata.category(char) != "Mn"
     )
     return re.sub(r"[^a-z]+", "", value)
-
-
-def words(value: str) -> set[str]:
-    value = re.sub(r"<[^>]+>", " ", value)
-    return {
-        word for token in re.findall(r"[^\W\d_]+", value, flags=re.UNICODE)
-        if len(word := folded(token)) >= 3
-        if word not in ENGLISH_STARTERS
-    }
 
 
 def dictionary_region(raw: str) -> str:
@@ -163,7 +191,15 @@ def extract_entries(raw: str):
         text = re.sub(r"\s+", " ", text).strip()
         page_matches = list(re.finditer(r"## p\.\s*(\d+)", region[:match.start()]))
         page = page_matches[-1].group(1) if page_matches else "9"
-        entries.append((int(match.group(1)), match.group(2) or "", page, text))
+        number, letter = int(match.group(1)), match.group(2) or ""
+        if not letter:
+            entries.append((number, letter, page, text))
+            continue
+        part_a, part_b = map(str.strip, _PART_B_RE.split(text))
+        if donor_boundary(part_a) == len(part_a):
+            # The donor printed after part b is that of both.
+            part_a = f"{part_a} {part_b[donor_boundary(part_b):]}"
+        entries += [(number, "a", page, part_a), (number, "b", page, part_b)]
     return entries
 
 
@@ -189,62 +225,100 @@ def first_form(clause: str) -> str:
     return unicodedata.normalize("NFC", form)
 
 
-def borrower_forms(text: str):
-    boundary = donor_boundary(text)
-    borrower_text = text[:boundary]
-    markers = list(_BORROWER_RE.finditer(borrower_text))
-    for index, marker in enumerate(markers):
-        end = markers[index + 1].start() if index + 1 < len(markers) else len(borrower_text)
-        span = borrower_text[marker.end():end].strip()
-        language = BORROWER_LANGUAGES[marker.group(1)]
-        # Semicolons are ambiguous in DBIA: they can introduce another lemma, another sense, or
-        # ordinary English prose.  Only the first citation form of each explicitly labelled
-        # language span is safe to publish automatically; all later material remains searchable
-        # in the preserved span and full-entry transcription for future manual expansion.
-        form = first_form(span)
-        if form:
-            yield language, form, span
+def source_note(label: str) -> str:
+    """Write a source label as DEDR does: ``K also`` is ``K. also``, and ``W, Ph.`` is ``W., Ph.``."""
+    return re.sub(r"\b([A-Z]{1,2}|Ph)\b(?!\.)", r"\1.", label)
+
+
+def read_word(text: str):
+    """Take one word of a citation apart: ``(form, stems, tags, notes, label, doubtful)``."""
+    match = _WORD_RE.fullmatch(text)
+    if not match:
+        raise ValueError(f"Not a DBIA word: {text!r}")
+    stems, tags, notes = "", [], []
+    for bracket in _BRACKET_RE.findall(match["brackets"]):
+        grammar = re.fullmatch(r"(?:(obl|pl)\. )?(\S.*)", bracket)
+        if bracket.rstrip(".") in GRAMMATICAL_MARKERS:  # (fem.), (caus.)
+            tags.append(GRAMMATICAL_MARKERS[bracket.rstrip(".")])
+        elif grammar[1] or bracket.endswith("-"):  # (obl. art(t)-), (pl. klāpka), (udip-, udic-)
+            if grammar[1]:
+                tags.append(GRAMMATICAL_MARKERS[grammar[1]])
+            stems = ", ".join(
+                variant for stem in grammar[2].split(", ")
+                for variant in expand_attached_sound_variants(stem)
+            )
+        else:  # (g, not k), (in songs), (? a·yri)
+            notes.append(source_note(bracket))
+    return match["form"], stems, tags, notes, match["label"], bool(match["doubt"])
+
+
+def citation_rows(citation, source: str):
+    """Yield a source row for every word of a citation; an ``id.`` in its gloss is still as printed.
+
+    Words, their stems and labels are laid out like those that come from DEDR.  Optional letters
+    (``ag(g)i``) and vowels printed as both long and short give a row for each reading, the later
+    ones being variants of the first.
+    """
+    label = citation["Language"]
+    number, gloss = 0, ""
+    for group in citation["Citation"].split(" | "):
+        group, _, remark = group.partition(" // ")
+        words, *meaning = _EQUALS_RE.split(group, maxsplit=1)
+        gloss = meaning[0] if meaning else gloss
+        words = [read_word(word) for word in _COMMA_RE.split(words)]
+        source_label = ""
+        for printed, stems, tags, notes, new_label, doubtful in words:
+            if not meaning:
+                tags = words[-1][2]
+            source_label = new_label or source_label
+            if source_label:
+                notes.insert(0, source_note(source_label))
+            if stems and label == "Ta":
+                verb = extract_tamil_verb_morphology(f"{printed} ({stems})")
+                stems, tags = "", [*tags, *verb.tags]
+                notes.append(verb.note)
+            if doubtful:
+                notes.append("printed with a question mark")
+            if doubtful or remark.startswith("?"):
+                tags = [*tags, "uncertain"]
+            readings = [
+                reading for form in expand_attached_sound_variants(printed)
+                for reading in expand_length_variants(form)
+            ]
+            if len(readings) > 1:
+                notes.append(f"printed {printed}")
+            first_key = ""
+            for reading in readings:
+                number += 1
+                key = citation["Source_Key"] + (f":{number}" if number > 1 else "")
+                yield [
+                    DIALECTS.get((label, source_label), BORROWER_LANGUAGES[label]),
+                    citation["DBIA_ID"], f"{reading} ({stems})" if stems else reading, gloss,
+                    "", "", "; ".join(notes), source, "", remark, key, first_key, "", "",
+                    " ".join(["loanword", *tags]),
+                ]
+                first_key = first_key or key
+
+
+def in_old_places(rows):
+    """Order an article's rows so that old addresses such as ``dbia1-2`` still lead to their word.
+
+    These addresses count the rows of an article.  The number that ends a citation's key is the
+    place its first word has always had, and the further words take the places that are left.
+    """
+    places = {row[10]: int(row[10].rsplit("-", 1)[1]) for row in rows if ":" not in row[10]}
+    free = (place for place in count(min(places.values())) if place not in places.values())
+    return sorted(rows, key=lambda row: places.get(row[10]) or next(free))
 
 
 def donor_candidates(text: str):
-    boundary = donor_boundary(text)
-    donor_text = text[boundary:]
+    donor_text = text[donor_boundary(text):]
     candidates = []
     for marker in _DONOR_RE.finditer(donor_text):
-        tail = donor_text[marker.end():]
-        form = first_form(tail)
+        form = first_form(donor_text[marker.end():])
         if form and folded(form):
-            # The donor gloss may precede the citation ("cf. Skt. X") or follow it.  The whole
-            # entry is still a short, coherent semantic unit and disambiguates CDIAL homonyms
-            # better than an arbitrary one-sided window.
-            candidates.append((marker.group(1), form, text))
+            candidates.append((marker.group(1), form))
     return candidates
-
-
-def cdial_index():
-    by_head = defaultdict(list)
-    with CDIAL_PARAMS.open(encoding="utf-8", newline="") as handle:
-        for row in csv.reader(handle):
-            by_head[folded(row[1].split(",", 1)[0])].append(row)
-    return by_head
-
-
-def reconcile(candidates, index):
-    """Return (CDIAL id, donor form, reason), or blanks when unsafe."""
-    for _language, form, context in candidates:
-        options = index.get(folded(form), [])
-        if len(options) == 1:
-            return options[0][0], form, "unique normalized headword"
-        if len(options) > 1:
-            context_words = words(context)
-            scored = []
-            for option in options:
-                overlap = len(context_words & words(option[3]))
-                scored.append((overlap, option))
-            scored.sort(key=lambda item: item[0], reverse=True)
-            if scored[0][0] > 0 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
-                return scored[0][1][0], form, "homonym disambiguated by gloss"
-    return "", candidates[0][1] if candidates else "", "no safe CDIAL match"
 
 
 def comparison_confidence(text: str) -> str:
@@ -264,18 +338,23 @@ def comparison_confidence(text: str) -> str:
 def write_outputs():
     raw = (HERE / "dbia.txt").read_text(encoding="utf-8")
     entries = extract_entries(raw)
-    index = cdial_index()
+    with LOAN_SETS.open(encoding="utf-8", newline="") as handle:
+        loan_sets = {row["Set_ID"]: row for row in csv.DictReader(handle)}
     found_numbers = {number for number, _letter, _page, _text in entries}
+    citations = {}
+    with (HERE / "citations.csv").open(encoding="utf-8", newline="") as handle:
+        for citation in csv.DictReader(handle):
+            citations.setdefault(citation["DBIA_ID"], []).append(citation)
+    unknown = citations.keys() - {f"dbia{number}{letter}" for number, letter, _page, _text in entries}
+    if unknown:
+        raise ValueError(f"DBIA citations of unknown articles: {sorted(unknown)}")
 
     params = []
     forms = []
-    matches = []
     comparisons = []
     audit = []
     for number, letter, page, text in entries:
         entry_id = f"dbia{number}{letter}"
-        candidates = donor_candidates(text)
-        cdial_id, donor_form, decision = reconcile(candidates, index)
         source = f"dbia[p. {page}, no. {number}{letter}]" if page else f"dbia[no. {number}{letter}]"
         escaped = html.escape(text)
         etymology = f"<html><body><p>{escaped}</p></body></html>"
@@ -283,59 +362,35 @@ def write_outputs():
         # donor form in this field would incorrectly display an IA item as a
         # Proto-Dravidian reconstruction, so its headword is intentionally blank.
         params.append([entry_id, "", "PDr", etymology, ""])
-        if cdial_id:
-            matches.append([entry_id, cdial_id, donor_form, decision])
 
-        compared_entry_id = cdial_id
-        comparison_status = "matched-cdial" if cdial_id else ""
-        if not compared_entry_id and donor_form:
-            compared_entry_id = f"{entry_id}-ia"
-            comparison_status = "source-local-ia"
-            donor_description = html.escape(
-                f"Indo-Aryan comparison term in DBIA {number}{letter}; "
-                "no unique canonical CDIAL match was accepted."
-            )
-            params.append([
-                compared_entry_id,
-                donor_form,
-                "Indo-Aryan",
-                f"<html><body><p>{donor_description}</p></body></html>",
-                "",
-            ])
-
-        confidence = comparison_confidence(text)
-        if compared_entry_id:
+        loan_set = loan_sets[entry_id]
+        if loan_set["Decision"] == "open" and loan_set["Donor_ID"]:
             comparisons.append([
-                f"dbia:{entry_id}:{compared_entry_id}",
+                f"dbia:{entry_id}:{loan_set['Donor_ID']}",
                 entry_id,
-                compared_entry_id,
+                loan_set["Donor_ID"],
                 "loan",
                 "entry-from-compared",
-                confidence,
+                comparison_confidence(text),
                 source,
                 text,
             ])
-        else:
-            comparison_status = "unresolved-no-ia-headword"
 
-        emitted = 0
-        for form_index, (language, form, span) in enumerate(borrower_forms(text), 1):
-            key = f"dbia-{number}{letter}-{language}-{form_index}"
-            forms.append([
-                language, entry_id, form, span, "", "", "", source, "", "",
-                key, "", "", "", "loanword",
-            ])
-            emitted += 1
+        rows = [
+            row for citation in citations.get(entry_id, ())
+            for row in citation_rows(citation, source)
+        ]
+        resolve_idem(rows)
+        forms.extend(in_old_places(rows))
         audit.append([
-            entry_id, number, letter, page, donor_form, cdial_id, compared_entry_id,
-            decision, comparison_status, confidence if compared_entry_id else "", emitted,
-            " | ".join(form for _lang, form, _context in candidates),
+            entry_id, number, letter, page, "extracted", len(rows),
+            " | ".join(form for _lang, form in donor_candidates(text)),
         ])
 
     for missing in sorted(set(range(1, 338)) - found_numbers):
         audit.append([
-            f"dbia{missing}", missing, "", "", "", "", "",
-            "OCR entry boundary not recoverable", "unresolved-boundary", "", 0, "",
+            f"dbia{missing}", missing, "", "",
+            "OCR entry boundary not recoverable", 0, "",
         ])
 
     def write(name, header, rows):
@@ -347,25 +402,18 @@ def write_outputs():
 
     write("params.csv", None, params)
     write("forms.csv", None, forms)
-    # Retain the historical filename as a reviewed match table; it no longer
-    # drives graph redirects in unify_cldf.py.
-    write("cdial_redirects.csv", ["DBIA_ID", "CDIAL_ID", "Headword", "Reason"], matches)
     write("comparisons.csv", [
         "ID", "Entry_ID", "Compared_Entry_ID", "Relation", "Direction",
         "Confidence", "Source", "Evidence",
     ], comparisons)
     write(
         "parse_audit.csv",
-        [
-            "DBIA_ID", "Number", "Letter", "Page", "Donor", "CDIAL_ID",
-            "Compared_Entry_ID", "Decision", "Comparison_Status", "Confidence",
-            "Forms", "Candidates",
-        ],
+        ["DBIA_ID", "Number", "Letter", "Page", "Decision", "Forms", "Candidates"],
         audit,
     )
     print(
-        f"wrote {len(params)} entries, {len(forms)} conservative forms, "
-        f"and {len(comparisons)} loan comparisons ({len(matches)} matched to CDIAL); "
+        f"wrote {len(params)} loan sets, {len(forms)} words, "
+        f"and {len(comparisons)} comparisons of open sets; "
         f"{337 - len(found_numbers)} boundaries need review"
     )
 

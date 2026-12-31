@@ -82,6 +82,12 @@ CURATED_ALIGNMENT = {
 }
 
 
+# The thesis has two words for 'elastic', and SEAlang lacks the reconstruction of the second, *liwɛd.
+# Its reflexes must not go under the first, *lakuɟ, for their gloss alone; Stampe's "Munda Etyma"
+# (munda_etyma_1985) has the reconstruction and links them.
+NOT_BY_GLOSS = {"munda1968proto:C:c1.p37.i53", "munda1968proto:R:c2.p37.i53"}
+
+
 def nfc(value: str) -> str:
     return unicodedata.normalize("NFC", html.unescape(value)).strip()
 
@@ -240,7 +246,7 @@ def build_alignment(records: list[dict[str, str]]):
             result[record["id"]] = (direct[0]["id"], "locator+gloss", "shared source locator and gloss")
             continue
         gloss = proto_by_gloss[record["gloss"].casefold()]
-        if len(gloss) == 1:
+        if len(gloss) == 1 and record["id"] not in NOT_BY_GLOSS:
             result[record["id"]] = (gloss[0]["id"], "unique-gloss", "unique exact source gloss")
             continue
         if record["id"] in CURATED_ALIGNMENT:
@@ -374,7 +380,7 @@ def write_manifest(path: Path, params, forms, audit) -> None:
             "variants": "only spaced tildes split source-level alternants; slash and optional-segment notation are preserved",
             "transcription": "source Unicode is NFC-normalized and identity-preserved in Form and Phonemic",
             "alignment": "shared locator plus gloss, then unique exact gloss; two damaged locators receive documented form-and-meaning corrections",
-            "unlinked": "three comparison records without a source reconstruction remain installed and unlinked",
+            "unlinked": "five comparison records without a source reconstruction remain installed and unlinked",
             "glosses": "terminal explicit POS labels become tags; one SEAlang scientific-name template marker is removed",
             "licence": "SEAlang result page states no separate reuse licence; extracted lexical facts and source identifiers are included",
         },
@@ -388,7 +394,8 @@ def install(records: list[dict[str, str]]):
     write_rows(FORMS, forms)
     write_audit(AUDIT, audit)
     write_sample(SAMPLE, audit)
-    write_profile(PROFILE, forms)
+    if not PROFILE.exists():    # the checked-in profile has been edited by hand since
+        write_profile(PROFILE, forms)
     write_manifest(MANIFEST, params, forms, audit)
     return params, forms, audit
 

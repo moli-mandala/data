@@ -1,0 +1,26 @@
+file: 20261231-callewaert-bhakti.csv
+defaults:
+  transcription:
+    - profile: callewaert-bhakti-donors
+      languages: [Ar, Pers]
+    - profile: callewaert-bhakti
+      preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 140
+  importer:
+    commands:
+      - [data/other/forms/raw_data/callewaert_bhakti_2009/import_source.py, --install]
+    note: >-
+      Starts from the parsed entries in records.jsonl.gz. Add --pdf Dictionary_of_Bhakti_Full.pdf to
+      parse the archive.org PDF (item 20231001_20231001_1754, not redistributed) again.
+sources:
+  callewaert2009:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic
+      ocr: false
+      etymology_provenance: source

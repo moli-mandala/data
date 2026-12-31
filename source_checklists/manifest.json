@@ -10640,7 +10640,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 108816,
       "compiled_rows": 286512,
-      "entry_key_count": 43120,
+      "entry_key_count": 43109,
       "id": "20260912-keed",
       "importers": [
         "data/other/forms/raw_data/keed_2018.py"
@@ -10659,9 +10659,9 @@
         "conversion/keed.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 43120,
+      "row_count": 43109,
       "row_widths": {
-        "15": 43120
+        "15": 43109
       },
       "source_grammar_evidence_rows": 41508,
       "source_key_counts": {
@@ -10677,7 +10677,7 @@
         "Tipt-Kannada": 14,
         "UNR-Kannada": 7,
         "UPU-Kannada": 15,
-        "dedr": 20217,
+        "dedr": 20214,
         "keed-abh-p": 19,
         "keed-abha": 2,
         "keed-adp": 2,
@@ -10743,7 +10743,7 @@
         "keed-v": 80,
         "keed-vr": 4,
         "mayrhofer-kewa": 124,
-        "uchida-rajapurohit2018": 43120
+        "uchida-rajapurohit2018": 43109
       },
       "source_keys": [
         "Bark-Kannada",
@@ -10831,7 +10831,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 43120,
+      "unique_entry_key_count": 43109,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -16224,14 +16224,15 @@
         "Etymological/comparative source"
       ],
       "audits": [
+        "data/dbia/citations.csv",
         "data/dbia/parse_audit.csv",
         "data/dbia/comparisons.csv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 1692,
-      "compiled_rows": 1692,
-      "entry_key_count": 1694,
+      "compiled_grammar_tagged_rows": 3345,
+      "compiled_rows": 3402,
+      "entry_key_count": 3345,
       "id": "dbia-forms",
       "importers": [
         "data/dbia/parse.py"
@@ -16244,8 +16245,11 @@
         "Kannada",
         "Kodagu",
         "Kolami",
+        "Konda",
         "Kota",
+        "Kui",
         "Kurux",
+        "Kuwi",
         "Mal",
         "Malto",
         "Naikri",
@@ -16253,19 +16257,27 @@
         "Tam",
         "Telugu",
         "Toda",
-        "Tulu"
+        "Tulu",
+        "adil",
+        "chanda",
+        "kinwat",
+        "koya",
+        "mandla",
+        "maria",
+        "muria",
+        "salur"
       ],
       "profiles": [
         "conversion/dedr.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1694,
+      "row_count": 3345,
       "row_widths": {
-        "15": 1694
+        "15": 3345
       },
-      "source_grammar_evidence_rows": 1694,
+      "source_grammar_evidence_rows": 3345,
       "source_key_counts": {
-        "dbia": 1694
+        "dbia": 3345
       },
       "source_keys": [
         "dbia"
@@ -16274,7 +16286,7 @@
         "tests/test_dbia.py",
         "tests/test_cross_family.py"
       ],
-      "unique_entry_key_count": 1694,
+      "unique_entry_key_count": 3345,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

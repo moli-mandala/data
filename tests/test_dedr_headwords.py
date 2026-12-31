@@ -78,12 +78,12 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
     with forms_path.open(encoding="utf-8", newline="") as handle:
         compiled = {row["ID"]: row for row in csv.DictReader(handle)}
 
-    assert len(audit) == 5562
+    assert len(audit) == 5566
     counts = Counter(row["Strategy"] for row in audit)
     assert counts == {
-        "krishnamurti-pfeiffer": 817,
-        "merriam-pdr": 1166,
-        "dedr-reflex": 3578,
+        "krishnamurti-pfeiffer": 821,
+        "merriam-pdr": 1153,
+        "dedr-reflex": 3591,
         "unresolved": 1,
     }
     assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} == {"d92"}

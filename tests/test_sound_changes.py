@@ -266,7 +266,10 @@ def test_derive_chain_traces_a_real_form():
     rules = [s[0] for s in d["steps"] if not s[0].startswith(("+", "v:", "d:"))]  # menu steps (+aka) aren't chain rules
     assert [orders[r] for r in rules] == sorted(orders[r] for r in rules)
     # every etymon segment has one column, in order
-    assert [c[0] for c in d["cols"] if c[0] is not None] == d["etymon"]
+    # (with its accent, which the scored segments in d["etymon"] leave out)
+    segments = [c[0] for c in d["cols"] if c[0] is not None]
+    assert segments == ["m", "ḗ", "tʰ", "i", "ṣ", "ṭʰ", "a"]
+    assert [derive.score_tokens((segment,))[0] for segment in segments] == d["etymon"]
 
 
 def test_menu_offers_both_menus_to_every_headword():

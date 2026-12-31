@@ -3,26 +3,26 @@
 - Installed input: `data/dbia/forms.csv`
 - Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source, Etymological/comparative source
-- Installed rows: 1694
-- Compiled rows carrying this unit's citation keys: 1692
-- Input rows with checked grammatical evidence: 1694
-- Compiled rows with canonical grammatical tags: 1692
+- Installed rows: 3345
+- Compiled rows carrying this unit's citation keys: 3402
+- Input rows with checked grammatical evidence: 3345
+- Compiled rows with canonical grammatical tags: 3345
 - Source keys: dbia
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: dbia; 1694 installed records
+- [x] 1. Establish the source and scope — source keys: dbia; 3345 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/dbia/parse.py
-- [x] 3. Plan the installed files and identifiers — 1694 unique immutable Entry_Key values
-- [x] 4. Model languages and dialects before emitting forms — 16 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 1694}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1694 input rows carry checked grammatical evidence; 1692 compiled rows carry canonical grammatical tags
+- [x] 3. Plan the installed files and identifiers — 3345 unique immutable Entry_Key values
+- [x] 4. Model languages and dialects before emitting forms — 27 input language/lect IDs; registry gaps: none
+- [x] 5. Emit the rich import schema — row widths {'15': 3345}; blank forms 0
+- [x] 6. Parse structured linguistic information — 3345 input rows carry checked grammatical evidence; 3345 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dedr.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
-- [x] 10. Produce a complete audit trail — audit: data/dbia/parse_audit.csv, data/dbia/comparisons.csv, source_checklists/installed-record-audit.csv.gz
+- [x] 10. Produce a complete audit trail — audit: data/dbia/citations.csv, data/dbia/parse_audit.csv, data/dbia/comparisons.csv, source_checklists/installed-record-audit.csv.gz
 - [x] 11. Add focused regression tests — tests: tests/test_dbia.py, tests/test_cross_family.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
@@ -30,12 +30,12 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1694 installed records; 1692 compiled citation attestations.
-- Exclusions: none of the 337 recoverable dictionary articles or 1,694 conservatively parsed Dravidian attestations is excluded; nine cross-reference-only articles have no recoverable independent IA headword and therefore emit no comparison.
-- Unresolved cases: 186 loan sets resolve to canonical CDIAL entries and 142 preserve a source-local IA comparison term; DBIA 28, 53, 57, 119, 135, 141, 181, 215, and 332 remain comparison-unresolved rather than receiving conjectural donors.
-- Transcription: `conversion/dedr.txt`; DBIA articles are form-less Proto-Dravidian grouping nodes, not reconstructed PDr forms, while all 1,694 source forms retain OCR provenance and the printed loan evidence is preserved on 328 typed cross-family comparisons.
+- Counts: 3345 installed records; 3402 compiled citation attestations.
+- Exclusions: none of the 1,828 Dravidian citations in the 337 articles is excluded; data/dbia/citations.csv holds them as read from a scan, and each word is a row.
+- Unresolved cases: data/dravidian-loan-sets.csv names the donor of 332 of the 343 articles and parts of articles, six of them with doubt; DBIA 28, 73, 80, 104, 134, 141, 181, 184, 196, 332, and 336 stay open, because their donor or direction is not settled.
+- Transcription: `conversion/dedr.txt` for the 3,345 words; the entry of the donor shows the article of its loan set, whose text is still that of the OCR.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
-- Representative app entries: `/entries/f_rrab5sdrn3sqs` (DBIA 1, six-language Dravidian loan set compared with CDIAL 991 ahaṁkāra) and `/entries/f_4ndxl2xxmlrm2` (DBIA 10, low-confidence source-local IA hasti-pippali comparison).
+- Representative app entries: `/entries/991` (CDIAL 991 ahaṁkāra with the loans of DBIA 1 in six languages; `/entries/f_rrab5sdrn3sqs`, DBIA 1 itself, leads there) and DBIA 80 (cowrie), an open set that is only compared with CDIAL 2740.
 
 ## Filled checklist copy
 

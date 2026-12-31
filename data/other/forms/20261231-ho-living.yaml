@@ -1,0 +1,18 @@
+file: 20261231-ho-living.csv
+defaults:
+  transcription:
+    profile: munda-living
+    input: phonemic
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 130
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/munda_living_2026/import_source.py, --install]
+    note: One importer writes all seven dictionaries from the ho-entries.jsonl.gz files; export_snapshot.py cuts those from the public snapshots.
+sources:
+  living-ho2026:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}

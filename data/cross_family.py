@@ -30,6 +30,11 @@ from bs4 import BeautifulSoup
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+if str(ROOT) not in sys.path:  # also importable when this file is run as a script
+    sys.path.insert(0, str(ROOT))
+
+from data.dedr.abbrevs import website_number_corrections  # noqa: E402
+
 DEDR = HERE / "dedr"
 CDIAL = HERE / "cdial"
 OVERRIDES = HERE / "cross-family-comparison-overrides.csv"
@@ -154,6 +159,8 @@ def source_entries(dictionary: str) -> list[SourceEntry]:
             # complete continuation.  Match parse.py and retain only the final occurrence.
             if dictionary == "dedr" and printed in numbers[index + 1:]:
                 continue
+            if dictionary == "dedr":
+                printed = website_number_corrections.get((page_number, printed), printed)
             fragment = "<number>" + chunk
             if "</hw>" in fragment:
                 fragment = fragment.split("</hw>", 1)[0]

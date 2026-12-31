@@ -48,13 +48,11 @@ ALLOW: dict[str, dict[str, str]] = {
         "DSKH": "Kharia C+h may be a cluster; per-source decision pending",
         "kim-kim-sangma-ahmad2011tripura": "source has no conversion profile",
         "CDIAL": "Turner's c̄h notation, unresolved",
-        "dbia": "Sanskrit loans in DBIA; profile not yet reviewed",
         "sheth1923": "Prakrit ṇh/nh clusters",
     },
     "digit": {
         "hockings-pilotraichoor1992": "Badaga numerals in place names; source notation pending",
         "merriam2026dravidiandb": "root indices on reconstructions (*maɣ1-)",
-        "dbia": "OCR residue (0'ṇa, vat1)",
         "trail-cooper1999": "OCR residue (wr45yak)",
         "bhattacharya1968bonda": "OCR residue (ɔ:6ɔnsɔ?)",
         "zoller2023": "Zoller's own footnote marker (əvak²²)",

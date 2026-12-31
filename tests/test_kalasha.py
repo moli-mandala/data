@@ -130,7 +130,9 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
     ]
     by_id = {row["ID"]: row for row in all_rows}
 
-    assert sum("dialect-variant" in row["Tags"].split() for row in rows) == 148
+    # han, onth and birẹ̃-kakawák each had a row for either origin of the word they stood beside;
+    # form-corrections.csv takes those origins away, which leaves one row per word.
+    assert sum("dialect-variant" in row["Tags"].split() for row in rows) == 145
     # These three tags were already explicit in the installed source, but were
     # discarded when attestations merged. Pin source witnesses and durable IDs.
     with (DATA_DIR / "data/other/forms/20260725-kalasha-trail-cooper.csv").open() as stream:
@@ -162,7 +164,7 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
     }
     assert sum(row["Relation"] == "borrowed" for row in rows) == 956
     assert sum("loan-source" in row["Tags"].split() for row in rows) == 9
-    assert sum(bool(row["Etymology"]) for row in rows) == 878
+    assert sum(bool(row["Etymology"]) for row in rows) == 875
     assert sum("morphology" in row["Tags"].split() for row in rows) == 174
     assert sum("causative" in row["Tags"].split() for row in rows) == 34
     assert all(not row["Origin_ID"] or row["Origin_ID"] in by_id for row in rows)
@@ -182,7 +184,7 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
         edge for edge in edges
         if edge["Child_ID"] in source_ids or edge["Parent_ID"] in source_ids
     ]
-    # 239 legacy derivation edges + 7 contradictory cross-entry variant pointers that the edge
+    # 239 legacy derivation edges + 4 contradictory cross-entry variant pointers that the edge
     # model surfaces as reviewable rank-2 hypotheses instead of silent Variant_Of columns
-    assert len(source_edges) == 246
+    assert len(source_edges) == 243
     assert all(edge["Child_ID"] in by_id and edge["Parent_ID"] in by_id for edge in source_edges)

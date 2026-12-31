@@ -19,7 +19,7 @@ def built():return m.build()
 
 def test_complete_source_accounting_and_reproducibility():
     rows,audit,records=built()
-    assert len(records)==28797 and len(audit)==31250 and len(rows)==43120
+    assert len(records)==28797 and len(audit)==31250 and len(rows)==43109
     assert sum(r['status']=='alphabet-heading' for r in records)==50
     assert {r['key'] for r in records if r['status']=='parse-review'}=={'keed2018:p698:c1:e21'}
     assert list(csv.reader(m.OUT.open()))==rows
@@ -80,6 +80,53 @@ def test_source_claims_and_relationships():
     assert bykey['keed2018:p430:c2:e10:head-variant:2'][2]=='taḷaru'
     assert bykey['keed2018:p430:c2:e10:head-variant:2'][5]=='təɭəru'
     assert all(not re.search(r'[0-9{}]',r[2]) for r in rows if ':donor:' in r[10])
+
+def test_remarks_name_the_source_of_a_loan():
+    rows,_,_=built();bykey={r[10]:r for r in rows};tags=lambda key:bykey[key][14].split()
+    for remark in ('Sk.','Sk. x','Sk.x','H./M. x','Ar.-Pe. x','H.,M. x','‰Pk. x','< Sk. x','Pl. x','OM. x'):
+        assert m.parser.loan(remark),remark
+    for remark in ('Ka. D1','? cf. Sk. x','Sk.? x','Sk./Dr.? x','Dr. x','My','Sk. x + y'):
+        assert not m.parser.loan(remark),remark
+    # "cf." and "onom." after the language are no words of it, and "Pe. bow" gives only the meaning.
+    donors=[r for r in rows if ':donor:' in r[10]]
+    assert not {'cf','onom','bow','bfraiseout'}&{r[2] for r in donors}
+    for key in ('keed2018:p204:c1:e4','keed2018:p237:c2:e5','keed2018:p198:c1:e4'):
+        assert not bykey[key][12] and 'loanword' in tags(key)
+    # The font draws ā̃ with the glyph of r̥̄.
+    assert bykey['keed2018:p398:c2:e17:donor:1'][2]=='ṭā̃gā'
+    assert not any('r̥̄' in r[9] for r in rows)
+    # A plain loan is not uncertain for want of a parent among its printed numbers; a doubted or a Dravidian one is.
+    for remark in ('H. x < Sk. y T39','A20, T2592','Ka. *A9, *T629, M50','Sk. x- cf. D3285','Sk. T49 ‰Dr. D13'):
+        assert m.parser.settled_loan(remark),remark
+    for remark in ('M. x? T2615','Dr., T4053','Sk. x-/Ka. D3283','Ka. D9, cf. T629','Ka. D1349, cf. D1356'):
+        assert not m.parser.settled_loan(remark),remark
+    assert 'uncertain' not in tags('keed2018:p186:c1:e4') and 'uncertain' in tags('keed2018:p521:c1:e13')
+
+def test_loans_are_linked_to_their_sources():
+    """The etymology sidecar names the source of a loan once: on KEED's own source word where it has a row, else on the loan."""
+    rows,_,_=built();bykey={r[10]:r for r in rows}
+    with (ROOT/'data/form-identities.csv').open() as f:
+        keys={r['Form_ID']:r['Source_Key'] for r in csv.DictReader(f) if r['Source_Key'].startswith('keed2018:')}
+    with (ROOT/'data/other/params/20261231-dravidian-loan-donors.csv').open() as f:donors={r[0] for r in csv.reader(f)}
+    with (ROOT/'data/cdial/params.csv').open() as f:cdial={r[0] for r in csv.reader(f)}
+    with (ROOT/'cldf/merges.csv').open() as f:addenda={r['Addendum_ID'] for r in csv.DictReader(f)}
+    with (ROOT/'data/other/forms/etymologies/20260912-keed.csv').open() as f:links=list(csv.DictReader(f))
+    assert len({r['Form_ID'] for r in links})==len(links)>4000
+    for r in links:
+        word=bykey[keys[r['Form_ID']]];source=r['Etymon_ID']
+        assert r['Kind']==('reflex' if ':donor:' in word[10] else 'borrowed')
+        assert not word[11] and not word[12],r            # neither a variant nor a loan whose source word has a row
+        assert source in donors or source.startswith('f_') or source.split('-')[0] in cdial-addenda,r
+    link={keys[r['Form_ID']]:r for r in links}
+    # KEED prints T10722, the number of the entry on rāṣṭrakūṭa, for maithuna-.
+    assert bykey['keed2018:p715:c2:e7:donor:1'][1]=='10722'
+    assert link['keed2018:p715:c2:e7:donor:1']['Etymon_ID']=='10341'
+    # Homonyms: 'axle', 'dice' and 'to serve food' beside 'to increase'.
+    assert link['keed2018:p15:c1:e7:donor:1']['Etymon_ID']=='21'
+    assert link['keed2018:p15:c1:e8:donor:1']['Etymon_ID']=='22'
+    assert link['keed2018:p650:c1:e12:donor:1']['Etymon_ID']==link['keed2018:p650:c2:e6:donor:1']['Etymon_ID']=='11381'
+    # kōpisu, "Sk. kōpa + -isu": the source of the word beside the link to the suffix.
+    assert bykey['keed2018:p276:c1:e11'][13]=='keed2018:p104:c1:e14' and link['keed2018:p276:c1:e11']['Etymon_ID']=='3516'
 
 def test_profiles_registry_and_boundaries():
     assert "data/other/forms/20260912-keed.csv" in WESTERN_SURVEY_FILES

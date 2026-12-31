@@ -11,6 +11,9 @@ PACKAGE=Path(__file__).with_suffix('')
 SOURCE='uchida-rajapurohit2018'
 OUT=ROOT/'data/other/forms/20260912-keed.csv'
 spec=importlib.util.spec_from_file_location('keed_parse',PACKAGE/'parse.py');parser=importlib.util.module_from_spec(spec);spec.loader.exec_module(parser)
+# What can follow a language label without being a word of that language: "Sk. cf. D1302", "Sk. onom.", the English
+# gloss "Pe. bow", and typesetting residue on p. 513.
+NOT_DONORS={'cf','onom','bow','bfraiseout'}
 
 def norm(s):return unicodedata.normalize('NFC',s)
 def native_form(s):return re.sub(r'[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]','',s).strip()
@@ -59,7 +62,7 @@ def build():
             # Explicit immediate donor only; exclude comparative chains and reverse loans.
             donor_text=re.sub(r'(?<=[a-zāīūēō])([DAT]\d)',r' \1',e)
             dm=re.fullmatch(r'(Sk|H|M|Eg|Ar|Pe)\.?\s+([^ ,;/?<>‰]+?)(?:[ .]+(?:\*?[DACTM]\d+(?:\.\d+)*(?:\([a-z]\))?[, .]*)+)?',donor_text)
-            if dm and not dm[2].startswith('*'):
+            if dm and not dm[2].startswith('*') and dm[2].rstrip('.') not in NOT_DONORS:
                 donor=dm[2].rstrip('.');donor_lang={'Sk':'Sk','H':'H','M':'M','Eg':'Eng','Ar':'Ar','Pe':'Pers'}[dm[1]];dk=key+':donor:'+str(len(donors)+1)
                 if donor and re.fullmatch(r'[a-záāīūēōñśṣṭḍṇṃḥʰ\u0300-\u036f-]+',donor):
                     ts=[t['target'] for t in ref_targets if t['printed'].startswith(('T','C')) and t['exists']]
@@ -85,7 +88,7 @@ def build():
             if not found and not any(label in citation for label in dialects) and citation not in ('C.','NK','SK','SK.'):
                 unresolved.append(citation)
         if unresolved:issues.append('reference: unresolved auxiliary citation')
-        if ref_targets and not param and not borrow and not parents:issues.append('etymology: complex comparison retained without an accepted ancestor')
+        if ref_targets and not param and not borrow and not parents and not any(map(parser.settled_loan,ety)):issues.append('etymology: complex comparison retained without an accepted ancestor')
         if issues:tags.append('uncertain')
         # Preserve source prose and unresolved relationships in their etymological field.
         commentary='; '.join(ety)

@@ -23,13 +23,15 @@
     "curated-form-meaning": 2,
     "locator+gloss": 1832,
     "self": 920,
-    "unique-gloss": 11,
-    "unlinked": 3
+    "unique-gloss": 9,
+    "unlinked": 5
   },
   "unlinked_source_records": [
     "munda1968proto:C:c1.p1002.i126-1",
     "munda1968proto:C:c1.p202.i65",
-    "munda1968proto:R:c2.p202.i65"
+    "munda1968proto:C:c1.p37.i53",
+    "munda1968proto:R:c2.p202.i65",
+    "munda1968proto:R:c2.p37.i53"
   ],
   "seeded_audit": {
     "seed": 20260828,
@@ -41,7 +43,7 @@
     "variants": "only spaced tildes split source-level alternants; slash and optional-segment notation are preserved",
     "transcription": "source Unicode is NFC-normalized and identity-preserved in Form and Phonemic",
     "alignment": "shared locator plus gloss, then unique exact gloss; two damaged locators receive documented form-and-meaning corrections",
-    "unlinked": "three comparison records without a source reconstruction remain installed and unlinked",
+    "unlinked": "five comparison records without a source reconstruction remain installed and unlinked",
     "glosses": "terminal explicit POS labels become tags; one SEAlang scientific-name template marker is removed",
     "licence": "SEAlang result page states no separate reuse licence; extracted lexical facts and source identifiers are included"
   }

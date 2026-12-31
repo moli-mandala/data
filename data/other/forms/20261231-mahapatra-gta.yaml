@@ -1,0 +1,18 @@
+file: 20261231-mahapatra-gta.csv
+defaults:
+  transcription:
+    profile: mahapatra-gta
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 120
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/gta_mahapatra_ms/import_source.py, --install]
+    note: From SEAlang's digital copy, extracted to sealang.tsv; offline, no download needed.
+sources:
+  mahapatra-gta-ms:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}

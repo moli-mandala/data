@@ -1,0 +1,14 @@
+file: 20261231-munda-etyma.csv
+defaults:
+  identity:
+    legacy_ids: stem
+    append_order: 135
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/munda_etyma_1985/link.py, cldf, data/form-identities.csv]
+    note: Needs the tables of a finished build; writes the head rows of the entries and the links in the etymology sidecars.
+sources:
+  stampe1985etyma:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: mixed}
