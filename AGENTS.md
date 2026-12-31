@@ -22,6 +22,10 @@ complete until the applicable focused tests, full data build, and browser-databa
 Pure source discovery does not activate the installation/build portion until the user selects a
 source for ingestion.
 
+`WANTED_SOURCES.md` lists the sources we want but don't have yet. Check it before looking for new
+sources, add a title when somebody asks for one, set its status in the pull request that starts or
+installs it, and delete its row once the whole source is in.
+
 ## The pipeline (run order matters)
 
 `make all` runs stages 2–7 below in order (then `make_refs.py` and the manual-survey etymology
