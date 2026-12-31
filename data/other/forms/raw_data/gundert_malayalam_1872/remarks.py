@@ -52,7 +52,7 @@ _short = "|".join(re.escape(name).replace(r"\ ", " ?") for name in sorted(SPELT,
 TOKEN = re.compile(
     rf"(?P<form>(?P<before>[—–-]\s*)?⟨(?P<words>[^⟩]*)⟩(?P<after>\s*(?:—|-(?!\w)))?)"
     rf"|(?P<five>(?:^|(?<=[;(]\s))5\.(?!\d))"
-    rf"|(?P<short>(?<![\w.])(?:(?:Syr\. doc|Ker\. Mah|V\. C)\.|Tdbh\b[.,]*))"
+    rf"|(?P<short>(?<![\w.])(?:(?:Syr\. doc|Ker\. Mah|V\. C)\.|Tdbh\b[.,]*(?:;(?=\s*⟨))?))"
     rf"|(?P<stop>(?<=⟩)\.(?=\s+[A-Z(]))"
     rf"|(?P<drop>(?<![\w.])(?:{_works})\b\.?|(?<![\w.])B\.|(?<![\w.])(?:p\.|page)(?= ?\d)|q\. ?v\.?|\b(?:I{{1,3}}|IV)\b\.?|\bsic\b\.?|(?<![\w.])f\. ?i\.|[\d½¼¾]+(?![\d/])[.,]?)"
     rf"|(?P<language>(?<![\w.])(?:(?:{_names})(?:\.(?![a-z])|(?=[\s,]+(?:{_names})\.)|(?=\s*$)|(?=\s?[⟨—?]))|(?:a?[TCM]|T[eu])(?=[\s;,)])))"
@@ -142,7 +142,7 @@ def _parts(text: str, word: str, place: str, foreign: Foreign, known, near: dict
         elif what == "last":
             parts.append(("form", f"<i>{near['foll' if value.startswith('foll') else 'prec']}</i>"))
         elif what == "short":
-            short = SPELT[re.sub(r"(?<=\.)(?=\w)", " ", value.rstrip(".,"))]
+            short = SPELT[re.sub(r"(?<=\.)(?=\w)", " ", value.rstrip(".,;"))]
             if short == "from Sanskrit" and old:                                    # beside a Sanskrit word: what became of it
                 short = "tadbhava"
             language = "S" if short == "from Sanskrit" else language

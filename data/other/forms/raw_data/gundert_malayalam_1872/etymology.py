@@ -11,7 +11,7 @@ from gloss import Glosses, Meaning
 from labels import DRAVIDIAN, LANGUAGES
 from malayalam import LETTER
 from remarks import Foreign, spell_out
-from words import translit
+from words import distance, joined, skeleton, translit
 
 ALL = {"5": DRAVIDIAN, "4": DRAVIDIAN, "aM": ("Malayalam",), "Tdbh": ("Sanskrit",)}
 DONORS = ("Sanskrit", "Arabic", "Persian", "Hindustani", "Dakhini", "Marathi", "Bengali", "Gujarati", "Portuguese", "English", "French", "Dutch",
@@ -20,10 +20,15 @@ TAGS = {"Hindustani": "Hindi"}                                        # Jambu's 
 SOUNDS = {"ϰ": "kh", "χ": "kh", "č": "ch", "ǰ": "j", "š": "sh", "ʽ": "ʿ", "ń": "n", "ǹ": "n", "'": "ʿ"}
 LETTERS = {name: SOUNDS for name in ("Arabic", "Persian", "Turkish", "Syriac", "Hebrew")} | {
     name: {"č": "c", "ǰ": "j", "š": "ś", "ń": "ñ", "ǹ": "n"} for name in ("Hindustani", "Dakhini", "Marathi", "Bengali", "Gujarati")}
-INDIAN = {"č": "c", "ǰ": "j", "ń": "ñ", "ǹ": "n", "γ": "g", "r\u0300": "ṟ", "ω": "ō", "\u0313": ""}                 # in Dravidian and Sanskrit words that he prints in Latin letters
+INDIAN = {"č": "c", "ǰ": "j", "š": "ś", "ë": "ē", "ń": "ñ", "ǹ": "n", "γ": "g", "r\u0300": "ṟ", "ω": "ō", "\u0313": ""}                 # in Indian (and Greek) words that he prints in Latin letters
 FOREIGN = re.compile("|".join(INDIAN))
 QUOTED = re.compile(rf"\b({'|'.join(LETTERS)})((?:, [A-Z][a-z]+)*) <i>([^<]*)</i>")
 ANALYSIS = re.compile(r"⟨|^(?:trans|VN|Voc|caus|part|p\. ?p|pass\. part|desid|desider|superl|intens|Imp|Imper|Instr|adv|hon|v\. ?[acnt]|CV|radic|Tdbh)\b")      # no meaning but a remark on the form
+CODE = rf"(?:{'|'.join(sorted(LANGUAGES, key=len, reverse=True))}|[54])\b"
+BARE = re.compile(rf"\(?(?:also |= ?)?((?:{CODE}[.,\s&]*)+)(?:(?:also|=|V[12]|So|SoM|Palg)\b[.\s]*|=\s*)*\)?")          # ``T. M.`` behind a meaning
+CODED = re.compile(rf"(?:=\s*)?(?:prh\.|prob\.|perh\.|hence|whence|better|rather|as if|orig\.|also|so also|as|in(?= [A-Z])|cfr\.|comp\.)?\s*(?:{CODE}\.|{CODE}(?=\s*⟨)|fr\.|from|√|p\. ?p\.|part\.|pass\. part|obl\.|(?:I|II|III|IV)\. ⟨"
+                   r"|VN\.|CV\.|caus\.|desid)")                             # ``(T. ⟨X⟩ to cut)``, ``fr. ⟨X⟩``
+SANSKRIT_NAME = re.compile(rf"=?\s*⟨([{LETTER}]+(?: [{LETTER}]+)?)⟩ S\.")
 UNSURE = re.compile(r"\b(?:perhaps|probably|or)\b|\?")
 
 
@@ -62,10 +67,10 @@ class Origins:
         self.used.add(where)
         return self.fixed[where]
 
-    def spelled(self, word: Word, text: str) -> str:
+    def spelled(self, word: Word, text: str, single: bool = False) -> str:
         near = {name: translit(there[word].native) if word in there else "" for name, there in (("prec", self.glosses.before), ("foll", self.glosses.after))}
         languages = word.par.languages or self.main[word.page, word.entry].par.languages
-        old = "S" in languages and "Tdbh" not in languages
+        old = "S" in languages and "Tdbh" not in languages and not single
         plain = spell_out(text, word.native, f"{word.page}:{word.entry}:{word.paragraph}", self.foreign, self.book.known, near, old)
         plain = QUOTED.sub(lambda m: f"{m.group(1)}{m.group(2)} <i>{foreign_word(m.group(1), m.group(3))}</i>", plain)
         plain = re.sub(r"<i>[^<]*</i>", lambda m: FOREIGN.sub(lambda letter: INDIAN[letter.group(0)], m.group(0)), plain)
@@ -78,6 +83,8 @@ class Origins:
         for number, text in enumerate(word.par.origin, 1):
             fixed = self._fixed(word, number)
             plain = self._read(word, text) if fixed is None else fixed
+            if fixed is None and plain.startswith("Sanskrit <i>") and "Sanskrit" not in names(word) and not self._related(word, text):
+                plain = "in " + plain                                                  # ⟨ആനയടിവേർ⟩ (S. ⟨ഹസ്തിപാദം⟩): the same meaning, another word
             if plain and plain not in out:
                 out.append(plain)
         literal, fixed = self.glosses.literal(word), self._fixed(word, -1)                 # (part. of ⟨വഹ്⟩) before the meaning
@@ -93,8 +100,12 @@ class Origins:
         meant = " or ".join(f"‘{part}’" for part in re.findall('["“]([^"”]+)["”]', text)) or f"‘{text.rstrip('?')}’"
         return ("perhaps literally " if text.endswith("?") else "literally ") + meant
 
-    def _read(self, word: Word, text: str) -> str:
-        plain = self.spelled(word, text)
+    def _read(self, word: Word, text: str, single: bool = False) -> str:
+        known = "Sanskrit" in names(word) and "Tdbh" not in word.par.languages
+        return re.sub(r"(?:Sanskrit )?(<i>[^<]*</i>) \(Sanskrit\)", r"\1" if known else r"Sanskrit \1", self._source(word, text, single))      # (⟨പക്ഷം⟩ S.)
+
+    def _source(self, word: Word, text: str, single: bool) -> str:
+        plain = self.spelled(word, text, single)
         if not plain:
             return ""
         if re.match(r"\s*[—–-]", text) or plain.startswith("and <i>"):                 # (— ⟨രീകം⟩): the word has another form
@@ -117,9 +128,20 @@ class Origins:
     # ------------------------------------------------------------------ the line
 
     def line(self, word: Word) -> str:
+        """Everything that the book says on the origin of a word, and of its single senses."""
         whole = self._fixed(word, 0)
         if whole is not None:
             return whole
+        line = self._line(word)
+        senses: dict[str, list[str]] = {}
+        for number, text in self.single(word):
+            text = "; ".join(part for part in text.split("; ") if part not in line.split("; "))
+            if text:
+                senses.setdefault(text, []).append(number)
+        single = [f"{', '.join(numbers)}: {text}" if numbers != [""] else text for text, numbers in senses.items()]
+        return "; ".join(filter(None, [line, *single]))
+
+    def _line(self, word: Word) -> str:
         first, rest = self._languages(word), self.remarks(word)
         if first == "from Sanskrit":
             source = next((text for text in rest if text.startswith("from Sanskrit")), "")
@@ -138,6 +160,63 @@ class Origins:
         if not literal or literal.endswith(line[line.rfind("‘"):] if line.endswith("’") else "|"):
             return line
         return f"{line}, {literal}" if line in ("Sanskrit", "Vedic Sanskrit") else "; ".join(filter(None, (line, literal)))
+
+    def single(self, word: Word) -> list[tuple[str, str]]:
+        """(number of the sense as it is shown, its origin) for the senses that have an origin of their own."""
+        meaning, out = self.glosses.meaning(word), []
+        whole = names(word)
+        for sense in word.par.senses if not word.run else ():
+            number = meaning.shown(sense.number)
+            if number is None:
+                continue
+            codes, texts = [], []
+            for remark, following in zip(sense.remarks, [*sense.remarks[1:], ""]):
+                text = " ".join(remark.split())
+                same = next((form for how, refer in sense.refers if how == "=" for form in re.findall(rf"⟨([{LETTER} ]+)⟩", refer)), "")
+                if text == "Tdbh." and not same and re.fullmatch(rf"⟨[{LETTER} ]+⟩(?:, ?⟨[{LETTER} ]+⟩)*", following.strip()):       # ``Tdbh. (⟨വശം⟩)``
+                    text += " " + following.strip()
+                bare = BARE.fullmatch(text)
+                if text.startswith("whence Tdbh."):                                        # ``ദിഷ്ടം appointed, Tdbh. ⟨തിട്ടം⟩``
+                    texts.append("tadbhava " + self.spelled(word, text[12:].strip()))
+                elif bare and same and text == "Tdbh.":                                    # ``Tdbh. = ⟨ആദി⟩``
+                    texts.append(f"from Sanskrit <i>{translit(joined(same), '')}</i>")
+                elif bare:
+                    codes += [code for code in re.findall(CODE, bare.group(1)) if code not in codes]
+                elif SANSKRIT_NAME.fullmatch(text):                                        # ``the lac palace (⟨ജതുഗേഹം⟩ S.)``
+                    texts.append(f"in Sanskrit <i>{translit(SANSKRIT_NAME.fullmatch(text).group(1).replace(' ', ''), '')}</i>")
+                elif CODED.match(text):
+                    plain = self._read(word, text, number != "")
+                    if text.startswith("S.") and "Sanskrit" not in whole and plain.startswith("Sanskrit <i>") and not self._related(word, text):
+                        plain = "in " + plain                                          # the Sanskrit name of a plant or an animal
+                    if plain and plain not in texts and plain != "root":
+                        texts.append(plain)
+            line = self._codes(codes, bool(whole))
+            if "Sanskrit" in whole and line in (("Sanskrit",) if number else ("Sanskrit", "from Sanskrit")):
+                line = ""
+            line = "; ".join(filter(None, [line, *texts]))
+            if line:
+                out.append((number, line))
+        return out
+
+    @staticmethod
+    def _related(word: Word, text: str) -> bool:
+        """Whether the first word of a remark can be the same word as this one."""
+        first = re.search(rf"⟨([{LETTER}]+)", text)
+        one, two = skeleton(word.native), skeleton(first.group(1)) if first else ""
+        return bool(two) and distance(one, two) <= max(len(one), len(two)) // 2
+
+    @staticmethod
+    def _codes(codes: list[str], known: bool) -> str:
+        """The languages that stand alone behind a meaning; ``M.`` says something only beside another language."""
+        found = []
+        for code in codes:
+            found += [name for name in ALL.get(code) or (LANGUAGES[code],) if name != "Malayalam" and name not in found]
+        sisters = [name for name in found if name.split()[-1] in DRAVIDIAN]
+        if "Tdbh" in codes:
+            return "from Sanskrit"
+        if sisters:
+            return "also " + ", ".join(found)
+        return ", ".join(name for name in found if name in DONORS or name == "Vedic") or ("only in Malayalam" if codes == ["M"] and known else "")
 
     def _languages(self, word: Word) -> str:
         found = names(word)

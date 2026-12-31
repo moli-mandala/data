@@ -30,7 +30,7 @@ FIGURES = r"(?:\s?\(?[1-9]\)?(?:\s?(?:[,&]|\.(?=\s?\d\b))\s?[1-9]\b)*\b\.?(?![\d
 SENSES = rf"(?:{HOMONYM}{FIGURES}?|{FIGURES})"
 PAGE = r"(?:,?\s?(?:p\. ?)?\d{2,4}\b\.?(?!,?\d| ?[a-z°]))"                                      # ``= X 353.``: the page on which X stands
 REFER = re.compile(rf"({WAYS})\s*((?:(?:I{{1,3}}|IV)\. ?)?(?:Tdbh\.?,? ?|S\. ?|T\. ?|C\. ?)?{M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.)({SENSES})?{PAGE}?(?:,? ?q\. v\.)?")
-ORIGIN = re.compile(rf"(?:prh\.?|prob\.|perh\.)?\s*(?:fr\.|from|√ ?(?:of)?|Tdbh\.?,?(?: of| fr\.)?|der\. fr\.)\s*({M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.|preceding|√ ?{M})")
+ORIGIN = re.compile(rf"(?:prh\.?|prob\.|perh\.)?\s*(?:fr\.|from|√ ?(?:of)?|Tdbh\.?[,;]?(?: of| fr\.)?|der\. fr\.)\s*({M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.|preceding|√ ?{M})")
 SENSE = re.compile(r"(?<![\w(/½¼¾,–—-])(?<!\d )(\d)(?:\.(?=\D|$)|(?=\s=\s?⟨))")
 CITED = re.compile(rf"{MARK}(?:{alternatives(WORKS)}) $")                                       # Bhr 1.: the first book of the Bhāratam
 ROMAN = re.compile(r"(?:see )?(?:I{1,3}|IV|V)?[.,]?\s*[\d, &.—-]*\.?|sic\.?|\?")
@@ -389,9 +389,9 @@ def zone(text: str, i: int, p, opening: bool) -> int:
                 pending = value + "."
             since = i = end
             continue
-        same = re.match(r"id\.|q\. ?v\.|sic\b\.?|do\.", rest)
+        same = re.match(r"id\.|the same(?=\s*(?:[.,]?\s*⟨|\(|\.|$))|q\. ?v\.|sic\b\.?|do\.", rest)
         if same:
-            if rest[0] == "i" or rest[0] == "d":
+            if rest[0] in "idt":
                 p.refers.append(("id.", ""))
             i += same.end()
             continue
@@ -428,6 +428,12 @@ def zone(text: str, i: int, p, opening: bool) -> int:
     return i
 
 
+def enclosed(text: str, i: int) -> bool:
+    """Whether ``i`` lies in a bracket that is closed: ``(⟨തായം⟩ 1. 2.) To act presumptuously``."""
+    opens = text.rfind("(", max(0, i - 60), i)
+    return opens >= 0 and ")" not in text[opens:i] and bracket(text, opens) > i and not re.search("[a-z]{2}", re.sub(M, "", text[opens:i]))
+
+
 def senses(text: str) -> list[Sense]:
     """Split at the numbers 1., 2., 3. … where they stand in order."""
     cuts, expected = [], 1
@@ -435,7 +441,7 @@ def senses(text: str) -> list[Sense]:
         before = text[:match.start()]
         if CITED.search(before[-14:]):
             continue
-        inside = before.rfind("⟨") > before.rfind("⟩") or before.count("(") > before.count(")") and expected == 1
+        inside = before.rfind("⟨") > before.rfind("⟩") or before.count("(") > before.count(")") and expected == 1 or enclosed(text, match.start())
         if expected == 1 and match.group(1) == "1" and re.search(rf"(?:=|see|under|i\. ?q\.|comp\.|cfr\.)\s*{M}\s*$", before) and not re.search(r"\s2\.(?=\D)", text[match.end():]):
             continue                                       # ``= X 1.``: the first sense of X
         if expected == 1 and match.group(1) == "2" and not inside and not re.search(r"\bV1\.\s*$|⟩\s*$|\d\s*$", before) and re.search("[a-z]", re.sub(M, "", before)):
@@ -454,13 +460,28 @@ def senses(text: str) -> list[Sense]:
     return out
 
 
+GOES_ON = re.compile(r"(?:of|with|by|for|in|into|on|at|from|as|near|and|&|or|which|who|that|when|than|is|are|used|having|signifying|performing|perform|polishes|belong|given|said|during|even|so"
+                     r"|surrounded|dangling|sold|under|against|between|over|through|along|without|like|until|till|if|whilst|while|because|since|made|consisting|containing|called|named|instead)\b|\?")
+ASIDE = re.compile(r"(?:also|chiefly|esp|especially|generally|gen|mostly|often|perhaps|perh|prh|prob|probably|only|commonly|usually|rather)\b")
+
+
+def joint(out: str, rest: str) -> str:
+    """The meaning so far with a sign at its end where something was left out: ``middle finger V1. also thumb``."""
+    before = out.rstrip()
+    if not re.search(r"[^\W\d][\"”)]?$", before) or before.endswith("'s") or not re.match(r"[\w\"“]", rest) or CONNECT.search(before) or LOOSE.search(before) or GOES_ON.match(rest):
+        return out
+    if rest.startswith("to ") and not re.match(r"(?:\([^)]*\) )?[Tt]o ", before):                     # ``water offered V1. to the Gods``
+        return out
+    return before + (", " if ASIDE.match(rest) or before[-1] in "\"”" or rest[0] in "\"“" else "; ")
+
+
 def define(sense: Sense) -> None:
     """Read the meaning that stands before the first quotation."""
     text = sense.text
     i = zone(text, 0, _Zone(sense), False)
-    out = ""
+    out, taken, gap = "", i, False                         # ``taken``: how far the text is in the meaning; ``gap``: something behind that was left out
     while i < len(text):
-        char = text[i]
+        char, gap = text[i], gap or i > taken
         if char == "⟨":
             j = text.index("⟩", i) + 1
             inner = text[i + 1:j - 1]
@@ -486,7 +507,7 @@ def define(sense: Sense) -> None:
                 continue
             if CONNECT.search(before) and len(inner.split()) <= 3 and not re.search(r"[.,;=?!']", inner) and not (how and not re.match(r"[\s,;]*[a-z(]", text[j:])):
                 out = before + " " + text[i:j]
-                i = j
+                i = taken = j
                 continue
             break
         if char in "([":
@@ -507,7 +528,7 @@ def define(sense: Sense) -> None:
                 elif ETYMOLOGICAL.search(inner) or "⟨" in inner or re.match(r"(?:with )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.", inner):
                     sense.remarks.append(inner)
                 elif inner:
-                    out = f"{out.rstrip()} ({inner}) "
+                    out, taken = f"{out.rstrip()} ({inner}) ", j
                 i = j
                 continue
         if char == "—" and re.match(rf"—\s*(?:(?:{CLASS})\.\s*)?{M}", text[i:]):
@@ -534,6 +555,7 @@ def define(sense: Sense) -> None:
             i = skip(text, found[2], " ")
             of = text.startswith("of ", i)
             named = of or re.match(r"[A-Za-z(\"]", text[i:]) and not label(text, i)                    # ``Siva; N. pr. king of No. Mal.``
+            taken = i
             if before.endswith(" in") or before.strip() == "in":
                 out = before + (" names " if of else " proper names ")
                 continue
@@ -541,7 +563,7 @@ def define(sense: Sense) -> None:
                 out = before + " a proper name "
                 continue
             out = before + " " + ("name of " if before.strip() or of else "")
-            i += 3 if of else 0
+            i = taken = i + 3 * of
             if out.endswith("name of ") and re.match(r"(?:king|queen|river|place|temple|Rāja|mountain|town|country|family|desam|Dēšam|tree|God|god|goddess|son|daughter|wife)\b", text[i:]):
                 out += "a "
             continue
@@ -550,7 +572,7 @@ def define(sense: Sense) -> None:
             within = re.search(r"(?:^|\s)(?:in|at|near|from|by|of|to|between|and|or)$", before)
             if within and within.start() and found[0] == "region" and re.match(r"\s*(?:[.,;:)=—(]|and\b|to\b|&|$)", text[found[2]:]):
                 out = f"{before} {REGIONS[found[1]]}"                                               # ``a hill-tribe in Trav.``
-                i = found[2]
+                i = taken = found[2]
                 continue
             if within and (found[0] == "source" or found[0] == "region" and re.match(r"\s*⟨", text[found[2]:])):       # ``in SiPu. called …``
                 before = out = re.sub(r"(?:^|[\s,;]+)(?:as )?(?:in|by|from)$", "", before)
@@ -560,8 +582,9 @@ def define(sense: Sense) -> None:
                 both = re.match(r"\s?(?:&\s?)?2\b\.?", text[i:]) if found[1] == "V1" else None        # V1. 2. = both Verapoly dictionaries
                 i += both.end() if both else 0
                 continue
-        if found and found[0] == "language" and not re.match(r"[SEW]\.\s?(?:[EW]\.|of\b|side|coast|wind|India|Canara|Malabar|Arcot)", text[i:]):
-            i, out = languages(text, i, out, sense)
+        if found and found[0] == "language" and not re.match(r"[SEW]\.\s?(?:[EW]\.|of\b|side|coast|wind|India|Canara|Malabar|Arcot)", text[i:]) and not (found[1] == "P" and re.search(r"\d\s*$", out) and re.match(r"P\. ?M\.", text[i:])):
+            i, plain = languages(text, i, out, sense)
+            out, taken = plain, i if plain != out else taken
             continue
         voice = re.match(r"(?:a\. ?v|v\. ?a|n\. ?v|v\. ?n|v\. ?t|v\. ?i|v\. ?intens|v\. ?freq|a\. ?c)\b\.?(?:\s?(?:&|and)\s?(?:act|n)\.)?", text[i:]) if not re.search(r"\w$", out) else None
         if voice:                                          # ``to be spilled; v. a. to scatter``
@@ -579,8 +602,11 @@ def define(sense: Sense) -> None:
         if char == "⟦":
             i = text.index("⟧", i) + 1
             continue
+        if gap and not char.isspace():
+            out, gap = joint(out, text[i:]), False
         out += char
         i += 1
+        taken = i
     beside = re.match(r"(.*[^⟩\s,;])[\s,;—]*(?:&|\band\b) ⟨([^⟩]+)⟩[\s.,;:]*$", out)                      # ``Potter & ⟨കുയവൻ⟩``: a synonym
     if beside:
         out, word = beside.group(1), re.sub(r"^(\S{1,4}) (?=\S+$)", lambda m: m.group(1) if len(aksharas(m.group(1))) == 1 else m.group(0), rejoined(beside.group(2)))
@@ -609,8 +635,8 @@ def languages(text: str, i: int, out: str, sense: Sense) -> tuple[int, str]:
     before, rest = out.rstrip(), text[j:]
     if re.search(r"(?:^|\s)(?:a|an|the|in|of|from|old|some|for|by|this|other|with|as)$", before) or re.match(NOUN, rest):
         return j, f"{before} {' and '.join(LANGUAGES[name] for name in names)} "
-    if not rest or rest[0] in "⟨⟦—(;,.[" or re.match(r"\d\.", rest):
-        sense.remarks.append(text[start:j].strip())
+    if not rest or rest[0] in "⟨⟦—(;,.[" or re.match(r"\d\.", rest) or re.match(rf"of {M}", rest):
+        sense.remarks.append(_behind(text[start:j].strip(), rest) if len(names) == 1 and re.search("[a-z]{3}", before) else text[start:j].strip())
         return j, out
     if {"M", "aM", "S", "Tdbh"} & set(names) or not before:
         sense.remarks.append(text[start:j].strip())
@@ -619,6 +645,19 @@ def languages(text: str, i: int, out: str, sense: Sense) -> tuple[int, str]:
     end = re.match(r"[^⟨⟦.;—]*(?:[.;]\s*)?" if set(names) <= {"T", "aT", "C", "aC", "Te", "Tu"} else r"(?:\"[^\"]*\"|[^\s⟨⟦]*)[.,;]?\s*", rest).end()
     sense.remarks.append(text[start:j + end].strip())
     return j + end, out
+
+
+def _behind(label: str, rest: str) -> str:
+    """A label behind the meaning with the word that belongs to it: ``S. ⟨ദൂർവ്വ⟩``, the Sanskrit name of the plant.
+
+    ``Tdbh. ⟨X⟩`` names what became of the Sanskrit word before it, ``Tdbh., ⟨X⟩`` the Sanskrit word itself.
+    """
+    words = re.match(rf"(of )?({M}(?:\s?(?:,|&|or|and)\s?{M})*)", rest)
+    if not words or any(re.search(r"[ .=']", rejoined(word)) for form in re.findall(r"⟨([^⟩]*)⟩", words.group(2)) for word in re.split(r"\s*[,&]\s*", form)):
+        return label
+    if label.startswith("Tdbh") and not words.group(1) and "," not in label:
+        return f"whence Tdbh. {words.group(2)}"
+    return f"{label.rstrip(' ,&')} {words.group(1) or ''}{words.group(2)}"
 
 
 class _Zone:
@@ -638,7 +677,7 @@ class _Zone:
 
 
 OPEN = re.compile(r"[a-z]\s(?:in|with|of|for|to|by|on|at|from|off|upon|against|over)\s*[.;,]\s*$")
-LOOSE = re.compile(r"[\s,;:.&—=(*-]+$|(?:^|[\s,;.(])(?i:(?:distinct|different) from|perhaps the same|hence|whence|also|thus|in|with|so|comp|cpds|many cpds|compds|hence also|of whom|generally|from|for|N\. abstr|partic|freq|such|see|kinds|kinds chiefly|and|especially|especially of|there are|others are called|a kind|Tdbh|fr)\.?$|(?:^|[\s,;(])(?:f\. ?i\.?|as|such as|esp\.?|especially|often|also|hence|in|with|chiefly|generally|and|or|etc|opp\. to|opp\.?|thus|al\.?|viz\.?|the|a|of"
+LOOSE = re.compile(r"[\s,;:.&—=(*-]+$|(?:^|[\s,;.(])(?i:(?:distinct|different) from|perhaps the same|hence|whence|also|thus|in|with|so|comp|cpds|many cpds|compds|hence also|of whom|generally|from|for|N\. abstr|partic|freq|such|see|kinds|kinds chiefly|and|especially|especially of|there are|others are called|a kind|Tdbh|fr)\.?$|(?:^|[\s,;(])(?:f\. ?i\.?|as|such as|esp\.?|especially|often|also|hence|in|with|chiefly|(?<!in )gen\.?|generally|and|or|etc|opp\. to|opp\.?|thus|al\.?|viz\.?|the|a|of"
                    r"|often adv\.?|adv\.?|adj\.?|see|comp\.?|cfr\.?|for instance|kinds|so|for|to|by|on|at|from|prh\.?|prob\.?|used|used in|of these|Kinds"
                    r"|(?:often |also )?with (?:the )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen|Inf)\.?(?:,? ?(?:&|or|and) ?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.?)*|(?:Voc|Loc|Acc|Dat|Abl|Instr|Gen|Imp|Cond|Neg|VN|CV|denV|pl|part|fem|m|f|n)\.?)$")
 

@@ -17,6 +17,7 @@ ADJECTIVES = [(re.compile(pattern), right) for pattern, right in (
     (r"\bhon\. (?=(?:address|pronoun|title|assent|expressions?|name|term|plur|Nominative|form|appellation)\b)", "honorific "),
     (r"\bjud\. (?=(?:term|expression)\b)", "legal "), (r"\bphil\. (?=(?:term|treatise)\b)", "philosophical "),
     (r"\bmyth\. (?=[a-z])", "mythical "), (r"\bKinds\b", "kinds"),
+    (r"\bNo\. (?=of\b)", "north "), (r"\bSo\. (?=of\b)", "south "), (r"\bNo\. Mal\.", "North Malabar"), (r"\bSo\. Mal\.", "South Malabar"), (r"\bSo\. Canara\b", "South Canara"),
 )]
 SPELT = [(re.compile(pattern), right) for pattern, right in (
     (r"\bf\. ?i\.?(?=\W|$)", "for instance"), (r"\bi\. ?e\.?(?=\W|$)", "that is"), (r"\bviz\.?(?=\W|$)", "namely"), (r"\besp\.?(?=\W|$)", "especially"),
@@ -44,6 +45,7 @@ SPELT = [(re.compile(pattern), right) for pattern, right in (
     (r"\(arith\.\)", "(arithmetic)"), (r"\(math\.\)", "(mathematics)"), (r"\(omin\.\)", "(ominous)"), (r"\((?:gram|gramm)\.\)", "(grammar)"), (r"\(temp\.\)", "(in time)"), (r"\((?:loc|local)\.?\)", "(in place)"), (r"\(obj\.\)", "(objective)"), (r"\(subj\.\)", "(subjective)"),
     (r"\b[Ss]uperl\. of\b", "superlative of"), (r"\bcompr?\. of\b", "comparative of"), (r"\bpurgat\.", "purgative"), (r"\b(?:Rh|Buch|Jerd|Ainsl|Plin|B|D|Rottl|Fra Paol|fra\. paol|Roxb|Linn|L)\.(?=\s*\))", ""),
     (r"\bacc\. to\b", "according to"), (r"\badj\. (?=noun)", "adjectival "), (r"\bemph\.(?=\W|$)", "emphatic"), (r"\bTrav\.(?=\W|$)", "Travancore"), (r"\bCann\.(?=\W|$)", "Cannanore"), (r"\bCochi\b", "Cochin"), (r"\bKaḍatt\b\.?(?=\W|$)", "Kaḍattuvanāḍu"),
+    (r"(?<=[\w)]) for instance\b", ", for instance"),
     (r"\s*&\s*", " and "), (r"\s+[—–]\s+(?=[A-Za-z(])", "; "), (r"[.,;]\s*;", ";"),
     (r"\bin [Aa]rithm\b\.?", "in arithmetic"), (r"(?<=[a-z])-(or|and) (?=[a-z]+-)", r"- \1 "),
     (r"\(\s+", "("), (r"[\s,;]+\)", ")"), (r"(?<=\d)((?:st|nd|rd|th)?)\s?[—–]\s?(?=\d)", r"\1–"),

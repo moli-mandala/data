@@ -14,10 +14,10 @@ CONSONANTS = {
 }
 SIGNS = {
     "ാ": "ā", "ി": "i", "ീ": "ī", "ു": "u", "ൂ": "ū", "ൃ": "r̥", "ൄ": "r̥̄", "െ": "e", "േ": "ē", "ൈ": "ai",
-    "ൊ": "o", "ോ": "ō", "ൌ": "au", "ൗ": "au",
+    "ൊ": "o", "ോ": "ō", "ൌ": "au", "ൗ": "au", "ൢ": "l̥", "ൣ": "l̥̄",
 }
 VOWELS = {
-    "അ": "a", "ആ": "ā", "ഇ": "i", "ഈ": "ī", "ഉ": "u", "ഊ": "ū", "ഋ": "r̥", "ൠ": "r̥̄", "ഌ": "l̥", "എ": "e",
+    "അ": "a", "ആ": "ā", "ഇ": "i", "ഈ": "ī", "ഉ": "u", "ഊ": "ū", "ഋ": "r̥", "ൠ": "r̥̄", "ഌ": "l̥", "ൡ": "l̥̄", "എ": "e",
     "ഏ": "ē", "ഐ": "ai", "ഒ": "o", "ഓ": "ō", "ഔ": "au",
 }
 FINALS = {"ൺ": "ṇ", "ൻ": "n", "ർ": "r", "ൽ": "l", "ൾ": "ḷ", "ൿ": "k", "ം": "ṁ", "ഃ": "ḥ"}
@@ -38,7 +38,7 @@ def repair(text: str) -> str:
     text = re.sub(f"(?<=[{LETTER}])൦(?![൦-൯])", "ം", text)
     text = re.sub("റ([െേൈ])റ(ാ?)", lambda m: "റ്റ" + unicodedata.normalize("NFC", m.group(1) + m.group(2)), text)
     text = re.sub("ൻ([െേ])റ", r"ൻറ\1", text)                            # vowel signs typed where they stand in print
-    text = text.replace("ററ", "റ്റ").replace("ളള", "ള്ള").replace("ന്പ", "മ്പ")
+    text = text.replace("ററ", "റ്റ").replace("ളള", "ള്ള").replace("ന്പ", "മ്പ").replace("ല്ള", "ല്ല")
     text = text.replace("എെ", "ഐ").replace("ഒാ", "ഓ").replace("അാ", "ആ").replace("ആാ", "ആ").replace("േൗ", "ൌ")
     text = re.sub("റ്റ([ഉഇ])", lambda m: "റ്റ" + {"ഉ": "ു", "ഇ": "ി"}[m.group(1)], text)
     text = re.sub("([െേ])ൃ", r"്യ\1", text)                             # ൃ typed for the hook that stands for ya
