@@ -38,7 +38,7 @@ def workspace(tmp_path, package):
     (data / "conftest.py").unlink()
     (data / "cldf").mkdir()
     shutil.copytree(DATA / "conversion", data / "conversion")
-    for name in ("cldf/languages.csv", "cldf/dialects.csv", "cldf/sources.bib"):
+    for name in ("cldf/languages.csv", "cldf/dialects.csv", "cldf/tags.csv", "cldf/sources.bib"):
         shutil.copy2(DATA / name, data / name)
     documents = (DATA / "sanskrit.txt", DATA / "SOURCE_INGESTION_CHECKLIST.md")
     for table in (*DATA.glob("*.tsv"), *documents, *(DATA / "data/other").glob("*.csv")):
