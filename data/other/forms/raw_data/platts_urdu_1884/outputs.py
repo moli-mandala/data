@@ -19,7 +19,10 @@ SAMPLE_FIELDS = ["Unit_ID", "Printed_Page", "Raw_Text", "Rows", "Texts", "Link",
 BIBLIOGRAPHY = ("Platts, John T. 1884. A Dictionary of Urdū, Classical Hindī, and English. London: W. H. Allen & Co.")
 SCAN = "https://archive.org/details/platts-a-dictionary-of-urdu-classical-hindi-and-english-1884"
 REVIEWS = [                                                         # rounds of the review, the last one in sample-review.csv
-    {"seed": "platts-urdu-r1", "size": 40, "material_errors": 0, "classes": []},
+    {"seed": "platts-urdu-r1", "size": 40, "compared_with": "the digital text", "material_errors": 2, "classes": [
+        "compounds in an article of several braced headwords hung on the first of them: hung on the one they contain (about 375)",
+        "forms of the headword itself had the tag of a compound (406)"]},
+    {"seed": "platts-urdu-r2", "size": 40, "compared_with": "the digital text and the page images", "material_errors": 0, "classes": []},
 ]
 # rules of link.py in which CDIAL itself prints the word; in the others the Sanskrit word is Platts's
 PRINTED = re.compile(r"\bin CDIAL\b|\bCDIAL prints|\bof CDIAL print|CDIAL: |CDIAL names")

@@ -15,7 +15,7 @@ import refer
 import relate
 import spelling
 from articles import Record, Spelling, groups
-from describe import Case, class_tags, senses, short_gloss
+from describe import Case, class_tags, class_words, finished, read_senses, repeated, senses, short_gloss, short_meaning, with_later_classes
 from exceptions import SH_INDIC, SH_PERSO
 from lookup import Index, alike, bare, complete, contained, fold, kin, likeness, loose, same_letters, script_key, skeletons
 from match import converter, shares
@@ -40,6 +40,7 @@ class Entry:
     record: Record
     spellings: list[Spelling]
     tags: list[str] = field(default_factory=list)
+    later: list[str] = field(default_factory=list)      # the word class of meanings further on: "adj. Clement; — s.m. A kind of food"
     gloss: str = ""
     etymology: str = ""
     notes: list[str] = field(default_factory=list)
@@ -133,8 +134,8 @@ def head_entry(record: Record, case: Case) -> Entry:
         word.profile = profile_of(word, record.letters, first)
     entry = Entry(record.key, record, words)
     said = origins.read(brackets(entry), [w.form for w in words])
-    entry.tags = class_tags(article.word_class) + said.tags
-    entry.gloss = short_gloss(article.text, case, LIMIT) if article.text else ""
+    entry.gloss, classes = short_meaning(article.text, case, LIMIT) if article.text else ("", [])
+    entry.tags, entry.later = class_tags(article.word_class) + said.tags, class_words(classes)
     if entry.gloss.startswith("to ") and first.form.endswith("nā") and article.word_class in {"", "n."} and record.key != "platts1884:p1235:e043":
         entry.tags = ["verb", *(["intr"] if article.word_class else []), *(t for t in entry.tags if t != "noun")]
     entry.etymology = "; ".join(said.etymology)
@@ -171,7 +172,7 @@ def compound_entries(entry: Entry, heads: list[Entry], case: Case) -> list[Entry
     record, last = entry.record, None
     for number, sub in enumerate(record.article.subs, 1):
         text = sub.text
-        gloss = short_gloss(text, case, LIMIT_COMPOUND) if text else ""
+        gloss, classes = short_meaning(text, case, LIMIT_COMPOUND) if text else ("", [])
         if IDEM.match(text) and last:
             gloss = last
         if gloss:
@@ -196,7 +197,7 @@ def compound_entries(entry: Entry, heads: list[Entry], case: Case) -> list[Entry
         for word in forms:
             word.origin = said.others.get(word.form, "") if word is not forms[0] else ""
             word.joint = joint(word.form, word.origin or new.etymology, heads)
-        new.tags = [t for t in (*class_tags(sub.word_class), forms[0].joint, *said.tags) if t]
+        new.tags, new.later = [t for t in (*class_tags(sub.word_class), forms[0].joint, *said.tags) if t], class_words(classes)
         new.derived_from = [entry]
         out.append(new)
     for new, following in reversed(list(zip(out, out[1:]))):       # "mahī-pāl; mahī-pati, s.m. A king"
@@ -302,6 +303,8 @@ BY_HAND = {
     "platts1884:p0708:e012": ("form", ["platts1884:p0621:e003"], []),
     "platts1884:p0153:e050": ("form", ["platts1884:p0152:e001"], []),        # baṛoṅ, under baṛā
     "platts1884:p0353:e019": ("same", ["platts1884:p0350:e014"], []),
+    "platts1884:p0370:e007": ("compound", [], []),           # "For this … see jāt": but it is not there
+    "platts1884:p0446:e001": ("same", ["platts1884:p0472:e006"], []),
     "platts1884:p0865:e063": ("same", ["koʼī"], []),
     "platts1884:p1163:e038": ("same", ["platts1884:p1109:e037"], []),
     "platts1884:p1179:e020": ("same", ["vi-pat"], []),
@@ -320,6 +323,42 @@ BY_HAND = {
     "platts1884:p1176:e026": ("same", ["platts1884:p0124:e011"], []),
     "platts1884:p1248:e024": ("same", ["platts1884:p0372:e029"], []),
     "platts1884:p1252:e039": ("same", [], []),               # "= yā-nā, or yā-nahīṅ": two words
+    **dict.fromkeys(["platts1884:p0055:e042", "platts1884:p0055:e043"], ("same", ["platts1884:p0046:e029"], [])),
+    "platts1884:p0080:e043": ("same", ["platts1884:p0085:e054"], []),      # "See انبرچا", in Urdu script alone
+    "platts1884:p0314:e031": ("same", ["platts1884:p0308:e019:compound:8"], []),
+    "platts1884:p0972:e009": ("same", ["platts1884:p0969:e036"], []),
+    "platts1884:p1107:e022": ("same", ["platts1884:p1103:e024"], []),
+    "platts1884:p1158:e010": ("same", ["platts1884:p1158:e006"], []),
+    "platts1884:p0119:e027": ("same", ["platts1884:p0119:e023"], []),      # "Poet. for bādshāh"
+    "platts1884:p0121:e011": ("same", ["platts1884:p0125:e052"], []),      # bālī, the ear-ring
+    "platts1884:p0121:e017": ("compound", [], []),           # bār-yāb is no spelling of bār-yābī
+    "platts1884:p0334:e002": ("corruption", ["platts1884:p0315:e039"], []),
+    "platts1884:p0592:e009": ("same", ["platts1884:p0593:e006"], []),
+    "platts1884:p0735:e003": ("contraction", ["platts1884:p0735:e004"], []),
+    "platts1884:p0964:e043": ("same", ["platts1884:p0963:e038"], []),
+    "platts1884:p0964:e044": ("same", ["platts1884:p0963:e040"], []),
+    "platts1884:p0966:e024": ("form", ["platts1884:p0976:e003"], []),      # lo, take ye: under lenā
+    "platts1884:p1109:e035": ("form", ["platts1884:p1161:e045"], []),      # na as it is written before a word
+    "platts1884:p1243:e029": ("same", ["platts1884:p1217:e025"], []),
+    # "per met. for X": the same word with two sounds in the other order
+    "platts1884:p0040:e027": ("form", ["platts1884:p0045:e023"], []),      # arzaq for azraq
+    "platts1884:p0040:e049": ("form", ["platts1884:p0593:e033"], []),      # arsīlā for rasīlā
+    "platts1884:p0123:e032": ("form", ["platts1884:p0122:e023"], []),      # bākas for bāsak
+    "platts1884:p0152:e035": ("form", ["platts1884:p0160:e007"], []),      # buṛkā for bukṭā
+    "platts1884:p0794:e009": ("form", ["platts1884:p0793:e020"], []),      # qulfī for quflī
+    "platts1884:p1224:e039": ("form", ["platts1884:p0609:e037"], []),      # haraṭ for rahaṭ
+    "platts1884:p1091:e011": ("same", ["platts1884:p1091:e017", "platts1884:p1091:e008"], []),      # mūshā, under mūshikā
+    # "the arabicized form of the next", "an uncommon form of X"
+    "platts1884:p0503:e028": ("form", ["platts1884:p0503:e029"], []),
+    "platts1884:p0657:e009": ("form", ["platts1884:p0732:e044"], []),
+    "platts1884:p0778:e041": ("form", ["platts1884:p0778:e042"], []),
+    "platts1884:p0786:e032": ("form", ["platts1884:p0803:e014"], []),
+    "platts1884:p0877:e048": ("form", ["platts1884:p0873:e034"], []),
+    "platts1884:p0877:e049": ("form", ["platts1884:p0873:e034"], []),
+    "platts1884:p0923:e026": ("form", ["platts1884:p0923:e022"], []),
+    "platts1884:p1175:e043": ("form", ["platts1884:p1176:e005"], []),
+    "platts1884:p1204:e049": ("form", ["platts1884:p1204:e047"], []),
+    "platts1884:p1209:e038": ("form", ["platts1884:p1209:e039"], []),
 }
 # articles that only refer to other words, though the rules read a meaning in them
 NO_MEANING = {
@@ -338,7 +377,10 @@ NO_MEANING = {
     "platts1884:p0822:e003", "platts1884:p0353:e019", "platts1884:p0865:e063", "platts1884:p1111:e022", "platts1884:p1163:e038",
     "platts1884:p1179:e020", "platts1884:p0120:e003", "platts1884:p0146:e019", "platts1884:p0146:e020", "platts1884:p0146:e021",
     "platts1884:p0221:e005", "platts1884:p0222:e017", "platts1884:p0352:e008", "platts1884:p0353:e010", "platts1884:p0889:e017",
-    "platts1884:p1111:e025", "platts1884:p1128:e011", "platts1884:p1153:e004", "platts1884:p0944:e014",
+    "platts1884:p0370:e007", "platts1884:p1111:e025", "platts1884:p1128:e011", "platts1884:p1153:e004", "platts1884:p0944:e014",
+    "platts1884:p0119:e027", "platts1884:p0503:e028", "platts1884:p0592:e009", "platts1884:p0657:e009", "platts1884:p0778:e041",
+    "platts1884:p0786:e032", "platts1884:p0877:e048", "platts1884:p0877:e049", "platts1884:p0923:e026", "platts1884:p1109:e035",
+    "platts1884:p1175:e043", "platts1884:p1204:e049", "platts1884:p1209:e038", "platts1884:p1243:e029",
 }
 
 
@@ -363,7 +405,7 @@ def first_senses(gloss: str, limit: int) -> str:
     """As many whole senses of a meaning as fit."""
     kept = ""
     for part in re.split(r"(?<=[;,])\s(?![^()]*\))", gloss):
-        if kept and len(kept) + 1 + len(part) > limit:
+        if finished(kept) and kept and len(kept) + 1 + len(part) > limit:
             break
         kept = f"{kept} {part}".strip()
     return kept.rstrip(" ;,")
@@ -371,32 +413,81 @@ def first_senses(gloss: str, limit: int) -> str:
 
 # the source of words whose bracket names a word that has homonyms, or that is no headword
 SOURCES = {
+    "platts1884:p0039:e049": ["platts1884:p0140:e038"],                               # badlā, exchange
+    "platts1884:p0059:e022": ["platts1884:p0749:e016"],                               # ẓaʻīf, weak
     "platts1884:p0077:e009": ["platts1884:p0077:e006"],                               # alag, apart
+    "platts1884:p0086:e066": ["platts1884:p0086:e055"],                               # ant, end
+    "platts1884:p0119:e012": ["platts1884:p0124:e011", "platts1884:p0495:e033"],      # bāl, hair, and ḵẖor, eating
+    "platts1884:p0134:e028": ["platts1884:p0134:e023"],                               # bajr, hard
+    "platts1884:p0145:e028": ["platts1884:p0143:e001"],                               # bar, above
     "platts1884:p0164:e056": ["platts1884:p0164:e049"],                               # balad, oxen
+    "platts1884:p0173:e029": ["platts1884:p0173:e024"],                               # boʼānā, to have sown
+    "platts1884:p0192:e038": ["platts1884:p0183:e047"],                               # bhujnā, parched grain
+    "platts1884:p0193:e043": ["platts1884:p0193:e049"],                               # bhaṅgī, one who drinks bhaṅg
+    "platts1884:p0193:e044": ["platts1884:p0193:e050"],                               # bhaṅgī, sweeper
     "platts1884:p0210:e032": ["platts1884:p0210:e020"],                               # beg, lord
+    "platts1884:p0216:e003": ["platts1884:p0214:e011", "platts1884:p0720:e001"],      # pāt, throne, and shāh, king
+    "platts1884:p0226:e015": ["platts1884:p0226:e014"],                               # pathnā, to be made into cakes
     "platts1884:p0255:e005": ["platts1884:p0234:e002"],                               # par, wing
     "platts1884:p0278:e017": ["platts1884:p0276:e041"],                               # pota, treasury
     "platts1884:p0367:e004": ["platts1884:p0368:e014"],                               # ṭewnā, to sharpen
     "platts1884:p0371:e003": ["platts1884:p0370:e051"],                               # jār, paramour
+    "platts1884:p0379:e023": ["platts1884:p0379:e019"],                               # jurānā, to obtain
     "platts1884:p0386:e018": ["platts1884:p0386:e016"],                               # jalālī, awful
-    "platts1884:p0394:e016": ["platts1884:p0394:e010"],                               # juwārā, maize
+    "platts1884:p0386:e041": ["platts1884:p0387:e016"],                               # jalnā, to burn
     "platts1884:p0392:e017": ["platts1884:p0392:e002"],                               # jang, war
+    "platts1884:p0394:e016": ["platts1884:p0394:e010"],                               # juwārā, maize
+    "platts1884:p0406:e045": ["platts1884:p0405:e043"],                               # jhallā, basket
     "platts1884:p0430:e029": ["platts1884:p0417:e005"],                               # ćārā, fodder
+    "platts1884:p0467:e030": ["platts1884:p0465:e043"],                               # ćhuwānā, to cause to touch
     "platts1884:p0477:e010": ["platts1884:p0477:e009"],                               # ḥazīn, sorrowful
     "platts1884:p0515:e008": ["platts1884:p0508:e030"],                               # dar, door
+    "platts1884:p0526:e010": ["platts1884:p0525:e020"],                               # dam, breath, temper
+    "platts1884:p0526:e048": ["platts1884:p0525:e020"],                               # dam, breath
+    "platts1884:p0536:e027": ["platts1884:p0530:e007"],                               # dūʼā, of two
+    "platts1884:p0540:e026": ["platts1884:p0540:e020"],                               # dhappā, slap
+    "platts1884:p0553:e009": ["platts1884:p0552:e015"],                               # dhonā, to wash
+    "platts1884:p0563:e030": ["platts1884:p0563:e029"],                               # ḍāṅwāṅ-ḍol, wandering
+    "platts1884:p0565:e035": [],                                                      # not ḍak, sting
+    "platts1884:p0605:e039": ["platts1884:p0602:e012"],                               # raw, going
+    "platts1884:p0610:e001": ["platts1884:p0609:e046"],                               # rahas, merriment
+    "platts1884:p0611:e005": ["platts1884:p0610:e049"],                               # ret, sand
     "platts1884:p0637:e033": ["platts1884:p0690:e029", "platts1884:p0307:e011"],      # su and tān, tone
+    "platts1884:p0640:e042": ["platts1884:p0636:e039"],                               # sat, being, true
+    "platts1884:p0661:e014": ["platts1884:p0660:e011"],                               # sasā, hare
+    "platts1884:p0661:e061": ["platts1884:p0661:e059"],                               # saʻd, auspiciousness
+    "platts1884:p0769:e043": [],                                                      # not gurāz, boar
+    "platts1884:p0773:e041": ["platts1884:p0926:e001"],                               # gol, round
+    "platts1884:p0779:e004": [],                                                      # not far, light
     "platts1884:p0790:e012": ["platts1884:p0790:e007"],                               # qurb, nearness
     "platts1884:p0808:e035": ["platts1884:p0808:e032"],                               # kāh, diminishing
+    "platts1884:p0870:e018": ["platts1884:p0867:e013"],                               # khātā, ledger
+    "platts1884:p0873:e049": ["platts1884:p0873:e044"],                               # kharā, good
+    "platts1884:p0874:e011": ["platts1884:p0873:e044"],                               # kharā, good
+    "platts1884:p0877:e001": [],                                                      # not khas, a caste
     "platts1884:p0899:e035": ["platts1884:p0899:e031"],                               # gadgad, inarticulate
     "platts1884:p0926:e018": ["platts1884:p0926:e020"],                               # gola, cannon-ball
+    "platts1884:p0949:e049": [],                                                      # not lap, hollow of the hand
+    "platts1884:p0977:e005": [],                                                      # not māh, moon
     "platts1884:p0987:e028": ["platts1884:p0977:e004"],                               # mā, what
+    "platts1884:p0990:e014": ["platts1884:p0990:e007"],                               # matt, intoxicated
+    "platts1884:p1046:e001": ["platts1884:p1048:e022"],                               # maʻrifat, knowledge
+    "platts1884:p1047:e007": ["platts1884:p0767:e017"],                               # ʻaib, fault
+    "platts1884:p1081:e036": ["platts1884:p1069:e001"],                               # man, mind
+    "platts1884:p1107:e023": [],                                                      # not mem, madam
     "platts1884:p1120:e022": ["platts1884:p1120:e009"],                               # nāʼī, barber
+    "platts1884:p1127:e027": ["platts1884:p1127:e025"],                               # ni-dhan, without wealth
+    "platts1884:p1168:e038": ["platts1884:p1168:e006"],                               # nīl, blue
+    "platts1884:p1169:e001": ["platts1884:p1168:e006"],                               # nīl, blue
+    "platts1884:p1169:e009": ["platts1884:p1169:e007"],                               # nem, rule
     "platts1884:p1176:e031": ["platts1884:p1171:e029"],                               # wa, and
     **dict.fromkeys([
         "platts1884:p0198:e042", "platts1884:p0201:e002", "platts1884:p0225:e020", "platts1884:p0333:e002", "platts1884:p0416:e025",
         "platts1884:p0426:e029", "platts1884:p0467:e036", "platts1884:p0502:e031", "platts1884:p0507:e025", "platts1884:p0513:e051",
-        "platts1884:p0559:e001", "platts1884:p0586:e007", "platts1884:p0746:e032", "platts1884:p0780:e031", "platts1884:p0845:e036", "platts1884:p0887:e029",
-        "platts1884:p0937:e055", "platts1884:p1005:e004", "platts1884:p1037:e009", "platts1884:p1117:e031",
+        "platts1884:p0559:e001", "platts1884:p0586:e007", "platts1884:p0746:e032", "platts1884:p0780:e031", "platts1884:p0786:e022", "platts1884:p0845:e036", "platts1884:p0887:e029",
+        "platts1884:p0937:e055", "platts1884:p1005:e004", "platts1884:p1037:e009", "platts1884:p1106:e010", "platts1884:p1117:e031",
+        "platts1884:p0085:e026", "platts1884:p0102:e029", "platts1884:p0257:e026", "platts1884:p0444:e037", "platts1884:p0807:e040",
+        "platts1884:p1056:e027", "platts1884:p1162:e002",
     ], []),
 }
 
@@ -405,7 +496,7 @@ NEAR = re.compile(r"(?<!['‘])\b(?:(?:the )?(next)\b|the (?:preceding|foregoing
 
 # what kind of word a derived word comes from, to tell homonyms apart
 SOURCE_CLASS = {"adjective": "s.m.", "abstract noun": "adj.", "verbal noun": "v.n.", "participle": "v.n.", "causative": "v.n.",
-                "diminutive": "s.m.", "feminine": "s.m.", "plural": "s.m."}
+                "imperative": "v.n.", "diminutive": "s.m.", "feminine": "s.m.", "plural": "s.m.", "dual": "s.m.", "comparison": "adj."}
 
 
 def kinds_of_word(tags: list[str]) -> set[str]:
@@ -431,9 +522,12 @@ class Dictionary:
         self.keyed = {e.key: e for e in self.everything()}
         for key in NO_MEANING:
             self.keyed[key].gloss = ""
+        self.by_hand = set()
         for entry, row in decisions("meanings_by_hand.csv", self.keyed):
+            self.by_hand.add(entry.key)
             entry.gloss = row["Gloss"] or entry.gloss
-            entry.tags = row["Tags"].split() or entry.tags
+            if row["Tags"]:
+                entry.tags, entry.later = row["Tags"].split(), []
         self.meant = {(entry, spelling.roman(row["Word"])): [self.keyed[f"{KEY}:{key}"] for key in row["Meant"].split("|")]
                       for entry, row in decisions("homonyms_by_hand.csv", self.keyed)}
         self.same = {entry: row["Same"] == "yes" for entry, row in decisions("same_word_by_hand.csv", self.keyed)}
@@ -510,6 +604,15 @@ class Dictionary:
         """The meaning of an entry, also while the references are being read."""
         return entry.gloss or self.known.get(entry, "")
 
+    def main_words(self, found: list[Entry]) -> list[Entry]:
+        """Homonyms without those that are only another form of one of them: lambā "see s.v. lamb" hangs on lambā 'long'."""
+        def hangs(e: Entry) -> bool:
+            above = e.variant_of
+            while above and above not in found:
+                above = above.variant_of
+            return bool(above)
+        return [e for e in found if not hangs(e)] or found
+
     def narrow(self, entry: Entry, found: list[Entry], reference: refer.Reference | None = None, roman: str = "", also: str = "", surely: bool = False) -> list[Entry]:
         """Homonyms: keep those that agree in meaning, language and word class, or that name this word themselves.
 
@@ -530,6 +633,7 @@ class Dictionary:
         def named(e: Entry) -> bool:
             return not e.sub and bool(names & self.words_in(e))
 
+        found = self.main_words(found)
         tests = [
             lambda e: quoted and shares(quoted, self.sense(e)),
             lambda e: letter and letter in e.record.letters.split(),
@@ -543,6 +647,7 @@ class Dictionary:
                 lambda e: len(gender) == 1 and (gender | {"mf"}) & set(e.tags),
                 lambda e: len(voice) == 1 and voice & set(e.tags),
                 lambda e: len(wanted) > 1 and wanted == kinds_of_word(e.tags),      # "adj. & s.m."
+                lambda e: entry.later and kinds_of_word(entry.tags + entry.later) == kinds_of_word(e.tags + e.later),
                 named,
                 lambda e: bool(e.gloss),
                 lambda e: letters & set(e.record.letters.split()),
@@ -687,7 +792,7 @@ class Dictionary:
     def meaning(self, entry: Entry, seen: tuple = ()) -> tuple[str, list[str]]:
         """(short meaning, tags of its word class), found by following references."""
         if entry.gloss or entry in seen or len(seen) > 6:
-            return entry.gloss, entry.tags
+            return entry.gloss, with_later_classes(entry.tags, entry.later)
         entry = entry if entry in self.plans else entry.lead or entry
         glosses, tags = [], []
         plan = self.plans.get(entry, ())
@@ -729,6 +834,18 @@ class Dictionary:
             entry.gloss = gloss
             if not kinds_of_word(entry.tags):
                 entry.tags += [t for t in tags if t in WORD_TAGS and t not in entry.tags]
+        for entry, plan in self.plans.items():               # "= paṅgu, q.v.; — s.m. A horse of a silvery colour"
+            if entry in answers or entry.sub or not entry.gloss or entry.key in self.by_hand or len(plan[0][1]) != 1:
+                continue
+            first = next(iter(read_senses(entry.record.article.text)), None)
+            if first and not first.words:
+                gloss = first_senses(self.quoted_part(plan[0][0], self.meaning(plan[0][1][0], (entry,))[0]), LIMIT // 2)
+                parts = [part for text in (gloss, entry.gloss) for part in re.split(r"; (?![^()]*\))", text) if part]
+                parts = [part for i, part in enumerate(parts) if i not in repeated(parts)]
+                own = next((part for part in parts if part not in gloss), "")
+                if gloss and own:
+                    entry.gloss = first_senses("; ".join(parts), max(LIMIT, len("; ".join(parts[:parts.index(own) + 1])) + 1))
+                    self.log["first meaning taken from the word referred to"] += 1
 
     # -------------------------------------------------------------------------- relations
 
@@ -742,7 +859,7 @@ class Dictionary:
 
     def one_word(self, entry: Entry, target: Entry) -> bool:
         """Whether two words that an article equates are forms of one word: the same consonants in the same places."""
-        kinds, others = kinds_of_word(entry.tags), kinds_of_word(target.tags)
+        kinds, others = kinds_of_word(entry.tags + entry.later), kinds_of_word(target.tags + target.later)
         letters, theirs = set(entry.record.letters.split()), set(target.record.letters.split())
         if kinds and others and not kinds & others or not letters & theirs and "?" not in letters | theirs:
             return False
@@ -839,7 +956,7 @@ class Dictionary:
             other = set(e.record.letters.split())
             if re.search(r"\bletter of the\b", e.gloss):
                 return False
-            if not word.seen and other and word.letter not in other and (letters == {"S"} and not other & {"S", "H"} or letters and letters <= {"P", "A", "T"} and not other & letters):
+            if not word.seen and other and word.letter not in other and (letters == {"S"} and not other & {"S", "H"} or letters and letters <= {"P", "A", "T"} and not other & {"P", "A", "T"}):
                 return False
             scripts = [script_key(a) for w in e.spellings for a in w.arab]
             if word.arab and scripts and max(likeness(script_key(word.arab), s) for s in scripts) < 0.7:
@@ -860,6 +977,7 @@ class Dictionary:
             return any(same_letters(w.form, x) for w in e.spellings for x in ([roman, roman[:-1]] if roman.endswith("a") else [roman])) or any(
                 script_key(a) == script_key(word.arab) or any(o.startswith(script_key(a)) for o in own_script) for w in e.spellings for a in w.arab)
 
+        found = self.main_words(found)
         near = not found or not word.seen and not any(map(exact, found))
         if not found:
             found = [e for e in self.heads.nearest(roman, own) if possible(e)]
@@ -891,14 +1009,17 @@ class Dictionary:
             if entry.key in SOURCES:
                 for key in SOURCES[entry.key]:
                     self.attach(entry, "derived", self.keyed[key], "sum")
+                said = next(filter(None, (relate.relations(b, entry.record.article.word_class, entry.form) for b in brackets(entry))), None)
+                if said and SOURCES[entry.key]:
+                    entry.tags += [tag for tag in said.tags if tag not in entry.tags]
                 continue
             for bracket in brackets(entry):
                 if NOT_ORIGIN.match(plain(bracket)) or QUALITY.fullmatch(plain(bracket)):
                     continue
-                relation = relate.relations(bracket, entry.record.article.word_class)
+                relation = relate.relations(bracket, entry.record.article.word_class, entry.form)
                 if not relation:
                     continue
-                found = [self.source(entry, word, relation, i == 0) for i, word in enumerate(relation.words)]
+                found = [next(filter(None, (self.source(entry, w, relation, i == 0) for w in word.spelled())), []) for i, word in enumerate(relation.words)]
                 known = [e[0] for e in found if len(e) == 1]
                 self.log[f"bracket, {relation.kind}: {'found' if known else 'several' if any(found) else 'none'}"] += 1
                 if known and relation.kind in {"same", "contraction", "corruption"}:
@@ -1035,6 +1156,8 @@ class Dictionary:
         self.hang_compounds()
         self.order_parts()
         self.name_neighbours()
+        for entry in self.everything():
+            entry.tags = with_later_classes(entry.tags, entry.later)
         unused = [name for name in (*self.meant, *self.same) if name not in self.used]
         if unused:
             raise ValueError(f"decisions by hand that no reference asked for: {unused[:9]}")

@@ -41,12 +41,12 @@
   "counts": {
     "articles": 56285,
     "article_status": {
-      "no link": 25923,
-      "variant of another word": 13299,
-      "formed from another word": 6435,
-      "under a CDIAL entry": 4950,
-      "borrowed from a CDIAL headword": 3917,
-      "linked in the etymology sidecar": 1717,
+      "no link": 25360,
+      "variant of another word": 13298,
+      "formed from another word": 6932,
+      "under a CDIAL entry": 4964,
+      "borrowed from a CDIAL headword": 3958,
+      "linked in the etymology sidecar": 1729,
       "compound of other words": 44
     },
     "compounds": {
@@ -56,8 +56,8 @@
     },
     "rows": 98215,
     "rows_by_file": {
-      "20261231-platts-urdu": 70304,
-      "20261231-platts-urdu-persoarabic": 27911
+      "20261231-platts-urdu": 70305,
+      "20261231-platts-urdu-persoarabic": 27910
     },
     "rows_by_kind": {
       "headword": 56285,
@@ -66,92 +66,103 @@
       "other spelling of a compound": 4446
     },
     "row_links": {
-      "formed from another word": 35627,
-      "no link": 26021,
-      "variant of another word": 25676,
-      "under a CDIAL entry": 4979,
-      "borrowed from a CDIAL headword": 3917,
-      "linked in the etymology sidecar": 1721,
+      "formed from another word": 36124,
+      "variant of another word": 25675,
+      "no link": 25458,
+      "under a CDIAL entry": 4993,
+      "borrowed from a CDIAL headword": 3958,
+      "linked in the etymology sidecar": 1733,
       "compound of other words": 274
     },
     "sidecar_links": {
-      "20261231-platts-urdu": 1499,
-      "20261231-platts-urdu-persoarabic": 325
+      "20261231-platts-urdu": 1512,
+      "20261231-platts-urdu-persoarabic": 326
     },
     "entry_texts": {
-      "definition": 33691,
+      "definition": 33789,
       "usage": 10925
     },
     "without_gloss": 208,
     "repairs": {
-      "passages": 1541,
-      "typing errors in the English": 521,
+      "passages": 1818,
+      "typing errors in the English": 703,
       "headwords": {
         "roman": 678,
         "devanagari": 627,
         "arabic": 275
       },
-      "language letters": 39
+      "language letters": 122
     },
     "decided_by_reading": {
-      "links": 900,
-      "meanings": 150,
-      "which of several words of one spelling is meant": 201,
-      "one word or two synonyms": 249
+      "links": 923,
+      "meanings": 151,
+      "which of several words of one spelling is meant": 203,
+      "one word or two synonyms": 251
     }
   },
   "seeded_sample_history": [
     {
       "seed": "platts-urdu-r1",
       "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 2,
+      "classes": [
+        "compounds in an article of several braced headwords hung on the first of them: hung on the one they contain (about 375)",
+        "forms of the headword itself had the tag of a compound (406)"
+      ]
+    },
+    {
+      "seed": "platts-urdu-r2",
+      "size": 40,
+      "compared_with": "the digital text and the page images",
       "material_errors": 0,
       "classes": []
     }
   ],
   "seeded_sample": {
-    "seed": "platts-urdu-r1",
+    "seed": "platts-urdu-r2",
     "size": 40,
     "unit_ids": [
-      "626/10",
-      "931/31",
-      "272/33",
-      "1113/15",
-      "72/31",
-      "112/53",
-      "49/23",
-      "322/17",
-      "393/6",
-      "1046/20",
-      "1233/24",
-      "1203/49",
-      "913/23",
-      "1010/7",
-      "175/5",
-      "628/9",
-      "461/44",
-      "808/9",
-      "1112/1",
-      "98/20",
-      "436/38",
-      "1155/16",
-      "262/12",
-      "1024/12",
-      "825/9",
-      "727/37",
-      "777/36",
-      "796/10",
-      "57/60",
-      "119/40",
-      "359/26",
-      "797/1",
-      "1105/22",
-      "964/48",
-      "829/44",
-      "879/25",
-      "1181/29",
-      "477/1",
-      "3/25",
-      "1176/20"
+      "199/5",
+      "956/3",
+      "984/9",
+      "1217/31",
+      "545/41",
+      "1120/7",
+      "686/20",
+      "442/14",
+      "1246/28",
+      "1229/52",
+      "10/43",
+      "118/32",
+      "287/51",
+      "499/19",
+      "1253/55",
+      "909/10",
+      "1031/15",
+      "1018/19",
+      "778/37",
+      "292/41",
+      "1004/7",
+      "206/30",
+      "218/22",
+      "553/30",
+      "812/12",
+      "660/25",
+      "339/10",
+      "392/1",
+      "784/30",
+      "945/13",
+      "302/1",
+      "995/16",
+      "277/19",
+      "166/58",
+      "976/37",
+      "1249/19",
+      "995/1",
+      "322/50",
+      "74/48",
+      "618/8"
     ],
     "material_errors": 0,
     "unreviewed": 40

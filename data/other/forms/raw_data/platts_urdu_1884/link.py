@@ -1,6 +1,7 @@
 """Choose the older entry that a word of Platts belongs to: a headword of CDIAL, or a Persian or Arabic word.
 
 Three questions are asked in this order; ``links_by_hand.csv`` decides the cases that were read one by one.
+"A fitting meaning" is looked for in the short meaning of the entry first, then in all the meanings of the article.
 
 1. Does CDIAL print this Hindi word itself?  The row then takes the parent that Jambu gives CDIAL's word.
 2. Is the Sanskrit word that Platts cites a headword of CDIAL, with a fitting meaning?  For a word that he marks
@@ -22,6 +23,7 @@ from pathlib import Path
 
 import match
 from cited import Citation, cited, iast
+from describe import senses
 from entries import Entry, brackets, house
 from lookup import alike
 from regular import Regular, learned
@@ -29,6 +31,8 @@ from regular import Regular, learned
 HERE = Path(__file__).resolve().parent
 FAR = 0.34                          # a word further than this from both models is not linked without reading it
 
+
+A_LETTER = re.compile(r"the \S+ (?:letter|vowel|consonant) of the\b")
 
 @dataclass
 class Link:
@@ -149,12 +153,12 @@ class Linker:
     def show(self, heads: list[match.Head]) -> list[str]:
         return [f"{h.ident} {h.form} '{h.gloss}'" for h in heads]
 
-    def from_citation(self, entry: Entry, citation: Citation) -> tuple[list[match.Head], bool, str]:
+    def from_citation(self, meaning: str, citation: Citation) -> tuple[list[match.Head], bool, str]:
         """(headwords, whether their meaning fits, which reading of the citation found them)."""
         for reading, forms in (("the cited word", citation.forms), ("the cited word without its suffix", citation.bases)):
             heads = self.headwords(forms)
             if heads:
-                good = self.fitting(heads, entry.gloss)
+                good = self.fitting(heads, meaning)
                 return good or heads, bool(good), reading
         return [], False, ""
 
@@ -180,7 +184,7 @@ class Linker:
             return "reflex", best
         return "borrowed", best
 
-    def sanskrit(self, entry: Entry) -> Link:
+    def sanskrit(self, entry: Entry, meaning: str) -> Link:
         """A word marked S: the headword itself is the Sanskrit word."""
         for word in entry.spellings:
             for deva in word.deva:
@@ -190,18 +194,18 @@ class Linker:
                     if heads:
                         break
                 if heads:
-                    good = self.fitting(heads, entry.gloss)
+                    good = self.fitting(heads, meaning)
                     if good:
-                        order = sorted(good, key=lambda h: first_place(entry.gloss, h.gloss))
+                        order = sorted(good, key=lambda h: first_place(meaning, h.gloss))
                         return Link(order[0].ident, "borrowed", "a Sanskrit word that is a CDIAL headword",
                                     [(h.ident, "borrowed") for h in order[1:]], self.show([h for h in heads if h not in good]))
                     return Link(rule="the CDIAL headword has another meaning", rejected=self.show(heads))
         return Link()
 
-    def hindi(self, entry: Entry, citation: Citation | None) -> Link:
+    def hindi(self, entry: Entry, meaning: str, citation: Citation | None) -> Link:
         if not citation:
             return Link()
-        heads, fits, reading = self.from_citation(entry, citation)
+        heads, fits, reading = self.from_citation(meaning, citation)
         if not heads:
             return Link(rule="the cited Sanskrit word is no CDIAL headword")
         if not fits:
@@ -219,14 +223,14 @@ class Linker:
 
     # --------------------------------------------------------------------------- rule 3
 
-    def foreign(self, entry: Entry, letters: list[str]) -> Link:
+    def foreign(self, entry: Entry, meaning: str, letters: list[str]) -> Link:
         rejected = []
         for letter in letters:
             language = {"P": "Pers", "A": "Ar"}.get(letter)
             if not language:
                 continue
             found = self.donors[language].get(persian_key(house(entry.form, entry.profile)), [])
-            good = [row for row in found if match.shares(entry.gloss, row["Gloss"])]
+            good = [row for row in found if match.shares(meaning, row["Gloss"])]
             if good:
                 return Link(good[0]["ID"], "borrowed", f"a {'Persian' if letter == 'P' else 'Arabic'} word that Jambu has")
             rejected += [f"{row['ID']} {row['Form']} '{row['Gloss']}'" for row in found]
@@ -235,17 +239,28 @@ class Linker:
     # ---------------------------------------------------------------------- everything
 
     def link(self, entry: Entry) -> Link:
+        if A_LETTER.match(entry.gloss):
+            return Link(rule="the name of a letter")
         if entry.key in self.hand:
             row = self.hand[entry.key]
             parents = [p for p in row["Etymon_ID"].split() if p]
             return Link(parents[0] if parents else "", row["Kind"] if parents else "", "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""),
                         [(p, row["Kind"]) for p in parents[1:]], lender=row["Lender"])
+        answer = self.find(entry, entry.gloss)
+        if not answer and "another meaning" in answer.rule and not entry.sub:
+            second = self.find(entry, "; ".join([entry.gloss, *senses(entry.record.article.text)]))
+            if second:
+                second.rule += ", by one of its later meanings"
+                return second
+        return answer
+
+    def find(self, entry: Entry, meaning: str) -> Link:
         letters = [x for x in entry.record.letters.split() if x != "?"]
         foreign = bool(letters) and set(letters) <= {"P", "A", "T", "E", "PORT."}
         text = entry.etymology or ("" if not entry.lead or entry.lead is entry else entry.lead.etymology)
         citation = None if entry.derived_from else cited(text)
         sanskrit = "S" in letters and "H" not in letters
-        loan = self.sanskrit(entry) if sanskrit else Link()
+        loan = self.sanskrit(entry, meaning) if sanskrit else Link()
         if loan:
             return loan
         named = ""
@@ -257,7 +272,7 @@ class Linker:
             form = house(word.form, word.profile)
             if word is not entry.spellings[0] and not alike(house(entry.form, entry.profile), form):
                 continue
-            answer = self.printed(form, entry.gloss, named)
+            answer = self.printed(form, meaning, named)
             if answer and sanskrit and answer.kind == "reflex":     # a loan, whether or not CDIAL says so
                 answer.kind, answer.rule = "borrowed", answer.rule + ", which Platts marks as Sanskrit"
             if answer and not (foreign and answer.kind != "borrowed"):
@@ -266,9 +281,9 @@ class Linker:
                 answer = Link(rule="the same form in CDIAL is an inherited word", rejected=[f"{answer.parent}", *answer.rejected])
             first = first if first.rule else answer
         if foreign:
-            answer = self.foreign(entry, letters)
+            answer = self.foreign(entry, meaning, letters)
             return answer if answer or answer.rule else first
-        answer = loan if sanskrit else self.hindi(entry, citation)
+        answer = loan if sanskrit else self.hindi(entry, meaning, citation)
         if not answer:
             answer.rejected += [r for r in first.rejected if r not in answer.rejected]
             answer.rule = answer.rule or first.rule

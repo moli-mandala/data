@@ -7,6 +7,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import scripts
 import spelling
 from extract import corrected
 from parse import Article, Head, plain, read_article
@@ -77,6 +78,13 @@ def correct_heads(article: Article, fixes: list[dict]) -> None:
             raise ValueError(f"p. {article.page}, entry {article.number}: headword correction does not fit: {fix}")
 
 
+def in_pieces(head: Head) -> bool:
+    """Whether DSAL typed one Devanagari spelling as two: ``मनी`` and ``थनी`` for manī-thanī."""
+    said = scripts.roman_key(head.roman)
+    apart = [scripts.distance(scripts.deva_key(piece), said) for piece in head.deva]
+    return len(apart) > 1 and scripts.distance(scripts.deva_key("".join(head.deva)), said) < min(apart)
+
+
 def spellings(article: Article) -> list[Spelling]:
     """The headword's spellings, one per roman form, with the scripts printed for each."""
     heads: list[Head] = article.heads + article.own.heads + article.shared.heads
@@ -93,6 +101,8 @@ def spellings(article: Article) -> list[Spelling]:
         form = spelling.roman(head.roman)
         if not form or len(form) == 1 and out:
             continue
+        if in_pieces(head):
+            head.deva = [" ".join(head.deva)]
         same = next((s for s in out if s.form == form), None)
         if same is None:
             same = Spelling(form, remark=head.remark.strip(" ,"))

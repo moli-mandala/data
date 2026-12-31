@@ -23,8 +23,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 18,24,arabic,اتهرين,اتهربن,agrees with atharban
 18,32,devanagari,अथला,उथला,agrees with uthlā
 18,55,roman,uttirna,uttīrna,agrees with the Devanagari and Arabic script
-19,8,arabic,آٿ اٿارا,آٿ اٿهارا,agrees with āṭ-aṭhārā
 19,8,roman,āṭ-aṭhāṛā,āṭ-aṭhārā,agrees with the Devanagari or Arabic spelling
+19,8,arabic,آٿ اٿارا,آٿ اٿهارا,agrees with āṭ-aṭhārā
 19,20,roman,aṭpaṭangī,aṭpaṭāngī,agrees with the Devanagari and Arabic script
 20,28,devanagari,अठ्ठा,अट्ठा,agrees with aṭṭhā
 21,19,devanagari,त्र्पठकोणी,अठकोणी,agrees with aṭhkonī
@@ -63,8 +63,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 43,27,roman,aṛtalīs,aṛtālīs,agrees with the Devanagari and Arabic script
 44,13,devanagari,अडंगतड़ंग,अड़ंगतड़ंग,agrees with aṛang-taṛang
 44,15,roman,arūʼā,aṛūʼā,agrees with the Devanagari and Arabic script
-44,16,arabic,اڙوار,اڙواڙ,agrees with aṛwāṛ
 44,16,devanagari,अड़वाड,अड़वाड़,agrees with aṛwāṛ
+44,16,arabic,اڙوار,اڙواڙ,agrees with aṛwāṛ
 44,17,roman,aṛwārī,aṛwāṛī,agrees with the Devanagari and Arabic script
 44,19,roman,aṛos-pāṛos,aṛos-paṛos,agrees with the Devanagari or Arabic spelling
 44,20,roman,aṛosī-paṛosi,aṛosī-paṛosī,agrees with the Devanagari
@@ -130,6 +130,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 102,28,roman,ot-pṛot,ot-prot,agrees with the Devanagari or Arabic spelling
 102,46,roman,ūṭ-patāng,ūṭ-paṭāng,agrees with the Devanagari and Arabic script
 103,1,roman,ūṭ-patāngī,ūṭ-paṭāngī,agrees with the Devanagari and Arabic script
+103,3,roman,ūt-paṭangī,ūṭ-paṭangī,agrees with the Arabic script and the scan
+103,3,devanagari,ऊतपटंगी,ऊटपटंगी,agrees with the Arabic script and the scan
 103,7,roman,oṭna,oṭnā,agrees with the Devanagari
 103,14,roman,ūjar,ūjaṛ,agrees with the Devanagari and Arabic script
 103,46,devanagari,ओदात,औदात,agrees with audāt
@@ -148,6 +150,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 108,31,devanagari,ओंडाई,औंडाई,agrees with auṅḍāʼī
 108,49,arabic,اونہِ پونہِ,اوني پوني,agrees with aune-paune
 108,53,arabic,اوواري,اووادي,agrees with a-vivādī
+109,17,arabic,آويخيته,آويخته,agrees with the roman spelling
 110,17,devanagari,आल्हा,आह्ला,agrees with āhlā
 110,18,devanagari,आल्हा,आह्ला,agrees with āhlā
 110,19,devanagari,आल्हाद,आह्लाद,agrees with āhlād
@@ -156,6 +159,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 110,23,roman,āhlanā,āhlānā,agrees with the Devanagari and Arabic script
 111,1,devanagari,आन्हिक,आह्निक,agrees with āhnik
 111,5,devanagari,अन्हिकी,आह्निकी,agrees with āhnikī
+111,7,arabic,هاني,اهني,agrees with both other spellings
 111,13,devanagari,आव्हान,आह्वान,agrees with āhwān
 111,27,roman,ahīrn,ahīrnī,agrees with the Devanagari or Arabic spelling
 111,32,roman,aheṛiy,aheṛiyā,agrees with the Devanagari or Arabic spelling
@@ -186,12 +190,15 @@ Page,Entry,Field,DSAL,Corrected,Reason
 122,11,arabic,باڙ,باژ,agrees with bāzh
 123,13,roman,bāgiyā,bāg̠iyā,agrees with the Devanagari or Arabic spelling
 124,28,roman,biʼt-taṣrīh,biʼt-taṣrīḥ,agrees with the Devanagari or Arabic spelling
+125,52,roman,balī,bālī,agrees with the scan
+125,52,devanagari,बली,बाली,agrees with the scan
 126,52,arabic,باچهنا,بانچهنا,agrees with bāṅćhnā
 127,15,arabic,بانڐي,باندي,agrees with bāṅdī
 127,18,arabic,بانشا,بانسا,agrees with bāṅsā
 128,3,roman,bāna,bānā,agrees with the Devanagari
 128,15,roman,bāʼoṭa,bāʼoṭā,agrees with the Devanagari
 129,15,devanagari,बाह्ह्मन,बाह्मन,agrees with bāhman
+129,33,arabic,باي بربگ,باي برنگ,agrees with both other spellings
 130,22,arabic,ببهشا,ببهکشا,agrees with bubhukshā
 130,23,arabic,ببکهشت,ببهکشت,agrees with bubhukshit
 130,42,roman,baptisma,baptismā,agrees with the Devanagari
@@ -202,8 +209,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 132,36,roman,batāʼo,baṭāʼo,agrees with the Devanagari and Arabic script
 132,38,arabic,بٿاهي,بتاهي,agrees with batāhī
 133,5,arabic,بٿموگرا,بتموگرا,agrees with bat-mogrā
-133,10,arabic,بٿتي,بٿني,agrees with biṭnī
 133,10,devanagari,बुटनी,बिटनी,agrees with biṭnī
+133,10,arabic,بٿتي,بٿني,agrees with biṭnī
 133,14,devanagari,बिटुअ,बिटुआ,agrees with biṭuʼā
 133,32,roman,baṭṭa,baṭṭā,agrees with the Devanagari
 133,45,arabic,بٿيا,بتيا,agrees with batiyā
@@ -214,13 +221,16 @@ Page,Entry,Field,DSAL,Corrected,Reason
 135,41,arabic,بپارت,بچارت,agrees with bićārit
 135,43,devanagari,बिचारक,बिचारके,agrees with bićārke
 136,20,devanagari,विचकन्ना,बिचकन्ना,agrees with bić-kannā
-136,21,arabic,بچگني,بچکني,agrees with bić-kannī
 136,21,roman,bīć-kannī,bić-kannī,agrees with the Devanagari or Arabic spelling
+136,21,arabic,بچگني,بچکني,agrees with bić-kannī
 137,13,roman,bićhṛāt,bićhṛāṭ,agrees with the Devanagari and Arabic script
+137,16,roman,bićhṛāhat,bićhṛāhaṭ,agrees with the scan
+137,16,devanagari,बिछड़ाहत,बिछड़ाहट,agrees with the scan
 137,22,roman,bichalhā,bićhalhā,agrees with the Devanagari or Arabic spelling
 137,58,roman,ba-hadde,ba-ḥadde,agrees with the Devanagari or Arabic spelling
 138,45,devanagari,बिख़ियाना,बख़ियाना,agrees with baḵẖiyānā
 142,6,arabic,بدو,بدهو,agrees with buddhū
+142,11,arabic,بدهوپي,بدهوپاي,agrees with both other spellings
 142,19,devanagari,बद्धि,बुद्धि,agrees with buddhi
 144,24,devanagari,बराआना,बरआना,agrees with bar-ānā
 145,19,devanagari,बृत्त,बृत,agrees with br̤it
@@ -240,8 +250,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 150,16,roman,birra,birrā,agrees with the Devanagari
 151,20,devanagari,बरे,बरै,agrees with barai
 151,46,roman,barera,barerā,agrees with the Devanagari
-152,7,devanagari,बड्ड़ाना,बड़्ड़ाना,agrees with baṛṛānā
 152,7,roman,baṛṛanā,baṛṛānā,agrees with the Devanagari or Arabic spelling
+152,7,devanagari,बड्ड़ाना,बड़्ड़ाना,agrees with baṛṛānā
 152,17,roman,buṛbuṛanā,buṛbuṛānā,agrees with the Devanagari
 152,18,roman,baṛbaṛāhat,baṛbaṛāhaṭ,agrees with the Devanagari and Arabic script
 152,24,devanagari,बडप्पन,बड़प्पन,agrees with baṛappan
@@ -312,6 +322,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 176,41,roman,bowaiya,bowaiyā,agrees with the Devanagari
 177,2,devanagari,बोईया,बोइया,agrees with boʼiyā
 178,17,roman,bhadawā,bhādawā,agrees with the Devanagari and Arabic script
+178,29,arabic,ب‍ﮩ‍ابہارن,بہارن,agrees with both other spellings
 178,47,devanagari,भाशुर,भासुर,agrees with bhāsur
 179,4,devanagari,भापा,भाषा,agrees with bhāshā
 179,19,devanagari,बिहागडा,बिहागड़ा,agrees with bihāgṛā
@@ -327,8 +338,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 180,26,devanagari,भांडेत,भांडैत,agrees with bhāṅḍait
 180,27,devanagari,भांठैती,भांडैती,agrees with bhāṅḍaitī
 180,28,roman,bhāṇdīr,bhāṇḍīr,agrees with the Devanagari and Arabic script
-180,35,arabic,بهانگيرا,بهانغيرا,agrees with bhāṅg̠erā
 180,35,devanagari,भांगेगेरा,भांगेरा,agrees with bhāṅg̠erā
+180,35,arabic,بهانگيرا,بهانغيرا,agrees with bhāṅg̠erā
 181,29,arabic,بهبر,بهبڙ,agrees with bhabbaṛ
 182,57,roman,bhaṭ-kaṭaiya,bhaṭ-kaṭaiyā,agrees with the Devanagari
 183,11,arabic,بهتولر,بهٿولر,agrees with bhaṭolar
@@ -344,8 +355,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 186,21,devanagari,मुरषी,भुरषी,agrees with bhurshī
 186,29,devanagari,भ्रकुंस,भ्रुकुंस,agrees with bhrukuṅs
 186,41,roman,bharmtaʼī,bharmtāʼī,agrees with the Devanagari and Arabic script
-186,49,devanagari,भरमोला,भरमिला,agrees with bharmilā
 186,49,roman,bhaṛmilā,bharmilā,agrees with the Devanagari or Arabic spelling
+186,49,devanagari,भरमोला,भरमिला,agrees with bharmilā
 187,7,roman,bhṛing,bhr̤ing,agrees with the Devanagari or Arabic spelling
 187,10,devanagari,बृङ्गक,भृङ्गक,agrees with bhr̤ingak
 187,11,roman,bhṛingī,bhr̤ingī,agrees with the Devanagari or Arabic spelling
@@ -458,6 +469,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 239,46,devanagari,परिपूणत्व,परिपूर्णत्व,agrees with pari-pūrṇatva
 240,26,roman,prati-bhat,prati-bhaṭ,agrees with the Devanagari and Arabic script
 241,1,roman,prati-datla,prati-datta,agrees with the Devanagari or Arabic spelling
+241,23,roman,pari-tusht,pari-tushṭ,agrees with the Arabic script
+241,23,devanagari,परितुष्त,परितुष्ट,agrees with the scan
 243,31,arabic,پرتيپکارگ,پرتيپکارک,agrees with praty-upakārak
 243,44,devanagari,प्रत्युद्द्गमन,प्रत्युद्गमन,agrees with praty-ud-gaman
 244,49,devanagari,प्रप्रज्ञना,प्रज्ञा,agrees with prajṅā
@@ -489,8 +502,9 @@ Page,Entry,Field,DSAL,Corrected,Reason
 258,40,devanagari,प्रल्ल्हादन,प्रह्लादन,agrees with pra-hlādan
 259,15,devanagari,प्रीति,प्रीत,agrees with prīt
 259,28,devanagari,परीज,पिरीज,agrees with pirīj
-261,3,devanagari,पड़ापड,पड़ापड़,agrees with paṛā-paṛ
+260,17,arabic,پرکشن,پريکشن,agrees with both other spellings
 261,3,roman,paṛā-par,paṛā-paṛ,agrees with the Devanagari or Arabic spelling
+261,3,devanagari,पड़ापड,पड़ापड़,agrees with paṛā-paṛ
 261,4,roman,parānā,paṛānā,agrees with the Devanagari and Arabic script
 261,18,roman,pirwānā,piṛwānā,agrees with the Devanagari and Arabic script
 262,2,devanagari,पम,पस,agrees with pas
@@ -555,8 +569,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 298,1,roman,pīchuwā,pīćhuwā,agrees with the Devanagari or Arabic spelling
 298,2,roman,pīchūt,pīćhūt,agrees with the Devanagari or Arabic spelling
 298,20,devanagari,पर,पैर,agrees with pair
-298,41,devanagari,परना,पैरना,agrees with pairnā
 298,41,roman,paʼirnā,paʼīrnā,agrees with the Devanagari
+298,41,devanagari,परना,पैरना,agrees with pairnā
 299,9,devanagari,पेडू,पेड़ू,agrees with peṛū
 299,23,devanagari,पसार,पैसार,agrees with paisār
 299,30,devanagari,पयखल,पयस्वल,agrees with payas-val
@@ -569,7 +583,9 @@ Page,Entry,Field,DSAL,Corrected,Reason
 302,8,devanagari,पेदा,पेंदा,agrees with pendā
 302,56,devanagari,पेया,पैया,agrees with paiyā
 303,20,arabic,تابغ,تابع,agrees with tāběʻ
+304,10,arabic,تاتگالك,تاتکالك,agrees with both other spellings
 305,20,arabic,تاڙ,تاڙنگ,agrees with tāṛang
+305,37,arabic,اتقي,تاقي,agrees with the roman spelling
 305,38,devanagari,कात,ताक,agrees with tāk
 306,42,devanagari,ताम्रका,ताम्रिका,agrees with tāmrikā
 307,3,devanagari,तामिस्त्र,तामिस्र,agrees with tāmisra
@@ -600,8 +616,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 321,43,roman,tiri,tirī,agrees with the Devanagari
 321,47,devanagari,तिरीया,तिरिया,agrees with tiriyā
 322,32,devanagari,तड्ड़ाना,तड़्ड़ाना,agrees with taṛṛānā
-322,47,arabic,تڙپهڙاهت,تڙپهڙاهٿ,agrees with taṛphaṛāhaṭ
 322,47,roman,taṛphaṛāhat,taṛphaṛāhaṭ,agrees with the Devanagari
+322,47,arabic,تڙپهڙاهت,تڙپهڙاهٿ,agrees with taṛphaṛāhaṭ
 324,11,arabic,تسني,تسنن,agrees with tasannun
 325,17,arabic,شتويش,تشويش,agrees with tashwīsh
 328,2,roman,taʻmim,taʻmīm,agrees with the Arabic script
@@ -621,32 +637,35 @@ Page,Entry,Field,DSAL,Corrected,Reason
 335,40,devanagari,तली,तुली,agrees with tulī
 335,41,arabic,نليا,تليا,agrees with talaiyā
 335,42,arabic,تليا,تليتا,agrees with tulyatā
+336,51,roman,tāms̤īlaṉ,tams̤īlaṉ,agrees with the Arabic script and with tams̤īl
 337,8,devanagari,तमिस्त्रा,तमिस्रा,agrees with tamisrā
 337,9,devanagari,तमिस्त्रा,तमिस्रा,agrees with tamisrā
 339,11,devanagari,तुन्तु,तन्तु,agrees with tantu
 339,53,roman,"tana""um",tanaʻʻum,agrees with the Devanagari or Arabic spelling
 340,11,arabic,نتکي,تنکي,agrees with tunkī
-340,22,arabic,نتماتر,تنماتر,agrees with tan-mātra
+340,16,arabic,نتگ چائي,تنگ چائي,agrees with the roman spelling
 340,22,devanagari,तन्न्मात्र,तन्मात्र,agrees with tan-mātra
+340,22,arabic,نتماتر,تنماتر,agrees with tan-mātra
 340,29,arabic,تنونديه,تنوندريه,agrees with tanv-indriya
 340,43,devanagari,तन्नोर,तन्नीर,agrees with tan-nīr
 341,14,roman,tawārīkh,tawārīḵẖ,agrees with the Devanagari or Arabic spelling
 344,25,roman,tumbṛī,tūmbṛī,agrees with the Devanagari
 344,40,devanagari,तूबड़ा,तूंबड़ा,agrees with tūṅbṛā
-344,41,devanagari,तूबड़ी,तूंबड़ी,agrees with tūṅbṛī
 344,41,roman,toṅbrī,toṅbṛī,agrees with the Devanagari and Arabic script
+344,41,devanagari,तूबड़ी,तूंबड़ी,agrees with tūṅbṛī
 344,53,roman,toṅdaila,toṅdailā,agrees with the Devanagari
 345,13,devanagari,तीई,तोई,agrees with toʼī
 346,23,roman,thāna,thānā,agrees with the Devanagari
 346,49,roman,tḥut-kārā,thut-kārā,agrees with the Devanagari or Arabic spelling
+347,21,arabic,تهرتهرانا,تهرتهرنا,agrees with the scan
 347,37,devanagari,थक्का,थुक्का,agrees with thukkā
 347,39,roman,thakāna,thakānā,agrees with the Devanagari
 349,26,devanagari,थोर,थोड़,agrees with thoṛ
 350,22,roman,taiyarī,taiyārī,agrees with the Arabic script
 350,38,devanagari,तेत्तिर,तैत्तिर,agrees with taittir
 351,11,arabic,تيپهن,تيچهن,agrees with tīćhan
-353,10,devanagari,तें,तैं,agrees with taiṅ
 353,10,roman,tāiṅ,taiṅ,agrees with the Devanagari or Arabic spelling
+353,10,devanagari,तें,तैं,agrees with taiṅ
 353,16,roman,tinahu,tīnahu,agrees with the Devanagari and Arabic script
 353,29,devanagari,तिउरी,तेउरी,agrees with teʼurī
 354,5,devanagari,तीय,तिय,agrees with tiya
@@ -683,6 +702,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 367,24,devanagari,ठीस,टीस,agrees with ṭīs
 367,58,roman,ṭeṅṭaṛ,ṭeṅṭar,agrees with the Devanagari or Arabic spelling
 368,19,arabic,ثابپ,ثابت,agrees with s̤ābit
+368,20,arabic,ثابپ خاني,ثابت خاني,agrees with the roman spelling
 368,30,arabic,ثيات,ثبات,agrees with s̤abāt
 368,31,arabic,ثبب,ثبت,agrees with s̤abt
 369,38,devanagari,तात्रा,जात्रा,agrees with jātrā
@@ -738,8 +758,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 402,14,devanagari,झबुआ,झबूआ,agrees with jhabūʼā
 402,38,roman,jhapet,jhapeṭ,agrees with the Devanagari and Arabic script
 403,56,devanagari,झरुका,झरूका,agrees with jharūkā
-404,18,devanagari,झडुप,झड़ुप,agrees with jhaṛup
 404,18,roman,jhuṛup,jhaṛup,agrees with the Devanagari or Arabic spelling
+404,18,devanagari,झडुप,झड़ुप,agrees with jhaṛup
 404,24,roman,jhiṛjhiṛāt,jhiṛjhiṛāṭ,agrees with the Devanagari and Arabic script
 404,26,devanagari,झिडझिड़ाना,झिड़झिड़ाना,agrees with jhiṛjhiṛānā
 404,29,devanagari,झडकना,झड़कना,agrees with jhaṛaknā
@@ -754,6 +774,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 411,38,roman,jhelna,jhelnā,agrees with the Devanagari
 413,54,arabic,جيري,جيرني,agrees with jīrni
 414,7,arabic,جيسٿهہ,جيشٿهہ,agrees with jeshṭh
+414,31,arabic,جينوارا,جينونارا,agrees with both other spellings
 415,13,roman,jiyauṭ,jiyaut,agrees with the Devanagari or Arabic spelling
 415,48,arabic,جييشٿتو,جييشٿهتو,agrees with jyeshṭhatva
 418,6,arabic,چاقر,چاقو,agrees with ćāqū
@@ -765,9 +786,10 @@ Page,Entry,Field,DSAL,Corrected,Reason
 421,50,devanagari,चिपपख़ा,चिपख़ा,agrees with ćipḵẖā
 422,16,roman,ćāpṛānā,ćapṛānā,agrees with the Devanagari or Arabic spelling
 422,17,roman,ćāpṛāʼū,ćapṛāʼū,agrees with the Devanagari or Arabic spelling
+423,24,arabic,چت چت,چت پت,agrees with the scan
 424,2,devanagari,चंतुरा,चतुरा,agrees with ćaturā
-424,36,arabic,چتهڐيل,چتهڙيل,agrees with ćithṛail
 424,36,devanagari,चिथड़ेल,चिथड़ैल,agrees with ćithṛail
+424,36,arabic,چتهڐيل,چتهڙيل,agrees with ćithṛail
 424,44,devanagari,चितैनां,चितैनौं,agrees with ćitainauṅ
 425,11,devanagari,चटाटाख़ा,चटाख़ा,agrees with ćaṭāḵẖā
 425,15,arabic,چٿاکها,چٿاخا,agrees with ćaṭāḵẖā
@@ -802,6 +824,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 437,12,roman,ćukauta,ćukautā,agrees with the Devanagari
 439,42,arabic,چبکيا,چلکيا,agrees with ćilkiyā
 442,9,roman,ćimrāʼī,ćimṛāʼī,agrees with the Devanagari and Arabic script
+442,20,arabic,چمکنا,چمکانا,agrees with the scan
 443,3,devanagari,चना,चुना,agrees with ćunā
 443,13,arabic,چنبا,چنبار,agrees with ćambār
 443,22,devanagari,चंबु,चंबू,agrees with ćambū
@@ -812,6 +835,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 444,34,arabic,جندهلانا,چندهلانا,agrees with ćundhlānā
 445,53,devanagari,चंगड़ी,चिंगड़ी,agrees with ćiṅgṛī
 445,57,arabic,چنگنا,چنغنا,agrees with ćuṅg̠nā
+446,4,arabic,چنگهال,چنگهار,agrees with both other spellings
 446,12,devanagari,चंगेइ,चंगेर,agrees with ćaṅger
 448,34,roman,ćau-pāya,ćau-pāyā,agrees with the Devanagari
 451,16,arabic,چورا,چوڙا,agrees with ćauṛā
@@ -948,11 +972,11 @@ Page,Entry,Field,DSAL,Corrected,Reason
 570,43,devanagari,ढबुआं,ढबुआ,agrees with ḍhabuʼā
 572,4,roman,ḍhakelu,ḍhakelū,agrees with the Devanagari
 572,50,roman,dhaṅḍorā,ḍhaṅḍorā,agrees with the Devanagari and Arabic script
-573,1,arabic,ڐهندهنہ,ڐهنڐهنہ,agrees with ḍhunḍhnā
 573,1,devanagari,ढुंण्ढना,ढुण्ढना,agrees with ḍhunḍhnā
+573,1,arabic,ڐهندهنہ,ڐهنڐهنہ,agrees with ḍhunḍhnā
 574,19,roman,ḍhūṅdhwānā,ḍhūṅḍhwānā,agrees with the Devanagari and Arabic script
-574,24,devanagari,डूंड़ना,ढूंड़ना,agrees with ḍhūṅṛnā
 574,24,roman,dhūṅṛnā,ḍhūṅṛnā,agrees with the Devanagari or Arabic spelling
+574,24,devanagari,डूंड़ना,ढूंड़ना,agrees with ḍhūṅṛnā
 574,45,roman,dhebrī,ḍhebrī,agrees with the Devanagari and Arabic script
 575,11,devanagari,ढोड़ी कव्वा,ढेड़ी कव्वा,agrees with ḍheṛī-kawwā
 575,25,roman,dhainā,ḍhainā,agrees with the Devanagari and Arabic script
@@ -969,6 +993,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 594,25,roman,rāẓāʻī,raẓāʻī,agrees with the Devanagari or Arabic spelling
 600,35,roman,raṇdhain,raṅdhain,agrees with the Devanagari or Arabic spelling
 601,12,arabic,رنگتوا,رنگترا,agrees with rangtarā
+602,22,arabic,وراراٿ,روآراٿ,agrees with both other spellings
+603,8,arabic,ورانسا,روانسا,agrees with both other spellings
 604,1,roman,rūpaiya,rūpaiyā,agrees with the Devanagari
 606,12,roman,raʼuf,raʼūf,agrees with the Arabic script
 608,25,roman,rūṅgnaṭ,rūṅghaṭ,agrees with the Devanagari or Arabic spelling
@@ -1004,10 +1030,10 @@ Page,Entry,Field,DSAL,Corrected,Reason
 645,17,roman,sadāćar,sadāćār,agrees with the Devanagari and Arabic script
 645,36,roman,su-dṛiśya,su-dr̤iśya,agrees with the Devanagari or Arabic spelling
 647,32,roman,sa-dharvā,sa-dhavā,agrees with the Devanagari or Arabic spelling
-649,2,arabic,شر,سر,agrees with sir
 649,2,devanagari,षिर,सिर,agrees with sir
-650,1,arabic,شر,سر,agrees with sura
+649,2,arabic,شر,سر,agrees with sir
 650,1,devanagari,षुर,सुर,agrees with sura
+650,1,arabic,شر,سر,agrees with sura
 651,41,devanagari,सरभग,सरभंग,agrees with sarbhaṅg
 652,5,arabic,سزپيچ,سرپيچ,agrees with sar-peć
 652,24,roman,surtīla,surtīlā,agrees with the Devanagari
@@ -1030,8 +1056,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 661,14,roman,śisiyāṅd,sisiyāṅd,agrees with the Devanagari or Arabic spelling
 661,31,roman,su-śrāvyā,su-śrāvya,agrees with the Devanagari or Arabic spelling
 662,19,arabic,سفزه,سفره,agrees with sufra
-662,46,arabic,نامه سقطي,سقطي نامه,agrees with saqṭī-nāma
 662,46,roman,saqṭī-nāma,saqt̤ī-nāma,agrees with the Arabic spelling
+662,46,arabic,نامه سقطي,سقطي نامه,agrees with saqṭī-nāma
 664,9,devanagari,सक्कर,सुक्कर,agrees with sukkar
 664,29,devanagari,सुकर्मां,सुकर्मा,agrees with su-karmā
 668,17,arabic,سگهرائي,سگهڙائي,agrees with sughṛāʼī
@@ -1040,8 +1066,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 671,18,devanagari,षमा,समा,agrees with samā
 671,24,devanagari,समाप्त,समाप्ति,agrees with samāpti
 672,12,roman,samārūg,samārūg̠,agrees with the Devanagari or Arabic spelling
-673,1,devanagari,समाइऊ,समाऊ,agrees with samāʼū
 673,1,roman,"samā,ū",samāʼū,agrees with the Devanagari or Arabic spelling
+673,1,devanagari,समाइऊ,समाऊ,agrees with samāʼū
 673,6,devanagari,समाव्हय,समाह्वय,agrees with sam-āhway
 673,30,devanagari,संम्भारना,सम्भारना,agrees with sambhārnā
 674,11,devanagari,संम्पारना,सम्पारना,agrees with sampārnā
@@ -1050,11 +1076,12 @@ Page,Entry,Field,DSAL,Corrected,Reason
 676,26,devanagari,सममृद्ध,समृद्ध,agrees with sam-r̤iddha
 676,29,roman,samaran,sumaran,agrees with the Devanagari
 677,42,devanagari,सम्नयु,सुम्नयु,agrees with sumnayu
+680,4,arabic,کهار سنبل,سنبل کهار,words typed in reverse order
 680,34,devanagari,सन्पप्त,सन्तप्त,agrees with san-tapta
 681,13,roman,ṣan-jāta,san-jāta,agrees with the Devanagari or Arabic spelling
 682,45,roman,sannadha,sannaddha,agrees with the Devanagari or Arabic spelling
-683,21,devanagari,सन्देसु,सन्देसू,agrees with sandesū
 683,21,roman,sandesu,sandesū,agrees with the Devanagari
+683,21,devanagari,सन्देसु,सन्देसू,agrees with sandesū
 684,7,roman,saṅsthan,saṅsthān,agrees with the Devanagari and Arabic script
 684,9,devanagari,संस्टति,संसृति,agrees with saṅsr̤iti
 684,14,devanagari,संस्कस्कृत,संस्कृत,agrees with saṅskr̤it
@@ -1097,8 +1124,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 710,26,devanagari,सद,सैद,agrees with said
 711,2,devanagari,रसे,सेर,agrees with ser
 711,24,roman,sī-dah,sīz-dah,agrees with the Devanagari or Arabic spelling
-711,55,arabic,سيکتڙ,سيکهتڙ,agrees with sīkh-taṛ
 711,55,roman,sīkh-tar,sīkh-taṛ,agrees with the Devanagari and Arabic script
+711,55,arabic,سيکتڙ,سيکهتڙ,agrees with sīkh-taṛ
 712,6,arabic,سيگوٿا,سيغوٿا,agrees with seg̠oṭā
 712,47,roman,sīmāna,sīmānā,agrees with the Devanagari
 713,14,roman,sinā,sīnā,agrees with the Devanagari and Arabic script
@@ -1109,6 +1136,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 715,41,roman,siya,siyā,agrees with the Devanagari
 715,41,roman,sīya,sīyā,agrees with the Devanagari
 715,52,roman,sehund,sehunḍ,agrees with the Devanagari and Arabic script
+716,15,roman,śaṭak,śāṭak,agrees with the scan
+716,15,devanagari,शटक,शाटक,agrees with the scan
 720,2,arabic,شااَلو,شاه آلو,agrees with shāh-ālū
 721,21,devanagari,शभंकर,शुभंकर,agrees with śubhaṅ-kar
 721,22,roman,śhubha,shubha,agrees with the Devanagari or Arabic spelling
@@ -1153,6 +1182,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 757,26,roman,ʻāqarqarhā,ʻāqarqarḥā,agrees with the Arabic spelling
 762,1,roman,ʻaṣājīr,ʻaṣāfīr,agrees with the Devanagari or Arabic spelling
 766,26,arabic,عنقريت,عنقريب,agrees with ʻan-qarīb
+766,34,arabic,عنق يا عوق بن عوج,عوج بن عوق يا عنق,words typed in reverse order
 768,10,arabic,غاته,غاٿه,agrees with g̠āṭa
 769,24,roman,gaćā,g̠aćā,agrees with the Devanagari or Arabic spelling
 771,20,roman,g̠azabī,g̠aẓabī,agrees with the Arabic spelling
@@ -1199,11 +1229,14 @@ Page,Entry,Field,DSAL,Corrected,Reason
 816,30,devanagari,कठोरताइ,कठोरताई,agrees with kaṭhortāʼī
 818,16,roman,kacbaćiyā,kaćbaćiyā,agrees with the Devanagari or Arabic spelling
 818,26,roman,kićar-pićār,kićar-pićar,agrees with the Devanagari or Arabic spelling
+818,27,arabic,کچرپچر,کچرکچر,agrees with the scan
 819,33,roman,kaćumar,kaćūmar,agrees with the Devanagari and Arabic script
 820,39,roman,kādāpi,kadāpi,agrees with the Devanagari or Arabic spelling
 822,27,arabic,کرامت,کرامات,agrees with karāmāt
 826,28,roman,kurkarā,kurkurā,agrees with the Devanagari
 827,21,roman,krimi,krimī,agrees with the Devanagari
+828,18,roman,kāranjā,karanjā,agrees with both other spellings
+828,18,devanagari,कारंजा,करंजा,agrees with the scan
 830,51,arabic,کڙيرا,کريڙا,agrees with krīṛā
 831,10,roman,kar,kaṛ,agrees with the Devanagari and Arabic script
 831,36,roman,kaṛka,kaṛkā,agrees with the Devanagari
@@ -1215,6 +1248,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 834,50,roman,ku-sunkaṭ,ku-saṅkaṭ,agrees with the Devanagari or Arabic spelling
 835,24,roman,kaseru,kaserū,agrees with the Devanagari
 835,30,devanagari,कसेपालन,कसेलापन,agrees with kaselā-pan
+837,4,arabic,باشي کشکچي,کشکچي باشي,words typed in reverse order
 837,34,devanagari,कस्मीरनी,कश्मीरनी,agrees with kaśmīrnī
 837,47,arabic,کشنير,کشنيز,agrees with kishnīz
 838,23,arabic,کشيٿري,کشيتري,agrees with kshetrī
@@ -1224,6 +1258,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 842,19,roman,kālāyā,kalāyā,agrees with the Devanagari or Arabic spelling
 842,34,arabic,کپنا,کلپنا,agrees with kalapnā
 842,48,devanagari,कलजहवां,कलजुहवां,agrees with kal-juhwāṅ
+843,47,arabic,کانٿا کلکل,کلکل کانٿا,words typed in reverse order
 849,35,arabic,کمورك,کمودك,agrees with kumodak
 850,40,devanagari,कंनखी,कनंखी,agrees with kan-aṅkhī
 852,25,arabic,کنچکي,کنچلي,agrees with kaṅćlī
@@ -1232,6 +1267,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 854,28,roman,kanika,kanikā,agrees with the Devanagari
 856,46,roman,kanharīla,kanharīlā,agrees with the Devanagari
 858,22,roman,kóp,kop,agrees with the Devanagari or Arabic spelling
+859,12,arabic,کوتها,کوتهہ,agrees with the scan
+859,32,arabic,کاٿکر کوٿ,کوٿ کاٿکر,words typed in reverse order
 859,34,roman,kotlī,koṭlī,agrees with the Devanagari and Arabic script
 861,43,devanagari,कुष्ठं,कोढ़न,agrees with koṛhan
 861,48,devanagari,कूड़ि,कूड़ी,agrees with kūṛī
@@ -1261,10 +1298,13 @@ Page,Entry,Field,DSAL,Corrected,Reason
 885,26,devanagari,क्षेत्रिकः,खेतुआ,agrees with khetuʼā
 885,32,arabic,کهيجنا,کهيجهنا,agrees with khījhnā
 886,31,devanagari,खकटा,खेकटा,agrees with khekṭā
+887,6,arabic,کهينچنانا,کهينچانا,agrees with both other spellings
 888,5,roman,ketjk,ketik,agrees with the Devanagari or Arabic spelling
 888,25,roman,kaiṭabn,kaiṭabh,agrees with the Devanagari or Arabic spelling
 888,50,devanagari,किर्ति,कीर्ति,agrees with kīrti
 889,7,devanagari,कैसी,कैसौ,agrees with kaisau
+889,19,roman,keśārin,keśarin,agrees with both other spellings
+889,19,devanagari,केशारिन्,केशरिन्,agrees with the scan
 889,51,devanagari,कथलास,कैलास,agrees with kailās
 890,21,devanagari,कैंचुली,कैंचली,agrees with kaiṅćlī
 890,36,roman,kewār,kewāṛ,agrees with the Devanagari and Arabic script
@@ -1314,6 +1354,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 931,16,arabic,گهٿتني,گهٿني,agrees with ghuṭnī
 933,45,devanagari,घडूआ,घड़ूआ,agrees with ghaṛūʼā
 933,48,roman,gharoćī,ghaṛoćī,agrees with the Devanagari and Arabic script
+934,24,arabic,پهسڙ گهسڙ,گهسڙ پهسڙ,words typed in reverse order
+934,25,arabic,پهسڙ گهسڙ,گهسڙ پهسڙ,words typed in reverse order
 934,36,devanagari,घसयारन,घसियारन,agrees with ghasiyāran
 935,14,roman,ghagri,ghagrī,agrees with the Devanagari
 936,10,devanagari,गुमघुमा,घुमघुमा,agrees with ghumghumā
@@ -1326,6 +1368,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 945,27,roman,lasikā,lāsikā,agrees with the Devanagari and Arabic script
 948,29,roman,lahaur,lāhaur,agrees with the Devanagari and Arabic script
 948,44,roman,lāʼiṅ,lāʼīṅ,agrees with the Devanagari and Arabic script
+950,23,arabic,جهپ لپ,لپ جهپ,words typed in reverse order
+950,27,arabic,شپڙ لپڙ,لپڙ شپڙ,words typed in reverse order
 951,20,roman,latra,latrā,agrees with the Devanagari
 953,41,arabic,لپاپنا,لچاپنا,agrees with luććā-panā
 954,28,roman,lućhnā,laćhnā,agrees with the Devanagari or Arabic spelling
@@ -1341,6 +1385,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 963,3,devanagari,लल्ल,लल्ला,agrees with lallā
 963,36,roman,lilyāna,lilyānā,agrees with the Devanagari
 964,19,arabic,لمپٿنا,لمپٿتا,agrees with lampaṭatā
+964,21,roman,lam-taṛāṅgā,lam-taṛaṅgā,agrees with the scan
+964,21,devanagari,लमतड़ांगा,लमतड़ंगा,agrees with the scan
 964,23,devanagari,लमछड़ा,लमछड़,agrees with lam-ćhaṛ
 964,49,devanagari,लुंज,लुञ्जा,agrees with lunjā
 964,49,devanagari,लुज्जा,लुञ्जा,agrees with lunjā
@@ -1362,6 +1408,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 979,40,arabic,مادري,مادهري,agrees with mādhurī
 981,11,arabic,ماي,ماري,agrees with mārī
 983,15,roman,mālakā,mālikā,scan
+983,18,arabic,کنگني مال,مال کنگني,words typed in reverse order
 985,28,arabic,ماندهنا,مانڐهنا,agrees with māṅḍhnā
 985,31,roman,maṅṛnā,māṅṛnā,agrees with the Devanagari and Arabic script
 985,33,devanagari,मानम,मानस,agrees with mānas
@@ -1372,6 +1419,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 991,7,devanagari,मिताइ,मिताई,agrees with mitāʼī
 993,5,devanagari,मतष्य,मतस्य,agrees with matasya
 993,6,devanagari,मत्ष्य,मत्स्य,agrees with matsya
+998,6,arabic,بهاو متهني,متهني بهاو,words typed in reverse order
 1000,7,devanagari,मुट्ठिआ,मुठी,agrees with muṭhī
 1002,33,roman,majz̤ūr,majẕūr,agrees with the Arabic spelling
 1002,34,roman,majz̤ūm,majẕūm,agrees with the Arabic spelling
@@ -1421,11 +1469,14 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1072,19,roman,manjishthā,manjishṭhā,agrees with the Devanagari and Arabic script
 1075,16,roman,maṇduʼā,maṇḍuʼā,agrees with the Devanagari
 1076,23,roman,muni-sthan,muni-sthān,agrees with the Devanagari and Arabic script
+1077,7,arabic,سلوَي من,من سلوَي,words typed in reverse order
 1078,13,roman,mantaqyā,mant̤aqyā,agrees with the Arabic spelling
 1078,26,roman,manfaz̤,manfaẕ,agrees with the Arabic spelling
 1079,18,roman,munaqqaṇ,munaqqaḥ,agrees with the Devanagari or Arabic spelling
 1081,11,roman,maṅg̠ūlā,maṅgūlā,agrees with the Devanagari or Arabic spelling
+1084,16,arabic,تهني مني,مني تهني,words typed in reverse order
 1087,25,roman,moćāt,moćāṭ,agrees with the Devanagari and Arabic script
+1088,26,roman,mūẕiṉ,mūẕī,agrees with the scan
 1089,3,devanagari,मुरत,मूरत,agrees with mūrat
 1089,13,arabic,موچهتي,مورچهتي,agrees with mūrćhati
 1091,15,roman,mushak,mūshak,agrees with the Devanagari and Arabic script
@@ -1435,10 +1486,12 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1100,5,devanagari,मुहुर्त,महुर्त,agrees with mahurt
 1100,6,devanagari,महर्षि,महर्षी,agrees with maharshī
 1102,1,arabic,مہوت,مہورت,agrees with muhūrt
+1102,44,arabic,مہلا,مہيلا,agrees with the scan
 1103,31,devanagari,मयत्री,मैत्री,agrees with maitrī
 1104,18,arabic,ميجسنريٿ,ميجستريٿ,agrees with mejistreṭ
 1105,28,devanagari,मेढ़श्टंगी,मेढ़शृंगी,agrees with meṛh-śr̤ingī
 1108,33,roman,meṅdiyānā,meṅḍiyānā,agrees with the Devanagari and Arabic script
+1112,51,arabic,علي ناد,ناد علي,words typed in reverse order
 1113,34,roman,naraṅgī,nāraṅgī,agrees with the Devanagari and Arabic script
 1115,26,roman,nāfiz̤,nāfiẕ,agrees with the Arabic spelling
 1116,18,devanagari,नागाब्हा,नागाव्हा,agrees with nāgābhā
@@ -1482,6 +1535,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1145,1,roman,nufuz̤,nufūẕ,agrees with the Devanagari or Arabic spelling
 1147,22,devanagari,नकामा,निकामा,agrees with ni-kāmā
 1148,20,roman,ni-kṛishṭ,ni-kr̤ishṭ,agrees with the Devanagari or Arabic spelling
+1148,49,arabic,نکشپن,نکشيپن,agrees with both other spellings
 1153,21,arabic,نمبز,نمبر,agrees with nambar
 1154,15,roman,nimikn,nimikh,agrees with the Devanagari or Arabic spelling
 1155,7,devanagari,नमः,नम,agrees with nama
@@ -1496,6 +1550,7 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1166,32,arabic,تيرتهہ,نيرتهہ,agrees with nīrath
 1168,34,arabic,نيلوپن,نيلوپل,agrees with nīlopal
 1171,13,devanagari,नीवि,नीवी,agrees with nīvī
+1172,36,arabic,واچارا,واچرا,agrees with the scan
 1173,26,devanagari,वारा,वाराणसी,agrees with vārāṇasī
 1173,33,devanagari,वार्ताकी,वार्ताक,agrees with vārtāk
 1173,34,devanagari,वार्तिक,वार्ताकी,agrees with vārtākī
@@ -1512,6 +1567,9 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1180,18,devanagari,विचारना,वित्रारना,agrees with witrārnā
 1189,26,devanagari,वृन्दसवा,वृन्दस्रवा,agrees with vr̤inda-sravā
 1190,12,arabic,ورهدل,ورهدهل,agrees with vr̤ihaddhal
+1191,1,arabic,وزرات,وزارت,agrees with the roman spelling
+1191,25,roman,vī-sphoṭak,vi-sphoṭak,agrees with the scan
+1191,25,devanagari,वीस्फोटक,विस्फोटक,agrees with the scan
 1193,37,devanagari,विशष्त्र,विशस्त्र,agrees with vi-śastra
 1194,6,devanagari,विश्र्लेष,विश्लेष,agrees with vi-ślesh
 1198,11,roman,vi-kāsī,vi-kāśī,agrees with the Devanagari and Arabic script
@@ -1521,6 +1579,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1203,22,devanagari,विनिश्र्चित,विनिश्चित,agrees with vi-niśćit
 1203,23,devanagari,विनिश्र्चिन्त,विनिश्चिन्त,agrees with vi-niśćint
 1204,14,devanagari,ववाह,विवाह,agrees with vi-vāh
+1205,18,roman,vi-hayas,vi-hāyas,agrees with the scan
+1205,18,devanagari,विहयस,विहायस,agrees with the scan
 1205,44,devanagari,वन्हि,वह्नि,agrees with vahni
 1205,48,devanagari,विव्हल,विह्वल,agrees with vi-hval
 1205,49,devanagari,विव्हलता,विह्वलता,agrees with vi-hvalatā
@@ -1529,6 +1589,8 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1211,31,roman,vīna,vīnā,agrees with the Devanagari
 1211,37,roman,vyaṇjanā,vyañjanā,agrees with the Devanagari or Arabic spelling
 1211,51,devanagari,व्योपारी,व्यौपारी,agrees with vyaupārī
+1215,4,arabic,پيچ هاتهي,هاتهي پيچ,words typed in reverse order
+1215,5,arabic,چك هاتهی,هاتهی چك,words typed in reverse order
 1215,26,devanagari,हार्य,हार्ज,agrees with hārj
 1217,4,roman,hāṅd,hāṅḍ,agrees with the Devanagari and Arabic script
 1218,11,roman,hahbiya,habbiya,agrees with the Devanagari or Arabic spelling
@@ -1548,11 +1610,12 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1226,30,devanagari,हरुवां,हरुवा,agrees with haruwā
 1228,2,roman,haṛbāṛāke,haṛbaṛāke,agrees with the Devanagari or Arabic spelling
 1228,40,devanagari,हड्डीला,हड़्ड़ीला,agrees with haṛṛīlā
-1230,38,arabic,هگنہٿي,هغنہٿي,agrees with hag̠anhaṭṭī
 1230,38,roman,hag̠anhaṭṭī,haganhaṭṭī,agrees with the Devanagari or Arabic spelling
+1230,38,arabic,هگنہٿي,هغنہٿي,agrees with hag̠anhaṭṭī
 1231,22,devanagari,विलाव,हिलाव,agrees with hilāʼo
 1232,1,devanagari,हवदिया,हलदिया,agrees with haldiyā
 1232,11,devanagari,हुलसना,हुलसाना,agrees with hulsānā
+1232,29,arabic,بلك هلك,هلك بلك,words typed in reverse order
 1232,40,devanagari,हिलगना,हिलगाना,agrees with hilgānā
 1233,39,devanagari,हलिअऊ,हलिआऊ,agrees with haliʼāʼū
 1236,36,devanagari,हिन्दनौ,हिन्दनी,agrees with hindnī
@@ -1578,4 +1641,5 @@ Page,Entry,Field,DSAL,Corrected,Reason
 1243,37,devanagari,व्हैवौं,ह्वैवौं,agrees with hwaiwauṅ
 1246,7,devanagari,हेंकड़,हैंकड़,agrees with haiṅkaṛ
 1246,29,devanagari,हयावंश,हयोवंश,agrees with hayovaṉś
+1247,28,arabic,ماجوج ياجوج,ياجوج ماجوج,words typed in reverse order
 1248,48,devanagari,यत्किंञ्चित्,यत्किञ्चित्,agrees with yatkiṅćit

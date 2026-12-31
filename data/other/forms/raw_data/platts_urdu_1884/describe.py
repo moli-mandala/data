@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from dataclasses import dataclass
 
 from parse import CLASS, FORM, ITEM, REMARK, closing, depths, plain
 
@@ -85,6 +86,24 @@ def class_tags(label: str, gender: bool = True) -> list[str]:
     return list(dict.fromkeys(tags))
 
 
+WORD_CLASS = {"noun", "verb", "adj", "adv", "pron", "num", "conj", "interj", "prep", "postp", "part", "participle", "tr", "intr", "m", "f", "mf"}
+
+
+def class_words(labels: list[str]) -> list[str]:
+    return list(dict.fromkeys(t for label in labels for t in class_tags(label) if t in WORD_CLASS))
+
+
+def with_later_classes(tags: list[str], later: list[str]) -> list[str]:
+    """Tags of an article that gives meanings under several word classes: "adj. Clement; — s.m. A kind of food"."""
+    tags = tags + later
+    if {"m", "f"} <= set(tags):
+        first = min(tags.index("m"), tags.index("f"))
+        tags = ["mf" if i == first else t for i, t in enumerate(tags) if i == first or t not in {"m", "f"}]
+    elif "mf" in tags:
+        tags = [t for t in tags if t not in {"m", "f"}]
+    return list(dict.fromkeys(tags))
+
+
 # "vulg." is what people commonly say, not a coarse word (Platts's preface)
 REMARKS = [
     (r"\bvulg\b|\bcolloq\b|\bpop\b|\billit\b|\bcommonly\b", "colloquial"),
@@ -101,8 +120,8 @@ def remark_tags(remark: str) -> list[str]:
 # ------------------------------------------------------------------------------ short meanings
 
 REFERENCE = re.compile(
-    r"\(\s*(?:=|&c\.?\s*=|q\.\s?v|qq\.|i\.\s?q|rt\.|gov(?:erning|\.)|dialec\.\s(?:forms?\sare\s)?\{|Also\b|The (?:popular|common|plural|usual)\b|[Ss]yn|[Ss]ee|[Cc]f|[Cc]omp|v\.\s?s\.v|v\.\s?\{|opp|and cf|or cf|for which|corr\. of|contrac|fr\.|from which|"
-    r"in which sense|in this sense|for other comp|(?:perf|past|pres|imperf|act|pass|fut|conj)\.\s?(?:(?:conj|act|pass|perf)\.\s?)?part|part\. of|v\.\s?n\. (?:of|fr)|inf\. n|"
+    r"\(\s*(?:=|&c\.?\s*=|q\.\s?v|qq\.|i\.\s?q|rt\.|gov(?:erning|\.)|dialec\.\s(?:forms?\sare\s)?\{|Also\b|[Tt]he (?:form|popular|common|plural|usual)\b|[Ss]yn|[Ss]ee|[Cc]f|[Cc]omp|v\.\s?s\.v|v\.\s?\{|opp|and cf|or cf|for which|corr\. of|contrac|fr\.|from which|"
+    r"in which sense|in this sense|for other comp|(?:more )?com\.\s(?:form |called |written )?\{|usually \{i:[a-z]|used (?:only )?(?:in|as [a-z ]+ of) comp|(?:perf|past|pres|imperf|act|pass|fut|conj)\.\s?(?:(?:conj|act|pass|perf)\.\s?)?part|part\. of|v\.\s?n\. (?:of|fr)|inf\. n|"
     r"-\{i:[^{}]*\}\)|(?:also|vulg\.|pop\.|prop\.|or)\s\{i:|(?:(?:it is )?(?:also|commonly|usually|generally|sometimes) )*(?:called|[Ww]ritten|spelt|termed|pronounced)\b|(?:doub\. )?caus\. of|rel\. (?:n|adj)|n\. of|abst\.|intens\. (?:of|fr)|f\. ?-|fem\.|pl\.|dim\.|S\.|A\.|P\.|H\.|Prk|prob\.|\{)"
 )
 OPERATOR = re.compile(
@@ -122,6 +141,17 @@ APPENDIX = re.compile(
 VIZ = re.compile(r",?\s*\bviz\.,?\s*1˚.*$")
 
 
+LONG_ASIDE = 34
+BRIEF = "⦅⦆"                    # the brackets of an aside that was cut short: the first thing to go when a meaning is too long
+
+
+def brief_aside(inside: str) -> str:
+    """The first words of a long aside, up to a semicolon or dash; nothing if they do not explain the meaning."""
+    brief = re.split(r"[\s,]*(?:;|—)", inside)[0].rstrip(" :,")
+    brief = brief if ABBREVIATED.search(brief) else re.sub(r"(?<=[a-z]{4})\.$", "", brief)
+    return "" if re.match(r"\((?:N\.\s?B|viz\b|in [A-Z]\.?$|[A-Z][a-z]+\.$|the etymology)", brief) else brief
+
+
 def _parens(text: str) -> str:
     """Drop bracketed references, government marks and long asides."""
     out, i = [], 0
@@ -138,11 +168,14 @@ def _parens(text: str) -> str:
             inside = re.sub(r"[\s;,—]*(?:&c\.?\s*;?\s*)?(?:i\.\s?q\.|[Cc]f\.|syn\.|=)\s*\{.*(?=[)\]]$)", "", text[i:end])
             inside = re.sub(r"\s*(?:;|—)[;\s—]*(?:also (?:written )?|dialec\. )\{.*(?=[)\]]$)", "", inside)
             words = plain(inside)
-            if not re.search(r"[\w?]", words) or re.fullmatch(r"\((?:also|and|or)?[^\w?]*\)", words) or text[i] == "[" or REFERENCE.match(inside) or len(words) > 34 or re.search(r"\{i:-|q\. ?v|=|\+|\{[pd]:|\b(?:syn|see|See|cf)\b", inside):
+            brief = brief_aside(inside) if len(words) > LONG_ASIDE else ""
+            if len(brief) > 4 and brief != inside:            # "The queen (at chess; — prop. the vazīr or minister)"
+                inside, words = brief + ")", plain(brief + ")")
+            if not re.search(r"[\w?]", words) or re.fullmatch(r"\((?:also|and|or)?[^\w?]*\)", words) or text[i] == "[" or REFERENCE.match(inside) or len(words) > LONG_ASIDE or re.search(r"\{i:-|q\. ?v|=|\+|\{[pd]:|\b(?:syn|see|See|cf)\b", inside):
                 if out and out[-1].endswith(" "):
                     out[-1] = out[-1].rstrip()
             else:
-                out.append(inside)
+                out.append(f"{BRIEF[0]}{inside[1:-1]}{BRIEF[1]}" if len(brief) > 4 and inside == brief + ")" else inside)
             i = end
             continue
         if text[i] in ")]":
@@ -233,8 +266,47 @@ def pair_quotes(gloss: str) -> str:
 ABBREVIATED = re.compile(r"\b(?:[A-Z]\.\s?[A-Z]|&c|yds?|lbs?|oz|ft|in|No|St|cent|Linn|Roxb|Willd|comp|compn|pl|plur|sing)\.$")
 
 
+@dataclass
+class Sense:
+    words: str                  # "" for a meaning that is only a reference: "= {i:pangu}, q.v."
+    word_class: str = ""        # as printed before it or before an earlier one; "" for the class of the whole article
+
+
+LATER_CLASS = re.compile(rf"(?:(?:and|also|or|&)\s+)?(?:\([^()]*\),?\s+)?(?P<label>{CLASS.pattern})(?=[\s,(]|$)")
+
+
 def senses(marked: str) -> list[str]:
     """The meanings of an article, one by one, without references, labels or numbers."""
+    return [whole(sense.words) for sense in read_senses(marked) if sense.words]
+
+
+def whole(words: str) -> str:
+    return words.replace(BRIEF[0], "(").replace(BRIEF[1], ")")
+
+
+def without_asides(words: str) -> str:
+    words, asides = re.subn(rf"\s*{BRIEF[0]}[^{BRIEF}]*{BRIEF[1]}", "", words)
+    return re.sub(r"(?<=[a-z]{3})\.$", "", words) if asides and not ABBREVIATED.search(words) else words
+
+
+def repeated(senses: list[str]) -> set[int]:
+    """The senses that say nothing beyond the ones before them, or that the next one begins with:
+    the last of "grey; brown; grey, brown", the first of "darkness; darkness, obscurity" (but not
+    of "the liver; the liver, lungs, and heart collectively")."""
+    said, kept = set(), []
+    for i, words in enumerate(senses):
+        synonyms = {s.strip() for s in re.split(r",\s(?![^()]*\))", words.casefold()) if s.strip()}
+        if not synonyms <= said:
+            kept.append(i)
+        said |= synonyms
+    for i, following in reversed(list(zip(kept, kept[1:]))):
+        if senses[following].casefold().startswith(senses[i].casefold() + ",") and " and " not in senses[following]:
+            kept.remove(i)
+    return set(range(len(senses))) - set(kept)
+
+
+def read_senses(marked: str) -> list[Sense]:
+    """The meanings in their order, and a sense without words where a reference takes the place of one."""
     text = _parens(re.sub(r"\b([Ww]hether|[Ee]ither|or) ?(?:—|\.\.\.) ?or\b", r"\1 … or", marked))
     text = re.sub(r";(['’])(?=\s[a-z])", r"\1;", text)               # "'Going quickly;' a horse"
     level = depths(text)
@@ -244,10 +316,13 @@ def senses(marked: str) -> list[str]:
             parts.append(text[start:i])
             start = i + 1
     parts.append(text[start:])
-    out, pointing = [], False
+    out, pointing, word_class = [], False, ""
     for part in parts:
         part = part.strip(" ,.:")
         part = re.sub(r"^\d˚\.?\s*,?\s*", "", part)
+        label = LATER_CLASS.match(part)
+        if label and "." in label["label"]:
+            word_class = label["label"]
         part = without_label(part)
         part = re.sub(r"^(?:met\.|fig\.|\{i:(?:met|fig|Met|Fig)\.?\}|also,?|hence,?|esp\.|and|or),?\s+(?=\S)", "", part)
         part = re.sub(r"^\([^()]*\)\s(?==)", "", part)                              # "also (prov.) = {i:baćnā}"
@@ -259,9 +334,11 @@ def senses(marked: str) -> list[str]:
             continue                                                              # "priv. particle; prep.; and prefix; — Without"
         if not part or OPERATOR.match(part) or re.fullmatch(r"\([^()]*\)", part):
             pointing = pointing or bool(part)
+            if part and not part.startswith("("):
+                out.append(Sense("", word_class))
             continue
         inner = COMPOUND.match(part)                    # "both: (in comp., e.g.) ubhaya-tas, adv. From both sides"
-        if inner and out:
+        if inner and any(sense.words for sense in out):
             break
         part = part[inner.end():] if inner else part
         if ITEM.search(part) and not re.search(r"\w", NAMES.sub("", part)) and re.search(r"q\.\s?v|[^\x00-\xff]", part):
@@ -277,11 +354,20 @@ def senses(marked: str) -> list[str]:
         words = plain(re.sub(r"\{[pdgh]:[^{}]*\}\s*(?=\{i:)", "", part))                # "the letter अ a"
         words = re.sub(r"(?<=[^\W\d_])\.$", "", words) if not ABBREVIATED.search(words) else words
         if re.search(r"\w", words):
-            out.append(words + "." if re.search(r"\b[A-Z]\.\s?[A-Z]$", words) else words)
+            out.append(Sense(words + "." if re.search(r"\b[A-Z]\.\s?[A-Z]$", words) else words, word_class))
     return out
 
 
 LITERAL = re.compile(r"^(?:lit|Lit)\b\.?,?\s*")
+
+
+# names that the dictionary writes only at the beginning of a meaning
+PROPER = set("""
+    aaron abelmoschus alī amr armenia arundhati baladeva beelzebub bulgaria bān cacalia charles christmas
+    clysma coculus colocasia coptic copts curcumæ cæsar dhanvantari dracontium epsom gehenna glauber gog
+    har humai ispahan jamaica jonah judaical jude judea judæan juniperus jussiena masulipatam moringa nama
+    nazarenes nazareth og ormuz pentecost plato portugal rahu rajab rosa roumelia sanskritized tartarus
+    ujain æolus""".split())
 
 
 class Case:
@@ -290,7 +376,7 @@ class Case:
     def __init__(self, texts):
         self.lower, self.upper = Counter(), Counter()
         for text in texts:
-            for word in re.findall(r"(?<=[a-z,] )([A-Za-zÀ-ɏḀ-ỿʻʼ]+)", text):
+            for word in re.findall(r"(?:(?<=[a-z] )|(?<=[a-z], ))([A-Za-zÀ-ɏḀ-ỿʻʼ]+)", text):       # not "(pl. of kun), Doers"
                 (self.upper if word[:1].isupper() else self.lower)[word.casefold()] += 1
 
     def __call__(self, meaning: str) -> str:
@@ -299,40 +385,85 @@ class Case:
             return meaning
         word = match.group(2)
         key = word.casefold()
+        if key in PROPER or re.search("[^a-zæœëéèêâ]", key) and not self.lower[key]:      # Lār and Kapūr
+            return meaning
+        if re.match(r"(?:Mount|Sir|Lord)\s[A-Z]", meaning[match.start(2):]):
+            return meaning
         if word == "I" or len(word) == 1 and meaning[match.end():match.end() + 1] == "." or self.upper[key] > self.lower[key] or len(word) > 1 and word.isupper() or re.match(r"\.\s?[A-Z]\b", meaning[match.end():]):
             return meaning
         at = match.start(2)
         return meaning[:at] + meaning[at].lower() + meaning[at + 1:]
 
 
+# words that a meaning cannot stop at: "deficient in, or void of", "which is invested by"
+UNFINISHED = re.compile(
+    r"(?:^|\s)(?:and|or|either|of|in|to|for|with|by|from|on|at|the|an?|upon|into|as|than|which|who|whose|that|is|are|viz\.?|e\.g\.?|i\.e\.?|&)$",
+    re.I,
+)
+
+
+LIST = re.compile(                                      # a row of things, not of synonyms
+    r"\bviz\.|(?<=[\w,] )(?:(?:consisting|composed) of|containing|comprising|including|such as)\b|,\sand\s[^,]*$"
+)
+
+
+def finished(words: str) -> bool:
+    return not UNFINISHED.search(words.rstrip(" ;,"))
+
+
+def last_of_row(gloss: str, commas: list[int], cut: int, limit: int) -> int:
+    """The end of a row whose last member follows the comma ``cut``: "… Arjun, Nakul, and Sahdeo", "wish, or attempt to injure"."""
+    end = next((c for c in commas if c > cut), len(gloss))
+    return end if re.match(r",\s(?:and|or|&c\.)\s", gloss[cut:]) and end <= limit * 1.5 and finished(gloss[:end]) else cut
+
+
+def shortened(gloss: str, limit: int) -> str:
+    """The beginning of one long meaning: a row of synonyms may end after any of them, a longer explanation
+    keeps half as much again and ends with a sentence or at a comma."""
+    level = depths(gloss)
+    commas = [m.start() for m in re.finditer(r",\s", gloss) if level[m.start()] == 0]
+    items = [gloss[a:b] for a, b in zip([0, *commas], [*commas, len(gloss)])]
+    synonyms = len(items) > 4 and all(len(x.strip(" ,").split()) <= 4 for x in items[:-1])
+    if synonyms and not LIST.search(gloss):
+        fitting = [c for c in commas if c <= limit]
+        cut = next((c for c in reversed(fitting) if finished(gloss[:c])), max(fitting, default=commas[-1]))
+        return gloss[:last_of_row(gloss, commas, cut, limit)]
+    sentence = next((m.start() for m in re.finditer(r"(?<=[a-z]{4})\.\s(?=[A-Z])", gloss) if level[m.start()] == 0 and m.start() > 24), None)
+    if sentence:                                        # "the first letter of the alphabet. Its pronunciation …"
+        return shortened(gloss[:sentence], limit)
+    fitting = [c for c in commas if 24 < c <= limit * 1.25 and finished(gloss[:c])]
+    if len(gloss) <= limit * 1.5 or not fitting:
+        return gloss
+    end = last_of_row(gloss, commas, fitting[-1], limit)
+    return gloss[:end] if end > fitting[-1] else re.sub(r",?\sviz\.,?\s.*$", "", gloss[:end])
+
+
+def short_meaning(marked: str, case: Case, limit: int = 80) -> tuple[str, list[str]]:
+    """The first meanings that fit in ``limit`` characters, never less than one, and the word classes printed before them."""
+    found = [Sense(case(sense.words), sense.word_class) for sense in read_senses(marked) if sense.words]
+    plainly = [sense for sense in found if not LITERAL.match(sense.words)]
+    found = plainly or [Sense(case(LITERAL.sub("", sense.words)), sense.word_class) for sense in found]
+    words = [without_asides(sense.words) for sense in found]
+    again = repeated(words)
+    out, classes = [], []                                # the senses first, then as many of their asides as there is room for
+    for i, sense in enumerate(found):
+        if i not in again:
+            if out and len("; ".join([words[j] for j in out] + [words[i]])) > limit:
+                break
+            out.append(i)
+        classes += [sense.word_class] if sense.word_class and sense.word_class not in classes else []
+    for i in out:
+        full = whole(found[i].words)
+        if len("; ".join(words[j] for j in out)) + len(full) - len(words[i]) <= limit:
+            words[i] = full
+    gloss = "; ".join(words[i] for i in out)
+    if len(out) == 1 and len(gloss) > limit:
+        gloss = shortened(gloss, limit)
+    return re.sub(r",'$", "'", pair_quotes(re.sub(r"\(\s+", "(", gloss))), classes
+
+
 def short_gloss(marked: str, case: Case, limit: int = 80) -> str:
-    """The first meanings that fit in ``limit`` characters; never less than one meaning."""
-    found = senses(marked)
-    literal = [s for s in found if LITERAL.match(s)]
-    found = [s for s in found if not LITERAL.match(s)] or [LITERAL.sub("", s) for s in literal]
-    out: list[str] = []
-    seen = set()
-    for sense in found:
-        sense = case(sense)
-        if sense.casefold() in seen:
-            continue
-        if out and len("; ".join(out)) + 2 + len(sense) > limit:
-            break
-        out.append(sense)
-        seen.add(sense.casefold())
-    gloss = "; ".join(out)
-    if len(out) == 1 and len(gloss) > limit:             # a row of synonyms may end after any of them
-        level = depths(gloss)
-        commas = [m.start() for m in re.finditer(r",\s", gloss) if level[m.start()] == 0]
-        items = [gloss[a:b] for a, b in zip([0, *commas], [*commas, len(gloss)])]
-        if len(items) > 4 and all(len(x.strip(" ,").split()) <= 4 for x in items[:-1]):
-            return gloss[:max((c for c in commas if c <= limit), default=commas[-1])]
-    if len(gloss) > limit * 1.5:
-        level = depths(gloss)
-        cuts = [m.start() for m in re.finditer(r",\s", gloss) if level[m.start()] == 0 and 24 < m.start() <= limit * 1.25]
-        if cuts:
-            gloss = gloss[:cuts[-1]]
-    return re.sub(r",'$", "'", pair_quotes(re.sub(r"\(\s+", "(", gloss)))
+    return short_meaning(marked, case, limit)[0]
 
 
 # --------------------------------------------------------------------------------- full article
