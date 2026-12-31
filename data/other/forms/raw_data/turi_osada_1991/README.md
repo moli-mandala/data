@@ -8,6 +8,8 @@ The words are those of Ernest Turi of Nawni village, Raigarh district, written d
 
 All 515 lines are installed, as 525 rows, because some lines give two words. Osada's comparisons go into `Etymology`, with the sigla written out. Rows with only a Sadri comparison are not tagged as loans, because the article does not say which way a word was borrowed.
 
+126 rows are linked to an etymon that Jambu has, on Osada's own references: 37 through a Pinnow set that Rau 2019 lists under a Proto-Munda etymon, and 89 to the Proto-Kherwarian reconstruction on the page of Munda 1968 that he cites. `../munda_batch_2026/links.tsv` lists them. A reference was not followed where the meaning or the form did not fit, such as V-315 for *keted* 'hard', or where the word is a compound.
+
 ```sh
 uv run python data/other/forms/raw_data/turi_osada_1991/import_source.py --install
 ```

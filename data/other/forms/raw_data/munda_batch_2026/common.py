@@ -27,6 +27,7 @@ FIELDS = [
     "Derivation_Parent_Keys", "Tags",
 ]
 SAMPLE_SIZE = 20
+ETYMA = (ROOT / "data/munda/params.csv", ROOT / "data/other/params/20260828-munda-proto-kherwarian.csv")
 
 
 def nfc(value: str) -> str:
@@ -48,7 +49,7 @@ def sha256(path: Path) -> str:
 def row(language: str, form: str, gloss: str, source: str, key: str, *, native: str = "",
         phonemic: str = "", notes: str = "", etymology: str = "", variant_of: str = "",
         borrowed_from: str = "", parents=(), tags=()) -> list[str]:
-    """One line of the 15-column rich import schema; Parameter_ID stays blank (unlinked)."""
+    """One line of the 15-column rich import schema; only :func:`link` fills Parameter_ID."""
     return [
         language, "", squeeze(form), squeeze(gloss), nfc(native), nfc(phonemic), squeeze(notes),
         source, "", squeeze(etymology), key, variant_of, borrowed_from, "|".join(parents),
@@ -79,6 +80,38 @@ def optional(form: str) -> list[str]:
     before, after = form[: match.start()], form[match.end():]
     readings = [item for part in (before + match.group(1) + after, before + after) for item in optional(part)]
     return list(dict.fromkeys(readings))
+
+
+def link(rows: list[list[str]]) -> int:
+    """Give the rows named in ``links.tsv``, and their variants, the etymon that a source ties them to.
+
+    ``rau``: Rau 2019 cites this very word under a Proto-Munda etymon.  ``pinnow``: Osada names a
+    set of Pinnow 1959 that Rau's table has under that etymon.  ``munda1968``: Osada names the page
+    of Munda 1968 that has this Proto-Kherwarian reconstruction.
+    """
+    etyma = {item[0]: item for path in ETYMA for item in read_rows(path)}
+    with (Path(__file__).with_name("links.tsv")).open(encoding="utf-8", newline="") as stream:
+        links = {item["Entry_Key"]: item for item in csv.DictReader(stream, delimiter="\t")}
+    packages = {item[10].split(":")[0] for item in rows}
+    waiting = {key for key in links if key.split(":")[0] in packages}
+    linked = 0
+    for item in rows:
+        found = links.get(item[10]) or links.get(item[11])
+        if not found:
+            continue
+        waiting.discard(item[10])
+        etymon = etyma[found["Parameter_ID"]]
+        form, gloss = [text for text in etymon[1:4] if text and text != "PKher"][:2]
+        gloss = re.sub(r"\s*\((?:v|vt|vi|n/vi)\)", "", gloss).replace("additive.particle", "additive particle")
+        reason = {"rau": f"Rau 2019 cites it under Proto-Munda {form} ‘{gloss}’.",
+                  "pinnow": f"Rau 2019 has Pinnow’s set {found['Evidence']} under Proto-Munda {form} ‘{gloss}’.",
+                  "munda1968": f"Linked to Munda’s Proto-Kherwarian {form} ‘{gloss}’."}[found["Route"]]
+        before = item[9] + ("." if item[9] and item[9][-1] not in ".?!" else "")
+        item[1], item[9] = etymon[0], f"{before} {reason}".strip()
+        linked += 1
+    if waiting:
+        raise ValueError(f"links to missing rows: {sorted(waiting)}")
+    return linked
 
 
 def check_rows(rows: list[list[str]], audit: list[dict]) -> None:
@@ -135,6 +168,7 @@ def read_rows(path: Path) -> list[list[str]]:
 def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[dict], *,
            seed: int, inputs: dict, install: bool) -> dict:
     """Validate, then write ``<stem>.csv`` plus ``<name>-{audit.jsonl,manifest.json,sample.json}``."""
+    linked = link(rows)
     check_rows(rows, audit)
     summary = {
         "stem": stem,
@@ -144,6 +178,7 @@ def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[
         "record_status": dict(sorted(Counter(item["status"] for item in audit).items())),
         "rows_by_language": dict(sorted(Counter(item[0] for item in rows).items())),
         "rows_by_source": dict(sorted(Counter(item[7].split("[", 1)[0] for item in rows).items())),
+        "linked_rows": linked,
         "variant_rows": sum(bool(item[11]) for item in rows),
         "uncertain_rows": sum("uncertain" in item[14].split() for item in rows),
         "sample_seed": seed,

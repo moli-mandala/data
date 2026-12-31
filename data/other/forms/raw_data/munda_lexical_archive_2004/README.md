@@ -28,7 +28,7 @@ Each file has its own sound profile, `conversion/mla-<language>.txt`, because th
 
 Some values stay doubtful: Gutob `Y` is shown as *y*, and Sora `+` as ɨ and `U` as *u*.
 
-About 30 words that Rau 2019 cites from these files were in Jambu already, linked to their Proto-Munda etyma. Those rows are unchanged. The new rows are not linked to any etymon.
+Rau 2019 cites 28 of these records under a Proto-Munda etymon. They carry that link here (`../munda_batch_2026/links.tsv`), and the excerpts that Jambu had for them in `data/munda/forms.csv` are gone. Three of his citations stay there: Korku *(bor)* has no gloss in the file, Juang *ij* occurs only in compounds, and Gutob *biroŋ/buroŋ* can be linked to only one of his two etyma, ‘hill’ and ‘forest’. The other new rows are not linked.
 
 ```sh
 uv run python data/other/forms/raw_data/munda_lexical_archive_2004/import_source.py --install

@@ -346,7 +346,7 @@ def define(body: str) -> dict:
         out["rest"] = match.group(2) or ""
         return out
     text = cut_out(text, r"\s\((Engl?\.|Port\.)\)", out["donors"])
-    text = cut_out(text, r"\(?\b[Ss]ee also ((?:‘[^’]*’|[^.;<()‘’]|\([^()]*\)|\.(?=\s?[a-zʔ])|;(?=\s[^\s;.]*[₀-₉]))+)\)?\.?", out["see"])
+    text = cut_out(text, r"\(?\b[Ss]ee also ((?:‘[^’]*’|[^.;<()‘’]|\([^()]*\)|\.(?=\s?[a-zʔ])|;(?=\s(?:[^\s;.]*[₀-₉]|[^\s;.]+\.?(?: <|$))))+)\)?\.?", out["see"])
     while match := re.search(r"\s*(?<![-−])[-−]?<\s*", text):
         size = etymology_end(text[match.end():])
         donor = text[match.end(): match.end() + size].strip(" .;,")
@@ -444,7 +444,7 @@ def senses(text: str) -> dict:
             item, generic = lexical(item)
             if generic:
                 voice = ""
-            if re.fullmatch(r"\(?\?+\)?|[^\s:]+:\s*[-−]?", item):
+            if re.fullmatch(r"\(?\?+\)?|[^\s:]+:\s*[-−]?|\*?(\S+)-\1|same form as simple(?: causative| CAUS)?", item):
                 continue
             item = re.sub(r"\s*\(?(?:possible, )?CAUS preferred\)?", "", item).strip()
             if re.match(r"No apparent|Probably|No\b.*difference|Speakers|However|Most commonly|Combining form me-", item):

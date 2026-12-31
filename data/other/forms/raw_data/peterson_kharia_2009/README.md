@@ -4,7 +4,7 @@ John Peterson, "A Kharia-English Lexicon", *Himalayan Linguistics Archive* 5 (20
 
 ## How it was read
 
-The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns in order and uses the fonts to tell headwords, phrases, raised glottal stops and homonym numbers apart. `repairs.tsv` rewrites 145 entries whose definition mixes the meaning with discussion or cannot be split by rule. Printed page 1 is page 16 of the file.
+The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns in order and uses the fonts to tell headwords, phrases, raised glottal stops and homonym numbers apart. `repairs.tsv` rewrites 150 entries whose definition mixes the meaning with discussion or cannot be split by rule. Printed page 1 is page 16 of the file.
 
 ## What is installed
 
@@ -15,7 +15,7 @@ The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns 
 - **Sources.** His sigla are written out in `Notes`: Pinnow 1965a and 1965b, Biligiri 1965, Roy and Roy 1937, Floor et al. 1934, and his own texts.
 - **Not taken over.** Example sentences, the longer comments on grammar (about 210 entries), and the tables on pp. 142–143, whose words have entries of their own.
 
-About 90 Kharia words that Rau 2019 cites from this lexicon were in Jambu already, linked to their Proto-Munda etyma. Those rows are unchanged.
+Rau 2019 cites 93 words from this lexicon under Proto-Munda etyma. 88 of them were found here and carry that link (`../munda_batch_2026/links.tsv`), and the excerpts that Jambu had for them in `data/munda/forms.csv` are gone. Five stay there: *juŋ* ‘foot’ and *gaˀɖ* ‘cut’ are not headwords, *laʔ* ‘scrape’ could be either of two entries, *dab* ‘cover’ is a Hindi loan for Peterson, and *biru* can be linked to only one of the two etyma ‘hill’ and ‘forest’.
 
 ```sh
 pdftohtml -xml -i -hidden -f 16 -l 227 lexicon.pdf lexicon
