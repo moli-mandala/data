@@ -152,7 +152,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   a row belongs to the sidecar of the source that owns its *child*. Read them with
   `etymology_assignments.read_assignments()`, write with `write_assignments(rows, SidecarResolver())`,
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
-  generated hypothesis edge.
+  generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
+  ("prob. < IA") and tags the child `uncertain`.
 - `make_cldf.py` merge-joins are **order-deterministic** (dict.fromkeys) — set-based joins
   once re-minted ~650 durable f_ ids per rebuild; `reconcile_form_ids.py` repaired the
   historic drift once and is a no-op on current builds.

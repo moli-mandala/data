@@ -420,6 +420,34 @@ def test_rank1_assignment_clears_a_sub_entry_headword_status(tmp_path):
     assert head["Status"] == "entry"
 
 
+def test_an_uncertain_assignment_links_the_child_and_tags_it(tmp_path):
+    """A loan that its source only calls probable is linked like any other, and says so itself."""
+    import csv
+
+    import pytest
+
+    from assign_form_ids import EDGES_FIELDS, validate_assignments
+
+    word, entry = form("f_sil", "sil"), form("d1909", "kūval", relation="")
+    word["Tags"] = "noun"
+    forms = [word, entry, form("5052", "*chilla", relation="")]
+    assignments = [dict(Form_ID=child["ID"], Etymon_ID="5052", Kind="borrowed", Rank="1",
+                        Status="uncertain", Source="dedr[entry 2585]") for child in (word, entry)]
+    validate_assignments(forms, assignments)
+    path = tmp_path / "edges.csv"
+    path.write_text(",".join(EDGES_FIELDS) + "\n")
+    assert apply_assignments(path, forms, assignments) == 4  # two links, two parentless Statuses
+    assert apply_assignments(path, forms, assignments) == 0
+    with path.open(encoding="utf-8") as handle:
+        edges = list(csv.DictReader(handle))
+    assert [(e["Child_ID"], e["Parent_ID"], e["Kind"], e["Rank"]) for e in edges] == [
+        ("d1909", "5052", "borrowed", "1"), ("f_sil", "5052", "borrowed", "1")]
+    assert (word["Tags"], entry["Tags"]) == ("noun uncertain", "uncertain")
+
+    with pytest.raises(ValueError, match="is not rank 1"):
+        validate_assignments(forms, [{**assignments[0], "Rank": "2"}])
+
+
 def test_overlay_components_roundtrip_and_require_all_bases(tmp_path):
     import csv
     import pytest

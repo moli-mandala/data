@@ -41,6 +41,9 @@ from source_files import FORMS_DIR, legacy_prefix_files
 
 ROOT = Path(__file__).resolve().parent
 FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
+# The statuses that put a row's link into the graph. ``uncertain`` does so for a link that its
+# source hedges ("prob. < IA"), and also gives the child the tag ``uncertain``.
+ACCEPTED = frozenset({"accepted", "uncertain", "yes", "active"})
 
 FORMS_SIDECAR_DIR = ROOT / FORMS_DIR / "etymologies"
 PENDING = FORMS_SIDECAR_DIR / "_pending.csv"
