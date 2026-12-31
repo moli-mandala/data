@@ -24,6 +24,14 @@ REVIEWS = [                                                         # rounds of 
         "forms of the headword itself had the tag of a compound (406)"]},
     {"seed": "platts-urdu-r2", "size": 40, "compared_with": "the digital text", "material_errors": 2, "classes": [
         "short meanings of articles that begin with a reference to another word: they give the first meanings of that word (164)"]},
+    {"seed": "platts-urdu-r3", "size": 40, "compared_with": "the digital text and the page images", "material_errors": 1, "classes": [
+        "Persian and Arabic headwords with a short -i- where the Arabic script has the long vowel (8)",
+        "typing errors of the digital text that are English words themselves, such as 'pat a lock' for 'put' (about 190 errors in all)",
+        "Hindi words that Turner names in his text only, not in the project's table of his words (106 links by hand)",
+        "words that Platts explains through another headword without an origin in brackets: hung on that word (370)"]},
+    {"seed": "platts-urdu-r4", "size": 40, "compared_with": "the digital text and the page images", "material_errors": 0, "classes": [
+        "Hindi words whose entry in Turner has the meaning in other words, so that the test of the meaning refused it (7 links by hand)",
+        "English words torn in two at a line end of the book: 'With out helpers' (19)"]},
 ]
 # rules of link.py in which CDIAL itself prints the word; in the others the Sanskrit word is Platts's
 PRINTED = re.compile(r"\bin CDIAL\b|\bCDIAL prints|\bof CDIAL print|CDIAL: |CDIAL names")
