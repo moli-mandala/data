@@ -191,9 +191,11 @@ entry and has no link of its own, because `assign_form_ids.py` refuses a link to
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
-CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's
-`Form` and `Original` are intentionally blank because Jambu does not reconstruct Proto-Burushaski.
-This applies to all PBr comparative sets, including the pre-existing Berger/HKAT/Yoshioka groups.
+CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node, whose `Form` and `Original`
+are blank. So are those of the Berger/HKAT/Yoshioka groups, except where Aryaman has accepted one of
+Jambu's own forms (`data/reconstructions/burushaski.csv`). `burushaski_cognates.py` puts such a form at
+the head of its entry during the build, and also makes an entry for a word that Berger derives from
+another one if its form was accepted. That entry is `derived` from the entry of its base.
 The PBr--CDIAL link is emitted only in `cldf/comparisons.csv` as `related`
 with undetermined direction. Exact Berger page locators and etymology snippets are retained;
 CDIAL cross-reference chains cite both the article that prints the Burushaski item and the terminal
@@ -1353,7 +1355,8 @@ the sound laws and those that do not, and `munda-words.csv` the words that would
 form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there, also for the Dravidian forms.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian and Burushaski
+forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`

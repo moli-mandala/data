@@ -9,8 +9,9 @@ belongs in a review file, not in the etymology graph.
 The checked-in ``data/burushaski_cognates.csv`` is the auditable boundary.
 Its members are immutable source keys rather than generated Jambu form IDs.
 During ``unify_cldf.py`` each accepted set becomes a Proto-Burushaski grouping
-entry and each cited source form becomes a reflex of it. The grouping entry has
-no reconstructed form: Jambu does not reconstruct Proto-Burushaski.
+entry and each cited source form becomes a reflex of it. The catalog proposes no
+form. An entry has one only where Aryaman accepted one of Jambu's own, from
+``data/reconstructions/burushaski.csv`` (``reconstructions.load_burushaski_catalog``).
 """
 
 from __future__ import annotations
@@ -37,6 +38,10 @@ FIELDS = [
     "Set_ID", "Proto_Form", "Gloss", "Evidence_Keys", "Method", "Status", "Notes"
 ]
 ACCEPTED = {"accepted", "yes", "active"}
+ENTRY_PREFIX = "pbsk-"  # with the ID of the set, what the build calls the entry until it has a permanent ID
+BERGER_METHOD = "source-explicit-dialect-correspondence"
+BERGER_NOTE = "Berger explicitly supplies the Hunza/Yasin correspondence."
+BLANK_NOTE = "Form intentionally blank; "
 
 
 @dataclass(frozen=True)
@@ -115,7 +120,7 @@ def discover_berger_sets(
     for parent_key, variants in sorted(children.items()):
         parent = by_key[parent_key]
         keys = list(dict.fromkeys(member.key for member in [parent, *variants]))
-        note = "Form intentionally blank; Berger explicitly supplies the Hunza/Yasin correspondence."
+        note = BLANK_NOTE + BERGER_NOTE
         compared = (comparisons or {}).get(parent.key, "")
         if re.match(r"(?:Shina|Khowar|Wakhi|Balti|Tibetan|Turkic|Urdu|Persian|Arabic|Kashmiri)\b", compared):
             note += f" He also compares {compared}, so the word may be a loan."
@@ -124,7 +129,7 @@ def discover_berger_sets(
             "Proto_Form": "",
             "Gloss": parent.gloss,
             "Evidence_Keys": "|".join(keys),
-            "Method": "source-explicit-dialect-correspondence",
+            "Method": BERGER_METHOD,
             "Status": "accepted",
             "Notes": note,
         })
@@ -182,7 +187,7 @@ def discover_hkat_sets(rows: Sequence[SourceForm], threshold: float = 0.72) -> l
                 "Evidence_Keys": "|".join(x.key for x in members),
                 "Method": f"same-concept-form-similarity>={threshold:.2f}",
                 "Status": "accepted",
-                "Notes": "Form intentionally blank; semantic identity plus phonological similarity establishes only set membership.",
+                "Notes": BLANK_NOTE + "semantic identity plus phonological similarity establishes only set membership.",
             })
     return out
 
@@ -282,12 +287,13 @@ def apply_catalog(
     proto_rows: list[list[str]] = []
     proto_source_keys: list[tuple[str, str]] = []
     for item in catalog:
-        set_id = item["Set_ID"]
-        if item.get("Proto_Form"):
+        set_id, own_form = item["Set_ID"], item.get("Proto_Form", "")
+        if own_form and not item.get("Source"):
             raise ValueError(
-                f"Proto-Burushaski {set_id}: Proto_Form must be blank; no reconstruction is proposed"
+                f"Proto-Burushaski {set_id}: Proto_Form must be blank here; an accepted form "
+                "comes from data/reconstructions/burushaski.csv"
             )
-        proto_id = "pbsk-" + set_id
+        proto_id = ENTRY_PREFIX + set_id
         keys = [key for key in item["Evidence_Keys"].split("|") if key]
         evidence_ids = [source_id_by_key.get(key, "") for key in keys]
         missing = [key for key, form_id in zip(keys, evidence_ids) if not form_id]
@@ -306,15 +312,35 @@ def apply_catalog(
                 )
             child[11], child[13], child[15], child[16] = proto_id, "reflex", "", ""
 
-        note = item["Notes"]
         proto = [
-            proto_id, "PBr", "", item["Gloss"], "", "", "",
-            "", "", "uncertain", "", "", note,
+            proto_id, "PBr", own_form, item["Gloss"], "", "", own_form,
+            "", "", item.get("Tags") or "uncertain", item.get("Source", ""), "", item["Notes"],
             "", "", "", "",
         ]
         proto_rows.append(proto)
         proto_source_keys.append((proto_id, "proto-burushaski:" + set_id))
     return proto_rows, proto_source_keys
+
+
+def derivations(
+    catalog: Sequence[dict[str, str]], source_id_by_key: dict[str, str], pairs: Sequence[tuple[str, str]]
+) -> tuple[list[tuple[str, str]], set[str]]:
+    """Carry Berger's derivations over to the entries of the sets.
+
+    ``pairs`` names the base of each derived word. A derived word has a set only where its own form
+    was accepted. That entry is then derived from the entry of the base, if the base has one. Returns
+    these pairs, and the words themselves: each is the reflex of its entry and stays derived from its
+    base, which is no other hypothesis about its origin.
+    """
+    entry_of = {
+        source_id_by_key[key]: ENTRY_PREFIX + item["Set_ID"]
+        for item in catalog for key in item["Evidence_Keys"].split("|") if key
+    }
+    derived = [(word, base) for word, base in pairs if word in entry_of]
+    return (
+        [(entry_of[word], entry_of[base]) for word, base in derived if base in entry_of],
+        {word for word, _ in derived},
+    )
 
 
 if __name__ == "__main__":
