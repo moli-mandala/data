@@ -77,7 +77,7 @@
   year         = {1999},
   url          = {https://dsal.uchicago.edu/dictionaries/tulpule/},
   included     = {Partial},
-  provenance   = {data/other/forms/20260810-tulpule-old-marathi.csv},
+  provenance   = {data/other/forms/20260810-tulpule-old-marathi.csv; data/other/forms/raw_data/tulpule_1999/citations.csv.gz},
   jambu_editor = {Aryaman Arora; OpenAI Codex}
 }
 
@@ -1093,11 +1093,19 @@
 
 @book{VPK-Telugu,
   title     = {Māṇḍalika Vṛittipadakōśam (A Telugu Dialect Dictionary of Occupational Vocabularies), Vol. I. Agriculture},
-  author    = {Krishnamurti, Bhadriraju},
-  year      = {1962},
-  publisher = {Hyderabad},
-  note      = {Most of the items from this source were provided by the author. Abbreviated as VPK.},
-  included  = {Yes}
+  author    = {Krishnamurti, Bhadriraju and Donappa, Thoomati},
+  year      = {1974},
+  edition   = {Second},
+  publisher = {Andhra Pradesh Sahitya Akademi},
+  address   = {Hyderabad},
+  url       = {https://archive.org/details/in.ernet.dli.2015.388892},
+  note      = {Editor and compiler Bhadriraju Krishnamurti, assistant editor Thoomati Donappa. First edition 1962, which DEDR quotes as VPK; most of DEDR's items were provided by the author. Page numbers are those of the second edition.},
+  included  = {Yes: the entries of all scanned pages of the dictionary, pp. 1--323 (9,421 entries, 12,171 rows). Pp. 148, 187, 188 and 267 are missing from the scans, and seven pages are cut off at one edge},
+  license   = {In copyright (Andhra Pradesh Sahitya Akademi, no licence stated). Only words, places, cross-references and origins are taken over, with English glosses made for Jambu; the Telugu definitions and the page images are not redistributed},
+  provenance = {data/other/forms/20261231-krishnamurti-vpk-agriculture.csv; data/other/forms/raw_data/vpk_agriculture_1974/README.md; data/other/forms/raw_data/vpk_agriculture_1974/entries.csv; data/other/forms/raw_data/vpk_agriculture_1974/audit.csv; source_checklists/20261231-krishnamurti-vpk-agriculture-review.md; data/dedr/dedr_new.csv},
+  ocr       = {Yes},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{Kitt-Kannada,
@@ -1795,13 +1803,19 @@
 }
 
 @book{singh,
-  author    = {Singh, Maya},
-  title     = {The Panjabi Dictionary},
-  publisher = {Munshi Gulab Singh \& Sons},
-  address   = {Lahore},
-  year      = {1895},
-  url       = {https://dsal.uchicago.edu/dictionaries/singh/},
-  included  = {No}
+  title        = {The {P}anjabi Dictionary},
+  author       = {Singh, Maya},
+  year         = {1895},
+  address      = {Lahore},
+  publisher    = {Munshi Gulab Singh and Sons},
+  url          = {https://dsal.uchicago.edu/dictionaries/singh/},
+  note         = {Digital edition by Digital Dictionaries of South Asia (University of Chicago), compared with a scan of the 1961 reprint (https://archive.org/details/dli.ernet.240991). Words that the book marks (M.) are Multani and stand under Saraiki, (Poṭ.) are Pothohari, and (K.) are from Kangra},
+  license      = {Used by permission via the SARVA project; the saved pages are not redistributed},
+  included     = {The whole dictionary, pp. 1--1221: all 28,874 entries and their compounds; phrases, proverbs and remarks are kept as texts of the headwords},
+  provenance   = {1,221 DSAL pages fetched on 2026-12-31; importer, hand-kept corrections and decisions, and audit: data/other/forms/raw_data/singh_panjabi_1895/; installed data/other/forms/20261231-singh-panjabi.csv. Links to CDIAL are Jambu's; the basis of each is recorded in links.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @mastersthesis{boehm,
@@ -2056,12 +2070,12 @@
 
 @book{CDES,
   author       = {Campbell, Andrew},
-  title        = {A Santali-English Dictionary},
-  year         = {1899},
+  title        = {An English-Santali Dictionary},
+  year         = {1905},
   publisher    = {Santal Mission Press},
   address      = {Pokhuria, Manbhum},
-  pages        = {707},
-  note         = {Source siglum CDES in Rau 2019},
+  pages        = {234},
+  note         = {Source siglum CDES in Rau 2019. His page numbers follow the English alphabet (bone 19, climb 32, eye 67, louse 116, tongue 203, weave 219), so this is the companion volume of the Santali-English Dictionary of 1899 (CSED)},
   included     = {Partial: the Santali reflexes cited by Rau 2019},
   provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; bibliographic identity checked against Glottolog and the Munda bibliography},
   ocr          = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
@@ -2178,8 +2192,9 @@
 @book{CDSE,
   author       = {Campbell, Andrew}, title = {A Santali-English Dictionary}, year = {1899},
   publisher    = {Santal Mission Press}, address = {Pokhuria, Manbhum}, pages = {707},
-  note         = {Variant source siglum CDSE in Rau 2019}, included = {Partial: the cited Santali reflexes},
-  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  note         = {Variant source siglum in Rau 2019, used twice, with pages that do not fit this edition: 171 for dereń ‘a horn’ (p. 128) and 20 for dap̓ ‘to cover’ (p. 120)},
+  included     = {Nothing of its own any more: both words stand with their full entries under CSED},
+  provenance   = {data/munda/rau_2019.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
 }
 
 @misc{GZ63,
@@ -2208,6 +2223,20 @@
   year         = {1930--1950}, publisher = {Superintendent, Government Printing, Bihar and Orissa}, address = {Patna},
   note         = {Source siglum EMV5 in Rau 2019}, included = {Partial: the cited Mundari reflexes},
   provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+}
+
+@misc{jambu2026munda,
+  author       = {{Jambu}},
+  title        = {Proto-Munda forms and sound laws of the Jambu database},
+  year         = {2026},
+  shorthand    = {Jambu 2026},
+  howpublished = {Part of the database},
+  note         = {Not a publication. Forms that Anthropic Claude worked out from the words in Jambu by means of sound laws that a computer applies, for the entries that have no published reconstruction or where the published one does not explain the words. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. The links of words to entries under this source rest on the same laws and on a common meaning},
+  included     = {The accepted forms, and links of words that had no origin. data/reconstructions/README.md says how both were found and how far they can be trusted},
+  provenance   = {data/reconstructions/ (munda.csv, munda-words.csv); reconstructions.py; data/other/forms/etymologies/},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @misc{stampe1985etyma,
@@ -2364,9 +2393,20 @@
 }
 
 @book{CSED,
-  author       = {Campbell, Andrew}, title = {A Santali-English Dictionary}, year = {1899},
-  publisher    = {Santal Mission Press}, address = {Pokhuria, Manbhum}, pages = {707}, note = {Variant source siglum CSED in Rau 2019},
-  included     = {Partial: the cited Santali reflexes}, provenance = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  author       = {Campbell, Andrew},
+  title        = {A Santali-English Dictionary},
+  publisher    = {Santal Mission Press},
+  address      = {Pokhuria, Manbhum},
+  year         = {1899},
+  pages        = {707},
+  url          = {https://archive.org/details/cu31924096339464},
+  note         = {Source siglum CSED in Rau 2019. Pages 677--707 are a supplement with an alphabet of its own},
+  license      = {Public domain},
+  included     = {The whole dictionary, pp. 1--707: 19,497 entries, 24,198 rows. Example sentences and the compounds explained in smaller type are not extracted. 33 words that Rau 2019 cites are linked to his Proto-Munda etyma; two of his citations stay separate},
+  provenance   = {Read by OCR from two scans of different copies, archive.org cu31924096339464 (Cornell) and asantalienglish00campgoog (Harvard), and corrected by hand. Importer, table of records, corrections and audit: data/other/forms/raw_data/campbell_santali_1899/; installed data/other/forms/20261231-campbell-santali.csv; data/munda/rau_2019.csv; data/munda/forms.csv},
+  ocr          = {Yes},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{BSD3,
@@ -2745,6 +2785,7 @@
 @unpublished{mahapatra-gta-ms,
   author       = {Mahapatra, Khageswar},
   title        = {Gta' Word List},
+  year         = {n.d.},
   url          = {http://sealang.net/munda/dictionary/search.pl?caller=database&include=mahapatra0000gta},
   note         = {Unpublished manuscript, Santiniketan, no date; keyed by David Stampe. Structured SEAlang Munda Dictionary snapshot captured 2026-12-31; HTML SHA-256 654a9df1e4fe36d39b39ad4a4f879364fff4a6e7bb1146b11fa4a314b0bb5019; the result page states no separate reuse licence},
   license      = {Not stated; only extracted linguistic facts are installed},
@@ -4992,6 +5033,23 @@
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
+@book{gundert1872,
+  author = {Gundert, Hermann},
+  title = {A {Malayalam} and {English} Dictionary},
+  year = {1872},
+  publisher = {C. Stolz},
+  address = {Mangalore},
+  pagetotal = {xviii + 1116},
+  url = {https://dsal.uchicago.edu/dictionaries/gundert/},
+  note = {Also published by Trübner and Co., London, and the Missionshaus, Basel. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the scan of the book at archive.org},
+  included = {Yes: the dictionary as far as the digital edition has it, pp. 1--1082: 9,291 articles with the words explained inside them. The appendix, pp. 1083--1116, is missing there. Gundert's examples are in the audit only},
+  license = {Text in the public domain (published 1872); DSAL's digital edition is used with permission via the SARVA project},
+  provenance = {data/other/forms/20261231-gundert-malayalam.csv; data/other/forms/etymologies/20261231-gundert-malayalam.csv; data/other/forms/raw_data/gundert_malayalam_1872/README.md; data/other/forms/raw_data/gundert_malayalam_1872/audit.jsonl.gz; data/other/forms/raw_data/gundert_malayalam_1872/corrections.csv; source_checklists/20261231-gundert-malayalam-review.md},
+  ocr = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
 @misc{rekhta-dictionary2026,
   author = {{Rekhta Foundation}},
   title = {Rekhta Dictionary},
@@ -5020,6 +5078,7 @@
 }
 
 @misc{cstt-agriculture-eng-hin-dogri,
+  year = {n.d.},
   author = {{Commission for Scientific and Technical Terminology}},
   title = {Fundamental Glossary of Agriculture: English-Hindi-Dogri},
   publisher = {Government of India},
@@ -5153,6 +5212,7 @@
  jambu_editor = {Aryaman Arora}
 }
 @misc{centralbank-saral-kannada,
+  year = {n.d.},
  author = {{Central Bank of India, Rajbhasha Department}},
  title = {Cent Saral Bhasha E-Learning: Easy Learning of Kannada Language},
  url = {https://www.centralbankofindia.co.in/sites/default/files/कन्नड.pdf},
@@ -5454,6 +5514,7 @@
 }
 
 @misc{keed-abha,
+  author = {{n.a.}},
   title = {Anubhavāmr̥tta},
   year = {1874},
   howpublished = {Vicāra darpaṇa mudraṇaśāle, Bangalore},
@@ -5463,6 +5524,7 @@
 }
 
 @misc{keed-abh-p,
+  year = {n.d.},
   title = {Rāmāyaṇa},
   author = {Nagachandra},
   howpublished = {Manuscript},
@@ -5511,6 +5573,7 @@
 }
 
 @misc{keed-b,
+  author = {{n.a.}},
   title = {Kanarese books, numbered 1 to 5},
   year = {1882-1883},
   howpublished = {Bombay Department of Public Instruction},
@@ -5530,6 +5593,8 @@
 }
 
 @misc{keed-bhn,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Bhārata nighaṇṭu},
   howpublished = {Manuscript},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5548,6 +5613,7 @@
 }
 
 @misc{keed-bp,
+  author = {{n.a.}},
   title = {Basava purāṇa},
   year = {1850},
   howpublished = {Bibliotheca Carnātaka, Mangalore},
@@ -5576,6 +5642,7 @@
 }
 
 @misc{keed-c-bp,
+  author = {{n.a.}},
   title = {Cannabasava purāṇa},
   year = {1851},
   howpublished = {Bibliotheca Carnātaka, Mangalore},
@@ -5595,6 +5662,7 @@
 }
 
 @misc{keed-cpr,
+  year = {n.d.},
   title = {Candraprabha purāṇa},
   author = {Argaḷa deva},
   howpublished = {Manuscript; quoted in revised Kittel 1968},
@@ -5604,6 +5672,8 @@
 }
 
 @misc{keed-ct,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Caturāsya nighaṇṭu},
   howpublished = {Manuscripts I and II; quoted by Kittel},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5641,6 +5711,7 @@
 }
 
 @misc{keed-dhvanyalo,
+  year = {n.d.},
   title = {Dʰvanyāloka},
   author = {Ānandavardʰana},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5649,6 +5720,7 @@
 }
 
 @misc{keed-dp,
+  author = {{n.a.}},
   title = {Dāsapada},
   year = {1850},
   howpublished = {Bibliotheca Carnātaka, Mangalore},
@@ -5668,7 +5740,7 @@
 }
 
 @misc{keed-gai-index,
-  title = {Historical Grammar of Old Kannada},
+  title = {Historical Grammar of Old Kannada (Based Entirely on the {K}annada Inscriptions of the 8th, 9th and 10th Centuries A.D.)},
   author = {Gai, G. S.},
   year = {1946},
   howpublished = {Deccan College, Pune},
@@ -5678,6 +5750,7 @@
 }
 
 @misc{keed-grj,
+  author = {{n.a.}},
   title = {Girijākalyāṇa},
   year = {1886},
   howpublished = {Lakshmivilasa Press, Bangalore},
@@ -5687,6 +5760,7 @@
 }
 
 @misc{keed-gz,
+  author = {{n.a.}},
   title = {Gazetteer of the Bombay Presidency, Vol. XXII},
   year = {1884},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5695,6 +5769,8 @@
 }
 
 @misc{keed-hla,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Ancient Kannada commentary on Halāyudha’s Abhidhānaratnamālā},
   howpublished = {Manuscript},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5713,6 +5789,8 @@
 }
 
 @misc{keed-imp,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Indian Medicinal Plants},
   howpublished = {Volumes and pages as cited in KEED},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5721,6 +5799,7 @@
 }
 
 @misc{keed-j,
+  author = {{n.a.}},
   title = {Jaimini Bhārata},
   year = {1848},
   howpublished = {Bibliotheca Carnātaka, Mangalore; also Kr̥ṣṇarājavilāsa Press 1861 and 1875},
@@ -5740,6 +5819,7 @@
 }
 
 @misc{keed-jns,
+  author = {{n.a.}},
   title = {Jñānasindhu},
   year = {1879},
   howpublished = {Karṇātaka Mudrāksharaśāle Press, Bangalore},
@@ -5749,6 +5829,7 @@
 }
 
 @misc{keed-kavy,
+  year = {n.d.},
   title = {Kāvyāvalōkana},
   author = {Nāgavarma},
   howpublished = {Manuscript},
@@ -5778,6 +5859,7 @@
 }
 
 @misc{keed-kpn,
+  author = {{n.a.}},
   title = {Kannaḍa Sāhitya Pariṣattina Nighaṇṭu},
   year = {1970-1995},
   howpublished = {Kannada Sahitya Parishat, Bangalore; 8 volumes},
@@ -5826,6 +5908,7 @@
 }
 
 @misc{keed-mr,
+  year = {n.d.},
   title = {Nighaṇṭu},
   author = {Maṅgarāja},
   howpublished = {Manuscript},
@@ -5845,6 +5928,8 @@
 }
 
 @misc{keed-nn,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Nānārtharatnākara},
   howpublished = {Manuscript},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5853,6 +5938,8 @@
 }
 
 @misc{keed-nr,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Nācirācīya: commentary on Amarakosha},
   howpublished = {Manuscript},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5881,6 +5968,8 @@
 }
 
 @misc{keed-pra-va,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Prajā Vāṇi},
   howpublished = {Bangalore daily newspaper; issue dates in locators},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5889,6 +5978,8 @@
 }
 
 @misc{keed-prll,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Prabhuliṅgalīlā},
   howpublished = {Manuscript},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5937,6 +6028,7 @@
 }
 
 @misc{keed-rsv,
+  author = {{n.a.}},
   title = {Rājaśēkharavilāsa},
   year = {1866},
   howpublished = {Kr̥ṣṇarājavilāsa Press, Bangalore; manuscript also cited},
@@ -5966,6 +6058,7 @@
 }
 
 @misc{keed-sm,
+  year = {n.d.},
   title = {Śabda mañjari},
   author = {Tōṇṭada Arya},
   howpublished = {Manuscript},
@@ -5975,6 +6068,7 @@
 }
 
 @misc{keed-smd,
+  author = {{n.a.}},
   title = {Śabdamaṇidarpaṇa},
   year = {1872},
   howpublished = {Basel Mission Press, Mangalore},
@@ -5984,6 +6078,7 @@
 }
 
 @misc{keed-smd-dh,
+  author = {{n.a.}},
   title = {Dhātu list of the Śabdamaṇidarpaṇa},
   year = {1897},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -5992,6 +6087,8 @@
 }
 
 @misc{keed-ss,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Śabdasāra},
   howpublished = {Manuscript},
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
@@ -6000,6 +6097,7 @@
 }
 
 @misc{keed-ssv,
+  author = {{n.a.}},
   title = {Śabaraśaṅkaravilāsa},
   year = {1886},
   howpublished = {C. L. S. Press, Bellary; also Grantharatnākara Press, Madras, 1887},
@@ -6029,6 +6127,7 @@
 }
 
 @misc{keed-te,
+  year = {n.d.},
   title = {Telugu-English Dictionary},
   author = {Brown, C. P.},
   howpublished = {Edition unidentified in Kittel; see KEED p. xii footnote 1},
@@ -6038,6 +6137,7 @@
 }
 
 @misc{keed-v,
+  author = {{n.a.}},
   title = {Vr̥ṣabhēndravijaya},
   year = {1875},
   howpublished = {Karnatic Press, Bangalore},
@@ -6053,6 +6153,23 @@
   note = {Bibliographical identification as printed in KEED 2018, pp. ix--xii; cited indirectly through that dictionary.},
   provenance = {KEED auxiliary source catalogue},
   jambu_editor = {Codex}
+}
+
+@book{gwynn1991,
+  author       = {Gwynn, J. P. L.},
+  title        = {A {T}elugu-{E}nglish Dictionary},
+  year         = {1991},
+  address      = {Delhi},
+  publisher    = {Oxford University Press},
+  pagetotal    = {xxiii + 574},
+  note         = {Assisted by J. Venkateswara Sastry. Read in the digital edition of Digital Dictionaries of South Asia (University of Chicago), with its typing errors corrected from the images of the printed pages},
+  url          = {https://dsal.uchicago.edu/dictionaries/gwynn/},
+  license      = {All rights reserved, as DSAL states; digital text used with permission via the SARVA project, and the saved pages are not redistributed},
+  included     = {The whole dictionary, pp. 1--574: 27,673 articles (30,669 rows) and 5,162 texts with its examples},
+  provenance   = {data/other/forms/20261231-gwynn-telugu.csv; data/other/entry_texts/20261231-gwynn-telugu.csv; data/other/forms/etymologies/20261231-gwynn-telugu.csv; data/other/forms/raw_data/gwynn_telugu_1991/README.md; data/other/forms/raw_data/gwynn_telugu_1991/audit.jsonl.gz; data/other/forms/raw_data/gwynn_telugu_1991/corrections.csv},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{uchida-rajapurohit2018,
@@ -6083,6 +6200,23 @@
  note = {Cited as TLex by Arsenault and Abraham; Tamil comparison data, not additional Muduga field attestations.},
  provenance = {Arsenault and Abraham, Tables 4c and 9a},
  jambu_editor = {Codex}
+}
+
+@book{praharaj1931,
+  author = {Praharaj, Gopal Chandra},
+  title = {Pūrṇṇachandra Oṛiā Bhāshākosha: A Lexicon of the Oriya Language},
+  year = {1931--1940},
+  volumes = {7},
+  address = {Cuttack},
+  publisher = {Utkal Sahitya Press},
+  url = {https://dsal.uchicago.edu/dictionaries/praharaj/},
+  note = {Read in the digital edition of the Digital South Asia Library, University of Chicago, with typing errors corrected from the scans at https://archive.org/details/Purnachandra.Odia.Bhashakosha.Complete},
+  included = {Yes: the whole dictionary, all 148,261 entries of the digital edition. Its synonyms from Bengali, Hindi and other languages, its definitions in Odia and its quotations are left out},
+  license = {The scans carry the Public Domain Mark; DSAL's digital edition is used with permission via the SARVA project},
+  provenance = {data/other/forms/20261231-praharaj-odia.csv; data/other/forms/etymologies/20261231-praharaj-odia.csv; data/other/forms/raw_data/praharaj_odia_1931/README.md; data/other/forms/raw_data/praharaj_odia_1931/audit.jsonl.gz; source_checklists/20261231-praharaj-odia-review.md},
+  ocr = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{zoller2023,
@@ -6148,6 +6282,22 @@
   jambu_editor = {Aryaman Arora and OpenAI Codex},
   ocr = {No},
   etymology_provenance = {none}
+}
+
+@book{carter1924,
+  author = {Carter, Charles},
+  title = {A Sinhalese--English Dictionary},
+  year = {1924},
+  address = {Colombo},
+  publisher = {Baptist Missionary Society},
+  url = {https://dsal.uchicago.edu/dictionaries/carter/},
+  note = {Published after the author's death in 1914. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the page images},
+  included = {Yes: the whole book, the dictionary (pp. 1--733) and its appendix of plant names (pp. 734--806): 56,825 articles (63,640 rows). 29 references without a clear target are in the audit only, and so are Carter's Sinhala synonyms},
+  license = {Book published in 1924; DSAL's digital edition is used with permission via the SARVA project},
+  provenance = {data/other/forms/20261231-carter-sinhala.csv; data/other/forms/raw_data/carter_sinhala_1924/README.md; data/other/forms/raw_data/carter_sinhala_1924/audit.jsonl.gz; source_checklists/20261231-carter-sinhala-review.md},
+  ocr = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{sheth1923,
@@ -6506,6 +6656,25 @@
   license = {Publisher site states all rights reserved; only attributed lexical facts are transcribed, not prose definitions or images},
   jambu_editor = {OpenAI Codex},
   ocr = {No}
+}
+
+@book{grierson1932kashmiri,
+  author       = {Grierson, George Abraham},
+  title        = {A Dictionary of the {Kashmiri} Language, Compiled Partly from Materials Left by the Late {Paṇḍit} {Īśvara} {Kaula}},
+  year         = {1932},
+  address      = {Calcutta},
+  publisher    = {Asiatic Society of Bengal},
+  series       = {Bibliotheca Indica},
+  number       = {229},
+  pagetotal    = {xxiii + 1252},
+  url          = {https://dsal.uchicago.edu/dictionaries/grierson/},
+  note         = {Assisted by Mahāmahōpādhyāya Mukundarāma Śāstrī; published in four parts, 1916--1932. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the page images there},
+  license      = {DSAL offers its digital edition under CC BY-NC-ND 2.0, and it is used here with permission via the SARVA project; the package has the text of the articles, not DSAL's pages},
+  included     = {The whole dictionary with its Addenda, pp. 1--1247 of the digital edition: 21,163 articles, read as 43,406 words, forms and phrases, of which 40,668 are installed (56,042 rows). Examples, the {Paṇḍits'} Sanskrit glosses and entries that only refer to another are listed in the audit},
+  provenance   = {data/other/forms/20261231-grierson-kashmiri.csv; data/other/forms/etymologies/20261231-grierson-kashmiri.csv; data/other/forms/raw_data/grierson_kashmiri_1932/README.md; data/other/forms/raw_data/grierson_kashmiri_1932/audit.jsonl.gz; data/other/forms/raw_data/grierson_kashmiri_1932/corrections.csv; data/other/forms/raw_data/grierson_kashmiri_1932/citations.csv.gz},
+  ocr          = {No},
+  etymology_provenance = {source-mapped},
+  jambu_editor = {Aryaman Arora and Anthropic}
 }
 
 @book{grierson1922lsi11,
@@ -7523,6 +7692,7 @@
 }
 
 @incollection{bailey1908sansiglossaries,
+  publisher = {Royal Asiatic Society},
   author = {T. Grahame Bailey},
   title = {Sansi Glossaries},
   year = {1908},
@@ -7533,6 +7703,7 @@
 }
 
 @incollection{bailey1903sansiconnections,
+  publisher = {s.n.},
   author = {T. Grahame Bailey},
   title = {The Sā̃sī Dialect—its Connection with other Dialects},
   year = {1903},
@@ -7678,6 +7849,7 @@
 }
 
 @misc{tropicos,
+  year = {n.d.},
   author = {{Missouri Botanical Garden}},
   title = {Tropicos},
   url = {https://www.tropicos.org/},
@@ -7702,6 +7874,8 @@
 }
 
 @misc{taittiriya_aranyaka_work,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Taittirīya Āraṇyaka},
   url = {https://vedicheritage.gov.in/hi/aranyakas/taittiriya-aranyaka/},
   note = {Work-level identification cited secondarily in Niranjan Chakma (2010), numbered comparison group 48. Edition, date and passage unspecified; primary passage not independently collated. Authority URL supports work identity only},
@@ -7712,6 +7886,8 @@
 }
 
 @misc{caryapada_work,
+  author = {{n.a.}},
+  year = {n.d.},
   title = {Caryāpada},
   url = {https://ci.nii.ac.jp/ncid/BA76055138},
   note = {Work-level identification cited secondarily in Niranjan Chakma (2010), numbered comparison groups 4, 52 and 53. Edition, date and passage unspecified; primary passages not independently collated. Catalogue URL supports work identity only; its edition is not asserted to be Niranjan's source},
@@ -7722,6 +7898,7 @@
 }
 
 @misc{srikrsnakirtana_work,
+  year = {n.d.},
   author = {Baṛu Caṇḍīdāsa},
   title = {Śrīkr̥ṣṇakīrtana},
   url = {https://search.worldcat.org/it/title/singing-the-glory-of-lord-krishna-the-srikrsnakirtana-transl-and-ann-by-mh-klaiman/oclc/251584825},
@@ -7733,6 +7910,7 @@
 }
 
 @misc{ksemendra_brhatkathamanjari_work,
+  year = {n.d.},
   author = {Kṣemendra},
   title = {Bṛhatkathāmañjarī},
   url = {https://search.worldcat.org/title/The-Brihatkathamanjari-of-Kshemendra/oclc/25877968},
@@ -7898,6 +8076,7 @@
 
 
 @misc{powercity_korba_ndc,
+  year = {n.d.},
   author = {{Powercity Korba}},
   title = {The people of {Korba}: Hilly {Korwa}},
   url = {http://www.powercitykorba.com/people.html},
@@ -8495,6 +8674,37 @@
   jambu_editor = {Aryaman Arora and Anthropic}
 }
 
+@book{grierson1885bihar,
+  shorthand    = {BPL},
+  title        = {Bihār Peasant Life: Being a Discursive Catalogue of the Surroundings of the People of That Province},
+  author       = {Grierson, George Abraham},
+  year         = {1885},
+  address      = {Calcutta},
+  publisher    = {Bengal Secretariat Press},
+  url          = {https://archive.org/details/cu31924072688025},
+  license      = {Public domain},
+  included     = {Pages 1--431, the appendix (pp. i--xvii) and the addenda and corrections printed before p. 1: 15,000 mentions of a Bihari word with its meaning, installed as 14,258 rows of a word with one meaning. Words inside proverbs, verses and oaths are left out},
+  provenance   = {Page images of archive.org/details/cu31924072688025 (Cornell University Library, PDF SHA-1 13f983be2cd86c69fb1deada2fde051247c38363), the Devanagari words read by eye and compared with the transliteration and the index; words as a table, importer and audit: data/other/forms/raw_data/grierson_bihar_1885/; installed data/other/forms/20261231-grierson-bihar.csv},
+  ocr          = {Yes},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic}
+}
+
+@book{jukes1900jatki,
+  title        = {Dictionary of the Jatki or Western Panjábi Language},
+  author       = {Jukes, A.},
+  year         = {1900},
+  address      = {Lahore and London},
+  publisher    = {Religious Book and Tract Society; Kegan Paul, Trench, Trübner},
+  url          = {https://archive.org/details/204912920SaraikiDictionary},
+  license      = {Public domain},
+  included     = {Whole dictionary, pp. 1--344: 12,164 entries, installed as 12,456 rows. Left out are 24 headings with the names of the letters and 33 words of a list on the date palm that repeat entries},
+  provenance   = {Page images of archive.org/details/204912920SaraikiDictionary (PDF SHA-1 02c1451d52ed3e413df1ad8a166aea0d51788a64), the headwords read by eye in both scripts, the English text by OCR and corrected by eye; dictionary as a table, importer and audit: data/other/forms/raw_data/jukes_jatki_1900/; installed data/other/forms/20261231-jukes-jatki.csv},
+  ocr          = {Yes},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic}
+}
+
 @misc{wiktionary-20261201,
   title        = {English Wiktionary, database dump of 1 December 2026},
   author       = {Wiktionary, English},
@@ -8523,4 +8733,720 @@
   ocr          = {Yes},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+% Works cited only for the dates of texts, in data/texts/texts.csv; no words are taken from them.
+
+@misc{lugli2023,
+  author       = {Lugli, Ligeia and Galasek-Hul, Bruno and Quiñones, Luis},
+  title        = {Sanskrit Corpus Metadata},
+  year         = {2023},
+  howpublished = {Zenodo},
+  doi          = {10.5281/zenodo.8298107},
+  url          = {https://zenodo.org/records/8298107},
+  license      = {CC BY 4.0}
+}
+
+@incollection{witzel2005,
+  author    = {Witzel, Michael},
+  title     = {Indocentrism: Autochthonous Visions of Ancient {I}ndia},
+  booktitle = {The {I}ndo-{A}ryan Controversy: Evidence and Inference in {I}ndian History},
+  editor    = {Bryant, Edwin F. and Patton, Laurie L.},
+  publisher = {Routledge},
+  address   = {London},
+  year      = {2005},
+  pages     = {341--404}
+}
+
+@book{olivelle1998,
+  author    = {Olivelle, Patrick},
+  title     = {The Early {U}paniṣads: Annotated Text and Translation},
+  publisher = {Oxford University Press},
+  address   = {New York},
+  year      = {1998}
+}
+
+@book{winternitz1927,
+  author    = {Winternitz, Moriz},
+  title     = {A History of {I}ndian Literature},
+  volume    = {1},
+  note      = {Translated by S. Ketkar},
+  publisher = {University of Calcutta},
+  address   = {Calcutta},
+  year      = {1927}
+}
+
+@book{winternitz1933,
+  author    = {Winternitz, Moriz},
+  title     = {A History of {I}ndian Literature, vol. {II}: Buddhist Literature and {J}aina Literature},
+  note      = {Translated by S. Ketkar and H. Kohn},
+  publisher = {University of Calcutta},
+  address   = {Calcutta},
+  year      = {1933}
+}
+
+@book{winternitz1963,
+  author    = {Winternitz, Moriz},
+  title     = {A History of {I}ndian Literature, vol. {III}},
+  note      = {Translated by Subhadra Jha. Part 1, 1963; part 2, 1967},
+  publisher = {Motilal Banarsidass},
+  address   = {Delhi},
+  year      = {1963}
+}
+
+@book{keith1924,
+  author    = {Keith, A. Berriedale},
+  title     = {The {S}anskrit Drama in Its Origin, Development, Theory and Practice},
+  publisher = {Clarendon Press},
+  address   = {Oxford},
+  year      = {1924}
+}
+
+@book{keith1928,
+  author    = {Keith, A. Berriedale},
+  title     = {A History of {S}anskrit Literature},
+  publisher = {Clarendon Press},
+  address   = {Oxford},
+  year      = {1928}
+}
+
+@book{krishnamachariar1937,
+  author    = {Krishnamachariar, M.},
+  title     = {History of Classical {S}anskrit Literature},
+  publisher = {Tirumalai-Tirupati Devasthanams Press},
+  address   = {Madras},
+  year      = {1937}
+}
+
+@book{schubring1962,
+  author    = {Schubring, Walther},
+  title     = {The Doctrine of the {J}ainas: Described after the Old Sources},
+  note      = {Translated by Wolfgang Beurlen},
+  publisher = {Motilal Banarsidass},
+  address   = {Delhi},
+  year      = {1962}
+}
+
+@book{ohira1994,
+  author    = {Ohira, Suzuko},
+  title     = {A Study of the {B}hagavatīsūtra: A Chronological Analysis},
+  publisher = {Prakrit Text Society},
+  address   = {Ahmedabad},
+  year      = {1994}
+}
+
+@book{jain1961,
+  author    = {Jain, Jagdishchandra},
+  title     = {Prākṛt sāhitya kā itihās},
+  publisher = {Chowkhamba Vidyabhawan},
+  address   = {Varanasi},
+  year      = {1961}
+}
+
+@book{mehta1967,
+  author    = {Mehta, Mohanlal},
+  title     = {Jain sāhitya kā bṛhad itihās, vol. 3: Āgamik vyākhyāẽ},
+  publisher = {Parshvanath Vidyashram Shodh Sansthan},
+  address   = {Varanasi},
+  year      = {1967}
+}
+
+@book{mehtakapadia1968,
+  author    = {Mehta, Mohanlal and Kapadia, Hiralal R.},
+  title     = {Jain sāhitya kā bṛhad itihās, vol. 4: Karma-sāhitya va āgamik prakaraṇ},
+  publisher = {Parshvanath Vidyashram Shodh Sansthan},
+  address   = {Varanasi},
+  year      = {1968}
+}
+
+@book{chaudhary1973,
+  author    = {Chaudhary, Gulabchandra},
+  title     = {Jain sāhitya kā bṛhad itihās, vol. 6: Kāvya-sāhitya},
+  publisher = {Parshvanath Vidyashram Shodh Sansthan},
+  address   = {Varanasi},
+  year      = {1973}
+}
+
+@book{geiger1943,
+  author    = {Geiger, Wilhelm},
+  title     = {Pāli Literature and Language},
+  note      = {Translated by Batakrishna Ghosh; cited by section},
+  publisher = {University of Calcutta},
+  address   = {Calcutta},
+  year      = {1943}
+}
+
+@book{vonhinuber1996,
+  author    = {von Hin{\"u}ber, Oskar},
+  title     = {A Handbook of {P}āli Literature},
+  note      = {Cited by section},
+  publisher = {de Gruyter},
+  address   = {Berlin},
+  year      = {1996}
+}
+
+@phdthesis{schlosser2016,
+  author = {Schlosser, Andrea},
+  title  = {On the {B}odhisattva Path in {G}andhāra: Edition of Fragment 4 and 11 from the {B}ajaur Collection of {K}haroṣṭhī Manuscripts},
+  school = {Freie Universit{\"a}t Berlin},
+  year   = {2016},
+  url    = {https://refubium.fu-berlin.de/handle/fub188/4734}
+}
+
+@book{hultzsch1925,
+  author    = {Hultzsch, Eugen},
+  title     = {Inscriptions of {A}soka},
+  series    = {Corpus Inscriptionum Indicarum},
+  volume    = {1},
+  edition   = {New},
+  publisher = {Clarendon Press},
+  address   = {Oxford},
+  year      = {1925}
+}
+
+@book{konow1929,
+  author    = {Konow, Sten},
+  title     = {Kharoshṭhī Inscriptions with the Exception of Those of {A}śoka},
+  series    = {Corpus Inscriptionum Indicarum},
+  volume    = {2, part 1},
+  publisher = {Government of India, Central Publication Branch},
+  address   = {Calcutta},
+  year      = {1929}
+}
+
+@book{burrow1937,
+  author    = {Burrow, Thomas},
+  title     = {The Language of the {K}haroṣṭhi Documents from {C}hinese {T}urkestan},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  year      = {1937}
+}
+
+@book{fleet1888,
+  author    = {Fleet, John Faithfull},
+  title     = {Inscriptions of the Early {G}upta Kings and Their Successors},
+  series    = {Corpus Inscriptionum Indicarum},
+  volume    = {3},
+  publisher = {Superintendent of Government Printing},
+  address   = {Calcutta},
+  year      = {1888}
+}
+
+@book{mirashi1955,
+  author    = {Mirashi, Vasudev Vishnu},
+  title     = {Inscriptions of the {K}alachuri-{C}hedi Era},
+  series    = {Corpus Inscriptionum Indicarum},
+  volume    = {4},
+  publisher = {Government Epigraphist for India},
+  address   = {Ootacamund},
+  year      = {1955}
+}
+
+@book{luders1912,
+  author    = {L{\"u}ders, Heinrich},
+  title     = {A List of {B}rahmi Inscriptions from the Earliest Times to about {A.D.} 400 with the Exception of Those of {A}soka},
+  note      = {Appendix to Epigraphia Indica 10},
+  publisher = {Superintendent of Government Printing},
+  address   = {Calcutta},
+  year      = {1912}
+}
+
+@book{sreenivasachar1940,
+  author    = {Sreenivasachar, P.},
+  title     = {A Corpus of Inscriptions in the Telingana Districts of {H.E.H.} the {N}izam's Dominions, Part {II}},
+  series    = {Hyderabad Archaeological Series},
+  number    = {13},
+  publisher = {Printed at the Baptist Mission Press},
+  address   = {Calcutta},
+  year      = {1940}
+}
+
+@book{mahalingam1940,
+  author    = {Mahalingam, T. V.},
+  title     = {Administration and Social Life under {V}ijayanagar},
+  publisher = {University of Madras},
+  address   = {Madras},
+  year      = {1940}
+}
+
+@book{prasad2007,
+  author    = {Prasad, Pushpa},
+  title     = {Lekhapaddhati: Documents of State and Everyday Life from Ancient and Early Medieval {G}ujarat, 9th to 15th Centuries},
+  publisher = {Oxford University Press},
+  address   = {New Delhi},
+  year      = {2007}
+}
+
+@incollection{kellens1987,
+  author    = {Kellens, Jean},
+  title     = {Avesta i. Survey of the History and Contents of the Book},
+  booktitle = {Encyclop{\ae}dia Iranica},
+  publisher = {Routledge \& Kegan Paul},
+  address   = {London},
+  volume    = {3},
+  pages     = {35--44},
+  year      = {1987},
+  url       = {https://www.iranicaonline.org/articles/avesta-holy-book}
+}
+
+@book{hawley2005,
+  author    = {Hawley, John Stratton},
+  title     = {Three {B}hakti Voices: {M}irabai, {S}urdas, and {K}abir in Their Times and Ours},
+  publisher = {Oxford University Press},
+  address   = {New Delhi},
+  year      = {2005}
+}
+
+@book{keay1920,
+  author    = {Keay, F. E.},
+  title     = {A History of {H}indi Literature},
+  publisher = {Association Press},
+  address   = {Calcutta},
+  year      = {1920}
+}
+
+@book{orr1947,
+  author    = {Orr, W. G.},
+  title     = {A Sixteenth-Century {I}ndian Mystic},
+  publisher = {Lutterworth Press},
+  address   = {London},
+  year      = {1947}
+}
+
+@phdthesis{hastings2002,
+  author = {Hastings, James M.},
+  title  = {Poets, Sants, and Warriors: The {D}adu Panth, Religious Change and Identity Formation in {J}aipur State circa 1562--1860 {CE}},
+  school = {University of Wisconsin-Madison},
+  year   = {2002}
+}
+
+@article{marrewakarwoski2012,
+  author  = {Marrewa Karwoski, Christine},
+  title   = {Paradoxical Authorship: Tracing Authority in the {G}orakhbāṇī},
+  journal = {Acta po{\'e}tica},
+  volume  = {33},
+  number  = {2},
+  pages   = {167--180},
+  year    = {2012}
+}
+
+@book{debruijn2012,
+  author    = {de Bruijn, Thomas},
+  title     = {Ruby in the Dust: Poetry and History in {P}admāvat by the {S}outh {A}sian {S}ufi Poet {M}uḥammad {J}āyasī},
+  publisher = {Leiden University Press},
+  address   = {Leiden},
+  year      = {2012}
+}
+
+@phdthesis{snell1984,
+  author = {Snell, Rupert},
+  title  = {The {``}{C}aurāsī Pada{''}: A {R}ādhāvallabhī Text in Medieval {H}indi},
+  school = {School of Oriental and African Studies, University of London},
+  year   = {1984},
+  url    = {https://eprints.soas.ac.uk/28724}
+}
+
+@phdthesis{friedlander1990,
+  author = {Friedlander, Peter G.},
+  title  = {The Life and Works of {S}ant {R}aidās},
+  school = {School of Oriental and African Studies, University of London},
+  year   = {1990},
+  doi    = {10.25501/SOAS.00029365}
+}
+
+@phdthesis{rosenstein1996,
+  author = {Rosenstein, Ludmila L.},
+  title  = {The Devotional Poetry of {S}vāmī {H}aridās: A Study of Early {B}raj {B}hāṣā Verse},
+  school = {School of Oriental and African Studies, University of London},
+  year   = {1996},
+  doi    = {10.25501/SOAS.00029560}
+}
+
+@phdthesis{entwistle1982,
+  author = {Entwistle, Alan W.},
+  title  = {The {R}āsa māna ke pada of {K}evalarāma: A Medieval {H}indi Text of the Eighth Gaddī of the {V}allabha Sect},
+  school = {School of Oriental and African Studies, University of London},
+  year   = {1982},
+  doi    = {10.25501/SOAS.00034109}
+}
+
+@book{chatterji1926,
+  author    = {Chatterji, Suniti Kumar},
+  title     = {The Origin and Development of the {B}engali Language},
+  publisher = {Calcutta University Press},
+  address   = {Calcutta},
+  year      = {1926}
+}
+
+@book{kannadanighantu1970,
+  editor    = {Narasimhachar, D. L. and Raghavachar, K. V. and Basavaradhya, N.},
+  title     = {Kannaḍa Sāhitya Pariṣattina Kannaḍa Nighaṇṭu},
+  volume    = {1},
+  publisher = {Kannaḍa Sāhitya Pariṣattu},
+  address   = {Bengaluru},
+  year      = {1970},
+  url       = {https://archive.org/details/xHUO_kannada-nighantu-vol.-1-kannada-sahitya-parishat},
+  note      = {Cited for the dates in its list of the works quoted, whose pages are numbered apart from the dictionary}
+}
+
+@book{rice1921,
+  author    = {Rice, Edward P.},
+  title     = {A History of {K}anarese Literature},
+  edition   = {2},
+  series    = {The Heritage of India Series},
+  publisher = {Association Press},
+  address   = {Calcutta},
+  year      = {1921},
+  url       = {https://archive.org/details/cu31924023010188}
+}
+
+@incollection{gippert2003,
+  author    = {Gippert, Jost},
+  title     = {Early {N}ew {P}ersian as a Medium of Spreading {I}slam},
+  booktitle = {Persian Origins: Early {J}udaeo-{P}ersian and the Emergence of {N}ew {P}ersian},
+  editor    = {Paul, Ludwig},
+  publisher = {Harrassowitz},
+  address   = {Wiesbaden},
+  pages     = {31--47},
+  year      = {2003},
+  url       = {https://titus.uni-frankfurt.de/personal/jg/pdf/jg2000l.pdf}
+}
+
+@book{paniker2006,
+  author    = {Paniker, K. Ayyappa},
+  title     = {A Short History of {M}alayalam Literature},
+  publisher = {Information and Public Relations Department, Kerala State},
+  address   = {Thiruvananthapuram},
+  year      = {2006},
+  url       = {https://archive.org/details/ASHORTHISTORYOFMALAYALAMLITERATURE}
+}
+
+@book{kent1950,
+  author    = {Kent, Roland G.},
+  title     = {Old {P}ersian: Grammar, Texts, Lexicon},
+  series    = {American Oriental Series},
+  number    = {33},
+  publisher = {American Oriental Society},
+  address   = {New Haven},
+  year      = {1950},
+  url       = {https://archive.org/details/old-persian-grammar-texts-lexicon}
+}
+
+
+@book{griersonbarnett1920,
+  editor    = {Grierson, George A. and Barnett, Lionel D.},
+  title     = {Lallā-Vākyāni, or The Wise Sayings of {L}al {D}ĕd, a Mystic Poetess of Ancient {K}ashmīr},
+  series    = {Asiatic Society Monographs},
+  number    = {17},
+  publisher = {Royal Asiatic Society},
+  address   = {London},
+  year      = {1920},
+  url       = {https://archive.org/details/in.ernet.dli.2015.174725}
+}
+
+@book{steingrierson1923,
+  author    = {Stein, Aurel and Grierson, George A.},
+  title     = {Hatim's Tales: {K}ashmiri Stories and Songs},
+  series    = {Indian Texts Series},
+  publisher = {John Murray},
+  address   = {London},
+  year      = {1923},
+  url       = {https://archive.org/details/dli.ministry.02518}
+}
+
+@book{grierson1924,
+  editor    = {Grierson, George A.},
+  title     = {The Śiva-Pariṇaya: A Poem in the {K}āshmīrī Language by {K}r̥ṣṇa {R}ājānaka ({R}āzdān)},
+  series    = {Bibliotheca Indica},
+  number    = {224},
+  publisher = {Asiatic Society of Bengal},
+  address   = {Calcutta},
+  year      = {1924},
+  url       = {https://archive.org/details/lrpm_shiva-parinaya-kashmiri-poem-sanskrit-chaya-mukundarama-shastri-by-krishna-},
+  note      = {Issued in parts from 1914 on}
+}
+
+@book{grierson1928,
+  editor    = {Grierson, George A.},
+  title     = {Śrī-Kr̥ṣṇāvatāra-līlā, Composed in {K}āshmīrī by {D}īna-Nātha},
+  series    = {Bibliotheca Indica},
+  publisher = {Asiatic Society of Bengal},
+  address   = {Calcutta},
+  year      = {1928},
+  url       = {https://archive.org/details/in.ernet.dli.2015.24663}
+}
+
+@book{raina1975,
+  editor    = {Raina, Shiben Krishna},
+  title     = {Kaśmīrī Rāmāvatāracarita: Nāgarī Lipyantaraṇ Sahit Hindī Anuvād},
+  publisher = {Bhuvan Vani Trust},
+  address   = {Lucknow},
+  year      = {1975},
+  url       = {https://archive.org/details/pafp-kashmiri-ramavatara-charita-of-kuryagami-shiben-kr}
+}
+
+@book{raina2002,
+  author    = {Raina, Trilokinath},
+  title     = {A History of {K}ashmiri Literature},
+  publisher = {Sahitya Akademi},
+  address   = {New Delhi},
+  year      = {2002},
+  url       = {https://archive.org/details/a-history-of-kashmiri-literature-triloki-nath-raina}
+}
+
+@book{knowles1885,
+  author    = {Knowles, J. Hinton},
+  title     = {A Dictionary of {K}ashmiri Proverbs and Sayings, Explained and Illustrated from the Rich and Interesting Folklore of the Valley},
+  publisher = {Education Society's Press},
+  address   = {Bombay},
+  year      = {1885},
+  url       = {https://archive.org/details/dictionaryofkash00knowrich}
+}
+
+@book{zvelebil1975,
+  author    = {Zvelebil, Kamil V.},
+  title     = {{T}amil Literature},
+  series    = {Handbuch der Orientalistik},
+  number    = {II.2.1},
+  publisher = {E. J. Brill},
+  address   = {Leiden},
+  year      = {1975},
+  url       = {https://archive.org/details/tamil-literature}
+}
+
+@book{arunachalam1970,
+  author    = {Arunachalam, M.},
+  title     = {Tamiḻ ilakkiya varalāṟu: patiṉmūṉṟām nūṟṟāṇṭu},
+  publisher = {Gandhi Vidyalayam},
+  address   = {Tiruchitrambalam},
+  year      = {1970},
+  url       = {https://archive.org/details/tdl.13048-nuul-tmilll-ilkkiy-vrlaarru-ptinnnmuunnnrraam-nuurrrraannttu},
+  note      = {In Tamil; the thirteenth century}
+}
+
+@book{arunachalam1974,
+  author    = {Arunachalam, M.},
+  title     = {An Introduction to the History of {T}amil Literature},
+  publisher = {Gandhi Vidyalayam},
+  address   = {Tiruchitrambalam},
+  year      = {1974},
+  url       = {https://archive.org/details/AnIntroductionToTheHistoryOfTamilLiterature}
+}
+
+@book{arunachalam2005,
+  author    = {Arunachalam, M.},
+  title     = {Tamiḻ ilakkiya varalāṟu, nūṟṟāṇṭu muṟai: 9 mutal 16 varai},
+  publisher = {The Parkar},
+  address   = {Chennai},
+  year      = {2005},
+  url       = {https://archive.org/details/tdl.13047-nuul-tmilll-ilkkiy-vrlaarru-nuurrrraannttu-murrai},
+  note      = {In Tamil; tables of the authors and works of the ninth to sixteenth centuries, with their dates}
+}
+
+@book{arunachalam2005a,
+  author    = {Arunachalam, M.},
+  title     = {Tamiḻ ilakkiya varalāṟu: patiṉāṉkām nūṟṟāṇṭu, 1},
+  publisher = {The Parkar},
+  address   = {Chennai},
+  year      = {2005},
+  url       = {https://archive.org/details/tdl.13051-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaannnkaam-nuurrrraannttu-paakm-1},
+  note      = {In Tamil; the fourteenth century}
+}
+
+@book{arunachalam2005b,
+  author    = {Arunachalam, M.},
+  title     = {Tamiḻ ilakkiya varalāṟu: patiṉaintām nūṟṟāṇṭu},
+  publisher = {The Parkar},
+  address   = {Chennai},
+  year      = {2005},
+  url       = {https://archive.org/details/tdl.13055-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaintaam-nuurrrraannttu},
+  note      = {In Tamil; the fifteenth century. First published in 1969}
+}
+
+@book{arunachalam2005c,
+  author    = {Arunachalam, M.},
+  title     = {Tamiḻ ilakkiya varalāṟu: patiṉāṟām nūṟṟāṇṭu, 1},
+  publisher = {The Parkar},
+  address   = {Chennai},
+  year      = {2005},
+  url       = {https://archive.org/details/tdl.13053-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaarraam-nuurrrraannttu-paakm-1},
+  note      = {In Tamil; the sixteenth century}
+}
+
+@book{arunachalam2005d,
+  author    = {Arunachalam, M.},
+  title     = {Tamiḻ ilakkiya varalāṟu: patiṉāṟām nūṟṟāṇṭu, 3},
+  publisher = {The Parkar},
+  address   = {Chennai},
+  year      = {2005},
+  url       = {https://archive.org/details/tdl.13050-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaarraam-nuurrrraannttu-paakm-3},
+  note      = {In Tamil; the sixteenth century. First published in 1976}
+}
+
+@book{kantaiyapillai1953,
+  author    = {Kantaiyā Piḷḷai, Na. Ci.},
+  title     = {Tamiḻp pulavar akarāti},
+  publisher = {Āciriyar Nūṟpatippuk Kaḻakam},
+  address   = {Chennai},
+  year      = {1953},
+  url       = {https://archive.org/details/tdl.38344-nuul-tmilllp-pulvr-akraati-pulvr-akr-vricai},
+  note      = {In Tamil; a dictionary of Tamil poets}
+}
+
+@book{venkatacami1962,
+  author    = {Vēṅkaṭacāmi, Mayilai Cīṉi.},
+  title     = {Pattoṉpatām nūṟṟāṇṭil Tamiḻ ilakkiyam (1800--1900)},
+  publisher = {Cānti Nūlakam},
+  address   = {Chennai},
+  year      = {1962},
+  url       = {https://archive.org/details/tdl.8135-1800-1900},
+  note      = {In Tamil; Tamil literature in the nineteenth century}
+}
+
+@book{villiyappapillai1900,
+  author    = {Villiyappa Piḷḷai},
+  title     = {Pañcalaṭcaṇat tirumukavilācam},
+  publisher = {I. Rā. Kurucāmik Kōṉār},
+  address   = {Madurai},
+  year      = {1900},
+  url       = {https://tamil.wiki/wiki/பஞ்ச_லட்சணத்_திருமுக_விலாசம்}
+}
+
+@book{ulloor1953,
+  author    = {Parameswara Iyer, Ulloor S.},
+  title     = {Kēraḷa sāhitya caritram},
+  volume    = {1},
+  series    = {Travancore University Series},
+  number    = {30},
+  publisher = {Department of Publications, University of Travancore},
+  address   = {Thiruvananthapuram},
+  year      = {1953},
+  url       = {https://archive.org/details/kerala-sahitya-charitram-vol-1-ulloor-1953-ku},
+  note      = {In Malayalam; history of the literature of Kerala}
+}
+
+@book{ulloor1954,
+  author    = {Parameswara Iyer, Ulloor S.},
+  title     = {Kēraḷa sāhitya caritram},
+  volume    = {2},
+  series    = {Travancore University Series},
+  number    = {30},
+  publisher = {Department of Publications, University of Travancore},
+  address   = {Thiruvananthapuram},
+  year      = {1954},
+  url       = {https://archive.org/details/kerala-sahitya-charitram-vol-2-ulloor-1954-ku},
+  note      = {In Malayalam; history of the literature of Kerala}
+}
+
+@book{ulloor1955,
+  author    = {Parameswara Iyer, Ulloor S.},
+  title     = {Kēraḷa sāhitya caritram},
+  volume    = {3},
+  series    = {Travancore University Series},
+  number    = {30},
+  publisher = {Department of Publications, University of Travancore},
+  address   = {Thiruvananthapuram},
+  year      = {1955},
+  url       = {https://archive.org/details/kerala-sahitya-charitram-vol-3-ulloor-1955-ku},
+  note      = {In Malayalam; history of the literature of Kerala}
+}
+
+@article{divakaran2012,
+  author  = {Divakaran, P. P.},
+  title   = {Birth of Calculus with Special Reference to \emph{Yuktibhāṣā}},
+  journal = {Indian Journal of History of Science},
+  volume  = {47},
+  number  = {4},
+  pages   = {771--832},
+  year    = {2012}
+}
+
+@book{gundert1843,
+  author    = {Gundert, Hermann},
+  title     = {Kēraḷolpatti},
+  publisher = {Basel Mission Press},
+  address   = {Mangalore},
+  year      = {1843},
+  url       = {https://archive.org/details/dli.mal.CiXIV125a},
+  note      = {In Malayalam; the first printed edition of the legendary history of Kerala}
+}
+
+@misc{beuttler1860,
+  author    = {Beuttler, J. G.},
+  title     = {Mr̥gacaritam},
+  year      = {1860},
+  url       = {https://archive.org/details/dli.mal.CiXIV282},
+  note      = {Printed book in Malayalam, on animals. The copy bears no year; the library in Tübingen dates it to about 1860}
+}
+
+@book{rheede1678,
+  author    = {van Reede tot Drakestein, Hendrik},
+  title     = {Hortus {I}ndicus {M}alabaricus},
+  publisher = {van Someren and van Dyck},
+  address   = {Amsterdam},
+  year      = {1678},
+  url       = {https://www.biodiversitylibrary.org/bibliography/707},
+  doi       = {10.5962/bhl.title.707},
+  note      = {In Latin; twelve volumes, 1678--1703}
+}
+
+@book{gamliel2023,
+  author    = {Gamliel, Ophira},
+  title     = {Judaism in South India, 849--1489: Relocating Malabar Jewry},
+  publisher = {Arc Humanities Press},
+  year      = {2023},
+  isbn      = {9781802701715},
+  doi       = {10.1515/9781802701715}
+}
+
+@book{maharana2015,
+  author    = {Maharana, Surendra Kumar},
+  title     = {Oṛiā sāhityara itihāsa},
+  edition   = {3},
+  publisher = {Odisha Book Store},
+  address   = {Cuttack},
+  year      = {2015},
+  isbn      = {81-7400-333-2},
+  url       = {https://archive.org/details/odia-sahityara-itihasa-2015_202302},
+  note      = {In Odia; history of Odia literature. First edition 2001}
+}
+
+@book{tripathi1972,
+  author    = {Tripathi, Kunjabihari},
+  title     = {A Brief History of {O}riya Literature},
+  publisher = {Bijoy Book Store},
+  address   = {Berhampur},
+  year      = {1972},
+  url       = {https://archive.org/details/a-brief-history-of-oriya-literature-1972}
+}
+
+@book{mansinha1962,
+  author    = {Mansinha, Mayadhar},
+  title     = {History of {O}riya Literature},
+  publisher = {Sahitya Akademi},
+  address   = {New Delhi},
+  year      = {1962},
+  url       = {https://archive.org/details/in.gov.ignca.36971}
+}
+
+@book{mazumdar1923,
+  author    = {Mazumdar, B. C.},
+  title     = {Typical Selections from {O}riya Literature},
+  volume    = {2},
+  publisher = {University of Calcutta},
+  address   = {Calcutta},
+  year      = {1923},
+  url       = {https://archive.org/details/wbfk_typical-selections-from-oriya-literature-vol-2-ed-by-b-c-mazumdar-1923-kolkata-university-of-ko}
+}
+
+@book{schimmel1974,
+  author    = {Schimmel, Annemarie},
+  title     = {{S}indhi Literature},
+  series    = {A History of Indian Literature},
+  publisher = {Otto Harrassowitz},
+  address   = {Wiesbaden},
+  year      = {1974},
+  isbn      = {3-447-01560-8},
+  url       = {https://archive.org/details/SindhiLiterature-AnnemarieSchimmel},
+  note      = {Part of volume VIII of the series}
 }

@@ -1,7 +1,7 @@
 # Source ingestion checklist — 20260726-paranavitana-sigiri
 
 - Installed input: `data/other/forms/20260726-paranavitana-sigiri.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: OCR-heavy source, Etymological/comparative source
 - Installed rows: 2874
 - Compiled rows carrying this unit's citation keys: 2743
@@ -257,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -296,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -539,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 

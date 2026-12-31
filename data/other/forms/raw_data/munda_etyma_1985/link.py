@@ -90,7 +90,7 @@ GRAMMAR = set("""st nd rd th first second third person persons singular plural d
  feminine neuter fam subject object possessive possessiv marker suffix affix prefix particle emphatic reflexive two
  three or more both all to the a an of be and in not""".split())
 PRONOUNS = {"i": "I", "me": "I", "my": "I", "mine": "I", "we": "WE", "us": "WE", "our": "WE", "you": "YOU",
-            "thou": "YOU", "thee": "YOU", "thy": "YOU", "thine": "YOU", "your": "YOU", "he": "HE", "she": "HE", "him": "HE",
+            "thou": "YOU", "thee": "YOU", "thy": "YOU", "thine": "YOU", "your": "YOU", "ye": "YOU", "he": "HE", "she": "HE", "him": "HE",
             "his": "HE", "her": "HE", "they": "THEY", "them": "THEY", "their": "THEY", "this": "THIS",
             "these": "THIS", "that": "THAT", "those": "THAT", "who": "WHO", "whom": "WHO", "what": "WHAT",
             "which": "WHAT", "here": "HERE", "there": "THERE"}
@@ -327,6 +327,23 @@ def ipa(form: str) -> str:
     return form.replace("j", "y").replace("ɟ", "j")
 
 
+def rau_words() -> list[tuple[str, str, str]]:
+    """The words that Rau 2019 cites, as (language, etymon, form).
+
+    Where Jambu has the whole dictionary that Rau cites, its entry took the place of his excerpt; links.tsv says which.
+    """
+    with (RAW / "munda_batch_2026/links.tsv").open(encoding="utf-8") as handle:
+        moved = {r["Entry_Key"]: r for r in csv.DictReader(handle, delimiter="\t") if r["Route"] == "rau"}
+    found = []
+    for path in sorted((ROOT / "data/other/forms").glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as handle:
+            found += [(row[0], moved[row[10]]["Parameter_ID"], moved[row[10]]["Rau_Form"])
+                      for row in csv.reader(handle) if len(row) > 10 and row[10] in moved]
+    with (ROOT / "data/munda/forms.csv").open(encoding="utf-8") as handle:
+        found += [tuple(row[:3]) for row in csv.reader(handle)]
+    return list(dict.fromkeys(found))
+
+
 def gather(sets: list[dict]) -> tuple[list[tuple], dict[str, tuple]]:
     """Every cited word as (language, form, gloss, etymon, set, where), and Pinnow's words by Entry_Key.
 
@@ -383,15 +400,14 @@ def gather(sets: list[dict]) -> tuple[list[tuple], dict[str, tuple]]:
     with (ROOT / "data/munda/params.csv").open(encoding="utf-8") as handle:
         for entry, name, _, gloss, *_ in csv.reader(handle):
             rau_names[entry] = gloss
-    with (ROOT / "data/munda/forms.csv").open(encoding="utf-8") as handle:
-        for language, etymon, form, *_ in csv.reader(handle):
-            if language not in MUNDA or "(" in form or (etymon, form) == ("m34", "rimil"):
-                continue        # rimil stands under Rau's *rimil (m117) too
-            target = etymon
-            if language in KHERWARIAN:
-                target = next((e for e in below[etymon] if any(close(bare(form, True), n) for n in names[e][0])), etymon)
-            for spelling in dict.fromkeys((form, ipa(form))):
-                cited.append((language, spelling, rau_names[etymon], target, None, "R"))
+    for language, etymon, form in rau_words():
+        if language not in MUNDA or "(" in form or (etymon, form) == ("m34", "rimil"):
+            continue        # rimil stands under Rau's *rimil (m117) too
+        target = etymon
+        if language in KHERWARIAN:
+            target = next((e for e in below[etymon] if any(close(bare(form, True), n) for n in names[e][0])), etymon)
+        for spelling in dict.fromkeys((form, ipa(form))):
+            cited.append((language, spelling, rau_names[etymon], target, None, "R"))
     return [c for c in cited if c[3] and bare(c[1])], {k: c for k, c in pinnow_set.items() if c[3]}
 
 

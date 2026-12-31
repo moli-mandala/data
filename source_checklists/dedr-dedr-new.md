@@ -1,24 +1,24 @@
 # Source ingestion checklist — dedr-dedr-new
 
 - Installed input: `data/dedr/dedr_new.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 76085
-- Compiled rows carrying this unit's citation keys: 102508
-- Input rows with checked grammatical evidence: 5376
-- Compiled rows with canonical grammatical tags: 30764
+- Installed rows: 76039
+- Compiled rows carrying this unit's citation keys: 102481
+- Input rows with checked grammatical evidence: 5378
+- Compiled rows with canonical grammatical tags: 30821
 - Source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi; 76085 installed records
+- [x] 1. Establish the source and scope — source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi; 76039 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/dedr/parse.py, data/dedr/audit.py, data/dedr/entry_texts.py, data/cross_family.py
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 77 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 76085}; blank forms 0
-- [x] 6. Parse structured linguistic information — 5376 input rows carry checked grammatical evidence; 30764 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 76039}; blank forms 0
+- [x] 6. Parse structured linguistic information — 5378 input rows carry checked grammatical evidence; 30821 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dedr.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,11 +30,10 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 76085 installed records; 102508 compiled citation attestations.
+- Counts: 76039 installed records; 102481 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dedr.txt`.
-- Website errors: DSAL's page text mistypes four article numbers (2187 as 1287, 2188 as 1288, 2885 as 2835, 5382 as 5282). `website_number_corrections` in `data/dedr/abbrevs.py` restores them for 49 records. One garbled Tamil line (1347) is repaired in `source_markup_repairs`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 
@@ -258,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -297,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -540,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 

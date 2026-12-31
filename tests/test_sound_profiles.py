@@ -38,6 +38,7 @@ CHECKED_PROFILE_FILES = {
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
     "minegishi-santali": ["20261231-minegishi-santali.csv"],
+    "campbell-santali": ["20261231-campbell-santali.csv"],
     "mla-sora": ["20261231-donegan-stampe-sora.csv"],
     "mla-gutob": ["20261231-donegan-stampe-gutob.csv"],
     "mla-korku": ["20261231-donegan-stampe-korku.csv"],
@@ -47,7 +48,9 @@ CHECKED_PROFILE_FILES = {
     "munda-living": [f"20261231-{name}-living.csv" for name in ("gutob", "remo", "ho", "sora", "korku")],
     "santali-living": ["20261231-santali-living.csv"],
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
+    "carter-sinhala": ["20261231-carter-sinhala.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
+    "jukes-jatki": ["20261231-jukes-jatki.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
     "sil-bhumij": ["20260914-sil-bhumij.csv"],
@@ -128,7 +131,7 @@ CHECKED_PROFILE_FILES = {
     "sil-pahari-pothwari": ["20260828-sil-pahari-pothwari.csv"],
     "sil-haryanvi": ["20260828-sil-haryanvi.csv"],
     "sil-western-tharu": ["20230530-tharu2.csv"],
-    "sil-koya": ["20260828-sil-koya.csv"],
+    "sil-koya-literal": ["20260828-sil-koya.csv"],
     "sil-kullu": ["20260828-sil-kullu.csv"],
     "sil-bagheli": ["20260828-sil-bagheli.csv"],
     "sil-korwa-kodaku": ["20260828-sil-korwa-kodaku.csv"],
@@ -521,6 +524,9 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("minegishi-santali", "seṃdra", "seṁdra"),
         ("minegishi-santali", "rẽgec˺", "rẽgec'"),
         ("minegishi-santali", "jarwa", "jarva"),
+        ("campbell-santali", "ạ̃ṛic̓", "ə̃ṛic'"),
+        ("campbell-santali", "ḍhiṅkạ", "ḍʰiŋkə"),
+        ("campbell-santali", "ńãwạ̃i", "ñãvə̃i"),
         ("mla-sora", "J[An][r]Am", "ñənrəm"),
         ("mla-sora", "yar-DoG", "yar-ḍoŋ"),
         ("mla-gutob", "me'n", "meʔn"),
@@ -559,6 +565,10 @@ def test_new_profiles_cover_every_installed_source_form():
                     rule = settings.transcription_rule(row[7].split(";")[0].split("[")[0], root / filename, row[0]) or {}
                     column = 5 if rule.get("input") == "phonemic" and row[5] else 2
                     source = unicodedata.normalize("NFC", row[column])
+                    # The build makes a row of each alternant between commas.
+                    key = row[7].split(";")[0].split("[")[0]
+                    if settings.flag(key, "forms", "split_alternates", True) is not False:
+                        source = source.replace(",", "")
                     result = tokenizer(source, column="IPA")
                     assert ("�" in result) == ("�" in source), (
                         filename,

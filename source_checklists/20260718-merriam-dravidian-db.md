@@ -1,10 +1,10 @@
 # Source ingestion checklist — 20260718-merriam-dravidian-db
 
 - Installed input: `data/other/forms/20260718-merriam-dravidian-db.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 6676
-- Compiled rows carrying this unit's citation keys: 7953
+- Compiled rows carrying this unit's citation keys: 7947
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 2
 - Source keys: krishnamurti, merriam2026dravidiandb, starostin2006dravidian
@@ -23,17 +23,16 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_ia_dravidian.py, tests/test_merriam_dravidian_db.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_dravidian_loans.py, tests/test_ia_dravidian.py, tests/test_merriam_dravidian_db.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 6676 installed records; 7953 compiled citation attestations.
-- Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; four records whose numeric DEDR slots do not exist are also retained only in the audit.
-- Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the four absent DEDR slots or the letter-suffix collisions.
-- Corrected numbers: 46 records attributed to Krishnamurti repeat wrong DEDR numbers and are filed under the article that has their form and meaning (`CORRECTED_NUMBERS` in the importer). The citation keeps the upstream number and the audit gives the reason. Other records with doubtful upstream numbers are unchanged.
+- Counts: 6676 installed records; 7947 compiled citation attestations.
+- Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; eight records whose numeric DEDR slots do not exist are also retained only in the audit.
+- Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the eight absent DEDR slots or the letter-suffix collisions.
 - Transcription: `conversion/merriam-reconstruction.txt` identity-preserves the source's mixed Starostin, Krishnamurti, and Merriam notation; Original remains diplomatic and display Form receives only the reconstruction marker.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: the Proto-Kurukh–Malto, Proto-South Dravidian I/II, Proto-Central Dravidian, Proto-Northern Dravidian, Proto-South Total Dravidian, and Proto-Dravidian entries cited by `merriam2026dravidiandb`.
@@ -258,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -297,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -540,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 

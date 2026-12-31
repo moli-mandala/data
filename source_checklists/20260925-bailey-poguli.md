@@ -1,7 +1,7 @@
 # Source ingestion checklist — 20260925-bailey-poguli
 
 - Installed input: `data/other/forms/20260925-bailey-poguli.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 460
 - Compiled rows carrying this unit's citation keys: 460
@@ -23,7 +23,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_bailey_baghi_1920.py, tests/test_bailey_bhadrawahi_1908.py, tests/test_bailey_bhadrawahi_full_stage.py, tests/test_bailey_bhalesi_1908.py, tests/test_bailey_bhalesi_full_stage.py, tests/test_bailey_bilaspuri_1920.py, tests/test_bailey_inner_siraji_1908.py, tests/test_bailey_kagani_1920.py, tests/test_bailey_kiunthali_1908.py, tests/test_bailey_kotguru_1908.py, tests/test_bailey_kotguru_full_stage.py, tests/test_bailey_kotkhai_1908.py, tests/test_bailey_kotkhai_full_stage.py, tests/test_bailey_north_jubbal_1920.py, tests/test_bailey_outer_siraji_1908.py, tests/test_bailey_outer_siraji_full_stage.py, tests/test_bailey_padari_1908.py, tests/test_bailey_padari_full_stage.py, tests/test_bailey_poguli_1908.py, tests/test_bailey_poguli_full_stage.py, tests/test_bailey_rambani_1908.py, tests/test_bailey_rambani_full_stage.py, tests/test_bailey_rampur_1920.py, tests/test_bailey_rohru_1920.py, tests/test_bailey_sainji_1908.py, tests/test_bailey_sainji_full_stage.py, tests/test_bailey_surkhuli_1920.py, tests/test_bailey_surkhuli_whole_recovery.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_bailey_bhadrawahi_1908.py, tests/test_bailey_bhadrawahi_full_stage.py, tests/test_bailey_bhalesi_1908.py, tests/test_bailey_bhalesi_full_stage.py, tests/test_bailey_bilaspuri_1920.py, tests/test_bailey_bilaspuri_whole_recovery.py, tests/test_bailey_inner_siraji_1908.py, tests/test_bailey_kagani_1920.py, tests/test_bailey_kagani_installed_whole.py, tests/test_bailey_kagani_revision2.py, tests/test_bailey_kagani_whole_proposal.py, tests/test_bailey_kiunthali_1908.py, tests/test_bailey_kotguru_1908.py, tests/test_bailey_kotguru_full_stage.py, tests/test_bailey_kotkhai_1908.py, tests/test_bailey_kotkhai_full_stage.py, tests/test_bailey_north_jubbal_1920.py, tests/test_bailey_north_jubbal_reviewed_preview.py, tests/test_bailey_north_jubbal_whole_preview.py, tests/test_bailey_outer_siraji_1908.py, tests/test_bailey_outer_siraji_full_stage.py, tests/test_bailey_padari_1908.py, tests/test_bailey_padari_full_stage.py, tests/test_bailey_paired_installed_whole.py, tests/test_bailey_poguli_1908.py, tests/test_bailey_poguli_full_stage.py, tests/test_bailey_rambani_1908.py, tests/test_bailey_rambani_full_stage.py, tests/test_bailey_rampur_baghi_whole_recovery.py, tests/test_bailey_rohru_1920.py, tests/test_bailey_rohru_whole_recovery.py, tests/test_bailey_sainji_1908.py, tests/test_bailey_sainji_full_stage.py, tests/test_bailey_surkhuli_1920.py, tests/test_bailey_surkhuli_whole_recovery.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
@@ -257,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -296,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -539,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 

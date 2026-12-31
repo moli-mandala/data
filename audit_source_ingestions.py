@@ -1082,6 +1082,22 @@ CORE_REVIEW_FILES = {
     },
 }
 
+CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
+    "importers": ["data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/parse.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/rows.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/cdial.py"],
+    "audits": ["data/other/forms/raw_data/grierson_kashmiri_1932/audit.jsonl.gz",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/corrections.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/cdial-links.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/sample-review.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/report.json"],
+    "tests": ["tests/test_koshur_1932.py"],
+    "profiles": ["conversion/grierson-kashmiri.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',
@@ -1115,6 +1131,19 @@ CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/ra
                          'profiles': ['conversion/sil-dhurwa-2021.txt'],
                          'addenda': ['Survey wordlists or comparative tables', 'OCR-heavy source']}})
 
+CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
+    "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
+                  "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
+    "audits": ["data/other/forms/raw_data/singh_panjabi_1895/audit.csv.xz",
+               "data/other/forms/raw_data/singh_panjabi_1895/links.csv",
+               "data/other/forms/raw_data/singh_panjabi_1895/manifest.json",
+               "data/other/forms/raw_data/singh_panjabi_1895/sample-review.csv"],
+    "tests": ["tests/test_singh_panjabi_1895.py"],
+    "profiles": ["conversion/singh.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20260914-sheth"] = {
     "importers": ["data/other/forms/raw_data/sheth.py",
                   "data/other/forms/raw_data/sheth_parse.py",
@@ -1130,6 +1159,44 @@ CORE_REVIEW_FILES["20260914-sheth"] = {
     "tests": ["tests/test_sheth_parser.py", "tests/test_sheth_integration.py",
               "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py"],
     "profiles": ["conversion/sheth-ddsa.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
+    "importers": ["data/other/forms/raw_data/jukes_jatki_1900/import_source.py"],
+    "audits": ["data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
+               "data/other/forms/raw_data/jukes_jatki_1900/corrections.csv",
+               "data/other/forms/raw_data/jukes_jatki_1900/manifest.json",
+               "data/other/forms/raw_data/jukes_jatki_1900/sample.csv"],
+    "tests": ["tests/test_jukes_jatki.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/jukes-jatki.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
+    "importers": ["data/other/forms/raw_data/grierson_bihar_1885/import_source.py"],
+    "audits": ["data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
+               "data/other/forms/raw_data/grierson_bihar_1885/corrections.csv",
+               "data/other/forms/raw_data/grierson_bihar_1885/manifest.json",
+               "data/other/forms/raw_data/grierson_bihar_1885/sample.csv"],
+    "tests": ["tests/test_bihar_peasant_life.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
+CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
+    "importers": ["data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
+                  "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",
+                  "data/other/forms/raw_data/carter_sinhala_1924/carter_parse.py",
+                  "data/other/forms/raw_data/carter_sinhala_1924/sinhala.py"],
+    "audits": ["data/other/forms/raw_data/carter_sinhala_1924/audit.jsonl.gz",
+               "data/other/forms/raw_data/carter_sinhala_1924/report.json",
+               "data/other/forms/raw_data/carter_sinhala_1924/pages.tsv",
+               "data/other/forms/raw_data/carter_sinhala_1924/spellings.tsv",
+               "data/other/forms/raw_data/carter_sinhala_1924/repairs.tsv",
+               "data/other/forms/raw_data/carter_sinhala_1924/sample.tsv"],
+    "tests": ["tests/test_carter_sinhala_1924.py"],
+    "profiles": ["conversion/carter-sinhala.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
@@ -1223,6 +1290,8 @@ UNIT_ADDENDA = {
 UNIT_PRIMARY_SOURCES = {
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
+    # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).
+    "20230403-arora": {"arora", "mcgregor"},
 }
 
 PINNED_LEGACY_UNITS = {
@@ -3254,9 +3323,18 @@ def render_installed_record_audit(units: list[Unit]) -> bytes:
     return compressed.getvalue()
 
 
-def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
+def split_at_last_rebuild(units: list[Unit]) -> tuple[list[Unit], list[Unit]]:
+    """The units that the last rebuild of the tables knew, and the sources added since then.
+
+    A rebuild writes the manifest with every unit. A source that it does not list has no rows in
+    cldf/, no line in references.csv and no checklist until the next rebuild writes them.
+    """
+    listed = {unit["id"] for unit in json.loads(MANIFEST.read_text(encoding="utf-8"))["units"]}
+    return [unit for unit in units if unit.id in listed], [unit for unit in units if unit.id not in listed]
+
+
+def render_outputs(units: list[Unit]) -> dict[Path, bytes]:
     master = MASTER.read_text(encoding="utf-8")
-    units = build_units()
     outputs = {
         OUTPUT_DIR / f"{unit.id}.md": render_unit(unit, master).encode("utf-8")
         for unit in units
@@ -3269,7 +3347,12 @@ def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
     outputs[MANIFEST] = (
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ).encode("utf-8")
-    return units, outputs
+    return outputs
+
+
+def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
+    units = build_units()
+    return units, render_outputs(units)
 
 
 def write_outputs(outputs: dict[Path, bytes]) -> None:

@@ -1,32 +1,12 @@
-# Peterson et al. 2024 Turi: whole-source stage, 2026-09-27
-
-Installed source stage: **648 rows** — 246 Appendix 1, 370 grammar/text, and 32 historical attestations. This is not full-pipeline or browser certification.
-
-All 42 original pages (printed 261–302) are accounted for. The applicable checklist addenda are grammar/interlinear, glossary/comparative table, and native PDF extraction. Native glyph/text extraction and original-page visual checks supplied the transcription; OCR was not used. The CC-BY-4.0 publisher source and exact snapshot remain in the historical manifest.
-
-The 546-unit audit preserves all 275 Appendix records, all numbered examples 1–62 (including both complete texts and their aligned words), grammatical tables and inline lexical evidence. Audit status counts: `{"comparison_unassigned": 4, "documentary_name": 5, "emitted": 229, "foreign_control": 20, "historical_editorial_evidence": 2, "ingested": 224, "phonological_inventory": 5, "reconstructed_analysis": 2, "structural_blank": 2, "unelicited": 51, "zero_morphology_evidence_only": 2}`. The 51 unelicited Appendix cells remain audit-only. Foreign controls, unassigned comparisons, reconstructed analyses, phonological inventories and documentary names are explicitly accounted, not promoted to target forms. Exact complete-analysis reuse merges 69 attestations while retaining their unit keys and citations. There are 16 rows with explicit uncertainty.
-
-Printed analysis conflicts (including source gloss/analysis errors), uncertain historical readings, excerpt boundaries and locality scope remain qualified in Notes/audit. Whole expressions are distinguished from ellipsis excerpts. No unattested donor or etymological edges are inferred; 12 explicit source variant links are closed locally.
-
-All 246 legacy keys, literal forms, IPA and fields before Tags are preserved. Forty-seven legacy rows receive source-supported additive tags. New grammar and historical profiles are distinct: the grammar profile follows documented house transcription; historical notation is preserved literally. No IPA is invented for new rows. Jharkhandi Turi is registered under Turi with no inferred coordinates, distinct from Odisha and historical sites.
-
-The immutable revision4 proposal and original failed revisions are retained. Independent final audit passed **20/20 units (48 rows)** plus eight targeted previous failures. Approval pins the final manifest. Canonical CSVs are byte-identical to approved rows. The separate `installation-overlay/manifest.json` pins the guarded coordinator, historical importer delegation and three YAML routes; there is exactly one citation definition. Repeated regeneration cannot restore the old Appendix-only tags.
-
-Validation: focused actual canonical parser/profile checks preserve every Original, IPA, key and tag; all dialect tags/citations resolve, variant targets close, and repeated installation is idempotent. See `installed-validation-20260927.json` for exact hashes and test evidence, and `root-installed-byte-review-20260927.json` for independent byte verification.
-
-Deferred by explicit user constraint: full CLDF/data build, compiled graph/reference refresh, full suite, database generation and browser QA. No publication or deployment occurred. Representative source keys (not newly verified app entries): `peterson2024turi:p270:inline:to-monkeys`, `peterson2024turi:p298:example:45:word4`, `peterson2024turi:p276:example:29:whole`.
-
-## Historical generated checklist (2026-09-26; superseded source scope)
-
 # Source ingestion checklist — 20260921-peterson-turi
 
 - Installed input: `data/other/forms/20260921-peterson-turi.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 246
-- Compiled rows carrying this unit's citation keys: 246
-- Input rows with checked grammatical evidence: 3
-- Compiled rows with canonical grammatical tags: 3
+- Compiled rows carrying this unit's citation keys: 648
+- Input rows with checked grammatical evidence: 48
+- Compiled rows with canonical grammatical tags: 400
 - Source keys: peterson2024turi
 
 ## Retrospective gate assessment
@@ -38,19 +18,19 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 246 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 246}; blank forms 0
-- [x] 6. Parse structured linguistic information — 3 input rows carry checked grammatical evidence; 3 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 48 input rows carry checked grammatical evidence; 400 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/peterson-turi.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_peterson_turi.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_peterson_turi.py, tests/test_peterson_turi_revision2.py, tests/test_peterson_turi_revision3.py, tests/test_peterson_turi_revision4.py, tests/test_peterson_turi_whole_installed.py, tests/test_peterson_turi_whole_proposal.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 246 installed records; 246 compiled citation attestations.
+- Counts: 246 installed records; 648 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/peterson-turi.txt`.
@@ -277,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -316,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -559,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 
