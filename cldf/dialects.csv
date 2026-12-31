@@ -105,7 +105,7 @@ tagin_taliha,dialect:Tagin:tagin_taliha:Taliha,Tagin,tagin_taliha,Taliha,tagi124
 tagin_maskia,dialect:Tagin:tagin_maskia:Maskia,Tagin,tagin_maskia,Maskia,tagi1241,28.13,94.08,Other,"Maskia, Upper Subansiri district, Arunachal Pradesh",C
 tagin_takseng,dialect:Tagin:tagin_takseng:Takseng,Tagin,tagin_takseng,Takseng,tagi1241,28.37481,93.24366,Other,"Takseng, Upper Subansiri district, Arunachal Pradesh",C
 nyishi_chimpu,dialect:Nyishi:nyishi_chimpu:Chimpu,Nyishi,nyishi_chimpu,Chimpu,nyis1236,27.0854415,93.5954706,Other,"Chimpu, Papum Pare district, Arunachal Pradesh",C
-add,dialect:Md:add:Addu,Md,add,Addu,dhiv1236,0.6333,73.1667,Insular,"Addu, Maldives",C
+add,dialect:Md:add:Addu,Md,add,Addu,dhiv1236,-0.6333,73.1667,Insular,"Addu, Maldives",C
 al,dialect:Pas:al:Alashai,Pas,al,Alashai,nort2665,34.95,69.76,Pashai,"Alashai, Afghanistan",C
 ames,dialect:Wg:ames:Amesdes,Wg,ames,Amesdes,waig1243,35.1635119,70.9237647,Nuristani,"Amesdes, Afghanistan",B
 amg,dialect:Pk:amg:Ardhamagadhi,Pk,amg,Ardhamagadhi,maha1305,25.4,84.5,MIA,"Ardhamagadhi, India (approximate historical reference point)",C
@@ -149,7 +149,7 @@ dh,dialect:As:dh:Dhauli,As,dh,Dhauli,maha1305,20.192372,85.839489,MIA,"Dhauli, I
 dr,dialect:Sh:dr:Dras,Sh,dr,Dras,shin1264,34.430718,75.751684,Shinaic,"Dras, Pakistan",C
 EMIA,dialect:MIA:EMIA:Eastern,MIA,EMIA,Eastern,maha1305,25.5941,85.1376,MIA,"Eastern, India (approximate historical reference point)",C
 eng,dialect:RomWel:eng:English,RomWel,eng,English,wels1246,52.3555,-1.1743,Migratory,"England, United Kingdom (comparative-language label in the Romani source)",C
-fuv,dialect:Md:fuv:Fuvahmulah,Md,fuv,Fuvahmulah,dhiv1236,0.2984,73.4269,Insular,"Fuvahmulah, Maldives",C
+fuv,dialect:Md:fuv:Fuvahmulah,Md,fuv,Fuvahmulah,dhiv1236,-0.2984,73.4269,Insular,"Fuvahmulah, Maldives",C
 pottangi,dialect:Gadaba:pottangi:Pottangi,Gadaba,pottangi,Pottangi,mudh1235,18.5685,82.9757,C. Dravidian,"Pottangi, India",C
 Gahorabad,dialect:Sh:Gahorabad:Chilas%20%28Gahorabad%29,Sh,Gahorabad,Chilas (Gahorabad),chil1277,35.525780,74.085644,Shinaic,"Chilas (Gahorabad), Pakistan",C
 gav,dialect:As:gav:Gavimath,As,gav,Gavimath,maha1305,15.3372926,76.1621377,MIA,"Gavimath, India (historical inscription site or regional label)",C
@@ -1035,6 +1035,14 @@ beine_prg,dialect:Gondi:beine_prg:Chindwara%20%28prg%29,Gondi,beine_prg,Chindwar
 beine_psh,dialect:Gondi:beine_psh:Mandla%20%28Parsi%20Gondi%2C%20psh%29,Gondi,beine_psh,"Mandla (Parsi Gondi, psh)",,22.597922,80.371385,S. Dravidian II,"Parsi Gondi from Mandla Tehsil, Mandla District, Madhya Pradesh; Beine (1994) survey site psh; Glottolog subgroup per Rama et al. (2017): Northwest Gondi > Northern Gondi",B
 beine_rui,dialect:Gondi:beine_rui:Rui%20%28Koitur%20Gondi%2C%20rui%29,Gondi,beine_rui,"Rui (Koitur Gondi, rui)",,20.166887,78.058774,S. Dravidian II,"Koitur Gondi from Rui, Yavatmal Taluk, Yavatmal District, Maharashtra; Beine (1994) survey site rui; Glottolog subgroup per Rama et al. (2017): Northwest Gondi > Southern Gondi",B
 mald,dialect:Md:mald:Maldivian,Md,mald,Maldivian,dhiv1236,1.93,73.54,Insular,Maldives,C
+dhivehi_minicoy,dialect:Md:dhivehi_minicoy:Minicoy,Md,dhivehi_minicoy,Minicoy,dhiv1236,8.2890,73.0617,Insular,"Minicoy (Maliku), Lakshadweep, India",C
+dhivehi_hadhdhunmathi,dialect:Md:dhivehi_hadhdhunmathi:Hadhdhunmathi,Md,dhivehi_hadhdhunmathi,Hadhdhunmathi,dhiv1236,1.8333,73.5000,Insular,"Hadhdhunmathi (Laamu) Atoll, Maldives",C
+dhivehi_kolhumadulu,dialect:Md:dhivehi_kolhumadulu:Kolhumadulu,Md,dhivehi_kolhumadulu,Kolhumadulu,dhiv1236,2.3667,73.1167,Insular,"Kolhumadulu (Thaa) Atoll, Maldives",C
+dhivehi_mulaku,dialect:Md:dhivehi_mulaku:Mulaku,Md,dhivehi_mulaku,Mulaku,dhiv1236,3.0167,73.4667,Insular,"Mulaku (Meemu) Atoll, Maldives",C
+dhivehi_felidhu,dialect:Md:dhivehi_felidhu:Felidhu,Md,dhivehi_felidhu,Felidhu,dhiv1236,3.4719,73.5469,Insular,"Felidhu (Vaavu) Atoll, Maldives",C
+dhivehi_south_maalhosmadulu,dialect:Md:dhivehi_south_maalhosmadulu:South%20Maalhosmadulu,Md,dhivehi_south_maalhosmadulu,South Maalhosmadulu,dhiv1236,5.1333,72.9500,Insular,"South Maalhosmadulu (Baa) Atoll, Maldives",C
+dhivehi_lhaviyani,dialect:Md:dhivehi_lhaviyani:Lhaviyani,Md,dhivehi_lhaviyani,Lhaviyani,dhiv1236,5.3833,73.4833,Insular,"Lhaviyani (Faadhippolhu) Atoll, Maldives",C
+dhivehi_thiladhunmathi,dialect:Md:dhivehi_thiladhunmathi:Thiladhunmathi,Md,dhivehi_thiladhunmathi,Thiladhunmathi,dhiv1236,6.6110,72.9530,Insular,"Thiladhunmathi Atoll, Maldives",C
 Koh,dialect:Mai:Koh:Kohistani,Mai,Koh,Kohistani,indu1241,35.34,73.02,Kohistani,"Indus Kohistan, Khyber Pakhtunkhwa, Pakistan",C
 Kand,dialect:Mai:Kand:Kandia,Mai,Kand,Kandia,indu1241,35.4704725,73.1558797,Kohistani,"Kandia Valley, Indus Kohistan, Khyber Pakhtunkhwa, Pakistan",B
 bang,dialect:kaithal:bang:Bangru,kaithal,bang,Bangru,hary1238,29.3,76.3,W. Hindi,"Bangar, Haryana, India",C
