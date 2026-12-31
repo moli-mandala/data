@@ -105,6 +105,16 @@ def test_an_accepted_form_comes_before_every_other_tier():
     assert decisions["d3"]["Source"].endswith("starostin2006dravidian")
 
 
+def test_an_accepted_form_is_found_by_the_spelling_of_its_source():
+    # the second stem of Starostin's *ar_- (*-d_-) stands in the notes, so the shown form is shorter
+    entry = {"ID": "d315", "Language_ID": "PDr", "Name": ""}
+    row = form("m", "d315", "PDr", "*ar_-", "merriam2026dravidiandb[record 335];starostin2006dravidian")
+    row["Original"] = "ar_- (*-d_-)"
+    choice = {"Form": "*aṯ-", "Printed": "*ar_- (*-d_-)", "Source": "starostin2006dravidian"}
+    decisions = select_pdr_headwords([entry], {"d315": [row]}, {"d315": choice})
+    assert entry["Name"] == "*aṯ-" and decisions["d315"]["Source_Form_ID"] == "m"
+
+
 def test_no_published_form_is_lost_below_an_accepted_one():
     entry = {"ID": "d1", "Language_ID": "PDr", "Name": "*legacy"}
     with pytest.raises(ValueError, match="would be lost"):

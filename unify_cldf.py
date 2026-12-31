@@ -481,6 +481,11 @@ def is_dedr_entry(p):
     return p.get("Language_ID") == "PDr" and bool(DEDR_PARAMETER_ID.fullmatch(p["ID"]))
 
 
+def spellings(row):
+    """A form as it is shown and as its source prints it, which may have a second stem in brackets."""
+    return {nfc(row.get(column) or "").strip("*- ") for column in ("Form", "Original")}
+
+
 def accepted_pdr_headword(p, group, choice):
     """The form that Aryaman accepted as the head of this DEDR entry (``data/reconstructions/dravidian.csv``).
 
@@ -495,7 +500,7 @@ def accepted_pdr_headword(p, group, choice):
     elif choice:
         row = next((
             row for row in proto
-            if nfc(row["Form"]) == nfc(choice["Printed"]) and choice["Source"] in citation_keys(row["Source"])
+            if nfc(choice["Printed"]).strip("*- ") in spellings(row) and choice["Source"] in citation_keys(row["Source"])
         ), None)
         if row is None:
             raise ValueError(f"{p['ID']}: no Proto-Dravidian form {choice['Printed']} of {choice['Source']}")
@@ -505,8 +510,7 @@ def accepted_pdr_headword(p, group, choice):
         return None
     # The row of the old head may be spelled in Jambu's letters, with the letters of its author beside it.
     old = nfc(p.get("Name", "")).strip("*- ")
-    rows = {nfc(other.get(column) or "").strip("*- ") for other in proto for column in ("Form", "Original")}
-    if old and old not in rows:
+    if old and not any(old in spellings(other) for other in proto):
         raise ValueError(f"{p['ID']}: {p['Name']} has no row of its own and would be lost below {head}")
     return head, row, tier, note
 
