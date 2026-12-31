@@ -24,7 +24,7 @@ REGIONS = {
     "Kaḍ": "Kadattanad", "Er̀": "Eranad", "Weṭṭ": "Vettattunad", "Cher̀": "Cheranad", "Col": "Kolattunad",
     "Malap": "Malappuram", "Mal": "Malabar", "Mpl": "Mappila", "Mapl": "Mappila", "Nasr": "Nasrani",
 }
-USAGE = {                                                             # tags; "" where only a note is written, see SUBJECTS
+USAGE = {                                                             # tags; "" where only a note is written, see SUBJECTS, or nothing ("prov.")
     "po": "poetic", "vu": "colloquial", "coll": "colloquial", "obs": "archaic", "obsol": "archaic", "mod": "modern", "hon": "honorific",
     "loc": "dialectal", "fig": "figurative", "met": "figurative", "obsc": "vulgar", "abusive": "pejorative", "euph": "", "jud": "", "rev": "",
     "med": "", "gram": "", "gramm": "", "astrol": "", "astr": "", "astron": "", "math": "", "phil": "", "superst": "", "epist": "", "doc": "",
@@ -34,7 +34,7 @@ SUBJECTS = {
     "euph": "euphemism", "jud": "in judicial papers", "rev": "revenue term", "med": "medical term", "gram": "grammatical term",
     "gramm": "grammatical term", "astrol": "astrological term", "astr": "astronomical term", "astron": "astronomical term",
     "math": "mathematical term", "phil": "philosophical term", "superst": "superstition", "epist": "in letters", "doc": "in documents",
-    "huntg": "hunters' term", "prov": "in a proverb",
+    "huntg": "hunters' term",
 }
 CAPITAL = ("vu", "po", "obs", "obsol", "mod", "hon", "med", "math", "astr", "jud")      # also at the beginning of a sentence
 USAGE |= {name.capitalize(): USAGE[name] for name in CAPITAL}

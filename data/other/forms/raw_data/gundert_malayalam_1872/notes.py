@@ -9,7 +9,7 @@ from book import Book, Form, Word
 from gloss import Glosses
 from labels import GRAMMAR, REGIONS, SUBJECTS, USAGE
 from malayalam import LETTER
-from words import aksharas, joined, spelled, translit
+from words import aksharas, joined, spelled, translit, written
 
 PLACES = {                                                                 # Jambu's names of the regions, see cldf/dialects.csv
     "North Malabar": "gundert-north-malabar", "South Malabar": "gundert-south-malabar", "Palghat": "gundert-palghat",
@@ -88,9 +88,8 @@ class Notes:
     # ------------------------------------------------------------------ the parts
 
     def _name(self, word: Word, native: str) -> str:
-        """A word of the book in italics; a Sanskrit word that ends in a consonant stays without a vowel."""
-        old = "S" in word.par.languages or bool(word.up and "S" in word.up.par.languages)
-        return f"<i>{translit(joined(native), '' if old and not native.endswith(('ാവ്', 'ാവു')) else 'u')}</i>"
+        """A word of the book in italics."""
+        return f"<i>{written(joined(native), 'S' in word.par.languages or bool(word.up and 'S' in word.up.par.languages))}</i>"
 
     def _words(self, word: Word, text: str) -> list[str]:
         """The words in a reference; a quotation is none."""
@@ -164,8 +163,8 @@ class Notes:
                 continue
             for name, kind, text in sense.places:
                 example = re.search(rf"(?<![\w.]){re.escape(name)}\.[\s,;:(—=]*⟨", sense.text) or re.search(rf"⟩[\s,;:(]*{re.escape(name)}\.", sense.text)
-                if (USAGE.get(name) == "figurative" and kind != "start" or name == "prov") and example:
-                    continue                                               # only the quotation is figurative, or the proverb
+                if name == "prov" or USAGE.get(name) == "figurative" and kind != "start" and example:
+                    continue                                               # the word stands in a proverb; only the quotation is figurative
                 meant = self.glosses.clean(re.sub(r"\s(?:V[12]|[A-Z]{1,4})$", "", text)).strip(" .,;:") if kind == "part" else ""
                 if kind in ("start", "end") or meant and meant == meaning.gloss:
                     said.setdefault(name, []).append(number)
@@ -255,8 +254,9 @@ class Notes:
             if number is not None and name not in named:
                 also.setdefault((number, self._beside(how)), []).append(name)
         notes += [(number, f"{how} {', '.join(names)}") for (number, how), names in also.items()]
-        if word.par.ending:
-            notes.append(("", f"past tense in <i>-{translit(word.par.ending)}</i>"))
+        past = self.book.decision(word, "past")                            # a past tense that is printed in full
+        if past or word.par.ending:
+            notes.append(("", f"past tense <i>{translit(past)}</i>" if past else f"past tense in <i>-{translit(word.par.ending)}</i>"))
         return tags, self._joined(notes)
 
     @staticmethod

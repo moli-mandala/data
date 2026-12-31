@@ -28,6 +28,11 @@ def translit(word: str, final: str = "u") -> str:
     return re.sub("chś|chch|cch", "cch", text)
 
 
+def written(word: str, sanskrit: bool = False) -> str:
+    """The word as Jambu writes it: with the final half-u, but not a Sanskrit stem that ends in a single consonant (ത്വക്)."""
+    return translit(word, "" if sanskrit and re.search(rf"(?<!{VIRAMA})[കചദപഭഷസ]{VIRAMA}$", word) else "u")
+
+
 LATIN = [(re.compile(pattern), right) for pattern, right in (
     ("t\u0301t\u0301", "ṟṟ"), ("r\u0300", "ṟ"), ("R\u0300", "Ṟ"), ("č", "c"), ("Č", "C"), ("ǰ", "j"), ("ń", "ñ"), ("ǹ", "n"), ("ġ", "g"), ("γ", "k"), ("δ", "t"), ("ϰ", "kh"),
     (r"š(?=[ṭṇpn])|(?<=[Kk])š|(?<=r̥)š(?=i)|(?<=[Pp]uru)š|(?<=Ni)š(?=adh)|(?<=Vi)š(?=u\b)|(?<=Pi)š(?=ār)", "ṣ"), ("š", "ś"), ("Š", "Ś"),

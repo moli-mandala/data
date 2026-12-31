@@ -114,8 +114,11 @@ class Glosses:
 
     def spelling(self, word: Word) -> Word | None:
         """The word of which this one is only another spelling: ``⟨കവുങ്ങു⟩ see ⟨കമുങ്ങു⟩``."""
+        if word.run:                                       # ``variant 2``: the key of the word of which the second one here is a spelling
+            key = self.book.decision(word, f"variant {word.run}")
+            return self.book.at(key) if key else None
         decided, meaning = self.book.decision(word, "variant"), self.meaning(word)
-        if decided == "none" or not meaning.target or word.run:
+        if decided == "none" or not meaning.target:
             return None
         if decided == "yes" or meaning.how in ("=", "see") and variant(word.native, meaning.target.native):
             return meaning.target
