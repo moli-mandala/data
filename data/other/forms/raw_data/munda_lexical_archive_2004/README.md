@@ -1,0 +1,35 @@
+# Munda Lexical Archive: Sora, Gutob, Korku, Juang and Remo
+
+Patricia J. Donegan and David Stampe, *Munda Lexical Archive* (2004). Jambu already had the archive's Gorum, Kharia, Gtaʔ and Ho files; this package adds the other five dictionaries. `LICENSE` has the archive's own terms, which allow reuse under the same terms.
+
+The archive's site is offline. Its ASCII files are reprinted in `IndianLexicon.pdf` (<https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf>, 5,111 pages, SHA-256 `b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0`). `extract.py` cuts the five files out of its text layer without OCR. They are the `.txt` files here, with the PDF page numbers as `=== page N`.
+
+| File | PDF pages | Key | Records | Read as entries | Copies | Left out | Rows |
+|---|---|---|---:|---:|---:|---:|---:|
+| Sora | 4333–4651 | `DSSO` | 7,949 | 5,258 | 2,325 | 366 | 6,071 |
+| Gutob | 3458–3603 | `DSGU` | 3,226 | 2,243 | 741 | 242 | 2,558 |
+| Korku | 3964–4101 | `DSKO` | 3,258 | 2,575 | 467 | 216 | 2,913 |
+| Juang | 3604–3812 | `DSJU` | 3,897 | 1,609 | 1,040 | 1,248 | 1,950 |
+| Remo | 4102–4332 | `DSRE` | 4,922 | 1,280 | 976 | 2,666 | 1,449 |
+
+## How a record is read
+
+    <form>(witness),,<variant>(witness) {POS} ``gloss''. |analysis. *comparison. !remark. #1234.
+
+- **Copies.** The archive prints a compound under its own headword and again under each of its parts. The copies have the same number except for its last digit, so they are one entry here, read from the fullest copy.
+- **Left out.** Example sentences (`{S}`), records whose gloss is empty or a placeholder (`X`, `G`, `F`, `di`), and in two files the forms that Jambu has from the original source: `(P)` in Juang is Pinnow 1960, and `(B)` in Remo is Bhattacharya 1968.
+- **Several forms.** Forms joined by commas are variants. `/`, `//`, `\` and `\\` separate a full form from its combining form, and `|` a masculine from a feminine form.
+- **Commentary.** `*…` goes into `Etymology`, `|…` into `Notes` as an analysis, and `??` gives the tag `uncertain`, unless it is only about the layout. The audit keeps each record whole.
+- **Witnesses.** Letters after a form stay in `Notes`. In the Juang file M is Matson 1964, and K and D are the Keonjhar and Dhenkanal dialects in Dasgupta 1978. In the Remo file F is Fernandez 1968 and H is not explained. The Sora file does not explain its letters.
+
+## Letters
+
+Each file has its own sound profile, `conversion/mla-<language>.txt`, because the capitals do not mean the same thing everywhere. The values were not guessed: they come from the articles that the Sora file has on its own letters (PDF pp. 4334–4618), and from words of the other files that SEAlang prints in IPA. For Gutob, 1,824 records could be matched by their numbers. Korku was compared with Girard's list (2,654 words), Remo with Fernandez (359), and Juang with Matson (1,094) and Dasgupta (683).
+
+Some values stay doubtful: Gutob `Y` is shown as *y*, and Sora `+` as ɨ and `U` as *u*.
+
+About 30 words that Rau 2019 cites from these files were in Jambu already, linked to their Proto-Munda etyma. Those rows are unchanged. The new rows are not linked to any etymon.
+
+```sh
+uv run python data/other/forms/raw_data/munda_lexical_archive_2004/import_source.py --install
+```
