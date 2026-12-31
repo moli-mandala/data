@@ -1578,6 +1578,24 @@ Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pag
 [source package](data/other/forms/raw_data/turner_nepali_1931/README.md) and
 [review](source_checklists/20261231-turner-nepali-review.md).
 
+## Singh's *Panjabi Dictionary* (31 December 2026)
+
+`data/other/forms/20261231-singh-panjabi.csv` has the whole of Bhai Maya Singh's *The Panjabi
+Dictionary* (Lahore 1895), read from the digital edition of Digital Dictionaries of South Asia: 36,084
+rows from 28,874 entries, with roman and Gurmukhi spelling. The words that the book marks as Multani,
+Pothohari or Kangra stand under Saraiki, Pothohari and Kangri. Compounds are rows formed from their
+headword; phrases, proverbs and remarks on plants and customs are in the entry texts. Misprints of the
+book and typing errors of the digital text were corrected from a scan and are listed in the package.
+
+7,584 words are linked to CDIAL. Turner took most of his Panjabi words from this book, so a word is
+linked where CDIAL prints the same word with a like meaning; the doubtful cases were read one by one.
+Words that keep the sounds of Sanskrit, and words that Turner marks as loans, are loans here too. 16,340
+rows have no link yet.
+
+Rebuild with `make ingest SOURCE=20261231-singh-panjabi`. See the
+[source package](data/other/forms/raw_data/singh_panjabi_1895/README.md) and
+[review](source_checklists/20261231-singh-panjabi-review.md).
+
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
 `20260914-sil-ho.csv`, `20260914-sil-bhumij.csv`, and `20260914-sil-dhurwa.csv`

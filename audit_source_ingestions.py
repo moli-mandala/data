@@ -1115,6 +1115,19 @@ CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/ra
                          'profiles': ['conversion/sil-dhurwa-2021.txt'],
                          'addenda': ['Survey wordlists or comparative tables', 'OCR-heavy source']}})
 
+CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
+    "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
+                  "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
+    "audits": ["data/other/forms/raw_data/singh_panjabi_1895/audit.csv.xz",
+               "data/other/forms/raw_data/singh_panjabi_1895/links.csv",
+               "data/other/forms/raw_data/singh_panjabi_1895/manifest.json",
+               "data/other/forms/raw_data/singh_panjabi_1895/sample-review.csv"],
+    "tests": ["tests/test_singh_panjabi_1895.py"],
+    "profiles": ["conversion/singh.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20260914-sheth"] = {
     "importers": ["data/other/forms/raw_data/sheth.py",
                   "data/other/forms/raw_data/sheth_parse.py",
@@ -1223,6 +1236,8 @@ UNIT_ADDENDA = {
 UNIT_PRIMARY_SOURCES = {
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
+    # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).
+    "20230403-arora": {"arora", "mcgregor"},
 }
 
 PINNED_LEGACY_UNITS = {
