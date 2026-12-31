@@ -192,16 +192,24 @@ def zone(text: str, i: int, p, opening: bool) -> int:
                 continue
             form = re.match(rf"(?:(&|or|also|and|—|or —|& —|and —)\s*)?((?:(?:[A-Za-z]+\d?\.)\s?)*){M}", rest)
             joined = form and form.group(1)
-            if form and (joined or pending or text[skip(text, 0, " "):i].endswith("⟩,") or re.search(r"⟩\s?,\s*$", text[:i])):
+            if form and joined and "—" in joined and p.refers:         # ``= X. — Y meaning``: a word with a meaning of its own
+                break
+            if form and (joined or pending or re.search(r"⟩\s?,\s*$", text[:i])):
                 tags = form.group(2).strip()
-                known = all(label(t.strip(), 0) for t in re.findall(r"[A-Za-z]+\d?\.", tags))
+                found = [label(t.strip(), 0) for t in re.findall(r"[A-Za-z]+\d?\.", tags)]
                 inner = rest[form.end(2):form.end()].strip(" ⟨⟩")
-                if known and len(inner.split()) <= 2 and not re.search(r"[.=']", inner):
+                foreign = [f[1] for f in found if f and f[0] == "language" and f[1] != "Tdbh"]
+                if foreign or any(f and f[1] == "Tdbh" for f in found) and not re.search(r"⟩\s?,\s*$", text[:i]):
+                    p.origin.append(rest[len(joined or ""):form.end()].strip())      # the word in another language
+                    i, pending = i + form.end(), ""
+                    continue
+                if all(found) and len(inner.split()) <= 3 and not re.search(r"[.=']", inner):
                     how = " ".join(filter(None, ["—" if joined and "—" in joined else "", pending, tags]))
+                    begins = re.match(r"\s*\.?\s*—(?!\s*⟨)", rest[form.end():])      # ⟨തലേ⟩ — for തലേനാൾ beside തലനാൾ
                     for word in re.split(r"\s*[,&]\s*", inner):
                         if word.strip(" —-"):
-                            p.more.append((how + (" —" if word.strip()[0] in "—-" and "—" not in how else ""), word.strip(" —-")))
-                    i, pending = i + form.end(), ""
+                            p.more.append((how + (" —" if word.strip()[0] in "—-" and "—" not in how else ""), word.strip(" —-") + ("—" if begins else "")))
+                    i, pending = i + form.end() + (begins.end() if begins else 0), ""
                     continue
         if re.match(r"&\s?(?!⟨)|and (?=[A-Z][a-z]?\.)|—\s?(?=\()", rest):
             i += re.match(r"&\s?|and |—\s?", rest).end()

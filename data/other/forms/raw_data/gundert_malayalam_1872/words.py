@@ -41,6 +41,18 @@ def last_member(word: str, known) -> int:
     return next((start for start in starts[1:] if is_member(word[start:], known)), 0)
 
 
+def begin(word: str, part: str) -> str:
+    """``word`` with another beginning: തലനാൾ, തലേ — is തലേനാൾ, and പോർക്കൊല്ലി, ശ്രീപോ — is ശ്രീപോർക്കൊല്ലി."""
+    pieces, new = aksharas(word), aksharas(part)
+    letters = lambda piece: re.sub(rf"[{V}{FINAL}]", "", piece)
+    order = sorted(range(min(len(pieces) - 1, len(new) + 1)), key=lambda i: abs(i + 1 - len(new)))
+    for same in (lambda a, b: a == b, lambda a, b: letters(a) == letters(b), lambda a, b: letters(a)[-1] == letters(b)[-1]):
+        for i in order:
+            if same(pieces[i], new[-1]):
+                return part + "".join(pieces[i + 1:])
+    return part + "".join(pieces[len(new):])
+
+
 def complete(word: str, part: str, known, first: str = "") -> str:
     """``part`` with the beginning of ``word`` that it was printed without, or "" when that is not clear.
 
@@ -51,7 +63,7 @@ def complete(word: str, part: str, known, first: str = "") -> str:
     if part in FINAL:                                                   # ഒരുവൻ, — ൾ
         return (bare if bare != word else "".join(pieces[:-1])) + part
     same = next((i for i, (a, b) in enumerate(zip(word, part)) if a != b), min(len(word), len(part)))
-    if same > 1 or same and len(tail) >= len(pieces) - 1 and len(tail) > 1:         # a whole word after all
+    if not re.match(rf"(.){VIRAMA}\1", part) and (same > 1 or same and len(tail) >= len(pieces) - 1 and len(tail) > 1):      # a whole word after all
         return part
     if word[-1] in "ൽൾ" and part[0] in "ലള":                            # ആത്തോൾ, — ലമ്മ
         return bare + part

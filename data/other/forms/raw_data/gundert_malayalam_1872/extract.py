@@ -6,6 +6,7 @@ import csv
 import html
 import re
 import tarfile
+import unicodedata
 from pathlib import Path
 
 from malayalam import repair
@@ -77,6 +78,31 @@ def corrected(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int,
                 raise ValueError(f"{key}: {row['find']!r} stands {texts[key].count(row['find'])} times")
             texts[key] = texts[key].replace(row["find"], row["replace"])
     return texts
+
+
+DONOR = re.compile(r"(?:Ar|P|H|E|Port|Syr|Turk|Heb|Dutch|Fr|Mahr|Dakh|Hind)\.\s?(?:&\s?)?$|^⟦(?:Ar|P|H|E|Port|Syr|Turk|Heb|G)\.")
+
+
+def lettered(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int, int], str]:
+    """Put back the letters that DSAL could not type and gave as ``/?/``, after the list in letters.csv.
+
+    In the romanisation of a Malayalam headword they stay: the script beside it says the same.
+    """
+    with table.open(encoding="utf-8", newline="") as handle:
+        letters = sorted(((row["typed"], row["printed"]) for row in csv.DictReader(handle)), key=lambda r: (-len(r[0]), r[0]))
+    out = {}
+    for key, text in texts.items():
+        text = unicodedata.normalize("NFC", text)
+        if "/?/" in text:
+            parts = re.split(r"(⟦[^⟧]*⟧)", text, maxsplit=1)
+            for i, part in enumerate(parts):
+                if i != 1 or DONOR.search(parts[0][-8:]) or DONOR.search(part):
+                    for typed, printed in letters:
+                        part = part.replace(typed, printed)
+                    parts[i] = part
+            text = "".join(parts)
+        out[key] = text
+    return out
 
 
 def english(text: str) -> str:

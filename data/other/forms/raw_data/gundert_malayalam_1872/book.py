@@ -11,10 +11,11 @@ from pathlib import Path
 import parse
 from labels import GRAMMAR, LANGUAGES, REGIONS, USAGE
 from malayalam import CONSONANTS, LETTER, SIGNS, VIRAMA, transliterate
-from words import complete
+from words import aksharas, begin, complete
 
 KEY = "gundert1872"
 WORD = re.compile(rf"[{LETTER}]+")
+UNLIKELY = re.compile(rf"(.){VIRAMA}\1|[{''.join(SIGNS)}ൻർൽൾൺളഴണങ]|[ങഞണനമ]{VIRAMA}[കഗചജടഡതദപബ]")      # what no word begins with
 PAST = re.compile(r"(?:ച്ചു|ന്നു|ന്തു|ഞ്ഞു|ട്ടു|യ്തു|ണ്ടു|ങ്ങി|ക്കി|റ്റി|ട്ടി|ണ്ടി|ത്തി|ഴുതു|ാൻ|ാൾ|ാർ|ും|േണം|ച്ചാറെ)$")
 VERBS = {"CV", "cv", "C.V", "C. V", "denV", "Den. V", "den V", "v. a", "a. v", "v. n", "n. v", "Inf", "act. V", "freqV", "Freq", "def. V", "defV", "2nd. CV", "2nd CV", "2d CV"}
 
@@ -45,22 +46,24 @@ def skeleton(word: str) -> str:
     return re.sub(r"(.)\1", r"\1", re.sub(r"[aiueoāīūēōr̥̄ ]", lambda m: "r" if m.group(0) == "r" else "", text))
 
 
+GENDER = re.compile(r"(?:[ിീ]|ത്തി|ച്ചി|ിണി|ൾ|ാൾ)$")
+PLURAL = re.compile(r"(?:മാർ|ർ|കൾ|ങ്ങൾ)$")
+ALIKE = [set(pair) for pair in ("cs", "cy", "sy", "rl", "rn", "ḷr", "ḷl", "mv", "mn", "nñ", "pv", "vy", "kv", "ky", "tṭ", "ct", "nl", "nḷ", "ñy", "hk", "ts", "td")]
+
+
 def distance(a: str, b: str) -> int:
+    """How many consonants differ; one that turns into an unlike one counts twice."""
     row = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
         last, row[0] = row[0], i
         for j, y in enumerate(b, 1):
-            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (0 if x == y else 1 if {x, y} in ALIKE else 2))
     return row[-1]
-
-
-GENDER = re.compile(r"(?:[ിീ]|ത്തി|ച്ചി|ിണി|ൾ|ാൾ)$")
-PLURAL = re.compile(r"(?:മാർ|ർ|കൾ|ങ്ങൾ)$")
 
 
 def variant(one: str, other: str) -> bool:
     """Whether two words printed side by side are spellings of one word, not synonyms or a man and a woman."""
-    if one.endswith("ൻ") and (GENDER.search(other) or PLURAL.search(other)):
+    if one[-1] in "ൻർ" and (GENDER.search(other) or PLURAL.search(other)):
         return False
     a, b = skeleton(one), skeleton(other)
     return a[:1] == b[:1] and (a == b or min(len(a), len(b)) > 2 and distance(a, b) <= (2 if min(len(a), len(b)) > 6 else 1))
@@ -190,9 +193,19 @@ class Book:
         stem = word.group or (word.up.native if word.up else "")
         for how, text in [("", form) for form in printed] + ([] if fixed and fixed != "=" else par.more):
             dash = text.startswith("—") or "—" in how
-            text = text.strip("— ")
-            if dash and out and not fixed:
+            starts = text.endswith("—") and out
+            text = self._joined(text.strip("— "))
+            if out and not fixed and not text.startswith(full[0]):
+                dash = dash or UNLIKELY.match(text) or len(aksharas(text)) == 1 and text not in self.known
+            if out and text in parse.PAST and full.endswith("ക"):                         # the past in common speech
+                continue
+            if starts:
+                text = begin(full, text)
+            elif dash and out and not fixed:
                 text = complete(full, text, self.known - {full}, stem) if WORD.fullmatch(text) and WORD.fullmatch(full) else ""
+            if out and not fixed and " " in text and not (text.endswith("ക") and len(text.split()) < 4):
+                word.remarks.append(f"not made a row: {how} {text}".replace("  ", " "))
+                continue
             for form in self._optional(self._joined(text)):
                 if not re.fullmatch(rf"[{LETTER}]+(?: [{LETTER}]+)*", form):
                     if out:
@@ -210,8 +223,8 @@ class Book:
 
     @staticmethod
     def _joined(text: str) -> str:
-        """DSAL's blanks at the line ends of the book: a word cannot begin with a doubled consonant."""
-        return re.sub(rf"\s+(?=(.){VIRAMA}\1|[{''.join(SIGNS)}])", "", text)
+        """DSAL's blanks at the line ends of the book, where the second part cannot begin a word."""
+        return re.sub(rf"(?<=[{LETTER}])\s+(?={UNLIKELY.pattern})", "", text)
 
     @staticmethod
     def _optional(text: str) -> list[str]:
