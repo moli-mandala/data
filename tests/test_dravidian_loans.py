@@ -165,7 +165,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
-    assert count == 6044
+    assert count == 6689
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
@@ -174,6 +174,9 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
         ("sil-kurux", "jinhor", "10434"),  # 'maize'
         ("hockings-badaga", "manasu", "9822"),
         ("hockings-badaga", "pūje", "8317"),  # the noun, not pūjáyati 'honours'
+        ("hockings-badaga", "lajje", "10910"),  # the dictionary compares Skt. lajjā
+        ("bhaskararao-toda", "sōty", "5185"),  # 'caste', with "Skt. jāti" in the meaning
+        ("sircar-ieg", "haṇa", "7715"),
         ("bhaskararao-toda", "sōpm", "12393"),
         ("bhaskararao-toda", "sōpt-", "12393"),  # its oblique stem
         ("grierson-lsi", "bʰaŋgāry", "loan-dbia-234"),  # not in Turner
@@ -184,6 +187,35 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
     # The loan set of Badaga gaddige 'seat' is open: Turner takes the Indo-Aryan word from Dravidian.
     native = {"sāl", "sal", "mahina", "mahīna", "kanḍike", "mamus", "mansal", "gaddige"}
     assert not native & {word for _, word in links}
+
+
+def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
+    came = re.compile(r"Came through (?:Hindi or a neighbouring Indo-Aryan language|Bengali|Nepali); (.+) < (.+)")
+    named = re.compile(r"(?:Not in Turner; .+|The source itself names Sanskrit .+, which Turner does not list); (.+) < (.+)")
+    donors, headwords, elsewhere, count = {}, {}, set(), [0, 0]
+    for row in read_assignments():
+        through = came.fullmatch(row["Notes"]) or named.fullmatch(row["Notes"])
+        if not through:
+            elsewhere |= {row["Etymon_ID"]} if row["Kind"] == "borrowed" else set()
+            continue
+        count[through.re is named] += 1
+        assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "accepted"), row
+        assert re.fullmatch(r"f_[a-z2-7]{13}", row["Etymon_ID"]) and row["Source"], row
+        donors.setdefault(through[1], set()).add(row["Etymon_ID"])
+        headwords.setdefault(row["Etymon_ID"], set()).add(through[2])
+    assert count == [532, 20]
+    assert all(len(words) == 1 for words in headwords.values())
+    for word, hindi, donor in (
+        ("hapta", "hafta", "f_s4nms4eshmvdm"),
+        ("mahina", "mahīnā", "f_n4lkgn2ws3cvw"),
+        ("sal", "sāl", "f_thgcjhj7vr5i2"),
+        ("dupar", "dupahar", "f_pqghvk5xbgj24"),
+        ("garam", "garam", "f_cdko5w5xxg5qg"),
+    ):
+        assert donors[word] == {donor} and headwords[donor] == {hindi}, word
+        assert donor in elsewhere  # the lists of Indo-Aryan languages lead to the same word
+    assert donors["tohoni"] == {"f_sttfx62nfksli"}  # 'elbow', as in the lists of Tharu and Danuwar
+    assert donors["gōpura"] == {"f_so3egiipljxmy"}  # as Kannada gōpura in KEED
 
 
 def loan_set(set_id, donor, decision="loan", uncertain=""):
