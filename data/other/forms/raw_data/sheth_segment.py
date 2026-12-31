@@ -329,6 +329,13 @@ class Citations:
         chars[stop - 1] += ")"
 
 
+# Rare words in brackets that explain a definition or complete a quotation, and name no work.
+BRACKETED = set("""
+उत्सवादि अन्वीयमान गृध्रादि रयणागरसागरं कामभोगा सर्पादि आयुष्य लोच मुणीहिं उत्तराधिकारी करिणो सूबा ण्फे न्ना
+""".split())
+POSTPOSITIONS = {"का", "की", "के", "को", "से", "में", "ने", "पर", "जो", "हो"}
+
+
 def tokenize(markup, works=frozenset(), hindi=None, citations=None):
     """One flat token list; DDSA's element names only decide a token's kind."""
     hindi = hindi or {}
@@ -377,7 +384,7 @@ def tokenize(markup, works=frozenset(), hindi=None, citations=None):
         elif re.match(r"\(?\s*\?", text):
             running(" " + text + " ")
         elif word not in works and not re.search(r"[०-९]|^[^ ]+° ", bare) and (
-                hindi.get(word, 0) > 1 or not word or " " in bare):
+                hindi.get(word, 0) > 1 or not word or " " in bare or bare in BRACKETED):
             add("PAR", text)
         elif bare:
             add("REF", text)
@@ -438,7 +445,12 @@ def tokenize(markup, works=frozenset(), hindi=None, citations=None):
             elif child.name == "etymology":
                 equivalent(text)
             elif child.name == "reference":
-                reference(text)
+                following = re.findall(r"\S+", child.next_sibling) if isinstance(
+                    child.next_sibling, NavigableString) else ()
+                if following and following[0] in POSTPOSITIONS and not re.search("[०-९]", text):
+                    add("PAR", "(" + text.strip("()") + ")")
+                else:
+                    reference(text)
             elif child.name in ("definition", "meaning"):
                 add("D[", "")
                 walk(child)
@@ -533,6 +545,64 @@ REPAIRS = {
     "p635:e21": [("३ नय बिम्बीफल", "३ न. बिम्बीफल")],
     "p510:e12": [("दातृ-कर्तृ क दान", "दातृ-कर्तृक दान")],
     "p645:e45": [("प्रोय, वकृ.", "प्रयो. वकृ.")],
+    "p663:e10": [("१३ पुंय नरकावास", "१३ पुं. नरकावास")],
+    # a stray vowel sign, a word broken without a hyphen, a lost or false quotation mark
+    "p488:e13": [("निका-ृ लना", "निकालना")],
+    "p662:e6": [("दुरित-ॉ नाश", "दुरित-नाश")],
+    "p900:e1": [("छन्द-ृ विशेष", "छन्द-विशेष"), ("लड्\u200eडु", "लड्डु")],
+    "p8:e17": [("ज्ञाताध र्मकथा", "ज्ञाताधर्मकथा")],
+    "p505:e12": [("मनुष्य-जातियाँ; अट्ठारस", "मनुष्य-जातियाँ; ‘अट्ठारस")],
+    "p865:e7": [("सर्वंत; 'चारों तरफ", "सर्वतः, चारों तरफ")],
+    "p885:e15": [("दत्नवाला/?/ कमल", "दलवाला कमल")],
+    "p196:e1": [("समविसमणि-ृ क्खुडाणि", "समविसमणिक्खुडाणि")],
+    # numbers: a digit misread, lost or doubled, a sense number without the stop before it
+    "p5:e14": [("उनसाठ, १९", "उनसाठ, ५९")],
+    "p26:e25": [("आठ, ९८", "आठ, ५८")],
+    "p51:e18": [("शिव, १ महादेव", "शिव, महादेव")],
+    "p143:e8": [("उनहत्तर, ६६", "उनहत्तर, ६९")],
+    "p319:e5": [("१८७ घोड़े", "२१८७ घोड़े")],
+    "p499:e1": [("पंचानबे, ६५", "पंचानबे, ९५")],
+    "p319:e6": [("थैला २ एक", "थैला। २ एक")],
+    "p431:e17": [("चतुर २ पुं.", "चतुर। २ पुं.")],
+    "p787:e2": [("धीर ३ नागर", "धीर। ३ नागर")],
+    "p627:e13": [("४ पुंन मलिन", "५ पुंन. मलिन")],  # printed ४ for the second time
+    "p881:e22": [("वासुदेव।</definition> <definition>९ प्रति", "वासुदेव, ९ प्रति")],
+    # a phrase broken off, doubled or run into its bracket
+    "p47:e33": [("संघ)</reference>। का", "संघ)</reference> का")],
+    "p218:e17": [("(आटा)</reference>। की", "(आटा)</reference> की")],
+    "p95:e1": [("अर्थँ का सूचक अव्यय-<definition>-१", "अर्थों का सूचक अव्यय — <definition>१")],
+    "p132:e15": [("संसंख्या-विशेषख्या- विशेष", "संख्या-विशेष")],
+    "p414:e17": [("(आच)", "(आचा)")],
+    "p143:e21": [("निर्माण करना। करना।", "निर्माण करना।")],
+    "p202:e48": [("ओवग्गिवि करना।", "ओवग्गिवि <reference>(भवि)</reference>।")],
+    "p359:e40": [("</etymology> की एक जाति", "</etymology> मत्स्य की एक जाति")],  # printed "[°मत्स्य] की एक जाति"
+    "p632:e13": [("नामक °पुत्तिआ की एक", "नामक यक्षेन्द्र की एक")],
+    "p413:e29": [("त्यक्त १, १६)।", "त्यक्त <reference>(१, १६)</reference>।")],  # printed without the work
+    "p715:e28": [("[णाया <reference>२", "<reference>(णाया २")],
+    "p10:e16": [("<reference>(°राग)</reference>", "<etymology>°राग</etymology>")],
+    "p10:e37": [("<reference>(°वृष्णि)</reference>", "<etymology>°वृष्णि</etymology>")],
+    "p217:e16": [("कडिल्ल</var> <reference>(दे)</reference> का दूसरा अर्थ", "कडिल्ल (दे) का दूसरा अर्थ</var>")],
+    # punctuation
+    "p47:e5": [("अण्णिज्जमाण; <", "अण्णिज्जमाण <")],
+    "p90:e9": [("संयोग[- रहित", "संयोग-रहित")],
+    "p234:e26": [("क्यों. किस", "क्यों, किस")],
+    "p263:e16": [("संख्या, विशेष", "संख्या विशेष")],
+    "p330:e23": [("संख्या, विशेष", "संख्या विशेष")],
+    "p593:e43": [("वक्र, होना", "वक्र होना")],
+    "p683:e35": [("कर्ता, , सत्य", "कर्ता, सत्य")],
+    "p736:e52": [("°खूँखारना", "खूँखारना")],
+    # quotations
+    "p81:e23": [("'फु'कारपव", "'फुंकारपव")],
+    "p132:e11": [("'सुचिरं' पि", "'सुचिरं पि")],
+    "p161:e24": [("उद्धरिंतो[", "उद्धरिंतो")],
+    "p173:e12": [("उवक्कमिज्जंति' से", "उवक्कमिज्जंति से")],
+    "p207:e12": [("ओहीरंतं ट सीअंत'", "'ओहीरंतं च सीअंत'")],
+    "p299:e29": [("उज्जडो 'गेहो'", "उज्जडो गेहो'")],
+    "p649:e19": [("नियमारं ठवित्तु नियपुत्तें'", "नियभारं ठवित्तु नियपुत्ते")],
+    "p659:e11": [("बहुविहाइं' भोगाइं'", "बहुविहाइं भोगाइं'")],
+    "p753:e23": [("रमंति' ऱाय", "रमंति राय")],
+    "p812:e24": [("विहेड' <reference>(? ट्ठ)</reference> यंता", "विहेड (? ट्ठ) यंता")],
+    "p837:e29": [("अवसिट्ठे", "अविसिट्ठे"), ("संजुअ <reference>( ज्ज)</reference>", "संजुअ (? ज्ज)")],
     # cross-references
     "p283:e34": [("गंठ — ग्रन्थ", "गंठ = ग्रन्थ")],
     "p102:e13": [("आइन्न</var> = <reference>दे तंदु २०", "आइन्न = (दे)</var> <reference>(तंदु २०)")],
@@ -1186,6 +1256,7 @@ p13:e47 अक्कोसितं > अक्कोसिंत
 p14:e16 {°पुष्ठिका} > {°पृष्ठिका}
 p17:e12 बीस > बीज
 p18:e1 {°यशस} > {°यशस्}
+p18:e1 °सिह पुं {°सिंह} > °सिंह पुं {°सिंह}
 p23:e10 {अजय} > {अजेय}
 p24:e38 अघ्यापय् > अध्यापय्
 p25:e21 अज्भोववजइ > अज्झोववज्जइ
@@ -1253,6 +1324,7 @@ p64:e44 वेश्य् > वेशय्
 p65:e9 स्त्रु > स्रु
 p66:e7 अभिवड्ढमो > अभिवड्ढामो
 p66:e47 अभिसंरत > अभिसरंत
+p67:e34 °त्तं > °त्त
 p67:e36 {°+वल्लरि, °री} > {°वल्लरि, °री}
 p68:e1 °विई > °।वई
 p68:e1 °लिय > °।लय
@@ -1334,6 +1406,7 @@ p113:e35 {°घ्र} > {°घ्न}
 p114:e21 आअणणेइ > आअण्णेइ
 p115:e31 °भडंग > °भंडग
 p115:e31 {°क्षिपणी} > {°।क्षेपणी}
+p116:e16 यं वि {°ज} > °य वि {°ज}
 p120:e47 लेपय् > लोपय्
 p121:e13 अ+पद् > आ+पद्
 p121:e15 आवज्जइ > आवज्जई
@@ -1423,6 +1496,7 @@ p189:e7 {उस्त्र} > {उस्र}
 p189:e40 {उच्छवास} > {उच्छ्वास}
 p190:e1 ऊहेंमि > ऊहेमि
 p190:e18 °रिह > °।रह
+p190:e32 °लं > °ल
 p191:e1 °णिउय > °।णउय
 p191:e1 ° त्तरसय > °ुत्तरसय
 p191:e1 °सीइ > °।सीइ
@@ -1490,6 +1564,7 @@ p222:e13 {°वतंस} > {°।वतंस}
 p222:e33 °वड़िसया > °वडिंसया
 p222:e33 {°वतंसक} > {°।वतंसक}
 p222:e33 {°वतंसिका} > {°।वतंसिका}
+p222:e33 °ट्ठं > °ट्ठ
 p223:e33 कम्मामाण > कम्ममाण
 p224:e3 {°वितंसक} > {°।वतंसक}
 p224:e3 °अर > °।अर
@@ -1503,6 +1578,7 @@ p225:e1 °जीव > °।जीव
 p225:e1 {°विषाक} > {°विपाक}
 p226:e1 {°वनभालप्रिय} > {°वनमालप्रिय}
 p226:e26 {कदलि, °लि} > {कदलि, °ली}
+p226:e42 काहँ > काहं
 p228:e33 °धरणट्टाण > °धरणट्ठाण
 p228:e44 करिसंइ > करिसइ
 p229:e22 कलह > कलइ
@@ -1616,6 +1692,7 @@ p311:e1 {°पष्टितम} > {°षष्टितम}
 p312:e44 °पज्जोओ > °पज्जोअ
 p314:e1 {°सवत्सर} > {°संवत्सर}
 p314:e1 °सूबरपासणिया > °सूरपासणिया
+p314:e1 °कत > °कंत
 p314:e2 °विदी > °।वदी
 p314:e2 °उड्ढ > °उडु
 p316:e5 सामाचारो > सामाचारी
@@ -1660,6 +1737,7 @@ p344:e1 {यक्ष्} > {यक्ष}
 p344:e1 {°महभद्र} > {°महाभद्र}
 p344:e1 °मंडलप्रविभक्ति > °मण्डलप्रविभक्ति
 p346:e1 °विवाय > °।ववाय
+p346:e13 °नदण > °नंदण
 p346:e27 {यज्ञ्} > {यज्ञ}
 p346:e27 {°जीय} > {°ज्ञीय}
 p347:e37 °लिय > °।लय
@@ -1676,10 +1754,12 @@ p351:e3 मघ्या > मध्या
 p353:e18 {कणे} > {°कर्ण}
 p354:e4 {ज्ञापयू} > {ज्ञापय्}
 p354:e14 गाम > याम
+p357:e1 °बिब > °बिंब
 p361:e11 युझियव्व > जूझियव्व
 p365:e43 झडाप्पिवि > झडप्पिवि
 p366:e9 झरई > झरइ
 p366:e22 झहहलइ > झलहलइ
+p366:e31 °चिधय > °चिंधय
 p367:e24 झिययामाण > झियायमाण
 p367:e42 झुंज्झंत > झुज्झंत
 p367:e44 झुगुप्स् > जुगुप्स्
@@ -1782,6 +1862,7 @@ p442:e34 °लिय > °।लय
 p443:e2 °चत्वारिशत् > °चत्वारिंशत्
 p445:e1 °मंढण > °मंडण
 p445:e1 {त्रैलोक्क} > {त्रैलोक्य}
+p445:e45 झलार > झालर
 p448:e2 थराथराअमाण > थरथराअमाण
 p448:e6 °कुक्कडियंड > °कुक्कुडियंड
 p449:e15 नृ़प् > तृप्
@@ -1825,6 +1906,7 @@ p481:e44 °सुह > °मुह
 p484:e1 {°श्रा} > {°श्री}
 p484:e1 {°विह} > {°।वह}
 p484:e1 °वह > °।वह
+p484:e1 °वंत्त > °वत्त
 p484:e13 °कुडिस > °कुडिल
 p484:e16 धनुष > धनुष्
 p485:e13 धमधमाअत > धमधमाअंत
@@ -1836,6 +1918,7 @@ p486:e1 {°ध्यानिन} > {°ध्यानिन्}
 p486:e1 {°कथिन} > {°कथिन्}
 p486:e1 °हिगारि > °।हिगारि
 p487:e28 °ख > °रव
+p489:e26 °मंतं > °मंत
 p490:e13 धीराअत > धीराअंत
 p492:e9 {°जङ्ग} > {°जङ्घ}
 p492:e14 वत्ति > वर्ति
@@ -1989,6 +2072,7 @@ p619:e24 प्पडिवदि > प्पडवदि
 p619:e49 प्पंसरंत > प्पसरंत
 p619:e54 प्रसुत > प्रसूत
 p622:e1 {°वत} > {°वत्}
+p622:e1 °वडिंढय > °वड्ढिय
 p622:e15 परिध > परिघ
 p623:e14 पांरभेद्र > पारिभद्र
 p624:e14 फुँसादि > फुँसदि
@@ -2006,6 +2090,7 @@ p635:e4 °लट्ठि > °सट्ठि
 p635:e4 °सत्तारि > °सत्तरि
 p635:e37 {बिडालिका, °स्त्री} > {बिडालिका, °ली}
 p636:e7 °केलीकारक > °कोलीकारक
+p637:e35 °वंतं > °वंत
 p637:e37 बुब्बयइ > बुब्बुयइ
 p638:e4 बुल्लावेमि > बुलावेमि
 p638:e5 बुयाइ > बुयाण
@@ -2079,6 +2164,8 @@ p680:e1 {°सेनकृष्ण} > {°सेनकृष्णा}
 p680:e1 {°सेनुकृष्ण} > {°सेनकृष्ण}
 p680:e1 °निज्जमय > °निज्जामय
 p680:e1 °हिसव > °हिमव
+p680:e1 °मंह > °मह
+p680:e1 चद पुं > °चंद पुं
 p681:e35 °सुर > °।सुर
 p682:e3 °सिंगि > °सिंगी
 p682:e3 °राजा > °राज
@@ -2501,12 +2588,14 @@ def repaired(markup, key):
         markup = repair_joint(markup, key, ring, old, new)
         issues.append(f"joint-vowel-restored:{old}>{new}")
     markup = repair_signs(markup)
+    words = []
     for old, nth, new in DEFINITIONS.get(key, ()):
         found = list(re.finditer(rf"(?<![{DEV}])" + r"(?:-\s+)?".join(old) + rf"(?![{DEV}])", markup))
         if len(found) < nth or not nth and len(found) != 1:
             raise ValueError(f"{key}: {len(found)} times {old}, not one or {nth}")
-        at = found[max(nth, 1) - 1]
-        markup = markup[:at.start()] + new + markup[at.end():]
+        words.append((*found[max(nth, 1) - 1].span(), old, new))
+    for start, end, old, new in sorted(words, reverse=True):
+        markup = markup[:start] + new + markup[end:]
         issues.append(f"definition-corrected:{old}>{new}")
     return markup, issues
 
@@ -2529,8 +2618,7 @@ with (Path(__file__).parent / "sheth_2026" / "joint-vowels.tsv").open(encoding="
 DEFINITIONS = collections.defaultdict(list)
 with (Path(__file__).parent / "sheth_2026" / "definition-words.tsv").open(encoding="utf-8") as _table:
     for _row in csv.DictReader(_table, delimiter="\t"):
-        # the last occurrence first, so that the numbers of the others stay right
-        DEFINITIONS[_row["article"]].insert(0, (_row["ddsa"], int(_row["nth"] or 0), _row["printed"]))
+        DEFINITIONS[_row["article"]].append((_row["ddsa"], int(_row["nth"] or 0), _row["printed"]))
 
 
 def repair_joint(markup, key, ring, old, new):
@@ -2957,7 +3045,7 @@ class Parser:
             else:
                 self.sense.lects.append(token.text)
             return i + 1
-        if kind == "REF" or (kind == "PAR" and self.is_reference(token.text)):
+        if kind == "REF" or self.is_citation(i):
             token.role = "reference"
             self.attach_reference(token.text)
             return i + 1
@@ -2988,7 +3076,8 @@ class Parser:
         if self.kind(following) == "DAN" and previous.kind == "REF":
             return False
         if self.kind(following) == "WRD" and ORDINAL.match(self.text(following)) \
-                and len(self.text(following)) < 5:
+                and len(self.text(following)) < 5 \
+                and not (opened and value == current + 1):  # "२ लाख रुपया जिसका मूल्य हो", "price a lakh of rupees"
             return False
         if self.enumerating:
             if value == self.enumerating + 1:
@@ -3001,12 +3090,16 @@ class Parser:
             return False
         if opened:
             return previous.kind != "COM" or value != current + 1 or not self.listed(i)
+        if previous.kind == "SEM" and current and value == current + 1:
+            return not self.listed(i)
         if previous.kind not in ("DAN", "REF", "ETY", "BRA", "CAT", "LECT", "QUO", "START", "HW", "DASH"):
             return previous.role in ("pos", "crossreference", "etymology") and value == current + 1
         if value == current + 1 or value == 1:
             return True
         if current == 0 and value == 2 and not self.empty():
             return True
+        if not current and self.sense.crossreferences and not self.sense.gloss:
+            return True  # "ओह देखो ओघ। ५ सूत्र": a fifth sense beside the four of ओघ
         return previous.kind == "DAN" and (current < value <= current + 3 or self.dotted_pos(following))
 
     def listed(self, i):
@@ -3106,6 +3199,12 @@ class Parser:
         rest = bare[first.end():].strip()
         return not rest or rest[0] in ";,—–-" or bool(re.match(
             r"(?:(?:टी|टि|भा|पत्र|पृ|नि|चू)[\s.]*)?[—–\s.,]*[०-९0-9]", rest))
+
+    def is_citation(self, i):
+        """A bracket that names a work.  "लव (काल-मान) का एक भेद" has none, though a work is called काल."""
+        token = self.tokens[i]
+        return token.kind == "PAR" and self.is_reference(token.text) and not (
+            self.text(self.after(i)) in POSTPOSITIONS and not re.search("[०-९]", token.text))
 
     def attach_reference(self, text):
         if self.last and self.last[0] == "forms":
@@ -3434,7 +3533,7 @@ class Parser:
                 self.use(i, end, "quotation")
                 i = end
                 continue
-            elif kind in ("COM", "PAR") and not (kind == "PAR" and self.is_reference(text)):
+            elif kind in ("COM", "PAR") and not self.is_citation(i):
                 if kind == "PAR" and group:
                     group[-1].printed += " " + text
                     if text.startswith("(?") and self.kind(i + 1) == "WRD" and not self.label(i + 1):
@@ -3517,7 +3616,7 @@ class Parser:
                 continue
             if kind in ("DAN", "REF", "SEM", "ETY", "LECT", "QUO"):
                 break
-            if kind == "PAR" and self.is_reference(token.text):
+            if self.is_citation(i):
                 break
             if i > start:
                 if kind == "NUM" and self.is_sense_number(i):
@@ -3563,7 +3662,7 @@ class Parser:
                 closed = True
                 break
             if kind in ("REF", "ETY", "LECT", "CAT") or (
-                    kind == "PAR" and self.is_reference(self.tokens[j].text)) or (
+                    self.is_citation(j)) or (
                     kind == "SUB" and self.is_compound(j)):
                 break
             j += 1
@@ -3617,8 +3716,7 @@ class Parser:
             if kind in ("D[", "]D", "BRK"):
                 i += 1
                 continue
-            if kind in ("DAN", "REF", "ETY", "LECT") or (
-                    kind == "PAR" and self.is_reference(token.text)):
+            if kind in ("DAN", "REF", "ETY", "LECT") or self.is_citation(i):
                 break
             if kind == "QUO":
                 end, status = self.quote_span(i)
@@ -3859,6 +3957,8 @@ def tidy(text, hindi=None):
 
 def quoted(text):
     text = re.sub(rf"([{DEV}]+)- ([{DEV}]+)", r"\1\2", text)
+    if re.fullmatch("'[^']+' = [^']+", text):
+        return text  # "'परियाण' = परिदान"
     text = text.strip(" '‘’“”\"|")
     text = re.sub(r"\s+([,;:।)])", r"\1", text).strip(" ,;")
     return f"'{text}'" if text else ""

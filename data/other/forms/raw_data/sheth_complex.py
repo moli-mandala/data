@@ -64,6 +64,8 @@ DIALECTS = {
     "चूपै": "dialect:Pk:cpais:Culika-Paishachi",
 }
 DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")
+# the labels that open an example inside a sense
+EXAMPLES = {"noun f": "Feminine (स्त्री.)", "adv": "Adverb (क्रिवि.)"}
 
 # "वही अर्थ", "देखो पूर्वोक्त अर्थ": the entry has the meaning of the one printed before it
 SAME = re.compile(
@@ -187,34 +189,43 @@ class Builder:
         natives = unique(entry.natives)
         if len(natives) < len(entry.natives):
             self.skipped.append("repeated-spelling:" + ", ".join(entry.natives))
-        kept = []
+        kept, running = [], entry.tags
         for sense in entry.senses:
+            # "वसु न. … ३ पुं. जिनदेव। ४ वीतराग। … ११ स्त्री. पटरानी। १२ न. विमान": a label holds until
+            # the next one, but "ब." (plural) only for its own sense.
             gloss = "; ".join(unique(map(text, sense.gloss)))
-            if gloss or sense.crossreferences or sense.enumeration or sense.tags and sense.quotes:
-                kept.append((sense, gloss))
+            if gloss or sense.crossreferences or sense.enumeration or sense.number and sense.quotes:
+                running = [tag for tag in sense.tags if tag != "pl"] or running
+                tags = unique([*running, "pl"]) if "pl" in sense.tags else running
+                kept.append((sense, gloss, tags, []))
+            elif sense.tags and sense.quotes and kept:
+                # "चँवर; स्त्री. 'उवणहाओ बालवीअणो'": an example of the feminine, not another meaning
+                kept[-1][3].append((sense, EXAMPLES[" ".join(sense.tags)]))
             elif sense.number or sense.quotes or sense.references:
                 self.skipped.append("sense-without-definition:" + (sense.number or "-"))
         if not kept:
             # only a Sanskrit equivalent, or only cited forms: the word itself is the record
-            kept = [(entry.senses[0], "")]
+            kept = [(entry.senses[0], "", entry.tags, [])]
         first, doubtful = [], any(re.match(r"\w[\w-]*-(?:doubtful|queried-in-print)", issue)
                                   and not issue.startswith("form-") for issue in entry.issues)
-        for index, (sense, gloss) in enumerate(kept, 1):
+        for index, (sense, gloss, tags, examples) in enumerate(kept, 1):
             if entry.lead:
                 gloss = f"{text(entry.lead)}: {gloss}" if gloss else text(entry.lead)
             references = list(sense.references)
-            notes = [segment.quoted(quote) for quote in sense.quotes]
+            notes = [self.example(quote) for quote in sense.quotes]
+            for other, label in examples:
+                notes += [f"{label}: {segment.quoted(quote)}" for quote in other.quotes]
+                references += other.references
             for form in entry.forms:
-                # "वकृ. 'पिअंतस्स …'": the form stands only inside its quotation
                 if not form.native and entry.senses[min(form.sense, len(entry.senses) - 1)] is sense:
-                    notes += [f"{form.label}. {segment.quoted(quote)}" for quote in form.quotes]
+                    notes += [self.example(f"{form.label}. {quote}") for quote in form.quotes]
                     references += form.references
             if entry.intro and index == 1:
                 notes.append("Source usage note: " + text(entry.intro))
             if sense.enumeration:
                 notes.append("Source list: " + "; ".join(map(text, sense.enumeration)))
             seen = unique([*(entry.crossreferences if index == 1 else ()), *sense.crossreferences])
-            meaning = self.repeated(entry, head, gloss or " ".join(seen), sense.tags or entry.tags)
+            meaning = self.repeated(entry, head, gloss or " ".join(seen), tags)
             if meaning:
                 notes.append(f"Sheth prints \"{gloss or seen[0]}\" here; "
                              f"the definition is repeated from {meaning[1]}.")
@@ -222,14 +233,16 @@ class Builder:
             elif index == 1 and AFORESAID.match(gloss) and entry is not self.entries[0]:
                 notes.append("The definition refers back to " + segment.romanize(
                     self.entries[self.entries.index(entry) - 1].natives[0]) + ".")
-            meanings.append((sense.tags or entry.tags, gloss))
+            meanings.append((tags, gloss))
+            if not (gloss or seen or entry.intro or sense.enumeration):
+                notes.append("Sheth gives no definition here.")
             if seen:
                 notes.append("Source cross-reference: " + "; ".join(
                     see + self.neighbour(entry, see) for see in seen))
             if entry.kind == "compound" and head and len(head[0].natives) > 1 and index == 1:
                 notes.append("Printed as " + ", ".join(entry.printed) + " under " +
                              ", ".join(head[0].natives) + ".")
-            grammar = [*(sense.tags or entry.tags), self.formation(entry) if entry.kind == "compound" else "",
+            grammar = [*tags, self.formation(entry) if entry.kind == "compound" else "",
                        "uncertain" if doubtful else ""]
             equivalents = "; ".join(unique(sense.etyma or entry.etyma)).replace("°।", "°ा")
             for variant, native in enumerate(natives, 1):
@@ -253,8 +266,17 @@ class Builder:
                 if entry.kind != "compound" or head is None:
                     self.counterpart(row, variant)
         self.first.setdefault(self.key, list(zip(first, natives)))
-        self.forms(entry, base, first[0], natives[0], [sense for sense, _ in kept], lects)
+        self.forms(entry, base, first[0], natives[0], [sense for sense, *_ in kept], lects)
         return first
+
+    @staticmethod
+    def example(quote):
+        """"वकृ. 'पिअंतस्स …'" has the participle only inside its quotation."""
+        label = re.match(rf"((?:[{segment.DEV}]+\. )+)(?=['‘])", quote)
+        if not label:
+            return segment.quoted(quote)
+        names = " ".join(segment.PARADIGM_LABELS[part][1] for part in re.findall(rf"[{segment.DEV}]+", label.group()))
+        return f"{names.capitalize()} ({label.group().strip()}): {segment.quoted(quote[label.end():])}"
 
     def repeated(self, entry, head, text, tags):
         """The definition that "वही अर्थ" or "देखो ऊपर का तीसरा अर्थ" stands for, and whose it is."""
@@ -354,8 +376,11 @@ class Builder:
                 tags, printed = form.tags or "noun f", f"Printed feminine (स्त्री.) of {lemma}."
             else:
                 tags, printed = form.tags or "verb", f"Printed inflected form of {lemma}."
+            remark = re.search(r"\(([^?()]+)\)$", form.printed)
             if form.doubt == "print":
                 printed += " Sheth marks the form with a question mark."
+            elif remark:
+                printed += f" Sheth adds “{remark.group(1)}”."
             # A form printed inside an earlier numbered sense belongs to that sense; the list at the
             # end of the article belongs to the word.
             owner = parent
