@@ -1626,10 +1626,11 @@ brackets are kept in full as etymologies, and phrases and examples are in the en
 digital text had many typing errors; 1,641 repairs, read from a scan of the book, are listed in the
 package.
 
-6,624 words are linked directly to an older or lending word. Where CDIAL prints the same Nepali word,
+6,620 words are linked directly to an older or lending word. Where CDIAL prints the same Nepali word,
 its placing is used, because CDIAL is Turner's later judgement. Otherwise the link follows what the
 bracket says, and claims with "perhaps" or a question mark are only listed in the audit. A word is a
-loan if either book calls it one. 3,967 more words are linked to the words they are formed from. The
+loan if either book calls it one. 3,967 more words are linked to the words they are formed from, and
+1,361 were linked afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)). The
 W., E. and Darj. labels are three new dialects.
 
 Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pages). See the
@@ -1699,17 +1700,18 @@ text is the typed edition of the Cologne Digital Sanskrit Dictionaries (CC BY-NC
 importer downloads. Sircar labels a word's language only when it is not Sanskrit, and not always then,
 so 6,903 rows are Sanskrit, 1,437 belong to 21 other languages (Tamil 707, Kannada 224, Telugu 133 …),
 and the 344 whose language was decided by the shape of the word are tagged `uncertain`. The book cites
-no etymological dictionary, and no links were added.
+no etymological dictionary; 1,338 words were linked afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
 
 `data/other/forms/20261231-sen-bengali.csv` has Sukumar Sen's *An Etymological Dictionary of Bengali:
 c. 1000–1800 A.D.* (1971), read by OCR from two scans and corrected against the page images: 17,881 rows
 from 15,198 entries. Words are Middle Bengali (15,340 rows), or Old Bengali where Sen cites the Caryā
 songs or another early text (1,503); 1,038 rows are the Persian, Arabic, Portuguese and other words that
 he gives as sources. Sen names Sanskrit etyma but not the numbers of Turner's *Comparative Dictionary*,
-so those were assigned here for 4,703 entries by comparing the forms, 1,111 of them by hand, and the
-audit gives the basis of each: 3,496 rows are inherited and 1,495 are loans from Sanskrit. The book is
+so those were assigned here for 4,702 entries by comparing the forms, 1,111 of them by hand, and the
+audit gives the basis of each: 3,496 rows are inherited and 1,494 are loans from Sanskrit. The book is
 in copyright. This repository has its words, short meanings, etyma and references, but not the
-quotations or the scans.
+quotations or the scans. 1,812 more words were linked afterwards, and 185 links corrected (see
+[Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
 
 Rebuild with `make ingest SOURCE=20261231-sircar-ieg` and `make ingest SOURCE=20261231-sen-bengali`. See
 the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) and
@@ -1751,8 +1753,9 @@ these languages has a row in each. Another 937 rows are the Persian and Arabic w
 sources.
 
 All links are the book's own: 20,966 rows are variants, 4,154 compounds or derivatives, and 1,458 loanwords.
-The book gives a number of Turner's *Comparative Dictionary* only once, and no other word has been linked to
-it. 3,411 idioms, phrases and word fragments are in the audit only.
+The book gives a number of Turner's *Comparative Dictionary* only once; 28,262 words were linked to it
+afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
+3,411 idioms, phrases and word fragments are in the audit only.
 
 Citations give the page of the PDF, as in `callewaert2009[PDF p. 39, col. 1]`, because its page numbers differ
 from those of the printed book. The book is © the author with all rights reserved, and no licence comes with
@@ -1772,6 +1775,26 @@ are linked to CDIAL, where Turner quotes the same Sinhala word with the same mea
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
+
+## Origins for the dictionaries added on 31 December 2026
+
+Seven dictionaries added on this day do not say to which entry of Turner's *Comparative Dictionary* (CDIAL)
+their words belong, so most of the words came in without an origin. Every such word was compared, by sound and
+meaning, with the headwords of CDIAL, with all words that already stood under them and with Platts's *Dictionary
+of Urdu, Classical Hindi, and English*, and the proposals were read source by source. 34,056 words now have an origin:
+28,262 of the *Dictionary of Bhakti*, 1,997 of Sen's Bengali, 1,361 of Turner's Nepali, 1,338 of Sircar's
+glossary, 601 of Raverty's Pashto, 331 of Macalister's Jaipuri and 166 of Maniku's Dhivehi. The rows are in the
+etymology sidecars.
+
+A word is a loan from Sanskrit if the book says so, if it keeps a sound that the inherited words of its
+language have lost or changed, or if another dictionary marks the same word as a loan; `Notes` names the
+reason. Compounds are linked to each of their parts. 185 links of Sen's words were corrected: Turner's own entry
+for the Bengali word stands first, and Sen's etymon second where the two differ. Learned Sanskrit words that
+CDIAL lacks are still without an origin. See the [review](source_checklists/20261231-origins-review.md) for the
+method, the checks and what is open.
+
+The importers of Turner's Nepali and Raverty's Pashto write their sidecars themselves. They keep the rows that
+were added for other words, and an importer that does the same should use `etymology_assignments.with_later_rows`.
 
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 

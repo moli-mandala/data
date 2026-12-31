@@ -51,6 +51,9 @@ SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
 AUDIT = read(PKG / "audit.csv.gz")
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{i}", set()) for i, key in enumerate(BY_KEY)}
+_BY_IMPORTER = {FORM_IDS[line["Entry_Key"]] for line in read(PKG / "links.csv")}
+OWN = [link for link in SIDECAR if link["Form_ID"] in _BY_IMPORTER]
+LATER = [link for link in SIDECAR if link["Form_ID"] not in _BY_IMPORTER]         # added to other words afterwards
 
 
 def key(place):
@@ -74,7 +77,7 @@ def test_the_importer_gives_the_installed_files():
     assert [{name: str(value) for name, value in line.items()} for line in audit] == AUDIT
     if not is_pointer(REGISTRY):
         links = import_source.origins(rows, read(PKG / "links.csv"))
-        assert links == [list(line.values()) for line in SIDECAR]
+        assert links == [list(line.values()) for line in OWN]
         assert json.loads(json.dumps(import_source.summarise(rows, texts, audit, links))) == MANIFEST
 
 
@@ -190,14 +193,24 @@ def test_links_name_the_row_that_the_build_makes():
     of_id = {ident: name for name, ident in FORM_IDS.items()}
     ranks = {}
     for link in SIDECAR:
+        assert not BY_KEY[of_id[link["Form_ID"]]]["Variant_Of_Key"], link       # the build would drop its link to the headword
+        assert link["Notes"] and link["Source"], link
+    for link in OWN:
         line = BY_KEY[of_id[link["Form_ID"]]]
-        assert not line["Variant_Of_Key"], line["Entry_Key"]            # the build would drop its link to the headword
-        assert link["Status"] == "accepted" and link["Notes"] and re.match(r"(?:CDIAL|cheung2007ediv|raverty1867)\[", link["Source"]), link
+        assert link["Status"] == "accepted" and re.match(r"(?:CDIAL|cheung2007ediv|raverty1867)\[", link["Source"]), link
         ranks.setdefault(link["Form_ID"], []).append(int(link["Rank"]))
         if link["Rank"] == "1":
             assert ("loanword" in line["Tags"].split()) == (link["Kind"] == "borrowed"), line["Entry_Key"]
-    assert Counter(link["Kind"] for link in SIDECAR) == {"reflex": 305, "borrowed": 55}
+    assert Counter(link["Kind"] for link in OWN) == {"reflex": 305, "borrowed": 55}
     assert Counter(map(tuple, ranks.values())) == {(1,): 324, (1, 2): 18}
+
+
+def test_links_added_after_the_import():
+    """Indo-Aryan loans found by comparing the words with CDIAL."""
+    assert Counter(link["Kind"] for link in LATER) == {"borrowed": 593, "component": 8, "derived": 4}
+    assert all(link["Status"] in ("accepted", "uncertain") for link in LATER)
+    # the order in which the importer writes the file, so that its next run changes nothing
+    assert SIDECAR == OWN + LATER
 
 
 @pytest.mark.parametrize("place, expected", [
@@ -384,11 +397,14 @@ def test_every_row_survives_the_build(compiled):
 
 def test_every_link_survives_the_build(compiled):
     _, idents, edges = compiled
-    linked = {}
-    for link in SIDECAR:
-        linked.setdefault(link["Form_ID"], set()).add((link["Kind"], link["Etymon_ID"]))
+    linked, later = {}, {}
+    for links, found in ((OWN, linked), (LATER, later)):
+        for link in links:
+            found.setdefault(link["Form_ID"], set()).add((link["Kind"], link["Etymon_ID"]))
     for name, line in BY_KEY.items():
         parents = [part for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else \
             {("derived" if len(parents) == 1 else "component", idents[part]) for part in parts} if (parts := parents) else set()
-        assert edges.get(idents[name], set()) == expected | linked.get(idents[name], set()), name
+        expected |= linked.get(idents[name], set())
+        # the next build brings the later links in
+        assert edges.get(idents[name], set()) in (expected, expected | later.get(idents[name], set())), name

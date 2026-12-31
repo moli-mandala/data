@@ -68,7 +68,7 @@ text of its own (549) takes the period of the entry that it refers to, or else M
 | link | rows |
 |---|---:|
 | inherited, `Parameter_ID`: Td. words | 3,496 |
-| borrowed from Sanskrit, `Borrowed_From_Key` `id:<CDIAL number>`: Ts. and Sts. words | 1,495 |
+| borrowed from Sanskrit, `Borrowed_From_Key` `id:<CDIAL number>`: Ts. and Sts. words | 1,494 |
 | borrowed from a Persian, Arabic, Portuguese … word of this source | 1,096 |
 | another form of an entry ("v. x", "var. of x") | 1,297 |
 | derived from an entry (causative, feminine, with a suffix …) | 406 |
@@ -78,7 +78,7 @@ derives from it ("Caus. of x"), is linked to its etymon and names the other entr
 `Etymology`, because the build would take a second link for a rival etymology.
 
 Sen gives Sanskrit etyma but, except in five entries, no number of Turner's *Comparative Dictionary*.
-The numbers of 4,703 entries were assigned here by comparing his etymon with the headwords of
+The numbers of 4,702 entries were assigned here by comparing his etymon with the headwords of
 `data/cdial/` and the forms inside their entries. `CDIAL_Basis` in `records.csv` and `Link_Basis` in
 the audit say how:
 
@@ -98,13 +98,16 @@ the audit say how:
 
 To find the links of the hand-made kinds, some 1,300 pairs were read: etyma that differ from one of
 Turner's headwords only in spelling, and entries whose form and meaning are those of a Bengali word
-in Turner. For 198 entries Turner has only other words of the same spelling. They are not linked, and
+in Turner. For 199 entries Turner has only other words of the same spelling. They are not linked, and
 `CDIAL_Candidates` lists the numbers.
 
 A link says that Turner has an entry for the etymon that Sen names, not that the two agree on the
 word: where they differ, `Etymology` shows Sen's view. Where he gives alternatives, the first that
 Turner has is normally the one linked. Words that Sen only compares ("Cf."), compounds with a base
 of their own and etyma that Turner lacks are not linked.
+
+1,812 more words were linked afterwards, in the etymology sidecar, and 185 links are corrected there; see the
+[review](../../../../../source_checklists/20261231-origins-review.md).
 
 ## Transcription
 

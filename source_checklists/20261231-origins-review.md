@@ -1,0 +1,81 @@
+# Origins for the dictionaries added on 31 December 2026
+
+Seven Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
+Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 34,056 of
+their unlinked words an origin. The rows are in the etymology sidecars `data/other/forms/etymologies/<source>.csv`.
+
+| source | words | inherited | borrowed | derived | compounds | corrected |
+|---|---:|---:|---:|---:|---:|---:|
+| `20261231-callewaert-bhakti` | 28,262 | 16,956 | 7,649 | 243 | 3,414 | |
+| `20261231-sen-bengali` | 1,997 | 1,396 | 169 | 202 | 45 | 185 |
+| `20261231-turner-nepali` | 1,361 | 457 | 296 | 441 | 167 | |
+| `20261231-sircar-ieg` | 1,338 | 813 | 24 | 30 | 471 | |
+| `20261231-raverty-pashto` | 601 | | 593 | 4 | 4 | |
+| `20261231-macalister-jaipuri` | 331 | 284 | 13 | 30 | 4 | |
+| `20261231-maniku-dhivehi` | 166 | 115 | 28 | | 21 | 2 |
+
+The Munda sources of the same day are not part of it. Links that a source's importer had made stay as they
+were, except the 187 corrected ones and two in the Nepali importer's `editorial.csv`.
+
+## How a word got its origin
+
+1. **Which entry.** Every word without a link was compared, by sound and meaning, with the headwords of
+   CDIAL, all words that already stood under them, and Platts's *Dictionary of Urdu, Classical Hindi, and
+   English* (1884), whose Sanskrit etyma are a second witness. The comparison gives each proposal a
+   probability. On 1,500 words of Turner's Nepali dictionary, tested without that book's own links, the
+   right entry came first in 92%.
+2. **Reading.** Claude read the proposals source by source, all of them except the safest ones in the
+   *Dictionary of Bhakti*: 15,000 words there have a probability of 0.75 or more, and of 145 such words that
+   were read 2 were wrong. Turner's articles decided between entries of the same spelling.
+3. **Inherited or borrowed.** What the book itself says comes first ("lw. Sk.", Sen's *tatsama*). Otherwise a
+   word is a loan from Sanskrit if it keeps a sound that the inherited words of its language have lost or
+   changed (*nadī*, not *naī*), or if Turner's Nepali, Platts or Sen mark the same word as a loan. A word
+   that shows nothing of the kind is counted as inherited. `Notes` gives the reason, such as "a loan: keeps
+   d between vowels". On words that those books mark, the rule agrees with 93% (Turner), 83% (Platts) and
+   81% (Sen).
+4. **Compounds** have a `component` link to each part, and only if every part has an entry. **Derivatives**
+   whose base alone has an entry have a `derived` link.
+
+Sircar's Sanskrit words that are CDIAL headwords are `reflex`, as with the other Sanskrit sources. Pashto is
+Iranian, so an Indo-Aryan word there is always `borrowed`. 164 words are `uncertain`: 120 Nepali (mostly
+Turner's own "cf." and "perhaps"), 33 Pashto, 10 of Sircar's and one of Maniku's.
+
+## Corrected links
+
+- **Sen's Bengali, 185 words.** The importer had matched Sen's etymon with a CDIAL headword of the same
+  spelling but another meaning, or Sen's etymon differs from the entry in which Turner lists this very
+  Bengali word. Turner's entry now has rank 1. Where the old link is really Sen's own etymon (94 words), it
+  stays as rank 2 with the note "Sen's own etymon".
+- *yaja-* 'to worship' (785.10) has lost its link to 10396 *\*yaja* 'cold'. CDIAL has no entry for it.
+- **Maniku, 2 words:** *net* 'not, not existing' (7091 *nā́sti*, not 6906) and *moya* 'foolish' (10231-7;
+  Maniku's comparison with *mōha* is rank 2).
+- **Turner's Nepali, 2 words** in the importer's `editorial.csv`: *copalnu* 'to immerse' and *saubhāgya*
+  'happiness'. A new run of that importer also takes over seven loans that the CDIAL table has gained since
+  (*uchranu*, *cã̄d*, *tāwā*, *nipher*, *musuro*, *hirā*, *hori*).
+
+## Checks
+
+- Random samples of the finished links to the *Dictionary of Bhakti*: 180 inherited words, no clear error; 110
+  loans, 2 or 3 doubtful; 70 compounds, 3 with a wrong part. After that every part of every compound was read
+  again, which corrected about 50 of them.
+- The rows for Macalister and Maniku were read completely before they were written, for Turner's Nepali all
+  that rest on the comparison, for Sen the first 262 and the corrected ones.
+- The links of pronouns, numerals and particles in the *Dictionary of Bhakti*, and all its loans whose
+  consonants are those of a word that Turner lists as inherited in the Hindi area, were read once more
+  against his articles. That changed the loan mark of about 370 words, such as *rīcʰa* 'bear' and *sīkʰa*
+  'advice', which had been taken for loans because of the Sanskrit words that the book gives as their
+  modern equivalents, and the entry of 39.
+- All single links whose spelling is far from the headword were read once more. They are irregular forms
+  such as participles.
+- A full build with these rows and one without were compared: see the pull request.
+
+## What is still open
+
+- **Learned Sanskrit words without a CDIAL entry**, such as *nāyaka*, *muni*, *naraka* and *yogin*: Platts
+  confirms about 1,600 of them in the *Dictionary of Bhakti* alone. They need entries of their own first.
+- Words of Persian, Arabic and English origin keep the marks of their sources.
+- Sixty-three Nepali words that Turner refers to another Nepali word which has no origin itself.
+- A word that looks like an entry only in sound or only in meaning was left without a link.
+
+The importers of Turner's Nepali and Raverty's Pashto write their sidecars themselves. They now keep the
+rows that were added for other words (`etymology_assignments.with_later_rows`).
