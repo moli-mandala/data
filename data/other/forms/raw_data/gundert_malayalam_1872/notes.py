@@ -9,7 +9,7 @@ from book import Book, Form, Word
 from gloss import Glosses
 from labels import GRAMMAR, REGIONS, SUBJECTS, USAGE
 from malayalam import LETTER
-from words import joined, spelled, translit
+from words import aksharas, joined, spelled, translit
 
 PLACES = {                                                                 # Jambu's names of the regions, see cldf/dialects.csv
     "North Malabar": "gundert-north-malabar", "South Malabar": "gundert-south-malabar", "Palghat": "gundert-palghat",
@@ -119,7 +119,9 @@ class Notes:
             names = [other.native] if other else []
         else:
             names = self._words(word, refer)
-        names = [name for name in names if all(name != form.native for form in word.forms)]
+        main = self.glosses.spelling(word)                                 # said by the link to the main word, also where it is printed short
+        same = [form.native for one in (word, main) if one for form in one.forms]
+        names = [name for name in names if name not in same and not (main and len(aksharas(name)) < 3 and any(form.startswith(name) for form in same))]
         if not said or not names:
             return ""
         senses = []
@@ -238,7 +240,7 @@ class Notes:
         tags, notes = self._labels(word)
         fixed = self.book.decision(word, f"note {word.run}" if word.run else "note")
         if fixed:
-            return tags, [fixed]
+            return tags, [fixed] if fixed != "none" else []
         meaning = self.glosses.meaning(word)
         named = {name for _, note in notes for name in re.findall(r"<i>[^<]*</i>", note)} | set(re.findall(r"<i>[^<]*</i>", line))
         for number, refers in [("", word.par.refers)] + [(meaning.shown(sense.number), sense.refers) for sense in (word.par.senses if not word.run else ())]:

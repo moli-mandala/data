@@ -292,7 +292,14 @@ class Book:
 
     # ------------------------------------------------------------------ looking words up
 
+    def at(self, place: str) -> Word:
+        """The word that a table names as ``378:2:1`` (page, article, paragraph) or ``251:7:0:run:1`` (explained in passing)."""
+        numbers = [int(part) for part in place.split(":") if part != "run"]
+        page, entry, paragraph, run = (*numbers, 0, 0)[:4]
+        return next(word for word in self.words if (word.page, word.entry, word.paragraph, word.run) == (page, entry, paragraph, run))
+
     def find(self, native: str, but: Word | None = None) -> list[Word]:
         """The words of that spelling, main words before the others."""
         found = [w for w in self.index.get(spelled(native), ()) if w is not but]
+        found = [w for w in found if any(form.native == native for form in w.forms)] or found
         return [w for w in found if w.step == 0] or found

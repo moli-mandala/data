@@ -8,7 +8,7 @@ from pathlib import Path
 
 from book import Book, Word
 from english import expand
-from words import joined, latin, translit, variant
+from words import begin, joined, latin, translit, variant
 
 WORD = re.compile(r"[A-Za-zÀ-ɏ̀-ͯ'’-]+")
 SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)(?![À-ɏḀ-ỿ̀-ͯ])")
@@ -67,8 +67,12 @@ class Glosses:
         """The one word of the dictionary that a reference names; ``⟨അരു⟩ II`` is the second one of that spelling."""
         which = ROMAN.search(MALAYALAM.sub("⟨⟩", refer))
         for name in MALAYALAM.findall(refer):
+            short = f"⟨{name}⟩—" in word.text.replace("⟩ —", "⟩—")                      # ⟨കുമിറുക⟩ see ⟨കുമു⟩ —
             for part in re.split(r"\s*[,&]\s*", name):
                 native = joined(part).strip(" .:?")
+                whole = begin(word.native, native) if short and part == name else ""
+                if whole and self.book.find(whole, but=word):
+                    native = whole
                 if which:
                     same = [other for other in self.book.find(native) if other.step == 0]
                     at = ("I", "II", "III", "IV").index(which.group(0))
@@ -100,6 +104,23 @@ class Glosses:
         whole = len(senses) == 1 or how == "id." or refer[:5] in ("prec.", "foll.") or variant(word.native, other.native)
         return (senses if whole else []), other
 
+    def same(self, word: Word) -> Word | None:
+        """The word that this one stands for: the one that it refers to, or the one that is named in editorial.csv."""
+        key = self.book.decision(word, "same")
+        if key:
+            return self.book.at(key)
+        found = [self.follow(word, how, refer)[0] for how, refer in word.par.refers]
+        return next((other for other in found if other), None)
+
+    def spelling(self, word: Word) -> Word | None:
+        """The word of which this one is only another spelling: ``⟨കവുങ്ങു⟩ see ⟨കമുങ്ങു⟩``."""
+        decided, meaning = self.book.decision(word, "variant"), self.meaning(word)
+        if decided == "none" or not meaning.target or word.run:
+            return None
+        if decided == "yes" or meaning.how in ("=", "see") and variant(word.native, meaning.target.native):
+            return meaning.target
+        return None
+
     # ------------------------------------------------------------------ meanings
 
     def meaning(self, word: Word) -> Meaning:
@@ -111,11 +132,14 @@ class Glosses:
 
     def _meaning(self, word: Word) -> Meaning:
         fixed = word.meaning or self.book.decision(word, "gloss")
+        if fixed == "=":                                   # all senses of the word that it refers to
+            other = self.same(word)
+            return Meaning(list(self.meaning(other).senses) if other else [], "=", other)
         if fixed and fixed != "none":
-            parts = re.split(r"(?:^|\s)(\d)\. ", fixed)
+            parts, other = re.split(r"(?:^|\s)(\d)\. ", fixed), self.same(word) if self.book.decision(word, "variant") == "yes" else None
             if len(parts) > 2 and not parts[0]:
-                return Meaning([(number, text.strip()) for number, text in zip(parts[1::2], parts[2::2])], "hand")
-            return Meaning([("", fixed)], "hand")
+                return Meaning([(number, text.strip()) for number, text in zip(parts[1::2], parts[2::2])], "hand", other)
+            return Meaning([("", fixed)], "hand", other)
         out = Meaning()
         for sense in word.par.senses if not fixed else ():
             alone = self.book.decision(word, f"gloss {sense.number}") if sense.number else None
