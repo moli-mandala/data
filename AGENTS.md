@@ -63,7 +63,8 @@ by `make all`. The stages, for when you need to run one by hand:
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
-   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Approximate/computed layer. Reads unified
+   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
+   `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
    `Origin_ID` relationships, so it **must run last** (before `make_refs.py`).
 7. `sound_changes/derive.py` — Indo-Aryan: rule-based derivations. Runs each form's lect chain
    (all lects in one file, `sound_changes/rules/chains.sc`, a lect's lines selected by `[…]` with the families as `%set`s; dialects without one borrow a sister chain via
