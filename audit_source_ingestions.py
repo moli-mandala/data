@@ -1197,6 +1197,19 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-pts-pali"] = {
+    "importers": [f"data/other/forms/raw_data/pts_pali_1921/{name}.py" for name in (
+        "import_source", "extract", "markup", "heading", "pointers", "body", "gloss", "labels", "model",
+        "origin", "link", "rows", "citations", "outputs")],
+    "audits": [f"data/other/forms/raw_data/pts_pali_1921/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "editorial.csv", "citations.csv.gz",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_pts_pali_1921.py"],
+    "profiles": ["conversion/pts-pali.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
         "import_source", "extract", "tamil", "parse", "origin", "book", "senses", "english", "wording",

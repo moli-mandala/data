@@ -49,6 +49,7 @@ CHECKED_PROFILE_FILES = {
     "santali-living": ["20261231-santali-living.csv"],
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
     "carter-sinhala": ["20261231-carter-sinhala.csv"],
+    "pts-pali": ["20261231-pts-pali.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "jukes-jatki": ["20261231-jukes-jatki.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
