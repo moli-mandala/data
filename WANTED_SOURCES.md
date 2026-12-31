@@ -106,9 +106,9 @@ Sheth's dictionary is partly in and the Gāndhārī dictionary of gandhari.org i
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Four are in Jambu: Turner's Indo-Aryan dictionary and Burrow and Emeneau's Dravidian one, plus parts of
-Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an
-etymology). The other 64 are below.
+Asia library. Five are in Jambu: Turner's Indo-Aryan and Nepali dictionaries and Burrow and Emeneau's Dravidian one,
+plus parts of Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to
+an etymology). The other 63 are below.
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -152,7 +152,6 @@ title page says:
 | 1 | Marathi | Molesworth, J. T. 1857. *A Dictionary, Marathi and English*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/molesworth/) | CC BY-NC-ND | none found | wanted |
 | 3 | Marathi | Vaze, Shridhar Ganesh. 1911. *The Aryabhushan School Dictionary, Marathi–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/vaze/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69858) | wanted |
 | 3 | Nepali | Schmidt, Ruth Laila. 1993. *A Practical Dictionary of Modern Nepali*. [DSAL](https://dsal.uchicago.edu/dictionaries/schmidt/) | reserved | [scan](https://archive.org/details/egaw-a-practical-dictionary-of-modern-nepali-ruth-laila) | wanted |
-| 1 | Nepali | Turner, R. L. 1931. *A Comparative and Etymological Dictionary of the Nepali Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/turner/) | reserved | [scan](https://archive.org/details/in.ernet.dli.2015.120366) | wanted |
 | 2 | Newar | Jørgensen, Hans. 1936. *A Dictionary of the Classical Newārī*. [DSAL](https://dsal.uchicago.edu/dictionaries/jorgensen/) | none | [scan](https://archive.org/details/adictionaryofclassicalnewaribyhansjorgensen) | wanted |
 | 2 | Newar | Malla, Kamal P. 2000. *A Dictionary of Classical Newari*. [DSAL](https://dsal.uchicago.edu/dictionaries/malla/) | reserved | [scan](https://archive.org/details/ADictionaryOfClassicalNewariKamalP.Malla) | wanted |
 | 2 | Newar | Manandhar, Thakur Lal. 1986. *Newari–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/manandhar/) | reserved | none found | wanted |
