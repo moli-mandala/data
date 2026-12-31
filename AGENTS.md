@@ -66,6 +66,13 @@ by `make all`. The stages, for when you need to run one by hand:
    years of the earliest such text) and `cldf/texts.csv`, from the citations of the dictionaries and
    the hand-edited tables of signs and dates in `data/texts/`. See `data/texts/README.md`, also for
    how an importer hands over its citations. Reads the word tables and writes nothing else.
+5c. `concepts.py` — `cldf/concepts.csv` and `cldf/form_concepts.csv`: the Concepticon meanings that
+   the glosses are matched with by their spelling (pysem). `gloss_homonyms.py` corrects this for the
+   English words with several meanings that are listed in the hand-edited `gloss_homonyms.tsv`: it
+   tells the insect 'fly' from 'to fly' by the rest of the gloss, the word's relatives, its tags, its
+   source and similar words. When a meaning on the site holds words that belong to another one, add
+   or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
+   the finished `edges.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
    except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
