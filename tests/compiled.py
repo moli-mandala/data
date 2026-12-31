@@ -24,6 +24,14 @@ def form_ids():
     return {row["Source_Key"]: row["Form_ID"] for row in _read("data/form-identities.csv") if row["Status"] == "active"}
 
 
+def unsettled_links(source):
+    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
+    path = Path("data/other/forms/etymologies") / f"{source}.csv"
+    if not (DATA / path).exists():
+        return set()
+    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"}
+
+
 @lru_cache(maxsize=1)
 def _links():
     links = defaultdict(list)
@@ -45,14 +53,6 @@ def _curated():
 def curated_links(form_id):
     """The (parent, kind) pairs that the etymology files give a word."""
     return _curated().get(form_id, set())
-
-
-def unsettled_links(source):
-    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
-    path = Path("data/other/forms/etymologies") / f"{source}.csv"
-    if not (DATA / path).exists():
-        return set()
-    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"}
 
 
 def by_entry_key(entry_keys):
