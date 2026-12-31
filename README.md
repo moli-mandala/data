@@ -174,6 +174,10 @@ a `borrowed` row in the list's etymology sidecar links the word to it, and the n
 list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
 through Persian, Arabic, Balochi or English, or are compounds.
 
+The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
+list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
+entries in `data/other/params/20261231-munda-loan-donors.csv` unless Jambu had them already.
+
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
 Turner's own words and with the loans that DEDR, Emeneau and Burrow, and KEED already link. Where
