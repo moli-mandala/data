@@ -199,18 +199,6 @@ and three Urdu dictionaries (Mujtahidi 2007, *Nūrullughāt* 1924–1931, *Urdū
 
 ## Munda
 
-**In progress**
-
-- Office of the Registrar General, India. 2002. Linguistic Survey of India: Special Studies, Orissa. Eleven Munda word lists. (Remo, Gtaʔ, Gutob, Bhumij, Ho, Juang, Kharia, Mundari, Gorum (Parengi), Santali, Sora)
-- Osada, Toshiki. 1991. Father Ponette’s field note on Turi. Journal of Asian and African Studies 42: 175–189. (Turi)
-- Kobayashi, Masato, Ganesh Murmu and Toshiki Osada. 2003. Survey of Kherwarian speech forms. Journal of Asian and African Studies 66: 331–364. (Ho, Mundari, Santali)
-- Nagaraja, K. S. 1999. Korku Language: Grammar, Texts, and Vocabulary. Tokyo: ILCAA. (Korku)
-- Minegishi, Makoto and Ganesh Murmu. 2001. Santali Basic Lexicon with Grammatical Notes. Tokyo: ILCAA. (Santali)
-- Mahapatra, Khageswar. n.d. Gta’ word list. Manuscript. (Gtaʔ)
-- Donegan, Patricia J. and David Stampe. 2004. Munda Lexical Archive. (Sora, Gutob, Korku, Juang, Remo)
-- Living Tongues Institute for Endangered Languages. 2026. Living Dictionaries. (Gutob, Gtaʔ, Ho, Sora, Remo, Santali, Korku)
-- Peterson, John. 2009. A Kharia–English Lexicon. Himalayan Linguistics. (Kharia)
-
 **Odisha government dictionaries, 2018.** Odia to one tribal language each, with example sentences, by the Special
 Development Council of the Government of Odisha, [released under CC BY 4.0](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/).
 Order 1, wanted. Most files need an old Odia font converted rather than OCR:
@@ -231,9 +219,12 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 3 | Santali | Phillips, Jeremiah. 1852. An Introduction to the Sántál Language. Calcutta. | [copy](https://archive.org/details/anintroductiont03philgoog) | Earliest large Santali vocabulary. |
 | 3 | Santali | Santali–English–Japanese word list. 1990. Journal of Asian and African Studies, ILCAA, Tokyo. DOI 10.15026/21764. | [copy](https://doi.org/10.15026/21764) |  |
 | 1 | Mundari | Bhaduri, Manindra Bhusan. 1931. A Mundari–English Dictionary. Calcutta: University of Calcutta. | [copy](https://archive.org/details/dli.calcutta.10338) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
+| 2 | Mundari | Osada, Toshiki and Madhu Purti. 2022. *Mundago kyōhon* (Mundari textbook, in Japanese). Tokyo: ILCAA. | [copy](https://tufs.repo.nii.ac.jp/records/53622) | CC BY-NC 3.0. |
 | 3 | Mundari | Hoffmann, Johann. 1903. Mundari Grammar. Calcutta: Bengal Secretariat Press. | [copy](https://archive.org/details/in.ernet.dli.2015.285071) |  |
 | 3 | Mundari | Nottrott, Alfred. 1882. Grammatik der Kolh-Sprache. Gütersloh: Bertelsmann. | [copy](https://archive.org/details/grammatikderkolh00nottuoft) |  |
 | 3 | Mundari | Haldar, Rakhal Das. 1871. An introduction to the Mundári language. Journal of the Asiatic Society of Bengal 40. | [copy](https://archive.org/details/biostor-281138) |  |
+| 3 | Asuri | Konow, Sten. 1906. Asurī. In Grierson (ed.), *Linguistic Survey of India* 4. | [SEAlang’s copy](http://sealang.net/munda/dictionary/search.pl?caller=database&include=konow1906asuri) | 239 words. |
+| 3 | Gtaʔ | Mahapatra, Khageswar. n.d. *Gta’ Word List*. Manuscript, Santiniketan. | none found | Partly in: the digital copy that Jambu has stops at the letter *ḍ*. |
 | 2 | Kharia | Floor, H., V. Gheysens and G. Druart. 1934. Dictionary of the Kharia Language. Calcutta: Tea Districts Labour Association. | [copy](https://archive.org/details/dli.ministry.01715) | Rough OCR. |
 | 2 | Ho | Burrows, Lionel. 1915. Ho Grammar, with Vocabulary. Calcutta: Catholic Orphan Press. | [copy](https://archive.org/details/hogrammarwithvoc00burruoft) | Out of copyright. |
 | 2 | Ho | Tickell, Samuel Richard. 1840. Vocabulary of the Ho language. Journal of the Asiatic Society of Bengal 9. | [copy](https://archive.org/details/biostor-293061) | Oldest Ho vocabulary. |

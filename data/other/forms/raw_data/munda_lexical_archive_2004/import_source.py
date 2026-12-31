@@ -108,7 +108,7 @@ REPAIRS = {
               "#8720.        ; ": "#8720.\n", "`to not be. !": "`to not be'. !", "cloth, etc.. !<maj": "cloth, etc.'. !<maj",
               "_#V0345": "@V0345", "over'. V0698": "over'. @V0698", "xDMKbefore": "before",
               "animate N or PRON": "animate noun or pronoun",
-              "??M|F.": "", "!inanimate (k+a~g)": "!inanimate (<k+a~g>)", "{#Bhat. Gender.": "",
+              "!in . @": "@", "!etc. @": "@", "!dial. ": "!dialectal. ", "??M|F.": "", "!inanimate (k+a~g)": "!inanimate (<k+a~g>)", "{#Bhat. Gender.": "",
               "!first two inanimate, last two animate": "!<-Di?>, <Di?-ke> inanimate, <-nu-Di?>, <Di?-ke> animate",
               "*cf. De.<zvai~>": "*De.<zvai~>", "!<bi+ren>": "!<bi-ren>", "*<nOk>(GM)": "*De.<nOk>(GM)"},
     "juang": {"<kaR~a>,H o<kaNa>": "<kaR~a>,<kaNa>", "<sUndArA>(beautiful)": "<sUndArA> `beautiful'", "<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
@@ -127,9 +127,10 @@ REPAIRS = {
               "``to ^bring''. |With <l> mode (see supp. 6). {V2} ``to ^take''. |With <y> mode (see supp. 6).":
               "``to ^bring (with the l mode); to ^take (with the y mode)''.", "#16521.o <puri koro>": "<puri koro>", "your parents' curse": "your parents’ curse"},
     "remo": {"``^!applied": "``''. !applied", "{ADJ ``": "{ADJ} ``", "<lekhon-kaRi.": "<lekhon-kaRi>.",
-             "hubrsoso/da''": "hubrsoso/da", "<Danay-e). |": "<Danay-e>. |", "?original unclear": "??original unclear", "!L ": "!",
-             "`bird of prey'. ^bird.": "`bird of prey'.", "Eng. <semuk'": "E.g. <semuk'", "*{Des.<penDom>": "*Des.<penDom>", "fishhook' (si'->(B)": "fishhook' (<si'->(B)"},
-    "sora": {"{X} ``^squishy''. !ind.": "{IND} ``^squishy''.", "{^for, ^do, to be ^up_to} ``!wegen''": "{X} ``^for, on ^account of (German wegen); to ^do, to be ^up_to''",
+             "hubrsoso/da''": "hubrsoso/da", "<Danay-e). |": "<Danay-e>. |", "?original unclear": "??original unclear", "!L ": "!", "!L?.": "*Loan?.",
+             "`bird of prey'. ^bird.": "`bird of prey'.", "Eng. <semuk'": "E.g. <semuk'", "*{Des.<penDom>": "*Des.<penDom>", "*poss. loan from Or.<pahiba>": "*?Or.<pahiba>", "fishhook' (si'->(B)": "fishhook' (<si'->(B)"},
+    "sora": {"{X} ``^squishy''. !ind.": "{IND} ``^squishy''.", "!R?.": "", "!mng?.": "??meaning?.",
+             "the man who limp''. !s.": "the man who limps''.", "``dried slices''. of mango.": "``dried slices of mango''.", "!s. #7190.": "#7190.", "{^for, ^do, to be ^up_to} ``!wegen''": "{X} ``^for, on ^account of (German wegen); to ^do, to be ^up_to''",
              "Prater 197ff., pl. ??(p. 177)": "Prater 197ff., pl. (p. 177)", "ch. 10; 1951: ch. ??)": "ch. 10)",
              "be ^alone_!cf. <AnsOj?,ansojAn>''.": "be ^alone''. Cf. <AnsOj?>, <ansojAn>.", "``to ^amuse. ??ter?": "``to ^amuse''.",
              "<gaj(sic?)-saG-gaj>": "<gaj-saG-gaj>", "{AsOG-taG-ab>(L)": "<AsOG-taG-ab>(L)", "<eRAGOr>)": "<eRAGOr>", "<Olay>) {N}": "<Olay> {N}",
@@ -394,8 +395,10 @@ def commentary(rest: str, heads: list[dict]) -> tuple[str, str, list[str], list[
             elif donor and text.startswith(";", donor.end()):  # the donor first, then what else compares
                 shown = (f"{'Perhaps from' if '?' in donor[0] else 'From'} {readable(donor[0]).strip(' ?()')}; "
                          f"cf. {readable(text[donor.end():])}")
-            elif not shown.startswith(("cf.", "Cf.", "From", "from")):
-                shown = f"cf. {shown}"
+            else:
+                shown = re.sub(r"^\?\s*(?=\w|-)", "perhaps ", shown)
+                if not re.match(r"(?i)cf\.|from |perh|prob|poss|form ", shown):
+                    shown = f"cf. {shown}"
             etymology.append(shown[0].upper() + shown[1:])
         elif marker == "|":
             notes.append(f"analysis: {re.sub('^Cf', 'cf', shown)}")
@@ -578,6 +581,8 @@ def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
             tags += [tag for tag in extra if tag == "loanword" and other == etymology]
             items += numbers
         notes, etymology, extra = comparisons(notes, etymology)
+        known = {f"see {letters(head['form'])}" for head in heads}  # "see X" from a copy listed under its variant
+        notes = "; ".join(note for note in notes.split("; ") if note not in known)
         tags += extra
         full = [head for head in heads if not head.get("combining")] or heads
         base = None

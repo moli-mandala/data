@@ -44,7 +44,7 @@ PACKAGES = {
         "20261231-santali-living": (463, 480),
         "20261231-korku-living": (69, 68),
     },
-    "peterson_kharia_2009": {"20261231-peterson-kharia": (6754, 7285)},
+    "peterson_kharia_2009": {"20261231-peterson-kharia": (6755, 7290)},
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
@@ -255,7 +255,7 @@ def test_peterson_separates_meaning_sources_and_loans():
     leave = entry("peterson2009-kharia:p133.31")
     assert leave[3] == "leave (itr/tr), miss (a train, etc.); from (postposition)"
     assert leave[6].endswith("‘ask someone to quit (a job, etc.)’")
-    assert entry("peterson2009-kharia:p180.19")[3] == "Sembho"
+    assert entry("peterson2009-kharia:p180.19")[3].startswith("Sembho, name of a mythological personage")
     # Homonyms keep their own meanings, and remarks stay out of the gloss.
     assert entry("peterson2009-kharia:p004.06")[3] == "secret"
     assert entry("peterson2009-kharia:p004.08")[3].startswith("stay, wait")
@@ -263,6 +263,16 @@ def test_peterson_separates_meaning_sources_and_loans():
     ending = entry("peterson2009-kharia:p075.16")
     assert ending[3] == "third-person, plural ending of heke"
     assert ending[6] == "the usual form is hekeki or hekemay; see also heke" and ending[9] == "Probably from Sadani"
+    # Labels such as "conj. v." and "No CAUS form of X", and stems named before a sense, are not meanings.
+    assert entry("peterson2009-kharia:p129.09")[2:4] == ["main susray", "honor"]
+    assert entry("peterson2009-kharia:p036.08")[2:4] == ["cette", "worry; understand"]
+    assert entry("peterson2009-kharia:p014.19")[3] == (
+        "(baɲce) be saved; be left; escape; (baɲcay) take a long time in saving")
+    assert [entry(f"peterson2009-kharia:p205.26{suffix}")[2:4] for suffix in ("", ":v1", ":v2", ":v3")] == [
+        [form, "nowadays; modern"] for form in ("ubroŋ", "ubhroŋ", "ubhroŋa", "ubaroŋ")]
+    assert entry("peterson2009-kharia:p210.21")[2] == "uwaʔ uwiʔ"
+    labels = {"conj", "pred", "adj", "adv", "masdar", "noun", "verb"}
+    assert not [row for row in rows("20261231-peterson-kharia") if row[3].strip(" .").lower() in labels]
 
 
 def test_slips_of_the_digital_copies_are_not_taken_over():

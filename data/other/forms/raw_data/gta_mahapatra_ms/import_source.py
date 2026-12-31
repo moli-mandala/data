@@ -62,7 +62,7 @@ FIELDS = {
              "note": "!M: having the bulb; the fish is Or. gɔɽisɔ"},
     "i595": {"note": "??cf. bsa , hũŋbo , hũbo"},
     "i853": {"note": "!lit. the time when the ground becomes hot (heat-earth-time)??"},
-    "i642": {"note": "??"}, "i367": {"note": "??cf. wa-"},
+    "i642": {"note": "??"}, "i177": {"note": "??"}, "i1129": {"note": "!feminine form ??"}, "i367": {"note": "??cf. wa-"},
     "i1235": {"note": "![ul@~ +]"}, "i1322": {"note": "??to climb over a fence?"},
     "i1274": {"note": "!FW. ??what kind, relative or interrogative?"},
     "i90": {"note": "!cf. tur, tur-tia"}, "i128": {"note": "!cf. a`-Da"}, "i350": {"note": "![+ tItur]"},

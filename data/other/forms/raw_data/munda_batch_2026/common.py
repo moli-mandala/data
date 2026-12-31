@@ -196,6 +196,7 @@ def link(rows: list[list[str]]) -> int:
         waiting.discard(item[10])
         etymon = etyma[found["Parameter_ID"]]
         form, gloss = [text for text in etymon[1:4] if text and text != "PKher"][:2]
+        form = form if "*" in form else f"*{form}"
         gloss = re.sub(r"\s*\((?:v|vt|vi|n/vi)\)", "", gloss).replace("additive.particle", "additive particle")
         reason = {"rau": f"Rau 2019 cites it under Proto-Munda {form} ‘{gloss}’.",
                   "pinnow": f"Rau 2019 has Pinnow’s set {found['Evidence']} under Proto-Munda {form} ‘{gloss}’.",

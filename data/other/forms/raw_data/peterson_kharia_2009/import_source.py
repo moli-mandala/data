@@ -36,8 +36,13 @@ PDF_SHA256 = "88713cf50516eb7dd26f750cd38b2d880b21c5037ef27af1230d840ac80a1d7f"
 
 # Headwords the PDF does not set in bold.
 UNBOLD = re.compile(
-    r"(chabroŋ|ɖeɽeŋ, ɖereŋ|=ga, =gaʔ|ha!, hay!|hapkay|i|iskaʈ, isikaʈ|kublab|puthi|raʔ|ɲoʔna|-sa, -san₃)(?=\s)"
+    r"(chabroŋ|ɖeɽeŋ, ɖereŋ|=ga, =gaʔ|ha!, hay!|hapkay|i|iskaʈ, isikaʈ|kublab|puthi|raʔ|ɲoʔna|uwaʔ uwiʔ|-sa, -san₃)(?=\s)"
 )
+# Headword lists that run on in ordinary type.
+RUN_ON = {
+    "balay chuʔʈay (ACT) / balay chuʔʈe (MID)": "balay chuʔʈay / balay chuʔʈe",
+    "ubroŋ, ubhroŋ, ubhroŋa, ubaroŋ": "ubroŋ, ubhroŋ, ubhroŋa, ubaroŋ",
+}
 HEADLESS = " hamper; a round basket"  # p. 73 prints this definition without its word
 SMALL = "₀₁₂₃₄₅₆₇₈₉"
 SIGLA = {
@@ -79,7 +84,7 @@ def assemble(lines: list[dict]) -> list[dict]:
                 kind = "phrase"
             else:
                 kind = "head" if UNBOLD.match(text) or text.startswith(HEADLESS) else ""
-        elif line["level"] == 1 and text.startswith("ɲoʔna food"):
+        elif line["level"] == 1 and text.startswith(("ɲoʔna food", "uwaʔ uwiʔ finish")):
             kind = "phrase"
         elif line["level"] == 1 and bold:
             wrapped = all(run[0].startswith("b") for run in previous["runs"] if run[1].strip())
@@ -112,6 +117,9 @@ def split_head(entry: dict) -> tuple[str, str]:
         return "saharal", whole[len(" saharal"):]
     if whole.startswith(HEADLESS):
         return "", whole
+    for printed, meant in RUN_ON.items():
+        if whole.startswith(printed):
+            return meant, whole[len(printed):]
     if whole.startswith("phoron Act:"):  # the label and first words are bold as well
         return "phoron", " ACT:" + whole[len("phoron Act:"):]
     head, index = "", 0
@@ -216,6 +224,7 @@ def tidy(text: str) -> str:
     for printed, meant in SPLIT.items():
         text = text.replace(printed, meant)
     text = text.replace("A C T :", "ACT:").replace("ACTVE", "ACT").replace("ACTIVE:", "ACT:")
+    text = re.sub(r"\bconj\. (?=(?:v|pred)\.)", "conj.", text)
     text = text.replace("HPJ", "HJP").replace("HJP,", "HJPa,").replace("::", ":")
     text = re.sub(r"‚([^‚‘’]*)[‘’]", r"‘\1’", text)  # German quotation marks
     text = re.sub(r"(?<=[\s/,(-])’(?=\w[^‘’]*’)", "‘", text)
@@ -250,6 +259,7 @@ def expand(text: str) -> str:
     for short, full in SHORT:
         text = re.sub(rf"\b{short}(?=\W|$)", full, text)
     text = text.replace("CAUSs", "causatives")
+    text = re.sub(r"\b\d(?:ST|ND|RD)\b", lambda match: match.group(0).lower(), text)
     return re.sub(r"\b[A-Z]{3,}[a-z]*\b", lambda match: match.group(0).lower(), text)
 
 
@@ -447,7 +457,7 @@ def senses(text: str) -> dict:
             item = item.strip(" .")
             if "CAUS" in label and not lacking:
                 kind = "double causative" if label.startswith("DOUB") else "causative"
-                if match.group("no") and index == 0 and re.match(r"/|formations?$|forms?$|given$", item):
+                if match.group("no") and index == 0 and re.match(r"/|(?:formations?|forms?)?(?:\s?of \S+)?$|given$", item):
                     continue
                 if not match.group("no") and (index == 0 or "⟨" in item or re.match(r"o[ˀʔ]?b?h?-", item)):
                     if re.search(r"[a-zʔ]", item) and not item.startswith("same"):
@@ -467,7 +477,7 @@ def senses(text: str) -> dict:
     return out
 
 
-STEM_LABEL = re.compile(r"^\(?([^\s:‘()]+(?:\([^)]*\))?(?: ?[/,] ?[^\s:]+)?)\)?:\s+(?=\S)")
+STEM_LABEL = re.compile(r"^\(?([^\s:‘()]+(?:\([^)]*\)[^\s:‘()]*)?(?: ?[/,] ?[^\s:]+)?)\)?\s?:\s+(?=\S)")
 
 
 def wording(items: list[str], several: bool) -> str:
