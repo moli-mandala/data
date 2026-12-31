@@ -1,0 +1,119 @@
+name: Rebuild the tables
+
+# Compiles the sources on main into the tables of cldf/ (`make all`) and offers the result as a pull
+# request that says what changed. Run it by hand after merging new dictionaries, with the button
+# "Run workflow" on https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml
+#
+# It is not started by every merge, because of Git LFS: each version of the three large tables
+# (510 MB) stays in the repository's storage for good, also when its pull request is closed, and
+# GitHub's free plan includes 10 GB. Merge what belongs together first, then rebuild once.
+on:
+  workflow_dispatch:
+  # A change to this workflow is tried out by its own pull request, which offers and keeps nothing.
+  pull_request:
+    paths: [.github/workflows/rebuild-tables.yml, compare_tables.py]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: rebuild-tables
+
+env:
+  BRANCH: automation/rebuild-tables
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    # The build keeps its scratch files in tmp/ beside the repository.
+    defaults:
+      run:
+        working-directory: data
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: data
+
+      - name: Create the workspace scratch directory
+        run: mkdir -p ../tmp
+
+      # The same cache as in python-app.yml: usually nothing has to be downloaded.
+      - name: Identify the Git LFS files
+        id: lfs
+        run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Look for them in the cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/.git/lfs
+          key: lfs-${{ steps.lfs.outputs.key }}
+
+      - name: Fetch the Git LFS files
+        run: |
+          git lfs install --local
+          git lfs pull
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: data/uv.lock
+          python-version: "3.12"
+
+      - name: Install the locked build environment
+        run: uv sync --locked --dev
+
+      - name: Set the old tables aside
+        run: cp -r cldf ../old-cldf
+
+      - name: Rebuild all tables
+        run: make all
+
+      - name: Say what changed
+        run: |
+          uv run python compare_tables.py ../old-cldf cldf > ../changes.md
+          cat >> ../changes.md <<'EOF'
+
+          To test the tables, press *Approve workflows to run* at the end of this page.
+          To put them on the site after merging, name the new commit in the site's [data-version.json](https://github.com/aryamanarora/jambu/blob/main/data-version.json).
+          EOF
+          cat ../changes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Offer the tables as a pull request
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --quiet --create "$BRANCH"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The tables were already up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit
+          fi
+          (echo "Rebuild the tables"; echo; cat ../changes.md) | git commit --quiet --file -
+          git push --force origin "$BRANCH"
+          # The last line is for repositories where workflows may not open pull requests.
+          gh pr create --base main --title "Rebuild the tables" --body-file ../changes.md ||
+            gh pr edit "$BRANCH" --body-file ../changes.md ||
+            echo "[Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+
+      # Then neither the checks of that pull request nor those of main download the new files. In
+      # python-app.yml the files are still pointers when the key is made, which Git LFS marks with "-".
+      - name: Identify the new Git LFS files
+        if: github.event_name != 'pull_request'
+        id: new-lfs
+        run: |
+          git lfs ls-files --long | cut -d' ' -f1 > ../current
+          find .git/lfs/objects -type f | grep -v -F -f ../current | xargs -r rm
+          echo "key=$(git lfs ls-files --long | sed 's/ \* / - /' | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep them for the checks
+        if: github.event_name != 'pull_request' && steps.new-lfs.outputs.key != steps.lfs.outputs.key
+        uses: actions/cache/save@v4
+        with:
+          path: data/.git/lfs
+          key: lfs-${{ steps.new-lfs.outputs.key }}
