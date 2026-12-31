@@ -1,3 +1,6 @@
+"""The parser of August and September 2026, whose rows the reading of December replaced.
+
+The installed rows are checked in test_berger_reading.py; here only what the old rows got wrong."""
 import csv
 import gzip
 import importlib.util
@@ -60,7 +63,7 @@ def test_line_reconstruction_and_output_counts_are_exact():
         "direct_turner_links": 431,
     }
     assert len(AUDIT) == MANIFEST["counts"]["audited_records"]
-    assert len(GOLD) == 39
+    assert len(GOLD) == 37  # two of the 39 were halves of other entries
     assert len(SAMPLE) == 20
 
 
@@ -72,10 +75,11 @@ def test_installed_rows_are_rich_english_rows_with_stable_keys():
     assert all(row[10] for row in rows)
     assert len({row[10] for row in rows}) == len(rows)
     assert all("�" not in "".join(row) for row in rows)
-    assert all("uncertain" in row[14].split() for row in AUTO)
-    # High-frequency German function words must not survive as standalone gloss words.
-    german = re.compile(r"\b(?:der|die|das|und|oder|nicht|sich|einer|einen|eine)\b", re.I)
-    assert sum(bool(german.search(row[3])) for row in rows if row[3]) <= 35
+    assert sum("uncertain" in row[14].split() for row in rows) == 25
+    # High-frequency German function words must not survive as standalone gloss words. "das" is
+    # not in the list, because it is also a Burushaski word, 'barren ground'.
+    german = re.compile(r"\b(?:der|und|oder|nicht|sich|einer|einen|eine)\b", re.I)
+    assert not [row for row in rows if german.search(row[3])]
     assert not any("see das Fg" in row[3] for row in rows)
     assert not any("<0x" in row[3] for row in rows)
 
@@ -120,15 +124,15 @@ def test_false_comparative_variants_and_damaged_rows_stay_out():
     assert not forms & {"brücke", "mensch", "glas", "fisch", "táś", "séance"}
     assert not any(any(character.isdigit() for character in form) for form in forms)
     by_key = {row[10]: row for row in AUTO}
-    assert by_key["berger-entry-10531"][3] == "impure by pollution, menstruation, or if one has not bathed after coitus"
-    assert by_key["berger-entry-2690:dialect:1"][3] == "in heat, rutting"
+    assert by_key["berger-entry-10531"][3] == "unclean (through pollution, menstruation, or not having bathed after coitus)"
+    assert by_key["berger-entry-2690-dialect-1"][2:4] == ["gawáṭ", "in heat, rutting"]
     assert by_key["berger-entry-5209"][2] == "khóośo"
     assert by_key["berger-entry-6046"][2] == "móṭis"
-    assert by_key["berger-entry-6054:dialect:2"][2] == "muṣṭí"
-    assert by_key["berger-entry-7319"][3] == "concubine"
-    assert by_key["berger-entry-997:dialect:1"][2:4] == ["biéeço", "weaver"]
+    assert by_key["berger-entry-6054:yasin:f1989b0198cb"][2] == "-múṣṭ"
+    assert by_key["berger-entry-7319"][3] == "second wife, concubine"
+    assert by_key["berger:pdf028:x1754:y2159"][2:4] == ["biéec̣o", "weaver"]
     assert by_key["berger:p395:c2:e008"][2:4] == [
-        "śiridáko", "main post of the house, plays a role in rites",
+        "śiriḍáko", "main post of the house, plays a part in rites",
     ]
     statuses = Counter(row["Status"] for row in AUDIT)
     assert statuses["excluded"] == MANIFEST["counts"]["excluded_entries"]

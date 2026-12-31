@@ -1,0 +1,109 @@
+{
+  "source_id": "jukes1900jatki",
+  "bibliography": "Jukes, A. 1900. Dictionary of the Jatki or Western Panjábi Language. Lahore: Religious Book and Tract Society; London: Kegan Paul, Trench, Trübner & Co.",
+  "edition": "only edition, read from page images of one copy",
+  "scans": [
+    {
+      "url": "https://archive.org/details/204912920SaraikiDictionary",
+      "sha1": "02c1451d52ed3e413df1ad8a166aea0d51788a64"
+    }
+  ],
+  "licence": "public domain (published 1900)",
+  "redistributed": "the headwords, labels and definitions; no page images",
+  "scope": {
+    "included": "pp. 1–344, the whole dictionary",
+    "excluded": [
+      "the headings with the names of the letters",
+      "33 words of a list on the date palm (pp. 238–239) that repeat entries",
+      "the principal parts of the verbs, which stand unchecked in records.csv"
+    ]
+  },
+  "counts": {
+    "records": 12221,
+    "audit_statuses": {
+      "installed": 12164,
+      "repeats_entry": 33,
+      "letter_heading": 24
+    },
+    "form_count": 12475,
+    "entries_divided": 292,
+    "different_words": 11918,
+    "with_native_spelling": 10484,
+    "without_meaning": 16,
+    "meaning_from_another_entry": 230,
+    "link_statuses": {
+      "unmatched": 7334,
+      "inherited": 3724,
+      "variant": 715,
+      "derived": 518,
+      "borrowed": 115,
+      "ambiguous": 65,
+      "candidates_not_accepted": 4
+    },
+    "link_bases": {
+      "Lahnda word in Turner": 1608,
+      "similar form in Turner, meanings compared": 607,
+      "same form in Turner, meanings compared": 342,
+      "Lahnda word in Turner, spelt otherwise": 332,
+      "read in Turner's entry": 263,
+      "Punjabi word in Turner": 205,
+      "Sindhi word in Turner": 132,
+      "Punjabi word in Turner, spelt otherwise": 85,
+      "learned form of Turner's headword": 63,
+      "Sindhi word in Turner, spelt otherwise": 55,
+      "cited by Turner from this book": 42
+    },
+    "cdial_entries": 2555,
+    "corrections": 346,
+    "rows_with_places": 1643,
+    "rows_by_place": {
+      "cdial-srk-shahpur": 1428,
+      "jukes-srk-salt-range": 179,
+      "jukes-srk-hazara": 35,
+      "mult": 7,
+      "jukes-srk-dera-ghazi-khan": 6,
+      "bahawalpur": 3,
+      "dera_ismail_khan": 2,
+      "jukes-srk-muzaffargarh": 2,
+      "jukes-srk-jhang": 1
+    },
+    "readings": {
+      "read": 8818,
+      "eye": 3401,
+      "native only": 2
+    }
+  },
+  "seeded_sample": {
+    "seed": "jukes-jatki-2026-12-31",
+    "size": 20,
+    "material_errors": 0,
+    "records": [
+      "jukes1900jatki:p139:c2:e8",
+      "jukes1900jatki:p37:c2:e18",
+      "jukes1900jatki:p121:c2:e8",
+      "jukes1900jatki:p232:c2:e4",
+      "jukes1900jatki:p15:c2:e6",
+      "jukes1900jatki:p244:c1:e18",
+      "jukes1900jatki:p69:c2:e9",
+      "jukes1900jatki:p241:c1:e5",
+      "jukes1900jatki:p240:c2:e1",
+      "jukes1900jatki:p29:c1:e16",
+      "jukes1900jatki:p40:c1:e13",
+      "jukes1900jatki:p237:c1:e12",
+      "jukes1900jatki:p228:c2:e3",
+      "jukes1900jatki:p89:c1:e4",
+      "jukes1900jatki:p158:c1:e7",
+      "jukes1900jatki:p227:c1:e17",
+      "jukes1900jatki:p294:c1:e5",
+      "jukes1900jatki:p275:c1:e15",
+      "jukes1900jatki:p336:c1:e10",
+      "jukes1900jatki:p209:c2:e4"
+    ]
+  },
+  "seeded_sample_history": [],
+  "outputs": {
+    "forms": "data/other/forms/20261231-jukes-jatki.csv",
+    "audit": "data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
+    "sample": "data/other/forms/raw_data/jukes_jatki_1900/sample.csv"
+  }
+}

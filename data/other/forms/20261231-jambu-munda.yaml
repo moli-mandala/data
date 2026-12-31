@@ -1,0 +1,16 @@
+file: 20261231-jambu-munda.csv
+defaults:
+  transcription:
+    convert: false
+  identity:
+    legacy_ids: stem
+    append_order: 900
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [reconstructions.py, install]
+    note: Writes the accepted rows of data/reconstructions/munda.csv.
+sources:
+  jambu2026munda:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

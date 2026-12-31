@@ -39,8 +39,9 @@ variants, for alternate headwords and for "also spelt X".
 - `Etymology` holds what the book says about the origin of a word: "Sanskrit X", "corruption of X",
   "derived from Persian X". A word explained only in that way keeps the statement as its gloss, and
   so do abbreviations ("abbreviation of dramma").
-- No etymological links are made, because the book does not cite Turner or any other dictionary
-  entry by number.
+- The importer makes no etymological links, because the book does not cite Turner or any other dictionary
+  entry by number. 1,338 words were linked afterwards, in the etymology sidecar; see the
+  [review](../../../../../source_checklists/20261231-origins-review.md).
 
 ## Language
 

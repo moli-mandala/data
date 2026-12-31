@@ -327,6 +327,15 @@ def assign_ids(
     fingerprints, settled = settle_unchanged_records(forms, registry, source_keys)
     settle_respelled_records(forms, registry, respellings or [], settled)
     reserved = {identity["Form_ID"] for identity in settled.values()}
+    # The identity of a record that still stands at its old position is that record's own. A new
+    # row with the same word must not take it (Pfeiffer's *cīr is given for d493 and for d2625,
+    # and becomes a row below d493 only when another form heads that entry).
+    in_place = {
+        by_legacy[old_id]["Form_ID"] for old_id, fp in fingerprints.items()
+        if old_id in by_legacy and by_legacy[old_id].get("Status") == "active"
+        and by_legacy[old_id].get("Fingerprint") == fp
+    }
+    kept = reserved | in_place
 
     for row in forms:
         old_id = row["ID"]
@@ -377,7 +386,7 @@ def assign_ids(
                 normalized(row.get("Original", "") or row.get("Form", "")),
             )
             candidates = [candidate for candidate in by_record.get(record_key, [])
-                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in reserved]
+                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in kept]
             active = [candidate for candidate in candidates if candidate.get("Status") == "active"]
             # An unchanged gloss names the record more surely than its position does.
             active = [candidate for candidate in active if candidate.get("Fingerprint") == fp] or active
@@ -385,7 +394,7 @@ def assign_ids(
                 match = nearest_legacy_position(old_id, active, max_distance=5000)
         if not match:
             candidates = [candidate for candidate in by_fp.get(fp, [])
-                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in reserved]
+                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in kept]
             if len(candidates) == 1:
                 match = candidates[0]
             elif len(candidates) > 1:

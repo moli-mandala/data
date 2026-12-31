@@ -1,0 +1,26 @@
+file: 20261231-tamil-lexicon.csv
+defaults:
+  transcription:
+    profile: dedr
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 131
+  importer:
+    commands:
+      - [data/other/forms/raw_data/tamil_lexicon_1936/import_source.py, --install]
+    note: >-
+      Needs DSAL's 4,352 pages (pages.tar.xz, not redistributed; $TAMIL_LEXICON_PAGES or --pages) and the
+      real files data/dedr/dedr_new.csv, data/cdial/params.csv, cldf/forms.csv, cldf/edges.csv and
+      cldf/merges.csv, which the links are made with.
+sources:
+  madras-tamil-lexicon:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: source-mapped

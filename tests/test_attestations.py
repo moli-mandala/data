@@ -88,6 +88,15 @@ def test_every_text_that_the_kannada_dictionary_quotes_has_a_rule(catalogue):
     assert named - handbooks == {source for source, _ in catalogue.whole if source.startswith("keed-")}
 
 
+def test_a_tamil_commentary_is_not_taken_for_the_text_that_it_explains(catalogue):
+    """One citation in seven of the Tamil Lexicon names a commentary (உரை, வ்யா., அரும்.) or an editor's note
+    (குறிப்பு), which can be a thousand years younger than the text."""
+    marked = {sign: text for sign, text in catalogue.signs["madras-tamil-lexicon"].items()
+              if re.search("உரை|வ்யா|அரும்|குறிப்பு", sign)}
+    assert len(marked) > 200
+    assert {catalogue.texts[text]["Kind"] for text in marked.values() if text} == {"commentary"}
+
+
 @pytest.mark.parametrize("source", attestations.READERS)
 def test_every_citation_of_the_older_importers_has_a_sign(catalogue, source):
     signs = catalogue.signs[source]

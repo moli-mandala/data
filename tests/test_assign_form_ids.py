@@ -576,6 +576,17 @@ def test_homographs_keep_their_ids_when_a_row_is_added_above_them():
     assert remapped["0-10"] not in mapping.values()
 
 
+def test_a_new_row_does_not_take_the_id_of_the_same_word_at_its_old_place():
+    # Pfeiffer gives *cīr for two entries. When another form comes to head the first of them, his
+    # form becomes a new row there, above the row of the second entry that has always had the ID.
+    before = [form("d2625-46", "*cīr", gloss="")]
+    mapping, registry = assign_ids(before, [])
+    after, registry = assign_ids(
+        [form("d493-6", "*cīr", gloss=""), form("d2625-46", "*cīr", gloss="")], registry)
+    assert after["d2625-46"] == mapping["d2625-46"]
+    assert after["d493-6"] not in {"", mapping["d2625-46"]}
+
+
 def test_a_published_positional_address_keeps_naming_its_word():
     published = {"0-10": "f_scent", "0-11": "f_place", "0-12": "f_gone"}
     mapping = {"0-10": "f_today", "0-11": "f_scent", "0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}

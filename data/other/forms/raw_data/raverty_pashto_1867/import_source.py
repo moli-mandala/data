@@ -35,6 +35,7 @@ import parse  # noqa: E402
 import rows as R  # noqa: E402
 from assign_form_ids import fingerprint, mint_id  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
+from etymology_assignments import with_later_rows  # noqa: E402
 from model import SOURCE_ID as SOURCE  # noqa: E402
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS  # noqa: E402
 
@@ -247,7 +248,9 @@ def main() -> None:
     if arguments.install:
         (ROOT / f"data/other/forms/{STEM}.csv").write_bytes(table(None, rows))
         (ROOT / f"data/other/entry_texts/{STEM}.csv").write_bytes(table(TEXTS, texts))
-        (ROOT / f"data/other/forms/etymologies/{STEM}.csv").write_bytes(table(ORIGINS, links))
+        sidecar = ROOT / f"data/other/forms/etymologies/{STEM}.csv"
+        kept = with_later_rows([dict(zip(ORIGINS, link)) for link in links], sidecar)
+        sidecar.write_bytes(table(ORIGINS, ([row[name] for name in ORIGINS] for row in kept)))
         lines = table(AUDIT, ([item[name] for name in AUDIT] for item in audit))
         (HERE / "audit.csv.gz").write_bytes(gzip.compress(lines, 9, mtime=0))
         (HERE / "sample.csv").write_bytes(table(

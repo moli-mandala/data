@@ -10,6 +10,7 @@ import originals
 from pybtex.database import parse_file
 
 import audit_source_ingestions as source_audits
+import compiled
 
 
 ROOT = Path(__file__).parents[1]
@@ -125,6 +126,12 @@ def test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empt
     assert tagless_units
     assert all(unit.source_grammar_evidence_rows == 0 for unit in tagless_units.values())
 
+    # A link that is not settled tags its word `uncertain`, which says nothing about grammar.
+    bare_units = {
+        unit.id for unit in units
+        if unit.source_grammar_evidence_rows == 0
+        and unit.compiled_grammar_tagged_rows <= len(compiled.unsettled_links(unit.id))
+    }
     # Preserve the original regression cases without requiring this list to be updated every
     # time another bare concept-by-site survey matrix is installed.
     assert {
@@ -132,4 +139,4 @@ def test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empt
         "20220913-kvari",
         "20230403-arora",
         "20260825-gondi-beine",
-    } <= set(tagless_units)
+    } <= bare_units

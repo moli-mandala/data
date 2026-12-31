@@ -80,7 +80,8 @@ def test_installed_gold_tranche_has_rich_rows_and_grammar_audit():
         return
     gold = list(csv.reader(gold_path.open(encoding="utf-8")))
     audit = list(csv.DictReader(audit_path.open(encoding="utf-8")))
-    assert len(gold) == len(audit) == 39
+    # Two of the 39 rows of 2022 were halves of other entries; the reading of December 2026 joined them.
+    assert (len(gold), len(audit)) == (37, 39)
     assert {len(row) for row in gold} == {15}
     assert any("noun" in row[14].split() for row in gold)
     assert any("verb" in row[14].split() for row in gold)
