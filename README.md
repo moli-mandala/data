@@ -315,10 +315,11 @@ Survey word lists (SIL's and similar ones) give no origins, so their words were 
 shape, and learned loans such as Hindi *nadī* 'river' were filed as inherited. A survey word is `borrowed` from
 its CDIAL entry when it keeps a sound that the inherited words of that entry have lost or changed: a single stop
 between vowels (*nadī* beside Pk. *ṇaī*, H. *naī*), an unassimilated cluster (*sarp* beside *sāp*), or *kh* for
-*ṣ* (*barkhā*). The note of each row in the source's sidecar names that sound. For 122 words this does not
-decide, such as *mukh* 'mouth' (CDIAL 10158, 10174). They are `borrowed` for now, with `Status=uncertain`, which
-gives the word the tag `uncertain`; their notes begin "Marked as a loan from Sanskrit for now, not settled" and
-say what is open.
+*ṣ* (*barkhā*). The note of each row in the source's sidecar names that sound. The sound laws settle some
+words that this leaves open: *āgin* 'fire' is regular from Pali *aggini* and stays `reflex`, and Bengali *mukh*
+is a loan beside the inherited *mu*. They do not decide 51 words, such as Hajong *muk* 'mouth' (CDIAL 10158,
+10174). These are `borrowed` for now, with `Status=uncertain`, which gives the word the tag `uncertain`;
+their notes begin "Marked as a loan from Sanskrit for now, not settled" and say what is open.
 
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
