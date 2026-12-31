@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import html
 import re
 import tarfile
@@ -65,6 +66,17 @@ TYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?:(?<=[\s.;)—])|^)l\.(?=\s?(?:[A-Z(—]|$|to |the |a |an ))", "1."), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
     (r"\bC\. V\.", "CV."), (r"\bo\. ([ran])\.", r"v. \1."), (r"\bv\.([an])\.", r"v. \1."), (r"\b(a|n)\.v\.", r"\1. v."),
 )]
+
+
+def corrected(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int, int], str]:
+    """Apply corrections.csv; every correction must find its text exactly once."""
+    with table.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            key = int(row["page"]), int(row["entry"])
+            if texts[key].count(row["find"]) != 1:
+                raise ValueError(f"{key}: {row['find']!r} stands {texts[key].count(row['find'])} times")
+            texts[key] = texts[key].replace(row["find"], row["replace"])
+    return texts
 
 
 def english(text: str) -> str:

@@ -16,7 +16,7 @@ from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, USE, WOR
 M = r"⟨[^⟩]*⟩"
 CLASS = (r"[Dd]en\.? ?V|[Ff]req\.? ?V|desid\.? ?V|def\.? ?V|auxV|act\. ?V|fin\. ?v|Neg\. ?V|VN|2n?d\.? CV|double CV|CV|cv|C\. ?V|a\. ?v|v\. ?a|n\. ?v|v\. ?n|v\. ?t|v\. ?i|part\. ?pass"
          r"|part\. Pass|pass\. ?part|past ?part|part\. ?fut|part\. ?past|[Aa]dj\. ?part\. ?past|[Aa]dj\. ?part|[Aa]dv\. ?part|part|Part|p\. ?p|Inf|Neg|neg|Cond|Imper|Imp|fut|Fut|2nd fut|pl|plur|Plur|fem"
-         r"|f|m|n|Neuter|Neutr|neuter|neutr|[Aa]bstr\.? ?N|abstrN|adv|adj|Voc|Loc|Acc|Dat|Gen|Instr|Superl|Compar|Compr|dimin|[Ff]req|desid|intens|Caus|caus|mod|V\. P|Old forms?|Pos|Opt|Concessive|Concessional")
+         r"|f(?!\. i\.)|m|n|Neuter|Neutr|neuter|neutr|[Aa]bstr\.? ?N|abstrN|adv|adj|Voc|Loc|Acc|Dat|Gen|Instr|Superl|Compar|Compr|dimin|[Ff]req|desid|intens|Caus|caus|mod|V\. P|Old forms?|Pos|Opt|Concessive|Concessional")
 GROUP = r"(?:[Hh]ence|Cpds?|Compds|Comp|[Kk]inds|Deriv|Der|Derivatives|Phrases|So|Deriv\. & Comp|With Nouns)\b(?! [A-Z]\.)[^⟨(:]{0,30}?:|(?:Cpds?|Compds|Comp|Deriv|Der|Deriv\. & Comp)\.|(?:[Hh]ence|[Kk]inds|also|Also)(?=\s?⟨)"
 PREFIX = re.compile(rf"\s*—?\s*(?:(?:{GROUP})|(?:(?:{CLASS})\.?(?=[\s⟨(,])[\s,]*(?:(?:&|and|or) (?:{CLASS})\.)?\s*(?:(?:I{{1,3}}|IV)\.?(?=\s?[⟨(]))?(?:1\.(?=\s?⟨[^⟩ ]*⟩))?[:,]?)"
                     rf"|(?:I{{1,3}}|IV)\.?(?=\s?(?:[⟨(]|{CLASS}|also)))\s*")
@@ -91,21 +91,28 @@ def label(text: str, i: int):
     return None
 
 
-def lead(text: str) -> tuple[list[str], str, list[tuple[str, str]]]:
-    """The words that open a paragraph, the ending of the past tense printed after a verb, and "= word"."""
+def lead(text: str) -> tuple[list[str], str, list[tuple[str, str]], str]:
+    """The words that open a paragraph, the ending of the past tense printed after a verb, "= word", and a quotation.
+
+    A word that is printed without its beginning keeps the dash that stands for it: ``കടപ്പാശി, — പായൽ``.
+    """
     text, _, equal = text.partition("=")
+    text, colon, phrase = text.partition(": ")
+    if colon and len(text.split()) > 1:                    # the colon belongs to a quotation
+        text, phrase = f"{text}: {phrase}", ""
     words, ending = [], ""
-    for part in re.split(r"\s*[,&;]\s*", text.strip()):
-        part = part.strip(" .:-—?")
+    for part in re.split(r"\s*[,&;]\s*|(?<=\S)\s*(?=[—–])", text.strip()):
+        dash = "—" if re.match(r"\s*[—–]", part) else ""
+        part = re.sub("ന്$", "ൻ", part.strip(" .:-—–?")).replace("൦", "ം")     # DSAL's typing of the finals
         if part:
-            words.append(part)
-    if len(words) > 1 and words[-1] in PAST and re.search("ക$", words[0]):
-        ending = words.pop()
+            words.append(dash + part)
+    if len(words) > 1 and words[-1].strip("—") in PAST and re.search("ക$", words[0]):
+        ending = words.pop().strip("—")
     elif len(words) == 1 and " " in words[0]:
         first, last = words[0].rsplit(" ", 1)
         if " " not in first and last in PAST and re.search("ക$", first):
             words, ending = [first], last
-    return words, ending, [("=", f"⟨{equal.strip()}⟩")] if equal.strip() else []
+    return words, ending, [("=", f"⟨{equal.strip()}⟩")] if equal.strip() else [], phrase
 
 
 def skip(text: str, i: int, chars: str) -> int:
@@ -156,7 +163,7 @@ def read(text: str, head: bool = False) -> Paragraph:
         p.senses = senses(text[i:])
         return p
     j = text.index("⟩", i)
-    p.forms, p.ending, p.refers = lead(text[i + 1:j])
+    p.forms, p.ending, p.refers, p.phrase = lead(text[i + 1:j])
     joined = re.match(rf"\s?\(⟨([^⟩ ]{{1,4}})⟩\)\s?⟨([^⟩]*)⟩", text[j + 1:]) if len(p.forms) == 1 else None
     if joined and not head:                                # ⟨വാ⟩ (⟨യ്⟩) ⟨മട⟩ stands for വാമട and വായ്മട
         first = p.forms[0]

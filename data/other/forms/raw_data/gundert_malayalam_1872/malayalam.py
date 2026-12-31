@@ -39,6 +39,14 @@ def repair(text: str) -> str:
     text = re.sub("റ([െേൈ])റ(ാ?)", lambda m: "റ്റ" + unicodedata.normalize("NFC", m.group(1) + m.group(2)), text)
     text = re.sub("ൻ([െേ])റ", r"ൻറ\1", text)                            # vowel signs typed where they stand in print
     text = text.replace("ററ", "റ്റ").replace("ളള", "ള്ള").replace("ന്പ", "മ്പ")
+    text = text.replace("എെ", "ഐ").replace("ഒാ", "ഓ").replace("അാ", "ആ").replace("ആാ", "ആ").replace("േൗ", "ൌ")
+    text = re.sub("റ്റ([ഉഇ])", lambda m: "റ്റ" + {"ഉ": "ു", "ഇ": "ി"}[m.group(1)], text)
+    text = re.sub("([െേ])ൃ", r"്യ\1", text)                             # ൃ typed for the hook that stands for ya
+    text = re.sub(f"ൃ(?=ാ|[ംൻ](?![{LETTER}]))", "്യ", text)
+    text = text.replace("്യ്ര", "്ര്യ").replace("ധൻമ്മ", "ധർമ്മ")
+    text = re.sub("്(?=[ാിീൂൃെേൈൊോൌം])", "", text)
+    text = re.sub(f"(?<=[{LETTER}])(?<![ംൻർൽൾൺ]):(?=[കഖപഫശഷസ])", "ഃ", text)        # visarga typed as a colon
+    text = re.sub(f"(?<![{LETTER}])(ദു|അന്ത|പ്രാത|ബഹി|വയ|അധ|മന): (?=[{LETTER}])", r"\1ഃ", text)
     return text
 
 

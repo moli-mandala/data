@@ -57,7 +57,7 @@ def alternatives(names) -> str:
     return "|".join(re.escape(name).replace(r"\ ", r"\s?") for name in sorted(names, key=len, reverse=True))
 
 
-LANGUAGE = re.compile(rf"({alternatives(LANGUAGES)})(?:\.(?![a-z])|(?=,? ?&? ?(?:a?[TMC]|T[eu])\.))")
+LANGUAGE = re.compile(rf"({alternatives(LANGUAGES)})(?:\.(?![a-z])|(?=(?:,| ?&| ) ?(?:a?[TMC]|T[eu])\.))")
 REGION = re.compile(rf"({alternatives(REGIONS)})\.(?!\w)")
 USE = re.compile(rf"({alternatives(USAGE)})\.(?!\w)")
 GRAMMATICAL = re.compile(rf"({alternatives(GRAMMAR)})\.(?!\w)")
