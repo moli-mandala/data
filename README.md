@@ -254,6 +254,30 @@ profile author chose; DEDR's `è`, Emeneau's Toda `ü` and the Chhattisgarhi/Mag
 (= Hindi au/ai) are explicit exemptions. `Original`/`Phonemic` always keep the source's own
 spelling, and form IDs are fingerprinted on `Original`, so a profile change never re-mints an ID.
 
+#### One spelling for the reconstructions of each family
+
+The books write the same reconstructed sound in different letters. `reconstruction_spelling.py` rewrites `Form` of
+the reconstructions in one standard for each family, after `assign_form_ids.py`; `Original` has the spelling of the
+book. Aryaman Arora accepted these standards on 31 December 2026. A rule joins signs that stand for one sound; two
+books that reconstruct different sounds keep different forms.
+
+- **Proto-Dravidian** as in Krishnamurti 2003: single and double voiceless stops (`k : kk`), one `c`, `ṯ`, `ẓ`, `y`, `ñ`,
+  a nasal as it sounds before a stop (`ŋk ñc ṇṭ`), no accents. Starostin, whose forms are here through Merriam and
+  Fuls's database, has weak and strong stops (`g : k`), more sibilants (`s ś z ź ć`), `k̂`, `ɣ`, two alveolar stops and
+  accents; his Proto-Dravidian forms are rewritten in this system. Where an entry has a form of both, 267 of
+  406 then agree (`*agál-` is `*akal-`). Letters that he uses for a class of sounds (`K T P C S U I L R N`) stay. In
+  the forms of the branches (Proto-South-Dravidian and so on), which are his alone, only the letters change:
+  `ǯ j ń r_ d_ t_` are `j y ñ ṟ ḏ ṯ`.
+- **Proto-Indo-Iranian** as in Lubotsky and Wiktionary, with `r̩` for the syllabic *r*.
+- **Old Indo-Aryan** roots like all other Old Indo-Aryan words: `r̩`, `ŋ`, aspirates with `ʰ`.
+- **Proto-Iranian** as in Novák's ESIJa, with `w y` as in Proto-Indo-Iranian. Cheung's `s z` are `ś ź` where they continue
+  the old palatals, which Old Persian and ESIJa keep apart from `s z`; his roots end in a hyphen.
+- **Proto-Nuristani** as in Strand, in the letters of all other words (`ʦ ʣ ṇṭ nt ŋk`).
+- **Proto-Kherwarian** in the letters of all other words (`ṭ ḍ ṛ ṇ ñ j g v`).
+
+`uv run python reconstruction_spelling.py --list` prints every form that a rule changes, on tables that are not
+respelled yet.
+
 #### DEDR
 
 The DEDR and related parsing scripts are all in `data/dedr/`. Originally, Suresh supplied a SQL database scraped from the online version (`data/dedr/dedr_new_entry_oct2013_edited.sql`) which was converted into a CSV at (`data/dedr/dedr.csv`). **These are now deprecated**.
