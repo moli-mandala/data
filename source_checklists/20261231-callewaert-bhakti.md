@@ -102,7 +102,8 @@ equivalent. Matching those to Turner's headwords would need its own review and w
   in 8 older profiles that it reports on main.
 - **Browser database.** A trial build in a scratch folder has 189.8 MB, and 69.6 MB when packed as the app
   packs it. Release v40 has 180.7 MB and 66.6 MB. The app's packing script refuses 70 MB or more, so this
-  source and the Munda sources of pull request 24 do not fit together.
+  source and the Munda sources of pull request 24 do not fit together before aryamanarora/jambu#6, which
+  removes that limit.
 
 ## Gates not run
 
