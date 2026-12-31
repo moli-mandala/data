@@ -1130,6 +1130,17 @@ CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/ra
                          'profiles': ['conversion/sil-dhurwa-2021.txt'],
                          'addenda': ['Survey wordlists or comparative tables', 'OCR-heavy source']}})
 
+for _name in ("mohan-nihali", "desilva-vedda"):
+    CORE_REVIEW_FILES[f"20261231-{_name}"] = {
+        "importers": ["data/other/forms/raw_data/isolates_2026/import_source.py"],
+        "audits": [f"data/other/forms/raw_data/isolates_2026/{_name}-audit.jsonl",
+                   f"data/other/forms/raw_data/isolates_2026/{_name}-manifest.json",
+                   f"data/other/forms/raw_data/isolates_2026/{_name}-sample.json",
+                   "source_checklists/20261231-isolates-review.md"],
+        "tests": ["tests/test_isolates_2026.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+        "profiles": [f"conversion/{_name}.txt"],
+        "addenda": ["Dictionary or glossary"],
+    }
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
@@ -1366,7 +1377,7 @@ UNIT_REVIEW_NOTES = {
         "state": "502 lexical forms compiled; full repository validation remains blocked by unrelated failures",
         "exclusions": "comparative etymological words, narrative chapters, songs, index and following Kaele-base appendix; all 185 numbered vocabulary articles represented",
         "unresolved": "44 forms with ambiguous T. labels, one source-questioned spelling, one disputed bee identification; typed reasons retained in audit",
-        "transcription": "image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA or ancestry",
+        "transcription": "image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA; the links to Sinhala are Jambu's (etymology file, 2026-12-31)",
         "validation": "23 focused tests passed; all 502 source keys survive, no prior IDs lost; detailed build/full-suite limitations in 20260911-seligmann-vedda-review.md",
         "representative": "compiled IDs f_aw5odjy4i3h32 (areca-nut), f_26m3xiszzhwvu (tears), f_6sjop4tp2fyzg (water); browser refresh not requested",
     },
