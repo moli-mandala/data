@@ -1197,6 +1197,19 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
+    "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
+        "import_source", "extract", "tamil", "parse", "origin", "book", "senses", "english", "wording",
+        "dravidian", "link", "citations", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "headwords.csv", "corrections.csv", "references.csv",
+        "homonyms.csv", "dedr.csv", "loans.csv", "editorial.csv", "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_tamil_lexicon_1936.py"],
+    "profiles": ["conversion/dedr.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 ADDENDUM_HEADINGS = {
     "Dictionary or glossary",
     "Survey wordlists or comparative tables",
@@ -1284,6 +1297,8 @@ UNIT_ADDENDA = {
 # sources on every row. Use the unit-defining source for compiled survival counts;
 # otherwise unrelated rows carrying the earlier bibliography key inflate the result.
 UNIT_PRIMARY_SOURCES = {
+    # Two of its words are compared with the Tamil Lexicon, which is a unit of its own (20261231-tamil-lexicon).
+    "20260912-muduga": {"arsenault-abraham2022muduga", "dedr"},
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
     # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).

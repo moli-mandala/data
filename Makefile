@@ -79,6 +79,7 @@ forms: parsers
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
+	$(PY) reconstruction_spelling.py
 	$(PY) attestations.py
 
 all: parsers
@@ -86,6 +87,7 @@ all: parsers
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
+	$(PY) reconstruction_spelling.py
 	$(PY) attestations.py
 	$(PY) concepts.py
 	$(PY) align.py

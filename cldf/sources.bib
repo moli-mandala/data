@@ -2227,13 +2227,27 @@
 
 @misc{jambu2026munda,
   author       = {{Jambu}},
-  title        = {Proto-Munda forms and sound laws of the Jambu database},
+  title        = {{Proto-Munda} forms and sound laws of the {Jambu} database},
   year         = {2026},
   shorthand    = {Jambu 2026},
   howpublished = {Part of the database},
   note         = {Not a publication. Forms that Anthropic Claude worked out from the words in Jambu by means of sound laws that a computer applies, for the entries that have no published reconstruction or where the published one does not explain the words. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. The links of words to entries under this source rest on the same laws and on a common meaning},
   included     = {The accepted forms, and links of words that had no origin. data/reconstructions/README.md says how both were found and how far they can be trusted},
   provenance   = {data/reconstructions/ (munda.csv, munda-words.csv); reconstructions.py; data/other/forms/etymologies/},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{jambu2026dravidian,
+  author       = {{Jambu}},
+  title        = {{Proto-Dravidian} forms and sound laws of the {Jambu} database},
+  year         = {2026},
+  shorthand    = {Jambu 2026},
+  howpublished = {Part of the database},
+  note         = {Not a publication. Forms that Anthropic Claude worked out from the words in Jambu by means of sound laws that a computer applies, for entries of DEDR that have no published Proto-Dravidian form or where no published one explains the words. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. The texts under this source also say why one of several published forms heads an entry},
+  included     = {The accepted forms, and a text on each entry whose headword Jambu chose. data/reconstructions/README.md says how both were found and how far they can be trusted},
+  provenance   = {data/reconstructions/dravidian.csv; reconstructions.py},
   ocr          = {No},
   etymology_provenance = {jambu},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
@@ -6197,9 +6211,16 @@
  year = {1924--1936},
  address = {Madras},
  publisher = {University of Madras},
- note = {Cited as TLex by Arsenault and Abraham; Tamil comparison data, not additional Muduga field attestations.},
- provenance = {Arsenault and Abraham, Tables 4c and 9a},
- jambu_editor = {Codex}
+ volumes = {6},
+ note = {With the Supplement of 1938--1939. Read in the digital edition of Digital Dictionaries of South Asia (University of Chicago), with its typing errors corrected from the two spellings of each headword and from scans of the first edition. Arsenault and Abraham cite the book as TLex for two Tamil words that they compare with Muduga ones},
+ url = {https://dsal.uchicago.edu/dictionaries/tamil-lex/},
+ version = {DSAL's online edition as copied on 31 December 2026},
+ license = {DSAL's edition is CC BY-NC-ND 2.0; used with permission via the SARVA project. The saved pages, the Tamil definitions and the quotations are not redistributed},
+ included = {The whole dictionary with its Supplement: 117,480 words from 117,804 articles, with their English meanings, origins and cognates, and the names of the Tamil texts cited for them. Letters of the alphabet, syllables and signs for numbers are left out},
+ provenance = {data/other/forms/20261231-tamil-lexicon.csv; data/other/entry_texts/20261231-tamil-lexicon.csv; data/other/forms/raw_data/tamil_lexicon_1936/README.md; data/other/forms/raw_data/tamil_lexicon_1936/audit.jsonl.gz; data/other/forms/raw_data/tamil_lexicon_1936/headwords.csv; data/other/forms/raw_data/tamil_lexicon_1936/corrections.csv},
+ ocr = {No},
+ etymology_provenance = {source-mapped},
+ jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{praharaj1931,

@@ -248,6 +248,30 @@ profile author chose; DEDR's `è`, Emeneau's Toda `ü` and the Chhattisgarhi/Mag
 (= Hindi au/ai) are explicit exemptions. `Original`/`Phonemic` always keep the source's own
 spelling, and form IDs are fingerprinted on `Original`, so a profile change never re-mints an ID.
 
+#### One spelling for the reconstructions of each family
+
+The books write the same reconstructed sound in different letters. `reconstruction_spelling.py` rewrites `Form` of
+the reconstructions in one standard for each family, after `assign_form_ids.py`; `Original` has the spelling of the
+book. Aryaman Arora accepted these standards on 31 December 2026. A rule joins signs that stand for one sound; two
+books that reconstruct different sounds keep different forms.
+
+- **Proto-Dravidian** as in Krishnamurti 2003: single and double voiceless stops (`k : kk`), one `c`, `ṯ`, `ẓ`, `y`, `ñ`,
+  a nasal as it sounds before a stop (`ŋk ñc ṇṭ`), no accents. Starostin, whose forms are here through Merriam and
+  Fuls's database, has weak and strong stops (`g : k`), more sibilants (`s ś z ź ć`), `k̂`, `ɣ`, two alveolar stops and
+  accents; his Proto-Dravidian forms are rewritten in this system. Where an entry has a form of both, 267 of
+  406 then agree (`*agál-` is `*akal-`). Letters that he uses for a class of sounds (`K T P C S U I L R N`) stay. In
+  the forms of the branches (Proto-South-Dravidian and so on), which are his alone, only the letters change:
+  `ǯ j ń r_ d_ t_` are `j y ñ ṟ ḏ ṯ`.
+- **Proto-Indo-Iranian** as in Lubotsky and Wiktionary, with `r̩` for the syllabic *r*.
+- **Old Indo-Aryan** roots like all other Old Indo-Aryan words: `r̩`, `ŋ`, aspirates with `ʰ`.
+- **Proto-Iranian** as in Novák's ESIJa, with `w y` as in Proto-Indo-Iranian. Cheung's `s z` are `ś ź` where they continue
+  the old palatals, which Old Persian and ESIJa keep apart from `s z`; his roots end in a hyphen.
+- **Proto-Nuristani** as in Strand, in the letters of all other words (`ʦ ʣ ṇṭ nt ŋk`).
+- **Proto-Kherwarian** in the letters of all other words (`ṭ ḍ ṛ ṇ ñ j g v`).
+
+`uv run python reconstruction_spelling.py --list` prints every form that a rule changes, on tables that are not
+respelled yet.
+
 #### DEDR
 
 The DEDR and related parsing scripts are all in `data/dedr/`. Originally, Suresh supplied a SQL database scraped from the online version (`data/dedr/dedr_new_entry_oct2013_edited.sql`) which was converted into a CSV at (`data/dedr/dedr.csv`). **These are now deprecated**.
@@ -281,7 +305,9 @@ audit, manifest, and seeded sample are under `data/other/forms/raw_data/`. Integ
 collapse a DEDR `N`/`NA` pair and records pointing to absent DEDR slots remain audited but
 unlinked rather than being assigned heuristically.
 
-The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: retain the
+The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: take the form
+that Aryaman accepted for this entry in `data/reconstructions/dravidian.csv`, either one of Jambu's own
+or one of the published ones; otherwise retain the
 curated Krishnamurti/Pfeiffer head when present; otherwise use the first source-ordered Merriam
 row explicitly classified as Proto-Dravidian; otherwise use the first surviving DEDR reflex as a
 display-only head tagged `not-reconstructed`. The last form is deliberately left unstarred and is
@@ -1293,7 +1319,7 @@ the sound laws and those that do not, and `munda-words.csv` the words that would
 form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
@@ -1610,6 +1636,23 @@ that were considered and left out.
 Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
 [review](source_checklists/20261231-gwynn-telugu-review.md).
+
+## The *Tamil Lexicon* (31 December 2026)
+
+`data/other/forms/20261231-tamil-lexicon.csv` has the whole of the University of Madras's *Tamil Lexicon* (1924–1936) with
+its Supplement of 1939: 117,480 rows from 117,804 articles. The text is the digital edition of Digital Dictionaries of South
+Asia, used with permission via the SARVA project. In 1,282 headwords its Tamil and its roman spelling disagree, and 1,365
+other places needed a repair; the package lists them all. The Tamil definitions and the quotations are left out, but
+`citations.csv.gz` names the 825 texts that the book cites, word by word.
+
+The links follow the Lexicon's own etymologies. 62,254 words are linked to the words that they are made of, 3,975 are
+variants, and 23,914 are loans, of which 7,700 are linked to a headword of CDIAL. 10,967 words stand under an entry of DEDR,
+which took most of its Tamil words from this book. What the Lexicon calls probable, or only compares, is in the etymology text
+and the audit and is not linked. 16 dialects are new.
+
+Regenerate with `make ingest SOURCE=20261231-tamil-lexicon` (needs DSAL's saved pages). See the
+[package notes](data/other/forms/raw_data/tamil_lexicon_1936/README.md) and the
+[review](source_checklists/20261231-tamil-lexicon-review.md).
 
 ## Turner's Nepali dictionary (31 December 2026)
 

@@ -2,7 +2,8 @@
 """Jambu's own reconstructions: the proposals, the decisions on them, and their way into the tables.
 
 ``data/reconstructions/<family>.csv`` has one row for each proto-form that Jambu proposes, with the languages that
-support it, and ``<family>-words.csv`` has the words that would hang on it.  The README there explains the columns.
+support it, and ``<family>-words.csv`` has the words that would hang on it.  A row of the kind ``chosen`` proposes no
+form of its own: it says which of several published forms heads the entry.  The README there explains the columns.
 A proposal has no effect until Aryaman Arora has accepted it (``accepted`` in the column ``Decision``).
 
     uv run python reconstructions.py check      # the lists are sound, and the files below are up to date
@@ -15,10 +16,13 @@ A proposal has no effect until Aryaman Arora has accepted it (``accepted`` in th
   ``data/other/entry_texts/<stem>.csv``.  While nothing is accepted, these files do not exist;
 * the links of the words, in the etymology sidecars of their own sources.  A link to an entry that Jambu has anyway
   does not depend on a proposal.  A link to a new set waits until the set is accepted;
-* a line in ``data/form-respellings.csv`` for each entry that gets a new headword, so that it keeps its address.
+* a line in ``data/form-respellings.csv`` for each entry that gets a new headword, so that it keeps its address.  The
+  entries of DEDR go by its numbers and need none.
 
-An accepted form heads its entry; ``select_own_headwords`` puts it there during the build.  A published form stays below
-it as a variant, with its own source.  A cited word, which is no reconstruction, gives way.
+An accepted form heads its entry.  ``select_own_headwords`` puts it there during the build, and in the entries of DEDR
+``select_pdr_headwords`` in ``unify_cldf.py``, which also puts the published forms there that ``chosen_heads`` names.
+The published form that stood there stays below it as a variant, with its own source.  A cited word, which is no
+reconstruction, gives way.
 """
 
 from __future__ import annotations
@@ -39,10 +43,17 @@ TEXTS = ROOT / "data/other/entry_texts"
 REGISTRY = ROOT / "data/form-identities.csv"
 RESPELLINGS = ROOT / "data/form-respellings.csv"
 LANGUAGES = ROOT / "cldf/languages.csv"
+PDR_AUDIT = ROOT / "cldf/pdr-headword-audit.csv"
 OWN_TAG = "jambu-reconstruction"
 TEXT_POSITION = 1  # below what Rau's entry says itself
-KINDS = {"published", "none", "new"}
+KINDS = {"published", "none", "new", "chosen"}
 DECISIONS = {"", "accepted", "rejected"}
+LANGUAGE_COLUMNS = ("Regular", "Exception", "Irregular", "Other_Word", "Head_Regular")
+AUTHORS = {
+    "kobayashi2022": "Kobayashi 2022", "krishnamurti": "Krishnamurti 2003", "merriam2026dravidiandb": "Merriam and Fuls 2026",
+    "pfeiffer2018": "Pfeiffer 2018", "southworth2005m": "Southworth 2005", "southworth2006proto": "Southworth 2006",
+    "starostin2006dravidian": "Starostin 2006–2013",
+}
 
 csv.field_size_limit(2**31 - 1)
 
@@ -53,6 +64,8 @@ class Family:
     source: str   # its key in cldf/sources.bib
     stem: str     # the source files that install writes
     order: int    # append_order of the source
+    language: str  # the proto-language of its entries
+    numbered: bool = False  # its entries go by the numbers of a dictionary (DEDR) and not by permanent IDs
 
     @property
     def mark(self) -> str:
@@ -60,7 +73,10 @@ class Family:
         return f"{self.source}: "
 
 
-FAMILIES = (Family("munda", "jambu2026munda", "20261231-jambu-munda", 900),)
+FAMILIES = (
+    Family("munda", "jambu2026munda", "20261231-jambu-munda", 900, "PMu"),
+    Family("dravidian", "jambu2026dravidian", "20261231-jambu-dravidian", 901, "PDr", numbered=True),
+)
 
 
 def read(path: Path) -> list[dict]:
@@ -93,6 +109,13 @@ def registry() -> dict[str, dict]:
 
 def entries() -> dict[str, dict]:
     return {row["Legacy_ID"]: row for row in registry().values()}
+
+
+def headwords(family: Family) -> dict[str, str]:
+    """The headword that each entry has in the built tables."""
+    if family.numbered:
+        return {row["Parameter_ID"]: row["Headword"] for row in read(PDR_AUDIT)}
+    return {key: row["Original"] for key, row in entries().items()}
 
 
 # ------------------------------------------------------------------------------- the build
@@ -129,6 +152,15 @@ def select_own_headwords(params: list[dict], forms_by_param: dict[str, list[dict
     return replaced
 
 
+def is_own(row: dict) -> bool:
+    return OWN_TAG in (row.get("Tags") or "").split()
+
+
+def chosen_heads() -> dict[str, dict]:
+    """The published forms that Aryaman accepted as the headwords of their entries, by entry."""
+    return {row["ID"]: row for family in FAMILIES for row in accepted(family) if row["Kind"] == "chosen"}
+
+
 # ------------------------------------------------------------------------------- what install writes
 
 
@@ -141,17 +173,48 @@ def listed(codes: str, names: dict[str, str]) -> str:
     return " and ".join(filter(None, (", ".join(found[:-1]), found[-1] if found else "")))
 
 
+def bare(form: str) -> str:
+    """A form without its star and its hyphens at the end, for comparisons."""
+    return unicodedata.normalize("NFC", form).strip("*- ")
+
+
 def note(row: dict, names: dict[str, str]) -> str:
     """What the form rests on, in a few sentences.  Its entry shows them."""
-    parts = [f"{row['Form']} is Jambu’s own form" + (f", in place of {row['Head']}." if row["Kind"] == "published" else ".")]
-    parts += [f"Regular in {listed(row['Regular'], names)}" + (
-        f", but not in {listed(row['Irregular'], names)}." if row["Irregular"] else ".")] if row["Regular"] else []
+    old = row["Head"].replace("**", "*")
+    if row.get("Head_Source") in AUTHORS:
+        old += f" ({AUTHORS[row['Head_Source']]})"
+    if row["Kind"] == "chosen":
+        written = "" if bare(row["Form"]) == bare(row["Printed"]) else f", who writes {row['Printed']}"
+        regular, before = (len(row[column].split()) for column in ("Regular", "Head_Regular"))
+        parts = [f"{row['Form']} is the form of {AUTHORS[row['Source']]}{written}. The sound laws lead from it to the words "
+                 f"of {languages(regular)}, and from {old} to those of {languages(before)}."
+                 if regular > before else f"{row['Form']} is the form of {AUTHORS[row['Source']]}{written}. It stands here "
+                 f"in place of {old}."]
+    else:
+        parts = [f"{row['Form']} is Jambu’s own form"
+                 + (f", in place of {old}" if row["Kind"] == "published" else "")
+                 + (f". It is {names[row['Language_ID']]}, because no other branch has the word" if is_branch(row) else "") + "."]
+    if row["Regular"]:
+        parts.append(f"Regular in {listed(row['Regular'], names)}" + "".join(
+            f", {text} {listed(row[column], names)}"
+            for column, text in (("Exception", "with one irregular sound change in"), ("Irregular", "but not in"))
+            if row.get(column)) + ".")
     parts.append(row["Reason"])
-    if row["Alternatives"]:
+    if row.get("Alternatives"):
         parts.append(f"Also possible: {row['Alternatives']}.")
     if row["Comment"]:
         parts.append(row["Comment"])
     return " ".join(filter(None, parts))
+
+
+def languages(count: int) -> str:
+    words = "no one two three four five six seven eight nine".split()
+    return f"{words[count] if count < 10 else count} language{'' if count < 2 else 's'}"
+
+
+def is_branch(row: dict) -> bool:
+    """The form belongs to one branch only: nothing shows that the parent language of the whole family had it."""
+    return row["Language_ID"] not in {family.language for family in FAMILIES}
 
 
 def accepted(family: Family) -> list[dict]:
@@ -161,6 +224,8 @@ def accepted(family: Family) -> list[dict]:
 def form_rows(family: Family) -> list[list[str]]:
     rows = []
     for row in accepted(family):
+        if row["Kind"] == "chosen":
+            continue
         key = row["ID"] if row["Kind"] == "new" else f"jambu-{row['ID']}"
         rows.append([row["Language_ID"], row["ID"], row["Form"], row["Gloss"], "", "", "",
                      family.source, "", "", key, "", "", "", OWN_TAG])
@@ -206,9 +271,11 @@ def link_rows(family: Family, names: dict[str, str]) -> list[dict]:
             continue
         how = "" if word["Fit"] == "regular" else f", {word['Fit']}"
         form = (proposal or {}).get("Form") or "the headword"
+        # a new set goes by its own ID until the first build gives its entry a permanent one, here and in the sidecar
+        entry = entries().get(word["ID"]) if proposal and proposal["Kind"] == "new" else entries()[word["ID"]]
         rows.append({
             "Form_ID": word["Form_ID"],
-            "Etymon_ID": word["ID"] if proposal and proposal["Kind"] == "new" else entries()[word["ID"]]["Form_ID"],
+            "Etymon_ID": entry["Form_ID"] if entry else word["ID"],
             "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": family.source,
             "Notes": f"{family.mark}{names.get(word['Language_ID'], word['Language_ID'])} {word['Form']} is what the "
                      f"sound laws make of {form}{how}", "Pos": "",
@@ -217,6 +284,8 @@ def link_rows(family: Family, names: dict[str, str]) -> list[dict]:
 
 
 def respelling_rows(family: Family) -> list[dict]:
+    if family.numbered:
+        return []
     return [{"Form_ID": entries()[row["ID"]]["Form_ID"], "Original": row["Form"],
              "Reason": f"{family.mark}own reconstruction in place of the "
                       f"{'published form' if row['Kind'] == 'published' else 'cited word'} {row['Head']}"}
@@ -289,10 +358,10 @@ def install() -> None:
 
 def check(files: bool = True) -> list[str]:
     """What is wrong with the lists or, unless ``files`` is false, with the files made from them."""
-    names, by_key = language_names(), entries()
+    names = language_names()
     problems = []
     for family in FAMILIES:
-        table = proposals(family)
+        table, heads = proposals(family), headwords(family)
         for key, count in Counter(row["ID"] for row in table).items():
             if count > 1:
                 problems.append(f"{family.name}: {key} stands there {count} times")
@@ -300,23 +369,27 @@ def check(files: bool = True) -> list[str]:
             where = f"{family.name}: {row['ID']}"
             if row["Kind"] not in KINDS or row["Decision"] not in DECISIONS or row["Language_ID"] not in names:
                 problems.append(f"{where}: unknown Kind, Decision or Language_ID")
-            if row["Form"] and (not row["Form"].startswith("*") or row["Form"] == row["Head"]):
-                problems.append(f"{where}: an own form starts with * and differs from the headword")
+            if row["Form"] and not row["Form"].startswith("*"):
+                problems.append(f"{where}: a form starts with *")
+            if row["Form"] and row["Form"] == row["Head"] and not row["Reason"]:
+                problems.append(f"{where}: a form that looks like the headword needs a reason (it can mean another sound)")
             if not row["Form"] and not row["Reason"]:
                 problems.append(f"{where}: neither a form nor a reason why there is none")
-            if row["Decision"] == "accepted" and (not row["Form"] or row["Level"]):
+            if row["Decision"] == "accepted" and (not row["Form"] or row.get("Level")):
                 problems.append(f"{where}: accepted without a form, or for a level that has no language of its own yet")
+            if row["Kind"] == "chosen" and (row["Source"] not in AUTHORS or not row["Printed"]):
+                problems.append(f"{where}: a chosen form needs its author and the form as printed")
             if row["Kind"] == "new":
-                if row["ID"] in by_key and row["Decision"] != "accepted":
+                if row["ID"] in heads and row["Decision"] != "accepted":
                     problems.append(f"{where}: not accepted, but it is an entry")
-            elif row["ID"] not in by_key:
+            elif row["ID"] not in heads:
                 problems.append(f"{where}: no such entry")
-            elif by_key[row["ID"]]["Original"] not in (row["Head"], row["Form"]):
-                problems.append(f"{where}: the entry is headed by {by_key[row['ID']]['Original']}, not by {row['Head']}")
-            for column in ("Regular", "Irregular", "Other_Word"):
-                if unknown := set(row[column].split()) - set(names):
+            elif heads[row["ID"]] not in (row["Head"], row["Form"]):
+                problems.append(f"{where}: the entry is headed by {heads[row['ID']]}, not by {row['Head']}")
+            for column in LANGUAGE_COLUMNS:
+                if unknown := set((row.get(column) or "").split()) - set(names):
                     problems.append(f"{where}: unknown language {' '.join(sorted(unknown))}")
-        known = {row["ID"] for row in table} | set(by_key)
+        known = {row["ID"] for row in table} | set(heads)
         seen = Counter(word["Form_ID"] for word in words(family))
         for word in words(family):
             where = f"{family.name}: {word['Form_ID']} ({word['Language_ID']} {word['Form']})"

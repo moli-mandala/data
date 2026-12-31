@@ -19,6 +19,7 @@ whatever is irregular is listed as such. For the laws of another language those 
     %stage mia | Old to Middle Indo-Aryan | about 600 BCE to 1 CE
     class K = {k g ŋ} ; velars                a class of sounds of your own
     %sound j = glide palatal voiced           what a letter stands for, where that is not the usual thing
+    %book Pischel = full title | address of a scan | 199=n148 201=n149        a book that the laws refer to
 
     ## p-v | p b become v between vowels | pkt | date | reference
     ; dīpa > dīva 'lamp'                      one plain sentence, or examples
@@ -47,6 +48,18 @@ line of its own gives a name and a kind to the words that do not follow `b-p`.
 
 An example `hásta > hātʰ` in the sentence below a name should come out like that in a language of the law, and is best
 a word that is attested. An intermediate form may stand between the two.
+
+## References
+
+The fifth field of a law, and of an exception, says where the handbooks describe the change: `Pischel § 199, 201;
+Turner § 63`, or `Trumpp p. 13–17` by pages. It means that the book treats this change there. The formula, and the
+place of the law among the others, can still be different from what the book says.
+
+A `%book` line gives the full title of each name. If there is a scan of the book, its address follows, with `{}` where
+the page goes, and then the page of the scan on which each paragraph begins: `199=n148`, `p13=n84` for page 13 of the
+book, and only the first number of a range. The page of laws makes these numbers links; one that is not listed is shown
+as plain text. The title itself opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what
+stands after `/page/` in the address of the reader. The references so far were looked up by Claude.
 
 ## Another language
 
