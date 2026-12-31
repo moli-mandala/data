@@ -72,7 +72,7 @@ UNDOTTED = {"वकृ", "संकृ", "कवकृ", "हेकृ", "बक
 LECTS = {"अप", "अशो", "शौ", "मा", "पै", "चूपै"}
 SEE = {"देखो", "देख", "देखिये", "दखो", "दोखो", "देखा", "देको", "देलो",
        "देंखो", "देथो", "देखषो"}
-SEE_BEFORE = {"ऊपर", "नीचे", "आगे", "पीछे"}
+SEE_BEFORE = {"ऊपर", "नीचे", "आगे", "पीछे", "उपर", "नीच", "निचे"}
 
 TOKEN = re.compile(
     rf"""
@@ -362,6 +362,9 @@ def tokenize(markup, works=frozenset(), hindi=None, citations=None):
         bare = text.strip("() ")
         first = re.match(rf"[{DEV}]+", bare)
         word = first.group() if first else ""
+        if "\u093c" in text and word.replace("\u093c", "") in works:
+            # "(गउड़; भवि)": no abbreviation has a dot below
+            return reference(text.replace("\u093c", ""))
         double = re.fullmatch(r"(\([^()]*\)) (\([^()]*\))", text)
         if double:
             reference(double.group(1))
@@ -526,6 +529,19 @@ ROMAN = re.compile(r"[a-zāīūēōṛṟḷṅñṇṭḍśṣḥṃẏ\u0310°
 # equivalent, a cited form, the quotation or the alphabetical place. (old, new) pairs are applied
 # to the frozen markup with its white space collapsed; every one must still be found there.
 REPAIRS = {
+    # labels read as words of the definition
+    "p635:e21": [("३ नय बिम्बीफल", "३ न. बिम्बीफल")],
+    "p510:e12": [("दातृ-कर्तृ क दान", "दातृ-कर्तृक दान")],
+    "p645:e45": [("प्रोय, वकृ.", "प्रयो. वकृ.")],
+    # cross-references
+    "p283:e34": [("गंठ — ग्रन्थ", "गंठ = ग्रन्थ")],
+    "p102:e13": [("आइन्न</var> = <reference>दे तंदु २०", "आइन्न = (दे)</var> <reference>(तंदु २०)")],
+    "p419:e42": [("णिस्साण</var> =<reference>(दे) धर्मंवि ८०)", "णिस्साण = (दे)</var> <reference>(धर्मवि ८०)")],
+    "p421:e58": [("णेअ</var> =", "णेअ = नैव</var>")],
+    "p582:e13": [("पहर</var> =", "पहर = प्रहार</var>")],
+    "p516:e8": [("परि + वत्त = ", "परिवत्त = ")],
+    "p734:e19": [("ऊपर देखो, तओ", "ऊपर देखो; 'तओ")],
+    "p33:e26": [("देखो 'अणुक्कम', 'अणु- सरिस'।", "देखो अणुक्कम, अणुसरिस।")],
     # headwords
     "p46:e2": [("अणोहतंर3वि</b> <b>aṇōhataṃra3vi</b></hw>",
                 "अणोहंतर</b> <b>aṇōhantara</b></hw> <category>वि</category>")],
@@ -621,6 +637,8 @@ REPAIRS = {
     "p810:e1": [("। विहरित्तए, विहरिउ°", "। हेकृ. विहरित्तए, विहरिउं")],
     "p938:e11": [(">। हक्कारइ <r", ">। हक्कारह <r"), ("हक्का रिऊण", "हक्कारिऊण")],
     # articles that DDSA cut in two (see FRAGMENTS), and a headword with its label
+    "p63:e30": [("<b>अभिणंदइ</b> <b>abhiṇandai</b></hw>",
+                 "<b>अभिणंद</b> <b>abhiṇanda</b></hw> <category>सक</category>। अभिणंदइ")],
     "p281:e19": [("°पय</definition>", "°पय</definition> <category>न</category> <etymology>°पद</etymology> "
                   "गिरनार पर्वत का एक जल-तीर्थं <reference>(ती ३)</reference>।")],
     "p636:e40": [("२ नय भय, डर; 'न य बीहिअं</definition>",
@@ -2439,9 +2457,10 @@ p951:e30 होअण > होअइ
 """.split("\n")[1:-1]:
     WORDS.setdefault(_line.split()[0], []).append(tuple(_line.split(" ", 1)[1].split(" > ")))
 # DSAL "articles" that are the end of the article before them.  The text of p281:e20 and p636:e41 is
-# put back by REPAIRS; p66:e12 holds the printed forms, and p133:e24 the cross-reference, of an article
-# that was installed earlier.
-FRAGMENTS = {"p66:e12": "p66:e11", "p133:e24": "p133:e23", "p281:e20": "p281:e19", "p636:e41": "p636:e40"}
+# put back by REPAIRS; p63:e30 and p66:e12 hold the printed forms, and p133:e24 the cross-reference, of
+# an article that DSAL ends too early.
+FRAGMENTS = {"p63:e30": "p63:e29", "p66:e12": "p66:e11", "p133:e24": "p133:e23", "p281:e20": "p281:e19", "p636:e41": "p636:e40"}
+FRAGMENT_FORMS = {"p63:e30", "p66:e12"}  # their forms belong to the article before; the others repeat it
 # Words whose reading stays open after the repair, or whose damage has no sure repair.
 DOUBTFUL = {("p128:e1", "आह")}
 # "°कोस [°कोश]" printed under अंगुलि is a compound of that headword, although DSAL gives it an article
@@ -2481,7 +2500,15 @@ def repaired(markup, key):
     for ring, old, new in JOINTS.get(key, ()):
         markup = repair_joint(markup, key, ring, old, new)
         issues.append(f"joint-vowel-restored:{old}>{new}")
-    return repair_signs(markup), issues
+    markup = repair_signs(markup)
+    for old, nth, new in DEFINITIONS.get(key, ()):
+        found = list(re.finditer(rf"(?<![{DEV}])" + r"(?:-\s+)?".join(old) + rf"(?![{DEV}])", markup))
+        if len(found) < nth or not nth and len(found) != 1:
+            raise ValueError(f"{key}: {len(found)} times {old}, not one or {nth}")
+        at = found[max(nth, 1) - 1]
+        markup = markup[:at.start()] + new + markup[at.end():]
+        issues.append(f"definition-corrected:{old}>{new}")
+    return markup, issues
 
 
 # Sheth prints the vowel in which two members of a compound meet directly after the ring
@@ -2493,6 +2520,17 @@ JOINTS = collections.defaultdict(list)
 with (Path(__file__).parent / "sheth_2026" / "joint-vowels.tsv").open(encoding="utf-8") as _table:
     for _row in csv.DictReader(_table, delimiter="\t"):
         JOINTS[_row["article"]].append((int(_row["ring"]), _row["ddsa"], _row["printed"]))
+
+
+# Hindi words of the definitions that DDSA misreads: those that none of six OCR texts of the printed
+# book confirms, where at least three of them agree on another, common word.  The column "scans" has
+# their number and, where the word was then read by eye, their own reading.  A word that occurs more
+# than once in its article has the number of the occurrence.
+DEFINITIONS = collections.defaultdict(list)
+with (Path(__file__).parent / "sheth_2026" / "definition-words.tsv").open(encoding="utf-8") as _table:
+    for _row in csv.DictReader(_table, delimiter="\t"):
+        # the last occurrence first, so that the numbers of the others stay right
+        DEFINITIONS[_row["article"]].insert(0, (_row["ddsa"], int(_row["nth"] or 0), _row["printed"]))
 
 
 def repair_joint(markup, key, ring, old, new):
@@ -2576,6 +2614,37 @@ def headwords(markup, key):
 
 
 # ------------------------------------------------------------------------- parser
+
+# Read as works in the citations of DDSA's copy, but the first words of glosses and quotations.
+NOT_WORKS = set("""
+प्राप्त अप अन्त सूत्र पत्र भाग वस्त्र कर्मं मंगल टी भा वा वि मन दश भाव रत्न प्रति धर्म भव शौ टा श ठ धे
+""".split())
+
+
+def vocabulary(glosses):
+    """How often each Hindi word, and each part of a hyphenated one, stands in the definitions."""
+    words = collections.Counter()
+    for gloss in glosses:
+        for word in re.findall(rf"[{DEV}]+(?:-[{DEV}]+)*", gloss):
+            words.update({word, *word.split("-")})
+    return words
+
+
+def cited_works(references, catalogue):
+    """The abbreviations that citations begin with.
+
+    The printed list of works, of which pages 10-11 are missing, lacks some that are cited
+    hundreds of times (भग, महा, पाअ), so every abbreviation cited more than four times counts.
+    """
+    cited = collections.Counter()
+    for reference in references:
+        for part in reference.strip("()").split(";"):
+            match = re.match(rf"\s*([{DEV}]+)", part)
+            if match:
+                cited[match.group(1)] += 1
+    listed = {work["Abbreviation"].split()[0] for work in catalogue}
+    return frozenset(({word for word, count in cited.items() if count > 4} | listed) - NOT_WORKS)
+
 
 ORDINAL = re.compile(r"(?:वाँ|वां|वीं|वें|वी|वाी|रा|री|रे|था|थी|ठा|ठी|ला|ली|लाख|हजार|करोड)$")
 # A quoted word that Hindi grammar needs belongs to the definition, not to the examples.
@@ -2699,8 +2768,12 @@ class Parser:
             return False
         word = self.text(i)
         if word in SEE:
+            if self.text(self.after(self.after(i))) == "देखिए":
+                return False  # उअह 'look!': "देखो, देखिए" is the definition
+            # and so is "देखा हुआ" 'seen'
             return word != "देख" and word != "देखा" or self.kind(self.after(i)) == "WRD" and \
-                self.kind(self.after(self.after(i))) in ("REF", "DAN", "EQ", "END", "SUB")
+                self.text(self.after(i)) not in ("हुआ", "गया", "जाता") and \
+                self.kind(self.after(self.after(i))) in ("REF", "DAN", "EQ", "END", "SUB", "SEM")
         return word in SEE_BEFORE and self.text(self.after(i)) in SEE
 
     # -- the walk
@@ -3454,9 +3527,15 @@ class Parser:
                     break
                 if self.label(i):
                     break
+                if kind == "WRD" and self.before(i).kind == "WRD" and self.before(i).text not in SEE \
+                        and FINITE.search(unbroken(token.text)) \
+                        and similarity(unbroken(token.text), self.entry.natives[0]) > 0.75:
+                    break  # "देखो मण्ण मन्नइ, मन्नसि (…)": the forms of the headword follow
             i += 1
         self.use(start, i, "crossreference")
-        text = tidy(self.render(start, i), self.hindi)
+        text = seen(tidy(self.render(start, i), self.hindi))
+        if text in SEE and self.sense.gloss and re.search(r" अर्थं?$", self.sense.gloss[-1]):
+            text = self.sense.gloss.pop() + " " + text  # "अधम्म का दूसरा अर्थ देखो"
         self.last = ("see", None)
         end = i
         while self.kind(end) in ("DAN", "REF") and end < len(self.tokens):
@@ -3731,6 +3810,18 @@ def complete(base, element, etyma=()):
                 or len(re.findall(r"[क-ह](?!्)|[अ-औ]", base[at:])) <= 2 + (start in VOWELS)):
             return base[:at] + body
     return ""
+
+
+def seen(text):
+    """A cross-reference in Sheth's own notation: "देखो अक्कम = आ + क्रम्"."""
+    text = re.sub(rf"(?<![{DEV}])(?:{'|'.join(sorted(SEE, key=len, reverse=True))})(?![{DEV}])[.,]?", "देखो", text)
+    text = re.sub(rf"(?<![{DEV}])(?:उपर|नीच|निचे)(?= देखो)",
+                  lambda match: "ऊपर" if match.group() == "उपर" else "नीचे", text)
+    text = re.sub(rf"(?<=[{DEV}]) [—–] (?=[{DEV}])", "-", text)  # DDSA's long dash for a hyphen
+    text = re.sub(r"\s*([=+])\s*", r" \1 ", text).strip(" =+")
+    # the first sign is always =, and a preverb is joined to its root with +
+    first, *rest = re.split(r" [=+] ", text)
+    return first + "".join(f" {'+' if i else '='} {word}" for i, word in enumerate(rest))
 
 
 def root(text):
