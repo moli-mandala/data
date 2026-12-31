@@ -9,6 +9,9 @@ build as blank Proto-Dravidian entries, which files their words as inherited.
     open  the source leaves the donor or the direction open: the set stays as it is, and Donor_ID
           (if any) is only the Indo-Aryan entry it is compared with
 
+A compound that cites such a set for one of its parts, as Badaga *hattu sa:vira* 'ten thousand' does
+for *sa:vira*, is no loan itself: it keeps its link as a compound, and that part leads to the donor.
+
 Word rows keep the set numbers of their books, on which permanent IDs depend, so the links are
 rewritten after ID assignment.  The donors that Turner's dictionary lacks are entries in
 ``data/other/params/20261231-dravidian-loan-donors.csv``.
@@ -25,6 +28,8 @@ TABLE = "data/dravidian-loan-sets.csv"
 FIELDS = ["Set_ID", "Decision", "Donor_ID", "Donor_Form", "Uncertain", "Source", "Note"]
 # The text of the Nth set stands at this position + N on its donor, after every other source text.
 TEXT_POSITION = 400_000
+# The links of a compound or derived word to what it is made of.
+PARTS = ("component", "derived")
 
 
 def read_loan_sets(root="."):
@@ -123,9 +128,13 @@ def link_loans(forms, edges, sets, aliases, dravidian, indo_aryan):
         child = by_id[edge["Child_ID"]]
         if edge["Parent_ID"] in loans:
             donor, row = loans[edge["Parent_ID"]]
-            if child["Language_ID"] not in dravidian or edge["Kind"] != "reflex":
+            if child["Language_ID"] not in dravidian or edge["Kind"] not in ("reflex", *PARTS):
                 raise ValueError(f"Unexpected link to loan set {row['Set_ID']}: {edge}")
-            edge.update(Parent_ID=donor, Kind="borrowed", Source=edge["Source"] or row["Source"])
+            edge["Parent_ID"] = donor
+            if edge["Kind"] in PARTS:
+                changed["part of a compound"] += 1
+                continue
+            edge.update(Kind="borrowed", Source=edge["Source"] or row["Source"])
             if row["Uncertain"]:
                 tags = child["Tags"].split()
                 child["Tags"] = " ".join(dict.fromkeys([*tags, "uncertain"]))

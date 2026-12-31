@@ -153,6 +153,11 @@ TWO_ORIGINS = {
 }
 # illa 'is not': the entry of the word itself before that of iru 'to be', of which it is the negative.
 FIRST_ORIGIN = {f"{SOURCE_ID}:p58:c1:y0074": "2559"}
+# Slips of the book itself: the number of the entry before the one that has the word.
+MISCITED = {
+    (f"{SOURCE_ID}:p350:c2:y0521", "3727"): "3728",  # nuccakki 'crushed rice dish'
+    (f"{SOURCE_ID}:p350:c2:y0545", "3727"): "3728",  # nuccu 'crushed grain'
+}
 
 
 @dataclass
@@ -1191,10 +1196,11 @@ def parents(lexeme: Lexeme) -> tuple[str, str]:
     """The older word of a simple word, and the older words of the parts of a compound or phrase."""
     lead = lexeme.lead
     first = FIRST_ORIGIN.get(lead.key)
-    links = [f"id:d{link}" for link in sorted(lexeme.links, key=lambda link: link != first)]
+    cited = [MISCITED.get((lead.key, link), link) for link in lexeme.links]
+    links = [f"id:d{link}" for link in sorted(cited, key=lambda link: link != first)]
     if lead.is_name or not links:  # a name does not descend from the words that it is made of
         return "", ""
-    parts = [f"id:d{link}" for link in lexeme.links if link not in lexeme.second_choices]
+    parts = [f"id:d{link}" for link in cited if link not in lexeme.second_choices]
     if " " in lead.forms[0] or "+" in lead.analysis or (
         len(parts) > 1 and lead.key not in TWO_ORIGINS
     ):
@@ -1259,7 +1265,9 @@ def printed_etymology(article: Article) -> str:
     return "; ".join(filter(None, (
         article.analysis,
         article.links and "Hockings and Pilot-Raichoor cite DEDR " + ", ".join(
-            re.sub(r"^a(?=\d)", "App. ", link) for link in article.links
+            re.sub(r"^a(?=\d)", "App. ", link)
+            + (f" (the word is in {right})" if (right := MISCITED.get((article.entry.key, link))) else "")
+            for link in article.links
         ),
         article.dbia and "Hockings and Pilot-Raichoor cite DBIA " + ", ".join(article.dbia),
         article.invalid and "Unresolved printed DEDR citation(s): " + ", ".join(article.invalid),
