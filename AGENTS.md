@@ -62,6 +62,17 @@ by `make all`. The stages, for when you need to run one by hand:
    build. Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`.
+5b. `attestations.py` — `cldf/attestations.csv` (for each word that a dictionary cites from a text, the
+   years of the earliest such text) and `cldf/texts.csv`, from the citations of the dictionaries and
+   the hand-edited tables of signs and dates in `data/texts/`. See `data/texts/README.md`, also for
+   how an importer hands over its citations. Reads the word tables and writes nothing else.
+5c. `concepts.py` — `cldf/concepts.csv` and `cldf/form_concepts.csv`: the Concepticon meanings that
+   the glosses are matched with by their spelling (pysem). `gloss_homonyms.py` corrects this for the
+   English words with several meanings that are listed in the hand-edited `gloss_homonyms.tsv`: it
+   tells the insect 'fly' from 'to fly' by the rest of the gloss, the word's relatives, its tags, its
+   source and similar words. When a meaning on the site holds words that belong to another one, add
+   or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
+   the finished `edges.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
    except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
@@ -74,6 +85,9 @@ by `make all`. The stages, for when you need to run one by hand:
    `sound_chains.csv`. Loans are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
 
 Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly.
+
+`sound_laws/` is not part of the pipeline: the site runs these laws itself, in the reader's browser, on its page
+*Sound laws* and on the pages of words. `sound_laws/README.md` says how they are written.
 
 ## Importers, scratch, and research passes
 
@@ -145,6 +159,11 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
   to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
   turns any other such `reflex` link into `borrowed`. Settle a set in that table, not in a sidecar.
+- Proto-forms that Jambu proposes itself live in `data/reconstructions/<family>.csv` and count only once
+  Aryaman has accepted them there (`Decision`). `reconstructions.py install` then writes them into a
+  source of their own and links their words. Never add one to a published source; `Decision` holds
+  only what Aryaman answered. `unify_cldf.py` heads the entry with an accepted form and keeps a
+  published one below it as a variant (Aryaman's decision, 2026-12-31).
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
@@ -171,7 +190,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   reflexes hung on numeric CDIAL etyma collide with section-form IDs like `3643-2`.
 - **cognateset = `subnum:info`**. `subnum` is `parse.py`'s paragraph counter; `info` is the form
   number and is what re-homes a reflex to its section. Borrowed rows are tagged
-  `subnum:<parent-lang> →`. Non-numeric `info` carries forward under the most recent numeric section.
+  `subnum:<parent-lang> →` (`→?` if Turner doubts the loan) and hang on the word whose note lists them.
+  Non-numeric `info` carries forward under the most recent numeric section.
 
 ## Tags & Sanskrit eras
 
@@ -184,7 +204,13 @@ and **era** (a cited work also contributes Early-Vedic / Late-Vedic / Epic / Cla
 - `sanskrit_meta.tsv` — hand-authored table: FullName, [Author], era, genre (~285 rows).
 - `sanskrit_works.tsv` — **generated** abbrev→era mapping. The generator did diacritic-fold +
   sandhi (aupaniṣad→opaniṣad) + prefix + author matching to reach ~74 rows.
-- The era tag set here must stay in sync with `../jambu-static/src/lib/tags.ts` (`ERA_TAGS`).
+- The era tags are five broad periods. Years are in `cldf/attestations.csv` (see `attestations.py`),
+  which also covers the headwords that name a text but have no source tag.
+- `cldf/tags.csv` — **hand-edited** list of the gender, grammatical and era tags and of the named
+  sources, each with the name and group (`Category`) that the site shows. `tags.py` takes its
+  gender and grammatical tags from it, and the site its labels, so a new tag is one new row here
+  and nothing in the site's repository. A source without a row is shown by its abbreviation. The
+  `Sheth:` rows come from `sheth_sources.tsv` (`uv run python sheth_sources.py`).
 
 ## `cldf/languages.csv` is a hand-edited source, not generated
 

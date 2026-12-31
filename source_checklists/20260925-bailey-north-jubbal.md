@@ -1,38 +1,36 @@
-> Current source-stage update (2026-09-27): **837 installed rows / 688 audit units**. The generated assessment below describes the historical330-row compiled release, not the new source files. See [whole-source installation gates](20260927-bailey-north-jubbal-whole.md); full rebuild/browser gates remain deferred.
-
 # Source ingestion checklist — 20260925-bailey-north-jubbal
 
 - Installed input: `data/other/forms/20260925-bailey-north-jubbal.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
-- Installed rows: 330
-- Compiled rows carrying this unit's citation keys: 330
-- Input rows with checked grammatical evidence: 59
-- Compiled rows with canonical grammatical tags: 59
+- Installed rows: 837
+- Compiled rows carrying this unit's citation keys: 837
+- Input rows with checked grammatical evidence: 586
+- Compiled rows with canonical grammatical tags: 586
 - Source keys: bailey1920northjubbal
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: bailey1920northjubbal; 330 installed records
+- [x] 1. Establish the source and scope — source keys: bailey1920northjubbal; 837 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/link_northern_nontrivial.py, data/other/forms/raw_data/link_northern_obvious.py, data/other/forms/raw_data/link_northern_shina_database.py, data/other/forms/raw_data/north_gorkha.py, data/other/forms/raw_data/northern.py
-- [x] 3. Plan the installed files and identifiers — 330 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 837 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 330}; blank forms 0
-- [x] 6. Parse structured linguistic information — 59 input rows carry checked grammatical evidence; 59 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 837}; blank forms 0
+- [x] 6. Parse structured linguistic information — 586 input rows carry checked grammatical evidence; 586 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/bailey-north-jubbal-1920.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_backstrom_northern_pakistan.py, tests/test_bailey_baghi_1920.py, tests/test_bailey_bhadrawahi_1908.py, tests/test_bailey_bhadrawahi_full_stage.py, tests/test_bailey_bhalesi_1908.py, tests/test_bailey_bhalesi_full_stage.py, tests/test_bailey_bilaspuri_1920.py, tests/test_bailey_inner_siraji_1908.py, tests/test_bailey_kagani_1920.py, tests/test_bailey_kiunthali_1908.py, tests/test_bailey_kotguru_1908.py, tests/test_bailey_kotguru_full_stage.py, tests/test_bailey_kotkhai_1908.py, tests/test_bailey_kotkhai_full_stage.py, tests/test_bailey_north_jubbal_1920.py, tests/test_bailey_outer_siraji_1908.py, tests/test_bailey_outer_siraji_full_stage.py, tests/test_bailey_padari_1908.py, tests/test_bailey_padari_full_stage.py, tests/test_bailey_poguli_1908.py, tests/test_bailey_poguli_full_stage.py, tests/test_bailey_rambani_1908.py, tests/test_bailey_rambani_full_stage.py, tests/test_bailey_rampur_1920.py, tests/test_bailey_rohru_1920.py, tests/test_bailey_sainji_1908.py, tests/test_bailey_sainji_full_stage.py, tests/test_bailey_surkhuli_1920.py, tests/test_bailey_surkhuli_whole_recovery.py, tests/test_north_gorkha.py, tests/test_sil_northern_dhule_bhils_2013.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_backstrom_northern_pakistan.py, tests/test_bailey_bhadrawahi_1908.py, tests/test_bailey_bhadrawahi_full_stage.py, tests/test_bailey_bhalesi_1908.py, tests/test_bailey_bhalesi_full_stage.py, tests/test_bailey_bilaspuri_1920.py, tests/test_bailey_bilaspuri_whole_recovery.py, tests/test_bailey_inner_siraji_1908.py, tests/test_bailey_kagani_1920.py, tests/test_bailey_kagani_installed_whole.py, tests/test_bailey_kagani_revision2.py, tests/test_bailey_kagani_whole_proposal.py, tests/test_bailey_kiunthali_1908.py, tests/test_bailey_kotguru_1908.py, tests/test_bailey_kotguru_full_stage.py, tests/test_bailey_kotkhai_1908.py, tests/test_bailey_kotkhai_full_stage.py, tests/test_bailey_north_jubbal_1920.py, tests/test_bailey_north_jubbal_reviewed_preview.py, tests/test_bailey_north_jubbal_whole_preview.py, tests/test_bailey_outer_siraji_1908.py, tests/test_bailey_outer_siraji_full_stage.py, tests/test_bailey_padari_1908.py, tests/test_bailey_padari_full_stage.py, tests/test_bailey_paired_installed_whole.py, tests/test_bailey_poguli_1908.py, tests/test_bailey_poguli_full_stage.py, tests/test_bailey_rambani_1908.py, tests/test_bailey_rambani_full_stage.py, tests/test_bailey_rampur_baghi_whole_recovery.py, tests/test_bailey_rohru_1920.py, tests/test_bailey_rohru_whole_recovery.py, tests/test_bailey_sainji_1908.py, tests/test_bailey_sainji_full_stage.py, tests/test_bailey_surkhuli_1920.py, tests/test_bailey_surkhuli_whole_recovery.py, tests/test_north_gorkha.py, tests/test_sil_northern_dhule_bhils_2013.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 330 installed records; 330 compiled citation attestations.
+- Counts: 837 installed records; 837 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/bailey-north-jubbal-1920.txt`.
@@ -259,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -298,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -541,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 

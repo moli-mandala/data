@@ -3,12 +3,16 @@
 Runs after make_cldf: reads cldf/forms.csv, assigns each form zero or more Concepticon
 concepts (via pysem's bundled mapper), and writes a concept catalogue (cldf/concepts.csv)
 plus form->concept links (cldf/form_concepts.csv).
+
+The mapper knows only the spelling of a gloss. Where an English word has two meanings, such as
+'fly', gloss_homonyms.py tells which one a form has, and assign() corrects the links with it.
 """
 
 import csv
 import os
 import re
 import sys
+from pathlib import Path
 
 # pysem resolves competing Concepticon matches by comparing Python sets of gloss parts, so tie
 # order follows per-process string-hash randomisation and concepts.csv used to drift between
@@ -21,6 +25,8 @@ if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != "0":
 from pysem import to_concepticon
 from pysem.glosses import parse_gloss
 
+from gloss_homonyms import CATEGORY, pieces, read_senses, settled_meanings
+
 # minimum mapper similarity to accept a Concepticon match (pysem's score; higher = better)
 MIN_SCORE = 3
 
@@ -28,6 +34,11 @@ MIN_SCORE = 3
 # Its splitter runs before bracket parsing and would otherwise split citations or
 # etymological notes containing commas and semicolons.
 NEVER_SPLIT = r"(?!x)x"
+
+_NUMBER = re.compile(r"[\d,]+")
+
+# Markup, and the voice in Kharia glosses: 'active: make watery; middle: become watery'.
+_NO_MEANING = re.compile(r"<[^>]+>|\b(?:active|middle):", re.IGNORECASE)
 
 
 def _split_top_level(text):
@@ -45,7 +56,7 @@ def _split_top_level(text):
             expected.pop()
         elif not expected:
             separator_length = 0
-            if char in ",;":
+            if char in ",;" and not re.match(r",\d{3}\b", text[i:]):  # but not in 100,000
                 separator_length = 1
             elif text[i : i + 4].casefold() == " or ":
                 separator_length = 4
@@ -72,7 +83,7 @@ def sense_candidates(gloss):
     preserves bracketed context and lets pysem infer parts of speech from markers
     such as ``to`` and ``(v.)``.
     """
-    text = re.sub(r"<[^>]+>", "", gloss).strip(" .?")
+    text = _NO_MEANING.sub("", gloss).strip(" .?")
     if not text:
         return []
 
@@ -85,16 +96,26 @@ def sense_candidates(gloss):
 
 def _legacy_senses(gloss):
     """Return candidates produced by the pre-parse_gloss compatibility path."""
-    text = re.sub(r"<[^>]+>", "", gloss)
+    text = _NO_MEANING.sub("", gloss)
     text = re.sub(r"\([^)]*\)", " ", text)
     text = re.sub(r"\[[^\]]*\]", " ", text)
-    parts = re.split(r"[;,]| or ", text)
+    parts = re.split(r"[;]|,(?!\d{3}\b)| or ", text)
     return [part.strip(" .?") for part in parts if part.strip(" .?")]
 
 
-def map_glosses(glosses):
-    """Return {gloss: [(concepticon_id, label, pos), ...]} for a list of raw gloss strings.
-    Distinct senses are mapped in one batch; multiple concepts per gloss are kept."""
+def _stray_number(text, label, category):
+    """Tell whether a numeral comes from a page number or a fraction ('spring IV: 95', '1/4')."""
+    text = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text).casefold()
+    return (
+        category == "numeral"
+        and re.search(r"\d", text) is not None
+        and _NUMBER.fullmatch(text.strip(" .?")) is None
+        and label.split()[0].casefold() not in text
+    )
+
+
+def _concepts_by_text(glosses):
+    """Return {gloss: [(candidate text, [(concepticon_id, label, pos), ...]), ...]}."""
     # Collect distinct (text, POS) candidates across all glosses.  to_concepticon
     # keys its output only by text, so batch separately by POS to avoid collisions.
     candidates_by_gloss = {}
@@ -104,8 +125,11 @@ def map_glosses(glosses):
             (text, pos, NEVER_SPLIT) for text, pos in sense_candidates(g)
         ]
         # Keep the former mapper as a compatibility channel.  Its default pysem
-        # splitter is significant for some slash-delimited historical glosses.
-        candidates.extend((text, "", None) for text in _legacy_senses(g))
+        # splitter is significant for some slash-delimited historical glosses. It
+        # would also make 100 out of 100,000.
+        candidates.extend(
+            (text, "", NEVER_SPLIT if _NUMBER.fullmatch(text) else None) for text in _legacy_senses(g)
+        )
         candidates = list(dict.fromkeys(candidates))
         candidates_by_gloss[g] = candidates
         for text, pos, splitter in candidates:
@@ -123,31 +147,73 @@ def map_glosses(glosses):
             sense_concepts[(key, pos, splitter)] = [
                 (cid, label, match_pos)
                 for cid, label, match_pos, score in res
-                if score >= MIN_SCORE
+                if score >= MIN_SCORE and not _stray_number(text, label, match_pos)
             ]
 
-    out = {}
-    for g in glosses:
-        seen = {}
-        for text, pos, splitter in candidates_by_gloss[g]:
-            key = (text.casefold(), pos, splitter)
-            for cid, label, match_pos in sense_concepts.get(key, []):
-                seen[cid] = (cid, label, match_pos)
-        out[g] = list(seen.values())
-    return out
+    return {
+        gloss: [
+            (text, sense_concepts.get((text.casefold(), pos, splitter), []))
+            for text, pos, splitter in candidates
+        ]
+        for gloss, candidates in candidates_by_gloss.items()
+    }
 
 
-def assign(rows):
+def _distinct(concepts):
+    return list({concept[0]: concept for concept in concepts}.values())
+
+
+def map_glosses(glosses):
+    """Return {gloss: [(concepticon_id, label, pos), ...]} for a list of raw gloss strings.
+    Distinct senses are mapped in one batch; multiple concepts per gloss are kept."""
+    return {
+        gloss: _distinct(concept for _, concepts in found for concept in concepts)
+        for gloss, found in _concepts_by_text(glosses).items()
+    }
+
+
+def correct(found, meanings, senses):
+    """Return the concepts of a form without those that belong to another meaning of its gloss.
+
+    found: [(candidate text, its concepts), ...]; meanings: {English word: [Sense, ...]}, what
+    gloss_homonyms.py settled for this form; senses: the same for all that a word can mean.
+    """
+
+    def fits(concept, words):
+        for word in words & meanings.keys():
+            if not any(concept[0] in sense.ids for sense in meanings[word]):
+                if len(words) == 1 or any(concept[0] in sense.ids for sense in senses[word]):
+                    return False
+        return True
+
+    kept = []
+    for text, concepts in found:
+        words = {word for word, _ in pieces(text)}
+        kept.extend(concept for concept in concepts if fits(concept, words))
+    for settled in meanings.values():
+        for sense in settled:
+            if sense.ids and not any(concept[0] in sense.ids for concept in kept):
+                kept.append((sense.ids[0], sense.name, CATEGORY[sense.pos[0]]))
+    return _distinct(kept)
+
+
+def assign(rows, meanings=None):
     """rows: list of (form_id, gloss). Returns (catalogue, links).
-    catalogue: {concept_id: (label, category)}; links: list of (form_id, concept_id)."""
+    catalogue: {concept_id: (label, category)}; links: list of (form_id, concept_id).
+    meanings: {form_id: {English word: [Sense, ...]}}, see correct()."""
+    meanings = meanings or {}
+    senses = read_senses()
     glosses = sorted({g for _, g in rows if g})
-    gmap = map_glosses(glosses)
+    found = _concepts_by_text(glosses)
     catalogue = {}
     links = []
     for fid, gloss in rows:
         if not gloss:
             continue
-        concepts = gmap.get(gloss, [])
+        if fid in meanings:
+            concepts = correct(found[gloss], meanings[fid], senses)
+        else:
+            concepts = _distinct(concept for _, concepts in found[gloss] for concept in concepts)
         for cid, label, cat in concepts:
             catalogue[cid] = (label, cat)
             links.append((fid, cid))
@@ -159,7 +225,7 @@ def main(forms_path="cldf/forms.csv"):
     with open(forms_path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             rows.append((r["ID"], r.get("Gloss", "")))
-    catalogue, links = assign(rows)
+    catalogue, links = assign(rows, settled_meanings(Path(forms_path).parent))
     with open("cldf/concepts.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["ID", "Name", "Category"])

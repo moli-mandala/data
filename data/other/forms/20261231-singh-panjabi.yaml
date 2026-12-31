@@ -1,0 +1,26 @@
+file: 20261231-singh-panjabi.csv
+defaults:
+  transcription:
+    profile: singh
+  identity:
+    legacy_ids: stem
+    append_order: 142
+  importer:
+    commands:
+      - [data/other/forms/raw_data/singh_panjabi_1895/import_source.py, --install]
+    note: >-
+      Reads source.jsonl.xz, which extract.py made from the saved DSAL pages; the pages themselves
+      are not needed. links.csv holds the CDIAL links; links.py makes it anew from the compiled tables.
+sources:
+  singh:
+    identity:
+      dedupe_by_entry_key: true
+      # Rows on a numbered section of a CDIAL entry (3007-2) would otherwise be numbered under that
+      # section and take over old addresses of the words already there.
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: "Aryaman Arora; Anthropic Claude"
+      ocr: false
+      etymology_provenance: mixed

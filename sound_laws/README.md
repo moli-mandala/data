@@ -1,0 +1,78 @@
+# Sound laws
+
+Ordered sound laws from an old language to its descendants, for the page *Sound laws* of Jambu. The page runs
+every law on every old word, in order and without exceptions, compares the outcome with the attested word, and
+lists each word that does not come out right, with its reason or as unexplained.
+
+| file | what |
+|---|---|
+| `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
+| `exceptions.csv` | reasons for single words |
+
+`sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
+is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
+whatever is irregular is listed as such. For the laws of another language those chains are a good beginning.
+
+## How a law is written
+
+    %lang H = mia pkt nia central             groups that a language belongs to, for the third field of a law
+    %stage mia | Old to Middle Indo-Aryan | about 600 BCE to 1 CE
+    class K = {k g ŋ} ; velars                a class of sounds of your own
+    %sound j = glide palatal voiced           what a letter stands for, where that is not the usual thing
+
+    ## p-v | p b become v between vowels | pkt | date | reference
+    ; dīpa > dīva 'lamp'                      one plain sentence, or examples
+    ? loan | p is kept in words from Sanskrit what it usually means if a word does not follow (optional)
+    {p b} > v / V _ V                         one or more lines, tried in order at each place of the word
+
+The laws run from the top of the file to the bottom. The third field names the languages or groups that have the
+law; `mia -Pk` is Middle Indo-Aryan without Prakrit, and an empty field means all. A line that begins with `# `
+is a remark.
+
+- `A > B / X _ Y // P _ Q`: A becomes B between X and Y, but not between P and Q. Several surroundings are
+  separated by `|`: `/ V _ V | # _`.
+- `∅` is nothing and `#` the edge of the word. `{a b}` is one of these, `{C - m}` any consonant but m, `(C)` a
+  consonant that may be missing, `C*` any number of them, `!V` anything but a vowel.
+- Classes: V vowel, C consonant, T stop, N nasal, S sibilant, R sonorant, L liquid, G glide, Long, Short.
+- Properties: `V[long]`, `C[-asp]`, `T[voiced]`, `V[nasal]`, `V[acc]`, also after the arrow: `T1 > T1[voiced]`.
+- `{t d} > {ṭ ḍ}` pairs the members in order. A number names a sound: `C1 C1 > C1` makes a double consonant single.
+- `rtl:` before a line runs it from the end of the word to its beginning, `repeat:` until nothing changes.
+
+After `%irregular` come changes that some words show and others do not. They never apply by themselves. The page
+tries them only on a word that does not come out right. Their fields are name, languages, kind, reference and
+place: `after b-p`, `before b-p` or `instead of b-p`. A place may name several laws, `after r-flap, r-flap-p`: the
+first one that the language has counts. If it has none of them, the order of the whole file decides: `before b-p` is
+then before the first law of the language that comes after `b-p` in the file. An exception `instead of b-p` without a
+line of its own gives a name and a kind to the words that do not follow `b-p`.
+
+An example `hásta > hātʰ` in the sentence below a name should come out like that in a language of the law, and is best
+a word that is attested. An intermediate form may stand between the two.
+
+## Another language
+
+A new language of a family needs three things: a `%lang` line, the laws, of which it shares many with its sisters
+already, and one line in `src/lib/laws/source.ts` of the site, which says how the dictionaries write its verbs. From
+which old ending a word continues, the page sees from the laws themselves.
+
+## Reasons for exceptions
+
+The outcome for each word is worked out anew every time and stored nowhere. For a word that does not follow, the
+page looks for the smallest account by itself: one or two laws that it breaks, or one or two recurring exceptions.
+`exceptions.csv` holds the reasons that somebody has given, which count more:
+
+| column | what |
+|---|---|
+| `Form_ID` | the word, as in `cldf/forms.csv` |
+| `Law` | the laws that it does not follow, separated by `;` (may be empty) |
+| `Kind` | `loan`, `analogy`, `affix` (another stem or suffix), `dialect`, `sporadic`, `etymology` (it does not belong to this old word), `spelling` or `data` (an error) |
+| `Note` | the reason in a few words |
+| `By`, `Date` | who gave it, and when. `Claude` marks a suggestion that nobody has judged yet |
+
+A word that turns out to be a loan is better marked as one in the dictionary itself: loans are not tested.
+
+## Trying a change
+
+On the page itself a law can be changed, moved or written, and its effect shows at once. *Copy the changes* gives
+them in the form of these files. In a checkout of the site, `node scripts/build_laws.mjs ../data/sound_laws
+.dbwork/site.db static/laws` runs the files of this folder on all words, stops at a law that it cannot read, and
+says how many words of each language are regular. The site takes them from the data commit that it is built from.

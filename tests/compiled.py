@@ -47,6 +47,21 @@ def curated_links(form_id):
     return _curated().get(form_id, set())
 
 
+@lru_cache(maxsize=1)
+def _awaiting_rebuild():
+    """(word, parent, kind) of the curated links that were added after the tables were built last.
+
+    The tables are rebuilt only now and then. A work whose curated links are all missing there was added
+    since; once a rebuild has brought in the first of them, the others may no longer be missing.
+    """
+    built = {(child, link["Parent_ID"], link["Kind"]) for child, links in _links().items() for link in links}
+    batches = defaultdict(set)
+    for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
+        for row in _read(path.relative_to(DATA)):
+            batches[row["Source"].split("[")[0]].add((row["Form_ID"], row["Etymon_ID"], row["Kind"]))
+    return {link for batch in batches.values() if not batch & built for link in batch}
+
+
 def by_entry_key(entry_keys):
     """Entry key -> compiled form, for keys that must all be registered and compiled."""
     ids = {key: form_ids()[key] for key in entry_keys}
@@ -59,7 +74,8 @@ def assert_linked_only_by_curation(forms, own=None):
     """The source itself gives no etymology, so each link of its words has to be a curated one.
 
     Links between the source's own printed variants are allowed too, a word without any link has
-    to say that it is unlinked, and no curated link may be missing. Returns the linked words' IDs.
+    to say that it is unlinked, and no curated link may be missing, except those that wait for the
+    next rebuild of the tables. Returns the linked words' IDs.
     ``own`` is the source's whole list, where ``forms`` is only a part of it.
     """
     own = {row["ID"] for row in own or forms}
@@ -69,10 +85,11 @@ def assert_linked_only_by_curation(forms, own=None):
         links = _links().get(row["ID"], [])
         kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
         curated = curated_links(row["ID"])
-        assert curated <= kinds, (row["ID"], curated - kinds)
+        missing = {(row["ID"], *link) for link in curated - kinds}
+        assert not missing or missing <= _awaiting_rebuild(), missing
         for parent, kind in kinds - curated:
             assert kind == "variant" and parent in own, (row["ID"], parent, kind)
         assert (row["Status"] == "unlinked") == (not links), (row["ID"], row["Status"], links)
-        if curated:
+        if curated & kinds:
             linked.add(row["ID"])
     return linked

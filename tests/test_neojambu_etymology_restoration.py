@@ -57,11 +57,13 @@ def test_legacy_etymology_restoration_is_installed_and_audited():
 def test_restored_assignments_survive_in_the_compiled_edge_graph():
     from etymology_assignments import read_assignments
 
-    restored = {
-        (row["Form_ID"], row["Etymon_ID"])
+    note = "Restored from legacy NeoJambu origin_lemma_id"
+    rows = [
+        row
         for row in read_assignments()
-        if row["Notes"] == "Restored from legacy NeoJambu origin_lemma_id"
-    }
+        if row["Notes"] == note or row["Notes"].startswith(f"{note} Loan from Sanskrit")
+    ]
+    restored = {(row["Form_ID"], row["Etymon_ID"]) for row in rows}
     # Chhattisgarhi and Rajasthani now keep their curated Parameter_ID values in the
     # installed survey CSVs.  Their duplicate, positional-ID restoration records were
     # deliberately removed; Kannauji and the other durable-ID restorations remain here.
@@ -72,13 +74,20 @@ def test_restored_assignments_survive_in_the_compiled_edge_graph():
     # Reviewed corrections had replaced eighteen more by October 2026.
     assert len(restored) == 4_562
 
+    # A review of the learned loans in survey lists found that 22 Kannauji words for 'river' and
+    # 'sun' are borrowed from Sanskrit.  Their note goes on with the reason.
+    loans = {(row["Form_ID"], row["Etymon_ID"]) for row in rows if row["Notes"] != note}
+    assert len(loans) == 22
+    assert {etymon for _, etymon in loans} == {"6943", "13574-2"}
+
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8") as handle:
         accepted = {
-            (row["Child_ID"], row["Parent_ID"])
+            (row["Child_ID"], row["Parent_ID"]): row["Kind"]
             for row in csv.DictReader(handle)
             if row["Rank"] == "1"
         }
-    assert restored <= accepted
+    assert restored <= accepted.keys()
+    assert {accepted[link] for link in loans} == {"borrowed"}
     assert ("f_4y2f5moveah5a", "12335") in restored  # Kannauji sarir ‘body’
 
 
@@ -110,8 +119,12 @@ def test_previously_lost_source_groups_have_accepted_edges():
 
     # Rau's 127 Proto-Munda forms used to appear here, but all 127 of their restored links were
     # self-links: legacy held the etymon (`m1`) and its head-form row (`3-0`) separately, and
-    # this model has one node for both.  They are the etyma, so they carry no rank-1 edge.
-    rau_ids = {row["ID"] for row in forms if "rau" in citation_keys(row.get("Source", ""))}
-    assert len(rau_ids) == 127
-    assert not rau_ids & linked
-    assert {row["Status"] for row in forms if row["ID"] in rau_ids} == {"entry"}
+    # this model has one node for both.  They are the etyma, so they carry no rank-1 edge.  Only
+    # where Jambu's own accepted form heads the entry does Rau's stand below it, as a variant.
+    rau = {row["ID"]: row for row in forms if "rau" in citation_keys(row.get("Source", ""))}
+    entries = {ident for ident, row in rau.items() if row["Status"] == "entry"}
+    below = rau.keys() - entries
+    assert len(entries) == 127
+    assert not entries & linked
+    assert below <= linked
+    assert len(below) == sum("jambu-reconstruction" in rau[ident]["Tags"].split() for ident in entries)

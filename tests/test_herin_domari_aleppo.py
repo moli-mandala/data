@@ -267,13 +267,6 @@ def test_every_tag_is_registered_in_the_shared_vocabulary():
             "remoteness", "complementizer", "definite"} <= used
 
 
-def test_the_frontend_tag_list_matches_the_python_registry_for_the_new_tags():
-    frontend = (ROOT.parent / "jambu-static/src/lib/tags.ts").read_text(encoding="utf-8")
-    for tag in ("comitative", "superessive", "subjunctive", "progressive",
-                "contextualiser", "remoteness", "complementizer", "definite"):
-        assert f"'{tag}'" in frontend, tag
-
-
 # ----------------------------------------------------------------------------------
 # Exclusions
 # ----------------------------------------------------------------------------------

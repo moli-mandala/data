@@ -72,15 +72,26 @@ No usable copy of these was found online (checked December 2026).
     [Volume 1](https://archive.org/details/in.ernet.dli.2015.320104) is on archive.org and parts of volume 2 are on
     [jainqq.org](https://jainqq.org/pagetext/Dictionary_of_Prakrit_for_Jain_Literature_Vol_02_Fasc_01/020318/1).
 
+**Telugu**
+
+15. *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies). Hyderabad. **Needed:** volumes 5–9, 11, 13 and 14.
+    Of volume 1 (Krishnamurti 1962 or 1974), pages 148, 187, 188 and 267 and pages 52 and 54 of the front matter, which
+    both scans lack, and pages 8, 78, 94, 110, 138, 161, 173, 178 and 289, which they cut off at an edge.
+
+**To check DSAL's text against**
+
+16. *Candrakānta Abhidhāna = Chandrakanta Abhidhan: A Comprehensive Dictionary of the Assamese Language*. 1987. 3rd ed.,
+    edited by Maheswar Neog and Upendranath Goswami. Guwahati: Gauhati University (reprinted 2003). 46 + 922 pp.
+    **Needed:** pages 1–922 and the list of abbreviations in the front matter. DSAL's start page names the 2nd edition
+    (1962), but its text is that of the 3rd. It types ৱ as ব and ৃ as ৱ throughout, which only the print can put right.
+    The 2nd edition (35 + 925 pp.) would help too, but its pages differ.
+
 ## Requested by title
 
 | Source | Online copy | Status |
 |---|---|---|
-| Jukes, A. 1900. *Dictionary of the Jatki or Western Panjábi Language* (Saraiki). Lahore: Religious Book and Tract Society; London: Kegan Paul, Trench, Trübner. | [scan](https://archive.org/details/204912920SaraikiDictionary). Its text layer garbles the Perso-Arabic words. | wanted |
-| Grierson, George Abraham. 1916–1932. *A Dictionary of the Kashmiri Language*. Calcutta: Asiatic Society of Bengal. | [DSAL](https://dsal.uchicago.edu/dictionaries/grierson/) | in progress: copying the pages |
-| Grierson, George Abraham. 1885. *Bihar Peasant Life*. Calcutta: Bengal Secretariat Press. 2nd ed. Patna: Government Printing, 1926. | [1885](https://archive.org/details/cu31924072688025), [1926](https://archive.org/details/dli.ernet.238211). The native-script words need reading again. | wanted |
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
-| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [1 farming, 1962](https://archive.org/details/in.ernet.dli.2015.388892), [2, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [house-building, 1968](https://archive.org/details/mandalikavruttip021237mbp), [12 smithing, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [arts, 1997](https://archive.org/details/mandalikavruttip021236mbp), [Dakshinamurti (ed.), 1985](https://archive.org/details/in.ernet.dli.2015.492081). Telugu text layer unusable, so all need new OCR. Volumes 4–11 not matched up yet. | wanted |
+| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volume 1 (farming). The six volumes on the left are being read; for the others a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Prakrit: suggested titles
@@ -104,9 +115,15 @@ Sheth's dictionary is partly in and the Gāndhārī dictionary of gandhari.org i
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Five are in Jambu: Turner's Indo-Aryan and Nepali dictionaries and Burrow and Emeneau's Dravidian one,
-plus parts of Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to
-an etymology). The other 63 are below.
+Asia library. Twelve are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Macalister's Jaipuri, Maniku's Dhivehi, Raverty's Pashto and
+Singh's Panjabi, plus parts of Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the
+4,718 rows tied to an etymology). The other 56 are below.
+
+**In progress** (31 December 2026): the pages of eleven titles are saved and are being turned into entries, although
+the table still calls them wanted: *Candrakanta* (Assamese), Biswas's Bengali–English, McGregor (Hindi), Kittel
+(Kannada), Gundert (Malayalam), Molesworth (Marathi), Praharaj (Odia), Rhys Davids and Stede (Pali), Mewaram (Sindhi),
+the *Tamil Lexicon* and Platts (Urdu).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -131,14 +148,12 @@ title page says:
 | 1 | Bengali | Biswas, Sailendra. 2000. *Samsad Bengali–English Dictionary*. 3rd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/biswas-bengali/) | reserved | none found | wanted |
 | 2 | Bengali | Dasa, Jnanendramohana. 1937. *Bangala bhashara abhidhana*. 2nd ed. 2 vols. [DSAL](https://dsal.uchicago.edu/dictionaries/dasa/) | none | [1](https://archive.org/details/in.ernet.dli.2015.354931), [2](https://archive.org/details/in.ernet.dli.2015.354932) | wanted |
 | 3 | Dari | Bulkin, Carleton. 2012. *Dari Practical Dictionary*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/bulkin/) | CC BY-NC-ND, also © | [loan only](https://archive.org/details/darienglishengli0000bulk_2edi) | wanted |
-| 1 | Dhivehi | Maniku, Hassan Ahmed. 2000. *A Concise Etymological Vocabulary of Dhivehi Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/maniku/) | none | none found | wanted |
 | 3 | English | Yule, Henry and A. C. Burnell. 1903. *Hobson-Jobson*. New ed. by William Crooke. [DSAL](https://dsal.uchicago.edu/dictionaries/hobsonjobson/) | CC BY-NC-ND | [scan](https://archive.org/details/hobsonjobsonglos00yulerich) | wanted |
 | 3 | Hindi | Bahri, Hardev. 1989. *Learners' Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/bahri/) | reserved | none found | wanted |
 | 3 | Hindi | Caturvedi, Mahendra. 1970. *A Practical Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/caturvedi/) | reserved | [scan](https://archive.org/details/DnsU_a-practical-hindi-english-dictionary-by-mahendra-chaturvedi-and-b.-n.-tivari-nat) | wanted |
 | 2 | Hindi | Dasa, Syamasundara. 1965–1975. *Hindi sabdasagara*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/dasa-hindi/) | reserved | [first](https://archive.org/details/in.ernet.dli.2015.348707), [last](https://archive.org/details/in.ernet.dli.2015.348714) | wanted |
 | 1 | Hindi | McGregor, R. S. 1993. *The Oxford Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/mcgregor/) | reserved | none found | wanted |
 | 1 | Kannada | Kittel, F. 1968–1971. *Kittel's Kannada–English Dictionary*. Rev. M. Mariappa Bhat. [DSAL](https://dsal.uchicago.edu/dictionaries/kittel/) | reserved | [1894 ed.](https://archive.org/details/KittelKannadaEnglishDictionary), [rev. ed.](https://archive.org/details/kannada-dict-vol-1) | wanted |
-| 1 | Kashmiri | Grierson, George Abraham. 1916–1932. *A Dictionary of the Kashmiri Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/grierson/) | CC BY-NC-ND | [1916](https://archive.org/details/dictionaryofkash01grieuoft), [1924](https://archive.org/details/dli.csl.7779), [1932](https://archive.org/details/dli.csl.7781) | in progress: copying the pages |
 | 3 | Kashmiri | Hassan, Sheeba. 2010. *A Pronouncing Dictionary of Kashmiri Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/hassan/) | none | none found | wanted |
 | 3 | Khowar | Bashir, Elena, Maula Nigah and Rahmat Karim Baig. 2005. *A Digital Dictionary of Khowar: 1,000 Words*. 1st ed. [DSAL](https://dsal.uchicago.edu/dictionaries/khowar/) | none | none found | replaced by the 2nd edition |
 | 2 | Khowar | Bashir, Elena, Maula Nigah and Rahmat Karim Baig. 2022. *A Digital Dictionary of Khowar: 1,000 Words*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/khowar-2nd/) | none | none found | wanted; Bashir's 2023 Khowar lexicon is already in |
@@ -157,18 +172,14 @@ title page says:
 | 1 | Pali | Rhys Davids, T. W. and William Stede. 1921–1925. *The Pali Text Society's Pali–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/pali/) | none | [scan](https://archive.org/details/palitextsocietys00pali) | wanted |
 | 2 | Panjabi | Bashir, Kanwal and Abbas Kazmi. 2012. *Punjabi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/bashir/) | CC BY-NC-ND | none found | wanted |
 | 3 | Panjabi | Salah-ud-Din, Iqbal. 2002. *Vaḍḍī Panjābī lughat*. [DSAL](https://dsal.uchicago.edu/dictionaries/salah-ud-din/) | reserved | none found | wanted |
-| 1 | Panjabi | Singh, Maya. 1895. *The Panjabi Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/singh/) | CC BY-NC-ND | none found | wanted |
 | 3 | Pashto | Heston, Wilma L. 2005. *A Digital Dictionary of Pashto: 1,000 Words*. [DSAL](https://dsal.uchicago.edu/dictionaries/heston/) | CC BY-NC-ND | none found | wanted |
-| 1 | Pashto | Raverty, H. G. 1867. *A Dictionary of the Puk'hto, Pus'hto, or Language of the Afghans*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/raverty/) | CC BY-NC-ND | [scan](https://archive.org/details/adictionarypukh01ravegoog) | wanted |
 | 3 | Persian | Hayyim, Sulayman. 1934–1936. *New Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/hayyim/) | CC BY-NC-ND, also © | [1](https://archive.org/details/in.ernet.dli.2015.69152), [2](https://archive.org/details/in.ernet.dli.2015.544298) | wanted |
 | 2 | Persian | Steingass, Francis Joseph. 1892. *A Comprehensive Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/steingass/) | CC BY-NC-ND | [scan](https://archive.org/details/AComprehensivePersian-EnglishDictionary-FrancisJosephSteingass) | wanted |
 | 1 | Rajasthani | Lāḷasa, Sītārāma. 2013. *Rājasthānī sabada kosa*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/lalasa-2nd/) | reserved | none found | copied in September 2026 (131,508 articles); not installed, because 11 of 20 sampled entries were wrong |
-| 1 | Rajasthani | Macalister, George. 1898. *A Dictionary of the Dialects Spoken in the State of Jeypore*. [DSAL](https://dsal.uchicago.edu/dictionaries/macalister/) | CC BY-NC-ND | none found | wanted |
 | 3 | Sanskrit | Apte, Vaman Shivaram. 1957–1959. *The Practical Sanskrit–English Dictionary*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/apte/) | reserved | none found | wanted |
 | 1 | Sanskrit | Macdonell, Arthur Anthony. 1929. *A Practical Sanskrit Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/macdonell/) | none | [scan](https://archive.org/details/in.ernet.dli.2015.101571) | wanted; use [Cologne's edition](https://www.sanskrit-lexicon.uni-koeln.de/scans/MDScan/2020/web/index.php), which is CC BY-NC-SA 3.0 |
 | 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | none found | wanted |
 | 1 | Sindhi | Mewaram, Parmanand. 1910. *A Sindhi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/mewaram/) | CC BY-NC-ND | [scan](https://archive.org/details/pyki_sindhi-english-dictionary-compiled-by-paramananda-mewarama-1910-hyderabad-the-si) | wanted |
-| 1 | Sinhala | Carter, Charles. 1924. *A Sinhalese–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/carter/) | none | none found | wanted |
 | 2 | Sylheti | Gwynn, Roger. 2016. *Londoni Sylheti Dictionary, Part I: Sylheti–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn-sylheti/) | reserved | none found | wanted |
 | 3 | Tamil | Subramanian, Pavoorchatram Rajagopal. 1992. *Kriyavin tarkalat Tamil akarati*. [DSAL](https://dsal.uchicago.edu/dictionaries/crea/) | reserved | none found | wanted |
 | 2 | Tamil | Fabricius, Johann Philipp. 1972. *Tamil and English Dictionary*. 4th ed. [DSAL](https://dsal.uchicago.edu/dictionaries/fabricius/) | none | none found | wanted |
@@ -178,7 +189,6 @@ title page says:
 | 1 | Tamil | University of Madras. 1924–1936. *Tamil Lexicon*. [DSAL](https://dsal.uchicago.edu/dictionaries/tamil-lex/) | CC BY-NC-ND | [scan](https://archive.org/details/tamil-lexicon) | wanted |
 | 3 | Tamil | Winslow, Miron. 1862. *A Comprehensive Tamil and English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/winslow/) | none | [scan](https://archive.org/details/winslow-a-comprehensive-tamil-and-english-dictionary) | wanted |
 | 2 | Telugu | Brown, Charles Philip. 1903. *A Telugu–English Dictionary*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/brown/) | CC BY-NC-ND | none found | wanted |
-| 1 | Telugu | Gwynn, J. P. L. 1991. *A Telugu–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn/) | reserved | [scan](https://archive.org/details/ateluguenglishdictionary) | wanted |
 | 2 | Urdu | Fallon, S. W. 1879. *A New Hindustani–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/fallon/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69123) | wanted |
 | 1 | Urdu | Platts, John T. 1884. *A Dictionary of Urdu, Classical Hindi, and English*. [DSAL](https://dsal.uchicago.edu/dictionaries/platts/) | CC BY-NC-ND | [scan](https://archive.org/details/platts-a-dictionary-of-urdu-classical-hindi-and-english-1884) | partly in: 12 loanwords |
 | 3 | Urdu | Qureshi, Bashir Ahmad. 1971. *Kitabistan's 20th Century Standard Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/qureshi/) | reserved | none found | wanted |
@@ -209,7 +219,6 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
 | 3 | Sora | Ramamurti, G. V. 1931. A Manual of the So:ra: (or Savara) Language. Madras: Government Press. | [copy](https://archive.org/details/aclcpl00000316a867) | Mainly grammar. |
-| 1 | Santali | Campbell, Andrew. 1899. A Santali–English Dictionary. Pokhuria: Santal Mission Press. | [copy](https://archive.org/details/cu31924096339464) | Out of copyright; the cleanest scan of the large Santali dictionaries. |
 | 2 | Santali | Prasad, Swarnalata (ed.). n.d. Santālī–Hindī Śabdkoś. Ranchi: Bihar Tribal Welfare Research Institute. | [copy](https://archive.org/details/dli.language.2521) | Uploaded under CC BY-NC 4.0. A Hindi–Santali companion of 788 images is at [dli.language.2365](https://archive.org/details/dli.language.2365) |
 | 3 | Santali | Prasad, Shivanandan. 1987. Santali Hindi Kosh. Deoghar: Hindi Vidyapith. | [copy](https://archive.org/details/faqg-santali-hindi-kosh-shivanandan-prasad-santali-and-) |  |
 | 3 | Santali | Phillips, Jeremiah. 1852. An Introduction to the Sántál Language. Calcutta. | [copy](https://archive.org/details/anintroductiont03philgoog) | Earliest large Santali vocabulary. |

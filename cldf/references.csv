@@ -28,7 +28,7 @@ URL: [http://sealang\.net/munda/dictionary/search\.pl?caller=database\\&amp;incl
 tulpule1999,T1999,"Shankar Gopal Tulpule and Anne Feldhaus\.
 *A Dictionary of Old Marathi*\.
 Popular Prakashan, Mumbai, 1999\.
-URL: [https://dsal\.uchicago\.edu/dictionaries/tulpule/](https://dsal.uchicago.edu/dictionaries/tulpule/)\.",Partial,data/other/forms/20260810-tulpule-old-marathi.csv,Aryaman Arora; OpenAI Codex,No,source-mapped
+URL: [https://dsal\.uchicago\.edu/dictionaries/tulpule/](https://dsal.uchicago.edu/dictionaries/tulpule/)\.",Partial,data/other/forms/20260810-tulpule-old-marathi.csv; data/other/forms/raw_data/tulpule_1999/citations.csv.gz,Aryaman Arora; OpenAI Codex,No,source-mapped
 wolf-kota,W2014,"Richard K\. Wolf\.
 Kota dictionary\.
 Working dictionary based on field material collected 1990–2003, 2014\.
@@ -37,6 +37,11 @@ CDIAL,T1962—1966,"Ralph Lilley Turner\.
 *A comparative dictionary of the Indo\-Aryan languages*\.
 Oxford University Press, 1962–1966\.
 URL: [https://dsal\.uchicago\.edu/dictionaries/soas/](https://dsal.uchicago.edu/dictionaries/soas/)\.",Yes,data/cdial/cdial.csv; data/other/forms/20260912-keed.csv; data/other/forms/20260913-zoller-linguistic-data.csv,Aryaman Arora,No,source
+turner1931,ND,"Ralph Lilley Turner\.
+*A Comparative and Etymological Dictionary of the Nepali Language*\.
+Kegan Paul, Trench, Trübner, London, 1931\.
+With indexes of all words quoted from other Indo\-Aryan languages compiled by Dorothy Rivers Turner\. Read in the digital edition of Digital Dictionaries of South Asia \(University of Chicago\), with its typing errors corrected from the 1980 reprint \(New Delhi: Allied Publishers\)\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/turner/](https://dsal.uchicago.edu/dictionaries/turner/)\.","The whole dictionary with its Addenda: all 26,504 articles of the digital edition and one that only the printed corrigenda have (27,305 rows). The indexes of words from other languages are left out",data/other/forms/20261231-turner-nepali.csv; data/other/entry_texts/20261231-turner-nepali.csv; data/other/forms/etymologies/20261231-turner-nepali.csv; data/other/forms/raw_data/turner_nepali_1931/README.md; data/other/forms/raw_data/turner_nepali_1931/audit.jsonl.gz; data/other/forms/raw_data/turner_nepali_1931/corrections.csv,Aryaman Arora and Anthropic,No,source-mapped
 mayrhofer-kewa,M1953—1980,"Manfred Mayrhofer\.
 *Kurzgefasstes etymologisches Wörterbuch des Altindischen*\.
 Indogermanische Bibliothek\. Zweite Reihe: Wörterbücher\.
@@ -50,7 +55,7 @@ URL: [https://dsal\.uchicago\.edu/dictionaries/burrow/](https://dsal.uchicago.ed
 dbia,E1962,"M\. B\. Emeneau and T\. Burrow\.
 *Dravidian Borrowings from Indo\-Aryan*\.
 Volume 26 of University of California Publications in Linguistics\.
-University of California Press, Berkeley and Los Angeles, 1962\.",Yes,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,Yes,source-mapped
+University of California Press, Berkeley and Los Angeles, 1962\.",Yes,cldf/forms.csv (upstream import path unavailable),Aryaman Arora; Anthropic Claude,Yes,source-mapped
 thari,B1979,"Murli D\. Bhawnani\.
 *Descriptive analysis of Thari: A dialect of Sindhi language*\.
 PhD thesis, Deccan College Post Graduate and Research Institute Pune, 1979\.",Yes,data/other/forms/20220913-thari.csv,Aryaman Arora,No,jambu
@@ -109,6 +114,11 @@ PhD thesis, Faculty of the Graduate School\. Cornell University, 2000\.",No,Bibl
 fritz,F2002,"Sonja Fritz\.
 *The Dhivehi language: a descriptive and historical grammar of Maldivian and its dialects*\.
 Ergon\-Verlag, 2002\.",Yes,data/other/forms/20220913-dhivehi.csv,Adam Farris,No,
+maniku2000,M2000,"Hassan Ahmed Maniku\.
+*A Concise Etymological Vocabulary of Dhivehi Language*\.
+The Royal Asiatic Society of Sri Lanka, Colombo, 2000\.
+Digital edition by Digital Dictionaries of South Asia \(University of Chicago\)\. The author names related Sinhala, Sanskrit, Pali, Arabic, Persian, Urdu and other words; he does not say of each word whether it is inherited or borrowed\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/maniku/](https://dsal.uchicago.edu/dictionaries/maniku/)\.","The whole vocabulary, pp. 1--261: all 2,231 entries, with the dialect and spelling variants, other words, forms of 1194 and donor words that the entries name","261 DSAL pages fetched on 2026-12-31 (page addresses and SHA-256 checksums in manifest.json); importer, hand-kept decisions and audit: data/other/forms/raw_data/maniku_dhivehi_2000/; installed data/other/forms/20261231-maniku-dhivehi.csv. Links to CDIAL are Jambu's; their basis is recorded word by word in links.csv",Aryaman Arora and Anthropic Claude,No,mixed
 IndoLanguages,B2021,"Shashank Shenoy Basty\.
 Personal communication, 2021\.",Yes,data/other/forms/20220913-konkani.csv,Aryaman Arora,No,
 arora,A2021a,"Aryaman Arora\.
@@ -615,6 +625,12 @@ Routledge, 1995\.",Partial,data/other/forms/20230521-old_punjabi.csv,Aryaman Aro
 shackle-auto,S1995a,"Christopher Shackle\.
 *A Guru Nanak Glossary \(automated extraction\)*\.
 Routledge, 1995\.",Partial,data/other/forms/20260724-old-punjabi-shackle-auto.csv,OpenAI Codex,Yes,source
+callewaert2009,C2009,"Winand M\. Callewaert\.
+*Dictionary of Bhakti: North\-Indian Bhakti Texts into Khaṛī Bolī Hindī and English*\.
+D\. K\. Printworld, New Delhi, 2009\.
+ISBN 978\-81\-246\-0529\-5\.
+Three volumes, with the assistance of Swapna Sharma\.
+URL: [https://archive\.org/details/20231001\\\_20231001\\\_1754](https://archive.org/details/20231001\_20231001\_1754)\.","Whole dictionary, PDF pp. 17--2205: 28,595 entries. Every headword and every single-word form printed under one is installed as Old Hindi (OH), Old Awadhi (OAw), Braj (Brj) or Old Punjabi (OP), by the texts that the dictionary quotes for it, with 937 Persian and Arabic donor forms; 3,411 idioms, phrases and word fragments, all citations and the occurrence counts are in the audit only. Citations give the page of the PDF, whose numbers differ from the printed book's","Dictionary_of_Bhakti_Full.pdf (2,205 pp., SHA-256 8010c6fcc59906cd22f7baf616eb131c449f078229a9eb13c9127565533034a2), born-digital text with the Hindi in the legacy font Pavitri; importer, parsed entries, decisions and audit: data/other/forms/raw_data/callewaert_bhakti_2009/; installed data/other/forms/20261231-callewaert-bhakti.csv",Aryaman Arora and Anthropic,No,source
 schmidt,S2008,"Ruth Laila Schmidt and Vijay Kumar Kaul\.
 A comparative analysis of shina and kashmiri vocabularies\.
 *Acta Orientalia*, 69:231–302, 2008\.",Partial,data/other/forms/20230621-shina.csv; data/other/forms/20260725-schmidt-kashmiri.csv,Aryaman Arora; OpenAI Codex,No,source
@@ -697,8 +713,8 @@ URL: [http://sealang\.net/munda/database/](http://sealang.net/munda/database/)\.
 PKED,P2009,"John Peterson\.
 A kharia\-english lexicon\.
 *Himalayan Linguistics Archive*, 5:i–xv, 1–212, 2009\.
-Source siglum PKED in Rau 2019\.
-URL: [https://repositories\.cdlib\.org/uc/item/4566c4bw](https://repositories.cdlib.org/uc/item/4566c4bw), [doi:10\.5070/H90023672](https://doi.org/10.5070/H90023672)\.",Partial: the Kharia reflexes cited by Rau 2019,data/munda/rau_2019.csv; data/munda/forms.csv; source expansion follows the published lexicon record,Aryaman Arora and OpenAI Codex,No,source
+Source siglum PKED in Rau 2019\. PDF SHA\-256 88713cf50516eb7dd26f750cd38b2d880b21c5037ef27af1230d840ac80a1d7f\.
+URL: [https://repositories\.cdlib\.org/uc/item/4566c4bw](https://repositories.cdlib.org/uc/item/4566c4bw), [doi:10\.5070/H90023672](https://doi.org/10.5070/H90023672)\.","The whole lexicon, pp. 1--212: 5,944 entries and phrases with a meaning, 7,290 rows. A phrase printed under two headwords is one row that cites both places, and cross-references give variants. Example sentences and the longer remarks on grammar are not extracted. 88 entries that Rau 2019 cites are linked to his Proto-Munda etyma; five of his citations stay separate","Read from the PDF's text layer, not by OCR. data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/peterson_kharia_2009/; data/other/forms/20261231-peterson-kharia.csv","Aryaman Arora, OpenAI Codex and Anthropic Claude",No,mixed
 PJDW,P1960a,"Heinz\-Jürgen Pinnow\.
 Beiträge zur kenntnis der juang\-sprache\.
 Unpublished manuscript, Berlin, 1960\.
@@ -774,11 +790,16 @@ EMV5,H1930—1950,"Johann Hoffmann and Arthur Van Emelen\.
 *Encyclopaedia Mundarica, Volume 5*\.
 Superintendent, Government Printing, Bihar and Orissa, Patna, 1930–1950\.
 Source siglum EMV5 in Rau 2019\.",Partial: the cited Mundari reflexes,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+stampe1985etyma,S1985,"David Stampe\.
+Munda etyma\.
+Electronic file STAMPE\-DM–MP\.NEW\.84, 20 June 1985, in the Munda Lexical Archive, 1985\.
+Combines the cognate sets of Pinnow 1959 and Munda 1968 with words from later field notes\. Unpublished working file \(“Format shaky”\), read from its reprint in IndianLexicon\.pdf, pp\. 2713–2933 \(SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), which has the same text a second time on pp\. 2933–3153\. Page numbers are those of the reprint; the sets have no numbers of their own and are counted here in the order of the file\.
+URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","All 1,184 sets, as evidence for links between words that Jambu has from other sources; the file's own words are not installed. 1,068 sets stand for an etymon, and 116 are left out as loans, as doubtful or for want of a second language (sets.tsv gives each reason)","data/other/forms/raw_data/munda_etyma_1985/ (etyma.txt, sets.tsv, link.py); data/other/params/20261231-munda-etyma.csv; data/other/forms/20261231-munda-etyma.csv; data/other/forms/etymologies/",Aryaman Arora and Anthropic Claude,No,mixed
 DSGU,D2004,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: gutob lexical file \(source siglum dsgu\)\.
 Electronic lexical archive, 2004\.
-Archive\-internal record identifiers preserved by Rau 2019\.
-URL: [http://sealang\.net/munda/main\.htm](http://sealang.net/munda/main.htm)\.",Partial: the cited Gutob archive records,data/munda/rau_2019.csv; data/munda/forms.csv; source identity checked against the Munda Lexical Archive and SEAlang catalog,Aryaman Arora and OpenAI Codex,No,source
+Read from the reprint of the archive's ASCII files in IndianLexicon\.pdf \(5,111 pages, SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), because the archive's own site is offline\. Archive\-internal record identifiers preserved by Rau 2019\.
+URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","The whole file: 3,227 records, of which 2,237 give 2,532 rows, 747 are copies or repeats of a lexeme that stands elsewhere in it, and 243 have no usable gloss or are example sentences. 16 records that Rau 2019 cites are linked to his Proto-Munda etyma; one of his citations stays separate",data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-gutob.csv,"Aryaman Arora, OpenAI Codex and Anthropic Claude",No,mixed
 soratxt,D2004a,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: sora text file\.
 Electronic lexical archive, 2004\.
@@ -840,8 +861,8 @@ Source siglum BSD2 in Rau 2019\.",Partial: the cited Santali reflex,data/munda/r
 DSKO,D2004d,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: korku lexical file \(source siglum dsko\)\.
 Electronic lexical archive, 2004\.
-Archive\-internal record identifiers preserved by Rau 2019\.
-URL: [http://sealang\.net/munda/main\.htm](http://sealang.net/munda/main.htm)\.",Partial: the cited Korku archive records,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+Read from the reprint of the archive's ASCII files in IndianLexicon\.pdf \(5,111 pages, SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), because the archive's own site is offline\. Archive\-internal record identifiers preserved by Rau 2019\.
+URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","The whole file: 3,258 records, of which 2,566 give 2,897 rows, 476 are copies or repeats of a lexeme that stands elsewhere in it, and 216 have no usable gloss or are example sentences. Seven records that Rau 2019 cites are linked to his Proto-Munda etyma; one of his citations stays separate",data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-korku.csv,"Aryaman Arora, OpenAI Codex and Anthropic Claude",No,mixed
 DSKW,D2004e,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: korwa lexical file \(source siglum dskw\)\.
 Electronic lexical archive, 2004\.
@@ -877,8 +898,8 @@ URL: [https://zenodo\.org/records/3380874](https://zenodo.org/records/3380874)\.
 DSJU,D2004h,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: juang lexical file \(source siglum dsju\)\.
 Electronic lexical archive, 2004\.
-Archive\-internal record identifiers preserved by Rau 2019\.
-URL: [http://sealang\.net/munda/main\.htm](http://sealang.net/munda/main.htm)\.",Partial: the cited Juang archive records,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+Read from the reprint of the archive's ASCII files in IndianLexicon\.pdf \(5,111 pages, SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), because the archive's own site is offline\. Archive\-internal record identifiers preserved by Rau 2019\.
+URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","The whole file: 3,898 records, of which 1,582 give 1,896 rows, 1,065 are copies or repeats of a lexeme that stands elsewhere in it, and 1,251 have no usable gloss, are example sentences or come only from a source that Jambu already has. Forms that the archive has only from Pinnow 1960 are left out, because Jambu has that source as PJDW. Four records that Rau 2019 cites are linked to his Proto-Munda etyma; one of his citations stays separate",data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-juang.csv,"Aryaman Arora, OpenAI Codex and Anthropic Claude",No,mixed
 BSDV1,B1929a,"Paul Olaf Bodding\.
 *A Santali Dictionary: Santali\-English, Volume 1*\.
 Det Norske Videnskaps\-Akademi, Oslo, 1929\.
@@ -918,8 +939,130 @@ URL: [https://repositories\.cdlib\.org/uc/item/4566c4bw](https://repositories.cd
 DSRE,D2004j,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: remo lexical file \(source siglum dsre\)\.
 Electronic lexical archive, 2004\.
-Archive\-internal record identifier preserved by Rau 2019\.
-URL: [http://sealang\.net/munda/main\.htm](http://sealang.net/munda/main.htm)\.",Partial: the cited Remo archive record,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+Read from the reprint of the archive's ASCII files in IndianLexicon\.pdf \(5,111 pages, SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), because the archive's own site is offline\. Archive\-internal record identifiers preserved by Rau 2019\.
+URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","The whole file: 4,922 records, of which 1,250 give 1,401 rows, 1,005 are copies or repeats of a lexeme that stands elsewhere in it, and 2,667 have no usable gloss, are example sentences or come only from a source that Jambu already has. Forms that the archive has only from Bhattacharya 1968 are left out, because Jambu has that dictionary. The one record that Rau 2019 cites is linked to his Proto-Munda etymon",data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-remo.csv,"Aryaman Arora, OpenAI Codex and Anthropic Claude",No,mixed
+suresh2002bhumij,S2002,"J\. Suresh\.
+Bhumij\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 250–270\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 267--269: all 250 printed prompts, 261 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+gopalakrishnan2002bonda,G2002,"N\. Gopalakrishnan\.
+Bonda\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 271–282\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 279--281: all 250 printed prompts, 255 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+vedamanickam2002didei,V2002,"P\. Edward Vedamanickam\.
+Didei\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 283–298\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 295--297: all 250 printed prompts, 263 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+mukherjee2002gadaba,M2002,"Sibasis Mukherjee\.
+Gadaba \(gutob\)\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 299–314\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 311--313: all 250 printed prompts, 253 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+suresh2002ho,S2002a,"J\. Suresh\.
+Ho\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 315–334\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 331--333: all 250 printed prompts, 262 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+rajendran2002juang,R2002,"S\. Rajendran\.
+Juang\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 335–371\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 366--368: all 250 printed prompts, 264 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+rajendran2002kharia,R2002a,"S\. Rajendran\.
+Kharia\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 372–397\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 394--396: all 250 printed prompts, 250 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+suresh2002mundari,S2002b,"J\. Suresh\.
+Mundari\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 398–423\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 415--417: all 250 printed prompts, 247 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+senkuttuvan2002parengi,S2002c,"R\. Senkuttuvan\.
+Parengi\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 424–439\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 437--439: all 250 printed prompts, 264 installed rows. The grammatical sketch and its examples are not extracted","The list is not served by SEAlang and was read twice from the scan. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+suresh2002santali,S2002d,"J\. Suresh\.
+Santali\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 440–456\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 452--454: all 250 printed prompts, 252 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+anand2002savara,A2002,"R\. Selvin Anand\.
+Savara\.
+In *Linguistic Survey of India, Special Studies: Orissa*, pages 457–475\.
+Language Division, Office of the Registrar General, India, Kolkata, 2002\.
+URL: [https://archive\.org/details/PARI\.linguistic\-survey\-of\-india\-\-\-orissa](https://archive.org/details/PARI.linguistic-survey-of-india---orissa)\.","Word list only, pp. 471--473: all 250 printed prompts, 255 installed rows. The grammatical sketch and its examples are not extracted","Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv",Aryaman Arora and Anthropic Claude,No,none
+osada1991turi,O1991,"Toshiki Osada\.
+Father ponette's field note on turi with a comparative vocabulary\.
+*Journal of Asian and African Studies*, 42:175–189, 1991\.
+Words of Ernest Turi of Nawni, Raigarh district, written down by Father Ponette and edited by Osada with cognates from Santali, Mundari, Ho and Sadri\. PDF SHA\-256 37efdb569f0135d1f07a5f8f302b64dd0df50ca2ce41052ae90e85e3d03079e6\.
+URL: [https://tufs\.repo\.nii\.ac\.jp/records/1835](https://tufs.repo.nii.ac.jp/records/1835), [doi:10\.15026/21782](https://doi.org/10.15026/21782)\.","The whole vocabulary, pp. 176--189: 515 records, 525 rows, with Osada's comparisons as notes. 126 rows are linked to the Proto-Munda etyma of Rau 2019 through the Pinnow sets that Osada cites, or to the Proto-Kherwarian forms on the pages of Munda 1968 that he cites","Keyed from the printed pages. Importer, keyed text and audit: data/other/forms/raw_data/turi_osada_1991/; installed data/other/forms/20261231-osada-turi.csv",Aryaman Arora and Anthropic Claude,No,mixed
+kobayashi2003kherwarian,K2003a,"Masato Kobayashi, Ganesh Murmu, and Toshiki Osada\.
+Report on a preliminary survey of the dialects of kherwarian languages\.
+*Journal of Asian and African Studies*, 66:331–364, 2003\.
+Narrow transcriptions of 12 speakers of Ho, Mundari and Santali, recorded in February 2003\. PDF SHA\-256 c38838a9170fd46474bd58318c75f8e30bfb24160b2c2fbed5c589c10277da71\.
+URL: [https://tufs\.repo\.nii\.ac\.jp/records/1980](https://tufs.repo.nii.ac.jp/records/1980), [doi:10\.15026/20195](https://doi.org/10.15026/20195)\.","The word tables, pp. 347--364: 275 prompts for each of 12 speakers, 3,517 rows; 15 cells are blank in print. The discussion of dialect differences is not extracted","Text from SEAlang's copy, every cell compared with the printed tables. Importer, checked cells and audit: data/other/forms/raw_data/kherwarian_kobayashi_2003/; installed data/other/forms/20261231-kobayashi-kherwarian.csv",Aryaman Arora and Anthropic Claude,No,none
+nagaraja1999korku,N1999a,"K\. S\. Nagaraja\.
+*Korku Language: Grammar, Texts, and Vocabulary*\.
+Institute for the Study of Languages and Cultures of Asia and Africa, Tokyo University of Foreign Studies, Tokyo, 1999\.
+ISBN 4872977459\.
+Structured SEAlang Munda Dictionary snapshot captured 2026\-12\-31; HTML SHA\-256 8bfd4edbfd6b340bdc7c06f9edb1106b94907167e314863a245d26c0600a6bfe; the result page states no separate reuse licence\. The printed book was not available for checking\.
+URL: [http://sealang\.net/munda/dictionary/search\.pl?caller=database\\&amp;include=nagaraja1999korku](http://sealang.net/munda/dictionary/search.pl?caller=database\&include=nagaraja1999korku)\.","The vocabulary, pp. 288--346, and the word comparison with Mundari, pp. 347--354: 2,425 records, 2,493 rows. The grammar and the texts are not extracted","Importer, extracted table and audit: data/other/forms/raw_data/korku_nagaraja_1999/; installed data/other/forms/20261231-nagaraja-korku.csv",Aryaman Arora and Anthropic Claude,No,source
+minegishi2001santali,M2001,"Makoto Minegishi and Ganesh Murmu\.
+*Santali Basic Lexicon with Grammatical Notes*\.
+Number 38 in Asian and African Basic Lexicon Series\.
+Institute for the Study of Languages and Cultures of Asia and Africa, Tokyo University of Foreign Studies, Tokyo, 2001\.
+ISBN 4872977912\.
+Singhbhum Santali of Ganesh Murmu, collected 1989–2000\. Image\-only scan, SHA\-256 1818db0e0305e8ef03389384be35b339b9c0734524b50a64185d32e402c058de\.
+URL: [https://tufs\.repo\.nii\.ac\.jp/records/2000648](https://tufs.repo.nii.ac.jp/records/2000648), [doi:10\.15026/0002000648](https://doi.org/10.15026/0002000648)\.","The whole lexicon, pp. 1--199: 1,266 entries and sections, 1,262 rows, with the printed Devanagari. Example sentences, Japanese glosses and most notes are not extracted","Keyed from the scan and checked against its Devanagari, its index numbers and SEAlang's copy. Importer, keyed text and audit: data/other/forms/raw_data/santali_minegishi_murmu_2001/; installed data/other/forms/20261231-minegishi-santali.csv",Aryaman Arora and Anthropic Claude,No,source
+mahapatra-gta-ms,M?,"Khageswar Mahapatra\.
+Gta' word list\.
+Unpublished manuscript, Santiniketan, no date; keyed by David Stampe\. Structured SEAlang Munda Dictionary snapshot captured 2026\-12\-31; HTML SHA\-256 654a9df1e4fe36d39b39ad4a4f879364fff4a6e7bb1146b11fa4a314b0bb5019; the result page states no separate reuse licence, n\.d\.
+URL: [http://sealang\.net/munda/dictionary/search\.pl?caller=database\\&amp;include=mahapatra0000gta](http://sealang.net/munda/dictionary/search.pl?caller=database\&include=mahapatra0000gta)\.","Everything in the copy, which stops at the letter ɖ: 1,345 records, 1,304 rows; 58 records without a gloss are left out","Importer, extracted table and audit: data/other/forms/raw_data/gta_mahapatra_ms/; installed data/other/forms/20261231-mahapatra-gta.csv",Aryaman Arora and Anthropic Claude,No,source
+DSSO,D2004k,"Patricia J\. Donegan and David Stampe\.
+Munda lexical archive: sora lexical file \(source siglum dsso\)\.
+Electronic lexical archive, 2004\.
+Read from the reprint of the archive's ASCII files in IndianLexicon\.pdf \(5,111 pages, SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), because the archive's own site is offline\.
+URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","The whole file: 7,955 records, of which 5,233 give 6,000 rows, 2,353 are copies or repeats of a lexeme that stands elsewhere in it, and 369 have no usable gloss or are example sentences",data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-sora.csv,Aryaman Arora and Anthropic Claude,No,source
+living-gutob2026,A2026,"Gregory D\. S\. Anderson, Opino Gomango, and Bikram Jora\.
+Gutob living dictionary\.
+2026\.
+Collected with the speakers Bondu Kirsani, Tankadhar Sisa, Kamla Sisa and Radha Kirsani of Koraput district; archived at PARADISEC as GA2\. Supported by National Science Foundation award 1500092\. Public snapshot SHA\-256 2f4618de5778ce86333f6fbff0f269e2c64cc1ffaad0aba1d99aff16b32f5e03, last modified 2026\-11\-03\.
+URL: [https://livingdictionaries\.app/gutob](https://livingdictionaries.app/gutob) \(visited on 2026\-12\-31\)\.","All words and phrases: 7,175 of 13,338 entries, 7,518 rows; 2,738 entries that repeat an earlier form and gloss are merged into it. Left out: 3,425 sentences and other whole clauses",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-gutob-living.csv,Aryaman Arora and Anthropic Claude,No,none
+living-gta2026,A2026a,"Gregory D\. S\. Anderson and Opino Gomango\.
+Gtaʔ living dictionary\.
+2026\.
+Main consultant Budra Raspeda; archived at PARADISEC as GA1\. Supported by National Endowment for the Humanities grant PD 50025\-13\. Public snapshot SHA\-256 207e18efde3738967d6b5390f282e1c0482737c9afaf2f1e0fda52487a7858cf, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/gta](https://livingdictionaries.app/gta) \(visited on 2026\-12\-31\)\.","All words and phrases: 6,027 of 6,378 entries, 6,279 rows; 145 entries that repeat an earlier form and gloss are merged into it. Left out: 68 sentences and other whole clauses and 138 entries without a gloss",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-gta-living.csv,Aryaman Arora and Anthropic Claude,No,source
+living-remo2026,L2026a,"Living Tongues Institute for Endangered Languages\.
+Remo living dictionary\.
+2026\.
+The dictionary page names no compiler\. Transcribers named in the entries: Andrew Cheng, Cameron French and JBP\. Public snapshot SHA\-256 7702654fedc73bbd2862e558e2c79b5437b8855bc8072a03dbfa946e337db2d8, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/remo](https://livingdictionaries.app/remo) \(visited on 2026\-12\-31\)\.","All words and phrases: 946 of 5,138 entries, 950 rows; 7 entries that repeat an earlier form and gloss are merged into it. Left out: 1,381 sentences and other whole clauses, 6 entries without a gloss and 2,798 entries copied from Bhattacharya 1968, which Jambu has from its own source",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-remo-living.csv,Aryaman Arora and Anthropic Claude,No,source
+living-ho2026,A2026b,"Gregory D\. S\. Anderson, K\. David Harrison, and Anna Pucilowski\.
+Ho living dictionary\.
+2026\.
+Begun in 2003, online since 2010\. Ganesh Birua put the headwords into Warang Chiti in 2023\. Public snapshot SHA\-256 f5939af784b8856749088af02c11638b57acb297bd8185ef8c20c211a58e04f1, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/ho](https://livingdictionaries.app/ho) \(visited on 2026\-12\-31\)\.","All words and phrases: 2,578 of 3,029 entries, 2,856 rows; 443 entries that repeat an earlier form and gloss are merged into it. Left out: 5 sentences and other whole clauses and 3 entries without a gloss",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-ho-living.csv,Aryaman Arora and Anthropic Claude,No,source
+living-sora2026,G2026,"Opino Gomango\.
+Sora living dictionary\.
+2026\.
+Project led by Opino Gomango since 2008\. Public snapshot SHA\-256 b84ffed88ae1f9c14dbe5483bb72effdd26419a810e800875672126f527c1104, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/sora](https://livingdictionaries.app/sora) \(visited on 2026\-12\-31\)\.","All words and phrases: 1,293 of 1,417 entries, 1,303 rows; 20 entries that repeat an earlier form and gloss are merged into it. Left out: 13 sentences and other whole clauses and 91 entries without a gloss",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-sora-living.csv,Aryaman Arora and Anthropic Claude,No,none
+living-santali2026,L2026b,"Living Tongues Institute for Endangered Languages\.
+Santali living dictionary\.
+2026\.
+The dictionary page names no compiler\. Public snapshot SHA\-256 06a938dc0951c5b3f51f4ad3ede0a8b9be62952af3a0bc5a0c8d6514b863d7a0, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/santali](https://livingdictionaries.app/santali) \(visited on 2026\-12\-31\)\.","All words and phrases: 457 of 463 entries, 480 rows; 5 entries that repeat an earlier form and gloss are merged into it. Left out: one sentence",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-santali-living.csv,Aryaman Arora and Anthropic Claude,No,source
+living-korku2026,L2026c,"Living Tongues Institute for Endangered Languages\.
+Korku living dictionary\.
+2026\.
+The dictionary page names no compiler\. Public snapshot SHA\-256 96d7bb4acb2777925eb9fd922962f3a699d01998833ac86d632e464985a9f374, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/korku](https://livingdictionaries.app/korku) \(visited on 2026\-12\-31\)\.","All words and phrases: 68 of 69 entries, 68 rows; 1 entry that repeats an earlier form and gloss is merged into it",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-korku-living.csv,Aryaman Arora and Anthropic Claude,No,none
 Zide,Z1968a,"Arlene R\. K\. Zide\.
 A gorum lexicon\. part i: gorum\-english\.
 Unpublished mimeograph, University of Chicago Munda Languages Project, 1968\.
@@ -1327,43 +1470,43 @@ lubotsky2011iail,L2011,"Alexander Lubotsky\.
 *The Indo\-Aryan Inherited Lexicon*\.
 Indo\-European Etymological Dictionary Project\.
 Leiden University, Leiden, 2011\.
-The single most\-cited authority for Proto\-Indo\-Iranian reconstructions of Old Indo\-Aryan lemmas; the highest\-value direct ingestion target for this layer\.","No; cited indirectly. 266 of the installed Proto-Indo-Iranian etyma credit this work for their reconstruction, with the head-word and page the citing article gives",Cited through data/other/params/20260827-wiktionary-piir.csv. Jambu holds no copy: the work is published as part of Brill's Indo-European Etymological Dictionaries Online and has no open edition,Aryaman Arora and Anthropic Claude,No,source
+The single most\-cited authority for Proto\-Indo\-Iranian reconstructions of Old Indo\-Aryan lemmas; the highest\-value direct ingestion target for this layer\.","No; cited indirectly. 266 of the installed Proto-Indo-Iranian etyma credit this work for their reconstruction, with the head-word and page the citing article gives","Cited through data/other/params/20260827-wiktionary-piir.csv and, for 19 further etyma, data/other/params/20261231-piir-links.csv. Jambu holds no copy: the work is published as part of Brill's Indo-European Etymological Dictionaries Online and has no open edition",Aryaman Arora and Anthropic Claude,No,source
 mayrhofer1992ewaia,M1986—2001,"Manfred Mayrhofer\.
 *Etymologisches Wörterbuch des Altindoarischen*\.
 Volume I–III\.
-Carl Winter, Heidelberg, 1986–2001\.",No; cited indirectly for 110 installed etyma,"Cited through data/other/params/20260827-wiktionary-piir.csv. Distinct from the predecessor KEWA (source key mayrhofer-kewa), whose article scans are already installed on CDIAL entries",Aryaman Arora and Anthropic Claude,No,source
+Carl Winter, Heidelberg, 1986–2001\.",No; cited indirectly for 110 installed etyma,"Cited through data/other/params/20260827-wiktionary-piir.csv and, for 71 further etyma, data/other/params/20261231-piir-links.csv. Distinct from the predecessor KEWA (source key mayrhofer-kewa), whose article scans are already installed on CDIAL entries",Aryaman Arora and Anthropic Claude,No,source
 cheung2007ediv,C2007,"Johnny Cheung\.
 *Etymological Dictionary of the Iranian Verb*\.
 Volume 2 of Leiden Indo\-European Etymological Dictionary Series\.
 Brill, Leiden and Boston, 2007\.
 ISBN 978\-90\-04\-15496\-7\.
 Every root entry gives the Proto\-Iranian reconstruction together with its Sanskrit and Proto\-Indo\-European counterparts, so it reaches Indo\-Aryan through the verbal root\.
-URL: [https://archive\.org/details/etymological\-dictionary\-of\-the\-iranian\-verb](https://archive.org/details/etymological-dictionary-of-the-iranian-verb)\.","Dictionary body pp. 1--475 complete: 701 Proto-Iranian verbal roots (etymon layer), 12,960 attested Iranian forms (Old, Middle and modern Iranian), 3,817 typed prose blocks (Sanskrit, PIE and IE cognates, miscellaneous comparanda, commentary, references); inflected-form paradigms, non-Iranian comparanda and preverb-only senses are accounted for in the audit","Publisher PDF (625 pp., SHA-256 in the manifest; not redistributed), born-digital text layer with custom glyph encodings decoded from the embedded fonts: data/other/forms/raw_data/cheung_ediv_2007/ (import_source.py, glyphs.csv, audit.csv, sample.csv, manifest.json); installed data/other/forms/20261025-cheung-ediv.csv, data/other/params/20261025-cheung-ediv.csv and data/other/entry_texts/20261025-cheung-ediv.csv; also cited through data/other/params/20260827-wiktionary-piir.csv",Aryaman Arora and Anthropic Claude,No,source
+URL: [https://archive\.org/details/etymological\-dictionary\-of\-the\-iranian\-verb](https://archive.org/details/etymological-dictionary-of-the-iranian-verb)\.","Dictionary body pp. 1--475 complete: 701 Proto-Iranian verbal roots (etymon layer), 12,960 attested Iranian forms (Old, Middle and modern Iranian), 3,817 typed prose blocks (Sanskrit, PIE and IE cognates, miscellaneous comparanda, commentary, references); inflected-form paradigms, non-Iranian comparanda and preverb-only senses are accounted for in the audit","Publisher PDF (625 pp., SHA-256 in the manifest; not redistributed), born-digital text layer with custom glyph encodings decoded from the embedded fonts: data/other/forms/raw_data/cheung_ediv_2007/ (import_source.py, glyphs.csv, audit.csv, sample.csv, manifest.json); installed data/other/forms/20261025-cheung-ediv.csv, data/other/params/20261025-cheung-ediv.csv and data/other/entry_texts/20261025-cheung-ediv.csv; also cited through data/other/params/20260827-wiktionary-piir.csv and data/other/params/20261231-piir-links.csv",Aryaman Arora and Anthropic Claude,No,source
 klein2017hchiel,?,"Jared Klein, Brian Joseph, and Matthias Fritz, editors\.
 *Handbook of Comparative and Historical Indo\-European Linguistics*\.
 De Gruyter Mouton, Berlin and Boston, 2017–2018\.",No; cited indirectly for 48 installed etyma,Cited through data/other/params/20260827-wiktionary-piir.csv,Aryaman Arora and Anthropic Claude,No,source
 rastorgueva2000esija,R2000—2015,"V\. S\. Rastorgueva and D\. I\. Edel'man\.
 *Ètimologičeskij slovar' iranskix jazykov*\.
 Volume 1–3 used \(a–ā, 2000; b, č, d, 2003; f, g, h, 2007\)\.
-Vostočnaja literatura, Moscow, 2000–2015\.","Partial: the reconstructed Proto-Iranian lemma layer of vols. 1--3 (printed dictionary pp. 63--327, 40--502 and 44--493), 587 of the 589 printed article headwords (2 left out as illegible; 168 see-reference entries kept in the audit); English glosses are an editorial translation of the opening Russian gloss; the reflex citations and comparative prose are not installed (deferred: the Latin-script citations are not recoverable from the Russian-mode OCR layer at the required accuracy)","Scan with ABBYY FineReader 10 Russian text layer (1324 PDF pages, SHA-256 in the manifest; not redistributed). Headword lines re-read with Tesseract script/Latin plus glyph geometry (346 rows) or by manual collation of headword crops (241 rows), 2026-10-26: data/other/forms/raw_data/esija_2000/ (import_source.py, esija_ocr.py, manual-lemmas.csv, glosses_en.csv, 20261025-esija-audit.csv, 20261025-esija-manifest.json); installed data/other/params/20261025-esija.csv; also cited through data/other/params/20260827-wiktionary-piir.csv","Aryaman Arora and Anthropic Claude (OCR repair, manual collation, English translation of glosses)",Yes,source
+Vostočnaja literatura, Moscow, 2000–2015\.","Partial: the reconstructed Proto-Iranian lemma layer of vols. 1--3 (printed dictionary pp. 63--327, 40--502 and 44--493), 587 of the 589 printed article headwords (2 left out as illegible; 168 see-reference entries kept in the audit); English glosses are an editorial translation of the opening Russian gloss; the reflex citations and comparative prose are not installed (deferred: the Latin-script citations are not recoverable from the Russian-mode OCR layer at the required accuracy)","Scan with ABBYY FineReader 10 Russian text layer (1324 PDF pages, SHA-256 in the manifest; not redistributed). Headword lines re-read with Tesseract script/Latin plus glyph geometry (346 rows) or by manual collation of headword crops (241 rows), 2026-10-26: data/other/forms/raw_data/esija_2000/ (import_source.py, esija_ocr.py, manual-lemmas.csv, glosses_en.csv, 20261025-esija-audit.csv, 20261025-esija-manifest.json); installed data/other/params/20261025-esija.csv; also cited through data/other/params/20260827-wiktionary-piir.csv and data/other/params/20261231-piir-links.csv, which takes over the Aryan (Proto-Indo-Iranian) reconstruction of the articles it cites","Aryaman Arora and Anthropic Claude (OCR repair, manual collation, English translation of glosses)",Yes,source
 rix2001liv,?,"Helmut Rix, editor\.
 *Lexikon der indogermanischen Verben*\.
-Dr\. Ludwig Reichert Verlag, Wiesbaden, 2 edition, 2001\.",No; cited indirectly for 40 installed etyma,Cited through data/other/params/20260827-wiktionary-piir.csv,Aryaman Arora and Anthropic Claude,No,source
+Dr\. Ludwig Reichert Verlag, Wiesbaden, 2 edition, 2001\.",No; cited indirectly for 40 installed etyma,"Cited through data/other/params/20260827-wiktionary-piir.csv and, for 8 further etyma, data/other/params/20261231-piir-links.csv",Aryaman Arora and Anthropic Claude,No,source
 dunkel2014lipp,D2014,"George E\. Dunkel\.
 *Lexikon der indogermanischen Partikeln und Pronominalstämme*\.
 Universitätsverlag Winter, Heidelberg, 2014\.
-URL: [https://archive\.org/details/LIPP\\\_2014](https://archive.org/details/LIPP\_2014)\.",No; cited indirectly for 38 installed etyma,Cited through data/other/params/20260827-wiktionary-piir.csv,Aryaman Arora and Anthropic Claude,No,source
+URL: [https://archive\.org/details/LIPP\\\_2014](https://archive.org/details/LIPP\_2014)\.",No; cited indirectly for 38 installed etyma,"Cited through data/other/params/20260827-wiktionary-piir.csv and, for 2 further etyma, data/other/params/20261231-piir-links.csv",Aryaman Arora and Anthropic Claude,No,source
 lubotsky1999substratum,L2001,"Alexander Lubotsky\.
 The indo\-iranian substratum\.
 In Christian Carpelan, Asko Parpola, and Petteri Koskikallio, editors, *Early Contacts between Uralic and Indo\-European: Linguistic and Archaeological Considerations*, pages 301–317\.
 Suomalais\-Ugrilainen Seura, Helsinki, 2001\.
-URL: [https://hdl\.handle\.net/1887/2691](https://hdl.handle.net/1887/2691)\.",No; cited indirectly for 28 installed etyma,Open access in the Leiden University repository. Cited through data/other/params/20260827-wiktionary-piir.csv,Aryaman Arora and Anthropic Claude,No,source
+URL: [https://hdl\.handle\.net/1887/2691](https://hdl.handle.net/1887/2691)\.",No; cited indirectly for 28 installed etyma,"Open access in the Leiden University repository. Cited through data/other/params/20260827-wiktionary-piir.csv and, for 1 further etymon, data/other/params/20261231-piir-links.csv",Aryaman Arora and Anthropic Claude,No,source
 martinez2014avestan,M2014,"Javier Martínez García and Michiel de Vaan\.
 *Introduction to Avestan*\.
 Brill, Leiden and Boston, 2014\.",No; cited indirectly for 22 installed etyma,Cited through data/other/params/20260827-wiktionary-piir.csv,Aryaman Arora and Anthropic Claude,No,source
 mallory2006oipiew,M2006,"J\. P\. Mallory and D\. Q\. Adams\.
 *The Oxford Introduction to Proto\-Indo\-European and the Proto\-Indo\-European World*\.
-Oxford University Press, New York, 2006\.",No; cited indirectly,Cited through data/other/params/20260827-wiktionary-piir.csv,Aryaman Arora and Anthropic Claude,No,source
+Oxford University Press, New York, 2006\.",No; cited indirectly,"Cited through data/other/params/20260827-wiktionary-piir.csv and, for 3 further etyma, data/other/params/20261231-piir-links.csv",Aryaman Arora and Anthropic Claude,No,source
 lipp2009palatale,L2009,"Reiner Lipp\.
 *Die indogermanischen und einzelsprachlichen Palatale im Indoiranischen*\.
 Indogermanische Bibliothek\.
@@ -1530,6 +1673,10 @@ perder2013dameli,P2013,"Emil Perder\.
 PhD thesis, Stockholm University, Stockholm, 2013\.
 Source\-explicit derivations and compounds; Sanskrit strii matched to CDIAL 13734\. Named and tentative loan sources are retained as qualified prose where no unique donor node is established\.
 URL: [https://urn\.kb\.se/resolve?urn=urn:nbn:se:su:diva\-93888](https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-93888)\.","Glossed Dameli lexical examples in phonology and grammar tables, including the complete 152-record verb-root appendix, interlinear examples 1--177 and Appendix 2, and lexical citations in running prose. Isolated affixes, phoneme inventories, non-Dameli comparanda, rejected forms, free translations and bibliography are excluded with an audit.","DiVA diva2:651418, FULLTEXT02.pdf, acquired 2026-09-09. PDF SHA-256 6d740b309f86534157ea8e8c741e2bcc27ac464ac9e9c719e530c3193219fe1c; SHA-512 verified against DiVA. Importer data/other/forms/raw_data/perder_dameli_2013.py; source snapshot, curation and record audit under data/other/forms/raw_data/20260909-perder-dameli-*; installed data/other/forms/20260909-perder-dameli.csv.; selected donor head supplement: data/other/params/20260910-dameli-donors.csv, data/other/forms/20260910-dameli-donors.csv, data/other/params/raw_data/20260910-dameli-donors-audit.json",OpenAI Codex,No,source-mapped
+morgenstierne1950,M1950,"Georg Morgenstierne\.
+*Notes on Gawar\-Bati*\.
+Skrifter utgitt av Det Norske Videnskaps\-Akademi i Oslo, II\. Hist\.\-Filos\. Klasse, 1950, 1\.
+Jacob Dybwad, Oslo, 1950\.","Two Gawar-Bati words quoted by Knobloch 2020, p. 39; the 1950 source has not been independently ingested",Secondary citation through Knobloch 2020: data/other/params/20260910-shinaic-donors.csv,Aryaman Arora and Anthropic Claude,No,
 morgenstierne1942dameli,M1942a,"Georg Morgenstierne\.
 Notes on dameli\. a kafir\-dardic language of chitral\.
 *Norsk Tidsskrift for Sprogvidenskap*, 12:115–187, 1942\.","Historical Dameli attestation explicitly quoted and questioned by Perder 2013, p. 90; the 1942 source has not been independently ingested",Secondary citation through Perder 2013,OpenAI Codex,No,
@@ -1553,6 +1700,16 @@ tegey-robson1993intermediate,T1993,"Habibullah Tegey and Barbara Robson\.
 Center for Applied Linguistics, Washington, DC, revised edition, 1993\.
 Public domain, as stated in the CAL materials overview; source page visually verified\.
 URL: [https://files\.eric\.ed\.gov/fulltext/ED364086\.pdf](https://files.eric.ed.gov/fulltext/ED364086.pdf)\.",Selected possibility formula on printed page 135 only,data/other/params/20260909-kalkoti-final-donors.csv; data/other/params/raw_data/20260909-kalkoti-final-donors-audit.json,Aryaman Arora,No,
+raverty1867,R1867,"Henry George Raverty\.
+*A Dictionary of the Puk'hto, Pus'hto, or Language of the Afghans; with Remarks on the Originality of the Language, and Its Affinity to Other Oriental Tongues*\.
+Williams and Norgate, London, second edition, 1867\.
+Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from two scans of the same edition at archive\.org \(raverty\-a\-dictionary\-of\-the\-pukhto\-pushto\-or\-language\-of\-the\-afghans\-1867 and adictionarypukh01ravegoog\)\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/raverty/](https://dsal.uchicago.edu/dictionaries/raverty/)\.","Yes: the whole dictionary, columns 1--1092, and its Addenda, columns 1093--1166: 10,584 headwords (15,325 rows). Plurals, feminines and verb forms that follow a rule are listed in the audit only",data/other/forms/20261231-raverty-pashto.csv; data/other/entry_texts/20261231-raverty-pashto.csv; data/other/forms/etymologies/20261231-raverty-pashto.csv; data/other/forms/raw_data/raverty_pashto_1867/README.md; data/other/forms/raw_data/raverty_pashto_1867/audit.csv.gz; data/other/forms/raw_data/raverty_pashto_1867/corrections.csv,Aryaman Arora and Anthropic Claude,No,mixed
+gundert1872,G1872,"Hermann Gundert\.
+*A Malayalam and English Dictionary*\.
+C\. Stolz, Mangalore, 1872\.
+Also published by Trübner and Co\., London, and the Missionshaus, Basel\. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the scan of the book at archive\.org\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/gundert/](https://dsal.uchicago.edu/dictionaries/gundert/)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora and Anthropic Claude,No,
 rekhta-dictionary2026,R2026,"Rekhta Foundation\.
 Rekhta dictionary\.
 2026\.
@@ -1562,8 +1719,9 @@ monier-williams1899,M1899,"Monier Monier\-Williams\.
 Clarendon Press, Oxford, 1899\.
 Selected candramas and shanta 2 entries checked in the University of Hyderabad reproduction based on the Cologne/Sanskrit Library XML dated 25 October 2012; XHTML last updated 19 May 2014; shanta checked at https://sanskrit\.uohyd\.ac\.in/SKT/MW/259\.html\.
 URL: [https://sanskrit\.uohyd\.ac\.in/SKT/MW/87\.html](https://sanskrit.uohyd.ac.in/SKT/MW/87.html) \(visited on 2026\-09\-11\)\.","Two curated Sanskrit donor heads: candramas, moon, and shanta 2, calm, ceased, deceased; unrelated homonyms and names excluded",data/other/params/20260911-mewari-donors.csv; data/other/params/raw_data/20260911-mewari-donors-audit.json; data/other/params/20260911-mewari-batch009-heads.csv; data/other/params/raw_data/20260911-mewari-batch009-heads-audit.json,Aryaman Arora,No,
-cstt-agriculture-eng-hin-dogri,?,"Commission for Scientific and Technical Terminology\.
+cstt-agriculture-eng-hin-dogri,C?,"Commission for Scientific and Technical Terminology\.
 Fundamental glossary of agriculture: english\-hindi\-dogri\.
+n\.d\.
 URL: [https://cstt\.education\.gov\.in/sites/default/files/fundamental\-glossary\-agriculture\-eng\-hin\-dogri\.pdf](https://cstt.education.gov.in/sites/default/files/fundamental-glossary-agriculture-eng-hin-dogri.pdf) \(visited on 2026\-09\-11\)\.",Hindi cabbage entry only; Dogri control excluded,data/other/params/20260911-mewari-donors.csv; data/other/params/raw_data/20260911-mewari-donors-audit.json,Aryaman Arora,No,
 nirmaan2018mewari,?,"Govardhan Lal Jat, Ratan Lal Gadri, Ram Singh Charan, Kavita Yogi, and Mukesh Kumar Yogi, editors\.
 *मेवाड़ी शब्दकोश \[Mewari Dictionary\]*\.
@@ -1571,6 +1729,11 @@ Nirmaan Society, Bangalore, second publication edition, January 2018\.
 ISBN 978\-81\-933252\-1\-6\.
 First publication April 2017\. Linguistic assistance: Royson Norman D'Souza\. Softcover ISBN 978\-81\-933252\-0\-9\. Copyright Nirmaan Society 2017, all rights reserved\.
 URL: [https://eternalmewarblog\.com/documents/mewari\\\_dictionary\.pdf](https://eternalmewarblog.com/documents/mewari\_dictionary.pdf)\.","Printed pages 3–373: 6406 headword articles, 6535 sense/variant rows.",data/other/forms/20260911-nirmaan-mewari.csv; data/other/forms/raw_data/20260911-nirmaan-mewari-audit.jsonl; data/other/forms/raw_data/nirmaan_mewari.py,Aryaman Arora; OpenAI Codex,No,
+macalister1898,M1898,"George Macalister\.
+*A Dictionary of the Dialects Spoken in the State of Jeypore*\.
+Allahabad Mission Press, Allahabad, first edition, 1898\.
+The vocabulary of his Specimens of the Dialects Spoken in the State of Jeypore; read in the digital edition of the Digital South Asia Library, University of Chicago\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/macalister/](https://dsal.uchicago.edu/dictionaries/macalister/)\.","Yes: the 1,905 printed entries on pp. 1--32, except entry 44 on p. 6, whose headword is unreadable in the print (1,915 rows)",data/other/forms/20261231-macalister-jaipuri.csv; data/other/entry_texts/20261231-macalister-jaipuri.csv; data/other/forms/raw_data/macalister_jaipuri_1898/README.md; data/other/forms/raw_data/macalister_jaipuri_1898/audit.csv,Aryaman Arora and Anthropic Claude,No,jambu
 seligmann1911vedda,S1911,"Charles Gabriel Seligmann and Brenda Zara Seligmann\.
 *The Veddas*\.
 Cambridge University Press, Cambridge, 1911\.
@@ -1593,7 +1756,7 @@ Volume 2 of A Survey of Marathi Dialects\.
 State Board for Literature and Culture, Bombay, 1965\.
 Complete 161\-page publisher scan preserved by the Internet Archive, pinned by SHA256\. No explicit open licence verified; extracted lexical facts only\. Unreviewed OCR explicitly marked in forms and audit\.
 URL: [https://web\.archive\.org/web/20220528140557/https://sahitya\.marathi\.gov\.in/scans/Kudali\\%20\(II\)\.pdf](https://web.archive.org/web/20220528140557/https://sahitya.marathi.gov.in/scans/Kudali\%20(II).pdf)\.","Vocabulary, pp. 95--150; Kudali collected at Vengurla",data/other/forms/20260911-ghatage-kudali.csv; data/other/forms/raw_data/20260911-ghatage-kudali-audit.jsonl; data/other/forms/raw_data/ghatage_western/kudali-manifest.json,OpenAI Codex,Yes,
-living-kharia2026,L2026a,"Living Tongues Institute for Endangered Languages\.
+living-kharia2026,L2026d,"Living Tongues Institute for Endangered Languages\.
 Kharia living dictionary\.
 2026\.
 Content revised in 2022 by Anuranjan Kiro in collaboration with Gregory D\. S\. Anderson and Anna Luisa Daigneault; subsequent entry updates retained by upstream IDs\. Separate from Peterson's 2009 lexicon\.
@@ -1603,8 +1766,9 @@ Loghat\-nameh: selected entry vazn\-dar, vajehyab reproduction\.
 2026\.
 Accessed 11 September 2026; only lexical facts from the attributed entry are included; no redistribution licence asserted for the website\.
 URL: [https://vajehyab\.com/dehkhoda/وزن\-دار](https://vajehyab.com/dehkhoda/وزن-دار)\.","One Persian compound adjective, wazn-dar, weighty",data/other/params/raw_data/20260911-central-surveys-donors-audit.json; data/other/params/20260911-central-surveys-donors.csv,Aryaman Arora,No,
-centralbank-saral-kannada,?,"Central Bank of India, Rajbhasha Department\.
+centralbank-saral-kannada,C?a,"Central Bank of India, Rajbhasha Department\.
 Cent saral bhasha e\-learning: easy learning of kannada language\.
+n\.d\.
 Undated Hindi\-English\-Kannada glossary; accessed 11 September 2026\. Only one lexical fact is included; no redistribution licence asserted for the complete PDF\.
 URL: [https://www\.centralbankofindia\.co\.in/sites/default/files/कन्नड\.pdf](https://www.centralbankofindia.co.in/sites/default/files/कन्नड.pdf)\.","Hindi cauliflower term in vegetable table, PDF page 11, item 4",data/other/params/raw_data/20260911-central-surveys-donors-audit.json; data/other/params/20260911-central-surveys-donors.csv,Aryaman Arora,No,
 sdml2026,D2026a,"Department of Linguistics, Deccan College \(Deemed University\), Pune and Rajya Marathi Vikas Sanstha, Mumbai\.
@@ -1715,12 +1879,13 @@ Centralized vowels in muduga\.
 *Journal of South Asian Languages and Linguistics*, 9\(1–2\):97–129, 2022\.
 Online publication March 2023\. Extracted lexical facts; no redistribution licence identified\.
 URL: [https://www\.researchgate\.net/profile/Paul\-Arsenault\-2/publication/368898068\\\_Centralized\\\_vowels\\\_in\\\_Muduga/links/6436d3f5609c170a13111145/Centralized\-vowels\-in\-Muduga\.pdf](https://www.researchgate.net/profile/Paul-Arsenault-2/publication/368898068\_Centralized\_vowels\_in\_Muduga/links/6436d3f5609c170a13111145/Centralized-vowels-in-Muduga.pdf), [doi:10\.1515/jsall\-2022\-2045](https://doi.org/10.1515/jsall-2022-2045)\.",91 lexical examples in author preprint Tables 3--19 and glossed prose; 18 printed phonetic realizations. Comparison languages and acoustic measurements excluded. Indexed author-preprint text accessed 2026-09-12; locators refer to preprint tables and sections.,data/other/forms/20260912-muduga.csv; data/other/forms/raw_data/muduga_2022/audit.jsonl,Codex,No,
-keed-abha,?,"Anubhavāmr̥tta\.
+keed-abha,N1874,"n\.a\.
+Anubhavāmr̥tta\.
 Vicāra darpaṇa mudraṇaśāle, Bangalore, 1874\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-abh-p,?,"Nagachandra\.
+keed-abh-p,N?,"Nagachandra\.
 Rāmāyaṇa\.
-Manuscript\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-adp,P1956a,"Pampa\.
 Ādipurāṇa\.
@@ -1738,21 +1903,24 @@ keed-ap,P1900,"Pampa\.
 Ādipurāṇa\.
 Edited by S\. G\. Narasimhachar, 1900\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-b,?,"Kanarese books, numbered 1 to 5\.
+keed-b,N1882-1883,"n\.a\.
+Kanarese books, numbered 1 to 5\.
 Bombay Department of Public Instruction, 1882\-1883\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-bh,V1875,"Kumāra Vyāsa\.
 Bhārata\.
 Vichara Darpana Press, Bangalore, 1875\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-bhn,?,"Bhārata nighaṇṭu\.
-Manuscript\.
+keed-bhn,N?a,"n\.a\.
+Bhārata nighaṇṭu\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-bia,P1980,"S\. H\. Prater\.
 The book of indian animals\.
 Bombay Natural History Society, 1980\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-bp,?,"Basava purāṇa\.
+keed-bp,N1850,"n\.a\.
+Basava purāṇa\.
 Bibliotheca Carnātaka, Mangalore, 1850\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-bv,B1954,"S\. S\. Basavanal\.
@@ -1763,19 +1931,21 @@ keed-cb,M1874,"G\. V\. Mohare\.
 Śabdasaṅgraha\.
 Quoted by Kittel, 1874\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-c-bp,?,"Cannabasava purāṇa\.
+keed-c-bp,N1851,"n\.a\.
+Cannabasava purāṇa\.
 Bibliotheca Carnātaka, Mangalore, 1851\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-ch,N1875,"Nāgavarma\.
 Chandas\.
 Basel Mission Press, Mangalore, 1875\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-cpr,?,"Argaḷa deva\.
+keed-cpr,D?,"Argaḷa deva\.
 Candraprabha purāṇa\.
-Manuscript; quoted in revised Kittel 1968\.
+Manuscript; quoted in revised Kittel 1968, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-ct,?,"Caturāsya nighaṇṭu\.
-Manuscripts I and II; quoted by Kittel\.
+keed-ct,N?b,"n\.a\.
+Caturāsya nighaṇṭu\.
+Manuscripts I and II; quoted by Kittel, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-cv,H1965,"R\. C\. Hiremath\.
 Channabasavaṇṇanavara vacanagaḷu\.
@@ -1789,10 +1959,12 @@ keed-dh,K1897,"F\. Kittel\.
 Dhātuprakaraṇa of the śabdamaṇidarpaṇa\.
 Basel Mission Press, 1897\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-dhvanyalo,?,"Ānandavardʰana\.
+keed-dhvanyalo,Ā?,"Ānandavardʰana\.
 Dʰvanyāloka\.
+n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-dp,?,"Dāsapada\.
+keed-dp,N1850a,"n\.a\.
+Dāsapada\.
 Bibliotheca Carnātaka, Mangalore, 1850\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-g,M1869,"Gaṅgādhara Maḍivāḷēśvara\.
@@ -1800,38 +1972,44 @@ A small canarese vocabulary\.
 Bangalore, 1869\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-gai-index,G1946,"G\. S\. Gai\.
-Historical grammar of old kannada\.
+Historical grammar of old kannada \(based entirely on the Kannada inscriptions of the 8th, 9th and 10th centuries a\.d\.\)\.
 Deccan College, Pune, 1946\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-grj,?,"Girijākalyāṇa\.
+keed-grj,N1886,"n\.a\.
+Girijākalyāṇa\.
 Lakshmivilasa Press, Bangalore, 1886\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-gz,?,"Gazetteer of the bombay presidency, vol\. xxii\.
+keed-gz,N1884,"n\.a\.
+Gazetteer of the bombay presidency, vol\. xxii\.
 1884\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-hla,?,"Ancient kannada commentary on halāyudha’s abhidhānaratnamālā\.
-Manuscript\.
+keed-hla,N?c,"n\.a\.
+Ancient kannada commentary on halāyudha’s abhidhānaratnamālā\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-iht,N2002,"Naoki Nishioka\.
 Indo\-hana\-tsudzuri\.
 Tokyo, 2002\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-imp,?,"Indian medicinal plants\.
-Volumes and pages as cited in KEED\.
+keed-imp,N?d,"n\.a\.
+Indian medicinal plants\.
+Volumes and pages as cited in KEED, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-j,?,"Jaimini bhārata\.
+keed-j,N1848,"n\.a\.
+Jaimini bhārata\.
 Bibliotheca Carnātaka, Mangalore; also Kr̥ṣṇarājavilāsa Press 1861 and 1875, 1848\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-jenu-kuruba,U1971a,"U\. P\. Upadhyaya\.
 Coorg kannada \(jenu kurba dialect\)\.
 Poona; article in Linguistic Survey Bulletin 4\.7–12 \(1968\), 1971\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-jns,?,"Jñānasindhu\.
+keed-jns,N1879,"n\.a\.
+Jñānasindhu\.
 Karṇātaka Mudrāksharaśāle Press, Bangalore, 1879\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-kavy,?,"Nāgavarma\.
+keed-kavy,N?e,"Nāgavarma\.
 Kāvyāvalōkana\.
-Manuscript\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-kk,L1930,"Liṅgamantri\.
 Kabbigara kaipiḍi\.
@@ -1841,7 +2019,8 @@ keed-kks,K1957,"C\. E\. Kavali\.
 Sacitra kannaḍa kannaḍa kastūri kōśa\.
 Ramashraya Book Depot, 1957\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-kpn,?,"Kannaḍa sāhitya pariṣattina nighaṇṭu\.
+keed-kpn,N1970-1995,"n\.a\.
+Kannaḍa sāhitya pariṣattina nighaṇṭu\.
 Kannada Sahitya Parishat, Bangalore; 8 volumes, 1970\-1995\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-kr,V1930,"A\. Venkata Rao and H\. Sesha Ayyangar\.
@@ -1856,23 +2035,25 @@ keed-lush,L1915,"A\. W\. Lushington\.
 Vernacular list of trees, shrubs and woody climbers in the madras presidency\.
 Madras; 2 volumes, 1915\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-m,G1872,"H\. Gundert\.
+keed-m,G1872a,"H\. Gundert\.
 A malayalam english dictionary\.
 Mangalore, 1872\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-mr,?,"Maṅgarāja\.
+keed-mr,M?a,"Maṅgarāja\.
 Nighaṇṭu\.
-Manuscript\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-mva,U1950,"Chennappa Uttangi and S\. S\. Bhusanurmath\.
 Mōḷige mārayya vacanagaḷu\.
 Dharwad, 1950\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-nn,?,"Nānārtharatnākara\.
-Manuscript\.
+keed-nn,N?f,"n\.a\.
+Nānārtharatnākara\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-nr,?,"Nācirācīya: commentary on amarakosha\.
-Manuscript\.
+keed-nr,N?g,"n\.a\.
+Nācirācīya: commentary on amarakosha\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-p,D1931,"Durgasimha\.
 Karnāṭaka pañcatantraṃ\.
@@ -1882,11 +2063,13 @@ keed-pb,P1931,"Pampa\.
 Bhārata\.
 Edited by Bellave Venkatanaranappa, 1931\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-pra-va,?,"Prajā vāṇi\.
-Bangalore daily newspaper; issue dates in locators\.
+keed-pra-va,N?h,"n\.a\.
+Prajā vāṇi\.
+Bangalore daily newspaper; issue dates in locators, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-prll,?,"Prabhuliṅgalīlā\.
-Manuscript\.
+keed-prll,N?i,"n\.a\.
+Prabhuliṅgalīlā\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-ps,M1953,"Māghanandi\.
 Padārtha sāra\.
@@ -1904,7 +2087,8 @@ keed-ram-torave,V1870,"Kumāra Vālmīki\.
 Toraveya rāmāyaṇa\.
 Kr̥ṣṇarājavilāsa Press, Bangalore; edited by H\. Ramashastri, 1870\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-rsv,?,"Rājaśēkharavilāsa\.
+keed-rsv,N1866,"n\.a\.
+Rājaśēkharavilāsa\.
 Kr̥ṣṇarājavilāsa Press, Bangalore; manuscript also cited, 1866\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-sd,R1858,"William Reeve and Daniel Sanderson\.
@@ -1915,20 +2099,24 @@ keed-si,Ś1872,"Siddhānti Subrahmaṇya Śāstri\.
 New interpretation of amarakōśa\.
 Bangalore, 1872\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-sm,?,"Tōṇṭada Arya\.
+keed-sm,A?,"Tōṇṭada Arya\.
 Śabda mañjari\.
-Manuscript\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-smd,?,"Śabdamaṇidarpaṇa\.
+keed-smd,N1872,"n\.a\.
+Śabdamaṇidarpaṇa\.
 Basel Mission Press, Mangalore, 1872\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-smd-dh,?,"Dhātu list of the śabdamaṇidarpaṇa\.
+keed-smd-dh,N1897,"n\.a\.
+Dhātu list of the śabdamaṇidarpaṇa\.
 1897\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-ss,?,"Śabdasāra\.
-Manuscript\.
+keed-ss,N?j,"n\.a\.
+Śabdasāra\.
+Manuscript, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-ssv,?,"Śabaraśaṅkaravilāsa\.
+keed-ssv,N1886a,"n\.a\.
+Śabaraśaṅkaravilāsa\.
 C\. L\. S\. Press, Bellary; also Grantharatnākara Press, Madras, 1887, 1886\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-st-pl,S1881,"C\. Stolz and G\. Plebst\.
@@ -1939,11 +2127,12 @@ keed-t,R1834,"J\. P\. Rottler\.
 A dictionary of the tamil and english languages\.
 Madras, 1834\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-te,?,"C\. P\. Brown\.
+keed-te,B?,"C\. P\. Brown\.
 Telugu\-english dictionary\.
-Edition unidentified in Kittel; see KEED p\. xii footnote 1\.
+Edition unidentified in Kittel; see KEED p\. xii footnote 1, n\.d\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
-keed-v,?,"Vr̥ṣabhēndravijaya\.
+keed-v,N1875a,"n\.a\.
+Vr̥ṣabhēndravijaya\.
 Karnatic Press, Bangalore, 1875\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
 keed-vr,N1959,"D\. L\. Narasimhaachar\.
@@ -1961,6 +2150,11 @@ madras-tamil-lexicon,U1924—1936,"University of Madras\.
 *Tamil Lexicon*\.
 University of Madras, Madras, 1924–1936\.
 Cited as TLex by Arsenault and Abraham; Tamil comparison data, not additional Muduga field attestations\.",No,"Arsenault and Abraham, Tables 4c and 9a",Codex,No,
+praharaj1931,P1931—1940,"Gopal Chandra Praharaj\.
+*Pūrṇṇachandra Oṛiā Bhāshākosha: A Lexicon of the Oriya Language*\.
+Utkal Sahitya Press, Cuttack, 1931–1940\.
+Read in the digital edition of the Digital South Asia Library, University of Chicago, with typing errors corrected from the scans at https://archive\.org/details/Purnachandra\.Odia\.Bhashakosha\.Complete\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/praharaj/](https://dsal.uchicago.edu/dictionaries/praharaj/)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora and Anthropic Claude,No,
 zoller2023,Z2023,"Claus Peter Zoller\.
 *Indo\-Aryan and the Linguistic History and Prehistory of North India*\.
 Number 20 in Neuindische Studien\.
@@ -2149,7 +2343,7 @@ Volume XVIII of Asiatic Society Monographs\.
 Royal Asiatic Society, London, 1920\.
 The p\. 113 introduction locates the Rampur Koci dialect north of Rohru; p\. 144 assigns first, pre\-colon answers to Rampur and post\-colon answers to Baghi\. The Baghi column is separately represented by bailey1920baghi, but both are paired in the same primary printed table; no independent field\-event claim is made\. Wikimedia\-hosted Internet Archive scan, 310 PDF pages, SHA256 7a1577a2d2a24eca8b95e9b1ed700ef01f716d1069e4468f36a673611d093b39\.
 URL: [https://archive\.org/details/linguisticstudie00bailrich](https://archive.org/details/linguisticstudie00bailrich)\.","Shared introduction pp.113–115; lect-specific introduction pp.116; grammar pp.131–140; 22 complete translated responses pp.141–142; commentary pp.142–143; glossary pp.144–147. 647 rows retain all 288 legacy keys; 67 legacy rows have explicit reviewed field corrections, 221 remain unchanged; 359 additional rows recover the full source scope. Four generic Kochi witnesses are carried once under existing kc with explicit attribution uncertainty. Literal notation, source-qualified uncertainties and full expressions are retained.",data/other/forms/20260925-bailey-rampur.csv; data/other/forms/raw_data/bailey_rampur_1920/audit.jsonl; data/other/forms/raw_data/bailey_rampur_1920/whole-paired-pass4-freeze-20260927.json; data/other/forms/raw_data/bailey_rampur_1920/root-independent-whole-output-audit-20260927-pass4.json; data/other/forms/raw_data/bailey_rampur_1920/whole-legacy-full-rereading-20260927.json,OpenAI Codex,Yes,none
-DSGO,D2004k,"Patricia J\. Donegan and David Stampe\.
+DSGO,D2004l,"Patricia J\. Donegan and David Stampe\.
 Munda lexical archive: gorum lexical file\.
 Electronic lexical archive, 2004\.
 Archived Gorum file captured 2020\-10\-22; original HTTP Last\-Modified 2014\-09\-05; source SHA256 17c19bd2158d5c7ec3bd3c6afd9c6c653b1a7f33b6246a36f4e6b831a2ab418b\. Complete pinned snapshot with all target witness declarations and bounded senses accounted; exact ASCII notation retained without unsupported phonetic interpretation\. Witness labels remain provenance, not invented dialects\.
@@ -2451,11 +2645,11 @@ Bibliographic details transcribed from Grierson1922, Linguistic Survey of India 
 bailey1908sansiglossaries,B1908k,"T\. Grahame Bailey\.
 Sansi glossaries\.
 In *The Languages of the Northern Himalayas*\.
-1908\.",No,data/other/forms/raw_data/grierson_sansi_1922/source-authorities-staged.json,OpenAI Codex,No,
+Royal Asiatic Society, 1908\.",No,data/other/forms/raw_data/grierson_sansi_1922/source-authorities-staged.json,OpenAI Codex,No,
 bailey1903sansiconnections,B1903,"T\. Grahame Bailey\.
 The sā̃sī dialect—its connection with other dialects\.
 In *Studies in Northern Himalayan Dialects*\.
-Calcutta, 1903\.",No,data/other/forms/raw_data/grierson_sansi_1922/source-authorities-staged.json,OpenAI Codex,No,
+s\.n\., Calcutta, 1903\.",No,data/other/forms/raw_data/grierson_sansi_1922/source-authorities-staged.json,OpenAI Codex,No,
 abdulghafur1879dictionary,G1879,"Muhammad Abdúl Ghafúr\.
 A complete dictionary of the terms used by criminal tribes in the punjab; together with a short history of each tribe and the names and places of residence of individual members\.
 1879\.
@@ -2492,7 +2686,7 @@ fawcett1888saora,F1888,"Frederick Fawcett\.
 On the saoras \(or savaras\), an aboriginal hill people of the eastern ghats of the madras presidency\.
 *Journal of the Anthropological Society of Bombay*, 1\(4\):206–272, 1888\.
 URL: [https://books\.google\.com/books?id=\-Y84AAAAMAAJ\\&amp;pg=PA206](https://books.google.com/books?id=-Y84AAAAMAAJ\&pg=PA206)\.","Complete article lexical evidence: weekday and personal-name table, kinship expressions, numerals, and explicitly named or glossed prose terms. Documentary labels and foreign controls remain in the source audit.","Primary page-image transcription, with independent source review. OCR was used only to locate passages, not as installed transcription input. Kinship tables were first written by an unnamed Uriya speaker knowing Saora and checked by Fawcett with an unnamed Saora speaker. Installed source: data/other/forms/20260927-fawcett-saora.csv. Source audit: data/other/forms/raw_data/fawcett_saora_1888/audit.jsonl",OpenAI Codex,No,none
-living-birhor2026,A2026,"Gregory D\. S\. Anderson, Bikram Jora, and Sashi Kant Lakra\.
+living-birhor2026,A2026c,"Gregory D\. S\. Anderson, Bikram Jora, and Sashi Kant Lakra\.
 Birhor living dictionary\.
 2026\.
 Lexical fieldwork 2018–2021\. Snapshot includes subsequent ethnobotanical additions\. Not identical to the 2021 printed dictionary\. No media copied\. Reuse authorized by the user on 2026\-09\-27: living dictionary is allowed per sarva\. Conventional explanatory prose labels without secure target attribution remain documentary evidence\.
@@ -2501,33 +2695,40 @@ lakra-etal2022birhor-ethnobotany,L2022,"S\. Lakra, B\. Jora, and G\. D\. S\. And
 *A Survey of the Ethnobotanical Knowledge of the Birhoɽ People of India*\.
 Number 2 in Living Tongues Indigenous Language Publications: Munda Languages Initiative\.
 Living Tongues Institute for Endangered Languages, Ranchi, India, 2022\.",Secondary citation: ethnobotanical information attributed by the Birhor Living Dictionary,Bibliographic details transcribed from the pinned Birhor source-reference record; this work was not independently extracted,Aryaman Arora,No,none
-tropicos,?,"Missouri Botanical Garden\.
+tropicos,M?b,"Missouri Botanical Garden\.
 Tropicos\.
+n\.d\.
 URL: [https://www\.tropicos\.org/](https://www.tropicos.org/)\.",Secondary botanical-identification citations in the Birhor Living Dictionary; individual name IDs retained as locators,89 source URL records preserved in birhor_living_2026/source-references.json; no new botanical or lexical readings independently imported,Aryaman Arora,No,none
 grierson1906naiki,G1906d,"George Abraham Grierson\.
 Naikī dialect\.
 In *Linguistic Survey of India\. Volume IV: Munda and Dravidian Languages*, pages 570–575, 623\.
 Office of the Superintendent of Government Printing, India, Calcutta, 1906\.
 URL: [https://dsal\.uchicago\.edu/books/lsi/lsi\.php?volume=4\\&amp;pages=701](https://dsal.uchicago.edu/books/lsi/lsi.php?volume=4\&pages=701)\.","Complete Naiki of Chanda chapter: grammar, bound morphology, personal-pronoun table and both complete interlinear specimens; additional explicit genitive witness on p. 623. Comparative Telugu, Tamil and Kui forms excluded. 694 rows include 51 complete utterances and seven complete source blocks carrying the printed free English translations as Gloss. Ambiguously collective aund attribution on p. 285 remains contextual evidence",data/other/forms/20260927-grierson-naiki.csv; data/other/forms/raw_data/grierson_naiki_1906/installed-audit.jsonl; data/other/forms/raw_data/grierson_naiki_1906/dsal-originals-manifest.json; independently reviewed revision 2 with source morphology Notes addendum,OpenAI Codex,Yes,none
-taittiriya_aranyaka_work,?,"Taittirīya āraṇyaka\.
+taittiriya_aranyaka_work,N?k,"n\.a\.
+Taittirīya āraṇyaka\.
+n\.d\.
 Work\-level identification cited secondarily in Niranjan Chakma \(2010\), numbered comparison group 48\. Edition, date and passage unspecified; primary passage not independently collated\. Authority URL supports work identity only\.
 URL: [https://vedicheritage\.gov\.in/hi/aranyakas/taittiriya\-aranyaka/](https://vedicheritage.gov.in/hi/aranyakas/taittiriya-aranyaka/)\.",Auxiliary work identification only; no independent lexical ingestion,data/other/forms/raw_data/niranjan_chakma_2010/numbered-reference-mapping-20260927.json,OpenAI Codex,No,none
-caryapada_work,?,"Caryāpada\.
+caryapada_work,N?l,"n\.a\.
+Caryāpada\.
+n\.d\.
 Work\-level identification cited secondarily in Niranjan Chakma \(2010\), numbered comparison groups 4, 52 and 53\. Edition, date and passage unspecified; primary passages not independently collated\. Catalogue URL supports work identity only; its edition is not asserted to be Niranjan's source\.
 URL: [https://ci\.nii\.ac\.jp/ncid/BA76055138](https://ci.nii.ac.jp/ncid/BA76055138)\.",Auxiliary work identification only; no independent lexical ingestion,data/other/forms/raw_data/niranjan_chakma_2010/numbered-reference-mapping-20260927.json,OpenAI Codex,No,none
-srikrsnakirtana_work,?,"Baṛu Caṇḍīdāsa\.
+srikrsnakirtana_work,C?b,"Baṛu Caṇḍīdāsa\.
 Śrīkr̥ṣṇakīrtana\.
+n\.d\.
 Work\-level identification cited secondarily in Niranjan Chakma \(2010\), numbered comparison group 65\. Expansion of printed abbreviation শ্রী\.কৃ\. কী\. is editorial\. Edition, date and passage unspecified; primary passage not independently collated\. Catalogue URL supports work and author identity only; its translation is not asserted to be Niranjan's source\.
 URL: [https://search\.worldcat\.org/it/title/singing\-the\-glory\-of\-lord\-krishna\-the\-srikrsnakirtana\-transl\-and\-ann\-by\-mh\-klaiman/oclc/251584825](https://search.worldcat.org/it/title/singing-the-glory-of-lord-krishna-the-srikrsnakirtana-transl-and-ann-by-mh-klaiman/oclc/251584825)\.",Auxiliary work identification only; no independent lexical ingestion,data/other/forms/raw_data/niranjan_chakma_2010/numbered-reference-mapping-20260927.json,OpenAI Codex,No,none
-ksemendra_brhatkathamanjari_work,?,"Kṣemendra\.
+ksemendra_brhatkathamanjari_work,K?a,"Kṣemendra\.
 Bṛhatkathāmañjarī\.
+n\.d\.
 Work\-level identification cited secondarily in Niranjan Chakma \(2010\), numbered comparison group 87\. Edition, date and passage unspecified; primary passage not independently collated\. Catalogue URL supports work identity only; its edition is not asserted to be Niranjan's source\.
 URL: [https://search\.worldcat\.org/title/The\-Brihatkathamanjari\-of\-Kshemendra/oclc/25877968](https://search.worldcat.org/title/The-Brihatkathamanjari-of-Kshemendra/oclc/25877968)\.",Auxiliary work identification only; no independent lexical ingestion,data/other/forms/raw_data/niranjan_chakma_2010/numbered-reference-mapping-20260927.json,OpenAI Codex,No,none
 dewan_chakma2003chakma_first_lesson,ব2003,"বঙ্কিম চন্দ্র দেওয়ান and সুগত চাক্মা\.
 চাক্মা ভাষা শিক্ষার প্রথম পাঠ\.
 *সদরক*, 2003\.
 Article\-level identification from the adaptation credit in Niranjan Chakma \(2010\), printed p\. 5 \(PDF p\. 7\)\. That source jointly credits the two named authors and describes the magazine as published by SCERT Tripura Language Cell in 2003\. Original article not independently consulted; issue, volume and article pagination unspecified\. Niranjan describes adaptation and incorporation of principal portions, not a certified verbatim reprint\.",Auxiliary adaptation reference only; no independent lexical ingestion or original-article collation,data/other/forms/raw_data/niranjan_chakma_2010/grammar-bibliography-review/grammar-adaptation-reference-mapping-20260927.json,OpenAI Codex,No,none
-living-kera-mundari2026,A2026a,"Gregory D\. S\. Anderson\.
+living-kera-mundari2026,A2026d,"Gregory D\. S\. Anderson\.
 Keraɂ mundari living dictionary\.
 2026\.
 Public snapshot last modified 2026\-07\-23; 446 entries and 446 senses\. Compiler credited on the about page; speakers Kamlesh Tirkey and Magan Tirkey; technical assistance Anna Luisa Daigneault, Jacob Bowdoin and Diego Córdova Nieto\. About\-page description by Alex Mussomeli attributes its background to Kobayashi and Murmu \(2008\)\.
@@ -2535,7 +2736,7 @@ URL: [https://livingdictionaries\.app/kera\-mundari](https://livingdictionaries.
 kobayashi_murmu2008kera,K2008b,"Masato Kobayashi and Ganesh Murmu\.
 Keraʔ mundari\.
 In Gregory D\. S\. Anderson, editor, *The Munda Languages*, pages 165–194\.
-Routledge, London and New York, 2008\.",Auxiliary background attribution only; original chapter not independently consulted,,OpenAI Codex,No,none
+Routledge, London and New York, 2008\.",Auxiliary background attribution only; original chapter not independently consulted,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 grierson1906kui,G1906e,"George Abraham Grierson\.
 Kui, kandhi, or khond\.
 In *Linguistic Survey of India\. Volume IV: Munda and Dravidian Languages*, pages 457–471\.
@@ -2544,19 +2745,19 @@ URL: [https://commons\.wikimedia\.org/wiki/File:Linguistic\\\_Survey\\\_of\\\_In
 letchmajee1902kui,L1902,"Lingum Letchmajee\.
 An introduction to the grammar of the kui or kandh language\.
 1902\.
-Bibliographic authority reported in Grierson \(1906\), p\. 459\. Revised and corrected by J\. M\. Descombes and G\. A\. Grierson\. First published in the Calcutta Christian Observer, May and June 1853\. Not independently collated for this ingestion\.",Auxiliary quoted authority; no independent lexical ingestion,,OpenAI Codex,Yes,none
+Bibliographic authority reported in Grierson \(1906\), p\. 459\. Revised and corrected by J\. M\. Descombes and G\. A\. Grierson\. First published in the Calcutta Christian Observer, May and June 1853\. Not independently collated for this ingestion\.",Auxiliary quoted authority; no independent lexical ingestion,Named by another source; no words were taken directly from it,OpenAI Codex,Yes,none
 smith1876khond,S1876,"J\. McD\. Smith\.
 A practical handbook of the khond language\.
 1876\.
-Bibliographic authority and tale provenance reported in Grierson \(1906\), pp\. 459–460 and 464\. Grierson added the interlinear translation and noted uncertain interpretations\. The original handbook was not independently collated for this ingestion\.",Auxiliary quoted authority; no independent lexical ingestion,,OpenAI Codex,Yes,none
+Bibliographic authority and tale provenance reported in Grierson \(1906\), pp\. 459–460 and 464\. Grierson added the interlinear translation and noted uncertain interpretations\. The original handbook was not independently collated for this ingestion\.",Auxiliary quoted authority; no independent lexical ingestion,Named by another source; no words were taken directly from it,OpenAI Codex,Yes,none
 frye1851kondh,F1851,"John Percival Frye\.
 A grammar and progressive reading lessons in the kondh language with an english translation\.
 1851\.
-Authority listed in Grierson \(1906\), p\. 458; not independently collated for this ingestion\.",Auxiliary bibliographic authority only; no independent lexical ingestion,,OpenAI Codex,Yes,none
+Authority listed in Grierson \(1906\), p\. 458; not independently collated for this ingestion\.",Auxiliary bibliographic authority only; no independent lexical ingestion,Named by another source; no words were taken directly from it,OpenAI Codex,Yes,none
 friendpereira1902khonds,F1902,"J\. E\. Friend\-Pereira\.
 Marriage customs of the khonds\.
 *Journal of the Asiatic Society of Bengal*, 1902\.
-Part iii, pp\. 18 ff\., as reported in Grierson \(1906\), p\. 459, which notes a Kui invocation with translation\. Not independently collated for this ingestion; final page not supplied in that citation\.",Auxiliary bibliographic authority only; no independent lexical ingestion,,OpenAI Codex,Yes,none
+Part iii, pp\. 18 ff\., as reported in Grierson \(1906\), p\. 459, which notes a Kui invocation with translation\. Not independently collated for this ingestion; final page not supplied in that citation\.",Auxiliary bibliographic authority only; no independent lexical ingestion,Named by another source; no words were taken directly from it,OpenAI Codex,Yes,none
 nair2013aranadan,N2013a,"Ravi Sankar S\. Nair\.
 Tribal languages of kerala\.
 *Language in India*, 13\(7\):9–11, July 2013\.
@@ -2565,7 +2766,7 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 usha1992aranadanmar,U1992,"S\. Usha\.
 Keralathile aranadanmar \(aranadars of kerala\)\.
 August 1992\.
-Reported in Nair 2013, p\. 11: Vijinana Kairali, Kerala Bhasha Institute, Trivandrum 23\-8\. Original article not independently consulted; the printed 23\-8 is retained without an inferred volume or issue interpretation\.",Reported background authority; no independent lexical ingestion,,OpenAI Codex,No,none
+Reported in Nair 2013, p\. 11: Vijinana Kairali, Kerala Bhasha Institute, Trivandrum 23\-8\. Original article not independently consulted; the printed 23\-8 is retained without an inferred volume or issue interpretation\.",Reported background authority; no independent lexical ingestion,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 abraham1995sadri,A1995a,"Liju Abraham\.
 A sociolinguistic survey of the Sadri\-speaking people of India\.
 Manuscript, 1995\.
@@ -2575,8 +2776,9 @@ Major tribes: Hill\-Korwa \(Pahari Korwa\)\.
 2002\.
 Bibliographic details and historical URL reported by Behera 2022, printed page 104, which records access on 30 June 2006\. The original website has not been independently collated\.
 URL: [http://cjtdp\.nic\.in/tribes\.htm](http://cjtdp.nic.in/tribes.htm)\.",Reported source attribution only; no independent ingestion of the website,Reported authority in Behera 2022; lexical attribution requires per-occurrence review,OpenAI Codex,No,
-powercity_korba_ndc,?,"Powercity Korba\.
+powercity_korba_ndc,P?,"Powercity Korba\.
 The people of Korba: hilly Korwa\.
+n\.d\.
 Undated authority labeled n\.d\.c by Behera 2022\. Bibliographic details and historical URL are reported on printed page 104, with access dated June 30, 2006\. Behera printed page 1 attributes the Kora womb origin myth to this source\. The website has not been independently collated\.
 URL: [http://www\.powercitykorba\.com/people\.html](http://www.powercitykorba.com/people.html)\.",Reported authority only; no independent lexical ingestion,"Secondary citation through Behera 2022, printed pages 1 and 104; distinguish the singular people.html URL from the separate peoples.html authority labeled n.d.a",OpenAI Codex,No,
 singh1994scheduledtribes,S1994,"K\. Suresh Singh\.
@@ -2608,7 +2810,7 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 somasekharannairkanikkarude,?,"P\. Somasekharan Nair\.
 Kanikkarude Samsarabhasha \(the speech of kanikkar\)\.
 Samsakara Keralam\.
-Reported by Nair 2013, p\. 33\. The printed bibliography gives no year, volume, issue or pages; original not independently collated\.",Auxiliary reported authority only; no separately sourced lexical forms,,OpenAI Codex,No,none
+Reported by Nair 2013, p\. 33\. The printed bibliography gives no year, volume, issue or pages; original not independently collated\.",Auxiliary reported authority only; no separately sourced lexical forms,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 nair2013malamuthan,N2013e,"Ravi Sankar S\. Nair\.
 Tribal Languages of Kerala\.
 *Language in India*, 13\(7\):37–39, July 2013\.
@@ -2625,19 +2827,19 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 sankarankutty1978adiya,S1978,"D\. Sankarankutty\.
 Phonology of the Adiya Language\.
 1978\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 syama1978adiya,S1978a,"G\. S\. Syama\.
 Verb Morphology of the Adiya Language\.
 1978\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 sarala1978adiya,S1978b,"S\. Sarala\.
 A Fragment of Syntax of Adiya Language\.
 1978\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 davidson1978adiya,D1978a,"Esther Daisy Davidson\.
 Noun Morphology of Adiya\.
 1978\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 8; not independently consulted or used for a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 nair2013bettakurumba,N2013g,"Ravi Sankar S\. Nair\.
 Tribal Languages of Kerala\.
 *Language in India*, 13\(7\):12–18, July 2013\.
@@ -2654,27 +2856,27 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.pdf
 vimalakumari1977veda,V1977,"V\. S\. Vimalakumari\.
 Syntactic Analysis of Veda\.
 1977\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 vimala1984malaveda,V1984,"M\. Vimala\.
 Noun Morphology of Malaveda\.
 1984\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 kumarinirmala1977veda,K1977,"B\. Kumari Nirmala\.
 Internal Reconstruction of Veda Language\.
 1977\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\. Nair's printed title is Internal Recounstruction of Veda Language; the display title records an editorial spelling correction, not independent verification of the original thesis title\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\. Nair's printed title is Internal Recounstruction of Veda Language; the display title records an editorial spelling correction, not independent verification of the original thesis title\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 thankachi1977veda,T1977,"R\. Thankachi\.
 Noun Morphology of Veda Language\.
 1977\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\. Nair's printed title is Noun Morophology of Veda Language; the display title records an editorial spelling correction, not independent verification of the original thesis title\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\. Nair's printed title is Noun Morophology of Veda Language; the display title records an editorial spelling correction, not independent verification of the original thesis title\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 radhakrishnan1977veda,R1977,"S\. Radhakrishnan\.
 Verb Morphology of Veda Language\.
 1977\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 hyrunnisabeegam1991malaveda,H1991,"A\. Hyrunnisa Beegam\.
 Language of Malavedas\.
 1991\.
-Unpublished Ph\.D\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished Ph\.D\. thesis, Department of Linguistics, University of Kerala\. Reported in Nair 2013, p\. 44; not independently consulted or used as a lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 nair2013kakkala,N2013i,"Ravi Sankar S\. Nair\.
 Tribal Languages of Kerala\.
 *Language in India*, 13\(7\):28–31, July 2013\.
@@ -2683,11 +2885,11 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 azad1980kakkala,A1980,"M\. Abdul Kalam Azad\.
 Syntactic Analysis of Kakkala Language\.
 1980\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 31; not independently consulted and not a direct lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 31; not independently consulted and not a direct lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 sheela1980kakkala,S1980,"V\. Sheela\.
 Verb Morphology of Kakkala Language\.
 1980\.
-Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 31; not independently consulted and not a direct lexical attestation\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Unpublished M\.A\. thesis, Department of Linguistics, University of Kerala, Thiruvananthapuram\. Reported in Nair 2013, p\. 31; not independently consulted and not a direct lexical attestation\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 nair2013mannan,N2013j,"Ravi Sankar S\. Nair\.
 Tribal Languages of Kerala\.
 *Language in India*, 13\(7\):45–49, July 2013\.
@@ -2696,7 +2898,7 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 joseph1980devikolam,J1980,"Annie Joseph\.
 *Description of the Tribal dialects of Devikolam*\.
 PhD thesis, Department of Linguistics, University of Kerala, 1980\.
-Unpublished Ph\.D\. thesis reported by Nair 2013, p\. 49\. Original thesis not independently collated; no thesis page references supplied in Nair\.",Auxiliary reported authority only; no independently sourced lexical citations,,OpenAI Codex,No,none
+Unpublished Ph\.D\. thesis reported by Nair 2013, p\. 49\. Original thesis not independently collated; no thesis page references supplied in Nair\.",Auxiliary reported authority only; no independently sourced lexical citations,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 nair2013muduga,N2013k,"Ravi Sankar S\. Nair\.
 Tribal Languages of Kerala\.
 *Language in India*, 13\(7\):50–54, July 2013\.
@@ -2705,7 +2907,7 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 rajendran1986muduga,R1986,"N\. Rajendran\.
 *Muduga Language*\.
 Ennes Publications, Quilon, 1986\.
-Reported in Nair 2013, pp\. 50 and 54; not independently consulted and not a direct lexical attestation\. Bibliographic identification is limited to the details printed by Nair\.",Reported auxiliary authority only,,OpenAI Codex,No,none
+Reported in Nair 2013, pp\. 50 and 54; not independently consulted and not a direct lexical attestation\. Bibliographic identification is limited to the details printed by Nair\.",Reported auxiliary authority only,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 nair2013irula,N2013l,"Ravi Sankar S\. Nair\.
 Tribal Languages of Kerala\.
 *Language in India*, 13\(7\):22–27, July 2013\.
@@ -2725,7 +2927,7 @@ URL: [https://languageinindia\.com/july2013/ravisankarkeralatriballanguages\.htm
 robertsathyajoseph1982mullukurumba,R1982,"D\. Robert Sathya Joseph\.
 A Descriptive Study of Mullu Kurumba\.
 Centre of Advanced Study in Linguistics, Annamalai University, Annamalai Nagar, 1982\.
-Reported by Nair 2013, pp\. 55 and 58, with author printed as Robert Sathya Joseph, D\. Original not independently collated\. Nair describes a study of Nilgiris speech but does not state a thesis type or exact example elicitation location; none is supplied here\.",Auxiliary reported authority only; no independently sourced lexical citations,,OpenAI Codex,No,none
+Reported by Nair 2013, pp\. 55 and 58, with author printed as Robert Sathya Joseph, D\. Original not independently collated\. Nair describes a study of Nilgiris speech but does not state a thesis type or exact example elicitation location; none is supplied here\.",Auxiliary reported authority only; no independently sourced lexical citations,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 grierson1906kolamibasim,G1906f,"George Abraham Grierson\.
 Kōlāmī, Naikī, etc\.
 In *Linguistic Survey of India\. Volume IV: Munda and Dravidian Languages*, pages 561–569\.
@@ -2734,7 +2936,7 @@ URL: [https://dsal\.uchicago\.edu/books/lsi/lsi\.php?volume=4\\&amp;pages=701](h
 haig1897gondi_kolami,H1897,"Wolseley Haig\.
 A comparative vocabulary of the Gondi and Kolami languages\.
 *Journal of the Asiatic Society of Bengal*, 66\(1\):185–191, 1897\.
-Reported authority in Grierson 1906, p\. 562\. Full page range corroborated by DEDR bibliography section 26\. This work has not been independently collated for lexical ingestion; no direct lexical citation is asserted\.",No,,OpenAI Codex,No,none
+Reported authority in Grierson 1906, p\. 562\. Full page range corroborated by DEDR bibliography section 26\. This work has not been independently collated for lexical ingestion; no direct lexical citation is asserted\.",No,Named by another source; no words were taken directly from it,OpenAI Codex,No,none
 uesugi-catt2024oad,OAD,"Heindio Uesugi and Adam Alvah Catt, editors\.
 *Old Avestan Dictionary*\.
 Number 67 in Asian and African Lexicon\.
@@ -2744,6 +2946,341 @@ Edited by the Old Avestan Dictionary editorial team; Heindio Uesugi \(editor\), 
 kamioka-yamada1979lari,K1979,"Kōji Kamioka and Minoru Yamada\.
 *Lārestāni Studies 1: Lari Basic Vocabulary*\.
 Institute for the Study of Languages and Cultures of Asia and Africa \(ILCAA\), Tokyo University of Foreign Studies, Tokyo, 1979\.","Vocabulary part, printed pp. 1--177: all 1000 numbered questionnaire entries (0001--1000). Head forms and sub-forms with their own printed glosses are installed (1946 rows, 71 of them printed ~ or / alternates); 632 Lari example sentences, the Persian medium-language prompts (left-hand pages), cross-references and the authors' bracketed notes are kept in the audit only; the Lari, English and Persian indexes (pp. 179ff.) and the introduction are excluded","Image-only ILCAA scan (232 PDF pages, each a two-page spread; SHA-256 9196621ac485cbbe60cd302712a0d5289e7b2c3ad118446d74361cde0710c569; not redistributed). Reproducible Tesseract OCR with geometric re-attachment of the typewriter overstrike diacritics and an independent second reading, 2026-10-25/26: data/other/forms/raw_data/kamioka_lari_1979/ (ocr_runner.py, import_source.py, audit.csv, sample_review.csv, corrections.csv, manifest.json); installed data/other/forms/20261025-kamioka-lari.csv",Aryaman Arora and Anthropic,Yes,none
+sircar1966ieg,IEG,"D\. C\. Sircar\.
+*Indian Epigraphical Glossary*\.
+Motilal Banarsidass, Delhi, Varanasi, Patna, 1966\.
+URL: [https://www\.sanskrit\-lexicon\.uni\-koeln\.de/scans/IEGScan/2020/web/index\.php](https://www.sanskrit-lexicon.uni-koeln.de/scans/IEGScan/2020/web/index.php)\.","Glossary (pp. 1--387), Appendix I on privileges attached to land grants (388--408), Appendix II on Dravidian taxes (409--427), Appendix III on coins and weights (428--442) and the 23 entries added in the Addenda et Corrigenda (556--560): 7932 records, of which 7881 are installed as 7931 headword rows and 409 variant spellings. English, Greek, Roman and modern names and three records of the digital edition that repeat others are in the audit only","Cologne Digital Sanskrit Dictionaries, IEG, version 2020 (typed and proofread text, iegtxt.zip, SHA-256 c6e924ad483651c193c9c39777829994d00057b9542b1f67b161898c8f8be305, not redistributed), checked against the scan archive.org/details/indianepigraphic00sircuoft; importer and audit: data/other/forms/raw_data/sircar_ieg_1966/; installed data/other/forms/20261231-sircar-ieg.csv",Aryaman Arora and Anthropic,No,source
+sen1971bengali,EDB,"Sukumar Sen\.
+*An Etymological Dictionary of Bengali: c\. 1000–1800 A\.D\.*
+Eastern Publishers, Calcutta, 1971\.
+URL: [https://archive\.org/details/etymological\-dictionary\-of\-bengali\-by\-sukumar\-sen](https://archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen)\.","Whole dictionary: the 14,647 entries of pp. 1--940 and the 551 of the Addenda et Corrigenda (pp. 941--968), 182 of which correct a main entry and are merged into it. Installed as 15,405 headword rows (Middle Bengali, or Old Bengali for words of the Caryā songs and other early texts), 1,438 alternate spellings and 1,038 Persian, Arabic, Portuguese and other source words. Not installed: the quotations, their translations, and the compounds and inflected forms quoted inside an entry","Read by OCR from two scans of different copies (archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen, SHA-1 81bd7e7573ffdeb642e19ca6985b35c3ce64b972; archive.org/details/etymological-dictionary-of-bengali, SHA-1 3f685378a565e4af8f04f5ccfec688f8ca7ee006) and corrected against the page images; entries as a table, importer and audit: data/other/forms/raw_data/sen_bengali_1971/; installed data/other/forms/20261231-sen-bengali.csv",Aryaman Arora and Anthropic,Yes,source
+wiktionary-20261201,W2026a,"English Wiktionary\.
+English wiktionary, database dump of 1 december 2026\.
+Wiki, 2026\.
+A tertiary source\. Where the cited section credits Mayrhofer, Lubotsky, LIV or another printed work, the etymon cites that work too\.
+URL: [https://dumps\.wikimedia\.org/enwiktionary/20261201/](https://dumps.wikimedia.org/enwiktionary/20261201/)\.","Partial, two uses. (1) Proto-Indo-Iranian forms printed in the etymology sections of Sanskrit entries and of a few Prakrit, Avestan, Persian and Latin ones, and on Proto-Indo-European, Proto-Iranian and Proto-Indo-Iranian pages: 363 page sections, cited for 342 Proto-Indo-Iranian etyma. (2) The etymologies of 124 Proto-Indo-Iranian verbs and nouns, cited where the word hangs from its root. The headwords of those Proto-Indo-Iranian pages are a separate source, wiktionary-piir","CC BY-SA 4.0. enwiktionary-20261201-pages-articles-multistream.xml.bz2, SHA-1 ec882a459bacad8369a244245976e0121aa68385. Every citation gives the page and its revision; the page ids, revisions, dates and the printed lines are in data/other/params/raw_data/piir_links_2026/pages.csv; installed etyma data/other/params/20261231-piir-links.csv",Aryaman Arora and Anthropic Claude,No,source
+fick1890vwis,F1890,"August Fick\.
+*Vergleichendes Wörterbuch der indogermanischen Sprachen\. Erster Teil: Wortschatz der Grundsprache, der arischen und der westeuropäischen Spracheinheit*\.
+Volume 1\.
+Vandenhoeck \\\\&amp; Ruprecht, Göttingen, 4 edition, 1890\.
+URL: [https://archive\.org/details/bub\\\_gb\\\_9ESiOMKunX0C](https://archive.org/details/bub\_gb\_9ESiOMKunX0C)\.","Partial: Part II, the vocabulary of the Aryan (Indo-Iranian) unity (pp. 155--343), cited for 44 Proto-Indo-Iranian etyma. The form of 22 of them rests on it, because no newer consulted work prints one",Public domain. Headwords read in the text layer of the archive.org scan bub\_gb\_9ESiOMKunX0C; cited through data/other/params/20261231-piir-links.csv,Aryaman Arora and Anthropic Claude,Yes,source
+lugli2023,L2023a,"Ligeia Lugli, Bruno Galasek\-Hul, and Luis Quiñones\.
+Sanskrit corpus metadata\.
+Zenodo, 2023\.
+URL: [https://zenodo\.org/records/8298107](https://zenodo.org/records/8298107), [doi:10\.5281/zenodo\.8298107](https://doi.org/10.5281/zenodo.8298107)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+witzel2005,W2005,"Michael Witzel\.
+Indocentrism: autochthonous visions of ancient India\.
+In Edwin F\. Bryant and Laurie L\. Patton, editors, *The Indo\-Aryan Controversy: Evidence and Inference in Indian History*, pages 341–404\.
+Routledge, London, 2005\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+olivelle1998,O1998,"Patrick Olivelle\.
+*The Early Upaniṣads: Annotated Text and Translation*\.
+Oxford University Press, New York, 1998\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+winternitz1927,W1927,"Moriz Winternitz\.
+*A History of Indian Literature*\.
+Volume 1\.
+University of Calcutta, Calcutta, 1927\.
+Translated by S\. Ketkar\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+winternitz1933,W1933,"Moriz Winternitz\.
+*A History of Indian Literature, vol\. II: Buddhist Literature and Jaina Literature*\.
+University of Calcutta, Calcutta, 1933\.
+Translated by S\. Ketkar and H\. Kohn\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+winternitz1963,W1963,"Moriz Winternitz\.
+*A History of Indian Literature, vol\. III*\.
+Motilal Banarsidass, Delhi, 1963\.
+Translated by Subhadra Jha\. Part 1, 1963; part 2, 1967\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+keith1924,K1924,"A\. Berriedale Keith\.
+*The Sanskrit Drama in Its Origin, Development, Theory and Practice*\.
+Clarendon Press, Oxford, 1924\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+keith1928,K1928,"A\. Berriedale Keith\.
+*A History of Sanskrit Literature*\.
+Clarendon Press, Oxford, 1928\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+krishnamachariar1937,K1937,"M\. Krishnamachariar\.
+*History of Classical Sanskrit Literature*\.
+Tirumalai\-Tirupati Devasthanams Press, Madras, 1937\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+schubring1962,S1962a,"Walther Schubring\.
+*The Doctrine of the Jainas: Described after the Old Sources*\.
+Motilal Banarsidass, Delhi, 1962\.
+Translated by Wolfgang Beurlen\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+ohira1994,O1994,"Suzuko Ohira\.
+*A Study of the Bhagavatīsūtra: A Chronological Analysis*\.
+Prakrit Text Society, Ahmedabad, 1994\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+jain1961,J1961,"Jagdishchandra Jain\.
+*Prākṛt sāhitya kā itihās*\.
+Chowkhamba Vidyabhawan, Varanasi, 1961\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+mehta1967,M1967,"Mohanlal Mehta\.
+*Jain sāhitya kā bṛhad itihās, vol\. 3: Āgamik vyākhyāẽ*\.
+Parshvanath Vidyashram Shodh Sansthan, Varanasi, 1967\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+mehtakapadia1968,M1968b,"Mohanlal Mehta and Hiralal R\. Kapadia\.
+*Jain sāhitya kā bṛhad itihās, vol\. 4: Karma\-sāhitya va āgamik prakaraṇ*\.
+Parshvanath Vidyashram Shodh Sansthan, Varanasi, 1968\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+chaudhary1973,C1973,"Gulabchandra Chaudhary\.
+*Jain sāhitya kā bṛhad itihās, vol\. 6: Kāvya\-sāhitya*\.
+Parshvanath Vidyashram Shodh Sansthan, Varanasi, 1973\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+geiger1943,G1943,"Wilhelm Geiger\.
+*Pāli Literature and Language*\.
+University of Calcutta, Calcutta, 1943\.
+Translated by Batakrishna Ghosh; cited by section\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+vonhinuber1996,H1996,"Oskar von Hinüber\.
+*A Handbook of Pāli Literature*\.
+de Gruyter, Berlin, 1996\.
+Cited by section\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+schlosser2016,S2016,"Andrea Schlosser\.
+*On the Bodhisattva Path in Gandhāra: Edition of Fragment 4 and 11 from the Bajaur Collection of Kharoṣṭhī Manuscripts*\.
+PhD thesis, Freie Universität Berlin, 2016\.
+URL: [https://refubium\.fu\-berlin\.de/handle/fub188/4734](https://refubium.fu-berlin.de/handle/fub188/4734)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+hultzsch1925,H1925,"Eugen Hultzsch\.
+*Inscriptions of Asoka*\.
+Volume 1 of Corpus Inscriptionum Indicarum\.
+Clarendon Press, Oxford, new edition, 1925\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+konow1929,K1929,"Sten Konow\.
+*Kharoshṭhī Inscriptions with the Exception of Those of Aśoka*\.
+Volume 2, part 1 of Corpus Inscriptionum Indicarum\.
+Government of India, Central Publication Branch, Calcutta, 1929\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+burrow1937,B1937,"Thomas Burrow\.
+*The Language of the Kharoṣṭhi Documents from Chinese Turkestan*\.
+Cambridge University Press, Cambridge, 1937\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+fleet1888,F1888a,"John Faithfull Fleet\.
+*Inscriptions of the Early Gupta Kings and Their Successors*\.
+Volume 3 of Corpus Inscriptionum Indicarum\.
+Superintendent of Government Printing, Calcutta, 1888\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+mirashi1955,M1955,"Vasudev Vishnu Mirashi\.
+*Inscriptions of the Kalachuri\-Chedi Era*\.
+Volume 4 of Corpus Inscriptionum Indicarum\.
+Government Epigraphist for India, Ootacamund, 1955\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+luders1912,L1912,"Heinrich Lüders\.
+*A List of Brahmi Inscriptions from the Earliest Times to about A\.D\. 400 with the Exception of Those of Asoka*\.
+Superintendent of Government Printing, Calcutta, 1912\.
+Appendix to Epigraphia Indica 10\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+sreenivasachar1940,S1940,"P\. Sreenivasachar\.
+*A Corpus of Inscriptions in the Telingana Districts of H\.E\.H\. the Nizam's Dominions, Part II*\.
+Number 13 in Hyderabad Archaeological Series\.
+Printed at the Baptist Mission Press, Calcutta, 1940\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+mahalingam1940,M1940,"T\. V\. Mahalingam\.
+*Administration and Social Life under Vijayanagar*\.
+University of Madras, Madras, 1940\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+prasad2007,P2007,"Pushpa Prasad\.
+*Lekhapaddhati: Documents of State and Everyday Life from Ancient and Early Medieval Gujarat, 9th to 15th Centuries*\.
+Oxford University Press, New Delhi, 2007\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+kellens1987,K1987,"Jean Kellens\.
+Avesta i\. survey of the history and contents of the book\.
+In *Encyclopædia Iranica*, volume 3, pages 35–44\.
+Routledge \\\\&amp; Kegan Paul, London, 1987\.
+URL: [https://www\.iranicaonline\.org/articles/avesta\-holy\-book](https://www.iranicaonline.org/articles/avesta-holy-book)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+hawley2005,H2005,"John Stratton Hawley\.
+*Three Bhakti Voices: Mirabai, Surdas, and Kabir in Their Times and Ours*\.
+Oxford University Press, New Delhi, 2005\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+keay1920,K1920,"F\. E\. Keay\.
+*A History of Hindi Literature*\.
+Association Press, Calcutta, 1920\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+orr1947,O1947,"W\. G\. Orr\.
+*A Sixteenth\-Century Indian Mystic*\.
+Lutterworth Press, London, 1947\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+hastings2002,H2002,"James M\. Hastings\.
+*Poets, Sants, and Warriors: The Dadu Panth, Religious Change and Identity Formation in Jaipur State circa 1562–1860 CE*\.
+PhD thesis, University of Wisconsin\-Madison, 2002\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+marrewakarwoski2012,M2012a,"Christine Marrewa Karwoski\.
+Paradoxical authorship: tracing authority in the Gorakhbāṇī\.
+*Acta poética*, 33\(2\):167–180, 2012\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+debruijn2012,B2012c,"Thomas de Bruijn\.
+*Ruby in the Dust: Poetry and History in Padmāvat by the South Asian Sufi Poet Muḥammad Jāyasī*\.
+Leiden University Press, Leiden, 2012\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+snell1984,S1984,"Rupert Snell\.
+*The “Caurāsī Pada”: A Rādhāvallabhī Text in Medieval Hindi*\.
+PhD thesis, School of Oriental and African Studies, University of London, 1984\.
+URL: [https://eprints\.soas\.ac\.uk/28724](https://eprints.soas.ac.uk/28724)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+friedlander1990,F1990,"Peter G\. Friedlander\.
+*The Life and Works of Sant Raidās*\.
+PhD thesis, School of Oriental and African Studies, University of London, 1990\.
+[doi:10\.25501/SOAS\.00029365](https://doi.org/10.25501/SOAS.00029365)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+rosenstein1996,R1996,"Ludmila L\. Rosenstein\.
+*The Devotional Poetry of Svāmī Haridās: A Study of Early Braj Bhāṣā Verse*\.
+PhD thesis, School of Oriental and African Studies, University of London, 1996\.
+[doi:10\.25501/SOAS\.00029560](https://doi.org/10.25501/SOAS.00029560)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+entwistle1982,E1982,"Alan W\. Entwistle\.
+*The Rāsa māna ke pada of Kevalarāma: A Medieval Hindi Text of the Eighth Gaddī of the Vallabha Sect*\.
+PhD thesis, School of Oriental and African Studies, University of London, 1982\.
+[doi:10\.25501/SOAS\.00034109](https://doi.org/10.25501/SOAS.00034109)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+chatterji1926,C1926,"Suniti Kumar Chatterji\.
+*The Origin and Development of the Bengali Language*\.
+Calcutta University Press, Calcutta, 1926\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+kannadanighantu1970,?,"D\. L\. Narasimhachar, K\. V\. Raghavachar, and N\. Basavaradhya, editors\.
+*Kannaḍa Sāhitya Pariṣattina Kannaḍa Nighaṇṭu*\.
+Volume 1\.
+Kannaḍa Sāhitya Pariṣattu, Bengaluru, 1970\.
+Cited for the dates in its list of the works quoted, whose pages are numbered apart from the dictionary\.
+URL: [https://archive\.org/details/xHUO\\\_kannada\-nighantu\-vol\.\-1\-kannada\-sahitya\-parishat](https://archive.org/details/xHUO\_kannada-nighantu-vol.-1-kannada-sahitya-parishat)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+rice1921,R1921,"Edward P\. Rice\.
+*A History of Kanarese Literature*\.
+The Heritage of India Series\.
+Association Press, Calcutta, 2 edition, 1921\.
+URL: [https://archive\.org/details/cu31924023010188](https://archive.org/details/cu31924023010188)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+gippert2003,G2003,"Jost Gippert\.
+Early New Persian as a medium of spreading Islam\.
+In Ludwig Paul, editor, *Persian Origins: Early Judaeo\-Persian and the Emergence of New Persian*, pages 31–47\.
+Harrassowitz, Wiesbaden, 2003\.
+URL: [https://titus\.uni\-frankfurt\.de/personal/jg/pdf/jg2000l\.pdf](https://titus.uni-frankfurt.de/personal/jg/pdf/jg2000l.pdf)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+paniker2006,P2006,"K\. Ayyappa Paniker\.
+*A Short History of Malayalam Literature*\.
+Information and Public Relations Department, Kerala State, Thiruvananthapuram, 2006\.
+URL: [https://archive\.org/details/ASHORTHISTORYOFMALAYALAMLITERATURE](https://archive.org/details/ASHORTHISTORYOFMALAYALAMLITERATURE)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+kent1950,K1950a,"Roland G\. Kent\.
+*Old Persian: Grammar, Texts, Lexicon*\.
+Number 33 in American Oriental Series\.
+American Oriental Society, New Haven, 1950\.
+URL: [https://archive\.org/details/old\-persian\-grammar\-texts\-lexicon](https://archive.org/details/old-persian-grammar-texts-lexicon)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+griersonbarnett1920,?,"George A\. Grierson and Lionel D\. Barnett, editors\.
+*Lallā\-Vākyāni, or The Wise Sayings of Lal Dĕd, a Mystic Poetess of Ancient Kashmīr*\.
+Number 17 in Asiatic Society Monographs\.
+Royal Asiatic Society, London, 1920\.
+URL: [https://archive\.org/details/in\.ernet\.dli\.2015\.174725](https://archive.org/details/in.ernet.dli.2015.174725)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+steingrierson1923,S1923,"Aurel Stein and George A\. Grierson\.
+*Hatim's Tales: Kashmiri Stories and Songs*\.
+Indian Texts Series\.
+John Murray, London, 1923\.
+URL: [https://archive\.org/details/dli\.ministry\.02518](https://archive.org/details/dli.ministry.02518)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+grierson1924,?,"George A\. Grierson, editor\.
+*The Śiva\-Pariṇaya: A Poem in the Kāshmīrī Language by Kr̥ṣṇa Rājānaka \(Rāzdān\)*\.
+Number 224 in Bibliotheca Indica\.
+Asiatic Society of Bengal, Calcutta, 1924\.
+Issued in parts from 1914 on\.
+URL: [https://archive\.org/details/lrpm\\\_shiva\-parinaya\-kashmiri\-poem\-sanskrit\-chaya\-mukundarama\-shastri\-by\-krishna\-](https://archive.org/details/lrpm\_shiva-parinaya-kashmiri-poem-sanskrit-chaya-mukundarama-shastri-by-krishna-)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+grierson1928,?,"George A\. Grierson, editor\.
+*Śrī\-Kr̥ṣṇāvatāra\-līlā, Composed in Kāshmīrī by Dīna\-Nātha*\.
+Bibliotheca Indica\.
+Asiatic Society of Bengal, Calcutta, 1928\.
+URL: [https://archive\.org/details/in\.ernet\.dli\.2015\.24663](https://archive.org/details/in.ernet.dli.2015.24663)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+raina1975,?,"Shiben Krishna Raina, editor\.
+*Kaśmīrī Rāmāvatāracarita: Nāgarī Lipyantaraṇ Sahit Hindī Anuvād*\.
+Bhuvan Vani Trust, Lucknow, 1975\.
+URL: [https://archive\.org/details/pafp\-kashmiri\-ramavatara\-charita\-of\-kuryagami\-shiben\-kr](https://archive.org/details/pafp-kashmiri-ramavatara-charita-of-kuryagami-shiben-kr)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+raina2002,R2002b,"Trilokinath Raina\.
+*A History of Kashmiri Literature*\.
+Sahitya Akademi, New Delhi, 2002\.
+URL: [https://archive\.org/details/a\-history\-of\-kashmiri\-literature\-triloki\-nath\-raina](https://archive.org/details/a-history-of-kashmiri-literature-triloki-nath-raina)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+knowles1885,K1885,"J\. Hinton Knowles\.
+*A Dictionary of Kashmiri Proverbs and Sayings, Explained and Illustrated from the Rich and Interesting Folklore of the Valley*\.
+Education Society's Press, Bombay, 1885\.
+URL: [https://archive\.org/details/dictionaryofkash00knowrich](https://archive.org/details/dictionaryofkash00knowrich)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+zvelebil1975,Z1975a,"Kamil V\. Zvelebil\.
+*Tamil Literature*\.
+Number II\.2\.1 in Handbuch der Orientalistik\.
+E\. J\. Brill, Leiden, 1975\.
+URL: [https://archive\.org/details/tamil\-literature](https://archive.org/details/tamil-literature)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam1970,A1970,"M\. Arunachalam\.
+*Tamiḻ ilakkiya varalāṟu: patiṉmūṉṟām nūṟṟāṇṭu*\.
+Gandhi Vidyalayam, Tiruchitrambalam, 1970\.
+In Tamil; the thirteenth century\.
+URL: [https://archive\.org/details/tdl\.13048\-nuul\-tmilll\-ilkkiy\-vrlaarru\-ptinnnmuunnnrraam\-nuurrrraannttu](https://archive.org/details/tdl.13048-nuul-tmilll-ilkkiy-vrlaarru-ptinnnmuunnnrraam-nuurrrraannttu)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam1974,A1974,"M\. Arunachalam\.
+*An Introduction to the History of Tamil Literature*\.
+Gandhi Vidyalayam, Tiruchitrambalam, 1974\.
+URL: [https://archive\.org/details/AnIntroductionToTheHistoryOfTamilLiterature](https://archive.org/details/AnIntroductionToTheHistoryOfTamilLiterature)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam2005,A2005,"M\. Arunachalam\.
+*Tamiḻ ilakkiya varalāṟu, nūṟṟāṇṭu muṟai: 9 mutal 16 varai*\.
+The Parkar, Chennai, 2005\.
+In Tamil; tables of the authors and works of the ninth to sixteenth centuries, with their dates\.
+URL: [https://archive\.org/details/tdl\.13047\-nuul\-tmilll\-ilkkiy\-vrlaarru\-nuurrrraannttu\-murrai](https://archive.org/details/tdl.13047-nuul-tmilll-ilkkiy-vrlaarru-nuurrrraannttu-murrai)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam2005a,A2005a,"M\. Arunachalam\.
+*Tamiḻ ilakkiya varalāṟu: patiṉāṉkām nūṟṟāṇṭu, 1*\.
+The Parkar, Chennai, 2005\.
+In Tamil; the fourteenth century\.
+URL: [https://archive\.org/details/tdl\.13051\-nuul\-tmilll\-ilkkiy\-vrlaarru\-ptinnnaannnkaam\-nuurrrraannttu\-paakm\-1](https://archive.org/details/tdl.13051-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaannnkaam-nuurrrraannttu-paakm-1)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam2005b,A2005b,"M\. Arunachalam\.
+*Tamiḻ ilakkiya varalāṟu: patiṉaintām nūṟṟāṇṭu*\.
+The Parkar, Chennai, 2005\.
+In Tamil; the fifteenth century\. First published in 1969\.
+URL: [https://archive\.org/details/tdl\.13055\-nuul\-tmilll\-ilkkiy\-vrlaarru\-ptinnnaintaam\-nuurrrraannttu](https://archive.org/details/tdl.13055-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaintaam-nuurrrraannttu)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam2005c,A2005c,"M\. Arunachalam\.
+*Tamiḻ ilakkiya varalāṟu: patiṉāṟām nūṟṟāṇṭu, 1*\.
+The Parkar, Chennai, 2005\.
+In Tamil; the sixteenth century\.
+URL: [https://archive\.org/details/tdl\.13053\-nuul\-tmilll\-ilkkiy\-vrlaarru\-ptinnnaarraam\-nuurrrraannttu\-paakm\-1](https://archive.org/details/tdl.13053-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaarraam-nuurrrraannttu-paakm-1)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+arunachalam2005d,A2005d,"M\. Arunachalam\.
+*Tamiḻ ilakkiya varalāṟu: patiṉāṟām nūṟṟāṇṭu, 3*\.
+The Parkar, Chennai, 2005\.
+In Tamil; the sixteenth century\. First published in 1976\.
+URL: [https://archive\.org/details/tdl\.13050\-nuul\-tmilll\-ilkkiy\-vrlaarru\-ptinnnaarraam\-nuurrrraannttu\-paakm\-3](https://archive.org/details/tdl.13050-nuul-tmilll-ilkkiy-vrlaarru-ptinnnaarraam-nuurrrraannttu-paakm-3)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+kantaiyapillai1953,K1953,"Na\. Ci\. Kantaiyā Piḷḷai\.
+*Tamiḻp pulavar akarāti*\.
+Āciriyar Nūṟpatippuk Kaḻakam, Chennai, 1953\.
+In Tamil; a dictionary of Tamil poets\.
+URL: [https://archive\.org/details/tdl\.38344\-nuul\-tmilllp\-pulvr\-akraati\-pulvr\-akr\-vricai](https://archive.org/details/tdl.38344-nuul-tmilllp-pulvr-akraati-pulvr-akr-vricai)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+venkatacami1962,V1962,"Mayilai Cīṉi\. Vēṅkaṭacāmi\.
+*Pattoṉpatām nūṟṟāṇṭil Tamiḻ ilakkiyam \(1800–1900\)*\.
+Cānti Nūlakam, Chennai, 1962\.
+In Tamil; Tamil literature in the nineteenth century\.
+URL: [https://archive\.org/details/tdl\.8135\-1800\-1900](https://archive.org/details/tdl.8135-1800-1900)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+villiyappapillai1900,P1900a,"Villiyappa Piḷḷai\.
+*Pañcalaṭcaṇat tirumukavilācam*\.
+I\. Rā\. Kurucāmik Kōṉār, Madurai, 1900\.
+URL: [https://tamil\.wiki/wiki/பஞ்ச\\\_லட்சணத்\\\_திருமுக\\\_விலாசம்](https://tamil.wiki/wiki/பஞ்ச\_லட்சணத்\_திருமுக\_விலாசம்)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+ulloor1953,P1953,"Ulloor S\. Parameswara Iyer\.
+*Kēraḷa sāhitya caritram*\.
+Volume 1 of Travancore University Series\.
+Department of Publications, University of Travancore, Thiruvananthapuram, 1953\.
+In Malayalam; history of the literature of Kerala\.
+URL: [https://archive\.org/details/kerala\-sahitya\-charitram\-vol\-1\-ulloor\-1953\-ku](https://archive.org/details/kerala-sahitya-charitram-vol-1-ulloor-1953-ku)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+ulloor1954,P1954,"Ulloor S\. Parameswara Iyer\.
+*Kēraḷa sāhitya caritram*\.
+Volume 2 of Travancore University Series\.
+Department of Publications, University of Travancore, Thiruvananthapuram, 1954\.
+In Malayalam; history of the literature of Kerala\.
+URL: [https://archive\.org/details/kerala\-sahitya\-charitram\-vol\-2\-ulloor\-1954\-ku](https://archive.org/details/kerala-sahitya-charitram-vol-2-ulloor-1954-ku)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+ulloor1955,P1955,"Ulloor S\. Parameswara Iyer\.
+*Kēraḷa sāhitya caritram*\.
+Volume 3 of Travancore University Series\.
+Department of Publications, University of Travancore, Thiruvananthapuram, 1955\.
+In Malayalam; history of the literature of Kerala\.
+URL: [https://archive\.org/details/kerala\-sahitya\-charitram\-vol\-3\-ulloor\-1955\-ku](https://archive.org/details/kerala-sahitya-charitram-vol-3-ulloor-1955-ku)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+divakaran2012,D2012,"P\. P\. Divakaran\.
+Birth of calculus with special reference to \\emph Yuktibhāṣā\.
+*Indian Journal of History of Science*, 47\(4\):771–832, 2012\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+gundert1843,G1843,"Hermann Gundert\.
+*Kēraḷolpatti*\.
+Basel Mission Press, Mangalore, 1843\.
+In Malayalam; the first printed edition of the legendary history of Kerala\.
+URL: [https://archive\.org/details/dli\.mal\.CiXIV125a](https://archive.org/details/dli.mal.CiXIV125a)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+beuttler1860,B1860,"J\. G\. Beuttler\.
+Mr̥gacaritam\.
+1860\.
+Printed book in Malayalam, on animals\. The copy bears no year; the library in Tübingen dates it to about 1860\.
+URL: [https://archive\.org/details/dli\.mal\.CiXIV282](https://archive.org/details/dli.mal.CiXIV282)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+rheede1678,D1678,"Hendrik van Reede tot Drakestein\.
+*Hortus Indicus Malabaricus*\.
+van Someren and van Dyck, Amsterdam, 1678\.
+In Latin; twelve volumes, 1678–1703\.
+URL: [https://www\.biodiversitylibrary\.org/bibliography/707](https://www.biodiversitylibrary.org/bibliography/707), [doi:10\.5962/bhl\.title\.707](https://doi.org/10.5962/bhl.title.707)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+gamliel2023,G2023a,"Ophira Gamliel\.
+*Judaism in South India, 849–1489: Relocating Malabar Jewry*\.
+Arc Humanities Press, 2023\.
+ISBN 9781802701715\.
+[doi:10\.1515/9781802701715](https://doi.org/10.1515/9781802701715)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+maharana2015,M2015,"Surendra Kumar Maharana\.
+*Oṛiā sāhityara itihāsa*\.
+Odisha Book Store, Cuttack, 3 edition, 2015\.
+ISBN 81\-7400\-333\-2\.
+In Odia; history of Odia literature\. First edition 2001\.
+URL: [https://archive\.org/details/odia\-sahityara\-itihasa\-2015\\\_202302](https://archive.org/details/odia-sahityara-itihasa-2015\_202302)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+tripathi1972,T1972,"Kunjabihari Tripathi\.
+*A Brief History of Oriya Literature*\.
+Bijoy Book Store, Berhampur, 1972\.
+URL: [https://archive\.org/details/a\-brief\-history\-of\-oriya\-literature\-1972](https://archive.org/details/a-brief-history-of-oriya-literature-1972)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+mansinha1962,M1962,"Mayadhar Mansinha\.
+*History of Oriya Literature*\.
+Sahitya Akademi, New Delhi, 1962\.
+URL: [https://archive\.org/details/in\.gov\.ignca\.36971](https://archive.org/details/in.gov.ignca.36971)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+mazumdar1923,M1923,"B\. C\. Mazumdar\.
+*Typical Selections from Oriya Literature*\.
+Volume 2\.
+University of Calcutta, Calcutta, 1923\.
+URL: [https://archive\.org/details/wbfk\\\_typical\-selections\-from\-oriya\-literature\-vol\-2\-ed\-by\-b\-c\-mazumdar\-1923\-kolkata\-university\-of\-ko](https://archive.org/details/wbfk\_typical-selections-from-oriya-literature-vol-2-ed-by-b-c-mazumdar-1923-kolkata-university-of-ko)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
+schimmel1974,S1974,"Annemarie Schimmel\.
+*Sindhi Literature*\.
+A History of Indian Literature\.
+Otto Harrassowitz, Wiesbaden, 1974\.
+ISBN 3\-447\-01560\-8\.
+Part of volume VIII of the series\.
+URL: [https://archive\.org/details/SindhiLiterature\-AnnemarieSchimmel](https://archive.org/details/SindhiLiterature-AnnemarieSchimmel)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora,No,
 ABORI,ABORI,Annals of the Bhandarkar Oriental Research Institute. Poona.,No,data/cdial/cdial.csv,Aryaman Arora,No,
 AFD,AFD,"Banikanta Kakati, Assamese: its Formation and Development. Ed. G. C. Goswami. 3rd ed. Gauhati, 1972.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 AKŚ,AKŚ,"Śāntibhāi Ācārya, Kacchī śabdāvali. Gujarāt Vidyāpīṭh Granthāvali No. 147. Ahmedabad (Navajīvan Trust), 1966.",No,data/cdial/cdial.csv,Aryaman Arora,No,
@@ -2892,6 +3429,7 @@ SternbachVol,SternbachVol,"Ludwik Sternbach Felicitation Volume. Ed. J. P. Sinha
 StudII,StudII,"Studia Indo-iranica. Ehrengabe für Wilhelm Geiger. Leipzig, 1931.",No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
 TPS,TPS,Transactions of the Philological Society. London.,No,data/cdial/cdial.csv,Aryaman Arora,No,
 Tau,Tau,Indologia Taurinensia.,No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
+ThomasEIS,ThomasEIS,A Volume of Eastern and Indian Studies in honour of F. W. Thomas C.I.E.,No,data/cdial/cdial.csv,Aryaman Arora,No,
 Tulpule OMR,Tulpule OMR,"S. G. Tulpule, An Old Marathi Reader. Poona, 1960.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 Uhlenbeck,Uhlenbeck,"C. C. Uhlenbeck, Kurzgefasstes Etymologisches Wörterbuch der Altindischen Sprache. Amsterdam, 1899.",No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
 Varma BhalDial,Varma BhalDial,"Siddheshwar Varma, The Bhalesī Dialect. [Royal Asiatic Society Monograph Series, vol. iv.] Calcutta, 1948.",No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
@@ -2903,5 +3441,4 @@ Whitney SkGr,Whitney SkGr,"William Dwight Whitney, A Sanskrit Grammar. Boston, 1
 Woolner Gloss,Woolner Gloss,"A. C. Woolner, Asoka Text and Glossary. Lahore, 1924.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 ZDMG,ZDMG,Zeitschrift der Deutschen Morgenländischen Gesellschaft.,No,data/cdial/cdial.csv,Aryaman Arora,No,
 ZII,ZII,Zeitschrift für Indologie und Iranistik. Leipzig.,No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
-morgenstierne1950,morgenstierne1950,Reference abbreviation `morgenstierne1950` cited in the source data; full citation not yet catalogued.,No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
 ŚSB,ŚSB,Śabdasaṁgraha of Bālaśikṣā. Prācīna Gujarātī Gadyasaṁgraha.,No,data/cdial/cdial.csv,Aryaman Arora,No,

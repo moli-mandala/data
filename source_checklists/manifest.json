@@ -1,6 +1,6 @@
 {
-  "checklist_sha256": "85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201",
-  "unit_count": 275,
+  "checklist_sha256": "21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346",
+  "unit_count": 333,
   "units": [
     {
       "addenda": [
@@ -13,8 +13,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 56796,
-      "compiled_rows": 161272,
+      "compiled_grammar_tagged_rows": 56946,
+      "compiled_rows": 161301,
       "entry_key_count": 0,
       "id": "cdial-cdial",
       "importers": [
@@ -67,16 +67,19 @@
         "Kaf",
         "Kal",
         "Kamd",
+        "Kanashi",
         "Kand",
         "Kaṭ",
         "KharI",
         "Kho",
         "Khot",
+        "Kinnauri",
         "Kmd",
         "Ko",
         "Kt",
         "Ku",
         "L",
+        "Lar",
         "Lat",
         "Lith",
         "M",
@@ -90,6 +93,7 @@
         "Māl",
         "N",
         "NIA",
+        "New",
         "NiDoc",
         "Ning",
         "Niṅg",
@@ -239,6 +243,7 @@
         "mh",
         "mi",
         "mid.rudh",
+        "mu",
         "mult",
         "ng",
         "nig",
@@ -304,16 +309,16 @@
         "conversion/cdial.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 158638,
+      "row_count": 159070,
       "row_widths": {
-        "9": 158638
+        "9": 159070
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
         "ABORI": 11,
         "AFD": 330,
         "AKŚ": 21,
-        "AO": 189,
+        "AO": 193,
         "BHS": 38,
         "BKPD": 2,
         "BKhoT": 59,
@@ -321,20 +326,20 @@
         "BSBU": 1,
         "BSL": 5,
         "BSOAS": 14,
-        "BSOS": 33,
+        "BSOS": 34,
         "Bailey ShGr": 2,
-        "BelvalkarVol": 122,
+        "BelvalkarVol": 125,
         "Bender Nal": 1,
         "Bloch IA": 1,
         "Bloch LM": 32,
         "Brough Dhp": 7,
         "Buddruss": 31,
         "Buddruss Kan": 22,
-        "Buddruss Woṭ": 40,
-        "Burrow KharDoc": 29,
+        "Buddruss Woṭ": 41,
+        "Burrow KharDoc": 28,
         "Burrow Shwa": 2,
         "C.Shackle": 2,
-        "CDIAL": 158638,
+        "CDIAL": 159070,
         "CII": 1,
         "COJ": 1,
         "CPD": 3,
@@ -348,16 +353,16 @@
         "EGS": 378,
         "EOL": 1,
         "ES": 107,
-        "EVP": 10,
-        "EVSh": 6,
+        "EVP": 22,
+        "EVSh": 7,
         "EWA": 11,
         "EZ": 4,
         "El": 2,
         "Emeneau Sk. bhōgin-": 1,
         "FOK": 7,
-        "FestskrBroch": 18,
+        "FestskrBroch": 19,
         "Finck AZ": 1,
-        "G.M": 36,
+        "G.M": 38,
         "GHA": 1,
         "GS": 75,
         "GWZS": 30,
@@ -371,29 +376,30 @@
         "HJ": 5,
         "Hendriksen": 14,
         "Hettiaratchi Indeclinables": 8,
-        "Him.I": 199,
+        "Him.I": 202,
         "Hultzsch As": 1,
         "HŚS": 2,
-        "IEW": 13,
+        "IEW": 9,
         "IF": 2,
-        "IIFL": 401,
+        "IIFL": 450,
         "IIJ": 1,
         "IL": 12,
         "JA": 38,
         "JAOS": 3,
         "JGLS": 24,
-        "Ju": 308,
+        "Ju": 311,
         "KZ": 2,
         "Kern Toev": 2,
         "KhubSD": 10,
         "LFG": 1,
-        "LM": 158,
+        "LM": 157,
         "LNH": 1,
         "LOL": 1,
         "LSI": 30,
         "LStH": 3,
-        "Lor": 108,
-        "Lorimer BurLg": 3,
+        "Laufer": 2,
+        "Lor": 109,
+        "Lorimer BurLg": 5,
         "Lorimer ḌumLg": 1,
         "Lüders BSBU": 1,
         "Lüders PhilInd": 2,
@@ -404,15 +410,15 @@
         "Mayrhofer HPa": 2,
         "Miklosich Mund": 6,
         "Molesworth MD": 1,
-        "Morgenstierne": 175,
+        "Morgenstierne": 180,
         "Morgenstierne ID": 3,
         "ND": 33,
-        "NIA": 10,
+        "NIA": 12,
         "NOGaw": 34,
         "NOPhal": 53,
-        "NTS": 587,
+        "NTS": 611,
         "ODBL": 214,
-        "PMWS": 5,
+        "PMWS": 6,
         "PSM": 9,
         "PTSD": 7,
         "PW": 2,
@@ -420,7 +426,7 @@
         "PhonPj": 14,
         "Pischel GrPk": 14,
         "Platts UD": 3,
-        "Pokorny": 11,
+        "Pokorny": 7,
         "RM": 2,
         "RTMV2": 4,
         "Raghu Vira": 2,
@@ -437,7 +443,8 @@
         "Schmidt Nachtr": 1,
         "SigGr": 58,
         "Stein RājatTrans": 7,
-        "TPS": 1,
+        "TPS": 2,
+        "ThomasEIS": 1,
         "Tulpule OMR": 4,
         "Vīsaḷa": 2,
         "WP": 3,
@@ -529,6 +536,7 @@
         "LOL",
         "LSI",
         "LStH",
+        "Laufer",
         "Lor",
         "Lorimer BurLg",
         "Lorimer ḌumLg",
@@ -575,6 +583,7 @@
         "SigGr",
         "Stein RājatTrans",
         "TPS",
+        "ThomasEIS",
         "Tulpule OMR",
         "Vīsaḷa",
         "WP",
@@ -600,8 +609,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 10657,
-      "compiled_rows": 14799,
+      "compiled_grammar_tagged_rows": 22318,
+      "compiled_rows": 29293,
       "entry_key_count": 0,
       "id": "munda-forms",
       "importers": [
@@ -627,11 +636,11 @@
         "conversion/house.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1223,
+      "row_count": 1074,
       "row_widths": {
-        "8": 1223
+        "8": 1074
       },
-      "source_grammar_evidence_rows": 438,
+      "source_grammar_evidence_rows": 386,
       "source_key_counts": {
         "A": 1,
         "AG": 1,
@@ -646,17 +655,15 @@
         "BSDV2": 1,
         "BSDV5": 2,
         "CDES": 62,
-        "CDSE": 2,
-        "CSED": 33,
+        "CSED": 2,
         "DHED": 71,
         "DSBO": 1,
         "DSGT": 2,
-        "DSGU": 17,
-        "DSJU": 5,
+        "DSGU": 1,
+        "DSJU": 1,
         "DSKH": 4,
-        "DSKO": 8,
+        "DSKO": 1,
         "DSKW": 9,
-        "DSRE": 1,
         "EM": 2,
         "EMV12": 1,
         "EMV13": 2,
@@ -676,7 +683,7 @@
         "PGEG": 109,
         "PJDW": 7,
         "PJED": 1,
-        "PKED": 93,
+        "PKED": 5,
         "PKEP": 1,
         "PKEV": 1,
         "RSED": 112,
@@ -706,7 +713,6 @@
         "BSDV2",
         "BSDV5",
         "CDES",
-        "CDSE",
         "CSED",
         "DHED",
         "DSBO",
@@ -716,7 +722,6 @@
         "DSKH",
         "DSKO",
         "DSKW",
-        "DSRE",
         "EM",
         "EMV12",
         "EMV13",
@@ -777,8 +782,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 30764,
-      "compiled_rows": 102508,
+      "compiled_grammar_tagged_rows": 30821,
+      "compiled_rows": 102481,
       "entry_key_count": 0,
       "id": "dedr-dedr-new",
       "importers": [
@@ -871,54 +876,54 @@
         "conversion/dedr.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 76082,
+      "row_count": 76039,
       "row_widths": {
-        "15": 76082
+        "15": 76039
       },
-      "source_grammar_evidence_rows": 5376,
+      "source_grammar_evidence_rows": 5378,
       "source_key_counts": {
-        "A-Gondi": 661,
+        "A-Gondi": 663,
         "Ag-Tam": 3,
         "Andronov-Tam": 1,
         "Annamalai-Tam": 7,
         "Asher-Radhakrishnan-Tam": 3,
-        "B-K-Tulu": 380,
+        "B-K-Tulu": 384,
         "B-Telugu": 227,
-        "BB-Konda": 240,
-        "Badaga-Kannada": 9,
+        "BB-Konda": 243,
+        "Badaga-Kannada": 10,
         "Bark-Kannada": 32,
         "Bleses-Kurux": 8,
         "Coorg-Kannada": 14,
         "Devanesan-Tam": 9,
-        "F-Kuwi": 655,
+        "F-Kuwi": 661,
         "Gowda-Kannada": 58,
-        "Grignard-Kurux": 6,
+        "Grignard-Kurux": 7,
         "Gul-Kannada": 8,
-        "Hahn-Kurux": 103,
+        "Hahn-Kurux": 105,
         "Hal-Kannada": 37,
         "Hav-Kannada": 195,
         "HavS-Kannada": 11,
-        "Hislop-Drav": 34,
-        "Hock-Kannada": 2,
+        "Hislop-Drav": 38,
+        "Hock-Kannada": 3,
         "Inscr-Telugu": 58,
-        "Inscr1-Telugu": 36,
+        "Inscr1-Telugu": 37,
         "Inscr2-Telugu": 4,
-        "Isr-Kuwi": 713,
+        "Isr-Kuwi": 715,
         "K-Kui": 141,
-        "K-Telugu": 463,
+        "K-Telugu": 465,
         "K-also-Telugu": 142,
         "K2-Kannada": 37,
         "Kauṭ-Mal": 18,
         "Kitt-Kannada": 9,
         "Koll-Tam": 61,
         "KoyaT-Gondi": 24,
-        "L-Gondi": 210,
-        "LSB-BettaKurumba": 1,
+        "L-Gondi": 212,
+        "LSB-BettaKurumba": 26,
         "LuS-Gondi": 101,
         "M-Gondi": 497,
-        "Mah-Kuwi": 126,
+        "Mah-Kuwi": 127,
         "Menon-Mal": 1,
-        "Merolu-Telugu": 11,
+        "Merolu-Telugu": 12,
         "Mirdha-Kurux": 7,
         "Nanj-Kannada": 14,
         "Oll-Gadaba": 326,
@@ -927,15 +932,15 @@
         "PPTI-Tam": 3,
         "PR-Tam": 5,
         "Pat-Gondi": 73,
-        "Pat-Kolami": 88,
+        "Pat-Kolami": 89,
         "Ph-Gondi": 725,
         "Rabakavi-Kannada": 2,
         "S-Gadaba": 280,
-        "S-Kuwi": 746,
-        "S2-Gadaba": 44,
+        "S-Kuwi": 749,
+        "S2-Gadaba": 46,
         "S3-Gadaba": 123,
         "SR-Gondi": 407,
-        "SR-Kolami": 240,
+        "SR-Kolami": 243,
         "Sak-Toda": 3,
         "Shanmugam-Kodagu": 61,
         "Sholiga-Kannada": 5,
@@ -943,7 +948,7 @@
         "Tinn-Tam": 35,
         "Tipt-Kannada": 14,
         "Tiyya-Mal": 49,
-        "Tr-Gondi": 1000,
+        "Tr-Gondi": 1002,
         "UNR-Kannada": 6,
         "UPU-Kannada": 15,
         "VPK-Telugu": 69,
@@ -951,7 +956,7 @@
         "Z-Irula": 1,
         "Z2-Irula": 1,
         "Zvelebil1980-Irula": 2,
-        "dedr": 76082,
+        "dedr": 76039,
         "Ḍ-Kuwi": 67,
         "Ṭ-Kuwi": 107
       },
@@ -1055,7 +1060,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 59,
-      "compiled_rows": 2399,
+      "compiled_rows": 2402,
       "entry_key_count": 0,
       "id": "dedr-pdr",
       "importers": [
@@ -1133,6 +1138,7 @@
         "fritz"
       ],
       "tests": [
+        "tests/test_maniku_dhivehi_2000.py",
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 128,
@@ -1192,8 +1198,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 3525,
-      "compiled_rows": 3912,
+      "compiled_grammar_tagged_rows": 3523,
+      "compiled_rows": 3910,
       "entry_key_count": 276,
       "id": "20220913-kalkoti",
       "importers": [
@@ -1290,9 +1296,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 4,
-      "compiled_rows": 198,
-      "entry_key_count": 198,
+      "compiled_grammar_tagged_rows": 1110,
+      "compiled_rows": 1135,
+      "entry_key_count": 1135,
       "id": "20220913-kholosi",
       "importers": [
         "data/other/forms/raw_data/legacy_snapshots.py"
@@ -1302,24 +1308,29 @@
         "Khol"
       ],
       "profiles": [
-        "conversion/house.txt"
+        "conversion/kholosi-source.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 198,
+      "row_count": 1135,
       "row_widths": {
-        "15": 198
+        "15": 1135
       },
-      "source_grammar_evidence_rows": 4,
+      "source_grammar_evidence_rows": 1110,
       "source_key_counts": {
-        "kholosi": 198
+        "kholosi": 1138
       },
       "source_keys": [
         "kholosi"
       ],
       "tests": [
+        "tests/test_kholosi_borrowing_revision.py",
+        "tests/test_kholosi_graph_reconciliation.py",
+        "tests/test_kholosi_installed.py",
+        "tests/test_kholosi_parent_delimiters.py",
+        "tests/test_kholosi_whole_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 198,
+      "unique_entry_key_count": 1135,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -1461,8 +1472,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 3319,
-      "compiled_rows": 3629,
+      "compiled_grammar_tagged_rows": 3317,
+      "compiled_rows": 3627,
       "entry_key_count": 3493,
       "id": "20220913-palula",
       "importers": [
@@ -2816,8 +2827,8 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 2,
-      "compiled_rows": 7953,
-      "entry_key_count": 6672,
+      "compiled_rows": 7947,
+      "entry_key_count": 6676,
       "id": "20260718-merriam-dravidian-db",
       "importers": [
         "data/other/forms/raw_data/ia_dravidian.py",
@@ -2837,15 +2848,15 @@
         "conversion/merriam-reconstruction.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 6672,
+      "row_count": 6676,
       "row_widths": {
-        "15": 6672
+        "15": 6676
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
         "krishnamurti": 887,
-        "merriam2026dravidiandb": 6672,
-        "starostin2006dravidian": 3920
+        "merriam2026dravidiandb": 6676,
+        "starostin2006dravidian": 3924
       },
       "source_keys": [
         "krishnamurti",
@@ -2853,11 +2864,12 @@
         "starostin2006dravidian"
       ],
       "tests": [
+        "tests/test_dravidian_loans.py",
         "tests/test_ia_dravidian.py",
         "tests/test_merriam_dravidian_db.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 6672,
+      "unique_entry_key_count": 6676,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -3153,7 +3165,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 318,
-      "compiled_rows": 6092,
+      "compiled_rows": 6089,
       "entry_key_count": 6102,
       "id": "20260725-kalasha-trail-cooper",
       "importers": [
@@ -3261,7 +3273,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 6,
-      "compiled_rows": 12767,
+      "compiled_rows": 13720,
       "entry_key_count": 0,
       "id": "20260725-ssnp",
       "importers": [
@@ -3380,8 +3392,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 15233,
-      "compiled_rows": 15514,
+      "compiled_grammar_tagged_rows": 15230,
+      "compiled_rows": 15511,
       "entry_key_count": 11733,
       "id": "20260726-berger-auto",
       "importers": [
@@ -3730,14 +3742,15 @@
       "id": "20260810-tulpule-old-marathi",
       "importers": [
         "data/other/forms/raw_data/southworth_marathi.py",
-        "data/other/forms/raw_data/tulpule.py"
+        "data/other/forms/raw_data/tulpule.py",
+        "data/other/forms/raw_data/tulpule_citations.py"
       ],
       "installed_file": "data/other/forms/20260810-tulpule-old-marathi.csv",
       "languages": [
         "OM"
       ],
       "profiles": [
-        "conversion/house.txt"
+        "conversion/tulpule-old-marathi.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 4718,
@@ -3818,9 +3831,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 8879,
-      "compiled_rows": 8879,
-      "entry_key_count": 8859,
+      "compiled_grammar_tagged_rows": 8878,
+      "compiled_rows": 8878,
+      "entry_key_count": 8858,
       "id": "20260813-bhaskararao-toda",
       "importers": [
         "data/other/forms/raw_data/bhaskararao_toda.py"
@@ -3833,14 +3846,14 @@
         "conversion/toda.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 8859,
+      "row_count": 8858,
       "row_widths": {
-        "15": 8859
+        "15": 8858
       },
-      "source_grammar_evidence_rows": 8859,
+      "source_grammar_evidence_rows": 8858,
       "source_key_counts": {
-        "bhaskararao-toda-notes": 4228,
-        "bhaskararao-toda2025": 8859,
+        "bhaskararao-toda-notes": 4227,
+        "bhaskararao-toda2025": 8858,
         "emeneau-toda1984": 3298
       },
       "source_keys": [
@@ -3852,7 +3865,7 @@
         "tests/test_bhaskararao_toda.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 8859,
+      "unique_entry_key_count": 8858,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -4061,8 +4074,8 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 898,
-      "compiled_rows": 28553,
-      "entry_key_count": 28552,
+      "compiled_rows": 28554,
+      "entry_key_count": 28553,
       "id": "20260813-grierson-lsi",
       "importers": [
         "data/other/forms/raw_data/grierson_lsi.py"
@@ -4112,6 +4125,7 @@
         "LSI-EASTERNHINDIAWADHI",
         "LSI-EASTERNPAHARIORKHASKURA",
         "LSI-GADABA",
+        "LSI-GADABAOFVIZAGAPATAM",
         "LSI-GADI",
         "LSI-GARHWALI",
         "LSI-GAWARBATI",
@@ -4227,13 +4241,13 @@
         "conversion/lsi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 28552,
+      "row_count": 28553,
       "row_widths": {
-        "15": 28552
+        "15": 28553
       },
       "source_grammar_evidence_rows": 898,
       "source_key_counts": {
-        "grierson-lsi1928": 28552
+        "grierson-lsi1928": 28553
       },
       "source_keys": [
         "grierson-lsi1928"
@@ -4248,11 +4262,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -4267,7 +4289,7 @@
         "tests/test_grierson_turi_full_stage.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 28552,
+      "unique_entry_key_count": 28553,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -4569,9 +4591,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 188,
-      "compiled_rows": 1319,
-      "entry_key_count": 1336,
+      "compiled_grammar_tagged_rows": 1045,
+      "compiled_rows": 2465,
+      "entry_key_count": 1984,
       "id": "20260813-kurux-nepal",
       "importers": [
         "data/other/forms/raw_data/census_nepal.py",
@@ -4579,22 +4601,19 @@
       ],
       "installed_file": "data/other/forms/20260813-kurux-nepal.csv",
       "languages": [
-        "kurux_bhokraha",
-        "kurux_lochani",
-        "kurux_siddhapur",
-        "kurux_tokla"
+        "Kurux"
       ],
       "profiles": [
-        "conversion/kurux-nepal.txt"
+        "conversion/kurux-nepal-whole-phonetic.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1336,
+      "row_count": 1984,
       "row_widths": {
-        "11": 1336
+        "15": 1984
       },
-      "source_grammar_evidence_rows": 189,
+      "source_grammar_evidence_rows": 736,
       "source_key_counts": {
-        "shackelford-swenson-chaudhary-maggard2022kurux": 1336
+        "shackelford-swenson-chaudhary-maggard2022kurux": 1984
       },
       "source_keys": [
         "shackelford-swenson-chaudhary-maggard2022kurux"
@@ -4602,10 +4621,13 @@
       "tests": [
         "tests/test_census_nepal.py",
         "tests/test_kurux_nepal.py",
+        "tests/test_kurux_nepal_whole_installation.py",
+        "tests/test_kurux_nepal_whole_proposal.py",
         "tests/test_sil_kurux_2011_manual.py",
+        "tests/test_turner_nepali_1931.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 1336,
+      "unique_entry_key_count": 1984,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -5004,6 +5026,8 @@
       "tests": [
         "tests/test_backstrom_northern_pakistan.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_north_gorkha.py",
         "tests/test_sil_northern_dhule_bhils_2013.py",
         "tests/test_source_checklists.py"
@@ -5460,9 +5484,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 51,
-      "compiled_rows": 2152,
-      "entry_key_count": 2152,
+      "compiled_grammar_tagged_rows": 52,
+      "compiled_rows": 2147,
+      "entry_key_count": 2147,
       "id": "20260813-wolf-kota",
       "importers": [
         "data/other/forms/20260813-wolf-kota.csv"
@@ -5475,13 +5499,13 @@
         "conversion/house.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 2152,
+      "row_count": 2147,
       "row_widths": {
-        "15": 2152
+        "15": 2147
       },
       "source_grammar_evidence_rows": 51,
       "source_key_counts": {
-        "wolf-kota": 2152
+        "wolf-kota": 2147
       },
       "source_keys": [
         "wolf-kota"
@@ -5489,7 +5513,7 @@
       "tests": [
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 2152,
+      "unique_entry_key_count": 2147,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -5602,7 +5626,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 2408,
+      "compiled_grammar_tagged_rows": 2394,
       "compiled_rows": 4087,
       "entry_key_count": 1707,
       "id": "20260817-mundlay-nihali",
@@ -5654,7 +5678,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 2408,
+      "compiled_grammar_tagged_rows": 2394,
       "compiled_rows": 4087,
       "entry_key_count": 1783,
       "id": "20260817-nagaraja-nihali-wiktionary",
@@ -5706,7 +5730,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 2408,
+      "compiled_grammar_tagged_rows": 2394,
       "compiled_rows": 4087,
       "entry_key_count": 407,
       "id": "20260817-nihali-database-bhattacharya",
@@ -5760,7 +5784,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 2408,
+      "compiled_grammar_tagged_rows": 2394,
       "compiled_rows": 4087,
       "entry_key_count": 190,
       "id": "20260817-nihali-database-konow",
@@ -5859,8 +5883,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 279,
-      "compiled_rows": 281,
+      "compiled_grammar_tagged_rows": 281,
+      "compiled_rows": 283,
       "entry_key_count": 263,
       "id": "20260818-nured-org",
       "importers": [
@@ -6006,7 +6030,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 326,
+      "compiled_grammar_tagged_rows": 327,
       "compiled_rows": 718,
       "entry_key_count": 709,
       "id": "20260819-burrow-emeneau-den1",
@@ -6794,6 +6818,7 @@
         "Megam"
       ],
       "profiles": [
+        "conversion/sil-bangladesh-bengali.txt",
         "conversion/sil-bangladesh.txt"
       ],
       "replacement_character_count": 0,
@@ -7088,7 +7113,8 @@
         "Kokborok"
       ],
       "profiles": [
-        "conversion/sil-tripura.txt"
+        "conversion/sil-bangladesh-bengali.txt",
+        "data/other/forms/20260826-sil-tripura.yaml"
       ],
       "replacement_character_count": 0,
       "row_count": 8997,
@@ -7172,8 +7198,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 1264,
-      "compiled_rows": 1668,
+      "compiled_grammar_tagged_rows": 1263,
+      "compiled_rows": 1667,
       "entry_key_count": 1577,
       "id": "20260827-degener-shina",
       "importers": [
@@ -7464,8 +7490,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 111,
-      "compiled_rows": 4051,
+      "compiled_grammar_tagged_rows": 371,
+      "compiled_rows": 4311,
       "entry_key_count": 4051,
       "id": "20260828-pinnow-munda",
       "importers": [
@@ -8102,9 +8128,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
-      "compiled_rows": 1743,
-      "entry_key_count": 4458,
+      "compiled_grammar_tagged_rows": 1326,
+      "compiled_rows": 6864,
+      "entry_key_count": 4459,
       "id": "20260828-sil-korwa-kodaku",
       "importers": [
         "data/other/forms/raw_data/sil_korwa_kodaku_2022/extract_scaffolds.py",
@@ -8119,13 +8145,13 @@
         "conversion/sil-korwa-kodaku.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 4458,
+      "row_count": 4459,
       "row_widths": {
-        "15": 4458
+        "15": 4459
       },
-      "source_grammar_evidence_rows": 0,
+      "source_grammar_evidence_rows": 691,
       "source_key_counts": {
-        "behera2022korwakodaku": 4458
+        "behera2022korwakodaku": 4459
       },
       "source_keys": [
         "behera2022korwakodaku"
@@ -8134,7 +8160,7 @@
         "tests/test_sil_korwa_kodaku_2022.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 4458,
+      "unique_entry_key_count": 4459,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -8151,9 +8177,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 4,
-      "compiled_rows": 1141,
-      "entry_key_count": 1438,
+      "compiled_grammar_tagged_rows": 544,
+      "compiled_rows": 1665,
+      "entry_key_count": 1437,
       "id": "20260828-sil-koya",
       "importers": [
         "data/other/forms/raw_data/sil_koya_2021/extract_ocr.py",
@@ -8167,13 +8193,13 @@
         "conversion/sil-koya.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1438,
+      "row_count": 1437,
       "row_widths": {
-        "15": 1438
+        "15": 1437
       },
-      "source_grammar_evidence_rows": 4,
+      "source_grammar_evidence_rows": 330,
       "source_key_counts": {
-        "devagnanavaram-et-al2021koya": 1438
+        "devagnanavaram-et-al2021koya": 1437
       },
       "source_keys": [
         "devagnanavaram-et-al2021koya"
@@ -8182,7 +8208,7 @@
         "tests/test_sil_koya_2021.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 1438,
+      "unique_entry_key_count": 1437,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -8975,7 +9001,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 9,
+      "compiled_grammar_tagged_rows": 0,
       "compiled_rows": 2714,
       "entry_key_count": 2714,
       "id": "20260829-sil-noira",
@@ -9286,7 +9312,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 13832,
-      "compiled_rows": 44935,
+      "compiled_rows": 44936,
       "entry_key_count": 33,
       "id": "20260910-dameli-donors",
       "importers": [
@@ -9924,9 +9950,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 138,
-      "compiled_rows": 521,
-      "entry_key_count": 521,
+      "compiled_grammar_tagged_rows": 264,
+      "compiled_rows": 524,
+      "entry_key_count": 524,
       "id": "20260911-kharia-living",
       "importers": [
         "data/other/forms/raw_data/kharia_living.py"
@@ -9939,13 +9965,13 @@
         "conversion/kharia-living.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 521,
+      "row_count": 524,
       "row_widths": {
-        "15": 521
+        "15": 524
       },
-      "source_grammar_evidence_rows": 138,
+      "source_grammar_evidence_rows": 264,
       "source_key_counts": {
-        "living-kharia2026": 521
+        "living-kharia2026": 524
       },
       "source_keys": [
         "living-kharia2026"
@@ -9955,7 +9981,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 521,
+      "unique_entry_key_count": 524,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -10638,8 +10664,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 108816,
-      "compiled_rows": 286512,
+      "compiled_grammar_tagged_rows": 109023,
+      "compiled_rows": 286506,
       "entry_key_count": 43109,
       "id": "20260912-keed",
       "importers": [
@@ -10672,58 +10698,56 @@
         "Hav-Kannada": 184,
         "HavS-Kannada": 12,
         "K2-Kannada": 1,
-        "Kitt-Kannada": 2407,
+        "Kitt-Kannada": 2409,
         "Nanj-Kannada": 12,
         "Tipt-Kannada": 14,
         "UNR-Kannada": 7,
-        "UPU-Kannada": 15,
+        "UPU-Kannada": 16,
         "dedr": 20214,
         "keed-abh-p": 19,
-        "keed-abha": 2,
+        "keed-abha": 3,
         "keed-adp": 2,
         "keed-alvc": 3,
         "keed-amvc": 2,
         "keed-ap": 1,
-        "keed-b": 64,
-        "keed-bh": 25,
+        "keed-b": 61,
+        "keed-bh": 24,
         "keed-bhn": 4,
         "keed-bia": 13,
-        "keed-bp": 99,
+        "keed-bp": 97,
         "keed-bv": 11,
         "keed-c-bp": 2,
-        "keed-cb": 9,
+        "keed-cb": 10,
         "keed-ch": 6,
         "keed-cpr": 27,
         "keed-ct": 28,
         "keed-cv": 1,
         "keed-dcv": 13,
-        "keed-dh": 23,
         "keed-dhvanyalo": 1,
         "keed-dp": 3,
         "keed-g": 28,
         "keed-gai-index": 2,
         "keed-grj": 5,
         "keed-gz": 1,
-        "keed-hla": 11,
+        "keed-hla": 14,
         "keed-iht": 25,
         "keed-imp": 515,
         "keed-j": 32,
         "keed-jenu-kuruba": 4,
         "keed-jns": 1,
-        "keed-kavy": 1,
+        "keed-kavy": 2,
         "keed-kk": 28,
         "keed-kks": 1,
         "keed-kpn": 45,
-        "keed-kr": 6,
+        "keed-kr": 5,
         "keed-ksr": 1,
         "keed-lush": 4,
-        "keed-m": 26,
+        "keed-m": 25,
         "keed-mr": 63,
         "keed-mva": 2,
         "keed-nn": 2,
         "keed-nr": 39,
-        "keed-p": 34,
-        "keed-pb": 445,
+        "keed-pb": 446,
         "keed-prll": 1,
         "keed-ps": 1,
         "keed-r": 48,
@@ -10732,16 +10756,16 @@
         "keed-rsv": 5,
         "keed-sd": 7,
         "keed-si": 102,
-        "keed-sm": 35,
-        "keed-smd": 118,
-        "keed-smd-dh": 17,
+        "keed-sm": 36,
+        "keed-smd": 136,
+        "keed-smd-dh": 36,
         "keed-ss": 14,
         "keed-ssv": 3,
         "keed-st-pl": 32,
-        "keed-t": 46,
+        "keed-t": 45,
         "keed-te": 26,
-        "keed-v": 80,
-        "keed-vr": 4,
+        "keed-v": 5,
+        "keed-vr": 3,
         "mayrhofer-kewa": 124,
         "uchida-rajapurohit2018": 43109
       },
@@ -10778,7 +10802,6 @@
         "keed-ct",
         "keed-cv",
         "keed-dcv",
-        "keed-dh",
         "keed-dhvanyalo",
         "keed-dp",
         "keed-g",
@@ -10803,7 +10826,6 @@
         "keed-mva",
         "keed-nn",
         "keed-nr",
-        "keed-p",
         "keed-pb",
         "keed-prll",
         "keed-ps",
@@ -10847,8 +10869,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 30656,
-      "compiled_rows": 102407,
+      "compiled_grammar_tagged_rows": 30713,
+      "compiled_rows": 102380,
       "entry_key_count": 109,
       "id": "20260912-muduga",
       "importers": [
@@ -10900,8 +10922,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 88265,
-      "compiled_rows": 280550,
+      "compiled_grammar_tagged_rows": 88471,
+      "compiled_rows": 280543,
       "entry_key_count": 17754,
       "id": "20260913-zoller-linguistic-data",
       "importers": [
@@ -11248,7 +11270,7 @@
       },
       "source_grammar_evidence_rows": 1099,
       "source_key_counts": {
-        "CDIAL": 342,
+        "CDIAL": 351,
         "dedr": 328,
         "zoller2023": 17754
       },
@@ -11667,9 +11689,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 36,
-      "compiled_rows": 485,
-      "entry_key_count": 485,
+      "compiled_grammar_tagged_rows": 5993,
+      "compiled_rows": 8373,
+      "entry_key_count": 8361,
       "id": "20260921-dhakal-darai",
       "importers": [
         "data/other/forms/20260921-dhakal-darai.csv"
@@ -11682,22 +11704,25 @@
         "conversion/dhakal-darai.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 485,
+      "row_count": 8361,
       "row_widths": {
-        "15": 485
+        "15": 8361
       },
-      "source_grammar_evidence_rows": 36,
+      "source_grammar_evidence_rows": 5981,
       "source_key_counts": {
-        "dhakal2011darai": 485
+        "dhakal2011darai": 10256
       },
       "source_keys": [
         "dhakal2011darai"
       ],
       "tests": [
         "tests/test_dhakal_darai_2011.py",
+        "tests/test_dhakal_darai_chapters12.py",
+        "tests/test_dhakal_darai_clause_recovery.py",
+        "tests/test_dhakal_darai_whole_thesis_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 485,
+      "unique_entry_key_count": 8361,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -11710,39 +11735,75 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 97,
-      "compiled_rows": 742,
-      "entry_key_count": 742,
+      "compiled_grammar_tagged_rows": 1250,
+      "compiled_rows": 3662,
+      "entry_key_count": 3662,
       "id": "20260921-niranjan-chakma",
       "importers": [
         "data/other/forms/20260921-niranjan-chakma.csv"
       ],
       "installed_file": "data/other/forms/20260921-niranjan-chakma.csv",
       "languages": [
-        "Chakma"
+        "A",
+        "B",
+        "Bishnupriya",
+        "Brahui",
+        "Chakma",
+        "Chenchu",
+        "Gondi",
+        "H",
+        "Hajong",
+        "Irula",
+        "Kannada",
+        "Ko",
+        "Kurux",
+        "MH",
+        "Mth",
+        "N",
+        "OB",
+        "Or",
+        "Pa",
+        "Pk",
+        "Sadri",
+        "Sh",
+        "Si",
+        "Sk",
+        "Tamil",
+        "Tanchangya",
+        "Telugu",
+        "bro",
+        "ho",
+        "mu",
+        "sa"
       ],
       "profiles": [
         "data/other/forms/20260921-niranjan-chakma.yaml"
       ],
       "replacement_character_count": 0,
-      "row_count": 742,
+      "row_count": 3662,
       "row_widths": {
-        "15": 742
+        "15": 3662
       },
-      "source_grammar_evidence_rows": 97,
+      "source_grammar_evidence_rows": 1250,
       "source_key_counts": {
-        "niranjan2010chakma": 742
+        "niranjan2010chakma": 3662
       },
       "source_keys": [
         "niranjan2010chakma"
       ],
       "tests": [
+        "tests/test_chakma_grammar_review_reconciliation.py",
+        "tests/test_chakma_whole_install_guard.py",
+        "tests/test_chakma_whole_source_assembly.py",
+        "tests/test_chakma_whole_source_export.py",
         "tests/test_niranjan_chakma_import.py",
+        "tests/test_niranjan_chakma_numbered_structure.py",
         "tests/test_niranjan_chakma_preparation.py",
+        "tests/test_niranjan_chakma_whole_installed.py",
         "tests/test_sil_chakma_tanchangya_2007_discovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 742,
+      "unique_entry_key_count": 3662,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -11755,8 +11816,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 3,
-      "compiled_rows": 246,
+      "compiled_grammar_tagged_rows": 400,
+      "compiled_rows": 648,
       "entry_key_count": 246,
       "id": "20260921-peterson-turi",
       "importers": [
@@ -11774,7 +11835,7 @@
       "row_widths": {
         "15": 246
       },
-      "source_grammar_evidence_rows": 3,
+      "source_grammar_evidence_rows": 48,
       "source_key_counts": {
         "peterson2024turi": 246
       },
@@ -11783,6 +11844,11 @@
       ],
       "tests": [
         "tests/test_peterson_turi.py",
+        "tests/test_peterson_turi_revision2.py",
+        "tests/test_peterson_turi_revision3.py",
+        "tests/test_peterson_turi_revision4.py",
+        "tests/test_peterson_turi_whole_installed.py",
+        "tests/test_peterson_turi_whole_proposal.py",
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 246,
@@ -12035,9 +12101,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 24,
-      "compiled_rows": 296,
-      "entry_key_count": 296,
+      "compiled_grammar_tagged_rows": 468,
+      "compiled_rows": 698,
+      "entry_key_count": 698,
       "id": "20260925-bailey-baghi",
       "importers": [
         "data/other/forms/20260925-bailey-baghi.csv"
@@ -12050,49 +12116,56 @@
         "conversion/bailey-baghi-1920.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 296,
+      "row_count": 698,
       "row_widths": {
-        "15": 296
+        "15": 698
       },
-      "source_grammar_evidence_rows": 24,
+      "source_grammar_evidence_rows": 468,
       "source_key_counts": {
-        "bailey1920baghi": 296
+        "bailey1920baghi": 698
       },
       "source_keys": [
         "bailey1920baghi"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
         "tests/test_bailey_surkhuli_whole_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 296,
+      "unique_entry_key_count": 698,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -12132,30 +12205,37 @@
         "bailey1908bhadrawahi"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12202,30 +12282,37 @@
         "bailey1908bhalesi"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12245,9 +12332,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 33,
-      "compiled_rows": 288,
-      "entry_key_count": 288,
+      "compiled_grammar_tagged_rows": 423,
+      "compiled_rows": 678,
+      "entry_key_count": 678,
       "id": "20260925-bailey-bilaspuri",
       "importers": [
         "data/other/forms/20260925-bailey-bilaspuri.csv"
@@ -12260,49 +12347,56 @@
         "conversion/bailey-bilaspuri-1920.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 288,
+      "row_count": 678,
       "row_widths": {
-        "15": 288
+        "15": 678
       },
-      "source_grammar_evidence_rows": 33,
+      "source_grammar_evidence_rows": 423,
       "source_key_counts": {
-        "bailey1920bilaspuri": 288
+        "bailey1920bilaspuri": 678
       },
       "source_keys": [
         "bailey1920bilaspuri"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
         "tests/test_bailey_surkhuli_whole_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 288,
+      "unique_entry_key_count": 678,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -12342,30 +12436,37 @@
         "bailey1908innersiraji"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12387,9 +12488,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 31,
-      "compiled_rows": 329,
-      "entry_key_count": 329,
+      "compiled_grammar_tagged_rows": 844,
+      "compiled_rows": 1306,
+      "entry_key_count": 1306,
       "id": "20260925-bailey-kagani",
       "importers": [
         "data/other/forms/20260925-bailey-kagani.csv"
@@ -12402,49 +12503,56 @@
         "conversion/bailey-kagani-1920.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 329,
+      "row_count": 1306,
       "row_widths": {
-        "15": 329
+        "15": 1306
       },
-      "source_grammar_evidence_rows": 31,
+      "source_grammar_evidence_rows": 844,
       "source_key_counts": {
-        "bailey1920kagani": 329
+        "bailey1920kagani": 1306
       },
       "source_keys": [
         "bailey1920kagani"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
         "tests/test_bailey_surkhuli_whole_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 329,
+      "unique_entry_key_count": 1306,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -12484,30 +12592,37 @@
         "bailey1908kiunthali"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12554,30 +12669,37 @@
         "bailey1908kotguru"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12624,30 +12746,37 @@
         "bailey1908kotkhai"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12667,9 +12796,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 59,
-      "compiled_rows": 330,
-      "entry_key_count": 330,
+      "compiled_grammar_tagged_rows": 586,
+      "compiled_rows": 837,
+      "entry_key_count": 837,
       "id": "20260925-bailey-north-jubbal",
       "importers": [
         "data/other/forms/raw_data/link_northern_nontrivial.py",
@@ -12686,43 +12815,50 @@
         "conversion/bailey-north-jubbal-1920.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 330,
+      "row_count": 837,
       "row_widths": {
-        "15": 330
+        "15": 837
       },
-      "source_grammar_evidence_rows": 59,
+      "source_grammar_evidence_rows": 586,
       "source_key_counts": {
-        "bailey1920northjubbal": 330
+        "bailey1920northjubbal": 839
       },
       "source_keys": [
         "bailey1920northjubbal"
       ],
       "tests": [
         "tests/test_backstrom_northern_pakistan.py",
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12731,7 +12867,7 @@
         "tests/test_sil_northern_dhule_bhils_2013.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 330,
+      "unique_entry_key_count": 837,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -12771,30 +12907,37 @@
         "bailey1908outersiraji"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12843,30 +12986,37 @@
         "bailey1908padari"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12913,30 +13063,37 @@
         "bailey1908poguli"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -12983,30 +13140,37 @@
         "bailey1908rambani"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -13026,64 +13190,72 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 22,
-      "compiled_rows": 288,
-      "entry_key_count": 288,
+      "compiled_grammar_tagged_rows": 425,
+      "compiled_rows": 647,
+      "entry_key_count": 647,
       "id": "20260925-bailey-rampur",
       "importers": [
         "data/other/forms/20260925-bailey-rampur.csv"
       ],
       "installed_file": "data/other/forms/20260925-bailey-rampur.csv",
       "languages": [
+        "kc",
         "ramp"
       ],
       "profiles": [
         "conversion/bailey-rampur-1920.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 288,
+      "row_count": 647,
       "row_widths": {
-        "15": 288
+        "15": 647
       },
-      "source_grammar_evidence_rows": 22,
+      "source_grammar_evidence_rows": 425,
       "source_key_counts": {
-        "bailey1920rampur": 288
+        "bailey1920rampur": 647
       },
       "source_keys": [
         "bailey1920rampur"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
         "tests/test_bailey_surkhuli_whole_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 288,
+      "unique_entry_key_count": 647,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -13096,9 +13268,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 38,
-      "compiled_rows": 309,
-      "entry_key_count": 309,
+      "compiled_grammar_tagged_rows": 452,
+      "compiled_rows": 723,
+      "entry_key_count": 723,
       "id": "20260925-bailey-rohru",
       "importers": [
         "data/other/forms/20260925-bailey-rohru.csv"
@@ -13111,49 +13283,56 @@
         "conversion/bailey-rohru-1920.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 309,
+      "row_count": 723,
       "row_widths": {
-        "15": 309
+        "15": 723
       },
-      "source_grammar_evidence_rows": 38,
+      "source_grammar_evidence_rows": 452,
       "source_key_counts": {
-        "bailey1920rohru": 309
+        "bailey1920rohru": 725
       },
       "source_keys": [
         "bailey1920rohru"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
         "tests/test_bailey_surkhuli_whole_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 309,
+      "unique_entry_key_count": 723,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -13193,30 +13372,37 @@
         "bailey1908sainji"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -13263,30 +13449,37 @@
         "bailey1920surkhuli"
       ],
       "tests": [
-        "tests/test_bailey_baghi_1920.py",
         "tests/test_bailey_bhadrawahi_1908.py",
         "tests/test_bailey_bhadrawahi_full_stage.py",
         "tests/test_bailey_bhalesi_1908.py",
         "tests/test_bailey_bhalesi_full_stage.py",
         "tests/test_bailey_bilaspuri_1920.py",
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
         "tests/test_bailey_inner_siraji_1908.py",
         "tests/test_bailey_kagani_1920.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_revision2.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
         "tests/test_bailey_kiunthali_1908.py",
         "tests/test_bailey_kotguru_1908.py",
         "tests/test_bailey_kotguru_full_stage.py",
         "tests/test_bailey_kotkhai_1908.py",
         "tests/test_bailey_kotkhai_full_stage.py",
         "tests/test_bailey_north_jubbal_1920.py",
+        "tests/test_bailey_north_jubbal_reviewed_preview.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
         "tests/test_bailey_outer_siraji_1908.py",
         "tests/test_bailey_outer_siraji_full_stage.py",
         "tests/test_bailey_padari_1908.py",
         "tests/test_bailey_padari_full_stage.py",
+        "tests/test_bailey_paired_installed_whole.py",
         "tests/test_bailey_poguli_1908.py",
         "tests/test_bailey_poguli_full_stage.py",
         "tests/test_bailey_rambani_1908.py",
         "tests/test_bailey_rambani_full_stage.py",
-        "tests/test_bailey_rampur_1920.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
         "tests/test_bailey_rohru_1920.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
         "tests/test_bailey_sainji_1908.py",
         "tests/test_bailey_sainji_full_stage.py",
         "tests/test_bailey_surkhuli_1920.py",
@@ -13469,6 +13662,7 @@
         "tests/test_crooke_korwa_1892.py",
         "tests/test_crooke_korwa_full_recovery.py",
         "tests/test_sil_korwa_kodaku_2022.py",
+        "tests/test_sil_korwa_legacy_install_guard.py",
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 123,
@@ -13532,9 +13726,9 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
-      "compiled_rows": 196,
-      "entry_key_count": 196,
+      "compiled_grammar_tagged_rows": 73,
+      "compiled_rows": 226,
+      "entry_key_count": 226,
       "id": "20260925-dalton-haldar-juang",
       "importers": [
         "data/other/forms/raw_data/pinnow_juang_1960.py"
@@ -13547,25 +13741,26 @@
         "conversion/dalton-haldar-juang-1872.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 196,
+      "row_count": 226,
       "row_widths": {
-        "15": 196
+        "15": 226
       },
-      "source_grammar_evidence_rows": 0,
+      "source_grammar_evidence_rows": 73,
       "source_key_counts": {
-        "dalton1872haldarjuang": 196
+        "dalton1872haldarjuang": 226
       },
       "source_keys": [
         "dalton1872haldarjuang"
       ],
       "tests": [
         "tests/test_dalton_haldar_juang_1872.py",
+        "tests/test_dalton_juang_whole_recovery.py",
         "tests/test_pinnow_juang_1960.py",
         "tests/test_samuells_juang_1856.py",
         "tests/test_samuells_juang_full_recovery.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 196,
+      "unique_entry_key_count": 226,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -13787,6 +13982,8 @@
       ],
       "tests": [
         "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
         "tests/test_kharia_mla_2004.py",
         "tests/test_source_checklists.py"
       ],
@@ -13944,11 +14141,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14013,11 +14218,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14084,11 +14297,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14153,11 +14374,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14222,11 +14451,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14293,11 +14530,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14363,11 +14608,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14433,11 +14686,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14502,11 +14763,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14571,11 +14840,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14643,11 +14920,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14714,11 +14999,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14783,11 +15076,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -14852,11 +15153,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -15007,6 +15316,8 @@
         "tests/test_metry_holiya_numerals_2017.py",
         "tests/test_mini_khirwar_numerals_2018.py",
         "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_mullu_kurumba_installed.py",
+        "tests/test_nair_mullu_kurumba_proposal.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_selvaraj_betta_kurumba_1996.py",
         "tests/test_sharma_korra_numerals_1990.py",
@@ -15060,6 +15371,8 @@
         "tests/test_metry_holiya_numerals_2017.py",
         "tests/test_mini_khirwar_numerals_2018.py",
         "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_mullu_kurumba_installed.py",
+        "tests/test_nair_mullu_kurumba_proposal.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_sharma_korra_numerals_1990.py",
         "tests/test_source_checklists.py"
@@ -15168,6 +15481,8 @@
         "tests/test_metry_holiya_numerals_2017.py",
         "tests/test_mini_khirwar_numerals_2018.py",
         "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_mullu_kurumba_installed.py",
+        "tests/test_nair_mullu_kurumba_proposal.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_selvaraj_betta_kurumba_1996.py",
         "tests/test_sharma_korra_numerals_1990.py",
@@ -15216,6 +15531,7 @@
       "tests": [
         "tests/test_daniel_paniya_numerals_2013.py",
         "tests/test_edward_kumarbhag_numerals_2019.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_jeba_mullu_numerals_2018.py",
         "tests/test_kardile_southeastern_kolami_2013.py",
         "tests/test_kisan_odisha_numerals_2018.py",
@@ -15369,6 +15685,9 @@
         "tests/test_mini_khirwar_numerals_2018.py",
         "tests/test_muduga_2022.py",
         "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_muduga_installed.py",
+        "tests/test_nair_muduga_installer.py",
+        "tests/test_nair_muduga_source.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_sharma_korra_numerals_1990.py",
         "tests/test_source_checklists.py"
@@ -15577,7 +15896,9 @@
         "tests/test_kisan_odisha_numerals_2018.py",
         "tests/test_metry_holiya_numerals_2017.py",
         "tests/test_mini_khirwar_numerals_2018.py",
+        "tests/test_nair_kakkala_installer.py",
         "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_kakkala_source.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_sharma_korra_numerals_1990.py",
         "tests/test_source_checklists.py"
@@ -15782,6 +16103,7 @@
         "tests/test_kisan_odisha_numerals_2018.py",
         "tests/test_metry_holiya_numerals_2017.py",
         "tests/test_mini_khirwar_numerals_2018.py",
+        "tests/test_nair_aranadan_source.py",
         "tests/test_nair_kakkala_numerals_2017.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_sharma_korra_numerals_1990.py",
@@ -15827,6 +16149,8 @@
         "roy1925birhors"
       ],
       "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
         "tests/test_roy_birhor_1925.py",
         "tests/test_roy_birhor_full_stage.py",
         "tests/test_source_checklists.py"
@@ -15873,6 +16197,7 @@
       ],
       "tests": [
         "tests/test_dalton_haldar_juang_1872.py",
+        "tests/test_dalton_juang_whole_recovery.py",
         "tests/test_pinnow_juang_1960.py",
         "tests/test_samuells_juang_1856.py",
         "tests/test_samuells_juang_full_recovery.py",
@@ -15927,6 +16252,8 @@
         "tests/test_metry_holiya_numerals_2017.py",
         "tests/test_mini_khirwar_numerals_2018.py",
         "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_mullu_kurumba_installed.py",
+        "tests/test_nair_mullu_kurumba_proposal.py",
         "tests/test_rosemary_aranadan_numerals_2017.py",
         "tests/test_selvaraj_betta_kurumba_1996.py",
         "tests/test_sharma_korra_numerals_1990.py",
@@ -16192,11 +16519,19 @@
         "tests/test_grierson_kanjari_1922.py",
         "tests/test_grierson_koda_birbhum_1906.py",
         "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
         "tests/test_grierson_korvi_1906.py",
         "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
         "tests/test_grierson_lsi.py",
         "tests/test_grierson_malvi_rangri_1908.py",
         "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
         "tests/test_grierson_sansi_1922.py",
         "tests/test_grierson_sansi_full_stage.py",
         "tests/test_grierson_shoracholi_1916.py",
@@ -16213,6 +16548,2973 @@
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 900,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1326,
+      "compiled_rows": 6864,
+      "entry_key_count": 2405,
+      "id": "20260927-behera-whole-additions",
+      "importers": [
+        "data/other/forms/20260927-behera-whole-additions.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-behera-whole-additions.csv",
+      "languages": [
+        "Asuri",
+        "Birjia",
+        "Kodaku",
+        "Sadri",
+        "kw",
+        "mu"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-behera-whole-additions.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 2405,
+      "row_widths": {
+        "15": 2405
+      },
+      "source_grammar_evidence_rows": 635,
+      "source_key_counts": {
+        "behera2022korwakodaku": 2409
+      },
+      "source_keys": [
+        "behera2022korwakodaku"
+      ],
+      "tests": [
+        "tests/test_bailey_bilaspuri_whole_recovery.py",
+        "tests/test_bailey_kagani_installed_whole.py",
+        "tests/test_bailey_kagani_whole_proposal.py",
+        "tests/test_bailey_north_jubbal_whole_preview.py",
+        "tests/test_bailey_paired_installed_whole.py",
+        "tests/test_bailey_rampur_baghi_whole_recovery.py",
+        "tests/test_bailey_rohru_whole_recovery.py",
+        "tests/test_bailey_surkhuli_whole_recovery.py",
+        "tests/test_behera_whole_installed.py",
+        "tests/test_behera_whole_recovery.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_chakma_whole_install_guard.py",
+        "tests/test_chakma_whole_source_assembly.py",
+        "tests/test_chakma_whole_source_export.py",
+        "tests/test_dalton_juang_whole_recovery.py",
+        "tests/test_dhakal_darai_whole_thesis_recovery.py",
+        "tests/test_hahn_asur_whole_proposal.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_kholosi_whole_recovery.py",
+        "tests/test_kurux_nepal_whole_installation.py",
+        "tests/test_kurux_nepal_whole_proposal.py",
+        "tests/test_niranjan_chakma_whole_installed.py",
+        "tests/test_peterson_turi_whole_installed.py",
+        "tests/test_peterson_turi_whole_proposal.py",
+        "tests/test_sil_koya_installed_whole.py",
+        "tests/test_sil_koya_whole_recovery.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 2405,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1621,
+      "compiled_rows": 3480,
+      "entry_key_count": 3480,
+      "id": "20260927-birhor-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20260927-birhor-living.csv",
+      "languages": [
+        "Birhor"
+      ],
+      "profiles": [
+        "conversion/birhor-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 3480,
+      "row_widths": {
+        "15": 3480
+      },
+      "source_grammar_evidence_rows": 1621,
+      "source_key_counts": {
+        "lakra-etal2022birhor-ethnobotany": 93,
+        "living-birhor2026": 4090,
+        "tropicos": 93
+      },
+      "source_keys": [
+        "lakra-etal2022birhor-ethnobotany",
+        "living-birhor2026",
+        "tropicos"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_roy_birhor_1925.py",
+        "tests/test_roy_birhor_full_stage.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 3480,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Survey wordlists or comparative tables"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 5993,
+      "compiled_rows": 8373,
+      "entry_key_count": 12,
+      "id": "20260927-dhakal-darai-literal",
+      "importers": [
+        "data/other/forms/20260927-dhakal-darai-literal.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-dhakal-darai-literal.csv",
+      "languages": [
+        "Darai"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-dhakal-darai-literal.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 12,
+      "row_widths": {
+        "15": 12
+      },
+      "source_grammar_evidence_rows": 12,
+      "source_key_counts": {
+        "dhakal2011darai": 12
+      },
+      "source_keys": [
+        "dhakal2011darai"
+      ],
+      "tests": [
+        "tests/test_dhakal_darai_2011.py",
+        "tests/test_dhakal_darai_chapters12.py",
+        "tests/test_dhakal_darai_clause_recovery.py",
+        "tests/test_dhakal_darai_whole_thesis_recovery.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 12,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 127,
+      "compiled_rows": 128,
+      "entry_key_count": 128,
+      "id": "20260927-fawcett-saora",
+      "importers": [
+        "data/other/forms/20260927-fawcett-saora.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-fawcett-saora.csv",
+      "languages": [
+        "so"
+      ],
+      "profiles": [
+        "conversion/fawcett-saora-1888.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 128,
+      "row_widths": {
+        "15": 128
+      },
+      "source_grammar_evidence_rows": 127,
+      "source_key_counts": {
+        "fawcett1888saora": 128
+      },
+      "source_keys": [
+        "fawcett1888saora"
+      ],
+      "tests": [
+        "tests/test_fawcett_saora_1888.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 128,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260813-grierson-lsi-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 822,
+      "compiled_rows": 827,
+      "entry_key_count": 827,
+      "id": "20260927-grierson-kolami-basim",
+      "importers": [
+        "data/other/forms/raw_data/grierson_lsi.py"
+      ],
+      "installed_file": "data/other/forms/20260927-grierson-kolami-basim.csv",
+      "languages": [
+        "Kannada",
+        "Kolami",
+        "Kui",
+        "Naikri",
+        "Tamil",
+        "Telugu",
+        "Toda",
+        "Tulu"
+      ],
+      "profiles": [
+        "conversion/grierson-kolami-basim-1906.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 827,
+      "row_widths": {
+        "15": 827
+      },
+      "source_grammar_evidence_rows": 822,
+      "source_key_counts": {
+        "grierson1906kolamibasim": 827
+      },
+      "source_keys": [
+        "grierson1906kolamibasim"
+      ],
+      "tests": [
+        "tests/test_grierson_haijong_1903.py",
+        "tests/test_grierson_haijong_full_recovery.py",
+        "tests/test_grierson_handuri_1916.py",
+        "tests/test_grierson_holiya_1906.py",
+        "tests/test_grierson_kaikadi_1906.py",
+        "tests/test_grierson_kaikadi_full_1906.py",
+        "tests/test_grierson_kanjari_1922.py",
+        "tests/test_grierson_koda_birbhum_1906.py",
+        "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
+        "tests/test_grierson_korvi_1906.py",
+        "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
+        "tests/test_grierson_lsi.py",
+        "tests/test_grierson_malvi_rangri_1908.py",
+        "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
+        "tests/test_grierson_sansi_1922.py",
+        "tests/test_grierson_sansi_full_stage.py",
+        "tests/test_grierson_shoracholi_1916.py",
+        "tests/test_grierson_sikalgari_1922.py",
+        "tests/test_grierson_sikalgari_full_stage.py",
+        "tests/test_grierson_simla_siraji_1916.py",
+        "tests/test_grierson_simla_siraji_full_stage.py",
+        "tests/test_grierson_sodochi_1916.py",
+        "tests/test_grierson_suketi_1916.py",
+        "tests/test_grierson_suketi_full_stage.py",
+        "tests/test_grierson_turi_1906.py",
+        "tests/test_grierson_turi_full_stage.py",
+        "tests/test_kardile_southeastern_kolami_2013.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 827,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260813-grierson-lsi-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1292,
+      "compiled_rows": 1832,
+      "entry_key_count": 1832,
+      "id": "20260927-grierson-kui",
+      "importers": [
+        "data/other/forms/raw_data/grierson_lsi.py"
+      ],
+      "installed_file": "data/other/forms/20260927-grierson-kui.csv",
+      "languages": [
+        "Brahui",
+        "Gondi",
+        "Kaikadi",
+        "Kannada",
+        "Kolami",
+        "Kui",
+        "Kurux",
+        "Malayalam",
+        "Malto",
+        "Tamil",
+        "Telugu",
+        "Tulu",
+        "ju"
+      ],
+      "profiles": [
+        "conversion/grierson-kui-1906.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1832,
+      "row_widths": {
+        "15": 1832
+      },
+      "source_grammar_evidence_rows": 1292,
+      "source_key_counts": {
+        "grierson1906kui": 1840
+      },
+      "source_keys": [
+        "grierson1906kui"
+      ],
+      "tests": [
+        "tests/test_grierson_haijong_1903.py",
+        "tests/test_grierson_haijong_full_recovery.py",
+        "tests/test_grierson_handuri_1916.py",
+        "tests/test_grierson_holiya_1906.py",
+        "tests/test_grierson_kaikadi_1906.py",
+        "tests/test_grierson_kaikadi_full_1906.py",
+        "tests/test_grierson_kanjari_1922.py",
+        "tests/test_grierson_koda_birbhum_1906.py",
+        "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
+        "tests/test_grierson_korvi_1906.py",
+        "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
+        "tests/test_grierson_lsi.py",
+        "tests/test_grierson_malvi_rangri_1908.py",
+        "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
+        "tests/test_grierson_sansi_1922.py",
+        "tests/test_grierson_sansi_full_stage.py",
+        "tests/test_grierson_shoracholi_1916.py",
+        "tests/test_grierson_sikalgari_1922.py",
+        "tests/test_grierson_sikalgari_full_stage.py",
+        "tests/test_grierson_simla_siraji_1916.py",
+        "tests/test_grierson_simla_siraji_full_stage.py",
+        "tests/test_grierson_sodochi_1916.py",
+        "tests/test_grierson_suketi_1916.py",
+        "tests/test_grierson_suketi_full_stage.py",
+        "tests/test_grierson_turi_1906.py",
+        "tests/test_grierson_turi_full_stage.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1832,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260813-grierson-lsi-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 694,
+      "compiled_rows": 694,
+      "entry_key_count": 694,
+      "id": "20260927-grierson-naiki",
+      "importers": [
+        "data/other/forms/raw_data/grierson_lsi.py"
+      ],
+      "installed_file": "data/other/forms/20260927-grierson-naiki.csv",
+      "languages": [
+        "Naiki"
+      ],
+      "profiles": [
+        "conversion/grierson-naiki-1906.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 694,
+      "row_widths": {
+        "15": 694
+      },
+      "source_grammar_evidence_rows": 694,
+      "source_key_counts": {
+        "grierson1906naiki": 697
+      },
+      "source_keys": [
+        "grierson1906naiki"
+      ],
+      "tests": [
+        "tests/test_grierson_haijong_1903.py",
+        "tests/test_grierson_haijong_full_recovery.py",
+        "tests/test_grierson_handuri_1916.py",
+        "tests/test_grierson_holiya_1906.py",
+        "tests/test_grierson_kaikadi_1906.py",
+        "tests/test_grierson_kaikadi_full_1906.py",
+        "tests/test_grierson_kanjari_1922.py",
+        "tests/test_grierson_koda_birbhum_1906.py",
+        "tests/test_grierson_koda_full_preview.py",
+        "tests/test_grierson_kolami_basim_installed.py",
+        "tests/test_grierson_korvi_1906.py",
+        "tests/test_grierson_korvi_full_proposal.py",
+        "tests/test_grierson_kui_source.py",
+        "tests/test_grierson_lsi.py",
+        "tests/test_grierson_malvi_rangri_1908.py",
+        "tests/test_grierson_malvi_rangri_full_stage.py",
+        "tests/test_grierson_naiki_installation.py",
+        "tests/test_grierson_naiki_notes_addendum.py",
+        "tests/test_grierson_naiki_profile_proposal.py",
+        "tests/test_grierson_naiki_prose_recovery.py",
+        "tests/test_grierson_naiki_relational_recovery.py",
+        "tests/test_grierson_naiki_utterances.py",
+        "tests/test_grierson_sansi_1922.py",
+        "tests/test_grierson_sansi_full_stage.py",
+        "tests/test_grierson_shoracholi_1916.py",
+        "tests/test_grierson_sikalgari_1922.py",
+        "tests/test_grierson_sikalgari_full_stage.py",
+        "tests/test_grierson_simla_siraji_1916.py",
+        "tests/test_grierson_simla_siraji_full_stage.py",
+        "tests/test_grierson_sodochi_1916.py",
+        "tests/test_grierson_suketi_1916.py",
+        "tests/test_grierson_suketi_full_stage.py",
+        "tests/test_grierson_turi_1906.py",
+        "tests/test_grierson_turi_full_stage.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 694,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 477,
+      "compiled_rows": 479,
+      "entry_key_count": 479,
+      "id": "20260927-kera-mundari-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20260927-kera-mundari-living.csv",
+      "languages": [
+        "mu"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-kera-mundari-living.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 479,
+      "row_widths": {
+        "15": 479
+      },
+      "source_grammar_evidence_rows": 477,
+      "source_key_counts": {
+        "living-kera-mundari2026": 479
+      },
+      "source_keys": [
+        "living-kera-mundari2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 479,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20220930-berger-grammar-audit.csv",
+        "data/other/forms/raw_data/20260826-sil-kurux-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1045,
+      "compiled_rows": 2465,
+      "entry_key_count": 186,
+      "id": "20260927-kurux-nepal-grammar",
+      "importers": [
+        "data/other/forms/raw_data/census_nepal.py",
+        "data/other/forms/raw_data/kurux_nepal.py"
+      ],
+      "installed_file": "data/other/forms/20260927-kurux-nepal-grammar.csv",
+      "languages": [
+        "Kurux"
+      ],
+      "profiles": [
+        "conversion/kurux-nepal-whole-phonetic.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 186,
+      "row_widths": {
+        "15": 186
+      },
+      "source_grammar_evidence_rows": 186,
+      "source_key_counts": {
+        "shackelford-swenson-chaudhary-maggard2022kurux": 186
+      },
+      "source_keys": [
+        "shackelford-swenson-chaudhary-maggard2022kurux"
+      ],
+      "tests": [
+        "tests/test_census_nepal.py",
+        "tests/test_chakma_grammar_review_reconciliation.py",
+        "tests/test_form_grammar.py",
+        "tests/test_kurux_nepal.py",
+        "tests/test_kurux_nepal_whole_installation.py",
+        "tests/test_kurux_nepal_whole_proposal.py",
+        "tests/test_sil_kurux_2011_manual.py",
+        "tests/test_turner_nepali_1931.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 186,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260826-sil-kurux-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1045,
+      "compiled_rows": 2465,
+      "entry_key_count": 286,
+      "id": "20260927-kurux-nepal-native",
+      "importers": [
+        "data/other/forms/raw_data/census_nepal.py",
+        "data/other/forms/raw_data/kurux_nepal.py"
+      ],
+      "installed_file": "data/other/forms/20260927-kurux-nepal-native.csv",
+      "languages": [
+        "Kurux"
+      ],
+      "profiles": [
+        "conversion/kurux-nepal-whole-native.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 286,
+      "row_widths": {
+        "15": 286
+      },
+      "source_grammar_evidence_rows": 114,
+      "source_key_counts": {
+        "shackelford-swenson-chaudhary-maggard2022kurux": 416
+      },
+      "source_keys": [
+        "shackelford-swenson-chaudhary-maggard2022kurux"
+      ],
+      "tests": [
+        "tests/test_census_nepal.py",
+        "tests/test_kurux_nepal.py",
+        "tests/test_kurux_nepal_whole_installation.py",
+        "tests/test_kurux_nepal_whole_proposal.py",
+        "tests/test_sil_kurux_2011_manual.py",
+        "tests/test_turner_nepali_1931.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 286,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260826-sil-kurux-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1045,
+      "compiled_rows": 2465,
+      "entry_key_count": 9,
+      "id": "20260927-kurux-nepal-roman",
+      "importers": [
+        "data/other/forms/raw_data/census_nepal.py",
+        "data/other/forms/raw_data/kurux_nepal.py"
+      ],
+      "installed_file": "data/other/forms/20260927-kurux-nepal-roman.csv",
+      "languages": [
+        "Kurux"
+      ],
+      "profiles": [
+        "conversion/kurux-nepal-whole-roman.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 9,
+      "row_widths": {
+        "15": 9
+      },
+      "source_grammar_evidence_rows": 9,
+      "source_key_counts": {
+        "shackelford-swenson-chaudhary-maggard2022kurux": 9
+      },
+      "source_keys": [
+        "shackelford-swenson-chaudhary-maggard2022kurux"
+      ],
+      "tests": [
+        "tests/test_census_nepal.py",
+        "tests/test_kurux_nepal.py",
+        "tests/test_kurux_nepal_whole_installation.py",
+        "tests/test_kurux_nepal_whole_proposal.py",
+        "tests/test_sil_kurux_2011_manual.py",
+        "tests/test_turner_nepali_1931.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 9,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 125,
+      "compiled_rows": 171,
+      "entry_key_count": 171,
+      "id": "20260927-nair-adiya",
+      "importers": [
+        "data/other/forms/raw_data/wadiyara.py"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-adiya.csv",
+      "languages": [
+        "Kannada",
+        "Malayalam",
+        "Ravula"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-adiya.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 171,
+      "row_widths": {
+        "15": 171
+      },
+      "source_grammar_evidence_rows": 125,
+      "source_key_counts": {
+        "nair2013adiya": 171
+      },
+      "source_keys": [
+        "nair2013adiya"
+      ],
+      "tests": [
+        "tests/test_nair_adiya_source.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 171,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 65,
+      "compiled_rows": 102,
+      "entry_key_count": 102,
+      "id": "20260927-nair-aranadan",
+      "importers": [
+        "data/other/forms/20260927-nair-aranadan.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-aranadan.csv",
+      "languages": [
+        "Aranadan",
+        "Kannada",
+        "Malayalam"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-aranadan.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 102,
+      "row_widths": {
+        "15": 102
+      },
+      "source_grammar_evidence_rows": 65,
+      "source_key_counts": {
+        "nair2013aranadan": 102
+      },
+      "source_keys": [
+        "nair2013aranadan"
+      ],
+      "tests": [
+        "tests/test_nair_aranadan_source.py",
+        "tests/test_rosemary_aranadan_numerals_2017.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 102,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 206,
+      "compiled_rows": 206,
+      "entry_key_count": 206,
+      "id": "20260927-nair-betta-kurumba",
+      "importers": [
+        "data/other/forms/20260927-nair-betta-kurumba.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-betta-kurumba.csv",
+      "languages": [
+        "BettaKurumba"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-betta-kurumba.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 206,
+      "row_widths": {
+        "15": 206
+      },
+      "source_grammar_evidence_rows": 206,
+      "source_key_counts": {
+        "nair2013bettakurumba": 206
+      },
+      "source_keys": [
+        "nair2013bettakurumba"
+      ],
+      "tests": [
+        "tests/test_jeba_jennu_kurumba_2018.py",
+        "tests/test_kapp_alu_kurumba_1995.py",
+        "tests/test_nair_mullu_kurumba_installed.py",
+        "tests/test_nair_mullu_kurumba_proposal.py",
+        "tests/test_selvaraj_betta_kurumba_1996.py",
+        "tests/test_sil_kurumba_2012.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 206,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 104,
+      "compiled_rows": 104,
+      "entry_key_count": 104,
+      "id": "20260927-nair-cholanaickan",
+      "importers": [
+        "data/other/forms/20260927-nair-cholanaickan.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-cholanaickan.csv",
+      "languages": [
+        "Cholanaickan"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-cholanaickan.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 104,
+      "row_widths": {
+        "15": 104
+      },
+      "source_grammar_evidence_rows": 104,
+      "source_key_counts": {
+        "nair2013cholanaickan": 104
+      },
+      "source_keys": [
+        "nair2013cholanaickan"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 104,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-sil-nilgiri-irula-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 256,
+      "compiled_rows": 256,
+      "entry_key_count": 256,
+      "id": "20260927-nair-irula",
+      "importers": [
+        "data/other/forms/20260927-nair-irula.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-irula.csv",
+      "languages": [
+        "Irula"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-irula.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 256,
+      "row_widths": {
+        "15": 256
+      },
+      "source_grammar_evidence_rows": 256,
+      "source_key_counts": {
+        "nair2013irula": 256
+      },
+      "source_keys": [
+        "nair2013irula"
+      ],
+      "tests": [
+        "tests/test_nair_irula_source_categories.py",
+        "tests/test_sil_irula_2018.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 256,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 192,
+      "compiled_rows": 202,
+      "entry_key_count": 202,
+      "id": "20260927-nair-kakkala",
+      "importers": [
+        "data/other/forms/20260927-nair-kakkala.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-kakkala.csv",
+      "languages": [
+        "Kakkala",
+        "Malayalam",
+        "Tamil"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-kakkala.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 202,
+      "row_widths": {
+        "15": 202
+      },
+      "source_grammar_evidence_rows": 192,
+      "source_key_counts": {
+        "nair2013kakkala": 204
+      },
+      "source_keys": [
+        "nair2013kakkala"
+      ],
+      "tests": [
+        "tests/test_nair_kakkala_installer.py",
+        "tests/test_nair_kakkala_numerals_2017.py",
+        "tests/test_nair_kakkala_source.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 202,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 34,
+      "compiled_rows": 36,
+      "entry_key_count": 36,
+      "id": "20260927-nair-kani",
+      "importers": [
+        "data/other/forms/20260927-nair-kani.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-kani.csv",
+      "languages": [
+        "Kanikkaran"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-kani.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 36,
+      "row_widths": {
+        "15": 36
+      },
+      "source_grammar_evidence_rows": 34,
+      "source_key_counts": {
+        "nair2013kani": 36
+      },
+      "source_keys": [
+        "nair2013kani"
+      ],
+      "tests": [
+        "tests/test_nair_kani_2013.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 36,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 38,
+      "compiled_rows": 118,
+      "entry_key_count": 118,
+      "id": "20260927-nair-kurichiya",
+      "importers": [
+        "data/other/forms/20260927-nair-kurichiya.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-kurichiya.csv",
+      "languages": [
+        "Kurichiya",
+        "Malayalam"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-kurichiya.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 118,
+      "row_widths": {
+        "15": 118
+      },
+      "source_grammar_evidence_rows": 38,
+      "source_key_counts": {
+        "nair2013kurichiya": 118
+      },
+      "source_keys": [
+        "nair2013kurichiya"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 118,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 67,
+      "compiled_rows": 67,
+      "entry_key_count": 67,
+      "id": "20260927-nair-malamuthan",
+      "importers": [
+        "data/other/forms/20260927-nair-malamuthan.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-malamuthan.csv",
+      "languages": [
+        "Malamuthan"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-malamuthan.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 67,
+      "row_widths": {
+        "15": 67
+      },
+      "source_grammar_evidence_rows": 67,
+      "source_key_counts": {
+        "nair2013malamuthan": 67
+      },
+      "source_keys": [
+        "nair2013malamuthan"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 67,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 222,
+      "compiled_rows": 223,
+      "entry_key_count": 223,
+      "id": "20260927-nair-malaveda",
+      "importers": [
+        "data/other/forms/20260927-nair-malaveda.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-malaveda.csv",
+      "languages": [
+        "Malaveda"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-malaveda.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 223,
+      "row_widths": {
+        "15": 223
+      },
+      "source_grammar_evidence_rows": 222,
+      "source_key_counts": {
+        "nair2013malaveda": 223
+      },
+      "source_keys": [
+        "nair2013malaveda"
+      ],
+      "tests": [
+        "tests/test_nair_malaveda_installed.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 223,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 74,
+      "compiled_rows": 154,
+      "entry_key_count": 154,
+      "id": "20260927-nair-mannan",
+      "importers": [
+        "data/other/forms/20260927-nair-mannan.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-mannan.csv",
+      "languages": [
+        "Malayalam",
+        "Mannan"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-mannan.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 154,
+      "row_widths": {
+        "15": 154
+      },
+      "source_grammar_evidence_rows": 74,
+      "source_key_counts": {
+        "nair2013mannan": 154
+      },
+      "source_keys": [
+        "nair2013mannan"
+      ],
+      "tests": [
+        "tests/test_nair_mannan_installed.py",
+        "tests/test_nair_mannan_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 154,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 174,
+      "compiled_rows": 204,
+      "entry_key_count": 204,
+      "id": "20260927-nair-muduga",
+      "importers": [
+        "data/other/forms/raw_data/muduga_2022.py"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-muduga.csv",
+      "languages": [
+        "Malayalam",
+        "Muduga"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-muduga.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 204,
+      "row_widths": {
+        "15": 204
+      },
+      "source_grammar_evidence_rows": 174,
+      "source_key_counts": {
+        "nair2013muduga": 204
+      },
+      "source_keys": [
+        "nair2013muduga"
+      ],
+      "tests": [
+        "tests/test_kuriakose_muduga_2018.py",
+        "tests/test_muduga_2022.py",
+        "tests/test_nair_muduga_installed.py",
+        "tests/test_nair_muduga_installer.py",
+        "tests/test_nair_muduga_source.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 204,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 135,
+      "compiled_rows": 135,
+      "entry_key_count": 135,
+      "id": "20260927-nair-mullu-kurumba",
+      "importers": [
+        "data/other/forms/20260927-nair-mullu-kurumba.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-nair-mullu-kurumba.csv",
+      "languages": [
+        "Malayalam",
+        "Mullu Kurumba"
+      ],
+      "profiles": [
+        "data/other/forms/20260927-nair-mullu-kurumba.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 135,
+      "row_widths": {
+        "15": 135
+      },
+      "source_grammar_evidence_rows": 135,
+      "source_key_counts": {
+        "nair2013mullukurumba": 135
+      },
+      "source_keys": [
+        "nair2013mullukurumba"
+      ],
+      "tests": [
+        "tests/test_jeba_jennu_kurumba_2018.py",
+        "tests/test_jeba_mullu_numerals_2018.py",
+        "tests/test_kapp_alu_kurumba_1995.py",
+        "tests/test_nair_mullu_kurumba_installed.py",
+        "tests/test_nair_mullu_kurumba_proposal.py",
+        "tests/test_selvaraj_betta_kurumba_1996.py",
+        "tests/test_sil_kurumba_2012.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 135,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20220930-berger-grammar-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 400,
+      "compiled_rows": 648,
+      "entry_key_count": 370,
+      "id": "20260927-peterson-turi-grammar",
+      "importers": [
+        "data/other/forms/20260927-peterson-turi-grammar.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-peterson-turi-grammar.csv",
+      "languages": [
+        "Turi"
+      ],
+      "profiles": [
+        "conversion/peterson-turi-grammar.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 370,
+      "row_widths": {
+        "15": 370
+      },
+      "source_grammar_evidence_rows": 326,
+      "source_key_counts": {
+        "peterson2024turi": 437
+      },
+      "source_keys": [
+        "peterson2024turi"
+      ],
+      "tests": [
+        "tests/test_chakma_grammar_review_reconciliation.py",
+        "tests/test_form_grammar.py",
+        "tests/test_peterson_turi.py",
+        "tests/test_peterson_turi_revision2.py",
+        "tests/test_peterson_turi_revision3.py",
+        "tests/test_peterson_turi_revision4.py",
+        "tests/test_peterson_turi_whole_installed.py",
+        "tests/test_peterson_turi_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 370,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 400,
+      "compiled_rows": 648,
+      "entry_key_count": 32,
+      "id": "20260927-peterson-turi-historical",
+      "importers": [
+        "data/other/forms/20260927-peterson-turi-historical.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-peterson-turi-historical.csv",
+      "languages": [
+        "Turi"
+      ],
+      "profiles": [
+        "conversion/peterson-turi-historical.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 32,
+      "row_widths": {
+        "15": 32
+      },
+      "source_grammar_evidence_rows": 26,
+      "source_key_counts": {
+        "peterson2024turi": 32
+      },
+      "source_keys": [
+        "peterson2024turi"
+      ],
+      "tests": [
+        "tests/test_historical_languages.py",
+        "tests/test_peterson_turi.py",
+        "tests/test_peterson_turi_revision2.py",
+        "tests/test_peterson_turi_revision3.py",
+        "tests/test_peterson_turi_revision4.py",
+        "tests/test_peterson_turi_whole_installed.py",
+        "tests/test_peterson_turi_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 32,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 544,
+      "compiled_rows": 1665,
+      "entry_key_count": 18,
+      "id": "20260927-sil-koya-comparative",
+      "importers": [
+        "data/other/forms/20260927-sil-koya-comparative.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-sil-koya-comparative.csv",
+      "languages": [
+        "Gondi"
+      ],
+      "profiles": [
+        "conversion/sil-koya-comparative.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 18,
+      "row_widths": {
+        "15": 18
+      },
+      "source_grammar_evidence_rows": 9,
+      "source_key_counts": {
+        "devagnanavaram-et-al2021koya": 18
+      },
+      "source_keys": [
+        "devagnanavaram-et-al2021koya"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 18,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 544,
+      "compiled_rows": 1665,
+      "entry_key_count": 210,
+      "id": "20260927-sil-koya-narrative",
+      "importers": [
+        "data/other/forms/20260927-sil-koya-narrative.csv"
+      ],
+      "installed_file": "data/other/forms/20260927-sil-koya-narrative.csv",
+      "languages": [
+        "Gondi"
+      ],
+      "profiles": [
+        "conversion/sil-koya-narrative.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 210,
+      "row_widths": {
+        "15": 210
+      },
+      "source_grammar_evidence_rows": 205,
+      "source_key_counts": {
+        "devagnanavaram-et-al2021koya": 210
+      },
+      "source_keys": [
+        "devagnanavaram-et-al2021koya"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 210,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 2169,
+      "compiled_rows": 14139,
+      "entry_key_count": 12960,
+      "id": "20261025-cheung-ediv",
+      "importers": [
+        "data/other/forms/20261025-cheung-ediv.csv"
+      ],
+      "installed_file": "data/other/forms/20261025-cheung-ediv.csv",
+      "languages": [
+        "Asht",
+        "Av",
+        "Bactr",
+        "Bakht",
+        "Bal",
+        "Bashk",
+        "Chvar",
+        "Gazic",
+        "Gil",
+        "Gur",
+        "Ishk",
+        "JHam",
+        "Kavir",
+        "Khot",
+        "Khuns",
+        "Kumz",
+        "Kurd",
+        "Lasg",
+        "Lur",
+        "MPrs",
+        "Maz",
+        "Mj",
+        "Natz",
+        "Nayin",
+        "OPers",
+        "Orm",
+        "Oss",
+        "Par",
+        "Parth",
+        "Pers",
+        "Psht",
+        "Rosh",
+        "Sang",
+        "Sangs",
+        "Sar",
+        "Semn",
+        "Shgh",
+        "Shmz",
+        "Siv",
+        "Sogd",
+        "Soic",
+        "SorkhA",
+        "Taj",
+        "Tal",
+        "Tati",
+        "Tumsh",
+        "Vafsi",
+        "Wj",
+        "Wkh",
+        "X",
+        "Yazgh",
+        "Yghn",
+        "Yid",
+        "Zaza",
+        "ZorYzd",
+        "wne"
+      ],
+      "profiles": [
+        "conversion/cheung-ediv.txt",
+        "data/other/forms/20261025-cheung-ediv.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 12960,
+      "row_widths": {
+        "15": 12960
+      },
+      "source_grammar_evidence_rows": 2161,
+      "source_key_counts": {
+        "cheung2007ediv": 12960
+      },
+      "source_keys": [
+        "cheung2007ediv"
+      ],
+      "tests": [
+        "tests/test_cheung_ediv.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 12960,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1729,
+      "compiled_rows": 1946,
+      "entry_key_count": 1946,
+      "id": "20261025-kamioka-lari",
+      "importers": [
+        "data/other/forms/20261025-kamioka-lari.csv"
+      ],
+      "installed_file": "data/other/forms/20261025-kamioka-lari.csv",
+      "languages": [
+        "Lar"
+      ],
+      "profiles": [
+        "conversion/kamioka-lari.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1946,
+      "row_widths": {
+        "15": 1946
+      },
+      "source_grammar_evidence_rows": 1729,
+      "source_key_counts": {
+        "kamioka-yamada1979lari": 1946
+      },
+      "source_keys": [
+        "kamioka-yamada1979lari"
+      ],
+      "tests": [
+        "tests/test_kamioka_lari.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1946,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1333,
+      "compiled_rows": 1362,
+      "entry_key_count": 1362,
+      "id": "20261025-uesugi-oad",
+      "importers": [
+        "data/other/forms/20261025-uesugi-oad.csv"
+      ],
+      "installed_file": "data/other/forms/20261025-uesugi-oad.csv",
+      "languages": [
+        "Av"
+      ],
+      "profiles": [
+        "conversion/uesugi-oad.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1362,
+      "row_widths": {
+        "15": 1362
+      },
+      "source_grammar_evidence_rows": 1333,
+      "source_key_counts": {
+        "uesugi-catt2024oad": 1362
+      },
+      "source_keys": [
+        "uesugi-catt2024oad"
+      ],
+      "tests": [
+        "tests/test_uesugi_oad.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1362,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 40863,
+      "compiled_rows": 63992,
+      "entry_key_count": 63992,
+      "id": "20261231-callewaert-bhakti",
+      "importers": [
+        "data/other/forms/20261231-callewaert-bhakti.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-callewaert-bhakti.csv",
+      "languages": [
+        "Ar",
+        "Brj",
+        "OAw",
+        "OH",
+        "OP",
+        "Pers"
+      ],
+      "profiles": [
+        "conversion/callewaert-bhakti-donors.txt",
+        "conversion/callewaert-bhakti.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 63992,
+      "row_widths": {
+        "15": 63992
+      },
+      "source_grammar_evidence_rows": 40863,
+      "source_key_counts": {
+        "callewaert2009": 63992
+      },
+      "source_keys": [
+        "callewaert2009"
+      ],
+      "tests": [
+        "tests/test_callewaert_bhakti.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 63992,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 2478,
+      "compiled_rows": 2533,
+      "entry_key_count": 2532,
+      "id": "20261231-donegan-stampe-gutob",
+      "importers": [
+        "data/other/forms/20261231-donegan-stampe-gutob.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-donegan-stampe-gutob.csv",
+      "languages": [
+        "gu"
+      ],
+      "profiles": [
+        "conversion/mla-gutob.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 2532,
+      "row_widths": {
+        "15": 2532
+      },
+      "source_grammar_evidence_rows": 2473,
+      "source_key_counts": {
+        "DSGU": 2557
+      },
+      "source_keys": [
+        "DSGU"
+      ],
+      "tests": [
+        "tests/test_sil_gutob_gorum_2022.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 2532,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-pinnow-juang-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1888,
+      "compiled_rows": 1897,
+      "entry_key_count": 1896,
+      "id": "20261231-donegan-stampe-juang",
+      "importers": [
+        "data/other/forms/raw_data/pinnow_juang_1960.py"
+      ],
+      "installed_file": "data/other/forms/20261231-donegan-stampe-juang.csv",
+      "languages": [
+        "ju"
+      ],
+      "profiles": [
+        "conversion/mla-juang.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1896,
+      "row_widths": {
+        "15": 1896
+      },
+      "source_grammar_evidence_rows": 1887,
+      "source_key_counts": {
+        "DSJU": 1945
+      },
+      "source_keys": [
+        "DSJU"
+      ],
+      "tests": [
+        "tests/test_dalton_haldar_juang_1872.py",
+        "tests/test_dalton_juang_whole_recovery.py",
+        "tests/test_pinnow_juang_1960.py",
+        "tests/test_samuells_juang_1856.py",
+        "tests/test_samuells_juang_full_recovery.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1896,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-sil-korku-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 2855,
+      "compiled_rows": 2898,
+      "entry_key_count": 2897,
+      "id": "20261231-donegan-stampe-korku",
+      "importers": [
+        "data/other/forms/20261231-donegan-stampe-korku.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-donegan-stampe-korku.csv",
+      "languages": [
+        "ko"
+      ],
+      "profiles": [
+        "conversion/mla-korku.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 2897,
+      "row_widths": {
+        "15": 2897
+      },
+      "source_grammar_evidence_rows": 2855,
+      "source_key_counts": {
+        "DSKO": 2913
+      },
+      "source_keys": [
+        "DSKO"
+      ],
+      "tests": [
+        "tests/test_cust_norton_korku_1884.py",
+        "tests/test_norton_korku_expression_recovery.py",
+        "tests/test_norton_korku_full_recovery.py",
+        "tests/test_sil_korku_2021.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 2897,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1387,
+      "compiled_rows": 1401,
+      "entry_key_count": 1401,
+      "id": "20261231-donegan-stampe-remo",
+      "importers": [
+        "data/other/forms/20261231-donegan-stampe-remo.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-donegan-stampe-remo.csv",
+      "languages": [
+        "re"
+      ],
+      "profiles": [
+        "conversion/mla-remo.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1401,
+      "row_widths": {
+        "15": 1401
+      },
+      "source_grammar_evidence_rows": 1387,
+      "source_key_counts": {
+        "DSRE": 1446
+      },
+      "source_keys": [
+        "DSRE"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1401,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 5824,
+      "compiled_rows": 6000,
+      "entry_key_count": 6000,
+      "id": "20261231-donegan-stampe-sora",
+      "importers": [
+        "data/other/forms/20261231-donegan-stampe-sora.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-donegan-stampe-sora.csv",
+      "languages": [
+        "so"
+      ],
+      "profiles": [
+        "conversion/mla-sora.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 6000,
+      "row_widths": {
+        "15": 6000
+      },
+      "source_grammar_evidence_rows": 5824,
+      "source_key_counts": {
+        "DSSO": 6069
+      },
+      "source_keys": [
+        "DSSO"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 6000,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 3110,
+      "compiled_rows": 6279,
+      "entry_key_count": 6279,
+      "id": "20261231-gta-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-gta-living.csv",
+      "languages": [
+        "gt"
+      ],
+      "profiles": [
+        "conversion/munda-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 6279,
+      "row_widths": {
+        "15": 6279
+      },
+      "source_grammar_evidence_rows": 3110,
+      "source_key_counts": {
+        "living-gta2026": 6441
+      },
+      "source_keys": [
+        "living-gta2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 6279,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 5436,
+      "compiled_rows": 7518,
+      "entry_key_count": 7518,
+      "id": "20261231-gutob-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-gutob-living.csv",
+      "languages": [
+        "gu"
+      ],
+      "profiles": [
+        "conversion/munda-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 7518,
+      "row_widths": {
+        "15": 7518
+      },
+      "source_grammar_evidence_rows": 5436,
+      "source_key_counts": {
+        "living-gutob2026": 10394
+      },
+      "source_keys": [
+        "living-gutob2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_sil_gutob_gorum_2022.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 7518,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 2850,
+      "compiled_rows": 2856,
+      "entry_key_count": 2856,
+      "id": "20261231-ho-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-ho-living.csv",
+      "languages": [
+        "ho"
+      ],
+      "profiles": [
+        "conversion/munda-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 2856,
+      "row_widths": {
+        "15": 2856
+      },
+      "source_grammar_evidence_rows": 2850,
+      "source_key_counts": {
+        "living-ho2026": 3437
+      },
+      "source_keys": [
+        "living-ho2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 2856,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260813-ali-kobayashi-brahui-audit.csv",
+        "data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1,
+      "compiled_rows": 3517,
+      "entry_key_count": 3517,
+      "id": "20261231-kobayashi-kherwarian",
+      "importers": [
+        "data/other/forms/raw_data/ali_kobayashi_brahui.py",
+        "data/other/forms/raw_data/munda_proto_kherwarian_1968.py"
+      ],
+      "installed_file": "data/other/forms/20261231-kobayashi-kherwarian.csv",
+      "languages": [
+        "ho",
+        "mu",
+        "sa"
+      ],
+      "profiles": [
+        "conversion/kobayashi-kherwarian.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 3517,
+      "row_widths": {
+        "15": 3517
+      },
+      "source_grammar_evidence_rows": 1,
+      "source_key_counts": {
+        "kobayashi2003kherwarian": 3523
+      },
+      "source_keys": [
+        "kobayashi2003kherwarian"
+      ],
+      "tests": [
+        "tests/test_ali_kobayashi_brahui.py",
+        "tests/test_munda_proto_kherwarian_1968.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 3517,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-sil-korku-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 2,
+      "compiled_rows": 68,
+      "entry_key_count": 68,
+      "id": "20261231-korku-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-korku-living.csv",
+      "languages": [
+        "ko"
+      ],
+      "profiles": [
+        "conversion/munda-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 68,
+      "row_widths": {
+        "15": 68
+      },
+      "source_grammar_evidence_rows": 2,
+      "source_key_counts": {
+        "living-korku2026": 69
+      },
+      "source_keys": [
+        "living-korku2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_cust_norton_korku_1884.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_norton_korku_expression_recovery.py",
+        "tests/test_norton_korku_full_recovery.py",
+        "tests/test_sil_korku_2021.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 68,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1411,
+      "compiled_rows": 1915,
+      "entry_key_count": 1915,
+      "id": "20261231-macalister-jaipuri",
+      "importers": [
+        "data/other/forms/20261231-macalister-jaipuri.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-macalister-jaipuri.csv",
+      "languages": [
+        "Brj",
+        "dhundari_badagaon",
+        "dhundari_bamore",
+        "mewari_dholpura",
+        "mewati_akera"
+      ],
+      "profiles": [
+        "conversion/cdial.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1915,
+      "row_widths": {
+        "15": 1915
+      },
+      "source_grammar_evidence_rows": 1411,
+      "source_key_counts": {
+        "macalister1898": 1915
+      },
+      "source_keys": [
+        "macalister1898"
+      ],
+      "tests": [
+        "tests/test_macalister_jaipuri_1898.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1915,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 334,
+      "compiled_rows": 1304,
+      "entry_key_count": 1304,
+      "id": "20261231-mahapatra-gta",
+      "importers": [
+        "data/other/forms/20261231-mahapatra-gta.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-mahapatra-gta.csv",
+      "languages": [
+        "gt"
+      ],
+      "profiles": [
+        "conversion/mahapatra-gta.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1304,
+      "row_widths": {
+        "15": 1304
+      },
+      "source_grammar_evidence_rows": 333,
+      "source_key_counts": {
+        "mahapatra-gta-ms": 1308
+      },
+      "source_keys": [
+        "mahapatra-gta-ms"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1304,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 3060,
+      "compiled_rows": 3137,
+      "entry_key_count": 3137,
+      "id": "20261231-maniku-dhivehi",
+      "importers": [
+        "data/other/forms/20261231-maniku-dhivehi.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-maniku-dhivehi.csv",
+      "languages": [
+        "Ar",
+        "Eng",
+        "H",
+        "Md",
+        "OMd",
+        "Pers",
+        "Port",
+        "Tamil"
+      ],
+      "profiles": [
+        "conversion/maniku-dhivehi.txt",
+        "conversion/maniku-donors.txt",
+        "data/other/forms/20261231-maniku-dhivehi.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 3137,
+      "row_widths": {
+        "15": 3137
+      },
+      "source_grammar_evidence_rows": 3060,
+      "source_key_counts": {
+        "maniku2000": 3137
+      },
+      "source_keys": [
+        "maniku2000"
+      ],
+      "tests": [
+        "tests/test_maniku_dhivehi_2000.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 3137,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Survey wordlists or comparative tables"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1243,
+      "compiled_rows": 1262,
+      "entry_key_count": 1262,
+      "id": "20261231-minegishi-santali",
+      "importers": [
+        "data/other/forms/raw_data/santali_cluster_2010.py"
+      ],
+      "installed_file": "data/other/forms/20261231-minegishi-santali.csv",
+      "languages": [
+        "sa"
+      ],
+      "profiles": [
+        "conversion/minegishi-santali.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1262,
+      "row_widths": {
+        "15": 1262
+      },
+      "source_grammar_evidence_rows": 1243,
+      "source_key_counts": {
+        "minegishi2001santali": 1265
+      },
+      "source_keys": [
+        "minegishi2001santali"
+      ],
+      "tests": [
+        "tests/test_santali_cluster_2010.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1262,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv",
+        "data/other/forms/raw_data/20260828-pinnow-munda-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 371,
+      "compiled_rows": 4313,
+      "entry_key_count": 260,
+      "id": "20261231-munda-etyma",
+      "importers": [
+        "data/other/forms/raw_data/munda_proto_kherwarian_1968.py",
+        "data/other/forms/raw_data/pinnow_munda_1959.py",
+        "data/other/forms/raw_data/sheth_etyma.py"
+      ],
+      "installed_file": "data/other/forms/20261231-munda-etyma.csv",
+      "languages": [
+        "PMu"
+      ],
+      "profiles": [
+        "conversion/munda-proto-kherwarian.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 260,
+      "row_widths": {
+        "15": 260
+      },
+      "source_grammar_evidence_rows": 260,
+      "source_key_counts": {
+        "pinnow1959versuch": 260,
+        "stampe1985etyma": 257
+      },
+      "source_keys": [
+        "pinnow1959versuch",
+        "stampe1985etyma"
+      ],
+      "tests": [
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_munda.py",
+        "tests/test_munda_batch_2026.py",
+        "tests/test_munda_etyma_1985.py",
+        "tests/test_munda_proto_kherwarian_1968.py",
+        "tests/test_pinnow_munda_1959.py",
+        "tests/test_sheth_etyma.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 260,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260817-nagaraja-nihali-wiktionary-audit.csv",
+        "data/other/forms/raw_data/20260828-sil-korku-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 0,
+      "compiled_rows": 2493,
+      "entry_key_count": 2493,
+      "id": "20261231-nagaraja-korku",
+      "importers": [
+        "data/other/forms/20261231-nagaraja-korku.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-nagaraja-korku.csv",
+      "languages": [
+        "ko"
+      ],
+      "profiles": [
+        "conversion/nagaraja-korku.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 2493,
+      "row_widths": {
+        "15": 2493
+      },
+      "source_grammar_evidence_rows": 0,
+      "source_key_counts": {
+        "nagaraja1999korku": 2558
+      },
+      "source_keys": [
+        "nagaraja1999korku"
+      ],
+      "tests": [
+        "tests/test_cust_norton_korku_1884.py",
+        "tests/test_norton_korku_expression_recovery.py",
+        "tests/test_norton_korku_full_recovery.py",
+        "tests/test_sil_korku_2021.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 2493,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Survey wordlists or comparative tables"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv",
+        "data/other/forms/raw_data/20260828-pinnow-munda-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 12,
+      "compiled_rows": 2826,
+      "entry_key_count": 2826,
+      "id": "20261231-orissa-munda",
+      "importers": [
+        "data/other/forms/raw_data/munda_proto_kherwarian_1968.py",
+        "data/other/forms/raw_data/pinnow_munda_1959.py"
+      ],
+      "installed_file": "data/other/forms/20261231-orissa-munda.csv",
+      "languages": [
+        "go",
+        "gt",
+        "gu",
+        "ho",
+        "ju",
+        "kh",
+        "mu",
+        "re",
+        "sa",
+        "so"
+      ],
+      "profiles": [
+        "conversion/orissa-munda.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 2826,
+      "row_widths": {
+        "15": 2826
+      },
+      "source_grammar_evidence_rows": 12,
+      "source_key_counts": {
+        "anand2002savara": 255,
+        "gopalakrishnan2002bonda": 255,
+        "mukherjee2002gadaba": 253,
+        "rajendran2002juang": 264,
+        "rajendran2002kharia": 250,
+        "senkuttuvan2002parengi": 264,
+        "suresh2002bhumij": 261,
+        "suresh2002ho": 262,
+        "suresh2002mundari": 247,
+        "suresh2002santali": 252,
+        "vedamanickam2002didei": 263
+      },
+      "source_keys": [
+        "anand2002savara",
+        "gopalakrishnan2002bonda",
+        "mukherjee2002gadaba",
+        "rajendran2002juang",
+        "rajendran2002kharia",
+        "senkuttuvan2002parengi",
+        "suresh2002bhumij",
+        "suresh2002ho",
+        "suresh2002mundari",
+        "suresh2002santali",
+        "vedamanickam2002didei"
+      ],
+      "tests": [
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_munda.py",
+        "tests/test_munda_batch_2026.py",
+        "tests/test_munda_etyma_1985.py",
+        "tests/test_munda_proto_kherwarian_1968.py",
+        "tests/test_pinnow_munda_1959.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 2826,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 0,
+      "compiled_rows": 525,
+      "entry_key_count": 525,
+      "id": "20261231-osada-turi",
+      "importers": [
+        "data/other/forms/20261231-osada-turi.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-osada-turi.csv",
+      "languages": [
+        "Turi"
+      ],
+      "profiles": [
+        "conversion/osada-turi.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 525,
+      "row_widths": {
+        "15": 525
+      },
+      "source_grammar_evidence_rows": 0,
+      "source_key_counts": {
+        "osada1991turi": 525
+      },
+      "source_keys": [
+        "osada1991turi"
+      ],
+      "tests": [
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 525,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 4486,
+      "compiled_rows": 7295,
+      "entry_key_count": 7290,
+      "id": "20261231-peterson-kharia",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-peterson-kharia.csv",
+      "languages": [
+        "kh"
+      ],
+      "profiles": [
+        "conversion/peterson-kharia.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 7290,
+      "row_widths": {
+        "15": 7290
+      },
+      "source_grammar_evidence_rows": 4483,
+      "source_key_counts": {
+        "PKED": 7400
+      },
+      "source_keys": [
+        "PKED"
+      ],
+      "tests": [
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_kharia_mla_2004.py",
+        "tests/test_peterson_turi.py",
+        "tests/test_peterson_turi_revision2.py",
+        "tests/test_peterson_turi_revision3.py",
+        "tests/test_peterson_turi_revision4.py",
+        "tests/test_peterson_turi_whole_installed.py",
+        "tests/test_peterson_turi_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 7290,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 15059,
+      "compiled_rows": 15325,
+      "entry_key_count": 15325,
+      "id": "20261231-raverty-pashto",
+      "importers": [
+        "data/other/forms/20261231-raverty-pashto.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-raverty-pashto.csv",
+      "languages": [
+        "Psht"
+      ],
+      "profiles": [
+        "conversion/raverty-pashto.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 15325,
+      "row_widths": {
+        "15": 15325
+      },
+      "source_grammar_evidence_rows": 15059,
+      "source_key_counts": {
+        "raverty1867": 15325
+      },
+      "source_keys": [
+        "raverty1867"
+      ],
+      "tests": [
+        "tests/test_raverty_pashto_1867.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 15325,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 943,
+      "compiled_rows": 950,
+      "entry_key_count": 950,
+      "id": "20261231-remo-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-remo-living.csv",
+      "languages": [
+        "re"
+      ],
+      "profiles": [
+        "conversion/munda-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 950,
+      "row_widths": {
+        "15": 950
+      },
+      "source_grammar_evidence_rows": 943,
+      "source_key_counts": {
+        "living-remo2026": 957
+      },
+      "source_keys": [
+        "living-remo2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 950,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Survey wordlists or comparative tables"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 474,
+      "compiled_rows": 480,
+      "entry_key_count": 480,
+      "id": "20261231-santali-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py",
+        "data/other/forms/raw_data/santali_cluster_2010.py"
+      ],
+      "installed_file": "data/other/forms/20261231-santali-living.csv",
+      "languages": [
+        "sa"
+      ],
+      "profiles": [
+        "conversion/santali-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 480,
+      "row_widths": {
+        "15": 480
+      },
+      "source_grammar_evidence_rows": 474,
+      "source_key_counts": {
+        "living-santali2026": 485
+      },
+      "source_keys": [
+        "living-santali2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_santali_cluster_2010.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 480,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 7320,
+      "compiled_rows": 17881,
+      "entry_key_count": 17881,
+      "id": "20261231-sen-bengali",
+      "importers": [
+        "data/other/forms/20261231-sen-bengali.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-sen-bengali.csv",
+      "languages": [
+        "Ar",
+        "Eng",
+        "Fr",
+        "H",
+        "MB",
+        "OB",
+        "Or",
+        "Pers",
+        "Port",
+        "Tr"
+      ],
+      "profiles": [
+        "conversion/sen-bengali-donors.txt",
+        "conversion/sen-bengali.txt",
+        "data/other/forms/20261231-sen-bengali.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 17881,
+      "row_widths": {
+        "15": 17881
+      },
+      "source_grammar_evidence_rows": 7320,
+      "source_key_counts": {
+        "sen1971bengali": 17881
+      },
+      "source_keys": [
+        "sen1971bengali"
+      ],
+      "tests": [
+        "tests/test_sen_bengali.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 17881,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 368,
+      "compiled_rows": 8340,
+      "entry_key_count": 8340,
+      "id": "20261231-sircar-ieg",
+      "importers": [
+        "data/other/forms/20261231-sircar-ieg.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-sircar-ieg.csv",
+      "languages": [
+        "Ar",
+        "B",
+        "Bactr",
+        "G",
+        "Gk",
+        "H",
+        "Kannada",
+        "M",
+        "Malayalam",
+        "Mth",
+        "OPers",
+        "Or",
+        "P",
+        "Pa",
+        "Pers",
+        "Pk",
+        "Rj",
+        "Si",
+        "Sk",
+        "Tamil",
+        "Telugu",
+        "cam"
+      ],
+      "profiles": [
+        "conversion/sircar-ieg-vernacular.txt",
+        "conversion/sircar-ieg.txt",
+        "data/other/forms/20261231-sircar-ieg.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 8340,
+      "row_widths": {
+        "15": 8340
+      },
+      "source_grammar_evidence_rows": 368,
+      "source_key_counts": {
+        "sircar1966ieg": 8340
+      },
+      "source_keys": [
+        "sircar1966ieg"
+      ],
+      "tests": [
+        "tests/test_sircar_ieg.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 8340,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 1204,
+      "compiled_rows": 1303,
+      "entry_key_count": 1303,
+      "id": "20261231-sora-living",
+      "importers": [
+        "data/other/forms/raw_data/kharia_living.py"
+      ],
+      "installed_file": "data/other/forms/20261231-sora-living.csv",
+      "languages": [
+        "so"
+      ],
+      "profiles": [
+        "conversion/munda-living.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 1303,
+      "row_widths": {
+        "15": 1303
+      },
+      "source_grammar_evidence_rows": 1204,
+      "source_key_counts": {
+        "living-sora2026": 1323
+      },
+      "source_keys": [
+        "living-sora2026"
+      ],
+      "tests": [
+        "tests/test_birhor_living_preparation.py",
+        "tests/test_birhor_living_whole_source.py",
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_kharia_living.py",
+        "tests/test_kharia_living_whole_installed.py",
+        "tests/test_kharia_living_whole_proposal.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 1303,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 27144,
+      "compiled_rows": 27305,
+      "entry_key_count": 27305,
+      "id": "20261231-turner-nepali",
+      "importers": [
+        "data/other/forms/20261231-turner-nepali.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-turner-nepali.csv",
+      "languages": [
+        "N"
+      ],
+      "profiles": [
+        "conversion/cdial.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 27305,
+      "row_widths": {
+        "15": 27305
+      },
+      "source_grammar_evidence_rows": 27144,
+      "source_key_counts": {
+        "turner1931": 27305
+      },
+      "source_keys": [
+        "turner1931"
+      ],
+      "tests": [
+        "tests/test_turner_nepali_1931.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 27305,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

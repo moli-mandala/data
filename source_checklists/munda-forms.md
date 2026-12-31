@@ -1,24 +1,24 @@
 # Source ingestion checklist — munda-forms
 
 - Installed input: `data/munda/forms.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
-- Installed rows: 1223
-- Compiled rows carrying this unit's citation keys: 14799
-- Input rows with checked grammatical evidence: 438
-- Compiled rows with canonical grammatical tags: 10657
-- Source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CDSE, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, DSRE, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt
+- Installed rows: 1074
+- Compiled rows carrying this unit's citation keys: 29293
+- Input rows with checked grammatical evidence: 386
+- Compiled rows with canonical grammatical tags: 22318
+- Source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CDSE, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, DSRE, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt; 1223 installed records
+- [x] 1. Establish the source and scope — source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt; 1074 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/munda/rau_2019.csv
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 13 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'8': 1223}; blank forms 0
-- [x] 6. Parse structured linguistic information — 438 input rows carry checked grammatical evidence; 10657 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'8': 1074}; blank forms 0
+- [x] 6. Parse structured linguistic information — 386 input rows carry checked grammatical evidence; 22318 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/house.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1223 installed records; 14799 compiled citation attestations.
+- Counts: 1074 installed records; 29293 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/house.txt`.
@@ -257,6 +257,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
@@ -296,9 +300,9 @@ is retained as an `unlinked` node.
   a form list.
 - [x] Strip successfully parsed labels from `Gloss`/`Notes`; retain unrecognized prose unchanged.
 - [x] If a genuinely new canonical tag is needed:
-  - add/normalize it in `tags.py`;
-  - add tests showing extraction and false-positive avoidance;
-  - synchronize `../jambu-static/src/lib/tags.ts` and any category lists.
+  - add it to `cldf/tags.csv` with the name and group that the site shows (the site itself needs no
+    change), and normalize the source's abbreviations for it in `tags.py`;
+  - add tests showing extraction and false-positive avoidance.
 - [x] Do not emit redundant relationship tags such as retired `inherited`; inheritance and
   borrowing live in graph edges.
 - [x] Parse register/style labels (`poetic`, `archaic`, `colloquial`, `honorific`, etc.) as tags.
@@ -539,15 +543,11 @@ comparison text must not become ancestry.
   - one or more app entries that demonstrate the result.
 - [x] Do not commit, push, publish a release, or deploy merely because the ingest is complete;
   those require an explicit request.
-- [x] When shipping is requested:
-  - update `../jambu-static/src/lib/changelog.ts`, including real language and reference IDs;
-  - rebuild `.dbwork/jambu.db` from the final committed CLDF;
-  - bump `../jambu-static/src/lib/dbMeta.ts` (`DB_VERSION` and approximate byte count) so browsers
-    do not retain the previous database;
-  - upload `.dbwork/jambu.db` as `jambu.db` on a fresh `jambu` GitHub release;
-  - push the intended data/frontend commits;
-  - verify the deployed asset, application load, representative entry, and non-prerendered entry
-    path.
+- [x] When shipping is requested, follow "Shipping to prod" in `AGENTS.md`:
+  - with the change of `data-version.json`, update the site's `src/lib/changelog.ts`, including
+    real language and reference IDs;
+  - once the site is live, verify application load, representative entry, and non-prerendered
+    entry path.
 
 ## Source-type addenda
 

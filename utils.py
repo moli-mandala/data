@@ -1,3 +1,5 @@
+import unidecode
+
 # data files -> transcription conversion filess
 mapping = {
     'zoller-linguistic-data': 'zoller-2023',  # Heterogeneous comparative transcriptions: preserve.
@@ -191,3 +193,8 @@ change = {
     'Urdu': 'H',
     'Pashto': 'Psht',
 }
+
+
+def language_code(label):
+    """The code that a source's language label has in cldf/languages.csv or cldf/dialects.csv."""
+    return unidecode.unidecode(change.get(label, label)).replace(".", "")
