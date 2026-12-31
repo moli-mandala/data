@@ -63,6 +63,10 @@ GRAMMATICAL_TAGS = {
     "Sauji-noun-class-1", "Sauji-noun-class-2", "Sauji-noun-class-3",
     "Sauji-verb-class-1", "Sauji-verb-class-2", "Sauji-verb-class-3",
     "Sauji-verb-class-4",
+    # Raverty's nine declensions of the Pashto noun (his Grammar; named after each noun of his dictionary).
+    "Pashto-noun-class-1", "Pashto-noun-class-2", "Pashto-noun-class-3",
+    "Pashto-noun-class-4", "Pashto-noun-class-5", "Pashto-noun-class-6",
+    "Pashto-noun-class-7", "Pashto-noun-class-8", "Pashto-noun-class-9",
     # Additional lexical subclasses used by rich dictionary importers.
     "determiner", "discourse-marker", "auxiliary", "negator", "mood-marker", "relative",
     "honorific", "formal", "informal", "inclusive", "exclusive", "near-future",

@@ -1091,6 +1091,22 @@ as second proposals). Verbs and nouns of the Wiktionary layer that are formed fr
 to it with a `derived` link. The decisions are the tables in
 `data/other/params/raw_data/piir_links_2026/`, and its `build.py` writes everything else.
 
+#### Raverty's Pashto dictionary (1867)
+
+`data/other/forms/20261231-raverty-pashto.csv` has 15,325 rows from the 10,584 headwords of H. G.
+Raverty's *Dictionary of the Puk'hto, Pus'hto, or Language of the Afghans* (second edition). The text
+is the digital edition of the Digital South Asia Library, used with permission via the SARVA project.
+Its Pashto spelling was compared with the romanisation throughout, and 591 repairs, most of them read
+on the page images, are listed in `corrections.csv`. Plurals, feminines and verb forms that follow a rule
+have no row; the audit lists them. Phrases are entry texts. The labels W. and E. are the dialects
+`raverty-western` and `raverty-eastern`, and his nine declensions the tags `Pashto-noun-class-1` to
+`-9`. The letter in the margin that names a word's origin gives the loan tags, except HI (found in Urdu
+as well as in Pashto). 342 words are linked: to the Proto-Iranian roots under which Cheung quotes them, to
+the CDIAL entries in which Turner names them as loans, or to a Sanskrit word that Raverty names. Regenerate
+with `make ingest SOURCE=20261231-raverty-pashto`. See the
+[package notes](data/other/forms/raw_data/raverty_pashto_1867/README.md) and the
+[review](source_checklists/20261231-raverty-pashto-review.md).
+
 #### DBIA
 
 `data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian
