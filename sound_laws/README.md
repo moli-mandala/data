@@ -10,12 +10,13 @@ lists each word that does not come out right, with its reason or as unexplained.
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
 | `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
+| `burushaski.laws` | Proto-Burushaski to the dialects of Hunza, Nager and Yasin, tested on the words of Berger's dictionary (1998) |
 | `exceptions.csv` | reasons for single words |
 
-The old words are the headwords of the entries. Many of the Proto-Munda ones and some of the Proto-Dravidian ones are
-Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so that a good fit proves
-less there than for Old Indo-Aryan. Most words of Santali, Mundari, Ho and Korwa stand under a Proto-Kherwarian entry,
-and are tested on the Proto-Munda one above it.
+The old words are the headwords of the entries. All Proto-Burushaski ones, many of the Proto-Munda ones and some of the
+Proto-Dravidian ones are Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so
+that a good fit proves less there than for Old Indo-Aryan. Most words of Santali, Mundari, Ho and Korwa stand under a
+Proto-Kherwarian entry, and are tested on the Proto-Munda one above it.
 
 `sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
 is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
@@ -23,7 +24,8 @@ whatever is irregular is listed as such. For the laws of another language those 
 
 ## How a law is written
 
-    %lang H = mia pkt nia central             groups that a language belongs to, for the third field of a law
+    %lang H = mia pkt nia central             groups that a language belongs to, for the third field of a law; its name is
+                                              the ID in cldf/languages.csv, that of a dialect the ID in cldf/dialects.csv
     %stage mia | Old to Middle Indo-Aryan | about 600 BCE to 1 CE
     class K = {k g ŋ} ; velars                a class of sounds of your own
     %sound j = glide palatal voiced           what a letter stands for, where that is not the usual thing
@@ -90,8 +92,9 @@ brackets leave a sound open. The site reads such a form as the Proto-Dravidian r
 laws give a word of the most languages. If that is the wrong one, a row here corrects it. An entry is not tested if it has a
 cited word at its head, or a form without a vowel of its own (*\*mVk-*).
 
-The laws of the last stage of `dravidian.laws`, `cut`, only end the comparison after the root. They are no sound changes, so
-the pages of words do not name them among the laws that changed a word.
+The laws of a stage called `cut`, the last one, only leave out what is not compared: in `dravidian.laws` all that comes after
+the root, in `burushaski.laws` the hyphen that stands for a prefix or an ending. They are no sound changes, so the pages of
+words do not name them among the laws that changed a word.
 
 ## Another language
 

@@ -36,8 +36,11 @@ def test_laws_can_be_told_apart_and_belong_to_known_languages(path):
     ids = [law[0] for law in laws + irregular]
     assert laws and len(ids) == len(set(ids))
     known = set(groups).union(*groups.values())
-    with (ROOT / "cldf/languages.csv").open(encoding="utf-8", newline="") as stream:
-        assert set(groups) <= {row["ID"] for row in csv.DictReader(stream)}
+    in_the_data = set()
+    for table in ("languages", "dialects"):
+        with (ROOT / f"cldf/{table}.csv").open(encoding="utf-8", newline="") as stream:
+            in_the_data.update(row["ID"] for row in csv.DictReader(stream))
+    assert set(groups) <= in_the_data
     for id_, name, languages, *_ in laws + irregular:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", id_) and name, id_
         assert {word.lstrip("-") for word in languages.split()} <= known, id_
