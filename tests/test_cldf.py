@@ -279,8 +279,11 @@ def test_cross_family_descendants_are_borrowings():
         child_clade = clades.get(row["Language_ID"])
         origin_clade = clades.get(origin["Language_ID"])
         dravidian_loan = child_clade in dravidian and origin["Language_ID"] != "PDr"
+        # Proto-Indo-Iranian is shown with Old Indo-Aryan, but it is the common ancestor of both
+        # branches: an Iranian word under it is inherited.
         ia_loan = (
-            (origin_clade in indo_aryan or origin["Language_ID"] in evidenced_indo_aryan_languages)
+            origin["Language_ID"] != "Indo-ir"
+            and (origin_clade in indo_aryan or origin["Language_ID"] in evidenced_indo_aryan_languages)
             and child_clade not in indo_aryan
             and row["Language_ID"] not in evidenced_indo_aryan_languages
         )
