@@ -10,13 +10,13 @@ earliest text it is cited from. Both tables are edited by hand.
 | column | content |
 |---|---|
 | `ID` | short name, for example `rigveda` or `inscription-kudal-1` |
-| `Title`, `Author` | |
-| `Language_ID` | the language that Jambu files the text's words under |
+| `Title`, `Author` | in the romanisation of Turner's dictionary for all languages: *r̥* and *ṁ*. Tamil names follow the Tamil Lexicon (*Kampaṉ*, *Tirukkuṟaḷ*), those of modern authors their own spelling. The site lists the texts by these |
+| `Language_ID` | the language of the text, by its ID in `cldf/languages.csv`. In the *Dictionary of Bhakti* and in Sen, whose entries have words of several languages, a citation counts only for the words of this language |
 | `Kind` | `text`, `commentary`, `inscription`, `grammar`, `lexicon`, `poetics`; `corpus` for a collection that is cited as one, such as the Khotan Dharmapada; `genre` for a sign that names a kind of text, such as *Kāv.* for "Kāvya" |
 | `From`, `To` | the years between which the text was written, as the source of the date gives them. Years before the common era are negative, and there is no year 0: "8th to 6th century BCE" is −800 to −501, "5th century" is 401 to 500 |
 | `Circa` | `c.` if the source gives a single year as approximate |
 | `Date_Source` | the work that the date comes from, with its page: `winternitz1963[53]`. Its key is in `cldf/sources.bib` |
-| `Note` | why the text has this date, or none |
+| `Note` | why the text has this date, or none. The site prints it on the text's page, so it has to make sense there |
 
 Rules for dates:
 
@@ -36,7 +36,7 @@ Rules for dates:
 | column | content |
 |---|---|
 | `Source` | the dictionary, as its key in `cldf/sources.bib` |
-| `Siglum` | the sign as the dictionary's citations have it. `*` means every word of the source |
+| `Siglum` | the sign as the dictionary's citations have it. `*` means every word that has this source, be it the first or a later one in its `Source` cell |
 | `Text_ID` | the text. Blank if the sign does not name one, and then the note says what it is: a modern handbook, a journal, an inscription that cannot be identified |
 | `Language_ID` | only with `*`: the rule holds for the words of this language |
 | `Note` | |
@@ -70,6 +70,16 @@ each of them.
 | Sen, Old and Middle Bengali | all | `sen_bengali_1971/records.csv` |
 | Gandhari.org | all | `20260805-gandhari-org-audit.csv` |
 | Sircar, inscriptions | those with a reference to a dated corpus | `sircar_ieg_1966/audit.csv` |
-| Shackle, *A Guru Nanak Glossary*; Paranavitana, *Sigiri Graffiti*; Andersen on Asoka; the *Old Avestan Dictionary*; CDIAL's Asokan, Niya, Kharoṣṭhī and Khotan Dharmapada words | all | one text for all words of the source, or of one language in it |
+| Uchida and Rajapurohit, *Kannada–English Etymological Dictionary* | those that it quotes from a text, some 1,200 | the `Source` cell of the word: `keed-pb[Pb.10.76]` after the dictionary's own key. Each such key has a line with `*` |
+| Shackle, *A Guru Nanak Glossary*; Paranavitana, *Sigiri Graffiti*; Andersen on Asoka; the *Old Avestan Dictionary*; CDIAL's Asokan, Niya, Kharoṣṭhī and Khotan Dharmapada words; DEDR's words of the Pampa-Bhārata, the *Bhāṣākauṭalīyam* and the Old Telugu inscriptions; Maniku's Old Dhivehi; Cheung's Old Persian | all | one text for all words of the source, or of one language in it |
 
-`sigla.csv` also has the signs of the Pali Text Society's dictionary, whose import is not finished.
+`sigla.csv` also has the signs of dictionaries whose import is not finished: the Pali Text Society's
+(`rhysdavids1921`), Kittel's Kannada dictionary (`kittel1968`), Grierson's Kashmiri dictionary
+(`grierson1932kashmiri`), the *Tamil Lexicon* (`madras-tamil-lexicon`), Gundert's Malayalam dictionary
+(`gundert1872`), Praharaj's Odia dictionary (`praharaj1931`) and Mewaram's Sindhi dictionary (`mewaram1910`).
+Texts that only these cite have no words yet.
+
+One citation in seven of the *Tamil Lexicon* names a commentary or an editor's note, not the text: `பரிபா.
+5, 11, உரை` is Parimēlaḻakar's commentary, some eight hundred years younger than the Paripāṭal. Its signs
+therefore keep the word that says so (`பரிபா. உரை`, `திவ். வ்யா.`, `சிலப். அரும்.`), and those that end in
+`குறிப்பு`, a modern editor's note, name no text.

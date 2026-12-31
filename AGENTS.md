@@ -66,6 +66,13 @@ by `make all`. The stages, for when you need to run one by hand:
    years of the earliest such text) and `cldf/texts.csv`, from the citations of the dictionaries and
    the hand-edited tables of signs and dates in `data/texts/`. See `data/texts/README.md`, also for
    how an importer hands over its citations. Reads the word tables and writes nothing else.
+5c. `concepts.py` — `cldf/concepts.csv` and `cldf/form_concepts.csv`: the Concepticon meanings that
+   the glosses are matched with by their spelling (pysem). `gloss_homonyms.py` corrects this for the
+   English words with several meanings that are listed in the hand-edited `gloss_homonyms.tsv`: it
+   tells the insect 'fly' from 'to fly' by the rest of the gloss, the word's relatives, its tags, its
+   source and similar words. When a meaning on the site holds words that belong to another one, add
+   or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
+   the finished `edges.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
    except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
@@ -78,6 +85,9 @@ by `make all`. The stages, for when you need to run one by hand:
    `sound_chains.csv`. Loans are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
 
 Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly.
+
+`sound_laws/` is not part of the pipeline: the site runs these laws itself, in the reader's browser, on its page
+*Sound laws* and on the pages of words. `sound_laws/README.md` says how they are written.
 
 ## Importers, scratch, and research passes
 
@@ -149,6 +159,11 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
   to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
   turns any other such `reflex` link into `borrowed`. Settle a set in that table, not in a sidecar.
+- Proto-forms that Jambu proposes itself live in `data/reconstructions/<family>.csv` and count only once
+  Aryaman has accepted them there (`Decision`). `reconstructions.py install` then writes them into a
+  source of their own and links their words. Never add one to a published source; `Decision` holds
+  only what Aryaman answered. `unify_cldf.py` heads the entry with an accepted form and keeps a
+  published one below it as a variant (Aryaman's decision, 2026-12-31).
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

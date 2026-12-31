@@ -1082,6 +1082,22 @@ CORE_REVIEW_FILES = {
     },
 }
 
+CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
+    "importers": ["data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/parse.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/rows.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/cdial.py"],
+    "audits": ["data/other/forms/raw_data/grierson_kashmiri_1932/audit.jsonl.gz",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/corrections.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/cdial-links.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/sample-review.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/report.json"],
+    "tests": ["tests/test_koshur_1932.py"],
+    "profiles": ["conversion/grierson-kashmiri.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',
@@ -1115,6 +1131,19 @@ CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/ra
                          'profiles': ['conversion/sil-dhurwa-2021.txt'],
                          'addenda': ['Survey wordlists or comparative tables', 'OCR-heavy source']}})
 
+CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
+    "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
+                  "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
+    "audits": ["data/other/forms/raw_data/singh_panjabi_1895/audit.csv.xz",
+               "data/other/forms/raw_data/singh_panjabi_1895/links.csv",
+               "data/other/forms/raw_data/singh_panjabi_1895/manifest.json",
+               "data/other/forms/raw_data/singh_panjabi_1895/sample-review.csv"],
+    "tests": ["tests/test_singh_panjabi_1895.py"],
+    "profiles": ["conversion/singh.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20260914-sheth"] = {
     "importers": ["data/other/forms/raw_data/sheth.py",
                   "data/other/forms/raw_data/sheth_parse.py",
@@ -1132,6 +1161,27 @@ CORE_REVIEW_FILES["20260914-sheth"] = {
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
+    "importers": ["data/other/forms/raw_data/jukes_jatki_1900/import_source.py"],
+    "audits": ["data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
+               "data/other/forms/raw_data/jukes_jatki_1900/corrections.csv",
+               "data/other/forms/raw_data/jukes_jatki_1900/manifest.json",
+               "data/other/forms/raw_data/jukes_jatki_1900/sample.csv"],
+    "tests": ["tests/test_jukes_jatki.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/jukes-jatki.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
+    "importers": ["data/other/forms/raw_data/grierson_bihar_1885/import_source.py"],
+    "audits": ["data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
+               "data/other/forms/raw_data/grierson_bihar_1885/corrections.csv",
+               "data/other/forms/raw_data/grierson_bihar_1885/manifest.json",
+               "data/other/forms/raw_data/grierson_bihar_1885/sample.csv"],
+    "tests": ["tests/test_bihar_peasant_life.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
 CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
@@ -1240,6 +1290,8 @@ UNIT_ADDENDA = {
 UNIT_PRIMARY_SOURCES = {
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
+    # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).
+    "20230403-arora": {"arora", "mcgregor"},
 }
 
 PINNED_LEGACY_UNITS = {

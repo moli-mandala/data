@@ -1,0 +1,24 @@
+file: 20261231-grierson-kashmiri.csv
+defaults:
+  transcription:
+    profile: grierson-kashmiri
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 137
+  importer:
+    commands:
+      - [data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py, --install]
+    note: >-
+      Reads the committed snapshot of DSAL's text (articles.jsonl.gz) and the tables beside it.
+      turner-words.csv holds Turner's Kashmiri words, copied from data/cdial/cdial.csv with --turner.
+sources:
+  grierson1932kashmiri:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: source-mapped

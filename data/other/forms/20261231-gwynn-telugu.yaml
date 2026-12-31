@@ -1,0 +1,25 @@
+file: 20261231-gwynn-telugu.csv
+defaults:
+  transcription:
+    profile: gwynn-telugu
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 169
+  importer:
+    commands:
+      - [data/other/forms/raw_data/gwynn_telugu_1991/import_source.py, --install]
+    note: >-
+      Needs DSAL's 574 pages (pages.tar.xz, not redistributed; $GWYNN_TELUGU_PAGES or --pages) and the
+      real cldf/forms.csv and cldf/edges.csv, because the links reuse the Telugu words of DEDR and DBIA.
+sources:
+  gwynn1991:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: jambu

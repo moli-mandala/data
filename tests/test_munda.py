@@ -4,6 +4,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from make_cldf import format_munda_parameter
+import reconstructions
 
 
 ROOT = Path(__file__).parents[1]
@@ -47,6 +48,14 @@ def test_all_munda_headwords_preserve_free_text_etymology_in_compiled_cldf():
         for row in read_rows(ROOT / "cldf/entry-texts.csv")
         if row["Source"] == "rau"
     }
+    # Where Aryaman has accepted Jambu's own form, it heads the entry, and Rau's stands below it as a variant.
+    munda = next(family for family in reconstructions.FAMILIES if family.name == "munda")
+    own = {row["ID"]: row["Form"] for row in reconstructions.accepted(munda) if row["Kind"] == "published"}
+    below = {
+        (row["Parent_ID"], forms[row["Child_ID"]]["Form"], forms[row["Child_ID"]]["Source"])
+        for row in read_rows(ROOT / "cldf/edges.csv")
+        if row["Kind"] == "variant" and forms[row["Child_ID"]]["Language_ID"] == "PMu"
+    }
 
     assert len(source_rows) == 127
     assert len(texts) == 127
@@ -57,7 +66,10 @@ def test_all_munda_headwords_preserve_free_text_etymology_in_compiled_cldf():
         block = texts[form_id]
 
         assert entry["Language_ID"] == "PMu"
-        assert entry["Form"] == headword.split(",")[0].strip()
+        published = headword.split(",")[0].strip()
+        if entry["Form"] != published:
+            assert entry["Form"] == own[entry_id]
+            assert (form_id, published, "rau") in below
         assert entry["Gloss"] == gloss
         assert entry["Description"] == ""
         assert entry["Etymology"] == etymology

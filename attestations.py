@@ -18,15 +18,17 @@ from, so it is on record by ``To`` at the latest. This is the earliest text that
 Citations come from four places:
 
 * the tags of CDIAL's Old Indo-Aryan and Sheth's Prakrit words, and for CDIAL headwords without
-  such a tag the first texts named in the entry. A reconstructed word gets none, because the text
-  has a related word: ``*radhyatē 'is softened' (act. radhyatu 'let him subdue' AV.)``;
+  such a tag the first texts named in the entry;
 * every ``data/other/forms/raw_data/<source>/citations.csv`` or ``citations.csv.gz`` with the
   columns ``Entry_Key,Siglum,Locator`` and optionally ``Role`` (a row with a role, such as
   ``compound``, does not cite the word itself and is left out). Add a dictionary by writing this
   file and its signs in ``sigla.csv``;
 * the tables of four importers that already hold the citations (``READERS`` below);
-* ``sigla.csv`` lines with the sign ``*``: all words of a source, or of one language in it, come
-  from the same text.
+* ``sigla.csv`` lines with the sign ``*``: all words of a source in one language come from the same
+  text. ``keed-pb`` beside the Kannada dictionary KEED in a word's ``Source`` is such a source.
+
+A reconstructed word gets no date, because the texts have a related word instead:
+``*radhyatē 'is softened' (act. radhyatu 'let him subdue' AV.)``.
 
 Run after ``assign_form_ids.py``, whose registry says which word an entry key became.
 """
@@ -289,6 +291,8 @@ class Dater:
         for row in table(self.root / "cldf/forms.csv"):
             sources = source_keys(row["Source"])
             tags = row["Tags"].split()
+            # no text has a reconstructed word; those named in its entry have a related one
+            attested = not row["Form"].startswith("*")
             article = row["Etymology"].startswith("<number>")  # some of Turner's headwords have no Source
             if (article or "CDIAL" in sources) and row["Language_ID"] == "Indo-Aryan" and not row["Redirect"]:
                 if article:
@@ -296,8 +300,7 @@ class Dater:
                 named = [tag for tag in tags if tag in cdial]
                 for tag in named:
                     self.tags[cdial[tag]].add(tag)
-                # no text has a reconstructed word; those named in its entry have a related one
-                if not row["Form"].startswith("*"):
+                if attested:
                     if named:
                         tagged[row["ID"]] = named
                     if article:
@@ -308,7 +311,7 @@ class Dater:
                     siglum = tag.removeprefix("Sheth:")
                     self.cite(row["ID"], "sheth1923", siglum)
                     self.tags[self.catalogue.signs["sheth1923"].get(siglum, "")].add(tag)
-            for source in sources:
+            for source in sources if attested else ():
                 if text := self.catalogue.whole.get((source, row["Language_ID"])):
                     self.words[row["ID"]][text] = self.catalogue.dates(text)
         # a word that is only named inside an entry has no text of its own

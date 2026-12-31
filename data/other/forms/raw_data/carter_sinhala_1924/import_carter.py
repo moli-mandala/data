@@ -1,9 +1,10 @@
 """Carter, *A Sinhalese–English dictionary* (Colombo 1924) → data/other/forms/20261231-carter-sinhala.csv
 
-    uv run python data/other/forms/raw_data/carter_sinhala_1924/import_carter.py [--pages DIR] [--install]
+    uv run python data/other/forms/raw_data/carter_sinhala_1924/import_carter.py [--pages DIR] [--cdial] [--install]
 
-Without ``--pages`` the articles come from ``audit.jsonl.gz``, which holds DSAL's text of every article. The result
-goes to ``tmp/carter1924/``; ``--install`` also writes the source CSV and the audit files beside this script.
+Without ``--pages`` the articles come from ``audit.jsonl.gz``, which holds DSAL's text of every article, and without
+``--cdial`` the words of CDIAL beside them come from there too. The result goes to ``tmp/carter1924/``; ``--install``
+also writes the source CSV and the audit files beside this script.
 """
 from __future__ import annotations
 
@@ -91,31 +92,52 @@ def stems(word: str) -> list[str]:
 
 
 class Turner:
-    """The Sinhala words and the headwords CDIAL prints, for conservative matching."""
+    """The Sinhala words and the headwords CDIAL prints, for conservative matching.
 
-    def __init__(self, path: Path = CDIAL):
+    They are read from the audit, which keeps the words of CDIAL that each article was compared with, so that a change
+    of CDIAL's table elsewhere in the repository does not change Carter's rows. ``Turner(CDIAL)`` reads the table."""
+
+    def __init__(self, path: Path = AUDIT):
         self.meaning: dict[str, str] = {}
-        self.sinhala: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+        self.sinhala: dict[str, list[dict]] = defaultdict(list)
         self.heads: dict[str, set[str]] = defaultdict(set)
+        self.loans = {f"carter1924:p{x['page']}:e{x['entry']}": x for x in table("turner-loans.tsv")}
+        self.read = {f"carter1924:p{x['page']}:e{x['entry']}": x for x in table("cdial-links.tsv")}
+        (self.from_table if path == CDIAL else self.from_audit)(path)
+
+    def add(self, word: dict) -> None:
+        words = self.sinhala[spelling(word["form"])]
+        if word not in words:
+            words.append(word)
+
+    def from_audit(self, path: Path) -> None:
+        for record in read_records(path):
+            for c in record.get("candidates", ()):
+                if "form" in c:
+                    self.add({k: v for k, v in c.items() if k != "shared"})
+                else:
+                    self.heads[c["headword"]].add(c["parameter"])
+                    self.meaning[c["parameter"]] = c["gloss"]
+
+    def from_table(self, path: Path) -> None:
         with MERGES.open(encoding="utf-8", newline="") as handle:  # Addenda entries that stand under a main entry
             main = {x["Addendum_ID"]: x["Main_ID"] for x in csv.DictReader(handle)}
         with path.open(encoding="utf-8", newline="") as handle:
             data = [[x[0], main.get(x[1], x[1]), *x[2:]] for x in csv.reader(handle)]
-        self.loans = {f"carter1924:p{x['page']}:e{x['entry']}": x for x in table("turner-loans.tsv")}
-        self.read = {f"carter1924:p{x['page']}:e{x['entry']}": x["cdial"] for x in table("cdial-links.tsv")}
         for lang, param, form, gloss, *_ in data:
             if lang == "Indo-Aryan":
                 if gloss:
                     self.meaning[param] = "; ".join(filter(None, [self.meaning.get(param), gloss]))
                 self.heads[headword(form)].add(param)
-        for lang, param, form, gloss, *_ in data:
+        for lang, param, form, gloss, *_, place in data:
             if lang == "Si":
-                self.sinhala[spelling(form)].append((param, form, gloss or self.meaning.get(param, "")))
+                loan = {"loan": True} if "→" in place else {}  # "Pa. … → Si. …"
+                self.add(dict(parameter=param, form=form, gloss=gloss or self.meaning.get(param, "")) | loan)
 
     def printed(self, form: str, gloss: str) -> tuple[str, list[dict]]:
         """CDIAL's entry for the same Sinhala word: same spelling, and a content word of Carter's first sense."""
         mine = first_sense(gloss)
-        seen = [dict(parameter=p, form=f, gloss=g, shared=sorted(mine & content(g))) for p, f, g in self.sinhala.get(spelling(form), [])]
+        seen = [c | dict(shared=sorted(mine & content(c["gloss"]))) for c in self.sinhala.get(spelling(form), [])]
         good = {c["parameter"] for c in seen if c["shared"]}
         return (good.pop() if len(good) == 1 else ""), seen
 
@@ -332,10 +354,12 @@ def build(book: Book, turner: Turner, dsal: dict[str, Raw]) -> tuple[list[dict[s
             if parameter:
                 break
         rule = "printed in CDIAL" if parameter else ""
-        if chosen := turner.read.get(e.key):  # same spelling and same sense, but no word in common
-            if parameter not in ("", chosen) or chosen not in {c["parameter"] for c in seen}:
-                raise ValueError(f"{e.key}: cdial-links.tsv has {chosen}, the program {parameter or 'nothing'}, CDIAL {seen}")
-            parameter, rule = chosen, rule or "printed in CDIAL, read by hand"
+        if chosen := turner.read.get(e.key):  # same word and same sense, but no word of the meaning in common
+            number, quoted = chosen["cdial"], chosen["turner"].partition(" '")[0]
+            seen += [c for c in turner.printed(quoted, e.gloss)[1] if c not in seen]  # anū, in CDIAL anūva
+            if parameter not in ("", number) or number not in {c["parameter"] for c in seen}:
+                raise ValueError(f"{e.key}: cdial-links.tsv has {number}, the program {parameter or 'nothing'}, CDIAL {seen}")
+            parameter, rule = number, rule or "printed in CDIAL, read by hand"
         if not parameter and not follow[e.key]:
             named = [w for x in art.links if x.kind == "elu" for w in x.targets]
             if named:
@@ -355,8 +379,13 @@ def build(book: Book, turner: Turner, dsal: dict[str, Raw]) -> tuple[list[dict[s
             if not origins:
                 origins = list(filter(None, remark["lender"].split(", ")))
                 extra = ["loanword"] + [f"loan:{x}" for x in origins] + ["uncertain"] * bool(re.search(r"prob|\?|cmpd", remark["turner"]))
+        elif not origins and any(c["parameter"] == parameter and c.get("loan") for c in seen):
+            raise ValueError(f"{e.key}: a loan in CDIAL's table, but not in turner-loans.tsv: {seen}")
         if parameter:
             record["parameter"], record["rule"] = parameter, rule
+            quoted = {spelling(c["form"]) for c in seen if c["parameter"] == parameter and "form" in c}
+            main = next((h for h in art.heads if spelling(romanise(h.text)) in quoted), art.heads[0])
+            art.heads.sort(key=lambda h: h is not main)  # "ruk·paya, ruk·mula": CDIAL quotes the second
             follow[e.key], e.parents = "", []  # one origin per row; the audit keeps the references
         elif follow[e.key]:
             e.parents = []  # "v. n. of X; see Y": the link goes to Y, and the notes name X
@@ -402,11 +431,21 @@ def write_audit(audit: list[dict], path: Path) -> None:
         packed.write(text.encode("utf-8"))
 
 
+def read_records(path: Path = AUDIT) -> list[dict]:
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle]
+
+
 def read_audit(path: Path = AUDIT) -> list[Raw]:
     """DSAL's articles as they were before any correction."""
-    with gzip.open(path, "rt", encoding="utf-8") as handle:
-        records = map(json.loads, handle)
-        return [Raw(x["page"], x["entry"], x["head"], x["body"]) for x in records if "head" in x]
+    return [Raw(x["page"], x["entry"], x["head"], x["body"]) for x in read_records(path) if "head" in x]
+
+
+def not_compared(audit: list[dict], path: Path = AUDIT) -> list[str]:
+    """Articles whose text is not the one that was compared with CDIAL's table when ``path`` was written."""
+    text = {(x["page"], x["entry"]): [x.get(k) for k in ("head", "body", "corrected")] for x in read_records(path)}
+    return [f"{x['page']}:{x['entry']}" for x in audit
+            if text.get((x["page"], x["entry"])) != [x.get(k) for k in ("head", "body", "corrected")]]
 
 
 def report(raw: list[Raw], rows: list[dict[str, str]], audit: list[dict]) -> dict:
@@ -435,11 +474,14 @@ def report(raw: list[Raw], rows: list[dict[str, str]], audit: list[dict]) -> dic
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages", type=Path, help="folder with DSAL's 806 pages")
+    parser.add_argument("--cdial", action="store_true", help="compare with CDIAL's table as it is now")
     parser.add_argument("--install", action="store_true")
     args = parser.parse_args()
     raw = read_pages(args.pages) if args.pages else read_audit()
     book = Book(above(repair(mend(correct(raw)))))
-    rows, audit = build(book, Turner(), {x.key: x for x in raw})
+    rows, audit = build(book, Turner(CDIAL if args.cdial else AUDIT), {x.key: x for x in raw})
+    if not args.cdial and (changed := not_compared(audit)):
+        sys.exit(f"Add --cdial, because these articles have changed since they were compared with CDIAL: {', '.join(changed)}")
     counts = report(raw, rows, audit)
     out = ROOT / "tmp/carter1924"
     out.mkdir(parents=True, exist_ok=True)

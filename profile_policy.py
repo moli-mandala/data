@@ -94,6 +94,8 @@ ASPIRATE_H = {
     # The Gtaʔ dictionary writes bho:l beside bʰo:l 'good'; the others have Ch in Indo-Aryan loans,
     # and the Santali one buɽhi beside cʰitlikɑ (no stop + h across a boundary in either).
     "munda-living", "santali-living",
+    # Campbell's preface: kh gh ch jh ṭh ḍh th dh ph bh are single aspirated letters.
+    "campbell-santali",
     # sil-noira and sil-northern-dhule-bhils also write aspirates as Ch (and breathy stops as
     # Cɦ). They carry hand-added rules for exactly the sequences their lists attest, because
     # their frozen source packages require every profile rule to occur in the staged forms.
@@ -197,7 +199,7 @@ SCHWA = {
     "berger", "yoshioka", "buddruss-grangali", "buddruss-wama", "buddruss-waigali",
     "buddruss-shina", "degener-shina", "drasi", "liljegren", "liljegren-hindukush", "kalasha",
     "khowar", "kalkoti", "strand", "nured", "perder-dameli", "dameli-donors",
-    "schmidt-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
+    "schmidt-kashmiri", "grierson-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
     "boretzky-romani", "zargari", "domari-aleppo", "house",
     "dewas-rai", "eastern-magar", "gurung", "humla", "magar-2024", "maikoti-kham", "majhi-bote",
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
@@ -207,6 +209,7 @@ SCHWA = {
     "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
+    "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
     "munda-living", "santali-living",  # Living Dictionaries: Gtaʔ, Hill Remo, Sora and Santali ə beside a
@@ -258,6 +261,9 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # plain c elsewhere. Preserve the reviewed historical glyph without
         # assigning an unsupported IPA value or erasing its visible mark.
         ("bailey-bhalesi-1908", "č"),
+        # Grierson's Kashmiri dictionary writes the acute only in words quoted from Elmslie's
+        # vocabulary (1872), who marks the long vowel with it: hálú, kúl.
+        *(("grierson-kashmiri", vowel) for vowel in "áéíìóú"),
         # Chhattisgarhi / Magahi survey ɔ and æ are Hindi au and ai (Turner writes ai/au)
         ("chattisgarhi", "ɔ"), ("chattisgarhi", "æ"), ("magahi-survey", "ɔ"), ("magahi-survey", "æ"),
         # the Chhattisgarhi and Malvi surveys use ɨ for a centralised short i
@@ -336,9 +342,16 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
 
+# Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
+OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
+
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
 OVERRIDES["raverty-pashto"] = {"æ": "ə"}
+
+# Maya Singh marks the long vowels with an acute; the Gurmukhi beside each headword confirms it
+# (á ਆ, í ਈ, ú ਊ against a ਅ, i ਇ, u ਉ).
+OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"

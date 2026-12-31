@@ -260,7 +260,42 @@ def test_references_take_the_meaning_they_name(installed):
     assert "p356:e21" not in gloss  # "see X", where X is no article
 
 
-def test_the_snapshot_reproduces_the_installed_files(installed, audit):
+def test_the_link_stands_on_the_word_that_turner_quotes(installed, audit):
+    """Of several words in one heading, the one with the link is the first row, the others are its variants."""
+    form = {r["Entry_Key"]: r["Form"] for r in installed}
+    assert (form["carter1924:p540:e8"], form["carter1924:p540:e8:variant:2"]) == ("ruk·mula", "ruk·paya")  # printed the other way round
+    other = set()
+    for x in audit:
+        if x.get("rule", "").startswith("printed in CDIAL"):
+            quoted = {C.spelling(c["form"]) for c in x["candidates"] if c["parameter"] == x["parameter"] and "form" in c}
+            if C.spelling(form[f"carter1924:p{x['page']}:e{x['entry']}"]) not in quoted:
+                other.add(f"{x['page']}:{x['entry']}")
+    assert other == {"38:43"}  # anū 'ninety', which Turner quotes as anūva
+
+
+def test_a_loan_in_turners_table_has_to_be_listed(tmp_path, monkeypatch):
+    """The table has an arrow for a loan ("Pa. → Si."); turner-loans.tsv then has to have the entry with Turner's words."""
+    monkeypatch.setattr(C, "CDIAL", tmp_path / "cdial.csv")
+    C.CDIAL.write_text("Indo-Aryan,1343,ārdrá,wet; the sixth asterism,,,,CDIAL,1:\nSi,1343,adē,the sixth asterism,,,,CDIAL,2:Pa →\n",
+                       encoding="utf-8")
+    article = carter_text.Raw(25, "15", "අදේ", ", <i>n</i>. the sixth lunar mansion.")
+    turner = C.Turner(C.CDIAL)
+    row = C.build(C.Book([article]), turner, {article.key: article})[0][0]
+    assert (row["Parameter_ID"], row["Borrowed_From_Key"], row["Tags"]) == ("", "id:1343", "noun loanword loan:Pali")
+    turner.loans.clear()
+    with pytest.raises(ValueError, match="a loan in CDIAL's table, but not in turner-loans.tsv"):
+        C.build(C.Book([article]), turner, {article.key: article})
+
+
+def test_a_changed_article_has_to_be_compared_with_turners_table_again(audit):
+    assert not C.not_compared(audit)
+    changed = audit[5] | {"corrected": ["අ", ", <i>n</i>. one"]}
+    assert C.not_compared([*audit[:5], changed, *audit[6:]]) == [f"{changed['page']}:{changed['entry']}"]
+
+
+def test_the_snapshot_reproduces_the_installed_files(installed, audit, monkeypatch):
+    for table_of_turner in ("CDIAL", "MERGES"):  # a change of the CDIAL tables must not change Carter's rows
+        monkeypatch.setattr(C, table_of_turner, Path("not read"))
     raw = C.read_audit()
     book = C.Book(C.above(C.repair(C.mend(C.correct(raw)))))
     rows, again = C.build(book, C.Turner(), {x.key: x for x in raw})
@@ -297,6 +332,10 @@ def test_words_checked_on_the_page_images(installed):
     form = {r["Entry_Key"].removeprefix("carter1924:"): r["Native"] for r in installed}
     printed = {"p58:e41": "අයදීම", "p58:e58": "අයශ", "p58:e58:variant:2": "අයස", "p58:e60": "අයශ්චූර්‍ණ", "p113:e23": "ඉහිල", "p113:e45": "ඊප්සාව",
                "p113:e75": "ඊශ්වරී", "p221:e45": "ගෝසුව", "p221:e45b": "ගෝස්තනය", "p312:e10": "ධ්වජය", "p604:e53": "විසල",
-               "p534:e60b": "රාජාංගනය", "p772:e19b": "මධුද්‍රුම"}
+               "p534:e60b": "රාජාංගනය", "p772:e19b": "මධුද්‍රුම",
+               # several words in one heading: a comma typed inside a compound, a second word written short
+               "p305:e8": "ද්වන්ද්වඛඩ්ගධර", "p41:e50": "අන්නාසිකොටුව", "p41:e50:variant:2": "අන්නාසිමඩුව",
+               "p41:e50:variant:3": "අන්නාසිවත්ත", "p305:e57:variant:2": "ද්විත්වවෙනවා",
+               "p455:e69:variant:2": "බොත්තම්අල්ලනවා", "p699:e7:variant:2": "සෙන්හිනා"}
     assert {k: form.get(k) for k in printed} == printed
     assert MAIN_END == (733, 67)

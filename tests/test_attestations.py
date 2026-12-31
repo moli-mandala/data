@@ -47,6 +47,15 @@ def test_every_date_is_a_range_of_years_with_a_published_source(bibliography):
             assert key and key[1] in bibliography, row
 
 
+def test_no_text_is_listed_twice_and_titles_share_one_romanisation(catalogue):
+    titles = Counter((text["Title"], text["Author"]) for text in catalogue.texts.values())
+    assert not [title for title, count in titles.items() if count > 1]
+    for text in catalogue.texts.values():
+        shown = " ".join((text["Title"], text["Author"], text["Note"]))
+        assert "ṃ" not in shown, text  # ṁ and r̥, as in Turner; ṛ is the flap of Bengali baṛa, after a vowel
+        assert not re.search(r"(?<![aāiīuūeo])ṛ", shown), text
+
+
 def test_every_sign_names_a_text_or_says_why_not(catalogue):
     rows = list(attestations.table(ROOT / attestations.SIGLA))
     repeated = Counter((row["Source"], row["Siglum"], row["Language_ID"]) for row in rows)
@@ -67,6 +76,25 @@ def test_every_text_tag_of_the_dictionaries_has_a_sign(catalogue):
                  if tag.startswith("Sheth:")}
     assert len(sheth) > 200
     assert not sheth - set(catalogue.signs["sheth1923"])
+
+
+def test_every_text_that_the_kannada_dictionary_quotes_has_a_rule(catalogue):
+    """KEED's words name their texts in the ``Source`` cell; its other references are to dictionaries and handbooks."""
+    handbooks = {"keed-" + name for name in """bia cb dcv dhvanyalo g gz iht imp jenu-kuruba kks kpn ksr lush m r sd
+                 st-pl t te""".split()}
+    with (ROOT / "data/other/forms/20260912-keed.csv").open(encoding="utf-8", newline="") as stream:
+        named = {key for row in csv.reader(stream) for key in re.findall(r"keed-[\w-]+(?=\[)", " ".join(row))}
+    assert len(named) > 50
+    assert named - handbooks == {source for source, _ in catalogue.whole if source.startswith("keed-")}
+
+
+def test_a_tamil_commentary_is_not_taken_for_the_text_that_it_explains(catalogue):
+    """One citation in seven of the Tamil Lexicon names a commentary (உரை, வ்யா., அரும்.) or an editor's note
+    (குறிப்பு), which can be a thousand years younger than the text."""
+    marked = {sign: text for sign, text in catalogue.signs["madras-tamil-lexicon"].items()
+              if re.search("உரை|வ்யா|அரும்|குறிப்பு", sign)}
+    assert len(marked) > 200
+    assert {catalogue.texts[text]["Kind"] for text in marked.values() if text} == {"commentary"}
 
 
 @pytest.mark.parametrize("source", attestations.READERS)
@@ -169,7 +197,8 @@ def tiny(tmp_path):
     put("cldf/forms.csv", ("ID", "Language_ID", "Form", "Tags", "Source", "Etymology", "Redirect"),
         ("1", "Indo-Aryan", "agní", "m", "CDIAL", entry, ""), ("f_a", "Indo-Aryan", "agnika", "Pāṇ", "CDIAL", "", ""),
         ("2", "Indo-Aryan", "*agna", "RV", "CDIAL", entry, ""), ("g", "OSi", "g", "", "graffiti", "", ""),
-        ("h", "Si", "h", "", "graffiti", "", ""), ("i", "DM", "i", "RV", "thesis", "", ""))
+        ("h", "Si", "h", "", "graffiti", "", ""), ("i", "DM", "i", "RV", "thesis", "", ""),
+        ("j", "OSi", "*j", "", "graffiti", "", ""), ("k", "OSi", "k", "", "thesis[p. 3];graffiti[12]", "", ""))
     put("cldf/edges.csv", ("Child_ID", "Parent_ID"), ("f_a", "1"))
     return tmp_path
 
@@ -193,7 +222,8 @@ def test_a_word_is_dated_by_the_earliest_text_that_cites_it(tiny):
         "1": (-1500, -1000, "veda", "veda"),
         "f_a": ("", "", "", "commentary"),      # tagged Pāṇ, but its entry has Pāṇ.com.
         "g": (701, 1000, "graffiti", "graffiti"),
-        # no row for 2: a reconstructed word is in no text, even if its entry names one
+        "k": (701, 1000, "graffiti", "graffiti"),   # a dictionary's word, with the text as its second source
+        # no rows for 2 and j: a reconstructed word is in no text, even if its entry names one
     }
     assert dater.unknown == {("new", "Q."): 1}
     texts = {row[0]: row for row in dater.text_rows()}
@@ -243,11 +273,14 @@ def test_known_words_of_the_compiled_tables(catalogue):
     dater.read_forms()
     assert not dater.unknown
     words = {row[0]: row for row in dater.word_rows()}
-    assert len(words) > 45_000
+    assert len(words) > 130_000
     assert words["13139"][1:] == [-1500, -1000, "rigveda", "rigveda"]       # saptá '7' RV.
     assert words["635"][3] == words["10679"][3] == "rigveda"                 # arcís (f. ŚBr.) … RV., rā́jan
     assert words["6256"][1:] == ["", "", "", "commentaries"]                 # dāta 'mowed' Pāṇ.com.
     assert words["12949"][3] == "apastamba-sutras"                           # saṁprayōga Āpast., MBh.
+    assert words["f_4udthkxhacvyy"][1:] == [941, 941, "pampa-bharata", "pampa-bharata"]  # jāyila 'dog' Pb.10.76
+    assert not words.keys() & {row["ID"] for row in attestations.table(ROOT / "cldf/forms.csv")
+                               if row["Form"].startswith("*")}
     texts = {row[0]: dict(zip(attestations.TEXT_COLUMNS, row)) for row in dater.text_rows()}
     assert texts["rigveda"]["Tags"] == "RV" and texts["rigveda"]["Words"] > 2_000
     assert texts["asoka-inscriptions"]["Words"] > 1_000
