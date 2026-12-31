@@ -24,52 +24,49 @@ No usable copy of these was found online (checked December 2026).
 
 **Asked for by title**
 
-1. Callewaert, Winand M., with Swapna Sharma. 2009. *Dictionary of Bhakti: North-Indian Bhakti Texts into Khaṛī
-   Bolī, Hindī and English*. 3 vols. New Delhi: D. K. Printworld. ISBN 978-81-246-0529-5 (set). OCLC 436206092.
-   **Needed:** all three volumes. No authorised copy is online.
-2. Upadhyaya, U. P. (editor-in-chief), with Susheela P. Upadhyaya. 1988–1997. *Tulu Lexicon = Tuḷu Nighaṇṭu*
+1. Upadhyaya, U. P. (editor-in-chief), with Susheela P. Upadhyaya. 1988–1997. *Tulu Lexicon = Tuḷu Nighaṇṭu*
    (Tulu–Kannada–English). 6 vols., 3,440 pp. Udupi: Rashtrakavi Govind Pai Samshodhana Kendra.
    **Needed:** volumes 2–6. Volume 1 (vowels *a* to *ū*) can be searched at
    [tuludictionary.in](https://tuludictionary.in/), all rights reserved; the site says the rest will follow.
 
 **Munda**
 
-3. Deeney, John J. 1978. *Ho–English Dictionary*. Chaibasa: Xavier Ho Publications.
+2. Deeney, John J. 1978. *Ho–English Dictionary*. Chaibasa: Xavier Ho Publications.
    **Needed:** all, or at least D–Z. Only A–C has been typed in.
-4. Bodding, Paul Olaf. 1929–1936. *A Santal Dictionary*. 5 vols. Oslo: Det Norske Videnskaps-Akademi / Jacob Dybwad.
+3. Bodding, Paul Olaf. 1929–1936. *A Santal Dictionary*. 5 vols. Oslo: Det Norske Videnskaps-Akademi / Jacob Dybwad.
    **Needed:** volumes 1–4. [Volume 5](https://archive.org/details/in.ernet.dli.2015.31960) is online.
-5. Hoffmann, Johann, and Arthur Van Emelen. 1930–1950 and later. *Encyclopaedia Mundarica*. Patna: Superintendent,
+4. Hoffmann, Johann, and Arthur Van Emelen. 1930–1950 and later. *Encyclopaedia Mundarica*. Patna: Superintendent,
    Government Printing, Bihar. **Needed:** volumes 9 and 11, and any after 13. The others are online:
    [1](https://archive.org/details/dli.ernet.14919), [2](https://archive.org/details/in.ernet.dli.2015.14920), [3](https://archive.org/details/in.ernet.dli.2015.14921),
    [4](https://archive.org/details/dli.bengal.10689.20996), [5](https://archive.org/details/in.ernet.dli.2015.14925), [6](https://archive.org/details/in.ernet.dli.2015.14926),
    [7](https://archive.org/details/in.ernet.dli.2015.14927), [8](https://archive.org/details/dli.ernet.14929), [10](https://archive.org/details/dli.ernet.14930),
    [12](https://archive.org/details/dli.ernet.14931), [13](https://archive.org/details/dli.ernet.14932).
-6. Biligiri, Hemmige Shriniwasarangachar. 1965. *Kharia: Phonology, Grammar and Vocabulary*. (Building Centenary
+5. Biligiri, Hemmige Shriniwasarangachar. 1965. *Kharia: Phonology, Grammar and Vocabulary*. (Building Centenary
    and Silver Jubilee Series 3.) Poona: Deccan College Postgraduate and Research Institute. xviii + 206 pp.
    **Needed:** the vocabulary.
-7. Bhattacharya, Sudhibhushan. 1975. *Studies in Comparative Munda Linguistics*. Simla: Indian Institute of
+6. Bhattacharya, Sudhibhushan. 1975. *Studies in Comparative Munda Linguistics*. Simla: Indian Institute of
    Advanced Study. **Needed:** all.
-8. Zide, Arlene R. K., and Norman H. Zide. 1976. Proto-Munda cultural vocabulary: evidence for early agriculture.
+7. Zide, Arlene R. K., and Norman H. Zide. 1976. Proto-Munda cultural vocabulary: evidence for early agriculture.
    In Philip N. Jenner, Laurence C. Thompson and Stanley Starosta (eds.), *Austroasiatic Studies*, part II,
    1295–1334. (Oceanic Linguistics Special Publication 13.) Honolulu: University Press of Hawaii.
    **Needed:** the chapter. Try JSTOR first.
-9. Zide, Arlene R. K., and Norman H. Zide. 1973. Semantic reconstructions in Proto-Munda cultural vocabulary I.
+8. Zide, Arlene R. K., and Norman H. Zide. 1973. Semantic reconstructions in Proto-Munda cultural vocabulary I.
    *Indian Linguistics* 34. **Needed:** the article; its pages are still to be confirmed.
-10. Bhattacharya, Sudhibhushan. 1966. Some Munda etymologies. In Norman H. Zide (ed.), *Studies in Comparative
-    Austroasiatic Linguistics*. The Hague: Mouton. **Needed:** the chapter; its pages are still to be confirmed.
-    [archive.org](https://archive.org/details/studiesincompara0000zide) only lends it.
-11. Zide, Norman H. 1978. *Studies in the Munda Numerals*. Mysore: Central Institute of Indian Languages.
+9. Bhattacharya, Sudhibhushan. 1966. Some Munda etymologies. In Norman H. Zide (ed.), *Studies in Comparative
+   Austroasiatic Linguistics*. The Hague: Mouton. **Needed:** the chapter; its pages are still to be confirmed.
+   [archive.org](https://archive.org/details/studiesincompara0000zide) only lends it.
+10. Zide, Norman H. 1978. *Studies in the Munda Numerals*. Mysore: Central Institute of Indian Languages.
     **Needed:** all.
-12. Deeney, John J. 1975. *Ho Grammar and Vocabulary*. Chaibasa: Xavier Ho Publications.
-    **Needed:** the vocabulary, only if no. 3 can't be had.
-13. Drake, John. 1903. *A Grammar of the Kurku Language*. Calcutta: Baptist Mission Press.
+11. Deeney, John J. 1975. *Ho Grammar and Vocabulary*. Chaibasa: Xavier Ho Publications.
+    **Needed:** the vocabulary, only if no. 2 can't be had.
+12. Drake, John. 1903. *A Grammar of the Kurku Language*. Calcutta: Baptist Mission Press.
     **Needed:** any word list. Out of copyright.
-14. Osada, Toshiki. 1993. *Field Notes on Birhor*. Tokyo: Institute for the Study of Languages and Cultures of Asia
+13. Osada, Toshiki. 1993. *Field Notes on Birhor*. Tokyo: Institute for the Study of Languages and Cultures of Asia
     and Africa. **Needed:** the word list.
 
 **Suggested for Prakrit**
 
-15. Ghatage, A. M. (general editor), with R. P. Poddar and Nalini Joshi. 1996–. *A Comprehensive and Critical
+14. Ghatage, A. M. (general editor), with R. P. Poddar and Nalini Joshi. 1996–. *A Comprehensive and Critical
     Dictionary of the Prakrit Languages, with Special Reference to Jain Literature*. 8 vols. so far (to *kho*).
     Pune: Bhandarkar Oriental Research Institute. **Needed:** volumes 3–8.
     [Volume 1](https://archive.org/details/in.ernet.dli.2015.320104) is on archive.org and parts of volume 2 are on
@@ -82,9 +79,9 @@ No usable copy of these was found online (checked December 2026).
 | Jukes, A. 1900. *Dictionary of the Jatki or Western Panjábi Language* (Saraiki). Lahore: Religious Book and Tract Society; London: Kegan Paul, Trench, Trübner. | [scan](https://archive.org/details/204912920SaraikiDictionary). Its text layer garbles the Perso-Arabic words. | wanted |
 | Grierson, George Abraham. 1916–1932. *A Dictionary of the Kashmiri Language*. Calcutta: Asiatic Society of Bengal. | [DSAL](https://dsal.uchicago.edu/dictionaries/grierson/) | in progress: copying the pages |
 | Grierson, George Abraham. 1885. *Bihar Peasant Life*. Calcutta: Bengal Secretariat Press. 2nd ed. Patna: Government Printing, 1926. | [1885](https://archive.org/details/cu31924072688025), [1926](https://archive.org/details/dli.ernet.238211). The native-script words need reading again. | wanted |
-| Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 2) |
+| Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
 | *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [1 farming, 1962](https://archive.org/details/in.ernet.dli.2015.388892), [2, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [house-building, 1968](https://archive.org/details/mandalikavruttip021237mbp), [12 smithing, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [arts, 1997](https://archive.org/details/mandalikavruttip021236mbp), [Dakshinamurti (ed.), 1985](https://archive.org/details/in.ernet.dli.2015.492081). Telugu text layer unusable, so all need new OCR. Volumes 4–11 not matched up yet. | wanted |
-| Callewaert, Winand M. 2009. *Dictionary of Bhakti*. 3 vols. | none authorised | scan needed (no. 1) |
+| Callewaert, Winand M., with Swapna Sharma. 2009. *Dictionary of Bhakti: North-Indian Bhakti Texts into Khaṛī Bolī, Hindī and English*. 3 vols. New Delhi: D. K. Printworld. | [one PDF](https://archive.org/details/20231001_20231001_1754), 2,205 pages: the parts the author posted on [Academia](https://kuleuven.academia.edu/WinandCallewaert), joined together. The book is © the author, all rights reserved, and the author states no licence for the download. It is typeset text, not a scan, but the Hindi is in an old font (Pavitri) that needs a character map. It ends on page 2206 where the printed book ends on 2187, so cite this file's pages. | wanted |
 | Sen, Sukumar. 1971. *An Etymological Dictionary of Bengali: c. 1000–1800 A.D.* 2 vols. Calcutta: Eastern Publishers. | [scan](https://archive.org/details/etymological-dictionary-of-bengali). Text layer is fair but loses the diacritics. | wanted |
 | Sircar, D. C. 1966. *Indian Epigraphical Glossary*. Delhi: Motilal Banarsidass. | [scan](https://archive.org/details/indianepigraphic00sircuoft). Text layer is good but loses the diacritics. | wanted |
 | Prakrit sources | see the next section | titles to be chosen |
@@ -99,7 +96,7 @@ Sheth's dictionary is partly in and the Gāndhārī dictionary of gandhari.org i
 | 1 | Hemacandra. *Deśīnāmamālā*. Ed. R. Pischel; 2nd ed. by P. V. Ramanujaswami. 1938. (words with no Sanskrit source) | [scan](https://archive.org/details/in.gov.ignca.8732) | wanted |
 | 1 | Pischel, Richard. 1900. *Grammatik der Prakrit-Sprachen*. (word index) | [scan](https://archive.org/details/grammatikderprak00pisc) | wanted |
 | 2 | Ratnachandra. 1923–1938. *An Illustrated Ardha-Magadhi Dictionary*. 5 vols. | [1](https://archive.org/details/in.ernet.dli.2015.327410), [2](https://archive.org/details/in.ernet.dli.2015.424116), [3](https://archive.org/details/in.ernet.dli.2015.546739), [4](https://archive.org/details/in.ernet.dli.2015.424118), [5](https://archive.org/details/in.ernet.dli.2015.327414) | wanted |
-| 2 | Ghatage, A. M. (ed.). 1996–. *A Comprehensive and Critical Dictionary of the Prakrit Languages*. | volumes 1–2 | scan needed (no. 15) |
+| 2 | Ghatage, A. M. (ed.). 1996–. *A Comprehensive and Critical Dictionary of the Prakrit Languages*. | volumes 1–2 | scan needed (no. 14) |
 | 2 | Dhanapāla. *Pāiyalacchī*. Ed. Georg Bühler. 1879. | [scan](https://archive.org/details/paiyalacchi) | wanted |
 | 2 | Burrow, T. 1937. *The Language of the Kharoṣṭhi Documents from Chinese Turkestan*. (index and vocabulary) | [scan](https://archive.org/details/in.ernet.dli.2015.105166) | wanted |
 | 2 | Mehendale, M. A. 1948. *Historical Grammar of Inscriptional Prakrits*. | [scan](https://archive.org/details/in.ernet.dli.2015.50714) | wanted |
