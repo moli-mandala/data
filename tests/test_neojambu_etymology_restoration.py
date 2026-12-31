@@ -119,8 +119,12 @@ def test_previously_lost_source_groups_have_accepted_edges():
 
     # Rau's 127 Proto-Munda forms used to appear here, but all 127 of their restored links were
     # self-links: legacy held the etymon (`m1`) and its head-form row (`3-0`) separately, and
-    # this model has one node for both.  They are the etyma, so they carry no rank-1 edge.
-    rau_ids = {row["ID"] for row in forms if "rau" in citation_keys(row.get("Source", ""))}
-    assert len(rau_ids) == 127
-    assert not rau_ids & linked
-    assert {row["Status"] for row in forms if row["ID"] in rau_ids} == {"entry"}
+    # this model has one node for both.  They are the etyma, so they carry no rank-1 edge.  Only
+    # where Jambu's own accepted form heads the entry does Rau's stand below it, as a variant.
+    rau = {row["ID"]: row for row in forms if "rau" in citation_keys(row.get("Source", ""))}
+    entries = {ident for ident, row in rau.items() if row["Status"] == "entry"}
+    below = rau.keys() - entries
+    assert len(entries) == 127
+    assert not entries & linked
+    assert below <= linked
+    assert len(below) == sum("jambu-reconstruction" in rau[ident]["Tags"].split() for ident in entries)

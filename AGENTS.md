@@ -159,6 +159,11 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
   to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
   turns any other such `reflex` link into `borrowed`. Settle a set in that table, not in a sidecar.
+- Proto-forms that Jambu proposes itself live in `data/reconstructions/<family>.csv` and count only once
+  Aryaman has accepted them there (`Decision`). `reconstructions.py install` then writes them into a
+  source of their own and links their words. Never add one to a published source; `Decision` holds
+  only what Aryaman answered. `unify_cldf.py` heads the entry with an accepted form and keeps a
+  published one below it as a variant (Aryaman's decision, 2026-12-31).
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

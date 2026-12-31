@@ -40,6 +40,7 @@ from burushaski_cognates import load_catalog as load_burushaski_catalog
 from burushaski_comparisons import append_comparisons as append_burushaski_comparisons
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
+from reconstructions import select_own_headwords
 from utils import language_code
 
 _ADD_PTR = re.compile(r"\s*Add\.\s*\d+\.?")  # the now-defunct "Add. N" pointer after a merge
@@ -653,12 +654,15 @@ def main():
     for r in forms:
         forms_by_param[r["Parameter_ID"]].append(r)
 
+    # Rows of cited words that gave way to an accepted reconstruction of Jambu's own.
+    replaced_heads = select_own_headwords(params, forms_by_param)
+
     pdr_headwords = select_pdr_headwords(params, forms_by_param)
     write_pdr_headword_audit(pdr_headwords)
 
     # For each etymon, locate its self-reflex: the form in the etymon's own language whose Form is
     # the head-word. Its parsed data folds up onto the etymon and the reflex row is then dropped.
-    self_reflex_ids = set()
+    self_reflex_ids = set(replaced_heads)
     folded = {}  # etymon ID -> the self-reflex form row
     for p in params:
         for r in forms_by_param.get(p["ID"], ()):
