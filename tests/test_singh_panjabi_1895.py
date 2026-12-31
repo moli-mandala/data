@@ -54,6 +54,15 @@ def audit():
     return list(csv.DictReader(io.StringIO(lzma.decompress(importer.AUDIT.read_bytes()).decode())))
 
 
+@cache
+def sidecar():
+    """The lines of the etymology file: those that the importer writes, and those that were added to other words afterwards."""
+    linked = {lexicon.long(line["entry"]) for line in package("links.csv") if line["parents"]}
+    own = {importer.form_id(key, number) for number, key in enumerate(rows()) if key in linked}
+    lines = table(importer.LINKS.relative_to(ROOT))
+    return [line for line in lines if line["Form_ID"] in own], [line for line in lines if line["Form_ID"] not in own]
+
+
 def row(name):
     """The row of an entry, `301.6`, or of another word or a compound under it, `301.6:srk`, `24.1:c2`."""
     return rows()[lexicon.long(name)]
@@ -102,10 +111,10 @@ def built():
 
 
 def test_the_importer_rebuilds_the_installed_files(built):
-    rows_, texts, sidecar, lines = built["output"]
+    rows_, texts, own, lines = built["output"]
     assert importer.written(FIELDS, rows_, header=False) == importer.FORMS.read_bytes()
     assert importer.written(importer.made.TEXT_FIELDS, texts) == importer.TEXTS.read_bytes()
-    assert importer.written(importer.made.LINK_FIELDS, sidecar) == importer.LINKS.read_bytes()
+    assert importer.written(importer.made.LINK_FIELDS, importer.with_later_links(rows_, own)) == importer.LINKS.read_bytes()
     assert importer.written(importer.made.AUDIT_FIELDS, lines) == lzma.decompress(importer.AUDIT.read_bytes())
     assert importer.summary(*built["output"]) == json.loads(importer.MANIFEST.read_text(encoding="utf-8"))
 
@@ -272,7 +281,7 @@ def test_meanings_hold_no_labels_and_no_references():
 def test_links_are_those_of_the_table():
     headword = {line["entry"]: line for line in package("links.csv")}
     in_sidecar = {}
-    for line in table(importer.LINKS.relative_to(ROOT)):
+    for line in sidecar()[0]:
         in_sidecar.setdefault(line["Form_ID"], []).append(line)
     merged = {line["Addendum_ID"] for line in table("cldf/merges.csv")}
     linked = 0
@@ -291,21 +300,44 @@ def test_links_are_those_of_the_table():
             assert [link["Rank"] for link in lines] == [str(n) for n in range(1, len(lines) + 1)]
         linked += bool(parents)
         assert not {parent.split("-")[0] for parent in parents} & merged, line          # those pages only redirect
-    assert not in_sidecar and linked == 6373
+    assert not in_sidecar and linked == 6377
     # Every link says what it rests on, and names the entries of CDIAL that were considered and left out.
     assert all(line["rule"] for line in headword.values())
     assert headword["1.1"]["parents"] == "" and "13276 ā" in headword["1.1"]["considered"]
 
 
+def test_links_added_after_the_import():
+    """They were found by comparing the words that CDIAL does not print with its entries and with each other (see README.md)."""
+    own, later = sidecar()
+    assert own + later == table(importer.LINKS.relative_to(ROOT))
+    assert Counter(line["Kind"] for line in later) == {"derived": 2577, "reflex": 1748, "borrowed": 824, "component": 203} and len({line["Form_ID"] for line in later}) == 5249
+    assert all(line["Rank"] == "1" and line["Notes"] and line["Source"] for line in later)
+    assert Counter(line["Status"] for line in later) == {"accepted": 5291, "uncertain": 61}
+    named = {importer.form_id(key, number): line for number, (key, line) in enumerate(rows().items())}
+    for line in later:
+        assert not any(named[line["Form_ID"]][name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key")), line
+        # What Singh or Turner takes from Persian or Arabic has no Indo-Aryan origin.
+        assert not {"loan:Persian", "loan:Arabic"} & set(named[line["Form_ID"]]["Tags"].split()) or line["Kind"] in ("derived", "component"), line
+    merged = {line["Addendum_ID"] for line in table("cldf/merges.csv")}
+    assert not {line["Etymon_ID"].split("-")[0] for line in later} & merged
+    of = {importer.form_id(key, number): lexicon.short(key) for number, key in enumerate(rows())}
+    kinds = {of[line["Form_ID"]]: (line["Kind"], of.get(line["Etymon_ID"], line["Etymon_ID"]), line["Notes"]) for line in later}
+    assert kinds["812.2"] == ("reflex", "7136", "neṛ < nikaṭam; inherited: has lost k between vowels")
+    assert kinds["149.5"] == ("borrowed", "11930", "bibek < vivēka; a loan: keeps k between vowels")
+    # Turner prints haḍḍ, which is the Panjabi word; the long vowel and the single consonant are Hindi.
+    assert kinds["430.3"] == ("borrowed", "13952", "hāṛ < haḍḍa; a loan from Hindi, the Panjabi word is haḍḍ") and row("419.1")["Parameter_ID"] == "13952"
+    assert kinds["314.10"] == ("derived", "314.3", "ḍʰulvāī, derived from ḍʰulāuṇā")
+
+
 def test_loans_lead_to_words_that_turner_still_has():
     """A word of CDIAL gets a new address when it is filed under another language, and a link to the old one stops the build."""
-    wanted = {line["Etymon_ID"] for line in table(importer.LINKS.relative_to(ROOT)) if line["Etymon_ID"].startswith("f_")}
+    own, later = ({line["Etymon_ID"] for line in lines if line["Etymon_ID"].startswith("f_")} for lines in sidecar())
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
-        named = {line["Form_ID"]: (line["Language_ID"], line["Original"]) for line in csv.DictReader(handle) if line["Form_ID"] in wanted}
+        named = {line["Form_ID"]: (line["Language_ID"], line["Original"]) for line in csv.DictReader(handle) if line["Form_ID"] in own | later}
     with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as handle:
         printed = {(line[0], line[2]) for line in csv.reader(handle)}
-    assert named.keys() == wanted
-    assert not {address: word for address, word in named.items() if word not in printed}
+    assert named.keys() == own | later
+    assert not {address: named[address] for address in own if named[address] not in printed}
 
 
 def test_a_loan_is_marked_where_the_book_or_turner_names_the_lender():
