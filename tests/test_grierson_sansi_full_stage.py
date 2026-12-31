@@ -57,8 +57,7 @@ def test_register_dialects_and_source_relations():
     assert all('argot' not in r[14].split() for r in rows if ':sasi_ordinary:' in r[10])
     assert extract_tags('argot; ordinary explanatory prose',attestations=False)==('argot','ordinary explanatory prose')
     assert extract_tags('An argot comparison is tentative.',attestations=False)==('', 'An argot comparison is tentative.')
-    frontend=(DATA.parent/'jambu-static/src/lib/tags.ts').read_text()
-    assert "'argot'" in frontend and "argot: 'argot'" in frontend
+    assert 'argot' in GRAMMATICAL_TAGS
 
 def test_literal_sound_profile_and_pronunciation_separation():
     rows,_=source.generate()

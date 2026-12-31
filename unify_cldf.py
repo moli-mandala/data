@@ -33,12 +33,14 @@ from collections import defaultdict
 import source_meta
 from source_files import legacy_prefix_files
 
+from dialects import load_dialect_aliases, normalize_dialect
 from edges_build import build_edges, write_edges
 from burushaski_cognates import apply_catalog as apply_burushaski_catalog
 from burushaski_cognates import load_catalog as load_burushaski_catalog
 from burushaski_comparisons import append_comparisons as append_burushaski_comparisons
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
+from utils import language_code
 
 _ADD_PTR = re.compile(r"\s*Add\.\s*\d+\.?")  # the now-defunct "Add. N" pointer after a merge
 # separates a main entry's etymology snippet from a merged addendum's; the webapp splits on it and
@@ -240,6 +242,40 @@ def strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
+def loan_sources(forms, language_ids, dialect_aliases):
+    """The form that each borrowed sub-reflex comes from, {form ID: source form ID}.
+
+    A CDIAL note "(→ H. …, B. …)" lists forms borrowed FROM the reflex that carries it. parse.py
+    splits them into rows with the Cognateset "<subnum>:<label of the lending language> →". The
+    source is on the same etymon and section number, in the named language or dialect, and its note
+    lists the form (as a rule only one note there has an arrow). Without such a note there is none.
+    """
+    def key(row, language):
+        section = (row["Cognateset"] or "").partition(":")[0]
+        return strip_marker(row["Parameter_ID"]), section, language
+
+    lists = defaultdict(list)
+    for row in forms:
+        if "→" in (row["Description"] or ""):
+            lists[key(row, row["Language_ID"])].append(row)
+    sources = {}
+    for row in forms:
+        info = (row["Cognateset"] or "").partition(":")[2]
+        if "→" not in info:
+            continue
+        language, dialect = normalize_dialect(
+            language_code(info.split("→")[0].strip()), "", dialect_aliases, language_ids
+        )
+        candidates = [
+            other for other in lists.get(key(row, language), ())
+            if other is not row and (not dialect or dialect in other["Tags"].split())
+        ]
+        naming_it = [o for o in candidates if f"<i>{row['Original']}</i>" in o["Description"]]
+        if candidates:
+            sources[row["ID"]] = (naming_it or candidates)[0]["ID"]
+    return sources
+
+
 _EXT_MORPH = re.compile(r"<i>([^<]+)</i>")
 # Turner's pleonastic extension morphemes. A section headed "with -X-" / "-X- or -Y-" / "-X- (cf. …)"
 # is only read as an extension when X is one of these; anything else ("with -ima-", "with -u-,
@@ -355,7 +391,7 @@ def section_flags(info: str) -> list[str]:
     out = []
     if is_derivation_section(info):
         out.append("derived")
-    if _UNCERTAIN.match(p):
+    if _UNCERTAIN.match(p) or p.endswith("→?"):  # "H →?": probably borrowed from the Hindi word
         out.append("uncertain")
     if _REDUP.match(p):
         out.append("reduplicated")
@@ -704,16 +740,8 @@ def main():
     }
     all_ids = {r["ID"] for r in forms}  # to keep promoted `<etymon>-<n>` ids collision-free
 
-    # Borrowed sub-reflexes: a CDIAL note "(→ H. …, B. …)" lists forms borrowed FROM that reflex.
-    # parse.py already split them into rows tagged with Cognateset "<subnum>:<parent-lang> →"; here we
-    # link each back to its parent reflex — the one on the same etymon + section number, in the named
-    # language, whose note carries the "(→" marker.
-    borrow_parent = {}  # (pid, subnum, lang) -> parent reflex id
-    for r in forms:
-        if "(→" in (r["Description"] or ""):
-            key = (strip_marker(r["Parameter_ID"]), (r["Cognateset"] or "").split(":", 1)[0],
-                   r["Language_ID"])
-            borrow_parent.setdefault(key, r["ID"])
+    language_clades = load_language_clades()
+    loan_source = loan_sources(forms, language_clades, load_dialect_aliases())
 
     for pid_key, group in forms_by_param.items():
         pid = strip_marker(pid_key)
@@ -947,12 +975,14 @@ def main():
                 continue
 
             cog = r["Cognateset"] or ""
-            # a borrowed sub-reflex ("<subnum>:<lang> →") → child of the reflex it was borrowed from
-            arrow_lang = ""
-            if "→" in cog:
-                sub, _, rest = cog.partition(":")
-                arrow_lang = rest.split("→")[0].strip()
-                borrowed_from = borrow_parent.get((pid, sub, arrow_lang), "")
+            # a borrowed sub-reflex ("<subnum>:<lang> →") → child of the form it was borrowed from
+            arrow_lang = cog.partition(":")[2].split("→")[0].strip() if "→" in cog else ""
+            if source := loan_source.get(r["ID"]):
+                # the head-word and its numbered forms have become entries
+                borrowed_from = (
+                    merges.get(pid, pid) if source in self_reflex_ids
+                    else promoted_id.get(source, source)
+                )
 
             # two kinds of variant: a comma-listed alternate of a main reflex (Variant_Of set by
             # make_cldf), or a same-language non-head-word form on a non-CDIAL etymon.
@@ -982,10 +1012,9 @@ def main():
                 n_borrowed += 1
             elif arrow_lang:
                 # a "X →" borrowing section whose exact source reflex wasn't matched — still a loan;
-                # parent it on the etymon as a fallback and tag its target (borrowed-into) language.
+                # parent it on the etymon as a fallback and tag the language it was borrowed from.
                 relation = "borrowed"
-                origin = pid
-                borrowed_from = pid
+                origin = borrowed_from = merges.get(pid, pid)
                 vof = ""
                 tags = [tag for tag in (r.get("Tags", "") or "").split() if tag]
                 if f"loan:{arrow_lang}" not in tags:
@@ -1141,7 +1170,6 @@ def main():
         n_merged += 1
 
     n_curated_borrowings = apply_borrowings(etyma_rows, load_borrowings())
-    language_clades = load_language_clades()
     # Nuristani/CDIAL grouping runs after durable IDs and editorial overlays.
     burushaski_catalog = load_burushaski_catalog()
     burushaski_rows, burushaski_source_keys = apply_burushaski_catalog(
