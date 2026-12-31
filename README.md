@@ -72,12 +72,22 @@ Reproducibly extracted rows are stored in `data/cross-family-comparisons.csv`; c
 comparisons live separately in `data/manual-cross-family-comparisons.csv`, and `make_cldf.py`
 validates and combines both files into the compiled sidecar.
 
+`cldf/attestations.csv` says from when a word is on record. It has a row for each word that its
+dictionary cites from a text: `Form_ID, From, To, Earliest_Text_ID, Text_IDs`. `Text_IDs` lists the texts,
+the earliest first and those without a known date last. `From` and `To` are years, negative before the
+common era. They are the smallest `From` and the smallest `To` of the word's dated texts, so the word is on
+record by `To` at the latest. Both are blank if none of its texts has a date. This is the earliest text
+that a dictionary *cites*, which is not always the first one that has the word. `cldf/texts.csv` describes
+the texts, with the source of each date, the tags that stand for a text, and the number of words cited from
+it. `attestations.py` writes both files. The dates and the dictionaries' abbreviations are kept in
+[`data/texts/`](data/texts/README.md).
+
 ### Raw data
 
 **Raw data is organised under `data/`**. The script `make_cldf.py` builds the CLDF database in `cldf/` from the raw data. Raw data is all stored in CSV in order to be easy to edit and parse.
 
 Run the complete data build with `make all`. It executes `make_cldf.py`, `link_refs.py`,
-`unify_cldf.py`, `assign_form_ids.py`, and finally `align.py` and `sound_changes/derive.py`; alignment must use the final
+`unify_cldf.py`, `assign_form_ids.py`, `attestations.py`, and finally `align.py` and `sound_changes/derive.py`; alignment must use the final
 unified `Origin_ID` graph so borrowings and redirected entries are aligned to the same ancestors displayed by the
 application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs each lect's ordered sound-change chain
 (`sound_changes/`) on the CDIAL headword and writes the resulting rule-labelled alignment and derivation trace.
