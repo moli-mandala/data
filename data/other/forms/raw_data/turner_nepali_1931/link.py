@@ -41,6 +41,11 @@ class Link:
     remarks: list[str] = field(default_factory=list)
     doubt: str = ""                                      # for review: the meanings have no word in common
 
+    @property
+    def sidecar(self) -> bool:
+        """Whether the etymology sidecar has to hold the link: a parent without a number, or several parents."""
+        return self.parent.startswith("f_") or bool(self.others)
+
 
 class Linker:
     def __init__(self, book: Book, cdial: Cdial, convert):
@@ -135,11 +140,15 @@ class Linker:
         """How the word hangs on an entry that was chosen by hand: as CDIAL has it, else as the book says."""
         if ident.startswith("f_"):
             return "borrowed"
-        for form in (article.head, *(form for form, _ in self.book.alternates(article))):
-            for word in self.cdial.words.get((self.cdial.language, spelling(self.convert(form))), ()):
-                if word.parent == ident:
-                    return word.kind
+        for word in self.cdial_words(article):
+            if word.parent == ident:
+                return word.kind
         return "borrowed" if loan else "reflex"
+
+    def cdial_words(self, article: Article) -> list:
+        """CDIAL's Nepali words of the same spelling as the headword or one of its alternates."""
+        forms = [article.head, *(form for form, _ in self.book.alternates(article))]
+        return [w for form in forms for w in self.cdial.words.get((self.cdial.language, spelling(self.convert(form))), ())]
 
     def _etymon(self, claim: origin.Claim, meaning: str) -> Match:
         return self.cdial.etymon(claim.forms, meaning, claim.gloss) if claim.forms else Match()

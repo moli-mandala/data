@@ -6,6 +6,7 @@
     ``X = Y q.v.``                            a row with Y's meaning and the note "= Y"
     ``X, emph. of Y``                         a variant row of Y with the tag of the form
     ``X, in Z q.v.``                          a row with the meaning "(in Z) …"
+    ``X, s. (obl. Y)``                        Y is a variant row of X with the tag of the form
     an article of the addenda                 more text for the article it names, or a new word
 
 Phrases and examples go to the entry texts, the square bracket to ``Etymology``.
@@ -40,7 +41,8 @@ FORM_WORDS = {
     "emph": "emphatic", "f": "feminine", "fem": "feminine", "m": "masculine", "obl": "oblique", "pl": "plural",
     "plur": "plural", "sg": "singular", "dir": "direct", "pres": "present", "past": "past", "fut": "future",
     "imperat": "imperative", "absol": "absolutive", "neg": "negative", "part": "participle", "honor": "honorific",
-    "1st": "first person", "2nd": "second person", "3rd": "third person",
+    "1st": "first person", "2nd": "second person", "3rd": "third person", "abs": "absolutive", "pass": "passive",
+    "caus": "causative", "cont": "continuous",
 }
 
 
@@ -107,6 +109,58 @@ def marks(form: str) -> str:
     return Headwords.LADDER[1][1](form)
 
 
+FORM_LABELS = {label: kind for kind, labels in {
+    "animacy": "animate inanimate", "number": "sg pl plur", "person": "1st 2nd 3rd", "gender": "f fem", "case": "obl dir",
+    "tense": "cont pres past fut imperat absol abs pass caus neg part", "other": "emph honor",
+}.items() for label in labels.split()}
+STYLES = {"old": "archaic", "pop": "colloquial", "l": "learned"}
+POSTPOSITIONS = {"mā", "le", "lāi", "ko", "kā", "haru"}
+
+
+def _carried(before: list[str], labels: list[str]) -> list[str]:
+    """The labels that a form shares with the one before: ``pl. dir. {ti}, obl. {tini}`` → tini is plural too."""
+    had, new = {FORM_LABELS.get(x) for x in before}, {FORM_LABELS.get(x) for x in labels}
+    kinds = {"animacy"}
+    if len(new) == 1 and new <= {"number", "case"} <= had:                       # obl. sg. {yasai}, pl. {yinai}
+        kinds |= {"number", "case"}
+    elif "tense" in had and new <= {"person", "number", "gender"}:                # imperat. 2nd sg. {de}, 3rd sg. {dewas}
+        kinds |= {"tense", "person", "number"} if new == {"gender"} else {"tense"}
+    return [x for x in before if FORM_LABELS.get(x) in kinds - new]
+
+
+def inflected(text: str) -> list[tuple[str, str, str]]:
+    """The inflected words printed in full, with their labels and style.
+
+    ``obl. {khaniũ}, old {khaniyã̄}`` → (obl, "", khaniũ), (obl, archaic, khaniyã̄). Endings (``obl. -{a}``) and the
+    postpositions that a form stands with (``c. {ko}``, ``before {le}``) are left out.
+    """
+    out, before, labels, style, beside = [], [], [], "", False
+    fresh = False                                                  # the last word was a label
+    for token in re.findall(r"-?\s?\{[^{}]*\}|[^\W_]+|;", "" if text.startswith("c.") else text):
+        word = token.strip().lower()
+        if word.endswith("}"):
+            printed = [re.sub(r" (?:mā|le|lāi|ko)$", "", form.strip()) for form in token.strip(" -{}").split(", ")]
+            if labels and word.startswith("{") and not (beside and set(printed) <= POSTPOSITIONS):
+                if fresh:
+                    labels = _carried(before, labels) + labels
+                out += [(" ".join(labels), style, form) for form in printed]
+                beside = False
+            fresh = False
+        elif word in FORM_LABELS:
+            if not fresh:
+                before, labels, style, beside = labels, [], "", False
+            labels, fresh = [*labels, word], True
+        elif word in ("and", "or") and fresh:                      # dir. and obl.
+            labels = [*labels, word]
+        elif word in STYLES:
+            style = STYLES[word]
+        elif word in ("with", "before"):
+            beside = True
+        elif word in ("of", "used", "e", "as", ";"):
+            labels, style, fresh = [x for x in labels if FORM_LABELS.get(x) == "animacy"] if word == ";" else [], "", False
+    return out
+
+
 # ---------------------------------------------------------------- the texts of an article
 
 def note(text: str) -> str:
@@ -169,7 +223,12 @@ def usage(items: list[str], affix: bool = False) -> tuple[list[str], list[str]]:
                 lines[-1] += ("; " if not lines[-1].endswith(":") else " ") + markdown(part).strip(" .;")
                 continue
             if pointer:
-                pointers += re.findall(r"-?\s?\{([^{}]*)\}", pointer["phrases"])
+                names = re.findall(r"-?\s?\{([^{}]*)\}", pointer["phrases"])
+                limited = re.match(r"(only|usu)[a-z.]* in\b", part)
+                if limited:
+                    lines.append(f"{'only' if limited.group(1) == 'only' else 'usually'} in {', '.join(f'*{name}*' for name in names)}")
+                else:
+                    pointers += names
                 continue
             for pattern, words in OPENING:
                 part = re.sub(rf"^{pattern}", words, part)

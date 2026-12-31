@@ -401,7 +401,8 @@ POINTER = re.compile(
     r"corr\.|incorr\.|pl\.|usu\. pl\.|smaller|bigger|larger|inferior|usu\. in\b|in cmpds|only in|c\. )[^()]*(?:\{|$)")
 EXPAND = [
     (r"\bpartic\.|\bpart\.(?= kind)", "particular"), (r"\busu\.", "usually"), (r"\besp\.", "especially"),
-    (r"\bopp\. (?=to\b)", "opposed "), (r"\bopp\.", "opposed to"), (r"\bcmpds\.", "compounds"), (r"\bcmpd\.", "compound"),
+    (r"\bopp\. (?=to\b)", "opposed "), (r"\bopp\.", "opposed to"), (r"\(w\. ", "(with "), (r"\(tr\.\)", "(transitive)"), (r"\(intr\.\)", "(intransitive)"),
+    (r"\bof pron\.", "of pronouns"), (r"\(with adj\.\)", "(with adjectives)"), (r"\badj\. (?=to\b|of\b)", "adjective "), (r"\bin Sk\. ", "in Sanskrit "), (r"\bcmpds\.", "compounds"), (r"\bcmpd\.", "compound"),
     (r"\borig\.", "originally"), (r"\bperh\.", "perhaps"), (r"\bprob\.", "probably"), (r"\blit\.", "literally"),
     (r"\bmetaph\.|\bmet\.", "metaphorically"), (r"\bfollg\.", "following"), (r"\bpvbs?\.", "proverb"),
     (r"\bphr\.", "phrase"), (r"\bc\. inf(?:\.|initive)", "with the infinitive"),
@@ -409,10 +410,10 @@ EXPAND = [
     (r"\bc\. obl\. inf\.", "with the oblique infinitive"), (r"\bc\. dir\. inf\.", "with the direct infinitive"),
     (r"\bc\. obl\. or dir\.|\bc\. dir\. or obl\.", "with the oblique or direct case"), (r"\bc\. obl\.", "with the oblique"),
     (r"\bc\. dir\b\.?", "with the direct case"), (r"\bc\. ?(?=\S|$)", "with "), (r"\binf\.", "infinitive"),
-    (r"\bobl\.", "oblique"), (r"\bpop\. (?=name|epithet)", "popular "), (r"\bpop\.", "colloquially"),
+    (r"\b[Oo]bl\.", "oblique"), (r"\bpop\. (?=name|epithet)", "popular "), (r"\bpop\.", "colloquially"),
     (r"\bl\. (?=\S|$)", "learned "), (r"\bneg\.", "negative"), (r"\bemph\.", "emphatic"), (r"\bpres\. part\.", "present participle"),
-    (r"\bpast part\.", "past participle"), (r"\bsg\.", "singular"), (r"\bpl\.", "plural"), (r"\bvulg\.", "vulgar"),
-    (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babsol\.", "absolutive"),
+    (r"\bpast part\.", "past participle"), (r"\bcont\. pres\.", "continuous present"), (r"\bpres\.(?! part)", "present"), (r"\bfut\.", "future"), (r"\bsg\.|\bsing\.(?= is\b)", "singular"), (r"\bpl(?:ur)?\.", "plural"), (r"\bvulg\.", "vulgar"),
+    (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babs(?:ol)?\.", "absolutive"),
     (r"\bimperat\.\.?", "imperative"), (r"\bpass\.", "passive"), (r"\bcaus\.", "causative"), (r"\bgram\.", "grammar"),
     (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "correctly"), (r"\b[Ii]ncorr\. (?=for\b)", "incorrect "), (r"\bincorr\.", "incorrectly"),
     (r"\bmil\.", "military"), (r"\bv\.s\.vv?\.", "see"), (r"(?<![.\w])v\.(?= )", "see"), (r"\bs\.v\.", "under"),
@@ -492,7 +493,7 @@ def sentences(text: str) -> list[str]:
     return [first, *(sentence.strip(" .") for sentence in further)]
 
 
-def sense(text: str) -> dict:
+def sense(text: str, head: str) -> dict:
     """One meaning: its words, with the examples and pointers in parentheses taken out."""
     out = {"tags": [], "usage": [], "notes": [], "literal": [], "limits": []}
     text = text.strip()
@@ -547,6 +548,10 @@ def sense(text: str) -> dict:
         text = text[:found.start()]
     for pattern in (EXAMPLE, EMBEDDED):                              # Half, in {a° kapāl dukhnu} the head to ache
         found = pattern.search(text)
+        if pattern is EMBEDDED and found:                            # the third highest throw in {khope}
+            phrase = re.match(r"[^{}]*\{([^{}]*)\}", text[found.start():]).group(1)
+            if "°" not in phrase and fold(head.strip("-"))[:3] not in fold(phrase):
+                found = None
         if found and not any(a < found.start() < b for a, b in groups(text, "(", ")")):
             out["usage"].insert(0, text[found.start():].strip(" ,;:."))
             text = text[:found.start()]
@@ -562,7 +567,7 @@ def sense(text: str) -> dict:
     return out
 
 
-def definition(text: str, started: bool = True) -> dict:
+def definition(text: str, head: str, started: bool = True) -> dict:
     """Meanings, phrases and remarks of the text after the opening (``started``: a meaning comes first)."""
     out = {"senses": [], "usage": [], "notes": [], "literal": [], "tags": [], "limits": []}
     mode, previous = "sense", ""
@@ -586,7 +591,7 @@ def definition(text: str, started: bool = True) -> dict:
             previous = part
             continue
         mode, previous = "sense", part
-        read = sense(part)
+        read = sense(part, head)
         if read["text"]:
             out["senses"].append(read["text"])
         for key in ("usage", "notes", "literal", "tags", "limits"):
@@ -691,7 +696,7 @@ def read_article(article: str) -> dict:
     if remark:                                                       # {māgnu} q.v. (the form {māṅnu} is used …)
         record["usage"].append(remark.group(1).strip("()"))
         left = ""
-    read = definition(left, started) if left.strip(" .,;") else {}
+    read = definition(left, text["head"], started) if left.strip(" .,;") else {}
     record["notes"] += found["notes"]
     for key in ("senses", "usage", "notes", "literal", "tags"):
         record[key] = [expand_headword(value, text["head"]) for value in record[key] + read.get(key, [])]

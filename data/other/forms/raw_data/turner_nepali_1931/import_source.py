@@ -16,18 +16,17 @@ from __future__ import annotations
 
 import argparse
 import csv
-import gzip
-import hashlib
 import json
 import os
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import extract  # noqa: E402
+import outputs  # noqa: E402
 import parse  # noqa: E402
 from link import LENDERS, Linker  # noqa: E402
 from match import Cdial, converter  # noqa: E402
@@ -35,11 +34,16 @@ from model import FORM_FIELDS, KEY, TEXT_FIELDS, Article, Book  # noqa: E402
 from rows import Rows  # noqa: E402
 
 ROOT = HERE.parents[4]
+sys.path.insert(1, str(ROOT))
 STEM = "20261231-turner-nepali"
-FORMS = ROOT / f"data/other/forms/{STEM}.csv"
-TEXTS = ROOT / f"data/other/entry_texts/{STEM}.csv"
-LOANS = ROOT / f"data/other/forms/etymologies/{STEM}.csv"
-AUDIT = HERE / "audit.jsonl.gz"
+OUTPUTS = {
+    "forms": ROOT / f"data/other/forms/{STEM}.csv",
+    "entry_texts": ROOT / f"data/other/entry_texts/{STEM}.csv",
+    "etymologies": ROOT / f"data/other/forms/etymologies/{STEM}.csv",
+    "audit": HERE / "audit.jsonl.gz",
+    "sample": HERE / "sample.csv",
+}
+SAMPLE_SEED = "turner-nepali-r1"
 
 
 def table(name: str) -> list[dict[str, str]]:
@@ -90,3 +94,31 @@ def build(archive: Path, repository: Path = ROOT) -> Rows:
     if unused:
         print(f"decisions without effect in editorial.csv: {unused}", file=sys.stderr)
     return rows
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pages", default=os.environ.get("TURNER_NEPALI_PAGES"), help="DSAL's pages (pages.tar.xz)")
+    parser.add_argument("--install", action="store_true", help="write the installed files")
+    args = parser.parse_args()
+    if not args.pages:
+        parser.error("the pages are not redistributed: name the archive with --pages or $TURNER_NEPALI_PAGES")
+    rows = build(Path(args.pages))
+    keys = [row["Entry_Key"] for row in rows.forms]
+    assert len(keys) == len(set(keys)), "an Entry_Key is used twice"
+    articles = list(rows.book.by_place.values())
+    sidecar = outputs.links(rows, STEM, ROOT)
+    counts = outputs.statistics(rows, articles, sidecar)
+    if args.install:
+        outputs.write_csv(OUTPUTS["forms"], FORM_FIELDS, rows.forms, header=False)
+        outputs.write_csv(OUTPUTS["entry_texts"], TEXT_FIELDS, rows.texts)
+        outputs.write_csv(OUTPUTS["etymologies"], outputs.LINK_FIELDS, sidecar)
+        outputs.write_audit(OUTPUTS["audit"], articles)
+        outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, outputs.sample(rows, SAMPLE_SEED))
+        text = json.dumps(outputs.manifest(ROOT, ROOT, OUTPUTS, counts), ensure_ascii=False, indent=2)
+        (HERE / "manifest.json").write_text(text + "\n", encoding="utf-8")
+    print(json.dumps(counts, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -9,7 +9,8 @@ from devanagari import devanagari
 from link import Link, Linker
 from match import shares
 from model import (
-    FORM_FIELDS, FORM_WORDS, KEY, LABEL_TAGS, LITERAL, USAGE, Article, Book, etymology, literal, marks, note, usage,
+    FORM_FIELDS, FORM_WORDS, KEY, LABEL_TAGS, LITERAL, USAGE, Article, Book, etymology, inflected, literal, marks, note,
+    usage,
 )
 
 LABEL_NOTES = {
@@ -73,15 +74,16 @@ class Rows:
         own = "; ".join(article.record["senses"])
         if article.kind == "phrase":
             phrases = article.record["phrases"]
+            word = "with" if re.search(r"\bwith\b", article.record["what"]) else "in"
             if own:
-                return own if own.startswith("(in ") or not phrases else f"(in {', '.join(phrases)}) {own}"
+                return own if own.startswith("(in ") or not phrases else f"({word} {', '.join(phrases)}) {own}"
             out = []
             for phrase in phrases:
                 found = [a for a in self.book.heads.find(phrase, but=article)[1]] or (
                     article.targets if article.record["targets"] and len(phrases) == 1 else [])
                 meanings = [g for a in found for g in [self.gloss(a, seen)] if g]
                 if meanings:
-                    out.append(f"(in {phrase}) {'; '.join(dict.fromkeys(meanings))}")
+                    out.append(f"({word} {phrase}) {'; '.join(dict.fromkeys(meanings))}")
             return "; ".join(out)
         if own or article.kind == "entry":
             return own
@@ -129,8 +131,10 @@ class Rows:
                 self._reference(article)
             else:
                 self._main(article)
-        for article in book.articles:                              # spellings without an article of their own
+        for article in book.articles:                              # spellings and forms without an article of their own
             self._alternates(article)
+        for article in book.articles:
+            self._inflected(article)
         self._break_circles()
 
     def _stand_alone(self, article: Article) -> None:
@@ -140,9 +144,10 @@ class Rows:
         article.link = link
         root = self.linker.root
         parents = {root(m.link.parent) for m in mains if m.link and m.link.parent}
-        article.alone |= bool(link.parent and parents and root(link.parent) not in parents)
-        if article.alone and mains:
-            article.remarks.append(f"kept apart from {', '.join(m.head for m in mains)}: {link.parent} here, {', '.join(sorted(parents))} there")
+        article.alone |= bool(link.parent and root(link.parent) not in parents and (parents or link.rule == "decided by hand"))
+        if article.alone and mains != [article]:
+            article.remarks.append(f"kept apart from {', '.join(m.head for m in mains)}: {link.parent} here, "
+                                   f"{', '.join(sorted(parents)) or 'no link'} there")
 
     def _main(self, article: Article) -> None:
         record, link = article.record, article.link or Link()
@@ -158,7 +163,7 @@ class Rows:
         if not record["tags"]:
             meaning = re.sub(r"^\([^()]*\) ", "", self.gloss(article))
             tags += [tag for pattern, tag in DESCRIBED if re.match(pattern, meaning)]
-        parameter = link.parent if link.parent and not link.parent.startswith("f_") else ""
+        parameter = "" if link.sidecar else link.parent
         row = self.add(
             article, article.key, article.head, Parameter_ID=(">" if parameter and link.kind == "borrowed" else "") + parameter,
             Gloss=self.gloss(article), Native=article.written or devanagari(article.head, article.native), Notes="; ".join(notes),
@@ -203,9 +208,8 @@ class Rows:
                     row["Tags"] = " ".join(dict.fromkeys([*row["Tags"].split(), *labels]))
                     continue
                 same = [a for a in self.book.heads.find(form, but=article)[1] if marks(a.head) == marks(form)
-                        and a.status != "addendum"]
-                if any(variant["article"] or main in [m for m, _ in self.book.mains(a)]
-                       or shares(self.gloss(a), self.gloss(main)) for a in same):
+                        and a.status != "addendum"] if variant["article"] else self._own_article(form, article, main)
+                if same:
                     article.remarks.append(f"{form} has its own article ({', '.join(a.key for a in same)})")
                     continue
                 count += 1
@@ -215,6 +219,39 @@ class Rows:
                     article, f"{article.key}:variant:{count}", form, Gloss=self.gloss(main), Notes="; ".join(notes),
                     Variant_Of_Key=main.key, Source=variant.get("source", article.source),
                     Tags=tags if "emph" in labels else [*tags, "alternate"])
+
+    def _own_article(self, form: str, article: Article, main: Article, what: str = "") -> list[Article]:
+        """The articles that already hold this other spelling of ``main``, or its inflected form ``what``."""
+        same = [a for a in self.book.heads.find(form, but=article)[1] if marks(a.head) == marks(form) and a.status != "addendum"]
+        if {"f", "emph"} & set(what.split()):                      # f. {ranini}: "wife of a rānā"
+            return same
+        return [a for a in same if main in (*a.targets, *(m for m, _ in self.book.mains(a)))
+                or shares(self.gloss(a), self.gloss(main)) or (what and "pron" in a.record["tags"] and "pron" in main.record["tags"])]
+
+    def _inflected(self, article: Article) -> None:
+        """``thun, s. (obl. {thuna} or {thun})``: a row for thuna."""
+        if article.kind in ("see", "form") and not article.alone:
+            return
+        elsewhere = dict(item.split("=") for item in (self.book.decision(article, "forms") or "").split("|") if item)
+        found: dict[str, list[tuple[str, str]]] = {}
+        for text in article.record["inflection"]:
+            for what, style, form in inflected(text):
+                found.setdefault(form, []).append((what, style))
+        count = 0
+        for form, uses in found.items():
+            main = self.book.places(elsewhere[form])[0] if form in elsewhere else article
+            if marks(form) == marks(article.head) or (main.key, marks(form)) in self.taken:
+                continue
+            own = self._own_article(form, article, main, uses[0][0])
+            if own:
+                article.remarks.append(f"{form} has its own article ({', '.join(a.key for a in own)})")
+                continue
+            count += 1
+            whats = list(dict.fromkeys(what for what, _ in uses))
+            tags = [*article.record["tags"], *(tag for what in whats for tag in form_tags(what)), *label_tags([style for _, style in uses])]
+            self.taken[main.key, marks(form)] = self.add(
+                article, f"{article.key}:inflection:{count}", form, Gloss=self.gloss(article),
+                Notes=form_note(" and ".join(whats), article), Variant_Of_Key=main.key, Tags=tags)
 
     def _texts(self, article: Article, key: str) -> None:
         def add(position: int, kind: str, shape: str, content: str) -> None:

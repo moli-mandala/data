@@ -164,7 +164,7 @@ class Cdial:
         self.head: dict[str, Head] = {}
         self.under: dict[str, set[str]] = defaultdict(set)                    # entry → the meanings of its reflexes
         rows, glosses = {}, {}
-        for row in self._read(repository / "cldf/forms.csv"):
+        for row in self.read(repository / "cldf/forms.csv"):
             if row["Language_ID"] == "Indo-Aryan" and re.fullmatch(r"\d+[a-z]?(?:-\d+x?)?", row["ID"]):
                 if "ext:" not in row["Tags"] and not row["Redirect"]:         # not the build's own extended stems
                     head = Head(row["ID"], row["Original"] or row["Form"], row["Gloss"])
@@ -174,7 +174,7 @@ class Cdial:
                 glosses[row["ID"]] = row["Gloss"]
                 if row["Language_ID"] in (language, *donors):
                     rows[row["ID"]] = row
-        for edge in self._read(repository / "cldf/edges.csv"):
+        for edge in self.read(repository / "cldf/edges.csv"):
             child, parent = edge["Child_ID"], edge["Parent_ID"]
             if edge["Rank"] != "1":
                 continue
@@ -186,7 +186,7 @@ class Cdial:
                 self.words[row["Language_ID"], spelling(word.form)].append(word)
 
     @staticmethod
-    def _read(path: Path):
+    def read(path: Path):
         with path.open(encoding="utf-8", newline="") as handle:
             if handle.readline().startswith("version https://git-lfs"):
                 raise SystemExit(f"{path} is a Git LFS pointer; fetch the real file first (git lfs pull)")
