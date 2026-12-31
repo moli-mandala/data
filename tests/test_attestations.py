@@ -71,11 +71,12 @@ def test_every_text_tag_of_the_dictionaries_has_a_sign(catalogue):
     turner = {tag for tag in tags.SOURCE_TAGS - tags.SHETH_SOURCE_TAGS if tag != "[page"}
     assert len(turner) > 200
     assert not turner - set(catalogue.signs["CDIAL"])
-    with (ROOT / "data/other/forms/20260914-sheth.csv").open(encoding="utf-8", newline="") as stream:
-        sheth = {tag.removeprefix("Sheth:") for row in csv.reader(stream) for tag in row[14].split()
-                 if tag.startswith("Sheth:")}
-    assert len(sheth) > 200
-    assert not sheth - set(catalogue.signs["sheth1923"])
+    for name in ("20260914-sheth", "20261231-sheth-complex"):
+        with (ROOT / f"data/other/forms/{name}.csv").open(encoding="utf-8", newline="") as stream:
+            sheth = {tag.removeprefix("Sheth:") for row in csv.reader(stream) for tag in row[14].split()
+                     if tag.startswith("Sheth:")}
+        assert len(sheth) > 200
+        assert not sheth - set(catalogue.signs["sheth1923"])
 
 
 def test_every_text_that_the_kannada_dictionary_quotes_has_a_rule(catalogue):
