@@ -121,3 +121,27 @@ Orissa survey (11), the villages of Kobayashi et al. (11; one of the twelve is a
 already had), Nawni for the Turi list, and the dialect labels of the Living Dictionaries (6) and of
 the archive's Juang file (2). The `Location` column names the place as the source does. No source gives
 coordinates, so none are entered.
+
+## Build and tests
+
+- **Full build.** `make all` ended without an entry in `errors.txt`. The compiled table grows from
+  1,041,285 to 1,094,563 rows. A comparison of every field with main's table shows that all 53,397
+  rows arrive with their form, meaning, citation, notes, tags and links. The one difference is that
+  20 notes that were only a grammar label became tags. Nothing else changes, apart from what pull
+  requests 18 and 19 changed before a rebuild of `cldf/`.
+- **Redirects.** They were added after that build, by running its redirect step on its own tables. All
+  88 lead to an active word.
+- **Tests on the built tables.** 3,621 tests, of which 176 fail. The same 176 fail on main at `cfbb9cbc`,
+  where two more fail until `cldf/` is rebuilt. The 77 new tests pass.
+- **Profiles and settings.** `source_meta.py` passes, and `profile_policy.py check` reports the 34
+  violations in 8 older profiles that it reports on main.
+- **Browser database.** A trial build in a scratch folder succeeded. It has 187.6 MB, and 69.1 MB when
+  packed as the app packs it. Release v40 has 180.7 MB and 66.6 MB; the app's packing script refuses
+  70 MB or more.
+
+## Gates not run
+
+- The compiled tables in `cldf/` are not committed, as in pull requests 18 and 19.
+- The browser database was not refreshed or inspected, because that is done on request.
+- `audit_source_ingestions.py` was not run. Its checklists have been out of date on main since
+  2026-09-27, and a run rewrites a 62 MB archive.
