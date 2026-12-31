@@ -25,9 +25,11 @@ PREFIX = re.compile(rf"\s*—?\s*(?:(?:{GROUP})|(?:(?:{CLASS})\.?(?=[\s⟨(,])[\
 CONTINUES = re.compile(rf"\s*[,.]?\s*(?!{GROUP}|(?:{CLASS})\b\.?)(?:\d\.(?! ?⟨[^⟩ ]*⟩ [a-z])|—?[a-z\"\[]|[A-Z][a-z]+ (?:is|are)\b|\((?!⟨)[^()]*\)[.;:]|(?:To|Often|With|I|Also|If|The|In)\b|N\. pr\.|\d \d \d)")
 WAYS = (r"=|i\. ?q\.|id\.? ?=|see(?: also| under)?|contr\.(?: fr\.| of)?|vu\. for|instead of|more correctly|the same as|same as|short for|corr(?:upt)?\. (?:of|fr\.)|corruption of"
         r"|(?:[A-Za-z]+\. ){1,2}(?:case )?of")
-REFER = re.compile(rf"({WAYS})\s*((?:Tdbh\.?,? ?|S\. ?|T\. ?|C\. ?)?{M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.)(?:,? ?q\. v\.)?")
+SENSES = r"(?:\s?\(?[1-9]\)?(?:\s?(?:[,&]|\.(?=\s?\d\b))\s?[1-9]\b)*\b\.?(?![\d/½¼¾]| ?[a-z]))"               # the numbers in ``= X 2.``: senses of X
+REFER = re.compile(rf"({WAYS})\s*((?:Tdbh\.?,? ?|S\. ?|T\. ?|C\. ?)?{M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.)({SENSES})?(?:,? ?q\. v\.)?")
 ORIGIN = re.compile(rf"(?:prh\.?|prob\.|perh\.)?\s*(?:fr\.|from|√ ?(?:of)?|Tdbh\.?,?(?: of| fr\.)?|der\. fr\.)\s*({M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.|preceding|√ ?{M})")
-SENSE = re.compile(r"(?<![\w(/½¼¾,–—-])(?<!\d )(\d)\.(?=\D|$)")
+SENSE = re.compile(r"(?<![\w(/½¼¾,–—-])(?<!\d )(\d)(?:\.(?=\D|$)|(?=\s=\s?⟨))")
+ROMAN = re.compile(r"(?:see )?(?:I{1,3}|IV|V)?[.,]?\s*[\d, &.—-]*\.?|sic\.?|\?")
 CONNECT = re.compile(r"(?:^|[\s(])(?:of|the|a|an|in|on|to|with|for|by|as|and|or|like|called|than|no|one|two|from|his|her|its|their|other|any|some|between"
                      r"|under|into|at|over|against|before|after|without|named|containing|through|using|being|is|are|&|\d+|1/\d+)$")
 ETYMOLOGICAL = re.compile(rf"√|\bfr\.|\bfrom ⟨|\bprh\.|\bprob\.|\bprec\.|\bfoll\.|\bsee\b|\bcomp\.|\bcfr\.|\bopp\.|\bi\. ?q\.|=|(?<![\w.])(?:{'|'.join(LANGUAGES)})\.|\b[54]\.")
@@ -38,6 +40,9 @@ PAST = set("ന്നു ന്തു ത്തു ട്ടു ച്ചു ക
 
 FURTHER = re.compile(rf"\s*((?:(?:and|or|also|&|better|rather|often|commonly|usually|properly|correctly|more correctly|[A-Za-z]+\d?\.)[\s,]*)+)((?:{M}\s*—?\s*(?:,|&|or|and)?\s*)+)[\s.?]*(?:q\. ?v\.)?")
 UNMARKED = re.compile(r"\s*([^\s⟨⟩⟦⟧(.]+)[\s,]+(?=(?:a?[TMC]|T[eu]|S|Ar|P|H|5|4|Port|Tdbh|E)\b\.?,?\s)")
+
+
+DONORS = {"Ar", "P", "H", "Hind", "Dakh", "Port", "Syr", "Turk", "Heb", "Hebr", "Dutch", "Fr", "Mahr", "Malay", "Beng", "Guz", "Pers"}
 
 
 @dataclass
@@ -95,7 +100,7 @@ def label(text: str, i: int):
                           ("source", AUTHORITY), ("source", WORK)):
         match = pattern.match(text, i)
         if match:
-            return kind, " ".join(match.group(1).replace(".", ". ").split()), match.end()
+            return kind, " ".join(match.group(match.lastindex).replace(".", ". ").split()), match.end()
     return None
 
 
@@ -121,6 +126,10 @@ def lead(text: str) -> tuple[list[str], str, list[tuple[str, str]], str]:
         if " " not in first and last in PAST and re.search("ക$", first):
             words, ending = [first], last
     return words, ending, [("=", f"⟨{equal.strip()}⟩")] if equal.strip() else [], phrase
+
+
+def numbers(text: str) -> str:
+    return ",".join(re.findall(r"\d", text))
 
 
 def skip(text: str, i: int, chars: str) -> int:
@@ -249,6 +258,17 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             p.languages.append("S" if slip.group(1) else "Ar") if opening else p.remarks.append("S." if slip.group(1) else "Ar.")
             i += slip.end()
             continue
+        bare = re.match(r"(S|T|C|M|H|P|T[eu])(?=[\s,:(⟨]|$)(?!\s?[A-Z]\.)", rest) if opening else None      # ``S (⟨പ്ര⟩) Sent``
+        if bare:
+            p.languages.append(bare.group(1))
+            i += bare.end()
+            continue
+        if opening and p.languages and p.languages[-1] in DONORS and re.search(r"\.\s*$", text[:i]):
+            foreign = re.match(r"([^\s⟨⟩⟦(;,.\d]+(?: [^\s⟨⟩⟦(;,.]+)?)[.,]\s+(?=[A-Z(1])", rest)
+            if foreign:                                    # ``Ar. ʽanbar. Amber`` without DSAL's mark
+                p.roman.append(foreign.group(1))
+                i += foreign.end()
+                continue
         origin = ORIGIN.match(rest)
         if origin:
             p.origin.append(origin.group(0).strip()) if opening else p.remarks.append(origin.group(0).strip())
@@ -258,8 +278,11 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             continue
         refer = REFER.match(rest)
         if refer:
-            p.refers.append((refer.group(1), refer.group(2)))
-            i, pending = i + refer.end(), ""
+            number, end = numbers(refer.group(3) or ""), refer.end()
+            if number.startswith("1") and SENSE.search(rest, refer.end(3)):          # ``= X. 1. … 2. …``
+                number, end = "", refer.start(3)
+            p.refers.append((refer.group(1), " ".join(filter(None, (refer.group(2), number)))))
+            i, pending = i + end, ""
             continue
         found = label(text, i) if not re.match(r"f\. i\.", rest) else None
         if found and not (found[0] == "grammar" and re.match(r"\s*(?:of|&|and|in|with)\b(?! ⟨)", text[found[2]:]) and found[1] != "N. pr"):
@@ -286,8 +309,8 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             inner = text[i + 1:j - 1].strip()
             if j == i:
                 break
-            if re.fullmatch(r"[\d, &.—-]+|sic\.?|\?", inner):
-                if opening and inner[0].isdigit():
+            if ROMAN.fullmatch(inner):
+                if opening and inner[:1].isdigit():
                     p.parent_sense = inner
                 i = j
                 continue
@@ -320,6 +343,11 @@ def senses(text: str) -> list[Sense]:
     for match in SENSE.finditer(text):
         before = text[:match.start()]
         inside = before.rfind("⟨") > before.rfind("⟩") or before.count("(") > before.count(")") and expected == 1
+        if expected == 1 and match.group(1) == "1" and re.search(rf"(?:=|see|under|i\. ?q\.|comp\.|cfr\.)\s*{M}\s*$", before) and not re.search(r"\s2\.(?=\D)", text[match.end():]):
+            continue                                       # ``= X 1.``: the first sense of X
+        if expected == 1 and match.group(1) == "2" and not inside and not re.search(r"\bV1\.\s*$|⟩\s*$|\d\s*$", before) and re.search("[a-z]", re.sub(M, "", before)):
+            cuts.append((0, 0, "1"))                       # DSAL lost the figure of the first sense
+            expected = 2
         if int(match.group(1)) == expected and not inside:
             cuts.append((match.start(), match.end(), match.group(1)))
             expected += 1
@@ -352,10 +380,12 @@ def define(sense: Sense) -> None:
                 continue
             how = HOW.search(before)
             if how and how.group(1) not in ("as", "such as"):
-                sense.refers.append((how.group(1), text[i:j]))
-                out = before[:how.start()].rstrip(" ,;(&") + " "
                 more = re.match(rf"(?:\s?(?:,|&|or|and)\s?{M})+", text[j:])
-                i = j + (more.end() if more else 0)
+                end = j + (more.end() if more else 0)
+                number = re.match(SENSES, text[end:])
+                sense.refers.append((how.group(1), text[i:j] + (f" {numbers(number.group(0))}" if number else "")))
+                out = before[:how.start()].rstrip(" ,;(&") + " "
+                i = end + (number.end() if number else 0)
                 if text[i:].lstrip()[:1] in ("⟨", ""):
                     break
                 continue
@@ -377,7 +407,7 @@ def define(sense: Sense) -> None:
                 if tags and all(t and t[0] != "language" for t in tags) or tag and re.fullmatch(r"[\s.,&]*(?:[A-Za-z]+\.[\s,&]*)?", inner[tag[2]:]):
                     for t in [t for t in tags if t] or [tag]:
                         (sense.sources if t[0] == "source" else sense.labels).append(t[1])
-                elif re.fullmatch(r"[\d, &.—-]+|sic\.?|\?", inner):
+                elif ROMAN.fullmatch(inner):
                     pass
                 elif ETYMOLOGICAL.search(inner) or "⟨" in inner or re.match(r"(?:with )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.", inner):
                     sense.remarks.append(inner)
@@ -387,6 +417,18 @@ def define(sense: Sense) -> None:
                 continue
         if char == "—" and re.match(rf"—\s*(?:(?:{CLASS})\.\s*)?{M}", text[i:]):
             break
+        same = re.match(r"=\s*(prec|foll)\b\.?(?:\s?([1-9])\b\.?)?", text[i:])
+        if same:
+            sense.refers.append(("=", " ".join(filter(None, (same.group(1) + ".", same.group(2))))))
+            out = re.sub(r"[\s,;]*(?:\b(?:also|or|and))?\s*$", "", out) + "; "
+            i += same.end()
+            continue
+        if char == "√":
+            root = re.match(rf"√\s*(?:of\s*)?(?:{M})?\s*\??", text[i:])
+            sense.remarks.append(root.group(0).strip())
+            out = re.sub(r"(?:^|(?<=[\s,;(]))(?:prh\.?|perhaps|prob\.?|or|adj\.|from|of the|also)?\s*$", "", out)
+            i += root.end()
+            continue
         if char == "q" and re.match(r"q\. ?v\.", text[i:]):
             i += re.match(r"q\. ?v\.", text[i:]).end()
             continue
@@ -400,10 +442,21 @@ def define(sense: Sense) -> None:
             continue
         if found and found[0] in ("source", "region", "use"):
             before = out.rstrip()
-            if found[0] != "use" or not before or before[-1] in ".,;)" or found[1] in ("vu", "po", "loc", "obs", "hon", "mod", "med"):
+            if found[0] != "use" or not before or before[-1] in ".,;)" or found[1] in ("vu", "po", "loc", "obs", "hon", "mod", "med") or re.match(r"\s*(?:[⟨(—;,]|$)", text[found[2]:]):
                 (sense.sources if found[0] == "source" else sense.labels).append(text[i:found[2]] if found[0] == "source" else found[1])
                 i = found[2]
+                both = re.match(r"\s?(?:&\s?)?2\.", text[i:]) if found[1] == "V1" else None        # V1. 2. = both Verapoly dictionaries
+                i += both.end() if both else 0
                 continue
+        if found and found[0] == "language" and not re.match(r"[SEW]\.\s?(?:[EW]\.|of\b|side|coast|wind|India|Canara|Malabar|Arcot)", text[i:]):
+            i, out = languages(text, i, out, sense)
+            continue
+        voice = re.match(r"(?:a\. ?v|v\. ?a|n\. ?v|v\. ?n|v\. ?t|v\. ?i|v\. ?intens|v\. ?freq|a\. ?c)\b\.?(?:\s?(?:&|and)\s?(?:act|n)\.)?", text[i:]) if not re.search(r"\w$", out) else None
+        if voice:                                          # ``to be spilled; v. a. to scatter``
+            sense.labels.append(voice.group(0).strip("."))
+            out = out.rstrip(" (,") + ("; " if out.strip(" (,.;:") else "")
+            i = skip(text, i + voice.end(), " .,;:")
+            continue
         if found and found[0] == "grammar" and found[1] in ("part", "VN", "part. pass", "CV", "denV") and out.rstrip()[-1:] in ("", ".", ";", ","):
             sense.labels.append(found[1])
             i = found[2]
@@ -418,6 +471,36 @@ def define(sense: Sense) -> None:
         i += 1
     sense.meaning = tidy(out)
     sense.rest = text[i:].strip()
+
+
+NOUN = r"(?:tribe|verse|dictionary|dictionaries|word|words|poem|poet|book|books|name|names|school|usage|race|kings?|people|term|terms|treatise|letters?|alphabet|works?|grammar|grammarians|lexicon|form|forms|plays?|songs?|Brahmans?|women|Christians?)"
+
+
+def languages(text: str, i: int, out: str, sense: Sense) -> tuple[int, str]:
+    """A language label inside a meaning belongs to what follows it, or, at the end, to the whole.
+
+    What a word means only in another language than Malayalam is no meaning here and goes to the remarks.
+    """
+    names, j, start = [], i, i
+    while True:
+        found = label(text, j)
+        if not found or found[0] != "language":
+            break
+        names.append(found[1])
+        j = skip(text, found[2], " ,&")
+        j += 4 if text.startswith("and ", j) and label(text, j + 4) and label(text, j + 4)[0] == "language" else 0
+    before, rest = out.rstrip(), text[j:]
+    if re.search(r"(?:^|\s)(?:a|an|the|in|of|from|old|some|for|by|this|other|with|as)$", before) or re.match(NOUN, rest):
+        return j, f"{before} {' and '.join(LANGUAGES[name] for name in names)} "
+    if not rest or rest[0] in "⟨⟦—(;,.[" or re.match(r"\d\.", rest):
+        sense.remarks.append(text[start:j].strip())
+        return j, out
+    if {"M", "aM", "S", "Tdbh"} & set(names) or not before:
+        sense.remarks.append(text[start:j].strip())
+        return j, (before + ("; " if before[-1] not in ".,;:(" else " ") if before else "")
+    end = re.match(r"[^⟨⟦.;—]*(?:[.;]\s*)?" if set(names) <= {"T", "aT", "C", "aC", "Te", "Tu"} else r"(?:\"[^\"]*\"|[^\s⟨⟦]*)[.,;]?\s*", rest).end()
+    sense.remarks.append(text[start:j + end].strip())
+    return j + end, out
 
 
 class _Zone:
@@ -436,10 +519,13 @@ class _Zone:
         self.sense.literal = text
 
 
-OPEN = re.compile(r"(?:^|\s)(?:in|with|of|for|to|by|on|at|from|off|upon|against|over)\s*[.;]\s*$")
-LOOSE = re.compile(r"[\s,;:.&—=(-]+$|(?:^|[\s,;(])(?:f\. ?i\.?|as|such as|esp\.?|especially|often|also|hence|in|with|chiefly|generally|and|or|etc|opp\. to|opp\.?|thus|al\.?|viz\.?|the|a|of"
+OPEN = re.compile(r"[a-z]\s(?:in|with|of|for|to|by|on|at|from|off|upon|against|over)\s*[.;]\s*$")
+LOOSE = re.compile(r"[\s,;:.&—=(*-]+$|(?:^|[\s,;.(])(?i:hence|whence|also|thus|in|with|so|comp|cpds|many cpds|compds|hence also|of whom|generally|from|for|N\. abstr|partic|freq|such|see|kinds|kinds chiefly|and|especially|especially of|there are|others are called|a kind|Tdbh|fr)\.?$|(?:^|[\s,;(])(?:f\. ?i\.?|as|such as|esp\.?|especially|often|also|hence|in|with|chiefly|generally|and|or|etc|opp\. to|opp\.?|thus|al\.?|viz\.?|the|a|of"
                    r"|often adv\.?|adv\.?|adj\.?|see|comp\.?|cfr\.?|for instance|kinds|so|for|to|by|on|at|from|prh\.?|prob\.?|used|used in|of these|Kinds"
                    r"|(?:often |also )?with (?:the )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen|Inf)\.?(?:,? ?(?:&|or|and) ?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.?)*|(?:Voc|Loc|Acc|Dat|Abl|Instr|Gen|Imp|Cond|Neg|VN|CV|denV|pl|part|fem|m|f|n)\.?)$")
+
+
+KINDS = re.compile(r"[,;]?\s*(?:chiefly |especially |esp\. )?(?<!consisting )(?<!one )of (?:\d|two|three|four|five|several|many|different|various)(?: kinds)?$")
 
 
 def tidy(text: str) -> str:
@@ -450,10 +536,15 @@ def tidy(text: str) -> str:
     text = re.sub(r"(?<!etc)\.\s*([,;])", r"\1", text)
     text = text.strip(" ,;:.—&=-")
     while not closed:
-        shorter = LOOSE.sub("", text)
+        shorter = LOOSE.sub("", KINDS.sub("", text))
         if shorter == text or not shorter:
             break
         text = shorter
+    depth, kept = 0, ""
+    for char in text:                                      # a bracket that closes what this meaning did not open
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        kept, depth = (kept + char, depth) if depth >= 0 else (kept, 0)
+    text = re.sub(r"\s+([,;.])", r"\1", kept).strip(" ,;:.—&=-") if kept != text else text
     if text.count("(") > text.count(")"):
         text = text[:text.rindex("(")].rstrip(" ,;:—") if len(text) - text.rindex("(") < 25 else text + ")"
     if LOOSE.fullmatch(text) or re.fullmatch(r"\W*", text):

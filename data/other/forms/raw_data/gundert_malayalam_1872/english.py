@@ -37,6 +37,13 @@ SPELT = [(re.compile(pattern), right) for pattern, right in (
     (r"\bOct\b\.?(?=\W|$)", "October"), (r"\bNov\.(?=\W|$)", "November"), (r"\bDec\.(?=\W|$)", "December"),
     (r"\bChrist\.(?=[\s)])", "Christian"), (r"\bMuh(?:am?m?)?\.(?=\W|$)", "Muhammadan"), (r"\bMuhammedan", "Muhammadan"), (r"\bRup\.(?=\W|$)", "rupee"),
     (r"\bpct\.(?=\W|$)", "per cent"), (r"\bA\.? ?(?=1[0-8]\d\d\b)", "A.D. "), (r"\bN\. ?pr\.? of\b", "name of"),
+    (r"\b(?:in the |of the )?S\. ?E\.(?=\W|$)|\bSE\.(?=\W|$)", "southeast"), (r"\bSW\.(?=\W|$)", "southwest"), (r"\bNE\.(?=\W|$)", "northeast"), (r"\bNW\.(?=\W|$)", "northwest"),
+    (r"\blit\. ", "literally "), (r"\bopp\. (?=[A-Za-z])", "opposed to "), (r"\bgen\. (?=[a-z(])", "generally "), (r"\bsimpl\. ", ""), (r"\bhonorif\.(?=\W|$)", "honorifically"),
+    (r"\b[Ii]nterj\.(?=\W|$)", "interjection:"), (r"\bfem\.(?=\W|$)", "feminine"), (r"\bneutr?\.(?=\W|$)", "neuter"), (r"\bmasc\.(?=\W|$)", "masculine"), (r"\bpers\. (?=[a-z])", "personal "),
+    (r"\((?:[Aa]rch)\.\)", "(architecture)"), (r"\(carp\.\)", "(carpentry)"), (r"\(script\.\)", "(Scripture)"), (r"\(eccl\.\)", "(ecclesiastical)"), (r"\(myth\.\)", "(mythical)"), (r"\((?:hunt|huntg)\.\)", "(hunting)"),
+    (r"\(arith\.\)", "(arithmetic)"), (r"\(math\.\)", "(mathematics)"), (r"\(omin\.\)", "(ominous)"), (r"\((?:gram|gramm)\.\)", "(grammar)"), (r"\(temp\.\)", "(in time)"), (r"\((?:loc|local)\.?\)", "(in place)"), (r"\(obj\.\)", "(objective)"), (r"\(subj\.\)", "(subjective)"),
+    (r"\b[Ss]uperl\. of\b", "superlative of"), (r"\bcompr?\. of\b", "comparative of"), (r"\bpurgat\.", "purgative"), (r"\b(?:Rh|Buch|Jerd|Ainsl|Plin|B|D|Rottl|Fra Paol|fra\. paol|Roxb|Linn|L)\.(?=\s*\))", ""),
+    (r"\bacc\. to\b", "according to"), (r"\badj\. (?=noun)", "adjectival "), (r"\bemph\.(?=\W|$)", "emphatic"), (r"\bTrav\.(?=\W|$)", "Travancore"), (r"\bCann\.(?=\W|$)", "Cannanore"), (r"\bCochi\b", "Cochin"),
     (r"\s*&\s*", " and "), (r"\s+[—–]\s+(?=[A-Za-z(])", "; "), (r"[.,;]\s*;", ";"),
 )]
 
@@ -50,6 +57,11 @@ def adjectives(text: str) -> str:
 
 def expand(text: str) -> str:
     """Write out the abbreviations of a meaning."""
+    if re.match(r"a\. ", text):                            # ``a. creeper`` typed for ``a creeper``, or the first of a. … b. …
+        text = text[3:] if re.search(r"\bb\.\)? ", text) or re.match(r"a\. (?:adj\.|adv\.|to |an? |the |in |with)", text) else "a " + text[3:]
+        text = re.sub(r"[\s,;.]*\b[bcde]\.\)? ", "; ", text)
+    text = re.sub(r"(?:^|(?<=\s))a\.\) ?(?=.*\bb\.\) )", "", text)
+    text = re.sub(r"[\s,;.]*(?<=[\s,;.])[bcde]\.\) ", "; ", text)
     for pattern, right in SPELT:
         text = pattern.sub(right, text)
     return re.sub(r"\s+", " ", text)

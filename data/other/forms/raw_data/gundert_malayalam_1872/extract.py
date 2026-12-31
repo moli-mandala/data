@@ -61,10 +61,11 @@ def simplify(markup: str) -> str:
 
 # Slips that DSAL's typists make again and again in Gundert's English and in his abbreviations.
 TYPED = [(re.compile(pattern), right) for pattern, right in (
+    (r"(?<=\s)([STCM]) \.(?=[\s(])", r"\1."),
     (r"\bV ?l\.", "V1."), (r"\bp1\.", "pl."), (r"\bfoil\.", "foll."), (r"\bObi\.", "Obl."), (r"\bTM\.", "T. M."), (r"\bN\.? ?p[rn]\.", "N. pr."),
     (r"\b(So|No) M\.", r"\1. M."), (r"\ba ([MTC])\.", r"a\1."), (r"(?<=\s)([A-Z][a-z]?)\.(?=(?:a?[A-Z][a-z]?|Tdbh)\.)", r"\1. "),
     (r"(?<=\.)(?=(?:a[MTC]|[TMCS]|T[eu])\.)", " "), (r"\bf\. ?i\.", "f. i."), (r"\bi\. ?q\.", "i. q."), (r"\bq\. ?v\.", "q. v."), (r"\baiso\b", "also"), (r"\btho\b", "the"),
-    (r"(?<![\w.])l\.(?=\W|[a-z]|$)", "1."), (r"(?<=[A-Z]\.)(?=N\. pr)", " "), (r"\ba\. (?=[TMC]\. ?(?:M|T|C|Te|Tu)\.)", "a"), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
+    (r"(?<![\w.])l\.(?=\W|[A-Za-z]|$)", "1."), (r"(?<=[A-Z]\.)(?=N\. pr)", " "), (r"\ba\. (?=[TMC]\. ?(?:M|T|C|Te|Tu)\.)", "a"), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
     (r"\bC\. V\.", "CV."), (r"\bo\. ([ran])\.", r"v. \1."), (r"\bv\.([an])\.", r"v. \1."), (r"\b(a|n)\.v\.", r"\1. v."),
 )]
 
@@ -118,11 +119,33 @@ def respelled(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int,
     return out
 
 
+def balanced(text: str) -> str:
+    """Move a bracket that closes or opens inside a stretch of Malayalam outside: ``(= ⟨കളരി) കൂത്തരങ്ങു⟩``."""
+    def split(match) -> str:
+        inner, out, depth, cut = match.group(1), [], 0, None
+        for i, char in enumerate(inner):
+            if char == "(":
+                cut, depth = (i if not depth else cut), depth + 1
+            elif char == ")":
+                if not depth:
+                    left, right = inner[:i].strip(), inner[i + 1:].strip(" ")
+                    mark = re.match(r"[\s.,;:—–=?-]*", right).group(0)
+                    rest = right[len(mark):]
+                    return (f"⟨{left}⟩" if left else "") + ")" + mark.rstrip() + (" " + split(re.match("(.*)", rest)) if rest else "")
+                depth -= 1
+        if depth and cut is not None:
+            left, right = inner[:cut].strip(), inner[cut + 1:].strip()
+            return (f"⟨{left}⟩ " if left else "") + "(" + (split(re.match("(.*)", right)) if right else "")
+        return f"⟨{inner}⟩"
+    return re.sub(r"⟨([^⟩]*)⟩", split, text)
+
+
 def read(archive: Path, folder: Path) -> dict[tuple[int, int], str]:
     """The articles as the book prints them, with every correction in ``folder`` applied."""
     texts = {key: simplify(markup) for key, markup in articles(archive).items()}
     texts = corrected(texts, folder / "corrections.csv")
-    return respelled(lettered(texts, folder / "letters.csv"), folder / "english.csv")
+    texts = respelled(lettered(texts, folder / "letters.csv"), folder / "english.csv")
+    return {key: balanced(text) for key, text in texts.items()}
 
 
 def english(text: str) -> str:

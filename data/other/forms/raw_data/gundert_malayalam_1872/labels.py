@@ -45,7 +45,8 @@ GRAMMAR = {
 WORKS = set("""TR Bhr KR CG Bhg KU AR MR RC Nal TP Mud PT SiPu Sipu CC CCh Anj VyM VetC VC VCh Brhmd Brhm Brahm MC Nid ChVr ChV RS GP Pay KeiN
 VilvP Vil Sah CS Anach Gan UR Ti SG GnP KM KN KumK Genov PP CrArj DM TrP HNK Sil Som EP CrP ChR DN PR SidD Asht PrC Chintar ChintAr Onap BR SitVij
 AdwS Vednt PatR Tatw CatR VedD CartV Rup Cr ChS Ch Swab Sund Bhadr Bhod Bhavad UmV Cat Pat MM Sk Matsy MBh Gr Pañch Jew JM Ghōs Arj Pal
-Mārk Pu MatsyaPu Sakt Cākya Āch KKu Kum Bhāg Nāl Vētāḷa SB ŚP VS TrPu Cam Cūḍ""".split())
+Mārk Pu MatsyaPu Sakt Cākya Āch KKu Kum Bhāg Nāl Vētāḷa SB ŚP VS TrPu Cam Cūḍ VivR BrhmP BhrmP Prahl VeY HK HV SiR EM Hor Stuti Bh Bhgs Si
+SiP PM Sahy Amar TrPur Vyav Vivah Kal Hitop Bhag Vēd""".split()) | {"Ch Vr", "Ch P", "Tr P", "Si Pu", "Si P", "Adw S", "Vilv P", "Swarg Kaly", "Vil P"}
 AUTHORITIES = {"V1": "Verapoly dictionary", "V2": "Verapoly dictionary", "V": "Verapoly dictionary", "B": "Bailey", "W": "Wilson",
                "Winsl": "Winslow", "Rh": "Rheede", "D": "Day", "J": "Jerdon", "Buch": "Buchanan", "Arb": "Arbuthnot", "Cur": "Curian"}
 
@@ -54,12 +55,13 @@ _tail = r"(?:\s?\d+(?:\s?[,&.]\s?\d+)*)?"
 
 
 def alternatives(names) -> str:
-    return "|".join(re.escape(name).replace(r"\ ", r"\s?") for name in sorted(names, key=len, reverse=True))
+    return "|".join(re.escape(name).replace(r"\ ", r"\.?\s?") for name in sorted(names, key=len, reverse=True))
 
 
 LANGUAGE = re.compile(rf"({alternatives(LANGUAGES)})(?:\.(?![a-z])|(?=(?:,| ?&| ) ?(?:a?[TMC]|T[eu])\.))")
 REGION = re.compile(rf"({alternatives(REGIONS)})\.(?!\w)")
 USE = re.compile(rf"({alternatives(USAGE)})\.(?!\w)")
 GRAMMATICAL = re.compile(rf"({alternatives(GRAMMAR)})\.(?!\w)")
-WORK = re.compile(rf"({alternatives(WORKS)})(?:\.{_tail}|\s?\d+)(?!\w)")
+_plain = [name for name in WORKS if re.search("[A-Z].*[A-Z]", name)] + ["Bhr", "Bhg", "Nal", "Mud", "Anj", "Vednt", "Brhmd"]      # no English words
+WORK = re.compile(rf"({alternatives(WORKS)})(?:\.{_tail}|\s?\d+)(?!\w)|({alternatives(_plain)})(?=\s*(?:[,;)⟨—]|$)|\s[A-Za-z])")
 AUTHORITY = re.compile(rf"({alternatives(AUTHORITIES)})\.(?!\w)")
