@@ -72,6 +72,7 @@ class Match:
     kind: str = ""                # "reflex" or "borrowed"
     rule: str = ""                # what decided it
     rejected: list[str] = field(default_factory=list)
+    others: list[tuple[str, str]] = field(default_factory=list)    # (parent, kind) where CDIAL lists the word as well
 
 
 def converter(repository: Path, profile: str = "cdial"):
@@ -214,7 +215,9 @@ class Cdial:
                 parents, rule = agreeing, "same word in CDIAL, under the Sanskrit word named here"
         if len(parents) == 1:
             parent, kind = next(iter(parents))
-            return Match(parent, kind, rule, [self._show(w) for w in found if w.parent != parent])
+            root = parent.split("-")[0]
+            others = {(w.parent, w.kind) for w in fitting if w.gloss and w.parent.split("-")[0] != root}
+            return Match(parent, kind, rule, [self._show(w) for w in found if w.parent != parent], sorted(others))
         rule = "several CDIAL entries fit" if parents else "same form in CDIAL with another meaning"
         return Match(rule=rule, rejected=[self._show(w) for w in found])
 

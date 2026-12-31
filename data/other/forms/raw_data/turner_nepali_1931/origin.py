@@ -125,7 +125,7 @@ def claims(bracket: str) -> list[Claim]:
             hedged |= "?" in plain[:20]
         else:
             continue
-        claim.hedged = hedged or alternative
+        claim.hedged |= hedged or alternative
         claim.text = statement
         out.append(claim)
     return out
@@ -138,7 +138,7 @@ def _doubted(rest: str) -> bool:
 
 def _loan(found: re.Match) -> Claim:
     names = re.findall(ABBREVIATION, found.group("donors"))
-    rest = found.group("rest")
+    rest = re.split(r"\bwhose\b", found.group("rest"))[0]    # a remark on the lender's word follows
     same = re.match(r"id\.?", rest)
     if same:
         forms, tail = [""], rest[same.end():]
@@ -152,7 +152,7 @@ def _loan(found: re.Match) -> Claim:
         claim.languages += [LANGUAGES[n] for n in re.findall(ABBREVIATION, source.group(1))]
     claim.languages = list(dict.fromkeys(claim.languages))
     behind = re.search(rf"(?:<|\blw\.)\s?(?:{SANSKRIT})\s*(?=\*?\s?\{{)|<\s?(?=\*\s?\{{)", tail)
-    if behind and not re.search(r";|\bcmpd\.", tail[:behind.start()]) and not MEMBERS.match(tail[behind.end():]):
+    if behind and not re.search(rf";|\bcmpd\.|{HEDGE.pattern}", tail[:behind.start()]) and not MEMBERS.match(tail[behind.end():]):
         claim.older = cited(tail[behind.end():])[0]
     claim.hedged = _doubted(tail)
     return claim

@@ -75,7 +75,7 @@ def load(archive: Path) -> list[Article]:
         record = parse.read_article(repair(raw, repairs[where]))
         extra = printed[where]
         record["queried"] |= "queried" in extra
-        articles.append(Article(*where, extra.get("devanagari", native), raw, record, extra.get("printed page", str(where[0])),
+        articles.append(Article(*where, native, raw, record, extra.get("printed page", str(where[0])), extra.get("devanagari", ""),
                                 [f"{row['find']} → {row['replace']}" for row in repairs[where]]))
     return articles
 

@@ -410,11 +410,11 @@ EXPAND = [
     (r"\bc\. obl\. or dir\.|\bc\. dir\. or obl\.", "with the oblique or direct case"), (r"\bc\. obl\.", "with the oblique"),
     (r"\bc\. dir\b\.?", "with the direct case"), (r"\bc\. ?(?=\S|$)", "with "), (r"\binf\.", "infinitive"),
     (r"\bobl\.", "oblique"), (r"\bpop\. (?=name|epithet)", "popular "), (r"\bpop\.", "colloquially"),
-    (r"\bl\. (?=\S)", "learned "), (r"\bneg\.", "negative"), (r"\bemph\.", "emphatic"), (r"\bpres\. part\.", "present participle"),
+    (r"\bl\. (?=\S|$)", "learned "), (r"\bneg\.", "negative"), (r"\bemph\.", "emphatic"), (r"\bpres\. part\.", "present participle"),
     (r"\bpast part\.", "past participle"), (r"\bsg\.", "singular"), (r"\bpl\.", "plural"), (r"\bvulg\.", "vulgar"),
     (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babsol\.", "absolutive"),
     (r"\bimperat\.\.?", "imperative"), (r"\bpass\.", "passive"), (r"\bcaus\.", "causative"), (r"\bgram\.", "grammar"),
-    (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "correctly"), (r"\bincorr\.", "incorrectly"),
+    (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "correctly"), (r"\b[Ii]ncorr\. (?=for\b)", "incorrect "), (r"\bincorr\.", "incorrectly"),
     (r"\bmil\.", "military"), (r"\bv\.s\.vv?\.", "see"), (r"(?<![.\w])v\.(?= )", "see"), (r"\bs\.v\.", "under"),
 ]
 RESTRICTION = re.compile(r"(?:c\.|usu\.|only\b|in (?:l\. )?cmpds)")

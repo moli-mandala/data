@@ -1,13 +1,15 @@
 """Decide where each Nepali word belongs, from CDIAL and from Turner's own bracket.
 
-1. CDIAL prints this Nepali word: its placing is taken over (Turner's later judgement).
+1. CDIAL prints this Nepali word: its placing is taken over (Turner's later judgement). Where CDIAL
+   lists the word under more than one entry, the others are kept as second choices.
 2. The bracket opens with a Sanskrit word that is a CDIAL headword: the word continues it.
 3. The bracket calls the word a loan: it is borrowed from the lender's word, if CDIAL prints that, or
    else from the Sanskrit word behind it. ``loanword`` and ``loan:<language>`` are set either way.
 4. The bracket derives the word from other Nepali words: it hangs on those.
 
 Claims with "perhaps", "probably" or "?" are recorded in the audit and not used. ``editorial.csv``
-overrides rules 1 to 3 where a homonym was picked wrongly.
+overrides rules 1 to 3: "etymon" holds a CDIAL number or the permanent ID of a lender's word, several
+of them joined by "|" (the first is preferred) or by "+" (the parts of a compound), or "none".
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import unicodedata
 from dataclasses import dataclass, field
 
 import origin
-from match import Cdial, Match, shares
+from match import Cdial, Match, shares, spelling
 from model import Article, Book, marks
 
 LENDERS = {"Hindi": "H", "Punjabi": "P", "Bengali": "B", "Bihari": "Bi", "Kumaoni": "Ku"}
@@ -30,6 +32,7 @@ FORM_TAGS = (("redup", "reduplicated"), ("caus", "caus"), ("pass", "pass"), ("di
 class Link:
     parent: str = ""                                     # a CDIAL entry, or the lender's word (f_…)
     kind: str = ""                                       # reflex or borrowed
+    others: list[tuple[str, str]] = field(default_factory=list)     # second choices: (parent, kind)
     parents: list[str] = field(default_factory=list)     # entry keys of the words it is formed from
     formed: list[Article] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
@@ -87,17 +90,20 @@ class Linker:
 
         named = self._etymon(inherited, meaning) if inherited else Match()
         same = self.same_word(article, meaning, named.parent)
-        fixed = self.book.decision(article, "etymon")
+        fixed = self.book.decision(article, "etymon") or ""
         lender = Match()
         if loan:
             lender = self._lender(article, loan, meaning)
-        if fixed:
-            if fixed != "none":
-                link.parent, link.kind, link.rule = fixed, "borrowed" if loan else "reflex", "decided by hand"
-            else:
-                link.rule = "no link, decided by hand"
+        if fixed == "none":
+            link.rule = "no link, decided by hand"
+        elif "+" in fixed:
+            link.parents, link.rule = [f"id:{ident}" for ident in fixed.split("+")], "decided by hand"
+        elif fixed:
+            (link.parent, link.kind), *link.others = [(i, self._kind(article, i, loan)) for i in fixed.split("|")]
+            link.rule = "decided by hand"
         elif same.parent:
             link.parent, link.kind, link.rule, link.rejected = same.parent, same.kind, same.rule, same.rejected
+            link.others = same.others
         elif inherited:
             link.parent, link.kind, link.rule, link.rejected = named.parent, named.kind, named.rule, named.rejected
             if named.parent and not self._fits(named.parent, meaning, inherited.gloss):
@@ -108,7 +114,7 @@ class Linker:
                 link.doubt = f"{loan.forms} '{loan.gloss}'"
         elif same.rule:
             link.rule, link.rejected = same.rule, same.rejected
-        if loan and not (same.parent and same.kind == "reflex" and link.parent == same.parent):
+        if loan and not (link.kind == "reflex" and link.parent):
             link.tags += ["loanword", *(f"loan:{name}" for name in loan.languages)]
         elif loan:
             link.remarks.append(f"CDIAL has the word as inherited; the book calls it a loan: {loan.text}")
@@ -116,7 +122,7 @@ class Linker:
             if link.parent and match.parent and self.root(match.parent) != self.root(link.parent):
                 link.remarks.append(f"the book names {match.parent} here: {claim.text}")
 
-        if not link.parent and link.rule != "no link, decided by hand":
+        if not link.parent and not link.parents:
             self._formed(article, meaning, formed, plain, link)
         link.tags = list(dict.fromkeys(link.tags))
         return link
@@ -124,6 +130,16 @@ class Linker:
     def root(self, ident: str) -> str:
         """The CDIAL article that an entry, a numbered form or a lender's word belongs to."""
         return self.under.get(ident, ident).split("-")[0]
+
+    def _kind(self, article: Article, ident: str, loan) -> str:
+        """How the word hangs on an entry that was chosen by hand: as CDIAL has it, else as the book says."""
+        if ident.startswith("f_"):
+            return "borrowed"
+        for form in (article.head, *(form for form, _ in self.book.alternates(article))):
+            for word in self.cdial.words.get((self.cdial.language, spelling(self.convert(form))), ()):
+                if word.parent == ident:
+                    return word.kind
+        return "borrowed" if loan else "reflex"
 
     def _etymon(self, claim: origin.Claim, meaning: str) -> Match:
         return self.cdial.etymon(claim.forms, meaning, claim.gloss) if claim.forms else Match()
@@ -143,10 +159,7 @@ class Linker:
             match = Match()
             code = LENDERS.get(claim.languages[0])
             word = article.head if claim.forms in ([], [""]) else claim.forms[0].split(" ")[0]
-            fixed = self.book.decision(article, "donor")
-            if fixed:
-                match = Match(fixed, "borrowed", "lender's word decided by hand")
-            elif code and not FOREIGN & set(claim.languages):
+            if code and not FOREIGN & set(claim.languages):
                 match = self.cdial.donor(code, self.convert(word), f"{meaning}; {claim.gloss}")
             if not match.parent and claim.older:
                 behind = self.cdial.etymon(claim.older, meaning, claim.gloss)

@@ -161,7 +161,7 @@ class Rows:
         parameter = link.parent if link.parent and not link.parent.startswith("f_") else ""
         row = self.add(
             article, article.key, article.head, Parameter_ID=(">" if parameter and link.kind == "borrowed" else "") + parameter,
-            Gloss=self.gloss(article), Native=devanagari(article.head, article.native), Notes="; ".join(notes),
+            Gloss=self.gloss(article), Native=article.written or devanagari(article.head, article.native), Notes="; ".join(notes),
             Etymology=etymology(article), Tags=tags)
         if not link.parent:
             row["Derivation_Parent_Keys"] = "|".join(link.parents)
@@ -186,7 +186,7 @@ class Rows:
                 tags.append("uncertain")
             row = self.add(
                 article, key, article.head, Gloss="; ".join(record["senses"]) or self.gloss(main),
-                Native=devanagari(article.head, article.native), Notes="; ".join(dict.fromkeys(notes + self.notes(article))),
+                Native=article.written or devanagari(article.head, article.native), Notes="; ".join(dict.fromkeys(notes + self.notes(article))),
                 Etymology=etymology(article), Variant_Of_Key=main.key, Tags=tags if forms else [*tags, "alternate"])
             self.taken.setdefault((main.key, marks(article.head)), row)
         article.status = "variant" if article.kind == "see" else "grammatical form"
@@ -213,7 +213,8 @@ class Rows:
                 tags = [*main.record["tags"], *labels]
                 self.taken[main.key, marks(form)] = self.add(
                     article, f"{article.key}:variant:{count}", form, Gloss=self.gloss(main), Notes="; ".join(notes),
-                    Variant_Of_Key=main.key, Tags=tags if "emph" in labels else [*tags, "alternate"])
+                    Variant_Of_Key=main.key, Source=variant.get("source", article.source),
+                    Tags=tags if "emph" in labels else [*tags, "alternate"])
 
     def _texts(self, article: Article, key: str) -> None:
         def add(position: int, kind: str, shape: str, content: str) -> None:
@@ -223,9 +224,9 @@ class Rows:
         for text in article.record["literal"]:
             add(LITERAL, "literal-gloss", "text", literal(text))
         fixed = self.book.decision(article, "usage")
-        lines, pointers = usage(article.record["usage"])
+        lines, pointers = usage(article.record["usage"], "-" in (article.head[0], article.head[-1]))
         if fixed is not None:
-            lines = [line for line in fixed.split("|") if line]
+            lines, pointers = [line for line in fixed.split("|") if line], []
         if pointers:
             lines.append("see also " + ", ".join(f"*{phrase}*" for phrase in pointers))
         if lines:

@@ -52,6 +52,7 @@ class Article:
     raw: str                                    # DSAL's article
     record: dict                                # parse.read_article of the repaired article
     printed: str                                # printed page
+    written: str = ""                           # the printed Devanagari, where it is not the roman form letter by letter
     repairs: list[str] = field(default_factory=list)
     addenda: list[Article] = field(default_factory=list)
     targets: list[Article] = field(default_factory=list)
@@ -112,7 +113,7 @@ def note(text: str) -> str:
     """A remark on the form in words, with Nepali in italics: ``obl. -{a}`` → oblique <i>-a</i>."""
     text = re.sub(r"(?<![^\s(])-\s?\{", "{-", text)
     text = re.sub(rf",?\s*{parse.QV}(?=\W|$)", "", text)
-    text = parse.spell_out(re.sub(r"=+", "=", text))
+    text = parse.spell_out(re.sub(r"\s*=+\s*(?=\S)", " = ", text).strip())
     return parse.to_html(text).strip(" .,;:")
 
 
@@ -132,8 +133,29 @@ POINTER = re.compile(rf"(?:cf\.\s*|see\s*|(?:usu(?:ally|\.) |esp\. |only )?in\s+
                      rf"(?:{parse.QV}|v\. ?s\. ?v{{1,2}}\.?|qq\. ?v\.)?[\s.]*$")
 
 
-def usage(items: list[str]) -> tuple[list[str], list[str]]:
-    """The phrases of an article as Markdown lines, and the phrases that only point to another article."""
+CLASSES = {"s": "noun", "adj": "adjective", "adv": "adverb", "postp": "postposition", "vb": "verb", "tr": "transitive",
+           "intr": "intransitive", "pl": "plural", "f": "feminine", "l": "learned", "W": "Western", "med": "medicine"}
+CLASS = rf"(?:{'|'.join(CLASSES)})\."
+CLASS_LABEL = re.compile(rf"(?<!\()\b({CLASS}(?: (?:and )?{CLASS})*) (?=[\w(])(\w?)|\(({CLASS})\)")
+
+
+def classes(text: str) -> str:
+    """The word class of a phrase in words: ``{ansār le} adv. Accordingly`` → {ansār le} (adverb) accordingly."""
+    def words(found: re.Match) -> str:
+        names = re.sub(r"(\w+)\.", lambda m: CLASSES[m.group(1)], found.group(1) or found.group(3))
+        names = names.replace("verb transitive", "transitive").replace("verb intransitive", "intransitive")
+        return f"({names})" + (f" {found.group(2).lower()}" if found.group(1) else "")
+
+    text = re.sub(r"\badj\. inf(?:\.|initive)", "the adjectival infinitive", text)
+    text = re.sub(r"\b(Sk|H)\.", lambda m: {"Sk": "Sanskrit", "H": "Hindi"}[m.group(1)], text)
+    return "".join(piece if piece.startswith("{") else CLASS_LABEL.sub(words, piece) for piece in re.split(r"(\{[^{}]*\})", text))
+
+
+def usage(items: list[str], affix: bool = False) -> tuple[list[str], list[str]]:
+    """The phrases of an article as Markdown lines, and the phrases that only point to another article.
+
+    The words that an article on an ``affix`` lists after "in" are its examples and not pointers.
+    """
     lines, pointers, listing = [], [], False
     for item in items:
         for part in parse.split_dashes(item) if not re.search(r":\s*—", item) else [item]:
@@ -142,7 +164,7 @@ def usage(items: list[str]) -> tuple[list[str], list[str]]:
                 part = part.rstrip(" .")[1:-1]
             if not part.strip(" ."):
                 continue
-            pointer = POINTER.match(part)
+            pointer = POINTER.match(part) if not (affix and part.startswith(("in ", "e.g."))) else None
             if pointer and listing and lines:                          # "… are distinguished:" and the bare names
                 lines[-1] += ("; " if not lines[-1].endswith(":") else " ") + markdown(part).strip(" .;")
                 continue
@@ -152,7 +174,7 @@ def usage(items: list[str]) -> tuple[list[str], list[str]]:
             for pattern, words in OPENING:
                 part = re.sub(rf"^{pattern}", words, part)
             part = re.sub(rf"\s*{parse.QV}(?=\W|$)", "", part)
-            part = parse.spell_out(re.sub(r"(?<=\})\s*id\.(?=\W|$)", " the same", part))
+            part = parse.spell_out(classes(re.sub(r"(?<=[})])\s*id\.?(?=\W|$)", " the same", part)))
             part = re.sub(r"\.$", "", markdown(part)) if not re.search(r"\b(?:etc|A\.D|B\.C)\.$", part) else markdown(part)
             listing = part.endswith(":") or "following varieties are distinguished" in part
             lines.append(part)
@@ -167,7 +189,7 @@ def literal(text: str) -> str:
     if re.search(r"; following|; it follows", quoted):                 # it having been said; following the word concerned
         quoted, sep, rest = quoted.partition("; ")
         after = f"; {rest}"
-    return f"lit. ‘{quoted.strip()}’{after}"
+    return f"lit. ‘{parse.lower_first(quoted.strip())}’{after}"
 
 
 SEE_ADDENDA = re.compile(r"\s*(?:[;,—]\s*)?\(?(?:(?:[Ss]ee|v|and)\.?\s*)+Add\.\)?(?=[\s.]*$|\s*[—;(])")
@@ -223,6 +245,7 @@ class Book:
         found = self.places(fixed) if fixed else self.heads.find(addendum.head, number)[1]
         if len(found) == 1:
             found[0].addenda.append(addendum)
+            found[0].record["variants"] += [v | {"source": addendum.source} for v in addendum.record["variants"]]
             addendum.status, addendum.targets = "addendum", found
         else:
             addendum.remarks.append(f"new word in the addenda ({len(found)} headwords fit)")
