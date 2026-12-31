@@ -61,10 +61,6 @@ class Word:
         return f"{KEY}[p. {self.printed}]"
 
 
-def label_tags(labels: list[str]) -> list[str]:
-    return [tag for name in labels for tag in [GRAMMAR.get(name) or USAGE.get(name)] if tag]
-
-
 class Book:
     def __init__(self, texts: dict[tuple[int, int], str], folder: Path):
         self.words: list[Word] = []

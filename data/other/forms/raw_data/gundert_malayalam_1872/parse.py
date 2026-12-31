@@ -489,13 +489,27 @@ BEFORE = re.compile(rf"(?:(?<![\w.])(?:{alternatives([*REGIONS, *USAGE])})\.\s*[
 WORDS = rf"({M}(?:\s?(?:,|&|or|and)\s?{M})*)"
 
 
-def place(before: str, after: str, said: str) -> tuple[str, str]:
-    """What a label inside a meaning belongs to: (kind, text).
+def spoken(before: str, behind: str, name: str) -> str | None:
+    """The words behind ``vu.`` or ``mod.``: ``luck vu. ⟨അതിഷ്ടം⟩``, how people say it; "" if a quotation follows, None if the label is another."""
+    match = re.match(r"(= ?)?⟨([^⟩.;:]*)", behind)
+    if not match or USAGE.get(name) not in ("colloquial", "modern", "honorific", "archaic") or match.group(1) and name != "vu":
+        return None
+    words = [rejoined(word).strip() for word in match.group(2).split(",") if word.strip()]
+    if not words or any(re.search(r"[ =']", word) for word in words) or re.search(r"\b(?:opp|comp|see)\.?$", before):
+        return ""
+    return f"{match.group(1) or ''}⟨{', '.join(words)}⟩"
+
+
+def place(before: str, after: str, said: str, name: str) -> tuple[str, str]:
+    """What the label ``name`` inside a meaning belongs to: (kind, text).
 
     "start": the whole meaning, which follows; "end": the meaning, which is over; "part": the part that begins here;
-    "word": the Malayalam word behind it; "beside": it stands behind such a word.
+    "word": the Malayalam word behind it; "beside": it stands behind such a word; "example": only a quotation.
     """
     before, behind = BEFORE.sub("", before).rstrip(" ("), after[AGAIN.match(after).end():]
+    said_so = spoken(before, behind, name)
+    if said_so:
+        return "word", said_so
     word = re.match(rf"(?:(?:often |sometimes )?also |=\s*|for )?{WORDS}\s*(?=[.,;:)&=—]|$|[A-Za-z]+\d?\.|\([A-Z(]|q)", behind)
     if word and all(len(rejoined(w).split()) == 1 and not re.search(r"[.=']", w) for w in re.findall(r"⟨([^⟩]*)⟩", word.group(1))):
         if not behind.startswith("=") and (not re.search(r"[A-Za-z)][.]?$", before) or behind.startswith(("also", "often", "for"))):
@@ -503,11 +517,13 @@ def place(before: str, after: str, said: str) -> tuple[str, str]:
     beside = re.search(rf"(=|\balso|\bor|\bin|\bcomp\.|\bopp\.|\bsee|[,;&])\s*{WORDS}\s*,?$", before)
     if beside and len(rejoined(re.findall(r"⟨([^⟩]*)⟩", beside.group(2))[-1]).split()) == 1:
         return "beside", f"{beside.group(1)} {beside.group(2)}"
+    if said_so is not None:
+        return "example", ""
     if not said.strip(" .,;:(—"):
         return "start", ""
-    if said.rstrip(" (").rpartition(";")[0].strip() and not re.match(r"[\"“]?[a-z]", behind):          # ``a wrong road; heresy, Nasr.``
+    if said.rstrip(" (").rpartition(";")[0].strip() and not re.match(r"[\"“]?[a-z\d]", behind):          # ``a wrong road; heresy, Nasr.``
         return "part", said.rstrip(" (,;.").rpartition(";")[2].strip()
-    if re.match(r"[\"“]?[A-Za-z]", behind) and not re.match(r"(?:etc|q\. ?v|see|comp|cfr|opp|also\b|abuse|f\. ?i|V[12]|B|and\b)", behind) and not label(behind, 0):
+    if re.match(r"[\"“]?[A-Za-z\d]", behind) and not re.match(r"(?:etc|q\. ?v|see|comp|cfr|opp|also\b|abuse|f\. ?i|V[12]|B|and\b)", behind) and not label(behind, 0):
         return "part", re.match(r"(?:[^;.⟨—(]|(?<=[a-z]{2})\.(?= [a-z])|\([^)]*\))*", behind).group(0).strip(" ,:")
     return "end", ""
 
@@ -567,10 +583,11 @@ def define(sense: Sense) -> None:
                     i = j
                     continue
                 if tags and all(t and t[0] != "language" for t in tags) or tag and re.fullmatch(r"[\s.,&]*(?:[A-Za-z]+\.[\s,&]*)?", inner[tag[2]:]):
+                    behind = text[j:] if text[j:j + 1] in (*".,;:—", "") or out.rstrip()[-1:] in (*";:.—", "") else "." + text[j:]      # ``a bite; (loc.) a cheat``
                     for t in [t for t in tags if t] or [tag]:
                         (sense.sources if t[0] == "source" else sense.labels).append(t[1])
                         if t[0] in ("region", "use"):
-                            sense.places.append((t[1], *place(text[:i], text[j:] if j < len(text) and text[j] in ".,;:—" else "." + text[j:], out)))
+                            sense.places.append((t[1], *place(text[:i], behind, out, t[1])))
                 elif ROMAN.fullmatch(inner):
                     pass
                 elif ETYMOLOGICAL.search(inner) or "⟨" in inner or re.match(r"(?:with )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.", inner):
@@ -627,7 +644,7 @@ def define(sense: Sense) -> None:
             if found[0] != "use" or not before or before[-1] in ".,;)" or found[1] in ("vu", "po", "loc", "obs", "hon", "mod", "med") or re.match(r"\s*(?:[⟨(—;,]|$)", text[found[2]:]):
                 (sense.sources if found[0] == "source" else sense.labels).append(text[i:found[2]] if found[0] == "source" else found[1])
                 if found[0] != "source":
-                    sense.places.append((found[1], *place(text[:i], text[found[2]:], out)))
+                    sense.places.append((found[1], *place(text[:i], text[found[2]:], out, found[1])))
                 i = found[2]
                 both = re.match(r"\s?(?:&\s?)?2\b\.?", text[i:]) if found[1] == "V1" else None        # V1. 2. = both Verapoly dictionaries
                 i += both.end() if both else 0
