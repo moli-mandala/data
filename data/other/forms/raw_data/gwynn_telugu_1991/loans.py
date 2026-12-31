@@ -4,8 +4,9 @@
 ``loans.csv`` names the entry for each of them. Most pairs were found by their spelling: a Telugu noun or adjective that
 is a Sanskrit stem with a regular Telugu ending (``stems``), but for a few letters that Telugu writes in two ways
 (``loose``). The column "form" has the spelling that agrees; it can be one that Gwynn lists beside the main word
-(*kuṅkuma* beside *kuṅkam*). All were then read, and pairs that only look alike were left out (*ajam* 'pride; fright',
-not Sanskrit ajá 'goat').
+(*kuṅkuma* beside *kuṅkam*). A verb in *-incu* was compared with Sanskrit verbs and nouns: *kampincu* 'to tremble' has
+the entry of kámpatē, and *prēmincu* 'to love', which is no verb in Sanskrit, that of prēmán 'love'. All were then read,
+and pairs that only look alike were left out (*ajam* 'pride; fright', not Sanskrit ajá 'goat').
 
 The others changed their shape on the way: *rakkasi* 'demon' (Sanskrit rākṣasī), *ḍabbā* 'box'. They were found because
 Jambu has the same word of another language under the entry. The column "through" names such a word (Prakrit rakkʰasī,
@@ -36,8 +37,14 @@ HERE = Path(__file__).resolve().parent
 DONORS = "data/other/params/20261231-dravidian-loan-donors.csv"      # sources of Dravidian loans that Turner does not have
 ACCENTS = "\u0301\u0300\u0302\u0306\u0311"                         # acute, grave, circumflex, breve, inverted breve
 NASALS = (("[kg]", "ŋ"), ("[cj]", "n"), ("[ṭḍ]", "ṇ"), ("[td]", "n"), ("[pb]", "m"), ("", "m"))
+VERBS = ("ati", "atē", "yati", "yatē", "ayati", "ayatē", "ōti")
 # Telugu ending → what stands in its place in the Sanskrit stem
 ENDINGS = [
+    ("incu", (*VERBS, "a", "ā", "i", "an", "as", "ana", "aṇa", "ita")),   # kampincu (kámpatē), prēmincu (prēmán)
+    ("illu", (*VERBS, "a", "ita")),                                 # vardʰillu (várdʰatē)
+    ("āyincu", ("ā", "a", "")),                                     # satāyincu (Hindi satā-nā)
+    ("agincu", ("a", "ā")),                                         # iccagincu (iccʰā́)
+    ("agillu", ("a", "ā")),                                         # kōpagillu (kōpa)
     ("am", ("a", "an", "as")),                                      # phalam, nāmam (nāman), manam (manas)
     ("uḍu", ("a", "u", "i")),                                       # dēvuḍu, bʰānuḍu, sakʰuḍu
     ("ntuḍu", ("nt", "t")),                                         # balavantuḍu
@@ -88,8 +95,8 @@ def agree(telugu: str, sanskrit: str) -> bool:
 
 
 def bones(form: str) -> str:
-    """The consonants of a word without dots, aspiration and doubling, and with one letter for every nasal."""
-    form = unicodedata.normalize("NFD", form.replace("ʰ", "")).replace("ŋ", "n").replace("m", "n")
+    """The consonants of a word without dots, aspiration and doubling, with one letter for every nasal and ḍ for Hindi ṛ."""
+    form = unicodedata.normalize("NFD", form.replace("ʰ", "").replace("ṛ", "ḍ")).replace("ŋ", "n").replace("m", "n")
     return re.sub(r"(.)\1+", r"\1", "".join(letter for letter in form if letter.isalpha() and letter not in "aeiouæ"))
 
 
@@ -199,7 +206,8 @@ def main() -> None:
     linked = {key for article in outputs.read_audit(import_source.OUTPUTS["audit"]) for word in (article, *article.get("others", []))
               if word.get("dravidian", {}).get("parents") or "sanskrit" in word for key in word["rows"]}
     rows = import_source.installed()
-    entries = {row["Entry_Key"]: row for row in rows if not row["Variant_Of_Key"] and row["Entry_Key"] not in linked}
+    linked |= {row["Entry_Key"] for row in rows if row["Variant_Of_Key"] or row["Derivation_Parent_Keys"]}
+    entries = {row["Entry_Key"]: row for row in rows if row["Entry_Key"] not in linked}
     words = []
     for row in rows:                                                 # every spelling, those from other articles included
         entry = entries.get(row["Variant_Of_Key"] or row["Entry_Key"])
