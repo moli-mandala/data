@@ -196,7 +196,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_links_added_after_the_import():
     """They were found by comparing the words with CDIAL, or stand in Turner's own references ("cf. X", "v. X")."""
-    assert Counter(link["Kind"] for link in LATER) == {"reflex": 457, "derived": 441, "component": 335, "borrowed": 296}
+    assert Counter(link["Kind"] for link in LATER) == {"reflex": 458, "derived": 445, "component": 335, "borrowed": 294}
     assert all(link["Notes"] and link["Status"] in ("accepted", "uncertain") for link in LATER)
     # the order in which the importer writes the file, so that its next run changes nothing
     assert SIDECAR == OWN + LATER
@@ -506,13 +506,9 @@ def compiled():
     return nodes, keys, edges
 
 
-# Corrected here after the tables were built last: cāh and cāhā 'desire', kas 'a tight grip', the genitive
-# ko, ho 'yes'; copalnu 'to immerse' and saubhāgya 'happiness', which stood under another entry; and seven
-# words that the CDIAL table lists as loans since then, uchranu, cã̄d, tāwā, nipher, musuro, hirā and hori.
+# Corrected here after the tables were built last: upāsan and upāsanā 'worship', which stood under 'archery'.
 # The next build brings them in.
-AWAITING_REBUILD = {f"turner1931:{key}" for key in (
-    "p80:e24", "p105:e37", "p173:e18", "p173:e24", "p642:e49", "p184:e13", "p624:e43",
-    "p46:e13", "p170:e29", "p281:e33", "p346:e5", "p516:e16", "p639:e25", "p643:e24")}
+AWAITING_REBUILD = {f"turner1931:{key}" for key in ("p52:e4", "p52:e5")}
 
 
 def test_every_row_survives_the_build(compiled):
