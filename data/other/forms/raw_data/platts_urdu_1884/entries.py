@@ -1,0 +1,671 @@
+"""Headwords and compounds: their tags, short meanings and native spellings, and what references point to.
+
+``build(records)`` returns the ``Entry`` objects from which ``import_platts.py`` makes the rows.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import refer
+import spelling
+from articles import Record, Spelling, groups
+from describe import Case, class_tags, remark_tags, senses, short_gloss
+from lookup import Index, alike, bare, complete, fold, likeness, loose
+from match import converter, shares
+from parse import ITEM, Sub, plain
+from scripts import arab_key, roman_arab_key, single
+from spelling import INDIC, PERSO
+
+ROOT = Path(__file__).resolve().parents[5]
+PROFILES = {INDIC: "platts-urdu", PERSO: "platts-urdu-persoarabic"}
+LIMIT, LIMIT_COMPOUND = 80, 70                 # length of a short meaning
+
+# h is a sound of its own in these, though another word of the same roman spelling has an aspirate
+OWN_H = {"अदहन", "चिलहवांस", "कटहर", "कनहाई"}
+
+
+@dataclass(eq=False)
+class Entry:
+    key: str
+    record: Record
+    spellings: list[Spelling]
+    profile: str = INDIC
+    tags: list[str] = field(default_factory=list)
+    gloss: str = ""
+    etymology: str = ""
+    notes: list[str] = field(default_factory=list)
+    sub: Sub | None = None                       # for a compound or phrase
+    number: int = 0                              # its place in the article
+    lead: "Entry | None" = None                  # the member of a braced group that carries the article
+    compounds: list["Entry"] = field(default_factory=list)
+    merged_into: "Entry | None" = None           # printed twice: this one gets no row
+    variant_of: "Entry | None" = None
+    derived_from: list["Entry"] = field(default_factory=list)
+    reference: str = ""                          # what became of "= X, q.v."
+    candidates: list["Entry"] = field(default_factory=list)
+
+    @property
+    def form(self) -> str:
+        return self.spellings[0].form
+
+    @property
+    def pointer(self) -> bool:
+        """No meaning of its own."""
+        return not self.gloss
+
+    def __repr__(self) -> str:
+        return f"<{self.key} {self.form}>"
+
+
+_convert = None
+
+
+def house(form: str, profile: str) -> str:
+    """A cleaned roman form in Jambu's spelling."""
+    global _convert
+    if _convert is None:
+        _convert = {name: _cached(converter(ROOT, file)) for name, file in PROFILES.items()}
+    return _convert[profile](form)
+
+
+def _cached(function):
+    known: dict[str, str] = {}
+
+    def call(form: str) -> str:
+        if form not in known:
+            known[form] = function(form)
+        return known[form]
+    return call
+
+
+# ---------------------------------------------------------------------------------- one headword
+
+NOT_ORIGIN = re.compile(
+    r"\(\s*(?:f\. ?-|m\. ?-|m\. ?\?|f\. ?\?|\?|pl\. ?-|(?:or |and )?(?:dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh|Dakkh|[Oo]ld H|obs)\b"
+    r"|in Gram|in gram|in comp|used\b|[Ss]ee\b|cf\. next|[Ff]or this\b|[Ff]or compounds|usually|generally|commonly|rare|not used|also\b|with\b|followed)"
+)
+FEMININE = re.compile(r"\((f\. ?-?\{i:[^{}]*\}(?:,? ?(?:or|and)? ?-?\{i:[^{}]*\})*)\)")
+QUALITY = re.compile(r"\((?:(?:or|and|but|also|prob|chiefly|in)\b\.?|dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh\w*|Dakkh\w*|"
+                     r"[Oo]ld H|obs|corr|[&,.;\s]|[Oo]ld)+\.?\)")
+
+
+def brackets(entry: Entry) -> list[str]:
+    article = entry.record.article
+    return article.own.brackets + article.shared.brackets
+
+
+def origin(found: list[str]) -> str:
+    """The text of the brackets that give the source of a word, as printed."""
+    out = []
+    for bracket in found:
+        text = plain(bracket).strip()
+        if NOT_ORIGIN.match(text) or QUALITY.fullmatch(text):
+            continue
+        text = text[1:-1] if text[-1:] in ")]" else text[1:]
+        text = re.sub(r"^[\s=]*$", "", text).strip(" ,;")
+        if text:
+            out.append(text)
+    return "; ".join(out)
+
+
+def own_notes(found: list[str]) -> list[str]:
+    return ["f. " + re.sub(r"\s*-\s*(?=\w)", "-", plain(m.group(1))[2:].strip()) for b in found for m in [FEMININE.fullmatch(b.strip())] if m]
+
+
+LANGUAGES = {"S": "Sanskrit", "P": "Persian", "A": "Arabic", "T": "Turkish", "E": "English", "PORT.": "Portuguese"}
+FOREIGN = re.compile(
+    r"[\[(]\s*(?:(?:prob\.|evidently)\s)?(?:(?:for|fr\.|from|contrac\. of|[Cc]orr\.(?: &c\.)? (?:of|for|fr\.|from)|corrup\w*\.? (?:of|fr\.|from))\s)?"
+    r"(?:the )?(P(?:ers(?:ian)?)?|A(?:r(?:ab(?:ic)?)?)?|T(?:urk(?:ish)?)?|E(?:ng(?:lish)?)?|P(?:ort(?:uguese)?|ORT))(?:\.|(?<=ish)|(?<=ian)|(?<=ic)|(?<=ese))(?! also)(?=[\s,;)\]])"
+)
+
+
+def loan_tags(letters: str, found: list[str]) -> list[str]:
+    """``loanword loan:<Language>`` from the letters before a word, or from its origin bracket.
+
+    A word of two letters is a loan if both are foreign ("A P"); "P H" marks a Hindi formation with
+    Persian matter, which is no loan as a whole.
+    """
+    marks = [x for x in letters.split() if x != "?"]
+    languages = [LANGUAGES[m] for m in marks if m in LANGUAGES]
+    if len(languages) < len(marks) and languages:
+        return []
+    hit = FOREIGN.match(plain(found[0])) if found else None
+    if hit and (languages or "+" not in found[0]):
+        word = hit.group(1).lower()
+        name = "Portuguese" if word.startswith("port") else LANGUAGES[word[0].upper()]
+        if name not in languages:
+            languages.append(name)
+    return ["loanword", *(f"loan:{name}" for name in languages)] if languages else []
+
+
+def profile_of(word: Spelling, letters: str) -> str:
+    if word.deva and word.deva[0] in OWN_H:
+        return PERSO
+    return spelling.route(word.form, word.deva, letters)
+
+
+def native(word: Spelling, profile: str) -> str:
+    """Urdu and Devanagari spelling, in that order."""
+    out = []
+    for text in word.arab:
+        out += spelling.arabic(text, word.form, lambda form: house(form, profile))
+    return "; ".join(dict.fromkeys(out + word.deva))
+
+
+def fits(arab: str, form: str) -> bool:
+    """Whether an Arabic spelling can be read as ``form`` (short vowels aside)."""
+    one, other = single(arab_key(arab)), single(roman_arab_key(form))
+    return one == other or one[:-1] == other and one.endswith("h")
+
+
+def head_entry(record: Record, case: Case) -> Entry:
+    article = record.article
+    words = [Spelling(w.form, list(w.deva), list(w.arab), w.remark) for w in record.spellings]
+    first = words[0]
+    for word in words[1:]:                       # a spelling printed in roman alone: is the Urdu one the same?
+        if not word.deva and not word.arab:
+            word.arab = [a for a in first.arab if fits(a, word.form)]
+    entry = Entry(record.key, record, words, profile_of(first, record.letters))
+    found = article.own.brackets + article.shared.brackets
+    entry.tags = class_tags(article.word_class)
+    for bracket in found:
+        if QUALITY.fullmatch(plain(bracket)):
+            entry.tags += remark_tags(plain(bracket))
+    entry.gloss = short_gloss(article.text, case, LIMIT) if article.text else ""
+    entry.etymology = origin(found)
+    entry.notes = own_notes(found)
+    return entry
+
+
+# ------------------------------------------------------------------------------------- compounds
+
+SELF = re.compile(r"See s\.v\.?\W*")
+IDEM = re.compile(r"\W*(?:Idem|\{i:[Ii]dem\.?\})(?=\W|$)")
+
+
+def compound_entries(entry: Entry, case: Case) -> list[Entry]:
+    """The compounds and phrases of an article; those without a word class get no row (``word_class`` is empty)."""
+    out: list[Entry] = []
+    record, last = entry.record, None
+    for number, sub in enumerate(record.article.subs, 1):
+        text = sub.text
+        gloss = short_gloss(text, case, LIMIT_COMPOUND) if text else ""
+        if IDEM.match(text) and last:
+            gloss = last
+        if gloss:
+            last = gloss
+        forms: list[Spelling] = []
+        for form, remark, word_class in zip(sub.forms, sub.remarks, sub.classes):
+            tail = "-" if form.startswith("-") else ""
+            form = spelling.roman(form)
+            if len(form) < 2 or re.search(r"[+˚]", form):
+                continue
+            if forms:
+                form = complete(forms[0].form, tail + form)
+            if all(w.form != form for w in forms):
+                forms.append(Spelling(form, remark=remark, word_class=word_class))
+        if not forms:
+            continue
+        new = Entry(f"{entry.key}:compound:{number}", record, forms, sub=sub, number=number)
+        new.gloss = gloss
+        new.tags = class_tags(sub.word_class) + ["multiword-expression" if " " in forms[0].form else "compound"]
+        new.etymology = origin(sub.marks)
+        new.notes = own_notes(sub.marks)
+        new.derived_from = [entry]
+        out.append(new)
+    return out
+
+
+# ------------------------------------------------------------------------------------ references
+
+KINDS_OF_WORD = {"noun", "verb", "adj", "adv", "pron", "num", "conj", "interj", "postp", "prep", "suffix", "prefix", "affix"}
+
+# articles whose reference the rules do not read: kind, words, under which headword
+BY_HAND = {
+    "platts1884:p0033:e036": ("same", [refer.NEXT], []),
+    "platts1884:p0126:e002": ("same", ["bāṅb"], []),
+    "platts1884:p0454:e009": ("same", ["ćauṅdhī"], []),
+    "platts1884:p0549:e019": ("same", ["dhūṅwar"], []),
+    "platts1884:p0815:e046": ("compound", ["kaṭh"], []),
+    "platts1884:p0822:e007": ("same", ["kā"], []),
+    "platts1884:p0826:e061": ("compound", ["karnā"], []),
+    "platts1884:p0851:e005": ("same", ["kambal"], []),
+    "platts1884:p0909:e039": ("same", ["guẕār"], []),
+    "platts1884:p0930:e031": ("same", ["ghāṭ"], []),
+    "platts1884:p0949:e025": ("same", ["labāṛ"], []),
+    "platts1884:p0949:e026": ("same", ["labāṛ"], []),
+    "platts1884:p1083:e021": ("same", ["māno"], []),
+    "platts1884:p1111:e022": ("same", ["nātā"], []),
+    "platts1884:p1155:e036": ("corruption", ["nindā", "nidrā"], []),
+    "platts1884:p1245:e033": ("same", ["hilānā", "hilnā"], []),
+    "platts1884:p0482:e005": ("same", ["ḥamāʼil"], []),
+    "platts1884:p0964:e041": ("contraction", ["līn"], []),
+    "platts1884:p1150:e004": ("same", ["nikhārnā"], []),
+    "platts1884:p0976:e002": ("same", ["līn"], []),
+    "platts1884:p0332:e035": ("same", ["tak"], []),
+    "platts1884:p0656:e020": ("corruption", ["śr̤iṅkhal", "śr̤iṅgār", "śr̤igāl"], []),
+    "platts1884:p0678:e055": ("same", ["saṅg", "se"], []),
+    "platts1884:p0708:e007": ("feminine", ["sā"], []),
+    "platts1884:p0781:e012": ("same", ["afzūd"], []),
+    "platts1884:p0991:e015": ("corruption", ["mat̤lab"], []),
+    "platts1884:p1104:e005": ("form", ["meṭnā"], []),
+    "platts1884:p0258:e023": ("compound", [], []),          # "See s.v. para": the article has no para-hit
+    "platts1884:p0686:e031": ("compound", [], []),          # nor that of saṅg a word like saṅg-ḵẖẉāra
+}
+# short meanings that the rules do not find
+MEANINGS = {
+    "platts1884:p0011:e011": "the right side or half of the body, the right; opposite, contrary",
+    "platts1884:p0022:e035": "letting land on lease, letting a house, &c. on rent or hire",
+    "platts1884:p0023:e026": "deserted, desolate, cheerless, gloomy; ruiner, destroyer",
+    "platts1884:p0040:e049": "watery, moist; weak",
+    "platts1884:p0076:e019": "am I not?",
+    "platts1884:p0076:e042": "covered with marks like the letter alif (cloth, &c.)",
+    "platts1884:p0077:e035": "the title and the opening words of Sūra 94 of the Qorʼān",
+    "platts1884:p0078:e013": "plum, prune",
+    "platts1884:p0079:e027": "this",
+    "platts1884:p0058:e054": "Āṣaf (a proper name)",
+    "platts1884:p0123:e006": "gardens, orchards",
+    "platts1884:p0143:e007": "pudenda fœminæ, vulva",
+    "platts1884:p0151:e060": "pudenda fœminæ",
+    "platts1884:p0163:e006": "pudenda fœminæ",
+    "platts1884:p0225:e042": "ora vulvæ",
+    "platts1884:p0419:e005": "a form of Durgā",
+    "platts1884:p0490:e039": "having a husband",
+    "platts1884:p0768:e032": "deep, profound, abstruse; considerate, thoughtful",
+    "platts1884:p0778:e014": "pudendum tum maris tum fœminæ",
+    "platts1884:p0794:e014": "a ḥuqqa",
+    "platts1884:p0780:e018": "selling; one who sells, seller, vendor",
+    "platts1884:p0984:e022": "me, to me",
+    "platts1884:p0996:e023": "fried in a pan",
+    "platts1884:p1218:e041": "was",
+    "platts1884:p1220:e001": "she was",
+    "platts1884:p1242:e030": "a pagoda (a gold coin of Southern India, worth about eight shillings)",
+    "platts1884:p1243:e030": "he (she, or it) is; he (she, or it) may be",
+}
+
+
+# articles that only refer to other words, though the rules read a meaning in them
+NO_MEANING = {
+    "platts1884:p0039:e033", "platts1884:p0051:e040", "platts1884:p0135:e049", "platts1884:p0292:e038",
+    "platts1884:p0323:e042", "platts1884:p0348:e027", "platts1884:p0411:e028", "platts1884:p0482:e005",
+    "platts1884:p0556:e023", "platts1884:p0609:e012", "platts1884:p0621:e025", "platts1884:p0655:e024",
+    "platts1884:p0678:e055", "platts1884:p0708:e007", "platts1884:p0713:e011", "platts1884:p0881:e043",
+    "platts1884:p0898:e039", "platts1884:p0920:e005", "platts1884:p0964:e041", "platts1884:p0976:e002",
+    "platts1884:p0991:e015", "platts1884:p1083:e021", "platts1884:p1104:e005", "platts1884:p1129:e015",
+    "platts1884:p1236:e008", "platts1884:p1245:e033", "platts1884:p1248:e027",
+}
+
+
+def first_senses(gloss: str, limit: int) -> str:
+    """As many whole senses of a meaning as fit."""
+    kept = ""
+    for part in re.split(r"(?<=[;,])\s", gloss):
+        if kept and len(kept) + 1 + len(part) > limit:
+            break
+        kept = f"{kept} {part}".strip()
+    return kept.rstrip(" ;,")
+
+
+def kinds_of_word(tags: list[str]) -> set[str]:
+    return KINDS_OF_WORD & set(tags)
+
+
+class Dictionary:
+    def __init__(self, records: list[Record]):
+        self.records = records
+        self.case = Case([plain(r.article.text) for r in records]
+                         + [plain(s.text) for r in records for s in r.article.subs])
+        self.entries = [head_entry(r, self.case) for r in records]
+        self.place = {e: i for i, e in enumerate(self.entries)}
+        for key in NO_MEANING:
+            self.by_key(key).gloss = ""
+        for key, gloss in MEANINGS.items():
+            self.by_key(key).gloss = gloss
+        self.members: dict[Entry, list[Entry]] = {}
+        for group in groups(records):
+            joined = [self.entries[r.index] for r in group]
+            for entry in joined:
+                self.members[entry] = joined
+                entry.lead = joined[0]
+        for entry in self.entries:
+            if entry.lead in (None, entry):
+                entry.compounds = compound_entries(entry, self.case)
+        self.heads, self.subs = Index(), Index()
+        for entry in self.entries:
+            for word in entry.spellings:
+                self.heads.add(entry, word.form, word.deva + word.arab)
+            for new in entry.compounds:
+                for word in new.spellings:
+                    self.subs.add(new, word.form)
+        self.log = Counter()
+        self.italics: dict[int, set[str]] = {}
+
+    def by_key(self, key: str) -> Entry:
+        page, number = map(int, re.match(r"platts1884:p(\d+):e(\d+)", key).groups())
+        if not hasattr(self, "_keys"):
+            self._keys = {e.key: e for e in self.entries}
+        return self._keys[f"platts1884:p{page:04d}:e{number:03d}"]
+
+    def group(self, entry: Entry) -> list[Entry]:
+        return self.members.get(entry, [entry])
+
+    def compounds_of(self, entry: Entry) -> list[Entry]:
+        return (entry.lead or entry).compounds
+
+    # ---------------------------------------------------------------- finding what is meant
+
+    def neighbour(self, entry: Entry, step: int) -> list[Entry]:
+        """The headword, or within an article the compound, before or after this one."""
+        if entry.sub:
+            row = entry.derived_from[0].compounds
+            i = row.index(entry) + step
+            return row[i:i + 1] if i >= 0 else []
+        i, own = self.place[entry], self.group(entry)
+        while 0 <= i < len(self.entries) and self.entries[i] in own:
+            i += step
+        return [self.entries[i]] if 0 <= i < len(self.entries) else []
+
+    def words_in(self, entry: Entry) -> set[str]:
+        """Every word that stands in italics in an article."""
+        if entry.record.index not in self.italics:
+            self.italics[entry.record.index] = {fold(spelling.roman(w)) for w in re.findall(r"\{i:([^{}]*)\}", entry.record.article.marked)}
+        return self.italics[entry.record.index]
+
+    def narrow(self, entry: Entry, found: list[Entry], reference: refer.Reference | None = None, also: str = "") -> list[Entry]:
+        """Homonyms: keep those that agree in meaning, word class and language, or that name this word themselves.
+
+        ``also`` is the meaning of another word that the reference names beside this one.
+        """
+        tags = class_tags(reference.word_class) if reference and reference.word_class else entry.tags
+        wanted = kinds_of_word(tags)
+        quoted = reference.quoted if reference else ""
+        letters = set(entry.record.letters.split())
+        own = {fold(w.form) for w in entry.spellings}
+        tests = [
+            lambda e: quoted and shares(quoted, e.gloss),
+            lambda e: own & self.words_in(e) if not e.sub else False,
+            lambda e: also and shares(also, e.gloss),
+            lambda e: wanted & kinds_of_word(e.tags),
+            lambda e: bool(e.gloss),
+            lambda e: letters & set(e.record.letters.split()),
+            lambda e: wanted == kinds_of_word(e.tags),
+        ]
+        for test in tests:
+            if len(found) > 1:
+                found = [e for e in found if test(e)] or found
+        if len(found) > 1 and len({id(e.lead) if e.lead else id(e) for e in found}) == 1:
+            found = found[:1]
+        if len(found) > 1 and all(e.sub for e in found) and len({id(e.record) for e in found}) == 1:
+            own = fold(reference.targets[0][0]) if reference and reference.kind != "compound" and reference.targets else fold(entry.form)
+            found = [e for e in found if fold(e.form) == own] or found
+            if len({fold(e.form) for e in found}) == 1:             # printed twice in one article
+                found = found[:1]
+        return found
+
+    def named(self, entry: Entry, target: tuple[str, str, str], reference: refer.Reference | None = None) -> list[Entry]:
+        """The headwords, or failing that the compounds, that a reference can mean."""
+        roman, deva, arab = target
+        if roman == refer.NEXT:
+            return self.neighbour(entry, 1)
+        if roman == refer.PREVIOUS:
+            return self.neighbour(entry, -1)
+        own = self.group(entry)
+        found = self.heads.find(roman, (deva, arab), own) or self.subs.find(roman, (), own)
+        if not found:
+            found = self.narrow(entry, self.heads.nearest(roman, own) or self.subs.nearest(roman, own), reference)
+            if len(found) == 1:
+                self.log["found by its bare letters"] += 1
+            return found
+        return self.narrow(entry, found, reference)
+
+    def under(self, entry: Entry, reference: refer.Reference) -> list[Entry]:
+        """ "See s.v. X": the compound of X that has the same spelling as this headword, or nearly the same."""
+        out: list[Entry] = []
+        forms = {fold(w.form) for w in entry.spellings}
+        named = []
+        for roman, deva, arab in reference.targets:
+            for head in self.heads.find(roman, (deva, arab), self.group(entry)):
+                named += [c for c in self.compounds_of(head) if c not in named and c is not entry]
+        out = [c for c in named if forms & {fold(w.form) for w in c.spellings}]
+        if not out:
+            own = house(entry.form, entry.profile)
+            near = [(likeness(bare(entry.form), bare(w.form)), c) for c in named for w in c.spellings
+                    if alike(own, house(w.form, c.profile))]
+            best = max((score for score, _c in near), default=0)
+            out = [c for score, c in near if score == best >= 0.85]
+        if not out:
+            for word in entry.spellings:
+                out += [c for c in self.subs.find(word.form, (), (entry,)) or self.subs.nearest(word.form, (entry,)) if c not in out]
+        return out if len(out) < 2 else self.narrow(entry, out, reference)
+
+    # ------------------------------------------------------------- articles without a meaning
+
+    def references(self, entry: Entry) -> list[refer.Reference]:
+        """What an entry refers to: all of its text if it has no meaning of its own, else its beginning."""
+        if entry.key in BY_HAND:
+            kind, words, under = BY_HAND[entry.key]
+            return [refer.Reference(kind, [(w, "", "") for w in words], [(w, "", "") for w in under])]
+        text = entry.sub.text if entry.sub else entry.record.article.text
+        if entry.sub and IDEM.match(text):
+            return [refer.Reference("same", [(refer.PREVIOUS, "", "")])]
+        found = refer.read_references(text)[0] if text else []
+        if not found and entry.pointer and text:
+            found = refer.read_loosely(text)
+        return found
+
+    def plan(self, entry: Entry) -> list[tuple[refer.Reference, list[Entry]]]:
+        """Each reference with the entries it can mean; one entry when that is settled."""
+        out = []
+        for reference in self.references(entry):
+            if reference.kind == "compound":
+                found = self.under(entry, reference)
+                if entry.sub and not found:          # "See s.v. mr̤ig-loćan", itself a compound
+                    found = [c for c in self.named(entry, reference.targets[0], reference) if c.sub]
+                out.append((reference, found))
+                continue
+            for target in reference.targets:
+                found = []
+                if reference.under:              # "= X, q.v. s.v. Y"
+                    for roman, deva, arab in reference.under:
+                        for head in self.heads.find(roman, (deva, arab)):
+                            found += [c for c in self.compounds_of(head) if c is not entry and c not in found
+                                      and fold(spelling.roman(target[0])) in {fold(w.form) for w in c.spellings}]
+                    found = self.narrow(entry, found, reference)
+                out.append((reference, found or self.named(entry, target, reference)))
+        for i, (reference, found) in enumerate(out):        # "= X or Y, qq.v.": Y has two homonyms, X tells which
+            if len(found) > 1:
+                also = " ".join(e[0].gloss for r, e in out if r is reference and len(e) == 1)
+                out[i] = (reference, self.narrow(entry, found, reference, also)) if also else out[i]
+        return out
+
+    def read_pointers(self) -> None:
+        everything = [e for e in self.entries if e.lead in (None, e)]
+        everything += [c for e in self.entries for c in e.compounds]
+        self.plans = {}
+        for entry in everything:
+            if entry.sub and not entry.pointer:
+                continue
+            if entry.sub and SELF.fullmatch(plain(entry.sub.text)):      # it has an article of its own
+                found = self.narrow(entry, self.heads.find(entry.form))
+                self.plans[entry] = [(refer.Reference("own article"), found)]
+                continue
+            plan = self.plan(entry)
+            if plan:
+                self.plans[entry] = plan
+
+    def meaning(self, entry: Entry, seen: tuple = ()) -> tuple[str, list[str]]:
+        """(short meaning, tags of its word class), found by following references."""
+        if entry.gloss or entry in seen or len(seen) > 6:
+            return entry.gloss, entry.tags
+        entry = entry.lead or entry
+        glosses, tags = [], []
+        plan = self.plans.get(entry, ())
+        for _reference, found in plan:
+            if len(found) != 1:
+                continue
+            gloss, more = self.meaning(found[0], (*seen, entry))
+            if gloss and gloss not in glosses and (not glosses or len("; ".join([*glosses, gloss])) <= LIMIT * 1.25):
+                glosses.append(gloss)
+                tags = tags or more
+        if not glosses:                                      # homonyms that nothing tells apart: the meanings of each
+            for reference, found in plan:
+                if reference.kind in {"same", "corruption", "contraction", "see"} and 2 <= len(found) <= 3 and not glosses:
+                    each = [self.meaning(e, (*seen, entry)) for e in found]
+                    glosses = [first_senses(g, (LIMIT - 4) // len(found)) for g, _tags in each if g]
+                    kinds = [kinds_of_word(more) for _g, more in each]
+                    tags = each[0][1] if all(k == kinds[0] for k in kinds) else []
+        return "; ".join(dict.fromkeys(glosses)), tags
+
+    def give_meanings(self) -> None:
+        waiting = [e for e in (*self.entries, *(c for e in self.entries for c in e.compounds)) if e.pointer]
+        answers = {e: self.meaning(e) for e in waiting}
+        for entry, (gloss, tags) in answers.items():
+            entry.gloss = gloss
+            if not kinds_of_word(entry.tags):
+                entry.tags += [t for t in tags if t in WORD_TAGS and t not in entry.tags]
+
+    # -------------------------------------------------------------------------- relations
+
+    def same_shape(self, one: Entry, other: Entry) -> bool:
+        a = house(one.form, one.profile)
+        return any(alike(a, house(w.form, profile_of(w, other.record.letters))) for w in other.spellings)
+
+    def above(self, entry: Entry) -> set[Entry]:
+        """Everything that an entry hangs on."""
+        out, todo = set(), [entry]
+        while todo:
+            e = todo.pop()
+            for up in ([e.variant_of] if e.variant_of else []) + e.derived_from:
+                if up not in out:
+                    out.add(up)
+                    todo.append(up)
+        return out
+
+    def attach(self, entry: Entry, kind: str, target: Entry, how: str) -> bool:
+        """Hang ``entry`` on ``target`` as a variant or a derived word, unless that makes a circle."""
+        target = target.merged_into or target
+        if target is entry or entry in self.above(target) or entry.variant_of or (kind == "variant" and entry.derived_from):
+            return False
+        if kind == "variant":
+            entry.variant_of = target
+        elif target not in entry.derived_from:
+            entry.derived_from.append(target)
+        entry.reference = entry.reference or how
+        return True
+
+    def follow_references(self) -> None:
+        words = {"corruption": "corruption of", "contraction": "contraction of"}
+        for entry, plan in self.plans.items():
+            for reference, found in plan:
+                kind = reference.kind
+                if len(found) != 1:
+                    self.log[f"{'compound' if entry.sub else 'headword'}, {kind}: {'several' if found else 'none'}"] += 1
+                    if found and not entry.candidates:
+                        entry.candidates = found
+                        entry.reference = "several words fit"
+                    continue
+                target = found[0]
+                self.log[f"{'compound' if entry.sub else 'headword'}, {kind}: found"] += 1
+                if entry.sub:
+                    if kind == "own article":
+                        self.merge(entry, target)
+                    continue
+                if entry.variant_of or entry.derived_from:
+                    continue
+                if target.sub and kind == "compound":
+                    self.merge(target, entry)
+                elif kind in {"same", "see", "corruption", "contraction"}:
+                    if self.same_shape(entry, target):
+                        self.attach(entry, "variant", target, kind)
+                elif kind in {"plural", "form"}:
+                    self.attach(entry, "variant", target, kind)
+                    if kind == "plural" and "pl" not in entry.tags:
+                        entry.tags.append("pl")
+                elif kind in {"feminine", "diminutive", "intensive"}:
+                    self.attach(entry, "derived", target, kind)
+                    entry.tags += [t for t in [{"feminine": "f"}.get(kind, kind)] if t not in entry.tags]
+            if not entry.variant_of and not entry.sub:
+                said = [r for r, _f in plan if r.kind in {"same", "corruption", "contraction"}]
+                if said:
+                    entry.notes.append("; ".join(dict.fromkeys(tidy_reference(r.raw or "") for r in said if r.raw)))
+
+    def merge(self, compound: Entry, head: Entry) -> None:
+        """A compound that is also a headword: one row, that of the headword, derived from the compound's article."""
+        if compound.merged_into or head.sub and head.merged_into:
+            return
+        compound.merged_into = head
+        if not head.gloss:
+            head.gloss = compound.gloss
+        for word in compound.spellings:
+            if all(fold(word.form) != fold(w.form) for w in head.spellings):
+                head.spellings.append(word)
+        for base in compound.derived_from:
+            self.attach(head, "derived", base, "compound")
+
+    def merge_compounds(self) -> None:
+        """One row for a compound that is printed under several headwords, or that is a headword too."""
+        seen: dict[str, list[Entry]] = defaultdict(list)
+        for entry in self.entries:
+            for new in entry.compounds:
+                if new.merged_into or not new.sub.word_class:
+                    continue
+                heads = [h for h in self.heads.find(new.form, without=(entry,))
+                         if loose(h.form) == loose(new.form) and h not in self.group(entry)
+                         and kinds_of_word(h.tags) & kinds_of_word(new.tags) and shares(h.gloss, new.gloss)]
+                if len(heads) == 1 and not heads[0].sub:
+                    self.merge(new, heads[0])
+                    self.log["compound that is a headword too"] += 1
+                    continue
+                twin = next((o for o in seen[loose(new.form)] if o.record is not new.record
+                             and kinds_of_word(o.tags) & kinds_of_word(new.tags) and shares(o.gloss, new.gloss)), None)
+                if twin:
+                    self.merge(new, twin)
+                    self.log["compound printed under two headwords"] += 1
+                    continue
+                seen[loose(new.form)].append(new)
+
+    def order_parts(self) -> None:
+        """The parts of a compound in the order in which they stand in it."""
+        for entry in self.everything():
+            if len(entry.derived_from) > 1:
+                whole = fold(entry.form)
+                entry.derived_from.sort(key=lambda e: min((whole.find(fold(w.form)[:4]) % 99 for w in e.spellings), default=99))
+
+    def everything(self) -> list[Entry]:
+        return [e for entry in self.entries for e in (entry, *entry.compounds)]
+
+    def hang_groups(self) -> None:
+        """Braced headwords: the others are variants of the first, if they are forms of one word."""
+        for lead, members in self.members.items():
+            if members[0] is not lead:
+                continue
+            for entry in members[1:]:
+                if entry.variant_of or entry.derived_from:
+                    continue
+                if self.same_shape(entry, lead):
+                    self.attach(entry, "variant", lead, "braced")
+                else:
+                    entry.notes.append(f"= {lead.form}")
+
+    def build(self) -> list[Entry]:
+        self.read_pointers()
+        self.give_meanings()
+        self.follow_references()
+        self.merge_compounds()
+        self.hang_groups()
+        self.order_parts()
+        return self.entries
+
+
+WORD_TAGS = KINDS_OF_WORD | {"m", "f", "mf", "n", "tr", "intr", "caus", "pl", "sg", "participle", "conjunctive-participle", "proper-noun",
+                             "collective", "part", "ord", "inf", "ger", "impv"}
+
+
+def tidy_reference(raw: str) -> str:
+    """The printed reference without "q.v." and the like."""
+    text = plain(raw)
+    text = re.sub(r",?\s*\(?q\.?\s?(?:q\.?\s?)?v\.?\)?(?:\s?s\.v\.)?", "", text)
+    return re.sub(r"\s+", " ", text).strip(" ,.;—()")

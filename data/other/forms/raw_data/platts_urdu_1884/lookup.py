@@ -1,0 +1,166 @@
+"""Compare spellings, complete shortened ones, and find the words that Platts's references name."""
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections import defaultdict
+from functools import lru_cache
+
+import spelling
+from scripts import distance
+
+
+def nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+def loose(form: str) -> str:
+    """A cleaned roman form without what Platts writes one way here and another way there."""
+    return re.sub(r"[\s\-ʼʻ]", "", form)
+
+
+FOLD = [("ḥ", "h"), ("t̤", "t"), ("s̤", "s"), ("ṣ", "s"), ("ẓ", "z"), ("z̤", "z"), ("ẕ", "z"), ("ě", "e"), ("ǒ", "o"),
+        ("ḵẖ", "kh"), ("ẉ", ""), ("r̤i", "ri"), ("ṅ", "n"), ("ṇ", "n"), ("ñ", "n"), ("ṉ", "n"), ("ś", "sh"), ("v", "w")]
+FOLD = [(nfc(a), b) for a, b in FOLD]
+
+
+def fold(form: str) -> str:
+    """``loose`` without the marks that only tell letters of the Arabic or Indian scripts apart."""
+    form = loose(form)
+    for a, b in FOLD:
+        form = form.replace(a, b)
+    return form
+
+
+def bare(form: str) -> str:
+    """``fold`` without any mark or doubled letter: for a reference in which DSAL or Platts lost one."""
+    text = unicodedata.normalize("NFD", fold(form))
+    return re.sub(r"(.)\1+", r"\1", "".join(ch for ch in text if not unicodedata.combining(ch)))
+
+
+PLACES = {**dict.fromkeys("kqxgɣ", "k"), **dict.fromkeys("cjzź", "c"), **dict.fromkeys("ṭḍtd", "t"),
+          **dict.fromkeys("pbf", "p"), **dict.fromkeys("sś", "s"), **dict.fromkeys("nmṇñŋ", "n"), "r": "r", "l": "r"}
+# sounds that turn up as different consonants in spellings of one word: kīrā and kīṛā, bekh and bhesh …
+CHANGES = [("kṣ", ("k", "c")), ("kś", ("k", "c")), ("mb", ("p", "n")), ("tri", ("tr", "t")), ("jñ", ("cn", "k")), ("ty", ("t", "c")),
+           ("dy", ("t", "c")), ("ṣ", ("s", "k")), ("ṛ", ("r", "t")), ("v", ("p", "")), ("y", ("", "c"))]
+
+
+@lru_cache(maxsize=None)
+def skeletons(house: str) -> tuple[str, ...]:
+    """The consonants of a converted form by place of articulation, in each way they may turn up.
+
+    Vowels, h, aspiration and a nasal before another consonant are left out.
+    """
+    text = unicodedata.normalize("NFD", house.casefold())
+    text = re.sub("[ʰhḣʿʼ -]", "", nfc(re.sub("[\u0303\u0304\u0306]", "", text)))
+    texts = [text]
+    for sound, others in CHANGES:
+        if sound in text:
+            texts = [x.replace(sound, other) for x in texts for other in others]
+    out = []
+    for x in texts:
+        x = "".join(PLACES.get(ch, "") for ch in x)
+        x = re.sub(r"n+(?=[kctps])", "", x)
+        out.append(re.sub(r"(.)\1+", r"\1", x))
+    return tuple(dict.fromkeys(out))
+
+
+def steps(one: str, other: str) -> int:
+    """Letters to take out or put in to get from one skeleton to the other."""
+    row = list(range(len(other) + 1))
+    for i, a in enumerate(one, 1):
+        last, row[0] = row[0], i
+        for j, b in enumerate(other, 1):
+            last, row[j] = row[j], last if a == b else 1 + min(row[j], row[j - 1])
+    return row[-1]
+
+
+def alike(one: str, other: str) -> bool:
+    """Whether two converted forms can be spellings of one word, rather than two words of one meaning."""
+    for a in skeletons(one):
+        for b in skeletons(other):
+            if a == b or a and b and steps(a, b) / (len(a) + len(b)) <= 0.2:
+                return True
+    return False
+
+
+# ---------------------------------------------------------------------------- shortened alternates
+
+def likeness(one: str, other: str) -> float:
+    one, other = fold(one), fold(other)
+    return 1 - distance(one, other) / max(len(one), len(other), 1)
+
+
+def complete(first: str, other: str) -> str:
+    """The whole of an alternate that repeats only the end: "āg-lagnā or lag-jānā" → āg-lag-jānā.
+
+    ``first`` is the compound printed in full.  With a hyphen before it ("-zana") the alternate is an end in any case.
+    """
+    if other.startswith("-"):
+        other = other[1:]
+        starts = [m.end() for m in re.finditer(r"[ \-]", first)]
+        return first[:max(starts, key=lambda at: likeness(first[at:], other))] + other if starts else other
+    a, b = first.split(" "), other.split(" ")
+    begins = fold(re.split(r"[ \-]", first)[0])
+    if len(begins) > 1 and fold(other).startswith(begins[:max(2, len(begins) - 1)]):
+        return other
+    if len(b) < len(a):
+        return " ".join(a[:-len(b)] + b)
+    if len(a) > 1 or len(b) > 1:
+        return other
+    a, b = first.split("-"), other.split("-")
+    if len(a) > 1 and a[-1].endswith("nā") and b[0] == a[-1][:-2]:
+        return "-".join(a[:-1] + b)
+    if len(b) < len(a) and likeness("-".join(a[-len(b):]), other) >= likeness(first, other):
+        return "-".join(a[:-len(b)] + b)
+    return other
+
+
+# ------------------------------------------------------------------------------------------- index
+
+class Index:
+    """Headwords and compounds by their spellings.
+
+    ``add`` takes any object; ``find`` gives the objects that have a spelling, the exact form first.
+    """
+
+    def __init__(self):
+        self.tables = [defaultdict(list) for _ in range(3)]
+        self.bare = defaultdict(list)
+        self.scripts = defaultdict(list)
+
+    def add(self, item, form: str, scripts=()) -> None:
+        for table, key in zip((*self.tables, self.bare), (form, loose(form), fold(form), bare(form))):
+            if item not in table[key]:
+                table[key].append(item)
+        for text in scripts:
+            key = script_key(text)
+            if key and item not in self.scripts[key]:
+                self.scripts[key].append(item)
+
+    def find(self, form: str, scripts=(), without=()) -> list:
+        form = spelling.roman(form) if form else ""
+        for table, key in zip(self.tables, (form, loose(form), fold(form))):
+            found = [item for item in table.get(key, ()) if item not in without] if key else []
+            if found:
+                closer = [i for i in found if any(i in self.scripts.get(script_key(t), ()) for t in scripts if t)]
+                return closer or found
+        if not form:
+            for text in scripts:
+                found = [i for i in self.scripts.get(script_key(text), ()) if i not in without] if text else []
+                if found:
+                    return found
+        return []
+
+
+    def nearest(self, form: str, without=()) -> list:
+        """Items whose spelling differs from ``form`` in marks and doubled letters only."""
+        key = bare(spelling.roman(form)) if form else ""
+        return [item for item in self.bare.get(key, ()) if item not in without] if len(key) > 3 else []
+
+
+LETTER = str.maketrans({"ٿ": "ٹ", "ڐ": "ڈ", "ڙ": "ڑ", "ك": "ک", "ى": "ی", "ي": "ی", "ہ": "ه", "ھ": "ه", "ـ": ""})
+
+
+def script_key(text: str) -> str:
+    return re.sub(r"[\s\-‐.,;:ًٌٍَُِّْ]", "", nfc(text).translate(LETTER))
