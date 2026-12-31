@@ -1,5 +1,12 @@
+defaults:
+  transcription:
+  - profile: dedr
 sources:
   dbia:
+    identity:
+      # A citation can hold the same word twice with different meanings.
+      dedupe_by_entry_key: true
     reference:
+      editor: "Aryaman Arora; Anthropic Claude"
       ocr: true
       etymology_provenance: source-mapped

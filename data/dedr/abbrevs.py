@@ -44,6 +44,8 @@ source_markup_repairs = {
     '4198': [('title of <b>Veḷḷāḷa</b> caste', 'title of Veḷḷāḷa caste')],
     '5545': [('a person of <b>Vēḷāḷa</b> caste', 'a person of Vēḷāḷa caste')],
     'a18': [('a class of <b>Mārān</b> Sūdras', 'a class of Mārān Sūdras')],
+    # DSAL lost part of the gloss and left the end of a plant name among the forms.
+    '1347': [(', bonducella), bonduc nut', ', bonduc nut')],
     # Cross-references to other entries set like forms.
     '1225': [('Or with 1221 <b>Ta. kappu</b> (Pfeiffer)', 'Or with 1221 Ta. kappu (Pfeiffer)')],
     '2661': [('For <b>eli</b>, etc., see 833 <b>Ta. eli</b>.', 'For eli, etc., see 833 Ta. eli.')],
@@ -353,4 +355,15 @@ dialects = {
 
 refs = {
     # Gondi
+}
+
+# Four articles carry a mistyped number on the DDSA pages. Each stands between its printed
+# neighbours (page 197 runs 2186, "1287", "1288", 2189), so the sequence fixes the number. Left
+# alone, their words join the unrelated entry that really has the mistyped number: "bone" was
+# filed under 1288 'sugar-cane', "dove" under 2835 'to drip'. Keyed by (page, number as typed).
+website_number_corrections = {
+    (197, '1287'): '2187',
+    (197, '1288'): '2188',
+    (250, '2835'): '2885',
+    (487, '5282'): '5382',
 }

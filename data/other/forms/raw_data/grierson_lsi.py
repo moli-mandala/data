@@ -101,6 +101,18 @@ PARENT_OVERRIDES = {
     "KURUXORORAO": "Kurux",
     "MALTOORMALER": "Malto",
     "GONDI": "Gondi",
+    # The Survey's "Gadabā" is Munda, not the Dravidian language of that name
+    "GADABA": "gu",
+    "GADABAOFVIZAGAPATAM": "go",
+}
+
+# The printed volume runs two lists together under "Gadabā". Volume iv (pp. 230, 243-271) has them
+# apart: words of Bastar, which are Gutob, and in brackets words of Vizagapatam, which are Gorum
+# (numerals in -gi, gā ‘eat’, mōyi ‘who’, yīk ‘no’). Of the first list this volume leaves out the
+# Aryan loanwords, so that under these concepts only the second remains.
+VIZAGAPATAM_ONLY = {
+    "7_seven", "8_eight", "9_nine", "10_ten", "11_twenty", "12_fifty", "13_hundred",
+    "95_maledeer", "96_femaledeer", "97_deer",
 }
 
 
@@ -123,6 +135,41 @@ def source_label(language: dict[str, str]) -> str:
     elif label.casefold().startswith("of ") and glottolog_name:
         label = f"{glottolog_name} {label}"
     return label
+
+
+def source_languages(cldf_dir: Path) -> Iterable[dict[str, str]]:
+    """Yield the dataset's varieties, with "Gadabā" as the two that volume iv tells apart."""
+    with (cldf_dir / "languages.csv").open(encoding="utf-8", newline="") as stream:
+        for language in csv.DictReader(stream):
+            if language["ID"] != "GADABA":
+                yield language
+                continue
+            yield language | {"NameInSource": "Gadabā of Bastar"}
+            yield language | {
+                "ID": "GADABAOFVIZAGAPATAM", "NameInSource": "Gadabā of Vizagapatam",
+                "Glottocode": "pare1266", "Latitude": "", "Longitude": "",
+            }
+
+
+def source_forms(cldf_dir: Path) -> Iterable[dict[str, str]]:
+    """Yield the dataset's forms, with the two "Gadabā" lists apart (see VIZAGAPATAM_ONLY)."""
+    second = {"Language_ID": "GADABAOFVIZAGAPATAM"}
+    added = []
+    with (cldf_dir / "forms.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["Language_ID"] == "GADABA":
+                concept, number = row["ID"].removeprefix("GADABA-").rsplit("-", 1)
+                if concept == "3_three":  # ig-rō yāgi, printed without a comma
+                    added.append(
+                        row | second | {"Part": ":2", "Form": "yāgi", "Segments": "j ʌː g i"}
+                    )
+                    row |= {"Form": "ig-rō", "Segments": "i g + r oː"}
+                elif concept == "97_deer":  # lōṅgā ālu; lōṅgā ‘many’ is the Bastar list's plural
+                    row |= second | {"Form": "ālu", "Segments": "ʌː l u"}
+                elif number == "2" or concept in VIZAGAPATAM_ONLY:
+                    row |= second
+            yield row
+    yield from added  # at the end, so that the rows before them keep their positions
 
 
 def load_base_languages(path: Path) -> list[dict[str, str]]:
@@ -150,40 +197,39 @@ def resolve_parents(
 
     resolved: dict[str, dict[str, str]] = {}
     decisions: dict[str, str] = {}
-    with (cldf_dir / "languages.csv").open(encoding="utf-8", newline="") as stream:
-        for language in csv.DictReader(stream):
-            upstream_id = language["ID"]
-            override = PARENT_OVERRIDES.get(upstream_id)
-            if override:
-                if override not in by_id:
-                    raise ValueError(f"Unknown LSI parent override {upstream_id} -> {override}")
-                resolved[upstream_id] = by_id[override]
-                decisions[upstream_id] = "manual historical/dialect mapping"
-                continue
+    for language in source_languages(cldf_dir):
+        upstream_id = language["ID"]
+        override = PARENT_OVERRIDES.get(upstream_id)
+        if override:
+            if override not in by_id:
+                raise ValueError(f"Unknown LSI parent override {upstream_id} -> {override}")
+            resolved[upstream_id] = by_id[override]
+            decisions[upstream_id] = "manual historical/dialect mapping"
+            continue
 
-            # Exact historical or Glottolog names outrank Glottocode matches:
-            # this avoids known upstream mergers such as Mewati -> Mewari.
-            matched_by_name = False
-            for value in (language["NameInSource"], language["Glottolog_Name"], language["Name"]):
-                if value and not value.casefold().startswith("of "):
-                    candidates = by_name.get(normalized(value), {})
-                    if len(candidates) == 1:
-                        resolved[upstream_id] = next(iter(candidates.values()))
-                        decisions[upstream_id] = "unique existing-language name"
-                        matched_by_name = True
-                        break
-            if matched_by_name:
-                continue
+        # Exact historical or Glottolog names outrank Glottocode matches:
+        # this avoids known upstream mergers such as Mewati -> Mewari.
+        matched_by_name = False
+        for value in (language["NameInSource"], language["Glottolog_Name"], language["Name"]):
+            if value and not value.casefold().startswith("of "):
+                candidates = by_name.get(normalized(value), {})
+                if len(candidates) == 1:
+                    resolved[upstream_id] = next(iter(candidates.values()))
+                    decisions[upstream_id] = "unique existing-language name"
+                    matched_by_name = True
+                    break
+        if matched_by_name:
+            continue
 
-            candidates = by_glottocode.get(language["Glottocode"], {})
-            if language["Glottocode"] and len(candidates) == 1:
-                resolved[upstream_id] = next(iter(candidates.values()))
-                decisions[upstream_id] = "unique existing-language Glottocode"
-                continue
+        candidates = by_glottocode.get(language["Glottocode"], {})
+        if language["Glottocode"] and len(candidates) == 1:
+            resolved[upstream_id] = next(iter(candidates.values()))
+            decisions[upstream_id] = "unique existing-language Glottocode"
+            continue
 
-            decisions[upstream_id] = (
-                "ambiguous existing parent" if candidates else "no existing parent"
-            )
+        decisions[upstream_id] = (
+            "ambiguous existing parent" if candidates else "no existing parent"
+        )
     return resolved, decisions
 
 
@@ -191,31 +237,30 @@ def import_dialects(
     cldf_dir: Path, parents: dict[str, dict[str, str]]
 ) -> Iterable[list[str]]:
     """Yield explicit source-lect aliases beneath existing Jambu languages."""
-    with (cldf_dir / "languages.csv").open(encoding="utf-8", newline="") as stream:
-        for language in csv.DictReader(stream):
-            parent = parents.get(language["ID"])
-            if not parent:
-                continue
-            source_id = language_id(language["ID"])
-            label = f"{source_label(language)} (LSI 1928)"
-            yield [
-                f"lsi_{language['ID'].lower()}",
-                dialect_tag(parent["ID"], source_id, label),
-                parent["ID"],
-                source_id,
-                label,
-                language["Glottocode"],
-                language["Latitude"],
-                language["Longitude"],
-                parent["Clade"],
-                (
-                    "Lexibank LSI v1.0 coordinate inherited from its Glottolog mapping; "
-                    "not asserted as Grierson's historical survey locality"
-                    if language["Latitude"] and language["Longitude"]
-                    else "LSI v1.0 supplies no coordinate for this source variety"
-                ),
-                "B",
-            ]
+    for language in source_languages(cldf_dir):
+        parent = parents.get(language["ID"])
+        if not parent:
+            continue
+        source_id = language_id(language["ID"])
+        label = f"{source_label(language)} (LSI 1928)"
+        yield [
+            f"lsi_{language['ID'].lower()}",
+            dialect_tag(parent["ID"], source_id, label),
+            parent["ID"],
+            source_id,
+            label,
+            language["Glottocode"],
+            language["Latitude"],
+            language["Longitude"],
+            parent["Clade"],
+            (
+                "Lexibank LSI v1.0 coordinate inherited from its Glottolog mapping; "
+                "not asserted as Grierson's historical survey locality"
+                if language["Latitude"] and language["Longitude"]
+                else "LSI v1.0 supplies no coordinate for this source variety"
+            ),
+            "B",
+        ]
 
 
 def phonemic(segments: str) -> str:
@@ -228,32 +273,31 @@ def import_rows(
     """Yield rich-schema rows only for varieties with existing parents."""
     with (cldf_dir / "parameters.csv").open(encoding="utf-8", newline="") as stream:
         parameters = {row["ID"]: row for row in csv.DictReader(stream)}
-    with (cldf_dir / "forms.csv").open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
-            if row["Language_ID"] not in parents:
-                continue
-            parameter = parameters[row["Parameter_ID"]]
-            locator = (
-                f"p. {parameter['PageNumber']}, form {row['ID']}, "
-                f"concept {row['Parameter_ID']}"
-            )
-            yield [
-                language_id(row["Language_ID"]),
-                "",
-                row["Form"],
-                parameter["Name"],
-                "",
-                phonemic(row["Segments"]),
-                row["Comment"],
-                f"{SOURCE_ID}[{locator}]",
-                "",
-                "",
-                f"{SOURCE_ID}:{row['ID']}",
-                "",
-                "",
-                "",
-                "",
-            ]
+    for row in source_forms(cldf_dir):
+        if row["Language_ID"] not in parents:
+            continue
+        parameter = parameters[row["Parameter_ID"]]
+        locator = (
+            f"p. {parameter['PageNumber']}, form {row['ID']}, "
+            f"concept {row['Parameter_ID']}"
+        )
+        yield [
+            language_id(row["Language_ID"]),
+            "",
+            row["Form"],
+            parameter["Name"],
+            "",
+            phonemic(row["Segments"]),
+            row["Comment"],
+            f"{SOURCE_ID}[{locator}]",
+            "",
+            "",
+            f"{SOURCE_ID}:{row['ID']}{row.get('Part', '')}",
+            "",
+            "",
+            "",
+            "",
+        ]
 
 
 def audit_rows(
@@ -261,26 +305,23 @@ def audit_rows(
     parents: dict[str, dict[str, str]],
     decisions: dict[str, str],
 ) -> Iterable[list[str]]:
-    counts: Counter[str] = Counter()
-    with (cldf_dir / "forms.csv").open(encoding="utf-8", newline="") as stream:
-        counts.update(row["Language_ID"] for row in csv.DictReader(stream))
+    counts = Counter(row["Language_ID"] for row in source_forms(cldf_dir))
     yield [
         "Upstream_ID", "NameInSource", "Glottocode", "Form_Count",
         "Imported", "Parent_ID", "Parent_Name", "Decision",
     ]
-    with (cldf_dir / "languages.csv").open(encoding="utf-8", newline="") as stream:
-        for language in csv.DictReader(stream):
-            parent = parents.get(language["ID"])
-            yield [
-                language["ID"],
-                source_label(language),
-                language["Glottocode"],
-                counts[language["ID"]],
-                "Yes" if parent else "No",
-                parent["ID"] if parent else "",
-                parent["Name"] if parent else "",
-                decisions[language["ID"]],
-            ]
+    for language in source_languages(cldf_dir):
+        parent = parents.get(language["ID"])
+        yield [
+            language["ID"],
+            source_label(language),
+            language["Glottocode"],
+            counts[language["ID"]],
+            "Yes" if parent else "No",
+            parent["ID"] if parent else "",
+            parent["Name"] if parent else "",
+            decisions[language["ID"]],
+        ]
 
 
 def write_csv(path: Path, rows: Iterable[Sequence[object]]) -> int:

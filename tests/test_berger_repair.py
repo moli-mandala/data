@@ -167,16 +167,21 @@ def test_every_retired_source_key_has_a_reviewable_redirect():
 
 def test_source_conversion_preserves_every_key_and_grammatical_label(monkeypatch):
     import io
+    import form_corrections
     import make_cldf
+    corrections = form_corrections.load()
+    dropped = {k for k, c in corrections.items() if c.action == 'drop'}
+    corrected_form = {k: c.new_form for k, c in corrections.items() if c.new_form}
     monkeypatch.chdir(ROOT)
     for path in (b.AUTO_OUTPUT, b.GOLD_OUTPUT):
         errors = io.StringIO()
         parsed, stats = make_cldf.parse_file(str(path), errors, name='berger')
         original = {r[10]: r for r in csv.reader(path.open())}
         assert not errors.getvalue()
-        assert {r.entry_key for r in parsed} == original.keys()
+        assert {r.entry_key for r in parsed} == original.keys() - dropped
         assert stats['converted'] == stats['for_conversion'] == len(parsed)
-        assert all(r.old_form == original[r.entry_key][2] for r in parsed)
+        assert all(r.old_form == corrected_form.get(r.entry_key, original[r.entry_key][2])
+                   for r in parsed)
         assert all(set(original[r.entry_key][14].split()) <= set(r.tags.split()) for r in parsed)
         assert all(r.notes == original[r.entry_key][6] for r in parsed)
 

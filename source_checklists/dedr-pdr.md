@@ -34,6 +34,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dedr.txt`.
+- Corrected 2026-12-31: every row's form and meaning was compared with the text of the DEDR article it is numbered for. 57 rows had a wrong article number and were moved to the article that has both; the gloss 'son' at 2910 was a slip for 'sun'; *kiṯṯ-eli 'mouse' (small + rat) no longer comes before the plain root at 1594. A row moved to an occupied article is placed after the rows already there, so that article keeps its headword. Three moves rest on form and meaning alone: *cer- (2599 to 2778), *kiẓ-ank- (1347 to 1578) and *ār-ak- (5265 to 379). *cār- and *cēr- (2484) went to 2460 and 2814, which is likely but not certain. *cōṭ-am 'boat' (2861) and *tē- (3451) match no article clearly and were left.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 

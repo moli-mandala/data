@@ -1,0 +1,33 @@
+{
+ "inputs": {
+  "article": {
+   "retrieved": "2026-12-31",
+   "sha256": "c38838a9170fd46474bd58318c75f8e30bfb24160b2c2fbed5c589c10277da71",
+   "url": "https://tufs.repo.nii.ac.jp/record/1980/files/jaas066014.pdf"
+  },
+  "checked.tsv": "4434650f110eb3b47c74e8520d8e39ca5cddbabf5d7f5acc48d0472d17684b85",
+  "prompts.tsv": "760511a6afce6098a89d98336b9d4f0d2aef3c86c25a23e14b07bc0af16a913a",
+  "sealang-comparison.json": "b40239def9db58ed53f18b67ec002620dd54be2498574799a9326b8d3605029f"
+ },
+ "installed_rows": 3517,
+ "linked_rows": 0,
+ "record_status": {
+  "excluded": 15,
+  "ingested": 3280,
+  "repeat": 5
+ },
+ "repeated_words": 6,
+ "rows_by_language": {
+  "ho": 961,
+  "mu": 1145,
+  "sa": 1411
+ },
+ "rows_by_source": {
+  "kobayashi2003kherwarian": 3517
+ },
+ "sample_seed": 20030347,
+ "source_records": 3300,
+ "stem": "20261231-kobayashi-kherwarian",
+ "uncertain_rows": 1,
+ "variant_rows": 15
+}

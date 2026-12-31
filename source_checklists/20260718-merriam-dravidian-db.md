@@ -3,7 +3,7 @@
 - Installed input: `data/other/forms/20260718-merriam-dravidian-db.csv`
 - Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
 - Source-type addenda: Website/API or external CLDF, Etymological/comparative source
-- Installed rows: 6672
+- Installed rows: 6676
 - Compiled rows carrying this unit's citation keys: 7953
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 2
@@ -13,11 +13,11 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: krishnamurti, merriam2026dravidiandb, starostin2006dravidian; 6672 installed records
+- [x] 1. Establish the source and scope — source keys: krishnamurti, merriam2026dravidiandb, starostin2006dravidian; 6676 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/ia_dravidian.py, data/other/forms/raw_data/merriam_dravidian_db.py
-- [x] 3. Plan the installed files and identifiers — 6672 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 6676 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 7 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 6672}; blank forms 0
+- [x] 5. Emit the rich import schema — row widths {'15': 6676}; blank forms 0
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
 - [x] 7. Build and verify the sound profile — profile route: conversion/merriam-reconstruction.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
@@ -30,9 +30,10 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 6672 installed records; 7953 compiled citation attestations.
-- Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; eight records whose numeric DEDR slots do not exist are also retained only in the audit.
-- Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the eight absent DEDR slots or the letter-suffix collisions.
+- Counts: 6676 installed records; 7953 compiled citation attestations.
+- Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; four records whose numeric DEDR slots do not exist are also retained only in the audit.
+- Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the four absent DEDR slots or the letter-suffix collisions.
+- Corrected numbers: 46 records attributed to Krishnamurti repeat wrong DEDR numbers and are filed under the article that has their form and meaning (`CORRECTED_NUMBERS` in the importer). The citation keeps the upstream number and the audit gives the reason. Other records with doubtful upstream numbers are unchanged.
 - Transcription: `conversion/merriam-reconstruction.txt` identity-preserves the source's mixed Starostin, Krishnamurti, and Merriam notation; Original remains diplomatic and display Form receives only the reconstruction marker.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: the Proto-Kurukh–Malto, Proto-South Dravidian I/II, Proto-Central Dravidian, Proto-Northern Dravidian, Proto-South Total Dravidian, and Proto-Dravidian entries cited by `merriam2026dravidiandb`.

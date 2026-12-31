@@ -1,0 +1,162 @@
+{
+  "source_id": "turner1931",
+  "bibliography": "Turner, Ralph Lilley. 1931. A Comparative and Etymological Dictionary of the Nepali Language. With indexes of all words quoted from other Indo-Aryan languages compiled by Dorothy Rivers Turner. London: Kegan Paul, Trench, Trübner.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/turner/",
+    "pages": 654,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/turnernepali_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "5b2807e3070dbf9c427742efb0ce23a3e07e52f5a587d242dc2e8c99d37885d0",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "first Indian reprint, New Delhi: Allied Publishers 1980",
+    "scan": "https://archive.org/details/pydw-a-comparative-and-etymological-dictionary-of-the-n"
+  },
+  "scope": {
+    "included": "all 26,504 articles of the dictionary and its Addenda (DSAL pages 1-654), and karsimlā, which only the printed corrigenda have",
+    "excluded": [
+      "introduction, abbreviations and the indexes of words from other languages",
+      "eight headings that are no words (letters, remarks on spelling, an empty heading): audit only"
+    ]
+  },
+  "links_made_with": {
+    "forms.csv": "15191ed1fb6d43a53c877196a324f5bb60e54cc87d9a76cb7a3c32119dd0997d",
+    "edges.csv": "fa83ad883b4b1fc89183911355ac90af226ce86d72c5d6a41c9d93dcb5937bba"
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-turner-nepali.csv",
+    "entry_texts": "data/other/entry_texts/20261231-turner-nepali.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-turner-nepali.csv",
+    "audit": "data/other/forms/raw_data/turner_nepali_1931/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/turner_nepali_1931/sample.csv"
+  },
+  "counts": {
+    "articles": 26505,
+    "article_status": {
+      "entry": 19191,
+      "variant": 5699,
+      "equals": 595,
+      "phrase": 570,
+      "addendum": 239,
+      "grammatical form": 166,
+      "own row": 37,
+      "left out": 8
+    },
+    "rows": 27305,
+    "row_links": {
+      "no link": 9648,
+      "variant of another row": 7066,
+      "under a CDIAL entry": 4406,
+      "derived from another word": 3135,
+      "borrowed from a CDIAL headword": 1820,
+      "compound of other words": 832,
+      "linked in the etymology sidecar": 398
+    },
+    "sidecar_links": 505,
+    "entry_texts": {
+      "usage": 5084,
+      "literal-gloss": 62
+    },
+    "without_gloss": 23,
+    "repairs": 1641
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "turner-nepali-r1",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a meaning was cut off at a Nepali word inside it (87.31 kābhre): the parser now tells an example from a name in the meaning, and editorial.csv has the cases that it cannot tell"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r2",
+      "size": 40,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "turner-nepali-print",
+      "size": 24,
+      "material_errors": 0,
+      "read_against": "the printed page",
+      "classes": [
+        "not material: one slip each in the brackets of 68.28 and 261.4, repaired in corrections.csv"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r3",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "the causative that the book names after a verb was read as its origin (370.38 pasrinu)"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r4",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "a remark on where the word occurs left a piece in the meaning (505.21 māl)"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r5",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "only the first of the two words in 'der. X and Y' was linked (138.4 gal-phulā): 91 words got their second parent"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r6",
+      "size": 40,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "turner-nepali-r7",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "turner-nepali-r8",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    }
+  ],
+  "seeded_sample": {
+    "seed": "turner-nepali-r8",
+    "size": 20,
+    "unit_ids": [
+      "278.21",
+      "154.24",
+      "556.18",
+      "573.22",
+      "455.44",
+      "389.5",
+      "639.12",
+      "438.15",
+      "99.9",
+      "465.3",
+      "198.40",
+      "35.32",
+      "332.21",
+      "268.8",
+      "383.21",
+      "171.16",
+      "545.12",
+      "171.13",
+      "619.47",
+      "112.16"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

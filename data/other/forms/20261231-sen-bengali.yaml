@@ -1,0 +1,29 @@
+file: 20261231-sen-bengali.csv
+defaults:
+  # Sen writes Bengali with ch, ṅ and ṃ and prints ṛ both for the vowel and for the flap; the
+  # importer tells the two apart (r̥ and ṛ). Persian, Arabic and Turkish source words follow
+  # Steingass (kh, gh, sh). Portuguese, French and English words keep their own spelling.
+  transcription:
+    - profile: sen-bengali
+      languages: [OB, MB, H, Or]
+    - profile: sen-bengali-donors
+      languages: [Pers, Ar, Tr]
+  identity:
+    legacy_ids: stem
+    append_order: 151
+  importer:
+    commands:
+      - [data/other/forms/raw_data/sen_bengali_1971/import_source.py, --install]
+    note: >-
+      Reads records.csv and texts.csv beside it; the scans (in copyright) are not needed and not
+      redistributed.
+sources:
+  sen1971bengali:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic
+      ocr: true
+      etymology_provenance: source

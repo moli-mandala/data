@@ -9,6 +9,18 @@ REG={'Ĺ':'archaic','đ':'formal','Ď':'dialectal','Ě':'poetic','*':'colloquial
 HEAD=re.compile(r'(?m)^(?P<reg>[ĹđĎĚ♠♢?* ]*)(?P<native>[\u0c80-\u0cff, /\-\n]+?)\s*(?P<hom>[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]*)\s*\{R\}(?P<form>[^{}]*?)\{/R\}\s*\[(?P<ipa>[^]]*)\]',re.S)
 GR=re.compile(r'(?<![\w])\(?(?:'+ '|'.join(re.escape(x) for x in sorted(GRAM,key=len,reverse=True))+r')\)?')
 def tidy(s):return unicodedata.normalize('NFC',re.sub(r'\s+',' ',re.sub(r'(?<=[\w])-\n+(?=[\w])','',s)).strip())
+# Remarks that open with the language a word comes from, however the label is punctuated: "Sk. x", "Sk.x", "H./M. x",
+# "Ar.-Pe. x", "‰Pk. x" (borrowed from), "< Sk. x". A question mark at the label, or a second one after "/", leaves the
+# language open. M., Mr. and OM. are Marathi, Pl. is Pali and U. is Urdu.
+LANGUAGE=r'(?:Sk|Pk|Pl|MIA|IA|H|U|M|Mr|OM|G|Eg|Ar|Pe|Pt|Tk|Lat|Fr|Chin)'
+LOAN=re.compile(r'[‰<←]?\s*'+LANGUAGE+r'(?:\s*[.,/-]+\s*'+LANGUAGE+r')*(?![A-Za-z])(?!\s*\.?\s*\?)(?!\.?\s*/)[.,]*(?!\s*\?)')
+def loan(e):return '+' not in e and bool(LOAN.match(e))
+def settled_loan(e):
+ """A plainly stated loan, by its language or by a number of Turner (T, C) or of DEDR's appendix of loans (A), without a
+ Dravidian origin beside it. What follows "cf." is a comparison, and "‰Dr." is about the source word itself."""
+ own=re.sub(r'cf\..*|‰\s*Dr\..*','',e)
+ if '?' in e or re.search(r'\bDr\.|/\s*Ka\.|\bD\d',own):return False
+ return loan(e) or bool(re.search(r'(?<![A-Za-z\d])(?:D?A|T|C)\d|\bApp\.',own))
 def split_records():
  out=[]
  import gzip
@@ -127,7 +139,9 @@ def parse(u):
  ety=[tidy(x) for x in refs if not x.strip().startswith('see Fig') and not re.match(r'^(?:the |his$|her$|of the |in his |to me$|about this)',x.strip())]
  square_citations=[e for e in ety if any(re.match(r'^'+re.escape(label)+r'\s*\d',e) for label in REFERENCE_ALIASES if label not in {'DEDR','M','M.','T','T.'})]
  citations.extend(square_citations);ety=[e for e in ety if e not in square_citations]
- if any(re.match(r'(?:Sk|H|M|Eg|Ar|Pe|Pt|Tk|Pk)\.?(?:\s|$)',e) and '+' not in e for e in ety):tags.append('loanword')
+ # The font draws ā̃ with the glyph of r̥̄, a letter that KEED prints only in Kannada words: "H. ṭā̃gā", not "ṭr̥̄gā".
+ ety=[e.replace('r̥̄','ā̃') for e in ety]
+ if any(loan(e) for e in ety):tags.append('loanword')
  if any('+' in e for e in ety):tags.append('compound')
  return dict(**u,gloss=gloss,tags=list(dict.fromkeys(tags)),ety=ety,alternates=alts,paradigms=paradigms,usages=usages,aux_citations=citations,crossrefs=crossrefs,extra_ipa=extra_ipa,preamble=preamble)
 

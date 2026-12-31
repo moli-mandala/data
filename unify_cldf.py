@@ -606,7 +606,11 @@ def main():
             return ""
         if value.startswith("id:"):
             target = value[3:]
-            return target if target in graph_node_ids else ""
+            # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
+            # that no entry has is caught with the edges.
+            section = re.fullmatch(r"(\d+)-\d+", target)
+            known = target in graph_node_ids or (section and section[1] in params_by_id)
+            return target if known else ""
         return source_id_by_key.get(value, "")
 
     forms_by_param = defaultdict(list)

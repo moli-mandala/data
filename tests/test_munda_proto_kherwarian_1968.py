@@ -55,17 +55,17 @@ def test_alignment_is_source_grounded_and_conservative():
     first = {row["Raw_ID"]: row for row in rows}
     methods = Counter(row["Alignment_Method"] for row in first.values())
     assert methods == {
-        "locator+gloss": 1832, "self": 920, "unique-gloss": 11,
-        "curated-form-meaning": 2, "unlinked": 3,
+        "locator+gloss": 1832, "self": 920, "unique-gloss": 9,
+        "curated-form-meaning": 2, "unlinked": 5,
     }
 
     direct = first["munda1968proto:C:c1.p385.i80"]
     assert (direct["Parameter_ID"], direct["Alignment_Method"]) == (
         "pkh-385-80", "locator+gloss"
     )
-    recovered = first["munda1968proto:R:c2.p37.i53"]
+    recovered = first["munda1968proto:C:c1.p.i58-2"]
     assert (recovered["Parameter_ID"], recovered["Alignment_Method"]) == (
-        "pkh-274-71", "unique-gloss"
+        "pkh-1359-148", "unique-gloss"
     )
     curated = first["munda1968proto:C:c1.p.i51"]
     assert (curated["Parameter_ID"], curated["Alignment_Method"]) == (
@@ -78,6 +78,9 @@ def test_alignment_is_source_grounded_and_conservative():
         "munda1968proto:C:c1.p1002.i126-1",
         "munda1968proto:C:c1.p202.i65",
         "munda1968proto:R:c2.p202.i65",
+        # liwɛd and liud 'elastic' do not come from *lakuɟ 'elastic'
+        "munda1968proto:C:c1.p37.i53",
+        "munda1968proto:R:c2.p37.i53",
     }
     assert all(not first[raw_id]["Parameter_ID"] for raw_id in unlinked)
 
@@ -147,4 +150,4 @@ def test_compiled_rows_survive_when_current_cldf_is_built():
     assert len(rows) == 2919
     assert {row["Language_ID"] for row in rows} == {"PKher", "PreMu", "sa"}
     assert all(row["Original"] == row["Form"] == row["Phonemic"] for row in rows)
-    assert sum(not row["Parameter_ID"] for row in rows) == 3
+    assert sum(not row["Parameter_ID"] for row in rows) == 5

@@ -612,6 +612,25 @@ def parse(
 
     return temp_rows, subnum, info, carried
 
+# The digitised text writes ``˅`` for the upper of two marks that Turner stacks on one letter. All 35
+# places were read on the page images: over ā and ī it is his breve (``nā̆``, long or short), over õ
+# his circumflex (``cỗṭᵘ``). The words below lost another mark as well; they are given as printed.
+MISREAD_WORDS = {
+    '560': ('amā˅', 'amā̆́'),
+    '12492': ('hī˅in', 'hin'),
+    '14270': ('ôtᵘ', 'ỗtᵘ'),
+    '14711': ('firε῀y˅ǰ', 'firɛ̄γ̌ǰ'),
+}
+
+
+def restore_stacked_marks(entry):
+    number = re.match(r'\s*(\w+)\s*</number>', entry)
+    if number and number.group(1) in MISREAD_WORDS:
+        entry = entry.replace(*MISREAD_WORDS[number.group(1)])
+    entry = entry.replace('õ˅', 'ỗ')
+    return re.sub('(?<=[āī])˅', '\u0306', entry)
+
+
 # go through each entire digitised page
 for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
 
@@ -651,14 +670,14 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
         # Split italics sometimes surround literal transcription text rather than markup boundaries.
         entry = re.sub(r'</i>([A-Za-z]/[A-Za-z])<i>', r'\1', entry)
         # A few source lines omit the period on a language label immediately before an italic form.
-        entry = re.sub(r'(?<!\w)(Si)(?=\s+<i>)', r'\1.', entry)
+        entry = re.sub(r'(?<!\w)(Si|Pa)(?=\s+<i>)', r'\1.', entry)
         entry = entry.replace('WH.bāng.', 'WH.bāṅg.')
         entry = entry.replace('*<b>', '<b>*')
         entry = entry.replace(':</b>', '</b><br>')
         entry = entry.replace('*<i>', '<i>*')
         entry = entry.replace('<i>\'</i>', '\'')
 
-        entry = unicodedata.normalize('NFC', entry)
+        entry = restore_stacked_marks(unicodedata.normalize('NFC', entry))
         # Pin the parser: the default picks lxml when installed, which wraps the fragment in
         # <html><body>…</body></html> and leaks that wrapper into every entry's stored etymology.
         # html.parser keeps it a bare fragment (matching the historical output).

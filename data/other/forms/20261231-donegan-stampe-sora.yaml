@@ -1,0 +1,18 @@
+file: 20261231-donegan-stampe-sora.csv
+defaults:
+  transcription:
+    profile: mla-sora
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 121
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/munda_lexical_archive_2004/import_source.py, --install]
+    note: One importer writes all five archive files; sora.txt is cut from IndianLexicon.pdf by extract.py.
+sources:
+  DSSO:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}
