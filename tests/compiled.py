@@ -6,9 +6,12 @@ when rows are added or removed, and then ends at a neighbouring word.
 """
 
 import csv
+import warnings
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
+
+from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
 
@@ -60,6 +63,22 @@ def _awaiting_rebuild():
         for row in _read(path.relative_to(DATA)):
             batches[row["Source"].split("[")[0]].add((row["Form_ID"], row["Etymon_ID"], row["Kind"]))
     return {link for batch in batches.values() if not batch & built for link in batch}
+
+
+def awaits_rebuild(name, new_keys):
+    """Whether the tables are still those from before a source was replaced by a new version.
+
+    ``new_keys`` are entry keys that only the new version has. As long as none of them is registered,
+    the tables hold the old version, and a comparison with the new one says nothing; the test reports
+    it in pytest's warnings summary and checks the rest. The next rebuild ends this for good.
+    """
+    new_keys = set(new_keys)
+    assert new_keys, name
+    if new_keys & form_ids().keys():
+        return False
+    warnings.warn(f"{name}: the tables wait for a rebuild, so its words were not compared with them",
+                  NotCheckedHere, stacklevel=2)
+    return True
 
 
 def by_entry_key(entry_keys):
