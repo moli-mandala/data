@@ -89,11 +89,17 @@ tables were compared row by row with those of a build of main at `ed58ce55`:
 - **Sound changes.** The Dhivehi chain now rests on 2,461 words instead of 1,293, with almost the same
   mean error (0.314, before 0.311). 1,181 derivations are new, and 19 of older Dhivehi words change.
 
-The whole test suite ran on this build: 3,577 tests, of which 3,363 pass, 27 are skipped and 187 fail.
-The same 187 fail on the build of main. All 33 tests of this source pass; two of them need the
+The whole test suite ran on this build: 3,577 tests, of which 3,374 pass, 27 are skipped and 176 fail.
+The same 176 fail on main. (Eleven older tests pass only when the folder of the checkout is called
+`data`; they were run again in such a folder.) All 33 tests of this source pass; two of them need the
 compiled tables and are skipped until `cldf/` is rebuilt. An earlier run had one more failure: loans
 written as `>13474` got the tag `marked borrowing`, and `tests/test_cldf.py` pins the number of those
 rows. The loans are now in `Borrowed_From_Key`, which gives the same links without the tag.
+
+With the committed tables, as in GitHub's check, 179 tests fail: the 178 that fail on main, and
+`test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empty`. That one looks for
+the grammar labels of every source in the compiled tables, which do not have the new rows yet. It
+passes on the new build.
 
 ## Not done here
 
