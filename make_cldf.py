@@ -576,7 +576,7 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         uses_dedr_transcription = (
             "dedr" in file
             or row.source.split("[", 1)[0] in {
-                "burrow-emeneau1972den1", "burrow-emeneau1972den2",
+                "burrow-emeneau1972den1", "burrow-emeneau1972den2", "dbia",
             }
         )
         # DEDR variants are expanded from the source spelling; mark normalisation (raised

@@ -134,10 +134,10 @@ cross-family comparisons, which remain in `data/cross-family-comparisons.csv` ev
 hedges or leaves direction unresolved.
 
 Two works collect the loanwords of the Dravidian languages in numbered sets of their own: Emeneau
-and Burrow's *Dravidian Borrowings from Indo-Aryan* (`dbiaN`) and the appendix of DEDR, which
-supplements it (`daN`). `data/dravidian-loan-sets.csv` holds one decision for each of these 398
-sets, read from its printed article. In a `loan` set every word is borrowed from `Donor_ID`, a CDIAL
-entry or, where CDIAL lacks the word, an entry in
+and Burrow's *Dravidian Borrowings from Indo-Aryan* (`dbiaN`, with `a` or `b` where an article has
+two parts) and the appendix of DEDR, which supplements it (`daN`). `data/dravidian-loan-sets.csv`
+holds one decision for each of these 404 sets, read from its printed article. In a `loan` set every
+word is borrowed from `Donor_ID`, a CDIAL entry or, where CDIAL lacks the word, an entry in
 `data/other/params/20261231-dravidian-loan-donors.csv`; `Uncertain` repeats the source's own doubt.
 An `open` set, whose source leaves the donor or the direction unsettled, stays a blank
 Proto-Dravidian entry with at most a comparison. `dravidian_loans.py` applies the table at the end
@@ -145,7 +145,9 @@ of `assign_form_ids.py`: it links the words to the donor as `borrowed`, redirect
 moves the article's text to the donor's page. The same step turns any other link that would make a
 Dravidian word inherited from Indo-Aryan into a loan. A single loanword in an otherwise Dravidian
 DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDIAL lacks the word
-that DEDR names as its donor, that donor is in the same donor file.
+that DEDR names as its donor, that donor is in the same donor file. If DEDR only calls the loan
+probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
+all the same, and it gets the tag `uncertain`.
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
@@ -1071,9 +1073,12 @@ to it with a `derived` link. The decisions are the tables in
 
 #### DBIA
 
-`data/dbia/parse.py` conservatively extracts Emeneau and Burrow's *Dravidian Borrowings from
-Indo-Aryan* into `forms.csv` and `params.csv`. It preserves each complete OCR entry and records
-two-column boundary repairs in `parse_audit.csv`. The donor of each article is recorded in
+`data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian
+Borrowings from Indo-Aryan*, read from a scan of the book: one row for each language of an article, in
+a short notation that `data/dbia/parse.py` explains. The importer writes `forms.csv` from it, with a
+row for each word. To correct a word or a meaning, edit `citations.csv`, keep its `Source_Key`, and
+run the importer. The article texts in `params.csv` still come from older OCR text (`dbia.txt`), and
+`parse_audit.csv` records their extraction. The donor of each article is in
 `data/dravidian-loan-sets.csv` (see the loan relationships above): the words of a settled set become
 loans from that donor, and only a set left open there gets a row in `comparisons.csv`.
 

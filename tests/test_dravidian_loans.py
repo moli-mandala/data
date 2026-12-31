@@ -11,6 +11,7 @@ from dravidian_loans import (
     FIELDS, TABLE, TEXT_POSITION, drop_replaced_comparisons, link_loans, move_texts, read_loan_sets,
 )
 from edges_build import validate_edge_dicts
+from etymology_assignments import read_assignments
 
 ROOT = Path(__file__).resolve().parents[1]
 DONORS = ROOT / "data/other/params/20261231-dravidian-loan-donors.csv"
@@ -29,11 +30,11 @@ def plain(headword):
 def test_every_set_of_dbia_and_the_dedr_appendix_has_one_decision():
     dbia = [row[0] for row in rows("data/dbia/params.csv")]
     appendix = [row[0] for row in rows("data/dedr/params.csv") if re.fullmatch(r"da\d+", row[0])]
-    assert (len(dbia), len(appendix)) == (337, 61)
+    assert (len(dbia), len(appendix)) == (343, 61)
 
     sets = read_loan_sets(ROOT)
     assert list(sets) == dbia + appendix
-    assert sum(row["Decision"] == "loan" for row in sets.values()) == 384
+    assert sum(row["Decision"] == "loan" for row in sets.values()) == 390
     # These sets say in the table why they are not recorded as loans.
     assert {i for i, row in sets.items() if row["Decision"] == "open"} == {
         "dbia28", "dbia73", "dbia80", "dbia104", "dbia134", "dbia141", "dbia181", "dbia184",
@@ -72,6 +73,12 @@ def test_donors_are_entries_of_turner_or_of_the_donor_file():
     for set_id, row in named.items():
         if row["Donor_ID"] in own:
             assert own[row["Donor_ID"]][4] == row["Source"], set_id
+
+
+def test_an_uncertain_link_says_who_doubts_it():
+    uncertain = [row for row in read_assignments() if row["Status"] == "uncertain"]
+    assert uncertain
+    assert all(row["Source"] and row["Notes"] for row in uncertain)
 
 
 @pytest.mark.parametrize("change, message", [
