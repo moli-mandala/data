@@ -13,9 +13,9 @@ NOUN = [
      r"|(?:s\.\s)?com\.\s?gend?\.", "noun mf"),
     (r"(?:s\.?\s?|subst\.\s?|coll\.\s?n\.\s?)m\b|s\.\(m\.\?\)", "noun m"),
     (r"(?:s\.?\s?|subst\.\s?)f\b", "noun f"),
-    (r"s\.?\s?n\b", "noun n"),
+    (r"(?<!\w)s\.?\s?n\b", "noun n"),
     (r"coll\.\s?(?:n|subst)\.", "noun collective"),
-    (r"prop\.\s?n\b|n\. prop", "noun proper-noun"),
+    (r"prop\.\s?n\b|(?<!v\.)n\. prop", "noun proper-noun"),
     (r"n\. of (?:ag|agent)\b", "noun"),
     (r"n\. of (?:unity|instr|place|time)", "noun"),
 ]
@@ -23,6 +23,7 @@ PARTS = [
     (r"(?:past\.?\s?|perf\.?\s?|imperf\.?\s?|pres\.?\s?)?conj\.\s?part\b", "conjunctive-participle"),
     (r"(?:emphat|interrog|neg|vocat)\.?\s?part\b|interrog\. particle|(?:insep\. )?particle", "part"),
     (r"part\.?\s?adj\b", "participle adj"),
+    (r"part\.(?= (?:& )?postpn)", "part"),
     (r"(?:(?:act|pass|perf|imperf|pres|past|fut|indef|imp)\.?\s?)*part\b\.?(?:\s?(?:act|pass)\b)?", "participle"),
     (r"v\.?\s?(?:t|a)\b\.?\s?(?:&|and|or)\s?(?:v\.\s?)?(?:n|int)\b|v\.?\s?(?:n|int)\b\.?\s?(?:&|and|or)\s?(?:v\.\s?)?t\b",
      "verb tr intr"),
@@ -74,8 +75,10 @@ def class_tags(label: str, gender: bool = True) -> list[str]:
     for pattern, value in ((r"(?:^|&|,)\s*m\.|\bmasc\b", "m"), (r"(?:^|&|,|\s)f\.|\bfem\b", "f")):
         if gender and not {"m", "f", "mf"} & set(tags) and re.search(pattern, label.lower()):
             tags.append(value)
-    if label.strip() in {"m.", "f.", "n.", "m. pl.", "s.", "s. pl."}:
+    if label.strip() in {"m.", "f.", "n.", "m. pl.", "s.", "s. pl.", "s.t."}:
         tags.insert(0, "noun")
+    if re.fullmatch(r"adj\.? m\.(?: &)? f\.", label.strip()):
+        return ["adj"]
     if {"m", "f"} <= set(tags):
         tags = [t for t in tags if t not in {"m", "f"}]
         tags.insert(tags.index("noun") + 1 if "noun" in tags else 0, "mf")

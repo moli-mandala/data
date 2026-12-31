@@ -549,7 +549,24 @@ def read_sub(sep: str, raw: str) -> Sub:
         word_class = word_class or other.word_class  # "{i:X} = {i:Y}, s.m. …"
         marks += signs + other.brackets
         i = stop
-    return Sub(forms, remarks, marks, word_class, classes, tidy(raw[i:]), raw, sep)
+    word_class, text = left_class(tidy(raw[i:]), word_class, marks)
+    return Sub(forms, remarks, marks, word_class, classes, text, raw, sep)
+
+
+# a short class that stands straight before the meanings: "m. Abraham", "pl. (of {i:jamād}), Stones", "v n A star to set"
+LEFT = re.compile(r"[;,]?\s*(?P<label>m\. plur\.|pl\.|[mfn]\.|s\.i\.|v\s[nt]\b)\s*(?P<bracket>\((?:of|for)\s[^()]*\))?,?\s+(?=['‘]?[A-Z])")
+LABEL = {"m. plur.": "s.m. pl.", "pl.": "s. pl.", "m.": "s.m.", "f.": "s.f.", "s.i.": "s.f.", "v n": "v.n.", "v t": "v.t."}
+
+
+def left_class(text: str, word_class: str, brackets: list[str]) -> tuple[str, str]:
+    """(word class, meanings), if the class was left in front of the meanings."""
+    match = LEFT.match(text)
+    if not match or word_class and match["label"][0] in "vs":
+        return word_class, text
+    if match["bracket"]:
+        brackets.append(match["bracket"])
+    label = f"{word_class} {match['label']}" if word_class else LABEL.get(match["label"], match["label"])      # "s.m., pl. (of …)"
+    return label, text[match.end():]
 
 
 def tidy(text: str) -> str:
@@ -562,7 +579,10 @@ def read_article(page: int, number: int, html: str) -> Article:
     label, head_text, rest = match.group(1).strip(), match.group(2), match.group(3)
     own, shared, equivalents, i, unclosed = read_front(rest)
     main, subs = split_subs(rest[i:])
+    word_class, main = left_class(tidy(main), own.word_class or shared.word_class, own.brackets)
+    if word_class != (own.word_class or shared.word_class):
+        own.word_class = word_class
     return Article(
         page, number, label, read_heads(head_text), equivalents, own, shared,
-        tidy(main), [read_sub(sep, raw) for sep, raw in subs], marked, unclosed,
+        main, [read_sub(sep, raw) for sep, raw in subs], marked, unclosed,
     )

@@ -14,7 +14,7 @@ import relate
 import spelling
 from articles import Record, Spelling, groups
 from describe import Case, class_tags, remark_tags, senses, short_gloss
-from lookup import Index, alike, bare, complete, fold, likeness, loose
+from lookup import Index, alike, bare, complete, fold, likeness, loose, script_key
 from match import converter, shares
 from parse import ITEM, Sub, plain
 from scripts import arab_key, roman_arab_key, single
@@ -176,6 +176,8 @@ def head_entry(record: Record, case: Case) -> Entry:
         if QUALITY.fullmatch(plain(bracket)):
             entry.tags += remark_tags(plain(bracket))
     entry.gloss = short_gloss(article.text, case, LIMIT) if article.text else ""
+    if entry.gloss.startswith("to ") and first.form.endswith("nā") and article.word_class in {"", "n."} and record.key != "platts1884:p1235:e043":
+        entry.tags = ["verb", *(["intr"] if article.word_class else []), *(t for t in entry.tags if t != "noun")]
     entry.etymology = origin(found)
     entry.notes = own_notes(found)
     return entry
@@ -258,6 +260,12 @@ BY_HAND = {
 }
 # short meanings that the rules do not find
 MEANINGS = {
+    "platts1884:p0308:e023": "he is blessed; hallowed; greatly to be magnified",
+    "platts1884:p0744:e009": "hundreds (of times, &c.); many, a great many; by hundreds",
+    "platts1884:p1081:e048": "in, into; me (oblique case)",
+    "platts1884:p1236:e037": "of (postposition of the genitive in Mārwārī)",
+    "platts1884:p1240:e038": "be you; see that you be",
+    "platts1884:p1144:e001": "we seek protection or preservation (by), we seek or take refuge (with)",
     "platts1884:p0011:e011": "the right side or half of the body, the right; opposite, contrary",
     "platts1884:p0022:e035": "letting land on lease, letting a house, &c. on rent or hire",
     "platts1884:p0023:e026": "deserted, desolate, cheerless, gloomy; ruiner, destroyer",
@@ -296,7 +304,12 @@ NO_MEANING = {
     "platts1884:p0678:e055", "platts1884:p0708:e007", "platts1884:p0713:e011", "platts1884:p0881:e043",
     "platts1884:p0898:e039", "platts1884:p0920:e005", "platts1884:p0964:e041", "platts1884:p0976:e002",
     "platts1884:p0991:e015", "platts1884:p1083:e021", "platts1884:p1104:e005", "platts1884:p1129:e015",
-    "platts1884:p1236:e008", "platts1884:p1245:e033", "platts1884:p1248:e027",
+    "platts1884:p1236:e008", "platts1884:p1245:e033", "platts1884:p1248:e027", "platts1884:p0092:e009",
+    "platts1884:p0103:e024", "platts1884:p0142:e004", "platts1884:p0212:e010", "platts1884:p0212:e035",
+    "platts1884:p0216:e047", "platts1884:p0252:e030", "platts1884:p0252:e032", "platts1884:p0920:e028",
+    "platts1884:p1158:e010", "platts1884:p1229:e008", "platts1884:p0272:e029:compound:1", "platts1884:p0168:e024:compound:1",
+    "platts1884:p0572:e026:compound:1", "platts1884:p0872:e042:compound:1", "platts1884:p0960:e028:compound:1",
+    "platts1884:p1114:e015:compound:1",
 }
 
 
@@ -309,6 +322,25 @@ def first_senses(gloss: str, limit: int) -> str:
         kept = f"{kept} {part}".strip()
     return kept.rstrip(" ;,")
 
+
+# the source of words whose bracket names a word that has homonyms, or that is no headword
+SOURCES = {
+    "platts1884:p0164:e056": ["platts1884:p0164:e049"],                               # balad, oxen
+    "platts1884:p0278:e017": ["platts1884:p0276:e041"],                               # pota, treasury
+    "platts1884:p0386:e018": ["platts1884:p0386:e016"],                               # jalālī, awful
+    "platts1884:p0430:e029": ["platts1884:p0417:e005"],                               # ćārā, fodder
+    "platts1884:p0637:e033": ["platts1884:p0690:e029", "platts1884:p0307:e011"],      # su and tān, tone
+    "platts1884:p0808:e035": ["platts1884:p0808:e032"],                               # kāh, diminishing
+    "platts1884:p0899:e035": ["platts1884:p0899:e031"],                               # gadgad, inarticulate
+    "platts1884:p0987:e028": ["platts1884:p0977:e004"],                               # mā, what
+    "platts1884:p1176:e031": ["platts1884:p1171:e029"],                               # wa, and
+    **dict.fromkeys([
+        "platts1884:p0198:e042", "platts1884:p0201:e002", "platts1884:p0225:e020", "platts1884:p0333:e002", "platts1884:p0416:e025",
+        "platts1884:p0426:e029", "platts1884:p0467:e036", "platts1884:p0502:e031", "platts1884:p0507:e025", "platts1884:p0513:e051",
+        "platts1884:p0559:e001", "platts1884:p0586:e007", "platts1884:p0746:e032", "platts1884:p0780:e031", "platts1884:p0845:e036", "platts1884:p0887:e029",
+        "platts1884:p0937:e055", "platts1884:p1005:e004", "platts1884:p1037:e009", "platts1884:p1117:e031",
+    ], []),
+}
 
 # what kind of word a derived word comes from, to tell homonyms apart
 SOURCE_CLASS = {"adjective": "s.m.", "abstract noun": "adj.", "verbal noun": "v.n.", "participle": "v.n.", "causative": "v.n.",
@@ -326,10 +358,6 @@ class Dictionary:
                          + [plain(s.text) for r in records for s in r.article.subs])
         self.entries = [head_entry(r, self.case) for r in records]
         self.place = {e: i for i, e in enumerate(self.entries)}
-        for key in NO_MEANING:
-            self.by_key(key).gloss = ""
-        for key, gloss in MEANINGS.items():
-            self.by_key(key).gloss = gloss
         self.members: dict[Entry, list[Entry]] = {}
         for group in groups(records):
             joined = [self.entries[r.index] for r in group]
@@ -339,6 +367,11 @@ class Dictionary:
         for entry in self.entries:
             if entry.lead in (None, entry):
                 entry.compounds = compound_entries(entry, self.case)
+        everything = {e.key: e for e in self.everything()}
+        for key in NO_MEANING:
+            everything[key].gloss = ""
+        for key, gloss in MEANINGS.items():
+            everything[key].gloss = gloss
         self.heads, self.subs = Index(), Index()
         for entry in self.entries:
             for word in entry.spellings:
@@ -350,10 +383,9 @@ class Dictionary:
         self.italics: dict[int, set[str]] = {}
 
     def by_key(self, key: str) -> Entry:
-        page, number = map(int, re.match(r"platts1884:p(\d+):e(\d+)", key).groups())
         if not hasattr(self, "_keys"):
             self._keys = {e.key: e for e in self.entries}
-        return self._keys[f"platts1884:p{page:04d}:e{number:03d}"]
+        return self._keys[key]
 
     def group(self, entry: Entry) -> list[Entry]:
         return self.members.get(entry, [entry])
@@ -598,24 +630,73 @@ class Dictionary:
                 if said:
                     entry.notes.append("; ".join(dict.fromkeys(tidy_reference(r.raw or "") for r in said if r.raw)))
 
-    def source(self, entry: Entry, target: tuple[str, str, str], relation: relate.Relation) -> list[Entry]:
+    def source(self, entry: Entry, word: relate.Word, relation: relate.Relation, first: bool = True) -> list[Entry]:
         """The headwords that a bracket can mean by one word."""
-        roman, deva, arab = target
-        if roman not in (refer.NEXT, refer.PREVIOUS):
-            # "inf. n. of مثل 'to compare'" and "برية barīyat" are Arabic, not headwords
-            if not roman and not deva or "ة" in arab:
-                return []
-        reference = refer.Reference(relation.kind, [target], word_class=SOURCE_CLASS.get(relation.kind, ""), quoted=relation.quoted)
-        found = self.named(entry, target, reference)
-        if not found and re.search(r"[^aāeiouīūĕǒ]a$", roman) and {"S", "H"} & set(entry.record.letters.split()):
-            found = self.named(entry, (roman[:-1], deva, arab), reference)            # "fr. kalusha": the headword is kalush
-        found = [e for e in found if not e.sub]
-        return self.narrow(entry, found, reference, entry.gloss) if len(found) > 1 else found
+        if word.roman in (refer.NEXT, refer.PREVIOUS):
+            return self.neighbour(entry, 1 if word.roman == refer.NEXT else -1)
+        # "inf. n. of مثل 'to compare'" and "برية barīyat" are Arabic, not headwords
+        if not word.roman and not word.deva or "ة" in word.arab:
+            return []
+        letters, own = set(entry.record.letters.split()), self.group(entry)
+        roman = spelling.roman(word.roman)
+        quoted = re.sub(r"[^\w\s-]", "", word.quoted).strip().lower()
+        meaning = f"{entry.gloss}; {relation.quoted}"
+        wanted = kinds_of_word(class_tags("v.n." if word.verb else SOURCE_CLASS.get(relation.kind, "")))
+        names = {fold(w.form) for w in entry.spellings}
+
+        def says(e: Entry) -> bool:
+            return bool(shares(quoted, plain(e.record.article.text)))
+
+        def possible(e: Entry) -> bool:
+            other = set(e.record.letters.split())
+            if re.search(r"\bletter of the\b", e.gloss):
+                return False
+            if not word.seen and other and (letters == {"S"} and not other & {"S", "H"} or letters and letters <= {"P", "A", "T"} and not other & letters):
+                return False
+            scripts = [script_key(a) for w in e.spellings for a in w.arab]
+            if word.arab and scripts and max(likeness(script_key(word.arab), s) for s in scripts) < 0.7:
+                return False
+            if roman.endswith("nā") and wanted == {"verb"} and "verb" not in e.tags:
+                return False
+            if quoted and not word.seen and not says(e) and quoted not in e.gloss.lower():
+                return False
+            # a short word without "q.v." is often no headword but a root or an ending
+            return word.seen or len(roman) > 3 or any(w.form in (roman, roman[:-1] if roman.endswith("a") else roman) for w in e.spellings)
+
+        found = [e for e in self.heads.find(roman, (word.deva, word.arab), own) if possible(e)]
+        if not found and "S" in letters | ({"S"} if word.deva else set()) and re.search(r"[^aāeiouīūĕǒ]a$", roman):
+            found = [e for e in self.heads.find(roman[:-1], (word.deva, word.arab), own) if "S" in e.record.letters and possible(e)]
+        near = not found
+        if near:
+            found = [e for e in self.heads.nearest(roman, own) if possible(e)]
+        tests = [
+            lambda e: bool(e.gloss),
+            lambda e: quoted and re.search(rf"\b{re.escape(quoted)}\b", e.gloss.lower()),
+            lambda e: quoted and shares(quoted, e.gloss),
+            lambda e: word.letter and word.letter in e.record.letters,
+            lambda e: relation.kind == "sum" and first and len(roman) <= 3 and "prefix" in e.tags,
+            lambda e: shares(meaning, e.gloss),
+            lambda e: wanted & kinds_of_word(e.tags),
+            lambda e: names & self.words_in(e),
+            lambda e: not letters or letters & set(e.record.letters.split()),
+        ]
+        for test in tests:
+            if len(found) > 1:
+                found = [e for e in found if test(e)] or found
+        if len(found) > 1 and len({id(e.lead) if e.lead else id(e) for e in found}) == 1:
+            found = found[:1]
+        if near and not (len(found) == 1 and shares(meaning, found[0].gloss)):
+            return []
+        return found
 
     def read_origins(self) -> None:
         """Words that their bracket derives from another headword: "(caus. of X)", "[X, q.v.+āʼī = Prk. …]"."""
         for entry in self.entries:
             if entry.variant_of or entry.derived_from or entry.lead not in (None, entry):
+                continue
+            if entry.key in SOURCES:
+                for key in SOURCES[entry.key]:
+                    self.attach(entry, "derived", self.by_key(key), "sum")
                 continue
             for bracket in brackets(entry):
                 if NOT_ORIGIN.match(plain(bracket)) or QUALITY.fullmatch(plain(bracket)):
@@ -623,7 +704,7 @@ class Dictionary:
                 relation = relate.relations(bracket, entry.record.article.word_class)
                 if not relation:
                     continue
-                found = [self.source(entry, target, relation) for target in relation.targets]
+                found = [self.source(entry, word, relation, i == 0) for i, word in enumerate(relation.words)]
                 known = [e[0] for e in found if len(e) == 1]
                 self.log[f"bracket, {relation.kind}: {'found' if known else 'several' if any(found) else 'none'}"] += 1
                 if known and relation.kind in {"same", "contraction", "corruption"}:
@@ -673,7 +754,7 @@ class Dictionary:
     def order_parts(self) -> None:
         """The parts of a compound in the order in which they stand in it."""
         for entry in self.everything():
-            if len(entry.derived_from) > 1:
+            if len(entry.derived_from) > 1 and entry.reference != "sum":
                 whole = fold(entry.form)
                 entry.derived_from.sort(key=lambda e: min((whole.find(fold(w.form)[:4]) % 99 for w in e.spellings), default=99))
 

@@ -46,12 +46,23 @@ END = re.compile(r"\s*(?:,?\s*\(?qq?\.\s?(?:q\.\s?)?v\.\)?|[;,)\]]|=|$|:|—|\+|
 
 
 @dataclass
+class Word:
+    """A word named in a bracket."""
+    roman: str
+    deva: str = ""
+    arab: str = ""
+    seen: bool = False                                 # followed by q.v.
+    verb: bool = False                                 # "de(nā)"
+    quoted: str = ""                                   # "ghun, 'weevil,' q.v."
+    letter: str = ""                                   # "(rel. n. fr. A. saudā)"
+
+
+@dataclass
 class Relation:
     kind: str
-    targets: list[tuple[str, str, str]]                # (roman, Devanagari, Arabic script)
+    words: list[Word]
     tags: list[str] = field(default_factory=list)
-    seen: bool = False                                 # followed by q.v.
-    quoted: str = ""                                   # "(fr. ghun, 'weevil,' q.v.)"
+    quoted: str = ""                                   # every translation in the bracket
 
 
 def inside(bracket: str) -> str:
@@ -60,6 +71,11 @@ def inside(bracket: str) -> str:
 
 
 QUOTED = re.compile(r"\s*,?\s*['‘]([^'’]+)['’]")
+SEEN = re.compile(r"\s*,?\s*(?:['‘][^'’]*['’],?\s*)?\(?q\.\s?v")
+
+
+def quotations(text: str) -> str:
+    return "; ".join(re.findall(r"(?<!\w)['‘]([^'’]+)['’]", plain(text)))
 
 
 def read_sum(text: str) -> Relation | None:
@@ -71,22 +87,29 @@ def read_sum(text: str) -> Relation | None:
     both = bool(re.search(r"qq\.\s?(?:q\.\s?)?v", left))
     left = re.sub(r",?\s*\(?qq\.\s?(?:q\.\s?)?v\.?\)?", "", left)
     pieces = re.split(r"\s*\+\s*", left)
-    out, quoted = [], ""
+    out = []
     for i, piece in enumerate(pieces):
         match = PIECE.fullmatch(piece.strip(" ,."))
         if not match:
             continue
         roman, deva, arab = spellings(match.group("word"))
-        if match.group("inf"):
+        verb = bool(match.group("inf"))
+        if verb:
             roman += re.sub(r"[^\w]|i:", "", match.group("inf"))
-        named = both or bool(match.group("seen"))
+        seen = both and len(roman) > 1 or bool(match.group("seen"))
         last = i == len(pieces) - 1 and sign == "="         # "+ {i:āʼī} = Prk. …": an ending and its source
-        if "˚" in roman or not named and (last or len(roman) < 3 or i > 0):
+        if "˚" in roman or not seen and (last or len(roman) < 2 or i > 0):
             continue
-        out.append((roman, deva, arab))
         found = QUOTED.search(piece)
-        quoted = quoted or (found.group(1) if found else "")
-    return Relation("sum", out, seen=both, quoted=quoted) if out else None
+        out.append(Word(roman, deva, arab, seen, verb, found.group(1) if found else ""))
+    return Relation("sum", out, quoted=quotations(text)) if out else None
+
+
+def word(text: str, target: re.Match) -> Word:
+    quoted = QUOTED.match(text, target.end())
+    letter = re.match(r"(H|S|P|A|T)\b", target.group())
+    return Word(*spellings(target.group("word")), seen=bool(SEEN.match(text, target.end())), quoted=quoted.group(1) if quoted else "",
+                letter=letter.group(1) if letter else "")
 
 
 def relations(bracket: str, word_class: str = "") -> Relation | None:
@@ -108,10 +131,7 @@ def relations(bracket: str, word_class: str = "") -> Relation | None:
             return total
         if not END.match(text, target.end()):
             return None
-        roman, deva, arab = spellings(target.group("word"))
-        quoted = QUOTED.match(text, target.end())
-        return Relation(name, [(roman, deva, arab)], tags, bool(re.match(r"\s*,?\s*\(?q\.\s?v", text[target.end():])),
-                        quoted.group(1) if quoted else "")
+        return Relation(name, [word(text, target)], tags, quotations(text))
     if re.match(r"of\s", text):                        # "pl. (of X)": the class stands before the bracket
         target = TARGET.match(text, 3)
         label = word_class.lower()
@@ -120,8 +140,7 @@ def relations(bracket: str, word_class: str = "") -> Relation | None:
                 ("causative", ["caus"], r"\bcaus"), ("participle", [], r"\bpart"), ("comparison", [], r"\b(?:compar|superl)"),
                 ("noun", [], r"\b(?:n|inf|act|pass|perf|imperf|adj|adv)\b"))):
             if target and re.search(pattern, label) and END.match(text, target.end()):
-                return Relation(name, [spellings(target.group("word"))], tags,
-                                bool(re.match(r"\s*,?\s*\(?q\.\s?v", text[target.end():])))
+                return Relation(name, [word(text, target)], tags, quotations(text))
         return None
     if re.match(rf"{PIECE.pattern}\s*\+", text):
         return read_sum(text)
