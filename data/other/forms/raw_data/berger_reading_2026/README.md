@@ -1,0 +1,97 @@
+# Berger, *Die Burushaski-Sprache von Hunza und Nager*, part III (1998): the December 2026 reading
+
+Hermann Berger, *Die Burushaski-Sprache von Hunza und Nager. Teil III: Wörterbuch
+Burushaski–Deutsch, Deutsch–Burushaski* (Wiesbaden: Harrassowitz, 1998). Citation keys
+`berger-auto` (the dictionary) and `berger` (37 words that were entered by hand in 2022).
+
+## Source and scope
+
+- **Included:** the whole Burushaski–German dictionary, printed pp. 9–486, *a* to *záat*.
+- **Not included:** the appendix of proper names, the German–Burushaski index, and the example
+  sentences and text references inside the articles. Fixed expressions are included.
+- The scan is not in this repository. The reading was made from its two text layers, which are in
+  `../berger_2026/`: the OCR of August 2026 (`ocr-pages.jsonl.gz`) and the text that came with the
+  file (`layout.jsonl.gz`). `manifest.json` has their checksums. No page image was at hand.
+
+## Why a new reading
+
+The rows of August and September 2026 were made by program. In the sample of September, 17 of 20
+had a material error. German words stood as Burushaski forms (*bewachen*, *schrauben*), so did the
+halves of words that are divided at a line end; ġ, ṭ, ḍ, ṅ and ṣ had often lost their marks; and the
+meanings were machine translations. This package replaces those rows. `../berger_2026/` stays as the
+record of how they were made, and `berger_cleanup.py --install` now refuses to run.
+
+Claude read every article in both layers and translated the German meanings. The two layers fail in
+different places, so one usually shows what the other lost: the OCR keeps the accents and most dots
+but garbles the small italics of the remarks; the other layer keeps the labels and line ends but
+prints ṣ as `~` or `f` and ṭ as `{` or `t`.
+
+## Files
+
+| file | what it is |
+|---|---|
+| `reading.csv` | the reading, 11,455 lines; **correct words here** |
+| `import_source.py` | writes the source files, the redirects and the Hunza–Yasin sets from it |
+| `retired.csv` | 2,810 former entries, the entry that each now leads to, and why |
+| `former-sets.csv` | the 587 comparison sets of September with the word that headed each |
+| `skipped.csv` | 2,250 pieces of the text that are no entry: 2,042 cross-references and 208 fragments |
+| `sample-review.csv` | the last sample of 20 entries, compared with the text of the scan |
+| `manifest.json` | what was read, with checksums |
+
+```sh
+.venv/bin/python data/other/forms/raw_data/berger_reading_2026/import_source.py --install
+```
+
+writes `20260726-berger-auto.csv` (11,418 rows), `20220930-berger.csv` (37 rows, in the order they
+always had), two files in `data/other/form_aliases/`, and the 1,194 sets of
+`data/burushaski_cognates.csv` that begin with `berger-`. Without `--install` nothing is written.
+`--sample SEED` prints twenty entries beside the text of the scan.
+
+## Lines of `reading.csv`
+
+| `kind` | lines | what it is |
+|---|---:|---|
+| `entry` | 7,518 | headwords, and derived words and expressions with a meaning of their own |
+| `variant` | 1,819 | second forms: another dialect, another spelling, a feminine |
+| `yasin` | 1,955 | the Yasin form that Berger cites in brackets, *(ys. …)* |
+| `plural` | 163 | plurals that Berger prints in full because they are irregular |
+
+- `key` is the permanent name of the line. Words that the older rows had right in substance keep
+  their old key; new ones are named by their place in the text.
+- `of` names the word that a second form belongs to, `base` the word that an entry is derived from,
+  `article` the article that an expression stands under.
+- `dialects`: `HZ` Hunza, `NG` Nager, `YS` Yasin, `NH` the informant whom Berger calls NH. A word
+  without a label is Hunza. *X, ng. -muċ* is a Hunza word with a Nager plural, *X ng. -muċ* a Nager
+  word.
+- `plural` has the ending as printed. `-` joins it to the word, `-̇` and `-̈` (one and two dots) and
+  `-́` (accent) are Berger's signs for prefixes and endings that move the accent.
+- `etymology` has Berger's remarks on origin in English, and his analysis of compounds, such as
+  `del + sugúuỵo`; a `?` in it is his. `turner` is the number in Turner's dictionary that he gives.
+  `loan` is `yes` where he derives the word from Urdu, Persian, Arabic, Turkic, English, Hindi,
+  Panjabi or Sanskrit without a question mark, or writes "from" with Shina or Khowar. A bare
+  comparison with Shina or Khowar gives no loan, since both languages also borrowed from Burushaski.
+- `doubt` marks the 25 words whose accent or dots stay uncertain; they carry the tag `uncertain`.
+- `authority` names an earlier work or a person that Berger has the word from.
+- `pdf_page`, `page`, `column` and `top` say where the line stands on the scan and in the book.
+
+## Checks
+
+- Yoshioka's dictionary of Eastern Burushaski (2012) cites 1,444 of Berger's words in a clean
+  spelling. All of them agree with this reading, one after a correction (*raś* 'light').
+- The dictionary is in alphabetical order, with ġ after g, ś and ṣ after s, and ṭ after t. That shows
+  the letter where both layers lost its mark, as they do with every ġ of a headword. The words that
+  stood out of order were read again, and some 30 of them had a wrong g, ġ, t, ś or ċ.
+- The 536 numbers of Turner's dictionary were compared with the headwords they lead to.
+- Plurals were compared with those that Yoshioka cites from Berger, and long vowels, nasal vowels,
+  accents, dots, Urdu and Persian source words and Yasin forms between the two layers. The
+  disagreements were read one by one.
+- Twelve samples were drawn while the reading was corrected; the first nine led to general
+  corrections. In the last three, 60 entries, all meanings were right and one headword had a wrong
+  letter (*páći* for *pác̣i* 'side', corrected). The last sample is in `sample-review.csv`.
+
+## What is still uncertain
+
+- 123 headwords have ṭ in the OCR where the other layer has a plain *t*, which it prints for either.
+- *ś* and *ṣ* look alike in the OCR. Where the other layer does not settle it, the reading follows
+  the same root or ending elsewhere in the dictionary.
+- Some Shina, Khowar and Wakhi words in the smallest italics could not be read and are left out.

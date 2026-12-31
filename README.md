@@ -174,6 +174,21 @@ a `borrowed` row in the list's etymology sidecar links the word to it, and the n
 list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
 through Persian, Arabic, Balochi or English, or are compounds.
 
+Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
+survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
+Turner's own words and with the loans that DEDR, Emeneau and Burrow, and KEED already link. Where
+spelling and meaning agree with one of these better than with any Dravidian entry, a `borrowed` row in
+the list's etymology sidecar links the word, for example Gondi *abar* 'sky' to *abhrá* (CDIAL 549).
+Its note begins with "No origin in the source", or says what the source does give: some words of the
+Badaga dictionary carry the number of a DBIA article, some of the Toda dictionary a Sanskrit word.
+An oblique stem that the Toda dictionary lists by itself is linked like its noun.
+Each pair of spelling and meaning was read, but the link is Jambu's own judgment. It names the entry
+from which the word ultimately comes, not the language that passed it on. Words of Persian, Arabic or
+Portuguese origin that came through Hindi or Bengali lead to the Hindi or Bengali word, and their note
+begins with "Came through": Gondi *hapta* 'week' to *haftā*. Compounds, words of English origin, and
+words that may as well be Dravidian have no such row. Neither have loans whose source word is not an
+entry and has no link of its own, because `assign_form_ids.py` refuses a link to such a word.
+
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's
@@ -190,23 +205,17 @@ sets and 426 source-attributed comparisons: 431 attestations from the cleaned Be
 hand-entered Berger tranche, 162 from Backstrom, and 22 printed by CDIAL. The complete decision log
 is `data/burushaski-indo-aryan-comparisons-audit.csv`; the deterministic, source-stratified checked
 sample is `data/burushaski-indo-aryan-comparisons-sample.csv`.
-These are historical build counts; the September Berger source repairs, including withheld
-tentative manual links, await the consolidated full rebuild.
+These are historical build counts, from before the new reading of Berger's dictionary.
 
-Berger's complete Burushaski--German dictionary (1998, printed pp. 9--486) is reconstructed by
-`data/other/forms/raw_data/berger_cleanup.py` from the 300 dpi cache produced by `berger.py`.
-The September repair measures the four column margins on each scan and uses native PDF fonts
-to distinguish lexical text from German definitions and grammatical labels. Surviving keys are
-anchored to their original physical lines; retired parsing fragments have reviewed source-key
-redirects. The original August crosswalk, translations and audit remain historical evidence.
-Current source notes, full grammar, class/number tags, attested paradigms, checked corrections,
-translation hashes, per-record audit, unresolved references and counts live in
-`data/other/forms/raw_data/berger_2026/`. Questionable accepted cognate bindings use explicitly
-tagged original evidence instead of uncertain article matches. OCR and machine translation
-remain unreviewed outside the recorded image checks, including the old cache's conflation of
-`g` and `ġ`. See [the repair report](source_checklists/20260914-berger-repair.md) for validation
-and deferred integration gates. `make berger` uses the canonical repair importer; a run without
-`--install` is read-only unless an explicit proposal output directory is supplied.
+Berger's Burushaski--German dictionary (1998, printed pp. 9--486) was read again in December 2026.
+The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,518
+headwords and expressions, 1,819 second forms, 1,955 Yasin forms and 163 irregular plurals, with
+English meanings, dialect labels, plurals and Berger's remarks on origin. To correct a word, change
+it there and run `import_source.py --install` in the same folder. That also writes the redirects of
+2,810 former entries and the 1,194 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
+word stands beside its Yasin form. The rows of August and September 2026, which were made by program
+and had German words, halves of divided words and machine translations among them, stay on record in
+`data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
 available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
@@ -254,6 +263,30 @@ profile author chose; DEDR's `è`, Emeneau's Toda `ü` and the Chhattisgarhi/Mag
 (= Hindi au/ai) are explicit exemptions. `Original`/`Phonemic` always keep the source's own
 spelling, and form IDs are fingerprinted on `Original`, so a profile change never re-mints an ID.
 
+#### One spelling for the reconstructions of each family
+
+The books write the same reconstructed sound in different letters. `reconstruction_spelling.py` rewrites `Form` of
+the reconstructions in one standard for each family, after `assign_form_ids.py`; `Original` has the spelling of the
+book. Aryaman Arora accepted these standards on 31 December 2026. A rule joins signs that stand for one sound; two
+books that reconstruct different sounds keep different forms.
+
+- **Proto-Dravidian** as in Krishnamurti 2003: single and double voiceless stops (`k : kk`), one `c`, `ṯ`, `ẓ`, `y`, `ñ`,
+  a nasal as it sounds before a stop (`ŋk ñc ṇṭ`), no accents. Starostin, whose forms are here through Merriam and
+  Fuls's database, has weak and strong stops (`g : k`), more sibilants (`s ś z ź ć`), `k̂`, `ɣ`, two alveolar stops and
+  accents; his Proto-Dravidian forms are rewritten in this system. Where an entry has a form of both, 267 of
+  406 then agree (`*agál-` is `*akal-`). Letters that he uses for a class of sounds (`K T P C S U I L R N`) stay. In
+  the forms of the branches (Proto-South-Dravidian and so on), which are his alone, only the letters change:
+  `ǯ j ń r_ d_ t_` are `j y ñ ṟ ḏ ṯ`.
+- **Proto-Indo-Iranian** as in Lubotsky and Wiktionary, with `r̩` for the syllabic *r*.
+- **Old Indo-Aryan** roots like all other Old Indo-Aryan words: `r̩`, `ŋ`, aspirates with `ʰ`.
+- **Proto-Iranian** as in Novák's ESIJa, with `w y` as in Proto-Indo-Iranian. Cheung's `s z` are `ś ź` where they continue
+  the old palatals, which Old Persian and ESIJa keep apart from `s z`; his roots end in a hyphen.
+- **Proto-Nuristani** as in Strand, in the letters of all other words (`ʦ ʣ ṇṭ nt ŋk`).
+- **Proto-Kherwarian** in the letters of all other words (`ṭ ḍ ṛ ṇ ñ j g v`).
+
+`uv run python reconstruction_spelling.py --list` prints every form that a rule changes, on tables that are not
+respelled yet.
+
 #### DEDR
 
 The DEDR and related parsing scripts are all in `data/dedr/`. Originally, Suresh supplied a SQL database scraped from the online version (`data/dedr/dedr_new_entry_oct2013_edited.sql`) which was converted into a CSV at (`data/dedr/dedr.csv`). **These are now deprecated**.
@@ -287,7 +320,9 @@ audit, manifest, and seeded sample are under `data/other/forms/raw_data/`. Integ
 collapse a DEDR `N`/`NA` pair and records pointing to absent DEDR slots remain audited but
 unlinked rather than being assigned heuristically.
 
-The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: retain the
+The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: take the form
+that Aryaman accepted for this entry in `data/reconstructions/dravidian.csv`, either one of Jambu's own
+or one of the published ones; otherwise retain the
 curated Krishnamurti/Pfeiffer head when present; otherwise use the first source-ordered Merriam
 row explicitly classified as Proto-Dravidian; otherwise use the first surviving DEDR reflex as a
 display-only head tagged `not-reconstructed`. The last form is deliberately left unstarred and is
@@ -315,8 +350,11 @@ Survey word lists (SIL's and similar ones) give no origins, so their words were 
 shape, and learned loans such as Hindi *nadī* 'river' were filed as inherited. A survey word is `borrowed` from
 its CDIAL entry when it keeps a sound that the inherited words of that entry have lost or changed: a single stop
 between vowels (*nadī* beside Pk. *ṇaī*, H. *naī*), an unassimilated cluster (*sarp* beside *sāp*), or *kh* for
-*ṣ* (*barkhā*). The note of each row in the source's sidecar names that sound. Words for which this does not
-decide, such as *mukh* 'mouth' (CDIAL 10158, 10174), stay `reflex`.
+*ṣ* (*barkhā*). The note of each row in the source's sidecar names that sound. The sound laws settle some
+words that this leaves open: *āgin* 'fire' is regular from Pali *aggini* and stays `reflex`, and Bengali *mukh*
+is a loan beside the inherited *mu*. They do not decide 51 words, such as Hajong *muk* 'mouth' (CDIAL 10158,
+10174). These are `borrowed` for now, with `Status=uncertain`, which gives the word the tag `uncertain`;
+their notes begin "Marked as a loan from Sanskrit for now, not settled" and say what is open.
 
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
@@ -1299,7 +1337,7 @@ the sound laws and those that do not, and `munda-words.csv` the words that would
 form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
@@ -1597,25 +1635,43 @@ The Kannada–English Etymological Dictionary (2018 second / first electronic ed
 
 Reproduce with `uv run python data/other/forms/raw_data/keed_2018.py --install` and `uv run python data/other/forms/raw_data/muduga_2022.py --install`. The sibling directories contain pinned evidence, complete coverage/record audits and reference/dialect maps. Installed files are `20260912-keed.csv` and `20260912-muduga.csv`. Only source-supported, validated DEDR/CDIAL links and explicit donor/variant/derivation relations are accepted; uncertain or unavailable references remain visible. See [the full review](source_checklists/20260912-keed-muduga-review.md) for transcription, exclusions, unresolved cases and validation.
 
-KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
+KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. So are fourteen words without a stated origin that match an entry of Turner's in form and meaning, such as *gamana* 'movement'; their notes begin with "No origin in the source". The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
 
 ## Gwynn's Telugu dictionary (31 December 2026)
 
 `data/other/forms/20261231-gwynn-telugu.csv` has the whole of J. P. L. Gwynn's *A Telugu-English
 Dictionary* (1991), read from the digital edition of Digital Dictionaries of South Asia: 30,669 rows
 from 27,673 articles, with the printed Telugu script. Examples, phrases and proverbs are in the entry
-texts. 921 repairs of the digital text, each read from the images of the printed pages, are listed in
+texts. 923 repairs of the digital text, each read from the images of the printed pages, are listed in
 the package.
 
-The book has hardly any etymologies, so the links are Jambu's own. 5,353 words stand under the entries
-of DEDR and DBIA that have the word or the word from which it is formed, and 3,647 are linked as loans to
-an Indo-Aryan headword, nearly always of CDIAL. Where a heading has two words with one meaning
-(*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its own row and origin. The audit names the entries
-that were considered and left out.
+The book has hardly any etymologies, so the links are Jambu's own. 5,695 words stand under the entries
+of DEDR and DBIA that have the word or the word from which it is formed, and 4,159 are linked as loans to
+an Indo-Aryan headword, nearly always of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has
+only the noun, to the noun. 598 more words, such as *kaṣṭapaḍu* 'to toil', are derived from one of these
+loans. Where a heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its
+own row and origin. The audit names the entries that were considered and left out.
 
 Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
 [review](source_checklists/20261231-gwynn-telugu-review.md).
+
+## The *Tamil Lexicon* (31 December 2026)
+
+`data/other/forms/20261231-tamil-lexicon.csv` has the whole of the University of Madras's *Tamil Lexicon* (1924–1936) with
+its Supplement of 1939: 117,480 rows from 117,804 articles. The text is the digital edition of Digital Dictionaries of South
+Asia, used with permission via the SARVA project. In 1,282 headwords its Tamil and its roman spelling disagree, and 1,365
+other places needed a repair; the package lists them all. The Tamil definitions and the quotations are left out, but
+`citations.csv.gz` names the 825 texts that the book cites, word by word.
+
+The links follow the Lexicon's own etymologies. 62,254 words are linked to the words that they are made of, 3,975 are
+variants, and 23,914 are loans, of which 7,692 are linked to a headword of CDIAL. 10,967 words stand under an entry of DEDR,
+which took most of its Tamil words from this book. What the Lexicon calls probable, or only compares, is in the etymology text
+and the audit and is not linked. 16 dialects are new.
+
+Regenerate with `make ingest SOURCE=20261231-tamil-lexicon` (needs DSAL's saved pages). See the
+[package notes](data/other/forms/raw_data/tamil_lexicon_1936/README.md) and the
+[review](source_checklists/20261231-tamil-lexicon-review.md).
 
 ## Turner's Nepali dictionary (31 December 2026)
 
@@ -1626,10 +1682,11 @@ brackets are kept in full as etymologies, and phrases and examples are in the en
 digital text had many typing errors; 1,641 repairs, read from a scan of the book, are listed in the
 package.
 
-6,624 words are linked directly to an older or lending word. Where CDIAL prints the same Nepali word,
+6,620 words are linked directly to an older or lending word. Where CDIAL prints the same Nepali word,
 its placing is used, because CDIAL is Turner's later judgement. Otherwise the link follows what the
 bracket says, and claims with "perhaps" or a question mark are only listed in the audit. A word is a
-loan if either book calls it one. 3,967 more words are linked to the words they are formed from. The
+loan if either book calls it one. 3,967 more words are linked to the words they are formed from, and
+1,361 were linked afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)). The
 W., E. and Darj. labels are three new dialects.
 
 Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pages). See the
@@ -1654,6 +1711,28 @@ Rebuild with `make ingest SOURCE=20261231-singh-panjabi`. See the
 [source package](data/other/forms/raw_data/singh_panjabi_1895/README.md) and
 [review](source_checklists/20261231-singh-panjabi-review.md).
 
+## Grierson's Kashmiri dictionary (31 December 2026)
+
+`data/other/forms/20261231-grierson-kashmiri.csv` has the whole of George A. Grierson's *Dictionary of the
+Kashmiri Language* (1916–1932) with its Addenda: 56,042 rows from 21,163 articles. The text is the digital
+edition of the Digital South Asia Library, used with permission via the SARVA project. Besides the headwords
+the rows are the compounds and phrases of each article (20,900), the case forms, feminines and participles
+that the book prints (12,700), and other spellings (4,100). The romanisation and the Nāgarī of every word were
+compared by program, and `corrections.csv` lists 521 repairs of the text.
+
+Phrases and compounds are derived from their headword; spellings and forms are its variants. "The same as X"
+gives a link where the two are spellings of one word, and otherwise a note. Words that Grierson also writes
+in Persian letters are loans from Persian (3,790 rows). Turner took most of his Kashmiri words from this book:
+2,488 entries are linked to the CDIAL entry in which he quotes them, and no other links were added. The package has
+the works that each word is quoted from (26,281 references), and an audit of every article.
+
+The profile for Turner's own Kashmiri words (`conversion/cdial.txt`) gained four letters and lost a mistyped
+one, so that the two sources write the same word alike; 66 of his words changed their spelling.
+
+Rebuild with `make ingest SOURCE=20261231-grierson-kashmiri`. See the
+[source package](data/other/forms/raw_data/grierson_kashmiri_1932/README.md) and
+[review](source_checklists/20261231-grierson-kashmiri-review.md).
+
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
 `20260914-sil-ho.csv`, `20260914-sil-bhumij.csv`, and `20260914-sil-dhurwa.csv`
@@ -1669,6 +1748,29 @@ Current source profiles reproduce every compiled display form; source transcript
 locators and dialect tags survive unchanged. No database was rebuilt. Full-build,
 repository-wide suite and global retrospective audit gates remain unclaimed. See the [integration review](source_checklists/20260914-manual-surveys-review.md).
 
+## Jukes's Saraiki dictionary and Grierson's *Bihar Peasant Life* (31 December 2026)
+
+`data/other/forms/20261231-jukes-jatki.csv` has the whole of A. Jukes's *Dictionary of the Jatki or Western
+Panjábi Language* (1900): 12,475 rows from 12,164 entries, with the word in Jukes's roman spelling and in the
+Perso-Arabic script. Words that he marks for Shahpur, the Salt Range, Hazara or another place have a dialect
+tag (1,643 rows).
+
+`data/other/forms/20261231-grierson-bihar.csv` has the words of George A. Grierson's *Bihar Peasant Life*
+(1885), from tools and crops to dues and customs: 14,258 rows, one for each word with one meaning. `Native` is
+the Devanagari of the book, and `Form` is made from it in the letters of Turner's dictionary. The language is
+Bihari, and 8,279 rows have the districts where Grierson noted the word.
+
+Both books are in the public domain and were read from page images, because the text layers of the scans have
+no usable native script. Neither gives etymologies. The links to Turner's *Comparative Dictionary* were
+assigned here, and the audits give the basis of each: 9,141 rows are inherited and 401 are loans, from
+Sanskrit or from another modern language. Words that Turner has under two numbers, or only in a similar form,
+are not linked, and the audits list the numbers.
+
+Rebuild with `make ingest SOURCE=20261231-jukes-jatki` and `make ingest SOURCE=20261231-grierson-bihar`. See
+the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) and
+[Grierson](data/other/forms/raw_data/grierson_bihar_1885/README.md) and the
+[review](source_checklists/20261231-jukes-bihar-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the
@@ -1677,17 +1779,18 @@ text is the typed edition of the Cologne Digital Sanskrit Dictionaries (CC BY-NC
 importer downloads. Sircar labels a word's language only when it is not Sanskrit, and not always then,
 so 6,903 rows are Sanskrit, 1,437 belong to 21 other languages (Tamil 707, Kannada 224, Telugu 133 …),
 and the 344 whose language was decided by the shape of the word are tagged `uncertain`. The book cites
-no etymological dictionary, and no links were added.
+no etymological dictionary; 1,338 words were linked afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
 
 `data/other/forms/20261231-sen-bengali.csv` has Sukumar Sen's *An Etymological Dictionary of Bengali:
 c. 1000–1800 A.D.* (1971), read by OCR from two scans and corrected against the page images: 17,881 rows
 from 15,198 entries. Words are Middle Bengali (15,340 rows), or Old Bengali where Sen cites the Caryā
 songs or another early text (1,503); 1,038 rows are the Persian, Arabic, Portuguese and other words that
 he gives as sources. Sen names Sanskrit etyma but not the numbers of Turner's *Comparative Dictionary*,
-so those were assigned here for 4,703 entries by comparing the forms, 1,111 of them by hand, and the
-audit gives the basis of each: 3,496 rows are inherited and 1,495 are loans from Sanskrit. The book is
+so those were assigned here for 4,702 entries by comparing the forms, 1,111 of them by hand, and the
+audit gives the basis of each: 3,496 rows are inherited and 1,494 are loans from Sanskrit. The book is
 in copyright. This repository has its words, short meanings, etyma and references, but not the
-quotations or the scans.
+quotations or the scans. 1,812 more words were linked afterwards, and 185 links corrected (see
+[Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
 
 Rebuild with `make ingest SOURCE=20261231-sircar-ieg` and `make ingest SOURCE=20261231-sen-bengali`. See
 the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) and
@@ -1729,8 +1832,9 @@ these languages has a row in each. Another 937 rows are the Persian and Arabic w
 sources.
 
 All links are the book's own: 20,966 rows are variants, 4,154 compounds or derivatives, and 1,458 loanwords.
-The book gives a number of Turner's *Comparative Dictionary* only once, and no other word has been linked to
-it. 3,411 idioms, phrases and word fragments are in the audit only.
+The book gives a number of Turner's *Comparative Dictionary* only once; 28,256 words were linked to it
+afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
+3,411 idioms, phrases and word fragments are in the audit only.
 
 Citations give the page of the PDF, as in `callewaert2009[PDF p. 39, col. 1]`, because its page numbers differ
 from those of the printed book. The book is © the author with all rights reserved, and no licence comes with
@@ -1750,6 +1854,26 @@ are linked to CDIAL, where Turner quotes the same Sinhala word with the same mea
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
+
+## Origins for the dictionaries added on 31 December 2026
+
+Seven dictionaries added on this day do not say to which entry of Turner's *Comparative Dictionary* (CDIAL)
+their words belong, so most of the words came in without an origin. Every such word was compared, by sound and
+meaning, with the headwords of CDIAL, with all words that already stood under them and with Platts's *Dictionary
+of Urdu, Classical Hindi, and English*, and the proposals were read source by source. 34,050 words now have an origin:
+28,256 of the *Dictionary of Bhakti*, 1,997 of Sen's Bengali, 1,361 of Turner's Nepali, 1,338 of Sircar's
+glossary, 601 of Raverty's Pashto, 331 of Macalister's Jaipuri and 166 of Maniku's Dhivehi. The rows are in the
+etymology sidecars.
+
+A word is a loan from Sanskrit if the book says so, if it keeps a sound that the inherited words of its
+language have lost or changed, or if another dictionary marks the same word as a loan; `Notes` names the
+reason. Compounds are linked to each of their parts. 185 links of Sen's words were corrected: Turner's own entry
+for the Bengali word stands first, and Sen's etymon second where the two differ. Learned Sanskrit words that
+CDIAL lacks are still without an origin. See the [review](source_checklists/20261231-origins-review.md) for the
+method, the checks and what is open.
+
+The importers of Turner's Nepali and Raverty's Pashto write their sidecars themselves. They keep the rows that
+were added for other words, and an importer that does the same should use `etymology_assignments.with_later_rows`.
 
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 

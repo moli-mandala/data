@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from compiled import curated_links
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -147,7 +148,8 @@ def test_every_installed_row_survives_the_full_build():
     # ``make_cldf.py`` emits the graph-neutral rows before ``unify_cldf.py``
     # adds Status.  Accept either build stage while enforcing the same state.
     if "Status" in compiled[0]:
-        assert all(row["Status"] == "unlinked" for row in compiled)
+        # The report prints no origins; only the etymology files may link its words.
+        assert all(row["Status"] == "unlinked" or curated_links(row["ID"]) for row in compiled)
     else:
         assert all(row["Parameter_ID"] == row["Cognateset"] == "" for row in compiled)
     assert all(row["Original"] for row in compiled)

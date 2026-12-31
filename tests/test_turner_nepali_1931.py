@@ -45,6 +45,9 @@ with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = [json.loads(line) for line in _handle]
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{i}", set()) for i, key in enumerate(BY_KEY)}
+_BY_IMPORTER = {FORM_IDS[a["rows"][0]] for a in AUDIT if a.get("rows") and a.get("link", {}).get("parent")}
+OWN = [link for link in SIDECAR if link["Form_ID"] in _BY_IMPORTER]
+LATER = [link for link in SIDECAR if link["Form_ID"] not in _BY_IMPORTER]         # added to other words afterwards
 
 
 def row(place, tail=""):
@@ -182,11 +185,21 @@ def test_sidecar_ids_are_those_of_a_build():
     for link in SIDECAR:
         line = BY_KEY[key_of[link["Form_ID"]]]
         assert not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
-        assert link["Kind"] in ("reflex", "borrowed") and link["Status"] == "accepted" and link["Source"]
+        assert link["Source"]
+    for link in OWN:
+        assert link["Kind"] in ("reflex", "borrowed") and link["Status"] == "accepted"
         ranks.setdefault(link["Form_ID"], []).append(int(link["Rank"]))
-    assert (len(SIDECAR), len(ranks)) == (504, 397)
+    assert (len(OWN), len(ranks)) == (503, 396)
     assert all(rank == list(range(1, len(rank) + 1)) for rank in ranks.values())
     assert row("7.1")["Form"] == "aṅgul" and row("7.1")["Borrowed_From_Key"] == "id:134"
+
+
+def test_links_added_after_the_import():
+    """They were found by comparing the words with CDIAL, or stand in Turner's own references ("cf. X", "v. X")."""
+    assert Counter(link["Kind"] for link in LATER) == {"reflex": 457, "derived": 441, "component": 335, "borrowed": 296}
+    assert all(link["Notes"] and link["Status"] in ("accepted", "uncertain") for link in LATER)
+    # the order in which the importer writes the file, so that its next run changes nothing
+    assert SIDECAR == OWN + LATER
 
 
 def test_links_follow_the_audit():
@@ -203,7 +216,7 @@ def test_links_follow_the_audit():
         found = in_sidecar or {(line["Parameter_ID"], "reflex") if line["Parameter_ID"] else (line["Borrowed_From_Key"][3:], "borrowed")}
         assert (link["parent"], link["kind"]) in found, line["Entry_Key"]
         assert not link["rule"].startswith("doubtful")
-    assert kinds == {"reflex": 4945, "borrowed": 2123}
+    assert kinds == {"reflex": 4940, "borrowed": 2128}
 
 
 def test_representative_links():
@@ -218,7 +231,7 @@ def test_representative_links():
 
 
 def test_loans_are_tagged_and_inherited_words_are_not():
-    kind = {link["Form_ID"]: link["Kind"] for link in SIDECAR}
+    kind = {link["Form_ID"]: link["Kind"] for link in OWN}
     for line in ROWS:
         how = kind.get(FORM_IDS[line["Entry_Key"]]) or ("reflex" if line["Parameter_ID"] else "borrowed" if line["Borrowed_From_Key"] else "")
         assert not how or ("loanword" in line["Tags"].split()) == (how == "borrowed"), line["Entry_Key"]
@@ -453,7 +466,7 @@ def test_decisions_have_reasons_and_places():
     places = {a["entry"] for a in AUDIT}
     decisions = read(PKG / "editorial.csv")
     assert Counter(d["field"] for d in decisions) == {
-        "etymon": 447, "target": 121, "gloss": 88, "loan": 31, "usage": 24, "notes": 9, "under": 9, "skip": 8, "forms": 2}
+        "etymon": 449, "target": 121, "gloss": 88, "loan": 31, "usage": 24, "notes": 9, "under": 9, "skip": 8, "forms": 2}
     assert all(f"{d['page']}.{d['entry']}" in places and d["reason"] for d in decisions)
     assert Counter(d["field"] for d in read(PKG / "print.csv")) == {
         "queried": 313, "printed page": 250, "devanagari": 1, "article": 1}
@@ -494,8 +507,12 @@ def compiled():
 
 
 # Corrected here after the tables were built last: cāh and cāhā 'desire', kas 'a tight grip', the genitive
-# ko, ho 'yes'. The next build brings them in.
-AWAITING_REBUILD = {f"turner1931:{key}" for key in ("p80:e24", "p105:e37", "p173:e18", "p173:e24", "p642:e49")}
+# ko, ho 'yes'; copalnu 'to immerse' and saubhāgya 'happiness', which stood under another entry; and seven
+# words that the CDIAL table lists as loans since then, uchranu, cã̄d, tāwā, nipher, musuro, hirā and hori.
+# The next build brings them in.
+AWAITING_REBUILD = {f"turner1931:{key}" for key in (
+    "p80:e24", "p105:e37", "p173:e18", "p173:e24", "p642:e49", "p184:e13", "p624:e43",
+    "p46:e13", "p170:e29", "p281:e33", "p346:e5", "p516:e16", "p639:e25", "p643:e24")}
 
 
 def test_every_row_survives_the_build(compiled):
@@ -514,9 +531,10 @@ def test_every_row_survives_the_build(compiled):
 def test_every_link_survives_the_build(compiled):
     nodes, keys, edges = compiled
     idents = {keys[ident]: ident for ident in nodes}
-    sidecar = {}
-    for link in SIDECAR:
-        sidecar.setdefault(link["Form_ID"], set()).add((link["Kind"], link["Etymon_ID"]))
+    sidecar, later = {}, {}
+    for links, found in ((OWN, sidecar), (LATER, later)):
+        for link in links:
+            found.setdefault(link["Form_ID"], set()).add((link["Kind"], link["Etymon_ID"]))
     changed = set()
     for key, line in BY_KEY.items():
         parts = [idents.get(part, part.removeprefix("id:")) for part in line["Derivation_Parent_Keys"].split("|") if part]
@@ -525,6 +543,7 @@ def test_every_link_survives_the_build(compiled):
             {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts} or sidecar.get(FORM_IDS[key], set()))
-        if {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])} != expected:
+        found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])}
+        if found not in (expected, expected | later.get(FORM_IDS[key], set())):         # the next build brings later links in
             changed.add(key)
     assert changed <= AWAITING_REBUILD

@@ -62,6 +62,11 @@ by `make all`. The stages, for when you need to run one by hand:
    build. Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`.
+5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
+   heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
+   rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
+   `--list` shows what each rule changes. The step stops when the table is respelled already: his k would become kk
+   twice. Give a new source of reconstructions its own spelling in the source file, and a rule here if it needs one.
 5b. `attestations.py` — `cldf/attestations.csv` (for each word that a dictionary cites from a text, the
    years of the earliest such text) and `cldf/texts.csv`, from the citations of the dictionaries and
    the hand-edited tables of signs and dates in `data/texts/`. See `data/texts/README.md`, also for
@@ -163,7 +168,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   Aryaman has accepted them there (`Decision`). `reconstructions.py install` then writes them into a
   source of their own and links their words. Never add one to a published source; `Decision` holds
   only what Aryaman answered. `unify_cldf.py` heads the entry with an accepted form and keeps a
-  published one below it as a variant (Aryaman's decision, 2026-12-31).
+  published one below it as a variant (Aryaman's decision, 2026-12-31). In `dravidian.csv` a row of
+  the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

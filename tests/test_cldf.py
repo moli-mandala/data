@@ -518,7 +518,8 @@ def test_ocr_provenance_is_explicit_on_references():
         "smith1876khond",
         "southworth2005m",
         "srinivasa",
-    }
+        # These two are in references.csv from the next rebuild of the tables on.
+    } | ({"grierson1885bihar", "jukes1900jatki"} & references.keys())
     assert set(row["OCR"] for row in references.values()) <= {"Yes", "No"}
 
 

@@ -1,0 +1,266 @@
+{
+  "source_id": "madras-tamil-lexicon",
+  "bibliography": "University of Madras. 1924-1936. Tamil Lexicon. Six volumes, with a Supplement (1938-1939). Madras: University of Madras.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/tamil-lex/",
+    "pages": 4352,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/tamil-lex_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "54c73e04665d731f8ed0c4b304dd657c04bb97565023ee325959e8af980cad04",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "scans of the first edition",
+    "scans": {
+      "I.1": "https://archive.org/details/tdl.25899-tamil-lexicon-vol-1-part-1",
+      "II": "https://archive.org/details/tdl.25896-tamil-lexicon-vol-2-part-1",
+      "III.2": "https://archive.org/details/rbanms.3867.tamillexiconvoli0000unse",
+      "IV": "https://archive.org/details/tdl.25897-tamil-lexicon-vol-4-part-1",
+      "VI.1": "https://archive.org/details/tdl.43991-tamil-lexicon-vol-vi-part-i",
+      "VI.2": "https://archive.org/details/tdl.43994-tamil-lexicon-vol-vi-part-ii",
+      "VI.3": "https://archive.org/details/tdl.43995-tamil-lexicon-vol-vi-part-iii",
+      "VI.4": "https://archive.org/details/tdl.43996-tamil-lexicon-vol-vi-part-iv",
+      "VI.5": "https://archive.org/details/tdl.43997-tamil-lexicon-vol-vi",
+      "Supplement": "https://archive.org/details/tamil-lexicon"
+    },
+    "no_scan_found": "volume I, parts 2 and 3; volume III, parts 1 and 3 to 5; volume V"
+  },
+  "scope": {
+    "included": "every word of the main work (DSAL pages 1-3928, the printed pages) and of the Supplement (3929-4351, its pages 1-423)",
+    "excluded": [
+      "the Tamil definitions and the quotations; the texts that they come from are in citations.csv.gz",
+      "letters of the alphabet, syllables and signs for numbers: audit only",
+      "front matter: preface, plan, abbreviations and lists of cited works"
+    ]
+  },
+  "links_made_with": {
+    "data/dedr/dedr_new.csv": "c73054ffc6b2b4cd15b9ab84f193c258c66138f43b111173007e63c1a811939b",
+    "data/cdial/params.csv": "85a64f44ea0bf76d756755895dbaa363a33f2f505f1cdf99a1d3e69fe3c6abf2",
+    "cldf/forms.csv": "4b7de4ce5fd6e1a7bfb5ac8f1df758dff4a131ee17b947d5be5bb46f9719c764",
+    "cldf/edges.csv": "5330d7d0f87d74a02e9207b1d88cfe7da03f2a3b420885481f3b047941f59400",
+    "cldf/merges.csv": "0bb7fe41714adc5c319bd5c772b96a3603f8bde2068969ef17504d065361806c"
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-tamil-lexicon.csv",
+    "entry_texts": "data/other/entry_texts/20261231-tamil-lexicon.csv",
+    "citations": "data/other/forms/raw_data/tamil_lexicon_1936/citations.csv.gz",
+    "audit": "data/other/forms/raw_data/tamil_lexicon_1936/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/tamil_lexicon_1936/sample.csv"
+  },
+  "counts": {
+    "articles": 117804,
+    "main_work": 104614,
+    "supplement": 13190,
+    "articles_by_part": {
+      "I.1": {
+        "found": 7515,
+        "printed_count": 7511
+      },
+      "I.2": {
+        "found": 6319,
+        "printed_count": 6318
+      },
+      "I.3": {
+        "found": 3187,
+        "printed_count": 3186
+      },
+      "II.1": {
+        "found": 4315,
+        "printed_count": 4312
+      },
+      "II.2": {
+        "found": 4409,
+        "printed_count": 4419
+      },
+      "II.3": {
+        "found": 4069,
+        "printed_count": 4067
+      },
+      "II.4": {
+        "found": 2448,
+        "printed_count": 2448
+      },
+      "III.1": {
+        "found": 1773,
+        "printed_count": 1769
+      },
+      "III.2": {
+        "found": 4573,
+        "printed_count": 4571
+      },
+      "III.3": {
+        "found": 4393,
+        "printed_count": 4381
+      },
+      "III.4": {
+        "found": 4124,
+        "printed_count": 4136
+      },
+      "III.5": {
+        "found": 4660,
+        "printed_count": 4816
+      },
+      "IV.1": {
+        "found": 4122,
+        "printed_count": 4157
+      },
+      "IV.2": {
+        "found": 4247,
+        "printed_count": 4247
+      },
+      "IV.3": {
+        "found": 4096,
+        "printed_count": 4097
+      },
+      "IV.4": {
+        "found": 4061,
+        "printed_count": 4054
+      },
+      "V.1": {
+        "found": 4394,
+        "printed_count": 4394
+      },
+      "V.2": {
+        "found": 4272,
+        "printed_count": 4268
+      },
+      "V.3": {
+        "found": 4020,
+        "printed_count": 4019
+      },
+      "V.4": {
+        "found": 4365,
+        "printed_count": 4359
+      },
+      "VI.1": {
+        "found": 4134,
+        "printed_count": 4165
+      },
+      "VI.2": {
+        "found": 4448,
+        "printed_count": 4050
+      },
+      "VI.3": {
+        "found": 4120,
+        "printed_count": 4119
+      },
+      "VI.4": {
+        "found": 4114,
+        "printed_count": 4112
+      },
+      "VI.5": {
+        "found": 2436,
+        "printed_count": 2430
+      },
+      "Supplement 1": {
+        "found": 5000,
+        "printed_count": 4897
+      },
+      "Supplement 2": {
+        "found": 5142,
+        "printed_count": 5150
+      },
+      "Supplement 3": {
+        "found": 3048,
+        "printed_count": 3310
+      }
+    },
+    "rows": 117480,
+    "left_out": {
+      "a letter of the alphabet or a syllable": 318,
+      "a sign for a number": 6
+    },
+    "meanings": 184699,
+    "row_links": {
+      "compound of other words": 46248,
+      "no link": 16400,
+      "a loan without a link": 16192,
+      "derived from another word": 16006,
+      "under an entry of DEDR": 10967,
+      "borrowed from a CDIAL headword": 7692,
+      "variant of another row": 3975
+    },
+    "literal_meanings": 284,
+    "without_gloss": 2,
+    "with_dialect": 4705,
+    "citations": {
+      "lines": 84836,
+      "texts": 825,
+      "words": 62308
+    },
+    "repairs": {
+      "headword_spellings": 1282,
+      "homonym_numbers": 53,
+      "text": 1365
+    },
+    "decisions": {
+      "references": 339,
+      "homonyms": 1639,
+      "dedr": 504,
+      "loans": 383,
+      "editorial": 43
+    }
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "tamil-lexicon-r1",
+      "size": 40,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "tamil-lexicon-r2",
+      "size": 60,
+      "material_errors": 3,
+      "classes": [
+        "mistyped Tamil word inside an English meaning",
+        "loan linked to a doubtful Sanskrit headword"
+      ]
+    },
+    {
+      "seed": "tamil-lexicon-r3",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "compound linked to the wrong one of two words from like Sanskrit words"
+      ]
+    },
+    {
+      "seed": "tamil-lexicon-r4",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    }
+  ],
+  "seeded_sample": {
+    "seed": "tamil-lexicon-r4",
+    "size": 20,
+    "unit_ids": [
+      "3539.8",
+      "3374.4",
+      "1937.9",
+      "470.2",
+      "4184.25",
+      "4111.31",
+      "1988.9",
+      "2587.8",
+      "1302.11",
+      "2385.16",
+      "225.5",
+      "2437.25",
+      "3797.22",
+      "1949.5",
+      "2502.6",
+      "2494.15",
+      "3822.13",
+      "1967.5",
+      "2627.16",
+      "2225.21"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

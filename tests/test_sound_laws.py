@@ -10,6 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "sound_laws"
+NUMBERS = r"\d+[a-z]?(–\d+[a-z]?)?"
 KINDS = {"loan", "analogy", "affix", "dialect", "sporadic", "etymology", "spelling", "data"}
 
 
@@ -42,7 +43,28 @@ def test_laws_can_be_told_apart_and_belong_to_known_languages(path):
         assert {word.lstrip("-") for word in languages.split()} <= known, id_
     for id_, _, _, kind, _, place in irregular:
         assert kind in KINDS, id_
-        assert re.fullmatch(r"(before|after|instead of) \S+", place) and place.split()[-1] in ids, id_
+        assert re.fullmatch(r"(before|after|instead of) \S+(, \S+)*", place), id_
+        named = set(re.sub(r"^(before|after|instead of) ", "", place).split(", "))
+        assert named <= {law[0] for law in laws}, id_
+
+
+@pytest.mark.parametrize("path", sorted(FOLDER.glob("*.laws")), ids=lambda path: path.stem)
+def test_every_reference_names_a_book_and_every_page_is_one_that_is_cited(path):
+    _, laws, irregular = read(path)
+    cited = {}
+    for id_, _, _, _, reference, _ in laws + irregular:
+        for part in filter(None, reference.split("; ")):
+            place = re.fullmatch(rf"(.+?) (§|p\.) ({NUMBERS}(, {NUMBERS})*)", part)
+            assert place, (id_, part)
+            page = "" if place[2] == "§" else "p"
+            cited.setdefault(place[1], set()).update(page + number.split("–")[0] for number in place[3].split(", "))
+    books = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("%book "):
+            name, title, scan, pages = re.fullmatch(r"%book (.+?) = ([^|]+?)(?: \| (\S+)(?: \| (.+))?)?", line).groups()
+            books[name] = pages = dict(page.split("=") for page in (pages or "").split())
+            assert title and (scan is None or "{}" in scan) and pages.keys() <= cited[name] | {"1"}, name
+    assert books.keys() == cited.keys()
 
 
 def test_every_reason_names_a_word_and_a_kind():
