@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import parse
-from labels import GRAMMAR, LANGUAGES, REGIONS, USAGE
+from labels import GRAMMAR, LANGUAGES, REGIONS, USAGE, alternatives
 from malayalam import LETTER, VIRAMA
 from words import UNLIKELY, aksharas, begin, complete, joined, middle, spelled, variant
 
@@ -151,22 +151,29 @@ class Book:
             if not printed:
                 return
         chosen = bool(fixed) and fixed != "="             # the words are written out in editorial.csv
-        out: list[Form] = []
-        full = printed[0]
+        apart = (self.decision(word, "apart") or "").split("|")                            # words that only look like spellings of the first
+        if chosen:                                         # ``അടീ@f``: a word with its label
+            out = [Form(name, "beside" if i else "", labels.split(".") if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
+            for form in out[1:]:
+                form.relation = "variant" if variant(out[0].native, form.native) and form.native not in apart and not form.labels else "beside"
+            printed = []
+        else:
+            out = []
+        full = out[0].native if out else printed[0]
         stem = word.group or (word.up.native if word.up else "")
         for how, text in [("", form) for form in printed] + ([] if chosen else par.more):
             dash = text.startswith("—") or "—" in how
             starts = text.endswith("—") and out
             text = joined(text.strip("— "))
-            if out and not chosen and not text.startswith(full[0]):
+            if out and not text.startswith(full[0]):
                 dash = dash or UNLIKELY.match(text) or len(aksharas(text)) == 1 and text not in self.known
             if out and text in parse.PAST and full.endswith("ക"):                         # the past in common speech
                 continue
             if starts and ("—" in how or not UNLIKELY.match(text)):
                 text = "—" in how and middle(full, text) or begin(full, text)
-            elif dash and out and not chosen:
+            elif dash and out:
                 text = complete(full, text, self.known - {full}, stem) if WORD.fullmatch(text) and WORD.fullmatch(full) else ""
-            if out and not chosen and " " in text and not (text.endswith("ക") and len(text.split()) < 4):
+            if out and " " in text and not (text.endswith("ക") and len(text.split()) < 4):
                 word.remarks.append(f"not made a row: {how} {text}".replace("  ", " "))
                 continue
             for form in self._optional(joined(text)):
@@ -176,8 +183,9 @@ class Book:
                     continue
                 if any(form == f.native for f in out):
                     continue
-                labels = [x.strip() for x in re.findall(r"(?:N\. pr|part\. pass|[A-Za-z]+\d?)(?=\.)", how)]
-                relation = "" if not out else "variant" if variant(out[0].native, form) else "beside"
+                labels = [x.strip() for x in re.findall(rf"(?:{alternatives([*GRAMMAR, *REGIONS, *USAGE])})(?=\.)", how)] if out else par.first
+                same = out and variant(out[0].native, form) and form not in apart and not {"f", "fem", "pl", "plur"} & set(labels)
+                relation = "" if not out else "variant" if same else "beside"
                 out.append(Form(form, relation, labels))
                 full = form
         word.forms = out
@@ -190,10 +198,11 @@ class Book:
                 form = begin(out[0].native, text[:-1]) if text.endswith("—") else text
                 if form in parse.PAST or not WORD.fullmatch(form) or any(form == f.native for f in out):
                     continue
-                if not number and variant(out[0].native, form):          # ``(vu. ⟨തമി⟩ —)``: another spelling of the word
+                if not number and variant(out[0].native, form) and form not in apart:              # ``(vu. ⟨തമി⟩ —)``: another spelling of the word
                     out.append(Form(form, "variant", re.findall(r"[A-Za-z]+\d?(?=\.)", how)))
                 elif len(aksharas(form)) > 1 or form in self.known:
                     word.also.append((number, how.strip("( "), form))
+        word.also += [("", "also", form) for form in (self.decision(word, "also") or "").split("|") if form]
 
     @staticmethod
     def _optional(text: str) -> list[str]:

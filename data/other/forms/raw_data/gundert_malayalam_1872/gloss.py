@@ -52,6 +52,7 @@ class Glosses:
         return word[0].lower() + word[1:] if plain and word not in self.capital else word
 
     def clean(self, text: str) -> str:
+        text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
         text = MALAYALAM.sub(lambda m: translit(joined(m.group(1))), text)
         text = expand(text).strip()
         text = FIRST.sub(lambda m: self.lower(m.group(0)), text, count=1) if FIRST.match(text) else text

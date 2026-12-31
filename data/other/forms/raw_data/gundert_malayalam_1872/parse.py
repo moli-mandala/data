@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 from english import adjectives
 from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, REGIONS, USAGE, USE, WORK
-from words import joined as rejoined, variant
+from words import aksharas, joined as rejoined, variant
 
 M = r"⟨[^⟩]*⟩"
 CLASS = (r"[Dd]en\.? ?V|[Ff]req\.? ?V|desid\.? ?V|def\.? ?V|auxV|act\. ?V|fin\. ?v|Neg\. ?V|VN|2n?d\.? CV|double CV|CV|cv|C\. ?V|a\. ?v|v\. ?a|n\. ?v|v\. ?n|v\. ?t|v\. ?i|part\. ?pass"
@@ -46,6 +46,7 @@ UNMARKED = re.compile(r"\s*([^\s⟨⟩⟦⟧(.]+)[\s,]+(?=(?:a?[TMC]|T[eu]|S|Ar|
 
 
 BESIDE = re.compile(r"\.?\s*⟨([^⟩ .=',]+(?:, [^⟩ .=',]+)*)⟩(?!\s*(?:q\. ?v\.|[1-36-9]))")
+KIND = {**dict.fromkeys(("m", "masc", "f", "fem", "n", "neut", "pl", "plur"), "gender"), **dict.fromkeys(REGIONS, "place"), **dict.fromkeys(USAGE, "use")}      # labels that single forms carry
 DONORS = {"Ar", "P", "H", "Hind", "Dakh", "Port", "Syr", "Turk", "Heb", "Hebr", "Dutch", "Fr", "Mahr", "Malay", "Beng", "Guz", "Pers"}
 
 
@@ -68,6 +69,7 @@ class Paragraph:
     text: str
     prefix: str = ""
     forms: list[str] = field(default_factory=list)
+    first: list[str] = field(default_factory=list)         # labels of the first form alone: ``⟨X⟩ m., ⟨Y⟩ f.``
     more: list[tuple[str, str]] = field(default_factory=list)         # further forms: (label or "—", form)
     phrase: str = ""                                       # quotation that DSAL joined to the opening word
     ending: str = ""
@@ -135,7 +137,7 @@ def lead(text: str) -> tuple[list[str], str, list[tuple[str, str]], str]:
 
 def numbers(text: str) -> str:
     """``II., 1. 2.`` as "II 1,2": which word of that spelling, which of its senses."""
-    roman = re.search(r"I{1,3}|IV", text)
+    roman = re.search(r"IV|I{1,3}", text)
     return " ".join(filter(None, (roman and roman.group(0), ",".join(re.findall(r"\d", text)))))
 
 
@@ -245,7 +247,7 @@ def further(inner: str) -> list[tuple[str, str]]:
 
 def zone(text: str, i: int, p, opening: bool) -> int:
     """Read labels, languages, origins and references from ``i`` on; return where the meaning begins."""
-    pending = ""                                           # the label that stands right before a further form
+    pending, since, last = "", i, None                     # the label that stands right before a further form, where it ends, the form whose label may follow
     while True:
         i = skip(text, i, " ,;.:")
         rest = text[i:]
@@ -284,18 +286,35 @@ def zone(text: str, i: int, p, opening: bool) -> int:
                 if len(inner.split()) > 1 and (not joined or "—" in joined) and not (p.forms and variant(p.forms[0], re.sub(r"\s", "", inner))):
                     break                                                            # a quotation; what follows is its translation
                 if all(found) and len(inner.split()) <= 3 and not re.search(r"[.=']", inner):
-                    how = " ".join(filter(None, ["—" if joined and "—" in joined else "", pending, tags]))
+                    own = label(text, skip(text, i + form.end(), " ,—"))
+                    kind = KIND.get(pending.strip("."))
+                    if not pending and own and KIND.get(tags.strip(".")) == KIND.get(own[1]) != None:                      # ``⟨കേമൻ⟩, m. ⟨കേമി⟩, f.``
+                        pending, tags, kind = tags, "", KIND[own[1]]
+                    after = kind and (own and KIND.get(own[1]) == kind or re.search(r"[,;&—]|and|or", text[since:i] + (joined or "")))
+                    if after and last is None:                                       # ``⟨X⟩ m., — ⟨Y⟩ f.``: each label stands behind its word
+                        p.first.append(pending.strip("."))
+                    if pending.strip(".") in p.labels and pending != "N. pr.":
+                        p.labels.remove(pending.strip("."))
+                    how = " ".join(filter(None, ["—" if joined and "—" in joined else "", "" if after else pending, tags]))
                     begins = re.match(r"\s*\.?\s*—(?!\s*⟨)", rest[form.end():])      # ⟨തലേ⟩ — for തലേനാൾ beside തലനാൾ
+                    count = len(p.more)
                     for word in re.split(r"\s*[,&]\s*", inner.replace("൦", "ം")):
                         if word.strip(" —-"):
                             p.more.append((how + (" —" if word.strip()[0] in "—-" and "—" not in how else ""), word.strip(" —-") + ("—" if begins else "")))
                     i, pending = i + form.end() + (begins.end() if begins else 0), ""
+                    last = (count, kind) if after else None
                     continue
             cognate = re.match(rf"({M})\s*,?\s*(?=[(A-Z1]|⟨)", rest) if p.languages and re.search(r"[A-Z][a-z]?\.\s*$", text[:i]) else None
             if cognate and not re.search(r"[.=' ]", rejoined(cognate.group(1)).replace(", ", "")):       # ``T. M. ⟨ഇരഞ്ഞി⟩ C. Tu. Mimusops``
                 p.origin.append(f"{p.languages[-1]}. {cognate.group(1)}")
                 i += cognate.end()
                 continue
+        usual = re.match(rf"(old|gen)\b\.?,?\s*(—\s*)?({M})", rest) if opening and p.forms else None      # ``ചിങ്ങം, old. ⟨ചിങ്കം⟩``; gen. = generally
+        if usual and not re.search(r"[.=']", usual.group(3)):
+            how = " ".join(filter(None, ["—" if usual.group(2) else "", "obs." if usual.group(1) == "old" else ""]))
+            p.more += [(how, word) for word in re.split(r"\s*[,&]\s*", rejoined(usual.group(3))) if word]
+            i, pending = i + usual.end(), ""
+            continue
         if re.match(r"&\s?(?!⟨)|and (?=[A-Z][a-z]?\.)|—\s?(?=\(|v\. ?[an]\.|[an]\. ?v\.)", rest):
             i += re.match(r"&\s?|and |—\s?", rest).end()
             continue
@@ -333,7 +352,7 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             i, pending = i + end, ""
             continue
         found = label(text, i) if not re.match(r"f\. i\.", rest) else None
-        if found and not (found[0] == "grammar" and re.match(r"\s*(?:of|&|and|in|with)\b(?! ⟨)", text[found[2]:]) and found[1] != "N. pr"):
+        if found and (not (found[0] == "grammar" and re.match(r"\s*(?:of|&|and|in|with)\b(?! ⟨)", text[found[2]:]) and found[1] != "N. pr") or last and KIND.get(found[1]) == last[1]):
             kind, value, end = found
             if kind == "language":
                 p.languages.append(value) if opening else p.remarks.append(value + ".")
@@ -341,10 +360,15 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             elif kind == "source":
                 p.sources.append(text[i:end])
                 pending = text[i:end]
+                both = re.match(r"\s?(?:&\s?)?2\b\.?(?=\D|$)", text[end:]) if value == "V1" and opening else None      # V1. 2.: both dictionaries
+                end += both.end() if both and not re.match(r".*\s3\.\s", text[end:]) else 0
+            elif last and KIND.get(value) == last[1]:
+                p.more[last[0]:] = [(f"{how} {value}.".strip(), word) for how, word in p.more[last[0]:]]
+                pending = value + "."
             else:
                 p.labels.append(value)
                 pending = value + "."
-            i = end
+            since = i = end
             continue
         same = re.match(r"id\.|q\. ?v\.|sic\.?|do\.", rest)
         if same:
@@ -487,8 +511,18 @@ def define(sense: Sense) -> None:
             before = re.sub(r"(?:^|(?<=\s))an?$", "", out.rstrip())
             sense.labels += ["N. pr"] if not before.strip() else []
             i = skip(text, found[2], " ")
-            out = before + " " + ("name of " if before.strip() or text[i:].startswith("of ") else "")
-            i += 3 if text[i:].startswith("of ") else 0
+            of = text.startswith("of ", i)
+            named = of or re.match(r"[A-Za-z(\"]", text[i:]) and not label(text, i)                    # ``Siva; N. pr. king of No. Mal.``
+            if before.endswith(" in") or before.strip() == "in":
+                out = before + (" names " if of else " proper names ")
+                continue
+            if before.strip() and not named:                                                          # ``a great river; N. pr.``
+                out = before + " a proper name "
+                continue
+            out = before + " " + ("name of " if before.strip() or of else "")
+            i += 3 if of else 0
+            if out.endswith("name of ") and re.match(r"(?:king|queen|river|place|temple|Rāja|mountain|town|country|family|desam|Dēšam|tree|God|god|goddess|son|daughter|wife)\b", text[i:]):
+                out += "a "
             continue
         if found and found[0] in ("source", "region", "use"):
             before = out.rstrip()
@@ -526,6 +560,11 @@ def define(sense: Sense) -> None:
             continue
         out += char
         i += 1
+    beside = re.match(r"(.*[^⟩\s,;])[\s,;—]*(?:&|\band\b) ⟨([^⟩]+)⟩[\s.,;:]*$", out)                      # ``Potter & ⟨കുയവൻ⟩``: a synonym
+    if beside:
+        out, word = beside.group(1), re.sub(r"^(\S{1,4}) (?=\S+$)", lambda m: m.group(1) if len(aksharas(m.group(1))) == 1 else m.group(0), rejoined(beside.group(2)))
+        if not re.search(r"[ .=']", word):
+            sense.also.append(("also", word))
     sense.meaning = tidy(out)
     sense.rest = text[i:].strip()
 
@@ -577,8 +616,8 @@ class _Zone:
         self.sense.literal = text
 
 
-OPEN = re.compile(r"[a-z]\s(?:in|with|of|for|to|by|on|at|from|off|upon|against|over)\s*[.;]\s*$")
-LOOSE = re.compile(r"[\s,;:.&—=(*-]+$|(?:^|[\s,;.(])(?i:hence|whence|also|thus|in|with|so|comp|cpds|many cpds|compds|hence also|of whom|generally|from|for|N\. abstr|partic|freq|such|see|kinds|kinds chiefly|and|especially|especially of|there are|others are called|a kind|Tdbh|fr)\.?$|(?:^|[\s,;(])(?:f\. ?i\.?|as|such as|esp\.?|especially|often|also|hence|in|with|chiefly|generally|and|or|etc|opp\. to|opp\.?|thus|al\.?|viz\.?|the|a|of"
+OPEN = re.compile(r"[a-z]\s(?:in|with|of|for|to|by|on|at|from|off|upon|against|over)\s*[.;,]\s*$")
+LOOSE = re.compile(r"[\s,;:.&—=(*-]+$|(?:^|[\s,;.(])(?i:(?:distinct|different) from|perhaps the same|hence|whence|also|thus|in|with|so|comp|cpds|many cpds|compds|hence also|of whom|generally|from|for|N\. abstr|partic|freq|such|see|kinds|kinds chiefly|and|especially|especially of|there are|others are called|a kind|Tdbh|fr)\.?$|(?:^|[\s,;(])(?:f\. ?i\.?|as|such as|esp\.?|especially|often|also|hence|in|with|chiefly|generally|and|or|etc|opp\. to|opp\.?|thus|al\.?|viz\.?|the|a|of"
                    r"|often adv\.?|adv\.?|adj\.?|see|comp\.?|cfr\.?|for instance|kinds|so|for|to|by|on|at|from|prh\.?|prob\.?|used|used in|of these|Kinds"
                    r"|(?:often |also )?with (?:the )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen|Inf)\.?(?:,? ?(?:&|or|and) ?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.?)*|(?:Voc|Loc|Acc|Dat|Abl|Instr|Gen|Imp|Cond|Neg|VN|CV|denV|pl|part|fem|m|f|n)\.?)$")
 
@@ -597,7 +636,7 @@ def tidy(text: str) -> str:
         shorter = LOOSE.sub("", KINDS.sub("", text))
         if shorter == text or not shorter:
             break
-        text = shorter
+        text, closed = shorter, OPEN.search(shorter)
     depth, kept = 0, ""
     for char in text:                                      # a bracket that closes what this meaning did not open
         depth += {"(": 1, ")": -1}.get(char, 0)
