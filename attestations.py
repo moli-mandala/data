@@ -18,7 +18,8 @@ from, so it is on record by ``To`` at the latest. This is the earliest text that
 Citations come from four places:
 
 * the tags of CDIAL's Old Indo-Aryan and Sheth's Prakrit words, and for CDIAL headwords without
-  such a tag the first texts named in the entry;
+  such a tag the first texts named in the entry. A reconstructed word gets none, because the text
+  has a related word: ``*radhyatē 'is softened' (act. radhyatu 'let him subdue' AV.)``;
 * every ``data/other/forms/raw_data/<source>/citations.csv`` or ``citations.csv.gz`` with the
   columns ``Entry_Key,Siglum,Locator`` and optionally ``Role`` (a row with a role, such as
   ``compound``, does not cite the word itself and is left out). Add a dictionary by writing this
@@ -290,13 +291,16 @@ class Dater:
             tags = row["Tags"].split()
             article = row["Etymology"].startswith("<number>")  # some of Turner's headwords have no Source
             if (article or "CDIAL" in sources) and row["Language_ID"] == "Indo-Aryan" and not row["Redirect"]:
-                if named := [tag for tag in tags if tag in cdial]:
-                    tagged[row["ID"]] = named
-                    for tag in named:
-                        self.tags[cdial[tag]].add(tag)
                 if article:
                     entries[row["ID"]] = entry_text(row["Etymology"])
-                    if not row["Form"].startswith("*"):
+                named = [tag for tag in tags if tag in cdial]
+                for tag in named:
+                    self.tags[cdial[tag]].add(tag)
+                # no text has a reconstructed word; those named in its entry have a related one
+                if not row["Form"].startswith("*"):
+                    if named:
+                        tagged[row["ID"]] = named
+                    if article:
                         for sign in first_texts(entries[row["ID"]]):
                             self.cite(row["ID"], "CDIAL", sign)
             for tag in tags:

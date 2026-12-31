@@ -168,7 +168,7 @@ def tiny(tmp_path):
     entry = "<number>1</number> <b>agní</b> m. 'fire' RV.; agnika- Pāṇ.com."
     put("cldf/forms.csv", ("ID", "Language_ID", "Form", "Tags", "Source", "Etymology", "Redirect"),
         ("1", "Indo-Aryan", "agní", "m", "CDIAL", entry, ""), ("f_a", "Indo-Aryan", "agnika", "Pāṇ", "CDIAL", "", ""),
-        ("2", "Indo-Aryan", "*agna", "", "CDIAL", entry, ""), ("g", "OSi", "g", "", "graffiti", "", ""),
+        ("2", "Indo-Aryan", "*agna", "RV", "CDIAL", entry, ""), ("g", "OSi", "g", "", "graffiti", "", ""),
         ("h", "Si", "h", "", "graffiti", "", ""), ("i", "DM", "i", "RV", "thesis", "", ""))
     put("cldf/edges.csv", ("Child_ID", "Parent_ID"), ("f_a", "1"))
     return tmp_path
@@ -193,6 +193,7 @@ def test_a_word_is_dated_by_the_earliest_text_that_cites_it(tiny):
         "1": (-1500, -1000, "veda", "veda"),
         "f_a": ("", "", "", "commentary"),      # tagged Pāṇ, but its entry has Pāṇ.com.
         "g": (701, 1000, "graffiti", "graffiti"),
+        # no row for 2: a reconstructed word is in no text, even if its entry names one
     }
     assert dater.unknown == {("new", "Q."): 1}
     texts = {row[0]: row for row in dater.text_rows()}

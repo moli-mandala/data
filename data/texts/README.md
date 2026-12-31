@@ -63,7 +63,7 @@ each of them.
 
 | dictionary | words | citations are in |
 |---|---|---|
-| CDIAL (Old Indo-Aryan) | headwords and forms named beside them | tags such as `RV`, and the entry itself |
+| CDIAL (Old Indo-Aryan) | headwords and forms named beside them, without the reconstructed ones | tags such as `RV`, and the entry itself |
 | Sheth, Prakrit | all | tags such as `Sheth:उत्त` |
 | Tulpule and Feldhaus, Old Marathi | all | `tulpule_1999/citations.csv.gz`, read by `tulpule_citations.py` |
 | Callewaert, *Dictionary of Bhakti* | all | `callewaert_bhakti_2009/audit.csv.gz` |
