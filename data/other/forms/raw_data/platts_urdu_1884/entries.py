@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import refer
+import relate
 import spelling
 from articles import Record, Spelling, groups
 from describe import Case, class_tags, remark_tags, senses, short_gloss
@@ -309,6 +310,11 @@ def first_senses(gloss: str, limit: int) -> str:
     return kept.rstrip(" ;,")
 
 
+# what kind of word a derived word comes from, to tell homonyms apart
+SOURCE_CLASS = {"adjective": "s.m.", "abstract noun": "adj.", "verbal noun": "v.n.", "participle": "v.n.", "causative": "v.n.",
+                "diminutive": "s.m.", "feminine": "s.m.", "plural": "s.m."}
+
+
 def kinds_of_word(tags: list[str]) -> set[str]:
     return KINDS_OF_WORD & set(tags)
 
@@ -584,13 +590,50 @@ class Dictionary:
                     self.attach(entry, "variant", target, kind)
                     if kind == "plural" and "pl" not in entry.tags:
                         entry.tags.append("pl")
-                elif kind in {"feminine", "diminutive", "intensive"}:
+                elif kind in {"feminine", "diminutive", "intensive", "causative"}:
                     self.attach(entry, "derived", target, kind)
-                    entry.tags += [t for t in [{"feminine": "f"}.get(kind, kind)] if t not in entry.tags]
+                    entry.tags += [t for t in [{"feminine": "f", "causative": "caus"}.get(kind, kind)] if t not in entry.tags]
             if not entry.variant_of and not entry.sub:
                 said = [r for r, _f in plan if r.kind in {"same", "corruption", "contraction"}]
                 if said:
                     entry.notes.append("; ".join(dict.fromkeys(tidy_reference(r.raw or "") for r in said if r.raw)))
+
+    def source(self, entry: Entry, target: tuple[str, str, str], relation: relate.Relation) -> list[Entry]:
+        """The headwords that a bracket can mean by one word."""
+        roman, deva, arab = target
+        if roman not in (refer.NEXT, refer.PREVIOUS):
+            # "inf. n. of مثل 'to compare'" and "برية barīyat" are Arabic, not headwords
+            if not roman and not deva or "ة" in arab:
+                return []
+        reference = refer.Reference(relation.kind, [target], word_class=SOURCE_CLASS.get(relation.kind, ""), quoted=relation.quoted)
+        found = self.named(entry, target, reference)
+        if not found and re.search(r"[^aāeiouīūĕǒ]a$", roman) and {"S", "H"} & set(entry.record.letters.split()):
+            found = self.named(entry, (roman[:-1], deva, arab), reference)            # "fr. kalusha": the headword is kalush
+        found = [e for e in found if not e.sub]
+        return self.narrow(entry, found, reference, entry.gloss) if len(found) > 1 else found
+
+    def read_origins(self) -> None:
+        """Words that their bracket derives from another headword: "(caus. of X)", "[X, q.v.+āʼī = Prk. …]"."""
+        for entry in self.entries:
+            if entry.variant_of or entry.derived_from or entry.lead not in (None, entry):
+                continue
+            for bracket in brackets(entry):
+                if NOT_ORIGIN.match(plain(bracket)) or QUALITY.fullmatch(plain(bracket)):
+                    continue
+                relation = relate.relations(bracket, entry.record.article.word_class)
+                if not relation:
+                    continue
+                found = [self.source(entry, target, relation) for target in relation.targets]
+                known = [e[0] for e in found if len(e) == 1]
+                self.log[f"bracket, {relation.kind}: {'found' if known else 'several' if any(found) else 'none'}"] += 1
+                if known and relation.kind in {"same", "contraction", "corruption"}:
+                    if self.same_shape(entry, known[0]):
+                        self.attach(entry, "variant", known[0], relation.kind)
+                elif known and found[0] and len(found[0]) == 1:
+                    for one in known:
+                        self.attach(entry, "derived", one, relation.kind)
+                    entry.tags += [t for t in relation.tags if t not in entry.tags]
+                break
 
     def merge(self, compound: Entry, head: Entry) -> None:
         """A compound that is also a headword: one row, that of the headword, derived from the compound's article."""
@@ -656,6 +699,7 @@ class Dictionary:
         self.follow_references()
         self.merge_compounds()
         self.hang_groups()
+        self.read_origins()
         self.order_parts()
         return self.entries
 
