@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import re
 
-PLANTS = r"plants?|roots?|lea(?:f|ves)|herbs?|trees?|shrubs?|creepers?|moon-plant|drugs?|barks?|seeds?|fruits?|powders?|oil|grass|wood|stuff|substance|earth|gum|resin|flower|bulb|salt|stone|nut|bean|parasite|parts?|ingredient|spice"
+PLANTS = r"plants?|roots?|lea(?:f|ves)|herbs?|trees?|shrubs?|creepers?|moon-plant|drugs?|barks?|seeds?|fruits?|powders?|oil|grass|wood|stuff|substance|earth|gum|resin|flower|bulb|salt|stone|nut|bean|parasite|parts?|ingredient|spice|kind|mineral"
 ADJECTIVES = [(re.compile(pattern), right) for pattern, right in (
     (rf"\b[Mm]ed\. (?=(?:{PLANTS})\b)", "medicinal "),
     (r"\b[Mm]ed\. (?=(?:treatment|treatises?|science|works?|books?|preparation|term|practice|man|use|advice|name)\b)", "medical "),
     (r"\bused in med\.", "used in medicine"), (r"\bused med\.", "used medicinally"),
+    (r"\b(a|as) med\. (?=(?:in|against|for)\b)", r"\1 medicine "), (r"\b[Mm]ed\. (?=(?:in|against|for|to)\b)", "medicinal "),
     (r"\bgramm?\. (?=(?:gender|number|rule|term|treatise|case|work|rules|analysis)\b)", "grammatical "),
     (r"\bmath\. (?=[a-z])", "mathematical "),
     (r"\bastrol\. (?=(?:term|treatise|works?|computation|terms|books?|sign)\b)", "astrological "),

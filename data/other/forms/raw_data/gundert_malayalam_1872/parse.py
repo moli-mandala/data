@@ -63,6 +63,7 @@ class Sense:
     also: list[tuple[str, str]] = field(default_factory=list)         # further forms: (label or "also", form)
     literal: str = ""
     rest: str = ""                                         # from the first quotation on
+    places: list[tuple[str, str, str]] = field(default_factory=list)       # what a region or a label of use belongs to: (label, kind, text), see ``place``
 
 
 @dataclass
@@ -100,10 +101,16 @@ def bracket(text: str, start: int) -> int:
     return start
 
 
+MEDICAL = re.compile(r"a\.? ?med\b\.?(?! ?(?:against|for|in|kind|mineral|measures?|to)\b)")         # the ancient medical treatises, beside "a med. against cough"
+
+
 def label(text: str, i: int):
     """(kind, value, end) of the abbreviation at ``i``."""
     if i and re.match(r"[\w.̀-ͯ]", text[i - 1]):
         return None
+    treatises = MEDICAL.match(text, i)
+    if treatises:
+        return "source", "a med", treatises.end()
     for kind, pattern in (("grammar", GRAMMATICAL), ("language", LANGUAGE), ("region", REGION), ("use", USE),
                           ("source", AUTHORITY), ("source", WORK)):
         match = pattern.match(text, i)
@@ -371,6 +378,8 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             i, pending = i + end, ""
             continue
         found = label(text, i) if not re.match(r"f\. i\.", rest) else None
+        if found and found[1] == "a med" and (re.search(r"⟩\W*$", text[:i]) or re.match(r"\s*⟨", text[found[2]:])):                    # what stands before it is a quotation
+            break
         if found and (not (found[0] == "grammar" and re.match(r"\s*(?:of|&|and|in|with)\b(?! ⟨)", text[found[2]:]) and found[1] != "N. pr") or last and KIND.get(found[1]) == last[1]):
             kind, value, end = found
             if kind == "language":
@@ -475,10 +484,39 @@ def joint(out: str, rest: str) -> str:
     return before + (", " if ASIDE.match(rest) or before[-1] in "\"”" or rest[0] in "\"“" else "; ")
 
 
+AGAIN = re.compile(rf"(?:\s*[,&]?\s*(?:and\s)?(?:{alternatives([*REGIONS, *USAGE])})\.)*\s*")
+BEFORE = re.compile(rf"(?:(?<![\w.])(?:{alternatives([*REGIONS, *USAGE])})\.\s*[,&]?\s*)+$")
+WORDS = rf"({M}(?:\s?(?:,|&|or|and)\s?{M})*)"
+
+
+def place(before: str, after: str, said: str) -> tuple[str, str]:
+    """What a label inside a meaning belongs to: (kind, text).
+
+    "start": the whole meaning, which follows; "end": the meaning, which is over; "part": the part that begins here;
+    "word": the Malayalam word behind it; "beside": it stands behind such a word.
+    """
+    before, behind = BEFORE.sub("", before).rstrip(" ("), after[AGAIN.match(after).end():]
+    word = re.match(rf"(?:(?:often |sometimes )?also |=\s*|for )?{WORDS}\s*(?=[.,;:)&=—]|$|[A-Za-z]+\d?\.|\([A-Z(]|q)", behind)
+    if word and all(len(rejoined(w).split()) == 1 and not re.search(r"[.=']", w) for w in re.findall(r"⟨([^⟩]*)⟩", word.group(1))):
+        if not behind.startswith("=") and (not re.search(r"[A-Za-z)][.]?$", before) or behind.startswith(("also", "often", "for"))):
+            return "word", word.group(1)
+    beside = re.search(rf"(=|\balso|\bor|\bin|\bcomp\.|\bopp\.|\bsee|[,;&])\s*{WORDS}\s*,?$", before)
+    if beside and len(rejoined(re.findall(r"⟨([^⟩]*)⟩", beside.group(2))[-1]).split()) == 1:
+        return "beside", f"{beside.group(1)} {beside.group(2)}"
+    if not said.strip(" .,;:(—"):
+        return "start", ""
+    if said.rstrip(" (").rpartition(";")[0].strip() and not re.match(r"[\"“]?[a-z]", behind):          # ``a wrong road; heresy, Nasr.``
+        return "part", said.rstrip(" (,;.").rpartition(";")[2].strip()
+    if re.match(r"[\"“]?[A-Za-z]", behind) and not re.match(r"(?:etc|q\. ?v|see|comp|cfr|opp|also\b|abuse|f\. ?i|V[12]|B|and\b)", behind) and not label(behind, 0):
+        return "part", re.match(r"(?:[^;.⟨—(]|(?<=[a-z]{2})\.(?= [a-z])|\([^)]*\))*", behind).group(0).strip(" ,:")
+    return "end", ""
+
+
 def define(sense: Sense) -> None:
     """Read the meaning that stands before the first quotation."""
     text = sense.text
     i = zone(text, 0, _Zone(sense), False)
+    sense.places = [(name, "start", "") for name in sense.labels if name in REGIONS or name in USAGE]
     out, taken, gap = "", i, False                         # ``taken``: how far the text is in the meaning; ``gap``: something behind that was left out
     while i < len(text):
         char, gap = text[i], gap or i > taken
@@ -520,9 +558,19 @@ def define(sense: Sense) -> None:
                     continue
                 tag = label(inner, 0)
                 tags = [label(part.strip(), 0) for part in re.split(r"[,&]|\band\b|(?<=\.) (?=[A-Za-z]+\.)", inner) if part.strip()]
+                parts = [part.strip() for part in re.split(r"[,&]|\band\b|(?<=\.) (?=[A-Za-z]+\.)", inner) if part.strip()]
+                region = tag and tag[0] == "region" and re.fullmatch(r"\.?,? ?(?!abuse|songs?$)([a-z][a-z ,-]+)", inner[tag[2]:])
+                if region and len(parts) == 1 and out.strip():                               # ``wood-worm (So. moth)``
+                    out, taken = f"{out.rstrip(' ,;')}; {region.group(1)} ", j
+                    sense.labels.append(tag[1])
+                    sense.places.append((tag[1], "part", region.group(1)))
+                    i = j
+                    continue
                 if tags and all(t and t[0] != "language" for t in tags) or tag and re.fullmatch(r"[\s.,&]*(?:[A-Za-z]+\.[\s,&]*)?", inner[tag[2]:]):
                     for t in [t for t in tags if t] or [tag]:
                         (sense.sources if t[0] == "source" else sense.labels).append(t[1])
+                        if t[0] in ("region", "use"):
+                            sense.places.append((t[1], *place(text[:i], text[j:] if j < len(text) and text[j] in ".,;:—" else "." + text[j:], out)))
                 elif ROMAN.fullmatch(inner):
                     pass
                 elif ETYMOLOGICAL.search(inner) or "⟨" in inner or re.match(r"(?:with )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.", inner):
@@ -570,7 +618,7 @@ def define(sense: Sense) -> None:
         if found and found[0] in ("source", "region", "use"):
             before = out.rstrip()
             within = re.search(r"(?:^|\s)(?:in|at|near|from|by|of|to|between|and|or)$", before)
-            if within and within.start() and found[0] == "region" and re.match(r"\s*(?:[.,;:)=—(]|and\b|to\b|&|$)", text[found[2]:]):
+            if within and within.start() and found[0] == "region" and re.match(r"\s*(?:[.,;:)=—(]|and\b|to\b|&|$|(?:[A-Z]{1,4}|V[12])\b\.)", text[found[2]:]):
                 out = f"{before} {REGIONS[found[1]]}"                                               # ``a hill-tribe in Trav.``
                 i = taken = found[2]
                 continue
@@ -578,6 +626,8 @@ def define(sense: Sense) -> None:
                 before = out = re.sub(r"(?:^|[\s,;]+)(?:as )?(?:in|by|from)$", "", before)
             if found[0] != "use" or not before or before[-1] in ".,;)" or found[1] in ("vu", "po", "loc", "obs", "hon", "mod", "med") or re.match(r"\s*(?:[⟨(—;,]|$)", text[found[2]:]):
                 (sense.sources if found[0] == "source" else sense.labels).append(text[i:found[2]] if found[0] == "source" else found[1])
+                if found[0] != "source":
+                    sense.places.append((found[1], *place(text[:i], text[found[2]:], out)))
                 i = found[2]
                 both = re.match(r"\s?(?:&\s?)?2\b\.?", text[i:]) if found[1] == "V1" else None        # V1. 2. = both Verapoly dictionaries
                 i += both.end() if both else 0
