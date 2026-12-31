@@ -47,6 +47,14 @@ def curated_links(form_id):
     return _curated().get(form_id, set())
 
 
+def unsettled_links(source):
+    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
+    path = Path("data/other/forms/etymologies") / f"{source}.csv"
+    if not (DATA / path).exists():
+        return set()
+    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"}
+
+
 def by_entry_key(entry_keys):
     """Entry key -> compiled form, for keys that must all be registered and compiled."""
     ids = {key: form_ids()[key] for key in entry_keys}
