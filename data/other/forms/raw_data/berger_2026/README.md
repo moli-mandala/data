@@ -1,6 +1,8 @@
 # Berger source repair, 14–15 September 2026
 
-This package supersedes the August parser outputs. The frozen August audit and identity map remain historical evidence. See [the repair review](../../../../../source_checklists/20260914-berger-repair.md) for counts, decisions, limitations and validation.
+**Replaced on 31 December 2026** by a new reading of the whole dictionary, in [`../berger_reading_2026/`](../berger_reading_2026/README.md). This package keeps the two text layers that the new reading was made from, and the record of the September rows.
+
+This package superseded the August parser outputs. The frozen August audit and identity map remain historical evidence. See [the repair review](../../../../../source_checklists/20260914-berger-repair.md) for counts, decisions, limitations and validation.
 
 ## Reproduce
 
@@ -8,10 +10,9 @@ From the `data` repository:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python data/other/forms/raw_data/berger_cleanup.py --output-dir /tmp/berger-proposal
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python data/other/forms/raw_data/berger_cleanup.py --install
 ```
 
-Without either output option, the importer is read-only. `make berger` uses this importer. Installation refuses unresolved retired source keys. Neither invocation builds CLDF or the browser database. The published identity crosswalk cannot be rebuilt with fuzzy matching.
+This writes the September rows to a folder of their own, for comparison. `--install` is refused since the new reading. Neither invocation builds CLDF or the browser database. The published identity crosswalk cannot be rebuilt with fuzzy matching.
 
 `manifest.json` pins the scan and every editorial input. The importer verifies those hashes before use. A deliberate editorial change requires reviewing the change and updating its manifest hash. Do not regenerate the manifest merely to bypass a mismatch.
 

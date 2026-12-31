@@ -7,22 +7,27 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import form_corrections  # noqa: E402
+from compiled import awaits_rebuild  # noqa: E402
 from tags import extract_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = (
-    "20220930-berger.csv",
-    "20260726-berger-auto.csv",
-    "20260726-yoshioka-eastern-burushaski.csv",
-)
+BERGER = ("20260726-berger-auto.csv", "20220930-berger.csv")
+YOSHIOKA = "20260726-yoshioka-eastern-burushaski.csv"
+YASIN = "dialect:Bur:Berger-YS:Yasin"
+
+
+def rows(filename):
+    with (ROOT / "data/other/forms" / filename).open(newline="") as stream:
+        return {row[10]: row for row in csv.reader(stream)}
 
 
 @pytest.fixture(scope="module")
 def compiled():
-    raw = {}
-    for filename in SOURCES:
-        with (ROOT / "data/other/forms" / filename).open(newline="") as stream:
-            raw.update((r[10], r) for r in csv.reader(stream))
+    raw = rows(YOSHIOKA)
+    # Berger's dictionary was read again in December 2026; only that reading has Yasin forms of their own.
+    dictionary = rows(BERGER[0])
+    if not awaits_rebuild("Berger 1998", (key for key in dictionary if ":yasin:" in key)):
+        raw |= dictionary | rows(BERGER[1])
     # The only departures from the source files are the listed corrections.
     for key, item in form_corrections.load().items():
         if key in raw and item.action == "drop":
@@ -64,9 +69,12 @@ def test_compiled_source_text_and_all_grammatical_labels_are_preserved(compiled)
         assert normalize(form["Description"]) == normalize(expected), key
 
 
-def test_historical_berger_alternatives_and_yasin_attestation_stay_distinct(compiled):
-    _raw, ids, forms = compiled
-    assert ids["berger-entry-328"] != ids["berger-entry-329"]
-    assert ids["berger-entry-334"] != ids["berger-entry-334-dialect-1"]
-    yasin = forms[ids["berger-entry-334-dialect-1"]]
-    assert {"Burushaski-class-Y", "dialect:Bur:Berger-YS:Yasin"} <= set(yasin["Tags"].split())
+def test_each_yasin_form_is_a_word_of_its_own(compiled):
+    """Berger cites the Yasin form in the article of the Hunza word; it hangs on that word as a variant."""
+    raw, ids, forms = compiled
+    yasin = {key: row for key, row in raw.items() if row[11] and YASIN in row[14].split()}
+    for key, row in yasin.items():
+        assert ids[key] != ids[row[11]], key
+        assert YASIN in forms[ids[key]]["Tags"].split(), key
+    berger = any(row[7].startswith("berger") for row in raw.values())
+    assert len(yasin) > 1900 if berger else not yasin
