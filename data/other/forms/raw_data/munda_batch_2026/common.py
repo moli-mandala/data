@@ -99,14 +99,16 @@ def sample(rows: list[list[str]], audit: list[dict], seed: int) -> list[dict]:
     return [
         {"entry_key": rows[i][10], "language": rows[i][0], "form": rows[i][2], "gloss": rows[i][3],
          "phonemic": rows[i][5], "notes": rows[i][6], "etymology": rows[i][9], "tags": rows[i][14],
-         "variant_of": rows[i][11], "source_record": by_key[rows[i][10]]["raw"]}
+         "variant_of": rows[i][11], "source_record": by_key[rows[i][10]].get("_text") or by_key[rows[i][10]]["raw"]}
         for i in sorted(picked)
     ]
 
 
 def write_jsonl(path: Path, items) -> None:
+    """One JSON object to a line; keys that start with ``_`` are for the review sample only."""
     with path.open("w", encoding="utf-8") as stream:
         for item in items:
+            item = {key: value for key, value in item.items() if not key.startswith("_")}
             stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 

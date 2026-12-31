@@ -1,0 +1,18 @@
+file: 20261231-peterson-kharia.csv
+defaults:
+  transcription:
+    profile: peterson-kharia
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 134
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/peterson_kharia_2009/import_source.py, --install]
+    note: extract.py makes lines.jsonl.gz from the published PDF. The lexicon is copyrighted, so neither file is in the repository; README.md says where to get them.
+sources:
+  PKED:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}
