@@ -179,8 +179,11 @@ the list's etymology sidecar links the word, for example Gondi *abar* 'sky' to *
 Its note begins with "No origin in the source", or says what the source does give: some words of the
 Badaga dictionary carry the number of a DBIA article, some of the Toda dictionary a Sanskrit word.
 Each pair of spelling and meaning was read, but the link is Jambu's own judgment. It names the entry
-from which the word ultimately comes, not the language that passed it on. Compounds, words of Persian,
-Arabic or English origin, and words that may as well be Dravidian have no such row.
+from which the word ultimately comes, not the language that passed it on. Words of Persian, Arabic or
+Portuguese origin that came through Hindi or Bengali lead to the Hindi or Bengali word, and their note
+begins with "Came through": Gondi *hapta* 'week' to *haftā*. Compounds, words of English origin, and
+words that may as well be Dravidian have no such row. Neither have loans whose source word is not an
+entry and has no link of its own, because `assign_form_ids.py` refuses a link to such a word.
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
