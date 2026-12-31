@@ -12,7 +12,12 @@ sys.path.insert(0, str(ROOT))
 import reconstructions as R  # noqa: E402
 from etymology_assignments import ACCEPTED, read_assignments  # noqa: E402
 
-MUNDA = R.FAMILIES[0]
+MUNDA, DRAVIDIAN = R.FAMILIES
+
+
+def address(row):
+    """What a link to a new set names: its own ID, or the permanent one that the first build gives its entry."""
+    return R.entries()[row["ID"]]["Form_ID"] if row["ID"] in R.entries() else row["ID"]
 
 
 def test_the_lists_are_sound_and_the_sources_follow_them():
@@ -38,16 +43,16 @@ def decided(monkeypatch):
         if row["Form"] and not row["Level"] and row["Kind"] not in chosen:
             chosen[row["Kind"]] = row
             row["Decision"] = "accepted"
-    monkeypatch.setattr(R, "proposals", lambda family: rows)
+    monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
     return rows, chosen
 
 
 def test_nothing_reaches_the_sources_without_a_yes(monkeypatch):
     rows = [dict(row, Decision="rejected" if row["Form"] else "") for row in R.proposals(MUNDA)]
-    monkeypatch.setattr(R, "proposals", lambda family: rows)
+    monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
     assert set(R.source_files(MUNDA, R.language_names()).values()) == {None}
     assert R.respelling_rows(MUNDA) == []
-    new = {row["ID"] for row in rows if row["Kind"] == "new"}
+    new = {address(row) for row in rows if row["Kind"] == "new"}
     assert not new & {link["Etymon_ID"] for link in R.link_rows(MUNDA, R.language_names())}
 
 
@@ -69,12 +74,13 @@ def test_an_accepted_form_is_marked_as_jambus_own(decided):
         assert texts[row["ID"]].startswith(f"{row['Form']} is Jambu’s own form") and row["Reason"] in texts[row["ID"]]
     assert f"in place of {chosen['published']['Head']}." in texts[chosen["published"]["ID"]]
     linked = {link["Etymon_ID"] for link in R.link_rows(MUNDA, names)}
-    assert {i for i in linked if i.startswith("pmu-")} == {chosen["new"]["ID"]}
+    assert linked & {address(row) for row in rows if row["Kind"] == "new"} == {address(chosen["new"])}
+
 
 
 def test_a_level_without_a_language_cannot_be_accepted(monkeypatch):
-    rows = [dict(row, Decision="accepted" if row["Level"] else "") for row in R.proposals(MUNDA)]
-    monkeypatch.setattr(R, "proposals", lambda family: rows)
+    rows = [dict(row, Decision="accepted") if row["Level"] else row for row in R.proposals(MUNDA)]
+    monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
     problems = R.check(files=False)
     assert len(problems) == sum(1 for row in rows if row["Level"]) > 0
     assert all("no language of its own" in problem for problem in problems)
@@ -114,3 +120,28 @@ def test_an_entry_without_an_own_form_is_left_alone():
     entry = {"ID": "e", "Language_ID": "PMu", "Name": "kaʔ", "Source": "x"}
     assert R.select_own_headwords([entry], {"e": [build_row("head", "kaʔ", "not-reconstructed")]}) == set()
     assert entry["Name"] == "kaʔ"
+
+
+def test_only_jambus_own_dravidian_forms_get_a_row():
+    decided = {row["ID"]: row for row in R.accepted(DRAVIDIAN)}
+    assert {row["Kind"] for row in decided.values()} == {"published", "none", "chosen"}
+    own = {key: row for key, row in decided.items() if row["Kind"] != "chosen"}
+    names = R.language_names()
+    forms = list(csv.reader(R.source_files(DRAVIDIAN, names)[R.FORMS / f"{DRAVIDIAN.stem}.csv"].splitlines()))
+    assert {tuple(row[i] for i in (0, 1, 2, 7, 14)) for row in forms} == {
+        (row["Language_ID"], key, row["Form"], "jambu2026dravidian", "jambu-reconstruction") for key, row in own.items()}
+    # the entries of DEDR exist and keep their numbers
+    assert R.entry_rows(DRAVIDIAN) == R.respelling_rows(DRAVIDIAN) == []
+    # a published form that heads its entry is the author's, and is no form of Jambu's
+    chosen = R.chosen_heads()
+    assert chosen.keys() | own.keys() == decided.keys() and not chosen.keys() & own.keys()
+    texts = {row[0]: row[4] for row in R.text_rows(DRAVIDIAN, names)[1:]}
+    assert texts.keys() == decided.keys()
+    for key, row in chosen.items():
+        assert texts[key].startswith(f"{row['Form']} is the form of {R.AUTHORS[row['Source']]}")
+        assert "Jambu’s own" not in texts[key]
+        assert R.bare(row["Form"]) == R.bare(row["Printed"]) or f"who writes {row['Printed']}." in texts[key]
+    for key, row in own.items():
+        assert texts[key].startswith(f"{row['Form']} is Jambu’s own form")
+        # a word of one branch is not passed off as Proto-Dravidian
+        assert ("no other branch has the word" in texts[key]) == (row["Language_ID"] != "PDr")

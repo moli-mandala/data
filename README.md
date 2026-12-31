@@ -287,7 +287,9 @@ audit, manifest, and seeded sample are under `data/other/forms/raw_data/`. Integ
 collapse a DEDR `N`/`NA` pair and records pointing to absent DEDR slots remain audited but
 unlinked rather than being assigned heuristically.
 
-The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: retain the
+The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: take the form
+that Aryaman accepted for this entry in `data/reconstructions/dravidian.csv`, either one of Jambu's own
+or one of the published ones; otherwise retain the
 curated Krishnamurti/Pfeiffer head when present; otherwise use the first source-ordered Merriam
 row explicitly classified as Proto-Dravidian; otherwise use the first surviving DEDR reflex as a
 display-only head tagged `not-reconstructed`. The last form is deliberately left unstarred and is
@@ -1299,7 +1301,7 @@ the sound laws and those that do not, and `munda-words.csv` the words that would
 form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
