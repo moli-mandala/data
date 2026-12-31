@@ -101,22 +101,22 @@ def remark_tags(remark: str) -> list[str]:
 # ------------------------------------------------------------------------------ short meanings
 
 REFERENCE = re.compile(
-    r"\(\s*(?:=|&c\.?\s*=|q\.\s?v|qq\.|i\.\s?q|[Ss]yn|[Ss]ee|[Cc]f|[Cc]omp|v\.\s?s\.v|v\.\s?\{|opp|and cf|or cf|for which|corr\. of|contrac|fr\.|from which|"
+    r"\(\s*(?:=|&c\.?\s*=|q\.\s?v|qq\.|i\.\s?q|rt\.|gov(?:erning|\.)|dialec\.\s(?:forms?\sare\s)?\{|Also\b|The (?:popular|common|plural|usual)\b|[Ss]yn|[Ss]ee|[Cc]f|[Cc]omp|v\.\s?s\.v|v\.\s?\{|opp|and cf|or cf|for which|corr\. of|contrac|fr\.|from which|"
     r"in which sense|in this sense|for other comp|(?:perf|past|pres|imperf|act|pass|fut|conj)\.\s?(?:(?:conj|act|pass|perf)\.\s?)?part|part\. of|v\.\s?n\. (?:of|fr)|inf\. n|"
     r"-\{i:[^{}]*\}\)|(?:also|vulg\.|pop\.|prop\.|or)\s\{i:|(?:(?:it is )?(?:also|commonly|usually|generally|sometimes) )*(?:called|[Ww]ritten|spelt|termed|pronounced)\b|(?:doub\. )?caus\. of|rel\. (?:n|adj)|n\. of|abst\.|intens\. (?:of|fr)|f\. ?-|fem\.|pl\.|dim\.|S\.|A\.|P\.|H\.|Prk|prob\.|\{)"
 )
 OPERATOR = re.compile(
-    r"^(?:=|\(?[Ff]or (?:all|this|these|other|comp\w*\.?|words?|forms?|verbs?|phrases)(?!\w).*\b(?:s\.\s?v|under the form|[Ss]ee \{)|[Ss]ee\b|v\.\s?s\.\s?v|i\.\s?q|q\.\s?v|qq?\.|cf\.|[Cc]orr\.|[Ii]ncorr?\.|incorrect(?:ly)?\)?\s(?:=|\{|for\b|form)|contr(?:act?)?\.|contract(?:ion|ed)?\s(?:of|for|from|form)\b|dialec\.|a dialec|(?:prob\. )?a mis(?:take|transcription) for|the (?:Braj|Hind|old|pop|emphat|obl|contrac|dialec)"
+    r"^(?:=|\(?[Ff]or (?:all|this|these|other|comp\w*\.?|words?|forms?|verbs?|phrases)(?!\w).*\b(?:s\.\s?v|under the form|[Ss]ee \{)|[Ss]ee\b|v\.\s?s\.\s?v|i\.\s?q|q\.\s?v|qq?\.|cf\.|[Cc]orr\.|[Ii]ncorr?\.|incorrect(?:ly)?\)?\s(?:=|\{|for\b|form)|contr(?:act?)?\.|contract(?:ion|ed)?\s(?:of|for|from|form)\b|[Dd]ial(?:ect?)?\.|[Aa] dial(?:ect?)?\b|(?:prob\. )?a mis(?:take|transcription) for|the (?:Braj|Hind|old|pop|emphat|obl|contrac|dialec)"
     r"|[Oo]f and\b|(?:of|acc\. of|obl\. of),? and =|&c\.?\s*=|cf\s|(?:doub\. )?(?:[Cc]aus\.|[Ii]ntens(?:\.|ives?))\s*(?:of|form of)?\s*(?:,|and\b|&|=|\{)"
     r"|(?:pl(?:ur)?|fem|dim|f|m)\.\s*of\s(?:\{|next|the next)|of \{i:[^{}]*\}\s*=|of (?:the )?next\b|of (?:[A-Z]\w*\.\s)?\{[ip]:"
-    r"|(?:per met\.\s)?(?:(?:[Aa]n?|[Tt]he|[Oo]ld|colloq\.|rustic|[Pp]oet(?:ical|\.)|incorrect|[Aa]r(?:ab)?\.|dialec\.|corr\.|contrac\.|regular|emphat\w*\.?|[Pp]rob\.|Hind[īi]|Urd[ūu]|H\.|Braj|pop\.|vulg\.|or|and|in|\(or|\))[\s)]+)*"
-    r"(?:[Cc]orr\.|[Cc]orruptions?|[Cc]ontrac\.|forms?|var\.|variant|variety)\s(?:\([^()]*\)\s)?(?:of|for|fr\.)\s(?:\([^()]*\)\s)?(?:\{|the next\b|next\b)"
+    r"|(?:per met\.\s)?(?:(?:[Aa]n?|[Tt]he|[Oo]ld|colloq\.|rustic|[Pp]oet(?:ical|\.)|incorrect|[Ii]ncorr?\.|[Aa]r(?:ab)?\.|dial(?:ect?)?\.|corr\.|contrac\.|regular|emphat\w*\.?|[Pp]rob\.|Hind[īi]|Urd[ūu]|H\.|Braj|pop\.|vulg\.|or|and|in|\(or|\))[\s)]+)*"
+    r"(?:[Cc]orr\.|[Cc]orruptions?|[Cc]ontrac\.|forms?|vars?\.|variant|variety)\s(?:\([^()]*\)\s)?(?:of|for|fr\.)\s(?:\([^()]*\)\s)?(?:\{|the next\b|next\b)"
     r"|(?:the )?(?:regular |old )?(?:past|perf|pres|imperf)\.\s(?:conj\.\s)?part\.\sof\s(?:\{|next)|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:, (?:or )?\{i:[^{}]*\})*(?:,? qq?\.\s?(?:q\.\s?)?v\.?)?$|[Pp]rop\.\s*(?:\{|=)|[Ss]yn\.|\{i:id(?:em)?|[Ii]dem\b|(?:local,? |rustic |used (?:only )?in comp\. )?for\s*(?:[A-Z]\.\s)?\{|vulg\.\s*\{|or\s*\{[^}]*\}$)"
 )
 LATIN = re.compile(r"\{i:([^{}]*)\}")
 # what follows a meaning and is no part of it: "heap, pile, cf. X", "remedy, &c. = X, q.v.", "the spleen; v. X"
 APPENDIX = re.compile(
-    r"[\s,;.(]*(?:&c\.?\s*)?(?:\b(?:[Cc]f\.?|i\.\s?q\.|v\.|(?:and |but )?[Ss]ee(?: also)?|also|syn\.|pop\.|prop\.|vulg\.|corr\.|Lat\.)\s*(?:(?:the|its) (?:form|com\. form)\s*)?(?=\{[ipd]:)"
+    r"[\s,;.(]*(?:&c\.?\s*)?(?:\b(?:[Cc]f\.?|i\.\s?q\.|v\.|(?:and |but )?[Ss]ee(?: also)?|(?:Written )?also|syn\.|pop\.|prop\.|vulg\.|corr\.|Lat\.)\s*(?:(?:the|its) (?:form|com\. form)\s*)?(?=\{[ipd]:)"
     r"|=\s*(?=\{[ipd]:|[A-Z]\.\s?\{|1˚|(?:the\s)?(?:next|preceding|above)\b)|qq?\.\s?(?:q\.\s?)?v\b)"
 )
 VIZ = re.compile(r",?\s*\bviz\.,?\s*1˚.*$")
@@ -136,7 +136,7 @@ def _parens(text: str) -> str:
                 i += 1
                 continue
             inside = re.sub(r"[\s;,—]*(?:&c\.?\s*;?\s*)?(?:i\.\s?q\.|[Cc]f\.|syn\.|=)\s*\{.*(?=[)\]]$)", "", text[i:end])
-            inside = re.sub(r"\s*(?:;|—)[;\s—]*also (?:written )?\{.*(?=[)\]]$)", "", inside)
+            inside = re.sub(r"\s*(?:;|—)[;\s—]*(?:also (?:written )?|dialec\. )\{.*(?=[)\]]$)", "", inside)
             words = plain(inside)
             if not re.search(r"[\w?]", words) or re.fullmatch(r"\((?:also|and|or)?[^\w?]*\)", words) or text[i] == "[" or REFERENCE.match(inside) or len(words) > 34 or re.search(r"\{i:-|q\. ?v|=|\+|\{[pd]:|\b(?:syn|see|See|cf)\b", inside):
                 if out and out[-1].endswith(" "):
@@ -161,6 +161,13 @@ COMPOUND = re.compile(
 )
 
 
+# "2nd pers. pl., You", "3rd pers. sing. of the fut. indic. of honā (f. hogī), (He or it) will be"
+PERSON = re.compile(
+    r"^(?:(?:1st|2nd|3rd)\.?\s)?pers\.\s(?:sing|pl|plur)\.(?:\s\(sing\. [^()]*\))?(?:\s(?:of\s(?:the\s)?)?(?:perf|pres|pret|aor|fut)\.(?:\sindic\.)?(?:\sof \{[^{}]*\})?(?:\s\([^()]*\))?)?"
+    r"(?:,|\s\(dialec\.\))\s(?=\(?[A-Z])"
+)
+
+
 def without_label(part: str) -> str:
     """A sense without the word class printed before it: "& superl., Most", "and v.t. = X", "v.n. To go"."""
     for _ in range(3):
@@ -174,6 +181,8 @@ def without_label(part: str) -> str:
         if label and label.end() and (label.end() == len(part) or part[label.end()] in " ,(") and "." in label.group():
             part = re.sub(r"^\(\?\)\s*", "", part[label.end():].strip(" ,"))
         part = re.sub(r"^v\.\s(?=[A-Z])", "", part)
+        part = re.sub(r"^com\. gender,?\s|^\((?:orig|dialec|colloq|prov|local|rustic|poet)\.?\),\s(?=[A-Z])", "", part)
+        part = PERSON.sub("", part)
         part = re.sub(r"^(?:correl\. \([^()]*\),|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:,? q\.\s?v\.)?,?)\s+([A-Z])(?=[a-z])",
                       lambda m: m.group(1).lower(), part)
         part = re.sub(r"^(?:doub\. )?(?:caus|intens)\. of \{i:[^{}]*\}(?:,? q\.v\.)?,?\s*(?:v\.\s?[tn]\.)\s*", "", part)
@@ -220,6 +229,10 @@ def pair_quotes(gloss: str) -> str:
     return re.sub(r",(?=\s*(?:[;)]|$))", "", "".join(marks))
 
 
+# a stop that belongs to the last word: "57 B.C.", "&c."
+ABBREVIATED = re.compile(r"\b(?:[A-Z]\.\s?[A-Z]|&c|yds?|lbs?|oz|ft|in|No|St|cent|Linn|Roxb|Willd|comp|compn|pl|plur|sing)\.$")
+
+
 def senses(marked: str) -> list[str]:
     """The meanings of an article, one by one, without references, labels or numbers."""
     text = _parens(re.sub(r"\b([Ww]hether|[Ee]ither|or) ?(?:—|\.\.\.) ?or\b", r"\1 … or", marked))
@@ -237,8 +250,13 @@ def senses(marked: str) -> list[str]:
         part = re.sub(r"^\d˚\.?\s*,?\s*", "", part)
         part = without_label(part)
         part = re.sub(r"^(?:met\.|fig\.|\{i:(?:met|fig|Met|Fig)\.?\}|also,?|hence,?|esp\.|and|or),?\s+(?=\S)", "", part)
+        part = re.sub(r"^\([^()]*\)\s(?==)", "", part)                              # "also (prov.) = {i:baćnā}"
+        part = re.sub(r"(?<!inf\. )(?<!v\. )\bn\. of (?=\{i:[A-Z]|[A-Z])", "name of ", part)
+        part = re.sub(r"(?<=[a-z]{3})\. \(([A-Z])([^()]*?)\.?\)$", lambda m: f" ({m.group(1).lower()}{m.group(2)})", part)
         part = OWN_MEANING.sub("", part)
         part = re.sub(r"^is (?=the )", "", part)
+        if re.fullmatch(r"(?:and )?(?:prep|prefix|suffix|affix|suff|aff|adj|adv|conj|postpn?|sing|pl|plur)", part):
+            continue                                                              # "priv. particle; prep.; and prefix; — Without"
         if not part or OPERATOR.match(part) or re.fullmatch(r"\([^()]*\)", part):
             pointing = pointing or bool(part)
             continue
@@ -257,12 +275,13 @@ def senses(marked: str) -> list[str]:
             part = part[:end]
         part = re.sub(r",?\s*(?:&c\.?|q\.\s?v\.?)\s*$", "", part).strip(" ,.:")
         words = plain(re.sub(r"\{[pdgh]:[^{}]*\}\s*(?=\{i:)", "", part))                # "the letter अ a"
+        words = re.sub(r"(?<=[^\W\d_])\.$", "", words) if not ABBREVIATED.search(words) else words
         if re.search(r"\w", words):
             out.append(words + "." if re.search(r"\b[A-Z]\.\s?[A-Z]$", words) else words)
     return out
 
 
-LITERAL = re.compile(r"^(?:lit|Lit)\.?,?\s*")
+LITERAL = re.compile(r"^(?:lit|Lit)\b\.?,?\s*")
 
 
 class Case:
@@ -280,7 +299,7 @@ class Case:
             return meaning
         word = match.group(2)
         key = word.casefold()
-        if word == "I" or self.upper[key] > self.lower[key] or len(word) > 1 and word.isupper() or re.match(r"\.\s?[A-Z]\b", meaning[match.end():]):
+        if word == "I" or len(word) == 1 and meaning[match.end():match.end() + 1] == "." or self.upper[key] > self.lower[key] or len(word) > 1 and word.isupper() or re.match(r"\.\s?[A-Z]\b", meaning[match.end():]):
             return meaning
         at = match.start(2)
         return meaning[:at] + meaning[at].lower() + meaning[at + 1:]

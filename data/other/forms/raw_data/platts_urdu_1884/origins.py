@@ -14,7 +14,7 @@ from parse import plain
 
 NOT_ORIGIN = re.compile(
     r"\(\s*(?:f\. ?-|m\. ?-|m\. ?\?|f\. ?\?|\?|pl\. ?-|(?:or |and )?(?:dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh|Dakkh|[Oo]ld H|obs)\b"
-    r"|in Gram|in gram|in comp|used\b|[Ss]ee\b|cf\. next|[Ff]or this\b|[Ff]or compounds|usually|generally|commonly|rare|not used|also\b|with\b|followed)"
+    r"|in Gram|in gram|in comp|used\b|prefixed to\b|[Ss]ee\b|cf\. next|[Ff]or this\b|[Ff]or compounds|usually|generally|commonly|rare|not used|also\b|with\b|followed)"
 )
 QUALITY = re.compile(r"\((?:(?:or|and|but|also|prob|chiefly|in)\b\.?|dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh\w*|Dakkh\w*|"
                      r"[Oo]ld H|obs|corr|[&,.;\s]|[Oo]ld)+\.?\)")

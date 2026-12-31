@@ -6,7 +6,7 @@ over a page break stands on the DSAL page where it ends (its ``<pb n="…"/>`` s
 The saved pages are not in this repository.  Their articles are, untouched, in ``articles.jsonl.xz``
 (one line per article: page, number on that page, HTML).  To write that file again::
 
-    python extract.py …/pages.tar.xz        # checks each page against manifest.json first
+    python extract.py …/pages.tar.xz        # checks each page against pages.csv first
 """
 from __future__ import annotations
 
@@ -29,15 +29,16 @@ END = "container mb-3 roboto_slab_regular"
 
 def cut_pages(archive: Path):
     """(page, number on that page, article HTML), untouched, from the archive of saved pages."""
-    known = {entry["file"]: entry for entry in json.loads((HERE / "manifest.json").read_text("utf-8"))["pages"]}
+    with (HERE / "pages.csv").open(encoding="utf-8", newline="") as handle:
+        known = {f"{int(row['Page']):05d}.html": row for row in csv.DictReader(handle)}
     with tarfile.open(archive) as tar:
         members = {m.name[-10:]: m for m in tar.getmembers() if re.search(r"(?:^|/)\d{5}\.html$", m.name)}
         if set(members) != set(known):
-            raise ValueError("the archive does not hold the pages of manifest.json")
+            raise ValueError("the archive does not hold the pages of pages.csv")
         for name, member in sorted(members.items()):
             data = tar.extractfile(member).read()
-            if hashlib.sha256(data).hexdigest() != known[name]["sha256"]:
-                raise ValueError(f"{name} differs from manifest.json")
+            if hashlib.sha256(data).hexdigest() != known[name]["SHA256"]:
+                raise ValueError(f"{name} differs from pages.csv")
             text = data.decode("utf-8")
             begin = text.index(START) + len(START) + 2
             number = 0
@@ -45,8 +46,8 @@ def cut_pages(archive: Path):
                 if part.startswith("<entry>"):
                     number += 1
                     yield int(name[:5]), number, part.split("</div>", 1)[0].strip()
-            if number != known[name]["headwords"]:
-                raise ValueError(f"{name}: {number} articles, manifest.json counts {known[name]['headwords']}")
+            if number != int(known[name]["Entries"]):
+                raise ValueError(f"{name}: {number} articles, pages.csv counts {known[name]['Entries']}")
 
 
 def articles(path: Path = ARTICLES):

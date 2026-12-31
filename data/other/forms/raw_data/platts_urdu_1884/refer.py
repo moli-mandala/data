@@ -20,7 +20,7 @@ BETWEEN = re.compile(r"\s*(?:,|;|&|and|or|=|\?|\(\?\)|&c\.?)*\s*(?:(?:,|;)?\s*(?
 SEEN = re.compile(r"\s*(?:,|;)?\s*(?:&c\.,?\s*)?(?:\{i:)?q\.?\s?(?:q\.?\s?)?v\.?\}?")
 UNDER = re.compile(r"\s*,?\s*(?:s\.?\s?[vr]\.|under)\s*")
 
-QUALITY = (r"(?:(?:(?:[Aa]n?|[Tt]he|another|emphatic|poetical|incorrect|prob|evidently|merely|perhaps|dialec(?:t(?:ic)?)?|poet|old|Old|obs|Braj|Brij|Dakh|vulg|pop|rustic|local|prov|Panj|"
+QUALITY = (r"(?:(?:(?:[Aa]n?|[Tt]he|another|emphatic|poetical|incorrect|prob|evidently|merely|perhaps|dial(?:ec(?:t(?:ic)?)?)?|poet|old|Old|obs|Braj|Brij|Dakh|vulg|pop|rustic|local|prov|Panj|"
            r"Prk|H|P|arab|Hind[īi]|Hindī|Hind|com|less com|rare|colloq|emphat|obl|orig|prop|more prop|fuller|longer|older|redupl|contracted|format|"
            r"the com|corr|incorr?|in|Urd[uū]|[A-Z]\w+)\b\.?,?\s*(?:\((?:or|and)[^()]*\)\s*)?(?:and|or|but|,|&)?\s*)*)")
 KINDS = [
@@ -36,12 +36,12 @@ KINDS = [
     ("corruption", re.compile(r"(?:prob\.\s)?a\s(?:mistake|mistranscription)\sfor\s+")),
     ("contraction", re.compile(rf"{QUALITY}[Cc]ontr(?:ac(?:t(?:ion|ed)?)?)?\.?\s*(?:\([^()]*\)\s*)?(?:forms?\s+)?(?:of|for|from|fr\.)\s+")),
     ("intensive", re.compile(r"[Ii]ntens(?:ives?)?\.?\s*(?:(?:forms? )?of)?\s*,?\s*(?:and|&)?\s*=?\s*")),
-    ("same", re.compile(rf"{QUALITY}(?:(?:dialec|corr|or|rustic)\.?\s)*(?:forms?|var(?:iety|iant|\.)?)\s+(?:of|for)\s*,?\s*(?:the\s+pron\.\s+)?(?:and|&)?\s*=?\s*")),
+    ("same", re.compile(rf"{QUALITY}(?:(?:dialec|corr|or|rustic)\.?\s)*(?:forms?|var(?:iety|iant|s?\.)?)\s+(?:of|for)\s*,?\s*(?:the\s+pron\.\s+)?(?:and|&)?\s*=?\s*")),
     ("feminine", re.compile(r"[Ff]em\.\s*of\s+")),
     ("diminutive", re.compile(r"[Dd]im(?:in)?\.\s*(?:of|fr\.)\s+")),
     ("plural", re.compile(r"(?:;\s)?(?:A\s|a\s)?(?:format\.\s+|[Ii]rreg\.\s)?(?:Ar\.\s|Braj\.?\s)?[Pp]l(?:ur)?\.\s*of\s+(?:the\s)?")),
     ("same", re.compile(rf"{QUALITY}(?:\{{i:)?i\.\s?q\.\}}?\s*")),
-    ("same", re.compile(rf"(?:of,?\s+(?:and|&)\s*)?{QUALITY}(?:forms?,?\s*)?=\s*(?:the\s+)?")),
+    ("same", re.compile(rf"(?:of,?\s+(?:and|&)\s*)?{QUALITY}(?:(?:forms?|var\.),?\s*)?=\s*(?:the\s+)?")),
     ("same", re.compile(r"(?:[Pp]rop|more prop|more com|vulg|pop|com|poet|dialec|rustic|local|used for|used (?:only )?in comp\. for|for)\.?,?\s+(?:for\s+)?(?=(?:[A-Z]\.\s)?\{)")),
     ("form", re.compile(r"[Oo]f\s+")),
 ]

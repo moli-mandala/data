@@ -107,7 +107,8 @@ ATOM = (
     r"|(?:past\.?|perf\.?|imperf\.?|pres\.?)?\s?conj\.\s?part\.?"
     r"|conjn?\.?|(?:[Ii]nter|[Ii]nt)j\.?"
     r"|prep\.?|preposn\.|postposn\.?|postpos\.?|post-pos\.?|postpn\.?|postp\.?"
-    r"|(?:pers|poss|rel|correl|corel|interrog|indef|dem|demons|demonst|demonstr|emphat|refl|reflex|recip|def|neg|num|pronom|pron|ord|card|imperat|aor|coll|prox|remote)"
+    r"|interrog\.\s(?:and|&)\srel\.\spronoun|(?:neg|priv)\.(?:\s(?:or|and|&)\s(?:neg|priv)\.)?\s(?:particle|part\b\.?|adv\b\.?)|act\.\s(?:&|and)\spass\.\spart\b\.?|ablat\.\spostpn\."
+    r"|(?:pers|poss|rel|correl|corel|interrog|indef|dem|demons|demonst|demonstr|disjunc|emphat|refl|reflex|recip|def|neg|num|pronom|pron|ord|card|imperat|aor|coll|prox|remote)"
     r"\.?\s(?:&\s)?(?:pron|adj|adv|num|particle|part|n|numb|v|art)\b\.?(?:\s?adj\b\.?)?"
     r"|pron\.?(?:\s(?:adj|adv|emphat|dem|obl|pers|poss|rel|interrog|indef|refl)\b\.?)?"
     r"|num\.|numeral|ord\.|card\."
@@ -117,7 +118,7 @@ ATOM = (
     r"|inf\.\s?(?:n\.)?|gerund|n\. of (?:ag|agent|unity|instr|place|time)\.?"
     r"|prop\.\s?n\b\.?|n\. prop\.?"
     r"|(?:adj|adv|dim|poss|pers|nom|abstr|subst)\.\s?(?:aff|suff)(?:ix)?\b\.?"
-    r"|suffix|suff\.?|affix|aff\.?|(?:insep\.\s)?(?:prefix|pref\.)|insep\.\s(?:prep|part|particle)\b\.?"
+    r"|suffix|suff\.?|affix|aff\.?|(?:insep\.\s)?(?:prefix|pref\.)|insep\.\s(?:prep|part|particle|conj)\b\.?"
     r"|imperat\.|imper\.|verb|rt\.(?=,)"
     r"|[mfn]\.(?=\s?[,&(⟪]|\s(?:pl|dual)\b|\s?adj\b|\s\{i:Lit|$)"
     r")(?![a-z])"
@@ -280,7 +281,7 @@ FORM = re.compile(r"\{i:([^{}]*)\}")
 ENDING = re.compile(r"(-?)\{i:([^{}]*)\}")
 LATIN = re.compile(r"\{i:(?:[A-Z][a-z]+(?: [a-z]+)?|Lit[^{}]*)[.,]?\}")      # a plant or animal, not a compound
 LINK = re.compile(
-    r"\s*(?P<link>(?:,|;)?\s*(?:or|and|&|vulg\.(?: also)?|or vulg\.|corr\.|incorr?\.|pop\.|"
+    r"\s*(?P<link>(?:,|;)?\s*(?:or|and|&|(?:(?:or|and) )?vulg\.(?: also| or corr\.)?|contrac\.|corr\.|incorr?\.|pop\.|"
     r"(?:or\s)?\((?:vulg|dialec|corr|rustic|poet|local|prov|old H|colloq|intens|by contrac|corr\. or dialec)\.?\)"
     r"|and also|also|commonly|generally|prop\.|(?:or|and) [HPAT]\.)?)\s*"
     r"(?P<paren>\((?:or|and|vulg\.|also|commonly|corr\.|pop\.|prop\.|or vulg\.|generally|incorr?\.)?\s*)?(?P<tail>(?<=[\w,;.)]\s)-)?(?=\{i:)"

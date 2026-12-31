@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import csv
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -23,7 +24,8 @@ from parse import ITEM, Sub, plain
 from scripts import arab_key, roman_arab_key, single
 from spelling import INDIC, PERSO
 
-ROOT = Path(__file__).resolve().parents[5]
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[4]
 PROFILES = {INDIC: "platts-urdu", PERSO: "platts-urdu-persoarabic"}
 LIMIT, LIMIT_COMPOUND = 80, 70                 # length of a short meaning
 
@@ -269,84 +271,25 @@ BY_HAND = {
     "platts1884:p1120:e009": ("same", ["nāʼū"], []),         # "See nāʼī", but no such article follows
     "platts1884:p0412:e009": ("same", ["platts1884:p0394:e017"], []),
     "platts1884:p0077:e009": ("compound", [], []),           # "= alag karnā" is no spelling of it
+    "platts1884:p0107:e012": ("same", ["oṭal"], []),         # "per met. for oṭal"
+    "platts1884:p0822:e003": ("same", ["platts1884:p0797:e028"], []),
+    # "= se": the postposition, not the oblique case of sā
+    "platts1884:p0350:e015": ("same", ["platts1884:p0708:e010"], []),
+    "platts1884:p0353:e008": ("same", ["te", "platts1884:p0708:e010"], []),
+    "platts1884:p0690:e030": ("same", ["platts1884:p0708:e010", "platts1884:p0701:e011"], []),
+    "platts1884:p0701:e011": ("same", ["platts1884:p0708:e010"], []),
+    "platts1884:p0709:e036": ("same", ["platts1884:p0708:e010"], []),
+    "platts1884:p0713:e007": ("same", ["platts1884:p0708:e010"], []),
+    "platts1884:p1236:e026": ("same", ["platts1884:p0708:e010"], []),
+    "platts1884:p0708:e012": ("form", ["platts1884:p0621:e003"], []),
+    "platts1884:p0153:e050": ("form", ["platts1884:p0152:e001"], []),        # baṛoṅ, under baṛā
+    "platts1884:p0353:e019": ("same", ["platts1884:p0350:e014"], []),
+    "platts1884:p0865:e063": ("same", ["koʼī"], []),
+    "platts1884:p1163:e038": ("same", ["platts1884:p1109:e037"], []),
+    "platts1884:p1179:e020": ("same", ["vi-pat"], []),
+    "platts1884:p1236:e006": ("same", ["platts1884:p1213:e002"], []),
+    "platts1884:p1239:e030": ("same", ["platts1884:p1242:e028"], []),
 }
-# short meanings that the rules do not find
-MEANINGS = {
-    "platts1884:p0394:e016": "diminutive of juwārā 'maize' and juʼār 'Indian millet'",
-    "platts1884:p0705:e027": "pleasing; beautifying, embellishment, decoration, ornament, garniture",
-    "platts1884:p1120:e009": "a barber; like (unto, -kī), resembling; after the manner (of, -kī)",
-    "platts1884:p1162:e024": "a barber",
-    "platts1884:p1190:e035": "on this side (of); near; below; for, for the sake (of)",
-    "platts1884:p0308:e023": "he is blessed; hallowed; greatly to be magnified",
-    "platts1884:p0744:e009": "hundreds (of times, &c.); many, a great many; by hundreds",
-    "platts1884:p1081:e048": "in, into; me (oblique case)",
-    "platts1884:p1236:e037": "of (postposition of the genitive in Mārwārī)",
-    "platts1884:p1240:e038": "be you; see that you be",
-    "platts1884:p1144:e001": "we seek protection or preservation (by), we seek or take refuge (with)",
-    "platts1884:p0011:e011": "the right side or half of the body, the right; opposite, contrary",
-    "platts1884:p0022:e035": "letting land on lease, letting a house, &c. on rent or hire",
-    "platts1884:p0023:e026": "deserted, desolate, cheerless, gloomy; ruiner, destroyer",
-    "platts1884:p0040:e049": "watery, moist; weak",
-    "platts1884:p0076:e019": "am I not?",
-    "platts1884:p0076:e042": "covered with marks like the letter alif (cloth, &c.)",
-    "platts1884:p0077:e035": "the title and the opening words of Sūra 94 of the Qorʼān",
-    "platts1884:p0078:e013": "plum, prune",
-    "platts1884:p0079:e027": "this",
-    "platts1884:p0058:e054": "Āṣaf (a proper name)",
-    "platts1884:p0123:e006": "gardens, orchards",
-    "platts1884:p0143:e007": "pudenda fœminæ, vulva",
-    "platts1884:p0151:e060": "pudenda fœminæ",
-    "platts1884:p0163:e006": "pudenda fœminæ",
-    "platts1884:p0225:e042": "ora vulvæ",
-    "platts1884:p0419:e005": "a form of Durgā",
-    "platts1884:p0490:e039": "having a husband",
-    "platts1884:p0768:e032": "deep, profound, abstruse; considerate, thoughtful",
-    "platts1884:p0778:e014": "pudendum tum maris tum fœminæ",
-    "platts1884:p0794:e014": "a ḥuqqa",
-    "platts1884:p0780:e018": "selling; one who sells, seller, vendor",
-    "platts1884:p0984:e022": "me, to me",
-    "platts1884:p0996:e023": "fried in a pan",
-    "platts1884:p1218:e041": "was",
-    "platts1884:p1220:e001": "she was",
-    "platts1884:p1242:e030": "a pagoda (a gold coin of Southern India, worth about eight shillings)",
-    "platts1884:p1243:e030": "he (she, or it) is; he (she, or it) may be",
-    "platts1884:p0435:e031:compound:19": "the ruddy goose, commonly called the Brāhmanī goose",
-    "platts1884:p0555:e030:compound:1": "a Hindū festival celebrated on the day of the new moon of Kārttik",
-    "platts1884:p1114:e015:compound:1": "to cause to disappear; to cause to perish, destroy",
-    "platts1884:p0072:e026:compound:1": "that portion of the ḵẖarīf crop which is gathered in the month Aghan",
-    "platts1884:p0981:e003:compound:1": "a species of egg-plant, Solanum diffusum, and its fruit",
-    "platts1884:p0420:e026:compound:1": "land irrigated from wells",
-    "platts1884:p0461:e015:compound:1": "to walk with the legs far apart",
-    "platts1884:p0974:e027:compound:1": "a miser, niggard; one who is slow in paying his debts",
-    "platts1884:p0082:e044:compound:2": "security and tranquillity",
-    "platts1884:p0132:e047": "assembled",
-    "platts1884:p0347:e001": "of or from him",
-    "platts1884:p0390:e005:compound:1": "of whom, whose",
-    "platts1884:p1235:e009:compound:1": "ours too, ours also",
-    "platts1884:p1240:e010:compound:2": "in that very place, in the very same place",
-    "platts1884:p1251:e022": "one even",
-    "platts1884:p1252:e040": "this name",
-    "platts1884:p1252:e047": "or not",
-    "platts1884:p0003:e015": "the first of eight words comprising the letters of the Arabic alphabet; the alphabet",
-    "platts1884:p0011:e070": "one's self (used only in the accusative)",
-    "platts1884:p0012:e013": "one's self (used only in the accusative)",
-    "platts1884:p0031:e004": "half (used in compounds)",
-    "platts1884:p0033:e052": "half (used in compounds)",
-    "platts1884:p0065:e030": "of him, her, it, that (rustic for us-kā)",
-    "platts1884:p0065:e033": "of him, her, it, this (rustic for is-kā)",
-    "platts1884:p0065:e034": "him, her, it, this; to him, her, it, this (rustic for ise, is-ko)",
-    "platts1884:p0065:e035": "him, her, it, that; to him, her, it, that (rustic for use, us-ko)",
-    "platts1884:p0084:e010": "interjection of interrogation, anger, reproach, contempt",
-    "platts1884:p0108:e003": "interjection of interrogation, anger, peevishness, contempt",
-    "platts1884:p0228:e062": "sent (perf. part. of paṭhānā)",
-    "platts1884:p0284:e006": "relating to a father's sister (used only in compounds)",
-    "platts1884:p0416:e001": "the eighth letter of the Hindūstānī, and the twentieth letter of the Nāgarī alphabet",
-}
-
-
-# word classes that are not printed: naʻūẕu is an Arabic verb form, "1st pers. pl. of aor."
-TAGS = {"platts1884:p1144:e001": ["verb", "pl"], "platts1884:p0084:e010": ["interj"], "platts1884:p0108:e003": ["interj"]}
-
 # articles that only refer to other words, though the rules read a meaning in them
 NO_MEANING = {
     "platts1884:p0039:e033", "platts1884:p0051:e040", "platts1884:p0135:e049", "platts1884:p0292:e038",
@@ -360,8 +303,16 @@ NO_MEANING = {
     "platts1884:p0216:e047", "platts1884:p0252:e030", "platts1884:p0252:e032", "platts1884:p0920:e028",
     "platts1884:p1158:e010", "platts1884:p1229:e008", "platts1884:p0272:e029:compound:1", "platts1884:p0168:e024:compound:1",
     "platts1884:p0572:e026:compound:1", "platts1884:p0872:e042:compound:1", "platts1884:p0960:e028:compound:1",
-    "platts1884:p1114:e015:compound:1", "platts1884:p0019:e033", "platts1884:p0558:e039", "platts1884:p0851:e008",
+    "platts1884:p1114:e015:compound:1", "platts1884:p0019:e033", "platts1884:p0558:e039", "platts1884:p0851:e008", "platts1884:p0107:e012",
+    "platts1884:p0822:e003", "platts1884:p0353:e019", "platts1884:p0865:e063", "platts1884:p1111:e022", "platts1884:p1163:e038",
+    "platts1884:p1179:e020",
 }
+
+
+def by_hand() -> list[dict]:
+    """Short meanings, and tags of word classes that are not printed, for words that the rules read badly: pronouns, affixes …"""
+    with (HERE / "meanings_by_hand.csv").open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
 
 
 def first_senses(gloss: str, limit: int) -> str:
@@ -433,10 +384,12 @@ class Dictionary:
         everything = {e.key: e for e in self.everything()}
         for key in NO_MEANING:
             everything[key].gloss = ""
-        for key, gloss in MEANINGS.items():
-            everything[key].gloss = gloss
-        for key, tags in TAGS.items():
-            everything[key].tags = tags
+        for row in by_hand():
+            entry = everything[f"platts1884:{row['Entry']}"]
+            if entry.form != row["Headword"]:
+                raise ValueError(f"meanings_by_hand.csv: {row['Entry']} is {entry.form}, not {row['Headword']}")
+            entry.gloss = row["Gloss"] or entry.gloss
+            entry.tags = row["Tags"].split() or entry.tags
         self.heads, self.subs = Index(), Index()
         for entry in self.entries:
             for word in entry.spellings:
@@ -751,7 +704,10 @@ class Dictionary:
             if not entry.variant_of and not entry.sub:
                 said = [r for r, _f in plan if r.kind in {"same", "corruption", "contraction"}]
                 if said:
-                    entry.notes.append("; ".join(dict.fromkeys(tidy_reference(r.raw or "") for r in said if r.raw)))
+                    entry.notes.append("; ".join(dict.fromkeys(tidy_reference(r.raw) if r.raw else self.named_by_hand(r) for r in said)))
+
+    def named_by_hand(self, reference: refer.Reference) -> str:
+        return "= " + " or ".join(self.by_key(w).form if w.startswith("platts1884:") else w for w, _d, _a in reference.targets)
 
     def source(self, entry: Entry, word: relate.Word, relation: relate.Relation, first: bool = True) -> list[Entry]:
         """The headwords that a bracket can mean by one word."""

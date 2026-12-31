@@ -1,0 +1,17 @@
+file: 20261231-platts-urdu-persoarabic.csv
+defaults:
+  transcription:
+    profile: platts-urdu-persoarabic
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 123
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/platts_urdu_1884/import_source.py, --install]
+    note: >-
+      Writes both files of Platts's dictionary, 20261231-platts-urdu.csv and
+      20261231-platts-urdu-persoarabic.csv, which differ in their sound profile. Needs the real
+      cldf/forms.csv and cldf/edges.csv, because the links reuse CDIAL's Hindi words. The citation key
+      platts1884 is declared in no file: donor rows of other sources use it too.

@@ -33,7 +33,8 @@ def table(indic: bool) -> dict[str, str]:
         for stop, to in (("kh", "kʰ"), ("k", "k"), ("gh", "gʰ"), ("g", "g")):
             rules[v + "ṅ" + stop] = VOWELS[v] + "ŋ" + to
         rules[v + "ṅg̠"] = VOWELS[v] + "ŋɣ"
-    rules.update({"jṅ": "jñ", "jṅʼ": "jñʼ", "hṅg": "hŋg", "hṅd": "hnd"})      # vijṅān, mahṅgā, měhṅdī
+    # vijṅān, mahṅgā, měhṅdī, lahṅḍā, lahṅṛā
+    rules.update({"jṅ": "jñ", "jṅʼ": "jñʼ", "hṅg": "hŋg", "hṅd": "hnd", "hṅḍ": "hṇḍ", "hṅṛ": "hṇṛ"})
     for c in ("ćh", "ṭh", "ḍh", "ph", "kh", "gh", "ṛh"):        # never two sounds in Persian or Arabic words
         rules[c] = {**STOPS, "ṛ": "ṛ"}[c[:-1]] + "ʰ"
     if indic:
@@ -44,6 +45,7 @@ def table(indic: bool) -> dict[str, str]:
             for c in group:
                 rules["n" + c] = nasal + STOPS[c]
                 rules["n" + c + "h"] = nasal + STOPS[c] + "ʰ"
+        rules["ng̠"] = "nɣ"                           # not n + g with a line under nothing
     # hamza: silent between vowels, kept beside a consonant
     rules["ʼ"] = ""
     for c in [*CONS, "sh"]:
