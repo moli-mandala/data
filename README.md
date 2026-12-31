@@ -272,6 +272,11 @@ form, citation, and four obsolete DEDR slots for which no defensible head is ava
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
 The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
 
+Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
+but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
+words that it does apply to were read one by one and are `borrowed` rows in `data/cdial/etymologies.csv`,
+quoting Turner; `Status=uncertain` marks those that he questions ("← H.?", "prob. ← Sk.").
+
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
 legacy numbers require an explicit reviewed row in `data/cross-family-comparison-overrides.csv`.

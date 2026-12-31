@@ -492,7 +492,7 @@ def rewrite_graph_file(path: Path, columns: tuple[str, ...], mapping: dict[str, 
     write_rows(path, fields, rows)
 
 
-ACCEPTED = {"accepted", "yes", "active"}
+ACCEPTED = overlay.ACCEPTED
 REJECTED = {"rejected", "no"}
 
 
@@ -575,6 +575,9 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
             raise ValueError(f"unsupported assignment kind {assignment.get('Kind')!r} for {form_id}")
         if not re.fullmatch(r"[1-9]\d*", assignment.get("Rank", "1")):
             raise ValueError(f"bad assignment rank {assignment.get('Rank')!r} for {form_id}")
+        if status == "uncertain" and assignment.get("Rank", "1") != "1":
+            raise ValueError(f"uncertain assignment for {form_id} is not rank 1; "
+                             "a lower rank is a hypothesis already")
         pos = assignment.get("Pos", "")
         if assignment.get("Kind") == "component":
             if not re.fullmatch(r"[1-9]\d*", pos):
@@ -602,7 +605,7 @@ def apply_assignments(
 ) -> int:
     """Patch the curated overlay into cldf/edges.csv (rank-1 upserts replace the accepted
     etymology; rank≥2 upserts add hypotheses; rejected rows delete generated non-primary edges).
-    A form gaining a rank-1 edge stops being `unlinked`."""
+    A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form."""
     fields, edges = read_rows(edges_path)
     if not fields:
         raise ValueError(f"{edges_path} missing — run unify_cldf.py first")
@@ -636,6 +639,9 @@ def apply_assignments(
                 by_pair[(form_id, etymon_id)] = [e for e in group if e["Rank"] == "1"]
                 changed += len(doomed)
             continue
+        if status == "uncertain":
+            form = by_form[form_id]
+            form["Tags"] = " ".join(dict.fromkeys([*form.get("Tags", "").split(), "uncertain"]))
         if kind in {"derived", "component"}:
             # Derivations are non-attestation edges, so do not put them in the
             # reflex/loan rank-1 index or replace an unrelated ancestry edge.

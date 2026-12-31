@@ -44,7 +44,7 @@ SUMMARY = ROOT / "data/other/forms/raw_data/20260820-neojambu-etymology-restorat
 
 ASSIGNMENT_FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes"]
 RESTORED_NOTE = "Restored from legacy NeoJambu origin_lemma_id"
-ACCEPTED_STATUSES = {"accepted", "yes", "active"}
+ACCEPTED_STATUSES = overlay.ACCEPTED
 AUDIT_FIELDS = [
     "Status", "Legacy_Form_ID", "Legacy_Etymon_ID", "Resolved_Form_ID",
     "Resolved_Etymon_ID", "Form_Resolution", "Etymon_Resolution", "References",
