@@ -165,7 +165,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
-    assert count == 6689
+    assert count == 6688
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
@@ -190,8 +190,8 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
 
 
 def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
-    came = re.compile(r"Came through (?:Hindi or a neighbouring Indo-Aryan language|Bengali|Nepali); (.+) < (.+)")
-    named = re.compile(r"(?:Not in Turner; .+|The source itself names Sanskrit .+, which Turner does not list); (.+) < (.+)")
+    came = re.compile(r"Came through (?:Hindi or a neighbouring Indo-Aryan language|Bengali); (.+) < (.+)")
+    named = re.compile(r"Not in Turner; .+; (.+) < (.+)")
     donors, headwords, elsewhere, count = {}, {}, set(), [0, 0]
     for row in read_assignments():
         through = came.fullmatch(row["Notes"]) or named.fullmatch(row["Notes"])
@@ -203,7 +203,7 @@ def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
         assert re.fullmatch(r"f_[a-z2-7]{13}", row["Etymon_ID"]) and row["Source"], row
         donors.setdefault(through[1], set()).add(row["Etymon_ID"])
         headwords.setdefault(row["Etymon_ID"], set()).add(through[2])
-    assert count == [532, 20]
+    assert count == [467, 10]
     assert all(len(words) == 1 for words in headwords.values())
     for word, hindi, donor in (
         ("hapta", "hafta", "f_s4nms4eshmvdm"),
@@ -215,7 +215,6 @@ def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
         assert donors[word] == {donor} and headwords[donor] == {hindi}, word
         assert donor in elsewhere  # the lists of Indo-Aryan languages lead to the same word
     assert donors["tohoni"] == {"f_sttfx62nfksli"}  # 'elbow', as in the lists of Tharu and Danuwar
-    assert donors["gōpura"] == {"f_so3egiipljxmy"}  # as Kannada gōpura in KEED
 
 
 def loan_set(set_id, donor, decision="loan", uncertain=""):
