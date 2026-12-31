@@ -645,8 +645,21 @@ to Ali and Kobayashi's 2024 *Brahui Texts* (minor revision, 2025) into
 `data/other/forms/20260813-ali-kobayashi-brahui.csv`. The importer reads the PDF's two-column
 Unicode text layer without OCR, using bold spans to separate headwords from grammatical labels
 and definitions. It retains the source transcription in `Phonemic`, printed page locators,
-loan-language labels, and the three entries explicitly marked Rakhshān. Parse decisions are
-preserved in `data/other/forms/raw_data/20260813-ali-kobayashi-brahui-audit.csv`.
+loan-language labels, and the three entries explicitly marked Rakhshān.
+
+`data/other/forms/raw_data/20260813-ali-kobayashi-brahui-audit.csv` keeps every definition as
+printed, and `--from-audit` reads the glossary again without the PDF:
+
+- The label of the word class (`n.`, `vt.`) is a tag and not part of the meaning.
+- Interlinear labels are written out: *bas* `come.PST.3SG (bann-ing)` means 'to come' and is the
+  third person singular past of *bann-ing*, a variant of that verb. *de-as* `day-IDF` is 'day',
+  indefinite.
+- A bracket that names another spelling (*ame* `that (hamo)`) makes the word a variant of that one
+  if it has an article of its own, and is a `cf.` note otherwise. Between homonyms the shared
+  meaning decides. `OTHER_ROOT` lists the references to a word of another root (*et* 'give!' to
+  *tin-ing*), `CORRECTED` the few definitions that the text layer cut or that name a second form.
+- Homonyms stay apart (`identity.dedupe_by_entry_key`): *nan* is 'night' and 'we', *sī* is
+  'butter' and '30'.
 
 #### Thari thesis vocabulary
 
