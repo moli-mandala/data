@@ -134,7 +134,9 @@ of `assign_form_ids.py`: it links the words to the donor as `borrowed`, redirect
 moves the article's text to the donor's page. The same step turns any other link that would make a
 Dravidian word inherited from Indo-Aryan into a loan. A single loanword in an otherwise Dravidian
 DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDIAL lacks the word
-that DEDR names as its donor, that donor is in the same donor file.
+that DEDR names as its donor, that donor is in the same donor file. If DEDR only calls the loan
+probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
+all the same, and it gets the tag `uncertain`.
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
