@@ -11,6 +11,9 @@ compiled integration and browser QA are still pending.
 
 This is a CLDF database for the Jambu application, containing historical linguistic data for many languages of South Asia. It also contains the underlying raw data and scripts used to produce/update the CLDF database.
 
+Sources we want but don't have yet, including the ones that need a library scan, are listed in
+[`WANTED_SOURCES.md`](WANTED_SOURCES.md).
+
 Peterson et al. (2024), Appendix 1, adds 246 Odisha Turi forms to the source
 inputs, extending a language with only 23 rows in the pre-ingest compiled data.
 The [source package](data/other/forms/raw_data/peterson_turi_2024/README.md)
