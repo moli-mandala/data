@@ -1494,6 +1494,21 @@ sources retain original transcription and segmented IPA separately. Source
 cognate sets and loan labels are preserved without guessed etymological parents.
 See `source_checklists/20260911-ia-dravidian-review.md` for scope and validation.
 
+### Telugu dialect dictionary of farming (*Māṇḍalika Vṛttipadakōśam* 1, 1974)
+
+`data/other/forms/20261231-krishnamurti-vpk-agriculture.csv` has 12,171 rows from the 9,421 entries of
+Bhadriraju Krishnamurti's dialect dictionary of Telugu farming words, which DEDR quotes as VPK. Each word
+is tagged with the villages where it was heard in 1958 and 1959; the 121 survey points are new dialects in
+`cldf/dialects.csv`. The text was read from two scans on archive.org with a Telugu recogniser trained on the
+book, and checked against its index and the page images. The meanings are short English translations of the
+Telugu definitions, made for Jambu. The book is in copyright, so the definitions and the page images are not
+in this repository. 820 words are linked to DEDR and DBIA entries that were chosen by hand, and 95 loans to
+their donor in Turner's dictionary. Four pages are missing from both scans. Regenerate with
+`make ingest SOURCE=20261231-krishnamurti-vpk-agriculture`. The
+[package notes](data/other/forms/raw_data/vpk_agriculture_1974/README.md) describe the reading, the villages
+and the links, and the [review record](source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) has
+the build and the checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
