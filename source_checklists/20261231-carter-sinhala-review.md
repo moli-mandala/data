@@ -9,7 +9,7 @@ this is the review.
 | Source | Charles Carter, *A Sinhalese–English Dictionary*, Colombo: Baptist Missionary Society, 1924, 806 pages; the digital edition of the Digital South Asia Library (DSAL), copied on 2026-12-31. No other scan or text of the book was found online |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `carter1924` |
-| Installed | `data/other/forms/20261231-carter-sinhala.csv` (63,636 rows) and `.yaml`, `append_order` 136 |
+| Installed | `data/other/forms/20261231-carter-sinhala.csv` (63,640 rows) and `.yaml`, `append_order` 136 |
 | Package | `data/other/forms/raw_data/carter_sinhala_1924/` |
 | Profile | `conversion/carter-sinhala.txt`, new |
 | Tests | `tests/test_carter_sinhala_1924.py` |
@@ -30,27 +30,30 @@ add 29 that DSAL runs together with another one or leaves out, which gives 56,93
 
 | rows | |
 |---|---:|
-| inherited, linked to CDIAL | 2,950 |
-| borrowed, linked to CDIAL | 218 |
-| variants of another article | 1,557 |
+| inherited, linked to CDIAL | 2,948 |
+| borrowed, linked to CDIAL | 221 |
+| variants of another article | 1,559 |
 | derived from another article | 827 |
-| further spellings in the same heading | 6,811 |
-| all | 63,636 |
+| further spellings in the same heading | 6,815 |
+| all | 63,640 |
 
-1,082 rows are tagged as loanwords: Pali 299, Portuguese 206, Tamil 197, English 162, Dutch 123, Sanskrit 102, Indo-Aryan 2,
+1,086 rows are tagged as loanwords: Pali 302, Portuguese 206, Tamil 199, English 162, Dutch 122, Sanskrit 102, Indo-Aryan 2,
 Dravidian 1, Malay 1 (14 rows name two languages, 3 none).
 
 ## Decisions to review
 
 - **The links to CDIAL are Jambu's.** Carter names a source word for few entries. A word is linked if Turner quotes the same
-  Sinhala word with the same meaning (3,009 articles, 845 of them read by hand) or if Carter names the source and one
+  Sinhala word with the same meaning (3,011 articles, 845 of them read by hand) or if Carter names the source and one
   headword fits (174). Similar words that CDIAL does not quote stay without a link.
-- **A loan in either book is a loan.** Turner lists 214 of these words among the inherited ones with a remark such as "← Pa.";
-  they are borrowed here (`turner-loans.tsv`). Where he writes "perhaps" or "or ← Pa.", the word stays where he puts it.
-- **The spelling follows the printed page**, not DSAL and not today's spelling. The exceptions are misprints: 146 headings
+- **A loan in either book is a loan.** Turner calls 218 of these words loans, nearly all of them with a remark such as "←
+  Pa." among the inherited words; they are borrowed here (`turner-loans.tsv`). Where he writes "perhaps" or "or ← Pa.", the
+  word stays where he puts it.
+- **The link stands on the word that Turner quotes.** In 131 headings with several words that is not the first one printed; it
+  is the first row here, and the others are its variants.
+- **The spelling follows the printed page**, not DSAL and not today's spelling. The exceptions are misprints: 150 headings
   where the book's alphabetical order, the meaning and the standard spelling all speak against the printed letter, and Sanskrit
   words in which only the book's *i* or *u* has the wrong length (listed below).
-- **Word classes** follow the print, except 45 where the label contradicts the entry's own meaning, such as "a." for 'to go
+- **Word classes** follow the print, except 46 where the label contradicts the entry's own meaning, such as "a." for 'to go
   about begging' (`class` in `repairs.tsv`).
 - **Sinhala synonyms** are not glosses and stay in the audit.
 - **Inflected forms** (past tense, verbal noun, plural) stay in the notes and have no row.
@@ -63,7 +66,7 @@ Dravidian 1, Malay 1 (14 rows name two languages, 3 none).
 
 - **Two line readers**, small networks trained on DSAL's text and the page images, each on every second page, read the pages of
   the other. On text held back they mistake 5 or 6 letters in 1,000. Every heading and every Sinhala word inside an article that
-  they read differently was weighed by program or looked at: 5,598 corrections in headings and 2,611 inside articles.
+  they read differently was weighed by program or looked at: 5,603 corrections in headings and 2,616 inside articles.
 - **Alphabetical order.** About 350 headings that stand out of order were read on the page image; 225 were slips, such as
   *vinaya* for *cīnaya* 'China'.
 - **Sanskrit.** Words one letter away from a headword of Monier-Williams with another meaning: 115 viewed, 59 corrected
@@ -71,8 +74,11 @@ Dravidian 1, Malay 1 (14 rows name two languages, 3 none).
 - **Width.** The printed width of all headings was compared with their letters and about 1,000 were viewed. This finds lost
   letters (*yodanavā* for *yodavanavā*) and headings that DSAL took from a neighbour.
 - **Vowel length** was read again from the picture of the single letter: 103 more headings corrected.
+- **Headings with several words** (6,252). DSAL often types a comma inside a compound or a dot for the comma between two
+  words, and leaves out the part that the book shortens in the second word (*annāsi·koṭuva, ·maḍuva, ·vatta* 'pinery'). About
+  1,300 that look unusual or that a reader reads differently were viewed, and about 135 corrected.
 - **Word classes.** A network read all 56,611 printed labels; the 473 that it doubts were viewed, and 195 slips of DSAL and
-  45 of the book corrected.
+  46 of the book corrected.
 - **English.** All pages were read a second time with Tesseract. 1,342 words were corrected, about 430 of them slips of the
   book itself. Where DSAL lacks the semicolon after a synonym, the two senses are kept apart (about 120 entries).
 - **Lost text.** Besides page 259, two articles (pp. 534 and 772) and five short ends of articles were missing in DSAL's text
@@ -132,6 +138,10 @@ same commit without it, which are the ones that main has committed since (byte f
 
 The whole test suite on these tables has 4,067 tests. 4 fail, and the same 4 fail on main's tables; none of them is about this
 source. Its own 104 tests pass. `make check-sources` and `profile_policy.py check` pass.
+
+The corrections of headings with several words, five of the loans and the order of the words in a heading came after that build.
+With them the stages that make words and links (`make forms`) were run again on main at `3ce26882`: all 63,640 rows arrive with
+their meanings and tags, and all 12,370 links lead where the installed file says.
 
 The committed tables lack this source until the next rebuild. `tests/test_source_checklists.py` would have failed for every
 new source until then, so it now checks a source that `manifest.json` does not list in its own files and in

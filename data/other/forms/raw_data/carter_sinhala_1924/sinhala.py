@@ -66,6 +66,7 @@ def clean(text: str) -> str:
     text = re.sub(ZWJ + "+", ZWJ, text)
     text = re.sub(f"(?<!{VIRAMA}){ZWJ}", "", text)
     text = re.sub(f"(?<!ර){VIRAMA}{ZWJ}(?![රය])|(?<=ර){VIRAMA}{ZWJ}(?![ක-ෆ])", VIRAMA, text)
+    text = nfc(text)  # ේ typed as ෙ and ් with a joiner between them
     text = text.replace(f"{VIRAMA}{ZWJ}රැ", f"{VIRAMA}{ZWJ}රු").replace(f"{VIRAMA}{ZWJ}රෑ", f"{VIRAMA}{ZWJ}රූ")
     text = re.sub(f"(ර{VIRAMA}{ZWJ}?)({DOUBLED})", rf"\1\2{VIRAMA}", text)
     text = re.sub(f"(ධූර{VIRAMA}{ZWJ}?ත|පූර{VIRAMA}{ZWJ}?ව){VIRAMA}(?=තාව|ව)", r"\1", text)
