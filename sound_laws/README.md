@@ -6,7 +6,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 
 | file | what |
 |---|---|
-| `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit and Hindi: the laws in their order, then the recurring exceptions |
+| `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
 | `exceptions.csv` | reasons for single words |
 
 `sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
@@ -40,7 +40,19 @@ is a remark.
 
 After `%irregular` come changes that some words show and others do not. They never apply by themselves. The page
 tries them only on a word that does not come out right. Their fields are name, languages, kind, reference and
-place: `after b-p`, `before b-p` or `instead of b-p`.
+place: `after b-p`, `before b-p` or `instead of b-p`. A place may name several laws, `after r-flap, r-flap-p`: the
+first one that the language has counts. If it has none of them, the order of the whole file decides: `before b-p` is
+then before the first law of the language that comes after `b-p` in the file. An exception `instead of b-p` without a
+line of its own gives a name and a kind to the words that do not follow `b-p`.
+
+An example `hásta > hātʰ` in the sentence below a name should come out like that in a language of the law, and is best
+a word that is attested. An intermediate form may stand between the two.
+
+## Another language
+
+A new language of a family needs three things: a `%lang` line, the laws, of which it shares many with its sisters
+already, and one line in `src/lib/laws/source.ts` of the site, which says how the dictionaries write its verbs. From
+which old ending a word continues, the page sees from the laws themselves.
 
 ## Reasons for exceptions
 
