@@ -227,7 +227,8 @@ class Rows:
             variant = kin(house(first.form, first.profile), form, bool(VULGAR.search(word.remark)))
             if not variant:
                 notes.append(f"= {first.form}")
-            own = [*class_tags(word.word_class), *(t for t in entry.tags if t in ("compound", "multiword-expression"))] if word.word_class else entry.tags
+            own = class_tags(word.word_class) if word.word_class else [t for t in entry.tags if t not in ("compound", "multiword-expression")]
+            own = [*own, word.joint] if word.joint else own
             new = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss,
                            Notes="; ".join(notes), Etymology=word.origin, Tags=" ".join(dict.fromkeys([*own, *tags])))
             self.relate(new, variant_of=entry.key if variant else "", parts=parts)

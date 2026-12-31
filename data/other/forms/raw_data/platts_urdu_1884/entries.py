@@ -17,7 +17,7 @@ import spelling
 from articles import Record, Spelling, groups
 from describe import Case, class_tags, senses, short_gloss
 from exceptions import SH_INDIC, SH_PERSO
-from lookup import Index, alike, bare, complete, fold, likeness, loose, same_letters, script_key
+from lookup import Index, alike, bare, complete, contained, fold, likeness, loose, same_letters, script_key
 from match import converter, shares
 from origins import NOT_ORIGIN, QUALITY
 from parse import ITEM, Sub, plain
@@ -151,7 +151,20 @@ IDEM = re.compile(r"\W*(?:Idem|\{i:[Ii]dem\.?\})(?=\W|$)")
 FORMS_ONLY = re.compile(r"\{i:[^{}]*\}(?:,?\s(?:or\s)?\{i:[^{}]*\})*(?:,\s(?:s\.\s?[mf]|adj|adv)\.)?;")
 
 
-def compound_entries(entry: Entry, case: Case) -> list[Entry]:
+def joint(form: str, origin: str, heads: list[Entry]) -> str:
+    """The tag of a form that has more in it than its headword: "compound", "multiword-expression", or "".
+
+    Platts also repeats the headword for another word class ("ćiknā, adj. … — ćiknā, s.m. Oil") and lists inflected forms.
+    """
+    if " " in form:
+        return "multiword-expression"
+    known = {fold(word.form) for head in heads for word in head.spellings}
+    form, own = fold(form), form
+    again = form in known or re.sub("iyān$", "ī", form) in known               # qufliyāṅ, plural of quflī
+    return "compound" if not again and ("-" in own or "+" in origin or len(form) >= min(map(len, known)) + 3) else ""
+
+
+def compound_entries(entry: Entry, heads: list[Entry], case: Case) -> list[Entry]:
     """The compounds and phrases of an article; those without a word class get no row (``word_class`` is empty)."""
     out: list[Entry] = []
     record, last = entry.record, None
@@ -177,11 +190,12 @@ def compound_entries(entry: Entry, case: Case) -> list[Entry]:
         new = Entry(f"{entry.key}:compound:{number}", record, forms, sub=sub, number=number)
         new.gloss = gloss
         said = origins.read(sub.marks, [w.form for w in forms], entry.form, compound=True)
-        new.tags = [*class_tags(sub.word_class), "multiword-expression" if " " in forms[0].form else "compound", *said.tags]
         new.etymology = "; ".join(said.etymology)
         new.notes = said.notes
-        for word in forms[1:]:
-            word.origin = said.others.get(word.form, "")
+        for word in forms:
+            word.origin = said.others.get(word.form, "") if word is not forms[0] else ""
+            word.joint = joint(word.form, word.origin or new.etymology, heads)
+        new.tags = [t for t in (*class_tags(sub.word_class), forms[0].joint, *said.tags) if t]
         new.derived_from = [entry]
         out.append(new)
     for new, following in reversed(list(zip(out, out[1:]))):       # "mahī-pāl; mahī-pati, s.m. A king"
@@ -380,7 +394,7 @@ class Dictionary:
                 entry.lead = joined[0]
         for entry in self.entries:
             if entry.lead in (None, entry):
-                entry.compounds = compound_entries(entry, self.case)
+                entry.compounds = compound_entries(entry, self.group(entry), self.case)
         everything = {e.key: e for e in self.everything()}
         for key in NO_MEANING:
             everything[key].gloss = ""
@@ -837,6 +851,19 @@ class Dictionary:
                     continue
                 seen[loose(new.form)].append(new)
 
+    def hang_compounds(self) -> None:
+        """A compound in the article of braced headwords hangs on the one it contains: ćiknā ghaṛā on ćiknā, not on ćikkaṇ."""
+        def holds(head: Entry, new: Entry) -> float:
+            return max(contained(new.form, word.form) for word in head.spellings)
+
+        for lead, members in self.members.items():
+            for new in lead.compounds if members[0] is lead else ():
+                head = max(members, key=lambda m: (holds(m, new), m is lead))
+                for entry in (new, new.merged_into) if new.merged_into else (new,):
+                    if head is not lead and lead in entry.derived_from and entry is not head and entry not in self.above(head):
+                        entry.derived_from = list(dict.fromkeys(head if e is lead else e for e in entry.derived_from))
+                        self.log["compound under another braced headword"] += 1
+
     def order_parts(self) -> None:
         """The parts of a compound in the order in which they stand in it."""
         for entry in self.everything():
@@ -882,6 +909,7 @@ class Dictionary:
         self.merge_compounds()
         self.hang_groups()
         self.read_origins()
+        self.hang_compounds()
         self.order_parts()
         self.name_neighbours()
         return self.entries

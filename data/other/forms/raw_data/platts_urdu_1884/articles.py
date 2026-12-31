@@ -29,6 +29,7 @@ class Spelling:
     word_class: str = ""            # if it is not that of the first spelling: "X, s.m., or Y, s.f."
     profile: str = ""               # the sound profile that reads it rightly
     origin: str = ""                # of a second form of a compound, how its parts are joined
+    joint: str = ""                 # of a form in an article: "compound", "multiword-expression", or "" for the headword again
 
 
 @dataclass(eq=False)

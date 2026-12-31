@@ -51,6 +51,19 @@ def bare(form: str) -> str:
     return re.sub(r"(.)\1+", r"\1", "".join(ch for ch in text if not unicodedata.combining(ch)))
 
 
+def contained(form: str, head: str) -> float:
+    """How much of a headword stands at the beginning of a compound, or of one of its words: 0 to 1."""
+    head, best = fold(head), 0.0
+    for place, part in enumerate((form, *re.split(r"[\s-]+", form)[1:])):
+        same = 0 if place == 0 else -0.01
+        for a, b in zip(fold(part), head):
+            if a != b:
+                break
+            same += 1
+        best = max(best, same / len(head) if head else 0)
+    return best
+
+
 PLACES = {**dict.fromkeys("kqxgɣ", "k"), **dict.fromkeys("cjzź", "c"), **dict.fromkeys("ṭḍtd", "t"),
           **dict.fromkeys("pbf", "p"), **dict.fromkeys("sś", "s"), **dict.fromkeys("nmṇñŋ", "n"), "r": "r", "l": "r"}
 # sounds that turn up as different consonants in spellings of one word: kīrā and kīṛā, bekh and bhesh …

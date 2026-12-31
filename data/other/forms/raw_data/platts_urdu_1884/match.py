@@ -200,11 +200,12 @@ class Cdial:
 
         ``named`` is the entry of the Sanskrit word that the source gives as the origin, if it does. It
         decides where the meanings do not: between homonyms, or when the two books word the meaning apart.
+        A word for which CDIAL prints no meaning is compared with the meanings of its whole article.
         """
         found = self.words.get((self.language, spelling(form)), [])
         if not found:
             return Match()
-        fitting = [w for w in found if not w.gloss or shares(meaning, w.gloss)]
+        fitting = [w for w in found if (shares(meaning, w.gloss) if w.gloss else self.supports(w.parent, meaning))]
         parents = {(w.parent, w.kind) for w in fitting}
         rule = "same word and meaning in CDIAL"
         if len(parents) > 1:                                 # a word with a meaning beats one without
