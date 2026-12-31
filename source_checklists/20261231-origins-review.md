@@ -1,12 +1,12 @@
 # Origins for the dictionaries added on 31 December 2026
 
 Seven Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
-Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 34,056 of
+Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 34,048 of
 their unlinked words an origin. The rows are in the etymology sidecars `data/other/forms/etymologies/<source>.csv`.
 
 | source | words | inherited | borrowed | derived | compounds | corrected |
 |---|---:|---:|---:|---:|---:|---:|
-| `20261231-callewaert-bhakti` | 28,262 | 16,956 | 7,649 | 243 | 3,414 | |
+| `20261231-callewaert-bhakti` | 28,254 | 16,676 | 7,921 | 243 | 3,414 | |
 | `20261231-sen-bengali` | 1,997 | 1,396 | 169 | 202 | 45 | 185 |
 | `20261231-turner-nepali` | 1,361 | 457 | 296 | 441 | 167 | |
 | `20261231-sircar-ieg` | 1,338 | 813 | 24 | 30 | 471 | |
@@ -29,16 +29,19 @@ were, except the 187 corrected ones and two in the Nepali importer's `editorial.
    were read 2 were wrong. Turner's articles decided between entries of the same spelling.
 3. **Inherited or borrowed.** What the book itself says comes first ("lw. Sk.", Sen's *tatsama*). Otherwise a
    word is a loan from Sanskrit if it keeps a sound that the inherited words of its language have lost or
-   changed (*nadī*, not *naī*), or if Turner's Nepali, Platts or Sen mark the same word as a loan. A word
-   that shows nothing of the kind is counted as inherited. `Notes` gives the reason, such as "a loan: keeps
+   changed (*nadī*, not *naī*), or if Turner's Nepali, Platts, Sen or McGregor mark the same word as a loan.
+   A word that shows nothing of the kind is counted as inherited. `Notes` gives the reason, such as "a loan: keeps
    d between vowels". On words that those books mark, the rule agrees with 93% (Turner), 83% (Platts) and
    81% (Sen).
 4. **Compounds** have a `component` link to each part, and only if every part has an entry. **Derivatives**
    whose base alone has an entry have a `derived` link.
 
 Sircar's Sanskrit words that are CDIAL headwords are `reflex`, as with the other Sanskrit sources. Pashto is
-Iranian, so an Indo-Aryan word there is always `borrowed`. 164 words are `uncertain`: 120 Nepali (mostly
-Turner's own "cf." and "perhaps"), 33 Pashto, 10 of Sircar's and one of Maniku's.
+Iranian, so an Indo-Aryan word there is always `borrowed`. 211 words are `uncertain`: 120 Nepali (mostly
+Turner's own "cf." and "perhaps"), 47 in the *Dictionary of Bhakti*, 33 Pashto, 10 of Sircar's and one of
+Maniku's. The 47 are forms of seven words on whose origin the dictionaries disagree: *kāni* 'respect',
+*lauṭi* 'to return', *kahā̃* 'where', *lekʰai* 'to consider', *kʰeha* 'dust', *ceṭaka* 'magic' and *lesi* 'to
+light a lamp'.
 
 ## Corrected links
 
@@ -65,6 +68,13 @@ Turner's own "cf." and "perhaps"), 33 Pashto, 10 of Sircar's and one of Maniku's
   against his articles. That changed the loan mark of about 370 words, such as *rīcʰa* 'bear' and *sīkʰa*
   'advice', which had been taken for loans because of the Sanskrit words that the book gives as their
   modern equivalents, and the entry of 39.
+- The same word had come out as a loan in one form and as inherited in another (*loga*, *loganʰi*). All such
+  groups were compared, and 239 words changed, so that only a sound in the form itself makes a difference.
+- R. S. McGregor's *Oxford Hindi–English Dictionary* (1993) covers Braj, Awadhi and early Hindi and says of
+  each word whether it is inherited or taken from Sanskrit. It has an article for about 20,500 of the 24,600
+  words of the *Dictionary of Bhakti* that have a single origin. The places where the two disagree on the
+  entry or on the loan mark were read: 226 words changed, mostly to loans, because they keep a final *ā*
+  (*mālā*), a *k* (*bālaka*) or *ai* (*bairāga*), and 8 lost their link.
 - All single links whose spelling is far from the headword were read once more. They are irregular forms
   such as participles.
 - A full build with these rows and one without were compared: see the pull request.
