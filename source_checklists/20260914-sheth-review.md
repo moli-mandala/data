@@ -1,5 +1,15 @@
 # Sheth integration review — 14 September 2026
 
+> **Later changes (31 December 2026).** The 10,137 articles that this review holds back are in now, as
+> `20261231-sheth-complex.csv`; see [their review](20261231-sheth-complex-review.md). That work also changes some of
+> what is said below:
+>
+> - The list of cited texts is complete. Its pages 10 and 11, which DDSA's front matter lacks, are in a scan of the
+>   second edition. 37,846 of the 42,118 rows name the texts they cite now, instead of 30,147.
+> - DDSA's page numbers are those of a printed edition, the second one of 1963.
+> - The rows of this first part are still not compared with the printed book. The mistakes in them that came up on the
+>   way are in the [package README](../data/other/forms/raw_data/sheth_2026/README.md) under "Not done".
+
 **A resolved subset is installed in shared inputs; the dictionary ingestion is
 not complete.** The full shared CLDF build/full test suite, unresolved article
 segmentation and auxiliary reference catalogue remain open. The app database has
