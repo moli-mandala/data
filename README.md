@@ -34,9 +34,9 @@ full compiled integration remains pending. See the
 [source package](data/other/forms/raw_data/nair_kani_2013/README.md) and
 [handoff checklist](source_checklists/20260927-nair-kani-source-stage.md).
 
-Before doing things, install dependencies in a fresh environment with `pip install -r requirements.txt` (with Python 3.9.12).
+Before doing things, install the locked environment with `uv sync --dev` (Python 3.12, see `pyproject.toml`).
 
-To recreate the CLDF database from raw data, just run `make parse` in root. To verify the output is valid CLDF, run `python -m pytest` in root folder.
+To recreate the CLDF database from raw data, just run `make parse` in root. To verify the output is valid CLDF, run `uv run pytest` in root folder.
 
 ### CLDF structure
 

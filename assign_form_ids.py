@@ -129,6 +129,11 @@ def write_rows(path: Path, fields: list[str], rows: list[dict[str, str]]) -> Non
         writer.writerows(rows)
 
 
+# DEDR numbers a few supplementary entries with a letter: d583A, d4896(a). Same shape as
+# ``unify_cldf.DEDR_PARAMETER_ID``.
+DEDR_ENTRY_ID = re.compile(r"d\d+(?:[A-Za-z]|\([a-z]\))?")
+
+
 def has_dictionary_entry_id(row: dict[str, str]) -> bool:
     """Keep only native CDIAL and DEDR entry identifiers as public IDs."""
     form_id = row.get("ID", "")
@@ -138,7 +143,7 @@ def has_dictionary_entry_id(row: dict[str, str]) -> bool:
         bool(re.fullmatch(r"\d+[a-z]?", form_id))
         or (row.get("Status") == "entry" and "CDIAL" in sources)
     )
-    is_dedr = language_id == "PDr" and bool(re.fullmatch(r"d\d+", form_id))
+    is_dedr = language_id == "PDr" and bool(DEDR_ENTRY_ID.fullmatch(form_id))
     return is_cdial or is_dedr
 
 
@@ -661,6 +666,10 @@ def main() -> None:
         if legacy in active_ids and form_id not in active_ids
     }
     aliases = {legacy: form_id for legacy, form_id in aliases.items() if legacy not in active_ids}
+    # The opaque ID was public until now, so keep it resolving to the restored entry.
+    aliases.update(
+        (form_id, legacy) for form_id, legacy in restored_ids.items() if DEDR_ENTRY_ID.fullmatch(legacy)
+    )
 
     from source_key_aliases import apply_source_key_aliases
     apply_source_key_aliases(aliases, registry, next_registry, active_ids)

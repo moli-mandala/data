@@ -23,7 +23,7 @@ def test_counts_replay_keys_and_locators(rows):
     assert len({r[10] for r in rows})==len(rows)
     assert all(len(r)==15 and r[2] and r[7].startswith('zoller2023[p') for r in rows)
     assert all('�' not in v and unicodedata.is_normalized('NFC',v) for r in rows for v in r)
-    assert sum(bool(r[1]) for r in rows)==341
+    assert sum(bool(r[1]) for r in rows)==350
     assert sum(bool(r[11]) for r in rows)==70
     assert sum(bool(r[8]) for r in rows)==7
     assert all(not r[11] or r[11] in {x[10] for x in rows} for r in rows)
