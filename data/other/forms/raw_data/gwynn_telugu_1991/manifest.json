@@ -1,0 +1,107 @@
+{
+  "source_id": "gwynn1991",
+  "bibliography": "Gwynn, J. P. L., assisted by J. Venkateswara Sastry. 1991. A Telugu-English Dictionary. Delhi: Oxford University Press.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/gwynn/",
+    "pages": 574,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/gwynn_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "c21d5d26dd68352b4a5b5caa77564f33ff7b8d52f69745e29d20abf9e6be5cc5",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "DSAL's images of the 574 printed pages"
+  },
+  "scope": {
+    "included": "the whole dictionary, printed pages 1-574 (27,674 headwords on DSAL)",
+    "excluded": [
+      "introduction, acknowledgements and the lists of abbreviations, symbols and books (pages ix-xxiii)",
+      "two headings on page 471 that repeat the running head of the page: audit only"
+    ]
+  },
+  "links_made_with": {
+    "cldf/forms.csv": "4b7de4ce5fd6e1a7bfb5ac8f1df758dff4a131ee17b947d5be5bb46f9719c764",
+    "cldf/edges.csv": "5330d7d0f87d74a02e9207b1d88cfe7da03f2a3b420885481f3b047941f59400",
+    "data/dbia/forms.csv": "09d43c101aff48a799f86c60d775e6e6bea5fa3d5df05f77789122fd6183b105"
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-gwynn-telugu.csv",
+    "entry_texts": "data/other/entry_texts/20261231-gwynn-telugu.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-gwynn-telugu.csv",
+    "audit": "data/other/forms/raw_data/gwynn_telugu_1991/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/gwynn_telugu_1991/sample.csv"
+  },
+  "counts": {
+    "articles": 27675,
+    "article_status": {
+      "entry": 26406,
+      "variant": 1167,
+      "inflection": 100,
+      "left out": 2
+    },
+    "further_words_of_headings": 965,
+    "rows": 30669,
+    "row_links": {
+      "no link": 18350,
+      "under an entry of DEDR": 4728,
+      "borrowed from a CDIAL headword": 3492,
+      "other form of a word": 3299,
+      "under an entry of DBIA or of DEDR's appendix of loans": 408,
+      "in the etymology sidecar: under several Dravidian entries": 217,
+      "in the etymology sidecar: borrowed from Indo-Aryan": 141,
+      "derived from another word of the dictionary": 20,
+      "borrowed from a source that CDIAL lacks": 14
+    },
+    "sidecar_links": 611,
+    "usage_texts": 5162,
+    "rows_without_script": 106,
+    "rows_without_gloss": 2,
+    "repairs": 921,
+    "decisions": 3662
+  },
+  "seeded_samples": [
+    {
+      "seed": "gwynn-telugu-r1",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a printed dash that DSAL types as two hyphens (141.2): now one dash everywhere"
+      ]
+    },
+    {
+      "seed": "gwynn-telugu-r2",
+      "size": 30,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "gwynn-telugu-r3",
+      "size": 30,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "gwynn-telugu-r4",
+      "size": 24,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "gwynn-telugu-r5",
+      "size": 30,
+      "material_errors": 1,
+      "classes": [
+        "DSAL's Telugu script repeats a misprint of the book's roman spelling, although the printed script is right (515.41): all headwords searched for it, 16 corrected"
+      ]
+    },
+    {
+      "seed": "gwynn-telugu-r6",
+      "size": 30,
+      "material_errors": 0,
+      "classes": []
+    }
+  ]
+}

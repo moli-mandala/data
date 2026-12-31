@@ -1,0 +1,25 @@
+file: 20261231-krishnamurti-vpk-agriculture.csv
+defaults:
+  transcription:
+    profile: house
+  identity:
+    legacy_ids: stem
+    append_order: 160
+    # here and not under the citation key, which DEDR's quotations from this book share
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+    - - data/other/forms/raw_data/vpk_agriculture_1974/import_source.py
+      - --install
+    note: >-
+      Offline: builds the source file, the audit, the manifest and the sample from the reviewed
+      tables in the package.
+sources:
+  VPK-Telugu:
+    identity:
+      # rows linked to a DEDR or DBIA entry keep their own <stem>-<row> address too
+      legacy_ids: file-order
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: true
+      etymology_provenance: mixed

@@ -1497,6 +1497,21 @@ sources retain original transcription and segmented IPA separately. Source
 cognate sets and loan labels are preserved without guessed etymological parents.
 See `source_checklists/20260911-ia-dravidian-review.md` for scope and validation.
 
+### Telugu dialect dictionary of farming (*Māṇḍalika Vṛttipadakōśam* 1, 1974)
+
+`data/other/forms/20261231-krishnamurti-vpk-agriculture.csv` has 12,171 rows from the 9,421 entries of
+Bhadriraju Krishnamurti's dialect dictionary of Telugu farming words, which DEDR quotes as VPK. Each word
+is tagged with the villages where it was heard in 1958 and 1959; the 121 survey points are new dialects in
+`cldf/dialects.csv`. The text was read from two scans on archive.org with a Telugu recogniser trained on the
+book, and checked against its index and the page images. The meanings are short English translations of the
+Telugu definitions, made for Jambu. The book is in copyright, so the definitions and the page images are not
+in this repository. 820 words are linked to DEDR and DBIA entries that were chosen by hand, and 95 loans to
+their donor in Turner's dictionary. Four pages are missing from both scans. Regenerate with
+`make ingest SOURCE=20261231-krishnamurti-vpk-agriculture`. The
+[package notes](data/other/forms/raw_data/vpk_agriculture_1974/README.md) describe the reading, the villages
+and the links, and the [review record](source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) has
+the build and the checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
@@ -1569,6 +1584,24 @@ The Kannada–English Etymological Dictionary (2018 second / first electronic ed
 Reproduce with `uv run python data/other/forms/raw_data/keed_2018.py --install` and `uv run python data/other/forms/raw_data/muduga_2022.py --install`. The sibling directories contain pinned evidence, complete coverage/record audits and reference/dialect maps. Installed files are `20260912-keed.csv` and `20260912-muduga.csv`. Only source-supported, validated DEDR/CDIAL links and explicit donor/variant/derivation relations are accepted; uncertain or unavailable references remain visible. See [the full review](source_checklists/20260912-keed-muduga-review.md) for transcription, exclusions, unresolved cases and validation.
 
 KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
+
+## Gwynn's Telugu dictionary (31 December 2026)
+
+`data/other/forms/20261231-gwynn-telugu.csv` has the whole of J. P. L. Gwynn's *A Telugu-English
+Dictionary* (1991), read from the digital edition of Digital Dictionaries of South Asia: 30,669 rows
+from 27,673 articles, with the printed Telugu script. Examples, phrases and proverbs are in the entry
+texts. 921 repairs of the digital text, each read from the images of the printed pages, are listed in
+the package.
+
+The book has hardly any etymologies, so the links are Jambu's own. 5,353 words stand under the entries
+of DEDR and DBIA that have the word or the word from which it is formed, and 3,647 are linked as loans to
+an Indo-Aryan headword, nearly always of CDIAL. Where a heading has two words with one meaning
+(*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its own row and origin. The audit names the entries
+that were considered and left out.
+
+Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
+[review](source_checklists/20261231-gwynn-telugu-review.md).
 
 ## Turner's Nepali dictionary (31 December 2026)
 

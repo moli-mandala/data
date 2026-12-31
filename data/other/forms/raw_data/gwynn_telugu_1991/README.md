@@ -1,0 +1,244 @@
+# Gwynn, *A Telugu-English Dictionary* (1991)
+
+J. P. L. Gwynn, assisted by J. Venkateswara Sastry, *A Telugu-English Dictionary* (Delhi: Oxford
+University Press, 1991; xxiii + 574 pp.). Citation key `gwynn1991`.
+
+## Source and scope
+
+- **Text:** the digital edition of Digital Dictionaries of South Asia (DSAL, University of Chicago),
+  <https://dsal.uchicago.edu/dictionaries/gwynn/>, 574 pages copied on 31 December 2026. DSAL states
+  that all rights are reserved; the text is used with permission via the SARVA project. The pages are
+  not redistributed: `pages.tar.xz`, SHA-256
+  `c21d5d26dd68352b4a5b5caa77564f33ff7b8d52f69745e29d20abf9e6be5cc5`. Without that file (`--pages` or
+  `$GWYNN_TELUGU_PAGES`) the importer stops and says so.
+- **Print:** repairs were read from DSAL's images of the printed pages.
+- **Included:** the whole dictionary, pages 1–574, 27,673 articles. DSAL has 27,674 headings: two only
+  repeat the running head of page 471 and stay in the audit, and one article (`peelu`¹ 'to burst, explode',
+  page 351) stood inside the article before it.
+- **Excluded:** the introduction, the acknowledgements and the lists of abbreviations, symbols and
+  books (pages ix–xxiii).
+
+## Files
+
+| file | what it does or holds |
+|---|---|
+| `import_source.py` | the command: reads the pages, writes everything below that is not made by hand |
+| `extract.py`, `parse.py`, `labels.py` | cut the pages into articles, an article into its pieces, a label into its abbreviations |
+| `entries.py`, `book.py` | the meanings and examples of an article, and the words that it refers to |
+| `rows.py`, `render.py`, `spelling.py` | the rows, the wording of meanings, notes and examples, and the spelling of Telugu |
+| `link.py`, `loans.py` | the Dravidian entry or the Sanskrit word that a word belongs to |
+| `outputs.py` | sidecar, audit, sample and manifest |
+| `corrections.csv` | by hand: 921 repairs of DSAL's text (`find` → `replace`, with their kind) |
+| `editorial.csv` | by hand: 3,662 decisions on single articles, each with its reason |
+| `loans.csv` | by hand: 3,647 words of Indo-Aryan origin with their CDIAL entry, every pair read |
+| `audit.jsonl.gz` | every article: DSAL's text, its repairs and decisions, status, rows, link, and the words considered and left out |
+| `sample.csv`, `sample-review.csv`, `manifest.json` | the last seeded sample and the verdicts on it, counts and checksums |
+
+## Articles → audit → rows
+
+| article | audit status | articles |
+|---|---|---:|
+| with a meaning of its own, or `same as` another word | `entry` | 26,406 |
+| `variant of X`, `alt. form of X`, `dial. form of X`, or `same as X` where X is the same word in another spelling | `variant` | 1,167 |
+| `past participle of X`, `plural of X` … | `inflection` | 100 |
+| no word | `left out` | 2 |
+| | | **27,675** |
+
+| row | `Entry_Key` ends in | rows |
+|---|---|---:|
+| the word that an article is about | `:e<n>` | 27,602 |
+| another word with the same meaning in the heading of an article | `:synonym:<n>` | 964 |
+| another spelling beside one of these words | `:variant:<n>` | 2,067 |
+| an inflected form that Gwynn prints in full | `:inflection:<n>` | 36 |
+| | | **30,669** |
+
+A form that is listed beside a headword and also has its own article gets one row. Therefore 71 of the
+27,673 articles have their row in the heading of another one.
+
+## Modelling
+
+- `Entry_Key` is `gwynn1991:p<DSAL page>:e<number on that page>`. `Source` gives the printed page and
+  the headword, `gwynn1991[p. 2, s.v. aNTukonu]`. The two page numbers differ for the first article of
+  62 pages, because DSAL files an article that runs over a page break on the page where it ends.
+- `Form` is Gwynn's printed roman spelling, which the sound profile converts. Optional letters give two
+  forms (`p[r]eelu`: peelu, preelu). The main row is the form that the Telugu script has first. The others
+  hang on it with `Variant_Of_Key` and the tag `alternate`.
+- **Several words in one heading.** Gwynn also puts different words with the same meaning side by side
+  (`garbhawati, garbhiNi` 'pregnant woman', `gaNDikoTTu, gaNDipeTTu` 'to cause a breach'). All headings
+  with more than one form were read. 975 words in 892 of them are such synonyms: each has a row and links of
+  its own, and the note `= garbʰavati`. They are the decisions `words` in `editorial.csv`. A form
+  stays a variant if it is the same word with another sound (`aDawi, aTawi`), another ending (`asura,
+  asuruDu`), an auxiliary verb (`alayu, alisipoowu`) or a word added that names the kind (`ulli,
+  ulligaDDa` 'onion'), or if Gwynn himself calls it a variant.
+- `Native` is the printed Telugu script. 106 rows have none, because the book prints the form in roman
+  letters only. Where the printed script and the printed roman spelling give two different forms, DSAL
+  follows the roman, and so do we. The script was corrected only where the roman spelling is a misprint or
+  where DSAL types a word otherwise than Telugu writes it (మ్ద for the printed ంద).
+- `Gloss` has Gwynn's numbers, `(1) …; (2) …`, and roman numbers for word classes, `(I) …; (II) …`, with
+  his abbreviations written out. A label that only some of the meanings have stands before them,
+  "(2) (medicine) …". A form that Gwynn gives for one meaning only ("2 … (_also_ {bangaaru koNDa})") has
+  just that meaning. `X same as Y` takes the meaning of Y and the note `= Y`. Two rows have no meaning,
+  because the book gives none (`hecculu` and `ecculu`, which only point to each other).
+- `Tags` come from the printed labels: word class, `colloquial`, `dialectal`, and `formal` for
+  "class." and "literary". Where the tag is only a rough match, the exact word opens the notes
+  ("classical").
+- `Notes` holds the cases that a verb takes (`-ki: against`), remarks on use, references ("see", "cf.",
+  "opposite of"), and what a form is ("plural of").
+- `Etymology` is filled for the 21 words of which Gwynn says what they are made from.
+- Examples, phrases and proverbs go to the entry texts (`usage`, 5,162), one line each, with the number of
+  the meaning that they stand under. A meaning that consists of examples only appears there and not in the
+  gloss.
+
+## Links
+
+Gwynn gives no etymologies apart from a few remarks. **All links are Jambu's own**, and the citation says
+so (`etymology_provenance`).
+
+**Dravidian (5,353 words).** Burrow and Emeneau print Telugu words in DEDR and in *Dravidian Borrowings
+from Indo-Aryan* (DBIA). A word of Gwynn's goes under the entry that has the same word:
+
+1. The spelling agrees once the differences between the books are levelled out (DEDR's `ṟ`, nasal
+   vowels, final `-mu` and `-mugā`), the meanings share a word, and only one entry has such a word
+   (2,903 words). The 1,630 links that rest on the fewest shared words were read again.
+2. The same, for another spelling of the word (121 words).
+3. Decided by hand in `editorial.csv`, each with its reason (2,329 words):
+   - 321 where the two books word the same meaning differently, and 13 where several entries have the
+     word and only one of them fits.
+   - 712 where the entry has the word in another spelling or form. The words without a link were compared
+     with DEDR's words of all languages, with the words that its definitions mention (`ewaru` 'who' under
+     d5151), and with forms that have an `r` which Telugu has lost since (`tippu` 'to turn', trippu).
+   - 1,066 formed from another word of this dictionary that has the entry, with an ending or a helping
+     verb (`gaTTipaDu` 'to become hard' from `gaTTi`, `kaDigincu` 'to get washed' from `kaDugu`). The
+     meaning has to be that of the base word. Compounds with another full word (`koTTakosa`) and words in
+     `-maalina` or `-leeni` 'without' are not linked.
+   - 217 that belong under two or more entries, because DEDR divides what Gwynn treats as one word
+     (`kannu` 'eye; knot in a bamboo', d1159 and d1160), or divides the base word. They are in the sidecar,
+     with the entry of the main meaning first.
+
+317 words that agree in spelling with a word of DEDR or DBIA of another meaning are not linked to it. The
+audit names the words that were considered and left out.
+
+A build turns the words under DBIA's sets, and those under DEDR's appendix of loans, into loans of the
+Indo-Aryan word behind the set (`dravidian_loans.py`), and marks them `uncertain` where the set is
+(`kamatam` 'holding of land'). Therefore the importer reads DBIA's Telugu words from
+`data/dbia/forms.csv` and not from the compiled tables.
+
+**Indo-Aryan (3,647 words).** Gwynn does not mark loans. A word is linked as a loan to the CDIAL headword
+from which it ultimately comes, whichever language passed it on. `loans.csv` has 3,659 pairs, because
+twelve words have two sources, and all were read. In 2,298 the meanings have a word in common; in 1,361
+it is the same word with a meaning that is worded differently or has moved (`aŋkam` 'digit, act of a play',
+aṅká 'hook').
+
+- In 3,275 pairs it is the Sanskrit word with a regular Telugu ending (`loans.py`: `pʰalam` phála, `manassu`
+  mánas, `rāju` rā́jan). Any spelling of the word counts (`kuŋkam`, also `kuŋkuma`: kuṅkuma). Turner names
+  some 4,000 attested words only inside the entry of another one (parśukā 'rib' beside párśu), and these
+  were searched as well.
+- In 384 the word has changed its shape on the way into Telugu (`rakkasi` 'demon', rākṣasī; `ḍabbā` 'box',
+  Hindi ḍabbā). The column `through` names a word of another language that has the same shape and that
+  Jambu already has under that entry; `python loans.py` checks that it is still there.
+- 14 words come from a source that CDIAL lacks. They go to the donors that Jambu has for such loans of
+  DBIA and DEDR (`akrama`: `loan-dbia-3`).
+
+379 spellings that only look like a Sanskrit word were left out (`gōdā` 'boxing ring', gōdhā́ 'lizard';
+`python loans.py` lists them). Words of Persian, Arabic or English origin, verbs in `-incu` from a Sanskrit
+noun, and compounds that Turner does not have get no link. DEDR and DBIA go first: a word that they list
+keeps their entry.
+
+| link of the row | rows |
+|---|---:|
+| under an entry of DEDR (`Parameter_ID`) | 4,728 |
+| under an entry of DBIA, or of DEDR's appendix of loans (`Parameter_ID`) | 408 |
+| under several of them (sidecar) | 217 |
+| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 3,492 |
+| borrowed from a source that CDIAL lacks (`Borrowed_From_Key`) | 14 |
+| borrowed from a numbered section of a CDIAL entry, or from two words (sidecar) | 141 |
+| other form of a word (`Variant_Of_Key`) | 3,299 |
+| derived from another word (`Derivation_Parent_Keys`) | 20 |
+| none | 18,350 |
+
+38 rows have the tag `loanword`, because Gwynn himself names the lending language. Words that are
+linked to CDIAL have the link alone.
+
+The sidecar's IDs follow from the order of the rows, so run the importer again after any change to them.
+
+## Repairs of DSAL's text
+
+| kind | text | Telugu script |
+|---|---:|---:|
+| `print`: DSAL differs from the printed page | 281 | 300 |
+| `misprint`: the page itself is wrong | 329 | 1 |
+| `layout`: pieces in another order, or a sign added, so that the article can be read | 10 | |
+
+DSAL's text is good. Its commonest faults are Telugu headwords typed with a wrong or missing sign
+(అగతాంబూలం for అగ్రతాంబూలం), a full stop for a comma, `s` for `ś`, `r` for `ṛ`, and slips such as
+"today tappers" for "toddy tappers". They were found by comparing the script with the roman spelling, by
+checking the alphabetical order, by aligning the English text, the headwords and the Telugu examples with
+a machine reading of all page images, by scoring the Telugu headwords syllable by syllable against three
+such readings, and by reading lists of rare words and signs. The page image decided each time. Clear
+misprints of the book are repaired as well, and marked as such. Spellings of Indian English and quoted
+proverbs stay as they are.
+
+## Transcription
+
+`conversion/gwynn-telugu.txt`. Every form tokenizes without `�`.
+
+| Gwynn | Jambu | |
+|---|---|---|
+| `aa`, `ii`, `uu`, `ee`, `oo` | ā, ī, ū, ē, ō | |
+| `EE` | ǣ | the open vowel of `waccEEDu` 'he came', which the script does not distinguish |
+| `T`, `D`, `N`, `L`, `S` | ṭ, ḍ, ṇ, ḷ, ṣ | |
+| `kh`, `bh` … | kʰ, bʰ … | |
+| `w` | v | |
+| `n` before `k` or `g` | ŋ | |
+| `ay`, `aw` before a consonant or at the end | ai, au | `ayy` stays ayy |
+| `ṛ` | r̩ | as in CDIAL's Sanskrit; the profiles of DEDR and KEED write ṛ, which is a flap elsewhere |
+| `ḥ` | ḣ | as in CDIAL's Sanskrit |
+| `TL`, `DL` | ṭḷ, ḍḷ | as printed; the script has l |
+
+The usage texts and notes have the same spelling, so that a word looks alike everywhere on a page.
+
+## Seeded audit
+
+`sample.csv` (seed `gwynn-telugu-r6`, 30 articles, drawn after the last change to the repairs and the
+decisions by hand) with the verdicts in `sample-review.csv`: **0/30 material errors**. Five earlier
+rounds, 134 articles, found two (`manifest.json`, `seeded_samples`):
+
+- a printed dash that DSAL types as two hyphens, now one dash everywhere;
+- a headword whose Telugu script in DSAL repeats a misprint of the book's roman spelling, although the
+  printed script is right (page 515, `śiitaśwaaswam` for `śiitaśwaasam`). All headwords were then
+  searched for this, and 16 were corrected.
+
+All rounds were read field by field against the images of the printed pages. Ninety links drawn at
+random, 45 Dravidian and 45 Indo-Aryan, were read once more in the end, and all of them are right.
+
+Edge cases checked: the first and last pages, articles across a page break, the two headings of page 471,
+the article that DSAL ran into another, all articles without Telugu script, headwords with brackets in
+them, numbers inside numbers, homonyms with raised numbers, meanings that consist of examples only, and
+every article that only refers to another one.
+
+## Limits
+
+- The Telugu examples were compared with a machine reading and looked at where the two differ, not
+  proofread letter by letter.
+- The links are Claude's work, and no person has checked them.
+- A word without a link is not thereby a word without an origin. DEDR has far fewer Telugu words than
+  Gwynn, CDIAL lacks many Sanskrit words, and most compounds and all loans from Persian, Arabic and
+  English are left without a link.
+- `tests/test_gwynn_telugu_1991.py` checks the parsing on short articles, because the pages are not in
+  the repository.
+
+## Commands
+
+```bash
+uv run python data/other/forms/raw_data/gwynn_telugu_1991/import_source.py --pages pages.tar.xz            # dry run
+uv run python data/other/forms/raw_data/gwynn_telugu_1991/import_source.py --pages pages.tar.xz --install
+uv run python data/other/forms/raw_data/gwynn_telugu_1991/loans.py      # words that only look like a Sanskrit word
+uv run python -m pytest -q tests/test_gwynn_telugu_1991.py
+```
+
+The importer reads `cldf/forms.csv`, `cldf/edges.csv` and `cldf/form-id-aliases.csv` and needs the real
+files, not Git LFS pointers. It uses only the words of DEDR and DBIA in them, so its result does not
+change when its own rows are in there.
+
+Deferred: the compiled tables in `cldf/` and the browser database, which the next full build and
+release will bring up to date.
