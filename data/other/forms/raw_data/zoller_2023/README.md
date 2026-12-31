@@ -24,7 +24,7 @@ The earlier discussion in chapter 17, indexes and bibliography are outside this 
   expand only outside parentheses. 328 canonical languages after the West Pahari split; 133 base-language registrations added. The final rows use
   71 source-owned dialect registrations, alongside existing dialects. Three registrations
   from the draft remain reserved but unused (90 added in total).
-- 341 direct CDIAL links (334 reflexes, 7 borrowings), plus 70 explicit same-language
+- 350 direct CDIAL links (343 reflexes, 7 borrowings), plus 70 explicit same-language
   `or` alternates linked as variants. These are source-attributed claims, not independent
   confirmation of the author's historical proposals.
 
