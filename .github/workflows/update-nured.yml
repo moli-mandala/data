@@ -1,9 +1,9 @@
 name: Refresh NurED snapshot
 
+# Manual only: nured.org answers GitHub's runners with HTTP 403, so the weekly schedule never
+# succeeded. To update the snapshot from a local checkout instead, run
+#   uv run python data/other/forms/raw_data/nured_org.py --refresh --install
 on:
-  schedule:
-    # NurED is a live dictionary. Open one reviewable update PR every Monday when revisions change.
-    - cron: "27 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The rebuild reads the committed identity registry, which is stored in Git LFS.
+          lfs: true
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -41,7 +44,7 @@ jobs:
           commit-message: "data: refresh NurED snapshot"
           title: "data: refresh NurED snapshot"
           body: |
-            Automated weekly snapshot of the live NurED MediaWiki.
+            Automated snapshot of the live NurED MediaWiki.
 
             Every article retains its stable page ID, exact revision ID/date, raw wikitext,
             rendered prose, and target-match audit. New ambiguous or unmatched articles remain
