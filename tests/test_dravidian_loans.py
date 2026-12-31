@@ -103,6 +103,42 @@ def test_a_row_that_cannot_be_applied_is_an_error(tmp_path, change, message):
                 read_loan_sets(tmp_path)
 
 
+def test_words_that_a_list_only_marks_as_loans_lead_to_turner():
+    headwords = {row[1] for row in rows("data/cdial/cdial.csv")}
+    links = {}
+    for source, stem in {
+        "ali-kobayashi2024": "20260813-ali-kobayashi-brahui",
+        "kolipakam2018dravlex": "20260911-dravlex",
+        "andronov1995koya": "20260925-andronov-koya-numerals",
+        "john2013pottangiollargadaba": "20260925-john-pottangi-ollar-gadaba-numerals",
+        "kujur-perumalsamy2018kisan": "20260925-kisan-odisha-numerals",
+        "mini2018khirwar": "20260925-mini-khirwar-numerals",
+        "penny2017adilabadgondi": "20260925-penny-adilabad-gondi-numerals",
+        "riezen2013easternmuria": "20260925-riezen-eastern-muria-numerals",
+    }.items():
+        for row in read_assignments([ROOT / f"data/other/forms/etymologies/{stem}.csv"]):
+            if not row["Source"].startswith(source):
+                continue  # Emeneau's two notes on Brahui words
+            assert row["Kind"] == "borrowed" and row["Rank"] == "1", row
+            assert row["Source"].endswith(f";CDIAL[{row['Etymon_ID']}]"), row
+            assert row["Etymon_ID"].split("-")[0] in headwords, row
+            word = re.search(r"; (.+?) < ", row["Notes"])[1]
+            links.setdefault((source, word), set()).add(row["Etymon_ID"])
+    assert sum(source == "ali-kobayashi2024" for source, _ in links) == 116
+    for source, word, etymon in (
+        ("kolipakam2018dravlex", "sūryan", "13574-2"),
+        ("kolipakam2018dravlex", "hakki", "7636"),
+        ("kujur-perumalsamy2018kisan", "dassēṭa", "6227"),
+        ("mini2018khirwar", "bisgo", "11616"),
+        ("andronov1995koya", "kōṛek", "3503"),  # 'twenty' from the word for a score
+        ("ali-kobayashi2024", "guṛ", "4182"),
+        ("ali-kobayashi2024", "lālec", "11029"),
+    ):
+        assert links[source, word] == {etymon}, word
+    # Persian hazār 'thousand' and Arabic xarc 'expense' are not in Turner.
+    assert not {"hɑjarɑgo", "hojāre", "hajar", "xaṛc"} & {word for _, word in links}
+
+
 def loan_set(set_id, donor, decision="loan", uncertain=""):
     return dict(Set_ID=set_id, Decision=decision, Donor_ID=donor, Donor_Form="", Note="",
                 Uncertain=uncertain, Source=f"dbia[no. {set_id[4:]}]")

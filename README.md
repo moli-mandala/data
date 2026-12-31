@@ -149,6 +149,12 @@ that DEDR names as its donor, that donor is in the same donor file. If DEDR only
 probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
 all the same, and it gets the tag `uncertain`.
 
+Some lists only mark a word as a loan from Indo-Aryan and do not name the source word: DravLex, Ali
+and Kobayashi's Brahui vocabulary and several tables of numerals. Where Turner has the source word,
+a `borrowed` row in the list's etymology sidecar links the word to it, and the note says how the
+list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
+through Persian, Arabic, Balochi or English, or are compounds.
+
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's
