@@ -180,7 +180,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   reflexes hung on numeric CDIAL etyma collide with section-form IDs like `3643-2`.
 - **cognateset = `subnum:info`**. `subnum` is `parse.py`'s paragraph counter; `info` is the form
   number and is what re-homes a reflex to its section. Borrowed rows are tagged
-  `subnum:<parent-lang> →`. Non-numeric `info` carries forward under the most recent numeric section.
+  `subnum:<parent-lang> →` (`→?` if Turner doubts the loan) and hang on the word whose note lists them.
+  Non-numeric `info` carries forward under the most recent numeric section.
 
 ## Tags & Sanskrit eras
 
@@ -195,7 +196,11 @@ and **era** (a cited work also contributes Early-Vedic / Late-Vedic / Epic / Cla
   sandhi (aupaniṣad→opaniṣad) + prefix + author matching to reach ~74 rows.
 - The era tags are five broad periods. Years are in `cldf/attestations.csv` (see `attestations.py`),
   which also covers the headwords that name a text but have no source tag.
-- The era tag set here must stay in sync with `../jambu-static/src/lib/tags.ts` (`ERA_TAGS`).
+- `cldf/tags.csv` — **hand-edited** list of the gender, grammatical and era tags and of the named
+  sources, each with the name and group (`Category`) that the site shows. `tags.py` takes its
+  gender and grammatical tags from it, and the site its labels, so a new tag is one new row here
+  and nothing in the site's repository. A source without a row is shown by its abbreviation. The
+  `Sheth:` rows come from `sheth_sources.tsv` (`uv run python sheth_sources.py`).
 
 ## `cldf/languages.csv` is a hand-edited source, not generated
 

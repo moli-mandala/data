@@ -539,6 +539,21 @@ def test_sites_folded_into_another_node_are_aliased_to_the_survivor():
     assert {row["Form_ID"]: row["Status"] for row in next_registry}[initial_mapping["9-7"]] == "retired"
 
 
+def test_copies_of_one_printed_word_are_aliased_to_the_one_that_stays():
+    # CDIAL prints a loan once behind "Bhoj. H."; the parser used to store it for each of the two
+    before = [form("0-10", "akhāṛo"), form("0-12", "akhāṛo"), form("0-15", "akhāṛo"), form("0-900", "akhāṛo")]
+    initial_mapping, registry = assign_ids(before, [])
+
+    mapping, next_registry = assign_ids([form("0-10", "akhāṛo")], registry)
+    kept = initial_mapping["0-10"]
+    assert mapping["0-10"] == kept
+    assert mapping[initial_mapping["0-12"]] == mapping[initial_mapping["0-15"]] == kept
+    # the same word far away stood in another entry
+    assert initial_mapping["0-900"] not in mapping
+    status = {row["Form_ID"]: row["Status"] for row in next_registry}
+    assert [status[initial_mapping[f"0-{n}"]] for n in (10, 12, 15, 900)] == ["active"] + ["retired"] * 3
+
+
 def test_homographs_keep_their_ids_when_a_row_is_added_above_them():
     """A neighbour's old position is not a word's identity: the gloss that did not change is."""
     before = [
