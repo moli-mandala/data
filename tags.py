@@ -8,12 +8,14 @@ so `Description` keeps only free text (etymological cross-references, source cit
 Conservative by design: a ";"-delimited field is only lifted when it consists ENTIRELY of known
 tokens, so prose is never mangled. Extracts:
   • gender:        m, f, n  (and combos mn, fn, mf)
-  • grammatical:   part of speech, valency/voice, number, case, verb forms
+  • grammatical:   part of speech, valency/voice, number, case, verb forms, … (cldf/tags.csv lists
+                   them and the genders, with the names that the site shows)
   • source:        attestation loci — every Sanskrit work abbreviation in sanskrit.txt, plus a few
                    dictionaries/lexicographers; a cited work also contributes an ERA tag
                    (Early-Vedic / Late-Vedic / Epic / Classical / Medieval) from sanskrit_works.tsv.
 """
 
+import csv
 import html
 import os
 import re
@@ -21,84 +23,21 @@ from sheth_sources import SOURCE_TAGS as SHETH_SOURCE_TAGS
 
 from dialects import dialect_tag
 
-GENDER_TAGS = {"m", "f", "n", "mn", "fn", "mf"}
-GRAMMATICAL_TAGS = {
-    # valency / voice
-    "tr", "intr", "caus", "pass", "refl", "denom",
-    # number
-    "sg", "pl", "du", "double-plural",
-    # part of speech
-    "noun", "adj", "adv", "pron", "num", "postp", "prep", "adposition", "conj", "interj", "part", "indecl", "ord",
-    # case
-    "nom", "acc", "dat", "gen", "loc", "abl", "instr", "voc", "obl",
-    # verb forms
-    "pp", "ppp", "pres", "fut", "inf", "impv", "ind", "ger", "verb",
-    "ipfv", "pfv", "neg", "participle", "conjunctive-participle",
-    "subj", "obj", "direct-object", "indirect-object",
-    "abs", "erg", "ade", "ine", "ess",
-    "prox", "dist", "indef", "finalis",
-    "poss", "conditional", "prefix", "suffix", "infix", "affix", "clitic", "completive", "emph", "interr", "dir", "uncertain",
-    # Boretzky & Igla mark weather, sensation and modal verbs "impers"; the category is
-    # printed by other dictionaries too and has no existing equivalent above.
-    "impersonal",
-    "1sg", "2sg", "3sg", "1pl", "2pl", "3pl",
-    "pret", "aor", "opt", "perfect", "stem",
-    "derived", "loanword", "diminutive", "intensive", "compound", "not-reconstructed",
-    "alternate", "replaced", "reduplicated", "sound-variant", "etymology-group",
-    "figurative", "pejorative", "poetic", "dialectal", "archaic", "modern", "colloquial", "vulgar",
-    # Source-labelled secret or specialized in-group vocabulary; a register, not a dialect.
-    "argot",
-    # Language-specific inflection / noun classes
-    "weak", "middle", "strong", "Tamil-class-1", "Tamil-class-2", "Tamil-class-3",
-    "Tamil-class-4", "Tamil-class-5", "Tamil-class-6", "Tamil-class-7",
-    "Kalasha-class-1", "Kalasha-class-2", "Kalasha-class-3", "Kalasha-class-4",
-    "Burushaski-class-H", "Burushaski-class-HM", "Burushaski-class-HF",
-    "Burushaski-class-X", "Burushaski-class-Y", "Burushaski-class-Z",
-    "Palula-noun-class-a", "Palula-noun-class-i", "Palula-noun-class-m",
-    "Palula-noun-class-aan", "Palula-noun-class-ee", "Palula-noun-class-irregular",
-    "Palula-verb-class-L-a", "Palula-verb-class-L-e",
-    "Palula-verb-class-L-consonant", "Palula-verb-class-L-minor",
-    "Palula-verb-class-T", "Palula-verb-class-suppletive",
-    "Kalkoti-verb-class-L", "Kalkoti-verb-class-T", "Kalkoti-verb-class-suppletive",
-    "Sauji-noun-class-1", "Sauji-noun-class-2", "Sauji-noun-class-3",
-    "Sauji-verb-class-1", "Sauji-verb-class-2", "Sauji-verb-class-3",
-    "Sauji-verb-class-4",
-    # Raverty's nine declensions of the Pashto noun (his Grammar; named after each noun of his dictionary).
-    "Pashto-noun-class-1", "Pashto-noun-class-2", "Pashto-noun-class-3",
-    "Pashto-noun-class-4", "Pashto-noun-class-5", "Pashto-noun-class-6",
-    "Pashto-noun-class-7", "Pashto-noun-class-8", "Pashto-noun-class-9",
-    # Additional lexical subclasses used by rich dictionary importers.
-    "determiner", "discourse-marker", "auxiliary", "negator", "mood-marker", "relative",
-    "honorific", "formal", "informal", "inclusive", "exclusive", "near-future",
-    # Categories Herin's Domari sketch distinguishes: the Layer II cases beyond the
-    # shared inventory, the subjunctive (distinct from ``subj``, the subject marker),
-    # the progressive extension -št-, and Matras's contextualising and remoteness markers.
-    "comitative", "superessive", "subjunctive", "progressive", "contextualiser",
-    "remoteness", "complementizer", "definite",
-    "proper-noun", "multiword-expression", "demonstrative", "correlative",
-    "personal", "reciprocal", "copula", "modal", "conjunct-verb",
-    "incorporating", "non-incorporating", "temporal", "spatial", "manner",
-    "degree", "sentential", "onomatopoeia", "quantifier",
-    # Distinctions explicitly glossed in Perder's Dameli grammar.
-    "animate", "inanimate", "kinship", "collective", "second-causative",
-    "indirect-past", "potential-past", "inchoative-participle",
-    "topic-same", "topic-shift", "prohibitive", "echo", "epenthetic",
-    "appropriate-place", "first-person", "second-person", "third-person",
-    "prospective", "non-past", "classifier", "high-honorific",
-    "quotative", "filler",
-    # Exact source-defined functions in Dhakal's Darai grammar. These are
-    # structured labels, not triggers for scanning ordinary prose.
-    "habitual", "hortative", "hearsay", "inferential", "mirative",
-    "desiderative", "dubitative", "obligation", "possibility", "purposive",
-    "sequential-converb", "simultaneous-converb", "counterfactual",
-    "adjectivizer", "adverbializer", "nominalizer",
-    "imminent", "frustrative", "hypothetical",
-    # Source-marked Irula functions: permission and a suggested action,
-    # distinguished from optative, hortative and imperative commands.
-    "permissive", "injunctive", "concessive", "polite",
-    # Iranian dictionaries: OAD's `pvb.` word class and Cheung's inchoative stem formations.
-    "preverb", "inchoative",
-}
+
+def _load_registry():
+    """{category: tags} from cldf/tags.csv, the hand-edited list that the site reads as well."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cldf", "tags.csv")
+    registry = {}
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            registry.setdefault(row["Category"], set()).add(row["Tag"])
+    return registry
+
+
+# Labels for whole fields, never triggers for scanning ordinary prose. To add one, add its row.
+_REGISTRY = _load_registry()
+GENDER_TAGS = _REGISTRY["gender"]
+GRAMMATICAL_TAGS = _REGISTRY["grammatical"]
 
 # CDIAL abbreviations normalized into the shared schema. They are applied only when the complete
 # semicolon-delimited field is structured, so prose such as ``pret. of ...`` remains untouched.
