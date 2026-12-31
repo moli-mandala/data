@@ -23,10 +23,10 @@ from dataclasses import dataclass, field
 LANGUAGES = {
     "A.": "Assamese", "Ar.": "Arabic", "B.": "Bengali", "Bi.": "Bihari", "EH.": "Hindi", "Eng": "English",
     "Eng.": "English", "Anglo-Indian": "English", "Fr.": "French", "G.": "Gujarati", "H.": "Hindi", "K.": "Kashmiri",
-    "Ku.": "Kumaoni", "L.": "Lahnda", "Lep.": "Lepcha", "M.": "Marathi", "New.": "Newari", "O.": "Oriya",
-    "P.": "Panjabi", "Pa.": "Pali", "Pers.": "Persian", "Pk.": "Prakrit", "Port": "Portuguese",
+    "Ku.": "Kumaoni", "L.": "Lahnda", "Lep.": "Lepcha", "M.": "Marathi", "New.": "Newari", "O.": "Odia",
+    "P.": "Punjabi", "Pa.": "Pali", "Pers.": "Persian", "Pk.": "Prakrit", "Port": "Portuguese",
     "Port.": "Portuguese", "S.": "Sindhi", "Sk.": "Sanskrit", "Tib.": "Tibetan", "Turk.": "Turkish",
-    "Turki": "Turkish", "Chin.": "Chinese", "Mund.": "Munda",
+    "Turki": "Turkic", "Chin.": "Chinese", "Mund.": "Munda",
 }
 ABBREVIATION = "|".join(re.escape(name) for name in sorted(LANGUAGES, key=len, reverse=True))
 CITED = r"\*?\s?-?'?ʻ?\{[^{}]*\}(?:-(?!\s?\{))?[¹²³⁴⁵]?"

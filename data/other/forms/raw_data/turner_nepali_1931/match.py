@@ -95,10 +95,9 @@ def sanskrit(form: str) -> str:
 
     CDIAL marks e and o as long (``kḗśa``), as most dictionaries do not; both are always long.
     """
-    form = unicodedata.normalize("NFC", form).casefold().strip()
-    form = form.replace("ṁ", "ṃ").replace("m̐", "ṃ").replace("r̥", "ṛ").replace("r̩", "ṛ").replace("l̥", "ḷ")
-    form = "".join(c for c in unicodedata.normalize("NFD", form) if c not in ACCENTS)
+    form = "".join(c for c in unicodedata.normalize("NFD", form.casefold().strip()) if c not in ACCENTS)
     form = unicodedata.normalize("NFC", form).replace("ʰ", "h").replace("ē", "e").replace("ō", "o")
+    form = form.replace("ṁ", "ṃ").replace("m̐", "ṃ").replace("r̥", "ṛ").replace("r̩", "ṛ").replace("l̥", "ḷ")
     return re.sub(r"[^\w]+|[0-9_¹²³⁴⁵⁶⁷⁸⁹⁰]+", "", form)
 
 

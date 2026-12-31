@@ -97,11 +97,14 @@ class Headwords:
 
     LADDER = (("as printed", nfc), ("other diacritics", _marks), ("ñ or other nasal", _nasal), ("hyphen or space", _joined))
 
-    def __init__(self, articles: list):
+    def __init__(self, articles: list, alternates: list[tuple[str, object]] = ()):
         self.index = [defaultdict(list) for _ in self.LADDER]
         for article in articles:
             for table, (_, key) in zip(self.index, self.LADDER):
                 table[key(article.head)].append(article)
+        self.others = defaultdict(list)                   # spellings printed beside another headword
+        for form, article in alternates:
+            self.others[_marks(form)].append(article)
 
     def find(self, form: str, number: str = "", but=None) -> tuple[str, list]:
         """How ``form`` was found, and the articles with that headword (and homonym number, if given)."""
@@ -111,4 +114,5 @@ class Headwords:
             if found:
                 numbered = [a for a in found if number and number in a.record["homonyms"]]
                 return how, numbered or found
-        return "", []
+        found = [a for a in dict.fromkeys(self.others.get(_marks(form), ())) if a is not but]
+        return ("beside another headword", found) if found else ("", [])

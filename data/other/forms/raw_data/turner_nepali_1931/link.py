@@ -1,0 +1,185 @@
+"""Decide where each Nepali word belongs, from CDIAL and from Turner's own bracket.
+
+1. CDIAL prints this Nepali word: its placing is taken over (Turner's later judgement).
+2. The bracket opens with a Sanskrit word that is a CDIAL headword: the word continues it.
+3. The bracket calls the word a loan: it is borrowed from the lender's word, if CDIAL prints that, or
+   else from the Sanskrit word behind it. ``loanword`` and ``loan:<language>`` are set either way.
+4. The bracket derives the word from other Nepali words: it hangs on those.
+
+Claims with "perhaps", "probably" or "?" are recorded in the audit and not used. ``editorial.csv``
+overrides rules 1 to 3 where a homonym was picked wrongly.
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass, field
+
+import origin
+from match import Cdial, Match, shares
+from model import Article, Book, marks
+
+LENDERS = {"Hindi": "H", "Punjabi": "P", "Bengali": "B", "Bihari": "Bi", "Kumaoni": "Ku"}
+FOREIGN = {"Persian", "Arabic", "English", "Portuguese", "French", "Turkish", "Turkic", "Tibetan", "Chinese", "Munda"}
+FORM_TAGS = (("redup", "reduplicated"), ("caus", "caus"), ("pass", "pass"), ("diminutive", "diminutive"), ("cmpd", "compound"),
+             ("emph", "emph"))
+
+
+@dataclass
+class Link:
+    parent: str = ""                                     # a CDIAL entry, or the lender's word (f_…)
+    kind: str = ""                                       # reflex or borrowed
+    parents: list[str] = field(default_factory=list)     # entry keys of the words it is formed from
+    formed: list[Article] = field(default_factory=list)
+    tags: list[str] = field(default_factory=list)
+    rule: str = ""
+    rejected: list[str] = field(default_factory=list)
+    remarks: list[str] = field(default_factory=list)
+    doubt: str = ""                                      # for review: the meanings have no word in common
+
+
+class Linker:
+    def __init__(self, book: Book, cdial: Cdial, convert):
+        self.book, self.cdial, self.convert = book, cdial, convert
+        self.under = {word.ident: word.parent for words in cdial.words.values() for word in words}
+        self.spelled = {}                                # article → the headwords that say "v." this article
+        for article in book.articles:
+            if article.kind == "see":
+                for main, forms in book.mains(article):
+                    if not forms:
+                        self.spelled.setdefault(main, []).append(article.head)
+
+    def same_word(self, article: Article, meaning: str, named: str) -> Match:
+        """CDIAL's placing of the headword, else of one of its other spellings."""
+        first = None
+        others = [form for form, variant in self.book.alternates(article) if "emph" not in variant["labels"]]
+        for form in dict.fromkeys((article.head, *others, *self.spelled.get(article, ()))):
+            if form.startswith("-") or form.endswith("-"):
+                continue
+            match = self.cdial.same_word(self.convert(form), meaning, named)
+            if match.parent:
+                if form != article.head:
+                    match.rule += f", as {form}"
+                return match
+            first = first or (match if match.rule else None)
+        return first or Match()
+
+    def link(self, article: Article, meaning: str) -> Link:
+        link = Link()
+        claims = [c for bracket in article.brackets for c in origin.claims(bracket)]
+        if not claims:
+            claims = [c for extra in article.addenda for bracket in extra.brackets for c in origin.claims(bracket)]
+        plain = [c for c in claims if not c.hedged]
+        for claim in claims:
+            if claim.hedged:
+                link.remarks.append(f"doubtful in the book: {claim.text}")
+        inherited = next((c for c in plain if c.kind == "inherited"), None)
+        loan = next((c for c in plain if c.kind == "loan"), None)
+        if inherited and loan:                           # the one that stands first
+            inherited, loan = (inherited, None) if plain.index(inherited) < plain.index(loan) else (None, loan)
+        formed = [c for c in plain if c.kind == "formed"]
+        for claim in plain:
+            if claim.kind == "sound word":
+                link.tags.append("echo" if claim.how.startswith("jingle") else "onomatopoeia")
+        for claim in formed:
+            link.tags += [tag for sign, tag in FORM_TAGS if sign in claim.how]
+
+        named = self._etymon(inherited, meaning) if inherited else Match()
+        same = self.same_word(article, meaning, named.parent)
+        fixed = self.book.decision(article, "etymon")
+        lender = Match()
+        if loan:
+            lender = self._lender(article, loan, meaning)
+        if fixed:
+            if fixed != "none":
+                link.parent, link.kind, link.rule = fixed, "borrowed" if loan else "reflex", "decided by hand"
+            else:
+                link.rule = "no link, decided by hand"
+        elif same.parent:
+            link.parent, link.kind, link.rule, link.rejected = same.parent, same.kind, same.rule, same.rejected
+        elif inherited:
+            link.parent, link.kind, link.rule, link.rejected = named.parent, named.kind, named.rule, named.rejected
+            if named.parent and not self._fits(named.parent, meaning, inherited.gloss):
+                link.doubt = f"{inherited.forms} '{inherited.gloss}'"
+        elif loan:
+            link.parent, link.kind, link.rule, link.rejected = lender.parent, lender.kind and "borrowed", lender.rule, lender.rejected
+            if lender.parent and not lender.parent.startswith("f_") and not self._fits(lender.parent, meaning, loan.gloss):
+                link.doubt = f"{loan.forms} '{loan.gloss}'"
+        elif same.rule:
+            link.rule, link.rejected = same.rule, same.rejected
+        if loan and not (same.parent and same.kind == "reflex" and link.parent == same.parent):
+            link.tags += ["loanword", *(f"loan:{name}" for name in loan.languages)]
+        elif loan:
+            link.remarks.append(f"CDIAL has the word as inherited; the book calls it a loan: {loan.text}")
+        for match, claim in ((named, inherited), (lender, loan)):
+            if link.parent and match.parent and self.root(match.parent) != self.root(link.parent):
+                link.remarks.append(f"the book names {match.parent} here: {claim.text}")
+
+        if not link.parent and link.rule != "no link, decided by hand":
+            self._formed(article, meaning, formed, plain, link)
+        link.tags = list(dict.fromkeys(link.tags))
+        return link
+
+    def root(self, ident: str) -> str:
+        """The CDIAL article that an entry, a numbered form or a lender's word belongs to."""
+        return self.under.get(ident, ident).split("-")[0]
+
+    def _etymon(self, claim: origin.Claim, meaning: str) -> Match:
+        return self.cdial.etymon(claim.forms, meaning, claim.gloss) if claim.forms else Match()
+
+    def _fits(self, ident: str, meaning: str, gloss: str) -> bool:
+        head = self.cdial.head.get(ident)
+        return self.cdial.supports(ident, meaning) or bool(gloss and head and shares(gloss, head.gloss))
+
+    def _lender(self, article: Article, claim: origin.Claim, meaning: str) -> Match:
+        """The word that a loan was taken from: the lender's own, or the Sanskrit word behind it."""
+        if claim.compound:
+            return Match(rule="loan of a compound: only tagged")
+        if claim.languages[0] == "Sanskrit":
+            own = re.sub("w", "v", article.head)
+            match = self.cdial.etymon([own if form == "" else form for form in claim.forms], meaning, claim.gloss)
+        else:
+            match = Match()
+            code = LENDERS.get(claim.languages[0])
+            word = article.head if claim.forms in ([], [""]) else claim.forms[0].split(" ")[0]
+            fixed = self.book.decision(article, "donor")
+            if fixed:
+                match = Match(fixed, "borrowed", "lender's word decided by hand")
+            elif code and not FOREIGN & set(claim.languages):
+                match = self.cdial.donor(code, self.convert(word), f"{meaning}; {claim.gloss}")
+            if not match.parent and claim.older:
+                behind = self.cdial.etymon(claim.older, meaning, claim.gloss)
+                behind.rule = f"through {claim.languages[0]}: {behind.rule}"
+                behind.rejected += match.rejected
+                match = behind
+        return match
+
+    def _formed(self, article: Article, meaning: str, formed: list, plain: list, link: Link) -> None:
+        for claim in formed:
+            if not claim.forms:
+                continue
+            found = [self.book.word(form, but=article) for form in claim.forms]
+            found = [self._closest(words, meaning) for words in found]
+            compound = "cmpd" in claim.how or not claim.how
+            members = found if compound else found[:1]
+            if members and all(len(words) == 1 for words in members):
+                link.formed = list(dict.fromkeys(words[0] for words in members))
+                link.rule = f"{claim.how} {', '.join(claim.forms)}"
+                return
+            missing = [form for form, words in zip(claim.forms, members) if len(words) != 1]
+            link.remarks.append(f"not found as one headword: {', '.join(missing)}")
+        for claim in plain:
+            if claim.kind == "formed from Sanskrit":
+                match = self._etymon(claim, meaning)
+                if match.parent and self._fits(match.parent, meaning, claim.gloss):
+                    link.parents, link.rule = [f"id:{match.parent}"], f"{claim.how.removesuffix(' of')} of a CDIAL headword"
+                    return
+                link.rejected += match.rejected
+
+    def _closest(self, words: list[Article], meaning: str) -> list[Article]:
+        """Of several homonyms, the one whose meaning has a word in common."""
+        if len(words) > 1:
+            closer = [a for a in words if shares(meaning, "; ".join(a.record["senses"]))]
+            return closer if len(closer) == 1 else words
+        return words
