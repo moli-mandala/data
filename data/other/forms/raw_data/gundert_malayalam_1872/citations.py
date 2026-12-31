@@ -17,24 +17,24 @@ from book import Word
 from malayalam import LETTER
 
 FIELDS = ["Entry_Key", "Siglum", "Locator"]
-NOT_MALAYALAM = {"Plin", "Ptol", "Winsl"}                                # cited for Latin, Greek and Tamil words
+NOT_MALAYALAM = {"Plin.", "Ptol.", "Winsl."}                             # cited for Latin, Greek and Tamil words
 M = r"\u0300-\u036f"
 CHUNK = re.compile(r"⟨([^⟩]*)⟩|⟦[^⟧]*⟧")
 NUMBER = re.compile(r"(?:^|\s)\d\. ")
 LABEL = re.compile(r"\b(?:and|also|fem|masc|neut|plur|hon|the|old|vulg|loc|obs|Interj)\b")
 # numbers behind the full stop belong to the reference only where they are too high for a meaning: ``GP. 76.``
-PAGED = {"GP", "RC", "MR", "Nid"}
-UNDIVIDED = {"KU", "TR", "V1", "V2", "a. med"}                           # a number behind these counts something: ``KU 390``, 400 less 10
+PAGED = {"GP.", "RC.", "MR.", "Nid."}
+UNDIVIDED = {"KU.", "TR.", "V1.", "V2.", "a. med."}                      # a number behind these counts something: ``KU 390``, 400 less 10
 # no references: the year after "A. D.", the story of PR. (Parašu Rāma), the Vezir Sv.
-FALSE = (("A. ", "D"), ("the story of ", "PR"), ("Vezir ", "Swarg"))
+FALSE = (("A. ", "D."), ("the story of ", "PR."), ("Vezir ", "Swarg."))
 
 
 def signs(folder: Path) -> tuple[re.Pattern[str], dict[str, str]]:
-    """A pattern for the signs of works.csv in all their spellings, and the sign for each spelling."""
+    """A pattern for the signs of works.csv in all their spellings, and the printed sign for each spelling."""
     spelled = {}
     with open(folder / "works.csv", encoding="utf-8", newline="") as stream:
         for line in csv.DictReader(stream):
-            for name in [line["Siglum"], *filter(None, line["Spellings"].split("|"))]:
+            for name in [line["Siglum"].removesuffix("."), *filter(None, line["Spellings"].split("|"))]:
                 if spelled.setdefault(name, line["Siglum"]) != line["Siglum"]:
                     raise ValueError(f"works.csv has two works with the sign {name}")
     names = "|".join(re.escape(name).replace(r"\ ", r"\s") for name in sorted(spelled, key=len, reverse=True))
@@ -79,7 +79,7 @@ class Citations:
     def forms(self, word: Word) -> list[tuple[str, str]]:
         """The spellings of a word, each with its row."""
         out = [(squeeze(word.native), self.key(word))]
-        for number, form in enumerate(word.forms[1:], 1):
+        for number, form in enumerate(word.forms[1:] + word.beside, 1):
             key = f"{word.key}:{'variant' if form.relation == 'variant' else 'also'}:{number}"
             out.append((squeeze(form.native), key if key in self.rows.made.get(word, ()) else self.key(word)))
         return out
@@ -127,9 +127,9 @@ class Citations:
             if locator and (sign in UNDIVIDED or int(re.match(r"\d+", locator)[0]) > 299):
                 locator = ""                                             # above 299: a page of this dictionary
             yield match.start(), "text", (sign, locator)
-            both = re.match(r"\s?(?:&\s?)?2\b\.?(?!\d)", blank[end:]) if sign == "V1" else None
+            both = re.match(r"\s?(?:&\s?)?2\b\.?(?!\d)", blank[end:]) if sign == "V1." else None
             if both and not any(end <= start < end + both.end() for start in numbers):
-                yield match.start() + 0.5, "text", ("V2", "")            # ``V1. 2.``: both Verapoly dictionaries
+                yield match.start() + 0.5, "text", ("V2.", "")            # ``V1. 2.``: both Verapoly dictionaries
 
     def stands_for(self, printed: str, native: str, above: str) -> bool:
         """Whether an example has the word explained in passing and not that of the paragraph: ``⟨വിരിയിക്ക⟩ … ⟨താമര കളെ വി'ക്കുന്നു⟩``."""

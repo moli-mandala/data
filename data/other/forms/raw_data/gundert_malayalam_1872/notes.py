@@ -253,7 +253,7 @@ class Notes:
         named |= {name for _, note in notes for name in re.findall(r"<i>[^<]*</i>", note)}
         also: dict[tuple[str, str], list[str]] = {}
         for old, how, native in word.also:
-            number, name = meaning.shown(old) if old else "", self._name(word, native)
+            number, name = old[1:] if old.startswith("#") else meaning.shown(old) if old else "", self._name(word, native)
             if number is not None and name not in named:
                 also.setdefault((number, self._beside(how)), []).append(name)
         notes += [(number, f"{how} {', '.join(names)}") for (number, how), names in also.items()]
@@ -282,6 +282,7 @@ class Notes:
             if name in SUBJECTS:
                 notes.append(SUBJECTS[name])
         if form.relation == "beside":
-            what = "feminine of" if {"f", "fem"} & set(form.labels) else "plural of" if {"pl", "plur", "Pl"} & set(form.labels) else "="
+            labels = set(form.labels)
+            what = "feminine of" if {"f", "fem"} & labels else "plural of" if {"pl", "plur", "Pl"} & labels else "instrumental of" if "Instr" in labels else "="
             notes.append(f"{what} {self._name(word, word.native)}")
         return tags, notes

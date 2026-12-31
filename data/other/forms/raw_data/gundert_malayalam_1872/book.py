@@ -17,6 +17,7 @@ KEY = "gundert1872"
 WORD = re.compile(rf"[{LETTER}]+")
 SIGN = "".join(SIGNS)
 PAST = re.compile(r"(?:ച്ചു|ന്നു|ന്തു|ഞ്ഞു|ട്ടു|യ്തു|ണ്ടു|ങ്ങി|ക്കി|റ്റി|ട്ടി|ണ്ടി|ത്തി|ഴുതു|ാൻ|ാൾ|ാർ|ും|േണം|ച്ചാറെ)$")
+INFLECTED = {"f", "fem", "pl", "plur", "Pl", "Instr"}
 VERBS = {"CV", "cv", "C.V", "C. V", "denV", "Den. V", "den V", "v. a", "a. v", "v. n", "n. v", "Inf", "act. V", "freqV", "Freq", "def. V", "defV", "2nd. CV", "2nd CV", "2d CV"}
 
 
@@ -25,9 +26,17 @@ class Form:
     native: str
     relation: str = ""                          # "" for the word itself, "variant" or "beside" for the next ones
     labels: list[str] = field(default_factory=list)
+    sense: str = ""                             # from beside.csv: the number of the one meaning that it shares, "" for all
+    base: str = ""                              # from beside.csv: the place of the word that it is made from, "none", or "" for that of the first word
+    native_word: bool = False                   # from beside.csv, label "native": a Dravidian word beside a borrowed one
 
     def __post_init__(self) -> None:
         self.native = parted(self.native)
+
+    @property
+    def inflected(self) -> bool:
+        """Whether it is another form of the first word: its feminine, its plural."""
+        return bool(INFLECTED & set(self.labels))
 
 
 @dataclass(eq=False)
@@ -47,7 +56,8 @@ class Word:
     status: str = ""
     gloss: str = ""
     remarks: list[str] = field(default_factory=list)
-    also: list[tuple[str, str, str]] = field(default_factory=list)      # further words for the notes: (sense, label, word)
+    also: list[tuple[str, str, str]] = field(default_factory=list)      # further words for the notes: (sense as printed or "#" and as shown, label, word)
+    beside: list[Form] = field(default_factory=list)                    # further words with a row of their own, from beside.csv
     run: int = 0                                # a word explained in the middle of the paragraph, from runs.csv
     meaning: str = ""                           # its meaning, written out there
 
@@ -84,6 +94,7 @@ class Book:
         for word in self.words:
             self._forms(word)
         self._passing()
+        self._beside(folder / "beside.csv")
         self.index: dict[str, list[Word]] = defaultdict(list)
         for word in self.words:
             for form in word.forms:
@@ -123,8 +134,10 @@ class Book:
                 forms = []
                 for name in row["words"].split("|"):
                     native, _, label = name.partition("@")
-                    relation = "" if not forms else "variant" if variant(forms[0].native, native) and not label else "beside"
-                    forms.append(Form(native, relation, [label] if label else []))
+                    form = Form(native, "", label.split("+") if label else [])
+                    if forms:
+                        form.relation = "variant" if variant(forms[0].native, native) and not form.inflected else "beside"
+                    forms.append(form)
                 out[int(row["page"]), int(row["entry"]), int(row["paragraph"])].append((forms, row["gloss"]))
         return out
 
@@ -144,9 +157,26 @@ class Book:
                 passing = Word(*where, "", parse.Paragraph(""), word.printed, word.step + 1, self._above(word, forms[0].native),
                                forms=forms, run=number, meaning=meaning)
                 passing.par.languages = (self.decision(passing, f"languages {number}") or "").split()
+                self._spellings(passing)
                 self.words.append(passing)
         if missing:
             raise ValueError(f"kinds.csv or runs.csv names paragraphs that do not exist: {sorted(missing)}")
+
+    def _beside(self, file: Path) -> None:
+        """Add the other spellings and the local or rare words that the book names in the text of a paragraph: ``(So. ⟨ഓട⟩)``."""
+        words = {(word.page, word.entry, word.paragraph, word.run): word for word in self.words if word.forms}
+        with file.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                word = words.get(tuple(int(row[name]) for name in ("page", "entry", "paragraph", "run")))
+                labels = row["labels"].split("|") if row["labels"] else []
+                form = Form(row["word"], row["relation"], [name for name in labels if name != "native"], row["sense"], row["base"], "native" in labels)
+                if not word or form.relation not in ("variant", "beside") or any(form.native == other.native for other in word.forms + word.beside):
+                    raise ValueError(f"beside.csv: {row}")
+                word.beside.append(form)
+                short = [one for one in word.also if form.native.startswith(one[2])]           # the note names it once, and in full: ``(& ⟨ഉദു⟩...)``
+                word.also = [one for one in word.also if one not in short]
+                if form.relation == "beside":                                                  # a spelling needs no note: its row hangs on this one
+                    word.also.append(("#" + form.sense if form.sense else short[0][0] if short else "", ". ".join(form.labels), form.native))
 
     @staticmethod
     def _above(word: Word, native: str) -> Word | None:
@@ -202,9 +232,9 @@ class Book:
             par.senses = [sense for sense in par.senses if not sense.number or sense.number in own.split(",")]
         apart = (self.decision(word, "apart") or "").split("|")                            # words that only look like spellings of the first
         if chosen:                                         # ``അടീ@f``: a word with its label
-            out = [Form(name, "beside" if i else "", [labels] if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
+            out = [Form(name, "beside" if i else "", labels.split("+") if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
             for form in out[1:]:
-                form.relation = "variant" if variant(out[0].native, form.native) and form.native not in apart and not form.labels else "beside"
+                form.relation = "variant" if variant(out[0].native, form.native) and form.native not in apart and not form.inflected else "beside"
             printed = []
         else:
             out = []
@@ -233,11 +263,12 @@ class Book:
                 if any(form == f.native for f in out):
                     continue
                 labels = [x.strip() for x in re.findall(rf"(?<![\w.])(?:{alternatives([*GRAMMAR, *REGIONS, *USAGE])})(?=\.)", how)] if out else par.first
-                same = out and variant(out[0].native, form) and form not in apart and not {"f", "fem", "pl", "plur"} & set(labels)
+                same = out and variant(out[0].native, form) and form not in apart and not INFLECTED & set(labels)
                 relation = "" if not out else "variant" if same else "beside"
                 out.append(Form(form, relation, labels))
                 full = form
         word.forms = out
+        self._spellings(word)
         if chosen:                                         # ``⟨അഹങ്കാരി⟩, f. — ⟨രിണി⟩``: the label belongs to the second word
             par.first = [name for name in par.first if not any(name in form.labels for form in out[1:])]
         if not out:
@@ -254,8 +285,20 @@ class Book:
                 elif len(aksharas(form)) > 1 or form in self.known:
                     word.also.append((number, how.strip("( "), form))
         for form, _, how in (name.partition("@") for name in (self.decision(word, "also") or "").split("|")):
-            if form:
+            if form.startswith("-"):                       # a word that was read wrongly, or that the note is not to name
+                if all(form[1:] != name for _, _, name in word.also):
+                    raise ValueError(f"no such word beside {word.key}: {form}")
+                word.also = [(number, label, name) for number, label, name in word.also if name != form[1:]]
+            elif form:
                 word.also.append(("", how or "also", form))
+
+    def _spellings(self, word: Word) -> None:
+        """Spellings of the word that look too different to be recognised: ``⟨മോറാഴി⟩, vu. ⟨മോറായി⟩``."""
+        for native in filter(None, (self.decision(word, f"spelling {word.run}" if word.run else "spelling") or "").split("|")):
+            form = next((form for form in word.forms[1:] if form.native == native), None)
+            if not form:
+                raise ValueError(f"no such word beside {word.key}: {native}")
+            form.relation = "variant"
 
     @staticmethod
     def _optional(text: str) -> list[str]:

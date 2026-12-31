@@ -11,7 +11,7 @@ from book import Book, Form, Word
 from etymology import Origins
 from gloss import Glosses
 from malayalam import LETTER, VIRAMA
-from notes import Notes, label_tags
+from notes import Notes
 from parents import Parents
 from words import joined, variant, written
 
@@ -22,6 +22,10 @@ FIELDS = [
 LANGUAGE = "Malayalam"
 NAMED = re.compile(r"⟨([^⟩]*)⟩")
 CONTENT = re.compile(r"[a-z]{3,}")
+SENSE = re.compile(r"(?:^|(?<= ))(\d+)\. ")
+REMARK = re.compile(r"(?:^|(?<=[;.] ))(\d+(?:, \d+)*): ")
+VERBAL = {"verb", "tr", "intr"}                                             # said of a word, and so also of another word for the same thing
+SHARED = {"noun", "adj", "adv", "num", "pron", "interj", "onomatopoeia", "proper-noun"}
 EMPTY = set("the and for with from who which that one its his her their not are was were has have had being having any some other another used said also "
             "etc esp especially kind sort species name called into upon out off over under all very".split())
 
@@ -35,6 +39,21 @@ def sentence(text: str) -> str:
     """The line on the origin of a word as a sentence."""
     text = text[0].upper() + text[1:]
     return text if text.endswith((".", "?", "!")) else text + "."
+
+
+def numbered(gloss: str) -> str:
+    """``1. dog 2. cat`` as ``(1) dog; (2) cat``: concepts.py links only meanings that are numbered in this way."""
+    before, *parts = SENSE.split(gloss)
+    if not parts:
+        return gloss
+    if before and not before.endswith(": ") or parts[::2] != [str(number) for number in range(1, len(parts) // 2 + 1)]:
+        raise ValueError(f"meanings out of order: {gloss}")
+    return before + "; ".join(f"({number}) {meaning.strip()}" for number, meaning in zip(parts[::2], parts[1::2]))
+
+
+def referred(remark: str) -> str:
+    """``2: poetic``, a remark on the second meaning, as ``(2) poetic``."""
+    return REMARK.sub(r"(\1) ", remark)
 
 
 class Rows:
@@ -126,7 +145,7 @@ class Rows:
                 self._word(word)
         self.taken = {(row["Variant_Of_Key"] or row["Entry_Key"], row["Native"]) for row in self.forms}
         for word in self.book.words:
-            for number, form in enumerate(word.forms[1:], 1):
+            for number, form in enumerate(word.forms[1:] + word.beside, 1):
                 self._further(word, number, form)
         order = {word: number for number, word in enumerate(self.book.words)}
         place = {key: order[word] for word, keys in self.made.items() for key in keys}
@@ -150,7 +169,7 @@ class Rows:
         main, base = self.main.get(word), self.base.get(word)
         self.add(
             word, word.key, word.forms[0], tags + ["multiword-expression"] * (" " in word.native) + ["alternate"] * bool(main) + self._loan(word),
-            Gloss=self.glosses.meaning(word).gloss, Notes="; ".join(notes), Etymology=sentence(line) if line else "",
+            Gloss=numbered(self.glosses.meaning(word).gloss), Notes=referred("; ".join(notes)), Etymology=referred(sentence(line)) if line else "",
             Variant_Of_Key=main.key if main else "", Derivation_Parent_Keys=base.key if base else "")
 
     def _further(self, word: Word, number: int, form: Form) -> None:
@@ -158,8 +177,13 @@ class Rows:
         main = self.home(word)
         main = self.main.get(main, main)
         if (main.key, form.native) in self.taken:
+            self.remarks[word].append(f"{form.native} has a row of its own: a spelling of {main.key}")
             return
-        meaning = self.glosses.meaning(word).gloss or self.glosses.meaning(main).gloss
+        said = self.glosses.meaning(word)
+        said = said if said.gloss else self.glosses.meaning(main)
+        if form.sense and int(form.sense) > len(said.senses):
+            raise ValueError(f"{word.key} has no meaning {form.sense}, which beside.csv gives to {form.native}")
+        meaning = said.senses[int(form.sense) - 1][1] if form.sense else said.gloss
         pointer = word in self.elsewhere or not meaning                    # ``⟨ഭഗവതി, ഭഗവാൻ⟩ see ⟨ഭഗം⟩``
         for other in self.book.find(form.native, but=word):
             if other in self.elsewhere or other is main:
@@ -170,12 +194,18 @@ class Rows:
                 return
         self.taken.add((main.key, form.native))
         tags, notes = self.notes.further(word, form)
-        general = [tag for tag in self._tags(word)[0] if not tag.startswith("dialect:")] if form.relation == "variant" else []
-        relation = {"Variant_Of_Key": main.key} if form.relation == "variant" else {}
-        if form.relation == "beside":
-            base = main if {"f", "fem", "pl", "plur", "Pl"} & set(form.labels) else self.base.get(main)
+        if form.relation == "variant":
+            general = [tag for tag in self._tags(word)[0] if not tag.startswith("dialect:")]
+            relation = {"Variant_Of_Key": main.key}
+        else:
+            general = [tag for tag in self._tags(word)[0] if tag in SHARED or tag in VERBAL and form.native.endswith("ക")]
+            decided = form.base or self.book.decision(word, f"base {number}" + f" {word.run}" * bool(word.run))
+            base = main if form.inflected else self.base.get(main)
+            if decided:
+                base = self.home(self.book.at(decided)) if decided != "none" else None
             relation = {"Derivation_Parent_Keys": base.key if base else ""}
         self.add(
             word, f"{word.key}:{'variant' if form.relation == 'variant' else 'also'}:{number}", form,
-            [*general, *tags, *["alternate"] * (form.relation == "variant"), *["multiword-expression"] * (" " in form.native), *self._loan(word)],
-            Gloss=meaning, Notes="; ".join(notes), **relation)
+            [*general, *tags, *["alternate"] * (form.relation == "variant"), *["multiword-expression"] * (" " in form.native),
+             *([] if form.native_word else self._loan(word))],
+            Gloss=numbered(meaning), Notes=referred("; ".join(notes)), **relation)

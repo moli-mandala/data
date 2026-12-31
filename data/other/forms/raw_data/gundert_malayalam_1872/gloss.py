@@ -52,7 +52,8 @@ class Glosses:
     def lower(self, word: str) -> str:
         """The first word of a meaning in small letters, unless it is a name; an Indian word keeps its capital."""
         plain = re.fullmatch(r"[A-Z][a-z][A-Za-z'’-]*|A", word)
-        return word[0].lower() + word[1:] if plain and word not in self.capital else word
+        name = word in self.capital or re.sub(r"['’]s$", "", word) in self.capital
+        return word[0].lower() + word[1:] if plain and not name else word
 
     def clean(self, text: str) -> str:
         text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
