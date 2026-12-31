@@ -1094,9 +1094,12 @@ Gutob and Remo; Asuri, Birhor, and Turi are independently registered languages. 
 no locality or dialect field, so no site distinction is invented.
 
 Pinnow's 553 source set labels are preserved on every record. Proto-Munda linkage is deliberately
-narrower: a form is attached to a Rau etymon only when Rau's 2019 table prints the same Pinnow set
-number. Duplicate Rau cross-references (`V3`, `V278`) are disambiguated only where the source form
-or gloss uniquely selects a branch; three mixed hill/forest alternants remain unlinked. The
+narrower: this importer attaches a form to a Rau etymon only when Rau's 2019 table prints the same
+Pinnow set number. Three numbers that Rau misprints (`V315` for `V314` 'fowl', `V190` for `V189`
+'wipe', and `K508`) are corrected in `RAU_CORRECTIONS`. Duplicate Rau cross-references (`V3`,
+`V278`) are disambiguated only where the source form or gloss uniquely selects a branch; three
+mixed hill/forest alternants remain unlinked. Pinnow's other sets are linked through Stampe's
+"Munda Etyma" (below). The
 identity profile `conversion/pinnow-munda.txt` preserves the Unicode source transcription in both
 display and `Phonemic`. The complete per-variant audit, deterministic 20-record review sample, and
 manifest sit beside the importer; `--offline --install` rebuilds from that checked-in audit.
@@ -1109,11 +1112,11 @@ alternants yields 920 parameters and 2,919 form rows without OCR. Proto-Kherwari
 Pre-Mundari are registered as historical/reconstructed Munda stages without invented
 Glottocodes or coordinates.
 
-Reflex alignment requires a shared source locator and gloss. Eleven damaged locator
+Reflex alignment requires a shared source locator and gloss. Nine damaged locator
 matches are recovered only where the exact gloss selects one reconstruction, and two
 further shifted records have uniquely compatible forms and meanings recorded explicitly
-in the audit. Three comparison records lacking any source reconstruction remain installed
-and unlinked. Slash alternatives and optional segments are preserved as printed; the
+in the audit. Five comparison records lack a reconstruction in SEAlang's copy and are
+installed without a link; Stampe's "Munda Etyma" (below) has it for four of them. Slash alternatives and optional segments are preserved as printed; the
 identity profile `conversion/munda-proto-kherwarian.txt` checks the complete Unicode
 inventory. A full audit, deterministic 20-record sample, manifest, and offline rebuild are
 checked in beside the importer.

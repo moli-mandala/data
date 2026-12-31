@@ -71,6 +71,10 @@ LANGUAGE_MAP = {
     "Turi": "Turi",
 }
 
+# Three of Rau's numbers name another set than the one with his words.  Pinnow's V315 is 'hard' and his
+# 'fowl' is V314; V190 is 'sweep' and his 'wipe' is V189; K508 is 'we (inclusive)', not a bamboo joint.
+RAU_CORRECTIONS = {("m28", "V315"): "V314", ("m29", "V190"): "V189", ("m105", "K508"): ""}
+
 FORM_FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes",
     "Source", "Cognateset", "Etymology", "Entry_Key", "Variant_Of_Key",
@@ -204,12 +208,15 @@ def rau_set_map(path: Path = RAU) -> dict[str, list[dict[str, str]]]:
             # Rau abbreviates the second K number in K415(ˀt)/508(m).
             if field.startswith("K"):
                 codes.extend(f"K{number}" for number in re.findall(r"/(\d+[a-z]?)", field))
-            for code in dict.fromkeys(normalize_set(code) for code in codes):
-                result[code].append({
-                    "parameter_id": f"m{index}",
-                    "protoform": row["pmunda"],
-                    "gloss": row["gloss"],
-                })
+            for printed in dict.fromkeys(normalize_set(code) for code in codes):
+                code = RAU_CORRECTIONS.get((f"m{index}", printed), printed)
+                if code:
+                    result[code].append({
+                        "parameter_id": f"m{index}",
+                        "protoform": row["pmunda"],
+                        "gloss": row["gloss"],
+                        "printed": printed,
+                    })
     return dict(result)
 
 
@@ -222,7 +229,9 @@ def resolve_parameter(
     if not candidates:
         return "", "unlinked", "Rau prints no cross-reference to this Pinnow set"
     if len(candidates) == 1:
-        return candidates[0]["parameter_id"], "direct", "Rau prints this Pinnow set number"
+        printed = candidates[0]["printed"]
+        reason = "Rau prints this Pinnow set number" if printed == set_code else f"Rau prints {printed} for this Pinnow set"
+        return candidates[0]["parameter_id"], "direct", reason
     if set_code == "V3":
         # Pinnow's actual V3 results all have a final labial stop and support Rau's *daˀp.
         compact = re.sub(r"[^A-Za-zɑ-ʸ]", "", form.lower())
@@ -448,7 +457,8 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
     write_csv(OUTPUT, installed)
     write_audit(AUDIT, audit)
     write_sample(SAMPLE, audit)
-    write_profile(PROFILE, installed)
+    if not PROFILE.exists():    # the checked-in profile has been edited by hand since
+        write_profile(PROFILE, installed)
     write_manifest(MANIFEST, installed, audit)
     return installed, audit
 
