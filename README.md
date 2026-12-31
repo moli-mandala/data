@@ -1884,6 +1884,24 @@ them are borrowed, because one of the two books says so. Regenerate with `make i
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
 
+## The Pali Text Society's Pali–English Dictionary (31 December 2026)
+
+`data/other/forms/20261231-pts-pali.csv` has the whole of T. W. Rhys Davids and William Stede's *Pali Text Society's
+Pali–English Dictionary* (1921–25): 19,623 rows from 16,280 articles. The text is the digital edition of the Digital South
+Asia Library, used with permission via the SARVA project; the Society has put the book under CC BY-NC 3.0. Verb forms,
+feminines and other derived words that the book explains inside an article have rows of their own, compounds and phrases
+stand in the entry texts, and 511 articles (rejected readings, mere references, affixes) are in the audit only. 507 slips of
+the digital text and of the book are corrected from a scan of the first edition and listed in the package.
+
+5,553 rows are linked to CDIAL, where it has the same Pali word with a like meaning or the headword that the book names. 8,842
+are formed from other Pali words. For about 1,930 of these the book gives only a root, the Sanskrit word or no origin at all,
+and Claude chose the word; `Etymology` always has the book's own words. 1,291 rows have no link. The 118,792 passages that the
+book cites are in `citations.csv.gz`, from which `attestations.py` dates the words.
+
+Rebuild with `make ingest SOURCE=20261231-pts-pali` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/pts_pali_1921/README.md) and the
+[review](source_checklists/20261231-pts-pali-review.md).
+
 ## Origins for the dictionaries added on 31 December 2026
 
 Seven dictionaries added on this day do not say to which entry of Turner's *Comparative Dictionary* (CDIAL)

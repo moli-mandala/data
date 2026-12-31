@@ -67,17 +67,17 @@ each of them.
 | Sheth, Prakrit | all | tags such as `Sheth:उत्त` |
 | Tulpule and Feldhaus, Old Marathi | all | `tulpule_1999/citations.csv.gz`, read by `tulpule_citations.py` |
 | Callewaert, *Dictionary of Bhakti* | all | `callewaert_bhakti_2009/audit.csv.gz` |
+| Rhys Davids and Stede, *Pali–English Dictionary* | those with a passage that has the word itself, some 16,500 | `pts_pali_1921/citations.csv.gz` |
 | Sen, Old and Middle Bengali | all | `sen_bengali_1971/records.csv` |
 | Gandhari.org | all | `20260805-gandhari-org-audit.csv` |
 | Sircar, inscriptions | those with a reference to a dated corpus | `sircar_ieg_1966/audit.csv` |
 | Uchida and Rajapurohit, *Kannada–English Etymological Dictionary* | those that it quotes from a text, some 1,200 | the `Source` cell of the word: `keed-pb[Pb.10.76]` after the dictionary's own key. Each such key has a line with `*` |
 | Shackle, *A Guru Nanak Glossary*; Paranavitana, *Sigiri Graffiti*; Andersen on Asoka; the *Old Avestan Dictionary*; CDIAL's Asokan, Niya, Kharoṣṭhī and Khotan Dharmapada words; DEDR's words of the Pampa-Bhārata, the *Bhāṣākauṭalīyam* and the Old Telugu inscriptions; Maniku's Old Dhivehi; Cheung's Old Persian | all | one text for all words of the source, or of one language in it |
 
-`sigla.csv` also has the signs of dictionaries whose import is not finished: the Pali Text Society's
-(`rhysdavids1921`), Kittel's Kannada dictionary (`kittel1968`), Grierson's Kashmiri dictionary
-(`grierson1932kashmiri`), the *Tamil Lexicon* (`madras-tamil-lexicon`), Gundert's Malayalam dictionary
-(`gundert1872`), Praharaj's Odia dictionary (`praharaj1931`) and Mewaram's Sindhi dictionary (`mewaram1910`).
-Texts that only these cite have no words yet.
+`sigla.csv` also has the signs of dictionaries whose import is not finished: Kittel's Kannada dictionary
+(`kittel1968`), Grierson's Kashmiri dictionary (`grierson1932kashmiri`), the *Tamil Lexicon*
+(`madras-tamil-lexicon`), Gundert's Malayalam dictionary (`gundert1872`), Praharaj's Odia dictionary
+(`praharaj1931`) and Mewaram's Sindhi dictionary (`mewaram1910`). Texts that only these cite have no words yet.
 
 One citation in seven of the *Tamil Lexicon* names a commentary or an editor's note, not the text: `பரிபா.
 5, 11, உரை` is Parimēlaḻakar's commentary, some eight hundred years younger than the Paripāṭal. Its signs
