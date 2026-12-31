@@ -1,3 +1,5 @@
+import pytest
+
 from assign_form_ids import (
     apply_assignments,
     assign_ids,
@@ -70,7 +72,6 @@ def test_overlay_derivative_can_target_base_assigned_in_same_batch(tmp_path):
 
 
 def test_overlay_derivative_rejects_unestablished_base():
-    import pytest
     from assign_form_ids import validate_assignments
 
     forms = [form("root", "cut", relation=""), form("base", "chhin"),
@@ -84,6 +85,48 @@ def test_overlay_derivative_rejects_unestablished_base():
     ]:
         with pytest.raises(ValueError, match="missing etymon"):
             validate_assignments(forms, [derivative] + base_assignment)
+
+
+def test_a_loan_or_variant_may_lead_to_a_word_without_a_known_origin():
+    """A Korku word of a word list lends to Nihali although nobody has explained it, just as
+    importers link such words with Borrowed_From_Key and Variant_Of_Key."""
+    from assign_form_ids import validate_assignments
+
+    forms = [form("lender", "juna"), form("loan", "juna"), form("spelling", "junā")]
+    loan = dict(Form_ID="loan", Etymon_ID="lender", Kind="borrowed", Rank="1", Status="accepted")
+    spelling = dict(Form_ID="spelling", Etymon_ID="loan", Kind="variant", Rank="1", Status="accepted")
+    validate_assignments(forms, [loan])
+    validate_assignments(forms, [spelling])
+    validate_assignments(forms, [spelling, loan])
+    # descent and derivation still need an ancestor that is settled
+    for kind in ("reflex", "derived"):
+        with pytest.raises(ValueError, match="missing etymon"):
+            validate_assignments(forms, [loan | {"Kind": kind}])
+    # two words that would be loans of each other have no origin at all
+    circle = dict(Form_ID="lender", Etymon_ID="loan", Kind="borrowed", Rank="1", Status="accepted")
+    with pytest.raises(ValueError, match="missing etymon"):
+        validate_assignments(forms, [loan, circle])
+    with pytest.raises(ValueError, match="missing etymon"):
+        validate_assignments(forms, [loan | {"Etymon_ID": "nowhere"}])
+
+
+def test_a_retired_id_can_follow_a_target_without_a_source_key(tmp_path):
+    """Dictionary entries and donor records have an ID or a name, but no key of a source row."""
+    from source_key_aliases import apply_source_key_aliases
+
+    path = tmp_path / "aliases.csv"
+    header = "Retired_Form_ID,Target_Source_Key,Target_ID,Reason\n"
+    path.write_text(header + "f_a,,5490,entry\nf_b,,donor-1,record\nf_c,key-1,,word\n")
+    previous = [{"Source_Key": "", "Form_ID": name} for name in ("f_a", "f_b", "f_c")]
+    current = [{"Source_Key": "key-1", "Form_ID": "f_word", "Status": "active"}]
+    active = {"5490", "f_donor", "f_word"}
+    aliases = {"donor-1": "f_donor"}
+    assert apply_source_key_aliases(aliases, previous, current, active, [path]) == 3
+    assert aliases == {"donor-1": "f_donor", "f_a": "5490", "f_b": "f_donor", "f_c": "f_word"}
+    for line in ("f_a,,5491,no such entry", "f_a,key-1,5490,two targets", "f_a,,,no target"):
+        path.write_text(header + line + "\n")
+        with pytest.raises(ValueError):
+            apply_source_key_aliases({}, previous, current, active, [path])
 
 
 def test_registry_survives_reordering_and_profile_changes():
