@@ -23,6 +23,9 @@ for work in WORKS:
     LABELS[tag + ':commentary'] = label + ' — टीका/भाष्य'
 SOURCE_TAGS = set(LABELS)
 DIGITS = str.maketrans('0123456789', '०१२३४५६७८९')
+NUMBERED = re.compile(r'\s*[०-९0-9]')
+# "१, २ टी", "९ — पत्र १६५", "२५२ अ": a further place in the work named before
+CONTINUATION = re.compile(r'\(?[०-९0-9][०-९0-9\s,().—–-]*(?:(?:टी|टि|भा|पत्र|अ|ए)(?![\u0900-\u0963])[०-९0-9\s.,()—–-]*)*')
 PATTERNS = [(work, re.compile('^' + re.escape(work['Abbreviation']).replace(r'\ ', r'\s*') + r'(?=$|[\s०-९0-9.,;:()—–-])'))
             for work in sorted(WORKS, key=lambda w: len(w['Abbreviation']), reverse=True)]
 
@@ -32,7 +35,8 @@ def _match(text, scope):
         if work['Scope'] != scope:
             continue
         match = pattern.match(text.translate(DIGITS))
-        if match:
+        # "(मा)" alone is the label of Magadhi; the play is always cited with a number.
+        if match and not (work['Abbreviation'] == 'मा' and not NUMBERED.match(text, match.end())):
             return work, text[match.end():].strip(' .,:—–-')
     return None, text
 
@@ -61,7 +65,7 @@ def parse_reference(raw):
         part = part.strip(' ,')
         if not part:
             continue
-        if re.fullmatch(r'\(?[०-९0-9][०-९0-9\s,().—–-]*(?:(?:टी|टि|भा)[०-९0-9\s.,()]*)?', part) and previous:
+        if previous and CONTINUATION.fullmatch(part):
             modifier = _modifier(part)
             base = previous['tag'].removesuffix(':commentary')
             claim = dict(previous, raw=part, locator=part, continuation=True,

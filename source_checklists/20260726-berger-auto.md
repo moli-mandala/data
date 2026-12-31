@@ -3,39 +3,39 @@
 - Installed input: `data/other/forms/20260726-berger-auto.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source, Etymological/comparative source
-- Installed rows: 11733
-- Compiled rows carrying this unit's citation keys: 15511
-- Input rows with checked grammatical evidence: 11733
-- Compiled rows with canonical grammatical tags: 15230
-- Source keys: berger, berger-auto
+- Installed rows: 11418
+- Compiled rows carrying this unit's citation keys: 11418
+- Input rows with checked grammatical evidence: 8194
+- Compiled rows with canonical grammatical tags: 8194
+- Source keys: berger-auto
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: berger, berger-auto; 11733 installed records
-- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/berger_cleanup.py
-- [x] 3. Plan the installed files and identifiers — 11733 unique immutable Entry_Key values
+- [x] 1. Establish the source and scope — source keys: berger-auto; 11418 installed records
+- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/berger_reading_2026/import_source.py
+- [x] 3. Plan the installed files and identifiers — 11418 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 11733}; blank forms 0
-- [x] 6. Parse structured linguistic information — 11733 input rows carry checked grammatical evidence; 15230 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 11418}; blank forms 0
+- [x] 6. Parse structured linguistic information — 8194 input rows carry checked grammatical evidence; 8194 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/berger.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
-- [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/berger_2026/audit.jsonl.gz, data/other/forms/raw_data/berger_2026/summary.json, source_checklists/20260914-berger-repair.md, data/other/forms/raw_data/20260828-berger-audit.csv.gz, data/other/forms/raw_data/20260828-berger-sample.csv, data/other/forms/raw_data/20260828-berger-manifest.json, data/other/forms/raw_data/20260828-berger-entry-map.csv, data/other/forms/raw_data/20260828-berger-editorial.csv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_berger_repair.py, tests/test_berger_cleanup.py, tests/test_berger.py
+- [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/berger_reading_2026/reading.csv, data/other/forms/raw_data/berger_reading_2026/retired.csv, data/other/forms/raw_data/berger_reading_2026/former-sets.csv, data/other/forms/raw_data/berger_reading_2026/skipped.csv, data/other/forms/raw_data/berger_reading_2026/sample-review.csv, data/other/forms/raw_data/berger_reading_2026/manifest.json, source_checklists/installed-record-audit.csv.gz
+- [x] 11. Add focused regression tests — tests: tests/test_berger_reading.py, tests/test_berger_repair.py, tests/test_berger_cleanup.py, tests/test_berger.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 11733 installed records; 15511 compiled citation attestations.
-- Exclusions: per-record excluded readings and reasons are counted in berger_2026/summary.json; scan scope excludes the preface, duplicate spread and back matter.
-- Unresolved cases: OCR, translation, g versus ġ, unresolved source references/relations and legacy crosswalk identities remain explicitly audited; see source_checklists/20260914-berger-repair.md.
-- Transcription: conversion/berger.txt; source grammar is retained in full; font/position evidence scopes forms and labels; image-reviewed readings are pinned separately.
-- Validation: focused source, profile, graph and alias checks are recorded in the repair report; consolidated full build/full suite require an authorized suitable remote runner.
-- Representative app entries: source entries trin (p. 431), -phíliṣ (p. 329) and ámin (pp. 17–18); browser refresh not requested.
+- Counts: 11418 installed records; 11418 compiled citation attestations.
+- Exclusions: 2,250 pieces of text that are no entry (cross-references and fragments) are listed in berger_reading_2026/skipped.csv; example sentences, the appendix of proper names and the German index are left out.
+- Unresolved cases: 25 words whose accent or dots stay uncertain carry the tag uncertain; no page image was at hand, so the letters rest on the two text layers of the scan and on Yoshioka's citations; see berger_reading_2026/README.md.
+- Transcription: conversion/berger.txt; Berger's signs for prefixes and accent-moving endings are kept in the source file.
+- Validation: compared with the 1,444 words that Yoshioka cites from Berger; twelve samples while it was corrected, of the last 60 entries one with a wrong letter.
+- Representative app entries: trin (p. 431), -phíliṣ (p. 329) and ámin (pp. 17–18); browser refresh not requested.
 
 ## Filled checklist copy
 

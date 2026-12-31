@@ -9,10 +9,16 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import burushaski_cognates as B  # noqa: E402
 import reconstructions as R  # noqa: E402
 from etymology_assignments import ACCEPTED, read_assignments  # noqa: E402
 
-MUNDA = R.FAMILIES[0]
+MUNDA, DRAVIDIAN, BURUSHASKI = R.FAMILIES
+
+
+def address(row):
+    """What a link to a new set names: its own ID, or the permanent one that the first build gives its entry."""
+    return R.entries()[row["ID"]]["Form_ID"] if row["ID"] in R.entries() else row["ID"]
 
 
 def test_the_lists_are_sound_and_the_sources_follow_them():
@@ -38,16 +44,16 @@ def decided(monkeypatch):
         if row["Form"] and not row["Level"] and row["Kind"] not in chosen:
             chosen[row["Kind"]] = row
             row["Decision"] = "accepted"
-    monkeypatch.setattr(R, "proposals", lambda family: rows)
+    monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
     return rows, chosen
 
 
 def test_nothing_reaches_the_sources_without_a_yes(monkeypatch):
     rows = [dict(row, Decision="rejected" if row["Form"] else "") for row in R.proposals(MUNDA)]
-    monkeypatch.setattr(R, "proposals", lambda family: rows)
+    monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
     assert set(R.source_files(MUNDA, R.language_names()).values()) == {None}
     assert R.respelling_rows(MUNDA) == []
-    new = {row["ID"] for row in rows if row["Kind"] == "new"}
+    new = {address(row) for row in rows if row["Kind"] == "new"}
     assert not new & {link["Etymon_ID"] for link in R.link_rows(MUNDA, R.language_names())}
 
 
@@ -69,12 +75,13 @@ def test_an_accepted_form_is_marked_as_jambus_own(decided):
         assert texts[row["ID"]].startswith(f"{row['Form']} is Jambu’s own form") and row["Reason"] in texts[row["ID"]]
     assert f"in place of {chosen['published']['Head']}." in texts[chosen["published"]["ID"]]
     linked = {link["Etymon_ID"] for link in R.link_rows(MUNDA, names)}
-    assert {i for i in linked if i.startswith("pmu-")} == {chosen["new"]["ID"]}
+    assert linked & {address(row) for row in rows if row["Kind"] == "new"} == {address(chosen["new"])}
+
 
 
 def test_a_level_without_a_language_cannot_be_accepted(monkeypatch):
-    rows = [dict(row, Decision="accepted" if row["Level"] else "") for row in R.proposals(MUNDA)]
-    monkeypatch.setattr(R, "proposals", lambda family: rows)
+    rows = [dict(row, Decision="accepted") if row["Level"] else row for row in R.proposals(MUNDA)]
+    monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
     problems = R.check(files=False)
     assert len(problems) == sum(1 for row in rows if row["Level"]) > 0
     assert all("no language of its own" in problem for problem in problems)
@@ -114,3 +121,70 @@ def test_an_entry_without_an_own_form_is_left_alone():
     entry = {"ID": "e", "Language_ID": "PMu", "Name": "kaʔ", "Source": "x"}
     assert R.select_own_headwords([entry], {"e": [build_row("head", "kaʔ", "not-reconstructed")]}) == set()
     assert entry["Name"] == "kaʔ"
+
+
+def test_only_jambus_own_dravidian_forms_get_a_row():
+    decided = {row["ID"]: row for row in R.accepted(DRAVIDIAN)}
+    assert {row["Kind"] for row in decided.values()} == {"published", "none", "chosen"}
+    own = {key: row for key, row in decided.items() if row["Kind"] != "chosen"}
+    names = R.language_names()
+    forms = list(csv.reader(R.source_files(DRAVIDIAN, names)[R.FORMS / f"{DRAVIDIAN.stem}.csv"].splitlines()))
+    assert {tuple(row[i] for i in (0, 1, 2, 7, 14)) for row in forms} == {
+        (row["Language_ID"], key, row["Form"], "jambu2026dravidian", "jambu-reconstruction") for key, row in own.items()}
+    # the entries of DEDR exist and keep their numbers
+    assert R.entry_rows(DRAVIDIAN) == R.respelling_rows(DRAVIDIAN) == []
+    # a published form that heads its entry is the author's, and is no form of Jambu's
+    chosen = R.chosen_heads()
+    assert chosen.keys() | own.keys() == decided.keys() and not chosen.keys() & own.keys()
+    texts = {row[0]: row[4] for row in R.text_rows(DRAVIDIAN, names)[1:]}
+    assert texts.keys() == decided.keys()
+    for key, row in chosen.items():
+        assert texts[key].startswith(f"{row['Form']} is the form of {R.AUTHORS[row['Source']]}")
+        assert "Jambu’s own" not in texts[key]
+        assert R.bare(row["Form"]) == R.bare(row["Printed"]) or f"who writes {row['Printed']}." in texts[key]
+    for key, row in own.items():
+        assert texts[key].startswith(f"{row['Form']} is Jambu’s own form")
+        # a word of one branch is not passed off as Proto-Dravidian
+        assert ("no other branch has the word" in texts[key]) == (row["Language_ID"] != "PDr")
+
+
+def test_an_accepted_burushaski_form_heads_the_entry_of_its_set():
+    catalog = B.load_catalog()
+    proposed = {row["ID"].removeprefix(B.ENTRY_PREFIX): row for row in R.proposals(BURUSHASKI)}
+    decided = {key: row for key, row in proposed.items() if row["Decision"] == "accepted"}
+    sets = {item["Set_ID"]: item for item in R.load_burushaski_catalog()}
+    assert {key: item["Proto_Form"] for key, item in sets.items() if item.get("Proto_Form")} == {
+        key: row["Form"] for key, row in decided.items()}
+    assert all((sets[key]["Tags"], sets[key]["Source"]) == (R.OWN_TAG, BURUSHASKI.source)
+               and "blank" not in sets[key]["Notes"] for key in decided)
+    # the other sets stay as they are, and only an accepted form makes a new one
+    assert [item for key, item in sets.items() if key not in decided] == [
+        item for item in catalog if item["Set_ID"] not in decided]
+    assert sets.keys() - {item["Set_ID"] for item in catalog} == {
+        key for key, row in decided.items() if row["Kind"] == "new"}
+    assert any(row["Kind"] == "new" for key, row in proposed.items() if key not in decided)
+    # the forms need no source file of their own, only a text on each entry
+    files = R.source_files(BURUSHASKI, R.language_names())
+    assert [path for path, text in files.items() if text] == [R.TEXTS / f"{BURUSHASKI.stem}.csv"]
+    assert {row[0] for row in R.text_rows(BURUSHASKI, R.language_names())[1:]} == {B.ENTRY_PREFIX + key for key in decided}
+
+
+def test_a_new_burushaski_set_holds_a_derived_word_and_its_yasin_forms():
+    rows = {row.key: row for path in (B.BERGER, B.BERGER_HAND) for row in B.read_rich_rows(path)}
+    base = {row[10]: row[13] for path in (B.BERGER, B.BERGER_HAND) for row in csv.reader(path.open(encoding="utf-8"))}
+    in_catalog = {key for item in B.load_catalog() for key in item["Evidence_Keys"].split("|")}
+    new = [row for row in R.proposals(BURUSHASKI) if row["Kind"] == "new"]
+    assert len(new) > 150
+    for row in new:
+        head, *yasin = row["Evidence_Keys"].split("|")
+        assert base[head] and "loanword" not in rows[head].tags.split() and not in_catalog & {head, *yasin}
+        assert yasin and all(B.is_yasin(rows[key]) and rows[key].parent_key == head for key in yasin)
+        assert not B.is_yasin(rows[head]) and row["Gloss"] == rows[head].gloss
+    assert not any(row["Evidence_Keys"] for row in R.proposals(BURUSHASKI) if row["Kind"] == "none")
+
+
+def test_an_accepted_burushaski_form_needs_its_set(monkeypatch):
+    lost = dict(R.proposals(BURUSHASKI)[0], ID="pbsk-berger-gone", Kind="none", Decision="accepted")
+    monkeypatch.setattr(R, "proposals", lambda family: [lost])
+    with pytest.raises(ValueError, match="without a Proto-Burushaski set: .*berger-gone"):
+        R.load_burushaski_catalog()

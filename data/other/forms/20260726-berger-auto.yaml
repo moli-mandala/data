@@ -4,7 +4,7 @@ defaults:
   - profile: berger
   importer:
     commands:
-    - - data/other/forms/raw_data/berger_cleanup.py
+    - - data/other/forms/raw_data/berger_reading_2026/import_source.py
       - --install
 sources:
   berger-auto:

@@ -2,6 +2,9 @@ import csv
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import pytest
+
+import reconstructions
 from unify_cldf import select_pdr_headwords
 
 
@@ -67,6 +70,71 @@ def test_headword_precedence_and_non_reconstruction_tag():
     assert "dbia1" not in decisions
 
 
+def own(form_id, parameter_id, language_id, value):
+    return form(form_id, parameter_id, language_id, value, "jambu2026dravidian") | {"Tags": reconstructions.OWN_TAG}
+
+
+def test_an_accepted_form_comes_before_every_other_tier():
+    params = [
+        {"ID": "d1", "Language_ID": "PDr", "Name": "*legacy-"},
+        {"ID": "d2", "Language_ID": "PDr", "Name": ""},
+        {"ID": "d3", "Language_ID": "PDr", "Name": "*old"},
+        {"ID": "d4", "Language_ID": "PDr", "Name": ""},
+    ]
+    forms = {
+        "d1": [form("legacy", "d1", "PDr", "*legacy", "krishnamurti"), own("own1", "d1", "PDr", "*own")],
+        "d2": [form("d2-reflex", "d2", "Tamil", "actual", "dedr"), own("own2", "d2", "PDr", "*first")],
+        "d3": [
+            form("old", "d3", "PDr", "*old", "krishnamurti"),
+            form("k3", "d3", "PDr", "*ar_-", "krishnamurti"),
+            form("m3", "d3", "PDr", "*ar_-", "merriam2026dravidiandb[record 3, DEDR 3];starostin2006dravidian"),
+        ],
+        # only the south has the word, so the form is not Proto-Dravidian and branch_headwords.py puts it at the head
+        "d4": [form("d4-reflex", "d4", "Tamil", "actual", "dedr"), own("own4", "d4", "PSD1", "*branch")],
+    }
+    choice = {"Form": "*aṯ-", "Printed": "*ar_-", "Source": "starostin2006dravidian"}
+
+    decisions = select_pdr_headwords(params, forms, {"d3": choice})
+
+    assert [row["Name"] for row in params] == ["*own", "*first", "*aṯ-", "actual"]
+    assert [decisions[p["ID"]]["Strategy"] for p in params] == ["jambu-own", "jambu-own", "jambu-choice", "dedr-reflex"]
+    assert [decisions[p["ID"]]["Tags"] for p in params] == [
+        "jambu-reconstruction", "jambu-reconstruction", "", "not-reconstructed"]
+    # an own form is folded into its entry; the row of a published one stays and says whose it is
+    assert [decisions[p["ID"]]["Source_Form_ID"] for p in params] == ["", "", "m3", "d4-reflex"]
+    assert decisions["d3"]["Source"].endswith("starostin2006dravidian")
+
+
+def test_an_entry_names_the_author_of_its_form_even_where_the_row_of_that_form_is_spelled_otherwise():
+    params = [{"ID": f"d{n}", "Language_ID": "PDr", "Name": name} for n, name in enumerate(["**ankVl-", "*kam(p)a-", "*mon-"])]
+    decisions = select_pdr_headwords(params, {
+        "d0": [
+            form("k0", "d0", "PDr", "*aṅku", "krishnamurti"),
+            form("p0", "d0", "PDr", "**ankVl", "pfeiffer2018"),
+            form("m0", "d0", "PDr", "*ankVl-", "merriam2026dravidiandb[record 1]"),
+        ],
+        "d1": [
+            form(reading, "d1", "PDr", reading, "southworth2006proto") | {"Original": "*kam(p)a-"}
+            for reading in ("*kama", "*kampa")
+        ],
+        "d2": [
+            form("p2", "d2", "PDr", "**mon", "pfeiffer2018"),
+            form("k2", "d2", "PDr", "*mon-", "krishnamurti"),
+        ],
+    })
+    assert [row["Name"] for row in params] == ["**ankVl-", "*kam(p)a-", "*mon-"]
+    assert [decisions[row["ID"]]["Source"] for row in params] == ["pfeiffer2018", "southworth2006proto", "krishnamurti"]
+
+
+def test_no_published_form_is_lost_below_an_accepted_one():
+    entry = {"ID": "d1", "Language_ID": "PDr", "Name": "*legacy"}
+    with pytest.raises(ValueError, match="would be lost"):
+        select_pdr_headwords([entry], {"d1": [own("own1", "d1", "PDr", "*own")]})
+    with pytest.raises(ValueError, match="no Proto-Dravidian form"):
+        select_pdr_headwords([entry], {"d1": [form("legacy", "d1", "PDr", "*legacy", "krishnamurti")]}, {
+            "d1": {"Form": "*x", "Printed": "*x", "Source": "krishnamurti"}})
+
+
 def test_compiled_pdr_headword_audit_and_forms_follow_policy():
     audit_path = ROOT / "cldf/pdr-headword-audit.csv"
     forms_path = ROOT / "cldf/forms.csv"
@@ -80,13 +148,20 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
 
     assert len(audit) == 5566
     counts = Counter(row["Strategy"] for row in audit)
-    assert counts == {
-        "krishnamurti-pfeiffer": 821,
-        "merriam-pdr": 1153,
-        "dedr-reflex": 3591,
-        "unresolved": 1,
-    }
-    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} == {"d92"}
+    before = {"krishnamurti-pfeiffer": 821, "merriam-pdr": 1153, "dedr-reflex": 3591, "unresolved": 1}
+    assert all(counts[tier] <= number for tier, number in before.items())
+    # What Aryaman accepted has taken over from the other tiers, and the published form of a branch from the cited words
+    # (tests/test_branch_headwords.py).  Nothing else has changed them.
+    accepted = {row["ID"]: row for family in reconstructions.FAMILIES for row in reconstructions.accepted(family)}
+    decided = [row for row in audit if row["Strategy"].startswith("jambu-")]
+    assert sum(before.values()) - sum(counts[tier] for tier in before) == len(decided) + counts["merriam-branch"]
+    for row in decided:
+        decision = accepted[row["Parameter_ID"]]
+        assert row["Headword"] == decision["Form"]
+        own = "jambu-own" if decision["Language_ID"] == "PDr" else "jambu-branch"
+        assert row["Strategy"] == ("jambu-choice" if decision["Kind"] == "chosen" else own)
+    # DEDR has no word under this number any more, but Starostin has a form for the branch
+    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} <= {"d92"}
 
     for decision in audit:
         entry = compiled[decision["Parameter_ID"]]
@@ -98,3 +173,6 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
             assert "not-reconstructed" not in entry["Tags"].split()
         if decision["Source_Form_ID"]:
             assert decision["Source_Form_ID"] in compiled
+        # tables with the step for the branches are new enough to name the author of every reconstruction
+        if counts["merriam-branch"] and entry["Form"].startswith("*"):
+            assert not entry["Source"].split(";")[-1].startswith("dedr["), entry["ID"]

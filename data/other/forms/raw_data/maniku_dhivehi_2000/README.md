@@ -100,8 +100,9 @@ here, and `links.csv` says for each on what it rests:
 - An inherited word has its CDIAL number in `Parameter_ID`. A loan has it in `Borrowed_From_Key`
   (`id:13474`), because the build tags a loan with `>13474` in `Parameter_ID` as `marked borrowing`,
   and this author marks none.
-- The links are not in an etymology sidecar. The importer writes them from `links.csv`, whose lines
-  are tied to source keys, so a new run keeps them.
+- The importer writes the links from `links.csv`, whose lines are tied to source keys, so a new run keeps
+  them. Links for 164 more words and two corrections were added afterwards, in the etymology sidecar; see
+  the [review](../../../../../source_checklists/20261231-origins-review.md).
 
 ## Transcription
 

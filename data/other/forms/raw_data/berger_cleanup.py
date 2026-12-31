@@ -1422,6 +1422,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--install", action="store_true")
     parser.add_argument("--output-dir", type=Path, help="write a reviewable proposal without changing installed source files")
     args = parser.parse_args(argv)
+    if args.install:
+        parser.error("The reading of December 2026 replaced these rows. Install with berger_reading_2026/import_source.py --install; --output-dir still writes the September rows for comparison.")
     if args.rebuild_identity_map:
         parser.error("The published identity crosswalk is frozen. Supply reviewed key corrections; fuzzy reassignment is disabled.")
     if args.translate:

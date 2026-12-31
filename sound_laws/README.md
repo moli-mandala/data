@@ -7,7 +7,15 @@ lists each word that does not come out right, with its reason or as unexplained.
 | file | what |
 |---|---|
 | `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
+| `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
+| `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
+| `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
 | `exceptions.csv` | reasons for single words |
+
+The old words are the headwords of the entries. Many of the Proto-Munda ones and some of the Proto-Dravidian ones are
+Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so that a good fit proves
+less there than for Old Indo-Aryan. Most words of Santali, Mundari, Ho and Korwa stand under a Proto-Kherwarian entry,
+and are tested on the Proto-Munda one above it.
 
 `sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
 is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
@@ -19,6 +27,7 @@ whatever is irregular is listed as such. For the laws of another language those 
     %stage mia | Old to Middle Indo-Aryan | about 600 BCE to 1 CE
     class K = {k g ŋ} ; velars                a class of sounds of your own
     %sound j = glide palatal voiced           what a letter stands for, where that is not the usual thing
+    %book Pischel = full title | address of a scan | 199=n148 201=n149        a book that the laws refer to
 
     ## p-v | p b become v between vowels | pkt | date | reference
     ; dīpa > dīva 'lamp'                      one plain sentence, or examples
@@ -47,6 +56,42 @@ line of its own gives a name and a kind to the words that do not follow `b-p`.
 
 An example `hásta > hātʰ` in the sentence below a name should come out like that in a language of the law, and is best
 a word that is attested. An intermediate form may stand between the two.
+
+## References
+
+The fifth field of a law, and of an exception, says where the handbooks describe the change: `Pischel § 199, 201;
+Turner § 63`, or `Trumpp p. 13–17` by pages. It means that the book treats this change there. The formula, and the
+place of the law among the others, can still be different from what the book says.
+
+A `%book` line gives the full title of each name. If there is a free scan of the book, its address follows, with `{}` where
+the page goes, and then the page of the scan on which each paragraph begins: `199=n148`, `p13=n84` for page 13 of the
+book, and only the first number of a range. The page of laws makes these numbers links; one that is not listed is shown
+as plain text. The title itself opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what
+stands after `/page/` in the address of the reader. The references so far were looked up by Claude.
+
+## Roots of Dravidian words
+
+Endings differ from word to word in Dravidian. So the laws are tested on the root alone, which is the first consonant, the
+first vowel and the consonant or cluster after it, and on the vowel that follows, because some laws look at it: before *a*,
+Telugu has *e* and *o* for *i* and *u*. The site cuts the later words by itself. How it reads the old ones is said in
+`dravidian-roots.csv`:
+
+| column | what |
+|---|---|
+| `Entry` | the entry, as in `cldf/forms.csv` |
+| `Form` | its Proto-Dravidian form. If the entry gets another one, the row no longer counts, and the site's build names it |
+| `Root` | the root in the spelling of the laws, with a voiced first consonant or an *ś* where the words speak for one |
+| `Next` | the vowels that the words have after it, the usual one first; `0` stands for none. Empty if the root ends in its vowel |
+
+A form without a row is read by the site itself. Most of these are reconstructions of one branch, such as Proto-South
+Dravidian I, which stand in Starostin's notation: between vowels *g* and *k* mean *k* and *kk*, and capital letters and
+brackets leave a sound open. The site reads such a form as the Proto-Dravidian root that it would come from, *\*bamb-* as
+*bamp* and *\*aṟ-* as *aṯ*, and runs all laws on it. Where there are several ways to read it, it takes the one with which the
+laws give a word of the most languages. If that is the wrong one, a row here corrects it. An entry is not tested if it has a
+cited word at its head, or a form without a vowel of its own (*\*mVk-*).
+
+The laws of the last stage of `dravidian.laws`, `cut`, only end the comparison after the root. They are no sound changes, so
+the pages of words do not name them among the laws that changed a word.
 
 ## Another language
 

@@ -6,7 +6,7 @@
 - Installed rows: 4710
 - Compiled rows carrying this unit's citation keys: 4710
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 4
 - Source keys: varghese2015palakkad
 
 ## Retrospective gate assessment

@@ -280,18 +280,16 @@ CORE_REVIEW_FILES = {
         "addenda": ["Etymological/comparative source"],
     },
     "20260726-berger-auto": {
-        "importers": ["data/other/forms/raw_data/berger_cleanup.py"],
+        "importers": ["data/other/forms/raw_data/berger_reading_2026/import_source.py"],
         "audits": [
-            "data/other/forms/raw_data/berger_2026/audit.jsonl.gz",
-            "data/other/forms/raw_data/berger_2026/summary.json",
-            "source_checklists/20260914-berger-repair.md",
-            "data/other/forms/raw_data/20260828-berger-audit.csv.gz",
-            "data/other/forms/raw_data/20260828-berger-sample.csv",
-            "data/other/forms/raw_data/20260828-berger-manifest.json",
-            "data/other/forms/raw_data/20260828-berger-entry-map.csv",
-            "data/other/forms/raw_data/20260828-berger-editorial.csv",
+            "data/other/forms/raw_data/berger_reading_2026/reading.csv",
+            "data/other/forms/raw_data/berger_reading_2026/retired.csv",
+            "data/other/forms/raw_data/berger_reading_2026/former-sets.csv",
+            "data/other/forms/raw_data/berger_reading_2026/skipped.csv",
+            "data/other/forms/raw_data/berger_reading_2026/sample-review.csv",
+            "data/other/forms/raw_data/berger_reading_2026/manifest.json",
         ],
-        "tests": ["tests/test_berger_repair.py", "tests/test_berger_cleanup.py", "tests/test_berger.py"],
+        "tests": ["tests/test_berger_reading.py", "tests/test_berger_repair.py", "tests/test_berger_cleanup.py", "tests/test_berger.py"],
         "profiles": ["conversion/berger.txt"],
         "addenda": [
             "Dictionary or glossary",
@@ -300,18 +298,16 @@ CORE_REVIEW_FILES = {
         ],
     },
     "20220930-berger": {
-        "importers": ["data/other/forms/raw_data/berger_cleanup.py"],
+        "importers": ["data/other/forms/raw_data/berger_reading_2026/import_source.py"],
         "audits": [
-            "data/other/forms/raw_data/berger_2026/audit.jsonl.gz",
-            "data/other/forms/raw_data/berger_2026/summary.json",
-            "source_checklists/20260914-berger-repair.md",
-            "data/other/forms/raw_data/20260828-berger-audit.csv.gz",
-            "data/other/forms/raw_data/20260828-berger-sample.csv",
-            "data/other/forms/raw_data/20260828-berger-manifest.json",
-            "data/other/forms/raw_data/20260828-berger-entry-map.csv",
-            "data/other/forms/raw_data/20260828-berger-editorial.csv",
+            "data/other/forms/raw_data/berger_reading_2026/reading.csv",
+            "data/other/forms/raw_data/berger_reading_2026/retired.csv",
+            "data/other/forms/raw_data/berger_reading_2026/former-sets.csv",
+            "data/other/forms/raw_data/berger_reading_2026/skipped.csv",
+            "data/other/forms/raw_data/berger_reading_2026/sample-review.csv",
+            "data/other/forms/raw_data/berger_reading_2026/manifest.json",
         ],
-        "tests": ["tests/test_berger_repair.py", "tests/test_berger_cleanup.py", "tests/test_berger.py"],
+        "tests": ["tests/test_berger_reading.py", "tests/test_berger_repair.py", "tests/test_berger_cleanup.py", "tests/test_berger.py"],
         "profiles": ["conversion/berger.txt"],
         "addenda": [
             "Dictionary or glossary",
@@ -1163,6 +1159,36 @@ CORE_REVIEW_FILES["20260914-sheth"] = {
                 "Etymological/comparative source"],
 }
 
+# Named here, because a file name of the second import would otherwise count for this one too.
+CORE_REVIEW_FILES["20260914-sheth-sanskrit"] = {
+    "importers": ["data/other/forms/raw_data/sheth.py",
+                  "data/other/forms/raw_data/sheth_etyma.py",
+                  "data/other/forms/raw_data/sheth_integrate.py",
+                  "data/other/forms/raw_data/sheth_parse.py"],
+    "audits": [],
+    "tests": ["tests/test_sheth_etyma.py", "tests/test_sheth_integration.py", "tests/test_sheth_parser.py",
+              "tests/test_sheth_source_tags.py", "tests/test_source_checklists.py"],
+    "profiles": ["conversion/sheth-ddsa.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+
+CORE_REVIEW_FILES["20261231-sheth-complex"] = {
+    "importers": ["data/other/forms/raw_data/sheth_complex.py",
+                  "data/other/forms/raw_data/sheth_segment.py",
+                  "data/other/forms/raw_data/sheth_references.py", "sheth_sources.py", "sheth_sources.tsv",
+                  "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
+    "audits": ["data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
+               "data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz",
+               "data/other/forms/raw_data/sheth_2026/complex-report.json",
+               "data/other/forms/raw_data/sheth_2026/complex-sample.json",
+               "data/other/forms/raw_data/sheth_2026/print-review.tsv",
+               "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv"],
+    "tests": ["tests/test_sheth_complex.py", "tests/test_sheth_links.py", "tests/test_sheth_source_tags.py"],
+    "profiles": ["conversion/sheth-ddsa.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "importers": ["data/other/forms/raw_data/jukes_jatki_1900/import_source.py"],
     "audits": ["data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
@@ -1173,6 +1199,18 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
+CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
+    "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
+        "import_source", "script", "text", "parse", "origin", "match", "similar", "link", "citations", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "headwords.csv", "words.csv", "corrections.csv", "english.csv",
+        "translations.csv", "origin-glosses.csv", "titles.csv", "cdial-loans.csv", "editorial.csv", "citations.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_candrakanta_assamese_1987.py"],
+    "profiles": ["conversion/candrakanta.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "importers": ["data/other/forms/raw_data/grierson_bihar_1885/import_source.py"],
     "audits": ["data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
@@ -1182,6 +1220,26 @@ CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "tests": ["tests/test_bihar_peasant_life.py"],
     "profiles": ["conversion/cdial.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
+CORE_REVIEW_FILES["20261231-molesworth-marathi"] = {
+    "importers": ["data/other/forms/raw_data/molesworth_marathi_1857/import_molesworth.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/extract.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/parse.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/meaning.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/origin.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/romanise.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/link.py"],
+    "audits": ["data/other/forms/raw_data/molesworth_marathi_1857/audit.jsonl.gz",
+               "data/other/forms/raw_data/molesworth_marathi_1857/manifest.json",
+               "data/other/forms/raw_data/molesworth_marathi_1857/corrections.csv",
+               "data/other/forms/raw_data/molesworth_marathi_1857/spelling.csv",
+               "data/other/forms/raw_data/molesworth_marathi_1857/links.csv",
+               "data/other/forms/raw_data/molesworth_marathi_1857/sample-review.csv"],
+    "tests": ["tests/test_molesworth_1857.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
 }
 
 CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
@@ -1197,6 +1255,32 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
                "data/other/forms/raw_data/carter_sinhala_1924/sample.tsv"],
     "tests": ["tests/test_carter_sinhala_1924.py"],
     "profiles": ["conversion/carter-sinhala.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-pts-pali"] = {
+    "importers": [f"data/other/forms/raw_data/pts_pali_1921/{name}.py" for name in (
+        "import_source", "extract", "markup", "heading", "pointers", "body", "gloss", "labels", "model",
+        "origin", "link", "rows", "citations", "outputs")],
+    "audits": [f"data/other/forms/raw_data/pts_pali_1921/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "editorial.csv", "citations.csv.gz",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_pts_pali_1921.py"],
+    "profiles": ["conversion/pts-pali.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
+    "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
+        "import_source", "extract", "tamil", "parse", "origin", "book", "senses", "english", "wording",
+        "dravidian", "link", "citations", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "headwords.csv", "corrections.csv", "references.csv",
+        "homonyms.csv", "dedr.csv", "loans.csv", "editorial.csv", "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_tamil_lexicon_1936.py"],
+    "profiles": ["conversion/dedr.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
@@ -1288,6 +1372,8 @@ UNIT_ADDENDA = {
 # sources on every row. Use the unit-defining source for compiled survival counts;
 # otherwise unrelated rows carrying the earlier bibliography key inflate the result.
 UNIT_PRIMARY_SOURCES = {
+    # Two of its words are compared with the Tamil Lexicon, which is a unit of its own (20261231-tamil-lexicon).
+    "20260912-muduga": {"arsenault-abraham2022muduga", "dedr"},
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
     # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).
@@ -1308,16 +1394,16 @@ PINNED_LEGACY_UNITS = {
 
 UNIT_REVIEW_NOTES = {
     "20260726-berger-auto": {
-        "exclusions": "per-record excluded readings and reasons are counted in berger_2026/summary.json; scan scope excludes the preface, duplicate spread and back matter",
-        "unresolved": "OCR, translation, g versus ġ, unresolved source references/relations and legacy crosswalk identities remain explicitly audited; see source_checklists/20260914-berger-repair.md",
-        "transcription": "conversion/berger.txt; source grammar is retained in full; font/position evidence scopes forms and labels; image-reviewed readings are pinned separately",
-        "validation": "focused source, profile, graph and alias checks are recorded in the repair report; consolidated full build/full suite require an authorized suitable remote runner",
-        "representative": "source entries trin (p. 431), -phíliṣ (p. 329) and ámin (pp. 17–18); browser refresh not requested",
+        "exclusions": "2,250 pieces of text that are no entry (cross-references and fragments) are listed in berger_reading_2026/skipped.csv; example sentences, the appendix of proper names and the German index are left out",
+        "unresolved": "25 words whose accent or dots stay uncertain carry the tag uncertain; no page image was at hand, so the letters rest on the two text layers of the scan and on Yoshioka's citations; see berger_reading_2026/README.md",
+        "transcription": "conversion/berger.txt; Berger's signs for prefixes and accent-moving endings are kept in the source file",
+        "validation": "compared with the 1,444 words that Yoshioka cites from Berger; twelve samples while it was corrected, of the last 60 entries one with a wrong letter",
+        "representative": "trin (p. 431), -phíliṣ (p. 329) and ámin (pp. 17–18); browser refresh not requested",
     },
     "20220930-berger": {
-        "exclusions": "39 historical hand-entered rows retained and covered by the September per-record audit",
-        "unresolved": "source-wide OCR/translation and reference exceptions are counted in berger_2026/summary.json; the formerly blank balaneéś man-́ definition is restored",
-        "validation": "focused checks are recorded in source_checklists/20260914-berger-repair.md; consolidated full build/full suite deferred to an authorized suitable remote runner",
+        "exclusions": "the 37 words of the hand-entered file that are headwords or second forms in Berger; two were halves of other entries",
+        "unresolved": "as for 20260726-berger-auto",
+        "validation": "as for 20260726-berger-auto; both files are written from berger_reading_2026/reading.csv",
         "representative": "balán man-́ and balaneéś man-́, printed p. 33; browser refresh not requested",
     },
     "20260726-yoshioka-eastern-burushaski": {

@@ -1,6 +1,6 @@
 {
   "checklist_sha256": "21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346",
-  "unit_count": 333,
+  "unit_count": 344,
   "units": [
     {
       "addenda": [
@@ -13,8 +13,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 56946,
-      "compiled_rows": 161301,
+      "compiled_grammar_tagged_rows": 57109,
+      "compiled_rows": 161720,
       "entry_key_count": 0,
       "id": "cdial-cdial",
       "importers": [
@@ -609,8 +609,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 22318,
-      "compiled_rows": 29293,
+      "compiled_grammar_tagged_rows": 23218,
+      "compiled_rows": 53523,
       "entry_key_count": 0,
       "id": "munda-forms",
       "importers": [
@@ -782,8 +782,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 30821,
-      "compiled_rows": 102481,
+      "compiled_grammar_tagged_rows": 48529,
+      "compiled_rows": 125619,
       "entry_key_count": 0,
       "id": "dedr-dedr-new",
       "importers": [
@@ -1060,7 +1060,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 59,
-      "compiled_rows": 2402,
+      "compiled_rows": 2434,
       "entry_key_count": 0,
       "id": "dedr-pdr",
       "importers": [
@@ -1809,23 +1809,21 @@
         "Etymological/comparative source"
       ],
       "audits": [
-        "data/other/forms/raw_data/berger_2026/audit.jsonl.gz",
-        "data/other/forms/raw_data/berger_2026/summary.json",
-        "source_checklists/20260914-berger-repair.md",
-        "data/other/forms/raw_data/20260828-berger-audit.csv.gz",
-        "data/other/forms/raw_data/20260828-berger-sample.csv",
-        "data/other/forms/raw_data/20260828-berger-manifest.json",
-        "data/other/forms/raw_data/20260828-berger-entry-map.csv",
-        "data/other/forms/raw_data/20260828-berger-editorial.csv",
+        "data/other/forms/raw_data/berger_reading_2026/reading.csv",
+        "data/other/forms/raw_data/berger_reading_2026/retired.csv",
+        "data/other/forms/raw_data/berger_reading_2026/former-sets.csv",
+        "data/other/forms/raw_data/berger_reading_2026/skipped.csv",
+        "data/other/forms/raw_data/berger_reading_2026/sample-review.csv",
+        "data/other/forms/raw_data/berger_reading_2026/manifest.json",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 3501,
-      "compiled_rows": 3782,
-      "entry_key_count": 39,
+      "compiled_grammar_tagged_rows": 3474,
+      "compiled_rows": 3779,
+      "entry_key_count": 37,
       "id": "20220930-berger",
       "importers": [
-        "data/other/forms/raw_data/berger_cleanup.py"
+        "data/other/forms/raw_data/berger_reading_2026/import_source.py"
       ],
       "installed_file": "data/other/forms/20220930-berger.csv",
       "languages": [
@@ -1835,23 +1833,24 @@
         "conversion/berger.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 39,
+      "row_count": 37,
       "row_widths": {
-        "15": 39
+        "15": 37
       },
-      "source_grammar_evidence_rows": 39,
+      "source_grammar_evidence_rows": 13,
       "source_key_counts": {
-        "berger": 39
+        "berger": 37
       },
       "source_keys": [
         "berger"
       ],
       "tests": [
+        "tests/test_berger_reading.py",
         "tests/test_berger_repair.py",
         "tests/test_berger_cleanup.py",
         "tests/test_berger.py"
       ],
-      "unique_entry_key_count": 39,
+      "unique_entry_key_count": 37,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -2172,7 +2171,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 25,
+      "compiled_grammar_tagged_rows": 34,
       "compiled_rows": 5372,
       "entry_key_count": 0,
       "id": "20230517-toulmin",
@@ -2344,7 +2343,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 588,
+      "compiled_grammar_tagged_rows": 590,
       "compiled_rows": 15891,
       "entry_key_count": 0,
       "id": "20230521-rajasthani",
@@ -2460,7 +2459,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 68,
+      "compiled_grammar_tagged_rows": 72,
       "compiled_rows": 5562,
       "entry_key_count": 0,
       "id": "20230522-bundeli",
@@ -2571,7 +2570,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 3,
+      "compiled_grammar_tagged_rows": 4,
       "compiled_rows": 1874,
       "entry_key_count": 0,
       "id": "20230524-tharu",
@@ -2827,7 +2826,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 2,
-      "compiled_rows": 7947,
+      "compiled_rows": 7898,
       "entry_key_count": 6676,
       "id": "20260718-merriam-dravidian-db",
       "importers": [
@@ -3381,23 +3380,21 @@
         "Etymological/comparative source"
       ],
       "audits": [
-        "data/other/forms/raw_data/berger_2026/audit.jsonl.gz",
-        "data/other/forms/raw_data/berger_2026/summary.json",
-        "source_checklists/20260914-berger-repair.md",
-        "data/other/forms/raw_data/20260828-berger-audit.csv.gz",
-        "data/other/forms/raw_data/20260828-berger-sample.csv",
-        "data/other/forms/raw_data/20260828-berger-manifest.json",
-        "data/other/forms/raw_data/20260828-berger-entry-map.csv",
-        "data/other/forms/raw_data/20260828-berger-editorial.csv",
+        "data/other/forms/raw_data/berger_reading_2026/reading.csv",
+        "data/other/forms/raw_data/berger_reading_2026/retired.csv",
+        "data/other/forms/raw_data/berger_reading_2026/former-sets.csv",
+        "data/other/forms/raw_data/berger_reading_2026/skipped.csv",
+        "data/other/forms/raw_data/berger_reading_2026/sample-review.csv",
+        "data/other/forms/raw_data/berger_reading_2026/manifest.json",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 15230,
-      "compiled_rows": 15511,
-      "entry_key_count": 11733,
+      "compiled_grammar_tagged_rows": 8194,
+      "compiled_rows": 11418,
+      "entry_key_count": 11418,
       "id": "20260726-berger-auto",
       "importers": [
-        "data/other/forms/raw_data/berger_cleanup.py"
+        "data/other/forms/raw_data/berger_reading_2026/import_source.py"
       ],
       "installed_file": "data/other/forms/20260726-berger-auto.csv",
       "languages": [
@@ -3407,25 +3404,24 @@
         "conversion/berger.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 11733,
+      "row_count": 11418,
       "row_widths": {
-        "15": 11733
+        "15": 11418
       },
-      "source_grammar_evidence_rows": 11733,
+      "source_grammar_evidence_rows": 8194,
       "source_key_counts": {
-        "berger": 1,
-        "berger-auto": 11732
+        "berger-auto": 11418
       },
       "source_keys": [
-        "berger",
         "berger-auto"
       ],
       "tests": [
+        "tests/test_berger_reading.py",
         "tests/test_berger_repair.py",
         "tests/test_berger_cleanup.py",
         "tests/test_berger.py"
       ],
-      "unique_entry_key_count": 11733,
+      "unique_entry_key_count": 11418,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -3925,7 +3921,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 489,
+      "compiled_grammar_tagged_rows": 495,
       "compiled_rows": 1922,
       "entry_key_count": 1922,
       "id": "20260813-dewas-rai",
@@ -3973,7 +3969,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 23,
+      "compiled_grammar_tagged_rows": 27,
       "compiled_rows": 1247,
       "entry_key_count": 1270,
       "id": "20260813-dotyali",
@@ -4350,7 +4346,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 49,
+      "compiled_grammar_tagged_rows": 67,
       "compiled_rows": 3311,
       "entry_key_count": 3311,
       "id": "20260813-hajong",
@@ -4591,7 +4587,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 1045,
+      "compiled_grammar_tagged_rows": 1047,
       "compiled_rows": 2465,
       "entry_key_count": 1984,
       "id": "20260813-kurux-nepal",
@@ -4789,7 +4785,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 255,
+      "compiled_grammar_tagged_rows": 261,
       "compiled_rows": 1557,
       "entry_key_count": 1590,
       "id": "20260813-majhi-bote",
@@ -5484,7 +5480,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 52,
+      "compiled_grammar_tagged_rows": 55,
       "compiled_rows": 2147,
       "entry_key_count": 2147,
       "id": "20260813-wolf-kota",
@@ -5933,7 +5929,7 @@
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 30,
-      "compiled_rows": 61,
+      "compiled_rows": 64,
       "entry_key_count": 30,
       "id": "20260818-southworth-marathi",
       "importers": [
@@ -6517,7 +6513,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
+      "compiled_grammar_tagged_rows": 3,
       "compiled_rows": 10264,
       "entry_key_count": 10264,
       "id": "20260825-gondi-beine",
@@ -7004,7 +7000,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
+      "compiled_grammar_tagged_rows": 1,
       "compiled_rows": 1365,
       "entry_key_count": 1365,
       "id": "20260826-sil-kurux",
@@ -7049,7 +7045,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
+      "compiled_grammar_tagged_rows": 4,
       "compiled_rows": 4710,
       "entry_key_count": 4710,
       "id": "20260826-sil-palakkad",
@@ -8177,7 +8173,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 544,
+      "compiled_grammar_tagged_rows": 547,
       "compiled_rows": 1665,
       "entry_key_count": 1437,
       "id": "20260828-sil-koya",
@@ -8327,7 +8323,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
+      "compiled_grammar_tagged_rows": 14,
       "compiled_rows": 3204,
       "entry_key_count": 3204,
       "id": "20260828-sil-kurumba",
@@ -8563,7 +8559,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 0,
+      "compiled_grammar_tagged_rows": 9,
       "compiled_rows": 2054,
       "entry_key_count": 2054,
       "id": "20260828-sil-nilgiri-irula",
@@ -9780,7 +9776,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 372,
+      "compiled_grammar_tagged_rows": 380,
       "compiled_rows": 5881,
       "entry_key_count": 2127,
       "id": "20260911-dravlex",
@@ -9999,7 +9995,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 372,
+      "compiled_grammar_tagged_rows": 380,
       "compiled_rows": 5881,
       "entry_key_count": 3754,
       "id": "20260911-lindgren",
@@ -10664,8 +10660,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 109023,
-      "compiled_rows": 286506,
+      "compiled_grammar_tagged_rows": 120264,
+      "compiled_rows": 297892,
       "entry_key_count": 43109,
       "id": "20260912-keed",
       "importers": [
@@ -10869,8 +10865,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 30713,
-      "compiled_rows": 102380,
+      "compiled_grammar_tagged_rows": 41791,
+      "compiled_rows": 113347,
       "entry_key_count": 109,
       "id": "20260912-muduga",
       "importers": [
@@ -10922,8 +10918,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 88471,
-      "compiled_rows": 280543,
+      "compiled_grammar_tagged_rows": 99712,
+      "compiled_rows": 291929,
       "entry_key_count": 17754,
       "id": "20260913-zoller-linguistic-data",
       "importers": [
@@ -17080,7 +17076,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 1045,
+      "compiled_grammar_tagged_rows": 1047,
       "compiled_rows": 2465,
       "entry_key_count": 186,
       "id": "20260927-kurux-nepal-grammar",
@@ -17132,7 +17128,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 1045,
+      "compiled_grammar_tagged_rows": 1047,
       "compiled_rows": 2465,
       "entry_key_count": 286,
       "id": "20260927-kurux-nepal-native",
@@ -17182,7 +17178,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 1045,
+      "compiled_grammar_tagged_rows": 1047,
       "compiled_rows": 2465,
       "entry_key_count": 9,
       "id": "20260927-kurux-nepal-roman",
@@ -17918,7 +17914,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 544,
+      "compiled_grammar_tagged_rows": 547,
       "compiled_rows": 1665,
       "entry_key_count": 18,
       "id": "20260927-sil-koya-comparative",
@@ -17960,7 +17956,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 544,
+      "compiled_grammar_tagged_rows": 547,
       "compiled_rows": 1665,
       "entry_key_count": 210,
       "id": "20260927-sil-koya-narrative",
@@ -18187,7 +18183,7 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 40863,
+      "compiled_grammar_tagged_rows": 40866,
       "compiled_rows": 63992,
       "entry_key_count": 63992,
       "id": "20261231-callewaert-bhakti",
@@ -18224,6 +18220,103 @@
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 63992,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Survey wordlists or comparative tables",
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 850,
+      "compiled_rows": 24200,
+      "entry_key_count": 24198,
+      "id": "20261231-campbell-santali",
+      "importers": [
+        "data/other/forms/raw_data/santali_cluster_2010.py"
+      ],
+      "installed_file": "data/other/forms/20261231-campbell-santali.csv",
+      "languages": [
+        "sa"
+      ],
+      "profiles": [
+        "conversion/campbell-santali.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 24198,
+      "row_widths": {
+        "15": 24198
+      },
+      "source_grammar_evidence_rows": 848,
+      "source_key_counts": {
+        "CSED": 24468
+      },
+      "source_keys": [
+        "CSED"
+      ],
+      "tests": [
+        "tests/test_santali_cluster_2010.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 24198,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/carter_sinhala_1924/audit.jsonl.gz",
+        "data/other/forms/raw_data/carter_sinhala_1924/report.json",
+        "data/other/forms/raw_data/carter_sinhala_1924/pages.tsv",
+        "data/other/forms/raw_data/carter_sinhala_1924/spellings.tsv",
+        "data/other/forms/raw_data/carter_sinhala_1924/repairs.tsv",
+        "data/other/forms/raw_data/carter_sinhala_1924/sample.tsv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 63443,
+      "compiled_rows": 63640,
+      "entry_key_count": 63640,
+      "id": "20261231-carter-sinhala",
+      "importers": [
+        "data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
+        "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",
+        "data/other/forms/raw_data/carter_sinhala_1924/carter_parse.py",
+        "data/other/forms/raw_data/carter_sinhala_1924/sinhala.py"
+      ],
+      "installed_file": "data/other/forms/20261231-carter-sinhala.csv",
+      "languages": [
+        "Si"
+      ],
+      "profiles": [
+        "conversion/carter-sinhala.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 63640,
+      "row_widths": {
+        "15": 63640
+      },
+      "source_grammar_evidence_rows": 63443,
+      "source_key_counts": {
+        "carter1924": 63640
+      },
+      "source_keys": [
+        "carter1924"
+      ],
+      "tests": [
+        "tests/test_carter_sinhala_1924.py"
+      ],
+      "unique_entry_key_count": 63640,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -18452,6 +18545,105 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
+        "OCR-heavy source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
+        "data/other/forms/raw_data/grierson_bihar_1885/corrections.csv",
+        "data/other/forms/raw_data/grierson_bihar_1885/manifest.json",
+        "data/other/forms/raw_data/grierson_bihar_1885/sample.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 0,
+      "compiled_rows": 14258,
+      "entry_key_count": 14258,
+      "id": "20261231-grierson-bihar",
+      "importers": [
+        "data/other/forms/raw_data/grierson_bihar_1885/import_source.py"
+      ],
+      "installed_file": "data/other/forms/20261231-grierson-bihar.csv",
+      "languages": [
+        "Bi"
+      ],
+      "profiles": [
+        "conversion/cdial.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 14258,
+      "row_widths": {
+        "15": 14258
+      },
+      "source_grammar_evidence_rows": 0,
+      "source_key_counts": {
+        "grierson1885bihar": 14662
+      },
+      "source_keys": [
+        "grierson1885bihar"
+      ],
+      "tests": [
+        "tests/test_bihar_peasant_life.py"
+      ],
+      "unique_entry_key_count": 14258,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/grierson_kashmiri_1932/audit.jsonl.gz",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/corrections.csv",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/cdial-links.csv",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/sample-review.csv",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/report.json",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 55294,
+      "compiled_rows": 56042,
+      "entry_key_count": 56042,
+      "id": "20261231-grierson-kashmiri",
+      "importers": [
+        "data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/parse.py",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/rows.py",
+        "data/other/forms/raw_data/grierson_kashmiri_1932/cdial.py"
+      ],
+      "installed_file": "data/other/forms/20261231-grierson-kashmiri.csv",
+      "languages": [
+        "K"
+      ],
+      "profiles": [
+        "conversion/grierson-kashmiri.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 56042,
+      "row_widths": {
+        "15": 56042
+      },
+      "source_grammar_evidence_rows": 55294,
+      "source_key_counts": {
+        "grierson1932kashmiri": 56042
+      },
+      "source_keys": [
+        "grierson1932kashmiri"
+      ],
+      "tests": [
+        "tests/test_koshur_1932.py"
+      ],
+      "unique_entry_key_count": 56042,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
         "Dictionary or glossary"
       ],
       "audits": [
@@ -18551,6 +18743,49 @@
     },
     {
       "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 30636,
+      "compiled_rows": 30669,
+      "entry_key_count": 30669,
+      "id": "20261231-gwynn-telugu",
+      "importers": [
+        "data/other/forms/20261231-gwynn-telugu.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-gwynn-telugu.csv",
+      "languages": [
+        "Telugu"
+      ],
+      "profiles": [
+        "conversion/gwynn-telugu.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 30669,
+      "row_widths": {
+        "15": 30669
+      },
+      "source_grammar_evidence_rows": 30636,
+      "source_key_counts": {
+        "gwynn1991": 30669
+      },
+      "source_keys": [
+        "gwynn1991"
+      ],
+      "tests": [
+        "tests/test_gwynn_telugu_1991.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 30669,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
         "Dictionary or glossary"
       ],
       "audits": [
@@ -18594,6 +18829,156 @@
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 2856,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 140,
+      "compiled_rows": 140,
+      "entry_key_count": 140,
+      "id": "20261231-jambu-dravidian",
+      "importers": [
+        "data/other/forms/raw_data/ia_dravidian.py",
+        "data/other/forms/raw_data/merriam_dravidian_db.py"
+      ],
+      "installed_file": "data/other/forms/20261231-jambu-dravidian.csv",
+      "languages": [
+        "PDr",
+        "PSD1",
+        "PSTDr"
+      ],
+      "profiles": [
+        "data/other/forms/20261231-jambu-dravidian.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 140,
+      "row_widths": {
+        "15": 140
+      },
+      "source_grammar_evidence_rows": 140,
+      "source_key_counts": {
+        "jambu2026dravidian": 140
+      },
+      "source_keys": [
+        "jambu2026dravidian"
+      ],
+      "tests": [
+        "tests/test_dravidian_loans.py",
+        "tests/test_ia_dravidian.py",
+        "tests/test_merriam_dravidian_db.py",
+        "tests/test_neojambu_etymology_restoration.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 140,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv",
+        "data/other/forms/raw_data/20260828-pinnow-munda-audit.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 189,
+      "compiled_rows": 189,
+      "entry_key_count": 189,
+      "id": "20261231-jambu-munda",
+      "importers": [
+        "data/other/forms/raw_data/munda_proto_kherwarian_1968.py",
+        "data/other/forms/raw_data/pinnow_munda_1959.py"
+      ],
+      "installed_file": "data/other/forms/20261231-jambu-munda.csv",
+      "languages": [
+        "PMu"
+      ],
+      "profiles": [
+        "data/other/forms/20261231-jambu-munda.yaml"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 189,
+      "row_widths": {
+        "15": 189
+      },
+      "source_grammar_evidence_rows": 189,
+      "source_key_counts": {
+        "jambu2026munda": 189
+      },
+      "source_keys": [
+        "jambu2026munda"
+      ],
+      "tests": [
+        "tests/test_kera_mundari_living_installation.py",
+        "tests/test_kera_mundari_living_source.py",
+        "tests/test_munda.py",
+        "tests/test_munda_batch_2026.py",
+        "tests/test_munda_etyma_1985.py",
+        "tests/test_munda_proto_kherwarian_1968.py",
+        "tests/test_neojambu_etymology_restoration.py",
+        "tests/test_pinnow_munda_1959.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 189,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Dictionary or glossary",
+        "OCR-heavy source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
+        "data/other/forms/raw_data/jukes_jatki_1900/corrections.csv",
+        "data/other/forms/raw_data/jukes_jatki_1900/manifest.json",
+        "data/other/forms/raw_data/jukes_jatki_1900/sample.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 10500,
+      "compiled_rows": 12475,
+      "entry_key_count": 12475,
+      "id": "20261231-jukes-jatki",
+      "importers": [
+        "data/other/forms/raw_data/jukes_jatki_1900/import_source.py"
+      ],
+      "installed_file": "data/other/forms/20261231-jukes-jatki.csv",
+      "languages": [
+        "srk"
+      ],
+      "profiles": [
+        "conversion/jukes-jatki.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 12475,
+      "row_widths": {
+        "15": 12475
+      },
+      "source_grammar_evidence_rows": 10499,
+      "source_key_counts": {
+        "jukes1900jatki": 12475
+      },
+      "source_keys": [
+        "jukes1900jatki"
+      ],
+      "tests": [
+        "tests/test_jukes_jatki.py",
+        "tests/test_sound_profiles.py"
+      ],
+      "unique_entry_key_count": 12475,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -18697,6 +19082,49 @@
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 68,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 6631,
+      "compiled_rows": 12241,
+      "entry_key_count": 12171,
+      "id": "20261231-krishnamurti-vpk-agriculture",
+      "importers": [
+        "data/other/forms/20261231-krishnamurti-vpk-agriculture.csv"
+      ],
+      "installed_file": "data/other/forms/20261231-krishnamurti-vpk-agriculture.csv",
+      "languages": [
+        "Telugu"
+      ],
+      "profiles": [
+        "conversion/house.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 12171,
+      "row_widths": {
+        "15": 12171
+      },
+      "source_grammar_evidence_rows": 6630,
+      "source_key_counts": {
+        "VPK-Telugu": 12171
+      },
+      "source_keys": [
+        "VPK-Telugu"
+      ],
+      "tests": [
+        "tests/test_vpk_agriculture_1974.py",
+        "tests/test_source_checklists.py"
+      ],
+      "unique_entry_key_count": 12171,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -19363,13 +19791,65 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/singh_panjabi_1895/audit.csv.xz",
+        "data/other/forms/raw_data/singh_panjabi_1895/links.csv",
+        "data/other/forms/raw_data/singh_panjabi_1895/manifest.json",
+        "data/other/forms/raw_data/singh_panjabi_1895/sample-review.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 36016,
+      "compiled_rows": 36085,
+      "entry_key_count": 36084,
+      "id": "20261231-singh-panjabi",
+      "importers": [
+        "data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
+        "data/other/forms/raw_data/singh_panjabi_1895/links.py"
+      ],
+      "installed_file": "data/other/forms/20261231-singh-panjabi.csv",
+      "languages": [
+        "P",
+        "kgr",
+        "poth",
+        "srk"
+      ],
+      "profiles": [
+        "conversion/singh.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 36084,
+      "row_widths": {
+        "15": 36084
+      },
+      "source_grammar_evidence_rows": 36016,
+      "source_key_counts": {
+        "singh": 36084
+      },
+      "source_keys": [
+        "singh"
+      ],
+      "tests": [
+        "tests/test_singh_panjabi_1895.py"
+      ],
+      "unique_entry_key_count": 36084,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
         "Dictionary or glossary"
       ],
       "audits": [
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 368,
+      "compiled_grammar_tagged_rows": 372,
       "compiled_rows": 8340,
       "entry_key_count": 8340,
       "id": "20261231-sircar-ieg",
@@ -19478,13 +19958,83 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
+        "Etymological/comparative source"
+      ],
+      "audits": [
+        "data/other/forms/raw_data/tamil_lexicon_1936/audit.jsonl.gz",
+        "data/other/forms/raw_data/tamil_lexicon_1936/manifest.json",
+        "data/other/forms/raw_data/tamil_lexicon_1936/headwords.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/corrections.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/references.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/homonyms.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/dedr.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/loans.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/editorial.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/sample.csv",
+        "data/other/forms/raw_data/tamil_lexicon_1936/sample-review.csv",
+        "source_checklists/installed-record-audit.csv.gz"
+      ],
+      "blank_form_count": 0,
+      "compiled_grammar_tagged_rows": 148257,
+      "compiled_rows": 219851,
+      "entry_key_count": 117480,
+      "id": "20261231-tamil-lexicon",
+      "importers": [
+        "data/other/forms/raw_data/tamil_lexicon_1936/import_source.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/extract.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/tamil.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/parse.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/origin.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/book.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/senses.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/english.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/wording.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/dravidian.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/link.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/citations.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/rows.py",
+        "data/other/forms/raw_data/tamil_lexicon_1936/outputs.py"
+      ],
+      "installed_file": "data/other/forms/20261231-tamil-lexicon.csv",
+      "languages": [
+        "Tamil"
+      ],
+      "profiles": [
+        "conversion/dedr.txt"
+      ],
+      "replacement_character_count": 0,
+      "row_count": 117480,
+      "row_widths": {
+        "15": 117480
+      },
+      "source_grammar_evidence_rows": 117429,
+      "source_key_counts": {
+        "dedr": 10967,
+        "madras-tamil-lexicon": 117480
+      },
+      "source_keys": [
+        "dedr",
+        "madras-tamil-lexicon"
+      ],
+      "tests": [
+        "tests/test_tamil_lexicon_1936.py"
+      ],
+      "unique_entry_key_count": 117480,
+      "unregistered_dialect_tags": [],
+      "unregistered_languages": [],
+      "unresolved_references": []
+    },
+    {
+      "addenda": [
         "Etymological/comparative source"
       ],
       "audits": [
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 27144,
+      "compiled_grammar_tagged_rows": 27150,
       "compiled_rows": 27305,
       "entry_key_count": 27305,
       "id": "20261231-turner-nepali",

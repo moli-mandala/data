@@ -66,8 +66,9 @@ CONSONANTS = {
 }
 _SUBST = sorted(CONSONANTS.items(), key=lambda kv: -len(kv[0]))
 
-# Source letters with no single house value: ``ċ`` is Turner's and Zoller's ʦ but Berger's
-# retroflex ʦ̣, so every profile that outputs it must decide in OVERRIDES (or KEEP it).
+# Source letters with no single house value: ``ċ`` is the dental affricate ʦ of Turner, Zoller and
+# Berger, but Nured and Ghatage's cells leave it open, so every profile that outputs it must decide
+# in OVERRIDES (or KEEP it).
 UNRESOLVED = {"ċ"}
 
 # Sources that write aspiration as a plain h after the stop (``kh``, ``t̪h``, ``tʃh``): the
@@ -78,7 +79,7 @@ UNRESOLVED = {"ċ"}
 # plain C+h there may be a genuine sequence (Kuki-Chin əthɔu̯).
 ASPIRATE_H = {
     "house",  # Tulpule's Old Marathi, Paranavitana's Sigiri and the other IAST-style sources
-    "berger",  # Burushaski aspirates kh th ph ch ċh čh
+    "berger",  # Burushaski aspirates kh qh th ṭh ph ċh ćh c̣h
     "zoller-2023", "strand", "kannauji", "sil-bareli-pauri", "sil-jaunsari",
     "sil-eastern-gujari", "dadra-varli", "census-danuwar",
     # Tulpule's Old Marathi (every C+h checked against the Devanagari column), Weinreich's
@@ -327,9 +328,9 @@ OVERRIDES["selected-orissa"] = {"R": "ṛ"}   # the 2002 Orissa key: R is the re
 OVERRIDES["dadra-varli"] = {"L": "ḷ"}
 # The Santali Living Dictionary writes the glide y and the affricate j (jɔ̃kʰ 'leech', tɑyom 'behind').
 OVERRIDES["santali-living"] = {"j": "j"}
-# Berger's Burushaski ċ is the retroflex affricate (Lorimer's c̣; ċhil 'water'), which the
-# profile already writes ʦ̣ for the few image-reviewed c̣ rows.
-OVERRIDES["berger"] = {"ċ": "ʦ̣", "ċh": "ʦ̣ʰ"}
+# Berger's Burushaski ċ is the dental affricate (ċhil 'water', Yoshioka's chil), ć the palatal and c̣
+# the retroflex one (ćhúmo 'fish', c̣ham 'hunger'; Yoshioka čhúmo, c̣ham).
+OVERRIDES["berger"] = {"ċ": "ʦ", "ċh": "ʦʰ"}
 # Zoller's ċ is the dental affricate and c̣ the retroflex one, as in his 2005 Indus Kohistani
 # profile (and CDIAL for ċ).
 OVERRIDES["zoller-2023"] = {"ċ": "ʦ", "ċh": "ʦʰ", "c̣": "ʦ̣"}
@@ -340,6 +341,9 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
+# Pali e/o are long except before two consonants, and Turner writes them so (Pa. ē, ettha); the
+# profile has a rule for each group of consonants.
+OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
