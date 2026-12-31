@@ -6,11 +6,12 @@ annotate*, one CSV per source file, all sharing the overlay schema
 ``Form_ID,Etymon_ID,Kind,Rank,Status,Source,Notes,Pos``:
 
 * ``data/other/forms/etymologies/<source stem>.csv`` — decisions about attested forms from
-  ``data/other/forms/<source stem>.csv``.  The sidecars live in a sub-directory because every
+  ``data/other/forms/<source stem>.csv``, and about proto-forms from
+  ``data/other/params/<source stem>.csv``.  The sidecars live in a sub-directory because every
   ``*.csv`` directly in ``data/other/forms/`` is ingested as a lexical source.
 * ``data/cdial/etymologies.csv`` and ``data/dedr/etymologies.csv`` — decisions whose child is a
-  dictionary entry (CDIAL numbers, DEDR ``d…`` ids), e.g. the Proto-Indo-Iranian layer and
-  restored CDIAL section-form derivations.
+  dictionary entry (CDIAL numbers and ``√`` roots, DEDR ``d…`` ids), e.g. the Proto-Indo-Iranian
+  layer and restored CDIAL section-form derivations.
 * ``data/other/forms/etymologies/_pending.csv`` — an inbox for tools that cannot resolve a form's
   source (the browser dev tool).  ``assign_form_ids.py`` files these rows into the right sidecar
   on every build; ``uv run python etymology_assignments.py sort`` does the same offline.
@@ -40,6 +41,8 @@ from typing import Iterable, Iterator
 from source_files import FORMS_DIR, legacy_prefix_files
 
 ROOT = Path(__file__).resolve().parent
+PARAMS_DIR = "data/other/params"
+HISTORICAL_LANGUAGES = "cldf/historical-languages.csv"
 FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
 
 FORMS_SIDECAR_DIR = ROOT / FORMS_DIR / "etymologies"
@@ -157,6 +160,8 @@ class SidecarResolver:
 
     Resolution order for an ``f_…`` form:
 
+    0. a legacy id that names its input by itself — a CDIAL ``√`` root (``r20``) or a proto-form
+       listed in ``data/other/params/<stem>.csv`` (``cheung-ediv-bar``, ``wiir-6625110``);
     1. legacy ``<file>-<row>`` id — the converter numbers CDIAL rows, rows without an etymon and
        rows under a numeric CDIAL etymon by input file, so a numeric (or appended-source stem)
        prefix names the file exactly;
@@ -177,6 +182,7 @@ class SidecarResolver:
         if registry is not None:
             self._index(registry)
         self._prefix_files: dict[str, str] | None = None
+        self._param_stems: dict[str, str] | None = None
         self._csv_index: tuple[dict[str, str], dict[str, set[str]], set[tuple[str, str, str]]] | None = None
 
     _KEEP = ("Legacy_ID", "Source_Key", "Source", "Original", "Gloss")
@@ -205,6 +211,20 @@ class SidecarResolver:
         if self._prefix_files is None:
             self._prefix_files = legacy_prefix_files(ROOT)
         return self._prefix_files
+
+    @property
+    def param_stems(self) -> dict[str, str]:
+        """Proto-form id → stem of the params file that lists it (reconstructed languages only)."""
+        if self._param_stems is None:
+            with (ROOT / HISTORICAL_LANGUAGES).open(encoding="utf-8", newline="") as handle:
+                proto = {row["ID"] for row in csv.DictReader(handle) if row["Basis"] == "reconstructed"}
+            self._param_stems = {}
+            for path in sorted((ROOT / PARAMS_DIR).glob("*.csv")):
+                with path.open(encoding="utf-8", newline="") as handle:
+                    for row in csv.reader(handle):
+                        if len(row) > 1 and row[1] in proto:
+                            self._param_stems.setdefault(row[0], path.stem)
+        return self._param_stems
 
     def _scan_sources(self) -> tuple[dict[str, str], dict[str, set[str]], set[tuple[str, str, str]]]:
         """One pass over the survey CSVs: Entry_Key → stem, citation key → stems, (stem, form, gloss)."""
@@ -260,6 +280,11 @@ class SidecarResolver:
         if record is None:
             return None
         legacy_id, source_key = record["Legacy_ID"], record["Source_Key"]
+        # 0. dictionary roots and proto-forms carry an id of their own input
+        if re.fullmatch(r"r\d+", legacy_id):
+            return CDIAL_SIDECAR
+        if legacy_id in self.param_stems:
+            return sidecar_for_source(self.param_stems[legacy_id])
         # 1. <file>-<row>
         if "-" in legacy_id:
             file = self.prefix_files.get(legacy_id.rsplit("-", 1)[0])
