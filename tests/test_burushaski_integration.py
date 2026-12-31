@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import form_corrections  # noqa: E402
 from tags import extract_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,13 @@ def compiled():
     for filename in SOURCES:
         with (ROOT / "data/other/forms" / filename).open(newline="") as stream:
             raw.update((r[10], r) for r in csv.reader(stream))
+    # The only departures from the source files are the listed corrections.
+    for key, item in form_corrections.load().items():
+        if key in raw and item.action == "drop":
+            del raw[key]
+        elif key in raw:
+            raw[key][2] = item.new_form or raw[key][2]
+            raw[key][3] = item.new_gloss or raw[key][3]
     with (ROOT / "data/form-identities.csv").open(newline="") as stream:
         identities = {
             r["Source_Key"]: r["Form_ID"] for r in csv.DictReader(stream)

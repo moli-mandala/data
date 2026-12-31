@@ -21,7 +21,7 @@ from tqdm import tqdm
 
 from abbrevs import (
     abbrevs, dialects, replacements, fixes, shared_gloss_boundaries, entry_initial_glosses,
-    shared_section_glosses, source_markup_repairs, latin_genera,
+    shared_section_glosses, source_markup_repairs, latin_genera, website_number_corrections,
 )
 from cleanup import footer_note, is_footer_misparse
 from parser_utils import (
@@ -202,6 +202,9 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
     if ONLY and cached and not any(
         re.search(r"<number>\s*" + re.escape(wanted.lstrip('a')) + r"\s*</number>", soups[page - 1])
         for wanted in ONLY if (page >= APPENDIX) == wanted.startswith('a')
+    ) and not any(
+        corrected_page == page and corrected in ONLY
+        for (corrected_page, _), corrected in website_number_corrections.items()
     ):
         continue
     
@@ -232,6 +235,8 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
             # store and get rid of number
             number: str = entry.find('number').text
             entry.find('number').decompose()
+            typed_number = number
+            number = website_number_corrections.get((page, number.strip()), number)
             if page >= APPENDIX:
                 number = 'a' + number
             if ONLY and number.strip() not in ONLY:
@@ -245,8 +250,7 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                 for chunk in soup[entry_index + 1:]
                 if '</number>' in chunk
             ]
-            raw_number = number[1:] if page >= APPENDIX else number
-            if raw_number in later_numbers:
+            if typed_number in later_numbers:
                 continue
 
             if ERR: print(entry)

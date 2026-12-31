@@ -207,3 +207,26 @@ def test_starred_reconstructions_stay_in_the_notes_of_the_form_they_explain():
     assert "*āarissa" in old_gujarati["ārīsaü"][6]
     # head-paragraph starred lemmata are the etyma and remain forms
     assert "*udbhārayati" in forms(entries["2038"], "Indo-Aryan")
+
+
+def test_stacked_marks_are_read_as_marks_and_not_as_the_letter_v():
+    # The digitised text writes ``˅`` for the upper of two marks on one letter. Turner prints
+    # M. ā̆j̄huṇi, Pa. accī̆- (long or short, stored as two forms) and K. cỗṭᵘ, L. nỗ.
+    entries = parsed_entries()
+    assert not [row for rows in entries.values() for row in rows if "˅" in "".join(row)]
+    assert {"āj̄huṇi", "aj̄huṇi"} <= set(forms(entries["244"], "M"))
+    assert forms(entries["635"], "Pa") == ["acci", "accī", "acchi"]
+    assert forms(entries["4925"], "K")[0] == "cỗṭᵘ"
+    assert forms(entries["6984"], "L") == ["nỗ"]
+    # Marks that the digitised text lost altogether, given as printed.
+    assert {"amā́", "amá", "amā"} == set(forms(entries["560"], "Ash"))
+    assert forms(entries["12492"], "Sh") == ["hin"]
+    assert forms(entries["14270"], "K") == ["ỗtᵘ"]
+    assert forms(entries["14711"], "Shgh") == ["firɛ̄γ̌ǰ"]
+
+
+def test_pali_label_without_its_full_stop_is_a_language_label():
+    # Turner prints ``Pa ajjā̆`` under adyá-; the other words of the entry carried it as a note.
+    rows = parsed_entries()["242"]
+    assert forms(rows, "Pa") == ["ajja", "ajjā"]
+    assert not [row for row in rows if "ajjā" in row[8]]

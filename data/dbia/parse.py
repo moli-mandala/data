@@ -3,14 +3,12 @@
 The checked-in text is OCR extracted from a two-column scan.  Most dictionary
 entries are linear; a small set of entry numbers were placed after their text
 by the PDF extractor.  Exact, unique opening phrases repair those boundaries,
-and ``parse_audit.csv`` records the result of every extraction and match.
+and ``parse_audit.csv`` records the result of every extraction.
 
-Outputs are ordinary Jambu raw-data tables and article-level cross-family loan
-comparisons.  Each DBIA article is represented as a form-less Proto-Dravidian
-grouping entry: DBIA supplies loan sets, not Proto-Dravidian reconstructions.
-When the printed IA comparison can be reconciled with a canonical CDIAL entry,
-the comparison points there.  Otherwise a source-local IA comparison entry is
-preserved rather than pretending that the Dravidian set itself is IA.
+Each DBIA article is a form-less loan set.  ``data/dravidian-loan-sets.csv``
+holds the donor of every set; the build links the words of a settled set to
+that donor as loans (see ``dravidian_loans.py``).  Only the sets left open
+there get a loan comparison here, if they name an Indo-Aryan entry.
 """
 
 from __future__ import annotations
@@ -19,12 +17,11 @@ import csv
 import html
 import re
 import unicodedata
-from collections import defaultdict
 from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-CDIAL_PARAMS = HERE.parent / "cdial" / "params.csv"
+LOAN_SETS = HERE.parent / "dravidian-loan-sets.csv"
 
 BORROWER_LANGUAGES = {
     "Ta": "Tam",
@@ -117,15 +114,6 @@ def folded(value: str) -> str:
     return re.sub(r"[^a-z]+", "", value)
 
 
-def words(value: str) -> set[str]:
-    value = re.sub(r"<[^>]+>", " ", value)
-    return {
-        word for token in re.findall(r"[^\W\d_]+", value, flags=re.UNICODE)
-        if len(word := folded(token)) >= 3
-        if word not in ENGLISH_STARTERS
-    }
-
-
 def dictionary_region(raw: str) -> str:
     start = raw.index("\n1 Ta") + 1
     end = raw.index("## p. 63", start)
@@ -207,44 +195,13 @@ def borrower_forms(text: str):
 
 
 def donor_candidates(text: str):
-    boundary = donor_boundary(text)
-    donor_text = text[boundary:]
+    donor_text = text[donor_boundary(text):]
     candidates = []
     for marker in _DONOR_RE.finditer(donor_text):
-        tail = donor_text[marker.end():]
-        form = first_form(tail)
+        form = first_form(donor_text[marker.end():])
         if form and folded(form):
-            # The donor gloss may precede the citation ("cf. Skt. X") or follow it.  The whole
-            # entry is still a short, coherent semantic unit and disambiguates CDIAL homonyms
-            # better than an arbitrary one-sided window.
-            candidates.append((marker.group(1), form, text))
+            candidates.append((marker.group(1), form))
     return candidates
-
-
-def cdial_index():
-    by_head = defaultdict(list)
-    with CDIAL_PARAMS.open(encoding="utf-8", newline="") as handle:
-        for row in csv.reader(handle):
-            by_head[folded(row[1].split(",", 1)[0])].append(row)
-    return by_head
-
-
-def reconcile(candidates, index):
-    """Return (CDIAL id, donor form, reason), or blanks when unsafe."""
-    for _language, form, context in candidates:
-        options = index.get(folded(form), [])
-        if len(options) == 1:
-            return options[0][0], form, "unique normalized headword"
-        if len(options) > 1:
-            context_words = words(context)
-            scored = []
-            for option in options:
-                overlap = len(context_words & words(option[3]))
-                scored.append((overlap, option))
-            scored.sort(key=lambda item: item[0], reverse=True)
-            if scored[0][0] > 0 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
-                return scored[0][1][0], form, "homonym disambiguated by gloss"
-    return "", candidates[0][1] if candidates else "", "no safe CDIAL match"
 
 
 def comparison_confidence(text: str) -> str:
@@ -264,18 +221,16 @@ def comparison_confidence(text: str) -> str:
 def write_outputs():
     raw = (HERE / "dbia.txt").read_text(encoding="utf-8")
     entries = extract_entries(raw)
-    index = cdial_index()
+    with LOAN_SETS.open(encoding="utf-8", newline="") as handle:
+        loan_sets = {row["Set_ID"]: row for row in csv.DictReader(handle)}
     found_numbers = {number for number, _letter, _page, _text in entries}
 
     params = []
     forms = []
-    matches = []
     comparisons = []
     audit = []
     for number, letter, page, text in entries:
         entry_id = f"dbia{number}{letter}"
-        candidates = donor_candidates(text)
-        cdial_id, donor_form, decision = reconcile(candidates, index)
         source = f"dbia[p. {page}, no. {number}{letter}]" if page else f"dbia[no. {number}{letter}]"
         escaped = html.escape(text)
         etymology = f"<html><body><p>{escaped}</p></body></html>"
@@ -283,40 +238,19 @@ def write_outputs():
         # donor form in this field would incorrectly display an IA item as a
         # Proto-Dravidian reconstruction, so its headword is intentionally blank.
         params.append([entry_id, "", "PDr", etymology, ""])
-        if cdial_id:
-            matches.append([entry_id, cdial_id, donor_form, decision])
 
-        compared_entry_id = cdial_id
-        comparison_status = "matched-cdial" if cdial_id else ""
-        if not compared_entry_id and donor_form:
-            compared_entry_id = f"{entry_id}-ia"
-            comparison_status = "source-local-ia"
-            donor_description = html.escape(
-                f"Indo-Aryan comparison term in DBIA {number}{letter}; "
-                "no unique canonical CDIAL match was accepted."
-            )
-            params.append([
-                compared_entry_id,
-                donor_form,
-                "Indo-Aryan",
-                f"<html><body><p>{donor_description}</p></body></html>",
-                "",
-            ])
-
-        confidence = comparison_confidence(text)
-        if compared_entry_id:
+        loan_set = loan_sets[entry_id]
+        if loan_set["Decision"] == "open" and loan_set["Donor_ID"]:
             comparisons.append([
-                f"dbia:{entry_id}:{compared_entry_id}",
+                f"dbia:{entry_id}:{loan_set['Donor_ID']}",
                 entry_id,
-                compared_entry_id,
+                loan_set["Donor_ID"],
                 "loan",
                 "entry-from-compared",
-                confidence,
+                comparison_confidence(text),
                 source,
                 text,
             ])
-        else:
-            comparison_status = "unresolved-no-ia-headword"
 
         emitted = 0
         for form_index, (language, form, span) in enumerate(borrower_forms(text), 1):
@@ -327,15 +261,14 @@ def write_outputs():
             ])
             emitted += 1
         audit.append([
-            entry_id, number, letter, page, donor_form, cdial_id, compared_entry_id,
-            decision, comparison_status, confidence if compared_entry_id else "", emitted,
-            " | ".join(form for _lang, form, _context in candidates),
+            entry_id, number, letter, page, "extracted", emitted,
+            " | ".join(form for _lang, form in donor_candidates(text)),
         ])
 
     for missing in sorted(set(range(1, 338)) - found_numbers):
         audit.append([
-            f"dbia{missing}", missing, "", "", "", "", "",
-            "OCR entry boundary not recoverable", "unresolved-boundary", "", 0, "",
+            f"dbia{missing}", missing, "", "",
+            "OCR entry boundary not recoverable", 0, "",
         ])
 
     def write(name, header, rows):
@@ -347,25 +280,18 @@ def write_outputs():
 
     write("params.csv", None, params)
     write("forms.csv", None, forms)
-    # Retain the historical filename as a reviewed match table; it no longer
-    # drives graph redirects in unify_cldf.py.
-    write("cdial_redirects.csv", ["DBIA_ID", "CDIAL_ID", "Headword", "Reason"], matches)
     write("comparisons.csv", [
         "ID", "Entry_ID", "Compared_Entry_ID", "Relation", "Direction",
         "Confidence", "Source", "Evidence",
     ], comparisons)
     write(
         "parse_audit.csv",
-        [
-            "DBIA_ID", "Number", "Letter", "Page", "Donor", "CDIAL_ID",
-            "Compared_Entry_ID", "Decision", "Comparison_Status", "Confidence",
-            "Forms", "Candidates",
-        ],
+        ["DBIA_ID", "Number", "Letter", "Page", "Decision", "Forms", "Candidates"],
         audit,
     )
     print(
-        f"wrote {len(params)} entries, {len(forms)} conservative forms, "
-        f"and {len(comparisons)} loan comparisons ({len(matches)} matched to CDIAL); "
+        f"wrote {len(params)} loan sets, {len(forms)} conservative forms, "
+        f"and {len(comparisons)} comparisons of open sets; "
         f"{337 - len(found_numbers)} boundaries need review"
     )
 

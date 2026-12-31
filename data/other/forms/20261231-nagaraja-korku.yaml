@@ -1,0 +1,18 @@
+file: 20261231-nagaraja-korku.csv
+defaults:
+  transcription:
+    profile: nagaraja-korku
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 118
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/korku_nagaraja_1999/import_source.py, --install]
+    note: From SEAlang's digital copy, extracted to sealang.tsv; offline, no download needed.
+sources:
+  nagaraja1999korku:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}

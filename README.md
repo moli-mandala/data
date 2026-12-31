@@ -85,10 +85,18 @@ application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs ea
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
-`cldf/form-id-aliases.csv`. Manual etymology links are stored next to the source they annotate,
+`cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
+`data/form-respellings.csv` lists the ID with the new spelling. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
+
+Corrections to single words of the lexical sources are in `data/other/form-corrections.csv`, which
+`make_cldf.py` applies while it reads them (`form_corrections.py`), so the source files stay as
+their importers write them. Most rows undo a link between two synonyms that a source prints side by
+side, such as Kalasha *deh* 'village' beside *grom*: only *grom* comes from *grā́ma-*. The
+build stops if a corrected entry has another form by now, and `make check-sources` also reports
+entries that no longer exist.
 
 For raw data files that list lemmata, the columns are:
 1. Language ID
@@ -124,6 +132,20 @@ Cross-dictionary loan relationships accepted by Jambu's editors are curated in
 `unify_cldf.py` writes these to the ancestry graph. This is deliberately stricter than printed
 cross-family comparisons, which remain in `data/cross-family-comparisons.csv` even when the source
 hedges or leaves direction unresolved.
+
+Two works collect the loanwords of the Dravidian languages in numbered sets of their own: Emeneau
+and Burrow's *Dravidian Borrowings from Indo-Aryan* (`dbiaN`) and the appendix of DEDR, which
+supplements it (`daN`). `data/dravidian-loan-sets.csv` holds one decision for each of these 398
+sets, read from its printed article. In a `loan` set every word is borrowed from `Donor_ID`, a CDIAL
+entry or, where CDIAL lacks the word, an entry in
+`data/other/params/20261231-dravidian-loan-donors.csv`; `Uncertain` repeats the source's own doubt.
+An `open` set, whose source leaves the donor or the direction unsettled, stays a blank
+Proto-Dravidian entry with at most a comparison. `dravidian_loans.py` applies the table at the end
+of `assign_form_ids.py`: it links the words to the donor as `borrowed`, redirects the set there, and
+moves the article's text to the donor's page. The same step turns any other link that would make a
+Dravidian word inherited from Indo-Aryan into a loan. A single loanword in an otherwise Dravidian
+DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDIAL lacks the word
+that DEDR names as its donor, that donor is in the same donor file.
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
@@ -248,6 +270,7 @@ form, citation, and four obsolete DEDR slots for which no defensible head is ava
 #### CDIAL
 
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
+The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
 
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
@@ -350,7 +373,9 @@ heads represented only by corrupt replacement glyphs remain audit-only. The repo
 PDF libraries, but contains a Unicode text layer outside its visible crop box. The importer uses
 Ghostscript's `txtwrite` XML output and page coordinates to recover that layer without OCR, retain
 Toda's underlines, ogoneks, retroflex dots, and vowel length, and discard the duplicated adjacent
-page outside the crop box. Printed S2/alternate stems become variant rows; every DEDR citation is
+page outside the crop box. Printed S2/alternate stems become variant rows. A compound prints only
+the last part of its S2 stem (`tok oːx- (oːy-)`), so the importer restores the rest (*tok oːy-*);
+every DEDR citation is
 resolved to its etymon. The complete source text and parse decisions are preserved in
 `data/other/forms/raw_data/20260813-bhaskararao-toda-audit.csv`.
 
@@ -1005,9 +1030,10 @@ Iranian languages have first-class clades — `Old Iranian`, `Middle Iranian`, `
 `NW Iranian`, `E. Iranian` and `Pamir` — mirrored in `../jambu-static/src/lib/clades.ts` and
 `cladeTree.ts` (family `Iranian`; concept reflex rollups count it as Indo-Iranian). A
 Proto-Iranian etymon layer `PIr` holds two independent dictionaries' reconstructions, which are
-deliberately not merged: Cheung's verbal roots and Rastorgueva & Edel'man's ESIJa lemmata. No
-PIr→PIIr or Iranian→CDIAL ancestry is inferred; Sanskrit and IE comparanda are prose. Decisions
-and the batch plan: `source_checklists/20261025-iranic-extension.md`. Base languages follow
+deliberately not merged: Cheung's verbal roots and Rastorgueva & Edel'man's ESIJa lemmata. The two
+meet one level up, under Proto-Indo-Iranian parents (next section). No Iranian word is linked to
+CDIAL directly; Sanskrit and IE comparanda are prose. Decisions and the batch plan:
+`source_checklists/20261025-iranic-extension.md`. Base languages follow
 Glottolog language-level languoids (glottolog-cldf v5.2); villages, script corpora (Manichaean,
 Book Pahlavi, Buddhist/Christian Sogdian…) and stages (Old/Young Avestan, Old/Late Khotanese) are
 dialect tags. Old and Middle Iranian forms keep their philological transliteration; modern forms
@@ -1024,14 +1050,27 @@ Cheung's PDF uses custom glyph encodings, decoded from the embedded fonts (`glyp
 headwords were re-read from crops (Tesseract plus glyph geometry, or manual collation in
 `manual-lemmas.csv`). Each package README records its counts, audit and review items.
 
+#### Proto-Indo-Iranian parents of the Proto-Iranian layer (2026-12-31)
+
+`data/other/params/20261231-piir-links.csv` joins the Iranian and the Indo-Aryan half. Where Cheung
+or ESIJa names an Indo-Aryan cognate without reservation, the `PIr` entry and the CDIAL root or
+headword descend from one Proto-Indo-Iranian (`Indo-ir`) etymon: 798 of the 1,288 `PIr` entries, under
+651 etyma, of which 150 come from the Wiktionary layer (`20260827-wiktionary-piir`) and 501 are new.
+A printed reconstruction is used wherever one was found (English Wiktionary with the works that it
+credits, ESIJa's "Aryan" forms, Cheung, Fick 1890); the 27 forms made by Jambu say so in their entry
+text. The other 490 entries stay without a parent: 338 have no Indo-Aryan cognate in the two
+dictionaries, and 152 comparisons are listed as doubtful with the reason for each (5 of them are kept
+as second proposals). Verbs and nouns of the Wiktionary layer that are formed from a new root point
+to it with a `derived` link. The decisions are the tables in
+`data/other/params/raw_data/piir_links_2026/`, and its `build.py` writes everything else.
+
 #### DBIA
 
 `data/dbia/parse.py` conservatively extracts Emeneau and Burrow's *Dravidian Borrowings from
-Indo-Aryan* into `forms.csv` and `params.csv`. It preserves each complete OCR entry, records
-two-column boundary repairs and match decisions in `parse_audit.csv`, and writes high-confidence
-normalized headword matches to `cdial_redirects.csv`. During unification, matched `dbiaN` entries remain as
-resolvable redirect stubs while their Dravidian loans and source transcription are folded into the
-canonical CDIAL entry.
+Indo-Aryan* into `forms.csv` and `params.csv`. It preserves each complete OCR entry and records
+two-column boundary repairs in `parse_audit.csv`. The donor of each article is recorded in
+`data/dravidian-loan-sets.csv` (see the loan relationships above): the words of a settled set become
+loans from that donor, and only a set left open there gets a row in `comparisons.csv`.
 
 #### Munda
 
@@ -1137,6 +1176,30 @@ audit, removed from display forms, and tagged `uncertain`. Two terminal Elwin/so
 markers move to Notes so their internal commas cannot become false forms. The identity profile,
 complete audit, deterministic 20-record review, manifest, and offline rebuild
 make the no-OCR import reproducible.
+
+The batch of 2026-12-31 adds the sources below, 53,397 rows in all. Each package in
+`data/other/forms/raw_data/` has a README with the edition, licence, exclusions and rebuild
+command, an audit with one line for every source record, and a 20-row sample that was compared
+with the source. A word that a source lists twice with the same meaning is one row that cites
+both places. The importers share `munda_batch_2026/common.py`.
+
+| Package | Source | Languages | Rows |
+|---|---|---|---:|
+| `munda_lexical_archive_2004` | Donegan and Stampe 2004, *Munda Lexical Archive* | Sora, Korku, Gutob, Juang, Remo | 14,726 |
+| `munda_living_2026` | Living Dictionaries, snapshots of 2026-12-31 | Gutob, Gtaʔ, Ho, Sora, Remo, Santali, Korku | 19,454 |
+| `peterson_kharia_2009` | Peterson 2009, *A Kharia-English Lexicon* | Kharia | 7,290 |
+| `kherwarian_kobayashi_2003` | Kobayashi, Murmu and Osada 2003 | Santali, Mundari, Ho (12 speakers) | 3,517 |
+| `orissa_munda_2002` | *Linguistic Survey of India: Orissa*, 2002 | eleven word lists | 2,826 |
+| `korku_nagaraja_1999` | Nagaraja 1999, *Korku Language* | Korku | 2,493 |
+| `gta_mahapatra_ms` | Mahapatra, manuscript word list (a–ɖ) | Gtaʔ | 1,304 |
+| `santali_minegishi_murmu_2001` | Minegishi and Murmu 2001, *Santali Basic Lexicon* | Santali | 1,262 |
+| `turi_osada_1991` | Osada 1991, Father Ponette's Turi vocabulary | Turi | 525 |
+
+A word is linked to an etymon only where a source names the connection, and
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 116 records are the very
+words that Rau 2019 cites from Peterson and the archive; they replace the excerpts that
+`data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
+Munda 1968. Everything else is unlinked.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`

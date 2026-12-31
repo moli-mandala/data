@@ -176,15 +176,16 @@ def test_compiled_rows_exist_when_cldf_has_been_built():
     if not installed or forms_path.stat().st_mtime < (
             ROOT / "data/other/forms/20260827-degener-shina.csv").stat().st_mtime:
         return
-    assert len(installed) == 1577
+    # 1,577 source rows; form-corrections.csv leaves out wa-, a part of the headword ruú~ wa-.
+    assert len(installed) == 1576
     assert "�" not in "".join("|".join(row.values()) for row in installed)
 
     source_keys = [
         row for row in rows(ROOT / "cldf/form-source-keys.csv")
         if row["Source_Key"].startswith("degener-shina2008:")
     ]
-    assert len(source_keys) == 1577
-    assert len({row["Source_Key"] for row in source_keys}) == 1577
+    assert len(source_keys) == 1576
+    assert len({row["Source_Key"] for row in source_keys}) == 1576
     aliases = {
         row["Legacy_ID"]: row["Form_ID"]
         for row in rows(ROOT / "cldf/form-id-aliases.csv")
@@ -193,5 +194,5 @@ def test_compiled_rows_exist_when_cldf_has_been_built():
         aliases.get(row["Legacy_ID"], row["Legacy_ID"])
         for row in source_keys
     }
-    assert len(resolved_ids) == 1577
+    assert len(resolved_ids) == 1576
     assert resolved_ids <= {row["ID"] for row in compiled}

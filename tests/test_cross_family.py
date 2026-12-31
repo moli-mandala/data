@@ -5,6 +5,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from data.cross_family import build, classify_claim
+from dravidian_loans import drop_replaced_comparisons, read_loan_sets
 
 
 ROOT = Path(__file__).parents[1]
@@ -149,6 +150,8 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
     extracted = dict_rows(SOURCE / "cross-family-comparisons.csv")
     manual = dict_rows(SOURCE / "manual-cross-family-comparisons.csv")
     dbia = dict_rows(SOURCE / "dbia" / "comparisons.csv")
+    # A set that is linked to its donor as a loan is no longer compared with it.
+    printed, _notes = drop_replaced_comparisons([*extracted, *manual, *dbia], read_loan_sets(ROOT))
     forms = {row["ID"]: row for row in dict_rows(CLDF / "forms.csv")}
     references = {row["ID"] for row in dict_rows(CLDF / "references.csv")}
 
@@ -156,12 +159,10 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
     # Sheth's Sanskrit equivalents are compiled as comparisons too (data/other/comparisons/).
     sheth = sum(row["Source"].split("[", 1)[0] == "sheth1923" for row in comparisons)
     assert sum(not row["ID"].startswith("burushaski:") for row in comparisons) == (
-        len(extracted) + len(manual) + len(dbia) + sheth
+        len(printed) + sheth
     )
-    assert len(manual) == 209
-    assert {row["ID"] for row in manual} <= {row["ID"] for row in comparisons}
-    assert len(dbia) == 328
-    assert {row["ID"] for row in dbia} <= {row["ID"] for row in comparisons}
+    assert (len(manual), len(dbia)) == (209, 7)
+    assert {row["ID"] for row in printed} <= {row["ID"] for row in comparisons}
     assert len({row["ID"] for row in comparisons}) == len(comparisons)
     for row in comparisons:
         left = forms[row["Entry_ID"]]

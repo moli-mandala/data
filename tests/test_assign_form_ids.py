@@ -5,6 +5,7 @@ from assign_form_ids import (
     fingerprint,
     has_dictionary_entry_id,
     is_retired_subentry,
+    new_aliases,
 )
 
 
@@ -294,6 +295,8 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
         "--source-keys", str(tmp_path / "source-keys.csv"),
     ])
     monkeypatch.setattr("nuristani_grouping.apply_to_build", lambda *args: [])
+    monkeypatch.setattr(
+        "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
     monkeypatch.setattr("source_key_aliases.apply_source_key_aliases", lambda *args: None)
     for _ in range(2):  # and it stays that way on the next build
         assign_form_ids.main()
@@ -506,3 +509,50 @@ def test_sites_folded_into_another_node_are_aliased_to_the_survivor():
     # the absorbed site's ID redirects to the survivor so its curated etymology follows it
     assert mapping[initial_mapping["9-7"]] == initial_mapping["9-5"]
     assert {row["Form_ID"]: row["Status"] for row in next_registry}[initial_mapping["9-7"]] == "retired"
+
+
+def test_homographs_keep_their_ids_when_a_row_is_added_above_them():
+    """A neighbour's old position is not a word's identity: the gloss that did not change is."""
+    before = [
+        form("0-10", "vās", gloss="scent"),
+        form("0-11", "vās", gloss="restingplace"),
+        form("0-12", "ās", gloss="hope"),
+        form("0-13", "ās", gloss="hope"),
+    ]
+    mapping, registry = assign_ids(before, [])
+
+    after = [
+        form("0-10", "ajja", gloss="today"),
+        form("0-11", "vās", gloss="scent"),
+        form("0-12", "vās", gloss="restingplace"),
+        form("0-13", "ās", gloss="hope"),
+        form("0-14", "ās", gloss="hope"),
+    ]
+    remapped, _ = assign_ids(after, registry)
+    assert [remapped[f"0-{n}"] for n in (11, 12, 13, 14)] == [mapping[f"0-{n}"] for n in (10, 11, 12, 13)]
+    assert remapped["0-10"] not in mapping.values()
+
+
+def test_a_published_positional_address_keeps_naming_its_word():
+    published = {"0-10": "f_scent", "0-11": "f_place", "0-12": "f_gone"}
+    mapping = {"0-10": "f_today", "0-11": "f_scent", "0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
+    assert new_aliases(mapping, published) == {"0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
+
+
+def test_a_respelled_word_keeps_its_id():
+    import pytest
+
+    mapping, registry = assign_ids([form("0-10", "accī˅", gloss="flame"), form("0-11", "acci", gloss="eye")], [])
+    respellings = [{"Form_ID": mapping["0-10"], "Original": "accī", "Reason": "printed so"}]
+    after = [
+        form("0-10", "acci", gloss="flame"), form("0-11", "accī", gloss="flame"), form("0-12", "acci", gloss="eye"),
+    ]
+    remapped, registry = assign_ids(after, registry, None, respellings)
+    assert remapped["0-11"] == mapping["0-10"]
+    assert remapped["0-12"] == mapping["0-11"]
+    assert remapped["0-10"] not in mapping.values()
+    # The next build finds the new spelling in the registry and needs no help.
+    assert assign_ids(after, registry, None, respellings)[0] == remapped
+    # A list entry that names no generated word stops the build.
+    with pytest.raises(ValueError, match="matches 0 generated rows"):
+        assign_ids(after, registry, None, [{"Form_ID": mapping["0-10"], "Original": "accu", "Reason": ""}])
