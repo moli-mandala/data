@@ -89,7 +89,7 @@ These choices run through many sets. The list is built on the first answer of ea
 102 sound laws lead from Proto-Dravidian to 22 languages. Only the root is compared, that is the first consonant, the first vowel and the consonant or cluster after it, because the endings differ from word to word. In each entry of the Dravidian Etymological Dictionary (DEDR), the published forms and every other possible root ran through the laws, and the results were compared with the words. Then Claude read the entries where something else explained the words clearly better than the present headword.
 
 - **`published`, 119 entries:** no published form leads to the words as well as Jambu's own.
-- **`none`, 21 entries:** they have had no Proto-Dravidian form. In 13 of them distant branches have the word. The other eight are known only from the south, or from the south and Telugu with its neighbours. Their forms have the language `PSD1` or `PSTDr` and stand below the cited word that still heads the entry, because nothing shows that Proto-Dravidian had them.
+- **`none`, 21 entries:** they have had no Proto-Dravidian form. In 13 of them distant branches have the word. The other eight are known only from the south, or from the south and Telugu with its neighbours. Their forms have the language `PSD1` or `PSTDr`, because nothing shows that Proto-Dravidian had them. `branch_headwords.py` makes them the headwords, with the branch as the language of the entry.
 - **`chosen`, 110 entries:** nothing new, but another published form leads to more of the words than the one that has headed the entry. In 59 cases it has another author, in 51 the same one.
 
 How far this carries:
