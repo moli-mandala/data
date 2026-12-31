@@ -81,36 +81,62 @@ class Rows:
                 out.append(base)
         return out
 
+    @staticmethod
+    def main(entry: Entry) -> Entry | None:
+        """The word with a row of its own that an entry is directly a variant of."""
+        target = entry.variant_of and (entry.variant_of.merged_into or entry.variant_of)
+        return target if target and installed(target) else None
+
     def root(self, entry: Entry) -> Entry:
-        """The word at the end of a chain of variants."""
+        """The word that an entry hangs on as a variant: the end of its chain, or before it a word that stands apart."""
         seen = {entry}
-        while entry.variant_of:
-            target = entry.variant_of.merged_into or entry.variant_of
-            if not installed(target) or target in seen:
-                break
+        while (target := self.main(entry)) and target not in seen:
             entry = target
             seen.add(entry)
+            if entry in self.apart:
+                break
         return entry
 
     def settle(self) -> None:
-        """Give each group of variants its link: that of its root, or the one that its variants agree on."""
-        groups: dict[Entry, list[Entry]] = defaultdict(list)
+        """Give each group of variants its link: that of its root, or the one that its variants agree on.
+
+        A variant that keeps a link of its own stands apart, and the variants that hang on it go with it.
+        """
+        direct: dict[Entry, list[Entry]] = defaultdict(list)
+        roots: list[Entry] = []
+        seen: set[Entry] = set()
         for entry in self.dictionary.entries:
-            groups[self.root(entry)].append(entry)
-        for root, members in groups.items():
-            others = [m for m in members if m is not root and self.links.get(m)]
-            top = self.links.get(root) or self.lent(root, others)
-            self.placed[root] = top
-            for member in others:
-                link = self.links[member]
-                same = top and link.kind == top.kind and link.parent.split("-")[0] == top.parent.split("-")[0]
-                if same or top and not self.firm(member, link):
-                    continue
-                if not top and not root.sub:
-                    self.log["variants with different links under a root without one"] += 1
-                self.placed[member] = link
-                self.apart[member] = f"= {root.form}"
-                self.log["variant with a link of its own"] += 1
+            while entry not in seen:
+                seen.add(entry)
+                target = self.main(entry)
+                if target is None:
+                    roots.append(entry)
+                    break
+                direct[target].append(entry)
+                entry = target
+        for root in roots:                              # grows by the words that stand apart
+            if root in self.apart:
+                top = self.placed[root]
+            else:
+                below = [root]
+                for word in below:
+                    below += direct[word]
+                top = self.links.get(root) or self.lent(root, [m for m in below[1:] if self.links.get(m)])
+                self.placed[root] = top
+            group = [root]
+            for word in group:
+                for member in direct[word]:
+                    link = self.links.get(member)
+                    same = link and top and link.kind == top.kind and link.parent.split("-")[0] == top.parent.split("-")[0]
+                    if not link or same or top and not self.firm(member, link):
+                        group.append(member)
+                        continue
+                    if not top and not root.sub:
+                        self.log["variants with different links under a root without one"] += 1
+                    self.placed[member] = link
+                    self.apart[member] = f"= {root.form}"
+                    roots.append(member)
+                    self.log["variant with a link of its own"] += 1
 
     def lent(self, root: Entry, others: list[Entry]) -> Link:
         """The link that a main word without one takes from its variants, if they agree on the parent.

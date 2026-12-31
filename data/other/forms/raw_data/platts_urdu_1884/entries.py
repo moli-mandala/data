@@ -307,7 +307,9 @@ BY_HAND = {
     "platts1884:p0446:e001": ("same", ["platts1884:p0472:e006"], []),
     "platts1884:p0865:e063": ("same", ["koʼī"], []),
     "platts1884:p1163:e038": ("same", ["platts1884:p1109:e037"], []),
+    "platts1884:p1167:e019": ("contraction", ["platts1884:p1167:e023"], []),       # nīk: of nīkā, not of Persian nek
     "platts1884:p1179:e020": ("same", ["vi-pat"], []),
+    "platts1884:p0177:e030": ("same", ["platts1884:p0192:e032"], []),      # "bhanṭā": the word stands as bhaṇṭā
     "platts1884:p1236:e006": ("same", ["platts1884:p1213:e002"], []),
     "platts1884:p1239:e030": ("same", ["platts1884:p1242:e028"], []),
     **dict.fromkeys(["platts1884:p0146:e019", "platts1884:p0146:e020", "platts1884:p0146:e021"],
@@ -324,6 +326,9 @@ BY_HAND = {
     "platts1884:p1248:e024": ("same", ["platts1884:p0372:e029"], []),
     "platts1884:p1252:e039": ("same", [], []),               # "= yā-nā, or yā-nahīṅ": two words
     **dict.fromkeys(["platts1884:p0055:e042", "platts1884:p0055:e043"], ("same", ["platts1884:p0046:e029"], [])),
+    # "see asan or āsan (the tree so called)": not āsan 'sitting'
+    "platts1884:p0057:e062": ("same", ["platts1884:p0053:e031"], []),
+    "platts1884:p0057:e063": ("form", ["platts1884:p0057:e062"], []),
     "platts1884:p0080:e043": ("same", ["platts1884:p0085:e054"], []),      # "See انبرچا", in Urdu script alone
     "platts1884:p0314:e031": ("same", ["platts1884:p0308:e019:compound:8"], []),
     "platts1884:p0972:e009": ("same", ["platts1884:p0969:e036"], []),
@@ -343,9 +348,12 @@ BY_HAND = {
     # "per met. for X": the same word with two sounds in the other order
     "platts1884:p0040:e027": ("form", ["platts1884:p0045:e023"], []),      # arzaq for azraq
     "platts1884:p0040:e049": ("form", ["platts1884:p0593:e033"], []),      # arsīlā for rasīlā
+    "platts1884:p0104:e031": ("form", ["platts1884:p0116:e028"], []),      # āwardā = āyurdī, which stands as āyur-dā
     "platts1884:p0123:e032": ("form", ["platts1884:p0122:e023"], []),      # bākas for bāsak
     "platts1884:p0152:e035": ("form", ["platts1884:p0160:e007"], []),      # buṛkā for bukṭā
+    "platts1884:p0170:e003": ("form", ["platts1884:p0170:e032"], []),      # bandan for bandhan
     "platts1884:p0794:e009": ("form", ["platts1884:p0793:e020"], []),      # qulfī for quflī
+    "platts1884:p0901:e013": ("form", ["platts1884:p0070:e021"], []),      # gar, "poet. contrac. of agar"
     "platts1884:p1224:e039": ("form", ["platts1884:p0609:e037"], []),      # haraṭ for rahaṭ
     "platts1884:p1091:e011": ("same", ["platts1884:p1091:e017", "platts1884:p1091:e008"], []),      # mūshā, under mūshikā
     # "the arabicized form of the next", "an uncommon form of X"
@@ -391,14 +399,18 @@ def decisions(name: str, entries: dict[str, Entry]) -> list[tuple[Entry, dict[st
     read badly (pronouns, affixes …); ``homonyms_by_hand.csv``: which of several words of one spelling an article means;
     ``same_word_by_hand.csv``: whether the word that an article is equated with is another form of it, or a synonym;
     ``sources_by_hand.csv``: the word that a headword is formed from, or is a form of, where its bracket names one that
-    has homonyms or is no headword, or says only "(see X)".
+    has homonyms or is no headword, or says only "(see X)";
+    ``sources_by_form.csv``: the word that a headword without a bracket is formed from by an ending or a prefix.
     """
-    out = []
+    out, seen = [], set()
     with (HERE / name).open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             entry = entries[f"{KEY}:{row['Entry']}"]
             if entry.form != row["Headword"]:
                 raise ValueError(f"{name}: {row['Entry']} is {entry.form}, not {row['Headword']}")
+            if (entry, "Meant" in row and row["Word"]) in seen:
+                raise ValueError(f"{name}: {row['Entry']} stands there twice")
+            seen.add((entry, "Meant" in row and row["Word"]))
             out.append((entry, row))
     return out
 
@@ -455,6 +467,7 @@ class Dictionary:
         self.same = {entry: row["Same"] == "yes" for entry, row in decisions("same_word_by_hand.csv", self.keyed)}
         self.used: set = set()                          # the rows of these two tables that a reference came to
         self.sources = {entry: self.sources_of(row) for entry, row in decisions("sources_by_hand.csv", self.keyed)}
+        self.formed = {entry: self.named("sources_by_form.csv", row) for entry, row in decisions("sources_by_form.csv", self.keyed)}
         self.heads, self.subs = Index(), Index()
         for entry in self.entries:
             for word in entry.spellings:
@@ -711,6 +724,23 @@ class Dictionary:
                    if r.kind == "compound" and len(found) == 1 and names & {fold(w.form) for w in found[0].spellings}]
             if own:
                 self.plans[entry] = own
+        self.share_out()
+
+    def share_out(self) -> None:
+        """Braced words that refer to several others: "khāsnā, khāsī = khāṅsnā, khāṅsī, qq.v." gives each its own."""
+        for lead, members in self.members.items():
+            plan = [(r, found) for r, found in self.plans.get(lead, ()) if len(found) == 1 and r.kind != "compound"]
+            if members[0] is not lead or len({found[0] for _r, found in plan}) < 2:
+                continue
+            nearest = {}
+            for entry in members:
+                if entry.key not in BY_HAND:
+                    scores = [max(likeness(fold(w.form), fold(v.form)) for w in entry.spellings for v in found[0].spellings) for _r, found in plan]
+                    nearest[entry] = scores.index(max(scores))
+            if len(set(nearest.values())) > 1:              # a word that is nearest to none of them goes to all
+                for entry, i in nearest.items():
+                    self.plans[entry] = [p for j, p in enumerate(plan) if j == i or j not in nearest.values()]
+                    self.plans[entry].sort(key=lambda p: p is not plan[i])
 
     def meaning(self, entry: Entry, seen: tuple = ()) -> tuple[str, list[str]]:
         """(short meaning, tags of its word class), found by following references."""
@@ -841,7 +871,7 @@ class Dictionary:
                     self.merge(target, entry)
                 elif kind in {"same", "see", "corruption", "contraction"}:
                     self.used.add(entry)                    # not where a word named before this one can be two words
-                    if self.same_shape(entry, target) and self.same.get(entry, True) and not entry.candidates:
+                    if self.same.get(entry, self.same_shape(entry, target)) and not entry.candidates:
                         self.attach(entry, "variant", target, kind)
                 elif kind in {"plural", "form"}:
                     self.attach(entry, "variant", target, kind)
@@ -858,11 +888,18 @@ class Dictionary:
     def named_by_hand(self, reference: refer.Reference) -> str:
         return "= " + " or ".join(self.keyed[w].form if w in self.keyed else w for w, _d, _a in reference.targets)
 
+    def named(self, table: str, row: dict[str, str]) -> list[Entry]:
+        """The words that a row of a table of sources names."""
+        found = [self.keyed[f"{KEY}:{key}"] for key in row["Source"].split("|") if key]
+        if "|".join(e.form for e in found) != row["Word"]:
+            raise ValueError(f"{table}: {row['Entry']} names {[e.form for e in found]}, not {row['Word']}")
+        return found
+
     def sources_of(self, row: dict[str, str]) -> tuple[str, list[Entry]]:
         """A row of ``sources_by_hand.csv``: "derived", "variant" or "none", and the words that it names."""
-        found = [self.keyed[f"{KEY}:{key}"] for key in row["Source"].split("|") if key]
-        if "|".join(e.form for e in found) != row["Word"] or bool(found) != (row["Relation"] in {"derived", "variant"}):
-            raise ValueError(f"sources_by_hand.csv: {row['Entry']} names {[e.form for e in found]}, not {row['Word']}")
+        found = self.named("sources_by_hand.csv", row)
+        if bool(found) != (row["Relation"] in {"derived", "variant"}):
+            raise ValueError(f"sources_by_hand.csv: {row['Entry']} is {row['Relation']} of {row['Word'] or 'nothing'}")
         return row["Relation"], found
 
     def source(self, entry: Entry, word: relate.Word, relation: relate.Relation, first: bool = True) -> list[Entry]:
@@ -956,13 +993,22 @@ class Dictionary:
                 self.log[f"bracket, {relation.kind}: {'found' if known else 'several' if any(found) else 'none'}"] += 1
                 if known and relation.kind in {"same", "contraction", "corruption"}:
                     self.used.add(entry)
-                    if self.same_shape(entry, known[0]) and self.same.get(entry, True):
+                    if self.same.get(entry, self.same_shape(entry, known[0])):
                         self.attach(entry, "variant", known[0], relation.kind)
                 elif known and found[0] and len(found[0]) == 1:
                     for one in known:
                         self.attach(entry, "derived", one, relation.kind)
                     entry.tags += [t for t in relation.tags if t not in entry.tags]
                 break
+
+    def read_forms(self) -> None:
+        """Words formed from another headword by an ending or a prefix, though Platts does not say so: abtarī from abtar."""
+        for entry, bases in self.formed.items():
+            if entry.variant_of or entry.derived_from:
+                raise ValueError(f"sources_by_form.csv: {entry.key} {entry.form} is already related to another word")
+            for base in bases:
+                if not self.attach(entry, "derived", base, "form"):
+                    raise ValueError(f"sources_by_form.csv: {entry.key} {entry.form} and {base.key} {base.form} make a circle")
 
     def merge(self, compound: Entry, head: Entry) -> None:
         """A compound that is also a headword: one row, that of the headword, derived from the compound's article."""
@@ -1047,7 +1093,7 @@ class Dictionary:
                 if entry.variant_of or entry.derived_from:
                     continue
                 self.used.add(entry)
-                if self.same_shape(entry, lead) and self.same.get(entry, True):
+                if self.same.get(entry, self.same_shape(entry, lead)):
                     self.attach(entry, "variant", lead, "braced")
                 else:
                     entry.notes.append(f"= {lead.form}")
@@ -1085,6 +1131,7 @@ class Dictionary:
         self.hang_groups()
         self.read_origins()
         self.follow_equals()
+        self.read_forms()
         self.hang_compounds()
         self.order_parts()
         self.name_neighbours()

@@ -227,7 +227,8 @@ def statistics(rows: Rows, sidecars: dict[str, list[dict]]) -> dict:
             "links": len(table("links_by_hand.csv")), "meanings": len(table("meanings_by_hand.csv")),
             "which of several words of one spelling is meant": len(table("homonyms_by_hand.csv")),
             "one word or two synonyms": len(table("same_word_by_hand.csv")),
-            "which word a word is formed from": len(table("sources_by_hand.csv"))},
+            "which word a word is formed from": len(table("sources_by_hand.csv")),
+            "which word a word is formed from, by its form alone": len(table("sources_by_form.csv"))},
     }
 
 

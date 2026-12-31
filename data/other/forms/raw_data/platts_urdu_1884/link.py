@@ -127,6 +127,9 @@ class Linker:
         if path.exists():
             with path.open(encoding="utf-8", newline="") as handle:
                 self.hand = {row["Entry_Key"]: row for row in csv.DictReader(handle)}
+            odd = [key for key, row in self.hand.items() if row["Kind"] not in (("reflex", "borrowed") if row["Etymon_ID"] else ("",))]
+            if odd:
+                raise ValueError(f"links_by_hand.csv: no such kind of link: {odd}")
 
     # --------------------------------------------------------------------------- rule 1
 

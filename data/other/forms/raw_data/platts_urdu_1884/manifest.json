@@ -26,8 +26,8 @@
     ]
   },
   "links_made_with": {
-    "forms.csv": "15191ed1fb6d43a53c877196a324f5bb60e54cc87d9a76cb7a3c32119dd0997d",
-    "edges.csv": "fa83ad883b4b1fc89183911355ac90af226ce86d72c5d6a41c9d93dcb5937bba"
+    "forms.csv": "4b7de4ce5fd6e1a7bfb5ac8f1df758dff4a131ee17b947d5be5bb46f9719c764",
+    "edges.csv": "5330d7d0f87d74a02e9207b1d88cfe7da03f2a3b420885481f3b047941f59400"
   },
   "outputs": {
     "forms: 20261231-platts-urdu": "data/other/forms/20261231-platts-urdu.csv",
@@ -41,13 +41,13 @@
   "counts": {
     "articles": 56285,
     "article_status": {
-      "no link": 22788,
-      "variant of another word": 13378,
-      "formed from another word": 8569,
-      "under a CDIAL entry": 5564,
-      "borrowed from a CDIAL headword": 4000,
-      "linked in the etymology sidecar": 1904,
-      "compound of other words": 82
+      "no link": 18233,
+      "variant of another word": 13552,
+      "formed from another word": 12304,
+      "under a CDIAL entry": 5696,
+      "borrowed from a CDIAL headword": 4483,
+      "linked in the etymology sidecar": 1906,
+      "compound of other words": 111
     },
     "compounds": {
       "with a row": 27851,
@@ -66,39 +66,40 @@
       "other spelling of a compound": 4448
     },
     "row_links": {
-      "formed from another word": 37756,
-      "variant of another word": 25763,
-      "no link": 22886,
-      "under a CDIAL entry": 5593,
-      "borrowed from a CDIAL headword": 4000,
-      "linked in the etymology sidecar": 1908,
-      "compound of other words": 312
+      "formed from another word": 41491,
+      "variant of another word": 25937,
+      "no link": 18331,
+      "under a CDIAL entry": 5725,
+      "borrowed from a CDIAL headword": 4483,
+      "linked in the etymology sidecar": 1910,
+      "compound of other words": 341
     },
     "sidecar_links": {
-      "20261231-platts-urdu": 1715,
-      "20261231-platts-urdu-persoarabic": 326
+      "20261231-platts-urdu": 1737,
+      "20261231-platts-urdu-persoarabic": 305
     },
     "entry_texts": {
-      "definition": 33790,
+      "definition": 33789,
       "usage": 10925
     },
     "without_gloss": 42,
     "repairs": {
-      "passages": 1856,
-      "typing errors in the English": 702,
+      "passages": 1874,
+      "typing errors in the English": 731,
       "headwords": {
-        "roman": 690,
+        "roman": 698,
         "devanagari": 637,
         "arabic": 317
       },
       "language letters": 122
     },
     "decided_by_reading": {
-      "links": 1773,
-      "meanings": 213,
+      "links": 2216,
+      "meanings": 216,
       "which of several words of one spelling is meant": 298,
-      "one word or two synonyms": 250,
-      "which word a word is formed from": 1055
+      "one word or two synonyms": 427,
+      "which word a word is formed from": 1469,
+      "which word a word is formed from, by its form alone": 3397
     }
   },
   "seeded_sample_history": [
