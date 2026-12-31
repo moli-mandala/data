@@ -9,8 +9,9 @@ from the git root (``data/``):
     python data/other/forms/raw_data/gundert_malayalam_1872/import_source.py --pages pages.tar.xz --install  # write
 
 ``extract.py`` reads and repairs the text, ``parse.py`` one paragraph, ``book.py`` puts the words
-together, ``rows.py`` makes the rows. The tables beside them were written by hand while the text was
-compared with a scan of the book. README.md says what each of them holds.
+together, ``rows.py`` makes the rows and ``links.py`` writes their origins into them. The tables beside
+them were written by hand while the text was compared with a scan of the book. README.md says what each
+of them holds.
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ import extract  # noqa: E402
 import outputs  # noqa: E402
 from book import Book  # noqa: E402
 from citations import FIELDS as CITATION_FIELDS, Citations  # noqa: E402
+from links import FIELDS as LINK_FIELDS  # noqa: E402
 from rows import FIELDS, Rows  # noqa: E402
 
 ROOT = HERE.parents[4]
@@ -39,14 +41,15 @@ sys.path.insert(1, str(ROOT))
 STEM = "20261231-gundert-malayalam"
 OUTPUTS = {
     "forms": ROOT / f"data/other/forms/{STEM}.csv",
+    "etymologies": ROOT / f"data/other/forms/etymologies/{STEM}.csv",
     "citations": HERE / "citations.csv",
     "audit": HERE / "audit.jsonl.gz",
     "sample": HERE / "sample.csv",
 }
 
 
-def table(name: str) -> list[dict[str, str]]:
-    path = HERE / name
+def table(name: str, folder: Path = HERE) -> list[dict[str, str]]:
+    path = folder / name
     if not path.exists():
         return []
     with path.open(encoding="utf-8", newline="") as handle:
@@ -70,8 +73,13 @@ def build(archive: Path) -> tuple[Rows, list[dict], list[dict]]:
 
 def check(rows: Rows, citations: list[dict], audit: list[dict]) -> None:
     """Stop at anything that the build would drop or change without a word."""
+    from segments.tokenizer import Tokenizer
     from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
+    known = GRAMMATICAL_TAGS | GENDER_TAGS | {row["Tag"] for row in table("cldf/dialects.csv", ROOT)}
+    sounds = Tokenizer(str(ROOT / "conversion/gundert-malayalam.txt"))
+    if unknown := [form for form in {row["Form"] for row in rows.forms} if "�" in sounds(form, column="IPA")]:
+        raise ValueError(f"letters that conversion/gundert-malayalam.txt does not know: {unknown[:10]}")
     made = {row["Entry_Key"]: row for row in rows.forms}
     if len(made) != len(rows.forms):
         raise ValueError("an Entry_Key is used twice")
@@ -83,12 +91,12 @@ def check(rows: Rows, citations: list[dict], audit: list[dict]) -> None:
             raise ValueError(f"{key}: relation to {missing}")
         if row["Variant_Of_Key"] and (parents or row["Parameter_ID"] or row["Borrowed_From_Key"] or made[row["Variant_Of_Key"]]["Variant_Of_Key"]):
             raise ValueError(f"{key}: a variant hangs on a main form and has no other relation")
-        if row["Parameter_ID"] and (parents or row["Borrowed_From_Key"]):
-            raise ValueError(f"{key}: a word under an entry has no other relation")
+        if bool(parents) + bool(row["Parameter_ID"]) + bool(row["Borrowed_From_Key"]) > 1:
+            raise ValueError(f"{key}: a word with an entry has no other relation")
         if any(value != unicodedata.normalize("NFC", value) or value != value.strip() or re.search(r"[\n⟨⟩⟦⟧¶]|/\?/|  ", value) for value in row.values()):
             raise ValueError(f"signs of the source or stray blanks: {row}")
-        if unknown := [tag for tag in row["Tags"].split() if tag not in GRAMMATICAL_TAGS | GENDER_TAGS and not tag.startswith(("dialect:", "loan:"))]:
-            raise ValueError(f"{key}: tags that cldf/tags.csv does not list: {unknown}")
+        if unknown := [tag for tag in row["Tags"].split() if tag not in known and not tag.startswith("loan:")]:
+            raise ValueError(f"{key}: tags that cldf/tags.csv and cldf/dialects.csv do not list: {unknown}")
         seen = {key}
         while up := row["Variant_Of_Key"] or row["Derivation_Parent_Keys"].split("|")[0]:
             if up in seen:
@@ -115,6 +123,7 @@ def main() -> None:
         review = outputs.REVIEWS[-1]
         drawn = outputs.sample(rows, {row["Unit_ID"]: row for row in table("sample-review.csv")}, review["seed"], review["size"])
         outputs.write_csv(OUTPUTS["forms"], FIELDS, rows.forms, header=False)
+        outputs.write_csv(OUTPUTS["etymologies"], LINK_FIELDS, rows.links.sidecar(rows.forms, STEM, ROOT))
         outputs.write_csv(OUTPUTS["citations"], CITATION_FIELDS, citations)
         outputs.write_audit(OUTPUTS["audit"], audit)
         outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, drawn)

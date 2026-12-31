@@ -98,7 +98,8 @@ class Notes:
         """The words in a reference; a quotation is none."""
         out = []
         for name in MALAYALAM.findall(text):
-            for part in re.split(r"\s*[,&;]\s*", name):
+            name, end = re.split(r"\s*(?:;|(?<=[^\s.]{3}[^\s.])\.(?=\s))\s*", name + ";", maxsplit=1)
+            for part in re.split(r"\s*[,&]\s*", name):
                 native = joined(part).strip(" .:?—–")
                 if not NAME.fullmatch(native):
                     continue
@@ -108,6 +109,8 @@ class Notes:
                         continue
                     native = same[0]
                 out.append(native)
+            if end:                                                        # ``= ⟨ആധീനം; ആയത്തപ്പെടുക⟩ to be ready``: what follows is another word
+                break
         return out
 
     def _refer(self, word: Word, how: str, refer: str) -> str:
@@ -285,7 +288,7 @@ class Notes:
             if name in SUBJECTS:
                 notes.append(SUBJECTS[name])
         if form.relation == "beside":
-            labels = set(form.labels)
+            labels = set(form.labels) - set(word.forms[0].labels)          # two names of a goddess: neither is the feminine of the other
             what = next((text for text, names in KINDS.items() if names & labels), "=")
             notes.append(f"{what} {self._name(word, word.native)}")
         return tags, notes

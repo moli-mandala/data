@@ -19,7 +19,16 @@ SIGN = "".join(SIGNS)
 PAST = re.compile(r"(?:ച്ചു|ന്നു|ന്തു|ഞ്ഞു|ട്ടു|യ്തു|ണ്ടു|ങ്ങി|ക്കി|റ്റി|ട്ടി|ണ്ടി|ത്തി|ഴുതു|ാൻ|ാൾ|ാർ|ും|േണം|ച്ചാറെ)$")
 INFLECTED = {"f", "fem", "pl", "plur", "Pl", "Instr"}
 GENDERS = {"f", "fem", "m", "masc", "n", "neutr"}
+KNOWN = {*GRAMMAR, *LANGUAGES, *REGIONS, *USAGE, "=", "native"}
 VERBS = {"CV", "cv", "C.V", "C. V", "denV", "Den. V", "den V", "v. a", "a. v", "v. n", "n. v", "Inf", "act. V", "freqV", "Freq", "def. V", "defV", "2nd. CV", "2nd CV", "2d CV"}
+
+
+def listed(name: str, labels: str) -> list[str]:
+    """The labels that a table gives to a word: ``So+huntg``."""
+    found = labels.split("+") if labels else []
+    if unknown := set(found) - KNOWN:
+        raise ValueError(f"{name} has labels that labels.py does not list: {sorted(unknown)}")
+    return found
 
 
 @dataclass(eq=False)
@@ -140,7 +149,7 @@ class Book:
                 forms = []
                 for name in row["words"].split("|"):
                     native, _, label = name.partition("@")
-                    form = Form(native, "", label.split("+") if label else [])
+                    form = Form(native, "", listed(native, label))
                     if forms:
                         form.relation = "variant" if variant(forms[0].native, native) and not form.inflected and "=" not in form.labels else "beside"
                     forms.append(form)
@@ -174,7 +183,7 @@ class Book:
         with file.open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 word = words.get(tuple(int(row[name]) for name in ("page", "entry", "paragraph", "run")))
-                labels = row["labels"].split("|") if row["labels"] else []
+                labels = listed(row["word"], row["labels"].replace("|", "+"))
                 form = Form(row["word"], row["relation"], [name for name in labels if name != "native"], row["sense"], row["base"], "native" in labels)
                 if not word or form.relation not in ("variant", "beside") or any(form.native == other.native for other in word.forms + word.beside):
                     raise ValueError(f"beside.csv: {row}")
@@ -238,7 +247,7 @@ class Book:
             par.senses = [sense for sense in par.senses if not sense.number or sense.number in own.split(",")]
         apart = (self.decision(word, "apart") or "").split("|")                            # words that only look like spellings of the first
         if chosen:                                         # ``അടീ@f``: a word with its label
-            out = [Form(name, "beside" if i else "", labels.split("+") if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
+            out = [Form(name, "beside" if i else "", listed(name, labels)) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
             for form in out[1:]:
                 form.relation = "variant" if variant(out[0].native, form.native) and form.native not in apart and not form.inflected else "beside"
             printed = []

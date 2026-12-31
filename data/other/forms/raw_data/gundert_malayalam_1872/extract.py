@@ -92,7 +92,7 @@ def lettered(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int, 
     """
     with table.open(encoding="utf-8", newline="") as handle:
         letters = sorted(((row["typed"], row["printed"]) for row in csv.DictReader(handle)), key=lambda r: (-len(r[0]), r[0]))
-    out = {}
+    out, used = {}, set()
     for key, text in texts.items():
         text = unicodedata.normalize("NFC", text)
         if "/?/" in text:
@@ -100,10 +100,14 @@ def lettered(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int, 
             for i, part in enumerate(parts):
                 if i != 1 or DONOR.search(parts[0][-8:]) or DONOR.search(part):
                     for typed, printed in letters:
-                        part = part.replace(typed, printed)
+                        if typed in part:
+                            part = part.replace(typed, printed)
+                            used.add(typed)
                     parts[i] = part
             text = "".join(parts)
         out[key] = text
+    if unused := {typed for typed, _ in letters} - used:
+        raise ValueError(f"{table.name}: lines without effect: {sorted(unused)[:10]}")
     return out
 
 
@@ -112,11 +116,18 @@ def respelled(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int,
     with table.open(encoding="utf-8", newline="") as handle:
         words = {row["typed"]: row["printed"] for row in csv.DictReader(handle)}
     pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(words, key=len, reverse=True))) + r")(?!\w)")
-    out = {}
+    out, used = {}, set()
+
+    def printed(match: re.Match) -> str:
+        used.add(match.group(0))
+        return words[match.group(0)]
+
     for key, text in texts.items():
         parts = re.split(r"(⟨[^⟩]*⟩|⟦[^⟧]*⟧)", text)
-        parts[::2] = [pattern.sub(lambda m: words[m.group(0)], part) for part in parts[::2]]
+        parts[::2] = [pattern.sub(printed, part) for part in parts[::2]]
         out[key] = "".join(parts)
+    if unused := set(words) - used:
+        raise ValueError(f"{table.name}: lines without effect: {sorted(unused)[:10]}")
     return out
 
 

@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from book import Word
+from links import SET
 from rows import Rows
 
 SAMPLE_FIELDS = ["Unit_ID", "Printed_Page", "Text", "Rows", "Material_Error", "Review_Note"]
@@ -91,10 +92,14 @@ def statistics(rows: Rows, audit: list[dict], citations: list[dict]) -> dict:
         if row["Variant_Of_Key"]:
             return "variant of another row"
         if row["Borrowed_From_Key"]:
-            return "borrowed from an Indo-Aryan headword"
+            return "borrowed from an Indo-Aryan entry"
         if row["Parameter_ID"]:
-            return "under a DEDR entry"
-        return ["no link", "derived from another word", "compound of other words"][min(2, len(row["Derivation_Parent_Keys"].split("|")) if row["Derivation_Parent_Keys"] else 0)]
+            return "in a set of Indo-Aryan loans" if SET.match(row["Parameter_ID"]) else "under a DEDR entry"
+        if rows.links.in_sidecar(rows.links.lines.get(row["Entry_Key"], [])):
+            return "several or uncertain origins"
+        if row["Derivation_Parent_Keys"]:
+            return "compound of other words" if "|" in row["Derivation_Parent_Keys"] else "made from another word"
+        return "loan from a word without an entry" if "loanword" in row["Tags"].split() else "no link"
 
     paragraphs = [part for article in audit for part in article["paragraphs"]]
     return {
@@ -118,7 +123,7 @@ def manifest(root: Path, files: dict[str, Path], counts: dict, drawn: list[dict]
             "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
             "url": "https://dsal.uchicago.edu/dictionaries/gundert/", "pages": PAGES,
             "page_url": "https://dsal.uchicago.edu/cgi-bin/app/gundert_query.py?page=<n>",
-            "copied": "2026-12-30", "archive": "pages.tar.xz", "archive_sha256": ARCHIVE_SHA256, "redistributed": False,
+            "copied": "2026-12-31", "archive": "pages.tar.xz", "archive_sha256": ARCHIVE_SHA256, "redistributed": False,
             "permission": "used with permission via the SARVA project",
         },
         "print": {"checked_against": "the first edition of 1872", "scan": "https://archive.org/details/ldpd_8661431_000", "image_of_page_n": "n + 19"},
