@@ -170,6 +170,17 @@ a `borrowed` row in the list's etymology sidecar links the word to it, and the n
 list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
 through Persian, Arabic, Balochi or English, or are compounds.
 
+Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
+survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
+Turner's own words and with the loans that DEDR, Emeneau and Burrow, and KEED already link. Where
+spelling and meaning agree with one of these better than with any Dravidian entry, a `borrowed` row in
+the list's etymology sidecar links the word, for example Gondi *abar* 'sky' to *abhrá* (CDIAL 549).
+Its note begins with "No origin in the source", or says what the source does give: some words of the
+Badaga dictionary carry the number of a DBIA article, some of the Toda dictionary a Sanskrit word.
+Each pair of spelling and meaning was read, but the link is Jambu's own judgment. It names the entry
+from which the word ultimately comes, not the language that passed it on. Compounds, words of Persian,
+Arabic or English origin, and words that may as well be Dravidian have no such row.
+
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's

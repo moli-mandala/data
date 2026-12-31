@@ -139,6 +139,50 @@ def test_words_that_a_list_only_marks_as_loans_lead_to_turner():
     assert not {"hɑjarɑgo", "hojāre", "hajar", "xaṛc"} & {word for _, word in links}
 
 
+def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
+    headwords = {row[0] for row in rows("data/cdial/params.csv")}
+    merged = {row[0] for row in rows("cldf/merges.csv")}
+    # The sidecars name the donors that Turner lacks by their permanent IDs.
+    donors = {new: old for old, new in rows("cldf/form-id-aliases.csv") if old.startswith("loan-")}
+    reasons = (
+        "No origin in the source; ",
+        "The dictionary refers to this article of DBIA",
+        "The source itself names a Sanskrit, Hindi or Tamil word; ",
+    )
+    links, count = {}, 0
+    for path in sorted((ROOT / "data/other/forms/etymologies").glob("*.csv")):
+        for row in read_assignments([path]):
+            if not row["Notes"].startswith(reasons):
+                continue
+            count += 1
+            entry = row["Etymon_ID"]
+            assert row["Kind"] == "borrowed" and row["Rank"] == "1", row
+            assert entry in donors or entry.split("-")[0] in headwords, row
+            assert entry.split("-")[0] not in merged, row
+            assert entry in donors or row["Source"].endswith(f"CDIAL[{entry}]"), row
+            # DEDR (4316) calls Kannada būdi 'ashes' only probably a loan.
+            assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
+            word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
+            links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
+    assert count == 6044
+    for source, word, etymon in (
+        ("gondi-beine", "abar", "549"),
+        ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
+        ("sil-palakkad", "madyanam", "9818"),
+        ("sil-kurux", "jinhor", "10434"),  # 'maize'
+        ("hockings-badaga", "manasu", "9822"),
+        ("bhaskararao-toda", "sōpm", "12393"),
+        ("bhaskararao-toda", "sōpt-", "12393"),  # its oblique stem
+        ("grierson-lsi", "bʰaŋgāry", "loan-dbia-234"),  # not in Turner
+    ):
+        assert links[source, word] == {etymon}, word
+    # Persian sāl 'year' and māh 'month' are not in Turner. DEDR has Gondi kanḍike 'meat' (1175), Kurux
+    # mamus 'mother's brother' (4813) and Gondi mansal 'man' (4791) among the Dravidian words.
+    # The loan set of Badaga gaddige 'seat' is open: Turner takes the Indo-Aryan word from Dravidian.
+    native = {"sāl", "sal", "mahina", "mahīna", "kanḍike", "mamus", "mansal", "gaddige"}
+    assert not native & {word for _, word in links}
+
+
 def loan_set(set_id, donor, decision="loan", uncertain=""):
     return dict(Set_ID=set_id, Decision=decision, Donor_ID=donor, Donor_Form="", Note="",
                 Uncertain=uncertain, Source=f"dbia[no. {set_id[4:]}]")
