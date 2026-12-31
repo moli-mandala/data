@@ -80,6 +80,7 @@ WORDS = {"Nom.": "nominal", "Caus.": "causative", "Pl.": "plural", "Fem.": "femi
          "Var.": "variant", "Orig.": "original"}
 SENTENCE = re.compile(r"(?<!\w)(?:Nom\.|Caus\.|Pl\.|Fem\.|Masc\.|Syn\.|Ant\.|Gen\.|Loc\.|Acc\.|Cf\.|E\.g\.|Ex\.|See |"
                       r"Lit\.|Dial\.|Var\.|Orig\.)")
+NAME = re.compile(r"(?:man|woman|boy|girl)'s \^?(?:nick)?\^?name|proper name|goddess")  # among the noun phrases, {NP}
 PLACEHOLDERS = {"X", "x", "G", "g", "F", "di"}  # the archive's stand-ins for a missing gloss
 # Slips of the printed text that hide a delimiter; the letters of the record are unchanged.
 REPAIRS = {
@@ -87,10 +88,12 @@ REPAIRS = {
               "``^rectum. Cf. <mula>": "``^rectum''. Cf. <mula>", "<g[in]ir>. N}": "<g[in]ir> {N}",
               "<zo~ki>. NB}": "<zo~ki> {NB}", "``^armpit. ??recte": "``^armpit''. ??recte"},
     "juang": {"<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
-              "ripe ^fruit. *Kh.": "ripe ^fruit''. *Kh."},
+              "ripe ^fruit. *Kh.": "ripe ^fruit''. *Kh.", "ripe ^fruit [M]. *Kh.": "ripe ^fruit [M]''. *Kh.",
+              "``^cooked'?. *H.": "``^cooked''?. *H.", " Syn. 0.": ""},
     "korku": {"<u<i~ta>": "<ui~ta>", "#16521.o <puri koro>": "<puri koro>"}, "remo": {},
     "sora": {"{AsOG-taG-ab>(L)": "<AsOG-taG-ab>(L)", "<eRAGOr>)": "<eRAGOr>", "<Olay>) {N}": "<Olay> {N}",
              "{N} (1) ``^leaf''": "{N} ``^leaf''", "``X''. !ACCUSATIVE CASE.": "``accusative case''.",
+             "^infatuated (#R)''": "^infatuated''",
              "<OnDOD-le>(L);. cf. Sogad dialect <kOnDOta>; cf. <OnDOD-le>,,<kOnDOD-le> upward) {ADV}":
              "<OnDOD-le>(L) {ADV}"},
 }
@@ -445,6 +448,8 @@ def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
             for pos, gloss in senses:
                 pos, gloss = paired(pos, head["side"]), paired(gloss, head["side"])
                 labels, extra = grammar(pos)
+                if "multiword-expression" in labels and NAME.search(gloss):
+                    labels = ["proper-noun"]
                 grammatical += labels
                 remarks += extra
                 if gender := re.fullmatch(r"[A-Z]+\(([MF])\)", pos):

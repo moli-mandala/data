@@ -16,7 +16,6 @@ import json
 import re
 import sys
 import unicodedata
-from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -69,11 +68,15 @@ LABEL = re.compile(r"\s*\((" + "|".join(re.escape(label).replace(r"\.", r"\.\s?"
 CLAUSE = re.compile(
     r"^\W*(?:(?:I|you|he|she|we|they|it)\s+(?!(?:two|all|both|or|and|obj|she|goat|buffalo|means|\d\S*|ourselves)\b)[a-z]"
     r"|(?:I'll|I'm|it's|he's|she's|let's|let us|don't|do not)\b|there is\b|here is\b"
-    r"|we two are\b|when the\b|(?:the|two)\s(?:[\w-]+\s){0,3}?(?:is|are|was|were|has|have|will)\b"
+    r"|(?:we|you|they)\s(?:two|all|both)\s(?:is|are|was|were|will|have|has|had|do|did|can)\b|when the\b|(?:the|two)\s(?:[\w-]+\s){0,3}?(?:is|are|was|were|has|have|will)\b"
     r"|(?:this|that|his|her|my|your)\s(?:[\w-]+\s){0,10}?(?:is|are|was|were|has|have|will)\b"
     r"|(?:what|where|who|when|how)\s+(?:is|are|was|were|do|does|did)\b)", re.IGNORECASE)
+# Words that keep their capital: calendar, faiths, peoples, places, names of plants and fish, "I".
+NAMES = re.compile(r"(?:April|August|December|February|January|July|June|March|May|Sept(?:ember)?|(?:Sun|Mon|Tues|Wednes|Thurs|Fri|"
+                   r"Satur)day|God|I|Indian|Hindu|Desia|Magur|Orda|Boyla|Bhatra|Kandh|Brahmin|China|OK|MLA)\b")
 NO_GLOSS = {"id to be determined"}  # the dictionary's own placeholder
-NOT_LEXICAL = {"my name is", "[it] is one hundred [kilometers]", "food be obstructed in my throat while eating"}
+NOT_LEXICAL = {"my name is", "[it] is one hundred [kilometers]", "food be obstructed in my throat while eating",
+               "our district… our village"}
 
 # Botanical names that the Gtaʔ dictionary runs together ("Azadirachtaindica").
 GENUS = re.compile(r"\b(Alangium|Alternanthera|Andrographis|Anogeissus|Anthocephalus|Ardisia|Aristolochia|"
@@ -178,6 +181,13 @@ def tidy_gloss(gloss: str) -> tuple[str, list[str], str]:
     return gloss, [tag for tag in tags if tag], etymology
 
 
+def lower_case(name: str, gloss: str) -> str:
+    """The Gutob and Santali lists often start a gloss with a capital ("Go to hunt", "Police Station")."""
+    if name in ("gutob", "santali") and gloss[:1].isupper():
+        return re.sub(r"\b[A-Z][a-z]*(?:-[a-z]+)?", lambda m: m[0] if NAMES.match(m[0]) else m[0].lower(), gloss)
+    return gloss
+
+
 def is_clause(name: str, item: dict, gloss: str) -> bool:
     """Sentences by the dictionary's own label, or by a gloss that is a full clause or command."""
     labels = item.get("parts_of_speech", [])
@@ -257,6 +267,7 @@ def build(name: str) -> tuple[list[list[str]], list[dict]]:
         report = {"id": item["id"], "raw": f"{squeeze(lexeme)} | {item.get('phonetic', '')} | {gloss}", "keys": []}
         audit.append(report)
         clean, gloss_tags, loan = tidy_gloss(gloss)
+        clean = lower_case(name, clean)
         if name == "remo" and "1968" in (item.get("notes") or {}).get("default", ""):
             report["status"] = "copy of Bhattacharya 1968"
             continue
