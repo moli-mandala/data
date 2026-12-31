@@ -100,5 +100,6 @@ def test_catalog_rejects_proto_burushaski_reconstruction():
 
 def test_checked_in_proto_burushaski_catalog_has_no_reconstructed_forms():
     catalog = load_catalog()
-    assert len(catalog) == 706
+    # 1,194 of Berger's Hunza and Nager words with their Yasin form, and 119 sets of word lists.
+    assert len(catalog) == 1313
     assert all(row["Proto_Form"] == "" for row in catalog)

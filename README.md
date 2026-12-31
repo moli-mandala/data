@@ -190,23 +190,17 @@ sets and 426 source-attributed comparisons: 431 attestations from the cleaned Be
 hand-entered Berger tranche, 162 from Backstrom, and 22 printed by CDIAL. The complete decision log
 is `data/burushaski-indo-aryan-comparisons-audit.csv`; the deterministic, source-stratified checked
 sample is `data/burushaski-indo-aryan-comparisons-sample.csv`.
-These are historical build counts; the September Berger source repairs, including withheld
-tentative manual links, await the consolidated full rebuild.
+These are historical build counts, from before the new reading of Berger's dictionary.
 
-Berger's complete Burushaski--German dictionary (1998, printed pp. 9--486) is reconstructed by
-`data/other/forms/raw_data/berger_cleanup.py` from the 300 dpi cache produced by `berger.py`.
-The September repair measures the four column margins on each scan and uses native PDF fonts
-to distinguish lexical text from German definitions and grammatical labels. Surviving keys are
-anchored to their original physical lines; retired parsing fragments have reviewed source-key
-redirects. The original August crosswalk, translations and audit remain historical evidence.
-Current source notes, full grammar, class/number tags, attested paradigms, checked corrections,
-translation hashes, per-record audit, unresolved references and counts live in
-`data/other/forms/raw_data/berger_2026/`. Questionable accepted cognate bindings use explicitly
-tagged original evidence instead of uncertain article matches. OCR and machine translation
-remain unreviewed outside the recorded image checks, including the old cache's conflation of
-`g` and `ġ`. See [the repair report](source_checklists/20260914-berger-repair.md) for validation
-and deferred integration gates. `make berger` uses the canonical repair importer; a run without
-`--install` is read-only unless an explicit proposal output directory is supplied.
+Berger's Burushaski--German dictionary (1998, printed pp. 9--486) was read again in December 2026.
+The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,518
+headwords and expressions, 1,819 second forms, 1,955 Yasin forms and 163 irregular plurals, with
+English meanings, dialect labels, plurals and Berger's remarks on origin. To correct a word, change
+it there and run `import_source.py --install` in the same folder. That also writes the redirects of
+2,810 former entries and the 1,194 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
+word stands beside its Yasin form. The rows of August and September 2026, which were made by program
+and had German words, halves of divided words and machine translations among them, stay on record in
+`data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
 available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
