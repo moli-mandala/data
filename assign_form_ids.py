@@ -475,6 +475,21 @@ def assign_ids(
                     mapping[candidate["Form_ID"]] = survivor
                     claimed.add(candidate["Form_ID"])
 
+    # A parser may stop storing one printed word several times, as CDIAL's did with loans that
+    # several languages may have lent. The copies are aliased to the one that stays in their place.
+    kept: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for old in registry:
+        if old["Form_ID"] in snapshots and old.get("Fingerprint"):
+            kept[old["Fingerprint"]].append(old)
+    for old in registry:
+        if old.get("Status") != "active" or old.get("Source_Key") or old["Form_ID"] in claimed:
+            continue
+        copy = nearest_legacy_position(
+            old.get("Legacy_ID", ""), kept.get(old.get("Fingerprint", ""), []), max_distance=50
+        )
+        if copy:
+            mapping[old["Form_ID"]] = copy["Form_ID"]
+
     for old in registry:
         if old.get("Form_ID") not in snapshots:
             tombstone = dict(old)

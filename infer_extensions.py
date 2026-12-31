@@ -203,7 +203,7 @@ def load_entries():
             kind, suffix, _tag = section_kind(info)
             if kind == "ext":
                 home = ("ext", suffix)
-            elif kind:
+            elif kind or "→" in info:  # "H →": a loan has its shape from the lending word
                 home = ("other",)
             elif info.isdigit():
                 last_num = int(info)

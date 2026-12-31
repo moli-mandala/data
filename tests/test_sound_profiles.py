@@ -47,6 +47,7 @@ CHECKED_PROFILE_FILES = {
     "munda-living": [f"20261231-{name}-living.csv" for name in ("gutob", "remo", "ho", "sora", "korku")],
     "santali-living": ["20261231-santali-living.csv"],
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
+    "carter-sinhala": ["20261231-carter-sinhala.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
@@ -128,7 +129,7 @@ CHECKED_PROFILE_FILES = {
     "sil-pahari-pothwari": ["20260828-sil-pahari-pothwari.csv"],
     "sil-haryanvi": ["20260828-sil-haryanvi.csv"],
     "sil-western-tharu": ["20230530-tharu2.csv"],
-    "sil-koya": ["20260828-sil-koya.csv"],
+    "sil-koya-literal": ["20260828-sil-koya.csv"],
     "sil-kullu": ["20260828-sil-kullu.csv"],
     "sil-bagheli": ["20260828-sil-bagheli.csv"],
     "sil-korwa-kodaku": ["20260828-sil-korwa-kodaku.csv"],
@@ -559,6 +560,10 @@ def test_new_profiles_cover_every_installed_source_form():
                     rule = settings.transcription_rule(row[7].split(";")[0].split("[")[0], root / filename, row[0]) or {}
                     column = 5 if rule.get("input") == "phonemic" and row[5] else 2
                     source = unicodedata.normalize("NFC", row[column])
+                    # The build makes a row of each alternant between commas.
+                    key = row[7].split(";")[0].split("[")[0]
+                    if settings.flag(key, "forms", "split_alternates", True) is not False:
+                        source = source.replace(",", "")
                     result = tokenizer(source, column="IPA")
                     assert ("�" in result) == ("�" in source), (
                         filename,

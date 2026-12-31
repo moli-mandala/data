@@ -1,5 +1,4 @@
 import csv
-import unidecode
 import re
 import glob
 from segments.tokenizer import Tokenizer, Profile
@@ -9,7 +8,7 @@ import os
 from collections import Counter
 from copy import copy
 
-from utils import mapping, superscript, change
+from utils import mapping, superscript, language_code
 import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
@@ -1092,10 +1091,7 @@ def main():
             # drop "?" and blank-param junk, but keep manual-import lone nodes (blank param, flagged)
             if row.param == "?" or (not row.param and not getattr(row, "is_lone", False)):
                 continue
-            if row.lang in change:
-                row.lang = change[row.lang]
-            row.lang = unidecode.unidecode(row.lang)
-            row.lang = row.lang.replace(".", "")
+            row.lang = language_code(row.lang)
             row.form = unicodedata.normalize("NFC", row.form)
             if row.param:
                 param_set.add(row.param.lstrip(">~"))

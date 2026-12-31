@@ -1,0 +1,61 @@
+"""The files of sound_laws/: a law can be told from every other one, and a reason belongs to a word.
+
+Whether the laws themselves can be read is checked where they are run, in the site's build.
+"""
+import csv
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "sound_laws"
+KINDS = {"loan", "analogy", "affix", "dialect", "sporadic", "etymology", "spelling", "data"}
+
+
+def read(path):
+    """The groups of each language, and the header fields of the laws and of the recurring exceptions."""
+    groups, laws, irregular = {}, [], None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("%lang"):
+            for one in line[5:].split("|"):
+                language, _, names = one.partition("=")
+                groups[language.strip()] = names.split()
+        elif line.startswith("%irregular"):
+            irregular = []
+        elif line.startswith("## "):
+            fields = [field.strip() for field in line[3:].split("|")]
+            (laws if irregular is None else irregular).append(fields + [""] * (6 - len(fields)))
+    return groups, laws, irregular or []
+
+
+@pytest.mark.parametrize("path", sorted(FOLDER.glob("*.laws")), ids=lambda path: path.stem)
+def test_laws_can_be_told_apart_and_belong_to_known_languages(path):
+    groups, laws, irregular = read(path)
+    ids = [law[0] for law in laws + irregular]
+    assert laws and len(ids) == len(set(ids))
+    known = set(groups).union(*groups.values())
+    with (ROOT / "cldf/languages.csv").open(encoding="utf-8", newline="") as stream:
+        assert set(groups) <= {row["ID"] for row in csv.DictReader(stream)}
+    for id_, name, languages, *_ in laws + irregular:
+        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", id_) and name, id_
+        assert {word.lstrip("-") for word in languages.split()} <= known, id_
+    for id_, _, _, kind, _, place in irregular:
+        assert kind in KINDS, id_
+        assert re.fullmatch(r"(before|after|instead of) \S+", place) and place.split()[-1] in ids, id_
+
+
+def test_every_reason_names_a_word_and_a_kind():
+    with (FOLDER / "exceptions.csv").open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        rows = list(reader)
+    assert reader.fieldnames == ["Form_ID", "Law", "Kind", "Note", "By", "Date"]
+    assert len(rows) == len({row["Form_ID"] for row in rows})
+    ids = {law[0] for path in FOLDER.glob("*.laws") for part in read(path)[1:] for law in part}
+    for row in rows:
+        assert row["Kind"] in KINDS and row["By"] and re.fullmatch(r"\d{4}-\d\d-\d\d", row["Date"]), row
+        assert set(filter(None, row["Law"].split(";"))) <= ids, row
+    if rows:
+        with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
+            missing = {row["Form_ID"] for row in rows}.difference(row["ID"] for row in csv.DictReader(stream))
+        assert not missing
