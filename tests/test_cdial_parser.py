@@ -50,8 +50,9 @@ def test_dialect_qualifiers_do_not_duplicate_parent_language_rows():
 
 
 def test_consecutive_one_letter_languages_are_not_mistaken_for_author_initials():
-    rows = parsed_entries()["14226"]
-    assert all(forms(rows, language) == ["bača"] for language in ("S", "L", "P", "WPah"))
+    # ``S. L. P. sahelī f. 'woman's female friend'``
+    rows = parsed_entries()["13074"]
+    assert all(forms(rows, language) == ["sahelī"] for language in ("S", "L", "P"))
 
 
 def test_explanatory_forms_do_not_become_reflex_rows():
@@ -78,7 +79,8 @@ def test_parenthetical_relations_do_not_suppress_later_real_forms():
 
 def test_parenthetical_letters_apostrophes_and_degree_abbreviations_are_preserved():
     entries = parsed_entries()
-    assert "γeč(h)" in forms(entries["43"], "Kho")
+    # ``Kho. γeč(h)`` gives two spellings
+    assert forms(entries["43"], "Kho") == ["γečh", "γeč"]
     assert "g'ā̃s" in forms(entries["4471"], "Gaw")
     assert "karāhā" in forms(entries["2638"], "P")
     assert "karāi" in forms(entries["2638"], "Or")
@@ -134,9 +136,9 @@ def test_mixed_definition_spans_do_not_carry_one_meaning_to_the_next_language():
 
     # Pa. has both "measures" and "measurement" immediately before these mixed verb/noun forms.
     prakrit_10132 = {row[2]: row[3] for row in entries["10132"] if row[0] == "Pk"}
-    # the verb keeps the headword's meaning; the n. noun is not glossed with a verb
+    # each takes the one of its kind
     assert prakrit_10132["miṇaï"] == "measures"
-    assert prakrit_10132["miṇaṇa"] == ""
+    assert prakrit_10132["miṇaṇa"] == "measurement"
 
     # OAw. has citerā "painter" and citeraï "paints"; lakh. citērā inherits the headword
     # (citrakāra- 'painter') rather than either neighbour.
@@ -157,8 +159,9 @@ def test_unglossed_direct_reflexes_inherit_the_headword_definition():
     assert shoe[("Pa", "kaṭṭhapādukā")] == "wooden shoe"
     assert shoe[("Pk", "kaṭṭhapāuyā")] == "wooden shoe"
     assert shoe[("Or", "kaṭhaü")] == "wooden shoe"
-    # The following "Other NIA forms" subgroup states its own meaning once ('sandal')
-    assert shoe[("K", "khrāv")] == "sandal"
+    # In the following "Other NIA. forms" only Assamese kharam is a 'sandal'
+    assert shoe[("K", "khrāv")] == "wooden shoe"
+    assert shoe[("A", "kharam")] == "sandal"
 
 
 def test_nearest_following_definition_scopes_over_a_local_form_run():
@@ -184,23 +187,27 @@ def test_sound_change_fragments_are_audited_instead_of_installed():
         ]
     fragment_forms = {(row["Entry_ID"], row["Language_ID"], row["Raw_Form"]) for row in fragments}
 
-    # ``with MIA. -kk-:`` and ``L. ch-`` label sound changes, not words
-    assert ("1001", "MIA", "kk") in fragment_forms
-    assert ("2445", "L", "ch") in fragment_forms
+    # ``But why not S. ṭr-, L. tr- ?`` and ``in view of frequent B. Or. ch- ~ ś- contamination``
+    # speak of sounds, not of words
+    assert ("5729", "L", "tr") in fragment_forms
+    assert {("14825", "B", "ch"), ("14825", "Or", "ch")} <= fragment_forms
     entries = parsed_entries()
-    assert "kk" not in forms(entries["1001"], "MIA")
+    assert forms(entries["5729"], "L") == []
+    # ``with anal. MIA. -kk-``
+    assert forms(entries["1001"], "MIA") == []
     # a consonantal transcription whose vowel is a diacritic or superscript is a real form
-    assert "kv̄ṇ" in forms(entries["2575"], "kṭg")
+    assert "kʊ̄ṇ" in forms(entries["2575"], "kṭg")
     assert "lᵃch" in forms(entries["11045"], "K")
+    assert "tᷴjᷴ" in forms(entries["5904"], "K")
 
 
 def test_starred_reconstructions_stay_in_the_notes_of_the_form_they_explain():
     entries = parsed_entries()
 
-    # ``MIA. *ādariśa-: Pk. ādarisa-`` — the heading is a note on the forms it introduces
+    # ``MIA. *ādariśa-: Pk. ādarisa-`` — the reconstruction heads the group of the forms after it
     prakrit = {row[2]: row for row in entries["1143"] if row[0] == "Pk"}
     assert "*ādariśa" not in {row[2] for row in entries["1143"]}
-    assert "MIA. *ādariśa" in prakrit["ādarisa"][6]
+    assert prakrit["ādarisa"][8] == "3:MIA. <i>*ādariśa</i>-"
     assert forms(entries["1143"], "MIA") == []
     # ``OG. ārīsaü (< MIA. *āarissa- ?)`` keeps the reconstruction in the note
     old_gujarati = {row[2]: row for row in entries["1143"] if row[0] == "OG"}
@@ -222,7 +229,27 @@ def test_stacked_marks_are_read_as_marks_and_not_as_the_letter_v():
     assert {"amā́", "amá", "amā"} == set(forms(entries["560"], "Ash"))
     assert forms(entries["12492"], "Sh") == ["hin"]
     assert forms(entries["14270"], "K") == ["ỗtᵘ"]
-    assert forms(entries["14711"], "Shgh") == ["firɛ̄γ̌ǰ"]
+    # ``cf. Ir. parallel variant *frāšu- in Shgh. firɛ̄γ̌ǰ`` is a comparison
+    assert forms(entries["14711"], "Shgh") == []
+
+
+def test_letters_that_the_digital_text_lost():
+    # The book prints ʊ, the digital text v: Ḍ. sʊt 'seven' (page 760), Kho. mʊt 'jewels' (page 584),
+    # Phal. sílʊm 'sews' (page 776). A v that is a consonant stays.
+    entries = parsed_entries()
+    assert forms(entries["13139"], "Ḍ") == ["sʊt"]
+    assert forms(entries["10152"], "Kho") == ["mʊt"]
+    assert forms(entries["13444"], "Phal") == ["s<smallcaps>í</smallcaps>lʊm"]
+    assert forms(entries["9271"], "kc") == ["bʊṛo"]
+    assert forms(entries["10978"], "kṭg") == ["lʊ̄ṇ"]
+    assert "ċɪvṛ" in forms(entries["4818"], "kṭg")
+    assert "bāhvlī" in forms(entries["9233"], "mult")
+    # ε̄́ and ε̄̃́ are "n/a" there: Gaw. khε̄́ṛī 'shield' (page 207), Kal. indrε̄̃́ 'rainbow' (page 71)
+    assert forms(entries["3915"], "Gaw") == ["khε̄́ṛī"]
+    assert "indrε̄̃́" in forms(entries["1577"], "Kal")
+    assert forms(entries["12744"], "bhal") == ["silε̄́s"]
+    assert "bε̄́ṇ" in forms(entries["9349"], "kṭg")
+    assert not [row for rows in entries.values() for row in rows if "n/a" in "".join(row)]
 
 
 def test_pali_label_without_its_full_stop_is_a_language_label():

@@ -25,8 +25,8 @@ REVIEW = HERE / "schmidt_shina_database_etymologies.csv"
 
 # Schmidt c̣/c represents the Shina affricate written ʦ̣ in CDIAL.  Without
 # that source-specific equivalence, the broad edit metric incorrectly prefers
-# Savi pito 'bitter' under 8182 to the direct Shina ʦ̣iṭu under 5806.
-PARAMETER_OVERRIDES = {986: "5806", 987: "5806", 989: "5806"}
+# Savi pito 'bitter' under 8182 to the direct Shina ʦ̣iṭu under 5938.
+PARAMETER_OVERRIDES = {986: "5938", 987: "5938", 989: "5938"}
 
 
 def generate_review() -> None:

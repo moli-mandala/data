@@ -257,35 +257,40 @@ def settle_respelled_records(
     forms: list[dict[str, str]], registry: list[dict[str, str]], respellings: list[dict[str, str]],
     settled: dict[str, dict[str, str]],
 ) -> None:
-    """Give each word on the reviewed respelling list its old identity under its new spelling."""
-    pending = {}
+    """Give each word on the reviewed respelling list its old identity under its new spelling.
+
+    A word that was stored under the wrong language, or with the wrong meaning as well, has the
+    right one in the column ``Language_ID`` or ``Gloss``; a blank there means that it stays.
+    """
+    pending: dict[tuple[str, ...], list[str]] = defaultdict(list)
     by_form_id = {row["Form_ID"]: row for row in registry}
     for respelling in respellings:
         identity = by_form_id.get(respelling["Form_ID"])
-        # Nothing is left to do once the registry holds the new spelling.
-        if (
-            identity and identity.get("Status") == "active"
-            and normalized(identity["Original"]) != normalized(respelling["Original"])
-        ):
-            pending[identity["Form_ID"]] = (
-                primary_source(identity["Source"]), normalized(identity["Language_ID"]),
-                normalized(respelling["Original"]), normalized(identity["Gloss"]),
-            )
+        if not identity or identity.get("Status") != "active":
+            continue
+        spelling, language, gloss = (
+            normalized(respelling.get(column) or identity[column]) for column in ("Original", "Language_ID", "Gloss")
+        )
+        # Nothing is left to do once the registry holds the new spelling and language.
+        if (spelling, language) != (normalized(identity["Original"]), normalized(identity["Language_ID"])):
+            pending[primary_source(identity["Source"]), language, spelling, gloss].append(identity["Form_ID"])
     if not pending:
         return
-    wanted = set(pending.values())
     rows: dict[tuple[str, ...], list[str]] = defaultdict(list)
     for row in forms:
         key = (
             primary_source(row.get("Source", "")), normalized(row.get("Language_ID", "")),
             normalized(row.get("Original", "") or row.get("Form", "")), normalized(row.get("Gloss", "")),
         )
-        if key in wanted and row["ID"] not in settled:
+        if key in pending and row["ID"] not in settled:
             rows[key].append(row["ID"])
-    for form_id, key in pending.items():
-        if len(rows[key]) != 1:
-            raise ValueError(f"respelled form {form_id} matches {len(rows[key])} generated rows: {key}")
-        settled[rows[key][0]] = by_form_id[form_id]
+    for key, form_ids in pending.items():
+        if len(rows[key]) != len(form_ids):
+            raise ValueError(f"respelled form {', '.join(form_ids)} matches {len(rows[key])} generated rows: {key}")
+        # One word that stands in several entries is paired in file order.
+        rows[key].sort(key=lambda row_id: legacy_position(row_id) or ("", 0))
+        form_ids.sort(key=lambda form_id: legacy_position(by_form_id[form_id].get("Legacy_ID", "")) or ("", 0))
+        settled.update((row_id, by_form_id[form_id]) for row_id, form_id in zip(rows[key], form_ids))
 
 
 def assign_ids(
