@@ -74,6 +74,7 @@ class Paragraph:
     phrase: str = ""                                       # quotation that DSAL joined to the opening word
     ending: str = ""
     roman: list[str] = field(default_factory=list)
+    donor: str = ""                                        # the word of the donor language in Latin letters: ``H. ⟦pankhā⟧``
     languages: list[str] = field(default_factory=list)
     origin: list[str] = field(default_factory=list)
     literal: str = ""
@@ -158,8 +159,25 @@ def paragraphs(article: str) -> dict[int, str]:
     return out
 
 
+INSIDE = re.compile(r"(?:^\(?|(?<=[\s,]))(Ar|A|P|H|Port|E|S)\.\s*")                              # ``⟦P. kamān⟧``: the label among the Latin letters
+
+
 def read(text: str, head: bool = False) -> Paragraph:
     """One paragraph; ``head`` for the opening one of an article."""
+    p = _read(text, head)
+    for roman in p.roman:
+        inside = [{"A": "Ar"}.get(name, name) for name in INSIDE.findall(roman)]
+        before = {name for name in LANGUAGE.findall(re.sub(rf"{M}|\([^)]*\)", "", text.partition("⟦")[0]))} & {*DONORS, "E"}
+        if inside:
+            parts = INSIDE.split(roman)
+            p.donor = p.donor or next((part.strip(" ,.;)") for part in (parts[:1] if before else parts[2::2]) if part.strip(" ,.;)")), "")
+        elif before:
+            p.donor = p.donor or roman.strip(" ,.;")
+        p.languages += [name for name in inside if name not in p.languages]
+    return p
+
+
+def _read(text: str, head: bool) -> Paragraph:
     parts = re.split(rf"({M})", text)
     parts[::2] = map(adjectives, parts[::2])
     text = "".join(parts)

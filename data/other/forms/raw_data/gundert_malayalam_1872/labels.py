@@ -7,13 +7,13 @@ import re
 LANGUAGES = {
     "T": "Tamil", "aT": "Old Tamil", "M": "Malayalam", "aM": "Old Malayalam", "C": "Kannada", "aC": "Old Kannada",
     "Te": "Telugu", "Tu": "Tulu", "S": "Sanskrit", "Ved": "Vedic", "Tdbh": "Sanskrit", "Ar": "Arabic", "P": "Persian",
-    "H": "Hindi", "Hind": "Hindi", "Dakh": "Dakhini", "Mahr": "Marathi", "Beng": "Bengali", "Guz": "Gujarati", "Port": "Portuguese",
+    "H": "Hindustani", "Hind": "Hindustani", "Dakh": "Dakhini", "Mahr": "Marathi", "Beng": "Bengali", "Guz": "Gujarati", "Port": "Portuguese",
     "E": "English", "Fr": "French", "Syr": "Syriac", "Turk": "Turkish", "Heb": "Hebrew", "Hebr": "Hebrew", "Malay": "Malay",
     "Chin": "Chinese", "L": "Latin", "G": "Greek", "Gr": "Greek", "Ge": "German", "Hung": "Hungarian", "Finn": "Finnish",
     "Esthn": "Estonian", "Gōṇḍ": "Gondi", "Drav": "Dravidian", "Dutch": "Dutch", "Cing": "Sinhala", "Pers": "Persian",
 }
 DRAVIDIAN = ("Tamil", "Malayalam", "Kannada", "Telugu", "Tulu")
-LOANS = ("Sanskrit", "Arabic", "Persian", "Hindi", "Dakhini", "Marathi", "Bengali", "Gujarati", "Portuguese", "English", "French",
+LOANS = ("Sanskrit", "Arabic", "Persian", "Hindustani", "Dakhini", "Marathi", "Bengali", "Gujarati", "Portuguese", "English", "French",
          "Syriac", "Turkish", "Hebrew", "Malay", "Chinese", "Latin", "Greek", "Dutch", "Sinhala")
 
 # Where a word was heard. "N." alone is north only after an example, so it is not read.

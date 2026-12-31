@@ -17,6 +17,11 @@ NAMES = {name: full for name, full in LANGUAGES.items() if name != "Tdbh"} | {
     "Gond": "Gondi", "Ger": "German", "To": "Toda", "Uriya": "Odia", "Drav": "Dravidian", "Mah": "Marathi", "Tn": "Tamil",
     "Brazil": "Brazilian", "Mal": "Malayalam", "a. S": "Old Sanskrit", "a. T": "Old Tamil", "a. C": "Old Kannada", "a. M": "Old Malayalam"}
 OLD = {"S", "Ved"}                                          # their words end in a consonant, not in the half-u
+SANSKRIT = re.compile("[ഖഘഛഝഠഢഥധഫഭശഷസഹൃ]")             # letters that no Dravidian word has
+STOPS = {                                                   # Sanskrit words in -t, -d and -ṭ, which Malayalam writes with ൽ and ൾ
+    "ചിൽ": "cit", "സൽ": "sat", "യൽ": "yat", "തൽ": "tat", "പൽ": "pat", "ഉൽ": "ud", "മൽ": "mat", "ദ്യുൽ": "dyut", "ജ്യുൽ": "jyut", "ദുൽ": "dul", "പരാവൽ": "parāvat",
+    "ഇരാവൽ": "irāvat", "കസ്മാൽ": "kasmāt", "അകസ്മാൽ": "akasmāt", "അന്യഥാൽ": "anyathāt", "ജഗൽ": "jagat", "മരുൽ": "marut", "ശരൽ": "śarat", "ശശ്വൽ": "śaśvat",
+    "സമ്പൽ": "sampat", "ഹരിൽ": "harit", "സമ്രാൾ": "samrāṭ", "ഈൾ": "īḍ", "കദ്-ചിൽ": "kad-cit"}
 SPELT = {
     "fr": "from", "der. fr": "from", "Tdbh": "from Sanskrit", "prh": "perhaps", "Prh": "perhaps", "perh": "perhaps", "prob": "probably", "comp": "compare",
     "cfr": "compare", "opp": "opposed to", "orig": "originally", "vu": "colloquially", "esp": "especially", "prop": "properly", "corr": "corrupted from",
@@ -38,7 +43,7 @@ EUROPEAN = {"L", "G", "Gr", "Ge", "Ger", "Port", "Fr", "E", "East"}            #
 JOINING = {"or", "and", "from", "as", "in", "also", "see", "whence", "hence", "like", "both", "then", "but", "by", "through", "with", "than", "either", "of", "for", "if",
            "not", "rather", "where", "which", "is", "are", "only", "so", "called", "the"}
 ABOUT = {"corruption", "corrupt", "corrupted", "negation", "negative", "plural", "pronunciation", "usage", "word", "words", "name", "names", "form", "forms", "adverb",
-         "adjectives", "exists", "used", "usually", "compounded", "derived", "perhaps", "probably", "contracted", "added", "another", "instead", "prefixed", "old",
+         "adjectives", "better", "similar", "formed", "abuse", "exists", "used", "usually", "compounded", "derived", "perhaps", "probably", "contracted", "added", "another", "instead", "prefixed", "old",
          "older", "same", "originally", "doc", "hardly", "said", "euphonic", "either", "explained", "opposed", "compare", "though", "even", "generally", "often"}
 PARTIAL = {"Gr", "S", "T", "M", "C", "P", "H", "E", "G", "L", "Pat", "Cat", "Pal", "Pay", "Kal", "Hor", "B"}
 _works = "|".join(re.escape(name) for name in sorted({*WORKS, *AUTHORITIES, "AK"} - PARTIAL, key=len, reverse=True))
@@ -98,6 +103,10 @@ def closed(form: str, known) -> str:
 def shown(form: str, before: bool, after: bool, word: str, known, final: str) -> str:
     """The transcription of a form; ``⟨ഗ⟩ —`` beside കറുപ്പു is the beginning of a word, — ⟨രി⟩ the end of one."""
     form = closed(form, known)
+    if not final and form in STOPS:
+        return STOPS[form]
+    if form.endswith("വ്"):                                 # ചെവ്, the root of ചുവ
+        final = ""
     if after and word and len(aksharas(form)) < 3 and " " not in form + word:
         form = begin(word, form)
     elif before and word and " " not in form + word:
@@ -120,7 +129,7 @@ def _parts(text: str, word: str, place: str, foreign: Foreign, known, near: dict
                     parts.append(("sign", name[0] if name[0] in "+=" else ","))
                     name = name.lstrip("+= ")
                 before, after = bool(match.group("before")) and not i, bool(match.group("after")) and i == len(names) - 1
-                parts.append(("form", f"<i>{shown(name, before, after, word, known, '' if language in OLD else 'u')}</i>"))
+                parts.append(("form", f"<i>{shown(name, before, after, word, known, '' if language in OLD or not language and SANSKRIT.search(name) else 'u')}</i>"))
         elif what == "language":
             language = re.sub(r"(?<=\.)(?=\w)", " ", re.sub(r"\W+$", "", value))
             if last[0] == "text" and last[1] in COLOUR:
@@ -193,6 +202,7 @@ def _glosses(parts: list[tuple[str, str]]) -> list[tuple[str, str]]:
         last = parts_before
         behind = last[0] in ("form", "latin", "language", "root") or last == ("sign", "=") or last[0] == "text" and last[1] in SPELT.values() and "verb" in last[1]
         comma = last == ("sign", ",") and len(out) > 1 and out[-2][0] in ("form", "latin")
+        behind = behind or not out                                             # the remark opens with what the word meant at first: ``(digger, √ ⟨ഖൻ⟩)``
         behind = behind or last[0] == "sign" and len(out) > 1 and out[-2][0] in ("form", "latin") and (last[1] == "?" or last[1] == ";" and first == "to")
         if run and not about and (behind or comma) and first not in ABOUT and (first not in JOINING or first == "the" and len(run) > 1):
             if comma:

@@ -190,6 +190,9 @@ class Book:
         labels = self.decision(word, "labels")
         if labels:                                         # the labels of the paragraph, where they belong to a quotation
             par.labels = [name for name in labels.split("|") if name != "none"]
+        languages = self.decision(word, "languages")
+        if languages:                                      # misprints: L. for S., P. for T.; or labels that name no language: Pers. pronoun
+            par.languages = [name for name in languages.split() if name != "none"]
         chosen = bool(fixed) and fixed != "="             # the words are written out in editorial.csv
         apart = (self.decision(word, "apart") or "").split("|")                            # words that only look like spellings of the first
         if chosen:                                         # ``അടീ@f``: a word with its label
