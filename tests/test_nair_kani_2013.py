@@ -37,7 +37,7 @@ def load_installer():
 
 @pytest.fixture
 def installer_fixture():
-    parent = ROOT / "tmp/kani-installer-tests"; parent.mkdir(exist_ok=True)
+    parent = ROOT / "tmp/kani-installer-tests"; parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=parent) as temp:
         root = Path(temp); data = root / "data"; here = data / "data/other/forms/raw_data/nair_kani_2013"
         here.mkdir(parents=True); (data / "cldf").mkdir()
@@ -61,7 +61,8 @@ def installer_fixture():
         (data / "cldf/sources.bib").write_text(bib.to_string("bibtex"))
         identity = data / "data/form-identities.csv"; identity.write_text("fixture identity must survive\n")
         pdf = root / "tmp/pdfs/tribal-languages-kerala-nair2013.pdf"; pdf.parent.mkdir(parents=True)
-        pdf.symlink_to(ROOT / "tmp/pdfs/tribal-languages-kerala-nair2013.pdf")
+        pdf.write_bytes(b"fixture book")
+        approval["source_pdf_sha256"] = sha(pdf)
         module = load_installer(); module.HERE = here; module.DATA = data
         module.APPROVAL = here / "source-stage-authorization.json"
         module.RECEIPT = here / "installation-receipt.json"

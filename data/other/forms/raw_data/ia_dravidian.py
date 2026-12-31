@@ -62,10 +62,11 @@ def concept(label):
   names={'2SG':'second-person singular','3SG':'third-person singular','3PL':'third-person plural','F':'female','M':'male','I':'inanimate','A':'animate','H':'honorific','P':'proximate','R':'remote'}
   return ', '.join(names.get(b,b.lower()) for b in bits),tags
  return label.lower(),[]
+def sha256(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def build(out):
  out.mkdir(parents=True,exist_ok=True)
  for name,v in json.loads((RAW/'snapshot.json').read_text())['files'].items():
-  if 'sha256' in v:assert hashlib.sha256((RAW/name).read_bytes()).hexdigest()==v['sha256'],name
+  if 'sha256' in v:assert sha256(RAW/name)==v['sha256'],name
  lm=json.loads((RAW/'language-map.json').read_text());base={r['ID']:r for r in csv.DictReader((ROOT/'cldf/languages.csv').open())}
  additions=[['OllariGadaba','Ollari Gadaba','pott1240','18.5968','82.7586','C. Dravidian','Glottolog reference point; not a survey site','C'],['Ravula','Ravula','ravu1237','12.3231','75.6265','S. Dravidian I','Glottolog reference point; not a survey site','C'],['Pattapu','Pattapu','patt1247','','','S. Dravidian I','Coastal southern Andhra Pradesh, India','']]
  fields=list(next(iter(base.values())))

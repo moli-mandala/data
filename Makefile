@@ -89,6 +89,7 @@ all: parsers
 	$(PY) align.py
 	$(PY) sound_changes/derive.py --workers 3
 	$(PY) make_refs.py
+	$(PY) audit_source_ingestions.py
 	$(MAKE) manual-survey-etymology-check
 
 manual-survey-etymology-check:

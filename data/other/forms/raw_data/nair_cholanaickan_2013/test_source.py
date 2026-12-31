@@ -78,7 +78,7 @@ def test_source_visible_low_lines_preserved_without_phonetic_claim():
     assert all(r[5]=='' for r in rows)
 
 def test_actual_installed_source_stage_and_scoped_parser():
-    import hashlib
+    from identity_registry import assert_registered
     import make_cldf
     data_root=next(p for p in P.parents if (p/'tags.py').exists())
     canonical=data_root/'data/other/forms/20260927-nair-cholanaickan.csv'
@@ -87,7 +87,7 @@ def test_actual_installed_source_stage_and_scoped_parser():
     receipt=json.loads((P/'installation-receipt.json').read_text())
     assert len(list(csv.reader(canonical.open())))==receipt['rows']==104
     assert len((P/'installed-audit.jsonl').read_text().splitlines())==receipt['audit_units']==117
-    assert hashlib.sha256((data_root/'data/form-identities.csv').read_bytes()).hexdigest()==receipt['durable_identity_sha256']
+    assert_registered(canonical)
     assert any(r['ID']=='Cholanaickan' and not r['Glottocode'] and not r['Latitude'] and not r['Longitude']
                for r in csv.DictReader((data_root/'cldf/languages.csv').open()))
     bibliography=parse_file(str(data_root/'cldf/sources.bib'))

@@ -6,6 +6,7 @@ import io
 import importlib.util
 import json
 import unicodedata as ud
+from identity_registry import assert_registered
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -269,5 +270,4 @@ def test_registered_profile_references_dialects_and_settings(installed):
         assert meta.source_owner[key] == CANONICAL.stem
         formatted = pybtex.PybtexEngine().format_from_string(entry.to_string('bibtex'), 'plain', output_backend='markdown')
         assert formatted
-    receipt = json.loads((PACKAGE / 'installation-receipt.json').read_text())
-    assert streamed_hash(ROOT / 'data/form-identities.csv') == receipt['durable_identity_sha256']
+    assert_registered(CANONICAL)

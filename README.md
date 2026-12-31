@@ -82,6 +82,11 @@ unified `Origin_ID` graph so borrowings and redirected entries are aligned to th
 application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs each lect's ordered sound-change chain
 (`sound_changes/`) on the CDIAL headword and writes the resulting rule-labelled alignment and derivation trace.
 
+The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
+[Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
+rebuilt tables as a pull request that says what changed. Each rebuild keeps about 510 MB of the 10 GB of Git LFS
+storage that GitHub's free plan includes, for good, so merge all sources that belong together first.
+
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
@@ -148,6 +153,12 @@ DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDI
 that DEDR names as its donor, that donor is in the same donor file. If DEDR only calls the loan
 probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
 all the same, and it gets the tag `uncertain`.
+
+Some lists only mark a word as a loan from Indo-Aryan and do not name the source word: DravLex, Ali
+and Kobayashi's Brahui vocabulary and several tables of numerals. Where Turner has the source word,
+a `borrowed` row in the list's etymology sidecar links the word to it, and the note says how the
+list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
+through Persian, Arabic, Balochi or English, or are compounds.
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
@@ -278,6 +289,13 @@ Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser ke
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
 words that it does apply to were read one by one and are `borrowed` rows in `data/cdial/etymologies.csv`,
 quoting Turner; `Status=uncertain` marks those that he questions ("← H.?", "prob. ← Sk.").
+
+Survey word lists (SIL's and similar ones) give no origins, so their words were linked to CDIAL by meaning and
+shape, and learned loans such as Hindi *nadī* 'river' were filed as inherited. A survey word is `borrowed` from
+its CDIAL entry when it keeps a sound that the inherited words of that entry have lost or changed: a single stop
+between vowels (*nadī* beside Pk. *ṇaī*, H. *naī*), an unassimilated cluster (*sarp* beside *sāp*), or *kh* for
+*ṣ* (*barkhā*). The note of each row in the source's sidecar names that sound. Words for which this does not
+decide, such as *mukh* 'mouth' (CDIAL 10158, 10174), stay `reflex`.
 
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
@@ -1072,6 +1090,22 @@ dictionaries, and 152 comparisons are listed as doubtful with the reason for eac
 as second proposals). Verbs and nouns of the Wiktionary layer that are formed from a new root point
 to it with a `derived` link. The decisions are the tables in
 `data/other/params/raw_data/piir_links_2026/`, and its `build.py` writes everything else.
+
+#### Raverty's Pashto dictionary (1867)
+
+`data/other/forms/20261231-raverty-pashto.csv` has 15,325 rows from the 10,584 headwords of H. G.
+Raverty's *Dictionary of the Puk'hto, Pus'hto, or Language of the Afghans* (second edition). The text
+is the digital edition of the Digital South Asia Library, used with permission via the SARVA project.
+Its Pashto spelling was compared with the romanisation throughout, and 591 repairs, most of them read
+on the page images, are listed in `corrections.csv`. Plurals, feminines and verb forms that follow a rule
+have no row; the audit lists them. Phrases are entry texts. The labels W. and E. are the dialects
+`raverty-western` and `raverty-eastern`, and his nine declensions the tags `Pashto-noun-class-1` to
+`-9`. The letter in the margin that names a word's origin gives the loan tags, except HI (found in Urdu
+as well as in Pashto). 342 words are linked: to the Proto-Iranian roots under which Cheung quotes them, to
+the CDIAL entries in which Turner names them as loans, or to a Sanskrit word that Raverty names. Regenerate
+with `make ingest SOURCE=20261231-raverty-pashto`. See the
+[package notes](data/other/forms/raw_data/raverty_pashto_1867/README.md) and the
+[review](source_checklists/20261231-raverty-pashto-review.md).
 
 #### DBIA
 

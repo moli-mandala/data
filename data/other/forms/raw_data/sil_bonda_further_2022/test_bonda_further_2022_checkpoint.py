@@ -745,7 +745,7 @@ def test_dumripada_checked_replacement_is_exhaustively_reconciled():
 def test_profile_covers_every_staged_form():
     importer = load_importer()
     profile = importer.load_profile()
-    assert len(profile) == 50
+    assert len(profile) == 53
     forms = list(csv.reader((HERE / "checkpoint_forms.csv").open(encoding="utf-8", newline="")))
     assert forms
     assert all(importer.convert(row[2], profile) for row in forms)
@@ -800,8 +800,8 @@ def test_shared_integration_files_match_the_frozen_package():
     sources = (data_root / "cldf" / "sources.bib").read_text(encoding="utf-8")
     assert "@techreport{mathew2022bonda-further," in sources
     builder = (data_root / "make_cldf.py").read_text(encoding="utf-8")
-    assert 'source_key == "mathew2022bonda-further"' in builder
-    assert 'row_ipa = "sil-bonda-further"' in builder
+    settings = (data_root / "data/other/forms/20260829-sil-bonda-further.yaml").read_text(encoding="utf-8")
+    assert "mathew2022bonda-further:\n    transcription:\n    - profile: sil-bonda-further\n" in settings
     assert 'source_key == "mathew-chamberlain2022bonda-didayi"' in builder
     assert "sil-bonda-didayi-1997-dumripada-u-bonda" in builder
 

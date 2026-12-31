@@ -1,0 +1,78 @@
+"""Look up a source's words and links in the compiled tables.
+
+A word is found by its entry key through the registry of permanent IDs, data/form-identities.csv.
+The older route through form-source-keys.csv and form-id-aliases.csv goes by positions, which move
+when rows are added or removed, and then ends at a neighbouring word.
+"""
+
+import csv
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1]
+
+
+def _read(path):
+    with (DATA / path).open(encoding="utf-8", newline="") as stream:
+        yield from csv.DictReader(stream)
+
+
+@lru_cache(maxsize=1)
+def form_ids():
+    """Entry key -> permanent ID."""
+    return {row["Source_Key"]: row["Form_ID"] for row in _read("data/form-identities.csv") if row["Status"] == "active"}
+
+
+@lru_cache(maxsize=1)
+def _links():
+    links = defaultdict(list)
+    for row in _read("cldf/edges.csv"):
+        links[row["Child_ID"]].append(row)
+    return links
+
+
+@lru_cache(maxsize=1)
+def _curated():
+    """Links that a person or another work added to a source: data/other/forms/etymologies."""
+    curated = defaultdict(set)
+    for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
+        for row in _read(path.relative_to(DATA)):
+            curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
+    return curated
+
+
+def curated_links(form_id):
+    """The (parent, kind) pairs that the etymology files give a word."""
+    return _curated().get(form_id, set())
+
+
+def by_entry_key(entry_keys):
+    """Entry key -> compiled form, for keys that must all be registered and compiled."""
+    ids = {key: form_ids()[key] for key in entry_keys}
+    wanted = set(ids.values())
+    rows = {row["ID"]: row for row in _read("cldf/forms.csv") if row["ID"] in wanted}
+    return {key: rows[form_id] for key, form_id in ids.items()}
+
+
+def assert_linked_only_by_curation(forms, own=None):
+    """The source itself gives no etymology, so each link of its words has to be a curated one.
+
+    Links between the source's own printed variants are allowed too, a word without any link has
+    to say that it is unlinked, and no curated link may be missing. Returns the linked words' IDs.
+    ``own`` is the source's whole list, where ``forms`` is only a part of it.
+    """
+    own = {row["ID"] for row in own or forms}
+    assert forms
+    linked = set()
+    for row in forms:
+        links = _links().get(row["ID"], [])
+        kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
+        curated = curated_links(row["ID"])
+        assert curated <= kinds, (row["ID"], curated - kinds)
+        for parent, kind in kinds - curated:
+            assert kind == "variant" and parent in own, (row["ID"], parent, kind)
+        assert (row["Status"] == "unlinked") == (not links), (row["ID"], row["Status"], links)
+        if curated:
+            linked.add(row["ID"])
+    return linked

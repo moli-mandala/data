@@ -2,6 +2,8 @@
 import csv
 import hashlib
 import json
+import subprocess
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -59,15 +61,19 @@ def test_sentence_alternates_are_complete_and_source_uncertainty_survives():
         assert row[11:14] == ['', '', '']
 
 
-def test_actual_parser_report_matches_current_preview_and_profile():
+def test_actual_parser_report_matches_current_preview_and_profile(tmp_path):
     report=json.loads((PACKAGE/'whole-preview-parser-validation.json').read_text())
     for field, name in [('preview_sha256','whole-unfrozen-preview.csv'),('profile_sha256','whole-preview-profile.txt')]:
         assert report[field] == hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest()
     for normalization in ['NFC','NFD']:
         assert report['checks'][normalization]['rows'] == 837
         assert report['checks'][normalization]['errors'] == 0
-    for name, digest in report['code_sha256'].items():
-        assert hashlib.sha256((DATA/name).read_bytes()).hexdigest() == digest
+    # The report names the parser of its day. Make the same check with today's.
+    again = tmp_path/'report.json'
+    subprocess.run([sys.executable, '-c', 'import sys, pathlib; sys.path.insert(0, sys.argv[1]);'
+        'import validate_whole_preview as v; v.SANDBOX = pathlib.Path(sys.argv[2]); v.main(report_name=sys.argv[3])',
+        str(PACKAGE), str(tmp_path/'sandbox'), str(again)], check=True, capture_output=True)
+    assert json.loads(again.read_text())['checks'] == report['checks']
 
 
 def test_preview_provenance_pins_all_used_inputs_and_audit():

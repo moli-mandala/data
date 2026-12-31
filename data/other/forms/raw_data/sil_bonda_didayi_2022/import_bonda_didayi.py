@@ -117,8 +117,12 @@ def read_cells() -> list[dict[str, str]]:
     return rows
 
 
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def build() -> tuple[list[list[str]], list[dict[str, str]], dict]:
-    if hashlib.sha256(PDF.read_bytes()).hexdigest() != SOURCE_SHA256:
+    if sha256(PDF) != SOURCE_SHA256:
         raise AssertionError("canonical PDF checksum drift")
     forms, audit = [], []
     for row in read_cells():

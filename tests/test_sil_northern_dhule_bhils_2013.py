@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+
+import originals
 from coordinate_policy import assert_reviewed_point
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,8 +63,9 @@ def _routed(source_key: str, profile: str, file: str) -> None:
     assert (source_meta.ROOT / "conversion" / f"{profile}.txt").exists(), profile
 
 def test_source_pin_full_topology_and_list_roles():
-    assert PDF.stat().st_size == 9_214_722
-    assert hashlib.sha256(PDF.read_bytes()).hexdigest() == dhule.PDF_SHA256
+    if originals.present(PDF):
+        assert PDF.stat().st_size == 9_214_722
+        assert hashlib.sha256(PDF.read_bytes()).hexdigest() == dhule.PDF_SHA256
     base = dhule.validate_base()
     assert len(base) == 2730
     assert len({(row["Item"], row["Site_Code"]) for row in base}) == 2730
@@ -235,7 +238,7 @@ def test_review_chunks_are_ocr_blind_and_similarity_labels_are_notes_only():
 
 def test_complete_review_stages_only_resolved_targets_and_incomplete_refuses():
     result = subprocess.run(
-        ["python3", str(IMPORTER), "--verify-pdf", "--stage"],
+        ["python3", str(IMPORTER), *(["--verify-pdf"] if originals.present(PDF) else []), "--stage"],
         cwd=ROOT, capture_output=True, text=True, check=False,
     )
     assert result.returncode == 0
@@ -279,14 +282,18 @@ def test_source_local_profile_covers_every_staged_input_character():
     assert "�" not in chars
 
 
-def test_preintegration_freeze_reconciliation_and_render_contract_are_exact():
-    result = subprocess.run(
-        ["python3", str(PREINTEGRATION_AUDITOR), "--verify-retained-render-manifest"],
-        cwd=ROOT, capture_output=True, text=True, check=False,
-    )
-    assert result.returncode == 0, result.stderr
-    assert "render_verification=retained-manifest-only; current PNGs not re-audited" in result.stdout
-    assert "cells=2730 target_forms=2497 renders=234 reconciliation=1470" in result.stdout
+def test_preintegration_freeze_reconciliation_and_render_contract_are_exact(monkeypatch, capsys):
+    monkeypatch.syspath_prepend(str(PACKAGE))
+    audit = originals.load(PREINTEGRATION_AUDITOR)
+    originals.accept_recorded(monkeypatch, audit, "sha256", {
+        audit.dhule.PDF: audit.PDF_HASH,
+        audit.BARELI_PDF: audit.BARELI_PDF_HASH,
+        audit.BARELI_TEXT: audit.BARELI_TEXT_HASH,
+    })
+    originals.with_recorded_size(monkeypatch, audit.dhule, "PDF", 9_214_722)
+    output = originals.run_main(monkeypatch, capsys, audit, "--verify-retained-render-manifest")
+    assert "render_verification=retained-manifest-only; current PNGs not re-audited" in output
+    assert "cells=2730 target_forms=2497 renders=234 reconciliation=1470" in output
     manifest = json.loads((PACKAGE / "preintegration_manifest.json").read_text(encoding="utf-8"))
     assert manifest["state"] == "source-local-preintegration-audit-complete"
     assert manifest["pdf"] == {

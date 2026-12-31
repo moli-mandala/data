@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pytest
 
+import originals
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/sil_ho_2024"
 IMPORTER = PACKAGE / "import_ho.py"
@@ -52,8 +54,9 @@ def chunk_row(base: dict[str, str], **updates: str) -> dict[str, str]:
 
 
 def test_source_pin_and_exact_topology():
-    assert PDF.stat().st_size == 12_467_726
-    assert hashlib.sha256(PDF.read_bytes()).hexdigest() == ho.PDF_SHA256
+    if originals.present(PDF):
+        assert PDF.stat().st_size == 12_467_726
+        assert hashlib.sha256(PDF.read_bytes()).hexdigest() == ho.PDF_SHA256
     base = ho.validate_base()
     assert len(base) == 5670
     assert len({(row["Item"], row["Site_Code"]) for row in base}) == 5670
@@ -124,7 +127,7 @@ def test_overlay_is_keyed_disjoint_coordinate_exact_and_ocr_blind(tmp_path: Path
 def test_base_only_bypass_refuses_staging_and_incomplete_base_is_guarded():
     before = (PACKAGE / "staged_forms.csv").read_bytes()
     result = subprocess.run(
-        ["python3", str(IMPORTER), "--verify-pdf", "--base-only", "--stage"],
+        ["python3", str(IMPORTER), *(["--verify-pdf"] if PDF.exists() else []), "--base-only", "--stage"],
         cwd=ROOT, capture_output=True, text=True, check=False,
     )
     assert result.returncode != 0
