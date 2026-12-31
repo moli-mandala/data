@@ -33,6 +33,8 @@ FAR = 0.34                          # a word further than this from both models 
 
 
 A_LETTER = re.compile(r"the \S+ (?:letter|vowel|consonant) of the\b")
+PLACE = {False: "is a CDIAL headword", True: "stands beside a CDIAL headword"}
+
 
 @dataclass
 class Link:
@@ -93,19 +95,29 @@ class Linker:
             if language == "H":
                 self.by_nasals[nasals(key)] += words
         self.form: dict[str, str] = {}                  # CDIAL number → headword as the sound rules read it
+        self.named: dict[str, list[match.Head]] = defaultdict(list)     # words that CDIAL gives beside a headword
+        self.named_form: dict[tuple[str, str], str] = {}
         self.tongue: dict[str, str] = {}                # f_… ID → name of the language, for lenders in Indo-Aryan
         with (repository / "cldf/languages.csv").open(encoding="utf-8", newline="") as handle:
             names = {row["ID"]: row["Name"] for row in csv.DictReader(handle)}
         self.donors: dict[str, dict[str, list[dict]]] = {"Pers": defaultdict(list), "Ar": defaultdict(list)}
-        donors = []
+        donors, beside = [], {}
         for row in match.Cdial._read(repository / "cldf/forms.csv"):
             if row["ID"] in self.cdial.head:
                 self.form[row["ID"]] = row["Form"]
+            elif row["Language_ID"] == "Indo-Aryan" and row["Cognateset"].endswith("@variant"):
+                beside[row["ID"]] = row
             elif row["Language_ID"] in {"P", "L", "S", "G", "M", "B", "N"} and row["Source"].startswith("CDIAL"):
                 self.tongue[row["ID"]] = names[row["Language_ID"]]
             elif row["Language_ID"] in self.donors and row["Gloss"] and not row["Redirect"] and not re.search(r"dialect:|loan-source", row["Tags"]):
-                donors.append(row)
-        rooted = {e["Child_ID"] for e in match.Cdial._read(repository / "cldf/edges.csv") if e["Rank"] == "1"}
+                if row["Status"] != "unlinked":         # the build takes only an entry or a linked word as a parent
+                    donors.append(row)
+        rooted = {e["Child_ID"]: e["Parent_ID"] for e in match.Cdial._read(repository / "cldf/edges.csv") if e["Rank"] == "1"}
+        for ident, row in beside.items():
+            if rooted.get(ident) in self.cdial.head:
+                head = match.Head(rooted[ident], row["Original"] or row["Form"], row["Gloss"])
+                self.named[loose_head(head.form)].append(head)
+                self.named_form[head.ident, head.form] = row["Form"]
         for row in sorted(donors, key=lambda r: (r["ID"] not in rooted, r["Source"].startswith("zoller"), r["ID"])):
             for part in re.sub(r"\([^()]*\)", "", row["Form"]).split("/"):
                 if part.strip(" -"):
@@ -134,12 +146,15 @@ class Linker:
 
     # --------------------------------------------------------------------------- rule 2
 
-    def headwords(self, forms: list[str], declined: bool = True) -> list[match.Head]:
-        """The CDIAL headwords that a cited Sanskrit form can be; attested ones before reconstructions."""
+    def headwords(self, forms: list[str], declined: bool = True, beside: bool = False) -> list[match.Head]:
+        """The CDIAL headwords that a cited Sanskrit form can be; attested ones before reconstructions.
+
+        ``beside``: the words that CDIAL gives beside a headword instead, as ``abhraka`` at 550 ``abhra``.
+        """
         found = {}
         for form in forms:
             for stem in match.stems(form) if declined else [form]:
-                for head in self.heads.get(loose_head(stem), ()):
+                for head in (self.named if beside else self.heads).get(loose_head(stem), ()):
                     found.setdefault(head.ident, head)
         for ident in [i for i in found if "-" in i and i.split("-")[0] in found]:
             del found[ident]
@@ -153,13 +168,13 @@ class Linker:
     def show(self, heads: list[match.Head]) -> list[str]:
         return [f"{h.ident} {h.form} '{h.gloss}'" for h in heads]
 
-    def from_citation(self, meaning: str, citation: Citation) -> tuple[list[match.Head], bool, str]:
+    def from_citation(self, meaning: str, citation: Citation, beside: bool) -> tuple[list[match.Head], bool, str]:
         """(headwords, whether their meaning fits, which reading of the citation found them)."""
         for reading, forms in (("the cited word", citation.forms), ("the cited word without its suffix", citation.bases)):
-            heads = self.headwords(forms)
+            heads = self.headwords(forms, beside=beside)
             if heads:
                 good = self.fitting(heads, meaning)
-                return good or heads, bool(good), reading
+                return good or heads, bool(good), f"{reading} {PLACE[beside]}"
         return [], False, ""
 
     def descent(self, entry: Entry, head: match.Head, citation: Citation | None) -> tuple[str, tuple[float, float]]:
@@ -172,7 +187,8 @@ class Linker:
                 continue
             stem = re.sub("nā$", "", form) if verb else form
             sources = [head.form] if not verb else [head.form, re.sub("(?:ay)?a?t[iē]$", "", head.form)]
-            pair = (self.regular.distance(self.form.get(head.ident, head.form), form, verb),
+            read = self.named_form.get((head.ident, head.form)) or self.form.get(head.ident, head.form)
+            pair = (self.regular.distance(read, form, verb),
                     min(learned(match.sanskrit(s), stem) for s in sources))
             best = min(best, pair, key=min)
         inherited, loan = best
@@ -188,38 +204,45 @@ class Linker:
         """A word marked S: the headword itself is the Sanskrit word."""
         for word in entry.spellings:
             for deva in word.deva:
-                heads: list[match.Head] = []
-                for form in stem_readings(iast(re.sub(r"[-\s]", "", deva))):
-                    heads = self.headwords([form], declined=False)
-                    if heads:
-                        break
-                if heads:
+                forms = stem_readings(iast(re.sub(r"[-\s]", "", deva)))
+                other = Link()
+                for beside, place in PLACE.items():
+                    heads = next(filter(None, (self.headwords([form], False, beside) for form in forms)), [])
                     good = self.fitting(heads, meaning)
                     if good:
                         order = sorted(good, key=lambda h: first_place(meaning, h.gloss))
-                        return Link(order[0].ident, "borrowed", "a Sanskrit word that is a CDIAL headword",
+                        return Link(order[0].ident, "borrowed", f"a Sanskrit word that {place}",
                                     [(h.ident, "borrowed") for h in order[1:]], self.show([h for h in heads if h not in good]))
-                    return Link(rule="the CDIAL headword has another meaning", rejected=self.show(heads))
+                    if heads and not other.rule:
+                        other = Link(rule=f"the Sanskrit word {place} with another meaning", rejected=self.show(heads))
+                if other.rule:
+                    return other
         return Link()
 
     def hindi(self, entry: Entry, meaning: str, citation: Citation | None) -> Link:
+        """A word marked H: the Sanskrit word in Platts's bracket is a headword, or else stands beside one."""
         if not citation:
             return Link()
-        heads, fits, reading = self.from_citation(meaning, citation)
+        first = self.from_sanskrit(entry, meaning, citation, beside=False)
+        second = first or self.from_sanskrit(entry, meaning, citation, beside=True)
+        return second if second or not first.rejected else first
+
+    def from_sanskrit(self, entry: Entry, meaning: str, citation: Citation, beside: bool) -> Link:
+        heads, fits, reading = self.from_citation(meaning, citation, beside)
         if not heads:
             return Link(rule="the cited Sanskrit word is no CDIAL headword")
         if not fits:
-            return Link(rule=f"{reading} is a CDIAL headword with another meaning", rejected=self.show(heads))
+            return Link(rule=f"{reading} with another meaning", rejected=self.show(heads))
         tried = [(h, *self.descent(entry, h, citation)) for h in heads]
         tried.sort(key=lambda t: min(t[2]))
         head, kind, measures = tried[0]
         if citation.doubtful:
-            return Link(rule=f"{reading} is a CDIAL headword, but Platts is not sure", rejected=self.show(heads), measures=measures)
+            return Link(rule=f"{reading}, but Platts is not sure", rejected=self.show(heads), measures=measures)
         if len(tried) > 1 and min(tried[1][2]) == min(measures):
             return Link(rule="several CDIAL headwords fit", rejected=self.show(heads), measures=measures)
         if not kind:
-            return Link(rule=f"{reading} is a CDIAL headword, but the sounds do not agree", rejected=self.show(heads), measures=measures)
-        return Link(head.ident, kind, f"{reading} is a CDIAL headword", rejected=self.show([h for h in heads if h is not head]), measures=measures)
+            return Link(rule=f"{reading}, but the sounds do not agree", rejected=self.show(heads), measures=measures)
+        return Link(head.ident, kind, reading, rejected=self.show([h for h in heads if h is not head]), measures=measures)
 
     # --------------------------------------------------------------------------- rule 3
 
