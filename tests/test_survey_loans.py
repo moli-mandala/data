@@ -4,13 +4,14 @@ from pathlib import Path
 
 SIDECARS = Path(__file__).parents[1] / "data/other/forms/etymologies"
 MARK = "Loan from Sanskrit, not inherited: the word keeps "
+UNSETTLED = "Marked as a loan from Sanskrit for now, not settled: "
 
 
-def survey_loans():
+def survey_loans(mark=MARK):
     rows = []
     for path in sorted(SIDECARS.glob("*.csv")):
         with path.open(encoding="utf-8", newline="") as handle:
-            rows += [row for row in csv.DictReader(handle) if MARK in row["Notes"]]
+            rows += [row for row in csv.DictReader(handle) if mark in row["Notes"]]
     return rows
 
 
@@ -25,3 +26,11 @@ def test_reviewed_examples():
     etymon = {row["Form_ID"]: row["Etymon_ID"] for row in survey_loans()}
     assert etymon["f_3l63l26erjvwi"] == "6943"  # Bundeli nadī 'river', not the inherited naī
     assert etymon["f_66hvf5l5gxctq"] == "6943"  # Mewari nadī
+
+
+def test_unsettled_survey_loans_stay_findable():
+    rows = survey_loans(UNSETTLED)
+    assert len({row["Form_ID"] for row in rows}) == len(rows) == 122
+    for row in rows:
+        assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "uncertain"), row
+    assert not {row["Form_ID"] for row in rows} & {row["Form_ID"] for row in survey_loans()}
