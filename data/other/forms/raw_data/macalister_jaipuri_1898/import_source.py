@@ -10,7 +10,8 @@ readings.csv     entries with two meanings, examples or remarks, which no patter
                  (a hyphen among the tags: the meaning does not show the word class)
 compounds.csv    where a word consists of two parts, which changes how it is spoken
 links.csv        entries of Turner's Comparative Dictionary (CDIAL) that hold the same word, with the
-                 word that shows it; find_links.py lists what was considered in link_candidates.csv
+                 word that shows it, and for a loan the lender ("?" if only probable) and the reason;
+                 find_links.py lists what was considered in link_candidates.csv
 
 The other entries follow one pattern: labels, then the meaning, or "vide" and another headword.
 README.md explains the choices.
@@ -225,11 +226,16 @@ def build() -> tuple[list[list[str]], list[list[str]], list[dict]]:
             tags = [tag for tag in sense["tags"] if tag != "-"]
             if not {"-", "adj", "adv", "conjunct-verb"} & set(sense["tags"]):
                 tags += word_class(sense["gloss"], headword)
+            link = links.get(key, {"Parameter_ID": "", "Borrowed_From": ""})
+            etymon, donor = link["Parameter_ID"], ""
+            if lender := link["Borrowed_From"]:  # a loan is no reflex: the entry moves to another column
+                etymon, donor = "", f"id:{etymon}"
+                tags += ["loanword", f"loan:{lender.rstrip('?')}"] + ["uncertain"] * lender.endswith("?")
             tags.append(dialect_tag(language, f"macalister-{name.lower()}", name))
             rows.append([
-                language, links.get(key, {}).get("Parameter_ID", ""), form, sense["gloss"], headword, "", sense["notes"],
+                language, etymon, form, sense["gloss"], headword, "", sense["notes"],
                 f"{SOURCE}[p. {page}, entry {number}]", "", sense["etymology"], key,
-                key_of(sense["variant"]) if sense["variant"] else "", "",
+                key_of(sense["variant"]) if sense["variant"] else "", donor,
                 key_of(sense["parent"]) if sense["parent"] else "", " ".join(dict.fromkeys(tags))])
             if sense["usage"]:
                 usages.append(["", key, "1", "usage", "text", sense["usage"], f"{SOURCE}[p. {page}, entry {number}]"])
@@ -243,7 +249,7 @@ def build() -> tuple[list[list[str]], list[list[str]], list[dict]]:
             "Glosses": " | ".join(s["gloss"] for s in item["senses"]),
             "Tags": " | ".join(" ".join(tag for tag in row[14].split() if not tag.startswith("dialect:")) for row in rows[len(rows) - len(keys):]),
             "Entry_Keys": " ".join(keys),
-            "Link": " | ".join(f"{links[key]['Parameter_ID']}: {links[key]['Same_Word']}" for key in keys if key in links),
+            "Link": " | ".join(describe(links[key]) for key in keys if key in links),
             "Other_Candidates": " | ".join(
                 f"{found['Parameter_ID']} {found['Headword']}" for key in keys for found in candidates.get(key, [])
                 if found["Parameter_ID"] != links.get(key, {}).get("Parameter_ID")),
@@ -251,6 +257,14 @@ def build() -> tuple[list[list[str]], list[list[str]], list[dict]]:
     if unknown := set(links) - {row[10] for row in rows}:
         raise ValueError(f"links to missing rows: {sorted(unknown)}")
     return rows, usages, audit
+
+
+def describe(link: dict) -> str:
+    """The audit's line for a link: the entry, the word that shows it, and why a loan is one."""
+    text = f"{link['Parameter_ID']}: {link['Same_Word']}"
+    if lender := link["Borrowed_From"]:
+        text += f" ({'probably a ' * lender.endswith('?')}loan from {lender.rstrip('?')}: {link['Why_Borrowed']})"
+    return text
 
 
 def speak(headword: str, parts: str) -> str:
@@ -269,8 +283,10 @@ def check(rows: list[list[str]], audit: list[dict]) -> None:
             raise ValueError(f"incomplete row {row}")
         if row[11] and row[11] not in keys or row[13] and row[13] not in keys:
             raise ValueError(f"dangling relation in {row}")
-        if row[1] and row[11]:
-            raise ValueError(f"a variant takes the link of its main form: {row}")
+        if sum(map(bool, (row[1], row[11], row[12]))) > 1:
+            raise ValueError(f"a word is inherited, borrowed or a variant (which takes the link of its main form): {row}")
+        if row[12] and not re.fullmatch(r"id:\d+", row[12]):
+            raise ValueError(f"a loan takes the main number of an entry, not a section: {row}")
         if any(value != nfc(value) or value != value.strip() for value in row):
             raise ValueError(f"not normalised: {row}")
     if sorted(keys) != sorted(key for item in audit for key in item["Entry_Keys"].split()):
@@ -300,7 +316,8 @@ def main() -> None:
         "rows_by_language": dict(sorted(Counter(row[0] for row in rows).items())),
         "rows_by_dialect": dict(sorted(Counter(row[14].rsplit(":", 1)[1] for row in rows).items())),
         "corrected_headwords": sum(bool(item["Part"] == "headword" and item["Read"]) for item in read("corrections.csv")),
-        "variant_rows": sum(bool(row[11]) for row in rows), "linked_rows": sum(bool(row[1]) for row in rows),
+        "variant_rows": sum(bool(row[11]) for row in rows),
+        "linked_rows": sum(bool(row[1] or row[12]) for row in rows), "loans": sum(bool(row[12]) for row in rows),
         "uncertain_rows": sum("uncertain" in row[14].split() for row in rows), "sample_seed": SEED,
     }
     if arguments.install:

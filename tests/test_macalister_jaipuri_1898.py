@@ -105,7 +105,7 @@ def test_every_printed_entry_is_accounted_for():
 def test_rows_are_complete_and_registered():
     languages = {item["ID"] for item in table("cldf/languages.csv")}
     dialects = {item["Tag"]: item for item in table("cldf/dialects.csv")}
-    allowed = tags.GRAMMATICAL_TAGS | tags.GENDER_TAGS | {"uncertain"}
+    allowed = tags.GRAMMATICAL_TAGS | tags.GENDER_TAGS | {"uncertain", "loanword", "loan:Sanskrit", "loan:Prakrit"}
     keys = [row[10] for row in rows()]
     assert len(set(keys)) == len(keys)
     for row in rows():
@@ -236,30 +236,48 @@ def test_a_variant_is_another_form_of_the_same_word():
     assert len(variants) == 35
     for row in variants:
         main = by_key[row[11]]
-        assert main[0] == row[0] and not main[11] and not row[1], row
+        assert main[0] == row[0] and not main[11] and not row[1] and not row[12], row
     # "vide" to a synonym gives the meaning but no such link.
     assert not any(entry(place)[11] for place in importer.SYNONYMS)
     rat = entry("12:10")
     assert rat[3] and "vide" in rat[6]
     assert [row[10] for row in rows() if row[13]] == [entry("4:10")[10]]
     assert entry("4:10")[13] == entry("4:9")[10]
-    assert not any(row[12] for row in rows())
 
 
 def test_links_were_accepted_from_the_listed_candidates():
     links, candidates = package("links.csv"), package("link_candidates.csv")
-    assert {row[10]: row[1] for row in rows() if row[1]} == {item["Entry_Key"]: item["Parameter_ID"] for item in links}
+    installed = {row[10]: row[1] or row[12].removeprefix("id:") for row in rows() if row[1] or row[12]}
+    assert installed == {item["Entry_Key"]: item["Parameter_ID"] for item in links}
     assert len(links) == 149 and all(item["Same_Word"] for item in links)
-    # Four were added by hand: the same word, with its meaning worded differently or another vowel.
+    # Five were added by hand: the same word, with its meaning worded differently or another vowel or y.
     listed = {(item["Entry_Key"], item["Parameter_ID"]) for item in candidates}
+    listed |= {(key, number.split("-")[0]) for key, number in listed}  # a loan takes the main number, not a section
     assert [item["Entry_Key"].removeprefix("macalister1898:") for item in links
-            if (item["Entry_Key"], item["Parameter_ID"]) not in listed] == ["p3:e7", "p6:e41", "p12:e16", "p22:e8"]
+            if (item["Entry_Key"], item["Parameter_ID"]) not in listed] == ["p3:e7", "p6:e41", "p12:e16", "p22:e8", "p28:e48"]
     turner = {row[1] for row in csv.reader((ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline=""))}
     assert {item["Parameter_ID"].split("-")[0] for item in links} <= {number.split("-")[0] for number in turner}
-    assert entry("28:48")[1] == "11129"  # lāy 'fire'
+    assert entry("28:48")[1] == "710-2"  # lāy 'fire' is Hindi lāi, not a word for light (11129)
     # A word that fits two entries, or none closely, is only listed.
     audit = {item["Entry"]: item for item in package("audit.csv")}
     assert not entry("12:19")[1] and {"4952", "5007"} <= set(re.findall(r"\d+", audit["12:19"]["Other_Candidates"]))
+
+
+def test_loans_are_not_filed_as_inherited_words():
+    loans = {row[10].removeprefix("macalister1898:"): (row[2], row[12]) for row in rows() if row[12]}
+    assert loans == {
+        "p13:e8": ("jambū", "id:5132"), "p17:e22": ("daldar", "id:6195"), "p17:e23": ("daladdar", "id:6195"),
+        "p17:e37": ("dinyar", "id:6329"), "p18:e23": ("nandī", "id:6943"), "p24:e2": ("bīnā", "id:11772"),
+        "p26:e35": ("minakʰ", "id:9828"), "p29:e33": ("saglo", "id:13066")}
+    links = {item["Entry_Key"]: item for item in package("links.csv")}
+    for row in rows():
+        lender = [tag for tag in row[14].split() if tag.startswith("loan:")]
+        assert ("loanword" in row[14].split()) == bool(lender) == bool(row[12]) and not (row[1] and row[12]), row
+        if link := links.get(row[10]):
+            assert lender == [f"loan:{link['Borrowed_From'].rstrip('?')}"] * bool(row[12]), row
+            assert bool(link["Why_Borrowed"]) == bool(row[12]), row
+    # Turner says "prob. ← Pk." of the same word in Old Hindi.
+    assert {"loan:Prakrit", "uncertain"} <= set(entry("17:37")[14].split())
 
 
 def test_reference_record_and_reviewed_sample():

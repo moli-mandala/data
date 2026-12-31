@@ -22,7 +22,7 @@ The text is in the public domain. It was read from the digital edition of the Di
 | `readings.csv` | the 101 entries that no pattern reads safely, read by hand |
 | `compounds.csv` | words made of two parts, which changes how they are spoken |
 | `link_candidates.csv` | CDIAL entries that may hold the same word, written by `find_links.py` |
-| `links.csv` | the ones that were accepted, with the word that shows it |
+| `links.csv` | the ones that were accepted, with the word that shows it, and for a loan the lender and the reason |
 | `import_source.py`, `roman.py` | write the installed files and the three below |
 | `audit.csv` | one line for each printed entry: text, corrections, reading, rows, link, other candidates |
 | `sample.csv`, `manifest.json` | the last random sample of 40 rows; counts and checksums |
@@ -76,11 +76,26 @@ The book gives no coordinates. Each dialect is placed at a main town of its regi
 - **“vide”.** The row takes the meaning of the word that it refers to. It is a variant of that word (35 rows), unless the two are synonyms (`SYNONYMS` in the importer) or belong to two languages here.
 - **Examples** are usage texts of the row (43), and remarks are notes.
 - **Word class.** Beside the printed labels, “to …” marks a verb in *-bo* or *-bā*, and “a …” or “the …” a noun.
-- **`uncertain`** marks four rows whose meaning is not printed as such: *pailāko* and *banū* refer to a word that the book does not have, *kẽt* is only said to equal कहे, and the meaning of *raltʰal* is printed “Abese”.
+- **`uncertain`** marks four rows whose meaning is not printed as such: *pailāko* and *banū* refer to a word that the book does not have, *kẽt* is only said to equal कहे, and the meaning of *raltʰal* is printed “Abese”. It also marks *dinyar*, which is only probably a loan (see below).
 
 ## Links to CDIAL
 
-Macalister names no older words, so all 149 links are Jambu's own. `find_links.py` lists a CDIAL entry when Jambu already has the same word under it, in a language that Turner quotes or in a Rajasthani survey list: the same consonants, the same first vowel, and a word in common between the two meanings. That gave 338 candidates for 262 rows, and each was read by hand. 145 were accepted. Four more links (p. 3, entry 7; p. 6, entry 41; p. 12, entry 16; p. 22, entry 8) are the same word with a differently worded meaning or another vowel. A row that fits two entries, or none closely, has no link, and the audit lists its candidates. `links.csv` quotes the word that supports each link as Jambu has it.
+Macalister names no older words, so all 149 links are Jambu's own. `find_links.py` lists a CDIAL entry when Jambu already has the same word under it, in a language that Turner quotes or in a Rajasthani survey list: the same consonants, the same first vowel, and a word in common between the two meanings. That gave 338 candidates for 262 rows, and each was read by hand. 144 were accepted. Five more links (p. 3, entry 7; p. 6, entry 41; p. 12, entry 16; p. 22, entry 8; p. 28, entry 48) are the same word with a differently worded meaning, another vowel, or a *y* that the search takes for a consonant. A row that fits two entries, or none closely, has no link, and the audit lists its candidates. `links.csv` quotes the word that supports each link as Jambu has it.
+
+### Loans
+
+Of the 149 words, 141 are inherited and eight are loans. CDIAL often lists a loan among the inherited words without saying so, and Jambu's survey lists do the same. So each link was checked against Turner's full article and against his Nepali dictionary (1931), which marks loans. A word counts as a loan when he calls the same word of another language one, in either book, and the sounds of the Jaipuri word agree. In the inherited words of this book, for example, a single *n* between vowels is *ṇ*, and a *k* there is lost.
+
+- From Sanskrit: *jambū* ‘a jackal’, *daldar* and *daladdar* ‘misfortune, uselessness, poverty’, *nandī* ‘a river’, *bīnā* ‘without’, *minakʰ* ‘a man, a person’, *saglo* ‘all’.
+- Probably from Prakrit: *dinyar* ‘the sun’.
+
+These rows have no `Parameter_ID`. `Borrowed_From_Key` names the entry, and the tags are `loanword` and `loan:Sanskrit` or `loan:Prakrit`. `links.csv` gives the reason for each.
+
+Three words stay inherited although Turner takes the same word for a loan in another language, because their sounds are regular in Jaipuri:
+
+- *kū̃ṭ* ‘corner’ (3898): the Punjabi word is from Hindi. In Punjabi an old *ṇṭ* becomes *ṇḍ*, but Jaipuri has *ṭ* after a nasal vowel, as in *jā̃ṭ*.
+- *sablo* ‘all’ (13276): Old Marwari *saba* is from Hindi. Marwari keeps an old *v*, but Jaipuri has *b* for it.
+- *ā̃tʰbo* ‘to set’ (976): the Punjabi word is probably from the central languages, where Turner lists it as inherited (H. *athānā*).
 
 ## Reviews
 

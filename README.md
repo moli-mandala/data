@@ -1243,8 +1243,9 @@ compared with the page images: 91 were mistyped and are corrected, and one is bl
 and held. The dialect labels become 13 registered dialects under Dhundari, Shekhawati, Mewati,
 Mewari and Braj, after the *Linguistic Survey of India*. The Devanagari spelling is kept in
 `Native`; `Form` leaves out the inherent vowels that are not spoken. The source gives no
-etymologies. 149 rows carry a CDIAL number that was accepted by hand, and the audit lists the
-candidates that were not. Regenerate with `make ingest SOURCE=20261231-macalister-jaipuri`. The
+etymologies. 149 rows were linked to a CDIAL entry by hand, eight of them as loans, and the audit
+lists the candidates that were not accepted. Regenerate with
+`make ingest SOURCE=20261231-macalister-jaipuri`. The
 [package notes](data/other/forms/raw_data/macalister_jaipuri_1898/README.md) describe the
 corrections, the spelling rule, the links and the reviews.
 
