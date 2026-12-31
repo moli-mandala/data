@@ -175,6 +175,18 @@ def alias_rows(
     return sorted(new, key=lambda row: row["Retired_Source_Key"]), september
 
 
+def name_sets(sets: list[dict[str, str]]) -> list[dict[str, str]]:
+    """A set is named after its headword.  Where that name belonged to the set of another word before,
+    as in seven cases, it gets a new one, so that the old address does not lead to the wrong word."""
+    retired = {row["retired_key"]: row["target_key"] for row in read(RETIRED)}
+    former = {row["Set_ID"]: follow(row["Head_Key"], retired) for row in read(FORMER_SETS)}
+    return [
+        {**row, "Set_ID": row["Set_ID"] + "-2026"}
+        if row["Set_ID"] in former and former[row["Set_ID"]] not in row["Evidence_Keys"].split("|") else row
+        for row in sets
+    ]
+
+
 def write_rows(path: Path, rows: list[list[str]]) -> None:
     with path.open("w", encoding="utf-8", newline="") as stream:
         csv.writer(stream, lineterminator="\n").writerows(rows)
@@ -195,7 +207,7 @@ def install() -> None:
     write_rows(DICTIONARY, dictionary)
     write_rows(HAND_ENTERED, hand_entered)
     others = [row for row in read(CATALOG) if not row["Set_ID"].startswith("berger-")]
-    sets = sorted(burushaski_cognates.berger_sets() + others, key=lambda row: row["Set_ID"])
+    sets = sorted(name_sets(burushaski_cognates.berger_sets()) + others, key=lambda row: row["Set_ID"])
     burushaski_cognates.write_catalog(sets, CATALOG)
     new, september = alias_rows(reading, sets)
     write_dicts(ALIASES, new, ALIAS_FIELDS)
