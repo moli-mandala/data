@@ -1,0 +1,2496 @@
+#!/usr/bin/env python3
+"""Segment the Sheth articles that the 14 September import held back.
+
+``sheth_integrate.py`` installs an article only when its whole body is one plain
+definition per sense.  It therefore holds every article that also prints verb forms,
+compounds, run-on senses or loosely punctuated quotations: 10,137 of 41,638, among
+them nearly all verbs.  Those articles are legible.  They need a parser that follows
+the dictionary's own running order instead of DDSA's ``<definition>`` tags, which only
+mark where a numeral stands.
+
+An article reads::
+
+    headword POS [Sanskrit] 1 gloss (works). 2 POS. gloss; 'quotation' (works).
+    finite forms (works). वकृ. participle (works). ... °compound POS [°Sanskrit] ...
+
+This module turns the frozen markup into one token stream and walks it once.  Every
+token receives a role, so text that fits no rule is reported in ``unresolved`` and
+never dropped in silence.
+"""
+from __future__ import annotations
+
+import dataclasses
+import difflib
+import re
+import unicodedata
+from dataclasses import dataclass, field
+
+from bs4 import BeautifulSoup, NavigableString
+
+DEV = "\u0900-\u0963\u0971-\u097f\u200c\u200d"
+
+# Printed sanketa-suci (frontmatter PDF p. 2), with the misreadings DDSA has of each label.
+POS = {
+    "noun m": "पुं पुँ पु पृं पूं पिं पं र्पु पू पुं°",
+    "noun n": "न ण ने न'",
+    "noun f": "स्त्री स्री स्त्त्री स्त्रो स्त्रौ स्ंत्री स्त्र स्ती",
+    "noun mn": "पुंन पुन पु्ंन पंन पुंने पुंब पुंनं पुनं पुंत",
+    "noun mf": "पुंस्त्री पंस्त्री पुस्त्री पु्ंस्त्री पृंस्त्री",
+    "noun fn": "स्त्रीन स्रीन",
+    "adj": "वि बि विं वी व नि त्रि ति",
+    "indecl": "अ",
+    "adv": "क्रिवि किवि क्रिबि",
+    "pron": "स",
+    "verb tr": "सक तक",
+    "verb intr": "अक अख",
+    "verb tr intr": "उभ",
+    "verb": "क्रि",
+    "pl": "ब",
+}
+POS = {label: tags for tags, labels in POS.items() for label in labels.split()}
+# Verb-form labels, their canonical tags and their names in the row's Etymology text.
+PARADIGM_LABELS = {
+    "वकृ": ("participle pres", "present participle", "बकृ वकृ़ वक्र चकृ वंकृ वकु वक वक-ृ"),
+    "कवकृ": ("participle pres pass", "present passive participle", "कबकृ ववकृ कवकृ़ कवकसृ"),
+    "संकृ": ("conjunctive-participle", "absolutive", "संक सकृ सँकृ"),
+    "कृ": ("participle fut pass", "gerundive", "कृ़"),
+    "हेकृ": ("inf", "infinitive", "हकृ हेक हक हेंकृ ङेकृ"),
+    "कर्म": ("verb pass", "passive", "कर्मं"),
+    "भवि": ("verb fut", "future", "भबि"),
+    "भूका": ("verb pret", "preterite", "भुका भऊका"),
+    "प्रयो": ("verb caus", "causative", ""),
+    "भूकृ": ("participle pp", "past participle", ""),
+    "भकृ": ("participle fut", "future participle", ""),
+}
+PARADIGM = {spelling: label for label, (_, _, misread) in PARADIGM_LABELS.items()
+            for spelling in [label, *misread.split()]}
+# Without its full stop only an unmistakable abbreviation is a paradigm label.
+UNDOTTED = {"वकृ", "संकृ", "कवकृ", "हेकृ", "बकृ", "कबकृ", "भूकृ"}
+LECTS = {"अप", "अशो", "शौ", "मा", "पै", "चूपै"}
+SEE = {"देखो", "देख", "देखिये", "दखो", "दोखो", "देखा", "देको", "देलो",
+       "देंखो", "देथो", "देखषो"}
+SEE_BEFORE = {"ऊपर", "नीचे", "आगे", "पीछे"}
+
+TOKEN = re.compile(
+    rf"""
+    (?P<SUB>°[।{DEV}][{DEV}°'\-]*)
+   |(?P<DEG>°)
+   |(?P<NUM>[०-९0-9]+)
+   |(?P<DAN>[।॥|]+)
+   |(?P<SEM>;)|(?P<COM>,)|(?P<COL>:)|(?P<DOT>\.+)
+   |(?P<QUO>['‘’“”"]+)
+   |(?P<PAR>\([^()]*\))
+   |(?P<BRA>\[[^\[\]]*\])
+   |(?P<EQ>=)
+   |(?P<ILL>/\s*\?\s*/)
+   |(?P<DASH>[—–]+|(?<=[\s.,;।ृ०-९0-9])-+(?=[\s०-९0-9‘'])|--+)
+   |(?P<WRD>(?:क?वकृ|हेकृ|सं?कृ|कृ)(?=-\s*[‘'{DEV}])|[{DEV}][{DEV}\-]*)
+   |(?P<OTH>\S)
+    """,
+    re.X,
+)
+
+
+@dataclass
+class Token:
+    kind: str
+    text: str
+    start: int
+    end: int
+    role: str = ""
+
+
+@dataclass
+class Form:
+    native: str
+    tags: str  # "" for an unlabelled finite form
+    label: str = ""
+    lects: list = field(default_factory=list)
+    references: list = field(default_factory=list)
+    quotes: list = field(default_factory=list)
+    printed: str = ""
+    sense: int = 0
+
+
+@dataclass
+class Sense:
+    number: str = ""
+    tags: list = field(default_factory=list)
+    lects: list = field(default_factory=list)
+    etyma: list = field(default_factory=list)
+    gloss: list = field(default_factory=list)
+    quotes: list = field(default_factory=list)
+    crossreferences: list = field(default_factory=list)
+    references: list = field(default_factory=list)
+    enumeration: list = field(default_factory=list)
+    cuts: list = field(default_factory=list)  # where a sentence began, in case its numeral was lost
+
+
+@dataclass
+class Entry:
+    kind: str  # head, compound, article
+    natives: list = field(default_factory=list)
+    printed: list = field(default_factory=list)
+    tags: list = field(default_factory=list)
+    lects: list = field(default_factory=list)
+    etyma: list = field(default_factory=list)
+    intro: str = ""  # "इन अर्थों का सूचक अव्यय —", said of every sense of a particle
+    lead: str = ""  # "यान-विशेष — १ …; २ …", a definition its numbered senses narrow down
+    crossreferences: list = field(default_factory=list)
+    senses: list = field(default_factory=list)
+    forms: list = field(default_factory=list)
+    issues: list = field(default_factory=list)
+
+
+def nfc(text):
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text))
+
+
+# ---------------------------------------------------------------- transliteration
+
+CONSONANTS = dict(zip(
+    "कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ",
+    "k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h ḷ".split()))
+VOWELS = dict(zip("अआइईउऊऋॠएऐओऔ", "a ā i ī u ū ṛ ṝ ē ai ō au".split()))
+MATRAS = dict(zip("ािीुूृॄेैोौ", "ā i ī u ū ṛ ṝ ē ai ō au".split()))
+NASALS = {c: n for group, n in (("कखगघङ", "ṅ"), ("चछजझञ", "ñ"), ("टठडढण", "ṇ"),
+                                ("तथदधन", "n"), ("पफबभम", "m")) for c in group}
+
+
+def romanize(native):
+    """DDSA's own romanization of the headwords, applied to forms it prints in Devanagari only.
+
+    Checked against all 43,814 printed headword pairs: 99.90% are reproduced exactly and the
+    45 others are damaged on one side or the other.
+    """
+    text = unicodedata.normalize("NFC", native)
+    out, i = [], 0
+    while i < len(text):
+        char = text[i]
+        if char in CONSONANTS:
+            i += 1
+            nukta = text[i:i + 1] == "\u093c"
+            i += nukta
+            base = "ẏ" if nukta and char == "य" else CONSONANTS[char]
+            following = text[i:i + 1]
+            if following == "्":
+                out.append(base)
+                i += 1
+            elif following in MATRAS and following:
+                out.append(base + MATRAS[following])
+                i += 1
+            else:
+                out.append(base + "a")
+            continue
+        if char in VOWELS:
+            out.append(VOWELS[char])
+        elif char == "ं":
+            following = text[i + 1:i + 2]
+            if following in NASALS:
+                out.append(NASALS[following])
+            else:
+                out.append("m" if not following or following in VOWELS or following == " " else "ṃ")
+        elif char == "ँ":
+            out.append("m̐")
+        elif char == "ः":
+            out.append("ḥ")
+        elif char == "ऽ":
+            out.append("'")
+        else:
+            out.append(char)
+        i += 1
+    return unicodedata.normalize("NFC", "".join(out))
+
+
+def similarity(word, head):
+    word, head = romanize(word), romanize(head)
+    prefix = 0
+    for a, b in zip(word, head):
+        if a != b:
+            break
+        prefix += 1
+    ratio = difflib.SequenceMatcher(None, word, head, autojunk=False).ratio()
+    return max(ratio, min(1.0, prefix / max(1, min(4, len(head)))) if prefix > 1 else 0)
+
+
+# --------------------------------------------------------------------- token stream
+
+LECT = re.compile(r"\((?:%s)\)" % "|".join(sorted(LECTS, key=len, reverse=True)))
+
+
+def equivalent_text(text):
+    """A Sanskrit equivalent as printed, without the breaks and misreadings of DDSA's copy."""
+    text = re.sub(rf"(?<=[{DEV}])- (?=[{DEV}])", "", nfc(text).strip())
+    text = re.sub(r"(?<=[्ः]) (?=[क-ह])", "", text)
+    text = re.sub(r"° (?=[क-ह])", "°", text)
+    if "+" not in text:
+        text = re.sub(r"(?<=[^,]) = (?=[क-हअ-औ])", " + ", text)
+    text = re.sub(r"^दो\. ", "दे. ", text)
+    text = unicodedata.normalize("NFD", text).replace("\u093c", "")  # the nukta belongs to Hindi
+    for pattern, right in MISREAD_SANSKRIT:
+        text = re.sub(pattern, right, text)
+    return unicodedata.normalize("NFC", without_false_anusvara(text))
+
+
+# Letters that DDSA confuses in Sanskrit words, where only one reading is possible.
+MISREAD_SANSKRIT = [
+    (r"ं(?=[नणमञङ]्)|(?<=्)ं", ""),
+    (r"(?<!ृ)द्द(?=[शष])", "दृ"),
+    (r"म्व", "म्ब"),
+    (r"(?<=°)ध्न", "घ्न"),
+    (r"र्([क-ह])ँ", r"र्\1"),
+    (r"(^|[ ,+])((?:[क-हअ-औ]\S*)?(?:[उु][तद]|निर|दुर|सम|प्रोत))(?= ?\+)", r"\1\2्"),  # preverbs
+]
+# The repha of धर्म is printed so far to the right that DDSA often reads an anusvara beside it: धर्मं.
+FALSE_ANUSVARA = re.compile(rf"(र्(?:[क-ह]्)*[क-ह](?:[ािीुूृ]?(?=ं)|[ेैोौ]?(?=ं[{DEV}])))ं")
+TRUE_ANUSVARA = re.compile(r"तीर्थंकर|तिर्यंच|पर्यंक|पर्यंत|निर्वंश|निर्बंध|दुर्गंध|दुर्लं[घध]|मार्तंड|निर्यंत्र")
+
+
+def without_false_anusvara(text):
+    def fix(match):
+        word, start = match.group(), 0
+        keep = [m.span() for m in TRUE_ANUSVARA.finditer(word)]
+        return FALSE_ANUSVARA.sub(lambda m: m.group() if any(a < m.end() <= b for a, b in keep)
+                                  else m.group(1), word)
+
+    return re.sub(rf"[{DEV}]+", fix, text)
+
+
+class Citations:
+    """Finds references whose brackets, or one of them, DDSA's copy lost."""
+
+    def __init__(self, works, hindi):
+        digits = "०-९0-9"
+        part = r"(?:टीका|टी|टि|भा|पत्र|पृ|नि|चू|गा|सू)"
+        locator = (rf"(?:{part}[\s.]*)?[{digits}][{digits}\s,.—–-]*"
+                   rf"(?:{part}(?![{DEV}])[\s.,]*(?:[{digits}][{digits}\s,.—–-]*)?)*")
+
+        def words(names):
+            return "(?:" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + rf")(?![{DEV}])"
+
+        plain = words(w for w in works if hindi.get(w, 0) < 4)
+        common = words(w for w in works if hindi.get(w, 0) >= 4)
+        work = rf"(?:(?:नाट\s*[—–-]*\s*-?)?{plain}°?[\s.,—–-]*(?:{locator})?|{common}\s+{locator})"
+        tail = rf"(?:\s*[;,]\s*(?:{work}|{common}|{locator}))*"
+        self.listed = re.compile(work + tail)
+        self.numbered = re.compile(
+            rf"(?<![{DEV}(])(?:{plain}\s+(?={part}|[{digits}])|{common}\s+(?=[{digits}]+, [{digits}]))" + locator + tail)
+
+    def restore(self, text):
+        out, position = [], 0
+        # brackets that open or close nothing
+        opened = None
+        chars = list(text)
+        for i, char in enumerate(text):
+            if char == "(":
+                if opened is not None:
+                    self.close(text, chars, opened, i)
+                opened = i
+            elif char == ")":
+                if opened is None:
+                    self.open(text, chars, position, i)
+                opened, position = None, i + 1
+        if opened is not None:
+            self.close(text, chars, opened, len(text))
+        text = "".join(chars)
+        # references printed with no bracket at all
+        for piece in re.split(r"(\([^()]*\))", text):
+            if not piece.startswith("("):
+                piece = self.numbered.sub(lambda m: "(" + m.group().rstrip(" ,;.—–-") + ")" + (
+                    "" if m.group()[-1:] in "०१२३४५६७८९" else " "), piece)
+            out.append(piece)
+        return "".join(out)
+
+    def open(self, text, chars, start, end):
+        for match in re.finditer(rf"(?<![{DEV}])[{DEV}]", text[start:end]):
+            at = start + match.start()
+            if self.listed.fullmatch(text[at:end].strip()):
+                chars[at] = "(" + chars[at]
+                return
+        chars[end] = " "
+
+    def close(self, text, chars, start, end):
+        found = self.listed.match(text, start + 1, end)
+        if found:
+            stop = start + 1 + len(found.group().rstrip(" ,;.—–-"))
+        else:
+            stop = next((i for i in range(start + 1, end) if text[i] in ";।'‘’"), end)
+            if stop == end or stop - start > 30:
+                chars[start] = " "
+                return
+        chars[stop - 1] += ")"
+
+
+def tokenize(markup, works=frozenset(), hindi=None, citations=None):
+    """One flat token list; DDSA's element names only decide a token's kind."""
+    hindi = hindi or {}
+    node = BeautifulSoup(markup, "html.parser")
+    tokens, buffer = [], []
+    length = 0
+
+    def add(kind, text):
+        nonlocal length
+        tokens.append(Token(kind, text, length, length + len(text)))
+        buffer.append(text + " ")
+        length += len(text) + 1
+
+    def running(text):
+        nonlocal length
+        text = citations.restore(text) if citations else text
+        for match in TOKEN.finditer(text):
+            kind, body = match.lastgroup, match.group()
+            lects = re.findall(rf"[{DEV}]+", body) if kind == "PAR" else ()
+            if lects and all(word in LECTS for word in lects):
+                tokens.extend(Token("LECT", word, length + match.start(), length + match.end()) for word in lects)
+                continue
+            tokens.append(Token(kind, body, length + match.start(), length + match.end()))
+        buffer.append(text)
+        length += len(text)
+
+    def reference(text):
+        # DDSA encodes some language labels as references, with or without brackets, and tags
+        # every other bracket as a reference: a gloss "(साधु)", an emendation "(? णी)".
+        text = re.sub(r"प्राप्त(?=\s*[;)])", "प्राप्र", text)  # Prākṛtaprakāśa, misread as the Hindi word
+        bare = text.strip("() ")
+        first = re.match(rf"[{DEV}]+", bare)
+        word = first.group() if first else ""
+        double = re.fullmatch(r"(\([^()]*\)) (\([^()]*\))", text)
+        if double:
+            reference(double.group(1))
+            reference(double.group(2))
+        elif word in LECTS and not re.match(r"\s*[०-९;]", bare[first.end():]):
+            add("LECT", word)
+            bare = bare[first.end():].strip(";, ")
+            if bare:
+                reference("(" + bare + ")")
+        elif re.match(r"\(?\s*\?", text):
+            running(" " + text + " ")
+        elif word not in works and not re.search(r"[०-९]", bare) and (
+                hindi.get(word, 0) > 1 or not word or " " in bare):
+            add("PAR", text)
+        elif bare:
+            add("REF", text)
+
+    def equivalent(text):
+        """The bracket of a Sanskrit equivalent, or what else DDSA took for one."""
+        text = re.sub(r"\s*\+\s*;|\s;", " +", text)
+        text = equivalent_text(text).rstrip("'’ ")
+        inner = re.fullmatch(rf"(°[{DEV}]+) ([{DEV}]+) (°[{DEV}]+)", text)
+        if text.startswith("?"):
+            add("PAR", "(" + text + ")")
+        elif inner and inner.group(2) in POS:
+            running(inner.group(1) + " " + inner.group(2) + " ")
+            add("ETY", inner.group(3))
+        else:
+            add("ETY", text)
+
+    def category(text):
+        lect = LECT.match(text) or re.match(r"\((?:शौ|अप)\s", text)
+        if lect:
+            add("LECT", re.sub(r"[()\s]", "", lect.group()))
+            text = text[lect.end():].strip()
+        labels = re.findall(r"[^.\s]+", text)
+        if labels and all(label in POS for label in labels):
+            add("CAT", " ".join(labels))
+        elif text in PARADIGM:
+            add("CAT", text)
+        elif text in LECTS:
+            add("LECT", text)
+        elif text:
+            running(text + " ")
+
+    def cited_before(string, following):
+        """"अवयरमाण पउम <reference>८२, ६३; सुपा १८१)": the work named just outside its element."""
+        if getattr(following, "name", None) != "reference":
+            return string, ""
+        inside = nfc(following.get_text(" ")).strip("() ")
+        match = re.search(rf"(?:^|\s)\(?([{DEV}]+)(;?)\s*$", string)
+        if match and match.group(1) in works and (
+                re.match("[०-९]", inside) if not match.group(2) else True):
+            return string[:match.start()] + " ", match.group(1) + match.group(2) + " "
+        return string, ""
+
+    def walk(parent):
+        carried = ""
+        for child in parent.children:
+            if isinstance(child, NavigableString):
+                string, carried = cited_before(nfc(str(child)), child.next_sibling)
+                running(string)
+                continue
+            text = nfc(child.get_text(" ")).strip()
+            if carried:
+                text, carried = "(" + carried + text.lstrip("( "), ""
+            if child.name == "hw":
+                add("HW", text)
+            elif child.name == "category":
+                category(text)
+            elif child.name == "etymology":
+                equivalent(text)
+            elif child.name == "reference":
+                reference(text)
+            elif child.name in ("definition", "meaning"):
+                add("D[", "")
+                walk(child)
+                add("]D", "")
+            elif child.name == "var":
+                walk(child)
+                add("BRK", "")
+            else:
+                walk(child)
+
+    walk(node)
+    return repair_stream(tokens, "".join(buffer)), "".join(buffer)
+
+
+BROKEN_CLUSTER = re.compile(r"(?:[टड]् [टठडढ]|[हङञछ]् [क-ह]|द् ध)")
+
+
+def repair_stream(tokens, text):
+    """Join what the page broke: a hyphen at the line end, ° or ā set apart from its word."""
+    out = []
+    kinds = [t.kind if t.text or t.kind not in ("D[", "]D", "BRK") else "" for t in tokens]
+
+    def grammar(i):
+        return i < len(tokens) and (kinds[i] in ("CAT", "ETY") or
+                                    kinds[i] == "WRD" and tokens[i].text in POS)
+
+    for i, token in enumerate(tokens):
+        opening = not out or out[-1].kind in ("DAN", "REF", "D[", "]D", "BRK")
+        if token.kind == "DEG" and kinds[i + 1:i + 2] == ["ETY"]:
+            continue  # "पुं ° {हर्ष}": the mark belongs to the Sanskrit
+        if token.kind == "DEG" and i + 1 < len(tokens) and token.end != tokens[i + 1].start:
+            if opening and kinds[i + 1] == "WRD" and grammar(i + 2):
+                tokens[i + 1] = Token("SUB", "°" + tokens[i + 1].text, token.start, tokens[i + 1].end)
+                continue  # "। ° राइय वि"
+        if token.kind == "DEG" and out and out[-1].kind == "WRD" and out[-1].end == token.start \
+                and grammar(i + 1) and (len(out) < 2 or out[-2].kind in ("DAN", "REF")):
+            out[-1] = Token("SUB", "°" + out[-1].text, out[-1].start, token.end)
+            continue  # "। मुही° स्त्री"
+        feminine = len(out) > 1 and out[-1].kind in ("DOT", "DASH") and POS.get(out[-2].text) == "noun f"
+        if feminine and i + 1 < len(tokens) and {token.kind, kinds[i + 1]} == {"DEG", "WRD"}:
+            word = token if token.kind == "WRD" else tokens[i + 1]
+            tokens[i + 1] = Token("SUB", "°" + word.text, token.start, tokens[i + 1].end)
+            kinds[i + 1] = "SUB"
+            continue  # "स्त्री. री°", "स्त्री. ° की"
+        if token.kind == "DEG" and out and out[-1].kind == "WRD" and out[-1].end == token.start \
+                and len(out) > 1 and out[-2].kind in ("DAN", "REF") \
+                and any(t.text in SEE for t in tokens[i + 1:i + 3]):
+            out[-1] = Token("WRD", out[-1].text + "°", out[-1].start, token.end)
+            continue  # "। भेच्छ° देखो भिंद"
+        if token.kind == "ETY" and opening and grammar(i + 1) and kinds[i + 2:i + 3] == ["ETY"]:
+            out.append(Token("SUB", "°" + token.text.lstrip("°"), token.start, token.end))
+            continue  # "। {°कील} न {°कील}"
+        if token.kind == "SUB" and token.text in ("°।", "°|"):
+            out += [Token("DEG", "°", token.start, token.start + 1),
+                    Token("DAN", "।", token.start + 1, token.end)]
+            continue
+        if out and token.kind == "WRD":
+            last = out[-1]
+            if last.kind == "DEG" and last.end == token.start:
+                out[-1] = Token("SUB", "°" + token.text, last.start, token.end)
+                continue
+            if last.kind in ("WRD", "SUB") and BROKEN_CLUSTER.search(last.text + " " + token.text):
+                out[-1] = Token(last.kind, last.text + token.text, last.start, token.end)
+                continue  # "दट् ठुं", but not "भगवान् पार्श्वनाथ"
+            if last.kind in ("WRD", "SUB") and last.text.endswith("-") and last.end < token.start \
+                    and not text[last.end:token.start].strip():
+                glue = "" if last.kind == "SUB" else " "
+                body = last.text[:-1] if last.kind == "SUB" else last.text
+                out[-1] = Token(last.kind, body + glue + token.text, last.start, token.end)
+                continue
+        out.append(token)
+    return out
+
+
+def number(text):
+    return int("".join(str("०१२३४५६७८९".index(c)) if c in "०१२३४५६७८९" else c for c in text))
+
+
+def unbroken(word):
+    """A verb form or headword: a hyphen at the line end is never part of the word."""
+    return word.replace("- ", "")
+
+
+# ---------------------------------------------------------------------- headwords
+
+ROMAN = re.compile(r"[a-zāīūēōṛṟḷṅñṇṭḍśṣḥṃẏ\u0310°'\-]+\Z")
+# Damage that no general rule can undo, each case read from its own article: the Sanskrit
+# equivalent, a cited form, the quotation or the alphabetical place. (old, new) pairs are applied
+# to the frozen markup with its white space collapsed; every one must still be found there.
+REPAIRS = {
+    # headwords
+    "p46:e2": [("अणोहतंर3वि</b> <b>aṇōhataṃra3vi</b></hw>",
+                "अणोहंतर</b> <b>aṇōhantara</b></hw> <category>वि</category>")],
+    "p46:e39": [("अ्णाणि", "अण्णाणि")],
+    "p53:e31": [("अनिीरुद्ध", "अनिरुद्ध")],
+    "p58:e16": [("अप्पिडि्</b>", "अप्पिड्ढिय</b>"), ("विढय", "वि")],
+    "p75:e39": [("अवउज्भ+", "अवउज्झ°")],
+    "p129:e27": [("आहेडिीय", "आहेडिय")],
+    "p188:e15": [("उहिींजल", "उहिंजल")],
+    "p251:e16": [("कुच्छेअ?/?", "कुच्छेअ")],
+    "p270:e2": [("खग्गिीअ", "खग्गिअ")],
+    "p348:e12": [("जम्हाड़ा", "जम्हाहा")],
+    "p352:e1": [("जसों°", "जसो°")],
+    # Deśīnāmamālā 4.22, the work cited, has ṇavvāutta for exactly these two senses.
+    "p383:e21": [("णव्वा</b>", "णव्वाउत्त</b>"),
+                 ("<category>त्त</category> <etymology>पुं</etymology>", "<category>पुं</category>")],
+    "p387:e46": [("णिअंबिीणी", "णिअंबिणी")],
+    "p408:e33": [("णिेवइत्तु", "णिवइत्तु")],
+    "p408:e37": [("णिेवज्ज", "णिवज्ज")],
+    "p411:e19": [("णिव्वााघाय", "णिव्वाघाय")],
+    "p429:e4": [("तरंगिणिीनाह", "तरंगिणीनाह")],
+    "p472:e30": [("दुम्मणिीअ", "दुम्मणिअ")],
+    "p508:e24": [("पच्चा</b>", "पच्चाअच्छ</b>"), ("अच्छ सक", "सक")],
+    "p621:e6": [("फड,्ड", "फड्डु")],
+    "p814:e14": [("विीवाहिग", "वीवाहिग")],
+    "p946:e21": [("हइ्ड", "हिअड")],
+    # compound elements
+    "p11:e18": [("(अणु) °ट्ठिया स्त्री</reference>", "(अणु)</reference> °ट्ठिया स्त्री")],
+    "p70:e1": [("°+क्खंत", "°क्खंत")],
+    "p92:e1": [("°वत्त देखो <etymology>°पत्त</etymology>", "°वत्त देखो °पत्त")],
+    "p61:e38": [("°स्त्री <etymology>°।</etymology>", "°अब्भोवगमिया स्त्री")],
+    "p83:e46": [("अ उज्झइ", "अवउज्झइ")],
+    "p89:e25": [("°पोस [पुं पोष]", "°पोस पुं [°पोष]")],
+    "p94:e9": [("°क्कमसो ओ", "°क्कमसो अ")],
+    "p107:e9": [("°थिग्गलन", "°थिग्गल न")],
+    "p192:e1": [("°+खंधी", "°खंधी")],
+    "p226:e1": [("°वणमाल — पिय", "°वणमालपिय"), ("°किञ्च", "°किच्च")],
+    "p244:e18": [("°+राग", "°राग")],
+    "p233:e9": [("°स्त्री <etymology>°</etymology>", "°कविला स्त्री")],
+    "p236:e1": [("°ट्ठि वा", "°ट्ठि वि"), ("°सिष्ट", "°सिट्ठ")],
+    "p300:e1": [("२ रहग", "°रहग")],
+    "p301:e49": [("°।वाइ पि", "°।वाइ वि")],
+    "p314:e1": [("°देवविमान-विशेष", "देवविमान-विशेष")],
+    "p339:e32": [("खुज्जमाण देखो छु", "छुज्जमाण देखो छु")],
+    "p348:e19": [("°घोस पवुं", "°घोस पुं")],
+    "p351:e30": [("°म. मंत वि", "°म, °मंत वि")],
+    "p458:e8": [("°दस मिया", "°दसमिया")],
+    "p484:e1": [("(महा। °सम्म पुं</reference>", "(महा)</reference>। °सम्म पुं"),
+                 ("°न्यि वि", "°त्थि वि")],
+    "p498:e1": [("°बंध पुंट", "°बंध पुं")],
+    "p531:e33": [("°हाट, दूकान", "हाट, दूकान")],
+    "p598:e10": [("२ करंडग", "°करंडग")],
+    "p680:e1": [("°कव्व देवो °मह — कव्व", "°कव्व देखो °मह-कव्व"),
+                 ("°कूम्भ पुं <etymology>°कूम</etymology> कूमवितार",
+                  "°कुम्म पुं <etymology>°कूर्म</etymology> कूर्मावतार"),
+                 ("°परित्रा", "°परिन्ना")],
+    "p695:e24": [("°कवकृ", "कवकृ")],
+    "p779:e8": [("°जिज्झ <reference>(?)</reference>, °जिब्भ", "°जिब्भ")],
+    "p786:e14": [("°रुइ विट", "°रुइ वि")],
+    "p828:e9": [("°देखो", "देखो")],
+    "p861:e1": [("°दस न्नि", "°दस त्रि"), ("°चतक्तालिंस", "°चत्तालिंस")],
+    "p896:e27": [("°र ल वि", "°ल वि")],
+    "p900:e24": [("°वय नट", "°वय न")],
+    "p904:e1": [(", मेयर न", "। °णयर न")],
+    "p946:e13": [("°रव हाहाकार</etymology>", "°रव</etymology> हाहाकार")],
+    # references
+    "p446:e32": [("संवलत्थई' <reference>(? इ)</reference>। या'", "संवलत्थई (? इ) या'")],
+    "p58:e20": [("पुं पर्यायार्थिक नय, अप्पि-", "पुं. पर्यायार्थिक नय; 'अप्पि-")],
+    "p134:e30": [("<etymology>द</etymology>", "<etymology>दे</etymology>"),
+                 ("आसिक्त, उप्पेलण", "आसिक्त; 'उप्पेलण")],
+    "p329:e1": [("'चुक्कसंकेआ, 'चुक्कविणअम्मि", "'चुक्कसंकेआ', 'चुक्कविणअम्मि'")],
+    "p322:e43": [("<etymology>दे</etymology> चारक", "<etymology>दे. चारक</etymology>")],
+    "p486:e1": [("११ 'सूत्रकृताङ्ग सूत्र", "११ सूत्रकृताङ्ग सूत्र")],
+    "p937:e35": [("६ 'लो', 'ग्रहण करो'", "६ लो, ग्रहण करो")],
+    "p785:e2": [("श्रपडि)", "<reference>(पडि)</reference>")],
+    "p826:e5": [("(ष °न्नाण", "। °न्नाण")],
+    "p918:e35": [("श्रसम १५२)", "<reference>(सम १५२)</reference>")],
+    "p664:e3": [("वकृ. 'मंतंत, मंतयंत'", "वकृ. मंतंत, मंतयंत")],
+    "p403:e31": [("°णो", "°णी")],
+    # inflected forms broken in two, or with a letter lost or misread
+    "p40:e27": [("अणुम ज्जत्ता", "अणुमज्जित्ता")],  # the gap stands where the sign ि is written
+    "p183:e42": [("डअत्तंत", "उअत्तंत")],  # "उअत्तंत देखो उव्वट्ट" is an article of its own
+    "p206:e19": [("भवि- ओहलिही", "भवि. ओहलिही")],
+    "p506:e29": [("पघं सावंत", "पघंसावंत")],
+    "p529:e8": [("पडोय <reference>(? या)</reference>। रिज्जमाण", "पडोय (? या) रिज्जमाण")],
+    "p578:e39": [("पसंसंत, पसंस, - माण", "पसंसंत, पसंसमाण")],
+    "p638:e14": [("अब्बबो", "अब्बवी")],  # Uttarajjhāyā 23.21, the verse cited
+    "p776:e39": [("वकृ.य विच्छाअंत", "वकृ. विच्छाअंत")],
+    "p810:e1": [("। विहरित्तए, विहरिउ°", "। हेकृ. विहरित्तए, विहरिउं")],
+    "p938:e11": [("हक्का रिऊण", "हक्कारिऊण")],
+    # articles that DDSA cut in two (see FRAGMENTS), and a headword with its label
+    "p281:e19": [("°पय</definition>", "°पय</definition> <category>न</category> <etymology>°पद</etymology> "
+                  "गिरनार पर्वत का एक जल-तीर्थं <reference>(ती ३)</reference>।")],
+    "p636:e40": [("२ नय भय, डर; 'न य बीहिअं</definition>",
+                  "२ न. भय, डर; 'न य बीहिअं ममावि हु' <reference>(श्रा १४)</reference>।</definition>")],
+    "p583:e20": [("<b>पासक</b> <b>pāsaka</b></hw>", "<b>पा</b> <b>pā</b></hw> <category>सक</category>")],
+    "p874:e31": [("} समुपेह। वकृ.", "} वकृ.")],
+    # headwords run into the article before them, and a form printed with its variant syllable
+    "p330:e32": [("चेते<etymology>ए</etymology> माण", "चेतेमाण, चेएमाण")],
+    "p417:e4": [("।ष णिहाय पुं", "। णिहाय पुं")],
+    "p734:e13": [("वओवउप्फ वओवत्थ = पुंन", "वओवउप्फ, वओवत्थ पुंन")],
+    "p743:e1": [("वणि वणिअ } पुं", "वणि, वणिअ पुं")],
+    # letters misread in a headword: its Sanskrit equivalent, its forms and its place in the
+    # alphabet agree on the reading
+    "p2:e41": [("अइदुस्ममा", "अइदुस्समा")],
+    "p187:e4": [("उत्सण्हसाण्हेआ", "उस्सण्हसण्हिआ")],
+    "p294:e13": [("<b>गिह्या<", "<b>गिम्हा<"), ("देखो गिह्य;", "देखो गिम्ह;")],
+    "p468:e6": [("दुग्गाऐवी", "दुग्गाएवी")],
+    "p500:e36": [("पंञ्जलि", "पंजलि")],
+    "p512:e20": [("पज्जवथ्वाव", "पज्जवत्थाव")],
+    "p551:e48": [("षरिकड्ढ", "परिकड्ढ")],
+    "p919:e27": [("सुप्रासिर", "सुभासिर")],
+    # the same in compounds
+    "p67:e36": [("°मइय--°मय", "°मइय, °मय")],
+    "p24:e18": [("°।वशिुद्धि", "°विशुद्धि")],
+    "p95:e2": [("°संथडृ", "°संथड")],
+    "p128:e15": [("°पञ्जत्ति", "°पज्जत्ति")],
+    "p190:e32": [("°इशा", "°इआ")],
+    "p235:e52": [("°ग्धे न", "°ग्घ न")],
+    "p275:e43": [("°पइाठ्ठय", "°पइट्ठिय")],
+    "p333:e5": [("°ज्ज्वी- निकाय", "°ज्जीवनिकाय")],
+    "p382:e18": [("°गुम्भ", "°गुम्म")],
+    "p422:e25": [("°इंद्रिय", "°इंदिय")],
+    "p443:e2": [("°इंद्रिय", "°इंदिय")],
+    "p454:e1": [("काङि्क्षन्", "काङ्क्षिन्")],
+    "p465:e1": [("°सागरपन्नन्ति", "°सागरपन्नत्ति")],
+    "p603:e1": [("°संवठ्टद", "°संवट्टय")],
+    "p828:e1": [("°व्ख देखो", "°वक्ख देखो")],
+    "p832:e1": [("°वणँ", "°वण")],
+    "p945:e1": [("°वरभद्र", "°वरभद्द")],
+    # the same in inflected forms
+    "p13:e26": [("अक्वमंत", "अक्कमंत")],
+    "p39:e45": [("अणुबंधीअमाणः", "अणुबंधीअमाण")],
+    "p62:e31": [("अभिक्कब्म", "अभिक्कम्म")],
+    "p75:e5": [("अल्लिग्रह", "अल्लिअइ")],
+    "p75:e6": [("अळ्लि- अंत", "अल्लिअंत")],
+    "p126:e11": [("आसासदिी", "आसासदि")],
+    "p253:e3": [("कृ. कृत्थ", "कृ. कुत्थ")],
+    "p334:e35": [("छड्डंच <reference>(भाग)", "छड्डंत <reference>(भग)")],
+    "p344:e17": [("जगडिड्ज्जंत", "जगडिज्जंत")],
+    "p393:e20": [("णिग्ज्झिय", "णिगिज्झिय")],
+    "p395:e24": [("णिश्छोडइत्ता", "णिच्छोडइत्ता")],
+    "p414:e21": [("निसिरिज्जइष", "निसिरिज्जइ")],
+    "p456:e54": [("दलृ- माण", "दलमाण")],
+    "p531:e1": [("(भव)", "(भवि)")],
+    "p537:e20": [("पन्नविजच्जइ", "पन्नविज्जइ")],
+    "p539:e24": [("प्रभासेइ", "पभासेइ")],
+    "p569:e41": [("पलठ्ठइ", "पलट्टइ")],
+    "p624:e16": [("<reference>(अ)</reference>", "<reference>(अप)</reference>")],
+    "p671:e1": [("मणिणञ्जइ", "मण्णिज्जइ")],
+    "p713:e9": [("रोज्छं", "रोच्छं")],
+    "p741:e35": [("वडि्इत्था", "वड्ढित्था"), ("वाडे्ढउं", "वड्ढेउं")],
+    "p762:e43": [("वार्सिंपु", "वासिंसु")],
+    "p816:e4": [("विञेप्पि", "वुञेप्पि")],
+    "p801:e22": [("विवड़ढमाण", "विवड्ढमाण")],
+    "p932:e6": [("सेहावेयव् ", "सेहावेयव्व ")],
+    # inflected forms whose first letters or stem DDSA misread; the headword shows the reading
+    "p66:e12": [("<b>अभिड्ढेति</b> <b>abhiḍḍhēti</b></hw>",
+                 "<b>अभिवड्ढे</b> <b>abhivaḍḍhē</b></hw> <category>सक</category>। अभिवड्ढेति")],
+    "p417:e38": [("णोयावइ", "णेयावइ")],
+    "p41:e25": [("अणुरंधिज्जइ", "अणुरुंधिज्जइ")],
+    "p168:e42": [("उम्मुचंत", "उम्मुंचंत")],
+    "p232:e42": [("कबलेइ", "कवलेइ"), ("कबलिज्जंत", "कवलिज्जंत")],
+    "p477:e3": [("दुइज्जइ", "दूइज्जइ")],
+    "p876:e1": [("समाअरइ", "समोअरइ"), ("समाअरंति", "समोअरंति")],
+    "p882:e4": [("सविमी", "सविमो")],
+    "p844:e31": [("संपडिवूह", "संपडिबूह")],
+    "p814:e36": [("देखो वीस्सस", "देखो विस्सस"), ("विससंत", "वीससंत")],
+    "p179:e6": [("देखो उबलंभ", "देखो उवलंभ")],
+    "p683:e11": [("भिज्जंत, भिज्जमाण", "मिज्जंत, मिज्जमाण")],
+    "p699:e12": [("भोआ- वेमि", "मोआ- वेमि")],
+    "p699:e43": [("भोडसि", "मोडसि")],
+    "p372:e48": [("जज्झंत", "डज्झंत")],
+    "p126:e38": [("आलोट्ठुं", "आलेट्ठुं")],
+    "p299:e19": [("गोण्हित्ता", "गेण्हित्ता"), ("गोण्हिअ", "गेण्हिअ")],
+    "p819:e38": [("वढेत्ता", "वेढेत्ता")],
+    "p426:e5": [("डतफडंत", "तडफडंत")],
+    "p472:e28": [("ड्डम्मणाअंत", "दुम्मणाअंत")],
+    "p487:e40": [("वसइ, वसउ", "धसइ, धसउ")],
+    "p602:e5": [("फुंजइ", "पुंजइ")],
+    "p637:e18": [("भुज्झमाण", "बुज्झमाण")],
+    "p731:e16": [("ओहिआअइ", "लोहिआअइ")],
+    "p869:e35": [("रमारभेज्जा", "समारभेज्जा")],
+    "p931:e17": [("सेवेय व्व", "सेवेयव्व")],
+    "p38:e44": [("अणुप विसंत", "अणुपविसंत")],
+    "p173:e18": [("उव क्कामिज्जइ", "उवक्कामिज्जइ")],
+    "p559:e48": [("परि भमिऊणं", "परिभमिऊणं")],
+    "p137:e75": [("इईरंत", "उईरंत")],
+    "p25:e21": [("भविअज्भोववजिहिइ", "भवि. अज्झोववजिहिइ")],
+    "p745:e16": [("वद्धारत", "वद्धारंत")],
+    "p817:e7": [("सेअइ", "वेअइ")],
+    "p408:e38": [("निवट्टणाजा", "निवट्टएज्जा")],  # Sūyagaḍa 1.10.21, the verse cited
+    "p422:e46": [("णाहवेइ", "ण्हवेइ")],
+    "p423:e1": [("णहणेइ, णहाणेंति", "ण्हाणेइ, ण्हाणेंति")],
+    "p702:e4": [("°।वद्धि", "°वद्धि")],
+    "p257:e7": [("देखोदंत", "देखो दंत")],
+    # part-of-speech labels misread as another letter, or holding the Sanskrit equivalent
+    "p15:e18": [("<category>सि<", "<category>वि<")],
+    "p60:e33": [("/?/पुं. <category>अभ्यास</category>",
+                 "<category>पुं</category> <etymology>अभ्यास</etymology>")],
+    "p73:e4": [("<category>क<", "<category>अक<")],
+    "p98:e48": [("<category>अधिप</category>", "<etymology>अधिप</etymology>")],
+    "p141:e1": [("<category>अस<", "<category>अक<")],
+    "p149:e29": [("<category>हि<", "<category>वि<")],
+    "p157:e40": [("<category>प<", "<category>न<")],
+    "p166:e13": [("<category>वि[उद्भ्रान्त</category>",
+                  "<category>वि</category> <etymology>उद्भ्रान्त</etymology>")],
+    "p167:e1": [("<category>४<", "<category>न<")],
+    "p278:e48": [("<category>क</category>", "")],
+    "p188:e34": [("पूर्णिमा', तओ", "पूर्णिमा; 'तओ")],
+    "p230:e2": [("'कल कल आवाज", "'कल कल' आवाज")],
+    "p341:e32": [("<category>दे</category>", "<etymology>दे</etymology>")],
+    "p376:e17": [("<etymology>अ</etymology>", "<category>अ</category>")],
+    "p383:e10": [("<etymology>अ.</etymology>", "<category>अ</category>")],
+    "p397:e2": [("<category>धि<", "<category>वि<")],
+    "p416:e32": [("<category>त<", "<category>न<")],
+    "p441:e26": [("<category>अत<", "<category>अक<")],
+    "p465:e30": [("<category>विदीर्घित</category>",
+                  "<category>वि</category> <etymology>दीर्घित</etymology>")],
+    "p476:e6": [("<category>पि<", "<category>वि<")],
+    "p509:e18": [("<category>(दे)</category>", "<etymology>दे</etymology>")],
+    "p686:e29": [("<category>पि<", "<category>वि<")],
+    "p705:e19": [("<category>वि</category> रण्ण", "<var>देखो रण्ण</var>")],
+    "p733:e30": [("<category>देखो<", "<category>वि<")],
+    "p762:e44": [("<category>एक<", "<category>अक<")],
+    "p787:e8": [("<category>कि<", "<category>वि<")],
+    "p865:e16": [("<category>पि<", "<category>वि<")],
+    "p901:e32": [("<category>उ<", "<category>न<")],
+    "p929:e31": [("<category>त<", "<category>न<")],
+    "p929:e41": [("<category>तु<", "<category>पुं<")],
+    # definitions, references and Sanskrit equivalents inside one another's tags
+    "p3:e37": [("<category>१", "<definition>१"), ("<category>२", "<definition>२"),
+               ("स्त्री °कम्बलशिला, कम्बला मेरु",
+                "स्त्री <etymology>°कम्बलशिला, °कम्बला</etymology> मेरु")],
+    "p55:e3": [("<etymology>पडि)</etymology>", "<reference>(पडि)</reference>")],
+    "p61:e32": [("<reference>अनुग्रह, मेहरबानी अभि", "अनुग्रह, मेहरबानी <reference>(अभि")],
+    "p64:e42": [("<category>स्त्री</category> <etymology>अभिणिवट्ट।</etymology>",
+                 "<var>देखो अभिणिवट्ट।</var>")],
+    "p143:e10": [("<reference>उनासी, ७९ कम्म", "उनासी, ७९ <reference>(कम्म")],
+    "p147:e8": [("<etymology>उच्छिष्ट, जूठा</etymology>", "उच्छिष्ट, जूठा")],
+    "p261:e42": [("<reference>आकुञ्चित, संकुचित पणह", "आकुञ्चित, संकुचित <reference>(पणह")],
+    "p452:e1": [("।इय वि <etymology>।यत<", "°।इय वि <etymology>°।यत<"),
+                ("।रण्ण न <etymology>।रण्य<", "°।रण्ण न <etymology>°।रण्य<")],
+    "p490:e21": [("<etymology>वि</etymology> धुव = ध्रुव", "<category>वि</category> देखो धुव = ध्रुव")],
+    "p534:e22": [("भग)। पत्तिएज्जा, पत्तिअ, पत्तिहि, पत्तिसु राय;",
+                  "भग)</reference>। पत्तिएज्जा, पत्तिअ, पत्तिहि, पत्तिसु <reference>(राय;")],
+    "p537:e14": [("<etymology>सुपा १५३; संति ५; महा)</etymology>",
+                  "<reference>(सुपा १५३; संति ५; महा)</reference>")],
+    "p586:e5": [("<etymology>विश्राम</etymology>", "विश्राम")],
+    "p603:e15": [("(भग। हेकृ. पुच्छिउं, पुच्छि- त्तए (पि",
+                  "(भग)</reference>। हेकृ. पुच्छिउं, पुच्छि- त्तए <reference>(पि")],
+    "p714:e28": [("भवि। वकृ. रुच्चंत, रुच्चमाण (भवि;",
+                  "भवि)</reference>। वकृ. रुच्चंत, रुच्चमाण <reference>(भवि;")],
+    "p794:e28": [("टी, विमोय (ठा", "टी)</reference>, विमोय <reference>(ठा")],
+    "p854:e2": [("संवेध संयोग; </etymology>", "संवेध</etymology> संयोग; ")],
+    "p857:e4": [("शकटी` गाड़ी</etymology>", "शकटी</etymology> गाड़ी")],
+    "p885:e1": [("°राग राग-सहित</etymology>", "°राग</etymology> राग-सहित"), ("°गारि गारिअ", "°गारि, °गारिअ")],
+}
+# Headwords that DDSA misread.  Each stands out of alphabetical order as DDSA has it, and the reading
+# given here restores the order and agrees with the Sanskrit equivalent, the printed forms or the
+# quotations of its article.
+HEADWORDS = {}
+for _line in """
+p16:e22 अगन्थि>अगत्थि
+p21:e37 णिमीलिय>°णिमीलिय
+p41:e25 अणुरंध>अणुरुंध
+p43:e46 आणुसंभर>अणुसंभर
+p45:e1 अणुइव>अणुहव
+p45:e23 आणेलिस>अणेलिस
+p47:e5 अण्णो>अण्णे
+p47:e30 अतउट्ट>अतिउट्ट
+p50:e38 अदृ>अद्द
+p59:e49 अब्भक्खआ>अब्भक्खा
+p60:e37 अब्भिग>अब्भिंग
+p74:e28 अलिजरअ>अलिंजरअ
+p76:e11 अवक्खं>अवकंख
+p83:e28 अवलेअ>अवलोअ
+p85:e15 अपहत्थ>अवहत्थ
+p87:e29 अवयप्प>अवियप्प
+p92:e37 असुअ>असूअ
+p97:e37 अहियच्चुअ>अहिपच्चुअ
+p120:e28 आलेअ>आलोअ
+p122:e27 आवइया>आवाइया
+p122:e30 आवायण>आवाणय
+p134:e21 हल>इल
+p137:e42 उअइ>उअह
+p141:e15 उक्कुव>उक्कूव
+p142:e29 उक्खिग>उक्खिव
+p142:e34 उक्कुड>उक्खुड
+p144:e21 उग्गीय>उग्गीव
+p147:e37 उच्छत>उच्छत्त
+p148:e50 उच्छुर>उच्छूर
+p152:e41 उड्डवाडिय>उड्डुवाडिय
+p156:e44 उत्थँघ>उत्थंघ
+p161:e13 उद्धसणा>उद्धंसणा
+p162:e17 उद्धुमिय>उद्धुसिय
+p168:e42 उम्मुच>उम्मुंच
+p172:e19 उल>उव
+p174:e35 उवधाय>उवघाय
+p176:e19 उवाणहिय>उवणिहिय
+p179:e6 उबलह>उवलह
+p179:e7 उबला>उवला
+p184:e10 उव्वत्ति>उव्वत्त
+p186:e44 अस्सक्क>उस्सक्क
+p196:e26 ओगण>ओंगण
+p196:e39 ओक्कस>ओकस
+p197:e45 ओच्छन>ओच्छन्न
+p198:e49 ओणेज्ज>ओण्णेज्ज
+p215:e13 कज्जलान>कज्जलाव
+p229:e36 कलंव>कलंब
+p231:e3 कलय>कलाय
+p231:e19 कलिञ्ज>कलिंज
+p232:e28 कबंध>कवंध
+p232:e32 कबट्टिअ>कवट्टिअ
+p232:e42 कबल>कवल
+p232:e46 कबलिया>कवलिया
+p232:e50 कबाल>कवाल
+p235:e35 काकोणंद>कागोणंद
+p236:e8 कमण>कामण
+p244:e18 किमी>किमि
+p251:e11 कुच्छंभरि>कुच्छिंभरि
+p252:e1 कुंडंगी>कुडंगी
+p254:e15 कुंम्ह>कुम्ह
+p255:e14 कुलप>कुलंप
+p255:e19 कुल्थ>कुलत्थ
+p256:e27 किल्लुरी>कुल्लुरी
+p257:e6 कसुम>कुसुम
+p262:e57 कोटटुम>कोट्टुम
+p263:e27 कोडि>कोडी
+p275:e44 खंख>खिंख
+p278:e28 खप्प>खुप्प
+p290:e38 गब्बिर>गव्विर
+p298:e35 गुलगुल>गुलुगुल
+p314:e3 चटं>चंद
+p322:e4 चाउरांगज्ज>चाउरंगिज्ज
+p323:e13 चरित्त>चारित्त
+p327:e43 चिल्ल>चिल्लल
+p328:e33 चुँछ>चुंछ
+p333:e15 छट>छंट
+p343:e23 जंबु>जंबू
+p361:e11 जुझ>जूझ
+p361:e35 टजूह>जूह
+p364:e40 झंक>झंख
+p365:e51 जण>झण
+p366:e45 झडावण>झाडावण
+p372:e41 डल>डव
+p373:e19 डिंडि>डिंडी
+p381:e7 णोक्कार>णमोक्कार
+p388:e41 णिअण>णिअम
+p397:e2 णिठ्टुइअ>णिट्टुइअ
+p397:e3 णिटटुह>णिट्टुह
+p399:e44 णिद्धण>णिद्धुण
+p400:e11 णिन्नाण>णिन्नाम
+p401:e29 णिवंध>णिबंध
+p409:e16 णिबह>णिवह
+p413:e11 णीव्वेल्ल>णिव्वेल्ल
+p418:e3 णिण>णीण
+p418:e4 णिण>णीण
+p418:e26 णिरव>णीरव
+p418:e35 णिल>णील
+p418:e43 णीलुँछ>णीलुंछ
+p419:e23 णिसर>णीसर
+p420:e27 णुभ>णुम
+p426:e35 टतणु>तणु
+p440:e12 तुबं>तुंब
+p440:e34 तुपड>तुड
+p444:e23 तेअ>तेण
+p462:e21 दिगच्छ>दिगिच्छ
+p468:e19 दुच्चक>दुचक्क
+p470:e20 दुप्ख>दुपक्ख
+p471:e37 दुब्बस>दुब्बल
+p474:e28 दुवारसंग>दुवालसंग
+p474:e38 दुबीस>दुवीस
+p477:e3 दुइज्ज>दूइज्ज
+p490:e23 धूअ>धुअ
+p500:e10 पंतमासिअ>पंचमासिअ
+p505:e27 पगटभ>पगब्भ
+p510:e9 पचोसक्क>पच्चोसक्क
+p511:e41 पज्जद>पज्ज
+p518:e39 पचिडोय>पडिचोय
+p520:e33 टपडिनिक्खम>पडिनिक्खम
+p529:e19 पड्डुच्छी>पड्डच्छी
+p533:e6 पण्णवीसा>पण्णावीसा
+p535:e28 पत्तरिअ>पत्थरिअ
+p542:e6 पम्हट्ठ>पम्हुट्ठ
+p544:e18 पलय>पयल
+p553:e3 परिखिज्ज>परिखज्ज
+p561:e20 परमुस>परिमुस
+p561:e31 परियंट>परियंच
+p575:e44 पविक्थ>पविकत्थ
+p577:e9 पबेज्ज>पवेज्ज
+p578:e13 पव्वाण>पव्वाय
+p581:e1 परस>पस्स
+p587:e33 पणीअ>पाणीअ
+p597:e56 पुट्ट>पिट्ट
+p605:e1 पउण>पुण
+p622:e4 फलइ>फलह
+p622:e27 फब्बीह>फव्वीह
+p625:e4 फुरफुर>फुरुफुर
+p629:e20 बज्ज>बज्झ
+p636:e16 बिह्न>बिह
+p636:e43 बुलाव>बुआव
+p638:e11 बहुक्ख>बुहुक्ख
+p647:e7 भभण>भवण
+p649:e21 भारदाये>भारदाय
+p657:e22 भूमि>भूमी
+p663:e19 मंडल>मंडव
+p694:e43 मुरंड>मुरुंड
+p713:e1 रिड>रीड
+p717:e21 रेअग>रोअग
+p717:e44 रेट्ट>रोट्ट
+p718:e7 रोमय>रोमस
+p725:e27 लाव>लास
+p726:e34 लहि>लिह
+p738:e5 वच्च।>वच्चा
+p745:e16 बद्धार>वद्धार
+p754:e47 वहुडाड़िणी>वहुहाडिणी
+p755:e29 वउब्भाम>वाउब्भाम
+p759:e38 वायम>वायाम
+p762:e21 वावइअ>वावाइअ
+p765:e45 विअढ>विअड
+p768:e9 बिआल>विआल
+p791:e35 विप्पकेख>विप्पेक्ख
+p798:e38 बिलक्खिम>विलक्खिम
+p802:e6 विवरअ>विवरिअ
+p808:e31 विस्साव>विस्साय
+p814:e36 वीसम>वीसस
+p815:e4 बीसाय>वीसाय
+p815:e40 बुग्गबहअ>वुग्गहअ
+p843:e40 संनिवट्ट>संनियट्ट
+p844:e31 संपजिबूह>संपडिबूह
+p845:e26 संपुमज्ज>संपमज्ज
+p849:e25 संमासि>संभासि
+p858:e32 सज्जीह्रव>सज्जीहव
+p868:e12 सगाइच्छ>समाइच्छ
+p876:e1 समाअर>समोअर
+p876:e31 सम्स>सम्म
+p882:e4 सब>सव
+p884:e5 संसक>ससंक
+p890:e1 साम>सामा
+p895:e29 साहट्ठ>साहट्ट
+p911:e35 सुंव>सुंघ
+p922:e23 सुलसुल>सुलुसुल
+p922:e23 सुलसुलाय>सुलुसुलाय
+p943:e13 हसिद्द>हलिद्द
+p945:e22 हालहल>हालाहल
+p949:e35 हुडु>हुड्ड
+""".split("\n")[1:-1]:
+    HEADWORDS.setdefault(_line.split()[0], []).append(tuple(_line.split()[1].split(">")))
+# Compound elements, Sanskrit equivalents and cited forms that DDSA misread.  Each was found by
+# comparing a Prakrit word with the Sanskrit equivalent printed beside it, and settled from the
+# definition, the parallel articles or the forms.  {…} stands for an <etymology> element.
+WORDS = {}
+for _line in """
+p6:e20 अविष्ट > प्रविष्ट
+p7:e19 {पूपय्} > {पूरय्}
+p10:e30 {°तमस} > {°तमस्}
+p17:e12 बीस > बीज
+p24:e38 अघ्यापय् > अध्यापय्
+p27:e13 °मिजा > °मिंजा
+p32:e51 {अनिवृत्तिं} > {अनिवृत्ति}
+p34:e11 अणुयोगिक > अनुयोगिक
+p36:e7 च्य् > च्यु
+p43:e18 {अन + वेदय्} > {अनु + वेदय्}
+p44:e33 अनुस्रोतस > अनुस्रोतस्
+p46:e6 तिर्थिक > तीर्थिक
+p50:e21 °दाणवेरभण > °दाणवेरमण
+p51:e16 अद्दश्यीकरण > अदृश्यीकरण
+p58:e10 भाप् > भाष्
+p58:e36 कम > क्रम्
+p64:e44 वेश्य् > वेशय्
+p68:e25 °दस > °जस
+p69:e39 अस्प्रत् > अस्मत्
+p72:e4 °णोमि > °णेमि
+p76:e9 पेण > षेण
+p82:e1 ह्रि > ।ह्न
+p91:e22 असमाक्षित > असमीक्षित
+p93:e29 श्वत् > श्वस्
+p95:e2 प्रवृतत > प्रवृत्त
+p95:e2 नुपूर्बी > नुपूर्वी
+p96:e43 अ धि > अधि
+p97:e32 द्र > द्रु
+p101:e8 कृप् > कृष्
+p101:e33 अ + दा > आ + दा
+p101:e34 °तित्थथर > °तित्थयर
+p103:e36 धृत् > वृत्
+p103:e37 कुटट् > कुट्ट्
+p104:e28 {आखुली > {आकुली
+p107:e3 कराय् > कारय्
+p121:e13 अ+पद् > आ+पद्
+p122:e21 °णुआंग > °णुओग
+p125:e16 श्री > श्रि
+p127:e22 व्रूञ् > ब्रूञ्
+p129:e8 हवे > ह्वे
+p131:e1 °कोउ > °केउ
+p132:e11 °लाट्ठ > °लट्ठि
+p135:e24 {ध्रा} > {घ्रा}
+p139:e43 उन्+कृ > उत्+कृ
+p140:e6 लम्वय् > लम्बय्
+p140:e37 क्दृ > कॄ
+p143:e23 निन्त > नन्त
+p152:e23 ढायय् > डायय्
+p154:e18 त > तृ
+p157:e40 उदच्चन > उदञ्चन
+p159:e22 °वित्त > °वत्त
+p159:e28 उद् उप + द्र > उद्, उप + द्रु
+p162:e10 पु > पूर्
+p165:e41 भृज् > मृज्
+p172:e7 उल्लोध्रय > उल्लोध्रय्
+p172:e47 {उप + क्लृ} > {उप + क्लृप्}
+p175:e42 नक्षर्य् > नर्तय्
+p177:e35 {उव + कृ} > {उप + कृ}
+p186:e1 बेल्ल् > वेल्ल्
+p186:e21 °कूढ > °कूड
+p186:e33 °गा > °गार
+p192:e1 दिशोत्तरशततम > दशोत्तरशततम
+p192:e9 वंशति > विंशति
+p193:e57 °वाइण > °वाहण
+p194:e20 एवावत् > एतावत्
+p196:e5 {प + वारय्} > {अप + वारय्}
+p198:e7 {ध्रा} > {घ्रा}
+p207:e2 अबधि > अवधि
+p210:e21 °मुखी स्त्री {°मुरवी} > °मुरवी स्त्री {°मुरवी}
+p210:e21 मुही° > °मुही
+p215:e13 व्रुड् > ब्रुड्
+p216:e8 °जम्मतेओग > °जुम्मतेओग
+p216:e8 {°युग्मञ्योज} > {°युग्मत्र्योज}
+p220:e8 शष्शुली > शष्कुली
+p221:e1 °आरोल > °ओराल
+p221:e1 सप > सर्प
+p224:e9 स्वष् > स्वप्
+p225:e1 किल्बप > किल्बिष
+p231:e10 °ओजञ्योज > °ओजत्र्योज
+p242:e29 धृर > धर
+p242:e31 कृच्छ > कृच्छ्र
+p242:e36 {कीट्ट} > {किट्ट}
+p243:e4 {°घोस} > {°घोष}
+p248:e24 कौञ्च > क्रौञ्च
+p249:e4 °वरोभीस > °वरोभास
+p253:e20 भाप् > भाष्
+p256:e38 कृ. कुर्व > कृ, कुर्व्
+p256:e38 कुव्वतं > कुव्वंत
+p256:e39 °ग्गानयर > °ग्गनयर
+p268:e40 °डीकय > °ीकय
+p288:e5 °णिगइअ > °णुगइअ
+p289:e15 °वेवाय > °ोववाय
+p289:e15 {°पपात} > {°ोपपात}
+p294:e25 ग > गृ
+p294:e27 गलै > ग्लै
+p296:e5 गिम्फ् > गुम्फ्
+p299:e30 {°वत} > {°वत्}
+p306:e1 {° र} > {°पूर}
+p308:e28 घुर्ण् > घूर्ण्
+p311:e1 विशंतितम > विंशतितम
+p311:e1 °पञ्चासत् > °पञ्चाशत्
+p311:e1 °चत्वारिशत् > °चत्वारिंशत्
+p316:e5 सामाचारो > सामाचारी
+p319:e6 धर्मन् > चर्मन्
+p327:e3 चरिम् > चिरम्
+p333:e5 {षाण- मासिक} > {षाण्मासिक}
+p334:e2 नवुर्त्तन > नुवर्त्तन
+p342:e13 {यष्टि} > {यष्टृ}
+p351:e3 मव्य > मध्य
+p351:e3 मघ्या > मध्या
+p353:e18 {कणे} > {°कर्ण}
+p354:e14 गाम > याम
+p367:e44 झुगुप्स् > जुगुप्स्
+p384:e16 महावर > महावीर
+p389:e45 ब्रूड् > ब्रुड्
+p398:e52 °वित्त > °वत्त
+p398:e52 °सिट्ठ > °वसिट्ठ
+p399:e37 धाट्य > धाटय्
+p402:e4 निभेर > निर्भर
+p418:e18 °हर पुं {°धि} > °हि पुं {°धि}
+p423:e36 °मंजिया > °मिंजिया
+p428:e8 °तभ > °तम
+p435:e1 °चंत्ता > °चत्ता
+p435:e1 चंत्वारिंशत् > चत्वारिंशत्
+p435:e1 °मालिआ > °मासिआ
+p443:e2 °चत्वारिशत् > °चत्वारिंशत्
+p449:e15 नृ़प् > तृप्
+p450:e47 स्वविर > स्थविर
+p452:e24 वलमिका > वलभिका
+p454:e11 °पचवन्न > °पंचवन्न
+p455:e1 {°धनुष} > {°धनुष्}
+p463:e31 पृथकत्व > पृथक्त्व
+p464:e12 °वेरमाण > °वेरमण
+p471:e38 °पूसभित्त > °पूसमित्त
+p471:e38 {°पुष्य- भित्र} > {°पुष्यमित्र}
+p484:e1 {°श्रा} > {°श्री}
+p484:e13 °कुडिस > °कुडिल
+p484:e16 धनुष > धनुष्
+p486:e1 °त्थित्थयर > °तित्थयर
+p486:e1 °रुह > °रुइ
+p486:e1 {°घोस} > {°घोष}
+p492:e14 वत्ति > वर्ति
+p499:e1 °उह > °।उह
+p499:e1 {°युब} > {°।युध}
+p499:e1 °पठवी > °पव्वी
+p499:e1 शौल > शैल
+p501:e9 {पाण्ड} > {पाण्डु}
+p512:e11 °विट्ठ > °वत्त
+p512:e11 °सिट्ठ > °वसिट्ठ
+p514:e26 प्रस्तापित > प्रस्थापित
+p515:e29 °इयडाग > °।इपडाग
+p524:e18 प्रित > प्रति
+p528:e47 प्रत्युत्थेप > प्रत्युत्क्षेप
+p530:e1 सृन > सून
+p537:e42 °पापय > °पायय
+p542:e27 वीथिकि > वीथिका
+p562:e3 स्थावर > स्थविर
+p567:e17 {पार + धा} > {परि + धा}
+p588:e1 बन्धण > बन्धन
+p590:e33 °मद्धण > °मद्दण
+p593:e24 द्दश् > दृश्
+p601:e37 प्लित > प्लुत
+p604:e32 °विभाय > °विमाय
+p604:e32 °वेभाय > °वेमाय
+p613:e8 प्रेयस > प्रेयस्
+p613:e16 पीयुष > पीयूष
+p613:e42 {दृश् प्र + ईक्ष्} > {दृश्, प्र + ईक्ष्}
+p622:e1 {°वत} > {°वत्}
+p623:e14 पांरभेद्र > पारिभद्र
+p629:e43 बाष्ष > बाष्प
+p632:e13 °भाइ > °माइ
+p633:e10 °रसभ > °रसम
+p633:e10 °वट्टि > °वट्ठि
+p635:e4 °लट्ठि > °सट्ठि
+p643:e5 कादिता > खादिता
+p647:e1 °कग्गाहि न {°प्रेगाहिन्} > °ोवग्गाहि न {°ोपग्राहिन्}
+p653:e2 °पडवाइय > °पिंडवाइय
+p653:e6 भिब्भसमाण > भिब्भिसमाण
+p654:e1 °रुह > °रह
+p662:e28 मढ्जरिका > मञ्जरिका
+p664:e3 मत्रन्य् > मन्त्रय्
+p666:e20 वित > विद्
+p667:e27 मार्जण > मार्जन
+p668:e1 °वात्ते > °वत्ति
+p668:e29 मजमडाय > मडमडाय्
+p677:e2 °मास > °।स
+p688:e1 °प्पइणी > °प्पणइणी
+p695:e25 मोतिका > पोतिका
+p700:e25 मृपा > मृषा
+p703:e20 {रक्षस} > {रक्षस्}
+p710:e1 पुरो > पुरी
+p710:e10 ।घिप > ।धिप
+p713:e15 °वरीद > °वरोद
+p713:e15 °पर > °वर
+p713:e29 °सिग > °सिंग
+p714:e5 [रुन] > [रुत]
+p718:e47 रीहितांश > रोहितांश
+p723:e3 ल्ल, लङ् > लल्, लड्
+p725:e45 लिंङग् > लिङ्ग्
+p725:e45 लिगिंज्जइ > लिंगिज्जइ
+p727:e50 मज् > मृज्
+p727:e55 लण्ट् > लुण्ट्
+p728:e14 रुक्षय् > रूक्षय्
+p730:e1 °हअ > °हिअ
+p739:e1 °सुजणहु > °सुजण्हु
+p740:e2 वैथाढ्य > वैताढ्य
+p747:e29 °रुह > °रुइ
+p760:e21 °भुअ > °मुअ
+p779:e4 °टारण > °चारण
+p779:e8 °कुणारी > °कुमारी
+p783:e42 विन > विनि
+p787:e10 यात्य > जात्य
+p787:e23 विद्वास्य् > विद्वस्य्
+p820:e13 कालुजात > कानुजात
+p820:e31 {वादक} > {वैदिक}
+p821:e20 वेडूर्य > वैडूर्य
+p830:e4 संकषित > संकर्षित
+p832:e1 {शङ्खं} > {शङ्ख}
+p832:e36 {शाङ्कि} > {शाङ्खिक}
+p834:e5 सड़ेग्रामय् > सङ्ग्रामय्
+p840:e25 °सोणिय > °सेणिय
+p846:e15 {स + दृश्} > {सं + दृश्}
+p849:e28 श्रतस् > श्रोतस्
+p851:e31 °पडिहेहणग > °पडिलेहणग
+p852:e9 {संबृत} > {संवृत}
+p855:e52 °विदार > °वदार
+p856:e39 °भोद्दिआ > °भद्दिआ
+p860:e13 मस्त्य > मत्स्य
+p862:e13 स्वसित > स्वस्ति
+p871:e49 सम > सम्
+p874:e22 समुतप्र > समुत्प्र
+p877:e9 स्र > स्रु
+p877:e15 ध्नी > घ्नी
+p878:e1 °भुगोहिणी > °भुगेहिणी
+p883:e1 भावाविद् > भावविद्
+p883:e1 °आ अ {°तस} > °ओ अ {°तस्}
+p885:e15 {°शिरस} > {°शिरस्}
+p893:e29 भद > भद्र
+p896:e18 गहि > गति
+p896:e27 {°वत} > {°वत्}
+p898:e12 °पापरण > °पावरण
+p901:e9 स्वेत्तु > स्वेत्तृ
+p902:e16 श्रेणिया > श्रेणिका
+p904:e1 बत्सा > वत्सा
+p912:e34 शुप् > शुष्
+p912:e38 लश्या > लेश्या
+p917:e31 सृज् > मृज्
+p918:e19 °णड़ी > °णही
+p919:e14 नुधुर्मन् > नुधर्मन्
+p921:e1 °कुभर > °कुमर
+p922:e5 स्रघ्न > स्रुघ्न
+p928:e1 °देब > °देव
+p931:e25 °दोइ पुं {°दायिन्} > °सेवालोदाइ पुं {°ोदायिन्}
+p935:e19 {ईर् सम + ईर्} > {ईर्, सम् + ईर्}
+p935:e35 सौपर्णेंय > सौपर्णेय
+p943:e13 मस्त्य > मत्स्य
+""".split("\n")[1:-1]:
+    WORDS.setdefault(_line.split()[0], []).append(tuple(_line.split(" ", 1)[1].split(" > ")))
+# DSAL "articles" that are the end of the article before them.  The text of p281:e20 and p636:e41 is
+# put back by REPAIRS; p66:e12 holds the printed forms, and p133:e24 the cross-reference, of an article
+# that was installed earlier.
+FRAGMENTS = {"p66:e12": "p66:e11", "p133:e24": "p133:e23", "p281:e20": "p281:e19", "p636:e41": "p636:e40"}
+# Words whose reading stays open after the repair, or whose damage has no sure repair.
+DOUBTFUL = {
+    ("p59:e31", "अबं°"), ("p75:e39", "अवउज्झ°"), ("p83:e46", "अवउज्झइ"), ("p94:e9", "अहहिइं"), ("p251:e16", "कुच्छेअ"),
+    ("p458:e4", "दव्विं°"), ("p586:e5", "पाडिअष्टा"), ("p621:e6", "फड्डु"), ("p946:e21", "हिअड"),
+    ("p179:e37", "उफवज्जमाण"), ("p627:e28", "बांउउं"), ("p132:e3", "इक्किल"),
+}
+# "°कोस [°कोश]" printed under अंगुलि is a compound of that headword, although DSAL gives it an article
+# of its own: entry -> (entry of the headword, the headword).
+CONTINUED = {
+    "p7:e24": ("p7:e23", "अंगुलि"), "p14:e13": ("p14:e12", "अक्खय"), "p14:e15": ("p14:e14", "अक्खय"),
+    "p18:e1": ("p17:e35", "अग्गि"), "p29:e14": ("p29:e13", "अणगार"), "p36:e18": ("p36:e17", "अणुच्च"),
+    "p100:e13": ("p100:e12", "अहो"), "p138:e5": ("p138:e4", "उउ"), "p155:e1": ("p154:e18", "उत्तर"),
+    "p282:e23": ("p282:e22", "गंठ"), "p350:e1": ("p349:e37", "जल"), "p365:e8": ("p365:e7", "झंझ"),
+    "p465:e1": ("p464:e30", "दीव"), "p573:e1": ("p572:e60", "पल्लि"), "p598:e10": ("p598:e9", "पिट्ठ"),
+    "p677:e2": ("p677:e1", "मह"), "p827:e2": ("p827:e1", "स"),
+}
+
+
+def repaired(markup, key):
+    """The article with its hand-read repairs, and the list of them."""
+    markup, issues = re.sub(r"<(\w+) [^>]*>", r"<\1>", nfc(markup)), []
+    key = key.partition(":")[2]
+    repairs = [(re.escape(nfc(f"<b>{old}<")), f"<b>{new}<", f"{old}>{new}") for old, new in HEADWORDS.get(key, ())]
+    repairs += [(re.escape(nfc(old)), new, f"{old}>{new}") for old, new in REPAIRS.get(key, ())]
+    repairs += [(rf"(?<![{DEV}])" * bool(re.match(rf"[{DEV}]", old)) + re.escape(braces(nfc(old)))
+                 + rf"(?![{DEV}])" * bool(re.search(rf"[{DEV}]$", old)), braces(new), f"{old}>{new}")
+                for old, new in WORDS.get(key, ())]
+    for pattern, new, note in repairs:
+        markup, count = re.subn(pattern, lambda _: nfc(new), markup)
+        if not count:
+            raise ValueError(f"{key}: repair no longer matches the frozen markup: {note}")
+        issues.append("repaired-by-hand:" + note)
+    return repair_signs(markup), issues
+
+
+def braces(text):
+    return text.replace("{", "<etymology>").replace("}", "</etymology>")
+
+
+def repair_signs(text):
+    """Undo DDSA's encoding damage: signs out of order, and two vowel signs on one letter."""
+    text = re.sub(r"([क-ह])([िीे])्([क-ह])(?!्)", r"\1्\3\2", text)
+    text = re.sub(r"([ािीुूृेैोौ])्(?=[^\S]|[क-हं<]|$)", r"\1", text)
+    text = re.sub(r"ा([ीो])|ि(?:(ी)(?![ंँ\u0900-\u0963])|(ा))", lambda m: "".join(filter(None, m.groups())), text)
+    text = re.sub(r"([ािीुूृेैोौ])[ािीुूृेैोौॉ]+", r"\1", text)
+    text = re.sub(r"र्[इई]", "ई", text).replace("श्रृ", "शृ")
+    text = re.sub(r"ङ(?!्)(?=[कखगघम])", "ङ्", text)
+    text = re.sub(r"ङ(?!्)", "ह", text)
+    return re.sub(r"ज्भ", "ज्झ", text.replace("व्भ", "ब्भ"))
+
+
+# Letters that DDSA confuses, in words whose sound pattern leaves only one reading: Prakrit has
+# geminates, nasals before a stop and ण्ह म्ह ल्ह, but no other groups (He 1.177ff., 2.77ff.).
+MISREAD = [
+    (r"\u093c", ""),  # the nukta belongs to Hindi
+    (r"ॉ|ः$|(?<=.)[।|]$", ""),
+    (r"ठ्ठ|ठ्ट", "ट्ठ"),
+    (r"ब्ह", "ब्भ"),
+    (r"स्थ|त्य", "त्थ"),
+    (r"द्व", "द्ध"),
+    (r"ग्ध", "ग्घ"),
+    (r"व्य", "व्व"),
+    (r"ङ(?!्)", "ह"),
+    (r"र्माण$", "माण"),
+    (r"र्((?:[क-ह]्)*[क-ह][ािीुूेो]?)ं?", r"\1ं"),  # the anusvara printed above, read as repha
+    (r"ृ", "ू"),
+    (r"ौ$", "ी"),
+]
+# Tatsama, Apabhramsha, Magadhi and Shauraseni words keep the letters that they are printed with.
+KEPT = re.compile(r"गृण्ह|गृन्ह|य्चि|मौलिअ|(?:इ|ई)श्शं|°सौ")
+
+
+def repair_letters(native, lects=()):
+    text = unicodedata.normalize("NFC", repair_signs(native))
+    if KEPT.search(text):
+        return text.replace("°सौ", "°सो")
+    text = unicodedata.normalize("NFD", text)
+    for pattern, right in MISREAD:
+        text = re.sub(pattern, right, text)
+    text = unicodedata.normalize("NFC", text)
+    if "श" in text and not {"मा", "चूपै"} & set(lects):
+        text = text.replace("श", "स")
+    return text.replace("पौरुसि", "पोरुसि")
+
+
+def headwords(markup, key):
+    """[(native, roman)] of an article, and what had to be repaired in it."""
+    lects = LECTS & set(re.findall(rf"[{DEV}]+", re.sub(r"<[^>]+>|देखो.*", " ", markup.partition("</hw>")[2][:60])))
+    node = BeautifulSoup(markup, "html.parser").find("hw")
+    printed = [nfc(b.get_text()).strip() for b in node.find_all("b")]
+    pairs, issues = [], []
+    for native, roman in zip(printed[::2], printed[1::2]):
+        fixed = repair_letters(native, lects)
+        if fixed != native:
+            issues.append(f"headword-repaired:{native}>{fixed}")
+            native, roman = fixed, romanize(fixed)
+        if roman != romanize(native):
+            issues.append(f"headword-romanized-from-devanagari:{roman}>{romanize(native)}")
+            roman = romanize(native)
+        if (key.partition(":")[2], native) in DOUBTFUL:
+            issues.append("headword-reading-doubtful:" + native)
+        pairs.append((native, roman))
+    return pairs, issues
+
+
+# ------------------------------------------------------------------------- parser
+
+ORDINAL = re.compile(r"(?:वाँ|वां|वीं|वें|वी|वाी|रा|री|रे|था|थी|ठा|ठी|ला|ली|लाख|हजार|करोड)$")
+# A quoted word that Hindi grammar needs belongs to the definition, not to the examples.
+QUOTE_LEADS = {"में", "को", "का", "की", "के", "जिसे", "अर्थात्", "यथा", "शब्द", "अक्षर", "नाम"}
+# Single letters, digits and marks that stand alone after a full stop: dirt on the page.
+STRAY = re.compile(r"[क-ह]़?|[A-Za-z]|[<>]|ऑ|[०-९]+")
+
+
+class Parser:
+    """Walk one article.
+
+    ``hindi`` counts the words of the glosses already installed and ``works`` holds the
+    abbreviations of the works the dictionary cites; both come from the frozen source files.
+    """
+
+    def __init__(self, hindi, works):
+        self.hindi, self.works = hindi, works
+        self.citations = Citations(works, hindi)
+
+    # -- looking around
+
+    def skip(self, i, step=1):
+        """Index of the nearest token at or after ``i`` that is not a DDSA boundary mark."""
+        while 0 <= i < len(self.tokens) and self.tokens[i].kind in ("D[", "]D", "BRK", "ILL"):
+            i += step
+        return i
+
+    def kind(self, i):
+        i = self.skip(i)
+        return self.tokens[i].kind if i < len(self.tokens) else "END"
+
+    def text(self, i):
+        i = self.skip(i)
+        return self.tokens[i].text if i < len(self.tokens) else ""
+
+    def after(self, i):
+        return self.skip(i + 1)
+
+    def before(self, i):
+        i = self.skip(i - 1, -1)
+        return self.tokens[i] if i >= 0 else Token("START", "", 0, 0)
+
+    def is_pos(self, i):
+        i = self.skip(i)
+        return self.kind(i) == "CAT" or (self.kind(i) == "WRD" and self.text(i) in POS)
+
+    def dotted_pos(self, i):
+        i = self.skip(i)
+        return self.kind(i) == "WRD" and self.text(i) in POS and self.kind(self.after(i)) == "DOT"
+
+    def label(self, i):
+        """The canonical verb-form label at ``i``, or None.
+
+        कर्म, भवि and कृ are ordinary words too, so a label needs its stop and a Prakrit word
+        after it, or without the stop a word that is plainly a form of the headword.
+        """
+        i = self.skip(i)
+        if self.kind(i) != "WRD" or self.text(i) not in PARADIGM:
+            return None
+        label = PARADIGM[self.text(i)]
+        if self.before(i).text in ("+", "=") or self.text(i) == "वक्र" and self.kind(self.after(i)) != "DOT":
+            return None
+        first = word = self.after(i)
+        while self.kind(word) in ("DOT", "DEG", "COM", "DASH", "DAN") and word < first + 4:
+            word = self.after(word)
+        stopped = self.kind(first) in ("DOT", "DEG") or self.kind(first) == "DASH" and \
+            self.text(i).endswith("कृ")
+        if label == "कर्म" and self.kind(first) == "COM" and self.is_verb() and self.kind(word) == "WRD":
+            stopped = self.hindi[unbroken(self.text(word))] == 0 and bool(FINITE.search(self.text(word)))
+        sure = label in UNDOTTED or label == "प्रयो"
+        if not sure and self.entry.tags and not self.is_verb() and similarity(
+                unbroken(self.text(word)), self.entry.natives[0]) < 0.5:
+            return None
+        if (stopped or sure) and (self.is_verb() or not self.entry.tags) and (
+                self.kind(word) in ("QUO", "REF", "SEM") or self.label(word)):
+            return label
+        if stopped and self.kind(word) in ("SUB", "LECT", "QUO"):
+            return label
+        if self.kind(word) != "WRD":
+            return None
+        form = unbroken(self.text(word))
+        if form in SEE:
+            return label if stopped else None
+        if (stopped or sure) and not self.is_hindi(form):
+            return label
+        if self.is_verb() and (stopped and label == "कृ" or label == "भूका" and not self.hindi[form]):
+            return label
+        return label if similarity(form, self.entry.natives[0]) >= 0.5 and not self.hindi[form] else None
+
+    def reading(self, word):
+        """A printed form or compound element with DDSA's damage undone, and a note of the change."""
+        word = unbroken(word).replace("-", "")
+        fixed = repair_letters(word, [t.text for t in self.tokens if t.kind == "LECT"])
+        if fixed != unicodedata.normalize("NFC", word):
+            self.entry.issues.append(f"reading-repaired:{word}>{fixed}")
+        return fixed
+
+    def inflected(self, word):
+        """A printed form, read with the letters of its headword where DDSA confuses ब with व or
+        lost the virama of a cluster."""
+        read = fixed = self.reading(word)
+        heads = [native.strip("°") for native in self.entry.natives]
+        for wrong, right in ("बव", "वब"):
+            if read[:1] == wrong and all(head[:1] == right for head in heads):
+                fixed = right + read[1:]
+        for head in heads:
+            broken = head.replace("्", "")
+            if broken != head and len(broken) > 2 and fixed.startswith(broken):
+                fixed = head + fixed[len(broken):]
+        if fixed != read:
+            self.entry.issues.append(f"reading-repaired:{read}>{fixed}")
+        return fixed
+
+    def is_hindi(self, word):
+        word = unbroken(word)
+        return self.hindi[word] > 1 and similarity(word, self.entry.natives[0]) < 0.75
+
+    def see(self, i):
+        i = self.skip(i)
+        if self.kind(i) != "WRD":
+            return False
+        word = self.text(i)
+        if word in SEE:
+            return word != "देख" and word != "देखा" or self.kind(self.after(i)) == "WRD" and \
+                self.kind(self.after(self.after(i))) in ("REF", "DAN", "EQ", "END", "SUB")
+        return word in SEE_BEFORE and self.text(self.after(i)) in SEE
+
+    # -- the walk
+
+    def parse(self, markup, key=""):
+        markup, issues = repaired(markup, key)
+        self.tokens, self.buffer = tokenize(markup, self.works, self.hindi, self.citations)
+        self.entries, self.last = [], None
+        self.enumerating = 0
+        self.pairs, repairs = headwords(markup, key)
+        i = self.head(0, issues + repairs, key)
+        while i < len(self.tokens):
+            j = self.step(i)
+            assert j > i, (i, self.tokens[i])
+            i = j
+        for entry in self.entries:
+            for part in [entry, *entry.senses]:
+                if "verb" in (part.tags or entry.tags):
+                    part.etyma = [root(text) for text in part.etyma]
+        return self.entries
+
+    def use(self, start, end, role):
+        for token in self.tokens[start:end]:
+            token.role = token.role or role
+
+    def open_entry(self, entry):
+        self.entries.append(entry)
+        self.entry, self.last = entry, None
+        self.sense = Sense()
+        entry.senses.append(self.sense)
+        self.enumerating = 0
+
+    def current_number(self):
+        return max((self.last_number(s.number) for s in self.entry.senses if s.number), default=0)
+
+    @staticmethod
+    def last_number(printed):
+        return number(re.split(r"[-–]", printed)[-1])
+
+    def empty(self, sense=None):
+        sense = sense or self.sense
+        return not (sense.gloss or sense.quotes or sense.crossreferences or sense.references)
+
+    def head(self, i, issues, key):
+        while self.tokens[i].kind != "HW":
+            i += 1
+        self.use(0, i + 1, "headword")
+        natives = [native for native, _ in self.pairs]
+        entry = Entry("head", natives=natives, issues=issues)
+        # "कयलि, °ली": a later headword printed by its ending alone.
+        natives[1:] = [native if not native.startswith("°") or natives[0].startswith("°") else
+                       abbreviated(natives[0], native) for native in natives[1:]]
+        self.owner = CONTINUED.get(key.partition(":")[2])
+        if self.owner:
+            entry.kind, entry.printed = "compound", list(natives)
+            entry.natives = [expand(self.owner[1], native) for native in natives]
+        self.open_entry(entry)
+        i += 1
+        while i < len(self.tokens):
+            token = self.tokens[i]
+            if token.kind == "ILL" or token.text in tuple("}/?{\\") or (
+                    token.kind in ("DEG", "EQ") and self.see(i + 1)):
+                token.role = "layout"
+            elif token.text == "(?)":
+                token.role = "layout"
+                self.entry.issues.append("headword-queried-in-print")
+            elif token.kind == "LECT":
+                self.entry.lects.append(token.text)
+                token.role = "lect"
+            elif token.kind == "CAT":
+                self.entry.tags += self.pos_tags(token.text)
+                token.role = "pos"
+            elif token.kind == "WRD" and self.is_pos(i) and not self.entry.tags and (
+                    self.kind(self.after(i)) in ("ETY", "DOT", "BRA", "LECT", "WRD", "NUM")):
+                self.entry.tags += self.pos_tags(token.text)
+                token.role = "pos"
+                if self.kind(i + 1) == "DOT":
+                    i = self.after(i)
+                    self.tokens[i].role = "pos"
+            elif token.kind == "WRD" and self.is_pos(i) and self.empty() and not self.entry.etyma and \
+                    self.kind(self.after(i)) in ("ETY", "BRA"):
+                self.entry.tags += self.pos_tags(token.text)
+                token.role = "pos"
+            elif token.kind == "WRD" and self.is_pos(i) and self.kind(self.after(i)) == "DOT" \
+                    and self.empty():
+                self.entry.tags += self.pos_tags(token.text)
+                token.role = "pos"
+                i = self.after(i)
+                self.tokens[i].role = "pos"
+            elif token.kind in ("ETY", "BRA"):
+                self.entry.etyma.append(self.equivalent(token))
+                token.role = "etymology"
+            elif token.kind == "BRK":
+                token.role = "layout"
+            elif token.kind == "COM" and self.kind(i + 1) == "SUB" and not self.entry.etyma:
+                token.role = "punctuation"
+            elif token.kind == "SUB" and not self.entry.etyma and self.empty() and (
+                    self.is_pos(i + 1) or self.kind(i + 1) == "ETY"
+                    or self.before(i).kind == "COM" and self.see(i + 1)):
+                # "अंगुरि, °री स्त्री": a second headword, printed by its ending alone.
+                alternate = abbreviated(self.entry.natives, token.text)
+                self.entry.natives += [alternate] if alternate else []
+                self.entry.issues.append("alternate-headword-expanded:" + token.text)
+                token.role = "headword"
+            else:
+                break
+            i += 1
+        return i
+
+    @staticmethod
+    def equivalent(token):
+        return equivalent_text(token.text.strip("[]")) if token.kind == "BRA" else token.text
+
+    def pos_tags(self, labels):
+        return [tag for label in labels.split() for tag in (
+            POS[label] if label in POS else PARADIGM_LABELS[PARADIGM[label]][0]).split()]
+
+    def step(self, i):
+        token = self.tokens[i]
+        kind = token.kind
+        if kind in ("D[", "]D", "BRK", "ILL"):
+            token.role = "layout"
+            return i + 1
+        if kind == "NUM" and self.is_sense_number(i):
+            return self.open_sense(i)
+        if not token.text.strip("{}[]() ") and kind == "ETY":
+            token.role = "layout"
+            return i + 1
+        if kind == "SUB" and self.is_marked_form(i):
+            return self.read_forms(i, [])
+        if kind == "SUB" and self.is_compound(i):
+            return self.open_compound(i)
+        if self.dotted_pos(i) and POS[token.text] == "noun f" and self.is_defined_feminine(i):
+            element = self.after(self.after(i))
+            self.use(i, element, "pos")
+            return self.open_compound(element, self.pos_tags(token.text))
+        if kind == "WRD" and self.is_lost_headword(i):
+            return self.open_lost_headword(i)
+        if self.label(i):
+            return self.paradigm(i)
+        if kind == "WRD" and self.is_feminine(i):
+            return self.feminine(i)
+        if self.dotted_pos(i) or (kind == "CAT" and self.empty()):
+            return self.sense_pos(i)
+        if kind == "NUM" and self.before(i).kind == "REF" and self.kind(self.after(i)) == "DAN" or \
+                kind == "WRD" and self.is_pos(i) and self.kind(self.after(i)) == "SUB" and not self.empty():
+            token.role = "stray-character"
+            self.entry.issues.append("stray-character:" + token.text)
+            return i + 1
+        if self.see(i):
+            return self.cross_reference(i)
+        if kind == "QUO":
+            return self.quotation(i)
+        if kind == "LECT":
+            token.role = "lect"
+            if self.last and self.last[0] == "forms":
+                for form in self.last[1]:
+                    form.lects = form.lects or [token.text]
+            elif self.empty() and self.sense is self.entry.senses[0]:
+                self.entry.lects.append(token.text)
+            else:
+                self.sense.lects.append(token.text)
+            return i + 1
+        if kind == "REF" or (kind == "PAR" and self.is_reference(token.text)):
+            token.role = "reference"
+            self.attach_reference(token.text)
+            return i + 1
+        if kind in ("ETY", "BRA") and self.empty():
+            token.role = "etymology"
+            (self.sense if self.sense.number else self.entry).etyma.append(self.equivalent(token))
+            return i + 1
+        if self.kind(i) == "EQ" and self.see(self.after(i)) or token.text == "?" and self.before(i).kind == "QUO":
+            token.role = "punctuation"
+            return i + 1
+        if kind in ("DAN", "SEM", "COM", "COL", "DOT", "DASH") or token.text in tuple("}{/!()[]"):
+            token.role = "punctuation"
+            if kind == "DAN" and self.last and self.last[0] == "forms":
+                self.last = ("closed", self.last[1])
+            return i + 1
+        return self.running_text(i)
+
+    # -- numbers
+
+    def is_sense_number(self, i):
+        value, current = number(self.tokens[i].text), self.current_number()
+        opened = i > 0 and self.tokens[i - 1].kind == "D["
+        previous, following = self.before(i), self.after(i)
+        if self.kind(following) in ("COM", "END", "REF") and not opened:
+            return False
+        if self.kind(following) == "DAN" and previous.kind == "REF":
+            return False
+        if self.kind(following) == "WRD" and ORDINAL.match(self.text(following)) \
+                and len(self.text(following)) < 5:
+            return False
+        if self.enumerating:
+            if value == self.enumerating + 1:
+                self.enumerating = value
+                return False
+            self.enumerating = 0
+        if value == 1 and not self.empty() and previous.kind in ("DASH", "COL") and (
+                current or self.listed(i)):
+            self.enumerating = 1
+            return False
+        if opened:
+            return previous.kind != "COM" or value != current + 1 or not self.listed(i)
+        if previous.kind not in ("DAN", "REF", "ETY", "BRA", "CAT", "LECT", "QUO", "START", "HW", "DASH"):
+            return previous.role in ("pos", "crossreference", "etymology") and value == current + 1
+        if value == current + 1 or value == 1:
+            return True
+        if current == 0 and value == 2 and not self.empty():
+            return True
+        return previous.kind == "DAN" and (current < value <= current + 3 or self.dotted_pos(following))
+
+    def listed(self, i):
+        """An inline list, "sons — 1 X, 2 Y and 3 Z", is one definition, not three senses."""
+        value = number(self.tokens[i].text)
+        for j in range(i + 1, min(i + 14, len(self.tokens))):
+            token = self.tokens[j]
+            if token.kind == "NUM" and number(token.text) == value + 1:
+                return self.before(j).kind == "COM" or self.before(j).text in ("और", "तथा")
+            if token.kind in ("REF", "DAN", "SUB"):
+                return False
+        return False
+
+    def open_sense(self, i):
+        start, printed = i, self.tokens[i].text
+        j = self.after(i)
+        if self.kind(j) == "DASH" and self.kind(self.after(j)) == "NUM" \
+                and number(self.text(self.after(j))) > number(printed):
+            j = self.after(j)
+            printed += "-" + self.text(j)
+            j = self.after(j)
+        elif self.kind(j) == "NUM" and self.text(j) == printed:
+            j = self.after(j)
+        if self.kind(j) in ("DOT", "DASH"):
+            j = self.after(j)
+        value, intro = number(printed.split("-")[0]), "; ".join(self.sense.gloss)
+        if not self.sense.number and value == 1 and self.sense.gloss:
+            if re.search(r"अव्यय|अर्थ", intro):
+                self.entry.intro = intro
+                self.sense.gloss.clear()
+            elif self.before(start).kind in ("DASH", "COL"):
+                self.entry.lead = intro
+                self.sense.gloss.clear()
+        elif self.sense.number and value == self.last_number(self.sense.number) + 2 \
+                and len(self.sense.cuts) == 1:
+            self.restore_numeral()
+        if self.sense.number or not self.empty():
+            self.sense = Sense()
+            self.entry.senses.append(self.sense)
+        self.sense.number = printed
+        self.last = None
+        self.use(start, j, "sense-number")
+        if self.is_pos(j) and not self.is_feminine(j) and (self.dotted_pos(j) or self.kind(j) == "CAT" or
+                                                            self.text(j) in ("पुं", "पुंन", "स्त्रीन", "पुंस्त्री", "क्रिवि", "वि", "सक", "अक", "उभ")
+                                                            or self.see(self.after(j))):
+            j = self.sense_pos(j)
+        return j
+
+    def restore_numeral(self):
+        """"1 X. Y. 3 Z": the second sentence is the sense whose numeral DDSA lost."""
+        sense = self.sense
+        gloss, quotes, crossreferences, references = sense.cuts.pop()
+        value = str(self.last_number(sense.number) + 1)
+        lost = Sense(number=value.translate(str.maketrans("0123456789", "०१२३४५६७८९")),
+                     gloss=sense.gloss[gloss:], quotes=sense.quotes[quotes:],
+                     crossreferences=sense.crossreferences[crossreferences:],
+                     references=sense.references[references:])
+        del sense.gloss[gloss:], sense.quotes[quotes:]
+        del sense.crossreferences[crossreferences:], sense.references[references:]
+        self.entry.senses.append(lost)
+        self.entry.issues.append("sense-numeral-restored:" + lost.number)
+        self.sense = lost
+
+    def sense_pos(self, i):
+        start, tags = i, []
+        i = self.skip(i)
+        while self.is_pos(i) and (self.kind(i) == "CAT" or self.kind(self.after(i)) == "DOT" or not tags):
+            if tags and self.kind(i) == "WRD" and self.kind(self.after(i)) != "DOT":
+                break
+            tags += self.pos_tags(self.text(i))
+            i = self.after(i)
+            if self.kind(i) == "DOT":
+                i = self.after(i)
+        self.use(start, i, "pos")
+        if not self.empty():
+            # A new part of speech without its own numeral still starts a new sense.
+            self.sense = Sense()
+            self.entry.senses.append(self.sense)
+        self.sense.tags += tags
+        self.last = None
+        return i
+
+    # -- references
+
+    def is_reference(self, text):
+        bare = text.strip("()[] ")
+        if re.fullmatch(r"[०-९]+(?:, ?[०-९]+)+", bare):
+            return True  # its abbreviation was lost
+        first = re.match(rf"[{DEV}]+", bare)
+        if not first or first.group() not in self.works:
+            return False
+        rest = bare[first.end():].strip()
+        return not rest or rest[0] in ";,—–-" or bool(re.match(
+            r"(?:(?:टी|टि|भा|पत्र|पृ|नि|चू)[\s.]*)?[—–\s.,]*[०-९0-9]", rest))
+
+    def attach_reference(self, text):
+        if self.last and self.last[0] == "forms":
+            for form in self.last[1]:
+                form.references.append(text)
+            self.last = ("closed", self.last[1])
+        elif self.last and self.last[0] == "form-quote":
+            self.last[1].references.append(text)
+        else:
+            self.sense.references.append(text)
+
+    # -- compounds and headwords whose own markup was lost
+
+    def base(self):
+        """The entry whose word ° stands for."""
+        if self.owner:
+            return Entry("head", natives=[self.owner[1]])
+        return next(e for e in reversed(self.entries) if e.kind != "compound")
+
+    def compound_tail(self, i):
+        """Index after "°X, °Y", or None when no element stands at ``i``."""
+        i = self.skip(i)
+        if self.kind(i) != "SUB":
+            return None
+        while True:
+            j = self.after(i)
+            if self.kind(j) in ("COM", "DOT", "SEM") and self.kind(self.after(j)) == "SUB":
+                i = self.after(j)
+            elif self.kind(j) == "SUB":
+                i = j
+            elif self.kind(j) == "COM" and self.unmarked_elements(self.after(j)):
+                i = self.unmarked_elements(self.after(j))
+            else:
+                return j
+
+    def unmarked_elements(self, i):
+        """"°णिस, निस, निसि न [°निश]": the last of the elements printed without their own mark."""
+        last = None
+        while self.kind(i) == "WRD" and not self.is_pos(i):
+            last, j = i, self.after(i)
+            if self.kind(j) == "COM":
+                if self.is_pos(self.after(j)) or self.kind(self.after(j)) == "SUB":
+                    return last
+                i = self.after(j)
+                continue
+            return last if self.is_pos(j) or self.kind(j) in ("ETY", "BRA") else None
+        return None
+
+    def is_compound(self, i):
+        j = self.compound_tail(i)
+        if j is None:
+            return False
+        if self.kind(j) in ("CAT", "ETY", "BRA", "LECT") or self.is_pos(j) or self.see(j):
+            return True
+        if re.search(rf"(?:स्त्री|पुंन|पुं)$", self.text(i)) and self.kind(j) == "ETY":
+            return True
+        return self.before(i).kind in ("DAN", "REF", "ETY", "NUM", "QUO") or \
+            self.before(i).role == "crossreference"
+
+    def is_marked_form(self, i):
+        """"अतिउट्ट … °तिउट्टइ (…)": a finite form shortened to its ending."""
+        return self.is_verb() and self.entry.kind == "head" and self.kind(self.after(i)) == "REF" \
+            and bool(FINITE.search(self.text(i)))
+
+    def open_compound(self, i, tags=()):
+        start, end = i, self.compound_tail(i)
+        elements, tags = [], list(tags)
+        for token in self.tokens[i:end]:
+            element = "°" + unbroken(token.text).lstrip("°")
+            if token.kind in ("SUB", "WRD") and element not in elements:
+                elements.append(element)
+        glued = re.fullmatch(rf"(°.+?)(स्त्री|पुंन|पुं)", elements[-1])
+        if glued and self.kind(end) == "ETY":
+            elements[-1] = glued.group(1)
+            tags += self.pos_tags(glued.group(2))
+        base = self.base()
+        entry = Entry("compound", printed=elements, tags=tags)
+        self.entry, owner = entry, self.entry
+        elements = [self.reading(element) for element in elements]
+        self.entry = owner
+        self.use(start, end, "compound")
+        i = end
+        while True:
+            i = self.skip(i)
+            following = self.after(i)
+            if self.kind(i) == "LECT":
+                entry.lects.append(self.text(i))
+                self.tokens[i].role = "lect"
+            elif self.text(i) in LECTS and (self.kind(following) in ("ETY", "BRA") or self.see(following)):
+                entry.lects.append(self.text(i))
+                self.tokens[i].role = "lect"
+            elif self.kind(i) in ("COM", "DAN", "DOT") and self.before(i).role != "pos" \
+                    and not entry.etyma and self.is_pos(following) \
+                    and self.kind(self.after(following)) in ("ETY", "BRA", "DOT"):
+                self.tokens[i].role = "punctuation"
+            elif self.is_pos(i) and (not entry.tags or self.kind(following) in ("DOT", "ETY", "BRA")
+                                     or self.kind(i) == "CAT" or self.text(i) == "ब"):
+                entry.tags += [t for t in self.pos_tags(self.text(i)) if t not in entry.tags]
+                self.tokens[i].role = "pos"
+            elif self.text(i) in PARADIGM and self.kind(following) == "DOT" \
+                    and self.kind(self.after(following)) == "ETY":
+                entry.tags += self.pos_tags(self.text(i))
+                self.tokens[i].role = "pos"
+            elif self.kind(i) == "DOT" and self.before(i).role == "pos":
+                self.tokens[i].role = "pos"
+            elif self.kind(i) == "SUB" and entry.tags and not entry.etyma and self.kind(following) == "WRD" \
+                    and not self.is_compound(i):
+                entry.etyma.append(self.text(i))
+                entry.issues.append("sanskrit-without-brackets")
+                self.tokens[i].role = "etymology"
+            elif self.kind(i) in ("ETY", "BRA") and not entry.etyma:
+                entry.etyma.append(self.equivalent(self.tokens[i]))
+                self.tokens[i].role = "etymology"
+            else:
+                break
+            i += 1
+        entry.natives = [expand(base.natives[0], e, entry.tags, entry.etyma) for e in elements]
+        self.open_entry(entry)
+        return i
+
+    def lost_headword_tail(self, i):
+        i = self.skip(i)
+        while self.kind(i) == "WRD" and not self.is_pos(i) and not self.see(i):
+            j = self.after(i)
+            if self.kind(j) == "COM":
+                i = self.after(j)
+                continue
+            if self.kind(j) == "LECT":
+                j = self.after(j)
+            if self.is_pos(j):
+                following = self.after(j)
+                if self.kind(following) == "DOT":
+                    following = self.after(following)
+                if self.kind(following) in ("ETY", "BRA"):
+                    return self.after(i)
+            return None
+        return None
+
+    def is_lost_headword(self, i):
+        if self.before(i).kind not in ("DAN", "REF", "QUO", "SEM") and \
+                self.before(i).role != "crossreference":
+            return False
+        if self.lost_headword_tail(i):
+            return True
+        # "। मुहड देखो मुहल (…)": a cross-reference article run into the one before it.
+        j = self.after(i)
+        return (self.before(i).kind == "DAN" and self.text(j) == "देखो"
+                and not self.is_hindi(self.text(i)) and self.text(i) not in SEE_BEFORE
+                and self.hindi[unbroken(self.text(i))] < 2)
+
+    def open_lost_headword(self, i):
+        start, end = i, self.lost_headword_tail(i) or self.after(i)
+        words = [unbroken(t.text) for t in self.tokens[i:end] if t.kind == "WRD"]
+        self.use(start, end, "headword")
+        entry = Entry("article", natives=words)
+        i = end
+        while self.kind(i) == "LECT" or self.is_pos(i) or self.kind(i) == "DOT" or (
+                self.kind(i) in ("ETY", "BRA") and not entry.etyma):
+            i = self.skip(i)
+            token = self.tokens[i]
+            if token.kind == "LECT":
+                entry.lects.append(token.text)
+                token.role = "lect"
+            elif token.kind in ("ETY", "BRA"):
+                entry.etyma.append(self.equivalent(token))
+                token.role = "etymology"
+            elif token.kind == "DOT":
+                token.role = "pos"
+            elif entry.tags and self.kind(self.after(i)) != "DOT" and token.text != "ब":
+                break
+            else:
+                entry.tags += self.pos_tags(token.text)
+                token.role = "pos"
+            i += 1
+        base = self.base()
+        # Articles follow the alphabet; a word whose first syllable is not the headword's is a
+        # compound whose ° was lost.
+        if any(e.startswith("°") for e in entry.etyma) or \
+                first_akshara(words[0]) != first_akshara(base.natives[0].strip("°")):
+            entry.kind = "compound"
+            entry.printed = ["°" + word for word in words]
+            entry.natives = [expand(base.natives[0], repair_letters(e), entry.tags, entry.etyma)
+                             for e in entry.printed]
+            entry.issues.append("compound-mark-restored")
+        else:
+            entry.natives = [repair_letters(word, entry.lects) for word in words]
+            entry.issues.append("article-without-its-own-markup")
+        self.open_entry(entry)
+        return i
+
+    # -- printed forms
+
+    def is_verb(self):
+        return "verb" in self.sense.tags or ("verb" in self.entry.tags and not self.sense.tags)
+
+    def formlike(self, word, labelled=False):
+        word = unbroken(word)
+        if "-" in word or word in SEE or word in POS:
+            return False
+        near = similarity(word, self.entry.natives[0])
+        if near < 0.95 and word.endswith("ना"):
+            return False
+        if labelled:
+            return near >= 0.5 or self.hindi[word] < 2
+        if self.hindi[word] > 1 and near < 0.75:
+            return False
+        if self.is_verb():
+            return near >= 0.45 or (self.hindi[word] == 0 and bool(FINITE.search(word)))
+        return near >= 0.6 and self.hindi[word] < 2
+
+    def paradigm(self, i):
+        start, labels = i, []
+        while self.label(i):
+            labels.append(self.label(i))
+            i = self.after(i)
+            while self.kind(i) in ("DOT", "COM", "DAN", "DEG", "DASH", "SEM"):
+                i = self.after(i)
+        self.use(start, i, "form-label")
+        end = self.unmarked_example(i)
+        if end:
+            self.last = ("label", labels)
+            self.entry.issues += ["form-label-without-form", "quotation-mark-missing"]
+            self.add_quotation(i, end)
+            return end
+        return self.read_forms(i, labels)
+
+    def unmarked_example(self, i):
+        """"संकृ. अंकाओ घत्तिऊण वरवीणं' (…)": forms are listed with commas, so words that run on
+        without them are a quotation that lost its opening mark."""
+        words, run, closed, j = 0, 0, False, i
+        while j < len(self.tokens):
+            kind = self.tokens[j].kind
+            if kind == "WRD" and not self.label(j) and not self.see(j) and not self.dotted_pos(j):
+                words += 1
+                run += self.before(j).kind == "WRD" and j > self.skip(i)
+            elif kind == "QUO" or self.tokens[j].text == "[":
+                closed = True
+                j += 1
+                break
+            elif kind not in ("COM", "D[", "]D", "BRK"):
+                break
+            j += 1
+        return j if run and (closed or run > 2) and words > 1 else None
+
+    def is_feminine(self, i):
+        if POS.get(self.text(i)) != "noun f" or self.kind(self.after(i)) not in ("DOT", "DASH", "SUB"):
+            return False
+        j = self.after(i) if self.kind(self.after(i)) == "SUB" else self.after(self.after(i))
+        if self.kind(j) == "SUB":
+            return not self.is_compound(j) or self.kind(self.compound_tail(j)) == "LECT"
+        end = self.after(j)
+        if self.kind(j) == "WRD" and self.kind(end) == "REF" and re.fullmatch("[क-ह][ािी]", self.text(j)):
+            return True  # "स्त्री. णी (…)", without its °
+        return self.kind(j) == "WRD" and self.kind(end) in ("REF", "DAN", "SEM", "COM", "END", "PAR") \
+            and similarity(unbroken(self.text(j)), self.entry.natives[0]) >= 0.6 \
+            and self.hindi[unbroken(self.text(j))] < 2
+
+    def is_defined_feminine(self, i):
+        element = self.after(self.after(i))
+        return self.kind(element) == "SUB" and self.kind(self.after(element)) in ("ETY", "BRA")
+
+    def feminine(self, i):
+        start = i
+        i = self.after(i)
+        if self.kind(i) != "SUB":
+            i = self.after(i)
+        self.use(start, i, "form-label")
+        return self.read_forms(i, ["स्त्री"])
+
+    def read_forms(self, i, labels, listed_until=0):
+        group, count = [], 0
+        while i < len(self.tokens):
+            i = self.skip(i)
+            kind, text = self.kind(i), self.text(i)
+            if kind == "END":
+                break
+            token = self.tokens[i]
+            if kind == "WRD" and group and group[-1].printed.endswith("…"):
+                group[-1].native += self.reading(text)
+                group[-1].printed = group[-1].printed.rstrip("…") + " " + text
+                token.role = "form"
+                i += 1
+                continue
+            if kind == "WRD":
+                if self.label(i) or self.dotted_pos(i) or self.see(i) or self.is_lost_headword(i):
+                    break
+                if group and text in self.works and self.before(i).kind == "WRD" \
+                        and self.kind(self.after(i)) in ("SEM", "DAN", "REF", "END"):
+                    for form in group:
+                        form.references.append("(" + text + ")")
+                    token.role, group = "reference", []
+                    i += 1
+                    if self.kind(i) == "SEM" and labels:
+                        self.tokens[self.skip(i)].role = "punctuation"
+                        i = self.after(i)
+                        continue
+                    break
+                listed = self.before(i).kind == "COM" and self.kind(self.after(i)) in ("COM", "REF", "DAN")
+                if not self.formlike(text, bool(labels)) and not (group and labels and listed) \
+                        and i >= listed_until:
+                    break
+                form = Form(self.inflected(text), "", " ".join(labels), printed=text)
+                if labels == ["स्त्री"] and re.fullmatch("[क-ह][ािी]", text):
+                    form.native = abbreviated(self.entry.natives, text, self.entry.etyma)
+            elif kind == "SUB":
+                if count and self.is_compound(i) and self.kind(self.compound_tail(i)) != "LECT":
+                    break
+                form = Form(abbreviated(self.entry.natives, self.reading(text), self.entry.etyma), "",
+                            " ".join(labels), printed=text)
+            elif kind == "DEG":
+                if group:
+                    group[-1].printed += "°"
+                    infinitive = "हेकृ" in labels and re.search(r"(?:[िइ]उ|दु|उं)$", group[-1].native)
+                    group[-1].native = group[-1].native.rstrip("ं") + "ं" if infinitive else ""
+                token.role = "form"
+                i += 1
+                continue
+            elif kind == "EQ" and group and self.kind(self.after(i)) == "QUO":
+                end = self.quote_span(self.after(i))[0]
+                group[-1].quotes.append(tidy(self.render(i, end), self.hindi))
+                self.use(i, end, "quotation")
+                i = end
+                continue
+            elif kind in ("COM", "PAR") and not (kind == "PAR" and self.is_reference(text)):
+                if kind == "PAR" and group:
+                    group[-1].printed += " " + text
+                    if text.startswith("(?") and self.kind(i + 1) == "WRD" and not self.label(i + 1):
+                        group[-1].printed += "…"
+                token.role = "form" if kind == "PAR" else "punctuation"
+                i += 1
+                continue
+            elif kind == "SEM" and group and labels and self.kind(self.after(i)) == "WRD" and (
+                    self.formlike(self.text(self.after(i))) and not self.is_hindi(self.text(self.after(i)))
+                    or self.is_verb() and not self.hindi[unbroken(self.text(self.after(i)))]):
+                token.role = "punctuation"
+                i += 1
+                continue
+            elif kind == "LECT":
+                for form in group:
+                    form.lects = form.lects or [text]
+                token.role = "lect"
+                i += 1
+                continue
+            elif kind in ("REF", "PAR"):
+                for form in group:
+                    form.references.append(text)
+                token.role = "reference"
+                group = []
+                i += 1
+                following = self.kind(i)
+                if following == "COM" or (following == "WRD" and labels and not self.label(i)
+                                          and self.formlike(self.text(i), True)
+                                          and similarity(self.text(i), self.entry.natives[0]) >= 0.6):
+                    continue
+                break
+            else:
+                break
+            form.sense = len(self.entry.senses)
+            token.role = "form"
+            self.entry.forms.append(form)
+            group.append(form)
+            count += 1
+            i += 1
+        if count:
+            self.last = ("forms", group) if group else ("closed", self.entry.forms[-1:])
+        elif labels:
+            # "वकृ. 'नियगवयणं अइवयंतं गयं …'": the quotation is all there is.
+            self.entry.issues.append("form-label-without-form")
+            self.last = ("label", labels)
+        return i
+
+    # -- cross-references, quotations and definitions
+
+    def render(self, start, end):
+        out, previous = "", None
+        for token in self.tokens[start:end]:
+            if token.kind in ("D[", "]D", "BRK"):
+                continue
+            if previous is not None:
+                out += self.buffer[previous.end:token.start] if not self.buffer[
+                    previous.end:token.start].strip() else " "
+            out += token.text
+            previous = token
+        return nfc(out).strip()
+
+    def cross_reference(self, i):
+        start = i
+        while i < len(self.tokens):
+            token = self.tokens[i]
+            kind = token.kind
+            if kind == "BRK":
+                target = self.before(i).text
+                if self.kind(i + 1) == "EQ" or target in SEE and self.kind(i + 1) in ("SUB", "WRD") \
+                        or target in SEE_BEFORE and self.kind(i + 1) == "SUB" \
+                        or self.text(i + 1) in ("अर्थ", "अर्थं"):
+                    i += 1
+                    continue
+                break
+            if kind in ("D[", "]D"):
+                i += 1
+                continue
+            if token.text.strip("()") == "दे" and self.before(i).kind == "EQ":
+                i += 1
+                continue
+            if kind in ("DAN", "REF", "SEM", "ETY", "LECT", "QUO"):
+                break
+            if kind == "PAR" and self.is_reference(token.text):
+                break
+            if i > start:
+                if kind == "NUM" and self.is_sense_number(i):
+                    break
+                if kind == "SUB" and self.is_compound(i) and self.before(i).kind != "EQ" \
+                        and self.before(i).text not in SEE | SEE_BEFORE | {",", "और", "तथा"}:
+                    break
+                if self.label(i):
+                    break
+            i += 1
+        self.use(start, i, "crossreference")
+        text = tidy(self.render(start, i), self.hindi)
+        self.last = ("see", None)
+        end = i
+        while self.kind(end) in ("DAN", "REF") and end < len(self.tokens):
+            end = self.after(end)
+        closing = self.kind(end) == "END" or self.kind(end) == "SUB"
+        if self.before(start).kind == "DAN" and self.sense.gloss and closing:
+            # "… (works)। देखो X।" closes the whole article; "… देखो °X।" its own compound.
+            owner = self.entry
+            if self.kind(end) == "END" and "°" not in text and owner.kind == "compound":
+                owner = self.base()
+            owner.crossreferences.append(text)
+        else:
+            self.sense.crossreferences.append(text)
+        return i
+
+    def quote_span(self, i):
+        """(index after the quotation, its kind): an example, part of the gloss, or a stray mark."""
+        previous, following = self.before(i), self.kind(i + 1)
+        if following in ("REF", "DAN", "SEM", "COM", "END", "SUB") and previous.kind in ("WRD", "DOT", "PAR"):
+            return i + 1, "closing"
+        j, closed = i + 1, False
+        while j < len(self.tokens):
+            kind = self.tokens[j].kind
+            if kind == "QUO":
+                closed = True
+                break
+            if kind in ("REF", "ETY", "LECT", "CAT") or (
+                    kind == "PAR" and self.is_reference(self.tokens[j].text)) or (
+                    kind == "SUB" and self.is_compound(j)):
+                break
+            j += 1
+        if not closed:
+            return j, "example"
+        after = self.skip(j + 1)
+        if previous.kind == "DEG" and self.before(self.tokens.index(previous)).text == "गु":
+            return j + 1, "gloss"
+        if self.kind(after) == "EQ" and self.kind(self.after(after)) == "WRD":
+            return self.after(self.after(after)), "example"
+        words = [t.text for t in self.tokens[i + 1:j] if t.kind == "WRD"]
+        if previous.kind == "WRD" and previous.text in QUOTE_LEADS and len(words) < 5:
+            return j + 1, "gloss"
+        if self.kind(after) == "WRD" and not (
+                self.label(after) or self.dotted_pos(after) or self.see(after)
+                or self.lost_headword_tail(after)) and (
+                previous.kind != "SEM" or self.hindi[unbroken(self.text(after))] > 1):
+            return j + 1, "gloss"
+        return j + 1, "example"
+
+    def quotation(self, i):
+        end, kind = self.quote_span(i)
+        if kind == "closing":
+            self.tokens[i].role = "stray-quotation-mark"
+            return i + 1
+        if kind == "gloss":
+            return self.running_text(i)
+        self.add_quotation(i, end)
+        return end
+
+    def add_quotation(self, start, end):
+        text = quoted(self.render(start, end))
+        self.use(start, end, "quotation")
+        if not text:
+            return
+        if self.last and self.last[0] in ("forms", "closed", "form-quote") and self.last[1]:
+            form = self.last[1] if self.last[0] == "form-quote" else self.last[1][-1]
+            form.quotes.append(text)
+            self.last = ("form-quote", form)
+        else:
+            if self.last and self.last[0] == "label":
+                text = " ".join(label + "." for label in self.last[1]) + " " + text
+            self.sense.quotes.append(text)
+            self.last = ("quote", None)
+
+    def running_text(self, i):
+        start = i
+        while i < len(self.tokens):
+            token = self.tokens[i]
+            kind = token.kind
+            if kind in ("D[", "]D", "BRK"):
+                i += 1
+                continue
+            if kind in ("DAN", "REF", "ETY", "LECT") or (
+                    kind == "PAR" and self.is_reference(token.text)):
+                break
+            if kind == "QUO":
+                end, status = self.quote_span(i)
+                if status == "gloss":
+                    i = end
+                    continue
+                if status == "closing":
+                    return self.unopened_quotation(start, i)
+                break
+            if i > start:
+                if kind == "NUM" and self.is_sense_number(i):
+                    break
+                if kind == "SUB" and self.is_compound(i):
+                    break
+                if self.label(i) or self.see(i) or self.dotted_pos(i):
+                    break
+                if kind == "SEM":
+                    following = self.after(i)
+                    if self.kind(following) == "QUO" and self.quote_span(following)[1] != "gloss":
+                        break
+                    if self.kind(following) in ("REF", "DAN", "END"):
+                        break
+            i += 1
+        if i == start:
+            self.tokens[i].role = "unresolved"
+            return i + 1
+        words = [t for t in self.tokens[start:i] if t.kind not in ("D[", "]D", "BRK")]
+        if len(words) == 1 and STRAY.fullmatch(words[0].text) and self.kind(i) != "PAR":
+            words[0].role = "stray-character"
+            self.entry.issues.append("stray-character:" + words[0].text)
+            return i
+        return max(i, self.classify(start, i))
+
+    def unopened_quotation(self, start, i):
+        """"…; X Y' (work)": the opening mark is missing.  The quotation starts after the stop
+        that best parts the Hindi words from the Prakrit ones."""
+        def hindi(token):
+            word = unbroken(token.text)
+            return self.hindi[word] > 1 or any(self.hindi[x] > 4 for x in word.split("-"))
+
+        words = [j for j in range(start, i) if self.tokens[j].kind == "WRD"]
+        best, cut = 0, start
+        for j in range(start + 1, i):
+            if self.tokens[j].kind in ("SEM", "COM"):
+                score = sum(1 if hindi(self.tokens[k]) == (k < j) else -1 for k in words)
+                if score > best:
+                    best, cut = score, j + 1
+        prakrit = sum(-1 if hindi(self.tokens[k]) else 1 for k in words)
+        if best < prakrit or best == prakrit and not self.empty():
+            cut = start
+        if self.empty() and prakrit < 0 and best <= -prakrit:
+            # "उल्लंघित, अतिक्रान्त'": a definition with a stray mark behind it
+            self.tokens[i].role = "stray-quotation-mark"
+            self.classify(start, i)
+            return i + 1
+        if cut > start:
+            self.classify(start, cut - 1)
+            self.tokens[cut - 1].role = "punctuation"
+        self.add_quotation(cut, i + 1)
+        self.entry.issues.append("quotation-mark-missing")
+        return i + 1
+
+    def classify(self, start, end):
+        """Printed inflected forms, or the Hindi definition?  Returns where reading stopped."""
+        start = self.skip(start)
+        words = [t for t in self.tokens[start:end] if t.kind not in ("D[", "]D", "BRK")]
+        if not words:
+            return end
+        content = [t for t in words if t.kind not in ("COM", "DEG") and not re.match(r"\(\s*\?", t.text)]
+        fresh = self.empty() and self.before(start).role in ("sense-number", "pos", "etymology", "headword", "compound")
+        ready = not fresh and (self.is_verb() or self.sense.gloss or self.sense.crossreferences
+                               or len(self.entry.senses) > 1)
+        content = [t for t in content if t.kind != "PAR"] or content
+        likely = [t for t in content if t.kind == "WRD" and self.formlike(t.text)]
+        listed = self.is_verb() and self.entry.forms and len(likely) > 1 and \
+            len(content) == sum(t.kind == "COM" for t in words) + 1 and \
+            all(t.kind == "WRD" and self.hindi[unbroken(t.text)] < 4 for t in content)
+        if ready and content and (len(likely) == len(content) or listed):
+            stop = self.read_forms(start, [], end if listed else 0)
+            return self.classify(stop, end) if stop < end else stop
+        if self.is_verb():
+            # "… करना पवेज्जइ (…)": the full stop between definition and form was lost.
+            tail = len(words)
+            while tail > 1 and words[tail - 1].kind in ("WRD", "COM") and (
+                    words[tail - 1].kind == "COM" or (
+                        self.formlike(words[tail - 1].text)
+                        and self.hindi[unbroken(words[tail - 1].text)] == 0
+                        and similarity(unbroken(words[tail - 1].text), self.entry.natives[0]) >= 0.6)):
+                tail -= 1
+            while tail < len(words) and words[tail].kind == "COM":
+                tail += 1
+            if tail < len(words) and words[tail - 1].text.endswith(("ना", "ना,", ",")):
+                cut = self.tokens.index(words[tail])
+                self.add_gloss(start, cut)
+                self.last = None
+                return max(end, self.read_forms(cut, []))
+        self.add_gloss(start, end)
+        return end
+
+    def add_gloss(self, start, end):
+        text = tidy(self.render(start, end), self.hindi)
+        if re.fullmatch(rf"[{DEV}]+ ?= ?[{DEV}]+", text):
+            self.use(start, end, "crossreference")
+            self.sense.crossreferences.append("देखो " + re.sub(r" ?= ?", " = ", text))
+            self.entry.issues.append("cross-reference-without-its-word")
+            self.last = ("see", None)
+            return
+        self.use(start, end, "gloss")
+        if not text:
+            return
+        self.last = ("gloss", None)
+        if self.enumerating and self.kind(start) == "NUM":
+            self.sense.enumeration.append(text)
+            return
+        if self.sense.gloss and self.before(start).kind == "DAN":
+            sense = self.sense
+            sense.cuts.append((len(sense.gloss), len(sense.quotes), len(sense.crossreferences),
+                               len(sense.references)))
+        self.sense.gloss.append(text)
+
+
+FINITE = re.compile(
+    r"(?:[इईए]|[ंन]्?ति|ंती|ति|दि|दे|[िे]?सि|से|[ािे]मि|म्मि|म्हि|मो|मु|हि|हु|[ेअ]?ह|उ|तु|न्तु|ज्जा?|ज्जा?सि|"
+    r"ज्जए|त्था|त्थ|ंसु|िंसु|सु|ही|ीअ|हीअ|स्सं|हिइ|हिंति|ऊण|ऊणं|उं|त्ता|त्ताणं|त्तु|न्त|ंत|माण|िअ|िय|व्व|णिज्ज)$")
+
+
+def akshara_onset(text):
+    """The consonants before the first vowel sign, or the first vowel letter."""
+    match = re.match(r"(?:[क-ह]़?्)*[क-ह]़?|[अ-औ]", text)
+    return match.group() if match else ""
+
+
+def first_akshara(text):
+    match = re.match(r"(?:[क-ह]़?्)*[क-ह]़?[ािीुूृेैोौ]?|[अ-औ]", text)
+    return match.group() if match else text[:1]
+
+
+def expand(base, element, tags=(), etyma=()):
+    """Write out °X. The mark stands for the headword, or for all of it that X does not repeat."""
+    base = base.strip("°")
+    body = element.strip("°").replace("°", "")
+    if len(base) > 2 and body.startswith(base):
+        return body  # printed in full after all
+    if body.startswith(("।", "|")):
+        body = "ा" + body[1:]
+    if body[:1] in MATRAS:
+        if base[-1:] in MATRAS:
+            return base[:-1] + body
+        if base[-1:] == "अ":
+            return base[:-1] + "आ" + body[1:] if body[0] == "ा" else ""
+        return base + body if base[-1:] in CONSONANTS else ""
+    return base + body
+
+
+def abbreviated(bases, element, etyma=()):
+    """°री after कुमार: an ending that repeats the last consonant of the word it completes."""
+    bases = [bases] if isinstance(bases, str) else bases
+    return next(filter(None, (complete(base.strip("°"), element, etyma) for base in bases)), "")
+
+
+def complete(base, element, etyma=()):
+    body = element.strip("°").replace("°", "")
+    if body.startswith(base):
+        return body
+    if body.startswith(("।", "|")) or body[:1] in MATRAS:
+        return expand(base, element)
+    if base[-1:] in ("अ", "ग", "य") and (re.fullmatch(r"[गयक][ािीुू]?", body) or body in ("आ", "ई")):
+        # the suffix -ka: °अ, °ग, °य and their feminines
+        return base[:-1] + ("ा" if body == "आ" and base[-2:-1] in CONSONANTS else body)
+    if body in ("णी", "णि") and re.search(r"[इिउु]$", base):
+        return base + body  # stems in -in: कामि, कामिणी
+    if body == "ई" or body == "वी" and base.endswith("ु") or \
+            body == "सी" and any(re.search("यस्?$", e) for e in etyma):
+        return base + body  # लहु, लहुई, लहुवी; पेअ [प्रेयस्], पेअसी
+    onset = akshara_onset(body)
+    for start in dict.fromkeys([onset, re.sub(r"^([क-ह])्(?=\1)", "", onset)] if onset else []):
+        at = base.rfind(start)
+        if at > 0 and base[at - 1] != "्" and (
+                body.startswith(base[at:])
+                or len(re.findall(r"[क-ह](?!्)|[अ-औ]", base[at:])) <= 2 + (start in VOWELS)):
+            return base[:at] + body
+    return ""
+
+
+def root(text):
+    """The equivalent of a verb: every root in it that ends in a consonant has its virama."""
+    if "=" in text or text.startswith("दे"):
+        return text
+    return re.sub(r"(?<![क-ह])(?:अव|अप|उप|प्र)(?=,)|(?<=[क-ह])(?= ?(?:,|$))",
+                  lambda m: m.group() or "्", text)
+
+
+def join_break(match, hindi):
+    left, right = match.group(1), match.group(2)
+    joined, hyphened = hindi[left + right], hindi[left + "-" + right]
+    if joined or hyphened:
+        return left + right if joined >= hyphened else left + "-" + right
+    if hindi[left] > 2 and hindi[right] > 2 and len(left) > 1 and len(right) > 1:
+        return left + "-" + right
+    return left + right
+
+
+def tidy(text, hindi=None):
+    """A definition as one line: page-break hyphens resolved, stray edge punctuation removed."""
+    if hindi is not None:
+        text = re.sub(rf"([{DEV}]+)- ([{DEV}]+)", lambda m: join_break(m, hindi), text)
+        text = without_false_anusvara(text)
+    text = re.sub(r"\s+([,;:।)\]])", r"\1", text)
+    text = re.sub(r"([(\[])\s+", r"\1", text)
+    text = re.sub(r"\s+-(?=\S)", "-", text)
+    text = re.sub(r"['‘’]\s*([^'‘’]*?)\s*['‘’]", r"'\1'", text)
+    if text.count("(") != text.count(")"):
+        text = re.sub(r"\((?![^()]*\))|(?<!\()(?:(?<=^)|(?<=[^()]))\)(?=[^()]*$)", " ", text) \
+            if text.count(")") > text.count("(") else re.sub(r"\((?![^()]*\))", " ", text)
+    return re.sub(r"\s+", " ", text).strip(" ,;:।.—–-|")
+
+
+def quoted(text):
+    text = re.sub(rf"([{DEV}]+)- ([{DEV}]+)", r"\1\2", text)
+    text = text.strip(" '‘’“”\"|")
+    text = re.sub(r"\s+([,;:।)])", r"\1", text).strip(" ,;")
+    return f"'{text}'" if text else ""
