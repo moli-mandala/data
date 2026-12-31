@@ -811,8 +811,19 @@ def split_forms(value):
 
 
 def split_alternatives(value):
-    """Split slash alternatives, but preserve slashes inside parentheses."""
-    return [piece.strip() for piece in re.split(r"/(?![^()]*\))", value)]
+    """Split slash alternatives, but preserve slashes inside parentheses.
+
+    In a phrase the slash can stand for one word only: ``bala key/gey`` is *bala key* or *bala gey*,
+    ``arm/aṛm nay`` *arm nay* or *aṛm nay*.
+    """
+    pieces = [piece.strip() for piece in re.split(r"/(?![^()]*\))", value)]
+    if len({len(re.sub(r"\([^()]*\)", "", piece).split()) for piece in pieces if piece}) < 2:
+        return pieces
+    phrases = [""]
+    for part in re.findall(r"(?:\([^()]*\)|[^\s()])+", re.sub(r"\s*/\s*(?![^()]*\))", "/", value)):
+        words = re.split(r"/(?![^()]*\))", part)
+        phrases = [f"{phrase} {word}".strip() for phrase in phrases for word in words]
+    return phrases
 
 
 def propagate_shared_glosses(rows, fallback=""):

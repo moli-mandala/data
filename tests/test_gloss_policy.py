@@ -31,5 +31,15 @@ def test_quotation_marks_around_the_whole_meaning_go():
     assert unquoted("“that” or “this”") == "“that” or “this”"
 
 
+def test_marks_with_nothing_on_one_side_go():
+    assert public_gloss("; moat", "dedr") == "moat"
+    assert public_gloss("before,", "ghatage-kasargod1970") == "before"
+    assert public_gloss("1) tape-recorder;; 2) typewriter", "woods2019halbi") == "1) tape-recorder; 2) typewriter"
+    assert public_gloss("to throw, <i>āsār</i>; , <i>āsāre kani</i>", "CDIAL") == "to throw, <i>āsār</i>; <i>āsāre kani</i>"
+    assert public_gloss("कोई, , दूसरा", "sheth1923") == "कोई, दूसरा"
+    # the end of an entity is no semicolon
+    assert public_gloss("sound of a drum &lt;, x &gt;", "x") == "sound of a drum &lt;, x &gt;"
+
+
 def test_name_of_is_written_out():
     assert public_gloss("dwarf 2. N. of Vishnu", "uchida-rajapurohit2018") == "dwarf 2. name of Vishnu"

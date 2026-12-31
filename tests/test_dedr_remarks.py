@@ -30,8 +30,8 @@ def word(rows):
     """``word("d474", "Tam", "iruvar")`` gives (meaning, note, origin, tags) of its first row."""
     found = {}
     for row in rows:
-        found.setdefault((row[1], row[0], row[2]), (row[3], row[6], row[9], row[14]))
-    return lambda *key: found.get(key)
+        found.setdefault((row[1], row[0], normalize("NFC", row[2])), (row[3], row[6], row[9], row[14]))
+    return lambda entry, language, form: found.get((entry, language, normalize("NFC", form)))
 
 
 # ---- remarks.py: what is meaning and what is a remark -------------------------------------------
@@ -131,6 +131,25 @@ def test_line_ends_and_length_marks_of_the_digital_text():
         "<b>riˀ-</b>, <b>muˀeṭ</b> we; <b>aˀ</b> to")
 
 
+def test_letters_that_the_digital_text_sets_in_a_font_of_its_own():
+    assert repaired_page(1, "<b>ka<at>Q</at>x, n<at>E</at>ñjəla, ma\u00b7<at>D</at>i<at>G</at>a, poζm</b>") == (
+        "<b>kaθx, nɛñjəla, ma\u0387δiγa, poz̡m</b>")
+    # a small capital in the words of the Gowda, but not in names and not in English
+    assert repaired_page(1, "(Gowda) <b>am E, oṇikE</b> ELM <b>Eṟama</b>") == (
+        "(Gowda) <b>amɛ, oṇikɛ</b> ELM <b>Eṟama</b>")
+
+
+def test_a_slash_inside_a_phrase_stands_for_one_word():
+    split = markup.split_alternatives
+    assert split("bala key/gey") == ["bala key", "bala gey"]
+    assert split("arm/aṛm nay") == ["arm nay", "aṛm nay"]
+    assert split("köṇ/köṇïl ïn- (ïḏ-)") == ["köṇ ïn- (ïḏ-)", "köṇïl ïn- (ïḏ-)"]
+    # whole words, phrases and stems stay as they are
+    assert split("gedi/ gelu/gellu (gedd-)") == ["gedi", "gelu", "gellu (gedd-)"]
+    assert split("a esi/b esi") == ["a esi", "b esi"]
+    assert split("ōṛ- (pl. ōḍ/ōṇ gu)") == ["ōṛ- (pl. ōḍ/ōṇ gu)"]
+
+
 def test_comments_of_the_editors_are_cut_from_the_article():
     entry = "<b><i>Ta.</i> eli</b> rat. For <b>orli/urli</b>, see 994. DED 1."
     assert "orli" not in markup.cut_comments(entry)
@@ -186,6 +205,24 @@ def test_articles_that_the_website_lacks_are_put_back():
     # a loan is said of its own language only: Gadaba manḍa has just "id."
     (("d4673", "Kolami", "menekṭi"), ("wrist", "", "from Marathi", "loanword")),
     (("d4673", "pottangi", "manḍa"), ("wrist", "P.", "", "")),
+    # ... and of the last word before it: Toda püs̱y is not from Badaga huli, üly is
+    (("d4307", "Toda", "püs̱y"), ("tiger", "", "", "")),
+    (("d4307", "Toda", "üly"), ("tiger", "", "from Badaga huli", "loanword")),
+    (("d378", "Kannada", "āri-varal"), ("hailstone", "", "< paral", "")),
+    # lines, labels and letters that the digital text lacks or gets wrong and the printed book has
+    (("d2107", "Tam", "koppuḷi (-pp-, -tt-)"), ("to gargle", "", "", "")),
+    (("d4366", "Tulu", "būruga"), ("<i>Eriodendron anfractuosum</i>", "", "", "")),
+    (("d198", "Telugu", "araka"), ("a plough with bullocks, etc. complete", "", "", "")),
+    (("d4322", "Kota", "puḷy"), ("sour", "", "", "")),
+    (("d5204", "Kannada", "boguḷu"), ("to bark, cry out", "", "", "")),
+    (("d1989", "tiptur", "kɛppe"), ("temple", "Tipt.", "", "")),
+    (("d4146", "tinn", "poṛaδi"), ("nape", "Tinn.", "", "")),
+    # what the last sentence of an article says of some of its words
+    (("d2240", "Telugu", "kōlamu"),
+     ("a dance, dancing", 'B.; or with <a data-entry="d2237">DEDR 2237</a> Tamil kōl', "", "uncertain")),
+    (("d2206", "Mal", "gōṣṭhi"), ("grimaces, pranks", "", "perhaps from Sanskrit", "loanword uncertain")),
+    # a phrase with a slash
+    (("d5276", "Kannada", "bala gey"), ("right hand", "", "", "")),
     # dialects: Salur is not plain Gadaba, and a word may belong to a dialect named inside a list
     (("d4186", "salur", "piy- (piṭ-)"), ("to live", "S.3", "", "")),
     (("d1080", "Kuwi", "kākhali"), ("to laugh", "F.", "", "")),

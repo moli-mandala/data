@@ -127,7 +127,8 @@ dedupe_by_meaning: true` folds a word that its source lists several times with o
 
 The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
 takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose
-the whole meaning and writes `N. of` out as "name of".
+the whole meaning as well as commas and semicolons that nothing follows ("before,", "; moat"), and
+writes `N. of` out as "name of".
 
 For raw data files that list lemmata, the columns are:
 1. Language ID
@@ -313,14 +314,22 @@ links), an origin such as "(< Te.)" to Etymology, and a question mark before a w
 form and is no tag of the word, and an informant whose dialect is known gives the word to that
 dialect. A word without a printed meaning shares that of the word after it, as the book means it,
 but a derived form (feminine, causative, plural action, adjective) takes the meaning of its base
-and says so in its notes; "X = Y" takes the meaning of Y.
+and says so in its notes; "X = Y" takes the meaning of Y. An origin between the last word of a list
+and the meaning ("püs̱y, üly (< Badaga huli) id.") is that of the last word only. A slash inside a
+phrase stands for one of its words: "bala key/gey" is *bala key* and *bala gey*.
 
 Slips in single articles are corrected in `data/dedr/markup-repairs.csv` (`Entry`, `Old`, `New`,
 `Reason`; the length mark is written `·`). The import stops if a row does not match its article. The
-table also restores the lines that the website lacks: the second printed line of about 50 short
+table also restores the lines that the website lacks: the second printed line of about 60 short
 articles, and the entries 1119, 3993, 4055 and 4453. They come from the SQL copy of 2013 named
-above, which has no appendix, no entry 372 and no italics. `python data/dedr/audit.py --seed N
---count 20` prints random articles beside the rows that they gave.
+above, which has no appendix, no entry 372 and no italics, and from the printed book
+(<https://archive.org/details/bmshri.dravidianetymolo0000tbur_x1f5>; page *p* is image *p* + 45).
+Its word index lists every word by language and entry, which checks the language labels: the text
+of the book itself prints "Ta." over Telugu *vrālu* (5495). The website sets some letters in a font
+of its own, so `restore_letters` in `abbrevs.py` writes θ for its `Q`, ɛ for `E`, δ for `D`, γ for
+`G` and z̡ for `ζ`. `python data/dedr/audit.py --seed N --count 20` prints random articles beside
+the rows that they gave. After a change of the page text run `data/cross_family.py --install` and
+then `data.dedr.entry_texts --install`.
 
 DEDR article prose is preserved separately from that reflex inventory. Run
 `python -m data.dedr.entry_texts` for a dry run or add `--install` to regenerate

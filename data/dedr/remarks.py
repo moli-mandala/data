@@ -131,7 +131,7 @@ def _origin(plain):
 def split_remarks(gloss):
     """Return ``(meaning, notes, origins, tags)`` of one printed definition."""
     notes, origins, tags = [], [], []
-    text = OLD_NUMBERS.sub("", gloss.replace("<at>Q</at>", "θ"))
+    text = OLD_NUMBERS.sub("", gloss)
     text = re.sub(r"</?(?:at|super|c|div|xref)(?:=[^<>]*)?>", "", text)
 
     def sort(part):

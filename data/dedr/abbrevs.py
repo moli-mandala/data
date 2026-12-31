@@ -1,4 +1,5 @@
 import csv
+import re
 from pathlib import Path
 
 fixes = [
@@ -6,12 +7,6 @@ fixes = [
     'Panj.', 'OMar.', 'Pali', 'H.', 'Apabhraṃśa', 'Guj.',
     'O.', 'Or.', 'Nahali', 'Mar.', 'Beng.', 'Halbi', 'Nep.', 'Ta.', 'Sgh.'
 ]
-
-# Entries with an unclosed initial ``<b>`` tag, which makes the first language's English definition
-# look like more comma-separated headwords: the exact start of the definition in the published text.
-shared_gloss_boundaries = {
-    '1347': 'bonduc nut',
-}
 
 # Exact replacements in an entry section's HTML, applied after ``repair_botanical_markup`` and
 # before the language labels are read (so a repair can restore a lost label). parse.py fails if
@@ -30,15 +25,13 @@ source_markup_repairs = {
               'father of Ar̤āṉ; <b>āntai</b> father of Ātaṉ; <b>pur̤āntai</b> father of '
               'Pur̤āṉ. <b><i>Ma.</i> tanta</b>')],
     # Toda women's names that attest the form glossed: "murx, in woman's name Piḷymurx".
-    '3268': [("in woman's name <b>Sici\u0387z</b>, (also known as <b>Tici\u0387ζ</b>,",
-              "in woman's name Sici\u0387z, (also known as Tici\u0387ζ,")],
+    '3268': [("in woman's name <b>Sici\u0387z</b>, (also known as <b>Tici\u0387z̡</b>,",
+              "in woman's name Sici\u0387z, (also known as Tici\u0387z̡,")],
     '4979': [("in woman's name <b>Piḷymurx (piḷy</b> silver,",
               "in woman's name Piḷymurx (piḷy silver,")],
     '4198': [('title of <b>Veḷḷāḷa</b> caste', 'title of Veḷḷāḷa caste')],
     '5545': [('a person of <b>Vēḷāḷa</b> caste', 'a person of Vēḷāḷa caste')],
     'a18': [('a class of <b>Mārān</b> Sūdras', 'a class of Mārān Sūdras')],
-    # DSAL lost part of the gloss and left the end of a plant name among the forms.
-    '1347': [(', bonducella), bonduc nut', ', bonduc nut')],
     # The Brahui paradigm is cut by three stray bold tags, and the cross-reference "(for ēt-, see
     # 872 Ma. ēkuka)" is bold together with the next lemma.
     '3098': [('<b><i>Br.</i> tining (tir-, <i>neg.</i> ti-, <i>present</i> ēt-</b> [dial. '
@@ -68,8 +61,8 @@ source_markup_repairs = {
     # "modern names Errayya, Erramma (MBE 1978, p. 355)": the gloss precedes the two names.
     '865': [('modern names <b>Errayya, Erramma</b> (MBE 1978, p. 355)',
              '<b>Errayya, Erramma</b> modern names (MBE 1978, p. 355)')],
-    # Toda t/θ (DSAL <at>Q</at>) alternation inside one word, "teṣ t/θwï·ṟ" (cf. twï·ṟ, 2897).
-    '3245': [('<b>teṣ t/<at>Q</at>wï\u0387ṟ</b>', '<b>teṣ twï\u0387ṟ/teṣ <at>Q</at>wï\u0387ṟ</b>')],
+    # Toda t/θ alternation inside one word, "teṣ t/θwï·ṟ" (cf. twï·ṟ, 2897).
+    '3245': [('<b>teṣ t/θwï\u0387ṟ</b>', '<b>teṣ twï\u0387ṟ/teṣ θwï\u0387ṟ</b>')],
     # Capital I for l: Pengo lēkiŋ (pl.), cf. Kui vlēka.
     '5557': [('<b><i>Pe.</i> Iēkiŋ', '<b><i>Pe.</i> lēkiŋ')],
     # DSAL text drops, restored from SQL (as for 2399 below). 421: "muṭ-caṅku mistletoe berry
@@ -81,17 +74,16 @@ source_markup_repairs = {
     '1737': [('kuppai-mēṉi <i>Acalypha indica</i> kuppe-giḍa</b> id.',
               'kuppai-mēṉi</b> Indian acalypha, <i>Acalypha indica</i>. <b><i>Ma.</i> kuppa-mēni</b> '
               'id. <b><i>Ka.</i> kuppe, kuppe-giḍa</b> id.')],
-    # 1077: SQL has "kakadg, peṇ gakadg Pogostemon speciosum; am gakadg Plectranthus macraei";
-    # am gakadg is "our k.", ka·ṛ gakadg "jungle k.".
+    # 1077: the book has "kakadg, peṇ gakadg Pogostemon speciosum (the latter 'female k.'); am gakadg".
     '1077': [("<b><i>Ko.</i> kakadg, peṇ gakadg <i>Pogostemon <i>Plectranthus macraei</i></i></b>"
               "<i> ('our k.'); <b>ka\u0387ṛ gakadg</b> <i><b>Pl. nepetaefolius</b></i> ('jungle k.'). "
-              "<b><i>To.</i> kaka<at>Q</at>x <i>Pogostemon speciosum.</i></b>",
-              "<b><i>Ko.</i> kakadg, peṇ gakadg</b> <i>Pogostemon speciosum</i>; <b>am gakadg</b> "
-              "<i>Plectranthus macraei</i> ('our k.'); <b>ka\u0387ṛ gakadg</b> <i>Pl. nepetaefolius</i> "
-              "('jungle k.'). <b><i>To.</i> kaka<at>Q</at>x</b> <i>Pogostemon speciosum.</i>")],
-    # 2665: SQL has "cuṇṭai Solanum torvum; S. verbascifolium" and "Ma. cuṇṭa".
+              "<b><i>To.</i> kakaθx <i>Pogostemon speciosum.</i></b> </i><i>",
+              "<b><i>Ko.</i> kakadg</b> <i>Pogostemon speciosum</i>; <b>peṇ gakadg</b> id. ('female k.'); "
+              "<b>am gakadg</b> <i>Plectranthus macraei</i> ('our k.'); <b>ka\u0387ṛ gakadg</b> "
+              "<i>Pl. nepetaefolius</i> ('jungle k.'). <b><i>To.</i> kakaθx</b> <i>Pogostemon speciosum</i>.")],
+    # 2665: the book has "cuṇṭai Solanum torvum; S. verbascifolium; Indian tree potato. Ma. cuṇṭa".
     '2665': [('<b><i>Ta.</i> cuṇṭai <i>Solanum torvum; S. <i>S. pubescens. Ko.</i> <b>ciḍ muḷ</b>',
-              '<b><i>Ta.</i> cuṇṭai</b> <i>Solanum torvum; S. verbascifolium</i>. '
+              '<b><i>Ta.</i> cuṇṭai</b> <i>Solanum torvum; S. verbascifolium</i>; Indian tree potato. '
               '<b><i>Ma.</i> cuṇṭa</b> <i>S. pubescens</i>. <b><i>Ko.</i> ciḍ muḷ</b>')],
     # 3112: SQL has "taviṭṭu-kkoyyā, taviṭṭu-cceṭi, taviṭṭu-ppar̤am hill guava,"; the binomial is
     # implied by Kannada's abbreviated R. tomentosa.
@@ -140,13 +132,27 @@ page_repairs = {
 }
 
 
+# Letters that DSAL sets in a font of its own: To. ka<at>Q</at>x is kaθx in the book, Ka. (Hal.)
+# n<at>E</at>ñjəla nɛñjəla, Badaga ma·<at>D</at>i<at>G</at>a ma·δiγa; and the Greek word at 3414.
+special_letters = {'Q': 'θ', 'E': 'ɛ', 'D': 'δ', 'G': 'γ', 'TRA/PPAGA': 'τράππαγα'}
+
+
+def restore_letters(html):
+    """Letters of the book for those that DSAL typed in their place."""
+    html = re.sub(r'<at>(.*?)</at>', lambda sign: special_letters.get(sign[1], sign[1]), html)
+    # Emeneau's z with a hook, as in To. poz̡m; the length mark, typed in two ways; and the small capital
+    # in Kannada (Gowda) amE, oṇikE, which stands for the open e of Tu. amè.
+    html = html.replace('ζ', 'z̡').replace('\u00b7', '\u0387')
+    return re.sub(r'\(Gowda\)\s*<b>[^<]*', lambda words: re.sub(' ?E', 'ɛ', words[0]), html)
+
+
 def repaired_page(number, html):
-    """The HTML of a page of the dictionary with its missing articles."""
+    """The HTML of a page of the dictionary with its missing articles and its special letters."""
     for old, new in page_repairs.get(number, ()):
         if html.count(old) != 1:
             raise ValueError(f'page {number}: {old!r} is not there exactly once')
         html = html.replace(old, new)
-    return html
+    return restore_letters(html)
 
 
 # Genus names shorter than eight letters that the source sets alone in bold italics

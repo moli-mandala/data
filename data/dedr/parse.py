@@ -20,7 +20,7 @@ from enum import Enum
 from tqdm import tqdm
 
 from abbrevs import (
-    abbrevs, dialects, replacements, fixes, shared_gloss_boundaries, entry_initial_glosses,
+    abbrevs, dialects, replacements, fixes, entry_initial_glosses,
     shared_section_glosses, source_markup_repairs, latin_genera, repaired_page,
     website_number_corrections,
 )
@@ -340,9 +340,6 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                     if lang == 'OIA':
                         continue
                     span[1] = mark_unbolded_gender_forms(span[1].strip())
-                    boundary = shared_gloss_boundaries.get(str(number))
-                    if boundary and f', {boundary}' in span[1]:
-                        span[1] = span[1].replace(f', {boundary}', f'</b> {boundary}', 1)
                     span[1] = close_compact_run(mark_unbolded_compact_forms(span[1]))
                     span[1] = detach_inline_latin_glosses(span[1], abbrevs, latin_genera)
 
@@ -490,6 +487,7 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                             '',  # the remarks that follow its meaning
                             derived[:2] if derived and rows else None,  # "feminine" of the word before it
                             bool(re.fullmatch(r'\s*(?:\([^()]*\)\s*)?,\s*(?:\([^()]*\)\s*)*', printed)),  # a list goes on
+                            None,  # tags of an origin that is told of the last word only
                         ]
                         # "<i>caus.</i> (S.) <b>tih-</b>, (Ph.) <b>tihtānā</b> to feed" labels both
                         if rows and rows[-1][18] and rows[-1][19] and not derived:
@@ -550,7 +548,7 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                         # "cuvar, cevar (coll.), civar wall": the words share the meaning that
                         # follows, and the bracket belongs to the word.
                         listed = re.fullmatch(r'(\((?!<i>Voc)[^()]*\))\s*,\s*', row[3])
-                        if listed and row is not rows[-1]:
+                        if listed and row is not rows[-1] and not split_remarks(listed[1])[2]:
                             row[2], row[3] = f'{row[2]} {listed[1]}', ''
                             if row[15]:
                                 form, form_tags = row[15][-1]
@@ -560,8 +558,13 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                         row[3] = trim(re.sub(r' {2,}', ' ', row[3])).lstrip(') ')
                         remark, row[3] = take_word_remarks(row[3])
                         row[16] = f'{row[16]} {remark}'.strip()
+                        # "püs̱y, üly (< Badaga huli) id." is about the last word, "a, b id. (< Skt.)" about both
+                        before = re.match(r'\((?:[^()]|\([^()]*\))*\)', row[3])
+                        of_one = bool(before and split_remarks(before[0])[2])
                         row[3], remarks, origins, remark_tags = split_remarks(row[3])
                         row[17], row[9] = '; '.join(remarks), '; '.join(origins)
+                        if of_one:
+                            row[20] = [tag for tag in remark_tags if tag not in row[14].split()]
                         row[14] = " ".join(dict.fromkeys(row[14].split() + remark_tags))
                         # "(&lt; rāk-p-; rākt-) to rub", "(j = dz) id."
                         remark, row[3] = take_word_remarks(row[3], before_idem=True)
@@ -601,8 +604,10 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                             for later in rows[pos + 1:]:
                                 if later[3]:
                                     row[3] = later[3]
-                                    row[9] = row[9] or later[9]
                                     row[17] = row[17] or later[17]
+                                    if later[20] is not None:
+                                        break
+                                    row[9] = row[9] or later[9]
                                     shared = [tag for tag in later[14].split() if tag in ('loanword', 'uncertain')]
                                     row[14] = " ".join(dict.fromkeys(row[14].split() + shared))
                                     break
@@ -633,6 +638,9 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                                 new_row = row[::]
                                 new_row[0] = dial
                                 new_row[7] = ';'.join(dict.fromkeys(filter(None, [row[7], *dial_refs])))
+                                if row[20] is not None and place < len(forms):
+                                    new_row[9] = ''
+                                    new_row[14] = " ".join(tag for tag in row[14].split() if tag not in row[20])
                                 new_row[14] = " ".join(
                                     dict.fromkeys(new_row[14].split() + form_tags)
                                 )
