@@ -4,13 +4,13 @@ John Peterson, "A Kharia-English Lexicon", *Himalayan Linguistics Archive* 5 (20
 
 ## How it was read
 
-The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns in order and uses the fonts to tell headwords, phrases, raised glottal stops and homonym numbers apart. `repairs.tsv` rewrites 160 entries whose definition mixes the meaning with discussion or cannot be split by rule. Printed page 1 is page 16 of the file.
+The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns in order and uses the fonts to tell headwords, phrases, raised glottal stops and homonym numbers apart. `repairs.tsv` rewrites 198 entries whose definition mixes the meaning with discussion or cannot be split by rule. Printed page 1 is page 16 of the file.
 
 ## What is installed
 
-7,397 rows from all 212 pages. Of the 6,754 records, 5,943 are entries or phrases with a meaning. 809 only refer to another entry; they add a variant where the other entry does not already have the form. Two are left out, because one has no headword in print and one has no meaning.
+7,285 rows from all 212 pages. Of the 6,754 records, 5,943 are entries or phrases with a meaning. 809 only refer to another entry; they add a variant where the other entry does not already have the form. Two are left out, because one has no headword in print and one has no meaning.
 
-- **Variants and phrases.** Headwords printed side by side are variants. A phrase listed under a headword is a row of its own that names the headword as its parent.
+- **Variants and phrases.** Headwords printed side by side are variants. A phrase listed under a headword is a row of its own that names the headword as its parent, or its etymon if it is linked to one. A phrase printed under two headwords is one row that cites both pages and names both parents.
 - **Loans.** Peterson's `<` means that a word has a closely related form in the other language and possibly comes from it. These rows say "Probably borrowed; compare …" and have the tag `loanword`. Where he adds a question mark they say "Perhaps …" and have no tag.
 - **Sources.** His sigla are written out in `Notes`: Pinnow 1965a and 1965b, Biligiri 1965, Roy and Roy 1937, Floor et al. 1934, and his own texts.
 - **Not taken over.** Example sentences, the longer comments on grammar (about 210 entries), and the tables on pp. 142–143, whose words have entries of their own.

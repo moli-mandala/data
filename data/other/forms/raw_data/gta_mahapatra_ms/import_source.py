@@ -130,7 +130,7 @@ def explain(note: str) -> tuple[str, str, list[str]]:
         if not re.search(r"\w", piece) or piece in ("M:", "M"):
             continue
         if marker == "??":
-            piece = f"query: {piece}"
+            piece = f"query: {piece}".replace("spellg", "spelling")
         elif " " not in piece and piece not in ENGLISH:
             piece = "cf. " + piece.removeprefix("cf.")
         remarks.append(piece)

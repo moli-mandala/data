@@ -1135,21 +1135,22 @@ markers move to Notes so their internal commas cannot become false forms. The id
 complete audit, deterministic 20-record review, manifest, and offline rebuild
 make the no-OCR import reproducible.
 
-The batch of 2026-12-31 adds the sources below, 53,793 rows in all. Each package in
+The batch of 2026-12-31 adds the sources below, 53,392 rows in all. Each package in
 `data/other/forms/raw_data/` has a README with the edition, licence, exclusions and rebuild
 command, an audit with one line for every source record, and a 20-row sample that was compared
-with the source. The importers share `munda_batch_2026/common.py`.
+with the source. A word that a source lists twice with the same meaning is one row that cites
+both places. The importers share `munda_batch_2026/common.py`.
 
 | Package | Source | Languages | Rows |
 |---|---|---|---:|
-| `munda_lexical_archive_2004` | Donegan and Stampe 2004, *Munda Lexical Archive* | Sora, Korku, Gutob, Juang, Remo | 14,939 |
-| `munda_living_2026` | Living Dictionaries, snapshots of 2026-12-31 | Gutob, Gtaʔ, Ho, Sora, Remo, Santali, Korku | 19,518 |
-| `peterson_kharia_2009` | Peterson 2009, *A Kharia-English Lexicon* | Kharia | 7,397 |
-| `kherwarian_kobayashi_2003` | Kobayashi, Murmu and Osada 2003 | Santali, Mundari, Ho (12 speakers) | 3,523 |
+| `munda_lexical_archive_2004` | Donegan and Stampe 2004, *Munda Lexical Archive* | Sora, Korku, Gutob, Juang, Remo | 14,726 |
+| `munda_living_2026` | Living Dictionaries, snapshots of 2026-12-31 | Gutob, Gtaʔ, Ho, Sora, Remo, Santali, Korku | 19,454 |
+| `peterson_kharia_2009` | Peterson 2009, *A Kharia-English Lexicon* | Kharia | 7,285 |
+| `kherwarian_kobayashi_2003` | Kobayashi, Murmu and Osada 2003 | Santali, Mundari, Ho (12 speakers) | 3,517 |
 | `orissa_munda_2002` | *Linguistic Survey of India: Orissa*, 2002 | eleven word lists | 2,826 |
 | `korku_nagaraja_1999` | Nagaraja 1999, *Korku Language* | Korku | 2,493 |
-| `gta_mahapatra_ms` | Mahapatra, manuscript word list (a–ɖ) | Gtaʔ | 1,308 |
-| `santali_minegishi_murmu_2001` | Minegishi and Murmu 2001, *Santali Basic Lexicon* | Santali | 1,264 |
+| `gta_mahapatra_ms` | Mahapatra, manuscript word list (a–ɖ) | Gtaʔ | 1,304 |
+| `santali_minegishi_murmu_2001` | Minegishi and Murmu 2001, *Santali Basic Lexicon* | Santali | 1,262 |
 | `turi_osada_1991` | Osada 1991, Father Ponette's Turi vocabulary | Turi | 525 |
 
 A word is linked to an etymon only where a source names the connection, and

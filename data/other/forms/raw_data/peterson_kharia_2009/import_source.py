@@ -216,7 +216,7 @@ def tidy(text: str) -> str:
     for printed, meant in SPLIT.items():
         text = text.replace(printed, meant)
     text = text.replace("A C T :", "ACT:").replace("ACTVE", "ACT").replace("ACTIVE:", "ACT:")
-    text = text.replace("HPJ", "HJP").replace("HJP,", "HJPa,")
+    text = text.replace("HPJ", "HJP").replace("HJP,", "HJPa,").replace("::", ":")
     text = re.sub(r"‚([^‚‘’]*)[‘’]", r"‘\1’", text)  # German quotation marks
     text = re.sub(r"(?<=[\s/,(-])’(?=\w[^‘’]*’)", "‘", text)
     text = re.sub(r"(?<=\w)‘(?=s\b)", "’", text)
@@ -243,6 +243,7 @@ def expand(text: str) -> str:
     text = text.replace("R&R", "RR")
     for short, full in SIGLA.items():
         text = re.sub(rf"\b{short}(?=\W|$)", full, text)
+    text = re.sub(rf"\[?\b({TEXTS}), ?(\d+:[^\[\]]*)\]?", r"Peterson 2006, vol. 3: \1, \2", text)
     text = re.sub(r"(\b19\d\d[ab]?): ?(?=\d)", r"\1: ", text)
     for short, full in DONORS.items():
         text = re.sub(rf"(?<![\w.]){re.escape(short)}(?!\w)", full, text)
@@ -305,7 +306,7 @@ def etymology_end(text: str) -> int:
             depth -= 1
         elif not quoted and not depth:
             rest = text[index:]
-            if char == ";" and not re.match(r";\s*(?:S|H|Skt|cf|also)\b", rest):
+            if char == ";" and not re.match(r";\s*(?:(?:S|H|Skt|cf|also)\b|[^\s;:‘(]+ ‘)", rest):
                 return index
             if char == "." and not re.search(r"(?:\b(?:S|H|Skt|Engl?|Port|Cf|cf|v|n|adj|adv|pl|m|f|e\.g|i\.e))$", text[:index]):
                 return index
@@ -353,7 +354,7 @@ def define(body: str) -> dict:
         out["rest"] = match.group(2) or ""
         return out
     text = cut_out(text, r"\s\((Engl?\.|Port\.)\)", out["donors"])
-    text = cut_out(text, r"\(?\b[Ss]ee also ((?:‘[^’]*’|[^.;<()‘’]|\([^()]*\)|\.(?=\s?[a-zʔ])|;(?=\s(?:[^\s;.]*[₀-₉]|[^\s;.]+\.?(?: <|$))))+)\)?\.?", out["see"])
+    text = cut_out(text, r"\(?\b[Ss]ee also ((?:‘[^’]*’|[^.;<()‘’]|\([^()]*\)|\.(?=\s?[a-zʔ])|;(?=\s(?:[^\s;.]*[₀-₉]|[^\s;.]+(?: / [^\s;.]+)?\.?(?: <|$))))+)\)?\.?", out["see"])
     while match := re.search(r"\s*(?<![-−])[-−]?<\s*", text):
         size = etymology_end(text[match.end():])
         donor = text[match.end(): match.end() + size].strip(" .;,")
@@ -415,6 +416,9 @@ def divide(text: str) -> tuple[str, list[str]]:
             if index == 0 or labelled:
                 kept.append(part.rstrip(" ."))
                 continue
+            if re.fullmatch(r"[A-Z][^.!?()]{1,30}!", part) and parts[index - 1].endswith("!"):  # "Go away! Get! Shoo!"
+                kept[-1] += f" {part}"
+                continue
             remark, *more = pieces(part)  # a semicolon after a remark leads back to the senses
             if more and not re.match(r"unknown|gives|\(in|sumaŋ", more[0]):
                 remarks.append(remark)
@@ -436,11 +440,12 @@ def senses(text: str) -> dict:
         chunk = text[start:end]
         label = "" if match is None else re.sub(r"[:\s]", "", match.group("name"))
         voice = {"ACT": "active", "MID": "middle"}.get(label, "")
+        lacking = re.match(r"\s*(?:[-−]\s*(?:;|$)|none\b)", chunk)  # "CAUS:-; very" leads back to the senses
         if voice and re.match(r"\s*[-−]", chunk):
             voice = ""
-        for index, item in enumerate(pieces(chunk)):
+        for index, item in enumerate(pieces(re.sub(r"^\s*none\b", "", chunk) if lacking else chunk)):
             item = item.strip(" .")
-            if "CAUS" in label:
+            if "CAUS" in label and not lacking:
                 kind = "double causative" if label.startswith("DOUB") else "causative"
                 if match.group("no") and index == 0 and re.match(r"/|formations?$|forms?$|given$", item):
                     continue
@@ -462,7 +467,7 @@ def senses(text: str) -> dict:
     return out
 
 
-STEM_LABEL = re.compile(r"^([^\s:‘(]+(?:\([^)]*\))?(?: ?[/,] ?[^\s:]+)?):\s+(?=\S)")
+STEM_LABEL = re.compile(r"^\(?([^\s:‘()]+(?:\([^)]*\))?(?: ?[/,] ?[^\s:]+)?)\)?:\s+(?=\S)")
 
 
 def wording(items: list[str], several: bool) -> str:
@@ -526,7 +531,7 @@ def mend(text: str) -> str:
 def plain(text: str) -> str:
     """A gloss without the lexicon's shorthand."""
     text = expand(text)
-    text = re.sub(r"\bconj\. ?(?:v|pred)\.\s*", "", text)
+    text = re.sub(r"\s*\(see there\)|, see there\b", "", re.sub(r"\bconj\. ?(?:v|pred)\.\s*", "", text))
     text = re.sub(r"\bs\.o\.(?=[’'])", "someone", text)
     text = re.sub(r"\bs\.o\.?(?=\W|$)", "someone", text)
     text = re.sub(r"\bs\.th\.?(?=\W|$)", "something", text)
@@ -632,8 +637,8 @@ def donor_text(donor: str) -> tuple[str, bool]:
     text = re.sub(r"^S$|^Sadni\b", "Sadani", text)
     text = re.sub(r"^Engl?$|^Engl?\b", "English", text)
     text = re.sub(r"^Skt\b", "Sanskrit", text)
-    doubtful = "?" in text
-    text = re.sub(r"\s*(?:\(\?\)|\?)$", "", text) if doubtful else text
+    doubtful = "?" in text.replace("?’", "’")  # ‘when?’ glosses a question word
+    text = re.sub(r"\s*(?:\(\?\)|\?)$|(?<=’)\?(?=;)", "", text) if doubtful else text
     lead = "Perhaps" if doubtful else "Probably"
     if " " not in text or re.fullmatch(r"\w+ ‘[^’]*’", text):
         return f"{lead} from {text}", not doubtful
@@ -699,7 +704,7 @@ def build(lines: list[dict], repairs: dict[tuple[int, str], str]) -> tuple[list[
         notes += remark_notes(remarks, common)
         if parsed["see"]:
             notes.append("see also " + ", ".join(expand(text) for text in parsed["see"]).replace(";", ","))
-        notes = list(dict.fromkeys(map(mend, notes)))
+        notes = [re.sub(r"\bI (?=consulted|questioned)", "Peterson ", note) for note in dict.fromkeys(map(mend, notes))]
         etymology = [(mend(text), loan) for text, loan in map(donor_text, filter(None, parsed["donors"]))]
         tags = ["loanword"] if any(loan for _, loan in etymology) else []
         for pattern, tag in CLASS:
@@ -709,12 +714,16 @@ def build(lines: list[dict], repairs: dict[tuple[int, str], str]) -> tuple[list[
         named = re.fullmatch(r"(?:[A-Z][\wõãɳṣā-]+)(?: (?:(?:of|the|and) )?[A-Z][\w-]+)*", gloss) and not COMMON_NOUN.search(gloss)
         if NAME.search(first_sense) or named:
             tags.append("proper-noun")
-        if re.search(r"meaning (?:un(?:clear|known))|exact meaning unknown|\(\?\)$|\(uncertain\)", gloss):
+        if re.search(r"meaning (?:un(?:clear|known))|exact meaning unknown|\(\?\)(?:[,;]|$)|\(uncertain\)", gloss):
             tags.append("uncertain")
         if "!" in printed and "interj" not in tags:
             tags.append("interj")
         if re.search(r"\bconj\. ?(?:v|pred)\.", parsed["text"]):
             tags.append("conjunct-verb")
+            *_, verb = forms[-1]["form"].split(" ")
+            for form in forms[:-1]:  # "sandeh, sandhe karay": the verb belongs to both spellings
+                if " " not in form["form"] and verb != forms[-1]["form"]:
+                    form["form"] += f" {verb}"
         for index, form in enumerate(forms):
             text = form["form"]
             own = list(tags)

@@ -24,27 +24,27 @@ BATCH = RAW / "munda_batch_2026"
 PACKAGES = {
     "orissa_munda_2002": {"20261231-orissa-munda": (2750, 2826)},
     "turi_osada_1991": {"20261231-osada-turi": (515, 525)},
-    "kherwarian_kobayashi_2003": {"20261231-kobayashi-kherwarian": (3300, 3523)},
+    "kherwarian_kobayashi_2003": {"20261231-kobayashi-kherwarian": (3300, 3517)},
     "korku_nagaraja_1999": {"20261231-nagaraja-korku": (2425, 2493)},
-    "gta_mahapatra_ms": {"20261231-mahapatra-gta": (1345, 1308)},
-    "santali_minegishi_murmu_2001": {"20261231-minegishi-santali": (1266, 1264)},
+    "gta_mahapatra_ms": {"20261231-mahapatra-gta": (1345, 1304)},
+    "santali_minegishi_murmu_2001": {"20261231-minegishi-santali": (1266, 1262)},
     "munda_lexical_archive_2004": {
-        "20261231-donegan-stampe-sora": (7955, 6073),
-        "20261231-donegan-stampe-gutob": (3227, 2558),
-        "20261231-donegan-stampe-korku": (3258, 2913),
-        "20261231-donegan-stampe-juang": (3897, 1948),
-        "20261231-donegan-stampe-remo": (4922, 1447),
+        "20261231-donegan-stampe-sora": (7955, 6000),
+        "20261231-donegan-stampe-gutob": (3227, 2532),
+        "20261231-donegan-stampe-korku": (3258, 2897),
+        "20261231-donegan-stampe-juang": (3898, 1896),
+        "20261231-donegan-stampe-remo": (4922, 1401),
     },
     "munda_living_2026": {
-        "20261231-gutob-living": (13338, 7558),
-        "20261231-gta-living": (6378, 6284),
+        "20261231-gutob-living": (13338, 7518),
+        "20261231-gta-living": (6378, 6279),
         "20261231-remo-living": (5138, 950),
-        "20261231-ho-living": (3029, 2874),
+        "20261231-ho-living": (3029, 2856),
         "20261231-sora-living": (1417, 1303),
-        "20261231-santali-living": (463, 481),
+        "20261231-santali-living": (463, 480),
         "20261231-korku-living": (69, 68),
     },
-    "peterson_kharia_2009": {"20261231-peterson-kharia": (6754, 7397)},
+    "peterson_kharia_2009": {"20261231-peterson-kharia": (6754, 7285)},
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
@@ -134,7 +134,26 @@ def test_text_has_no_open_brackets_or_editors_marks(stem):
                 # An apostrophe is a closing mark too: ‘bachelors’ dormitory’.
                 assert text.count(opening) <= text.count(closing) if closing == "’" else (
                     text.count(opening) == text.count(closing)), (row[10], text)
-            assert not re.search(r"\?\?|``|''|\\|_|=>|HEADWORD|SEE FILE|^[,;.) ]|[,;(]$", text), (row[10], text)
+            assert not re.search(r"\?\?|``|''|\\|_|[<>^{}|]|HEADWORD|SEE FILE|^[,;.) ]|[,;(]$", text), (row[10], text)
+
+
+@pytest.mark.parametrize("stem", STEMS)
+def test_a_word_that_a_source_lists_twice_is_one_row(stem):
+    dialects = [frozenset(tag for tag in row[14].split() if tag.startswith("dialect:")) for row in rows(stem)]
+    seen = Counter((row[0], *row[2:6], heard) for row, heard in zip(rows(stem), dialects))
+    assert not [word for word, times in seen.items() if times > 1]
+
+
+def test_a_repeated_word_cites_both_places():
+    # Peterson has jiyom ajoˀɖ 'die' under ajoˀɖ and under jiyom.
+    die = entry("peterson2009-kharia:p003.09")
+    assert (die[2], die[3], die[7]) == ("jiyom ajoˀɖ", "die", "PKED[p. 3];PKED[p. 87]")
+    assert die[13] == "peterson2009-kharia:p003.07|peterson2009-kharia:p087.22"
+    installed = {row[10] for stem in STEMS for row in rows(stem)}
+    for path in (path for package in PACKAGES for path in (RAW / package).glob("*-audit.jsonl")):
+        for item in sys.modules["common"].read_jsonl(path):
+            assert set(item.get("repeats", {}).values()) <= installed, item["keys"]
+            assert not set(item.get("repeats", {})) & installed, item["keys"]
 
 
 def test_links_rest_on_what_the_sources_say():
@@ -193,6 +212,20 @@ def test_archive_records_are_read_whole():
     assert market[2:4] == ["aT", "market"] and market[9] == "From Desia" and "loanword" in market[14]
 
 
+def test_archive_commentary_goes_into_its_own_fields():
+    # "??" after one word of a comparison doubts that word and does not end the list.
+    assert entry("juang-mla2004:644")[9] == (
+        "Cf. Kharia cʰata, Santali cʰata, Sora sata (?), Bengali cʰata, Santali, Mundari cʰatar, "
+        "Oriya cʰɔta, Sanskrit cʰəttrəkə")
+    # A second sense may stand after the nominal form.
+    assert entry("sora-mla2004:5221")[3] == "to kick like cow or horse; to kick"
+    # English words are not in the archive's letters.
+    assert entry("juang-mla2004:1367")[9] == "Cf. English school"
+    assert entry("gutob-mla2004:54")[6] == "analysis: a-kud"
+    echo = entry("sora-mla2004:14")
+    assert echo[9] == "" and "onomatopoeia" in echo[14]
+
+
 def test_archive_copies_and_known_witnesses_are_not_installed_twice():
     archive = load(RAW / "munda_lexical_archive_2004/import_source.py")
     common = sys.modules["common"]
@@ -223,6 +256,13 @@ def test_peterson_separates_meaning_sources_and_loans():
     assert leave[3] == "leave (itr/tr), miss (a train, etc.); from (postposition)"
     assert leave[6].endswith("‘ask someone to quit (a job, etc.)’")
     assert entry("peterson2009-kharia:p180.19")[3] == "Sembho"
+    # Homonyms keep their own meanings, and remarks stay out of the gloss.
+    assert entry("peterson2009-kharia:p004.06")[3] == "secret"
+    assert entry("peterson2009-kharia:p004.08")[3].startswith("stay, wait")
+    assert entry("peterson2009-kharia:p004.31")[3].startswith("2nd person pro-form")
+    ending = entry("peterson2009-kharia:p075.16")
+    assert ending[3] == "third-person, plural ending of heke"
+    assert ending[6] == "the usual form is hekeki or hekemay; see also heke" and ending[9] == "Probably from Sadani"
 
 
 def test_slips_of_the_digital_copies_are_not_taken_over():

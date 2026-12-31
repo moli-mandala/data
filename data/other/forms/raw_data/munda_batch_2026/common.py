@@ -44,8 +44,10 @@ def close_up(form: str) -> str:
 
 
 def spaced(text: str) -> str:
-    """A space after every comma between two words, unless the text quotes the print."""
-    return text if text.startswith("Printed “") else re.sub(r"(?<=[^\W\d_?]),(?=[^\W\d_])", ", ", text)
+    """A space after every comma between two words, and "etc." with its point, unless the text quotes the print."""
+    if text.startswith("Printed “"):
+        return text
+    return re.sub(r"\betc\b(?!\.)", "etc.", re.sub(r"(?<=[^\W\d_?]),(?=[^\W\d_])", ", ", text))
 
 
 def sha256(path: Path) -> str:
@@ -92,6 +94,89 @@ def optional(form: str) -> list[str]:
     return list(dict.fromkeys(readings))
 
 
+def read_links() -> dict[str, dict]:
+    with (Path(__file__).with_name("links.tsv")).open(encoding="utf-8", newline="") as stream:
+        return {item["Entry_Key"]: item for item in csv.DictReader(stream, delimiter="\t")}
+
+
+def add_news(known: list[str], text: str) -> list[str]:
+    """Add a remark, or put it in the place of one that it repeats with more words; most copies differ in a comma."""
+    words = set(re.findall(r"\w+", text))
+    for number, earlier in enumerate(known):
+        had = set(re.findall(r"\w+", earlier))
+        if words <= had:
+            return known
+        if len(words & had) > len(words) / 2:
+            return [*known[:number], max(earlier, text, key=len), *known[number + 1:]]
+    return [*known, text]
+
+
+def fold(rows: list[list[str]], audit: list[dict]) -> int:
+    """One row for a word that a source lists again with the same meanings; it cites both places.
+
+    The two entries that share the word become one: the first of them, or the one that has an
+    etymon, keeps its headword, and the other forms are its variants.
+    """
+    links, entry_of = read_links(), {item[10]: item[11] or item[10] for item in rows}
+    linked = {entry_of[key] for key in links if key in entry_of}
+    order = {key: (key not in linked, number) for number, key in enumerate(entry_of)}
+    joined = {key: key for key in entry_of.values()}
+
+    def entry(key: str) -> str:
+        while joined[key] != key:
+            key = joined[key]
+        return key
+
+    def identity(item: list[str]) -> tuple | None:
+        senses = {re.sub(r"\W", "", sense.lower()) for sense in re.split(r"[;,]", item[3])} - {""}
+        dialects = {tag for tag in item[14].split() if tag.startswith("dialect:")}
+        return (item[0], item[2], item[4], item[5], frozenset(senses), frozenset(dialects)) if senses else None
+
+    first: dict[tuple, str] = {}
+    again = set()
+    for item in rows:
+        if (same := identity(item)) is None or (earlier := first.setdefault(same, item[10])) == item[10]:
+            continue
+        pair = sorted({entry(entry_of[item[10]]), entry(entry_of[earlier])}, key=order.get)
+        joined[pair[-1]] = pair[0]
+        again.add(pair[0])
+    grown = {entry(key) for key in again}
+    kept: dict[tuple, list[str]] = {}
+    moved: dict[str, str] = {}
+    parents: dict[str, list[str]] = {}
+    for item in sorted(rows, key=lambda item: item[10] != entry(entry_of[item[10]])):  # headwords first
+        base = entry(entry_of[item[10]])
+        if base not in grown:
+            continue
+        parents.setdefault(base, []).extend(filter(None, item[13].split("|")))
+        item[13] = ""
+        item[11] = "" if item[10] == base else base
+        same = kept.setdefault((base, identity(item) or item[10]), item)
+        if same is item:
+            continue
+        moved[item[10]] = same[10]
+        same[7] = ";".join(dict.fromkeys([*same[7].split(";"), *item[7].split(";")]))
+        notes = list(filter(None, same[6].split("; ")))
+        for text in filter(None, item[6].split("; ")):
+            notes = add_news(notes, text)
+        same[6] = "; ".join(notes)
+        same[9] = "; ".join(add_news([same[9]] if same[9] else [], item[9]) if item[9] else [same[9]])
+        same[12] = same[12] or item[12]
+        same[14] = " ".join(dict.fromkeys(f"{same[14]} {item[14]}".split()))
+    rows[:] = [item for item in rows if item[10] not in moved]
+    for item in rows:
+        item[12] = moved.get(item[12], item[12])
+        found = [*item[13].split("|"), *parents.get(item[10], [])]
+        item[13] = "|".join(dict.fromkeys(key for key in (moved.get(key, key) for key in found) if key not in ("", item[10])))
+    for item in audit:
+        if gone := {key: moved[key] for key in item.get("keys", []) if key in moved}:
+            item["keys"] = [key for key in item["keys"] if key not in gone]
+            item["repeats"] = gone
+            if not item["keys"]:
+                item["status"] = "repeat"
+    return len(moved)
+
+
 def link(rows: list[list[str]]) -> int:
     """Give the rows named in ``links.tsv``, and their variants, the etymon that a source ties them to.
 
@@ -100,8 +185,7 @@ def link(rows: list[list[str]]) -> int:
     of Munda 1968 that has this Proto-Kherwarian reconstruction.
     """
     etyma = {item[0]: item for path in ETYMA for item in read_rows(path)}
-    with (Path(__file__).with_name("links.tsv")).open(encoding="utf-8", newline="") as stream:
-        links = {item["Entry_Key"]: item for item in csv.DictReader(stream, delimiter="\t")}
+    links = read_links()
     packages = {item[10].split(":")[0] for item in rows}
     waiting = {key for key in links if key.split(":")[0] in packages}
     linked = 0
@@ -179,6 +263,7 @@ def read_rows(path: Path) -> list[list[str]]:
 def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[dict], *,
            seed: int, inputs: dict, install: bool) -> dict:
     """Validate, then write ``<stem>.csv`` plus ``<name>-{audit.jsonl,manifest.json,sample.json}``."""
+    repeats = fold(rows, audit)
     linked = link(rows)
     check_rows(rows, audit)
     summary = {
@@ -190,6 +275,7 @@ def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[
         "rows_by_language": dict(sorted(Counter(item[0] for item in rows).items())),
         "rows_by_source": dict(sorted(Counter(item[7].split("[", 1)[0] for item in rows).items())),
         "linked_rows": linked,
+        "repeated_words": repeats,
         "variant_rows": sum(bool(item[11]) for item in rows),
         "uncertain_rows": sum("uncertain" in item[14].split() for item in rows),
         "sample_seed": seed,

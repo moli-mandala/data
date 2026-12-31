@@ -195,6 +195,9 @@ def tidy_gloss(gloss: str) -> tuple[str, list[str], str]:
     for old, new in STRANDED:
         turned = re.sub(old, new, turned)
     turned = re.sub(r"^(to (?:be )?)([A-Z])(?=[a-z])", lambda m: m[1] + m[2].lower(), turned)
+    groups = [split_top_level(group, ",") for group in split_top_level(turned, ";")]
+    if any(len(group) > len(set(group)) for group in groups):  # "kick, kick" once its two labels are gone
+        turned = "; ".join(", ".join(dict.fromkeys(group)) for group in groups)
     return turned, [tag for tag in tags if tag], etymology
 
 

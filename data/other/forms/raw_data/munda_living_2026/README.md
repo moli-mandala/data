@@ -8,12 +8,12 @@ Reuse rests on the permission recorded in this repository on 2026-09-27 ("living
 
 | Dictionary | Entries | Read as words | Repeats | Sentences | Without a gloss | Other | Rows |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Gutob | 13,338 | 7,203 | 2,710 | 3,425 | 0 | 0 | 7,558 |
-| Gtaʔ | 6,378 | 6,030 | 142 | 68 | 138 | 0 | 6,284 |
+| Gutob | 13,338 | 7,175 | 2,738 | 3,425 | 0 | 0 | 7,518 |
+| Gtaʔ | 6,378 | 6,027 | 145 | 68 | 138 | 0 | 6,279 |
 | Remo | 5,138 | 946 | 7 | 1,381 | 6 | 2,798 | 950 |
-| Ho | 3,029 | 2,582 | 439 | 5 | 3 | 0 | 2,874 |
+| Ho | 3,029 | 2,578 | 443 | 5 | 3 | 0 | 2,856 |
 | Sora | 1,417 | 1,293 | 20 | 13 | 91 | 0 | 1,303 |
-| Santali | 463 | 458 | 4 | 1 | 0 | 0 | 481 |
+| Santali | 463 | 457 | 5 | 1 | 0 | 0 | 480 |
 | Korku | 69 | 68 | 1 | 0 | 0 | 0 | 68 |
 
 The Bhumij dictionary has only two entries and is left out.
@@ -29,7 +29,7 @@ The Bhumij dictionary has only two entries and is left out.
 
 ## Transcription
 
-The forms are IPA and stay as typed in `Original`, apart from the typing errors listed in `TYPING` and `FORM_REPAIRS`. Where a dictionary gives a separate pronunciation (Ho, Sora, Remo), it is in `Phonemic`. The field of the same name in the Gutob dictionary holds word-by-word glosses instead, and it only serves to recognise sentences there.
+The forms are IPA and stay as typed in `Original`, apart from the typing errors listed in `TYPING` and `FORM_REPAIRS` and spaces beside a hyphen or `=`. Where a dictionary gives a separate pronunciation (Ho, Sora, Remo), it is in `Phonemic`. The field of the same name in the Gutob dictionary holds word-by-word glosses instead, and it only serves to recognise sentences there.
 
 935 entries of the Gtaʔ dictionary have no dialect label. They come from another transcriber, who writes *j* for the affricate that the other entries write as *dʒ*, for example *joŋgukʰoʔɽeʔ* beside *dʒongu koʔɽeʔ* 'purple heron'. The importer gives these entries a `Phonemic` form with *dʒ*.
 

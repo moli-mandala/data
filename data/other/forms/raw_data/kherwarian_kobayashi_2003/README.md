@@ -10,7 +10,7 @@ The tables on pp. 347–364 give 275 nouns in narrow IPA as spoken by three spea
 
 ## What is installed
 
-3,523 rows: 1,415 Santali, 1,147 Mundari and 961 Ho. Fifteen cells are blank in print. A cell with several answers gives several rows.
+3,517 rows: 1,411 Santali, 1,145 Mundari and 961 Ho. Fifteen cells are blank in print. A cell with several answers gives several rows.
 
 Round brackets in the tables hold a sound that the speaker wrote but that was not heard in the recording. In such words the form as heard is the main row, and the full spelling is a variant of it (15 words).
 

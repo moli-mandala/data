@@ -48,7 +48,7 @@ BRACKET = re.compile(r"\s*\[([^\]]*)\](?=\s*\{)")
 # The same with a lost closing quote, and a sense that follows later in the commentary.
 LAME_SENSE = re.compile(r"\s*(?:\{(?P<pos>[^{}]*)\})?\s*``(?P<gloss>[^`]*?)(?:'(?=[.,]?\s*[|@*!{#%]|[.,]?\s*$)|"
                         r"(?=\.\s*(?:[|@!%*#]|Cf)|\.?\s*$))[.,]?")
-LATER_SENSE = re.compile(r"(?<!Nom\. )(?<![>)])\.\s+\{(?P<pos>[A-Z][^{}]*)\}\s*``(?P<gloss>.*?)''")
+LATER_SENSE = re.compile(r"(?<!Nom\. )\.\s+\{(?P<pos>[A-Z][^{}]*)\}\s*``(?P<gloss>.*?)''")
 RECORD_END = re.compile(r"#(\d*)([a-z]?)\.\s*$")
 
 POS = {"N": "noun", "NOUN": "noun", "NB": "noun", "NK": "noun", "NM": "noun", "NW": "noun", "NY": "noun",
@@ -67,7 +67,14 @@ LANGUAGES = {"Kh": "Kharia", "Sa": "Santali", "Mu": "Mundari", "So": "Sora", "Gu
              "Pers": "Persian", "Port": "Portuguese", "Kur": "Kurux", "Malt": "Malto",
              "MuN": "Naguri Mundari", "MuH": "Hasada Mundari", "HoB": "Ho", "KJ": "Kharia-Juang", "IA": "Indo-Aryan"}
 DONOR = re.compile(r"\W*(?:Loan|IA|Des?|Or|O|H|Hi|Hindi|Skt?|B|Engl?|English|Marathi|Tel|Sad|Nep|Pers|"
-                   r"Port|Arabic|Oriya|Desia)\b(?P<doubt>\.?\??)")
+                   r"Port|Arabic|Oriya|Desia)\b\.?\s*(?:\(\?\)|\?)?")
+# "??" that doubts one item of a list and leaves the rest standing: "So.<sata>??, B.<chata>", "Ho<hake>, ??<duba>".
+ITEM_DOUBT = re.compile(r"<[^<>]*>|`[^`]*?'(?!\w)|(?:(?<=[^\s!|*@$({#?])|(?<=[,;] )|(?<= )(?=\?+,)|"
+                        r"(?<=[*$])(?=\?+(?:[A-Z][A-Za-z]{0,3}\.?)?<))\?{2,}(?![?)])(?P<close>(?=[\s,.;:}\]]|$))?")
+COMPARED = re.compile(rf"(?:{'|'.join(sorted(set(LANGUAGES.values()), key=len, reverse=True))}),? \S")
+ONLY_FORMS = re.compile(r"(?:\??<[^<>]*>(?:\([^()?]*\))?(?:\?|\s*\(\?\))?\s*[,;/]?\s*)+\.?")  # a remark that names nothing but forms
+KIND = re.compile(r"(?:(Onom\w*)|Redupl?\w*)\b\W*")  # what kind of word it is, among the comparisons
+INDEX_WORDS = re.compile(r"(?:\^+[\w'-]+[,.;?\s]*)+")  # "^bird." after the gloss, for the archive's own index
 # Queries of the archive's editors about their own layout or analysis, not about form or meaning.
 LAYOUT_QUERY = re.compile(
     r"(?i)subent|example|head\?|split|\bcuts?\b|\bvar|format|anal|pattern|etym|\bid\b|\badd\b|not in de|zap|"
@@ -86,8 +93,10 @@ LABELS = {"NCF": "combining form", "CF": "combining form", "FF": "full form", "C
           "ONOM": "onomatopoeic", "IA": "Indo-Aryan", "NHZ": "N. H. Zide",
           **{word: word.lower() for word in ("VERB", "PREPOSITION", "PLURAL", "SUFFIX", "PARTICLE", "NEGATIVE",
                                              "CONDITIONAL", "PARTICIPLE", "IDIOM")}}
-EDITORIAL = re.compile(r"Phonology:.*|CHECK HEADWORD|SEE FILE.*|; REGEN.*|\[\[NEWLY FETCHED.*|\?* ?phonotactics\b\?*|"
-                       r"but this does not exist otherwise.*|\?assuming .*|\(ND/nd\?\)|\bLDLL\b|"
+PHONOLOGY = re.compile(r"Phonology:[^%]*?(?=%|\?\?[A-Z]|$)")  # sound rules, as "nD ~ ND ~ *N ~ n"
+EDITORIAL = re.compile(r"CHECK HEADWORD|SEE FILE.*|; REGEN.*|\[\[NEWLY FETCHED.*|\?* ?phonotactics\b\?*|"
+                       r"but this does not exist otherwise.*|\?assuming .*|\(ND/nd\?\)|\bLDLL\b|ill\. Elwin.*|"
+                       r"\(latter var\. not hw yet\).*|^(?:An or an|ID)\W*$|"
                        r",? ?\bcf\. \d+[a-z]?(?:(?:, |-)\d+[a-z]?)*\.?\s*$|(?<=cf\. )\d+[a-z]? (?=<)|^analysis\W*$")
 NAME = re.compile(r"(?:man|woman|boy|girl)'s \^?(?:nick)?\^?name|proper name|goddess")  # among the noun phrases, {NP}
 PLACEHOLDERS = {"X", "x", "G", "g", "F", "di"}  # the archive's stand-ins for a missing gloss
@@ -98,7 +107,10 @@ REPAIRS = {
               "<zo~ki>. NB}": "<zo~ki> {NB}", "o?~-Doi>": "o~?-Doi>", "``^armpit. ??recte": "``^armpit''. ??recte",
               "#8720.        ; ": "#8720.\n", "`to not be. !": "`to not be'. !", "cloth, etc.. !<maj": "cloth, etc.'. !<maj",
               "_#V0345": "@V0345", "over'. V0698": "over'. @V0698", "xDMKbefore": "before",
-              "animate N or PRON": "animate noun or pronoun"},
+              "animate N or PRON": "animate noun or pronoun",
+              "??M|F.": "", "!inanimate (k+a~g)": "!inanimate (<k+a~g>)", "{#Bhat. Gender.": "",
+              "!first two inanimate, last two animate": "!<-Di?>, <Di?-ke> inanimate, <-nu-Di?>, <Di?-ke> animate",
+              "*cf. De.<zvai~>": "*De.<zvai~>", "!<bi+ren>": "!<bi-ren>", "*<nOk>(GM)": "*De.<nOk>(GM)"},
     "juang": {"<kaR~a>,H o<kaNa>": "<kaR~a>,<kaNa>", "<sUndArA>(beautiful)": "<sUndArA> `beautiful'", "<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
               "ripe ^fruit. *Kh.": "ripe ^fruit''. *Kh.", "ripe ^fruit [M]. *Kh.": "ripe ^fruit [M]''. *Kh.",
               "``^cooked'?. *H.": "``^cooked''?. *H.", " Syn. 0.": "", "(older than speaker[P],": "(older than speaker) [P],",
@@ -106,10 +118,17 @@ REPAIRS = {
               "in the village'.": "in the village''.", "<biri'd>''. {ADJ} ``prob. ": "<biri'd>. |prob. ", "<dvarA>'": "<dvarA>",
               "_#H.<jvArA>": "Cf. H.<jvArA>", "``??', <lur>(:)'": "``??''", "``??', <luD>(:)'": "``??''",
               "Semantics cf. DED, etc.; ": "", "H. kOa>": "H. <kOa>", "<panO}": "<panO>", ">/-tAm>": "/-tAm>",
-              "leucXryphXs": "leucoryphos", "<dOrPONO>": "<dOrpONO>"},
-    "korku": {"<u<i~ta>": "<ui~ta>", "#16521.o <puri koro>": "<puri koro>", "your parents' curse": "your parents’ curse"},
+              "leucXryphXs": "leucoryphos", "<dOrPONO>": "<dOrpONO>", "Mu., He??<": "Mu., Ho??<", "; B??.<": "; B.??<",
+              "*$Nom. with infix <[Vn]> of <jOg->(:) `to sweep'; So.": "|nominal with infix <[Vn]> of <jOg->(:) `to sweep'. *So.",
+              "+NCF <-luD>(:), <-lur>(:). NCF. `^ear'.": "|NCF <-luD>, <-lur>.", "+NCF <-lur>(:), <-luD>(:).": "|NCF <-lur>, <-luD>.",
+              "!`Sal tree [M]'. ": "", "H. Sk.<svadU>": "H., Sk.<svadU>", "#4790.#?? <sanO": "#4790.\n<sanO",
+              "*$<-rui> `?'; Sa.": "|<-rui> `?'. *Sa.", "*<-rui> `?'; Sa.": "|<-rui> `?'. *Sa.", ", ??-etc.": ", etc.", "*Anal.??; H.": "*H.", "|Anal??.": "|.", "*$I.e. <": "|<"},
+    "korku": {"<u<i~ta>": "<ui~ta>", "<cikha> echo form. ^everywhere.": "<cikha> echo form.",
+              "``to ^bring''. |With <l> mode (see supp. 6). {V2} ``to ^take''. |With <y> mode (see supp. 6).":
+              "``to ^bring (with the l mode); to ^take (with the y mode)''.", "#16521.o <puri koro>": "<puri koro>", "your parents' curse": "your parents’ curse"},
     "remo": {"``^!applied": "``''. !applied", "{ADJ ``": "{ADJ} ``", "<lekhon-kaRi.": "<lekhon-kaRi>.",
-             "hubrsoso/da''": "hubrsoso/da", "<Danay-e). |": "<Danay-e>. |", "?original unclear": "??original unclear"},
+             "hubrsoso/da''": "hubrsoso/da", "<Danay-e). |": "<Danay-e>. |", "?original unclear": "??original unclear", "!L ": "!",
+             "`bird of prey'. ^bird.": "`bird of prey'.", "Eng. <semuk'": "E.g. <semuk'", "*{Des.<penDom>": "*Des.<penDom>", "fishhook' (si'->(B)": "fishhook' (<si'->(B)"},
     "sora": {"{X} ``^squishy''. !ind.": "{IND} ``^squishy''.", "{^for, ^do, to be ^up_to} ``!wegen''": "{X} ``^for, on ^account of (German wegen); to ^do, to be ^up_to''",
              "Prater 197ff., pl. ??(p. 177)": "Prater 197ff., pl. (p. 177)", "ch. 10; 1951: ch. ??)": "ch. 10)",
              "be ^alone_!cf. <AnsOj?,ansojAn>''.": "be ^alone''. Cf. <AnsOj?>, <ansojAn>.", "``to ^amuse. ??ter?": "``to ^amuse''.",
@@ -127,10 +146,20 @@ REPAIRS = {
              "<tAb+b-Da>(My) {V(liJ)} ``id.,": "<tAb+b-Da>(My) {V(liJ)} ``to sink, to be immersed, to drown,",
              "``id., spec. in water": "``to sink something, to immerse, to drown (tr.), spec. in water",
              "made of <s.>": "made of <sun.sun-Ab>", "to ????OCATIVE PARTICLE": "vocative particle??",
-             "2nd pl. <amben>": "2nd pl. (<amben>", "[kAJiD>": "<kAJiD>", "Bil. (am>": "Bil. <am>",
+             "<(God)?s wounds>": "(God)’s wounds", "carry-give-''": "carry-give''", "^carry-^give-''": "^carry-^give''", "2nd pl. <amben>": "2nd pl. (<amben>", "[kAJiD>": "<kAJiD>", "Bil. (am>": "Bil. <am>",
              "{AbmAG-bOj>": "<AbmAG-bOj>", "<D[An]Oj>,d[An]Oj.dOj>": "<D[An]Oj>, <D[An]Oj.DOj>",
              "!(is latter var. @?)??.": "", "!(is <A-mAG> @?; cf. mAG-JEn (?))??.": "",
-             "''. V(liJ) ``": "''. {V(liJ)} ``", "((^edge))": "(^edge)", "((^exchange))": "(^exchange)"},
+             "''. V(liJ) ``": "''. {V(liJ)} ``", "!s[An]Ad-da?.": "!<s[An]Ad-Da>?.",
+             "<jaba> come on!to many, <jai> come on!to one": "<jaba> `come on!' to many, <jai> `come on!' to one",
+             "{V(lay)} (1) ``to hit a target, to strike home, to catch something precisely''; (2) ``(fig.)":
+             "{V(lay)} ``to hit a target, to strike home, to catch something precisely; (fig.)",
+             "{INTERJ} (1) (with question intonation) ``okay?, is that okay?''. (2 ) (with declarative intonation) ``^okay, ^all_right''. !Syn.":
+             "{INTERJ} ``okay?, is that okay? (with question intonation); ^okay, ^all_right (with declarative intonation)''. Syn.",
+             "<jaba> come on! to many, <jai> come on! to one": "<jaba> `come on!' to many, <jai> `come on!' to one",
+             "*<ej> cf. Gu.<ij>? feces": "|<ej> cf. Gu.<ij>? `feces'", "Sa.<a?> bow.": "Sa.<a?> `bow'.",
+             "Kh.<ba?> paddy.": "Kh.<ba?> `paddy'.", "<Er> three?.": "<Er> `three?'.",
+             "<tiD> bird, <OGgEr> male, <amOn-sel>": "<tiD> `bird', <OGgEr> `male', <amOn-sel>",
+             "!nonfinite V or ADV??": "!nonfinite verb or ADV??"},
 }
 
 CONSONANTS = {"D": "ḍ", "T": "ṭ", "R": "ṛ", "N": "ṇ", "L": "ḷ", "G": "ŋ", "J": "ñ", "O": "ɔ", "E": "ɛ",
@@ -156,6 +185,7 @@ def records(name: str) -> list[dict]:
                 raw += line if raw.endswith("-") else " " + line
             for old, new in REPAIRS[name].items():
                 raw = raw.replace(old, new)
+            raw = re.sub(r"\(\((\^[^()]*)\)\)", r"(\1)", raw)  # an added index word
             for piece in re.split(r"(?<=\d\.)(?=[?+]+<)|\n", raw):
                 found.append({"page": lines[0][0], "raw": piece})
             lines.clear()
@@ -213,6 +243,9 @@ def parse(record: dict) -> dict:
 
 def segments(rest: str) -> list[tuple[str, str]]:
     """Commentary as (marker, text); markers inside <forms> and `quotes' do not count."""
+    rest = PHONOLOGY.sub("", rest)
+    rest = ITEM_DOUBT.sub(lambda m: m[0] if m[0][0] in "<`" else
+                          " " * (m.string[m.start() - 1] not in " *$") + "(?)" + " " * (m["close"] is None), rest)
     found, marker, start, index = [], "", 0, 0
     while index < len(rest):
         if rest[index] == "<" and (end := rest.find(">", index)) > 0:
@@ -233,7 +266,7 @@ def segments(rest: str) -> list[tuple[str, str]]:
         elif rest.startswith("{#", index):
             token = "*"
             index += 1
-        elif rest[index] == "*" and fresh and re.match(r"\*[\\^$?~*]*(?:[A-Z]|perh|prob|poss|form|\?)", rest[index:]):
+        elif rest[index] == "*" and fresh and re.match(r"\*[\\^$?~*]*(?:[A-Z]|perh|prob|poss|form|\(?\?)", rest[index:]):
             token = "*"
         elif rest[index] == "@" and re.match(r"@[@*]*[A-Z\d:(.*,?]", rest[index:]):
             token = "@"
@@ -259,6 +292,22 @@ def segments(rest: str) -> list[tuple[str, str]]:
     return [(mark, text.strip()) for mark, text in found if re.search(r"[\w<]", text)]
 
 
+def comparisons(notes: str, etymology: str) -> tuple[str, str, list[str]]:
+    """Some records leave out the asterisk before their comparisons, which then end the notes."""
+    if loan := re.fullmatch(r"(?:(.*); )?([A-Z][\w-]+) loan(\?)?", notes):  # "English loan"
+        return (loan[1] or "", etymology or f"{'Perhaps from' if loan[3] else 'From'} {loan[2]}",
+                ["loanword"] + ["uncertain"] * bool(loan[3]))
+    parts = notes.split("; ")
+    start = len(parts)
+    while start and COMPARED.match(parts[start - 1]):
+        start -= 1
+    listed = "; ".join(parts[start:])
+    words = set(re.findall(r"\w+", listed))
+    if len(words - set(re.findall(r"\w+", etymology))) > len(words) / 2:  # not a copy of the same list
+        etymology = f"{etymology}; {listed}" if etymology else f"Cf. {listed}"
+    return "; ".join(parts[:start]), etymology, []
+
+
 def closed(text: str) -> str:
     """Close a bracket that the archive leaves open, and drop one that nothing opened."""
     kept, awaited = [], []
@@ -275,19 +324,21 @@ def closed(text: str) -> str:
 
 def readable(text: str) -> str:
     """Commentary or gloss text with its forms in Jambu's letters and the archive's markup removed."""
-    text = re.sub(r"(?<=>)Ram\b", " (Ramamurti)", EDITORIAL.sub("", text))
+    text = re.sub(r"(?<=>)Ram\b\.?", " (Ramamurti)", EDITORIAL.sub("", text))
+    text = re.sub(r"\bEngl?\.?\s*((?:\([a-z]+\) ?)?)<([^<>]*)>", r"English \1\2", text)  # not in the archive's letters
     text = re.sub(r"\{[^{}]*\}\s*(?=`)|(?<=>)(?:[A-Z]{1,3}|[A-Z]\d+|My|Mon(?:osi)?)\b|\s*\[[:*]\]", "", text)
     text = re.sub(r"(?<=>)\s*V[A-Z]{1,3}(?:\(-\w+\))?(?=\s+`)", "", text)  # the class of a cited verb
     text = re.sub(r"(?<![\w<>])'([^'`<>]+)'(?!\w)", r"`\1'", text)
     text = re.sub(r"\[([^\[\]]*(?:[a-z][?~]|[a-z]'?[TDRNLGJOEA])[^\[\]]*)\]", lambda m: f"[{letters(m[1])}]", text)
-    text = re.sub(r"[\\^]+([VCK]\d+)", r"Munda Etyma \1", text)
-    text = re.sub(r"(?<![A-Z]\.)\b([A-Z][a-zA-Z]{0,3})\.?(?:\([A-Z]{1,3}\))?(?=\s*[~$?*]*<|\s*[,;`]|\s*\.?\s*$)",
+    text = re.sub(r"[\\^]+([VCK]\d+)", r"Munda Etyma \1", re.sub(r"<\[([^\[\]<>]+)\]>", r"<-\1->", text))
+    text = re.sub(r"(?<![A-Z]\.)\b([A-Z][a-zA-Z]{0,3})\.?(?:\([A-Z]{1,3}\))?"
+                  r"(?=\s*(?:\(\?\)\s*)?(?:[~$?*]*<|[,;`]|\.?\s*$))",
                   lambda m: LANGUAGES.get(m[1], m[0]), text)
     text = re.sub(r"(?<=>)\((?:[A-Z][A-Za-z]{0,3}\d*|[:*])\)[A-Z]?|(?<=>)[A-Z]\b|(?<=[a-z])\([A-Z]{1,3}\d?\)", "", text)
     text = re.sub(r"\s*\\+\s*(?=<)", " / ", re.sub(r"<[?\s]*>", "", text))
     text = re.sub(r"(?<=[\w.])(?=[~$*]*<)", " ", re.sub(r"^\s*\^\d+\w?\.?", "", text))
     text = re.sub(r"<[^<>]*>|[^<>]+", lambda m: m[0] if m[0].startswith("<") else
-                  re.sub(r"~(?=\s*$)|[$^\\](?=[A-Z*?^\\]|$)", "", m[0]), text)
+                  re.sub(r"~(?=\s*$)|[$^\\](?=[A-Z*?^\\(]|$)", "", m[0]), text)
     text = re.sub(r"\b[A-Z]{2,}\b(?![^<>]*>)", lambda m: LABELS.get(m[0], m[0]), text)
     text = re.sub(r"<+([^<>]*)>+", lambda m: letters(m[1]) if m[1].strip() else "", text)
     text = re.sub(r"``?(.*?)''?(?!\w)", lambda m: f"‘{m[1]}’" if m[1].strip(" ?") else "", text)
@@ -300,35 +351,54 @@ def readable(text: str) -> str:
     return closed(text.strip(" .;:,|"))
 
 
-def commentary(rest: str) -> tuple[str, str, list[str], list[str]]:
+def other_forms(text: str, heads: list[dict]) -> str:
+    """A remark that is only a form: the head form cut into its parts, or another form of the word."""
+    known = {fold(head["form"]): len(re.findall(r"[-.\[]", head["form"])) for head in heads}
+    forms = [form.strip() for part in re.findall(r"<([^<>]*)>", text) for form in part.split(",")]
+    if all(fold(form) in known for form in forms):
+        cut = any(len(re.findall(r"[-.\[]", form)) > known[fold(form)] for form in forms)
+        return "analysis: " + readable(re.sub(r"(?<=\w)\[|\](?=\w)", "-", text)) if cut else ""
+    others = readable(re.sub(r"<([^<>]*)>(?:\([^()]*\))?", lambda m: "" if m[1] in
+                             {head["form"] for head in heads} else m[0], text))
+    return f"cf. {others}" if others else ""
+
+
+def commentary(rest: str, heads: list[dict]) -> tuple[str, str, list[str], list[str]]:
     """(notes, etymology, tags, item numbers) from the commentary of one copy of a record."""
     notes, etymology, tags, items = [], [], [], []
     for marker, text in segments(rest):
         if marker == "@":
             items += re.findall(r"\b[A-Z]?\d+[a-z]?\b", text)
             continue
-        if marker == "%":
+        if marker == "%" or not marker and INDEX_WORDS.fullmatch(text):
             continue
         if marker == "??":
             if not LAYOUT_QUERY.search(text):
                 tags.append("uncertain")
             continue
-        shown = readable(text)
+        if marker == "*" and (kind := KIND.match(text)):
+            tags.append("onomatopoeia" if kind[1] else "reduplicated")
+            text = text[kind.end():]
+        shown = other_forms(text, heads) if marker == "!" and ONLY_FORMS.fullmatch(text) else readable(text)
         if not re.search(r"\w", shown):
             continue
         if marker == "*":
             donor = DONOR.match(text)
             if donor:
                 tags.append("loanword")
-                if "?" in donor["doubt"]:
+                if "?" in donor[0]:
                     tags.append("uncertain")
             if donor and not re.search(r"<[^<>]*\w[^<>]*>", text):
-                shown = "Marked as a loanword" if shown.startswith("Loan") else f"From {shown.removesuffix(' loan')}"
+                shown = "Marked as a loanword" if shown.startswith("Loan") else (
+                    ("Perhaps from " if shown.startswith("?") else "From ") + shown.lstrip("? ").removesuffix(" loan"))
+            elif donor and text.startswith(";", donor.end()):  # the donor first, then what else compares
+                shown = (f"{'Perhaps from' if '?' in donor[0] else 'From'} {readable(donor[0]).strip(' ?()')}; "
+                         f"cf. {readable(text[donor.end():])}")
             elif not shown.startswith(("cf.", "Cf.", "From", "from")):
                 shown = f"cf. {shown}"
             etymology.append(shown[0].upper() + shown[1:])
         elif marker == "|":
-            notes.append(f"analysis: {shown}")
+            notes.append(f"analysis: {re.sub('^Cf', 'cf', shown)}")
         else:
             first = SENTENCE.match(text)
             if first and first[0].strip() in WORDS:
@@ -456,12 +526,20 @@ def lexemes(name: str) -> tuple[list[list[dict]], list[dict]]:
             for copy in part:
                 copy["key"] = f"{name}-mla2004:{serial}" + (f":{'bcdefg'[number - 1]}" if number else "")
             groups.append(sorted(part, key=fullness, reverse=True))
-    merged: dict[tuple, list[dict]] = {}
-    for part in groups:  # the same record is sometimes printed again under another serial
-        words = re.sub(r"[^a-z]", "", " ".join(gloss for _, gloss in part[0]["senses"]).lower())
-        shape = (frozenset(head["form"] for head in part[0]["heads"]), words or part[0]["key"])
-        merged.setdefault(shape, []).extend(part)
-    return list(merged.values()), loose
+    merged: dict[frozenset, list[tuple[set, list[dict]]]] = defaultdict(list)
+    for part in groups:  # the same record is sometimes printed again under another serial, or without its last senses
+        meanings = {re.sub(r"[^a-z]", "", gloss.lower()) for _, gloss in part[0]["senses"]} - {""} or {part[0]["key"]}
+        same = merged[frozenset(head["form"] for head in part[0]["heads"])]
+        for number, (known, copies) in enumerate(same):
+            if meanings <= known:
+                copies.extend(part)
+                break
+            if known < meanings:
+                same[number] = (meanings, [*part, *copies])
+                break
+        else:
+            same.append((meanings, part))
+    return [copies for same in merged.values() for _, copies in same], loose
 
 
 def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
@@ -493,12 +571,14 @@ def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
                 seen[head["form"]] = {**head, "witness": joined(head["witness"], "")}
                 head = seen[head["form"]]
                 heads.append(head)
-        notes, etymology, tags, items = commentary(main["rest"])
+        notes, etymology, tags, items = commentary(main["rest"], main["heads"])
         for copy in copies[1:]:
-            more, other, extra, numbers = commentary(copy["rest"])
+            more, other, extra, numbers = commentary(copy["rest"], copy["heads"])
             notes, etymology = notes or more, etymology or other
             tags += [tag for tag in extra if tag == "loanword" and other == etymology]
             items += numbers
+        notes, etymology, extra = comparisons(notes, etymology)
+        tags += extra
         full = [head for head in heads if not head.get("combining")] or heads
         base = None
         for head in [*full, *(head for head in heads if head not in full)]:
@@ -521,8 +601,9 @@ def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
                 if gender := re.fullmatch(r"[A-Z]+\(([MF])\)", pos):
                     grammatical.append(gender[1].lower())
                 glosses.append(queried(readable(gloss_for(gloss, own))))
-            text = "; ".join(dict.fromkeys(filter(None, glosses)))
-            if not re.search(r"[A-Za-z]", text) or text.rstrip("?") in PLACEHOLDERS or head["form"] == "X":
+            text = re.sub(r"\bid$", "id.", "; ".join(dict.fromkeys(filter(None, glosses))))
+            if (not re.search(r"[A-Za-z]", text) or text.removeprefix("to ").rstrip("? ()") in PLACEHOLDERS
+                    or head["form"] == "X"):
                 entry.setdefault("left_out", []).append([head["form"], "no gloss for this witness"])
                 continue
             if head.get("combining") and "combining form" not in remarks:
