@@ -10,63 +10,13 @@ from pathlib import Path
 
 import parse
 from labels import GRAMMAR, LANGUAGES, REGIONS, USAGE
-from malayalam import CONSONANTS, LETTER, SIGNS, VIRAMA, transliterate
-from words import aksharas, begin, complete
+from malayalam import LETTER, VIRAMA
+from words import UNLIKELY, aksharas, begin, complete, joined, middle, spelled, variant
 
 KEY = "gundert1872"
 WORD = re.compile(rf"[{LETTER}]+")
-UNLIKELY = re.compile(rf"(.){VIRAMA}\1|[{''.join(SIGNS)}ൻർൽൾൺളഴണങ]|[ങഞണനമ]{VIRAMA}[കഗചജടഡതദപബ]")      # what no word begins with
 PAST = re.compile(r"(?:ച്ചു|ന്നു|ന്തു|ഞ്ഞു|ട്ടു|യ്തു|ണ്ടു|ങ്ങി|ക്കി|റ്റി|ട്ടി|ണ്ടി|ത്തി|ഴുതു|ാൻ|ാൾ|ാർ|ും|േണം|ച്ചാറെ)$")
 VERBS = {"CV", "cv", "C.V", "C. V", "denV", "Den. V", "den V", "v. a", "a. v", "v. n", "n. v", "Inf", "act. V", "freqV", "Freq", "def. V", "defV", "2nd. CV", "2nd CV", "2d CV"}
-
-
-def translit(word: str, final: str = "u") -> str:
-    """Malayalam in the transcription of the DEDR; ṁ is written as the nasal that it stands for."""
-    text = transliterate(word, final)
-    for stops, nasal in (("kg", "ṅ"), ("cj", "ñ"), ("ṭḍ", "ṇ"), ("td", "n"), ("pb", "m")):
-        text = re.sub(f"ṁ(?=[{stops}])", nasal, text)
-    text = re.sub(r"ṁ(?![^\W\d_])", "m", text)
-    return re.sub("chś|chch|cch", "cch", text)
-
-
-def spelled(word: str) -> str:
-    """A Malayalam word for comparison: without blanks, the final half-u, and the doubling that Gundert is not firm in."""
-    word = re.sub(r"\s+", "", word)
-    word = re.sub(f"(?:{VIRAMA}|ു)$", "", word)
-    for final, letter in (("ൺ", "ണ"), ("ൻ", "ന"), ("ർ", "ര"), ("ൽ", "ല"), ("ൾ", "ള")):
-        word = re.sub(f"{final}(?=[{''.join(CONSONANTS)}])", letter + VIRAMA, word)
-    return re.sub(rf"(ര{VIRAMA})(.){VIRAMA}\2", r"\1\2", word)
-
-
-def skeleton(word: str) -> str:
-    """The consonants of a word without length, voice, aspiration and place of the nasals."""
-    text = translit(word).replace("h", "")
-    for some, one in (("ṅñṇṁ", "n"), ("g", "k"), ("j", "c"), ("ḍ", "ṭ"), ("d", "t"), ("b", "p"), ("śṣ", "s"), ("ṟ", "r"), ("ḷḻ", "l")):
-        text = re.sub(f"[{some}]", one, text)
-    return re.sub(r"(.)\1", r"\1", re.sub(r"[aiueoāīūēōr̥̄ ]", lambda m: "r" if m.group(0) == "r" else "", text))
-
-
-GENDER = re.compile(r"(?:[ിീ]|ത്തി|ച്ചി|ിണി|ൾ|ാൾ)$")
-PLURAL = re.compile(r"(?:മാർ|ർ|കൾ|ങ്ങൾ)$")
-ALIKE = [set(pair) for pair in ("cs", "cy", "sy", "rl", "rn", "ḷr", "ḷl", "mv", "mn", "nñ", "pv", "vy", "kv", "ky", "tṭ", "ct", "nl", "nḷ", "ñy", "hk", "ts", "td")]
-
-
-def distance(a: str, b: str) -> int:
-    """How many consonants differ; one that turns into an unlike one counts twice."""
-    row = list(range(len(b) + 1))
-    for i, x in enumerate(a, 1):
-        last, row[0] = row[0], i
-        for j, y in enumerate(b, 1):
-            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (0 if x == y else 1 if {x, y} in ALIKE else 2))
-    return row[-1]
-
-
-def variant(one: str, other: str) -> bool:
-    """Whether two words printed side by side are spellings of one word, not synonyms or a man and a woman."""
-    if one[-1] in "ൻർ" and (GENDER.search(other) or PLURAL.search(other)):
-        return False
-    a, b = skeleton(one), skeleton(other)
-    return a[:1] == b[:1] and (a == b or min(len(a), len(b)) > 2 and distance(a, b) <= (2 if min(len(a), len(b)) > 6 else 1))
 
 
 @dataclass(eq=False)
@@ -94,6 +44,7 @@ class Word:
     status: str = ""
     gloss: str = ""
     remarks: list[str] = field(default_factory=list)
+    also: list[tuple[str, str, str]] = field(default_factory=list)      # further words for the notes: (sense, label, word)
     keys: list[str] = field(default_factory=list)
     link: object = None
 
@@ -122,6 +73,13 @@ class Book:
         with (folder / "editorial.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 self.decisions[int(row["page"]), int(row["entry"]), int(row["paragraph"]), row["field"]] = row["value"]
+        self.kinds = defaultdict(list)
+        with (folder / "kinds.csv").open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                for name in row["words"].split("|"):
+                    native, _, region = name.partition("@")
+                    self.kinds[int(row["page"]), int(row["entry"]), int(row["paragraph"])].append(
+                        Form(native, "kind", [region] if region else [], row["gloss"]))
         layout = {}
         with (folder / "print.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -173,6 +131,10 @@ class Book:
         return {c for c in re.split(r"\s+(?=I)|(?<=[.\w])\s*(?:&|and|or)\s*|:\s*|(?<=V)\.\s*(?:I|1)|[.,:]\s*$", word.par.prefix) if c}
 
     def _forms(self, word: Word) -> None:
+        kinds = self.kinds.get((word.page, word.entry, word.paragraph))
+        if kinds:                                       # a list of kinds, written out by hand in kinds.csv
+            word.forms = kinds
+            return
         par, fixed = word.par, self.decision(word, "headword")
         printed = [form for form in par.forms if form.strip("—")]
         if fixed == "none":
@@ -188,25 +150,26 @@ class Book:
             printed = self._phrase(word, printed)
             if not printed:
                 return
+        chosen = bool(fixed) and fixed != "="             # the words are written out in editorial.csv
         out: list[Form] = []
         full = printed[0]
         stem = word.group or (word.up.native if word.up else "")
-        for how, text in [("", form) for form in printed] + ([] if fixed and fixed != "=" else par.more):
+        for how, text in [("", form) for form in printed] + ([] if chosen else par.more):
             dash = text.startswith("—") or "—" in how
             starts = text.endswith("—") and out
-            text = self._joined(text.strip("— "))
-            if out and not fixed and not text.startswith(full[0]):
+            text = joined(text.strip("— "))
+            if out and not chosen and not text.startswith(full[0]):
                 dash = dash or UNLIKELY.match(text) or len(aksharas(text)) == 1 and text not in self.known
             if out and text in parse.PAST and full.endswith("ക"):                         # the past in common speech
                 continue
-            if starts:
-                text = begin(full, text)
-            elif dash and out and not fixed:
+            if starts and ("—" in how or not UNLIKELY.match(text)):
+                text = "—" in how and middle(full, text) or begin(full, text)
+            elif dash and out and not chosen:
                 text = complete(full, text, self.known - {full}, stem) if WORD.fullmatch(text) and WORD.fullmatch(full) else ""
-            if out and not fixed and " " in text and not (text.endswith("ക") and len(text.split()) < 4):
+            if out and not chosen and " " in text and not (text.endswith("ക") and len(text.split()) < 4):
                 word.remarks.append(f"not made a row: {how} {text}".replace("  ", " "))
                 continue
-            for form in self._optional(self._joined(text)):
+            for form in self._optional(joined(text)):
                 if not re.fullmatch(rf"[{LETTER}]+(?: [{LETTER}]+)*", form):
                     if out:
                         word.remarks.append(f"not made a row: {how} {text}".replace("  ", " "))
@@ -220,11 +183,17 @@ class Book:
         word.forms = out
         if not out:
             word.status = "left out: the word is printed short or damaged"
-
-    @staticmethod
-    def _joined(text: str) -> str:
-        """DSAL's blanks at the line ends of the book, where the second part cannot begin a word."""
-        return re.sub(rf"(?<=[{LETTER}])\s+(?={UNLIKELY.pattern})", "", text)
+            return
+        senses = [("", par.also)] + [(sense.number if len(par.senses) > 1 else "", sense.also) for sense in par.senses]
+        for number, forms in senses:
+            for how, text in forms:
+                form = begin(out[0].native, text[:-1]) if text.endswith("—") else text
+                if form in parse.PAST or not WORD.fullmatch(form) or any(form == f.native for f in out):
+                    continue
+                if not number and variant(out[0].native, form):          # ``(vu. ⟨തമി⟩ —)``: another spelling of the word
+                    out.append(Form(form, "variant", re.findall(r"[A-Za-z]+\d?(?=\.)", how)))
+                elif len(aksharas(form)) > 1 or form in self.known:
+                    word.also.append((number, how.strip("( "), form))
 
     @staticmethod
     def _optional(text: str) -> list[str]:
@@ -236,7 +205,7 @@ class Book:
 
     def _phrase(self, word: Word, printed: list[str]) -> list[str]:
         """Keep phrases of the dictionary, drop quotations: a phrase ends in the infinitive, a quotation in a finite verb."""
-        first = self._joined(printed[0])
+        first = joined(printed[0])
         parts = first.split()
         short = re.fullmatch(rf"([{LETTER}]{{1,4}})\. ?([{LETTER}]+)", first)
         if short:                                                                         # ച. പൊട്ടിക്ക

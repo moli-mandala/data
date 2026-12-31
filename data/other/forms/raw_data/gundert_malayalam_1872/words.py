@@ -1,10 +1,13 @@
-"""Write out the words that Gundert prints short: ``ഭാഗ്യക്കേടു, — ദോഷം`` stands for ഭാഗ്യക്കേടു and ഭാഗ്യദോഷം."""
+"""Malayalam words: their transcription, which ones are spellings of each other, and the words that Gundert prints short.
+
+``ഭാഗ്യക്കേടു, — ദോഷം`` stands for ഭാഗ്യക്കേടു and ഭാഗ്യദോഷം, ``തലനാൾ, തലേ —`` for തലനാൾ and തലേനാൾ.
+"""
 
 from __future__ import annotations
 
 import re
 
-from malayalam import CHILLU, CONSONANTS, SIGNS, VIRAMA
+from malayalam import CHILLU, CONSONANTS, LETTER, SIGNS, VIRAMA, transliterate
 
 FINAL = "ംൻർൽൾൺൿഃ"
 C, V = "".join(CONSONANTS), "".join(SIGNS)
@@ -12,7 +15,62 @@ AKSHARA = re.compile(rf"[{C}](?:{VIRAMA}[{C}])*(?:[{V}]|{VIRAMA}(?![{C}]))?[{FIN
 ENDINGS = {"വാൻ", "വതി", "സ്ഥൻ", "കാരൻ", "കാരി", "ശാലി", "ശീലൻ", "മാൻ", "ആളൻ", "കാർ"}
 OPEN = {final: letter for letter, final in CHILLU.items()}
 ONE_SYLLABLE = re.compile(rf"[{C}](?:{VIRAMA}[{C}])*(?:[ാീൂേോൈ][{FINAL}]?|[ിുെൊ][ൽൾൻൺ]|[ൽൾ])")      # കൈ, കാൽ, മുൾ, but not ദം
+UNLIKELY = re.compile(rf"(.){VIRAMA}\1|[{''.join(SIGNS)}ൻർൽൾൺളഴണങ]|[ങഞണനമ]{VIRAMA}[കഗചജടഡതദപബ]")      # what no word begins with
 GLIDES = {"യാ": "ആ", "യി": "ഇ", "യീ": "ഈ", "യെ": "എ", "യേ": "ഏ", "യൊ": "ഒ", "യോ": "ഓ", "വു": "ഉ", "വൂ": "ഊ", "വൊ": "ഒ", "വോ": "ഓ"}
+
+
+def translit(word: str, final: str = "u") -> str:
+    """Malayalam in the transcription of the DEDR; ṁ is written as the nasal that it stands for."""
+    text = transliterate(word, final)
+    for stops, nasal in (("kg", "ṅ"), ("cj", "ñ"), ("ṭḍ", "ṇ"), ("td", "n"), ("pb", "m")):
+        text = re.sub(f"ṁ(?=[{stops}])", nasal, text)
+    text = re.sub(r"ṁ(?![^\W\d_])", "m", text)
+    return re.sub("chś|chch|cch", "cch", text)
+
+
+def spelled(word: str) -> str:
+    """A Malayalam word for comparison: without blanks, the final half-u, and the doubling that Gundert is not firm in."""
+    word = re.sub(r"\s+", "", word)
+    word = re.sub(f"(?:{VIRAMA}|ു)$", "", word)
+    for final, letter in (("ൺ", "ണ"), ("ൻ", "ന"), ("ർ", "ര"), ("ൽ", "ല"), ("ൾ", "ള")):
+        word = re.sub(f"{final}(?=[{''.join(CONSONANTS)}])", letter + VIRAMA, word)
+    return re.sub(rf"(ര{VIRAMA})(.){VIRAMA}\2", r"\1\2", word)
+
+
+def skeleton(word: str) -> str:
+    """The consonants of a word without length, voice, aspiration and place of the nasals."""
+    text = translit(word).replace("h", "")
+    for some, one in (("ṅñṇṁ", "n"), ("g", "k"), ("j", "c"), ("ḍ", "ṭ"), ("d", "t"), ("b", "p"), ("śṣ", "s"), ("ṟ", "r"), ("ḷḻ", "l")):
+        text = re.sub(f"[{some}]", one, text)
+    return re.sub(r"(.)\1", r"\1", re.sub(r"[aiueoāīūēōr̥̄ ]", lambda m: "r" if m.group(0) == "r" else "", text))
+
+
+GENDER = re.compile(r"(?:[ിീ]|ത്തി|ച്ചി|ിണി|ൾ|ാൾ)$")
+PLURAL = re.compile(r"(?:മാർ|ർ|കൾ|ങ്ങൾ)$")
+ALIKE = [set(pair) for pair in ("cs", "cy", "sy", "rl", "rn", "ḷr", "ḷl", "mv", "mn", "nñ", "pv", "vy", "kv", "ky", "tṭ", "ct", "nl", "nḷ", "ñy", "hk", "ts", "td")]
+
+
+def distance(a: str, b: str) -> int:
+    """How many consonants differ; one that turns into an unlike one counts twice."""
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (0 if x == y else 1 if {x, y} in ALIKE else 2))
+    return row[-1]
+
+
+def variant(one: str, other: str) -> bool:
+    """Whether two words printed side by side are spellings of one word, not synonyms or a man and a woman."""
+    if one[-1] in "ൻർ" and (GENDER.search(other) or PLURAL.search(other)):
+        return False
+    a, b = skeleton(one), skeleton(other)
+    return a[:1] == b[:1] and (a == b or min(len(a), len(b)) > 2 and distance(a, b) <= (2 if min(len(a), len(b)) > 6 else 1))
+
+
+def joined(text: str) -> str:
+    """Close DSAL's blanks at the line ends of the book, where the second part cannot begin a word."""
+    return re.sub(rf"(?<=[{LETTER}])\s+(?={UNLIKELY.pattern})", "", text)
 
 
 def aksharas(word: str) -> list[str]:
@@ -41,16 +99,42 @@ def last_member(word: str, known) -> int:
     return next((start for start in starts[1:] if is_member(word[start:], known)), 0)
 
 
+def plain(piece: str) -> str:
+    """The consonants of a syllable."""
+    return re.sub(rf"[{V}{FINAL}]", "", piece)
+
+
 def begin(word: str, part: str) -> str:
     """``word`` with another beginning: തലനാൾ, തലേ — is തലേനാൾ, and പോർക്കൊല്ലി, ശ്രീപോ — is ശ്രീപോർക്കൊല്ലി."""
     pieces, new = aksharas(word), aksharas(part)
-    letters = lambda piece: re.sub(rf"[{V}{FINAL}]", "", piece)
+    if len(new) == 1:
+        first, tail = pieces[0], "".join(pieces[1:])
+        end = first[-1] if first[-1] in FINAL and part[-1] not in FINAL else ""
+        if part == plain(part) and plain(first) != part and first[0] in CONSONANTS:      # ദായാദി, ത — is തായാദി
+            return part + first[len(plain(first)):] + tail
+        return part + end + tail                                                         # ചിൽകാരം, ചീ — is ചീൽകാരം
     order = sorted(range(min(len(pieces) - 1, len(new) + 1)), key=lambda i: abs(i + 1 - len(new)))
-    for same in (lambda a, b: a == b, lambda a, b: letters(a) == letters(b), lambda a, b: letters(a)[-1] == letters(b)[-1]):
+    for same in (lambda a, b: a == b, lambda a, b: plain(a) == plain(b), lambda a, b: plain(a)[-1:] == plain(b)[-1:] != ""):
         for i in order:
             if same(pieces[i], new[-1]):
-                return part + "".join(pieces[i + 1:])
-    return part + "".join(pieces[len(new):])
+                end = pieces[i][-1] if pieces[i][-1] in FINAL and part[-1] not in FINAL else ""
+                return part + end + "".join(pieces[i + 1:])
+    if pieces[0] == new[0]:                                                              # സിലീന്ധ്രം, സിളീ — is സിളീന്ധ്രം
+        return part + "".join(pieces[len(new):])
+    return part + word                                                                   # പേരൂർ, തൃശ്ശിവ — is തൃശ്ശിവപേരൂർ
+
+
+def middle(word: str, part: str) -> str:
+    """``word`` with another syllable inside: രാക്കുത്തൻ, — വു — is രാവുത്തൻ."""
+    pieces = aksharas(word)
+    vowel = lambda piece: re.sub(rf"[{C}{VIRAMA}{FINAL}]", "", piece)
+    inner = range(1, len(pieces))
+    for same in (lambda a: plain(a) == plain(part), lambda a: plain(a)[-1:] == plain(part)[-1:], lambda a: vowel(a) == vowel(part)):
+        for i in inner:
+            if same(pieces[i]) and pieces[i] != part:
+                end = pieces[i][-1] if pieces[i][-1] in FINAL and i < len(pieces) - 1 and part[-1] not in FINAL else ""
+                return "".join(pieces[:i]) + part + end + "".join(pieces[i + 1:])
+    return ""
 
 
 def complete(word: str, part: str, known, first: str = "") -> str:

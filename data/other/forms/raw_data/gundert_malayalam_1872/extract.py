@@ -64,7 +64,7 @@ TYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"\bV ?l\.", "V1."), (r"\bp1\.", "pl."), (r"\bfoil\.", "foll."), (r"\bObi\.", "Obl."), (r"\bTM\.", "T. M."), (r"\bN\.? ?p[rn]\.", "N. pr."),
     (r"\b(So|No) M\.", r"\1. M."), (r"\ba ([MTC])\.", r"a\1."), (r"(?<=\s)([A-Z][a-z]?)\.(?=(?:a?[A-Z][a-z]?|Tdbh)\.)", r"\1. "),
     (r"(?<=\.)(?=(?:a[MTC]|[TMCS]|T[eu])\.)", " "), (r"\bf\. ?i\.", "f. i."), (r"\bi\. ?q\.", "i. q."), (r"\bq\. ?v\.", "q. v."), (r"\baiso\b", "also"), (r"\btho\b", "the"),
-    (r"(?:(?<=[\s.;)—])|^)l\.(?=\s?(?:[A-Z(—]|$|to |the |a |an ))", "1."), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
+    (r"(?<![\w.])l\.(?=\W|[a-z]|$)", "1."), (r"(?<=[A-Z]\.)(?=N\. pr)", " "), (r"\ba\. (?=[TMC]\. ?(?:M|T|C|Te|Tu)\.)", "a"), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
     (r"\bC\. V\.", "CV."), (r"\bo\. ([ran])\.", r"v. \1."), (r"\bv\.([an])\.", r"v. \1."), (r"\b(a|n)\.v\.", r"\1. v."),
 )]
 
@@ -103,6 +103,26 @@ def lettered(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int, 
             text = "".join(parts)
         out[key] = text
     return out
+
+
+def respelled(texts: dict[tuple[int, int], str], table: Path) -> dict[tuple[int, int], str]:
+    """Correct the English words that DSAL mistyped, after the list in english.csv."""
+    with table.open(encoding="utf-8", newline="") as handle:
+        words = {row["typed"]: row["printed"] for row in csv.DictReader(handle)}
+    pattern = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, sorted(words, key=len, reverse=True))) + r")(?!\w)")
+    out = {}
+    for key, text in texts.items():
+        parts = re.split(r"(⟨[^⟩]*⟩|⟦[^⟧]*⟧)", text)
+        parts[::2] = [pattern.sub(lambda m: words[m.group(0)], part) for part in parts[::2]]
+        out[key] = "".join(parts)
+    return out
+
+
+def read(archive: Path, folder: Path) -> dict[tuple[int, int], str]:
+    """The articles as the book prints them, with every correction in ``folder`` applied."""
+    texts = {key: simplify(markup) for key, markup in articles(archive).items()}
+    texts = corrected(texts, folder / "corrections.csv")
+    return respelled(lettered(texts, folder / "letters.csv"), folder / "english.csv")
 
 
 def english(text: str) -> str:
