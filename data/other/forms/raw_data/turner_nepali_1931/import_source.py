@@ -9,7 +9,8 @@ the git root (``data/``), with the real ``cldf/forms.csv`` and ``cldf/edges.csv`
     python data/other/forms/raw_data/turner_nepali_1931/import_source.py --pages pages.tar.xz --install  # write
 
 ``corrections.csv`` repairs DSAL's text from a scan of the book, ``print.csv`` adds what DSAL left
-out, ``editorial.csv`` holds the decisions made by hand. See README.md for the policy.
+out, ``editorial.csv`` holds the decisions made by hand and ``sample-review.csv`` the verdicts on the
+last seeded sample. See README.md for the policy.
 """
 
 from __future__ import annotations
@@ -43,7 +44,6 @@ OUTPUTS = {
     "audit": HERE / "audit.jsonl.gz",
     "sample": HERE / "sample.csv",
 }
-SAMPLE_SEED = "turner-nepali-r1"
 
 
 def table(name: str) -> list[dict[str, str]]:
@@ -118,8 +118,9 @@ def main() -> None:
         outputs.write_csv(OUTPUTS["entry_texts"], TEXT_FIELDS, rows.texts)
         outputs.write_csv(OUTPUTS["etymologies"], outputs.LINK_FIELDS, sidecar)
         outputs.write_audit(OUTPUTS["audit"], articles)
-        outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, outputs.sample(rows, SAMPLE_SEED))
-        text = json.dumps(outputs.manifest(ROOT, ROOT, OUTPUTS, counts), ensure_ascii=False, indent=2)
+        drawn = outputs.sample(rows, {row["Unit_ID"]: row for row in table("sample-review.csv")}, outputs.REVIEWS[-1]["seed"])
+        outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, drawn)
+        text = json.dumps(outputs.manifest(ROOT, ROOT, OUTPUTS, counts, drawn), ensure_ascii=False, indent=2)
         (HERE / "manifest.json").write_text(text + "\n", encoding="utf-8")
     print(json.dumps(counts, ensure_ascii=False, indent=2))
 

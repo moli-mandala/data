@@ -11,16 +11,30 @@ from collections import Counter
 from pathlib import Path
 
 import extract
+import parse
 from match import Cdial
 from model import FORM_FIELDS, KEY, TEXT_FIELDS, Article
 from rows import Rows
 
 LINK_FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
-SAMPLE_FIELDS = ["Entry", "Printed_Page", "Raw_Text", "Rows", "Texts", "Link"]
+SAMPLE_FIELDS = ["Unit_ID", "Printed_Page", "Raw_Text", "Rows", "Texts", "Link", "Material_Error", "Review_Note"]
 BIBLIOGRAPHY = ("Turner, Ralph Lilley. 1931. A Comparative and Etymological Dictionary of the Nepali Language. With "
                 "indexes of all words quoted from other Indo-Aryan languages compiled by Dorothy Rivers Turner. "
                 "London: Kegan Paul, Trench, Trübner.")
-REVIEWS = [                                                         # rounds of sample-review.csv
+REVIEWS = [                                                         # rounds of the review, the last one in sample-review.csv
+    {"seed": "turner-nepali-r1", "size": 20, "material_errors": 1, "classes": [
+        "a meaning was cut off at a Nepali word inside it (87.31 kābhre): the parser now tells an example from a cited name"]},
+    {"seed": "turner-nepali-r2", "size": 40, "material_errors": 0, "classes": []},
+    {"seed": "turner-nepali-print", "size": 24, "material_errors": 0, "read_against": "the printed page", "classes": [
+        "not material: one slip each in the brackets of 68.28 and 261.4, repaired in corrections.csv"]},
+    {"seed": "turner-nepali-r3", "size": 40, "material_errors": 1, "classes": [
+        "the causative that the book names after a verb was read as its origin (370.38 pasrinu)"]},
+    {"seed": "turner-nepali-r4", "size": 40, "material_errors": 1, "classes": [
+        "a remark on where the word occurs left a piece in the meaning (505.21 māl)"]},
+    {"seed": "turner-nepali-r5", "size": 40, "material_errors": 1, "classes": [
+        "only the first of the two words in 'der. X and Y' was linked (138.4 gal-phulā): 91 words got their second parent"]},
+    {"seed": "turner-nepali-r6", "size": 40, "material_errors": 0, "classes": []},
+    {"seed": "turner-nepali-r7", "size": 20, "material_errors": 0, "classes": []},
 ]
 
 
@@ -88,16 +102,19 @@ def links(rows: Rows, stem: str, repository: Path) -> list[dict]:
 # ---------------------------------------------------------------- the record of every article
 
 def record(article: Article) -> dict:
+    def shown(remarks: list[str]) -> list[str]:                    # K. {o̯ṭᵘ}
+        return [text.replace(parse.RAISE, "<sup>").replace(parse.LOWER, "</sup>") for text in remarks]
+
     link = article.link
     out = {
         "entry": f"{article.page}.{article.number}", "printed_page": article.printed, "devanagari": article.native,
         "html": article.raw, "repairs": article.repairs, "kind": article.kind, "status": article.status, "rows": article.keys,
-        "targets": [target.key for target in article.targets], "remarks": article.remarks,
+        "targets": [target.key for target in article.targets], "remarks": shown(article.remarks),
     }
     if link:
         out["link"] = {
             "parent": link.parent, "kind": link.kind, "rule": link.rule, "others": [parent for parent, _ in link.others],
-            "parts": link.parents or [a.key for a in link.formed], "rejected": link.rejected, "remarks": link.remarks,
+            "parts": link.parents or [a.key for a in link.formed], "rejected": link.rejected, "remarks": shown(link.remarks),
         }
         out["link"] = {name: value for name, value in out["link"].items() if value}
     return {name: value for name, value in out.items() if value not in ("", [], {})}
@@ -109,8 +126,8 @@ def write_audit(path: Path, articles: list[Article]) -> None:
         packed.write(text.encode("utf-8"))
 
 
-def sample(rows: Rows, seed: str, size: int = 20) -> list[dict]:
-    """Articles in the order of a hash of the seed, with their raw text beside what was made of them."""
+def sample(rows: Rows, verdicts: dict[str, dict[str, str]], seed: str, size: int = 20) -> list[dict]:
+    """Articles in the order of a hash of the seed: their raw text, what was made of them and the reviewer's verdict."""
     drawn = sorted(rows.book.by_place.values(), key=lambda a: hashlib.sha256(f"{seed}:{a.key}".encode()).hexdigest())[:size]
     texts = {}
     for text in rows.texts:
@@ -119,11 +136,13 @@ def sample(rows: Rows, seed: str, size: int = 20) -> list[dict]:
     out = []
     for article in drawn:
         shown = [{k: v for k, v in made[key].items() if v and k not in ("Language_ID", "Etymology")} for key in article.keys]
+        unit = f"{article.page}.{article.number}"
         out.append({
-            "Entry": f"{article.page}.{article.number}", "Printed_Page": article.printed,
+            "Unit_ID": unit, "Printed_Page": article.printed,
             "Raw_Text": re.sub(r"\s+", " ", re.sub(r"</?span>", "", article.raw)).strip(),
             "Rows": json.dumps(shown, ensure_ascii=False), "Texts": "\n".join(t for key in article.keys for t in texts.get(key, [])),
-            "Link": json.dumps(record(article).get("link", {}), ensure_ascii=False)})
+            "Link": json.dumps(record(article).get("link", {}), ensure_ascii=False),
+            **{name: verdicts.get(unit, {}).get(name, "") for name in ("Material_Error", "Review_Note")}})
     return out
 
 
@@ -153,7 +172,7 @@ def statistics(rows: Rows, articles: list[Article], sidecar: list[dict]) -> dict
     }
 
 
-def manifest(root: Path, repository: Path, outputs: dict[str, Path], counts: dict) -> dict:
+def manifest(root: Path, repository: Path, outputs: dict[str, Path], counts: dict, drawn: list[dict]) -> dict:
     return {
         "source_id": KEY, "bibliography": BIBLIOGRAPHY,
         "source": {
@@ -174,5 +193,10 @@ def manifest(root: Path, repository: Path, outputs: dict[str, Path], counts: dic
         },
         "links_made_with": {name: digest(repository / "cldf" / name) for name in ("forms.csv", "edges.csv")},
         "outputs": {name: str(path.relative_to(root)) for name, path in outputs.items()},
-        "counts": counts, "seeded_samples": REVIEWS,
+        "counts": counts, "seeded_sample_history": REVIEWS,
+        "seeded_sample": {
+            "seed": REVIEWS[-1]["seed"], "size": len(drawn), "unit_ids": [row["Unit_ID"] for row in drawn],
+            "material_errors": sum(row["Material_Error"] == "yes" for row in drawn),
+            "unreviewed": sum(not row["Material_Error"] for row in drawn),
+        },
     }

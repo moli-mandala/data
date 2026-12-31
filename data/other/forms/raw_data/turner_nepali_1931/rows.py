@@ -184,6 +184,7 @@ class Rows:
 
     def _reference(self, article: Article) -> None:
         record = article.record
+        under = self.book.decision(article, "under")               # thii 'was' belongs with thiyo, not with hunu 'to be'
         for i, (main, forms) in enumerate(self.book.mains(article), 1):
             key = article.key if i == 1 else f"{article.key}:homonym:{i}"
             tags = [*(record["tags"] or main.record["tags"]), *label_tags(record["labels"]), *article.link.tags]
@@ -195,7 +196,8 @@ class Rows:
             row = self.add(
                 article, key, article.head, Gloss="; ".join(record["senses"]) or self.gloss(main),
                 Native=article.written or devanagari(article.head, article.native), Notes="; ".join(dict.fromkeys(notes + self.notes(article))),
-                Etymology=etymology(article), Variant_Of_Key=main.key, Tags=tags if forms else [*tags, "alternate"])
+                Etymology=etymology(article), Variant_Of_Key=self.book.places(under)[0].key if under else main.key,
+                Tags=tags if forms else [*tags, "alternate"])
             self.taken.setdefault((main.key, marks(article.head)), row)
         article.status = "variant" if article.kind == "see" else "grammatical form"
         self._texts(article, article.key)

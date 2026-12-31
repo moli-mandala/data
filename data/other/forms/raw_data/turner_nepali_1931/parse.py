@@ -40,6 +40,13 @@ NAMED = {
 SPACING = {"ˊ": "\u0301", "˜": "\u0303", "ˋ": "\u0300", "˘": "\u0306"}
 LETTERS = {"＜": "<", "˚": "°", "Λ": "ʌ", "∋": "ɛ", "έ": "ɛ\u0301", "ȷ\u0308": "j\u0308", "ₜ": "t"}
 
+SPACES = [                                                           # spaces that DSAL dropped
+    (r"=+(?!=)(?=<i>|[^\W\d_])", "= "), (r"==+", "="), (r"(&[lg]t;)(?=<i>|[*(]|[^\W\d_])", r"\1 "),
+    (r"(?<=[^\W\d_]\.)(?=<i>|\()", " "), (r"\b(lw|cf|der|prob|perh|contam)\.(?=[^\W\d_])", r"\1. "), (r"\b(Sk|Pk|Pa|H)\.(?=id\.)", r"\1. "), (r"\bRom\.(?=[a-z])", "Rom. "),
+    (r"\b(s|adj|adv)\.(?=[A-Z][a-z]{2})", r"\1. "), (rf"(?<=[^\W\d_{SUPERSCRIPT}]),(?=[^\W\d_{SUPERSCRIPT}])", ", "), (r"(?<=\():(?=\S)", ": "),
+    (r"(</i>-|-</i>)(?=[mnf]\.)", r"\1 "),
+]
+
 
 def characters(text: str) -> str:
     """One spelling for every letter DSAL keyed in several ways."""
@@ -78,7 +85,9 @@ def normalise(article: str) -> str:
     text = re.sub(r"\s*<i></i>\s*", " ", text)
     text = re.sub(r"(?<=[^\W\d_])ʻ (?=[^\W\d_])", "ʻ", text)       # zirāʻat keyed as two words
     text = re.sub(r"</i>(\s*-\s*)<i>", lambda m: m.group(1).strip(), text)   # rāti-geṛi keyed in two parts
-    text = re.sub(r"(°|[a-zāīū])</i> <i>(?!-)", r"\1 ", text)
+    text = re.sub(r"(°|[^\W\d_][\u0300-\u036f]*)</i> <i>(?!-)", r"\1 ", text)
+    for pattern, spaced in SPACES:
+        text = re.sub(pattern, spaced, text)
     return text.strip()
 
 
@@ -420,7 +429,7 @@ EXPAND = [
     (r"\bl\. (?=\S|$)", "learned "), (r"\bneg\.", "negative"), (r"\bemph\.", "emphatic"), (r"\bpres\. part\.", "present participle"),
     (r"\bpast part\.", "past participle"), (r"\bcont\. pres\.", "continuous present"), (r"\bpres\.(?! part)", "present"), (r"\bfut\.", "future"), (r"\bsg\.|\bsing\.(?= is\b)", "singular"), (r"\bpl(?:ur)?\.", "plural"), (r"\bvulg\.", "vulgar"),
     (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babs(?:ol)?\.", "absolutive"),
-    (r"\bimperat\.\.?", "imperative"), (r"\bpass\.", "passive"), (r"\bcaus\.", "causative"), (r"\bgram\.", "grammar"),
+    (r"\bimperat\.\.?", "imperative"), (r"(?<=; )pass\.", "passive"), (r"\bcaus\.", "causative"), (r"(?<=\()gram\.", "grammar"),
     (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "corruptly"), (r"\b[Ii]ncorr\. (?=for\b)", "incorrect "), (r"\bincorr\.", "incorrectly"),
     (r"\bPvbs?\.", "Proverb:"), (r"\bPhr?\.(?= )", "Phrase:"), (r"\bPl\.", "Plural"), (r"\bobsc\.", "obscene"),
     (r"\beuphem\.", "euphemistic"), (r"\bex\.", "e.g."), (r"\brel\.", "relative"), (r"\bpron\.", "pronoun"), (r"\bBh\.", "Bhānubhakta"),
@@ -517,6 +526,7 @@ def sense(text: str, head: str) -> dict:
     while taken := take_word_class(text):                            # adj. or s.
         out["tags"] += taken[0]
         text = taken[1].strip(" ,")
+    text = re.sub(r"^pl\.\s+(?=[^\W\d_])", "(plural) ", text)        # s. pl. Cattle, quadrupeds
     if limited:
         text = f"({limited}) {text}"
     text = re.sub(r"^Exclam\.\s+(?!of)", "exclamation: ", text)
@@ -602,9 +612,10 @@ def definition(text: str, head: str, started: bool = True) -> dict:
             mode, previous = "usage", part
             out["usage"].append(part)
             continue
-        elif mode == "usage" and previous.endswith(";") and re.match(r"[a-z(\"']", part) \
-                and not take_word_class(re.sub(r"^\([^()]*\)\s*", "", part)):
-            out["usage"][-1] += " " + part                           # a second meaning of the same phrase
+        elif mode == "usage" and previous.endswith(";") and (        # a second meaning of the same phrase
+                take_word_class(re.sub(rf"^(?:{ITALIC}[\s,]*)+", "", previous)) if take_word_class(re.sub(r"^\([^()]*\)\s*", "", part))
+                else re.match(r"[a-z(\"']", part)):
+            out["usage"][-1] += " " + part
             previous = part
             continue
         mode, previous = "sense", part

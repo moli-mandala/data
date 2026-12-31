@@ -184,14 +184,16 @@ class Linker:
                 continue
             found = [self.book.word(form, but=article) for form in claim.forms]
             found = [self._closest(words, meaning) for words in found]
-            compound = "cmpd" in claim.how or not claim.how
-            members = found if compound else found[:1]
+            members = found if claim.compound else found[:1]          # der. {thān} or {thānu}: the first
+            missing = [form for form, words in zip(claim.forms, members) if len(words) != 1]
+            if missing:
+                link.remarks.append(f"not found as one headword: {', '.join(missing)}")
+            if missing and "cmpd" not in claim.how:                   # der. {ek} and {thar}: at least the first
+                members = members[:1]
             if members and all(len(words) == 1 for words in members):
                 link.formed = list(dict.fromkeys(words[0] for words in members))
                 link.rule = f"{claim.how} {', '.join(claim.forms)}"
                 return
-            missing = [form for form, words in zip(claim.forms, members) if len(words) != 1]
-            link.remarks.append(f"not found as one headword: {', '.join(missing)}")
         for claim in plain:
             if claim.kind == "formed from Sanskrit":
                 match = self._etymon(claim, meaning)

@@ -62,7 +62,7 @@ class Claim:
     forms: list[str] = field(default_factory=list)          # cited words, "añjalíḥ m."; "" stands for "id."
     gloss: str = ""                              # Turner's meaning of the cited word
     older: list[str] = field(default_factory=list)          # loans: the Sanskrit word behind the donor's word
-    compound: bool = False                       # loans: the cited words are the parts of a compound
+    compound: bool = False                       # the cited words are the parts of the word
     text: str = ""
 
 
@@ -121,7 +121,8 @@ def claims(bracket: str) -> list[Claim]:
             forms, rest = cited(plain[found.end():])
             if found.group("how") in ("caus.", "pass.") and re.match(r"\s*q\.\s?v\.", rest):
                 continue                         # "caus. {pasārnu} q.v." names the word's own causative
-            claim = Claim("formed", (found.group("how") or "cmpd.").strip(), forms=forms, gloss=meaning(rest))
+            claim = Claim("formed", (found.group("how") or "cmpd.").strip(), forms=forms, gloss=meaning(rest),
+                          compound="cmpd" in (found.group("how") or "cmpd.") or bool(MEMBERS.match(plain[found.end():])))
             hedged |= _doubted(rest)
         elif SOUND.match(plain):
             claim = Claim("sound word", SOUND.match(plain).group(0))

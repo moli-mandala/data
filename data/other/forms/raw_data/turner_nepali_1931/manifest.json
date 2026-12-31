@@ -46,14 +46,14 @@
       "own row": 28,
       "left out": 8
     },
-    "rows": 27303,
+    "rows": 27304,
     "row_links": {
       "no link": 9749,
-      "variant of another row": 7073,
+      "variant of another row": 7074,
       "under a CDIAL entry": 4478,
-      "derived from another word": 3162,
+      "derived from another word": 3071,
       "borrowed from a CDIAL headword": 1770,
-      "compound of other words": 731,
+      "compound of other words": 822,
       "linked in the etymology sidecar": 340
     },
     "sidecar_links": 447,
@@ -62,7 +62,95 @@
       "literal-gloss": 62
     },
     "without_gloss": 23,
-    "repairs": 1521
+    "repairs": 1632
   },
-  "seeded_samples": []
+  "seeded_sample_history": [
+    {
+      "seed": "turner-nepali-r1",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a meaning was cut off at a Nepali word inside it (87.31 kābhre): the parser now tells an example from a cited name"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r2",
+      "size": 40,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "turner-nepali-print",
+      "size": 24,
+      "material_errors": 0,
+      "read_against": "the printed page",
+      "classes": [
+        "not material: one slip each in the brackets of 68.28 and 261.4, repaired in corrections.csv"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r3",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "the causative that the book names after a verb was read as its origin (370.38 pasrinu)"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r4",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "a remark on where the word occurs left a piece in the meaning (505.21 māl)"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r5",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "only the first of the two words in 'der. X and Y' was linked (138.4 gal-phulā): 91 words got their second parent"
+      ]
+    },
+    {
+      "seed": "turner-nepali-r6",
+      "size": 40,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "turner-nepali-r7",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    }
+  ],
+  "seeded_sample": {
+    "seed": "turner-nepali-r7",
+    "size": 20,
+    "unit_ids": [
+      "497.25",
+      "44.4",
+      "104.20",
+      "597.36",
+      "275.26",
+      "224.19",
+      "283.25",
+      "626.51",
+      "381.44",
+      "387.1",
+      "523.30",
+      "21.35",
+      "248.30",
+      "130.28",
+      "123.38",
+      "124.30",
+      "617.10",
+      "493.47",
+      "118.10",
+      "337.29"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
 }
