@@ -1,7 +1,6 @@
 """Verified Sheth source abbreviations, with reference-only matching and scope."""
 from __future__ import annotations
 import csv
-import json
 import re
 from pathlib import Path
 
@@ -106,9 +105,17 @@ def reference_tags(references):
     return list(dict.fromkeys(c['tag'] for c in claims if c['status'] == 'resolved')), claims
 
 
-def write_frontend(path):
-    path.write_text(json.dumps(LABELS, ensure_ascii=False, indent=2) + '\n')
+def write_names(path=ROOT / 'cldf/tags.csv'):
+    """Replace the rows of these works in the list of tags with what the catalogue says."""
+    with path.open(encoding='utf-8', newline='') as stream:
+        table = csv.DictReader(stream)
+        rows = [row for row in table if not row['Tag'].startswith('Sheth:')]
+    rows += [{'Tag': tag, 'Name': label, 'Category': 'source'} for tag, label in LABELS.items()]
+    with path.open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.DictWriter(stream, table.fieldnames, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 if __name__ == '__main__':
-    write_frontend(ROOT.parent / 'jambu-static/src/lib/shethSourceLabels.json')
+    write_names()

@@ -7,6 +7,7 @@ import re
 import unicodedata
 from pathlib import Path
 from functools import lru_cache
+import pytest
 from make_cldf import parse_file, WESTERN_SURVEY_FILES
 from segments import Tokenizer
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -32,6 +33,22 @@ def test_complete_source_accounting_and_reproducibility():
         if r[4]:assert re.fullmatch(r'[\u0c80-\u0cff\s,/-]+',r[4])
     keys={r[10] for r in rows}
     assert all(key in keys for r in rows for i in (11,12,13) for key in r[i].split('|') if key)
+
+@pytest.mark.parametrize('reference, works', [
+    ('Pb.8.82', ['Pb']),
+    ('Pb.8.82.V', ['Pb']),              # prose in the Pampa-Bhārata, not Kittel's "V."
+    ('Bp. 5.3; V. 7', ['Bp', 'V']),
+    ('Abh.P.3.2', ['Abh.P']),           # not also "P."
+    ('U.P.U.', ['U.P.U']),
+    ('Šmd. Dh.', ['Šmd.Dh']),           # not also "Šmd." and "Dh."
+    ('Śmd.', ['Šmd']),                  # the font has the haček in several ways
+    ('Č.Bp. 5.3', ['Č.Bp']),            # not also "Bp."
+    ('Si. & Pl.', ['Si. & Pl.']),
+    ('R; Mhr.', ['R']),
+    ('A for B', []),
+])
+def test_works_named_in_a_reference(reference, works):
+    assert m.parser.works(reference) == works
 
 def test_font_gloss_and_citation_regressions():
     rows,audit,_=built();bykey={r['key']:r for r in audit}

@@ -339,6 +339,10 @@ OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e"
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
 OVERRIDES["raverty-pashto"] = {"æ": "ə"}
 
+# Maya Singh marks the long vowels with an acute; the Gurmukhi beside each headword confirms it
+# (á ਆ, í ਈ, ú ਊ against a ਅ, i ਇ, u ਉ).
+OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
+
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
 

@@ -63,6 +63,8 @@ REVIEW_SAMPLE_QUOTAS = {
     "backstrom1992": 4,
     "CDIAL": 3,
 }
+# A source's own key where it has one, else the CDIAL article and the form. Row numbers move
+# whenever a source gains or loses a row.
 REVIEW_SAMPLE_ANCHORS = {
     "berger-auto": (
         "berger-entry-3723", "berger-entry-7319", "berger-entry-997",
@@ -70,9 +72,9 @@ REVIEW_SAMPLE_ANCHORS = {
         "berger-entry-4654", "berger-entry-5209", "berger-entry-6054:dialect:2",
         "berger-entry-5243",
     ),
-    "berger": ("20-19", "20-2", "20-23"),
-    "backstrom1992": ("24-1907", "24-2121", "24-2150", "24-2108"),
-    "CDIAL": ("0-158373", "0-12804", "0-100617"),
+    "berger": ("berger-entry-57", "berger-entry-386", "berger-entry-347"),
+    "backstrom1992": ("13415:sinda", "12233:bras", "10198:mūmpʰalī", "4287:gūr"),
+    "CDIAL": ("14406:kōər", "1517:ʌstām", "9190:buṭ"),
 }
 
 
@@ -132,6 +134,10 @@ def _source_keys(row: Sequence[str]) -> set[str]:
     return {_citation_key(citation) for citation in _split_citations(row[SOURCE])}
 
 
+def review_anchor(row: dict[str, str]) -> str:
+    return row["Source_Key"] or f"{row['Claim_Source_Entry_ID']}:{row['Form']}"
+
+
 def audit_source_group(row: dict[str, str]) -> str:
     """Assign one primary provenance stratum for the checked relationship sample."""
     keys = {_citation_key(citation) for citation in _split_citations(row["Source"])}
@@ -161,8 +167,9 @@ def reviewed_sample_candidates(
         anchors = REVIEW_SAMPLE_ANCHORS[source_group]
         if len(anchors) != quota:
             raise ValueError(f"review anchor quota mismatch for {source_group}")
-        key_field = "Source_Key" if source_group == "berger-auto" else "Legacy_Form_ID"
-        indexed = {row[key_field]: row for row in grouped[source_group]}
+        indexed: dict[str, dict[str, str]] = {}
+        for row in grouped[source_group]:
+            indexed.setdefault(review_anchor(row), row)
         missing = [anchor for anchor in anchors if anchor not in indexed]
         if missing:
             raise ValueError(f"missing checked {source_group} review anchors: {missing}")

@@ -518,9 +518,6 @@ def test_exact_source_function_tags_are_registered_without_prose_guessing():
                 'adjectivizer','adverbializer','nominalizer',
                 'imminent','frustrative','hypothetical','clitic'}
     assert expected <= GRAMMATICAL_TAGS
-    frontend = (P.parents[5] / 'jambu-static/src/lib/tags.ts').read_text()
-    registry = frontend.split('export const GRAMMATICAL_TAGS = [',1)[1].split('];',1)[0]
-    assert all("'"+tag+"'" in registry for tag in expected)
     prose = 'The possibility of rain was reported as hearsay.'
     assert extract_tags(prose) == ('', prose)
     assert extract_tags('habitual visitor') == ('', 'habitual visitor')
