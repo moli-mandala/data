@@ -34,7 +34,7 @@ def test_commentaries_and_variant_readings_are_distinct():
 def test_nested_nat_abbreviations_cannot_become_main_catalogue_works():
     names, _ = S.reference_tags(['(विक्र १२)', '(नाट — विक्र ८८; चैत ९)'])
     assert names == ['Sheth:विक्र', 'Sheth:नाट', 'Sheth:नाट:विक्र', 'Sheth:नाट:चैत']
-    assert S.LABELS['Sheth:विक्र'] == 'विक्रान्तकौरव'
+    assert S.LABELS['Sheth:विक्र'] == 'विक्रमोर्वशीय / विक्रान्तकौरव'  # the sign stands for both plays
     assert S.LABELS['Sheth:नाट:विक्र'] == 'विक्रमोर्वशी (नाट)'
     assert S.reference_tags(['(नाट — हे 12)'])[0] == ['Sheth:नाट']
 
@@ -74,4 +74,4 @@ def test_names_in_the_list_of_tags_are_in_sync_with_verified_catalogue():
     assert labels == S.LABELS, 'uv run python sheth_sources.py brings the list up to date'
     assert set(labels) <= tags.SOURCE_TAGS
     assert len({(r['Scope'], r['Abbreviation']) for r in S.WORKS}) == len(S.WORKS)
-    assert all(r['PDF_Page'] in {'3', '4', '5', '6', '7', '8', '9', '12'} for r in S.WORKS)
+    assert all(r['PDF_Page'] in {'3', '4', '5', '6', '7', '8', '9', '10', '11', '12'} for r in S.WORKS)

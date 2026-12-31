@@ -8,7 +8,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 |---|---|
 | `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
-| `dravidian-roots.csv` | how each Proto-Dravidian form is read as a root |
+| `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
 | `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
 | `exceptions.csv` | reasons for single words |
 
@@ -83,8 +83,12 @@ Telugu has *e* and *o* for *i* and *u*. The site cuts the later words by itself.
 | `Root` | the root in the spelling of the laws, with a voiced first consonant or an *ś* where the words speak for one |
 | `Next` | the vowels that the words have after it, the usual one first; `0` stands for none. Empty if the root ends in its vowel |
 
-An entry without a row is not tested: there are 86 whose form cannot be read as one root (*\*kUḷak-*, *\*aḌ[Ḍ]- (?)*), and
-those that have a form of one branch or none at all.
+A form without a row is read by the site itself. Most of these are reconstructions of one branch, such as Proto-South
+Dravidian I, which stand in Starostin's notation: between vowels *g* and *k* mean *k* and *kk*, and capital letters and
+brackets leave a sound open. The site reads such a form as the Proto-Dravidian root that it would come from, *\*bamb-* as
+*bamp* and *\*aṟ-* as *aṯ*, and runs all laws on it. Where there are several ways to read it, it takes the one with which the
+laws give a word of the most languages. If that is the wrong one, a row here corrects it. An entry is not tested if it has a
+cited word at its head, or a form without a vowel of its own (*\*mVk-*).
 
 The laws of the last stage of `dravidian.laws`, `cut`, only end the comparison after the root. They are no sound changes, so
 the pages of words do not name them among the laws that changed a word.

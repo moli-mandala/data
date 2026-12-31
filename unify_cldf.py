@@ -466,6 +466,7 @@ def nfc(s: str) -> str:
 # unification, while DBIA's form-less comparison groupings are not DEDR entries at all.
 DEDR_PARAMETER_ID = re.compile(r"d\d+(?:[A-Za-z]|\([a-z]\))?")
 PDR_HEADWORD_AUDIT = "cldf/pdr-headword-audit.csv"
+PDR_BOOKS = {"krishnamurti", "pfeiffer2018", "southworth2006proto", "southworth2005m", "kobayashi2022"}  # data/dedr/pdr.csv
 
 
 def citation_keys(source: str) -> set[str]:
@@ -479,6 +480,11 @@ def citation_keys(source: str) -> set[str]:
 
 def is_dedr_entry(p):
     return p.get("Language_ID") == "PDr" and bool(DEDR_PARAMETER_ID.fullmatch(p["ID"]))
+
+
+def spellings(row):
+    """The spellings of a reconstruction, in its row and as its author prints it, without what stands around them."""
+    return {nfc(row.get(column) or "").strip("*- ") for column in ("Form", "Original")} - {""}
 
 
 def accepted_pdr_headword(p, group, choice):
@@ -505,8 +511,7 @@ def accepted_pdr_headword(p, group, choice):
         return None
     # The row of the old head may be spelled in Jambu's letters, with the letters of its author beside it.
     old = nfc(p.get("Name", "")).strip("*- ")
-    rows = {nfc(other.get(column) or "").strip("*- ") for other in proto for column in ("Form", "Original")}
-    if old and old not in rows:
+    if old and not any(old in spellings(other) for other in proto):
         raise ValueError(f"{p['ID']}: {p['Name']} has no row of its own and would be lost below {head}")
     return head, row, tier, note
 
@@ -549,15 +554,14 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
             }
             continue
         strategy = "krishnamurti-pfeiffer"
-        selected = next(
-            (
-                row for row in group
-                if row.get("Language_ID") == "PDr"
-                and nfc(row.get("Form", "")) == nfc(p.get("Name", ""))
-                and citation_keys(row.get("Source", "")) & {"krishnamurti", "pfeiffer2018"}
-            ),
-            None,
-        )
+        head = nfc(p.get("Name", ""))
+        printed = [
+            row for row in group
+            if row.get("Language_ID") == "PDr" and citation_keys(row.get("Source", "")) & PDR_BOOKS
+        ]
+        # The row of the form can lack the hyphen at its end, and *kam(p)a- has one for each of its two readings.
+        selected = next((row for row in printed if nfc(row["Form"]) == head), None) or next(
+            (row for row in printed if head.strip("*- ") in spellings(row)), None)
         tags = ""
         note = "Existing curated Krishnamurti/Pfeiffer reconstruction retained."
 
