@@ -148,11 +148,11 @@ def skip(text: str, i: int, chars: str) -> int:
 
 
 def paragraphs(article: str) -> dict[int, str]:
-    """The paragraphs of an article by their number; one that only goes on with the meanings of the last joins it."""
+    """The paragraphs of an article by their number; one that only goes on with the last, marked ~ or known by its beginning, joins it."""
     out, last = {}, 0
     for number, text in enumerate(article.split("¶")):
-        if number and CONTINUES.match(text):
-            out[last] = f"{out[last].rstrip()} {text.strip()}"
+        if number and (text.startswith("~") or CONTINUES.match(text)):
+            out[last] = f"{out[last].rstrip()} {text.lstrip('~').strip()}"
         else:
             out[number], last = text.strip(), number
     return out
