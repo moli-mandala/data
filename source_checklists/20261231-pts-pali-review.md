@@ -97,9 +97,11 @@ All stages of `make all` were run on main at `ccb948df` with and without this so
 - **A second run.** The importer gives the same files again, and the same rows when it reads the new tables.
 - **Tests.** The whole suite passes on these tables: 4,638 tests, with 30 skipped because they need a book that the repository
   does not have, or another kind of build. An earlier run on built tables had found five words with an asterisk that
-  `attestations.py` dated by passages of their other forms; those passages now have the role `form`. On the tables that main
-  has at `ccb948df`, five tests of other sources fail with and without this source, because these tables are older than #48
-  and #49.
+  `attestations.py` dated by passages of their other forms; those passages now have the role `form`.
+- **With main at `8731951d`.** That main has rebuilt tables (#75), Molesworth's Marathi dictionary (#77) and new heads for
+  Dravidian and Burushaski entries (#76, #74). The importer gives the same rows and links on its tables, and the suite passes
+  (4,810 tests). `make all` runs through on it with this source, every link arrives, `errors.txt` is empty, and the suite
+  passes on those tables as well (4,815 tests).
 
 ## Not done here
 
