@@ -10656,13 +10656,14 @@
       ],
       "audits": [
         "data/other/forms/raw_data/keed_2018/audit.jsonl.gz",
+        "data/other/forms/raw_data/keed_2018/source-words.csv",
         "source_checklists/20260912-keed-muduga-review.md",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 120264,
       "compiled_rows": 297892,
-      "entry_key_count": 43109,
+      "entry_key_count": 44066,
       "id": "20260912-keed",
       "importers": [
         "data/other/forms/raw_data/keed_2018.py"
@@ -10671,24 +10672,33 @@
       "languages": [
         "Ar",
         "Eng",
+        "Fr",
+        "G",
         "H",
         "Kannada",
+        "Lat",
         "M",
+        "OM",
+        "Pa",
         "Pers",
-        "Sk"
+        "Pk",
+        "Port",
+        "Sk",
+        "Tr"
       ],
       "profiles": [
-        "conversion/keed.txt"
+        "conversion/keed.txt",
+        "conversion/keed-hindi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 43109,
+      "row_count": 44066,
       "row_widths": {
-        "15": 43109
+        "15": 44066
       },
-      "source_grammar_evidence_rows": 41508,
+      "source_grammar_evidence_rows": 41566,
       "source_key_counts": {
         "Bark-Kannada": 29,
-        "CDIAL": 889,
+        "CDIAL": 1072,
         "Gowda-Kannada": 52,
         "Hal-Kannada": 30,
         "Hav-Kannada": 184,
@@ -10699,7 +10709,7 @@
         "Tipt-Kannada": 14,
         "UNR-Kannada": 7,
         "UPU-Kannada": 16,
-        "dedr": 20214,
+        "dedr": 20244,
         "keed-abh-p": 19,
         "keed-abha": 3,
         "keed-adp": 2,
@@ -10762,8 +10772,8 @@
         "keed-te": 26,
         "keed-v": 5,
         "keed-vr": 3,
-        "mayrhofer-kewa": 124,
-        "uchida-rajapurohit2018": 43109
+        "mayrhofer-kewa": 150,
+        "uchida-rajapurohit2018": 44310
       },
       "source_keys": [
         "Bark-Kannada",
@@ -10849,7 +10859,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 43109,
+      "unique_entry_key_count": 44066,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
