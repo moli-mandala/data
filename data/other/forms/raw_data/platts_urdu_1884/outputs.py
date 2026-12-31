@@ -219,7 +219,10 @@ def statistics(rows: Rows, sidecars: dict[str, list[dict]]) -> dict:
         "repairs": {"passages": len(table("corrections.csv")), "typing errors in the English": len(table("word_corrections.csv")),
                     "headwords": ordered(Counter(fix["Field"] for fix in table("headword_corrections.csv"))),
                     "language letters": len(table("letter_corrections.csv"))},
-        "links_read_by_hand": len(table("links_by_hand.csv")),
+        "decided_by_reading": {
+            "links": len(table("links_by_hand.csv")), "meanings": len(table("meanings_by_hand.csv")),
+            "which of several words of one spelling is meant": len(table("homonyms_by_hand.csv")),
+            "one word or two synonyms": len(table("same_word_by_hand.csv"))},
     }
 
 

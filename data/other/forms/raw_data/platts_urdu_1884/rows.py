@@ -108,13 +108,24 @@ class Rows:
             for member in others:
                 link = self.links[member]
                 same = top and link.kind == top.kind and link.parent.split("-")[0] == top.parent.split("-")[0]
-                if same or top and "CDIAL" not in link.rule and "by hand" not in link.rule:
+                if same or top and not self.firm(member, link):
                     continue
                 if not top and not root.sub:
                     self.log["variants with different links under a root without one"] += 1
                 self.placed[member] = link
                 self.apart[member] = f"= {root.form}"
                 self.log["variant with a link of its own"] += 1
+
+    @staticmethod
+    def firm(member: Entry, link: Link) -> bool:
+        """Whether a variant keeps a link that differs from its main word's.
+
+        Not one that rests on the Sanskrit word in Platts's bracket alone, unless the article only says that the two
+        words mean the same.
+        """
+        if link.rule.startswith("the cited word"):
+            return member.reference == "equal"
+        return "CDIAL" in link.rule or "by hand" in link.rule
 
     # -------------------------------------------------------------------------------- tags
 

@@ -15,7 +15,8 @@ NEXT, PREVIOUS = "→", "←"
 
 WORD = r"(?:\{[pd]:[^{}]*\}[,;]?\s?)*\{i:[^{}]*\}|(?:\{[pd]:[^{}]*\}\s?)+"
 NEAR = r"(?:the\s+)?(?:next|(?:three\s+)?following(?:\s+words?)?)\b|(?:the\s+)?(?:above|preceding|foregoing)\b"
-TARGET = re.compile(rf"(?:\(?\d[˚)],?\s?)?(?:(?:H|S|P|A|T|Prk|Hindī|Persian|Arabic|Pers|Ar)\.?\s|\(Old H\.\)\s)?(?P<word>{WORD}|{NEAR})")
+TARGET = re.compile(rf"(?:\(?\d[˚)],?\s?)?(?:(?P<label>H|S|P|A|T|Prk|Hindī|Persian|Arabic|Pers|Ar)\.?\s|\(Old H\.\)\s)?(?P<word>{WORD}|{NEAR})")
+LABELS = {"Hindī": "H", "Persian": "P", "Pers": "P", "Arabic": "A", "Ar": "A"}
 BETWEEN = re.compile(r"\s*(?:,|;|&|and|or|=|\?|\(\?\)|&c\.?)*\s*(?:(?:,|;)?\s*(?:and|or|&|also|=|prop\.|vulg\.|pop\.|corr\. of|the more com\.|com\.|i\.q\.)\s*)?(?:—\s*(?=\d˚))?")
 SEEN = re.compile(r"\s*(?:,|;)?\s*(?:&c\.,?\s*)?(?:\{i:)?q\.?\s?(?:q\.?\s?)?v\.?\}?")
 UNDER = re.compile(r"\s*,?\s*(?:s\.?\s?[vr]\.|under)\s*")
@@ -54,7 +55,9 @@ class Reference:
     under: list[tuple[str, str, str]] = field(default_factory=list)      # the entry that holds the target
     word_class: str = ""                               # class printed before the clause
     quoted: str = ""                                   # "See s.v. nīl, 'blue.'"
+    more: bool = False                                 # "= māyā, 'pity,' &c.": the word means this and more
     raw: str = ""
+    labels: dict[str, str] = field(default_factory=dict)       # "corr. of S. śailī": word → letter of its language
 
 
 def spellings(marked: str) -> tuple[str, str, str]:
@@ -72,7 +75,7 @@ def spellings(marked: str) -> tuple[str, str, str]:
     return roman, deva, arab
 
 
-def read_targets(text: str, start: int) -> tuple[list[tuple[str, str, str]], int, bool]:
+def read_targets(text: str, start: int, labels: dict[str, str] | None = None) -> tuple[list[tuple[str, str, str]], int, bool]:
     """Words joined by comma, "and", "or", "=" from ``start``: (words, end, followed by q.v.?)."""
     out, i, seen = [], start, False
     while True:
@@ -82,6 +85,8 @@ def read_targets(text: str, start: int) -> tuple[list[tuple[str, str, str]], int
         roman, deva, arab = spellings(match.group("word"))
         for part in re.split(r",\s*", roman) if roman else [""]:
             out.append((part.strip(), deva, arab))
+            if match.group("label") and labels is not None:
+                labels[part.strip()] = LABELS.get(match.group("label"), match.group("label"))
         i = match.end()
         mark = SEEN.match(text, i)
         if mark:
@@ -136,7 +141,8 @@ def start_of(text: str) -> tuple[str, int, str, str]:
 def read_clause(clause: str) -> Reference | None:
     """The reference that a clause consists of, or None if it says something of its own."""
     kind, start, word_class, text = start_of(clause)
-    found, i, seen = read_targets(text, start)
+    labels: dict[str, str] = {}
+    found, i, seen = read_targets(text, start, labels)
     if not found or not (kind or seen):
         return None
     under: list[tuple[str, str, str]] = []
@@ -147,6 +153,7 @@ def read_clause(clause: str) -> Reference | None:
     quoted = re.match(r"\s*[,;(]*\s*['‘]([^'’]+)['’,.]*\)?", rest)
     if quoted:
         rest = rest[quoted.end():]
+    more = bool(quoted and re.match(r"[\s,]*&c", rest))
     while True:
         shorter = re.sub(r"^\s*(?:&c\.?)?[\s,;:.]*(?:q\.?\s?q?\.?\s?v\.?)?", "", rest)
         if shorter[:1] in "([" and shorter:
@@ -157,20 +164,21 @@ def read_clause(clause: str) -> Reference | None:
         rest = shorter
     if re.search(r"\w", REST.sub("", rest)):
         return None
-    return Reference(kind or "same", found, under, word_class, quoted.group(1).strip(" .,") if quoted else "", clause)
+    return Reference(kind or "same", found, under, word_class, quoted.group(1).strip(" .,") if quoted else "", more, clause, labels)
 
 
 def loose_clause(clause: str) -> Reference | None:
     """The same for a clause that says a little more ("contrac. of X (used in comp.)"): its first words count."""
     kind, start, word_class, text = start_of(clause)
-    found, i, seen = read_targets(text, start)
+    labels: dict[str, str] = {}
+    found, i, seen = read_targets(text, start, labels)
     if not found or not (kind or seen):
         return None
     under = []
     step = UNDER.match(text, i)
     if step and TARGET.match(text, step.end()):
         under, i, _ = read_targets(text, step.end())
-    return Reference(kind or "same", found, under, word_class, "", clause)
+    return Reference(kind or "same", found, under, word_class, raw=clause, labels=labels)
 
 
 def read_references(text: str) -> tuple[list[Reference], bool]:
@@ -189,6 +197,21 @@ def leading(text: str) -> list[Reference]:
     match = re.match(r"=\s(?:\(1\)\s)?([^;—]*?q\.\s?v\.(?:\s?s\.\s?v\.\s\{[^{}]*\})?)(?=\s*(?:[;:—(]|$))", text)
     reference = read_clause(f"= {match.group(1)}") if match else None
     return [reference] if reference else []
+
+
+EQUAL = re.compile(r"(?P<sense>(?:[^=:;—{}]|\{[ipd]:[^{}]*\})*?[^=:;—{}(]\s*)(?:\(\s*|(?<=&c\. ))=\s")
+
+
+def equals(text: str) -> Reference | None:
+    """The word that an article gives with its first sense: "Fire, &c. = āg, q.v.", "Rice, &c. ( = bhāt, q.v.); food"."""
+    match = EQUAL.match(text)
+    if not match:
+        return None
+    end = re.compile(r"\)|(?=[;—]|:\s—|$)").search(text, match.end())
+    reference = read_clause("= " + text[match.end():end.start()].strip(" .,"))
+    if reference:
+        reference.quoted = re.sub(r"[\s,]*&c\.?\s*$", "", plain(match.group("sense"))).strip(" ,.")
+    return reference
 
 
 def read_loosely(text: str) -> list[Reference]:

@@ -17,7 +17,7 @@ import spelling
 from articles import Record, Spelling, groups
 from describe import Case, class_tags, senses, short_gloss
 from exceptions import SH_INDIC, SH_PERSO
-from lookup import Index, alike, bare, complete, contained, fold, likeness, loose, same_letters, script_key
+from lookup import Index, alike, bare, complete, contained, fold, kin, likeness, loose, same_letters, script_key, skeletons
 from match import converter, shares
 from origins import NOT_ORIGIN, QUALITY
 from parse import ITEM, Sub, plain
@@ -27,6 +27,7 @@ from spelling import INDIC, PERSO
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 PROFILES = {INDIC: "platts-urdu", PERSO: "platts-urdu-persoarabic"}
+KEY = "platts1884"
 LIMIT, LIMIT_COMPOUND = 80, 70                 # length of a short meaning
 
 # h is a sound of its own in these, though another word of the same roman spelling has an aspirate
@@ -215,6 +216,9 @@ KINDS_OF_WORD = {"noun", "verb", "adj", "adv", "pron", "num", "conj", "interj", 
 BY_HAND = {
     "platts1884:p0033:e036": ("same", [refer.NEXT], []),
     "platts1884:p0126:e002": ("same", ["bāṅb"], []),
+    "platts1884:p0315:e003": ("same", ["platts1884:p0335:e036"], []),
+    "platts1884:p0336:e036": ("same", ["platts1884:p0338:e031"], []),
+    "platts1884:p0336:e037": ("same", ["platts1884:p0338:e032"], []),
     "platts1884:p0454:e009": ("same", ["ćauṅdhī"], []),
     "platts1884:p0549:e019": ("same", ["dhūṅwar"], []),
     "platts1884:p0815:e046": ("compound", ["kaṭh"], []),
@@ -303,6 +307,19 @@ BY_HAND = {
     "platts1884:p1179:e020": ("same", ["vi-pat"], []),
     "platts1884:p1236:e006": ("same", ["platts1884:p1213:e002"], []),
     "platts1884:p1239:e030": ("same", ["platts1884:p1242:e028"], []),
+    **dict.fromkeys(["platts1884:p0146:e019", "platts1884:p0146:e020", "platts1884:p0146:e021"],
+                    ("compound", ["platts1884:p0143:e002"], [])),            # "see s.v. bar"
+    "platts1884:p0121:e027": ("same", ["platts1884:p0121:e021", "platts1884:p0121:e022"], []),
+    "platts1884:p0131:e024": ("same", [], []),               # "= batāʼī", which is no headword
+    "platts1884:p0813:e038": ("form", ["kūṭnā"], []),
+    "platts1884:p0889:e017": ("same", ["keś"], []),
+    "platts1884:p1072:e005": ("same", ["platts1884:p1072:e008"], []),        # the worm in the eye, not the bedstead
+    "platts1884:p1072:e038": ("same", ["platts1884:p1072:e002", "platts1884:p1072:e008"], []),
+    "platts1884:p1128:e011": ("same", ["platts1884:p1128:e007"], []),
+    "platts1884:p1176:e017": ("form", ["bāgā"], []),
+    "platts1884:p1176:e026": ("same", ["platts1884:p0124:e011"], []),
+    "platts1884:p1248:e024": ("same", ["platts1884:p0372:e029"], []),
+    "platts1884:p1252:e039": ("same", [], []),               # "= yā-nā, or yā-nahīṅ": two words
 }
 # articles that only refer to other words, though the rules read a meaning in them
 NO_MEANING = {
@@ -319,14 +336,27 @@ NO_MEANING = {
     "platts1884:p0572:e026:compound:1", "platts1884:p0872:e042:compound:1", "platts1884:p0960:e028:compound:1",
     "platts1884:p1114:e015:compound:1", "platts1884:p0019:e033", "platts1884:p0558:e039", "platts1884:p0851:e008", "platts1884:p0107:e012",
     "platts1884:p0822:e003", "platts1884:p0353:e019", "platts1884:p0865:e063", "platts1884:p1111:e022", "platts1884:p1163:e038",
-    "platts1884:p1179:e020",
+    "platts1884:p1179:e020", "platts1884:p0120:e003", "platts1884:p0146:e019", "platts1884:p0146:e020", "platts1884:p0146:e021",
+    "platts1884:p0221:e005", "platts1884:p0222:e017", "platts1884:p0352:e008", "platts1884:p0353:e010", "platts1884:p0889:e017",
+    "platts1884:p1111:e025", "platts1884:p1128:e011", "platts1884:p1153:e004", "platts1884:p0944:e014",
 }
 
 
-def by_hand() -> list[dict]:
-    """Short meanings, and tags of word classes that are not printed, for words that the rules read badly: pronouns, affixes …"""
-    with (HERE / "meanings_by_hand.csv").open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+def decisions(name: str, entries: dict[str, Entry]) -> list[tuple[Entry, dict[str, str]]]:
+    """The rows of a table of decisions made by reading, each with the article that it is about.
+
+    ``meanings_by_hand.csv``: short meanings, and tags of word classes that are not printed, for words that the rules
+    read badly (pronouns, affixes …); ``homonyms_by_hand.csv``: which of several words of one spelling an article means;
+    ``same_word_by_hand.csv``: whether the word that an article is equated with is another form of it, or a synonym.
+    """
+    out = []
+    with (HERE / name).open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            entry = entries[f"{KEY}:{row['Entry']}"]
+            if entry.form != row["Headword"]:
+                raise ValueError(f"{name}: {row['Entry']} is {entry.form}, not {row['Headword']}")
+            out.append((entry, row))
+    return out
 
 
 def first_senses(gloss: str, limit: int) -> str:
@@ -346,13 +376,16 @@ SOURCES = {
     "platts1884:p0210:e032": ["platts1884:p0210:e020"],                               # beg, lord
     "platts1884:p0255:e005": ["platts1884:p0234:e002"],                               # par, wing
     "platts1884:p0278:e017": ["platts1884:p0276:e041"],                               # pota, treasury
+    "platts1884:p0367:e004": ["platts1884:p0368:e014"],                               # ṭewnā, to sharpen
     "platts1884:p0371:e003": ["platts1884:p0370:e051"],                               # jār, paramour
     "platts1884:p0386:e018": ["platts1884:p0386:e016"],                               # jalālī, awful
     "platts1884:p0394:e016": ["platts1884:p0394:e010"],                               # juwārā, maize
     "platts1884:p0392:e017": ["platts1884:p0392:e002"],                               # jang, war
     "platts1884:p0430:e029": ["platts1884:p0417:e005"],                               # ćārā, fodder
+    "platts1884:p0477:e010": ["platts1884:p0477:e009"],                               # ḥazīn, sorrowful
     "platts1884:p0515:e008": ["platts1884:p0508:e030"],                               # dar, door
     "platts1884:p0637:e033": ["platts1884:p0690:e029", "platts1884:p0307:e011"],      # su and tān, tone
+    "platts1884:p0790:e012": ["platts1884:p0790:e007"],                               # qurb, nearness
     "platts1884:p0808:e035": ["platts1884:p0808:e032"],                               # kāh, diminishing
     "platts1884:p0899:e035": ["platts1884:p0899:e031"],                               # gadgad, inarticulate
     "platts1884:p0926:e018": ["platts1884:p0926:e020"],                               # gola, cannon-ball
@@ -395,15 +428,16 @@ class Dictionary:
         for entry in self.entries:
             if entry.lead in (None, entry):
                 entry.compounds = compound_entries(entry, self.group(entry), self.case)
-        everything = {e.key: e for e in self.everything()}
+        self.keyed = {e.key: e for e in self.everything()}
         for key in NO_MEANING:
-            everything[key].gloss = ""
-        for row in by_hand():
-            entry = everything[f"platts1884:{row['Entry']}"]
-            if entry.form != row["Headword"]:
-                raise ValueError(f"meanings_by_hand.csv: {row['Entry']} is {entry.form}, not {row['Headword']}")
+            self.keyed[key].gloss = ""
+        for entry, row in decisions("meanings_by_hand.csv", self.keyed):
             entry.gloss = row["Gloss"] or entry.gloss
             entry.tags = row["Tags"].split() or entry.tags
+        self.meant = {(entry, spelling.roman(row["Word"])): [self.keyed[f"{KEY}:{key}"] for key in row["Meant"].split("|")]
+                      for entry, row in decisions("homonyms_by_hand.csv", self.keyed)}
+        self.same = {entry: row["Same"] == "yes" for entry, row in decisions("same_word_by_hand.csv", self.keyed)}
+        self.used: set = set()                          # the rows of these two tables that a reference came to
         self.heads, self.subs = Index(), Index()
         for entry in self.entries:
             for word in entry.spellings:
@@ -412,13 +446,9 @@ class Dictionary:
                 for word in new.spellings:
                     self.subs.add(new, word.form)
         self.log = Counter()
+        self.known: dict[Entry, str] = {}               # entry without a meaning of its own → that of the word it refers to
         self.italics: dict[int, set[str]] = {}
         self.route_compounds()
-
-    def by_key(self, key: str) -> Entry:
-        if not hasattr(self, "_keys"):
-            self._keys = {e.key: e for e in self.entries}
-        return self._keys[key]
 
     def part_profile(self, part: str, letters: set[str]) -> str:
         """The profile that a word inside a compound needs; "" if both read it the same way."""
@@ -476,25 +506,50 @@ class Dictionary:
             self.italics[entry.record.index] = {fold(spelling.roman(w)) for w in re.findall(r"\{i:([^{}]*)\}", entry.record.article.marked)}
         return self.italics[entry.record.index]
 
-    def narrow(self, entry: Entry, found: list[Entry], reference: refer.Reference | None = None, also: str = "") -> list[Entry]:
-        """Homonyms: keep those that agree in meaning, word class and language, or that name this word themselves.
+    def sense(self, entry: Entry) -> str:
+        """The meaning of an entry, also while the references are being read."""
+        return entry.gloss or self.known.get(entry, "")
 
-        ``also`` is the meaning of another word that the reference names beside this one.
+    def narrow(self, entry: Entry, found: list[Entry], reference: refer.Reference | None = None, roman: str = "", also: str = "", surely: bool = False) -> list[Entry]:
+        """Homonyms: keep those that agree in meaning, language and word class, or that name this word themselves.
+
+        ``roman`` is the word as the reference prints it, ``also`` the meaning of another word that it names beside this one.
+        ``surely`` stops after the tests that hardly ever mislead.
         """
         tags = class_tags(reference.word_class) if reference and reference.word_class else entry.tags
         wanted = kinds_of_word(tags)
+        kind = reference.kind if reference else "same"
+        alone = kind in {"same", "see", "corruption", "contraction"}
+        gender = {"m", "f"} & set(tags) if alone and wanted == {"noun"} else set()
+        voice = {"tr", "intr"} & set(tags) if alone and wanted == {"verb"} else set()
         quoted = reference.quoted if reference else ""
+        letter = reference.labels.get(roman, "") if reference else ""        # "corr. of S. śailī"
         letters = set(entry.record.letters.split())
-        own = {fold(w.form) for w in entry.spellings}
+        names = {fold(w.form) for w in entry.spellings}
+
+        def named(e: Entry) -> bool:
+            return not e.sub and bool(names & self.words_in(e))
+
         tests = [
-            lambda e: quoted and shares(quoted, e.gloss),
-            lambda e: own & self.words_in(e) if not e.sub else False,
-            lambda e: also and shares(also, e.gloss),
+            lambda e: quoted and shares(quoted, self.sense(e)),
+            lambda e: letter and letter in e.record.letters.split(),
             lambda e: wanted & kinds_of_word(e.tags),
-            lambda e: bool(e.gloss),
-            lambda e: letters & set(e.record.letters.split()),
-            lambda e: wanted == kinds_of_word(e.tags),
         ]
+        if not surely:
+            tests += [
+                lambda e: also and shares(also, self.sense(e)),
+                lambda e: kind == "see" and named(e),
+                lambda e: "H" not in letters and letters & set(e.record.letters.split()),
+                lambda e: len(gender) == 1 and (gender | {"mf"}) & set(e.tags),
+                lambda e: len(voice) == 1 and voice & set(e.tags),
+                lambda e: len(wanted) > 1 and wanted == kinds_of_word(e.tags),      # "adj. & s.m."
+                named,
+                lambda e: bool(e.gloss),
+                lambda e: letters & set(e.record.letters.split()),
+                lambda e: wanted == kinds_of_word(e.tags),
+                lambda e: next((t for t in tags if t in KINDS_OF_WORD), "") in e.tags,
+                lambda e: {"m", "f"} & set(tags) == {"m", "f"} & set(e.tags),
+            ]
         for test in tests:
             if len(found) > 1:
                 found = [e for e in found if test(e)] or found
@@ -514,33 +569,47 @@ class Dictionary:
         head, wanted = entry.derived_from[0], shape(spelling.roman(roman))
         return [c for c in (*self.compounds_of(head), head) if c is not entry and wanted in {shape(w.form) for w in c.spellings}]
 
-    def named(self, entry: Entry, target: tuple[str, str, str], reference: refer.Reference | None = None) -> list[Entry]:
+    def candidates(self, entry: Entry, target: tuple[str, str, str], reference: refer.Reference) -> list[Entry]:
         """The headwords, or failing that the compounds, that a reference can mean."""
         roman, deva, arab = target
-        if roman == refer.NEXT:
-            return self.neighbour(entry, 1)
-        if roman == refer.PREVIOUS:
-            return self.neighbour(entry, -1)
-        if entry.sub:
+        if roman in self.keyed:                              # named by its key in BY_HAND
+            return [self.keyed[roman]]
+        if roman in (refer.NEXT, refer.PREVIOUS):
+            return self.neighbour(entry, 1 if roman == refer.NEXT else -1)
+        found = []
+        for head in (h for r, d, a in reference.under for h in self.heads.find(r, (d, a))):         # "= X, q.v. s.v. Y"
+            found += [c for c in self.compounds_of(head) if c is not entry and c not in found
+                      and fold(spelling.roman(roman)) in {fold(w.form) for w in c.spellings}]
+        if not found and entry.sub:
             found = self.within(entry, roman)
-            if found:
-                return self.narrow(entry, found, reference)
         own = self.group(entry)
-        found = self.heads.find(roman, (deva, arab), own) or self.subs.find(roman, (), own)
-        if not found:
-            found = self.narrow(entry, self.heads.nearest(roman, own) or self.subs.nearest(roman, own), reference)
-            if len(found) == 1:
-                self.log["found by its bare letters"] += 1
-            return found
-        return self.narrow(entry, found, reference)
+        return found or self.heads.find(roman, (deva, arab), own) or self.subs.find(roman, (), own) or self.heads.nearest(roman, own) or self.subs.nearest(roman, own)
+
+    def told(self, entry: Entry, targets: list[tuple[str, str, str]]) -> list[list[Entry]]:
+        """What homonyms_by_hand.csv says that each of these words means; [] where it says nothing."""
+        names = [(entry, spelling.roman(roman)) for roman, _deva, _arab in targets]
+        self.used.update(names)
+        return [self.meant.get(name, []) for name in names]
+
+    def settle(self, entry: Entry, reference: refer.Reference, targets: list[tuple[str, str, str]]) -> list[list[Entry]]:
+        """For each word that a reference names the entries that it can mean; one entry when that is settled."""
+        told = self.told(entry, targets)
+        out = [given or self.narrow(entry, self.candidates(entry, t, reference), reference, t[0], surely=True) for given, t in zip(told, targets)]
+        for _twice in range(2):                             # "= X or Y, qq.v.": Y has two homonyms, X tells which
+            also = " ".join(self.sense(found[0]) for found in out if len(found) == 1)
+            out = [given or self.narrow(entry, found, reference, target[0], also) for given, target, found in zip(told, targets, out)]
+        return out
 
     def under(self, entry: Entry, reference: refer.Reference) -> list[Entry]:
         """ "See s.v. X": the compound of X that has the same spelling as this headword, or nearly the same."""
         out: list[Entry] = []
+        for given in self.told(entry, reference.targets):
+            if given:
+                return given
         forms = {fold(w.form) for w in entry.spellings}
         named = []
         for roman, deva, arab in reference.targets:
-            for head in self.heads.find(roman, (deva, arab), self.group(entry)):
+            for head in [self.keyed[roman]] if roman in self.keyed else self.heads.find(roman, (deva, arab), self.group(entry)):
                 named += [c for c in self.compounds_of(head) if c not in named and c is not entry]
         out = [c for c in named if forms & {fold(w.form) for w in c.spellings}]
         if not out:
@@ -576,42 +645,36 @@ class Dictionary:
             if reference.kind == "compound":
                 found = self.under(entry, reference)
                 if entry.sub and not found:          # "See s.v. mr̤ig-loćan", itself a compound
-                    found = [c for c in self.named(entry, reference.targets[0], reference) if c.sub]
+                    found = [c for c in self.settle(entry, reference, reference.targets[:1])[0] if c.sub]
                 out.append((reference, found))
-                continue
-            for target in reference.targets:
-                if target[0].startswith("platts1884:"):      # a homonym named by hand
-                    out.append((reference, [self.by_key(target[0])]))
-                    continue
-                found = []
-                if reference.under:              # "= X, q.v. s.v. Y"
-                    for roman, deva, arab in reference.under:
-                        for head in self.heads.find(roman, (deva, arab)):
-                            found += [c for c in self.compounds_of(head) if c is not entry and c not in found
-                                      and fold(spelling.roman(target[0])) in {fold(w.form) for w in c.spellings}]
-                    found = self.narrow(entry, found, reference)
-                out.append((reference, found or self.named(entry, target, reference)))
-        for i, (reference, found) in enumerate(out):        # "= X or Y, qq.v.": Y has two homonyms, X tells which
-            if len(found) > 1:
-                also = " ".join(e[0].gloss for r, e in out if r is reference and len(e) == 1)
-                out[i] = (reference, self.narrow(entry, found, reference, also)) if also else out[i]
+            else:
+                out += [(reference, found) for found in self.settle(entry, reference, reference.targets)]
         return out
 
     def read_pointers(self) -> None:
-        everything = [e for e in self.entries if e.lead in (None, e)]
+        self.plans: dict[Entry, list[tuple[refer.Reference, list[Entry]]]] = {}
+        self.make_plans()
+        self.known = {e: self.meaning(e)[0] for e in self.plans if not e.gloss}
+        self.log.clear()                                    # once more, now that the words referred to have a meaning
+        self.make_plans()
+
+    def make_plans(self) -> None:
+        everything = [e for e in self.entries if e.lead in (None, e) or e.key in BY_HAND]
         everything += [c for e in self.entries for c in e.compounds]
-        self.plans = {}
+        plans = {}
         for entry in everything:
             if entry.sub and not entry.pointer:
-                entry.notes += [tidy_reference(r.raw) for r in refer.leading(entry.sub.text)]
+                if not self.known:
+                    entry.notes += [tidy_reference(r.raw) for r in refer.leading(entry.sub.text)]
                 continue
             if entry.sub and SELF.fullmatch(plain(entry.sub.text)):      # it has an article of its own
                 found = self.narrow(entry, self.heads.find(entry.form))
-                self.plans[entry] = [(refer.Reference("own article"), found)]
+                plans[entry] = [(refer.Reference("own article"), found)]
                 continue
             plan = self.plan(entry)
             if plan:
-                self.plans[entry] = plan
+                plans[entry] = plan
+        self.plans = plans
         for entry in self.entries:                          # sad-gati and sad-guṇ, joined by a brace: "See s.v. sat"
             if entry.lead in (None, entry) or not any(r.kind == "compound" for r, _found in self.plans.get(entry.lead, ())):
                 continue
@@ -628,10 +691,12 @@ class Dictionary:
         entry = entry if entry in self.plans else entry.lead or entry
         glosses, tags = [], []
         plan = self.plans.get(entry, ())
-        for _reference, found in plan:
+        for reference, found in plan:
             if len(found) != 1:
                 continue
             gloss, more = self.meaning(found[0], (*seen, entry))
+            if reference is plan[0][0]:
+                gloss = self.quoted_part(reference, gloss)
             fuller = next((i for i, g in enumerate(glosses) if re.match(re.escape(g) + r"(?!\w)", gloss)), None)
             if fuller is not None:                           # "mad", then "mad, crazy, deranged"
                 glosses[fuller] = gloss
@@ -645,7 +710,17 @@ class Dictionary:
                     glosses = [first_senses(g, (LIMIT - 4) // len(found)) for g, _tags in each if g]
                     kinds = [kinds_of_word(more) for _g, more in each]
                     tags = each[0][1] if all(k == kinds[0] for k in kinds) else []
+        if not glosses:                                      # "incor. for zallat, 'error'", which is no headword
+            glosses = [short_gloss(r.quoted, self.case, LIMIT) for r, found in plan if r.quoted and not found][:1]
         return "; ".join(dict.fromkeys(glosses)), tags
+
+    def quoted_part(self, reference: refer.Reference, gloss: str) -> str:
+        """ "corr. of ḵẖam 'upper arm'": the word means only this, not the 'curve' and 'crook' that ḵẖam means too."""
+        quoted = reference.quoted
+        first = re.split("[;,]", gloss)[0]
+        if not quoted or reference.more or reference.kind == "compound" or reference.under or shares(quoted, first) or quoted.lower() in first.lower():
+            return gloss
+        return "; ".join(part for part in gloss.split("; ") if shares(quoted, part)) or short_gloss(quoted, self.case, LIMIT)
 
     def give_meanings(self) -> None:
         waiting = [e for e in (*self.entries, *(c for e in self.entries for c in e.compounds)) if e.pointer]
@@ -660,6 +735,25 @@ class Dictionary:
     def same_shape(self, one: Entry, other: Entry) -> bool:
         a = house(one.form, one.profile)
         return any(alike(a, house(w.form, w.profile)) for w in other.spellings)
+
+    def sounds_like(self, one: Entry, other: Entry) -> bool:
+        a = house(one.form, one.profile)
+        return self.same_shape(one, other) or any(kin(a, house(w.form, w.profile), headword=True) for w in other.spellings)
+
+    def one_word(self, entry: Entry, target: Entry) -> bool:
+        """Whether two words that an article equates are forms of one word: the same consonants in the same places."""
+        kinds, others = kinds_of_word(entry.tags), kinds_of_word(target.tags)
+        letters, theirs = set(entry.record.letters.split()), set(target.record.letters.split())
+        if kinds and others and not kinds & others or not letters & theirs and "?" not in letters | theirs:
+            return False
+        if letters == theirs and letters in ({"S"}, {"A"}):             # two loans, each with a history of its own
+            return False
+        if "H" not in letters | theirs and max(likeness(entry.form, w.form) for w in target.spellings) < 0.5:
+            return False
+        if not shares(entry.gloss, f"{target.gloss}; {plain(target.record.article.text)}"):
+            return False
+        mine = {bones for w in entry.spellings for bones in skeletons(house(w.form, w.profile))}
+        return any(mine & set(skeletons(house(w.form, w.profile))) for w in target.spellings)
 
     def above(self, entry: Entry) -> set[Entry]:
         """Everything that an entry hangs on."""
@@ -706,7 +800,8 @@ class Dictionary:
                 if target.sub and kind == "compound":
                     self.merge(target, entry)
                 elif kind in {"same", "see", "corruption", "contraction"}:
-                    if self.same_shape(entry, target):
+                    self.used.add(entry)                    # not where a word named before this one can be two words
+                    if self.same_shape(entry, target) and self.same.get(entry, True) and not entry.candidates:
                         self.attach(entry, "variant", target, kind)
                 elif kind in {"plural", "form"}:
                     self.attach(entry, "variant", target, kind)
@@ -721,7 +816,7 @@ class Dictionary:
                     entry.notes.append("; ".join(dict.fromkeys(tidy_reference(r.raw) if r.raw else self.named_by_hand(r) for r in said)))
 
     def named_by_hand(self, reference: refer.Reference) -> str:
-        return "= " + " or ".join(self.by_key(w).form if w.startswith("platts1884:") else w for w, _d, _a in reference.targets)
+        return "= " + " or ".join(self.keyed[w].form if w in self.keyed else w for w, _d, _a in reference.targets)
 
     def source(self, entry: Entry, word: relate.Word, relation: relate.Relation, first: bool = True) -> list[Entry]:
         """The headwords that a bracket can mean by one word."""
@@ -795,7 +890,7 @@ class Dictionary:
                 continue
             if entry.key in SOURCES:
                 for key in SOURCES[entry.key]:
-                    self.attach(entry, "derived", self.by_key(key), "sum")
+                    self.attach(entry, "derived", self.keyed[key], "sum")
                 continue
             for bracket in brackets(entry):
                 if NOT_ORIGIN.match(plain(bracket)) or QUALITY.fullmatch(plain(bracket)):
@@ -807,7 +902,8 @@ class Dictionary:
                 known = [e[0] for e in found if len(e) == 1]
                 self.log[f"bracket, {relation.kind}: {'found' if known else 'several' if any(found) else 'none'}"] += 1
                 if known and relation.kind in {"same", "contraction", "corruption"}:
-                    if self.same_shape(entry, known[0]):
+                    self.used.add(entry)
+                    if self.same_shape(entry, known[0]) and self.same.get(entry, True):
                         self.attach(entry, "variant", known[0], relation.kind)
                 elif known and found[0] and len(found[0]) == 1:
                     for one in known:
@@ -897,10 +993,36 @@ class Dictionary:
             for entry in members[1:]:
                 if entry.variant_of or entry.derived_from:
                     continue
-                if self.same_shape(entry, lead):
+                self.used.add(entry)
+                if self.same_shape(entry, lead) and self.same.get(entry, True):
                     self.attach(entry, "variant", lead, "braced")
                 else:
                     entry.notes.append(f"= {lead.form}")
+
+    def follow_equals(self) -> None:
+        """ "Fire, &c. = āg, q.v.", "A bite ( = kāṭ)": the two words mean the same.  Are they also forms of one word?
+
+        All 1,677 pairs that sound alike have been read.  They are, if their consonants agree in place, except those that
+        ``same_word_by_hand.csv`` calls synonyms; pairs with other consonants are only the ones that it lists.
+        """
+        for entry in self.entries:
+            if entry.lead not in (None, entry) or entry in self.plans or entry.variant_of or entry.derived_from or entry.key in SOURCES:
+                continue
+            reference = refer.equals(entry.record.article.text)
+            if not reference or not entry.gloss:
+                continue
+            forms = [house(w.form, w.profile) for w in entry.spellings]
+            for found in self.settle(entry, reference, reference.targets):
+                target = found[0] if len(found) == 1 else entry
+                if target is entry or target.sub or not self.sounds_like(entry, target):
+                    continue
+                self.used.add(entry)
+                if self.same.get(entry, self.one_word(entry, target)) and self.attach(entry, "variant", target, "equal"):
+                    self.log["equal in meaning: a form of the same word"] += 1
+                elif not entry.variant_of:
+                    entry.notes.append(f"= {target.form}")
+                    self.log["equal in meaning: another word"] += 1
+                break
 
     def build(self) -> list[Entry]:
         self.read_pointers()
@@ -909,9 +1031,13 @@ class Dictionary:
         self.merge_compounds()
         self.hang_groups()
         self.read_origins()
+        self.follow_equals()
         self.hang_compounds()
         self.order_parts()
         self.name_neighbours()
+        unused = [name for name in (*self.meant, *self.same) if name not in self.used]
+        if unused:
+            raise ValueError(f"decisions by hand that no reference asked for: {unused[:9]}")
         return self.entries
 
 

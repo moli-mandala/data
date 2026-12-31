@@ -174,11 +174,11 @@ class Linker:
         inherited, loan = best
         if min(best) > FAR:
             return "", best
-        if inherited < loan:
+        if inherited < loan and not kept(head.form, house(entry.form, entry.profile)):
             return "reflex", best
-        if loan < inherited:
-            return "borrowed", best
-        return ("reflex" if citation and citation.prakrit else "borrowed"), best
+        if inherited == loan and citation and citation.prakrit and not kept(head.form, house(entry.form, entry.profile)):
+            return "reflex", best
+        return "borrowed", best
 
     def sanskrit(self, entry: Entry) -> Link:
         """A word marked S: the headword itself is the Sanskrit word."""
@@ -273,6 +273,14 @@ class Linker:
             answer.rejected += [r for r in first.rejected if r not in answer.rejected]
             answer.rule = answer.rule or first.rule
         return answer
+
+
+def kept(source: str, form: str) -> bool:
+    """Whether a word keeps what inherited Hindi words lose: a stop beside r, ś or ṣ, or jñ (spoken gy)."""
+    source, form = match.sanskrit(source), match.sanskrit(form)
+    before = [set(re.findall(r"[kgcjṭḍtdpbśsv](?=h?r)", text)) for text in (source, form)]
+    after = [bool(re.search(r"r[kgcjṭḍtdpb]", text)) for text in (source, form)]
+    return bool(before[0] & before[1] or all(after) or set("śṣ") & set(source) & set(form) or "jñ" in source and "gy" in form)
 
 
 def first_place(gloss: str, other: str) -> int:

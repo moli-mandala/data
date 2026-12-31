@@ -332,7 +332,7 @@ def short_gloss(marked: str, case: Case, limit: int = 80) -> str:
         cuts = [m.start() for m in re.finditer(r",\s", gloss) if level[m.start()] == 0 and 24 < m.start() <= limit * 1.25]
         if cuts:
             gloss = gloss[:cuts[-1]]
-    return pair_quotes(re.sub(r"\(\s+", "(", gloss))
+    return re.sub(r",'$", "'", pair_quotes(re.sub(r"\(\s+", "(", gloss)))
 
 
 # --------------------------------------------------------------------------------- full article
