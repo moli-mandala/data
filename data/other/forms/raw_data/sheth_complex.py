@@ -125,7 +125,7 @@ class Builder:
                 # DSAL cut this text off the article before it, as if it were a new headword
                 self.skipped.append(f"not-an-article:continues {SOURCE}:{merged}")
                 entry.forms = [form for form in entry.forms if short in segment.FRAGMENT_FORMS]
-                self.forms(entry, self.key, f"{SOURCE}:{merged}:s1:v1", self.first[f"{SOURCE}:{merged}"][0][1])
+                self.forms(entry, self.key, [f"{SOURCE}:{merged}:s1:v1"], [self.first[f"{SOURCE}:{merged}"][0][1]])
                 continue
             if entry.kind == "compound" and head is not None:
                 self.compounds += 1
@@ -206,8 +206,9 @@ class Builder:
         if not kept:
             # only a Sanskrit equivalent, or only cited forms: the word itself is the record
             kept = [(entry.senses[0], "", entry.tags, [])]
-        first, doubtful = [], any(re.match(r"\w[\w-]*-(?:doubtful|queried-in-print)", issue)
-                                  and not issue.startswith("form-") for issue in entry.issues)
+        # what a doubt is about: "" the whole entry, or one of its spellings
+        first, doubts = [], {issue.partition(":")[2] for issue in entry.issues
+                             if re.match(r"(?!form-)\w[\w-]*-(?:doubtful|queried-in-print)", issue)}
         for index, (sense, gloss, tags, examples) in enumerate(kept, 1):
             if entry.lead:
                 gloss = f"{text(entry.lead)}: {gloss}" if gloss else text(entry.lead)
@@ -242,31 +243,32 @@ class Builder:
             if entry.kind == "compound" and head and len(head[0].natives) > 1 and index == 1:
                 notes.append("Printed as " + ", ".join(entry.printed) + " under " +
                              ", ".join(head[0].natives) + ".")
-            grammar = [*tags, self.formation(entry) if entry.kind == "compound" else "",
-                       "uncertain" if doubtful else ""]
+            grammar = [*tags, self.formation(entry) if entry.kind == "compound" else ""]
             equivalents = "; ".join(unique(sense.etyma or entry.etyma)).replace("°।", "°ा")
             for variant, native in enumerate(natives, 1):
                 key = f"{base}:s{index}:v{variant}"
-                printed = ""
+                printed, spelling = "", native
                 if entry.kind == "compound" and head:
-                    at = min(variant - 1, len(entry.printed) - 1)
-                    printed = "compound " + entry.printed[at].replace("°।", "°ा").replace("°|", "°ा")
+                    spelling = entry.printed[min(variant - 1, len(entry.printed) - 1)]
+                    printed = "compound " + spelling.replace("°।", "°ा").replace("°|", "°ा")
                 elif entry.kind == "article":
                     printed = "run-on headword " + native
                 number = sense.number.replace("–", "-").translate(DIGITS)
+                spoken = unique(sense.lects) or entry.labels.get(native) or lects
+                doubt = "uncertain" if doubts & {"", native, spelling} else ""
                 row = [
-                    self.language(unique(sense.lects) or lects), "", segment.romanize(native), gloss, native, "",
+                    self.language(spoken), "", segment.romanize(native), gloss, native, "",
                     " ".join(filter(None, notes)),
                     self.locator(printed, "sense " + number if number else ""), "", equivalents, key,
                     f"{base}:s{index}:v1" if variant > 1 else "", "", parent if variant == 1 else "",
-                    self.tags(grammar, unique(sense.lects) or lects, references, key)]
+                    self.tags([*grammar, doubt], spoken, references, key)]
                 self.rows.append(row)
                 if index == 1:
                     first.append(key)
                 if entry.kind != "compound" or head is None:
                     self.counterpart(row, variant)
         self.first.setdefault(self.key, list(zip(first, natives)))
-        self.forms(entry, base, first[0], natives[0], [sense for sense, *_ in kept], lects)
+        self.forms(entry, base, first, natives, [sense for sense, *_ in kept], lects)
         return first
 
     @staticmethod
@@ -350,7 +352,7 @@ class Builder:
 
     # -- cited forms
 
-    def forms(self, entry, base, parent, lemma, senses=(), lects=()):
+    def forms(self, entry, base, parents, natives, senses=(), lects=()):
         merged = {}
         for form in entry.forms:
             if not form.native:
@@ -363,10 +365,12 @@ class Builder:
                 same.references += form.references
                 same.quotes += form.quotes
                 self.skipped.append("repeated-form:" + form.native)
-        lemma = segment.romanize(lemma)
         for index, form in enumerate(merged.values(), 1):
             key = f"{base}:paradigm:{index}"
-            labels = unique(form.lects) or list(lects)
+            # "य्चिश्तदि (पै)" belongs to the spelling with the same label, any other form to the first one
+            at = next((i for i, native in enumerate(natives) if entry.labels.get(native) == form.lects), 0)
+            lemma = segment.romanize(natives[at])
+            labels = unique(form.lects) or entry.labels.get(natives[0]) or list(lects)
             if form.label in segment.PARADIGM_LABELS:
                 tags, name, _ = segment.PARADIGM_LABELS[form.label]
                 printed = f"Printed {name} ({form.label}.) of {lemma}."
@@ -383,7 +387,7 @@ class Builder:
                 printed += f" Sheth adds “{remark.group(1)}”."
             # A form printed inside an earlier numbered sense belongs to that sense; the list at the
             # end of the article belongs to the word.
-            owner = parent
+            owner = parents[at]
             if senses and form.sense < len(entry.senses) - 1 and entry.senses[form.sense].number:
                 at = next((i for i, sense in enumerate(senses, 1) if sense is entry.senses[form.sense]), 1)
                 owner = f"{base}:s{at}:v1"
