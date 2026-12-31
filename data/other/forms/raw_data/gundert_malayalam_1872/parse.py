@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from english import adjectives
-from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, USAGE, USE, WORK
+from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, REGIONS, USAGE, USE, WORK
 from words import joined as rejoined, variant
 
 M = r"⟨[^⟩]*⟩"
@@ -22,18 +22,21 @@ CLASS = (r"[Dd]en\.? ?V|[Ff]req\.? ?V|desid\.? ?V|def\.? ?V|auxV|act\. ?V|fin\. 
 GROUP = r"(?:[Hh]ence|Cpds?|Compds|Comp|[Kk]inds|Deriv|Der|Derivatives|Phrases|So|Deriv\. & Comp|With Nouns)\b(?! [A-Z]\.)[^⟨(:]{0,30}?:|(?:Cpds?|Compds|Comp|Deriv|Der|Deriv\. & Comp)\.|(?:[Hh]ence|[Kk]inds|also|Also)(?=\s?⟨)"
 PREFIX = re.compile(rf"\s*—?\s*(?:(?:{GROUP})|(?:(?:{CLASS})\.?(?=[\s⟨(,])[\s,]*(?:(?:&|and|or) (?:{CLASS})\.)?\s*(?:(?:I{{1,3}}|IV)\.?(?=\s?[⟨(]))?(?:1\.(?=\s?⟨[^⟩ ]*⟩))?[:,]?)"
                     rf"|(?:I{{1,3}}|IV)\.?(?=\s?(?:[⟨(]|{CLASS}|also)))\s*")
-CONTINUES = re.compile(rf"\s*[,.]?\s*(?!{GROUP}|(?:{CLASS})\b\.?)(?:\d\.(?! ?⟨[^⟩ ]*⟩ [a-z])|—?[a-z\"\[]|[A-Z][a-z]+ (?:is|are)\b|\((?!⟨)[^()]*\)[.;:]|(?:To|Often|With|I|Also|If|The|In)\b|N\. pr\.|\d \d \d)")
+CONTINUES = re.compile(rf"\s*[,.]?\s*(?!{GROUP}|(?:{CLASS})\b\.?)(?:\d\.(?! ?⟨[^⟩ ]*⟩ [a-z])|—?[a-z\"\[]|[A-Z][a-z]+ (?:is|are)\b|\((?!⟨|(?:I{{1,3}}|IV)\. ?⟨)[^()]*\)[.;:]|(?:To|Often|With|I(?!\.)|Also|If|The|In)\b|N\. pr\.|\d \d \d)")
 WAYS = (r"=|i\. ?q\.|id\.? ?=|see(?: also| under)?|contr\.(?: fr\.| of)?|vu\. for|instead of|more correctly|the same as|same as|short for|corr(?:upt)?\. (?:of|fr\.)|corruption of"
         r"|(?:[A-Za-z]+\. ){1,2}(?:case )?of")
-SENSES = r"(?:\s?\(?[1-9]\)?(?:\s?(?:[,&]|\.(?=\s?\d\b))\s?[1-9]\b)*\b\.?(?![\d/½¼¾]| ?[a-z]))"               # the numbers in ``= X 2.``: senses of X
-REFER = re.compile(rf"({WAYS})\s*((?:Tdbh\.?,? ?|S\. ?|T\. ?|C\. ?)?{M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.)({SENSES})?(?:,? ?q\. v\.)?")
+HOMONYM = r"(?:\s?\(?(?:I{2,3}|IV)\b\)?[.,]*|\s?\(?I\b(?=[.,)]|$)\)?[.,]*)"                       # ``= X II.``: the second word X of the dictionary
+FIGURES = r"(?:\s?\(?[1-9]\)?(?:\s?(?:[,&]|\.(?=\s?\d\b))\s?[1-9]\b)*\b\.?(?![\d/½¼¾]| ?[a-z]))"               # ``= X 2.``: the second sense of X
+SENSES = rf"(?:{HOMONYM}{FIGURES}?|{FIGURES})"
+PAGE = r"(?:,?\s?(?:p\. ?)?\d{2,4}\b\.?(?!,?\d| ?[a-z°]))"                                      # ``= X 353.``: the page on which X stands
+REFER = re.compile(rf"({WAYS})\s*((?:(?:I{{1,3}}|IV)\. ?)?(?:Tdbh\.?,? ?|S\. ?|T\. ?|C\. ?)?{M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.)({SENSES})?{PAGE}?(?:,? ?q\. v\.)?")
 ORIGIN = re.compile(rf"(?:prh\.?|prob\.|perh\.)?\s*(?:fr\.|from|√ ?(?:of)?|Tdbh\.?,?(?: of| fr\.)?|der\. fr\.)\s*({M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.|preceding|√ ?{M})")
 SENSE = re.compile(r"(?<![\w(/½¼¾,–—-])(?<!\d )(\d)(?:\.(?=\D|$)|(?=\s=\s?⟨))")
 ROMAN = re.compile(r"(?:see )?(?:I{1,3}|IV|V)?[.,]?\s*[\d, &.—-]*\.?|sic\.?|\?")
 CONNECT = re.compile(r"(?:^|[\s(])(?:of|the|a|an|in|on|to|with|for|by|as|and|or|like|called|than|no|one|two|from|his|her|its|their|other|any|some|between"
                      r"|under|into|at|over|against|before|after|without|named|containing|through|using|being|is|are|&|\d+|1/\d+)$")
 ETYMOLOGICAL = re.compile(rf"√|\bfr\.|\bfrom ⟨|\bprh\.|\bprob\.|\bprec\.|\bfoll\.|\bsee\b|\bcomp\.|\bcfr\.|\bopp\.|\bi\. ?q\.|=|(?<![\w.])(?:{'|'.join(LANGUAGES)})\.|\b[54]\.")
-HOW = re.compile(r"(=|\bsee also|\bsee|\bopp\.(?: to)?|\bcomp\.|\bcfr\.|\bi\. ?q\.|\bq\. ?v\.|\bcontr\. fr\.|\bcompare|\blike|\bas|\bsuch as)$")
+HOW = re.compile(r"(=|\bsee also|\bsee|\bopp\.(?: to)?|\bcomp\.|\bcfr\.|\bi\. ?q\.|\bq\. ?v\.|\bcontr\. fr\.|\bcompare|\blike|\bas|\bsuch as)(?:\s*((?:I{1,3}|IV)\.))?$")
 PAST = set("ന്നു ന്തു ത്തു ട്ടു ച്ചു ക്കി ങ്ങി ഞ്ഞു ണ്ടു ഞ്ചു മ്പി റ്റു ണ്ണു തു ഞ്ഞി യ്തു യ്തി ഴ്ന്നു ഴ്ത്തി ർന്നു ർത്തു ന്നി ന്തി ത്തി ട്ടി റ്റി പ്പി മ്മി ല്ലി ള്ളി ണ്ടി ണ്ണി ഞ്ചി ച്ചി യി വി രി റി ലി ളി ഴി ടി "
            "ണി കി തി നി മി ശി സി പി ഞി ണു റു നു ടു കു ഴ്ന്തു ർന്തു ർച്ചു ർക്കി ല്കി ൽകി ഴുതു ർത്തി ർന്നി ല്തു ൽത്തു യ്ന്തു യ്ന്നു യ്ത്തു യ്ച്ചു ഴ്ചു ഴ്ച്ചു ൾന്നു ർപ്പി ൽപ്പി ൾത്തി ഴ്ക്കി".split())
 
@@ -131,7 +134,9 @@ def lead(text: str) -> tuple[list[str], str, list[tuple[str, str]], str]:
 
 
 def numbers(text: str) -> str:
-    return ",".join(re.findall(r"\d", text))
+    """``II., 1. 2.`` as "II 1,2": which word of that spelling, which of its senses."""
+    roman = re.search(r"I{1,3}|IV", text)
+    return " ".join(filter(None, (roman and roman.group(0), ",".join(re.findall(r"\d", text)))))
 
 
 def skip(text: str, i: int, chars: str) -> int:
@@ -186,6 +191,10 @@ def read(text: str, head: bool = False) -> Paragraph:
         return p
     j = text.index("⟩", i)
     p.forms, p.ending, p.refers, p.phrase = lead(text[i + 1:j])
+    which = re.match(SENSES, text[j + 1:]) if p.refers else None
+    if which and not ("1" in which.group(0) and SENSE.search(text, j + 1 + which.end())):              # ``⟨X = Y⟩ 2.``: the second sense of Y
+        p.refers = [(p.refers[0][0], f"{p.refers[0][1]} {numbers(which.group(0))}")]
+        j += which.end()
     joined = re.match(rf"\s?\(⟨([^⟩ ]{{1,4}})⟩\)\s?⟨([^⟩]*)⟩", text[j + 1:]) if len(p.forms) == 1 else None
     if joined and not head:                                # ⟨വാ⟩ (⟨യ്⟩) ⟨മട⟩ stands for വാമട and വായ്മട
         first = p.forms[0]
@@ -254,7 +263,7 @@ def zone(text: str, i: int, p, opening: bool) -> int:
                 i = beside.end()
             continue
         if opening:
-            five = re.match(r"([54])\.(?=\D)", rest) if not p.languages else None
+            five = re.match(r"([54])(?:\.(?=\D|1\.)|(?=\s*\((?:VN|C|T|Te|Tu)\b))", rest) if not p.languages else None
             if five:
                 p.languages.append(five.group(1))
                 i += five.end()
@@ -290,9 +299,10 @@ def zone(text: str, i: int, p, opening: bool) -> int:
         if re.match(r"&\s?(?!⟨)|and (?=[A-Z][a-z]?\.)|—\s?(?=\(|v\. ?[an]\.|[an]\. ?v\.)", rest):
             i += re.match(r"&\s?|and |—\s?", rest).end()
             continue
-        slip = re.match(r"(?:(s)|(A))\.(?=\s?[A-Z⟦(ʽ&]|\s?and ⟨)", rest)                  # typed for S. and Ar.
+        slip = re.match(r"([sAp])\.(?=\s?[A-Z⟦(ʽ&=]|\s?(?:and|see) ⟨)", rest)                # typed for S., Ar. and P.
         if slip:
-            p.languages.append("S" if slip.group(1) else "Ar") if opening else p.remarks.append("S." if slip.group(1) else "Ar.")
+            meant = {"s": "S", "A": "Ar", "p": "P"}[slip.group(1)]
+            p.languages.append(meant) if opening else p.remarks.append(meant + ".")
             i += slip.end()
             continue
         bare = re.match(r"(S|T|C|M|H|P|T[eu])(?=[\s,:(⟨]|$)(?!\s?[A-Z]\.)", rest) if opening else None      # ``S (⟨പ്ര⟩) Sent``
@@ -316,8 +326,9 @@ def zone(text: str, i: int, p, opening: bool) -> int:
         refer = REFER.match(rest)
         if refer:
             number, end = numbers(refer.group(3) or ""), refer.end()
-            if number.startswith("1") and SENSE.search(rest, refer.end(3)):          # ``= X. 1. … 2. …``
-                number, end = "", refer.start(3)
+            own = re.search(r"(?:^| )1(?:,|$)", number)
+            if own and SENSE.search(rest, refer.end(3)):          # ``= X. 1. … 2. …``: the word's own first sense
+                number, end = number[:own.start()], refer.start(3) + refer.group(3).index("1")
             p.refers.append((refer.group(1), " ".join(filter(None, (refer.group(2), number)))))
             i, pending = i + end, ""
             continue
@@ -420,9 +431,11 @@ def define(sense: Sense) -> None:
                 more = re.match(rf"(?:\s?(?:,|&|or|and)\s?{M})+", text[j:])
                 end = j + (more.end() if more else 0)
                 number = re.match(SENSES, text[end:])
-                sense.refers.append((how.group(1), text[i:j] + (f" {numbers(number.group(0))}" if number else "")))
+                sense.refers.append((how.group(1), " ".join(filter(None, (how.group(2), text[i:j], number and numbers(number.group(0)))))))
                 out = before[:how.start()].rstrip(" ,;(&") + " "
                 i = end + (number.end() if number else 0)
+                page = re.match(PAGE, text[i:])
+                i += page.end() if page else 0
                 if text[i:].lstrip()[:1] in ("⟨", ""):
                     break
                 continue
@@ -479,10 +492,17 @@ def define(sense: Sense) -> None:
             continue
         if found and found[0] in ("source", "region", "use"):
             before = out.rstrip()
+            within = re.search(r"(?:^|\s)(?:in|at|near|from|by|of|to|between|and|or)$", before)
+            if within and within.start() and found[0] == "region" and re.match(r"\s*(?:[.,;:)=—(]|and\b|to\b|&|$)", text[found[2]:]):
+                out = f"{before} {REGIONS[found[1]]}"                                               # ``a hill-tribe in Trav.``
+                i = found[2]
+                continue
+            if within and (found[0] == "source" or found[0] == "region" and re.match(r"\s*⟨", text[found[2]:])):       # ``in SiPu. called …``
+                before = out = re.sub(r"(?:^|[\s,;]+)(?:as )?(?:in|by|from)$", "", before)
             if found[0] != "use" or not before or before[-1] in ".,;)" or found[1] in ("vu", "po", "loc", "obs", "hon", "mod", "med") or re.match(r"\s*(?:[⟨(—;,]|$)", text[found[2]:]):
                 (sense.sources if found[0] == "source" else sense.labels).append(text[i:found[2]] if found[0] == "source" else found[1])
                 i = found[2]
-                both = re.match(r"\s?(?:&\s?)?2\.", text[i:]) if found[1] == "V1" else None        # V1. 2. = both Verapoly dictionaries
+                both = re.match(r"\s?(?:&\s?)?2\b\.?", text[i:]) if found[1] == "V1" else None        # V1. 2. = both Verapoly dictionaries
                 i += both.end() if both else 0
                 continue
         if found and found[0] == "language" and not re.match(r"[SEW]\.\s?(?:[EW]\.|of\b|side|coast|wind|India|Canara|Malabar|Arcot)", text[i:]):

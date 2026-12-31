@@ -66,6 +66,7 @@ TYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"\b(So|No) M\.", r"\1. M."), (r"\ba ([MTC])\.", r"a\1."), (r"(?<=\s)([A-Z][a-z]?)\.(?=(?:a?[A-Z][a-z]?|Tdbh)\.)", r"\1. "),
     (r"(?<=\.)(?=(?:a[MTC]|[TMCS]|T[eu])\.)", " "), (r"\bf\. ?i\.", "f. i."), (r"\bi\. ?q\.", "i. q."), (r"\bq\. ?v\.", "q. v."), (r"\baiso\b", "also"), (r"\btho\b", "the"),
     (r"(?<![\w.])l\.(?=\W|[A-Za-z]|$)", "1."), (r"(?<=[A-Z]\.)(?=N\. pr)", " "), (r"\ba\. (?=[TMC]\. ?(?:M|T|C|Te|Tu)\.)", "a"), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
+    (r"\bAdV1\.", "Advl."), (r"(?<=[a-z.)])V([12])\b", r" V\1"), (r"(?<!\w)Tc\.", "Te."), (r"(?<!\w)CM\.", "C. M."),
     (r"\bC\. V\.", "CV."), (r"\bo\. ([ran])\.", r"v. \1."), (r"\bv\.([an])\.", r"v. \1."), (r"\b(a|n)\.v\.", r"\1. v."),
 )]
 

@@ -11,8 +11,10 @@ from english import expand
 from words import joined, translit, variant
 
 WORD = re.compile(r"[A-Za-zÀ-ɏ̀-ͯ'’-]+")
-SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)")
+SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)(?![À-ɏḀ-ỿ̀-ͯ])")
 MALAYALAM = re.compile(r"⟨([^⟩]*)⟩")
+ROMAN = re.compile(r"\b(?:I{1,3}|IV)\b")
+FIRST = re.compile(r"[A-Z][A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’-]*")
 
 
 @dataclass
@@ -45,29 +47,38 @@ class Glosses:
             self.before[two], self.after[one] = one, two
 
     def lower(self, word: str) -> str:
-        """The first word of a meaning in small letters, unless it is a name."""
-        return word if word in self.capital or not re.match(r"[A-Z][a-z]", word) and word != "A" else word[0].lower() + word[1:]
+        """The first word of a meaning in small letters, unless it is a name; an Indian word keeps its capital."""
+        plain = re.fullmatch(r"[A-Z][a-z][A-Za-z'’-]*|A", word)
+        return word[0].lower() + word[1:] if plain and word not in self.capital else word
 
     def clean(self, text: str) -> str:
         text = MALAYALAM.sub(lambda m: translit(joined(m.group(1))), text)
         text = expand(text).strip()
-        text = re.sub(r"^[A-Z][A-Za-z'’-]*", lambda m: self.lower(m.group(0)), text)
+        text = FIRST.sub(lambda m: self.lower(m.group(0)), text, count=1) if FIRST.match(text) else text
         return SEPARATOR.sub(lambda m: m.group(1) + self.lower(m.group(2)), text)
 
     # ------------------------------------------------------------------ references
 
     def target(self, word: Word, refer: str) -> Word | None:
-        """The one word of the dictionary that a reference names."""
+        """The one word of the dictionary that a reference names; ``⟨അരു⟩ II`` is the second one of that spelling."""
+        which = ROMAN.search(MALAYALAM.sub("⟨⟩", refer))
         for name in MALAYALAM.findall(refer):
             for part in re.split(r"\s*[,&]\s*", name):
-                found = self.book.find(joined(part).strip(" .:?"), but=word)
+                native = joined(part).strip(" .:?")
+                if which:
+                    same = [other for other in self.book.find(native) if other.step == 0]
+                    at = ("I", "II", "III", "IV").index(which.group(0))
+                    if at < len(same) > 1 and same[at] is not word:
+                        return same[at]
+                    continue
+                found = self.book.find(native, but=word)
                 if len(found) == 1:
                     return found[0]
         return None
 
     def follow(self, word: Word, how: str, refer: str) -> tuple[Word | None, str]:
         """(word, numbers of its senses) that a reference points to."""
-        numbers = (re.search(r"[⟩.] ([\d,]+)$", refer) or [None, ""])[1]
+        numbers = (re.search(r"[⟩.IV] ([\d,]+)$", refer) or [None, ""])[1]
         if how == "id." or refer.startswith("prec."):
             return self.before.get(word), numbers
         if refer.startswith("foll."):

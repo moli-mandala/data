@@ -65,4 +65,4 @@ USE = re.compile(rf"({alternatives(USAGE)})\.(?!\w)")
 GRAMMATICAL = re.compile(rf"({alternatives(GRAMMAR)})\.(?!\w)")
 _plain = [name for name in WORKS if re.search("[A-Z].*[A-Z]", name)] + ["Bhr", "Bhg", "Nal", "Mud", "Anj", "Vednt", "Brhmd"]      # no English words
 WORK = re.compile(rf"({alternatives(WORKS)})(?:\.{_tail}|\s?\d+)(?!\w)|({alternatives(_plain)})(?=\s*(?:[,;)⟨—]|$)|\s[A-Za-z])")
-AUTHORITY = re.compile(rf"({alternatives(AUTHORITIES)})\.(?!\w)")
+AUTHORITY = re.compile(rf"({alternatives(AUTHORITIES)})\.(?!\w)|(V[12])\b\.?")
