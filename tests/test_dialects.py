@@ -1,4 +1,5 @@
 import csv
+from collections import Counter
 from pathlib import Path
 
 from dialects import load_dialect_aliases, normalize_dialect
@@ -77,3 +78,18 @@ def test_every_dialect_has_coordinates_in_range():
     located = [row for row in dialects if row["Latitude"].strip()]
     assert all(-90 <= float(row["Latitude"]) <= 90 for row in located)
     assert all(-180 <= float(row["Longitude"]) <= 180 for row in located)
+
+
+def test_no_turner_dialect_code_names_two_dialects():
+    # load_dialect_aliases keeps one row per code, so a second row takes over the words of the
+    # first: Kandūleh Gurani once took Turner's Kandia words (both had the code Kand).
+    with (ROOT / "cldf/languages.csv").open(encoding="utf-8", newline="") as stream:
+        languages = {row["ID"] for row in csv.DictReader(stream)}
+    with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as stream:
+        turner_codes = {row[0] for row in csv.reader(stream)} - languages
+    with (ROOT / "cldf/dialects.csv").open(encoding="utf-8", newline="") as stream:
+        rows = Counter(row["Source_Language_ID"] for row in csv.DictReader(stream))
+    assert [code for code in sorted(turner_codes) if rows[code] > 1] == []
+
+    aliases = load_dialect_aliases(ROOT / "cldf/dialects.csv")
+    assert normalize_dialect("Kand", "", aliases, languages) == ("Mai", "dialect:Mai:Kand:Kandia")
