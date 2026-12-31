@@ -200,11 +200,15 @@ comparandum (`tests/test_historical_languages.py` checks the obvious cases).
 
 ## Shipping to prod
 
-The compiled DB is a **GitHub release asset**, not committed:
-1. In `../jambu-static`: `npm run db:transform` → `.dbwork/jambu.db`.
-2. Upload that as `jambu.db` on a fresh release of the `jambu` repo (the deploy workflow's
-   `STATIC_DB_URL` points at `releases/latest/download/jambu.db`).
-3. Commit + push `cldf/` here **only when the user asks.**
+The site is built from the tables in `cldf/`, not from the sources:
+1. Merge the sources into `main`, all that belong together.
+2. Rebuild the tables. "Rebuild the tables" on GitHub (`.github/workflows/rebuild-tables.yml`, the
+   button "Run workflow") runs `make all` and offers the result as a pull request that says what
+   changed. The other way is `make all` in a checkout, but commit + push `cldf/` and
+   `data/form-identities.csv` **only when the user asks.** Each rebuild that is pushed keeps about
+   510 MB of the 10 GB of Git LFS storage that GitHub's free plan includes, for good.
+3. In the `jambu` repo, name the commit with the new tables in `data-version.json`. The site then
+   builds its database from it; see "Which data is live" in that repo's README.
 
 ## Local resource budget (8 GB RAM laptop)
 
