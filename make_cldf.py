@@ -291,9 +291,6 @@ SCHMIDT_PROFILE_LANGUAGES = {"K", "kash", "pog", "sir"}
 SAUJI_SOURCE_KEY = "knobloch2020sauji"
 PERDER_SOURCE_KEY = "perder2013dameli"
 DOMARI_ALEPPO_SOURCE_KEY = "herin2012domari"
-KUSUNDA_SOURCE_KEY = "aaley-bodt2020kusunda"
-KUSUNDA_WATTERS_SOURCE_KEY = "watters2006kusunda"
-KUSUNDA_GIPAN_SOURCE_KEY = "aaley2021kusundagipan"
 
 # These profiles operate on source forms whose boundary marks, homonym numbers, and internal
 # punctuation are meaningful source data.  The legacy generic converter strips such characters
@@ -536,15 +533,6 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         is_merriam_reconstruction = row.source.split("[", 1)[0] == "merriam2026dravidiandb"
         if is_merriam_reconstruction and not row.form.startswith("*"):
             row.form = "*" + row.form
-        # Aaley & Bodt's released CLDF stores the two speakers and the authors'
-        # tentative ground form as parallel source lects.  The Jambu importer maps
-        # all three to the canonical Kusunda language, retaining the upstream lect
-        # in Entry_Key.  Add the conventional reconstruction asterisk only to the
-        # display layer; Original and Phonemic remain the exact released IPA.
-        is_kusunda_reconstruction = (
-            source_key == KUSUNDA_SOURCE_KEY
-            and row.entry_key.startswith("ProtoKusunda-")
-        )
         # Transcription profile and conversion flag come from the source's YAML settings
         # (source_meta.py; `<stem>.yaml` beside each source CSV): the citation key's rules are
         # tried first, then the input file's defaults. Conversion mechanics stay below.
@@ -869,9 +857,6 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 else:
                     row.form = reformed
                     stats["converted"] += 1
-
-            if is_kusunda_reconstruction and not row.form.startswith("*"):
-                row.form = "*" + row.form
 
             # add the result
             # Row holds only scalars; a shallow copy is equivalent and ~20x cheaper

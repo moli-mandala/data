@@ -138,6 +138,7 @@ CORE_REVIEW_FILES = {
         ],
         "tests": [
             "tests/test_watters_kusunda.py",
+            "tests/test_kusunda_links_2026.py",
             "tests/test_sound_profiles.py",
             "tests/test_source_checklists.py",
         ],
@@ -155,6 +156,7 @@ CORE_REVIEW_FILES = {
         ],
         "tests": [
             "tests/test_aaley_kusunda_gipan.py",
+            "tests/test_kusunda_links_2026.py",
             "tests/test_sound_profiles.py",
             "tests/test_source_checklists.py",
         ],
@@ -172,6 +174,7 @@ CORE_REVIEW_FILES = {
         ],
         "tests": [
             "tests/test_aaley_bodt_kusunda.py",
+            "tests/test_kusunda_links_2026.py",
             "tests/test_sound_profiles.py",
             "tests/test_source_checklists.py",
         ],
@@ -1387,7 +1390,8 @@ UNIT_REVIEW_NOTES = {
         ),
         "unresolved": (
             "zero unresolved readings; speaker-level research-team variants remain linked source "
-            "variants rather than being assigned unsupported dialect identities"
+            "variants rather than being assigned unsupported dialect identities. The appendix gives no "
+            "etymologies: the origins are Jambu's (raw_data/kusunda_links_2026)"
         ),
         "transcription": (
             "a pinned CC-BY-SA Unicode control repairs the PDF's broken STEDT mapping; Watters's "
@@ -1419,12 +1423,14 @@ UNIT_REVIEW_NOTES = {
         ),
         "unresolved": (
             "zero unresolved cells; source Nepali spelling errors remain visible in the audit and "
-            "are translated without silently rewriting the source"
+            "are translated without silently rewriting the source. Four Nepali glosses with two senses "
+            "are read by the other Kusunda sources (importer: ENGLISH)"
         ),
         "transcription": (
             "raw Preeti glyphs and checked Unicode Devanagari are both frozen; Native preserves "
             "the print, and Form is explicitly graphemic romanization using the book's six-vowel "
-            "chart (अ = schwa, आ = a), not narrow IPA"
+            "chart (अ = schwa, आ = a), not narrow IPA; ङ stands without a virama before a consonant "
+            "and has no vowel there"
         ),
         "validation": (
             "PDF SHA/page/table census, 160-row/162-variant audit and 161-form install counts, "
@@ -1442,21 +1448,23 @@ UNIT_REVIEW_NOTES = {
     },
     "20260901-aaley-bodt-kusunda": {
         "state": (
-            "all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed; "
-            "the consolidated CLDF build and focused source/profile tests pass"
+            "all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed: 451 "
+            "words of the two speakers as Kusunda, and the 211 ground forms as 203 entries of "
+            "Proto-Kusunda, to which 397 of the words lead"
         ),
         "exclusions": (
             "eighty-eight source-empty cells remain in the audit only; Watters 2006 and Aaley 2021 "
             "are installed as separate rights/review sources rather than silently merged into this release"
         ),
         "unresolved": (
-            "forty-seven installed rows retain an explicit uncertainty tag; no source reading is "
-            "guessed, and the source makes no historical etymology claims"
+            "4 installed words retain an explicit uncertainty tag; no source reading is "
+            "guessed. The authors call their ground forms tentative; further origins are Jambu's "
+            "(raw_data/kusunda_links_2026)"
         ),
         "transcription": (
             "Original and Phonemic preserve the pinned Lexibank IPA; the source-specific display "
-            "profile normalizes only documented notation, while reconstructed ground forms receive "
-            "a display asterisk"
+            "profile normalizes only documented notation; the ground forms are written with the same "
+            "profile and an asterisk, and the entry cites the released spelling"
         ),
         "validation": (
             "the v2.1 snapshot, stable upstream form keys, citation locators, 20-row seeded manual "
@@ -1465,7 +1473,8 @@ UNIT_REVIEW_NOTES = {
         ),
         "representative": (
             "above (speaker and reconstructed forms), explicitly uncertain readings, and Nepali "
-            "loan-marked entries are covered in the seeded audit sample"
+            "loan-marked entries are covered in the seeded audit sample; ‘rain’ and ‘water’, one "
+            "ground form, are one entry"
         ),
         "filled_note": (
             "Checked boxes describe the completed source-specific integration and build stages. "

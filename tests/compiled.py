@@ -23,8 +23,9 @@ def _read(path):
 
 @lru_cache(maxsize=1)
 def form_ids():
-    """Entry key -> permanent ID."""
-    return {row["Source_Key"]: row["Form_ID"] for row in _read("data/form-identities.csv") if row["Status"] == "active"}
+    """Entry key -> permanent ID. An entry of data/other/params has no key and goes by its name (pkus-14)."""
+    return {row["Source_Key"] or row["Legacy_ID"]: row["Form_ID"]
+            for row in _read("data/form-identities.csv") if row["Status"] == "active"}
 
 
 def unsettled_links(source):
@@ -41,6 +42,11 @@ def _links():
     for row in _read("cldf/edges.csv"):
         links[row["Child_ID"]].append(row)
     return links
+
+
+def links_of(form_id):
+    """The rows of cldf/edges.csv that lead from a word to its parents."""
+    return _links().get(form_id, [])
 
 
 @lru_cache(maxsize=1)
@@ -76,7 +82,7 @@ def _awaiting_rebuild():
 def awaits_rebuild(name, new_keys):
     """Whether the tables are still those from before a source was replaced by a new version.
 
-    ``new_keys`` are entry keys that only the new version has. As long as none of them is registered,
+    ``new_keys`` are entry keys, or names of entries, that only the new version has. As long as none of them is registered,
     the tables hold the old version, and a comparison with the new one says nothing; the test reports
     it in pytest's warnings summary and checks the rest. The next rebuild ends this for good.
     """

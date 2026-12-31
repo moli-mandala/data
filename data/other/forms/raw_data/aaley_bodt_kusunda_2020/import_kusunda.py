@@ -2,11 +2,11 @@
 """Install the pinned Lexibank Aaley--Bodt Kusunda v2.1 wordlist.
 
 The source has 250 elicitation prompts with three lexical layers: two speaker
-attestations and the authors' tentative ground-form reconstruction.  The
-released CLDF contains one selected form per non-empty prompt/layer cell.  This
-importer maps every released form to the canonical Jambu Kusunda language and
-writes a 750-cell audit so missing responses and upstream form selection remain
-visible.
+attestations and the authors' tentative ground form.  The released CLDF contains
+one selected form per non-empty prompt/layer cell.  The speakers' words become
+words of Kusunda; the ground forms are no attested words and become entries of
+Proto-Kusunda (``PKus``), to which the speakers' words lead.  A 750-cell audit
+keeps missing responses and upstream form selection visible.
 """
 
 from __future__ import annotations
@@ -26,6 +26,10 @@ PACKAGE = Path(__file__).resolve().parent
 SNAPSHOT = PACKAGE / "snapshot"
 MANIFEST = PACKAGE / "manifest.json"
 INSTALLED = ROOT / "data/other/forms/20260901-aaley-bodt-kusunda.csv"
+ENTRIES = ROOT / "data/other/params/20260901-aaley-bodt-kusunda.csv"
+TEXTS = ROOT / "data/other/entry_texts/20260901-aaley-bodt-kusunda.csv"
+ALIASES = ROOT / "data/other/form_aliases/20261231-kusunda-ground-forms.csv"
+PROFILE = ROOT / "conversion/kusunda-aaley-bodt.txt"
 AUDIT = PACKAGE / "20260901-aaley-bodt-kusunda-audit.csv"
 SOURCE_KEY = "aaley-bodt2020kusunda"
 SAMPLE_SEED = 20260901
@@ -55,6 +59,35 @@ LECTS = {
 }
 
 INSTALLED_COLUMNS = 15
+
+# The authors repeat a ground form under each meaning of one word.  Those concepts share the
+# entry of the concept on the right.
+SAME_WORD = {
+    "71": "102", "79": "102", "193": "102",  # frost, hail, snow: ice
+    "135": "44",  # mud: earth
+    "208": "83",  # that: he or she
+    "28": "76",  # correct: good
+    "239": "52",  # wing: feather
+    "156": "229",  # rain: water
+}
+ENTRY_GLOSS = {
+    "102": "ice, snow, frost, hail",
+    "44": "earth (soil), mud",
+    "83": "he or she [third person singular]; that",
+    "76": "good; correct (right)",
+    "52": "feather, wing",
+    "229": "water, rain",
+}
+# Words of a speaker that continue the ground form of another concept, or none.
+OTHER_WORD = {
+    # The authors: "ɐ.gaː is an irregular imp. … the regular root of the verb is u".
+    ("KusundaGM", "27"): "",
+    ("KusundaK", "27"): "",
+    ("KusundaK", "16"): "238",  # to blow: the word for wind alone, without the verb "to come"
+    ("KusundaGM", "186"): "25",  # sky, which has no ground form: the word for cloud
+    ("KusundaK", "243"): "55",  # wood, which has no ground form: the word for firewood
+}
+
 AUDIT_FIELDS = [
     "Audit_ID",
     "Raw_ID",
@@ -110,7 +143,10 @@ def clean_comment(value: str) -> str:
     value = unicodedata.normalize("NFC", value.strip())
     if value in {"#ERROR!", "#NAME?"}:
         return ""
-    return value
+    # The release lost the spaces around small capitals and Devanagari: "< NEPघाँसghāms".
+    value = value.replace("irregularimp.", "irregular imp.")
+    value = re.sub(r"(?<=NEP)(?=[\u0900-\u097f])", " ", value)
+    return re.sub(r"(?<=[\u0900-\u097f])(?=[^\W\d_\u0900-\u097f])", " ", value)
 
 
 def source_uncertainty(raw_value: str, raw_comment: str) -> str:
@@ -190,11 +226,24 @@ def grammatical_tags(gloss: str, raw_comment: str, unresolved: str) -> list[str]
     # Only mark the selected row as a Nepali loan when the source comment
     # directly presents that cell's response as deriving from NEP.  Mentions of
     # a different alternate later in a comment do not trigger this rule.
-    if raw_comment.lstrip().upper().startswith("< NEP"):
+    if is_nepali(raw_comment):
         tags.extend(["loanword", "loan:Nepali"])
-    if unresolved and "missing-form" not in unresolved:
+    # A spreadsheet error in the comment says nothing about the word.
+    if "source-uncertainty" in unresolved and "missing-form" not in unresolved:
         tags.append("uncertain")
     return list(dict.fromkeys(tags))
+
+
+def is_nepali(raw_comment: str) -> bool:
+    return raw_comment.lstrip().upper().startswith("< NEP")
+
+
+def without_article(gloss: str) -> str:
+    return re.sub(r"^the ", "", gloss).replace("(tibetan ", "(Tibetan ")
+
+
+def entry_id(concept: str) -> str:
+    return f"pkus-{SAME_WORD.get(concept, concept)}"
 
 
 def note_for(upstream: dict[str, str], raw_comment: str) -> str:
@@ -205,6 +254,61 @@ def note_for(upstream: dict[str, str], raw_comment: str) -> str:
     if cleaned:
         notes.append(cleaned)
     return "; ".join(notes)
+
+
+def ground_form_entries(raw: list[dict[str, str]], glosses: dict[str, str]) -> list[list[str]]:
+    """Rows of data/other/params: one entry for each ground form, in Jambu's transcription."""
+    from segments import Tokenizer
+
+    tokenizer = Tokenizer(str(PROFILE))
+    concepts: dict[str, list[str]] = {}
+    spelled: dict[str, str] = {}
+    for row in raw:
+        form = unicodedata.normalize("NFC", row["Kusunda"].strip())
+        if form in {"", "∅"}:
+            continue
+        head = SAME_WORD.get(row["ID"], row["ID"])
+        concepts.setdefault(head, []).append(row["ID"])
+        if spelled.setdefault(head, form) != form:
+            raise ValueError(f"Concepts {concepts[head]} have different ground forms")
+    entries = []
+    for head in sorted(concepts, key=int):
+        form = tokenizer(spelled[head], column="IPA").replace(" ", "").replace("#", " ")
+        if "�" in form:
+            raise ValueError(f"No transcription for the ground form {spelled[head]}")
+        numbers = concepts[head]
+        cited = f"concept {numbers[0]}" if len(numbers) == 1 else (
+            f"concepts {', '.join(numbers[:-1])} and {numbers[-1]}")
+        entries.append([
+            f"pkus-{head}", "PKus", "*" + unicodedata.normalize("NFC", form),
+            ENTRY_GLOSS.get(head) or without_article(glosses[head]),
+            f"{SOURCE_KEY}[{cited}, ground form {spelled[head]}]",
+        ])
+    return entries
+
+
+def entry_texts(raw: list[dict[str, str]]) -> list[list[str]]:
+    """What the authors say about a ground form.  Their remarks on Nepali loans are in the links."""
+    texts = []
+    positions: dict[str, int] = {}
+    for row in raw:
+        comment = clean_comment(row["Comments1"])
+        if row["Kusunda"].strip() in {"", "∅"} or not comment or is_nepali(comment):
+            continue
+        entry = entry_id(row["ID"])
+        positions[entry] = positions.get(entry, 0) + 1
+        texts.append([entry, str(positions[entry]), "etymology", "text",
+                      f"Aaley & Bodt: “{comment}”", f"{SOURCE_KEY}[concept {row['ID']}]"])
+    return texts
+
+
+def redirects(upstream_forms: list[dict[str, str]]) -> list[list[str]]:
+    """The ground forms used to stand among the words of Kusunda; their addresses stay valid."""
+    return [
+        [form["ID"], "", entry_id(form["Parameter_ID"].split("_", 1)[0]),
+         "2026-12-31: Aaley and Bodt's ground form is an entry of Proto-Kusunda now."]
+        for form in upstream_forms if form["Language_ID"] == "ProtoKusunda"
+    ]
 
 
 def build(snapshot: Path = SNAPSHOT) -> tuple[list[list[str]], list[dict[str, str]]]:
@@ -260,18 +364,30 @@ def build(snapshot: Path = SNAPSHOT) -> tuple[list[list[str]], list[dict[str, st
                 source = ""
             else:
                 status = "ingested"
-                reason = "released CLDF lexeme"
-                entry_key = upstream["ID"]
                 source = (
                     f"{SOURCE_KEY}[concept {raw_id}, {lect['locator']}, "
                     f"upstream {upstream['ID']}]"
                 )
+                ingested_audit_ids.append(audit_id)
+            if upstream is not None and source_lect == "ProtoKusunda":
+                reason = "ground form: an entry of Proto-Kusunda"
+                entry_key = entry_id(raw_id)
+            elif upstream is not None:
+                reason = "released CLDF lexeme"
+                entry_key = upstream["ID"]
+                ground = OTHER_WORD.get((source_lect, raw_id))
+                if ground is None:
+                    has_ground_form = raw_row["Kusunda"].strip() not in {"", "∅"}
+                    ground = raw_id if has_ground_form else ""
+                # A Nepali word is led to Nepali itself: raw_data/kusunda_links_2026.
+                if is_nepali(raw_comment) or is_nepali(raw_row["Comments1"]):
+                    ground = ""
                 installed.append(
                     [unicodedata.normalize("NFC", value) for value in [
                         "Kusunda",
-                        "",
+                        entry_id(ground) if ground else "",
                         unicodedata.normalize("NFC", upstream["Form"]),
-                        gloss,
+                        without_article(gloss),
                         "",
                         unicodedata.normalize("NFC", upstream["Form"]),
                         note_for(upstream, raw_comment),
@@ -285,7 +401,6 @@ def build(snapshot: Path = SNAPSHOT) -> tuple[list[list[str]], list[dict[str, st
                         " ".join(tags),
                     ]]
                 )
-                ingested_audit_ids.append(audit_id)
 
             audit.append(
                 {
@@ -304,8 +419,9 @@ def build(snapshot: Path = SNAPSHOT) -> tuple[list[list[str]], list[dict[str, st
                     "Upstream_Segments": upstream["Segments"] if upstream else "",
                     "Status": status,
                     "Reason": reason,
-                    "Language_ID": "Kusunda" if upstream else "",
-                    "Gloss": gloss if upstream else "",
+                    "Language_ID": "" if upstream is None else (
+                        "PKus" if source_lect == "ProtoKusunda" else "Kusunda"),
+                    "Gloss": without_article(gloss) if upstream else "",
                     "Tags": " ".join(tags) if upstream else "",
                     "Source": source,
                     "Entry_Key": entry_key,
@@ -319,7 +435,7 @@ def build(snapshot: Path = SNAPSHOT) -> tuple[list[list[str]], list[dict[str, st
         if row["Audit_ID"] in sampled:
             row["Review_State"] = "verified-no-material-error"
 
-    if len(installed) != 662 or len(audit) != 750:
+    if len(installed) != 451 or len(audit) != 750:
         raise AssertionError((len(installed), len(audit)))
     if len({row[10] for row in installed}) != len(installed):
         raise AssertionError("Installed Entry_Key values are not unique")
@@ -333,6 +449,10 @@ def write_rows(path: Path, rows: list[list[str]]) -> None:
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerows(rows)
+
+
+def write_table(path: Path, header: list[str], rows: list[list[str]]) -> None:
+    write_rows(path, [header, *rows])
 
 
 def write_audit(path: Path, rows: list[dict[str, str]]) -> None:
@@ -352,6 +472,17 @@ def main() -> None:
     args = parser.parse_args()
 
     installed, audit = build(args.snapshot)
+    raw = read_dicts(args.snapshot / "Kusunda_2019_250_lexical_items.tsv", delimiter="\t")
+    glosses = {
+        row["ID"].split("_", 1)[0]: row["Name"]
+        for row in read_dicts(args.snapshot / "parameters.csv")
+    }
+    entries = ground_form_entries(raw, glosses)
+    if args.install:
+        write_rows(ENTRIES, entries)
+        write_table(TEXTS, ["Form_ID", "Position", "Kind", "Format", "Content", "Source"], entry_texts(raw))
+        write_table(ALIASES, ["Retired_Source_Key", "Target_Source_Key", "Target_ID", "Reason"],
+                    redirects(read_dicts(args.snapshot / "forms.csv")))
     output = args.output or (INSTALLED if args.install else Path("/tmp/kusunda-proposed.csv"))
     audit_output = args.audit_output or (
         AUDIT if args.install else Path("/tmp/kusunda-proposed-audit.csv")
@@ -364,6 +495,7 @@ def main() -> None:
                 "raw_prompts": 250,
                 "source_cells": len(audit),
                 "installed": len(installed),
+                "entries": len(entries),
                 "skipped_cells": sum(row["Status"] == "skipped" for row in audit),
                 "unresolved_installed": sum(
                     row["Status"] == "ingested" and bool(row["Unresolved"]) for row in audit

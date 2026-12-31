@@ -43,30 +43,33 @@ AUDIT_FIELDS = [
 # Source spellings such as भषा, क्पाल, ऋाज, and ऋामा are retained
 # verbatim in the audit.  This table translates their evident intended Nepali
 # senses; it does not silently repair the source text.
+# Four of them have two senses in Nepali, and Watters 2006 decides which one is meant:
+# कपाल (ipi gi, "head hair"), साज (kasa, a tree), कक्कड (gʰəsa, "tobacco") and
+# को (nəti, "who"; not the genitive).
 ENGLISH = {
     "कुकुर": "dog", "बाख्रा": "goat", "मासु": "meat", "आँप": "mango",
     "लसुन": "garlic", "ढोका": "door", "पिसाब": "urine", "तल": "below",
     "रुख": "tree", "सूर्य": "sun", "रात": "night", "जिब्रो": "tongue",
     "भोक": "hunger", "आँखा": "eye", "आँखाको नानी": "pupil of the eye", "नाक": "nose",
-    "मकै": "maize", "टाउको": "head", "क्पाल": "forehead", "बारी": "cultivated field",
+    "मकै": "maize", "टाउको": "head", "क्पाल": "hair (of the head)", "बारी": "cultivated field",
     "त्यता": "there", "बाटो": "path", "घुँडा": "knee", "केटी": "girl",
     "घर": "house", "छाती": "chest", "दिउँसो": "daytime", "सुल्पा": "smoking pipe",
     "ठूलो": "big", "छैन": "not exist", "मीठो": "sweet", "बेसार": "turmeric",
     "पहेँलो": "yellow", "फेरि": "again", "हवा": "air", "अरू": "other",
     "देउता": "deity", "गङगटो": "crab", "बिच्छी": "scorpion", "भात": "cooked rice",
     "तीतो": "bitter", "सिरानी": "pillow", "हलुको": "light (not heavy)", "एक": "one",
-    "साज": "instrument", "सेतो": "white", "जुम्रा": "louse", "सुसेली": "whistle",
+    "साज": "sāj tree (Terminalia tomentosa)", "सेतो": "white", "जुम्रा": "louse", "सुसेली": "whistle",
     "उल्लु": "owl", "नराम्रो": "bad", "चिसो पानी": "cold water", "रातो": "red",
     "डर": "fear", "काँडा": "thorn", "शरीर": "body", "नम": "name",
     "ऊ, त्यो": "he, she; that", "भषा": "language", "फूल": "flower", "साथी": "friend",
     "आफैँ": "self", "मोटो": "fat", "पेट": "belly", "झोल": "liquid; broth",
     "भोलि": "tomorrow", "गोरु": "ox", "अण्डा": "egg", "तातो": "hot",
-    "कक्कड": "cucumber", "घाउ": "wound", "म्": "I", "बुढी महिला": "old woman",
+    "कक्कड": "tobacco", "घाउ": "wound", "म्": "I", "बुढी महिला": "old woman",
     "आगो": "fire", "वन मान्छे": "wild man", "खरानी": "ashes", "ऋाज": "today",
     "मौरी": "bee", "पानी": "water", "चल्ला": "chick", "सर्प": "snake",
     "हामी": "we", "ठाउँ": "place", "दाउरा": "firewood", "अहिले": "now",
     "तीन": "three", "लोग्ने": "husband", "छोरा": "son", "दुई": "two",
-    "माटो": "soil", "बुढो": "old man", "को": "of", "कसको": "whose",
+    "माटो": "soil", "बुढो": "old man", "को": "who", "कसको": "whose",
     "माछा": "fish", "चन्द्रमा": "moon", "छोरी": "daughter", "तिमी": "you (singular)",
     "तिमीहरू": "you (plural)", "मावली बजै": "maternal grandmother", "माथि": "above", "गाई": "cow",
     "बज्य ै": "grandmother", "ममा": "maternal uncle", "माकुरो": "spider", "पाँच": "five",
@@ -112,7 +115,13 @@ def romanize(value: str) -> str:
                 out.append(MATRAS[chars[i]])
             # Like Nepali orthography, the source suppresses the inherent
             # central vowel on a word-final consonant without printing virama.
+            # It stays where the word has no other vowel: ज, "fire".
             elif i + 1 == len(chars) or chars[i + 1] in {" ", ",", "/"}:
+                if i == 0 or chars[i - 1] in {" ", ",", "/"}:
+                    out.append("ə")
+            # Nor does the source print a virama under ङ before another consonant:
+            # लङका is ləŋka, as Watters and Aaley and Bodt write it.
+            elif char == "ङ" and chars[i + 1] in CONSONANTS:
                 pass
             else:
                 out.append("ə")

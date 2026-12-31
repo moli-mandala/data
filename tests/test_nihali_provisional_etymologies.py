@@ -1103,7 +1103,7 @@ def test_built_tables_hold_the_reviewed_links():
     for key, (_, _, row) in rows.items():
         if key not in ids:  # merged with an equal record, or corrected away
             continue
-        parents = {link["Parent_ID"] for link in compiled._links().get(ids[key], [])}
+        parents = {link["Parent_ID"] for link in compiled.links_of(ids[key])}
         # Only a word without a known origin has no link at all, unless the source files it under CDIAL.
         assert parents or (ids[key] not in linked and not row[1] and not row[11]), key
         assert word_of[key]["Origin"] != "loan" or parents, key

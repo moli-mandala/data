@@ -291,6 +291,9 @@ class SidecarResolver:
                 return DEDR_SIDECAR
             if re.match(r"m\d", child_id):
                 return MUNDA_SIDECAR
+            # A proto-form that no build has registered yet still goes by its own name (pkus-16).
+            if child_id in self.param_stems:
+                return sidecar_for_source(self.param_stems[child_id])
             raise ValueError(f"cannot place etymology assignment for non-form child {child_id!r}")
         record = self.forms.get(child_id)
         if record is None:
