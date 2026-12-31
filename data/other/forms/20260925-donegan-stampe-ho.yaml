@@ -14,7 +14,9 @@ defaults:
 sources:
   DHED:
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: true
+    notes:
+      munda_archive: ho
     forms:
       split_alternates: false
     reference:

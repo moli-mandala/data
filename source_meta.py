@@ -31,6 +31,7 @@ Schema::
           stems_in_notes: true          # "tin- (tint-)": the bracketed stem goes to the notes
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
+          dedupe_by_meaning: true       # ... on (lang, param, form, meaning, word class)
           legacy_ids: file-order        # keep <file>-<row> ids even under a non-numeric etymon
           key_dialect_prefix: "dialect:Kho:"  # Entry_Key is per dialect attestation
           keyed_duplicates_allowed: true      # a repeated Entry_Key still yields stable keys
@@ -39,19 +40,21 @@ Schema::
         notes:
           audit_only: true              # Notes are ingestion metadata, kept out of public notes
           sanskrit_attestations: true   # Sanskrit work loci in notes tag the OIA rows (CDIAL)
+          munda_archive: true           # remarks are in the archive's typing code (or: ho)
         reference:
           editor: "Aryaman Arora; OpenAI Codex"
           ocr: true
           etymology_provenance: source  # source | source-mapped | jambu | mixed | none
 
 ``<rules>`` is a mapping or a list of mappings ``{profile, convert, languages,
-exclude_languages, language_prefixes, input, preserve_hyphens}``. In the generic
+exclude_languages, language_prefixes, input, preserve_hyphens, convert_phonemic}``. In the generic
 profile route, ``input: phonemic`` uses a nonblank authorial pronunciation field
 for display conversion, falling back to Form when blank; Original remains the
 source Form. The default input is ``form``. ``preserve_hyphens: true`` retains
-meaningful leading/trailing hyphens (default false). Source-specific legacy
-conversion routes keep their existing behavior. Rules are tried in order — the citation key's rules first, then the file's
-``defaults`` — and the first whose language filter matches wins.  A rule naming a ``profile``
+meaningful leading/trailing hyphens (default false). ``convert_phonemic: true`` converts
+the pronunciation too, where the source writes both in one code. Source-specific legacy
+conversion routes keep their existing behavior. Rules are tried in order — the citation key's
+rules first, then the file's ``defaults`` — and the first whose language filter matches wins.  A rule naming a ``profile``
 converts unless it says ``convert: false``; ``convert: false`` alone disables conversion.  With no
 matching rule the row is not converted.
 
@@ -76,16 +79,19 @@ SECTIONS = {
     "forms": {"split_alternates", "slash_alternates", "stems_in_notes", "exclude_languages"},
     "gloss": {"grammar_tags", "source_defined_tags"},
     "identity": {
-        "legacy_ids", "append_order", "dedupe_by_entry_key", "key_dialect_prefix",
+        "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "key_dialect_prefix",
         "keyed_duplicates_allowed",
     },
-    "notes": {"audit_only", "sanskrit_attestations"},
+    "notes": {"audit_only", "sanskrit_attestations", "munda_archive"},
     "reference": {"editor", "ocr", "etymology_provenance"},
     # file-level only: how to regenerate the source CSV (argv lists run with the project python
     # from the repo root, in order); `make ingest SOURCE=<stem>` runs them.
     "importer": {"commands", "note"},
 }
-RULE_KEYS = {"profile", "convert", "languages", "exclude_languages", "language_prefixes", "input", "preserve_hyphens"}
+RULE_KEYS = {
+    "profile", "convert", "languages", "exclude_languages", "language_prefixes", "input", "preserve_hyphens",
+    "convert_phonemic",
+}
 
 
 class SourceMetaError(ValueError):
@@ -129,8 +135,9 @@ def _rules(value: Any, where: str) -> list[dict]:
                 raise SourceMetaError(f"{where}: {key} must be a list")
         if rule.get("input", "form") not in {"form", "phonemic"}:
             raise SourceMetaError(f"{where}: input must be form or phonemic")
-        if "preserve_hyphens" in rule and not isinstance(rule["preserve_hyphens"], bool):
-            raise SourceMetaError(f"{where}: preserve_hyphens must be a boolean")
+        for key in ("preserve_hyphens", "convert_phonemic"):
+            if key in rule and not isinstance(rule[key], bool):
+                raise SourceMetaError(f"{where}: {key} must be a boolean")
         out.append(rule)
     return out
 

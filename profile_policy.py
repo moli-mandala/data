@@ -292,6 +292,8 @@ APPROVED = {
     "kholosi-source": {"ġ"},
     "kurux-nepal-whole-phonetic": {"ĩ", "i", "ɭ", "ɲ", "ʊ", "ʋ", "ɛ̃ː", "ɑ̃ː", "ɪː"},
     "peterson-turi-grammar": {"ə", "ʌ"},
+    # The colon of Deeney's Ho is the checked vowel (a: is aʔ) and no length mark; length is a_.
+    "ho-mla": {"a:", "e:", "i:", "o:", "u:", "r:"},
 }
 
 # Marathi sources that write the dental affricates as c/j against palatal č/ǰ (SDML's stated

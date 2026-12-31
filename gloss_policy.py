@@ -1,0 +1,52 @@
+"""What the site shows as the meaning of a word, from the meaning that its source row keeps.
+
+The source files stay as their importers write them. ``assign_form_ids`` calls ``public_gloss``
+beside ``form_note_policy``, once all identities are settled, so nothing here can change an ID.
+
+Every meaning gets its joined letters apart (``ﬁre``), and a sense that it repeats word for word is
+said once. The files of the Munda Lexical Archive cite words in typing code; see
+``munda_archive_notes``.
+"""
+
+from __future__ import annotations
+
+import re
+
+from form_note_policy import citation_keys, munda_archive_style
+from munda_archive_notes import public_meaning
+
+LIGATURES = str.maketrans({"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl"})
+NUMBERED = re.compile(r"(?:^|[\s(])\(?[1-9][0-9]?[.)]\s")
+
+
+def senses(gloss: str) -> list[str]:
+    """The parts of a meaning between semicolons, without cutting inside brackets or an entity."""
+    parts, depth, start = [], 0, 0
+    for place, char in enumerate(gloss):
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            depth = max(0, depth - 1)
+        elif char == ";" and not depth and not re.search(r"&\w{2,6};$", gloss[start:place + 1]):
+            parts.append(gloss[start:place].strip())
+            start = place + 1
+    return [*parts, gloss[start:].strip()]
+
+
+def say_once(gloss: str) -> str:
+    """``cow; cow`` is ``cow``. Numbered senses keep their numbers, so they stay as printed."""
+    parts = senses(gloss)
+    if len(parts) < 2 or NUMBERED.search(gloss):
+        return gloss
+    kept = {}
+    for part in filter(None, parts):
+        kept.setdefault(re.sub(r"[\s.]+", " ", part.casefold()).strip(), part)
+    return gloss if len(kept) == len(parts) else "; ".join(kept.values())
+
+
+def public_gloss(gloss: str, source: str) -> str:
+    if not gloss:
+        return gloss
+    if style := munda_archive_style(citation_keys(source)):
+        gloss = public_meaning(gloss, ho=style == "ho")
+    return say_once(gloss.translate(LIGATURES))

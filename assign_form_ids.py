@@ -29,7 +29,8 @@ from pathlib import Path
 
 import etymology_assignments as overlay
 from edges_build import validate_edge_dicts
-from form_note_policy import apply_form_note_policy
+from form_note_policy import apply_form_note_policy, unfounded_tags
+from gloss_policy import public_gloss
 
 
 ROOT = Path(__file__).resolve().parent
@@ -815,14 +816,19 @@ def main() -> None:
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
     for row in forms:
+        withdrawn_tags = unfounded_tags(
+            row.get("Gloss", ""), row.get("Description", ""), row.get("Source", ""), row.get("Etymology", "")
+        )
         notes, source, etymology, promoted_tags = apply_form_note_policy(
             row.get("Description", ""), row.get("Source", ""), row.get("Etymology", "")
         )
+        row["Gloss"] = public_gloss(row.get("Gloss", ""), row.get("Source", ""))
         row["Description"] = notes
         row["Source"] = source
         row["Etymology"] = etymology
         row["Tags"] = " ".join(
-            dict.fromkeys(filter(None, [*row.get("Tags", "").split(), *promoted_tags]))
+            tag for tag in dict.fromkeys([*row.get("Tags", "").split(), *promoted_tags])
+            if tag not in withdrawn_tags
         )
 
     write_rows(args.forms, fields, forms)
