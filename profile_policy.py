@@ -218,6 +218,7 @@ SCHWA = {
     "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
+    "raverty-pashto",
 }
 # Scholarly Munda transcriptions where ʌ is a distinct phoneme (Zide's Sora), kept as is.
 KEEP_WEDGE = {"zide-sora-juray", "pinnow-munda"}
@@ -317,6 +318,10 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
+
+# Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
+# shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
+OVERRIDES["raverty-pashto"] = {"æ": "ə"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
