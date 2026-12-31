@@ -591,6 +591,26 @@ def test_a_new_row_does_not_take_the_id_of_the_same_word_at_its_old_place():
     assert after["d493-6"] not in {"", mapping["d2625-46"]}
 
 
+def test_a_corrected_gloss_does_not_move_an_id_to_another_entry():
+    words = [
+        record("d410-1", "iyoṇḍ", "this year (cf. 5153 Ta. yāṇṭu)", language="Konda"),
+        record("d5153-1", "iyoṇḍ", "this year", language="Konda"),
+    ]
+    mapping, registry = assign_ids(words, [])
+    # A word before them has gone, or a new one has come, so that the positions do not help.
+    after = [{**row, "ID": row["ID"][:-1] + "2", "Gloss": "this year"} for row in words]
+    remapped, _ = assign_ids(after, registry)
+    assert [remapped["d410-2"], remapped["d5153-2"]] == [mapping["d410-1"], mapping["d5153-1"]]
+
+
+def test_a_new_word_does_not_take_the_id_of_a_keyed_record_that_stood_there():
+    keyed = record("d343-1", "āca", "sal tree", "keed[p. 74];dedr[343]", "Kannada")
+    mapping, registry = assign_ids([keyed], [], {"d343-1": "keed:p74:e5"})
+    new = record("d343-1", "āca", "the sal tree", "dedr", "Kannada")
+    remapped, _ = assign_ids([new, {**keyed, "ID": "d343-2"}], registry, {"d343-2": "keed:p74:e5"})
+    assert remapped["d343-2"] == mapping["d343-1"] != remapped["d343-1"]
+
+
 def test_a_published_positional_address_keeps_naming_its_word():
     published = {"0-10": "f_scent", "0-11": "f_place", "0-12": "f_gone"}
     mapping = {"0-10": "f_today", "0-11": "f_scent", "0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
