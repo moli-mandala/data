@@ -199,6 +199,28 @@ def test_a_linked_word_replaces_the_excerpt_that_jambu_had():
                         ("gu", "m115"), ("ko", "m66"), ("ju", "m91")}
 
 
+def test_a_replaced_excerpt_sends_its_old_address_to_the_full_entry():
+    from source_key_aliases import apply_source_key_aliases
+
+    path = ROOT / "data/other/form_aliases/20261231-munda.csv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        redirects = list(csv.DictReader(handle))
+    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 88
+    previous = [{"Form_ID": row["Retired_Form_ID"], "Source_Key": ""} for row in redirects]
+    # ``entry`` finds every target among the installed rows.
+    current = [{"Form_ID": f"new {key}", "Source_Key": entry(key)[10], "Status": "active"}
+               for key in {row["Target_Source_Key"] for row in redirects}]
+    aliases = {"m1-6": "f_nl2t3fdcwfkls"}
+    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 88
+    assert aliases["f_nl2t3fdcwfkls"] == aliases["m1-6"] == "new peterson2009-kharia:p041.05"
+    # The broken pieces of "jhelo(g, b, m)" all lead to the one entry.
+    assert Counter(aliases.values())["new peterson2009-kharia:p092.16"] == 3
+    with pytest.raises(ValueError, match="unknown retired ID"):
+        apply_source_key_aliases({}, previous[1:], current, set(), [path])
+    with pytest.raises(ValueError, match="active ID"):
+        apply_source_key_aliases({}, previous, current, {previous[0]["Form_ID"]}, [path])
+
+
 def test_archive_records_are_read_whole():
     # A sense, not a second word; the archive leaves its bracket open.
     assert entry("sora-mla2004:1715")[2:4] == [

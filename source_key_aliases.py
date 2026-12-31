@@ -11,21 +11,27 @@ def apply_source_key_aliases(aliases, previous_registry, next_registry, active_i
     active_keys = {r['Source_Key']: r['Form_ID'] for r in next_registry
                    if r.get('Status') == 'active' and r.get('Source_Key')}
     previous = defaultdict(set)
+    known_ids = set()
     for row in previous_registry:
+        known_ids.add(row['Form_ID'])
         if row.get('Source_Key'):
             previous[row['Source_Key']].add(row['Form_ID'])
     replacements = {}
     for path in paths:
         with Path(path).open(encoding='utf-8', newline='') as stream:
             for row in csv.DictReader(stream):
-                old, target = row['Retired_Source_Key'], row['Target_Source_Key']
+                # A row that never had a source key is retired by its public ID instead.
+                retired_id = row.get('Retired_Form_ID') or ''
+                old, target = retired_id or row['Retired_Source_Key'], row['Target_Source_Key']
                 if old == target or not row['Reason'].strip():
                     raise ValueError(f'{path}: invalid source alias {old}')
                 if target not in active_keys:
                     raise ValueError(f'{path}: missing active source alias target {target}')
                 if old in active_keys:
                     raise ValueError(f'{path}: cannot alias still-active source key {old}')
-                for old_id in previous[old]:
+                if retired_id and known_ids and retired_id not in known_ids:
+                    raise ValueError(f'{path}: unknown retired ID {retired_id}')
+                for old_id in [retired_id] if retired_id else previous[old]:
                     if old_id == active_keys[target]:
                         continue
                     if old_id in active_ids and old_id != active_keys[target]:

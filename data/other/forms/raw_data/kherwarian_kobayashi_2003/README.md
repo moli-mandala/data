@@ -2,7 +2,7 @@
 
 Masato Kobayashi, Ganesh Murmu and Toshiki Osada, "Report on a Preliminary Survey of the Dialects of Kherwarian Languages", *Journal of Asian and African Studies* 66 (2003): 331–364, DOI 10.15026/20195. The article is free to read at <https://tufs.repo.nii.ac.jp/records/1980> (PDF SHA-256 `c38838a9170fd46474bd58318c75f8e30bfb24160b2c2fbed5c589c10277da71`); it is in copyright and is not kept here.
 
-The tables on pp. 347–364 give 275 nouns in narrow IPA as spoken by three speakers of Ho, four of Mundari and five of Santali, recorded in February 2003. Every speaker's village is a registered dialect with coordinates in `cldf/dialects.csv`.
+The tables on pp. 347–364 give 275 nouns in narrow IPA as spoken by three speakers of Ho, four of Mundari and five of Santali, recorded in February 2003. Every speaker's village is a registered dialect in `cldf/dialects.csv`. The report gives no coordinates, so the dialects have none.
 
 ## How it was read
 
