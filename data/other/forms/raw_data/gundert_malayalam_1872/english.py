@@ -45,6 +45,7 @@ SPELT = [(re.compile(pattern), right) for pattern, right in (
     (r"\b[Ss]uperl\. of\b", "superlative of"), (r"\bcompr?\. of\b", "comparative of"), (r"\bpurgat\.", "purgative"), (r"\b(?:Rh|Buch|Jerd|Ainsl|Plin|B|D|Rottl|Fra Paol|fra\. paol|Roxb|Linn|L)\.(?=\s*\))", ""),
     (r"\bacc\. to\b", "according to"), (r"\badj\. (?=noun)", "adjectival "), (r"\bemph\.(?=\W|$)", "emphatic"), (r"\bTrav\.(?=\W|$)", "Travancore"), (r"\bCann\.(?=\W|$)", "Cannanore"), (r"\bCochi\b", "Cochin"),
     (r"\s*&\s*", " and "), (r"\s+[—–]\s+(?=[A-Za-z(])", "; "), (r"[.,;]\s*;", ";"),
+    (r"\(\s+", "("), (r"[\s,;]+\)", ")"), (r"(?<=\d)((?:st|nd|rd|th)?)\s?[—–]\s?(?=\d)", r"\1–"),
 )]
 
 

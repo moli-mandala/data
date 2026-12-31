@@ -14,7 +14,7 @@ WORD = re.compile(r"[A-Za-zÀ-ɏ̀-ͯ'’-]+")
 SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)(?![À-ɏḀ-ỿ̀-ͯ])")
 MALAYALAM = re.compile(r"⟨([^⟩]*)⟩")
 ROMAN = re.compile(r"\b(?:I{1,3}|IV)\b")
-FIRST = re.compile(r"[A-Z][A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’-]*")
+OPENING = re.compile(r"^((?:(?:perhaps|probably|also|for instance|in compounds):? )?)([A-Z][A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’-]*)")
 LITERAL = re.compile(r"\(((?!(?:in|with|of|as|also|before|bef|often|from|fr|for|rare|old|or|and|done|said|song|loc|mod|vu|fig|abusing)\b)[a-z][A-Za-z '’,?-]{2,60})\)"
                      r"\s*[.,;:]?\s*(?:[—–-]\s*)?(?=[A-Za-z0-9])")           # (drinking twice), an elephant
 
@@ -58,7 +58,7 @@ class Glosses:
         text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
         text = MALAYALAM.sub(lambda m: translit(joined(m.group(1))), text)
         text = re.sub(r"(?<=[a-z])- (?!(?:or|and|&|to)\b)(?=[a-z])", "-", expand(text)).strip()            # morning- star, at the end of a line
-        text = FIRST.sub(lambda m: self.lower(m.group(0)), text, count=1) if FIRST.match(text) else text
+        text = OPENING.sub(lambda m: m.group(1) + self.lower(m.group(2)), text)
         return SEPARATOR.sub(lambda m: m.group(1) + self.lower(m.group(2)), text)
 
     # ------------------------------------------------------------------ references
@@ -117,10 +117,19 @@ class Glosses:
             return Meaning([("", fixed)], "hand")
         out = Meaning()
         for sense in word.par.senses if not fixed else ():
+            alone = self.book.decision(word, f"gloss {sense.number}") if sense.number else None
+            if alone:                                      # the meaning of this one sense, which stands behind an example
+                if alone != "none":
+                    out.senses.append((sense.number, alone))
+                continue
             literal = LITERAL.match(sense.meaning) if not out.senses and not word.par.literal else None
+            if not literal and not sense.number and len(word.par.senses) > 1:          # (killer). 1. Kāma 2. a husband
+                literal = LITERAL.match(sense.meaning + " .1")
             if literal:
                 out.literal = literal.group(1)
             text = self.clean(sense.meaning[literal.end():] if literal else sense.meaning)
+            if text.startswith("of ") and "N. pr" in word.par.labels + sense.labels:       # N. pr. of men
+                text = "name " + re.sub(r"(?<=^of )(?:wo)?man\b", lambda m: m.group(0)[:-2] + "en", text)
             if not text:
                 for how, refer in sense.refers:
                     if how != "=" and how != "id.":

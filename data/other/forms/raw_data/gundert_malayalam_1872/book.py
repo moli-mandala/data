@@ -142,8 +142,10 @@ class Book:
                 if again:
                     raise ValueError(f"a word stands twice in {word.key}: {again}")
                 here.update(form.native for form in forms)
-                self.words.append(Word(*where, "", parse.Paragraph(""), word.printed, word.step + 1, self._above(word, forms[0].native),
-                                       forms=forms, run=number, meaning=meaning))
+                passing = Word(*where, "", parse.Paragraph(""), word.printed, word.step + 1, self._above(word, forms[0].native),
+                               forms=forms, run=number, meaning=meaning)
+                passing.par.languages = (self.decision(passing, f"languages {number}") or "").split()
+                self.words.append(passing)
         if missing:
             raise ValueError(f"kinds.csv or runs.csv names paragraphs that do not exist: {sorted(missing)}")
 

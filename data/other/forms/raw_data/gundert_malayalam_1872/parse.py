@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from english import adjectives
-from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, REGIONS, USAGE, USE, WORK
+from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, MARK, REGION, REGIONS, USAGE, USE, WORK, WORKS, alternatives
 from words import aksharas, joined as rejoined, variant
 
 M = r"⟨[^⟩]*⟩"
@@ -32,6 +32,7 @@ PAGE = r"(?:,?\s?(?:p\. ?)?\d{2,4}\b\.?(?!,?\d| ?[a-z°]))"                     
 REFER = re.compile(rf"({WAYS})\s*((?:(?:I{{1,3}}|IV)\. ?)?(?:Tdbh\.?,? ?|S\. ?|T\. ?|C\. ?)?{M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.)({SENSES})?{PAGE}?(?:,? ?q\. v\.)?")
 ORIGIN = re.compile(rf"(?:prh\.?|prob\.|perh\.)?\s*(?:fr\.|from|√ ?(?:of)?|Tdbh\.?,?(?: of| fr\.)?|der\. fr\.)\s*({M}(?:\s?(?:,|&|or|and)\s?{M})*|prec\.|foll\.|preceding|√ ?{M})")
 SENSE = re.compile(r"(?<![\w(/½¼¾,–—-])(?<!\d )(\d)(?:\.(?=\D|$)|(?=\s=\s?⟨))")
+CITED = re.compile(rf"{MARK}(?:{alternatives(WORKS)}) $")                                       # Bhr 1.: the first book of the Bhāratam
 ROMAN = re.compile(r"(?:see )?(?:I{1,3}|IV|V)?[.,]?\s*[\d, &.—-]*\.?|sic\.?|\?")
 CONNECT = re.compile(r"(?:^|[\s(])(?:of|the|a|an|in|on|to|with|for|by|as|and|or|like|called|than|no|one|two|from|his|her|its|their|other|any|some|between"
                      r"|under|into|at|over|against|before|after|without|named|containing|through|using|being|is|are|&|\d+|1/\d+)$")
@@ -432,6 +433,8 @@ def senses(text: str) -> list[Sense]:
     cuts, expected = [], 1
     for match in SENSE.finditer(text):
         before = text[:match.start()]
+        if CITED.search(before[-14:]):
+            continue
         inside = before.rfind("⟨") > before.rfind("⟩") or before.count("(") > before.count(")") and expected == 1
         if expected == 1 and match.group(1) == "1" and re.search(rf"(?:=|see|under|i\. ?q\.|comp\.|cfr\.)\s*{M}\s*$", before) and not re.search(r"\s2\.(?=\D)", text[match.end():]):
             continue                                       # ``= X 1.``: the first sense of X
