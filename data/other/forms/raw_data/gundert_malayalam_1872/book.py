@@ -103,7 +103,7 @@ class Book:
                 continue
             word = Word(page, entry, number, read[number], parse.read(read[number], number == 0), printed,
                         int(step) if step else 1 if number else 0)
-            named = re.match(r"\s*\((?:(?:I{1,3}|IV)\. ?)?⟨([^⟩]*)⟩[^()]*\)\s*[:.,]?\s*[⟨&]", word.text)
+            named = re.match(r"\s*\((?:(?:I{1,3}|IV)\. ?)?⟨([^⟩]*)⟩[^()]*\)\s*[:.,]?\s*(?:Compounds:|—)?\s*[⟨&]", word.text)
             if number and named and step != "2":
                 word.step, word.group = 0, named.group(1).split(",")[0].strip()
             if word.step == 0:

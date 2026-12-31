@@ -123,7 +123,7 @@ def lead(text: str) -> tuple[list[str], str, list[tuple[str, str]], str]:
     words, ending = [], ""
     for part in re.split(r"\s*[,&;]\s*|(?<=\S)\s*(?=[—–])", text.strip()):
         dash = "—" if re.match(r"\s*[—–]", part) else ""
-        part = re.sub("ന്$", "ൻ", part.strip(" .:-—–?")).replace("൦", "ം")     # DSAL's typing of the finals
+        part = re.sub("(?<!്)ന്$", "ൻ", part.strip(" .:-—–?")).replace("൦", "ം")     # DSAL's typing of the finals
         if part:
             words.append(dash + part)
     if len(words) > 1 and words[-1].strip("—") in PAST and re.search("ക$", words[0]):
