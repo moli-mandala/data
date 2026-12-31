@@ -157,12 +157,15 @@ def test_kewa_contributes_prose_only_and_all_blocks_survive_the_full_build():
     )
     # KEWA itself remains prose-only. KEED 2018 legitimately cites Mayrhofer
     # on lexical attestations owned by KEED; those are secondary references.
-    aliases = {row["Legacy_ID"]: row["Form_ID"] for row in read_rows(ROOT / "cldf/form-id-aliases.csv")}
-    keed_ids = {
-        aliases[row["Legacy_ID"]]
-        for row in read_rows(ROOT / "cldf/form-source-keys.csv")
-        if row["Source_Key"].startswith("keed2018:")
-    }
+    # The identity registry says which word a source key belongs to. Going from
+    # form-source-keys.csv through form-id-aliases.csv does not: legacy IDs are
+    # positions in this build, and an alias keeps the word that first had one.
+    with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
+        keed_ids = {
+            row["Form_ID"]
+            for row in csv.DictReader(handle)
+            if row["Status"] == "active" and row["Source_Key"].startswith("keed2018:")
+        }
     for row in read_rows(ROOT / "cldf/forms.csv"):
         if "mayrhofer-kewa" in row["Source"]:
             assert row["ID"] in keed_ids

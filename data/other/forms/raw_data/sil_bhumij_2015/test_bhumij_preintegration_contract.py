@@ -4,10 +4,10 @@ import csv
 import hashlib
 import importlib.util
 import json
-import subprocess
-import sys
 from collections import Counter
 from pathlib import Path
+
+import originals
 
 
 HERE = Path(__file__).resolve().parent
@@ -23,15 +23,16 @@ def read_dicts(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
-def test_preintegration_audit_is_fresh_and_primary_pdf_is_pinned() -> None:
-    result = subprocess.run(
-        [sys.executable, str(HERE / "preintegration_audit.py")],
-        check=True, capture_output=True, text=True,
-    )
-    assert "cells=3780" in result.stdout
-    assert "staged_forms=2100" in result.stdout
-    assert "ho_republication=1050" in result.stdout
-    assert "unresolved=0" in result.stdout
+def test_preintegration_audit_is_fresh_and_primary_pdf_is_pinned(monkeypatch, capsys) -> None:
+    if not originals.present(pre.PDF, "its checksum, page count, page size and title"):
+        # Everything else is still audited, against the values recorded for the book.
+        recorded = json.loads((HERE / "preintegration_manifest.json").read_text(encoding="utf-8"))["pdf"]
+        monkeypatch.setattr(pre, "pdf_metadata", lambda: recorded)
+    output = originals.run_main(monkeypatch, capsys, pre)
+    assert "cells=3780" in output
+    assert "staged_forms=2100" in output
+    assert "ho_republication=1050" in output
+    assert "unresolved=0" in output
     assert pre.pdf_metadata() == {
         "path": "tmp/pdfs/bhumij_2015/silesr2015_026.pdf",
         "bytes": 2725577,
@@ -106,7 +107,11 @@ def test_ho_republication_is_exhaustive_post_freeze_comparison_only() -> None:
     assert "did not verify any Bhumij reading" in contract
 
 
-def test_profile_render_and_manifest_contracts_are_pinned() -> None:
+def test_profile_render_and_manifest_contracts_are_pinned(monkeypatch) -> None:
+    if not originals.present(pre.PDF, "its checksum, page count, page size and title"):
+        # Everything else is still audited, against the values recorded for the book.
+        recorded = json.loads((HERE / "preintegration_manifest.json").read_text(encoding="utf-8"))["pdf"]
+        monkeypatch.setattr(pre, "pdf_metadata", lambda: recorded)
     renders = read_dicts(HERE / "render_hashes.tsv")
     assert len(renders) == 43
     assert [int(row["Physical_PDF_Page"]) for row in renders] == list(range(34, 77))

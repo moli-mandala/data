@@ -1,36 +1,36 @@
 # Source ingestion checklist — 20260925-dalton-haldar-juang
 
 - Installed input: `data/other/forms/20260925-dalton-haldar-juang.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary
-- Installed rows: 196
-- Compiled rows carrying this unit's citation keys: 196
-- Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Installed rows: 226
+- Compiled rows carrying this unit's citation keys: 226
+- Input rows with checked grammatical evidence: 73
+- Compiled rows with canonical grammatical tags: 73
 - Source keys: dalton1872haldarjuang
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: dalton1872haldarjuang; 196 installed records
+- [x] 1. Establish the source and scope — source keys: dalton1872haldarjuang; 226 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/pinnow_juang_1960.py
-- [x] 3. Plan the installed files and identifiers — 196 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 226 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 196}; blank forms 0
-- [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
+- [x] 5. Emit the rich import schema — row widths {'15': 226}; blank forms 0
+- [x] 6. Parse structured linguistic information — 73 input rows carry checked grammatical evidence; 73 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dalton-haldar-juang-1872.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260828-pinnow-juang-audit.csv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_dalton_haldar_juang_1872.py, tests/test_pinnow_juang_1960.py, tests/test_samuells_juang_1856.py, tests/test_samuells_juang_full_recovery.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_dalton_haldar_juang_1872.py, tests/test_dalton_juang_whole_recovery.py, tests/test_pinnow_juang_1960.py, tests/test_samuells_juang_1856.py, tests/test_samuells_juang_full_recovery.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 196 installed records; 196 compiled citation attestations.
+- Counts: 226 installed records; 226 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dalton-haldar-juang-1872.txt`.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

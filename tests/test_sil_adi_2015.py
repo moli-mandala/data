@@ -8,6 +8,8 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+
+import originals
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 
@@ -96,7 +98,7 @@ def test_guard_rejects_ocr_bearing_or_undeclared_rows(tmp_path):
 
 def test_frozen_staging_regenerates_exactly_and_has_immutable_locators():
     result = subprocess.run(
-        ["python3", str(PACKAGE / "import_adi_2015.py"), "--pdf", str(PDF), "--stage"],
+        ["python3", str(PACKAGE / "import_adi_2015.py"), *(["--pdf", str(PDF)] if originals.present(PDF) else []), "--stage"],
         cwd=ROOT, capture_output=True, text=True, check=False,
     )
     assert result.returncode == 0, result.stderr
@@ -140,13 +142,18 @@ def test_zero_unresolved_and_lossless_profile_inventory_are_exhaustive():
     assert all(row["Decision"].startswith("preserve") for row in inventory)
 
 
-def test_preintegration_manifest_render_and_registry_contract_are_exact():
-    result = subprocess.run(
-        ["python3", str(AUDITOR)], cwd=ROOT,
-        capture_output=True, text=True, check=False,
-    )
-    assert result.returncode == 0, result.stderr
-    assert "cells=2763 attested=2670 blanks=93 staged=2770 unresolved=0" in result.stdout
+def test_preintegration_manifest_render_and_registry_contract_are_exact(monkeypatch, capsys):
+    audit = originals.load(AUDITOR)
+    if not originals.present(PDF, "its checksum, page count and page size"):
+        monkeypatch.setattr(audit, "verify_pdf", lambda: None)
+    if not originals.present(audit.RENDER_ROOT, "the checksums of the 22 page images"):
+        # The recorded checksums of the images are still held to the pinned manifest.
+        recorded = audit.RENDER_MANIFEST.read_bytes()
+        assert audit.sha256_bytes(recorded) == audit.RENDER_MANIFEST_SHA256
+        monkeypatch.setattr(audit, "render_manifest_bytes",
+                            lambda: (recorded, audit.RENDER_TREE_SHA256, 15_131_560))
+    output = originals.run_main(monkeypatch, capsys, audit)
+    assert "cells=2763 attested=2670 blanks=93 staged=2770 unresolved=0" in output
     manifest = json.loads((PACKAGE / "preintegration_manifest.json").read_text(encoding="utf-8"))
     assert manifest["state"] == "source-local-preintegration-audit-complete"
     assert manifest["pdf"] == {

@@ -1,12 +1,12 @@
 # Source ingestion checklist — 20260817-nagaraja-nihali-wiktionary
 
 - Installed input: `data/other/forms/20260817-nagaraja-nihali-wiktionary.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 1783
 - Compiled rows carrying this unit's citation keys: 4087
 - Input rows with checked grammatical evidence: 1405
-- Compiled rows with canonical grammatical tags: 2408
+- Compiled rows with canonical grammatical tags: 2394
 - Source keys: nagaraja2014, nihali-database2026
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1783 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1783}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1405 input rows carry checked grammatical evidence; 2408 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1405 input rows carry checked grammatical evidence; 2394 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/nihali.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

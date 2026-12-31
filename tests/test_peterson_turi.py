@@ -8,6 +8,8 @@ from pathlib import Path
 from make_cldf import parse_file
 from segments.tokenizer import Tokenizer
 
+import compiled
+
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data/other/forms/raw_data/peterson_turi_2024'
 STEM = '20260921-peterson-turi'
@@ -109,25 +111,18 @@ def test_registered_dialect_and_parse_file_layers():
         assert row.form == convert(raw[2])
 
 
-def test_compiled_source_survival_and_no_edges():
-    # Mandatory full-build gate, deliberately fails against the stale pre-ingest CLDF.
-    expected = {r[10] for r in rows()}
-    source_keys = [r for r in csv.DictReader(
-        (ROOT / 'cldf/form-source-keys.csv').open())
-        if r['Source_Key'] in expected]
-    legacy = {r['Legacy_ID'] for r in source_keys}
-    aliases = {r['Legacy_ID']: r['Form_ID'] for r in csv.DictReader(
-        (ROOT / 'cldf/form-id-aliases.csv').open()) if r['Legacy_ID'] in legacy}
-    keys = {r['Source_Key']: aliases.get(r['Legacy_ID'], r['Legacy_ID']) for r in source_keys}
-    assert set(keys) == expected
-    compiled = {r['ID']: r for r in csv.DictReader((ROOT / 'cldf/forms.csv').open())
-                if 'peterson2024turi' in r['Source']}
-    assert set(keys.values()) == set(compiled)
-    assert all(r['Status'] == 'unlinked' and r['Language_ID'] == 'Turi' for r in compiled.values())
-    for row in rows():
-        built = compiled[keys[row[10]]]
-        assert built['Form'] == convert(row[2])
-        assert built['Original'] == row[2] and built['Phonemic'] == row[5]
-        assert row[7] in built['Source']
-    assert not any(r['Child_ID'] in compiled for r in csv.DictReader((ROOT / 'cldf/edges.csv').open()))
-    assert any(r['ID'] == 'peterson2024turi' for r in csv.DictReader((ROOT / 'cldf/references.csv').open()))
+def test_compiled_source_survival_and_only_curated_edges():
+    expected = {r[10]: r for r in rows()}
+    built = compiled.by_entry_key(expected)
+    with (ROOT / 'cldf/forms.csv').open() as stream:
+        cited = {r['ID'] for r in csv.DictReader(stream) if 'peterson2024turi' in r['Source']}
+    whole_work = [r[10] for path in (ROOT / 'data/other/forms').glob('*peterson-turi*.csv') for r in csv.reader(path.open())]
+    assert {r['ID'] for r in compiled.by_entry_key(whole_work).values()} == cited
+    for key, row in expected.items():
+        assert built[key]['Language_ID'] == 'Turi'
+        assert built[key]['Form'] == convert(row[2])
+        assert built[key]['Original'] == row[2] and built[key]['Phonemic'] == row[5]
+        assert row[7] in built[key]['Source']
+    compiled.assert_linked_only_by_curation(built.values())
+    with (ROOT / 'cldf/references.csv').open() as stream:
+        assert any(r['ID'] == 'peterson2024turi' for r in csv.DictReader(stream))

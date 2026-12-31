@@ -7,7 +7,8 @@ from pathlib import Path
 P = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/dhakal_darai_2011'
 
 def test_existing_rows_and_keys_unchanged_and_exclusions_recovered():
-    with (P.parents[1] / '20260921-dhakal-darai.csv').open() as stream:
+    # The file that was installed when this proposal was made; the whole thesis replaced it later.
+    with (P / 'legacy-before-whole-recovery.csv').open() as stream:
         old = list(csv.reader(stream))
     with (P / 'clause-recovery-proposal.csv').open() as stream:
         new = list(csv.reader(stream))
@@ -15,6 +16,8 @@ def test_existing_rows_and_keys_unchanged_and_exclusions_recovered():
     assert len(new) == 501 and new[:485] == old
     recovered = json.loads((P / 'clause-recovery-reviewed.json').read_text())
     assert {r[10] for r in new[485:]} == {r['key'] for r in recovered}
+    with (P.parents[1] / '20260921-dhakal-darai.csv').open() as stream:
+        assert {r[10] for r in new} <= {r[10] for r in csv.reader(stream)}
     assert len(audit) == 502
     assert sum(r['output'] is None for r in audit) == 1
     assert {r['key'] for r in audit if r['output']} == {r[10] for r in new}

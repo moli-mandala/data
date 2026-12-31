@@ -140,8 +140,10 @@ def test_bibliography_is_compiled_with_stable_record_and_doi():
 
 
 def test_build_merges_source_citations_without_duplicate_reflexes():
+    # A headword that no source gives (Status "entry") cites all sources of its words.
     compiled = [
-        row for row in dict_rows(ROOT / "cldf/forms.csv") if SOURCE in row["Source"]
+        row for row in dict_rows(ROOT / "cldf/forms.csv")
+        if SOURCE in row["Source"] and row["Status"] != "entry"
     ]
     assert len(compiled) == 713
     assert sum("dedr" in row["Source"].split(";") for row in compiled) == 579

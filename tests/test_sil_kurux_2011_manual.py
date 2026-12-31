@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from segments.tokenizer import Tokenizer
+import originals
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 
@@ -115,8 +116,19 @@ def _routed(source_key: str, profile: str, file: str) -> None:
     assert meta.transcription(source_key, file, "") == (profile, True), (source_key, profile)
     assert (source_meta.ROOT / "conversion" / f"{profile}.txt").exists(), profile
 
-def test_generator_is_exact_and_reproducible():
-    subprocess.run([sys.executable, str(PACKAGE / "build_manual_chunks.py")], check=True)
+def rebuild_manual_chunks(monkeypatch, capsys):
+    builder = originals.load(PACKAGE / "build_manual_chunks.py")
+    originals.accept_recorded(monkeypatch, builder, "sha256", {
+        builder.SOURCE_PDF: builder.SOURCE_PDF_SHA256,
+        **{image["path"]: image["sha256"] for image in builder.IMAGES.values()},
+    })
+    recorded = json.loads(MANIFEST.read_text(encoding="utf-8"))["source_pdf_bytes"]
+    originals.with_recorded_size(monkeypatch, builder, "SOURCE_PDF", recorded)
+    originals.run_main(monkeypatch, capsys, builder)
+
+
+def test_generator_is_exact_and_reproducible(monkeypatch, capsys):
+    rebuild_manual_chunks(monkeypatch, capsys)
     lines_1 = read_tsv(LINES_001_010)
     cells_1 = read_tsv(CELLS_001_010)
     lines_2 = read_tsv(LINES_011_020)
@@ -811,8 +823,8 @@ def test_manifest_keeps_controls_and_remainder_pending():
     assert "earlier audits supplied or verified none" in manifest["policy"]
 
 
-def test_post_freeze_generator_is_exact_and_reproducible():
-    subprocess.run([sys.executable, str(PACKAGE / "build_manual_chunks.py")], check=True)
+def test_post_freeze_generator_is_exact_and_reproducible(monkeypatch, capsys):
+    rebuild_manual_chunks(monkeypatch, capsys)
     subprocess.run([sys.executable, str(POST_FREEZE_SCRIPT)], check=True)
     first_manifest_bytes = POST_FREEZE_MANIFEST.read_bytes()
     first_output_hashes = {

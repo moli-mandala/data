@@ -14,6 +14,7 @@ sys.path.insert(0, str(DATA_DIR))
 
 from utils import mapping
 import make_cldf
+import source_meta
 
 
 STRAND_SCRIPT = DATA_DIR / "data/other/forms/raw_data/strand.py"
@@ -47,13 +48,14 @@ CHECKED_PROFILE_FILES = {
     "santali-living": ["20261231-santali-living.csv"],
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
+    "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
     "sil-bhumij": ["20260914-sil-bhumij.csv"],
     "sil-dhurwa-2021": ["20260914-sil-dhurwa.csv"],
     "zoller-2023": ["20260913-zoller-linguistic-data.csv"],
     "house": [
         "20220913-dhivehi.csv", "20220913-gawri.csv",
-        "20220913-khetrani.csv", "20220913-kholosi.csv", "20220913-konkani.csv",
+        "20220913-khetrani.csv", "20220913-konkani.csv",
         "20220913-kundalshahi.csv", "20220913-kvari.csv", "20220913-zadjali.csv",
         "20230403-arora.csv", "20230519-punjabi.csv", "20230524-sindhic.csv",
         "20230705-pashai.csv", "20260726-paranavitana-sigiri.csv",
@@ -544,6 +546,7 @@ def test_munda_profiles_give_each_source_its_own_letters():
 
 def test_new_profiles_cover_every_installed_source_form():
     root = Path("data/other/forms")
+    settings = source_meta.load()
     for profile, filenames in CHECKED_PROFILE_FILES.items():
         tokenizer = Tokenizer(f"conversion/{profile}.txt")
         for entry in filenames:
@@ -552,7 +555,10 @@ def test_new_profiles_cover_every_installed_source_form():
                 for row_number, row in enumerate(csv.reader(stream), 1):
                     if languages is not None and row[0] not in languages:
                         continue
-                    source = unicodedata.normalize("NFC", row[2])
+                    # Convert the column that the build converts.
+                    rule = settings.transcription_rule(row[7].split(";")[0].split("[")[0], root / filename, row[0]) or {}
+                    column = 5 if rule.get("input") == "phonemic" and row[5] else 2
+                    source = unicodedata.normalize("NFC", row[column])
                     result = tokenizer(source, column="IPA")
                     assert ("�" in result) == ("�" in source), (
                         filename,

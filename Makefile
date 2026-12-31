@@ -79,16 +79,19 @@ forms: parsers
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
+	$(PY) attestations.py
 
 all: parsers
 	$(PY) make_cldf.py
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
+	$(PY) attestations.py
 	$(PY) concepts.py
 	$(PY) align.py
 	$(PY) sound_changes/derive.py --workers 3
 	$(PY) make_refs.py
+	$(PY) audit_source_ingestions.py
 	$(MAKE) manual-survey-etymology-check
 
 manual-survey-etymology-check:

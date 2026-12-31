@@ -62,6 +62,10 @@ by `make all`. The stages, for when you need to run one by hand:
    build. Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`.
+5b. `attestations.py` — `cldf/attestations.csv` (for each word that a dictionary cites from a text, the
+   years of the earliest such text) and `cldf/texts.csv`, from the citations of the dictionaries and
+   the hand-edited tables of signs and dates in `data/texts/`. See `data/texts/README.md`, also for
+   how an importer hands over its citations. Reads the word tables and writes nothing else.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
    except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
@@ -184,6 +188,8 @@ and **era** (a cited work also contributes Early-Vedic / Late-Vedic / Epic / Cla
 - `sanskrit_meta.tsv` — hand-authored table: FullName, [Author], era, genre (~285 rows).
 - `sanskrit_works.tsv` — **generated** abbrev→era mapping. The generator did diacritic-fold +
   sandhi (aupaniṣad→opaniṣad) + prefix + author matching to reach ~74 rows.
+- The era tags are five broad periods. Years are in `cldf/attestations.csv` (see `attestations.py`),
+  which also covers the headwords that name a text but have no source tag.
 - The era tag set here must stay in sync with `../jambu-static/src/lib/tags.ts` (`ERA_TAGS`).
 
 ## `cldf/languages.csv` is a hand-edited source, not generated
@@ -201,11 +207,15 @@ comparandum (`tests/test_historical_languages.py` checks the obvious cases).
 
 ## Shipping to prod
 
-The compiled DB is a **GitHub release asset**, not committed:
-1. In `../jambu-static`: `npm run db:transform` → `.dbwork/jambu.db`.
-2. Upload that as `jambu.db` on a fresh release of the `jambu` repo (the deploy workflow's
-   `STATIC_DB_URL` points at `releases/latest/download/jambu.db`).
-3. Commit + push `cldf/` here **only when the user asks.**
+The site is built from the tables in `cldf/`, not from the sources:
+1. Merge the sources into `main`, all that belong together.
+2. Rebuild the tables. "Rebuild the tables" on GitHub (`.github/workflows/rebuild-tables.yml`, the
+   button "Run workflow") runs `make all` and offers the result as a pull request that says what
+   changed. The other way is `make all` in a checkout, but commit + push `cldf/` and
+   `data/form-identities.csv` **only when the user asks.** Each rebuild that is pushed keeps about
+   510 MB of the 10 GB of Git LFS storage that GitHub's free plan includes, for good.
+3. In the `jambu` repo, name the commit with the new tables in `data-version.json`. The site then
+   builds its database from it; see "Which data is live" in that repo's README.
 
 ## Local resource budget (8 GB RAM laptop)
 

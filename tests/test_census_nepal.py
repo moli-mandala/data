@@ -77,5 +77,7 @@ def test_compiled_rows_and_graph():
  reviewed={r['Form_ID'] for r in read_assignments()}
  with (ROOT/'cldf/edges.csv').open() as f:assert not any(r['Child_ID'] in new_ids and r['Child_ID'] not in reviewed for r in csv.DictReader(f))
 
+@pytest.mark.skipif(not (m.RAW/'TharuWordlistComparison.xlsx').exists(),
+ reason="SIL's workbook TharuWordlistComparison.xlsx is not on this computer; the cells read from it are in tharu-cells.json")
 def test_workbook_extraction():
  assert m.extract_workbook()==m.load("tharu-cells.json")

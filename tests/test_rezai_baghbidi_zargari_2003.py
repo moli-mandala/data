@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+import compiled as tables
+
 ROOT = Path(__file__).parents[1]
 FORMS = ROOT / "data/other/forms/20260825-rezai-baghbidi-zargari.csv"
 AUDIT = ROOT / "data/other/forms/raw_data/20260825-rezai-baghbidi-zargari-audit.csv"
@@ -375,8 +377,9 @@ def test_every_installed_row_survives_the_full_build():
     assert all(row["Language_ID"] == "Zarg" for row in compiled)
     assert all(not row["Cognateset"] for row in compiled)
     assert all("�" not in row["Form"] for row in compiled)
-    # unlinked heads plus their variant rows
-    assert Counter(row["Status"] for row in compiled)["unlinked"] == 444
+    # The printed text gives no etyma; what is linked was linked by later curation.
+    linked = tables.assert_linked_only_by_curation(compiled)
+    assert len(linked) == 201
 
 
 @pytest.mark.skipif(not COMPILED.exists(), reason="cldf/forms.csv has not been built")
@@ -395,11 +398,10 @@ def test_same_lect_homographs_survive_the_deduper():
 def test_printed_alternates_become_variant_edges():
     compiled = {row["ID"]: row for row in dict_rows(COMPILED)
                 if zargari.DIALECT_TAG in row["Tags"].split()}
-    edges = [row for row in dict_rows(ROOT / "cldf/edges.csv")
-             if row["Child_ID"] in compiled or row["Parent_ID"] in compiled]
-    assert len(edges) == 78
-    assert {row["Kind"] for row in edges} == {"variant"}
-    assert all(row["Child_ID"] in compiled and row["Parent_ID"] in compiled for row in edges)
+    printed = [row for row in dict_rows(ROOT / "cldf/edges.csv")
+               if row["Child_ID"] in compiled and row["Kind"] == "variant" and not row["Source"]]
+    assert len(printed) == 78
+    assert all(row["Parent_ID"] in compiled for row in printed)
 
 
 @pytest.mark.skipif(not COMPILED.exists(), reason="cldf/forms.csv has not been built")
