@@ -21,6 +21,7 @@ from enum import Enum
 from tqdm import tqdm
 
 from abbrevs import abbrevs
+from loan_lists import MARKS, corrected, marked_list, readings, restore, take_lists
 from references import entry_source_field, source_field
 
 TOTAL_PAGES = 836
@@ -53,7 +54,6 @@ formatter = re.compile(r'(<i>(.*?)</i>|\'(.*?)\'(?=[^s]|$))(([^\(\)\[\]]*?(\[.*?
 # of the preceding bold form). Match either as a form (char class keeps the capture groups stable);
 # the parse loop tags italic head-forms so they become variants and are never promoted to sections.
 formatter_head = re.compile(r'(<[bi]>(.*?)</[bi]>|\'(.*?)\'(?=[^s]|$))(([^\(\)\[\]]*?(\[.*?\]|\(.*?\)))*?[^\(\)\[\]]*?)(?=$|<[bi]>(.*?)</[bi]>|\'(.*?)\'|\.)')
-borrowed_terms = re.compile(r'\(→.*?\)')
 
 # CDIAL cites Dravidian forms as comparison/donor evidence.  They belong in the article-level
 # cross-family comparison table built by data/cross_family.py, never in the ordinary reflex table.
@@ -327,6 +327,7 @@ def parse(
     head_definition="",
     head_definitions=(),
     head_verbal=False,
+    reference="",
 ):
     langs = []
     temp_rows = []
@@ -348,7 +349,7 @@ def parse(
 
     if len(matches) != 0:
         subnum += 1
-        info = subentry[:matches[0].span()[0]].strip()
+        info = re.sub(r'\s*' + MARKS.pattern, '', subentry[:matches[0].span()[0]]).strip()
         info = info.strip(':.;')
         # CDIAL addenda split a numbered sub-heading (`4. *kṣāṇayati:`) off with a <br>, leaving the
         # reflex paragraph label-less — fall back to the form number carried from that sub-heading.
@@ -495,9 +496,9 @@ def parse(
 
                 if '°' in word and word != '°':
                     old = word[:]
-                    reference = temp_rows[-1][2] if len(temp_rows) > 0 else rows[-1][2]
-                    word = expand_degree_abbreviation(word, reference)
-                    if reference == word:
+                    previous = temp_rows[-1][2] if len(temp_rows) > 0 else reference or rows[-1][2]
+                    word = expand_degree_abbreviation(word, previous)
+                    if previous == word:
                         word = old[:]
 
                 # normalisation
@@ -612,6 +613,37 @@ def parse(
 
     return temp_rows, subnum, info, carried
 
+def loan_rows(text, paragraph_rows, lists, number, subnum, default):
+    """Read the loan lists marked in a text, each one once, as words borrowed from their lender.
+
+    ``default`` lends the words of a list that belongs to no word of the text: the headword or,
+    for a list inside another list, the word that lent the outer one.
+    """
+    found = []
+    for mark in MARKS.findall(text):
+        loans = marked_list(mark, lists)
+        lenders = [row for row in paragraph_rows if mark in row[6]]
+        # ``A. B. H. ghaṛā (→ N. …)``: of several languages that share the lending word, Hindi; of
+        # Pali and Prakrit, which lend to Sinhalese, Pali; or else the one named last
+        shared = {row[0]: row for row in lenders}
+        lender = shared.get("H") or shared.get("Pa") or (lenders[-1] if lenders else default)
+        if loans.language:
+            lender = [loans.language, number, "", default[3]]
+        words = take_lists(loans.words, lists)
+        borrowed, _, _, _ = parse(
+            f"{lender[0]} → {words}", 1, subnum - 1, number, None,
+            allow_arrow_language=True, reference=lender[2],
+        )
+        for row in borrowed:
+            # ``H. akhāṛā 'wrestling ground' (→ K. akahār, N. akhāṛā)``: a borrower printed
+            # without its own gloss keeps the lender's meaning.
+            row[3] = row[3] or lender[3]
+            doubtful = loans.doubtful or re.search(r"^\?|\?$|\(\?\)$", row[6])
+            row[8] = f"{subnum}:{lender[0]} →" + ("?" if doubtful else "")
+        found += borrowed + loan_rows(words, borrowed, lists, number, subnum, lender)
+    return found
+
+
 # The digitised text writes ``˅`` for the upper of two marks that Turner stacks on one letter. All 35
 # places were read on the page images: over ā and ī it is his breve (``nā̆``, long or short), over õ
 # his circumflex (``cỗṭᵘ``). The words below lost another mark as well; they are given as printed.
@@ -630,6 +662,8 @@ def restore_stacked_marks(entry):
     entry = entry.replace('õ˅', 'ỗ')
     return re.sub('(?<=[āī])˅', '\u0306', entry)
 
+
+loan_readings = readings()
 
 # go through each entire digitised page
 for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
@@ -671,6 +705,7 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
         entry = re.sub(r'</i>([A-Za-z]/[A-Za-z])<i>', r'\1', entry)
         # A few source lines omit the period on a language label immediately before an italic form.
         entry = re.sub(r'(?<!\w)(Si|Pa)(?=\s+<i>)', r'\1.', entry)
+        entry = re.sub(r'(?<=→ )(Ḍ|Mth|Phal)(?= <i>)', r'\1.', entry)
         entry = entry.replace('WH.bāng.', 'WH.bāṅg.')
         entry = entry.replace('*<b>', '<b>*')
         entry = entry.replace(':</b>', '</b><br>')
@@ -694,7 +729,10 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
 
             # reflexes are grouped into paragraphs or marked by Ext. when they share
             # a common origin that is a derived form from the headword (e.g. -kk- extensions)
-            head_split = list(re.split(r'(<br/>)', str(entry)))
+            loan_lists = []
+            printed_head = re.split('<br/>', str(entry), maxsplit=1)[0]
+            text = take_lists(corrected(str(entry), loan_readings.get(number.strip(), ())), loan_lists)
+            head_split = list(re.split(r'(<br/>)', text))
             data = head_split
             if len(head_split) > 1:
                 tail = protect_parenthetical_group_separators('<br/>'.join(head_split[1:]))
@@ -711,13 +749,13 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                     number,
                     lemmas[0].text,
                     '',
-                    data[0],
-                    entry_source_field(data[0]),
+                    printed_head,
+                    entry_source_field(printed_head),
                 ])
             done.add(number)
 
             # ignore headword from rest of parsing; if no other reflexes ignore this entry
-            if (len(data) == 1): continue
+            if len(data) == 1 and not loan_lists: continue
 
             # a subentry is a block of descendants; these are separated by newlines in CDIAL
             subnum = 0
@@ -754,31 +792,15 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                         elif head_definitions and not head_definitions[-1]:
                             head_definitions[-1] = row[3]
                     head_definition = next((gloss for gloss in head_definitions if gloss), "")
+                    headword = [*next(iter(rows_sub), ["Indo-Aryan", number, lemmas[0].text])[:3], head_definition]
 
-                # find terms borrowed into other langs in the notes of each reflex
-                for row in rows_sub:
-                    borrowed = list(borrowed_terms.finditer(row[6]))
-                    for borrow in borrowed:
-                        borrowed_text = borrow.group(0)[1:-1]
-                        # A colon followed by contrastive prose ends the borrower list; parsing that
-                        # tail creates fake forms from comparison morphemes and language examples.
-                        borrowed_text = re.split(r':\s*(?:but|though|while)\b', borrowed_text, 1)[0]
-                        rows_borrowed, _, _, _ = parse(
-                            row[0] + ' ' + borrowed_text,
-                            subentry_num,
-                            subnum - 1,
-                            number,
-                            info,
-                            allow_arrow_language=True,
-                        )
-                        # ``H. akhāṛā 'wrestling ground' (→ K. akahār, N. akhāṛā)``: a borrower
-                        # printed without its own gloss keeps the lender's meaning.
-                        if "'" not in borrowed_text and row[3]:
-                            for borrowed_row in rows_borrowed:
-                                if not borrowed_row[3]:
-                                    borrowed_row[3] = row[3]
-                        rows.extend(rows_borrowed)
-    
+                loans = loan_rows(subentry, rows_sub, loan_lists, number, subnum, headword)
+                rows.extend(loans)
+                for row in rows_sub + loans:
+                    if MARKS.search(row[6]):
+                        row[6] = restore(row[6], loan_lists)
+                        row[7] = source_field(" ".join(filter(None, (row[3], row[6]))))
+
     if not cached: del resp
 
 # Turner writes ``id.`` for "same meaning as the preceding form"; expand it within each entry.

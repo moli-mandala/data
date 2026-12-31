@@ -1,5 +1,5 @@
+import csv
 import importlib.util
-import json
 from pathlib import Path
 
 import tags
@@ -68,9 +68,10 @@ def test_registry_recognizes_work_tags_without_assigning_sanskrit_eras():
     assert not set(extracted.split()) & tags.ERA_TAGS
 
 
-def test_frontend_labels_are_in_sync_with_verified_catalogue():
-    labels = json.loads((ROOT.parent / 'jambu-static/src/lib/shethSourceLabels.json').read_text())
-    assert labels == S.LABELS
+def test_names_in_the_list_of_tags_are_in_sync_with_verified_catalogue():
+    with (ROOT / 'cldf/tags.csv').open(encoding='utf-8', newline='') as stream:
+        labels = {row['Tag']: row['Name'] for row in csv.DictReader(stream) if row['Tag'].startswith('Sheth:')}
+    assert labels == S.LABELS, 'uv run python sheth_sources.py brings the list up to date'
     assert set(labels) <= tags.SOURCE_TAGS
     assert len({(r['Scope'], r['Abbreviation']) for r in S.WORKS}) == len(S.WORKS)
     assert all(r['PDF_Page'] in {'3', '4', '5', '6', '7', '8', '9', '12'} for r in S.WORKS)

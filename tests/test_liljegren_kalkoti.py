@@ -259,10 +259,6 @@ def test_the_two_verb_classes_the_article_names_are_canonical_tags():
     for name in ("Kalkoti-verb-class-L", "Kalkoti-verb-class-T",
                  "Kalkoti-verb-class-suppletive"):
         assert name in tag_module.GRAMMATICAL_TAGS
-    frontend = (ROOT.parent / "jambu-static/src/lib/tags.ts").read_text(encoding="utf-8")
-    for name in ("Kalkoti-verb-class-L", "Kalkoti-verb-class-T",
-                 "Kalkoti-verb-class-suppletive"):
-        assert f"'{name}'" in frontend
     run = resolved("t17:l-verb:non-perfective")
     assert run["Form"] == "trap" and run["Gloss"] == "to run"
     assert {"verb", "stem", "Kalkoti-verb-class-L"} <= set(run["Tags"].split())
