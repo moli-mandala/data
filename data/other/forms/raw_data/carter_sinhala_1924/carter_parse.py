@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 
 from carter_text import joined
-from sinhala import JOINT, clean, loose, romanise
+from sinhala import JOINT, loose, romanise
 
 # ------------------------------------------------------------------ labels
 
@@ -149,7 +149,7 @@ def flatten(body: str) -> str:
     body = re.sub(r"</?(?:span|b|p)\s*>|<NOTE[^>]*>[\s*]*</NOTE>|<\?>|</>", "", body)
     body = re.sub(r"<br\s*/?>", " ", body).replace("&c;", "&c.").replace("&amp;", "&")
     body = body.replace("???", "…").replace("/?/", "…")
-    body = re.sub(r"<sl>(.*?)</sl>", lambda m: "⟦" + clean(m[1]).strip() + "⟧", body, flags=re.S)
+    body = re.sub(r"<sl>(.*?)</sl>", lambda m: "⟦" + m[1].strip() + "⟧", body, flags=re.S)
     body = re.sub(r"<i>(.*?)</i>", lambda m: "‹" + m[1].strip() + "›", body, flags=re.S)
     body = re.sub(r"<[^>]*>", "", body).replace("\u00a0", " ").replace("\u00ad", "").replace("\ufeff", "")
     body = re.sub("(?<![\u0d80-\u0dff])\u200d|\u200d(?![\u0d80-\u0dff])", "", body)
@@ -158,7 +158,7 @@ def flatten(body: str) -> str:
     body = re.sub(r"\s*\bpert\b\.?›", "› pert.", body).replace("‹›", "")
     body = re.sub(r"\bpert\b[\s.,:]*(?=(?:or |to or )?(?:to|according|thereto)\b)", "pert. ", body)
     body = re.sub(r"(⟦[^⟧]*⟧)|([\u0d80-\u0dff][\u0d80-\u0dff\u200d·]*(?:[ ,]+[\u0d80-\u0dff][\u0d80-\u0dff\u200d·]*)*)",
-                  lambda m: m[1] or f"⟦{clean(m[2])}⟧", body)
+                  lambda m: m[1] or f"⟦{m[2]}⟧", body)
     body = re.sub(r"⟧\s*⟦", " ", body).replace("⟦⟧", "").replace("‹›", "")
     body = re.sub(r"\(‹([^‹›()]*)\)([;,.]*)›", r"(‹\1›)\2", body)  # (<i>Legum.)</i>
     body = re.sub(r"›\s*\.", ".›", body)
@@ -439,7 +439,7 @@ def parts_of(head: str) -> tuple[str, list[str]]:
     found: list[str] = []
 
     def take(m):
-        text = re.sub(r"(?<=[\u0d9a-\u0ddf\u0d82\u0d83])\s*(?=[\u0d85-\u0d96])|\s+", " ", clean(m[1]).strip())
+        text = re.sub(r"(?<=[\u0d9a-\u0ddf\u0d82\u0d83])\s*(?=[\u0d85-\u0d96])|\s+", " ", m[1].strip())
         if not re.search("[A-Za-z?,]", text) and (" " in text or re.match("[\u0d85-\u0d96]", text)):
             found.append(" + ".join(f"<i>{romanise(x)}</i>" for x in text.split()))
             return " "
@@ -449,7 +449,7 @@ def parts_of(head: str) -> tuple[str, list[str]]:
 
 def split_heads(head: str) -> list[str]:
     """The spellings Carter prints before the grammar label, each written out in full."""
-    text = re.sub(r"\s+", " ", clean(head)).strip(" .,;'")
+    text = re.sub(r"\s+", " ", head).strip(" .,;'")
     text = re.sub(r"\s*\.{2,}\s*", " … ", text)  # an interrogative in two parts: කතම … ද
     text = re.sub(rf"\s*{JOINT}\s*", JOINT, text)
     pieces = [p.strip(" ,;.'") for p in re.split(r"\s*[,;]\s*(?:or\s+)?|\s+or\s+|(?<=[\u0dcf-\u0ddf\u0dca\u0d9a-\u0dc6])\.\s*(?=[\u0d80-\u0dff])", text)]
