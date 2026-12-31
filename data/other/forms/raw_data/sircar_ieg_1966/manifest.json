@@ -1,0 +1,119 @@
+{
+  "source_id": "sircar1966ieg",
+  "bibliography": "Sircar, D. C. 1966. Indian Epigraphical Glossary. Delhi, Varanasi, Patna: Motilal Banarsidass.",
+  "edition": "Cologne Digital Sanskrit Dictionaries, IEG, version 2020 (typed text, proofread; Cologne University)",
+  "licence": "CC BY-NC-SA 3.0; © 2014 The Sanskrit Library and Thomas Malten",
+  "archive": {
+    "url": "https://www.sanskrit-lexicon.uni-koeln.de/scans/IEGScan/2020/downloads/iegtxt.zip",
+    "sha256": "c6e924ad483651c193c9c39777829994d00057b9542b1f67b161898c8f8be305",
+    "member": "txt/ieg.txt",
+    "redistributed": false
+  },
+  "scope": {
+    "included": "main glossary (pp. 1–387), Appendix I privileges (388–408), Appendix II Dravidian taxes (409–427), Appendix III coins and weights (428–442), and 23 entries added in the Addenda et Corrigenda (pp. 556–560)",
+    "excluded": [
+      "English, Greek and Roman words and modern names used as headwords",
+      "three records of the digital edition that repeat part of another"
+    ]
+  },
+  "counts": {
+    "records": 7932,
+    "audit_statuses": {
+      "excluded_duplicate_record": 3,
+      "excluded_english_or_modern_name": 21,
+      "excluded_english_word_quoted": 3,
+      "excluded_greek_or_roman_coin": 15,
+      "excluded_modern_language_name": 9,
+      "installed": 7617,
+      "installed_no_gloss": 264
+    },
+    "form_count": 8340,
+    "headword_rows": 7931,
+    "variant_rows": 409,
+    "uncertain_rows": 344,
+    "rows_by_language": {
+      "Sk": 6903,
+      "Tamil": 707,
+      "Kannada": 224,
+      "Telugu": 133,
+      "cam": 89,
+      "H": 61,
+      "Pk": 48,
+      "G": 48,
+      "Or": 41,
+      "Pers": 30,
+      "B": 17,
+      "Gk": 11,
+      "Rj": 6,
+      "M": 6,
+      "Ar": 4,
+      "OPers": 3,
+      "P": 2,
+      "Si": 2,
+      "Malayalam": 2,
+      "Pa": 1,
+      "Bactr": 1,
+      "Mth": 1
+    },
+    "language_bases": {
+      "default": 6627,
+      "label": 739,
+      "form": 324,
+      "corpus": 192,
+      "crossref": 18,
+      "text": 13
+    }
+  },
+  "seeded_sample": {
+    "seed": "sircar-ieg-2026-12-31-r4",
+    "size": 20,
+    "material_errors": 0,
+    "records": [
+      "2958",
+      "4311",
+      "3084",
+      "4187",
+      "2561",
+      "3975",
+      "6141",
+      "2177",
+      "6837",
+      "4890",
+      "6091",
+      "2640",
+      "4726",
+      "4898",
+      "126",
+      "1652",
+      "5520",
+      "1413",
+      "7312",
+      "5483"
+    ]
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "sircar-ieg-2026-12-31",
+      "size": 20,
+      "material_errors": 1,
+      "found": "a language label the parser did not know (record 3521), and a cross-reference left in a gloss (6851, not material); both rules were corrected for the whole book"
+    },
+    {
+      "seed": "sircar-ieg-2026-12-31-r2",
+      "size": 20,
+      "material_errors": 0,
+      "found": "nothing material, but the parser was changed afterwards, so another sample was drawn"
+    },
+    {
+      "seed": "sircar-ieg-2026-12-31-r3",
+      "size": 20,
+      "material_errors": 2,
+      "found": "a bracket that closes too early had put the meaning among the citations (3570), and the meaning of a Tamil compound had been given to the simple word (5655); a search found 11 articles with such brackets and some 20 with such compounds or prefixed forms, and all were corrected"
+    }
+  ],
+  "outputs": {
+    "forms": "data/other/forms/20261231-sircar-ieg.csv",
+    "audit": "data/other/forms/raw_data/sircar_ieg_1966/audit.csv",
+    "sample": "data/other/forms/raw_data/sircar_ieg_1966/sample.csv"
+  }
+}

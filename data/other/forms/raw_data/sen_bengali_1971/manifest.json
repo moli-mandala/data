@@ -1,0 +1,190 @@
+{
+  "source_id": "sen1971bengali",
+  "bibliography": "Sen, Sukumar. 1971. An Etymological Dictionary of Bengali: c. 1000–1800 A.D. 2 vols. Calcutta: Eastern Publishers.",
+  "edition": "first edition, read by OCR from two scans of different copies",
+  "scans": [
+    {
+      "url": "https://archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen",
+      "sha1": "81bd7e7573ffdeb642e19ca6985b35c3ce64b972"
+    },
+    {
+      "url": "https://archive.org/details/etymological-dictionary-of-bengali",
+      "sha1": "3f685378a565e4af8f04f5ccfec688f8ca7ee006"
+    }
+  ],
+  "licence": "in copyright, © 1971 Subhadra Kumar Sen",
+  "redistributed": "lexical facts only: headword, short meaning, etymon, cross-references and sigla; no quotations, translations or page text",
+  "scope": {
+    "included": "pp. 1–940 and the Addenda et Corrigenda, pp. 941–968",
+    "excluded": [
+      "the quotations from the texts and their English translations",
+      "compounds and inflected forms quoted inside an entry",
+      "two entries of the Addenda that repeat another"
+    ]
+  },
+  "counts": {
+    "printed_entries": 15198,
+    "audit_statuses": {
+      "dropped_repetition": 2,
+      "installed": 14937,
+      "installed_no_gloss": 77,
+      "merged_into_main_entry": 182
+    },
+    "form_count": 17881,
+    "headword_rows": 15405,
+    "spelling_rows": 1438,
+    "donor_rows": 1038,
+    "rows_by_language": {
+      "MB": 15340,
+      "OB": 1503,
+      "Pers": 652,
+      "Ar": 345,
+      "Port": 25,
+      "Tr": 7,
+      "Fr": 3,
+      "Eng": 3,
+      "Or": 2,
+      "H": 1
+    },
+    "links": {
+      "reflex_of_cdial": 3496,
+      "borrowed_from_cdial": 1495,
+      "borrowed_from_donor": 1096,
+      "variant_of_another_entry": 1297,
+      "derived_from_another_entry": 406
+    },
+    "link_bases": {
+      "same form": 1609,
+      "another form of the headword; assigned by hand": 872,
+      "without the suffix -ka": 567,
+      "present stem": 361,
+      "without the suffix -ka; chosen by meaning": 337,
+      "headword": 234,
+      "same form; homonym chosen by meaning": 157,
+      "derived from the headword; assigned by hand": 151,
+      "without the suffix -ka; homonym chosen by meaning": 141,
+      "same form; chosen by meaning": 48,
+      "without the suffix -ka; homonym chosen by Turner's Bengali word": 30,
+      "headword; homonym chosen by meaning": 29,
+      "one of the words that Sen names; assigned by hand": 27,
+      "headword; assigned by hand": 27,
+      "same form; homonym chosen by Turner's Bengali word": 26,
+      "headword; chosen by meaning": 21,
+      "without the suffix -ka; assigned by hand": 19,
+      "etymon not printed, Turner has the Bengali word; assigned by hand": 14,
+      "present stem; homonym chosen by meaning": 13,
+      "present stem; chosen by meaning": 8,
+      "present stem; homonym chosen by Turner's Bengali word": 5,
+      "number cited by Sen": 5,
+      "same form; assigned by hand": 1,
+      "headword; homonym chosen by Turner's Bengali word": 1
+    },
+    "unlinked_with_candidates": 198,
+    "tags": {
+      "loanword": 4507,
+      "verb": 2213,
+      "denom": 582,
+      "compound": 341,
+      "proper-noun": 196,
+      "caus": 176,
+      "onomatopoeia": 173,
+      "f": 117,
+      "suffix": 108,
+      "dialectal": 104,
+      "reciprocal": 74,
+      "multiword-expression": 69,
+      "pron": 53,
+      "postp": 40,
+      "adj": 27,
+      "uncertain": 21,
+      "archaic": 19,
+      "diminutive": 14,
+      "echo": 12,
+      "prefix": 11,
+      "pejorative": 8,
+      "adv": 6
+    }
+  },
+  "seeded_sample": {
+    "seed": "sen-bengali-2026-12-31-i",
+    "size": 20,
+    "material_errors": 0,
+    "records": [
+      "312.8",
+      "819.2",
+      "836.2",
+      "751.9",
+      "492.3",
+      "937.7",
+      "508.12",
+      "868.4",
+      "84.7",
+      "571.7",
+      "524.7",
+      "471.9",
+      "692.12",
+      "669.1",
+      "413.4",
+      "702.9",
+      "611.8",
+      "205.1",
+      "577.9",
+      "748.9"
+    ]
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "sen-bengali-2026-12-31",
+      "size": 20,
+      "material_errors": 1,
+      "found": "etymologies given for each sense had lost their numbers (394.16: tāpa belongs to sense (i) only); 24 such entries were found in the whole book and corrected"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-b",
+      "size": 20,
+      "material_errors": 1,
+      "found": "the question mark of “Onom. ?” had been read as the beginning of the meaning (440.12); one other entry had the same fault (602.11); both corrected"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-c",
+      "size": 20,
+      "material_errors": 2,
+      "found": "a word that Sen only compares had been put before his “Cf.” (259.1), and the date “late 18c” had been read as two (701.1); a search of the whole book found some 80 more statements that had lost a word and 100 variant readings that had been left out; all were restored"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-d",
+      "size": 20,
+      "material_errors": 1,
+      "found": "the sign “<” had not been read in “(<kṛta)” (721.3); a search by shape through every printed line found about 190 lost “<” and “>” signs, some 110 of them in statements that are kept here; those were restored"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-e",
+      "size": 20,
+      "material_errors": 1,
+      "found": "a variant reading had been left out (840.15); the opening statement of every entry was then compared with this table, and 32 more variants, 57 statements and 29 citations of texts that had been left out were added"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-f",
+      "size": 20,
+      "material_errors": 1,
+      "found": "a reference of two words had lost the second one (945.7); all references, words formed with a suffix, fractions and citations were then compared with the print: about 120 references, 50 word formations, 5 fractions and 80 citations were completed"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-g",
+      "size": 20,
+      "material_errors": 1,
+      "found": "the second of two source words was lost because the “or” between them had been read as bold (466.15); a search of the whole book found two more (24.11, 920.1); all three were restored.  Some 700 links to Turner's dictionary were then added for etyma that stand inside one of its entries or differ from the headword in spelling only"
+    },
+    {
+      "seed": "sen-bengali-2026-12-31-h",
+      "size": 20,
+      "material_errors": 2,
+      "found": "the ʾ of a Persian word inside a compound had been read as l (459.10: dāʾi), and a closing remark had been left out (531.8); all 595 Persian and Arabic words that stand in compounds or comparisons were then looked up in Steingass and the 80 doubtful ones compared with the print (12 corrected), and the closing remarks of all entries were compared with this table (5 added)"
+    }
+  ],
+  "outputs": {
+    "forms": "data/other/forms/20261231-sen-bengali.csv",
+    "audit": "data/other/forms/raw_data/sen_bengali_1971/audit.csv",
+    "sample": "data/other/forms/raw_data/sen_bengali_1971/sample.csv"
+  }
+}

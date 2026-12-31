@@ -81,8 +81,6 @@ No usable copy of these was found online (checked December 2026).
 | Grierson, George Abraham. 1885. *Bihar Peasant Life*. Calcutta: Bengal Secretariat Press. 2nd ed. Patna: Government Printing, 1926. | [1885](https://archive.org/details/cu31924072688025), [1926](https://archive.org/details/dli.ernet.238211). The native-script words need reading again. | wanted |
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
 | *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [1 farming, 1962](https://archive.org/details/in.ernet.dli.2015.388892), [2, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [house-building, 1968](https://archive.org/details/mandalikavruttip021237mbp), [12 smithing, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [arts, 1997](https://archive.org/details/mandalikavruttip021236mbp), [Dakshinamurti (ed.), 1985](https://archive.org/details/in.ernet.dli.2015.492081). Telugu text layer unusable, so all need new OCR. Volumes 4–11 not matched up yet. | wanted |
-| Sen, Sukumar. 1971. *An Etymological Dictionary of Bengali: c. 1000–1800 A.D.* 2 vols. Calcutta: Eastern Publishers. | [scan](https://archive.org/details/etymological-dictionary-of-bengali). Text layer is fair but loses the diacritics. | wanted |
-| Sircar, D. C. 1966. *Indian Epigraphical Glossary*. Delhi: Motilal Banarsidass. | [scan](https://archive.org/details/indianepigraphic00sircuoft). Text layer is good but loses the diacritics. | wanted |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Prakrit: suggested titles
