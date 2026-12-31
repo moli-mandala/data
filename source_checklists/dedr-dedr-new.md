@@ -1,24 +1,24 @@
 # Source ingestion checklist — dedr-dedr-new
 
 - Installed input: `data/dedr/dedr_new.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 76085
-- Compiled rows carrying this unit's citation keys: 102508
-- Input rows with checked grammatical evidence: 5376
-- Compiled rows with canonical grammatical tags: 30764
+- Installed rows: 76039
+- Compiled rows carrying this unit's citation keys: 102481
+- Input rows with checked grammatical evidence: 5378
+- Compiled rows with canonical grammatical tags: 30821
 - Source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi; 76085 installed records
+- [x] 1. Establish the source and scope — source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi; 76039 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/dedr/parse.py, data/dedr/audit.py, data/dedr/entry_texts.py, data/cross_family.py
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 77 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 76085}; blank forms 0
-- [x] 6. Parse structured linguistic information — 5376 input rows carry checked grammatical evidence; 30764 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 76039}; blank forms 0
+- [x] 6. Parse structured linguistic information — 5378 input rows carry checked grammatical evidence; 30821 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dedr.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,11 +30,10 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 76085 installed records; 102508 compiled citation attestations.
+- Counts: 76039 installed records; 102481 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dedr.txt`.
-- Website errors: DSAL's page text mistypes four article numbers (2187 as 1287, 2188 as 1288, 2885 as 2835, 5382 as 5282). `website_number_corrections` in `data/dedr/abbrevs.py` restores them for 49 records. One garbled Tamil line (1347) is repaired in `source_markup_repairs`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 
@@ -257,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

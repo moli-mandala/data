@@ -1,24 +1,24 @@
 # Source ingestion checklist — munda-forms
 
 - Installed input: `data/munda/forms.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Etymological/comparative source
-- Installed rows: 1223
-- Compiled rows carrying this unit's citation keys: 14799
-- Input rows with checked grammatical evidence: 438
-- Compiled rows with canonical grammatical tags: 10657
-- Source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CDSE, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, DSRE, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt
+- Installed rows: 1107
+- Compiled rows carrying this unit's citation keys: 29295
+- Input rows with checked grammatical evidence: 398
+- Compiled rows with canonical grammatical tags: 22319
+- Source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CDSE, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CDSE, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, DSRE, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt; 1223 installed records
+- [x] 1. Establish the source and scope — source keys: A, AG, AG08, BAHL, BDBH, BMED, BSD1, BSD2, BSD3, BSDV1, BSDV2, BSDV5, CDES, CDSE, CSED, DHED, DSBO, DSGT, DSGU, DSJU, DSKH, DSKO, DSKW, EM, EMV12, EMV13, EMV5, FR, GGEG, GTXT, GZ63, GZ65, HLKS, HOGV, JLIC, JV, MJTL, MVOL, NKEV, PGEG, PJDW, PJED, PKED, PKEP, PKEV, RSED, SAAW, Z1965, Z1975, Z1982, ZG63, ZG65, ZKPM, Zide, korkutxt, rau, soratxt; 1107 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/munda/rau_2019.csv
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 13 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'8': 1223}; blank forms 0
-- [x] 6. Parse structured linguistic information — 438 input rows carry checked grammatical evidence; 10657 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'8': 1107}; blank forms 0
+- [x] 6. Parse structured linguistic information — 398 input rows carry checked grammatical evidence; 22319 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/house.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1223 installed records; 14799 compiled citation attestations.
+- Counts: 1107 installed records; 29295 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/house.txt`.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

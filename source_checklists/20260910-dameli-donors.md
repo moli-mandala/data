@@ -1,10 +1,10 @@
 # Source ingestion checklist — 20260910-dameli-donors
 
 - Installed input: `data/other/forms/20260910-dameli-donors.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Survey wordlists or comparative tables, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 33
-- Compiled rows carrying this unit's citation keys: 44935
+- Compiled rows carrying this unit's citation keys: 44936
 - Input rows with checked grammatical evidence: 27
 - Compiled rows with canonical grammatical tags: 13832
 - Source keys: grierson-lsi1928, hallberg1992pashto, liljegren-hindukush, oped2026, perder2013dameli, platts1884
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 33 installed records; 44935 compiled citation attestations.
+- Counts: 33 installed records; 44936 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dameli-donors.txt`, `conversion/liljegren-hindukush.txt`, `conversion/perder-dameli.txt`, `conversion/ssnp.txt`.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
