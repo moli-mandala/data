@@ -58,7 +58,11 @@ def test_restored_assignments_survive_in_the_compiled_edge_graph():
     from etymology_assignments import read_assignments
 
     note = "Restored from legacy NeoJambu origin_lemma_id"
-    rows = [row for row in read_assignments() if row["Notes"].startswith(note)]
+    rows = [
+        row
+        for row in read_assignments()
+        if row["Notes"] == note or row["Notes"].startswith(f"{note} Loan from Sanskrit")
+    ]
     restored = {(row["Form_ID"], row["Etymon_ID"]) for row in rows}
     # Chhattisgarhi and Rajasthani now keep their curated Parameter_ID values in the
     # installed survey CSVs.  Their duplicate, positional-ID restoration records were
