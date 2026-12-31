@@ -34,7 +34,7 @@ def test_commentaries_and_variant_readings_are_distinct():
 def test_nested_nat_abbreviations_cannot_become_main_catalogue_works():
     names, _ = S.reference_tags(['(विक्र १२)', '(नाट — विक्र ८८; चैत ९)'])
     assert names == ['Sheth:विक्र', 'Sheth:नाट', 'Sheth:नाट:विक्र', 'Sheth:नाट:चैत']
-    assert S.LABELS['Sheth:विक्र'] == 'विक्रमोर्वशीय / विक्रान्तकौरव'  # the list prints the sign twice
+    assert S.LABELS['Sheth:विक्र'] == 'विक्रमोर्वशीय / विक्रान्तकौरव'  # the sign stands for both plays
     assert S.LABELS['Sheth:नाट:विक्र'] == 'विक्रमोर्वशी (नाट)'
     assert S.reference_tags(['(नाट — हे 12)'])[0] == ['Sheth:नाट']
 
