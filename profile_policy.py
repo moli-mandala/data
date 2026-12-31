@@ -85,7 +85,7 @@ ASPIRATE_H = {
     # Domaaki (kh ph ċh), and the Bengali rows of the SIL Bangladesh lists (bhat, dhula).
     "tulpule-old-marathi", "weinreich-domaaki", "sil-bangladesh-bengali",
     # Nagaraja's Korku aphya 'three' and phul 'flower' are apʰija and pʰul in Stahl 2021;
-    # Minegishi's own 1990 list of the same speaker writes akʰriñ, dʰon where the book has kh, dh.
+    # the Santali lexicon's own consonant table lists ph th ṭh ch kh as aspirated stops.
     "nagaraja-korku", "minegishi-santali",
     # The archive's Korku (Girard) and Juang (Pinnow, Matson, Dasgupta) spell aspirates Ch; its Remo
     # and Gutob have them only in Oriya loans.

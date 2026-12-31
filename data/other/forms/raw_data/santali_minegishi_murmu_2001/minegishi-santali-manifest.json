@@ -1,25 +1,27 @@
 {
  "inputs": {
-  "SEAlang page": {
+  "keyed.txt": "3cfacb5119afda80a6fdf1f014dd7deb0412e040c5739fd0e7b2ace6b7a79faf",
+  "printed book": {
+   "doi": "10.15026/0002000648",
    "retrieved": "2026-12-31",
-   "sha256": "0443f37f69b9e64eb6e84a886370ff28ae1f52144ad95b3b7d5a790f2404fada"
-  },
-  "sealang.tsv": "34faef9c9f62816a55f89dd4ddc303d16a0f5d10e06f3357b5d602565326a73a"
+   "sha256": "1818db0e0305e8ef03389384be35b339b9c0734524b50a64185d32e402c058de"
+  }
  },
- "installed_rows": 1301,
+ "installed_rows": 1264,
  "record_status": {
-  "ingested": 1298,
-  "merged": 7
+  "excluded": 1,
+  "ingested": 1263,
+  "merged": 2
  },
  "rows_by_language": {
-  "sa": 1301
+  "sa": 1264
  },
  "rows_by_source": {
-  "minegishi2001santali": 1301
+  "minegishi2001santali": 1264
  },
  "sample_seed": 20010001,
- "source_records": 1305,
+ "source_records": 1266,
  "stem": "20261231-minegishi-santali",
- "uncertain_rows": 1,
- "variant_rows": 3
+ "uncertain_rows": 0,
+ "variant_rows": 8
 }

@@ -11,8 +11,8 @@ defaults:
   importer:
     commands:
       - [data/other/forms/raw_data/santali_minegishi_murmu_2001/import_source.py, --install]
-    note: From SEAlang's digital copy, extracted to sealang.tsv; offline, no download needed.
+    note: From keyed.txt, keyed from the open-access scan; offline, no download needed.
 sources:
   minegishi2001santali:
     forms: {split_alternates: false}
-    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: none}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}
