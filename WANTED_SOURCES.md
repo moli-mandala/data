@@ -186,7 +186,6 @@ title page says:
 | 3 | Tamil | Kadirvelu Pillai, Na. n.d. *Tamil Moli Akarathi*. 6th ed. [DSAL](https://dsal.uchicago.edu/dictionaries/kadirvelu/) | none | none found | wanted |
 | 3 | Tamil | McAlpin, David W. 1981. *A Core Vocabulary for Tamil*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/mcalpin/) | CC BY-NC-ND | [1976 ed.](https://archive.org/details/ERIC_ED132859) | wanted |
 | 3 | Tamil | *Tarkalat Tamil maraputtotar akarati*. 1997. [DSAL](https://dsal.uchicago.edu/dictionaries/tamil-idioms/) | reserved | none found | wanted |
-| 1 | Tamil | University of Madras. 1924–1936. *Tamil Lexicon*. [DSAL](https://dsal.uchicago.edu/dictionaries/tamil-lex/) | CC BY-NC-ND | [scan](https://archive.org/details/tamil-lexicon) | wanted |
 | 3 | Tamil | Winslow, Miron. 1862. *A Comprehensive Tamil and English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/winslow/) | none | [scan](https://archive.org/details/winslow-a-comprehensive-tamil-and-english-dictionary) | wanted |
 | 2 | Telugu | Brown, Charles Philip. 1903. *A Telugu–English Dictionary*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/brown/) | CC BY-NC-ND | none found | wanted |
 | 2 | Urdu | Fallon, S. W. 1879. *A New Hindustani–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/fallon/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69123) | wanted |

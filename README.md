@@ -1617,6 +1617,23 @@ Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved page
 [source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
 [review](source_checklists/20261231-gwynn-telugu-review.md).
 
+## The *Tamil Lexicon* (31 December 2026)
+
+`data/other/forms/20261231-tamil-lexicon.csv` has the whole of the University of Madras's *Tamil Lexicon* (1924–1936) with
+its Supplement of 1939: 117,480 rows from 117,804 articles. The text is the digital edition of Digital Dictionaries of South
+Asia, used with permission via the SARVA project. In 1,282 headwords its Tamil and its roman spelling disagree, and 1,365
+other places needed a repair; the package lists them all. The Tamil definitions and the quotations are left out, but
+`citations.csv.gz` names the 825 texts that the book cites, word by word.
+
+The links follow the Lexicon's own etymologies. 62,254 words are linked to the words that they are made of, 3,975 are
+variants, and 23,914 are loans, of which 7,700 are linked to a headword of CDIAL. 10,967 words stand under an entry of DEDR,
+which took most of its Tamil words from this book. What the Lexicon calls probable, or only compares, is in the etymology text
+and the audit and is not linked. 16 dialects are new.
+
+Regenerate with `make ingest SOURCE=20261231-tamil-lexicon` (needs DSAL's saved pages). See the
+[package notes](data/other/forms/raw_data/tamil_lexicon_1936/README.md) and the
+[review](source_checklists/20261231-tamil-lexicon-review.md).
+
 ## Turner's Nepali dictionary (31 December 2026)
 
 `data/other/forms/20261231-turner-nepali.csv` has the whole of R. L. Turner's *Comparative and
