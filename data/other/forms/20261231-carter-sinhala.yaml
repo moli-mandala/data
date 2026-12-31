@@ -1,0 +1,18 @@
+file: 20261231-carter-sinhala.csv
+defaults:
+  identity:
+    legacy_ids: stem
+    append_order: 136
+  importer:
+    commands:
+    - - data/other/forms/raw_data/carter_sinhala_1924/import_carter.py
+      - --install
+sources:
+  carter1924:
+    transcription:
+    - profile: carter-sinhala
+      preserve_hyphens: true
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false

@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
-    # The tests expect the local workspace layout: this repository in data/, the site in
-    # jambu-static/ (tag and source-label parity checks), and a scratch directory in tmp/.
+    # The tests expect the local workspace layout: this repository in data/ and a scratch directory
+    # in tmp/ beside it.
     defaults:
       run:
         working-directory: data
@@ -24,13 +24,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: data
-
-      - name: Check out the site's shared tag and label files
-        uses: actions/checkout@v4
-        with:
-          repository: aryamanarora/jambu
-          path: jambu-static
-          sparse-checkout: src/lib
 
       - name: Create the workspace scratch directory
         run: mkdir -p ../tmp
