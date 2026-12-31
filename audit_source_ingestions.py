@@ -1230,6 +1230,17 @@ CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20220913-kholosi"] = {
+    "importers": ["data/other/forms/raw_data/kholosi_2026/import_source.py",
+                  "data/other/forms/raw_data/kholosi_2026/export_snapshot.py"],
+    "audits": [f"data/other/forms/raw_data/kholosi_2026/{name}.csv" for name in (
+        "records", "words", "sentences")],
+    "tests": ["tests/test_kholosi.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/kholosi-source.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 ADDENDUM_HEADINGS = {
     "Dictionary or glossary",
     "Survey wordlists or comparative tables",
@@ -1328,7 +1339,6 @@ UNIT_PRIMARY_SOURCES = {
 PINNED_LEGACY_UNITS = {
     "20220913-dhivehi",
     "20220913-khetrani",
-    "20220913-kholosi",
     "20220913-konkani",
     "20220913-kundalshahi",
     "20220913-kvari",
@@ -1338,6 +1348,14 @@ PINNED_LEGACY_UNITS = {
 }
 
 UNIT_REVIEW_NOTES = {
+    "20220913-kholosi": {
+        "state": "657 words with 183 other forms, and 229 sentences, from seven sources that are in reach; three printed texts of Kholosi are still to be found (WANTED_SOURCES.md)",
+        "exclusions": "610 of the 2,603 records are left out, each with its reason in kholosi_2026/records.csv: the Persian words, names, endings, inflected and unclear forms of Nourzaei's two stories, and a text without a translation",
+        "unresolved": "97 words have no origin, and 59 links carry the tag uncertain",
+        "transcription": "conversion/kholosi-source.txt for the letters č š ž j x ɣ q đ ʰ; the spelling is that of the Living Dictionary, what each source writes stands beside it",
+        "validation": "every word and link of the merged table was read once more after the merging; tests/test_kholosi.py compares the installed files with the tables of the folder",
+        "representative": "peter 'boy' (8265), mangal 'fire' (9706), dem 'tongue' (5228), hokko 'one' (2462); browser refresh not requested",
+    },
     "20260726-berger-auto": {
         "exclusions": "2,250 pieces of text that are no entry (cross-references and fragments) are listed in berger_reading_2026/skipped.csv; example sentences, the appendix of proper names and the German index are left out",
         "unresolved": "25 words whose accent or dots stay uncertain carry the tag uncertain; no page image was at hand, so the letters rest on the two text layers of the scan and on Yoshioka's citations; see berger_reading_2026/README.md",
