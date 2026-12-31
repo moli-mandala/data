@@ -1302,6 +1302,21 @@ See [the ingestion review](source_checklists/20260911-nirmaan-mewari-review.md) 
 transcription decisions, focused validation, pre-existing dialect-test failures, rights status,
 unresolved cases and reproducible commands.
 
+### Macalister's dictionary of the dialects of Jaipur State (1898)
+
+`data/other/forms/20261231-macalister-jaipuri.csv` has 1,915 rows from the 1,905 entries of George
+Macalister's *Dictionary of the Dialects Spoken in the State of Jeypore*. The text comes from the
+Digital South Asia Library's edition, used with permission via the SARVA project. Every headword was
+compared with the page images: 91 were mistyped and are corrected, and one is blotted in the print
+and held. The dialect labels become 13 registered dialects under Dhundari, Shekhawati, Mewati,
+Mewari and Braj, after the *Linguistic Survey of India*. The Devanagari spelling is kept in
+`Native`; `Form` leaves out the inherent vowels that are not spoken. The source gives no
+etymologies. 149 rows were linked to a CDIAL entry by hand, eight of them as loans, and the audit
+lists the candidates that were not accepted. Regenerate with
+`make ingest SOURCE=20261231-macalister-jaipuri`. The
+[package notes](data/other/forms/raw_data/macalister_jaipuri_1898/README.md) describe the
+corrections, the spelling rule, the links and the reviews.
+
 ## Seligmann and Seligmann's Vedda vocabulary (1911)
 
 `data/other/forms/20260911-seligmann-vedda.csv` installs 502 lexical forms from all
