@@ -33,6 +33,9 @@ EXCLUDED_FILES = {
 
 CHECKED_PROFILE_FILES = {
     "orissa-munda": ["20261231-orissa-munda.csv"],
+    "odia-tribal": [("20261231-odia-tribal.csv", {"AdivasiOriya", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"})],
+    "odia-tribal-sounds": [("20261231-odia-tribal.csv", {
+        "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})],
     "osada-turi": ["20261231-osada-turi.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
@@ -514,6 +517,13 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("orissa-munda", "u?phe", "uʔpʰe"),
         ("orissa-munda", "che:ne:", "chēnē"),  # its own chapter has /ceNe/: ch is not always an aspirate
         ("osada-turi", "jaṅ kaṭu", "jaŋ kaṭu"),
+        ("odia-tribal-sounds", "malaṁ", "mɔlɔŋ"),  # Ho 'forehead', moloŋ in the other sources
+        ("odia-tribal-sounds", "gulāṁbuï", "gulaṁbui"),  # the nasal before t, d, c, j, p, b stays open
+        ("odia-tribal-sounds", "rāṁ ri’tāṁg", "raŋ riʔtaŋg"),
+        ("odia-tribal-sounds", "r̥ṅkub", "ruŋkub"),
+        ("odia-tribal", "kʰaṇ-kʰaṇ", "kʰaṇ-kʰaṇ"),
+        ("odia-tribal", "saṁgawārī", "saṁgavārī"),
+        ("odia-tribal", "sān pïusī", "sān piusī"),
         ("osada-turi", "boˀ", "boʔ"),
         ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),
         ("kobayashi-kherwarian", "muːʧʰ", "mūcʰ"),

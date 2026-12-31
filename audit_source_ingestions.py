@@ -1230,6 +1230,16 @@ CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-odia-tribal"] = {
+    "importers": ["data/other/forms/raw_data/odia_tribal_2018/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/odia_tribal_2018/{name}" for name in (
+        "odia-tribal-audit.jsonl", "odia-tribal-manifest.json", "odia-tribal-sample.json", "sample-review.csv",
+        "examples.csv.gz")],
+    "tests": ["tests/test_odia_tribal_2018.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/odia-tribal.txt", "conversion/odia-tribal-sounds.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+
 ADDENDUM_HEADINGS = {
     "Dictionary or glossary",
     "Survey wordlists or comparative tables",

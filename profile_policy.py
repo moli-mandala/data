@@ -353,6 +353,11 @@ OVERRIDES["raverty-pashto"] = {"æ": "ə"}
 # (á ਆ, í ਈ, ú ਊ against a ਅ, i ਇ, u ਉ).
 OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 
+# The Odisha government's word lists of 2018 write their languages in Odia script. In the Munda and most
+# of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
+# Odia itself (figures in raw_data/odia_tribal_2018/README.md).
+OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
+
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
 
