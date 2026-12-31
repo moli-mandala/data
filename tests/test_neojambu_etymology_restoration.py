@@ -69,7 +69,8 @@ def test_restored_assignments_survive_in_the_compiled_edge_graph():
     # plus an attested row beneath it — and the edge model collapses both onto one node, so the
     # importer resolved that pair into a link from the node to itself.  Installing those made
     # 14,506 CDIAL headwords their own etymon and dropped them from the entry list.
-    assert len(restored) == 4_580
+    # Reviewed corrections had replaced eighteen more by October 2026.
+    assert len(restored) == 4_562
 
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8") as handle:
         accepted = {
@@ -104,7 +105,8 @@ def test_previously_lost_source_groups_have_accepted_edges():
         form_ids = {
             row["ID"] for row in forms if reference in citation_keys(row.get("Source", ""))
         }
-        assert len(form_ids & linked) == count
+        # The restored links are the floor; later review has linked more of the same words.
+        assert len(form_ids & linked) >= count, reference
 
     # Rau's 127 Proto-Munda forms used to appear here, but all 127 of their restored links were
     # self-links: legacy held the etymon (`m1`) and its head-form row (`3-0`) separately, and

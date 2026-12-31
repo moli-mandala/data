@@ -5,6 +5,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import compiled
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "data/other/forms/raw_data/zide_sora_gorum_1982.py"
@@ -111,5 +113,6 @@ def test_compiled_rows_survive_when_current_cldf_is_built():
         return
     assert len(rows) == 2057
     assert {row["Language_ID"] for row in rows} == {"so", "Juray"}
-    assert all(not row["Parameter_ID"] for row in rows)
-    assert all(row["Original"] == row["Form"] == row["Phonemic"] for row in rows)
+    compiled.assert_linked_only_by_curation(rows)
+    # Form is in the house transcription; what the source prints stays in the other two columns.
+    assert all(row["Original"] == row["Phonemic"] != "" and "\ufffd" not in row["Form"] for row in rows)

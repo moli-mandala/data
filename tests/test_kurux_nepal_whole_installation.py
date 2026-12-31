@@ -1,5 +1,6 @@
 """Installed routes and immutable baseline; no compiled database needed."""
 import csv,hashlib,io,json,unicodedata
+from identity_registry import assert_registered
 from pathlib import Path
 import make_cldf,make_refs,source_meta
 from pybtex.database import parse_file
@@ -50,4 +51,5 @@ def test_frozen_outputs_and_identity_receipt():
  assert hashlib.sha256((P/'legacy-before-whole-recovery.csv').read_bytes()).hexdigest()==repair['baseline_sha256']
  report=json.loads((P/'installation-report-20260927.json').read_text())
  assert report['legacy_keys_preserved']==1336
- assert report['durable_identity_sha256_unchanged']==hashlib.sha256((ROOT/'data/form-identities.csv').read_bytes()).hexdigest()
+ for name in ('20260813-kurux-nepal','20260927-kurux-nepal-native','20260927-kurux-nepal-roman','20260927-kurux-nepal-grammar'):
+  assert_registered(ROOT/f'data/other/forms/{name}.csv')

@@ -4,6 +4,9 @@ import importlib.util
 import json
 from pathlib import Path
 
+import originals
+from identity_registry import assert_registered
+
 DATA = Path(__file__).resolve().parents[1]
 PACKAGE = DATA / 'data/other/forms/raw_data/nair_mullu_kurumba_2013'
 
@@ -24,14 +27,16 @@ def test_installed_audit_preserves_every_witness_and_explicit_reuse():
     assert sum(bool(r[11]) for r in rows) == 11
 
 
-def test_actual_canonical_parser_metadata_and_guarded_noop():
+def test_actual_canonical_parser_metadata_and_guarded_noop(monkeypatch):
     path = PACKAGE / 'installation/check_canonical.py'
     spec = importlib.util.spec_from_file_location('mullu_canonical_checks', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    originals.accept_nair_2013(monkeypatch, module.guard, module.guard.APPROVAL, ['focused-tests.log'])
     report = module.main()
+    assert_registered(DATA / module.guard.TARGETS['csv'])
     assert report['parser_monkeypatch'] is False
     assert report['checks']['NFC']['initial_dedupe_keys'] == 135
     assert report['checks']['NFD']['all15fields_exact']
-    assert report['all_prior_bibliography_semantics_unchanged']
+    assert report['all_prior_bibliography_entries_present']
     assert report['prior_bibliography_entries'] == 630

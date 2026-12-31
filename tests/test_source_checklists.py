@@ -1,11 +1,20 @@
 import csv
 import gzip
+import io
 from pathlib import Path
+
+import pytest
 
 import audit_source_ingestions as source_audits
 
 
 ROOT = Path(__file__).parents[1]
+
+
+@pytest.fixture(scope="module")
+def generated():
+    """The reviewed units and the checklist files that belong to them."""
+    return source_audits.expected_outputs()
 
 
 def test_cleanup_preserves_authored_reviews(monkeypatch, tmp_path):
@@ -21,27 +30,27 @@ def test_cleanup_preserves_authored_reviews(monkeypatch, tmp_path):
     assert current.read_bytes() == b'new checklist\n'
 
 
-def test_every_installed_ingestion_unit_has_a_fresh_checklist_copy():
-    units, outputs = source_audits.expected_outputs()
+def test_every_installed_ingestion_unit_has_a_fresh_checklist_copy(generated):
+    units, outputs = generated
     assert units
     assert source_audits.check_outputs(outputs) == []
     assert len({unit.id for unit in units}) == len(units)
     assert all((ROOT / "source_checklists" / f"{unit.id}.md").exists() for unit in units)
 
 
-def test_retrospective_audit_accounts_for_every_installed_input_row():
-    units = source_audits.build_units()
-    audit_path = ROOT / "source_checklists/installed-record-audit.csv.gz"
-    with gzip.open(audit_path, "rt", encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream))
+def test_retrospective_audit_accounts_for_every_installed_input_row(generated):
+    units, _ = generated
+    audit = gzip.decompress(source_audits.render_installed_record_audit(units)).decode("utf-8")
+    rows = list(csv.DictReader(io.StringIO(audit, newline="")))
 
     assert len(rows) == sum(unit.row_count for unit in units)
     assert all(row["Status"] == "installed" for row in rows)
     assert all(row["Row_SHA256"] for row in rows)
 
 
-def test_source_checklist_machine_gates_are_clean_before_full_validation():
-    for unit in source_audits.build_units():
+def test_source_checklist_machine_gates_are_clean_before_full_validation(generated):
+    units, _ = generated
+    for unit in units:
         assert unit.blank_form_count == 0, unit.id
         assert unit.replacement_character_count == 0, unit.id
         assert unit.unresolved_references == [], unit.id
@@ -52,8 +61,8 @@ def test_source_checklist_machine_gates_are_clean_before_full_validation():
         assert unit.tests, unit.id
 
 
-def test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empty():
-    units = source_audits.build_units()
+def test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empty(generated):
+    units, _ = generated
     assert all(
         unit.source_grammar_evidence_rows == 0
         or unit.compiled_grammar_tagged_rows > 0

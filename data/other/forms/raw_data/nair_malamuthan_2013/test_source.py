@@ -89,7 +89,7 @@ def test_scoped_generic_parser_preserves_exact_form_and_key():
 
 
 def test_installed_source_stage_exact_parity_when_receipt_exists():
-    import hashlib
+    from identity_registry import assert_registered
     import pytest
     import make_cldf
     receipt_path = P / "installation-receipt.json"
@@ -103,7 +103,7 @@ def test_installed_source_stage_exact_parity_when_receipt_exists():
     assert config.read_bytes() == (P / "20260927-nair-malamuthan.yaml").read_bytes()
     assert receipt["rows"] == 67 and receipt["audit_units"] == 79
     assert len((P / "installed-audit.jsonl").read_text().splitlines()) == 79
-    assert hashlib.sha256((data_root / "data/form-identities.csv").read_bytes()).hexdigest() == receipt["durable_identity_sha256"]
+    assert_registered(canonical)
     assert any(r["ID"] == "Malamuthan" and not r["Glottocode"] and not r["Latitude"]
                for r in csv.DictReader((data_root / "cldf/languages.csv").open()))
     assert {"nair2013malamuthan", "somasekharannair1981malamuthan"} <= set(

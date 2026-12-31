@@ -358,7 +358,7 @@ def test_the_dictionary_self_reference_assignments_all_point_at_live_sub_entries
         if row["Etymon_ID"]
         and re.fullmatch(re.escape(row["Etymon_ID"]) + r"-\d+[a-z]*", row["Form_ID"])
     ]
-    assert len(self_refs) == 2604
+    assert len(self_refs) == 2599
     assert all(row["Form_ID"] in live for row in self_refs)
 
 

@@ -5,6 +5,7 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+import originals
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 
@@ -66,12 +67,10 @@ def installed_forms():
         return [dict(zip(FORM_FIELDS, row)) for row in csv.reader(stream)]
 
 
-def test_western_tharu_importer_rebuilds_frozen_integration_deterministically():
-    result = subprocess.run(
-        [sys.executable, str(IMPORTER), "--stage", "--install"],
-        cwd=ROOT, check=True, text=True, capture_output=True,
-    )
-    payload = json.loads(result.stdout)
+def test_western_tharu_importer_rebuilds_frozen_integration_deterministically(monkeypatch, capsys):
+    importer = originals.load(IMPORTER)
+    originals.accept_recorded(monkeypatch, importer, "sha256", {importer.PDF: importer.PDF_SHA256})
+    payload = json.loads(originals.run_main(monkeypatch, capsys, importer, "--stage", "--install"))
     assert payload["integration"] == {
         "hindi_control_cells_excluded": 210,
         "installed_rows": 3560,

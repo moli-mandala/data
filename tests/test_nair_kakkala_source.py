@@ -7,6 +7,8 @@ import re
 import io
 from pathlib import Path
 
+import originals
+
 BASE = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/nair_kakkala_2013'
 
 def records():
@@ -97,8 +99,9 @@ def test_installed_references_dialect_and_source_flags():
     langs={r['ID']:r for r in csv.DictReader((data/'cldf/languages.csv').open())}
     assert {r[0] for r in records()}<=langs.keys() and langs['Kakkala']['Glottocode']=='kakk1234'
 
-def test_installed_guarded_repeat_noop():
+def test_installed_guarded_repeat_noop(monkeypatch):
     spec=importlib.util.spec_from_file_location('kakkala_installed',BASE/'import_source.py')
     mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+    originals.accept_nair_2013(monkeypatch,mod,mod.APPROVAL,['source-stage/installer-tests.log'])
     result=mod.main(True)
     assert result['canonical_mutations'] is False and result['status'].startswith('already installed')

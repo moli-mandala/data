@@ -18,6 +18,8 @@ def engine(tmp_path,monkeypatch):
     ident=data/'identities.csv';ident.write_text('existing durable identities\n')
     targets={'csv':data/'source.csv','yaml':data/'source.yaml','bib':bib,'audit':source/'installed-audit.jsonl'}
     for key,value in [('HERE',source),('DATA',data),('TARGETS',targets),('IDENTITY',ident),('APPROVAL',source/'approval.json'),('RECEIPT',source/'receipt.json')]:monkeypatch.setattr(m,key,value)
+    # The scratch installation gets a scratch book, so its checksum guard works without the real one.
+    book=tmp_path/'book.pdf';book.write_bytes(b'fixture book');monkeypatch.setattr(m,'PDF',book);monkeypatch.setattr(m,'PDF_SHA',m.current(book))
     def approve():
         m.APPROVAL.write_text(json.dumps({'status':'approved','material_errors':0,'installer_sha256':m.current(Path(m.__file__)),'source_pdf_sha256':m.PDF_SHA,'input_sha256':{n:m.current(source/n) for n in m.INPUTS}}))
     return m,approve

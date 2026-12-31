@@ -7,6 +7,9 @@ import tempfile
 import unicodedata as ud
 from pathlib import Path
 
+import originals
+from identity_registry import assert_registered
+
 from pybtex.database import parse_file
 import make_cldf
 import source_meta
@@ -66,12 +69,14 @@ def test_actual_source_meta_both_references_and_registered_lect():
     langs={r['ID']:r for r in csv.DictReader((DATA/'cldf/languages.csv').open())}
     assert {r[0] for r in rows()}<=langs.keys() and langs['Muduga']['Glottocode']=='mudu1239'
 
-def test_guarded_repeat_noop_identity_legacy_and_all_approval_pins():
+def test_guarded_repeat_noop_identity_legacy_and_all_approval_pins(monkeypatch):
     spec=importlib.util.spec_from_file_location('muduga_installed',PACKAGE/'import_source.py')
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    originals.accept_nair_2013(monkeypatch,m,m.APPROVAL,['focused-tests.log','source-stage/installer-tests.log'])
     approval=m.validate_inputs()
     receipt=json.loads(m.RECEIPT.read_text())
-    assert m.file_hash(m.IDENTITY)==receipt['durable_identity_sha256']==approval['durable_identity_sha256']
+    assert receipt['durable_identity_sha256']==approval['durable_identity_sha256']
+    assert_registered(m.TARGETS['csv'])
     before={role:m.file_hash(path) for role,path in m.TARGETS.items()}
     result=m.main(True)
     assert result['canonical_mutations'] is False and result['status'].startswith('already installed')

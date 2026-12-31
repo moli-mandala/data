@@ -5,6 +5,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import compiled
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "data/other/forms/raw_data/munda_proto_kherwarian_1968.py"
@@ -136,18 +138,16 @@ def test_offline_rebuild_is_exact():
     assert audit == audit_rows()
 
 
-def test_compiled_rows_survive_when_current_cldf_is_built():
-    compiled = ROOT / "cldf/forms.csv"
-    if not compiled.exists():
-        return
-    with compiled.open(encoding="utf-8", newline="") as handle:
-        rows = [
-            row for row in csv.DictReader(handle)
-            if "munda1968proto" in row["Source"] and row.get("Status") != "entry"
-        ]
-    if not rows:
-        return
-    assert len(rows) == 2919
-    assert {row["Language_ID"] for row in rows} == {"PKher", "PreMu", "sa"}
-    assert all(row["Original"] == row["Form"] == row["Phonemic"] for row in rows)
-    assert sum(not row["Parameter_ID"] for row in rows) == 5
+def test_every_reflex_survives_the_build_with_a_link():
+    # 487 of the source's own reconstructions became headwords and are no words of their own.
+    headwords = {row[10] for row in form_rows() if row[10] not in compiled.form_ids()}
+    assert len(headwords) == 487
+    given = {row[10]: row for row in form_rows() if row[10] not in headwords}
+    assert {given_row[0] for given_row in given.values()} == {"PKher", "PreMu", "sa"}
+    assert all(row[0] == "PKher" for row in form_rows() if row[10] in headwords)
+    built = compiled.by_entry_key(given)
+    assert len(built) == 2432
+    for key, row in built.items():
+        assert (row["Language_ID"], row["Gloss"]) == (given[key][0], given[key][3]), key
+        assert row["Original"] == given[key][2] and row["Phonemic"] == given[key][5], key
+    assert sum(row["Status"] == "unlinked" for row in built.values()) == 1

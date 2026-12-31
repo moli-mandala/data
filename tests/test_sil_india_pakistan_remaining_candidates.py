@@ -33,7 +33,7 @@ def country_rows(country):
 
 
 def classify_state(state):
-    if "**shared source integration complete" in state:
+    if "**shared source integration complete" in state or "**shared inputs integrated" in state:
         return "shared_integration_complete"
     if "**source-local" in state:
         return "complete_source_local_package"

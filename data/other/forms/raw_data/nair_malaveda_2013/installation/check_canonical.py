@@ -65,8 +65,10 @@ def main():
             assert unicodedata.normalize('NFC', actual.form) == unicodedata.normalize('NFC', expected[2])
         assert len({(item.lang, item.param, item.form, make_cldf.source_entry_dedupe_key(item, meta)) for item in parsed}) == 223
         checks[normalization] = {'rows': 223, 'all15fields_exact': True, 'initial_dedupe_keys': 223, 'zero_conversion': True}
+    # Later builds add to the registry of permanent IDs, so only this run must leave it alone.
+    registry = sha(DATA / 'data/form-identities.csv')
     assert install_main(install=True)['canonical_mutations'] is False
-    assert sha(DATA / 'data/form-identities.csv') == refs['durable_identity_sha256']
+    assert sha(DATA / 'data/form-identities.csv') == registry
     report = dict(status='canonical source-stage validation passes; compiled/browser gates deferred',
         checks=checks, reference_flags=7, variants=12, audit_records=240,
         canonical_sha256={role: sha(DATA / TARGETS[role]) for role in ('csv', 'yaml', 'audit')},

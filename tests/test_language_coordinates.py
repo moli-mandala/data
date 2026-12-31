@@ -47,4 +47,7 @@ def test_only_geographically_undefined_languages_lack_coordinates():
         "Aranadan", "Mullu Kurumba", "Kumarbhag Paharia", "Kakkala", "Khirwar",
         "Korra Koraga", "Aheri Gondi", "Adilabad Gondi", "Jennu Kurumba", "Koya",
         "Eastern Muria", "Dandami Maria", "Maria (India)",
+        # Nair 2013 and Behera 2022 name community areas; the registry's Location says so.
+        "Cholanaickan", "Kanikkaran", "Malamuthan", "Malaveda", "Birjia",
+        "Tanchangya", "Chenchu", "Kurichiya",  # No locality recorded yet.
     }

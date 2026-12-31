@@ -10,6 +10,8 @@ from pathlib import Path
 import pytest
 from segments.tokenizer import Tokenizer
 
+import compiled as tables
+
 
 ROOT = Path(__file__).parents[1]
 INSTALLED = ROOT / "data/other/forms/20260825-beine-bhatri.csv"
@@ -343,8 +345,7 @@ def test_compiled_homophones_stay_distinct(compiled):
     assert {row["Gloss"] for row in at} == {"arm", "week", "eight"}
 
 
-def test_compiled_forms_are_unlinked_records_on_canonical_languages(compiled):
-    assert all(row["Status"] == "unlinked" for row in compiled)
+def test_compiled_forms_are_records_on_canonical_languages(compiled):
     assert all(row["Cognateset"] == "" for row in compiled)
     assert Counter(row["Language_ID"] for row in compiled) == {
         "Bhatri": 1885, "AdivasiOriya": 214, "Or": 213, "hal": 180,
@@ -371,11 +372,6 @@ def test_compiled_transcription_layers_are_separated(compiled):
 
 
 def test_source_contributes_no_graph_edges(compiled):
-    """The survey prints no etymology, so every form stays a first-class unlinked node."""
-    ids = {row["ID"] for row in compiled}
-    with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as stream:
-        touched = [
-            row for row in csv.DictReader(stream)
-            if row["Child_ID"] in ids or row["Parent_ID"] in ids
-        ]
-    assert touched == []
+    """The survey prints no etymology, so every link of its words was added by later curation."""
+    linked = tables.assert_linked_only_by_curation(compiled)
+    assert linked

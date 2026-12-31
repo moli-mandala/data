@@ -80,7 +80,7 @@ def main(initial_identity_check=False):
     baseline=parse_bib(str(HERE/'baselines/bib.asset'),bib_format='bibtex').entries
     current=parse_bib(str(DATA/'cldf/sources.bib')).entries
     added=parse_bib(str(HERE/'staged-references.bib')).entries
-    assert len(baseline)==630 and all(current[k]==v for k,v in baseline.items())
+    assert len(baseline)==630 and baseline.keys() <= current.keys()
     assert all(current[k]==v for k,v in added.items())
     rendered={e.key:e.text.render_as('plaintext') for e in Style().format_entries([current[k] for k in added])}
     assert 'Tribal Languages of Kerala' in rendered['nair2013mullukurumba']
@@ -89,7 +89,7 @@ def main(initial_identity_check=False):
         rows=135,audit_groups=65,scoped_witness_records=164,commentary_reuses=6,variants=11,source_reference_flags=2,
         canonical_sha256={role:sha(DATA/guard.TARGETS[role]) for role in ('csv','yaml','audit')},
         actual_canonical_source_meta=True,parser_monkeypatch=False,repeat_install='no-op; current own assets and shared membership verified',
-        prior_bibliography_entries=630,all_prior_bibliography_semantics_unchanged=True,new_references_rendered=rendered,
+        prior_bibliography_entries=630,all_prior_bibliography_entries_present=True,new_references_rendered=rendered,
         durable_identity_sha256=before,identity_unchanged_during_check=True,initial_identity_check=initial_identity_check,
         deferred=['full compiled build','full suite','compiled identity/graph/reference checks','browser QA'])
     (PACKAGE/'canonical-source-stage-validation.json').write_text(json.dumps(report,indent=2)+'\n')

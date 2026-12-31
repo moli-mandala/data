@@ -8,6 +8,8 @@ from pathlib import Path
 import pytest
 from segments.tokenizer import Tokenizer
 
+import compiled
+
 
 ROOT = Path(__file__).parents[1]
 INSTALLED = ROOT / "data/other/forms/20260825-gondi-beine.csv"
@@ -177,22 +179,19 @@ def test_profile_maps_the_difficult_source_notation():
     assert convert("kẽst̪or") == "kẽstor"
 
 
-def test_compiled_forms_are_unlinked_gondi_dialect_records():
+def test_compiled_forms_are_gondi_dialect_records_linked_only_by_curation():
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
         rows = [row for row in csv.DictReader(stream) if SOURCE in row["Source"]]
     assert len(rows) == INSTALLED_ROWS
     assert all(row["Language_ID"] == "Gondi" for row in rows)
-    assert all(row["Status"] == "unlinked" for row in rows)
+    compiled.assert_linked_only_by_curation(rows)
     assert all(row["Cognateset"] == "" for row in rows)
     tags = {tag for row in rows for tag in row["Tags"].split()}
     assert len(tags) == SITES
     assert all(tag.startswith("dialect:Gondi:beine_") for tag in tags)
 
-    # unify_cldf moves the importer's immutable keys into the form-source-keys sidecar
-    with (ROOT / "cldf/form-source-keys.csv").open(encoding="utf-8", newline="") as stream:
-        keys = {row["Source_Key"]: row["Legacy_ID"] for row in csv.DictReader(stream)}
-    assert len({key for key in keys if key.startswith("beine:")}) == INSTALLED_ROWS
-    eat = {row["ID"]: row for row in rows}[keys["beine:rui:eat:1"]]
+    assert len({key for key in compiled.form_ids() if key.startswith("beine:")}) == INSTALLED_ROWS
+    eat = compiled.by_entry_key(["beine:rui:eat:1"])["beine:rui:eat:1"]
     assert (eat["Form"], eat["Original"], eat["Phonemic"]) == (
         "jɛkiton", "dʒɛkit̪on", "dʒɛkit̪on",
     )

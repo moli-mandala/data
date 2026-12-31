@@ -189,7 +189,8 @@ def test_every_installed_row_survives_the_full_build():
     if not forms_path.exists() or forms_path.stat().st_mtime < sauji.FORM_OUTPUT.stat().st_mtime:
         return
     with forms_path.open(encoding="utf-8", newline="") as handle:
-        compiled = [row for row in csv.DictReader(handle) if sauji.SOURCE_ID in row["Source"]]
+        compiled = [row for row in csv.DictReader(handle) if sauji.SOURCE_ID in row["Source"]
+                    and row["Status"] != "entry"]  # two Gawar-Bati headwords cite the same words
     assert len(compiled) == 573
     assert {row["Language_ID"] for row in compiled} == {"Sv"}
     # The profile converts both printed notations into house transcription while

@@ -136,8 +136,10 @@ def test_bibliography_is_compiled_with_stable_record_and_doi():
 
 
 def test_build_carries_the_source_citation_without_replacement_glyphs():
+    # A headword that no source gives (Status "entry") cites all sources of its words.
     compiled = [
-        row for row in dict_rows(ROOT / "cldf/forms.csv") if SOURCE in row["Source"]
+        row for row in dict_rows(ROOT / "cldf/forms.csv")
+        if SOURCE in row["Source"] and row["Status"] != "entry"
     ]
     assert len(compiled) == 161
     assert sum("dedr" in row["Source"].split(";") for row in compiled) == 121

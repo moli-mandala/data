@@ -3,21 +3,45 @@ import csv
 import importlib.util
 import io
 import json
+import sqlite3
 import unicodedata as ud
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+import originals
 import tags
 from dialects import dialect_tag
 
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / 'data/other/forms/raw_data/kera_mundari_living_2026'
 
+DATABASE = P / 'snapshot/kera-mundari.db'
+
+
+def recorded_recordings(monkeypatch, m):
+    """Without the downloaded database, take its table of recordings from the reviewed audit.
+
+    livingdictionaries.app serves a newer version now. Everything else the source has is in the repository.
+    """
+    if not originals.accept_recorded(monkeypatch, m, 'sha', {DATABASE: m.DB_PIN}):
+        return
+    columns = ['id', 'entry_id', 'storage_path', 'source', 'timings', 'created_at', 'updated_at']
+    database = sqlite3.connect(':memory:')
+    database.execute(f"CREATE TABLE audio ({','.join(columns)})")
+    for line in (P / 'proposal-audit.jsonl').read_text().splitlines():
+        for media in json.loads(line).get('media', []):
+            database.execute('INSERT INTO audio VALUES (?,?,?,?,?,?,?)', [media[c] for c in columns])
+    monkeypatch.setattr(m, 'sqlite3', SimpleNamespace(Row=sqlite3.Row, connect=lambda *a, **k: database))
+
+
 @pytest.fixture(scope='module')
 def prepared():
     spec = importlib.util.spec_from_file_location('kera_proposal', P / 'prepare_source.py')
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    return m, *m.prepare()
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        recorded_recordings(monkeypatch, m)
+        return m, *m.prepare()
 
 def test_all_entries_senses_notes_and_media_are_accounted(prepared):
     m, rows, audit, summary = prepared

@@ -1,6 +1,7 @@
 import csv, importlib.util, json, unicodedata
 from pathlib import Path
 import pytest
+import originals
 from segments import Tokenizer
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('ia_dravidian',ROOT/'data/other/forms/raw_data/ia_dravidian.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
@@ -23,7 +24,13 @@ def test_records_and_registry(k):
 def test_profile_coverage(k):
  name='bajjika' if k=='bajjika' else 'ia-dravidian-ipa';t=Tokenizer(str(ROOT/f'conversion/{name}.txt'))
  for r in rows(k):assert '�' not in t(r[2] if k=='bajjika' else r[5],column='IPA'),r[10]
-def test_bajjika_boundaries():
+def bajjika_tables_from_repository(monkeypatch):
+ # The thesis itself is not in the repository; the table cells read from it are.
+ if not originals.present(mod.RAW/'bajjika.pdf','the reading of its tables'):
+  cells=json.loads((mod.RAW/'bajjika-tables.json').read_text())
+  monkeypatch.setattr(mod,'extract_bajjika',lambda:cells)
+def test_bajjika_boundaries(monkeypatch):
+ bajjika_tables_from_repository(monkeypatch)
  rr={r[10]:r for r in rows('bajjika')}
  assert rr['bajjika:p103:i14:gaur:v1'][2]=='kehuni'
  assert rr['bajjika:p107:i137:gaur:v2'][2]=='ṭhaṛh'
@@ -49,7 +56,10 @@ def test_phonology_examples():
  assert cv('a ɖa')=='a ḍa'
  assert cv('maɻai')=='maɻai'
 
-def test_reproducible(tmp_path):
+def test_reproducible(tmp_path,monkeypatch):
+ bajjika_tables_from_repository(monkeypatch)
+ files=json.loads((mod.RAW/'snapshot.json').read_text())['files']
+ originals.accept_recorded(monkeypatch,mod,'sha256',{mod.RAW/n:v['sha256'] for n,v in files.items() if n.endswith('.pdf') and 'sha256' in v})
  assert mod.build(tmp_path)['lindgren']['statuses']['reused-dravlex']==2127
  for k in COUNTS:assert (tmp_path/f'20260911-{k}.csv').read_bytes()==(ROOT/f'data/other/forms/20260911-{k}.csv').read_bytes()
 
