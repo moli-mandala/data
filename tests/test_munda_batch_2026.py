@@ -29,7 +29,7 @@ PACKAGES = {
     "gta_mahapatra_ms": {"20261231-mahapatra-gta": (1345, 1308)},
     "santali_minegishi_murmu_2001": {"20261231-minegishi-santali": (1266, 1264)},
     "munda_lexical_archive_2004": {
-        "20261231-donegan-stampe-sora": (7955, 6074),
+        "20261231-donegan-stampe-sora": (7955, 6073),
         "20261231-donegan-stampe-gutob": (3227, 2558),
         "20261231-donegan-stampe-korku": (3258, 2913),
         "20261231-donegan-stampe-juang": (3897, 1948),

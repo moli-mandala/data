@@ -205,9 +205,16 @@ NEW_SENTENCE = (
 )
 
 
+# Words that the text layer or a line break splits after a bracket.
+SPLIT = {"gh(o) rom": "gh(o)rom", "g(h) aɽgaɽay": "g(h)aɽgaɽay", "<ʔ> poˀɖ": "<ʔ>poˀɖ", "(w) ay": "(w)ay",
+         "s āmā(n)": "sāmā(n)", "(shoe-) lace": "(shoe-)lace", "‘ pack up": "‘pack up"}
+
+
 def tidy(text: str) -> str:
     """Repair spacing, letterspaced labels and quotation marks of the text layer."""
     text = re.sub(r"\s+", " ", text)
+    for printed, meant in SPLIT.items():
+        text = text.replace(printed, meant)
     text = text.replace("A C T :", "ACT:").replace("ACTVE", "ACT").replace("ACTIVE:", "ACT:")
     text = text.replace("HPJ", "HJP").replace("HJP,", "HJPa,")
     text = re.sub(r"‚([^‚‘’]*)[‘’]", r"‘\1’", text)  # German quotation marks
@@ -672,7 +679,7 @@ def build(lines: list[dict], repairs: dict[tuple[int, str], str]) -> tuple[list[
             pending.append((item, forms, key))
             continue
         gloss, parts, remarks = meaning(parsed["text"])
-        gloss = dotted(gloss)
+        gloss = re.sub(r"^(?:\?|\(\?\)) (.+)$", r"\1 (?)", dotted(gloss))
         source = f"{KEY}[p. {page}]"
         if not gloss:
             if (page, printed) in STEMS:

@@ -1135,14 +1135,14 @@ markers move to Notes so their internal commas cannot become false forms. The id
 complete audit, deterministic 20-record review, manifest, and offline rebuild
 make the no-OCR import reproducible.
 
-The batch of 2026-12-31 adds the sources below, 53,794 rows in all. Each package in
+The batch of 2026-12-31 adds the sources below, 53,793 rows in all. Each package in
 `data/other/forms/raw_data/` has a README with the edition, licence, exclusions and rebuild
 command, an audit with one line for every source record, and a 20-row sample that was compared
 with the source. The importers share `munda_batch_2026/common.py`.
 
 | Package | Source | Languages | Rows |
 |---|---|---|---:|
-| `munda_lexical_archive_2004` | Donegan and Stampe 2004, *Munda Lexical Archive* | Sora, Korku, Gutob, Juang, Remo | 14,940 |
+| `munda_lexical_archive_2004` | Donegan and Stampe 2004, *Munda Lexical Archive* | Sora, Korku, Gutob, Juang, Remo | 14,939 |
 | `munda_living_2026` | Living Dictionaries, snapshots of 2026-12-31 | Gutob, Gtaʔ, Ho, Sora, Remo, Santali, Korku | 19,518 |
 | `peterson_kharia_2009` | Peterson 2009, *A Kharia-English Lexicon* | Kharia | 7,397 |
 | `kherwarian_kobayashi_2003` | Kobayashi, Murmu and Osada 2003 | Santali, Mundari, Ho (12 speakers) | 3,523 |

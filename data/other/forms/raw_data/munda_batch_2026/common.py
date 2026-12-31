@@ -38,6 +38,16 @@ def squeeze(value: str) -> str:
     return re.sub(r"\s+", " ", nfc(value))
 
 
+def close_up(form: str) -> str:
+    """``unɟi- kuɽi`` and ``mona' = Ggom``: no space beside the mark that divides a word."""
+    return re.sub(r"(?<=\S) *(?<![-=])([-=])(?![-=]) *(?=\S)", r"\1", form)
+
+
+def spaced(text: str) -> str:
+    """A space after every comma between two words, unless the text quotes the print."""
+    return text if text.startswith("Printed “") else re.sub(r"(?<=[^\W\d_?]),(?=[^\W\d_])", ", ", text)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -51,8 +61,8 @@ def row(language: str, form: str, gloss: str, source: str, key: str, *, native: 
         borrowed_from: str = "", parents=(), tags=()) -> list[str]:
     """One line of the 15-column rich import schema; only :func:`link` fills Parameter_ID."""
     return [
-        language, "", squeeze(form), squeeze(gloss), nfc(native), nfc(phonemic), squeeze(notes),
-        source, "", squeeze(etymology), key, variant_of, borrowed_from, "|".join(parents),
+        language, "", close_up(squeeze(form)), spaced(squeeze(gloss)), nfc(native), nfc(phonemic), spaced(squeeze(notes)),
+        source, "", spaced(squeeze(etymology)), key, variant_of, borrowed_from, "|".join(parents),
         " ".join(dict.fromkeys(tag for tag in tags if tag)),
     ]
 
@@ -108,6 +118,7 @@ def link(rows: list[list[str]]) -> int:
                   "munda1968": f"Linked to Munda’s Proto-Kherwarian {form} ‘{gloss}’."}[found["Route"]]
         before = item[9] + ("." if item[9] and item[9][-1] not in ".?!" else "")
         item[1], item[9] = etymon[0], f"{before} {reason}".strip()
+        item[13] = ""  # a word has one parent: the etymon, not the headword that lists it
         linked += 1
     if waiting:
         raise ValueError(f"links to missing rows: {sorted(waiting)}")

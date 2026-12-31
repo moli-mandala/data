@@ -77,7 +77,7 @@ NAMES = re.compile(r"(?:April|August|December|February|January|July|June|March|M
 NO_GLOSS = {"id to be determined",  # the dictionary's own placeholder, and two glosses that only repeat the word
             "dãhadãhalata", "aki"}
 # Slips of typing in the glosses.
-GLOSS_REPAIRS = [(r"<([^<>]*)>(?= \w)", r"(\1)"), (r"\s*//\s*", ", "), (r",\s*,", ","), (r"(?<=\w)_(?=\))", ""),
+GLOSS_REPAIRS = [(r"<([^<>]*)>(?= \w)", r"(\1)"), (r"\s*//\s*", ", "), (r",\s*,", ","), (r"(?<=\w)_(?=\))", ""), (r";(?=\w)", "; "),
                  (r"^([^()]*)\)$", r"\1"), (r"(?<=[a-z])- (?=\w)", "-"), (r"(?<=\w)-$", ""), (r"\b1st(?=[A-Z])", "1st "),
                  (r"^([^'‘]*)'$", r"\1"), (r"‘(\w+)'", r"‘\1’"), (r"^sed in\b", "used in"), (r"(?<=north) >", " to")]
 NOT_LEXICAL = {"my name is", "[it] is one hundred [kilometers]", "food be obstructed in my throat while eating",

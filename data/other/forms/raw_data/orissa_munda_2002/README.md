@@ -26,7 +26,7 @@ Each list has its own registered dialect tag. The survey names no village, so th
 
 2,826 rows. Cells with two answers give two rows, and an answer repeated for the same meaning is merged. Two cells are blank in print. Eight rows are tagged `uncertain`, mostly because the print is smudged. The grammatical sketches and their examples are not extracted.
 
-`conversion/orissa-munda.txt` turns the notation into Jambu's letters. *A* stands for the mid central vowel in the Kharia and Savara lists.
+`conversion/orissa-munda.txt` turns the notation into Jambu's letters. *A* stands for the mid central vowel in the Kharia and Savara lists. A stop with *h* is an aspirate, as in the survey's own tables for Kharia and Santali. *ch* stays as printed, because several lists also write it for plain *c*: Bhumij *che:ne:* 'bird' is /ceNe/ in its own chapter.
 
 ```sh
 uv run python data/other/forms/raw_data/orissa_munda_2002/import_source.py --install

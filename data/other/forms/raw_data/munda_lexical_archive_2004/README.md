@@ -6,7 +6,7 @@ The archive's site is offline. Its ASCII files are reprinted in `IndianLexicon.p
 
 | File | PDF pages | Key | Records | Read as entries | Copies | Left out | Rows |
 |---|---|---|---:|---:|---:|---:|---:|
-| Sora | 4333–4651 | `DSSO` | 7,955 | 5,260 | 2,328 | 367 | 6,074 |
+| Sora | 4333–4651 | `DSSO` | 7,955 | 5,259 | 2,329 | 367 | 6,073 |
 | Gutob | 3458–3603 | `DSGU` | 3,227 | 2,243 | 742 | 242 | 2,558 |
 | Korku | 3964–4101 | `DSKO` | 3,258 | 2,575 | 467 | 216 | 2,913 |
 | Juang | 3604–3812 | `DSJU` | 3,897 | 1,607 | 1,040 | 1,250 | 1,948 |

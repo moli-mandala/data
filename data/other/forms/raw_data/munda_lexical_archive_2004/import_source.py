@@ -91,15 +91,15 @@ EDITORIAL = re.compile(r"Phonology:.*|CHECK HEADWORD|SEE FILE.*|; REGEN.*|\[\[NE
                        r",? ?\bcf\. \d+[a-z]?(?:(?:, |-)\d+[a-z]?)*\.?\s*$|(?<=cf\. )\d+[a-z]? (?=<)|^analysis\W*$")
 NAME = re.compile(r"(?:man|woman|boy|girl)'s \^?(?:nick)?\^?name|proper name|goddess")  # among the noun phrases, {NP}
 PLACEHOLDERS = {"X", "x", "G", "g", "F", "di"}  # the archive's stand-ins for a missing gloss
-# Slips of the printed text that hide a delimiter; the letters of the record are unchanged.
+# Slips of the printed text, most of them a lost delimiter. The text files keep what is printed.
 REPAIRS = {
-    "gutob": {"{N. `a ^rope, a ^sling, a ^net'.": "{N} ``a ^rope, a ^sling, a ^net''.",
+    "gutob": {"<sopna sob. sob>": "<sopna sob.sob>", "{N. `a ^rope, a ^sling, a ^net'.": "{N} ``a ^rope, a ^sling, a ^net''.",
               "``^rectum. Cf. <mula>": "``^rectum''. Cf. <mula>", "<g[in]ir>. N}": "<g[in]ir> {N}",
               "<zo~ki>. NB}": "<zo~ki> {NB}", "o?~-Doi>": "o~?-Doi>", "``^armpit. ??recte": "``^armpit''. ??recte",
               "#8720.        ; ": "#8720.\n", "`to not be. !": "`to not be'. !", "cloth, etc.. !<maj": "cloth, etc.'. !<maj",
               "_#V0345": "@V0345", "over'. V0698": "over'. @V0698", "xDMKbefore": "before",
               "animate N or PRON": "animate noun or pronoun"},
-    "juang": {"<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
+    "juang": {"<kaR~a>,H o<kaNa>": "<kaR~a>,<kaNa>", "<sUndArA>(beautiful)": "<sUndArA> `beautiful'", "<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
               "ripe ^fruit. *Kh.": "ripe ^fruit''. *Kh.", "ripe ^fruit [M]. *Kh.": "ripe ^fruit [M]''. *Kh.",
               "``^cooked'?. *H.": "``^cooked''?. *H.", " Syn. 0.": "", "(older than speaker[P],": "(older than speaker) [P],",
               "^idol'''": "^idol''", "``bachelors''. ^dormitory": "``bachelors' ^dormitory",
@@ -110,7 +110,10 @@ REPAIRS = {
     "korku": {"<u<i~ta>": "<ui~ta>", "#16521.o <puri koro>": "<puri koro>", "your parents' curse": "your parents’ curse"},
     "remo": {"``^!applied": "``''. !applied", "{ADJ ``": "{ADJ} ``", "<lekhon-kaRi.": "<lekhon-kaRi>.",
              "hubrsoso/da''": "hubrsoso/da", "<Danay-e). |": "<Danay-e>. |", "?original unclear": "??original unclear"},
-    "sora": {"{AsOG-taG-ab>(L)": "<AsOG-taG-ab>(L)", "<eRAGOr>)": "<eRAGOr>", "<Olay>) {N}": "<Olay> {N}",
+    "sora": {"{X} ``^squishy''. !ind.": "{IND} ``^squishy''.", "{^for, ^do, to be ^up_to} ``!wegen''": "{X} ``^for, on ^account of (German wegen); to ^do, to be ^up_to''",
+             "Prater 197ff., pl. ??(p. 177)": "Prater 197ff., pl. (p. 177)", "ch. 10; 1951: ch. ??)": "ch. 10)",
+             "be ^alone_!cf. <AnsOj?,ansojAn>''.": "be ^alone''. Cf. <AnsOj?>, <ansojAn>.", "``to ^amuse. ??ter?": "``to ^amuse''.",
+             "<gaj(sic?)-saG-gaj>": "<gaj-saG-gaj>", "{AsOG-taG-ab>(L)": "<AsOG-taG-ab>(L)", "<eRAGOr>)": "<eRAGOr>", "<Olay>) {N}": "<Olay> {N}",
              "{N} (1) ``^leaf''": "{N} ``^leaf''", "``X''. !ACCUSATIVE CASE.": "``accusative case''.",
              "^infatuated (#R)''": "^infatuated''",
              "<OnDOD-le>(L);. cf. Sogad dialect <kOnDOta>; cf. <OnDOD-le>,,<kOnDOD-le> upward) {ADV}":
@@ -292,7 +295,8 @@ def readable(text: str) -> str:
     text = re.sub(r"[<>{}`]|''", "", text.replace("->", "→").replace("|", "/"))
     text = text.replace("^", "").replace("_", " ").replace("%", "").replace("\\", " / ")
     text = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\?{2,}", "?", re.sub(r"\s+", " ", text)))
-    text = re.sub(r"([,;])(?:\s*[,;])+\s*|(?<=’)(,)(?=\w)", lambda m: f"{m[1] or m[2]} ", re.sub(r"\(\s*\)", "", text))
+    text = re.sub(r"([,;])(?:\s*[,;])+\s*|(?<=’)(,)(?=\w)|(;)(?=\w)", lambda m: f"{m[1] or m[2] or m[3]} ",
+                  re.sub(r"\(\s*\)", "", text.replace("vb. noun", "verbal noun")))
     return closed(text.strip(" .;:,|"))
 
 
@@ -370,6 +374,12 @@ def joined(first: str, second: str) -> str:
 def witnesses(text: str) -> set[str]:
     text = re.sub(r"Bo\.\d+|LS\d+|[EH]\d[\d,]*|\(.*?\)|My|[^A-Za-z]", lambda m: "Y" if m[0] == "My" else "", text)
     return set(re.sub(r"[a-z\d]", "", text))
+
+
+def queried(gloss: str) -> str:
+    """The editors' question mark as "(?)" after the words it doubts: "?jail", "night(?)", "silently ?"."""
+    gloss = re.sub(r"(?<!\w)\?(?=[A-Za-z])([^,;()]*[^,;()\s])", r"\1 (?)", gloss)
+    return re.sub(r"(?<!\bof)(?<!\bis),? +\?$|(?<=\w)\(\?\)", " (?)", gloss)
 
 
 def gloss_for(gloss: str, own: set[str]) -> str:
@@ -510,7 +520,7 @@ def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
                 remarks += extra
                 if gender := re.fullmatch(r"[A-Z]+\(([MF])\)", pos):
                     grammatical.append(gender[1].lower())
-                glosses.append(readable(gloss_for(gloss, own)))
+                glosses.append(queried(readable(gloss_for(gloss, own))))
             text = "; ".join(dict.fromkeys(filter(None, glosses)))
             if not re.search(r"[A-Za-z]", text) or text.rstrip("?") in PLACEHOLDERS or head["form"] == "X":
                 entry.setdefault("left_out", []).append([head["form"], "no gloss for this witness"])
@@ -519,7 +529,7 @@ def prepare(name: str) -> tuple[list[list[str]], list[dict]]:
                 remarks.append("combining form")
             if head.get("bracket"):
                 remarks.append(f"[{letters(head['bracket'])}]")
-            doubtful = "?" in head["mark"] or "??" in " ".join(gloss for _, gloss in senses) or text.startswith("?")
+            doubtful = "?" in head["mark"] or "??" in " ".join(gloss for _, gloss in senses) or "(?)" in text
             key = main["key"] + (f":v{len(entry['keys']) + 1}" if entry["keys"] else "")
             locator = [f"entry {main['id']}" if main["id"] else f"p. {main['page']}"]
             if head["witness"].strip(":@?^ "):

@@ -506,6 +506,8 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("orissa-munda", "ruMgO", "ruŋgɔ"),
         ("orissa-munda", "lag?", "lagʔ"),
         ("orissa-munda", "arjM`", "arjñ"),
+        ("orissa-munda", "u?phe", "uʔpʰe"),
+        ("orissa-munda", "che:ne:", "chēnē"),  # its own chapter has /ceNe/: ch is not always an aspirate
         ("osada-turi", "jaṅ kaṭu", "jaŋ kaṭu"),
         ("osada-turi", "boˀ", "boʔ"),
         ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),
