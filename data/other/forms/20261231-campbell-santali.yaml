@@ -1,0 +1,18 @@
+file: 20261231-campbell-santali.csv
+defaults:
+  transcription:
+    profile: campbell-santali
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 175
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/campbell_santali_1899/import_source.py, --install]
+    note: Reads records.csv beside it; the scans are not needed.
+sources:
+  CSED:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: true, etymology_provenance: mixed}

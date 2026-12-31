@@ -215,7 +215,6 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
 | 3 | Sora | Ramamurti, G. V. 1931. A Manual of the So:ra: (or Savara) Language. Madras: Government Press. | [copy](https://archive.org/details/aclcpl00000316a867) | Mainly grammar. |
-| 1 | Santali | Campbell, Andrew. 1899. A Santali–English Dictionary. Pokhuria: Santal Mission Press. | [copy](https://archive.org/details/cu31924096339464) | Out of copyright; the cleanest scan of the large Santali dictionaries. |
 | 2 | Santali | Prasad, Swarnalata (ed.). n.d. Santālī–Hindī Śabdkoś. Ranchi: Bihar Tribal Welfare Research Institute. | [copy](https://archive.org/details/dli.language.2521) | Uploaded under CC BY-NC 4.0. A Hindi–Santali companion of 788 images is at [dli.language.2365](https://archive.org/details/dli.language.2365) |
 | 3 | Santali | Prasad, Shivanandan. 1987. Santali Hindi Kosh. Deoghar: Hindi Vidyapith. | [copy](https://archive.org/details/faqg-santali-hindi-kosh-shivanandan-prasad-santali-and-) |  |
 | 3 | Santali | Phillips, Jeremiah. 1852. An Introduction to the Sántál Language. Calcutta. | [copy](https://archive.org/details/anintroductiont03philgoog) | Earliest large Santali vocabulary. |

@@ -1265,9 +1265,15 @@ both places. The importers share `munda_batch_2026/common.py`.
 | `santali_minegishi_murmu_2001` | Minegishi and Murmu 2001, *Santali Basic Lexicon* | Santali | 1,262 |
 | `turi_osada_1991` | Osada 1991, Father Ponette's Turi vocabulary | Turi | 525 |
 
-A word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 116 records are the very
-words that Rau 2019 cites from Peterson and the archive; they replace the excerpts that
+Campbell's *Santali-English Dictionary* of 1899 (`campbell_santali_1899`) was added later on the same
+day with the same code: 24,198 Santali rows from the 19,497 entries on its 707 pages. It was read by
+OCR from two scans, and its package has the whole reading as a table beside the list of corrections.
+1,783 of its words are linked as borrowed to an entry of Turner's CDIAL. Campbell says nothing of their
+origin: these links are Jambu's own, each was read by eye, and the note of each says so.
+
+Apart from these loans, a word is linked to an etymon only where a source names the connection, and
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 151 records are the very
+words that Rau 2019 cites from Peterson, the archive and Campbell; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
@@ -1278,7 +1284,7 @@ Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry
 `data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
 a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
 common. A word of a Kherwarian language may also match the word that a set cites from another one.
-Similar sound alone never links a word. 13,820 words have their etymon from this, and 232
+Similar sound alone never links a word. 14,414 words have their etymon from this, and 232
 Proto-Kherwarian entries an older one above them.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
