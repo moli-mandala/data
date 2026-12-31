@@ -439,18 +439,34 @@ form, preserves that segmentation as `Phonemic`, and retains Grierson's normaliz
 
 #### Toda dictionary
 
-`data/other/forms/raw_data/bhaskararao_toda.py` audits all 7,560 entries in Bhaskararao and
-Kobayashi's 2025 *Toda Dictionary* into
-`data/other/forms/20260813-bhaskararao-toda.csv`; 7,558 readable entries are installed and two
-heads represented only by corrupt replacement glyphs remain audit-only. The repository PDF appears image-only to ordinary
-PDF libraries, but contains a Unicode text layer outside its visible crop box. The importer uses
-Ghostscript's `txtwrite` XML output and page coordinates to recover that layer without OCR, retain
-Toda's underlines, ogoneks, retroflex dots, and vowel length, and discard the duplicated adjacent
-page outside the crop box. Printed S2/alternate stems become variant rows. A compound prints only
-the last part of its S2 stem (`tok oːx- (oːy-)`), so the importer restores the rest (*tok oːy-*);
-every DEDR citation is
-resolved to its etymon. The complete source text and parse decisions are preserved in
-`data/other/forms/raw_data/20260813-bhaskararao-toda-audit.csv`.
+`data/other/forms/raw_data/bhaskararao_toda.py` reads the 7,560 articles of Bhaskararao and
+Kobayashi's 2025 *Toda Dictionary* into `data/other/forms/20260813-bhaskararao-toda.csv` (8,181
+rows). The repository PDF appears image-only to ordinary PDF libraries, but contains a Unicode text
+layer outside its visible crop box. The importer uses Ghostscript's `txtwrite` XML output and page
+coordinates to recover that layer without OCR, retain Toda's underlines, ogoneks, retroflex dots,
+and vowel length, and discard the duplicated adjacent page outside the crop box. The audit,
+`raw_data/20260813-bhaskararao-toda-audit.csv`, keeps the text of every article, so
+`bhaskararao_toda.py --from-audit` makes the word list again without the PDF. Two heads of corrupt
+replacement glyphs remain audit-only.
+
+The text layer puts many marks on a later letter (`kiɫy-̣` for *kiɫ̣y-*), runs whole lines together,
+and has lost the bar of *s̱* in some heads. Rules repair most of it; what had to be read by hand is
+in `raw_data/20260813-bhaskararao-toda-readings.csv`, which changes marks and spaces but no letter.
+
+- 735 articles only name a form that another article prints ("S of keːɫ̣-": the second stem). They
+  have no row of their own; `data/other/form_aliases/20261231-bhaskararao-toda.csv` leads their old
+  addresses to the row of that form. An article that names a form printed nowhere else ("obl. of
+  mirxm", "see kwïḷ-") is a variant of its word and takes the word's meaning.
+- A compound prints only the last part of its second stem (`tok oːx- (oːy-)`), so the importer
+  restores the rest (*tok oːy-*).
+- Example sentences and remarks ("cf.", "obl.", another work's spelling) are notes; origins and
+  comparisons ("< Badaga irupu", "Skt. dharma-") are the entry etymology. "<" with the name of a
+  language, or words that say the same, give the tag `loanword`, with `uncertain` where the
+  dictionary doubts it.
+- An article with one DEDR number descends from that entry. What several numbers stand for is in
+  `raw_data/20260813-bhaskararao-toda-origins.csv`: the parts of a compound (*nalpoθ* 'forty':
+  'four' and 'ten'), two possible origins, two older words that the dictionary joins in one article,
+  or a number of another word, such as that of 'milk' for *poːs̱* 'come!'.
 
 #### Marati of Kasargod survey vocabulary
 
