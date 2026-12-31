@@ -431,6 +431,19 @@ def write_csv(path, rows, header=None):
         writer.writerows(rows)
 
 
+def sample(results, seed, size=20):
+    """Articles to read against their rows: verbs, articles with compounds, and the rest."""
+    strata = {"verb": [], "compound": [], "other": []}
+    for article, audit, rows, counterparts in results:
+        kind = "compound" if any(":sub:" in row[10] for row in rows) else \
+            "verb" if any("verb" in row[14].split() for row in rows) else "other"
+        strata[kind].append({
+            "stratum": kind, "raw_markup": article["raw_markup"], **audit, "rows": rows,
+            "sanskrit_rows": [out for _, out, _ in counterparts if out]})
+    chosen = random.Random(seed)
+    return [record for records in strata.values() for record in chosen.sample(records, size)]
+
+
 def run(output, seed):
     output.mkdir(parents=True, exist_ok=True)
     articles = list(snapshot())
@@ -481,6 +494,8 @@ def run(output, seed):
         "seed": seed,
     }
     (output / "complex-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (output / "complex-sample.json").write_text(
+        json.dumps(sample(results, seed), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return report, results
 
 
@@ -488,7 +503,7 @@ def install(output):
     for stem in (STEM, SANSKRIT):
         shutil.copyfile(output / f"{stem}.csv", HERE.parent / f"{stem}.csv")
     shutil.copyfile(output / "comparisons.csv", COMPARISONS)
-    for name in ("complex-audit.jsonl.gz", "complex-report.json"):
+    for name in ("complex-audit.jsonl.gz", "complex-report.json", "complex-sample.json"):
         shutil.copyfile(output / name, PACKAGE / name)
 
 
