@@ -9,13 +9,15 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import origins
 import refer
 import relate
 import spelling
 from articles import Record, Spelling, groups
-from describe import Case, class_tags, remark_tags, senses, short_gloss
+from describe import Case, class_tags, senses, short_gloss
 from lookup import Index, alike, bare, complete, fold, likeness, loose, same_letters, script_key
 from match import converter, shares
+from origins import NOT_ORIGIN, QUALITY
 from parse import ITEM, Sub, plain
 from scripts import arab_key, roman_arab_key, single
 from spelling import INDIC, PERSO
@@ -87,62 +89,9 @@ def _cached(function):
 
 # ---------------------------------------------------------------------------------- one headword
 
-NOT_ORIGIN = re.compile(
-    r"\(\s*(?:f\. ?-|m\. ?-|m\. ?\?|f\. ?\?|\?|pl\. ?-|(?:or |and )?(?:dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh|Dakkh|[Oo]ld H|obs)\b"
-    r"|in Gram|in gram|in comp|used\b|[Ss]ee\b|cf\. next|[Ff]or this\b|[Ff]or compounds|usually|generally|commonly|rare|not used|also\b|with\b|followed)"
-)
-FEMININE = re.compile(r"\((f\. ?-?\{i:[^{}]*\}(?:,? ?(?:or|and)? ?-?\{i:[^{}]*\})*)\)")
-QUALITY = re.compile(r"\((?:(?:or|and|but|also|prob|chiefly|in)\b\.?|dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh\w*|Dakkh\w*|"
-                     r"[Oo]ld H|obs|corr|[&,.;\s]|[Oo]ld)+\.?\)")
-
-
 def brackets(entry: Entry) -> list[str]:
     article = entry.record.article
     return article.own.brackets + article.shared.brackets
-
-
-def origin(found: list[str]) -> str:
-    """The text of the brackets that give the source of a word, as printed."""
-    out = []
-    for bracket in found:
-        text = plain(bracket).strip()
-        if NOT_ORIGIN.match(text) or QUALITY.fullmatch(text):
-            continue
-        text = text[1:-1] if text[-1:] in ")]" else text[1:]
-        text = re.sub(r"^[\s=]*$", "", text).strip(" ,;")
-        if text:
-            out.append(text)
-    return "; ".join(out)
-
-
-def own_notes(found: list[str]) -> list[str]:
-    return ["f. " + re.sub(r"\s*-\s*(?=\w)", "-", plain(m.group(1))[2:].strip()) for b in found for m in [FEMININE.fullmatch(b.strip())] if m]
-
-
-LANGUAGES = {"S": "Sanskrit", "P": "Persian", "A": "Arabic", "T": "Turkish", "E": "English", "PORT.": "Portuguese"}
-FOREIGN = re.compile(
-    r"[\[(]\s*(?:(?:prob\.|evidently)\s)?(?:(?:for|fr\.|from|contrac\. of|[Cc]orr\.(?: &c\.)? (?:of|for|fr\.|from)|corrup\w*\.? (?:of|fr\.|from))\s)?"
-    r"(?:the )?(P(?:ers(?:ian)?)?|A(?:r(?:ab(?:ic)?)?)?|T(?:urk(?:ish)?)?|E(?:ng(?:lish)?)?|P(?:ort(?:uguese)?|ORT))(?:\.|(?<=ish)|(?<=ian)|(?<=ic)|(?<=ese))(?! also)(?=[\s,;)\]])"
-)
-
-
-def loan_tags(letters: str, found: list[str]) -> list[str]:
-    """``loanword loan:<Language>`` from the letters before a word, or from its origin bracket.
-
-    A word of two letters is a loan if both are foreign ("A P"); "P H" marks a Hindi formation with
-    Persian matter, which is no loan as a whole.
-    """
-    marks = [x for x in letters.split() if x != "?"]
-    languages = [LANGUAGES[m] for m in marks if m in LANGUAGES]
-    if len(languages) < len(marks) and languages:
-        return []
-    hit = FOREIGN.match(plain(found[0])) if found else None
-    if hit and (languages or "+" not in found[0]):
-        word = hit.group(1).lower()
-        name = "Portuguese" if word.startswith("port") else LANGUAGES[word[0].upper()]
-        if name not in languages:
-            languages.append(name)
-    return ["loanword", *(f"loan:{name}" for name in languages)] if languages else []
 
 
 def profile_of(word: Spelling, letters: str, first: Spelling | None = None) -> str:
@@ -177,16 +126,13 @@ def head_entry(record: Record, case: Case) -> Entry:
     for word in words:
         word.profile = profile_of(word, record.letters, first)
     entry = Entry(record.key, record, words)
-    found = article.own.brackets + article.shared.brackets
-    entry.tags = class_tags(article.word_class)
-    for bracket in found:
-        if QUALITY.fullmatch(plain(bracket)):
-            entry.tags += remark_tags(plain(bracket))
+    said = origins.read(brackets(entry), [w.form for w in words])
+    entry.tags = class_tags(article.word_class) + said.tags
     entry.gloss = short_gloss(article.text, case, LIMIT) if article.text else ""
     if entry.gloss.startswith("to ") and first.form.endswith("nā") and article.word_class in {"", "n."} and record.key != "platts1884:p1235:e043":
         entry.tags = ["verb", *(["intr"] if article.word_class else []), *(t for t in entry.tags if t != "noun")]
-    entry.etymology = origin(found)
-    entry.notes = own_notes(found)
+    entry.etymology = "; ".join(said.etymology)
+    entry.notes = said.notes
     return entry
 
 
@@ -221,9 +167,12 @@ def compound_entries(entry: Entry, case: Case) -> list[Entry]:
             continue
         new = Entry(f"{entry.key}:compound:{number}", record, forms, sub=sub, number=number)
         new.gloss = gloss
-        new.tags = class_tags(sub.word_class) + ["multiword-expression" if " " in forms[0].form else "compound"]
-        new.etymology = origin(sub.marks)
-        new.notes = own_notes(sub.marks)
+        said = origins.read(sub.marks, [w.form for w in forms], entry.form, compound=True)
+        new.tags = [*class_tags(sub.word_class), "multiword-expression" if " " in forms[0].form else "compound", *said.tags]
+        new.etymology = "; ".join(said.etymology)
+        new.notes = said.notes
+        for word in forms[1:]:
+            word.origin = said.others.get(word.form, "")
         new.derived_from = [entry]
         out.append(new)
     return out
@@ -351,6 +300,9 @@ SOURCES = {
         "platts1884:p0937:e055", "platts1884:p1005:e004", "platts1884:p1037:e009", "platts1884:p1117:e031",
     ], []),
 }
+
+# "the next", "the preceding", "the same verb": words that point to a neighbour on the page
+NEAR = re.compile(r"(?<!['‘])\b(?:(?:the )?(next)\b|the (?:preceding|foregoing|above)\b(?! word| verb)|the same (verb|conj\.))")
 
 # what kind of word a derived word comes from, to tell homonyms apart
 SOURCE_CLASS = {"adjective": "s.m.", "abstract noun": "adj.", "verbal noun": "v.n.", "participle": "v.n.", "causative": "v.n.",
@@ -807,6 +759,21 @@ class Dictionary:
     def everything(self) -> list[Entry]:
         return [e for entry in self.entries for e in (entry, *entry.compounds)]
 
+    def name_neighbours(self) -> None:
+        """ "caus. of next" and "of the same verb" say nothing away from the page: put the word there."""
+        for entry in self.everything():
+            if not NEAR.search(entry.etymology + "; ".join(entry.notes)):
+                continue
+
+            def name(match: re.Match) -> str:
+                step = 1 if match.group(1) == "next" else -1
+                found = self.neighbour(entry, step)
+                if not found:
+                    return match.group()
+                return f"the same {match.group(2)} as {found[0].form}" if match.group(2) else found[0].form
+            entry.etymology = NEAR.sub(name, entry.etymology)
+            entry.notes = [NEAR.sub(name, note) for note in entry.notes]
+
     def hang_groups(self) -> None:
         """Braced headwords: the others are variants of the first, if they are forms of one word."""
         for lead, members in self.members.items():
@@ -828,6 +795,7 @@ class Dictionary:
         self.hang_groups()
         self.read_origins()
         self.order_parts()
+        self.name_neighbours()
         return self.entries
 
 

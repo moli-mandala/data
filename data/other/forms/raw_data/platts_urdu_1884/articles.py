@@ -28,6 +28,7 @@ class Spelling:
     remark: str = ""                # "vulg", "and H", "(dialec.)" … as printed before it
     word_class: str = ""            # if it is not that of the first spelling: "X, s.m., or Y, s.f."
     profile: str = ""               # the sound profile that reads it rightly
+    origin: str = ""                # of a second form of a compound, how its parts are joined
 
 
 @dataclass(eq=False)

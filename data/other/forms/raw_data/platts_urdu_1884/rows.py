@@ -1,0 +1,257 @@
+"""The installed rows: headwords, their other spellings, and compounds that have a word class.
+
+Every row gets at most one kind of relation.  A word hangs on the word it is a variant of, or on a parent
+outside this dictionary (CDIAL, or a Persian or Arabic word), or on the headwords it is formed from.
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+
+from describe import markdown, remark_tags
+from entries import Dictionary, Entry, brackets, house, native
+from link import Link
+from lookup import kin
+from origins import loan_tags
+from parse import plain
+from spelling import INDIC, PERSO
+
+STEMS = {INDIC: "20261231-platts-urdu", PERSO: "20261231-platts-urdu-persoarabic"}
+KEY = "platts1884"
+LANGUAGE = "H"
+FIELDS = ("Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
+          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags")
+TEXT_FIELDS = ("Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source")
+CDIAL = re.compile(r"\d+[a-z]?(?:-\d+x?)?")
+NUMBER = re.compile(r"\d+")
+# remarks before a second spelling that no tag expresses
+REMARKS = ((r"\b[Cc]orr|\bincor|\bimprop", "a corrupt form"), (r"\bprop", "the proper form"), (r"in comp", "in compounds"),
+           (r"\brarely", "rare"), (r"in P\.", "in Persian"), (r"in Urdū", "in Urdū"))
+VULGAR = re.compile(r"vulg|corr|pop|dialec|prov|colloq|rustic|Braj|incor")
+
+
+@dataclass
+class Row:
+    key: str
+    entry: Entry
+    profile: str
+    values: dict[str, str]
+    links: list[tuple[str, str]] = field(default_factory=list)      # parents outside this dictionary, best first
+    why: str = ""                                                   # the rule that found them
+
+    @property
+    def stem(self) -> str:
+        return STEMS[self.profile]
+
+
+def locator(entry: Entry) -> str:
+    """``platts1884[p. 12, entry 5]``: the printed page, and the number that the article has on DSAL's page."""
+    record = entry.record
+    last = record.article.page
+    pages = f"p. {last}" if record.page == last else f"pp. {record.page}–{last}"
+    return f"{KEY}[{pages}, entry {record.article.number}{record.part}]"
+
+
+def installed(entry: Entry) -> bool:
+    """A compound printed without a word class stays in the text of its article."""
+    return not entry.merged_into and (not entry.sub or bool(entry.sub.word_class))
+
+
+class Rows:
+    def __init__(self, dictionary: Dictionary, links: dict[Entry, Link], linker=None):
+        self.dictionary, self.links, self.linker = dictionary, links, linker
+        self.rows: list[Row] = []
+        self.texts: list[dict[str, str]] = []
+        self.log: Counter = Counter()
+        self.placed: dict[Entry, Link] = {}              # the link that each entry's row gets
+        self.apart: dict[Entry, str] = {}                # variants that keep a link of their own → "= X"
+
+    # --------------------------------------------------------------------------- relations
+
+    def parents(self, entry: Entry) -> list[Entry]:
+        """The words an entry is formed from; an article's headword stands in for a compound that has no row."""
+        out: list[Entry] = []
+        for base in entry.derived_from:
+            base = base.merged_into or base
+            if not installed(base):
+                base = base.derived_from[0]
+            if base is not entry and base not in out:
+                out.append(base)
+        return out
+
+    def root(self, entry: Entry) -> Entry:
+        """The word at the end of a chain of variants."""
+        seen = {entry}
+        while entry.variant_of:
+            target = entry.variant_of.merged_into or entry.variant_of
+            if not installed(target) or target in seen:
+                break
+            entry = target
+            seen.add(entry)
+        return entry
+
+    def settle(self) -> None:
+        """Give each group of variants its link: that of its root, or the one that its variants agree on."""
+        groups: dict[Entry, list[Entry]] = defaultdict(list)
+        for entry in self.dictionary.entries:
+            groups[self.root(entry)].append(entry)
+        for root, members in groups.items():
+            others = [m for m in members if m is not root and self.links.get(m)]
+            top = self.links.get(root) or Link()
+            if not top and not root.sub and others:
+                found = {(self.links[m].parent.split("-")[0], self.links[m].kind) for m in others}
+                if len(found) == 1:
+                    top = self.links[others[0]]
+                    self.log["link taken from a variant"] += 1
+            self.placed[root] = top
+            for member in others:
+                link = self.links[member]
+                same = top and link.kind == top.kind and link.parent.split("-")[0] == top.parent.split("-")[0]
+                if same or top and "CDIAL" not in link.rule and "by hand" not in link.rule:
+                    continue
+                if not top and not root.sub:
+                    self.log["variants with different links under a root without one"] += 1
+                self.placed[member] = link
+                self.apart[member] = f"= {root.form}"
+                self.log["variant with a link of its own"] += 1
+
+    # -------------------------------------------------------------------------------- tags
+
+    def loans(self, entry: Entry) -> list[str]:
+        """``loanword loan:<Language>`` for a headword."""
+        root = entry if entry in self.apart else self.root(entry)
+        link = self.placed.get(root) or Link()
+        if link.kind == "reflex":
+            return []
+        if root.sub:
+            return loan_tags(entry.record.letters, brackets(entry))
+        tags = loan_tags(root.record.letters, brackets(root)) or (loan_tags(entry.record.letters, brackets(entry)) if root is not entry else [])
+        if not tags and link.kind == "borrowed" and CDIAL.fullmatch(link.parent):
+            tags = ["loanword", "loan:Sanskrit"]
+        return tags
+
+    # -------------------------------------------------------------------------------- rows
+
+    def add(self, key: str, entry: Entry, word, **values: str) -> Row:
+        row = Row(key, entry, word.profile, {name: "" for name in FIELDS})
+        row.values |= {"Language_ID": LANGUAGE, "Form": word.form, "Source": locator(entry), "Entry_Key": key, **values}
+        self.rows.append(row)
+        return row
+
+    def relate(self, row: Row, link: Link | None = None, variant_of: str = "", parts: list[Entry] = ()) -> None:
+        """Write one kind of relation into a row, or leave the links to the etymology sidecar."""
+        if link:
+            row.links = [(link.parent, link.kind), *link.others]
+            row.why = link.rule
+            if len(row.links) == 1 and NUMBER.fullmatch(link.parent):
+                if link.kind == "reflex":
+                    row.values["Parameter_ID"] = link.parent
+                else:
+                    row.values["Borrowed_From_Key"] = f"id:{link.parent}"
+        elif variant_of:
+            row.values["Variant_Of_Key"] = variant_of
+        elif parts:
+            row.values["Derivation_Parent_Keys"] = "|".join(p.key for p in parts)
+
+    @staticmethod
+    def said(remark: str) -> tuple[list[str], list[str]]:
+        """Tags and notes from the remark before a second spelling."""
+        tags = remark_tags(remark)
+        notes = [] if tags else [note for pattern, note in REMARKS if re.search(pattern, remark)]
+        if "(?)" in remark:
+            tags = [*tags, "uncertain"]
+        return tags, notes
+
+    def headword(self, entry: Entry) -> None:
+        first, root = entry.spellings[0], self.root(entry)
+        loans = self.loans(entry)
+        notes = list(entry.notes)
+        link = self.placed.get(entry)
+        variant = root is not entry and entry not in self.apart
+        parts = self.parents(entry)
+        if entry.variant_of and root is entry:                          # a variant of a compound that has no row
+            parts = parts or [entry.variant_of.derived_from[0]]
+        if entry in self.apart and not any(n.startswith("=") for n in notes):
+            notes.append(self.apart[entry])
+        lead = entry.lead in (None, entry)
+        shared = entry.lead is not None and not lead and (variant or bool(entry.lead.etymology))
+        row = self.add(entry.key, entry, first, Gloss=entry.gloss, Native=native(first, first.profile),
+                       Notes="; ".join(dict.fromkeys(notes)), Etymology="" if shared else entry.etymology,
+                       Tags=" ".join(dict.fromkeys([*entry.tags, *loans])))
+        self.relate(row, link, root.key if variant else "", parts)
+        self.spellings(entry, row, root.key if variant else entry.key, loans)
+
+    def spellings(self, entry: Entry, main: Row, target: str, loans: list[str]) -> None:
+        """The other spellings of a headword: variants if they are forms of the same word."""
+        shown = {house(entry.form, entry.profile): main}
+        for number, word in enumerate(entry.spellings[1:], 2):
+            form, scripts = house(word.form, word.profile), native(word, word.profile)
+            if form in shown:                                           # only written differently
+                known = shown[form].values
+                known["Native"] = "; ".join(dict.fromkeys([*known["Native"].split("; "), *scripts.split("; ")])).strip("; ")
+                self.log["spelling that is the same in Jambu's writing"] += 1
+                continue
+            tags, notes = self.said(word.remark)
+            hindi = bool(re.search(r"\bH\b", word.remark)) and "H" not in entry.record.letters.split()
+            same = kin(house(entry.form, entry.profile), form, bool(VULGAR.search(word.remark)), headword=True)
+            own = self.linker.printed(form, entry.gloss) if self.linker and (hindi or not same) else Link()
+            if own and self.placed.get(entry) and own.parent == self.placed[entry].parent and own.kind == self.placed[entry].kind:
+                own = Link()
+            variant = same and not own
+            if not variant:
+                notes.append(f"= {entry.form}")
+            kept = [t for t in entry.tags if t not in ("colloquial", "dialectal", "archaic", "poetic")]
+            foreign = [] if own.kind == "reflex" or hindi and not own else loans
+            row = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss, Native=scripts,
+                           Notes="; ".join(notes), Tags=" ".join(dict.fromkeys([*kept, *tags, *foreign])))
+            self.relate(row, own, target if variant else "")
+            shown[form] = row
+            self.log["second spelling, " + ("variant" if variant else "own link" if own else "no form of the same word")] += 1
+
+    def compound(self, entry: Entry) -> None:
+        first, parts = entry.spellings[0], self.parents(entry)
+        row = self.add(entry.key, entry, first, Gloss=entry.gloss, Notes="; ".join(dict.fromkeys(entry.notes)),
+                       Etymology=entry.etymology, Tags=" ".join(dict.fromkeys(entry.tags)))
+        self.relate(row, parts=parts)
+        shown = {house(first.form, first.profile)}
+        from describe import class_tags
+        for number, word in enumerate(entry.spellings[1:], 2):
+            form = house(word.form, word.profile)
+            if form in shown:
+                continue
+            shown.add(form)
+            tags, notes = self.said(word.remark)
+            variant = kin(house(first.form, first.profile), form, bool(VULGAR.search(word.remark)))
+            if not variant:
+                notes.append(f"= {first.form}")
+            own = [*class_tags(word.word_class), *(t for t in entry.tags if t in ("compound", "multiword-expression"))] if word.word_class else entry.tags
+            new = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss,
+                           Notes="; ".join(notes), Etymology=word.origin, Tags=" ".join(dict.fromkeys([*own, *tags])))
+            self.relate(new, variant_of=entry.key if variant else "", parts=parts)
+
+    # ------------------------------------------------------------------------------- texts
+
+    def article(self, entry: Entry) -> None:
+        """The full article, where it says more than the rows do."""
+        article = entry.record.article
+        meaning = markdown(article.text)
+        if meaning and re.sub(r"\W+", " ", plain(article.text)).strip().casefold() != re.sub(r"\W+", " ", entry.gloss).strip().casefold():
+            self.text(entry, 10, "definition", meaning)
+        items = [f"- {markdown(sub.raw)}" for sub in article.subs]
+        if items:
+            self.text(entry, 11, "usage", "\n".join(items))
+
+    def text(self, entry: Entry, position: int, kind: str, content: str) -> None:
+        self.texts.append(dict(zip(TEXT_FIELDS, ("", entry.key, str(position), kind, "markdown", content, locator(entry)))))
+
+    def build(self) -> "Rows":
+        self.settle()
+        for entry in self.dictionary.entries:
+            self.headword(entry)
+            if entry.lead in (None, entry):
+                self.article(entry)
+                for new in entry.compounds:
+                    if installed(new):
+                        self.compound(new)
+        return self

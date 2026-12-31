@@ -104,6 +104,63 @@ def likeness(one: str, other: str) -> float:
     return 1 - distance(one, other) / max(len(one), len(other), 1)
 
 
+def guise(form: str) -> str:
+    """A form without what often differs between two forms of one word that ``alike`` keeps apart."""
+    form = re.sub("j-?ñ|jn|jŋ|gg?y", "gy", nfc(form))                       # jña, said gya
+    form = re.sub(r"gya$|(?<=a)g$", "gy", form)                             # sarvag
+    form = re.sub(r"-?([vm])(?:ānt?|ant[āī]?|at[āī]?|aṇṭ)$", r"\1at", form)    # -vān, -vat, -vant
+    form = form.replace("ḣ", "s").replace(nfc("sĩh"), "siŋgʰ")
+    form = re.sub(r"(?<=[^aāiīuūeo]{2}a)h$", "s", form)                     # antaḥ, antas
+    form = re.sub("^[ṣś]a[ḍṭṇ]$", "ṣaḍ", form)                              # ṣaḍ-, ṣaṭ-, ṣaṇ- 'six'
+    form = unicodedata.normalize("NFD", form)
+    return nfc(re.sub("([aiueo][\u0304\u0306]?)\u0303$", r"\1n", form))    # jahā̃, jahān
+
+
+# verbs that take each other's place after a noun: ārām karnā, ārām lenā
+VERBS = frozenset(map(nfc, """karnā honā jānā ānā lānā lenā denā ḍālnā paṛnā rahnā rakʰnā kʰānā calnā mārnā lagānā lagnā baiṭʰnā
+    uṛānā pānā uṭʰnā uṭʰānā bʰarnā kahnā""".split()))
+
+
+def same_part(one: str, other: str) -> bool:
+    """Whether two parts of compounds are forms of one word: kārak and kārī, not karnā and lenā."""
+    def bare_vowels(form):
+        return "".join(c for c in unicodedata.normalize("NFD", loose(form)) if c not in "\u0303\u0304\u0306")
+    if bare_vowels(one) == bare_vowels(other):
+        return True
+    if one in VERBS and other in VERBS:
+        return False
+    like, verbs = likeness(one, other), one.endswith("nā") and other.endswith("nā")
+    for a in skeletons(one):
+        for b in skeletons(other):
+            if a and (a == b and like >= 0.5 or b and a[0] == b[0] and like >= (0.75 if verbs else 0.6)):
+                return True
+    return False
+
+
+def kin(one: str, other: str, vulgar: bool = False, headword: bool = False) -> bool:
+    """Whether two forms are the same word; ``vulgar``: the source calls the second a vulgar or corrupt form.
+
+    Compounds with the same number of parts are compared part by part, so that a long first part that they share
+    does not make two different words look alike.  In a headword a part is often a short prefix (pra- and par-),
+    so there the whole forms count as well.
+    """
+    def same(a, b):
+        return same_part(a, b) or same_part(guise(a), guise(b)) or vulgar and likeness(a, b) >= 0.6
+    first, second = re.split(r"[- ]", one), re.split(r"[- ]", other)
+    if len(first) == len(second) > 1:
+        if all(a == b or same(a, b) for a, b in zip(first, second)):
+            return True
+        if headword and not {first[-1], second[-1]} <= VERBS and alike(one, other) and likeness(one, other) >= 0.6:
+            return True
+    elif len(first) == len(second) == 1:
+        if alike(one, other) or same(one, other):
+            return True
+    elif set(first) <= set(second) or set(second) <= set(first) or alike(one, other) and likeness(one, other) >= 0.55 or same(one, other):
+        return True
+    a, b = loose(guise(one)), loose(guise(other))
+    return a == b or min(len(a), len(b)) > 4 and abs(len(a) - len(b)) == 1 and distance(a, b) == 1
+
+
 def complete(first: str, other: str) -> str:
     """The whole of an alternate that repeats only the end: "āg-lagnā or lag-jānā" → āg-lag-jānā.
 
