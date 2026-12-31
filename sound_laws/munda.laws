@@ -1,0 +1,464 @@
+# Proto-Munda to the modern Munda languages.
+# Order is chronology: every law works on what the laws above it have left.
+# A law without a reference was worked out by Claude on the words in Jambu and has not been checked by anyone.
+# Proto-Munda is written as in Rau 2019, with two central or unrounded high vowels added: *ɨ and *ɤ (Rau's unknown v₃ and v₇).
+
+%sound j = glide palatal voiced
+
+# sa Santali, mu Mundari, ho Ho, kw Korwa, ko Korku, kh Kharia, ju Juang, so Sora, go Gorum, gu Gutob, re Remo, gt Gtaʔ
+# nm North Munda, kher Kherwarian, kj Kharia and Juang, sg Sora and Gorum, gr Gutob and Remo
+
+%lang sa = nm kher
+%lang mu = nm kher
+%lang ho = nm kher
+%lang kw = nm kher
+%lang ko = nm
+%lang kh = kj
+%lang ju = kj
+%lang so = sg
+%lang go = sg
+%lang gu = gr
+%lang re = gr
+%lang gt =
+
+%stage common | Consonants, common to several branches
+
+## k2-h | The second k becomes h | kher gt
+; *k₂on > hon 'child' in Santali and Mundari, *k₂əˀp > haʔ 'bite' in Gtaʔ. Rau 2019 has two k; Pinnow 1959 writes the second as *q.
+k₂ > h
+
+## k2-k | The two k fall together | ko kj
+; *k₂aaˀ > kaʔ 'fish' in Kharia, *k₂on > kon 'child' in Korku
+k₂ > k
+
+## k2-zero | The second k is lost | sg gr
+; *k₂on > on 'child' in Sora, *k₂əˀp > oˀp 'bite' in Gutob
+k₂ > ∅
+
+## s-loss | s is lost at the beginning of a word before a vowel | sg
+; *səŋəl > Sora əŋəl, Gorum aŋal 'fuel'. It stays after a prefix (Sora kɨn-soˀt 'dog') and before a consonant (Sora səŋaj 'far' from *sŋaj)
+? sporadic | s is kept. Four words do so (turmeric, go, be lost, wild buffalo), and no rule for them has been found
+s > ∅ / # _ V
+
+## ti-si | t becomes s before i | sg
+; *tiiˀ > siʔ 'hand', *bətiˀt > basiʔ 'salt'
+t > s / _ i
+
+## d-retroflex | d becomes ɖ | kj go gr gt
+; *daˀk > Kharia ɖaʔ, Gutob ɖaˀk, Gtaʔ ɖiaʔ 'water'
+? spelling | The source does not mark the retroflex
+d > ɖ
+
+## jj-z | ɟ becomes z | go
+; *ɟom > zum 'eat'
+ɟ > z
+
+## jj-s | ɟ becomes s | gr
+; *ɟɤŋ > suŋ 'foot'
+ɟ > s
+
+## jj-c | ɟ becomes c | gt
+; *ɟɤŋ > nco 'foot'
+ɟ > c
+
+%stage north | North Munda (Santali, Mundari, Ho, Korwa, Korku)
+
+## nm-a-palatal | a is raised before a final palatal | nm
+; *gaˀc > gɛˀc 'fry, scrape', *taɲ > teɲ 'weave'
+a > e / _ ɲ #
+a > ɛ / _ ˀc #
+
+## nm-schwa | ə in the last syllable becomes a before p, m, ŋ, c and at the end, otherwise ɛ | nm
+; *k₂əˀp > haˀp 'bite', *səməŋ > samaŋ 'front', but *məˀt > mɛˀt 'eye', *bərəl > bɛrɛl 'raw'
+ə > a / _ {ˀp m ŋ ˀc} # | _ #
+ə > ɛ / _ C* #
+
+## sa-glottal | i and u are lowered before a final glottal stop | sa
+; *siˀ > se 'louse', *puˀ > po 'dig'. The long vowel of *tiiˀ > ti 'hand' stays
+{i u} > {ɪ ʊ} / C _ ˀ #
+
+## nm-gamma | ɤ becomes ɪ, and o before m | nm
+; *bəlɤ > Santali bɛlɛ, Mundari bili 'ripe'; *ɟɤm > ɟom 'eat'
+ɤ > o / _ m #
+ɤ > ɪ
+
+## final-i | Final i and ɨ are lost after l and ŋ | sa kw
+; *uli > ul 'mango', *siŋi > siŋ 'sun', *ɟelɨ > Santali ɟel 'meat'
+{i ɨ} > ∅ / {l ŋ} _ #
+
+## nm-barred-i | ɨ becomes u before labials and at the end, otherwise i | nm
+; *ɲɨm > ɲum 'name', *bərɨ > buru 'hill', but *bɨɲ > biɲ 'snake'
+ɨ > u / _ {ˀp m} | _ #
+ɨ > i
+
+## nm-e | e is raised before a syllable with a high vowel and before final l, otherwise it is open | nm
+; *bel > bil 'spread', *ɟelɨ > ɟilu 'meat', but *per > pɛr
+? spelling | The source does not tell open and close e apart
+e > ɪ / _ C* {u i ɪ}
+e > ɪ / {b r} _ l #
+e > ɛ
+
+## nm-copy | ə takes the colour of the next vowel | nm
+; *bərɨ > buru 'hill', *əsin > isin 'boil', *bətoŋ > botoŋ 'fear'
+ə C V > $3 $2 $3
+ə C C V > $4 $2 $3 $4
+
+%stage kj | Kharia and Juang
+
+## kj-i-glottal | Final *iˀ becomes eˀ | kj
+; *tiiˀ stays tiʔ 'hand', but *siˀ > seʔ 'louse'
+i > e / C _ ˀ #
+
+## kj-schwa-palatal | ə becomes a before c and e before ɲ | kj
+; *ləˀc > laˀc 'stomach', *dəɲ > ɖeɲ 'cook'
+ə > a / _ ˀc #
+ə > e / _ ɲ #
+
+## kh-schwa | ə becomes i before a high vowel, e before ɤ, otherwise o | kh
+; *ədɨˀp > iɖiˀp 'night', *səbɤl > sebol 'sweet', *bərəl > borol 'raw'
+ə > e / _ C ɤ
+ə > i / _ C* {i ɨ u}
+ə > o
+
+## kh-gamma | ɤ becomes o, but u before ŋ and t in words of one syllable | kh
+; *ɟɤm > ɟom 'eat', *ɟɤŋ > ɟuŋ 'foot', *ɟɤˀt > ɟuˀt 'root'
+ɤ > u / # C* _ {ŋ ˀt}
+ɤ > o
+
+## ju-schwa | ə takes the colour of the next vowel, otherwise it is o | ju
+; *bəluŋ > buluŋ 'salt', *bəlɤ > bili 'ripe', *bətoŋ > betoŋ 'fear', *bərəl > boron 'raw'
+ə > u / _ C u
+ə > i / _ C* {i ɨ ɤ}
+ə > o / _ C* ə | _ C* #
+ə > e
+
+## ju-gamma | ɤ becomes i | ju
+; *ɟɤŋ > iɟiŋ 'foot', *ɟɤm > ɟim 'eat'
+ɤ > i
+
+## kh-barred-i-final | Final ɨ becomes u | kh
+; *bərɨ > biru 'hill', *ɟelɨ > ɟelu 'meat'
+ɨ > u / _ #
+
+## kj-barred-i | ɨ becomes u before ŋ, ɲ, c and i elsewhere | kj
+; *bɨɲ > Kharia buɲ 'snake', *tɨl > til 'bury'
+ɨ > u / _ {ŋ ɲ ˀc}
+ɨ > i
+
+%stage sg | Sora and Gorum
+
+## so-schwa | ə stays, but becomes i before c and ɲ and o after m | so
+; *səŋəl > əŋəl 'fuel', *dəɲ > diɲ 'cook', *məˀt > moˀt 'eye'
+ə > i / _ {ɲ ˀc} #
+ə > o / # m _
+
+## so-gamma | ɤ becomes e, and o before m | so
+; *ɟɤŋ > ɟeŋ 'foot', *ɟɤm > ɟom 'eat'
+ɤ > o / _ m
+ɤ > e
+
+## so-barred-i | ɨ stays, but becomes u before ŋ and i before c and ɲ | so
+; *tɨl > tɨl 'bury', *kitɨŋ > kittuŋ 'god'
+ɨ > u / _ ŋ
+ɨ > i / _ {ɲ ˀc}
+
+## go-schwa | ə becomes a, but e before ɲ and u before p | go
+; *səŋəl > aŋal 'fuel', *k₂əˀp > uˀp 'bite', *dəɲ > ɖeŋ 'cook'
+? dialect | ə is kept, as in Sora
+ə > e / _ ɲ #
+ə > u / _ ˀp # | b _ C o
+ə > a
+
+## go-gamma | ɤ becomes u, and i before ŋ | go
+; *ɟɤm > zum 'eat', *ɟɤŋ > ziŋ 'foot'
+ɤ > i / _ ŋ
+ɤ > u
+
+## go-barred-i | ɨ becomes u, and i before ɲ | go
+; *tɨl > tul 'bury', *tərɨˀp > taruˀp 'cloud', *bɨɲ > biɲ 'snake'
+{ɨ u} > {i i} / _ ɲ
+ɨ > u
+
+## go-e | e becomes i at the end and before final l and n | go
+; *bel > bil 'spread', *gəre > gari 'liver'
+? dialect | e is kept
+e > i / {b r t} _ {l n} # | _ #
+
+%stage gr | Gutob and Remo
+
+## gu-u-i | u becomes i | gu
+; *tuɲ > tiŋ 'shoot', *buluuˀ > bili 'thigh'
+u > i
+
+## re-u-i | u becomes i at the end, before a glottal stop, ɲ and m, and before another u | re
+u > i / _ # | _ {ˀ ɲ m} | _ u
+
+## re-o-u | o is raised in final syllables before ŋ, t, k, l and at the end | re
+; *bətoŋ > butuŋ 'fear', *ɟoˀt > suʔ 'wipe'
+o > u / _ {ŋ ˀt ˀk l} # | _ # | _ ˀ #
+
+## gr-schwa | ə becomes i before a front vowel, u before any other, and o in the last syllable | gr
+; *gəne > gine 'tooth', *səŋəl > suŋol 'fuel', *məˀt > moˀt 'eye'
+ə > i / _ C* {i e ɨ}
+ə > u / _ C* V
+ə > o
+
+## gr-gamma | ɤ becomes u, and e before ɲ | gr
+; *ɟɤŋ > suŋ 'foot', *bəlɤ > bulu 'ripe'
+ɤ > e / _ ɲ
+ɤ > u
+
+## gr-barred-i | ɨ becomes i, and u before ŋ and ɲ | gr
+; *tɨl > til 'bury', *kitɨŋ > kituŋ 'god'
+ɨ > u / _ {ŋ ɲ}
+ɨ > i
+
+%stage gt | Gtaʔ
+
+## gt-ic-ik | ˀc becomes ˀk after i | gt
+ˀc > ˀk / i _
+
+## gt-i | i is lowered before final m, ŋ and k | gt
+; *sim > gsæŋ 'fowl', *iˀc > æˀk 'defecate'
+i > æ / _ {m ŋ ˀk} #
+
+## gt-schwa-loss | ə is lost before a consonant and a vowel | gt
+; *bərəl > brwa 'raw', *gəne > gni 'tooth'
+ə > ∅ / _ C V
+
+## gt-schwa | ə becomes wa, but a before p and m, o before ŋ, we before c | gt
+; *məˀt > mwaʔ 'eye', *k₂əˀp > haʔ 'bite', *ələŋ > nlo 'thatch', *təˀc > tweʔ 'distribute'
+{ə o} > w e / _ ˀc
+ə > a / _ {ˀp m}
+ə > o / _ ŋ
+ə > w a
+
+## gt-barred-i | ɨ becomes i, and o before ŋ and ɲ | gt
+; *tərɨˀp > triˀk 'cloud', *bɨɲ > bo 'snake'
+ɨ > o / _ {ŋ ɲ}
+ɨ > i
+
+## gt-stops-k | Final p and t become k after i and u | gt
+; *uˀp > uˀk 'hair', *bɨˀt > biˀk 'sow', *riˀt > riˀk 'grind'. Later i and u from e and o do not count: *peˀt > piʔ 'blow', *ɟoˀt > cuʔ 'wipe'
+{ˀp ˀt} > ˀk / {i u} _ #
+
+## gt-o | Final o is raised | gt
+; *ɟoˀt > cuʔ 'wipe', *tol > tu 'tie'
+o > u / _ {ˀt l} # | _ # | _ ˀ #
+
+## gt-gamma | ɤ becomes o, and e at the end and before ɲ | gt
+; *ɟɤŋ > nco 'foot', *bəlɤ > ble 'ripe'
+ɤ > e / _ # | _ ɲ
+ɤ > o
+
+## gt-u | u becomes wi before ɲ and o before m and ŋ | gt
+; *tuɲ > twiŋ 'shoot', *gum > goŋ 'winnow'
+u > w i / _ ɲ
+u > o / _ {m ŋ}
+
+## gt-a | a becomes ia before a final velar and æ before a final palatal | gt
+; *daˀk > ɖiaʔ 'water', *ɟaŋ > ncia 'bone', *taɲ > tæ 'weave'
+a > i a / _ {ˀk ŋ} #
+a > æ / _ {ɲ ˀc} #
+
+## gt-e | e is raised at the end and before p, t and r | gt
+; *gəne > gni 'tooth', *geˀp > giʔ 'burn'
+e > i / _ {ˀp ˀt r} # | _ # | _ C V
+
+%stage late | Later changes, in several branches
+
+## initial-o | o at the beginning becomes u before one consonant | re gt
+; *olaˀk > Remo ulaˀk, Gtaʔ ulaʔ 'leaf'
+o > u / # _ C V
+
+## s-cluster-copy | A vowel comes between s and a nasal, r or l, the same as the next one | nm kj gr
+; *sŋaj > saŋaj 'far', *sruˀp > suruˀp 'sip'
+s {n ŋ r l} V > s $3 $2 $3 / # _
+
+## s-cluster-so | ə comes between s and a nasal, r or l | so
+; *sŋaj > səŋaj 'far', *sro > səro 'paddy'
+∅ > ə / # s _ {n ŋ r l}
+
+## s-cluster-go | a comes between s and a nasal, r or l | go
+; *sŋaj > saŋaj 'far'
+∅ > a / # s _ {n ŋ r l}
+
+## ng | ŋ between vowels becomes ŋg | nm kj
+; *səŋəl > Santali sɛŋgɛl 'fire', Kharia soŋgol 'fuel'
+ŋ > ŋ g / V _ V
+
+## long-short | Double vowels become single
+; *tiiˀ > ti 'hand', *mooj > moj 'one'
+V $1 > $1
+
+## sa-vowels | ɪ becomes e, and o becomes open ɔ | sa
+; *bəlɤ > bɛlɛ 'ripe', *k₂on > hɔn 'child'
+? spelling | The source writes o for the open vowel
+ɪ > e
+ʊ > o
+o > ɔ
+
+## nm-vowels | ɪ falls together with i, and ɛ with e | nm -sa
+ɪ > i
+ɛ > e
+
+## final-ny | Final ɲ becomes ŋ | mu ho kw
+; *bɨɲ > biŋ 'snake'
+? dialect | ɲ is kept, or the source writes it
+ɲ > ŋ / _ #
+
+## initial-ny | Initial ɲ becomes n | mu ho
+; *ɲɨm > num 'name'
+ɲ > n / # _
+
+## ko-m | Final ŋ becomes m after o and u | ko
+; *ruŋ > rum 'pound', *gonoŋ > gonom 'bride-price'
+? dialect | ŋ is kept
+ŋ > m / {o u} _ #
+
+## ho-r | ɽ is lost | ho
+; *oɽaˀk > oaʔ 'house'
+ɽ > ∅ / V _
+
+## ho-c | Final ˀc becomes a glide with a glottal stop | ho
+; *muˀc > mujʔ 'ant', *iˀc > iʔ 'defecate'
+ˀc > ʔ / {i e} _ #
+ˀc > j ʔ / _ #
+
+## ju-t-r | Final ˀt becomes r | ju
+; *məˀt > emor 'eye', *bɨˀt > bir 'sow', *uˀt > ur 'drink', *təməˀt > tomor 'mouth'. Some sources write ˀt for the same words. *riˀt 'grind' keeps it after its own r
+ˀt > r / _ # // r V _
+
+## ju-l | Final l becomes n, or r in words with t | ju
+; *bərəl > boron 'raw', *tɨl > tir 'bury'
+l > r / # t V _ #
+l > n / _ #
+
+## l-loss | Final l is lost | re gt
+; *bərəl > Remo buro, Gtaʔ brwa 'raw'
+l > ∅ / _ #
+
+## gt-stops | The other final stops become a glottal stop | gt
+; *daˀk > ɖiaʔ 'water', *səlɤˀp > sloʔ 'gazelle'
+ˀk > ʔ / {a e o} _
+{ˀp ˀt ˀc} > ʔ
+
+## gt-nasals | Final nasals: ŋ and n are lost, m becomes ŋ | gt
+; *ɟaŋ > ncia 'bone', *gum > goŋ 'winnow', *tim > tæŋ
+ŋ > ∅ / _ #
+ɲ > ŋ / i _ #
+ɲ > ∅ / _ #
+m > ∅ / a _ #
+m > ŋ / _ #
+n > ŋ / i _ #
+n > ∅ / _ #
+
+## gr-c | ˀc becomes ˀk after i | gr
+; *iˀc > iˀk 'defecate'
+ˀc > ˀk / i _ #
+
+## re-t | Final ˀt becomes a glottal stop, final ˀc becomes j | re
+; *məˀt > moʔ 'eye', *ləˀc > loj 'stomach'
+ˀt > ʔ
+ˀc > j / _ #
+
+## gr-m | m becomes ŋ after i | gr
+; *sim > siŋ 'fowl'
+m > ŋ / i _ #
+
+## k-glottal | Final ˀk becomes a glottal stop | mu ho kw ko kh sg
+; *daˀk > daʔ 'water'
+ˀk > ʔ
+
+## so-glottal | The glottal stop from ˀk is lost | so
+; *daˀk > da 'water'
+ʔ > ∅ / _ #
+
+## glottal-loss | The final glottal stop is lost | nm ju so gr gt
+; *tiiˀ > ti 'hand'
+ˀ > ∅
+
+## glottal-stay | The final glottal stop stays | kh go
+; *tiiˀ > tiʔ 'hand'
+ˀ > ʔ
+
+## i-ny | Final ɲ becomes ŋ after i | go gr
+; *bɨɲ > biŋ 'snake'
+ɲ > ŋ / i _ #
+
+%irregular
+
+## d-t-retro | A dental is written retroflex | nm kh | spelling | | after i-ny
+{t d} > {ʈ ɖ}
+
+## j-jj | j is written for the stop ɟ, or became it | nm kh gt | spelling | | after i-ny
+j > ɟ
+
+## rr-r | r for ɽ | sa mu | spelling | | after i-ny
+ɽ > r
+
+## double-l | l is doubled | mu gu re | spelling | | after i-ny
+l > l l / V _ V
+
+## ny-n | Final ɲ is written n or ŋ | ko sa kh | spelling | | after i-ny
+ɲ > ŋ / _ #
+
+## ny-n-2 | Final ɲ is written n | ko | spelling | | after i-ny
+ɲ > n / _ #
+
+## ng-ny | ŋ is ɲ after a front vowel | sa ho | dialect | | after i-ny
+ŋ > ɲ / {i e ɛ} _ #
+
+## stop-unwritten | The final stop is not written | gu ju | spelling | | after i-ny
+{ˀp ˀt ˀk} > ∅ / _ #
+
+## c-glottal | Final ˀc became a glottal stop or j, as in Ho | mu kw | dialect | | after i-ny
+ˀc > ʔ / _ #
+
+## c-j | Final ˀc became j | mu so gu ju | dialect | | after i-ny
+ˀc > j / _ #
+
+## h-loss | h was lost | mu ho | dialect | | after i-ny
+h > ∅
+
+## j-c | Final j became ˀc | so | sporadic | | after i-ny
+j > ˀc / _ #
+
+## t-glottal | Final ˀt became a glottal stop, as in Remo | gu so | dialect | | after i-ny
+ˀt > ʔ / _ #
+
+## t-r | Final ˀt became r, as in Juang | ko kh so | sporadic | | after i-ny
+ˀt > r / _ #
+
+## t-rr | Final ˀt became ɽ | sa gu | sporadic | | after i-ny
+ˀt > ɽ / _ #
+
+## u-o | u became o | sa kw kh | sporadic | | after i-ny
+u > o
+
+## o-u | o became u | kh ju so gu re | sporadic | | after i-ny
+o > u
+
+## o-a | o from ə became a | kh gu go re | sporadic | | after i-ny
+o > a
+
+## a-schwa | a became ə | so | sporadic | | after i-ny
+a > ə
+
+## short-form | The first ə is lost, as in the short forms used in compounds | so | affix | | after i-ny
+ə > ∅ / # _ | # C _
+
+## i-central | i became ɨ | so | sporadic | | after i-ny
+i > ɨ
+
+## m-lost | m was lost at the beginning | kh ju | sporadic | | after i-ny
+m > ∅ / # _ i
+
+## l-n | l became n between vowels | kh | analogy | | after i-ny
+l > n / V _ V
+
+## ny-jj | Initial ɲ became ɟ | kh | sporadic | | after i-ny
+ɲ > ɟ / # _
+
+## m-b | m became b before oj | sg | sporadic | | after i-ny
+m > b / # _ o j
