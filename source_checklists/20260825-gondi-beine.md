@@ -6,7 +6,7 @@
 - Installed rows: 10264
 - Compiled rows carrying this unit's citation keys: 10264
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 3
 - Source keys: beine1994gondi, rama-coltekin-sofroniev2017gondi
 
 ## Retrospective gate assessment

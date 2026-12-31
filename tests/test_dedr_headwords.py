@@ -89,7 +89,7 @@ def test_an_accepted_form_comes_before_every_other_tier():
             form("k3", "d3", "PDr", "*ar_-", "krishnamurti"),
             form("m3", "d3", "PDr", "*ar_-", "merriam2026dravidiandb[record 3, DEDR 3];starostin2006dravidian"),
         ],
-        # only the south has the word, so the form is not Proto-Dravidian and the cited word stays at the head
+        # only the south has the word, so the form is not Proto-Dravidian and branch_headwords.py puts it at the head
         "d4": [form("d4-reflex", "d4", "Tamil", "actual", "dedr"), own("own4", "d4", "PSD1", "*branch")],
     }
     choice = {"Form": "*aṯ-", "Printed": "*ar_-", "Source": "starostin2006dravidian"}
@@ -129,15 +129,18 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
     counts = Counter(row["Strategy"] for row in audit)
     before = {"krishnamurti-pfeiffer": 821, "merriam-pdr": 1153, "dedr-reflex": 3591, "unresolved": 1}
     assert all(counts[tier] <= number for tier, number in before.items())
-    # what Aryaman accepted has taken over from the other tiers, and nothing else has changed them
+    # What Aryaman accepted has taken over from the other tiers, and the published form of a branch from the cited words
+    # (tests/test_branch_headwords.py).  Nothing else has changed them.
     accepted = {row["ID"]: row for family in reconstructions.FAMILIES for row in reconstructions.accepted(family)}
-    decided = [row for row in audit if row["Strategy"] not in before]
-    assert sum(before.values()) - sum(counts[tier] for tier in before) == len(decided)
+    decided = [row for row in audit if row["Strategy"].startswith("jambu-")]
+    assert sum(before.values()) - sum(counts[tier] for tier in before) == len(decided) + counts["merriam-branch"]
     for row in decided:
         decision = accepted[row["Parameter_ID"]]
         assert row["Headword"] == decision["Form"]
-        assert row["Strategy"] == ("jambu-choice" if decision["Kind"] == "chosen" else "jambu-own")
-    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} == {"d92"}
+        own = "jambu-own" if decision["Language_ID"] == "PDr" else "jambu-branch"
+        assert row["Strategy"] == ("jambu-choice" if decision["Kind"] == "chosen" else own)
+    # DEDR has no word under this number any more, but Starostin has a form for the branch
+    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} <= {"d92"}
 
     for decision in audit:
         entry = compiled[decision["Parameter_ID"]]
