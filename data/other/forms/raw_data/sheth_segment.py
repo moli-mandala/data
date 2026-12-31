@@ -101,6 +101,7 @@ class Token:
     start: int
     end: int
     role: str = ""
+    remark: bool = False
 
 
 @dataclass
@@ -111,8 +112,9 @@ class Form:
     lects: list = field(default_factory=list)
     references: list = field(default_factory=list)
     quotes: list = field(default_factory=list)
+    gloss: list = field(default_factory=list)  # only a feminine with a meaning of its own has one
     printed: str = ""
-    sense: int = 0
+    sense: int = 0  # index of the sense it is printed in
     doubt: str = ""  # "reading": the digital text is garbled; "print": Sheth himself queries the form
 
 
@@ -446,6 +448,9 @@ def tokenize(markup, works=frozenset(), hindi=None, citations=None):
                 category(text)
             elif child.name == "etymology":
                 equivalent(text)
+            elif child.name == "remark":  # only in REPAIRS: a word of the definition that also names a work
+                add("PAR", text)
+                tokens[-1].remark = True
             elif child.name == "reference":
                 following = re.findall(r"\S+", child.next_sibling) if isinstance(
                     child.next_sibling, NavigableString) else ()
@@ -611,7 +616,8 @@ REPAIRS = {
     "p331:e1": [("६२; १३; द्र ६५", "६२; सुपा १३; द्र ६५"), ("‘अर्हंन्मन्दिर", "अर्हंन्मन्दिर")],
     "p431:e40": [("</reference> ताव", "</reference> देखो ताव")],
     "p512:e10": [("(हे ४, २; ६, २९, कुमा)", "(हे ४, २; दे ६, २९, कुमा)")],
-    "p530:e13": [("पूर के होने", "पूर के खतम होने")],
+    "p530:e13": [("पूर के होने", "पूर के खतम होने"),
+                 ("देखो पणय <reference>(दे)</reference>", "<var>देखो पणय = (दे)</var>")],
     "p544:e9": [("वृत्त पत्राकार", "वृत्त पत्राकार आभूषण-विशेष, एक प्रकार का गहना")],
     "p596:e37": [("<definition>५ देह का देश", "<definition>५ देह का एक देश")],
     "p623:e16": [("<definition>५ स्पर्शं इन्द्रिय", "<definition>४ शब्द आदि विषय <reference>(उत्त ४, ११)</reference>"
@@ -836,7 +842,7 @@ REPAIRS = {
     "p75:e6": [("अळ्लि- अंत", "अल्लिअंत")],
     "p126:e11": [("आसासदिी", "आसासदि")],
     "p253:e3": [("कृ. कृत्थ", "कृ. कुत्थ")],
-    "p334:e35": [("छड्डंच <reference>(भाग)", "छड्डंत <reference>(भग)")],
+    "p334:e35": [("छड्डंच <reference>(भाग)", "छड्डंत <reference>(भग)"), ("(हे २, ३६; ४, स ९१", "(हे २, ३६; ४, ९१")],
     "p344:e17": [("जगडिड्ज्जंत", "जगडिज्जंत")],
     "p393:e20": [("णिग्ज्झिय", "णिगिज्झिय")],
     "p395:e24": [("णिश्छोडइत्ता", "णिच्छोडइत्ता")],
@@ -1021,7 +1027,7 @@ REPAIRS = {
     "p119:e8": [("। आलविऊण", "। संकृ. आलविऊण")],
     "p486:e20": [("पकड़ना।ष धरइ", "पकड़ना। धरइ")],
     "p703:e6": [("स्मृत; ' रंधइ", "स्मृत:'। रंधइ")],
-    "p593:e24": [("पासिमं = 'पश्य' <reference>(आचा", "पासिमं <reference>(= 'पश्य'; आचा")],
+    "p593:e24": [("पासिमं = 'पश्य' <reference>(आचा", "पासिमं (= 'पश्य') <reference>(आचा")],
     "p682:e3": [("स्त्री. <etymology>°रिआ, °री</etymology>", "स्त्री. °रिआ, °री")],
     "p182:e9": [("इ, उवाइणावेंत वा", "इ, उवाइणावेंतं वा")],
     "p288:e28": [("इ, गरहइ <r", "इ, गरहह <r")],
@@ -1030,13 +1036,16 @@ REPAIRS = {
     "p811:e38": [(">, विहीरइ <r", ">, विहीरह <r")],
     "p849:e9": [("संभारेोइ", "संभारेह")],
     "p939:e1": [("ु, हणिअ <r", "ु, हणीअ <r")],
-    "p221:e1": [(">। °राई, °", ">। °राइ, °")],
+    "p221:e1": [
+        (">। °राई, °", ">। °राइ, °"),
+        ("करनेवाला <reference>(जीव)</reference> <reference>(ठा", "करनेवाला <remark>(जीव)</remark> <reference>(ठा"),
+    ],
     "p260:e37": [(">। °णाण, °", ">। °ण्णाण, °")],
     "p306:e4": [(">। °कुटी स्", ">। °कुडी स्")],
     "p531:e32": [("ि, °भूमि स्", "ि, °भूमी स्")],
     "p547:e1": [(">। °त्थ न ", ">। °त्त न ")],
     "p605:e12": [("त, °मंत वि", "त, °मंत्त वि"), ("(? णणं)", "(? ण्णं)")],
-    "p608:e21": [(">। °त्थ, °", ">। °त्त, °")],
+    "p608:e21": [(">। °त्थ, °", ">। °त्त, °"), ("(सूअ २, १, स २६)", "(सूअ २, १, २६)")],
     "p643:e21": [("द, °च्छंद पु", "द, °छंद पु")],
     "p673:e12": [(">। °सुन्दरी स्", ">। °सुंदरी स्")],
     "p688:e20": [("ी, °नयना स्", "ी, °नयणा स्")],
@@ -1184,6 +1193,65 @@ REPAIRS = {
     "p768:e27": [("फाड़- खुलापन", "फाड़ — खुलापन")],
     # spellings of compounds, letter by letter
     "p863:e44": [("°सुगन्धा स्त्री", "°सुगंधा स्त्री")],
+    # "(दे)" after a cross-reference names the deśya homonym, not a source
+    "p889:e26": [("सामच्छ</var> <reference>(दे)</reference>", "सामच्छ = (दे)</var>")],
+    # verb forms, cross-references and digits that DDSA put inside the brackets of a cited work
+    "p38:e33": [
+        ("<reference>(आचा)। वकृ. अणुपरियट्टमाण आचा)</reference>",
+         "<reference>(आचा)</reference>। वकृ. अणुपरियट्टमाण <reference>(आचा)</reference>"),
+    ],
+    "p318:e37": [
+        ("<reference>(विवे ४३; ४८९। वकृ. चमक्करंत विक्रक ६९)</reference>",
+         "<reference>(विवे ४३; ४८)</reference>। वकृ. चमक्करंत <reference>(विक्र ९६)</reference>"),
+    ],
+    "p450:e47": [("(हे १, १६६)। २ ८९; भग", "(हे १, १६६; २, ८९; भग")],
+    "p476:e13": [
+        ("२४५; भवि. दुहिहिइ, दुब्भिहिइ (हे ४, २४५)</reference>",
+         "२४५)</reference>। भवि. दुहिहिइ, दुब्भिहिइ <reference>(हे ४, २४५)</reference>"),
+    ],
+    "p517:e32": [
+        ("<reference>(उवा; महा०। पडिक्कमे (श्रा ३; ५; पच्च १२)</reference>",
+         "<reference>(उव; महा)</reference>। पडिक्कमे <reference>(श्रा ३; ५; पच्च १२)</reference>"),
+    ],
+    "p646:e34": [("१६४)। देखो भव्व)</reference>", "१६४)</reference>। देखो भव्व")],
+    "p769:e33": [
+        ("<reference>(हे ४, ३१। कर्मं. विउडिज्जंति (स ६७६)</reference>",
+         "<reference>(हे ४, ३१)</reference>। कर्मं. विउडिज्जंति <reference>(स ६७६)</reference>"),
+    ],
+    "p789:e23": [
+        ("<reference>(स ५१३। हेकृ. विपरिणामित्तए (उवा)</reference>",
+         "<reference>(स ५१३)</reference>। हेकृ. विपरिणामित्तए <reference>(उवा)</reference>"),
+    ],
+    "p849:e16": [
+        ("<reference>(संवेग ४), सम्भावेहि मोह २९)</reference>",
+         "<reference>(संवेग ४)</reference>, सम्भावेहि <reference>(मोह २९)</reference>"),
+    ],
+    # words that stand in a definition by mistake, and letters that DDSA reads for a comma
+    "p62:e16": [("</hw> <etymology>अभि</etymology>", "</hw> <category>अ</category> <etymology>अभि</etymology>")],
+    "p64:e2": [("संकृ---अभिणिव्वट्टित्ता", "संकृ. अभिणिव्वट्टित्ता")],
+    "p89:e19": [("(हे ३, स १४६", "(हे ३, १४६")],
+    "p101:e46": [("बोलना; आइक्खइ", "बोलना। आइक्खइ")],
+    "p142:e29": [("</reference>ष उच्छिप्पंत", "</reference>, उच्छिप्पंत")],
+    "p143:e11": [("उद्+ गम्", "उद् + गम्")],
+    "p289:e18": [("वंसी, स मछली", "वंसी, मछली")],
+    "p439:e6": [("गु°+ खीसकोली", "गु° खीसकोली")],
+    "p445:e24": [("</reference>ष तोडित्ता", "</reference>, तोडित्ता")],
+    "p483:e9": [("। द्रोह देखो दोह", "। <hw>द्रोह</hw> देखो दोह")],
+    "p487:e4": [("। हर देखो धर <reference>", "। °हर देखो °धर <reference>")],
+    "p602:e32": [("। कोइल, °कोइलग", "। °कोइल, °कोइलग")],
+    "p852:e26": [("मर्दंन- चप्पी", "मर्दंन — चप्पी")],
+    "p950:e7": [("हुरंतीए' आदि <reference>", "हुरंतीए' <reference>")],
+    # letters that DDSA adds to the numbers of a reference
+    "p51:e20": [("(दे १, १८; से ६, व ३२", "(दे १, १८; से ६, ३२")],
+    "p264:e35": [("(णाया १, ट १ २)", "(णाया १, १२)")],
+    "p288:e6": [("(पउम ५९, ट २)", "(पउम ५९, २)")],
+    "p544:e46": [("(पउम ९३, १९; गच्छ १, स २४)", "(पउम ९३, १९; गच्छ १, २४)")],
+    "p643:e11": [("(सुर २, स १९१", "(सुर २, १९१")],
+    # a word of the definition in brackets, marked as a reference
+    "p91:e4": [("रहित <reference>(जीव)</reference> <reference>(ठा", "रहित <remark>(जीव)</remark> <reference>(ठा")],
+    "p159:e7": [("जाय वह <reference>(कर्म)</reference> <reference>(पणण", "जाय वह <remark>(कर्म)</remark> <reference>(पणण")],
+    "p604:e28": [("शरीरवाला <reference>(जीव)</reference>, <reference>(पणण", "शरीरवाला <remark>(जीव)</remark> <reference>(पणण")],
+    "p604:e29": [("शरीरवाला <reference>(जीव)</reference>, <reference>(आचानि", "शरीरवाला <remark>(जीव)</remark> <reference>(आचानि")],
 }
 # Headwords that DDSA misread.  Each stands out of alphabetical order as DDSA has it, and the reading
 # given here restores the order and agrees with the Sanskrit equivalent, the printed forms or the
@@ -1205,6 +1273,7 @@ p50:e38 अदृ>अद्द
 p59:e31 अबं°>अब्°
 p59:e49 अब्भक्खआ>अब्भक्खा
 p60:e37 अब्भिग>अब्भिंग
+p62:e16 अभिअ>अभि
 p63:e7 अभिगन्ह>अभिगिन्ह
 p64:e42 अभिनिबट्ट>अभिनिवट्ट
 p66:e51 अभिसिच>अभिसिंच
@@ -3095,8 +3164,9 @@ def vocabulary(glosses):
 def cited_works(references, catalogue):
     """The abbreviations that citations begin with.
 
-    The printed list of works, of which pages 10-11 are missing, lacks some that are cited
-    hundreds of times (भग, महा, पाअ), so every abbreviation cited more than four times counts.
+    Those of the printed list, and every other word that begins more than four citations: DDSA
+    misreads some abbreviations hundreds of times (पणह for पण्ह).  ``sheth_references.py`` finds the
+    work that is meant.
     """
     cited = collections.Counter()
     for reference in references:
@@ -3581,7 +3651,7 @@ class Parser:
     def is_citation(self, i):
         """A bracket that names a work.  "लव (काल-मान) का एक भेद" has none, though a work is called काल."""
         token = self.tokens[i]
-        return token.kind == "PAR" and self.is_reference(token.text) and not (
+        return token.kind == "PAR" and not token.remark and self.is_reference(token.text) and not (
             self.text(self.after(i)) in POSTPOSITIONS and not re.search("[०-९]", token.text))
 
     def attach_reference(self, text):
@@ -3952,7 +4022,7 @@ class Parser:
                 break
             else:
                 break
-            form.sense = len(self.entry.senses)
+            form.sense = len(self.entry.senses) - 1
             token.role = "form"
             self.entry.forms.append(form)
             group.append(form)
@@ -4243,6 +4313,12 @@ class Parser:
         self.use(start, end, "gloss")
         if not text:
             return
+        if self.last and self.last[0] == "forms" and all(form.label == "स्त्री" for form in self.last[1]):
+            # "इस नाम का एक राजा (…)। स्त्री. °री — अहीरिन (…)": the feminine means something else than its noun, and
+            # the work that follows is cited for it
+            for form in self.last[1]:
+                form.gloss.append(text)
+            return
         self.last = ("gloss", None)
         if self.enumerating and self.kind(start) == "NUM":
             self.sense.enumeration.append(text)
@@ -4260,7 +4336,7 @@ SHAPES = [(label, re.compile(rf"(?:{ending})$")) for label, ending in (
     ("संकृ", "ऊणं?|उआणं?|[िेइए]त्ता(?:णं)?|[िेइए]त्तु|ेप्पिणु|ेविणु"), ("कृ", "णिज्ज|णीअ|णीय|यव्व|अव्व"))]
 
 FINITE = re.compile(
-    r"(?:[इईए]|[ंन]्?ति|ंती|ति|दि|दे|[िे]?सि|से|[ािे]मि|म्मि|म्हि|मो|मु|हि|हु|[ेअ]?ह|उ|तु|न्तु|ज्जा?|ज्जा?सि|"
+    r"(?:[इईए]|[ंन]्?ति|ंती|त्थि|ति|दि|दे|[िे]?सि|से|[ािे]मि|म्मि|म्हि|मो|मु|हि|हु|[ेअ]?ह|उ|तु|न्तु|ज्जा?|ज्जा?सि|"
     r"ज्जए|त्था|त्थ|ंसु|िंसु|सु|ही|ीअ|हीअ|स्सं|हिइ|हिंति|ऊण|ऊणं|उं|त्ता|त्ताणं|त्तु|न्त|ंत|माण|िअ|िय|व्व|णिज्ज)$")
 
 
@@ -4376,6 +4452,8 @@ def tidy(text, hindi=None):
     if hindi is not None:
         text = re.sub(rf"([{DEV}]+)- ([{DEV}]+)", lambda m: join_break(m, hindi), text)
         text = without_false_anusvara(text)
+    text = re.sub(r"\s*-{2,}\s*", " — ", text)  # the long dash of the book
+    text = re.sub(rf"(?<![{DEV}])गु°", "गु०", text)  # गु० for गुजराती: a zero, not the ring of a compound
     text = re.sub(r"\s+([,;:।)\]])", r"\1", text)
     text = re.sub(r"([(\[])\s+", r"\1", text)
     text = re.sub(r"\s+-(?=\S)", "-", text)

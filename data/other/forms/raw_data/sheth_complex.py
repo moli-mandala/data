@@ -54,7 +54,8 @@ def load(name, path):
 
 segment = load("sheth_segment", HERE / "sheth_segment.py")
 etyma = load("sheth_etyma", HERE / "sheth_etyma.py")
-catalogue = load("sheth_sources", ROOT / "sheth_sources.py")
+references_of = load("sheth_references", HERE / "sheth_references.py")
+catalogue = references_of.catalogue
 
 LANGUAGES = {"अप": "Ap", "अशो": "As"}
 DIALECTS = {
@@ -77,9 +78,10 @@ AFORESAID = re.compile(r"(?:.*, )?(?:उक्त|पूर्वोक्त|�
 ORDINALS = {"पहला": 1, "दूसरा": 2, "२रा": 2, "तीसरा": 3, "तिसरा": 3, "३रा": 3}
 BEFORE = {"ऊपर", "पूर्व"}
 # Sanskrit suffixes among the equivalents of °-forms: °त्तण [°त्व] is a derivative, not a compound
-SUFFIXES = set("क त्व ता वत् मत् वती मती तर तम तस् शस् त्र मय मयी म मी मिका ल ीय विन् थ थी त्य कीय सात् "
-               "कृत्वस्".split())
+SUFFIXES = set("क की त्व ता वत् मत् वती मती तर तम तन तस् शस् त्र मय मयी म मी मिका ल लु ीय विन् थ थी त्य कीय "
+               "सात् कृत्वस्".split())
 ADVERBIAL = {"धा", "था", "दा"}  # also roots, as in अंतद्धा [°धा]
+FEMININE = {"नी"}  # आभोगिणी, but सेणाणी 'leader of an army' is a compound
 
 
 def snapshot():
@@ -99,6 +101,20 @@ def unique(items):
     return list(dict.fromkeys(filter(None, items)))
 
 
+def inflection(label):
+    """Tags and name of a cited form: "वकृ", or two labels at once as in "प्रयो. वकृ." (causative present participle)."""
+    *wider, last = label.split()
+    tags, name, _ = segment.PARADIGM_LABELS[last]
+    tags = tags.split()
+    if "भवि" in wider:
+        tags, name = ["fut" if tag == "pres" else tag for tag in tags], name.replace("present", "future")
+    if "कर्म" in wider:
+        tags, name = [*tags, "pass"], name.replace("participle", "passive participle")
+    if "प्रयो" in wider:
+        tags, name = [*tags, "caus"], "causative " + name
+    return " ".join(tags), name
+
+
 def ringed(text):
     """The parser writes the vowel that Sheth prints after the ring (°ाहिव) with a danda."""
     return re.sub(r"°[।|]", "°ा", text)
@@ -109,6 +125,7 @@ class Builder:
 
     def __init__(self, parser, installed, around):
         self.parser = parser
+        self.works = references_of.CitedWorks()
         # article key -> [(row key, native)] of first senses, for compounds printed in an article
         # of their own
         self.first = dict(installed)
@@ -170,7 +187,7 @@ class Builder:
         return keys[at] if at < len(keys) else keys[0]
 
     def tags(self, base, lects, references, key):
-        works, claims = catalogue.reference_tags(references)
+        works, claims = self.works.tags(self.key, references)
         if claims:
             self.claims.append({"entry_key": key, "claims": claims})
         return " ".join(unique([*base, *(DIALECTS.get(lect) for lect in lects), *works]))
@@ -206,6 +223,8 @@ class Builder:
             elif sense.tags and sense.quotes and kept:
                 # "चँवर; स्त्री. 'उवणहाओ बालवीअणो'": an example of the feminine, not another meaning
                 kept[-1][3].append((sense, EXAMPLES[" ".join(sense.tags)]))
+            elif any(form.gloss and entry.senses[form.sense] is sense for form in entry.forms):
+                pass  # "३ स्त्री. °रा विद्या-विशेष": the row of the feminine has this meaning
             elif sense.number or sense.quotes or sense.references:
                 self.skipped.append("sense-without-definition:" + (sense.number or "-"))
         if not kept:
@@ -223,7 +242,7 @@ class Builder:
                 notes += [f"{label}: {segment.quoted(quote)}" for quote in other.quotes]
                 references += other.references
             for form in entry.forms:
-                if not form.native and entry.senses[min(form.sense, len(entry.senses) - 1)] is sense:
+                if not form.native and entry.senses[form.sense] is sense:
                     notes += [self.example(f"{form.label}. {quote}") for quote in form.quotes]
                     references += form.references
             if entry.intro and index == 1:
@@ -326,7 +345,8 @@ class Builder:
         """Whether the element after ° is a suffix ("derived") or a word ("compound")."""
         parts = [part.lstrip("°।") for text in entry.etyma for part in re.split(", ?", text)]
         if parts:
-            suffix = all(part in SUFFIXES or part in ADVERBIAL and "indecl" in entry.tags for part in parts)
+            suffix = all(part in SUFFIXES or part in ADVERBIAL and "indecl" in entry.tags
+                         or part in FEMININE and "f" in entry.tags for part in parts)
             return "derived" if suffix else "compound"
         seen = " ".join(text for text in (*entry.crossreferences, *entry.senses[0].crossreferences))
         for other in self.entries:
@@ -369,6 +389,7 @@ class Builder:
             if same is not form:
                 same.references += form.references
                 same.quotes += form.quotes
+                same.gloss += form.gloss
                 self.skipped.append("repeated-form:" + form.native)
         for index, form in enumerate(merged.values(), 1):
             key = f"{base}:paradigm:{index}"
@@ -376,9 +397,9 @@ class Builder:
             at = next((i for i, native in enumerate(natives) if entry.labels.get(native) == form.lects), 0)
             lemma = segment.romanize(natives[at])
             labels = unique(form.lects) or entry.labels.get(natives[0]) or list(lects)
-            if form.label in segment.PARADIGM_LABELS:
-                tags, name, _ = segment.PARADIGM_LABELS[form.label]
-                printed = f"Printed {name} ({form.label}.) of {lemma}."
+            if form.label.split() and form.label != "स्त्री":
+                tags, name = inflection(form.label)
+                printed = f"Printed {name} ({form.label.replace(' ', '. ')}.) of {lemma}."
                 if f"label-from-ending:{form.native}>{form.label}" in entry.issues:
                     printed = f"Printed form of {lemma}, without a label; its ending is that of the {name}."
             elif form.label == "स्त्री":
@@ -397,7 +418,7 @@ class Builder:
                 at = next((i for i, sense in enumerate(senses, 1) if sense is entry.senses[form.sense]), 1)
                 owner = f"{base}:s{at}:v1"
             self.rows.append([
-                self.language(labels), "", segment.romanize(form.native), "", form.native, "",
+                self.language(labels), "", segment.romanize(form.native), "; ".join(form.gloss), form.native, "",
                 " ".join(filter(None, map(segment.quoted, form.quotes))), self.locator("form " + form.native), "",
                 printed, key, "", "", owner,
                 self.tags([*tags.split(), "derived", "uncertain" if form.doubt else ""], labels,
@@ -429,6 +450,7 @@ def build(articles, workers=4):
     for article in sorted(held, key=lambda article: article["entry_key"] in later):
         audit = builder.article(article, *parsed[article["entry_key"]])
         results[article["entry_key"]] = (audit, builder.rows, builder.sanskrit)
+    builder.works.check(results)
     return [(article, *results[article["entry_key"]]) for article in held]
 
 
