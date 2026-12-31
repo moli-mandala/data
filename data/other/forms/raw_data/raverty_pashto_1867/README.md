@@ -141,6 +141,10 @@ for each; 342 words have one, 18 of them with a rival.
 A link stands on the simplest word: if Cheung quotes a verb that Raverty derives from a noun, it stands on
 the noun.
 
+601 more words were linked afterwards, nearly all of them loans from Indo-Aryan. They follow the links of
+`links.csv` in the etymology sidecar, and the importer keeps them; see the
+[review](../../../../../source_checklists/20261231-origins-review.md).
+
 ## DSAL's text against the print
 
 - **Pashto spellings.** In every headword, form and phrase the consonants of the Pashto spelling were

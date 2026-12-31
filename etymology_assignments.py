@@ -150,6 +150,19 @@ def write_assignments(
     return {path: len(group) for path, group in grouped.items()}
 
 
+def with_later_rows(own: list[dict], sidecar: Path, linked: Iterable[str] = ()) -> list[dict]:
+    """The sidecar rows that an importer makes itself, then those that the file holds for other words.
+
+    Some importers write the sidecar of their source, for links that their CSV cannot hold.  What was
+    added to it later, by hand or by another pass, belongs to words that the importer leaves without a
+    link, and its next run must not lose it.  ``linked`` names the words that the importer links in its
+    CSV.  If it makes a link no longer and has no other for that word, the old row stays: delete it by
+    hand.
+    """
+    done = {row["Form_ID"] for row in own} | set(linked)
+    return own + [row for row in read_assignments([sidecar]) if row["Form_ID"] not in done]
+
+
 # --------------------------------------------------------------------------------- resolver
 
 

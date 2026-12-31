@@ -90,7 +90,8 @@ one language only.
   text.
 - `Etymology` holds the bracket, with its abbreviations written out.
 - The dictionary cites Turner's *Comparative Dictionary* by number once (kandha, 2720), and that is the only
-  link to it here. None has been guessed from the Sanskrit words in brackets.
+  link that the importer makes to it. 28,256 more words were linked afterwards, in the etymology sidecar; see
+  the [review](../../../../../source_checklists/20261231-origins-review.md).
 
 **Keys** are positions: `callewaert2009:p0039:c1:e04` is the fourth entry that begins in column 1 of PDF page
 39; `:s02` its second sub-headword, `:l2` the second word of an entry that lists several homonyms under one
@@ -147,8 +148,8 @@ uv run python data/other/forms/raw_data/callewaert_bhakti_2009/import_source.py 
 
 ## Open questions
 
-- 1,435 rows name a Sanskrit source, and many more a modern Hindi equivalent. These could be matched to
-  Turner's headwords in a separate, reviewed step.
+- About 12,400 words still have no link. Many are learned Sanskrit words that Turner lacks, such as
+  *nāyaka* and *muni*.
 - The 3,394 idioms have definitions in the records and could be installed if the database gets a place for
   phrases.
 - Words quoted from the mixed-language texts could be divided further, for instance by giving the Ādi Granth
