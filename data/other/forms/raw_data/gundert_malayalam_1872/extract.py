@@ -1,0 +1,81 @@
+"""Read the articles out of DSAL's pages of Gundert's Malayalam and English Dictionary."""
+
+from __future__ import annotations
+
+import html
+import re
+import tarfile
+from pathlib import Path
+
+from malayalam import repair
+
+BOX = ("rounded shadow px-4 py-3", "container mb-3 roboto_slab_regular")
+EMPTY = "Please click next to see digital content for this page."      # a page inside an article that ends later
+
+
+def pages(archive: Path):
+    """(page number, text) of every saved page."""
+    with tarfile.open(archive, "r:xz") as handle:
+        for member in sorted(handle, key=lambda item: item.name):
+            if member.isfile() and member.name.endswith(".html"):
+                yield int(Path(member.name).stem), handle.extractfile(member).read().decode("utf-8")
+
+
+def articles(archive: Path) -> dict[tuple[int, int], str]:
+    """(DSAL page, number on that page) → DSAL's markup of the article, from its first headword on."""
+    found = {}
+    for page, text in pages(archive):
+        start = text.index(BOX[0]) + len(BOX[0]) + 2
+        body = text[start:text.index(BOX[1], start)]
+        first, *rest = re.split(r"(?=<hw>)", body)
+        left_over = " ".join(re.sub(r"<[^>]*>?", " ", first).split())
+        if left_over not in ("", EMPTY) or bool(left_over) == bool(rest):
+            raise ValueError(f"page {page} opens with {left_over[:80]!r}")
+        for number, article in enumerate(rest, 1):
+            found[page, number] = article[:article.index("</div>")].strip()
+    return found
+
+
+def simplify(markup: str) -> str:
+    """One line per article: ⟨Malayalam⟩, ⟦romanisation⟧, ¶ before every indented paragraph, plain text for the rest.
+
+    The headword's own romanisation by DSAL is dropped: it was made from the script and breaks on some letters.
+    """
+    head = re.match(r"<hw>(.*?)</hw>", markup, re.S)
+    bold = [html.unescape(b).strip() for b in re.findall(r"<b>(.*?)</b>", head.group(1), re.S)]
+    natives = [b for b in bold[::2] if b != "&"]
+    text = f"⟨{', '.join(natives)}⟩ " + markup[head.end():]
+    text = text.replace('<span class="new_p">', "¶").replace("</span>", "")
+    text = re.sub(r"<m>(.*?)</m>", lambda m: f"⟨{m.group(1)}⟩", text, flags=re.S)
+    text = re.sub(r"<tran>(.*?)</tran>", lambda m: f"⟦{m.group(1)}⟧", text, flags=re.S)
+    text = re.sub(r"</?(?:i|b|sup)>", "", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"⟨([^⟩]*)⟩", lambda m: malayalam(m.group(1)), text)
+    parts = re.split(r"(⟨[^⟩]*⟩|⟦[^⟧]*⟧)", text)
+    parts[::2] = [english(part) for part in parts[::2]]
+    return re.sub(r" {2,}", " ", "".join(parts)).strip()
+
+
+# Slips that DSAL's typists make again and again in Gundert's English and in his abbreviations.
+TYPED = [(re.compile(pattern), right) for pattern, right in (
+    (r"\bV ?l\.", "V1."), (r"\bp1\.", "pl."), (r"\bfoil\.", "foll."), (r"\bObi\.", "Obl."), (r"\bTM\.", "T. M."), (r"\bN\.? ?p[rn]\.", "N. pr."),
+    (r"\b(So|No) M\.", r"\1. M."), (r"\ba ([MTC])\.", r"a\1."), (r"(?<=\s)([A-Z][a-z]?)\.(?=(?:a?[A-Z][a-z]?|Tdbh)\.)", r"\1. "),
+    (r"(?<=\.)(?=(?:a[MTC]|[TMCS]|T[eu])\.)", " "), (r"\bf\. ?i\.", "f. i."), (r"\bi\. ?q\.", "i. q."), (r"\bq\. ?v\.", "q. v."), (r"\baiso\b", "also"), (r"\btho\b", "the"),
+    (r"(?:(?<=[\s.;)—])|^)l\.(?=\s?(?:[A-Z(—]|$|to |the |a |an ))", "1."), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
+    (r"\bC\. V\.", "CV."), (r"\bo\. ([ran])\.", r"v. \1."), (r"\bv\.([an])\.", r"v. \1."), (r"\b(a|n)\.v\.", r"\1. v."),
+)]
+
+
+def english(text: str) -> str:
+    for pattern, right in TYPED:
+        text = pattern.sub(right, text)
+    return text
+
+
+def malayalam(text: str) -> str:
+    """Repair one stretch of Malayalam; blanks at its ends move outside."""
+    inner = repair(text.strip())
+    if not inner:
+        return " "
+    return (" " if text[:1].isspace() else "") + f"⟨{inner}⟩" + (" " if text[-1:].isspace() else "")
