@@ -40,6 +40,15 @@ def direct_claim(rec,cc,valid):
  if re.search(r'[^\s\d.,;:()/*-]',front):return None
  return {'target':pid,'position':rel.start(),'printed':rel[1],'kind':'borrowed' if re.search(r'\bborrow(?:ed|ing)\b',prefix,re.I) else 'reflex'}
 
+# Several sources have a dialect of the same name. Zoller's words are filed under these.
+DIALECTS={('Bur','Hunza'):'dialect:Bur:HKAT-bsk_h:Hunza',('Bur','Nagar'):'dialect:Bur:HKAT-bsk_n:Nagar',
+ ('N','Western'):'dialect:N:zoller-n-western:Western',('Oss','Digor'):'dialect:Oss:zoller-oss-digor:Digor'}
+# Zoller names a CDIAL number for these too, but they have never been linked. All look right except
+# the last one: there the number belongs to ārdrá-, while Zoller derives the word from *vyārdra-.
+UNLINKED=('zoller2023:18.1:p533:108:','zoller2023:18.1:p573:414:','zoller2023:18.1:p602:597:','zoller2023:18.1:p608:633:',
+ 'zoller2023:18.1:p621:733:','zoller2023:18.1:p640:862:','zoller2023:18.1:p693:1266:','zoller2023:18.1:p714:1457:',
+ 'zoller2023:18.1:p723:1495:','zoller2023:footnote:p573:68:','zoller2023:18.1:p673:1126:span3:')
+
 def build():
  records=load_records();mapping=json.loads((RAW/'language-map-proposed.json').read_text())
  registry={r['ID']:r for r in csv.DictReader((ROOT/'cldf/languages.csv').open())};registry.update(json.loads((RAW/'new-languages-proposed.json').read_text()))
@@ -50,6 +59,11 @@ def build():
  proposed_dialects={}
  def dialect_tag(lang,name):
   if not name:return ''
+  if (lang,name) in DIALECTS:
+   tag=DIALECTS[lang,name]
+   for d in dialects:
+    if d['Tag']==tag and d['ID'].startswith('zoller-'):proposed_dialects[d['ID']]=d
+   return tag
   existing=dialect_by_name[(lang,norm(name))]
   if len(existing)==1:
    if existing[0]['ID'].startswith('zoller-'):proposed_dialects[existing[0]['ID']]=existing[0]
@@ -60,7 +74,8 @@ def build():
   tag=f'dialect:{lang}:{key}:{quote(name)}'
   proposed_dialects[key]={'ID':key,'Tag':tag,'Language_ID':lang,'Source_Language_ID':f'Zoller2023:{name}','Name':name,'Glottocode':'bang1335' if name=='Bangani' else '', 'Latitude':'','Longitude':'','Clade':registry[lang]['Clade'],'Location':f"{name}; source variety identified by Zoller 2023, pp. XIII–XIX; exact field locality coordinates not supplied",'Quality':''}
   return tag
- valid={r['ID'] for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['Status']=='entry'}
+ # Every CDIAL headword, also one that is itself linked to an older word (its Status is then not "entry").
+ valid={r['ID'] for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['Language_ID']=='Indo-Aryan' and r['ID'][0].isdigit()}
  rows=[];audits=[];recordaudit=[]
  for rec in records:
   cc=candidates(rec);claim=direct_claim(rec,cc,valid)
@@ -93,7 +108,7 @@ def build():
      if dt:tags.append(dt)
      gloss=c['gloss'];gloss=re.sub(r'(\w)-\s+(\w)',r'\1-\2',gloss)
      param='';cog='';link_status='unlinked-source-analysis'
-     if claim and c['span'][1]<=claim['position']:
+     if claim and c['span'][1]<=claim['position'] and not (c['key']+':').startswith(UNLINKED):
       # IA targets cannot silently turn cross-family parallels into inheritance.
       ia_clades={'W. Pahari','C. Pahari','E. Pahari','Eastern','Bihari','Rajasthanic','Migratory','Kohistani','Shinaic','Sindhic','Lahndic','W. Hindi','Kunar','Kashmiric','Gujaratic','E. Hindi','Marathi-Konkani','Insular','Punjabic','Halbic','Chitrali','Pashai','Bhil','MIA','Early NIA'}
       clade=registry[lang]['Clade']

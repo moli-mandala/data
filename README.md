@@ -82,6 +82,11 @@ unified `Origin_ID` graph so borrowings and redirected entries are aligned to th
 application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs each lect's ordered sound-change chain
 (`sound_changes/`) on the CDIAL headword and writes the resulting rule-labelled alignment and derivation trace.
 
+The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
+[Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
+rebuilt tables as a pull request that says what changed. Each rebuild keeps about 510 MB of the 10 GB of Git LFS
+storage that GitHub's free plan includes, for good, so merge all sources that belong together first.
+
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
@@ -148,6 +153,12 @@ DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDI
 that DEDR names as its donor, that donor is in the same donor file. If DEDR only calls the loan
 probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
 all the same, and it gets the tag `uncertain`.
+
+Some lists only mark a word as a loan from Indo-Aryan and do not name the source word: DravLex, Ali
+and Kobayashi's Brahui vocabulary and several tables of numerals. Where Turner has the source word,
+a `borrowed` row in the list's etymology sidecar links the word to it, and the note says how the
+list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
+through Persian, Arabic, Balochi or English, or are compounds.
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
@@ -279,6 +290,13 @@ but links the word as inherited, because the arrow often belongs to another word
 words that it does apply to were read one by one and are `borrowed` rows in `data/cdial/etymologies.csv`,
 quoting Turner; `Status=uncertain` marks those that he questions ("← H.?", "prob. ← Sk.").
 
+Survey word lists (SIL's and similar ones) give no origins, so their words were linked to CDIAL by meaning and
+shape, and learned loans such as Hindi *nadī* 'river' were filed as inherited. A survey word is `borrowed` from
+its CDIAL entry when it keeps a sound that the inherited words of that entry have lost or changed: a single stop
+between vowels (*nadī* beside Pk. *ṇaī*, H. *naī*), an unassimilated cluster (*sarp* beside *sāp*), or *kh* for
+*ṣ* (*barkhā*). The note of each row in the source's sidecar names that sound. Words for which this does not
+decide, such as *mukh* 'mouth' (CDIAL 10158, 10174), stay `reflex`.
+
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
 legacy numbers require an explicit reviewed row in `data/cross-family-comparison-overrides.csv`.
@@ -361,10 +379,12 @@ states that scanning was done with the author's permission but gives no explicit
 retrostandardization of Grierson's 1928 *Linguistic Survey of India: Comparative Vocabulary*
 into `data/other/forms/20260813-grierson-lsi.csv`. Historical source varieties are retained as
 `LSI-` aliases in `cldf/dialects.csv`, normalized onto existing Jambu parent languages during the
-build, and tagged with their exact LSI lect label. The current mapping admits 28,552 forms from
-153 varieties; unmatched comparative controls and distinct languages with no existing parent are
+build, and tagged with their exact LSI lect label. The current mapping admits 28,553 forms from
+154 varieties; unmatched comparative controls and distinct languages with no existing parent are
 documented in `data/other/forms/raw_data/20260813-grierson-lsi-audit.csv` rather than forced into
-an inappropriate language. Forms are unetymologised, carry immutable upstream keys, and cite the
+an inappropriate language. The Survey's "Gadabā" is not the Dravidian Gadaba: the volume runs a
+Gutob list from Bastar and a Gorum list from Vizagapatam together, and the importer separates them
+as volume iv prints them. Forms are unetymologised, carry immutable upstream keys, and cite the
 printed page range plus upstream form and concept IDs. Upstream Glottolog-derived coordinates are
 retained as dialect metadata with an explicit warning that they are not historical survey sites.
 The build converts the upstream CLTS segmentation to Jambu house transcription for the displayed
@@ -1071,6 +1091,22 @@ as second proposals). Verbs and nouns of the Wiktionary layer that are formed fr
 to it with a `derived` link. The decisions are the tables in
 `data/other/params/raw_data/piir_links_2026/`, and its `build.py` writes everything else.
 
+#### Raverty's Pashto dictionary (1867)
+
+`data/other/forms/20261231-raverty-pashto.csv` has 15,325 rows from the 10,584 headwords of H. G.
+Raverty's *Dictionary of the Puk'hto, Pus'hto, or Language of the Afghans* (second edition). The text
+is the digital edition of the Digital South Asia Library, used with permission via the SARVA project.
+Its Pashto spelling was compared with the romanisation throughout, and 591 repairs, most of them read
+on the page images, are listed in `corrections.csv`. Plurals, feminines and verb forms that follow a rule
+have no row; the audit lists them. Phrases are entry texts. The labels W. and E. are the dialects
+`raverty-western` and `raverty-eastern`, and his nine declensions the tags `Pashto-noun-class-1` to
+`-9`. The letter in the margin that names a word's origin gives the loan tags, except HI (found in Urdu
+as well as in Pashto). 342 words are linked: to the Proto-Iranian roots under which Cheung quotes them, to
+the CDIAL entries in which Turner names them as loans, or to a Sanskrit word that Raverty names. Regenerate
+with `make ingest SOURCE=20261231-raverty-pashto`. See the
+[package notes](data/other/forms/raw_data/raverty_pashto_1867/README.md) and the
+[review](source_checklists/20261231-raverty-pashto-review.md).
+
 #### DBIA
 
 `data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian
@@ -1094,9 +1130,12 @@ Gutob and Remo; Asuri, Birhor, and Turi are independently registered languages. 
 no locality or dialect field, so no site distinction is invented.
 
 Pinnow's 553 source set labels are preserved on every record. Proto-Munda linkage is deliberately
-narrower: a form is attached to a Rau etymon only when Rau's 2019 table prints the same Pinnow set
-number. Duplicate Rau cross-references (`V3`, `V278`) are disambiguated only where the source form
-or gloss uniquely selects a branch; three mixed hill/forest alternants remain unlinked. The
+narrower: this importer attaches a form to a Rau etymon only when Rau's 2019 table prints the same
+Pinnow set number. Three numbers that Rau misprints (`V315` for `V314` 'fowl', `V190` for `V189`
+'wipe', and `K508`) are corrected in `RAU_CORRECTIONS`. Duplicate Rau cross-references (`V3`,
+`V278`) are disambiguated only where the source form or gloss uniquely selects a branch; three
+mixed hill/forest alternants remain unlinked. Pinnow's other sets are linked through Stampe's
+"Munda Etyma" (below). The
 identity profile `conversion/pinnow-munda.txt` preserves the Unicode source transcription in both
 display and `Phonemic`. The complete per-variant audit, deterministic 20-record review sample, and
 manifest sit beside the importer; `--offline --install` rebuilds from that checked-in audit.
@@ -1109,11 +1148,11 @@ alternants yields 920 parameters and 2,919 form rows without OCR. Proto-Kherwari
 Pre-Mundari are registered as historical/reconstructed Munda stages without invented
 Glottocodes or coordinates.
 
-Reflex alignment requires a shared source locator and gloss. Eleven damaged locator
+Reflex alignment requires a shared source locator and gloss. Nine damaged locator
 matches are recovered only where the exact gloss selects one reconstruction, and two
 further shifted records have uniquely compatible forms and meanings recorded explicitly
-in the audit. Three comparison records lacking any source reconstruction remain installed
-and unlinked. Slash alternatives and optional segments are preserved as printed; the
+in the audit. Five comparison records lack a reconstruction in SEAlang's copy and are
+installed without a link; Stampe's "Munda Etyma" (below) has it for four of them. Slash alternatives and optional segments are preserved as printed; the
 identity profile `conversion/munda-proto-kherwarian.txt` checks the complete Unicode
 inventory. A full audit, deterministic 20-record sample, manifest, and offline rebuild are
 checked in beside the importer.
@@ -1209,7 +1248,23 @@ A word is linked to an etymon only where a source names the connection, and
 `munda_batch_2026/links.tsv` lists every such link with its evidence. 116 records are the very
 words that Rau 2019 cites from Peterson and the archive; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
-Munda 1968. Everything else is unlinked.
+Munda 1968. The importers link nothing else; the next package does.
+
+`data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
+from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
+and Munda 1968, and `sets.tsv`, which says what each of its 1,184 sets stands for in Jambu: a
+Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry of
+`data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
+a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
+common. A word of a Kherwarian language may also match the word that a set cites from another one.
+Similar sound alone never links a word. 13,820 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them.
+
+260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
+entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
+proto-form. Two more entries are Proto-Kherwarian forms that SEAlang's copy of Munda 1968 lacks. The
+links stand in the etymology sidecars of the words' sources, and each cites its set. After a new Munda
+source has been built, `link.py` finds its links too; the package README says how.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
@@ -1491,6 +1546,8 @@ browser database.
 The Kannada–English Etymological Dictionary (2018 second / first electronic edition, CC BY-NC 4.0) is imported from the canonical ILCAA PDF using glyph IDs and page/font structure, not OCR. Its 28,797 anchors yield 31,250 lexical units plus separately keyed printed variants, paradigms and donors. Native spelling, romanization and IPA remain distinct. Arsenault and Abraham’s Muduga author-preprint Tables 3–19 and glossed prose contribute 91 examples and 18 phonetic realizations (109 rows); the underlying 1,100-word field corpus is not included. The preprint was available as indexed text rather than a downloadable PDF.
 
 Reproduce with `uv run python data/other/forms/raw_data/keed_2018.py --install` and `uv run python data/other/forms/raw_data/muduga_2022.py --install`. The sibling directories contain pinned evidence, complete coverage/record audits and reference/dialect maps. Installed files are `20260912-keed.csv` and `20260912-muduga.csv`. Only source-supported, validated DEDR/CDIAL links and explicit donor/variant/derivation relations are accepted; uncertain or unavailable references remain visible. See [the full review](source_checklists/20260912-keed-muduga-review.md) for transcription, exclusions, unresolved cases and validation.
+
+KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
 
 ## Turner's Nepali dictionary (31 December 2026)
 

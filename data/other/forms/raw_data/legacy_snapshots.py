@@ -64,6 +64,11 @@ SPECS = {
 }
 
 
+# Later replaced by an import of the whole source, which keeps the snapshot's entry keys. The
+# snapshot stays as evidence; installing it again would delete the newer rows.
+SUPERSEDED = {"20220913-kholosi": "data/other/forms/raw_data/kholosi_2021"}
+
+
 def snapshot_rows(spec: Spec) -> list[list[str]]:
     payload = spec.snapshot.read_bytes()
     digest = hashlib.sha256(payload).hexdigest()
@@ -126,11 +131,19 @@ def atomic_write(path: Path, payload: bytes) -> None:
 def process(spec: Spec, *, install: bool, check: bool) -> None:
     installed = csv_bytes(rich_rows(spec))
     audit = audit_bytes(spec)
+    superseded = SUPERSEDED.get(spec.unit_id)
     if install:
+        if superseded:
+            raise ValueError(f"{spec.unit_id} is now imported by {superseded}")
         atomic_write(spec.installed, installed)
         atomic_write(spec.audit, audit)
     elif check:
-        if spec.installed.read_bytes() != installed:
+        if superseded:
+            with spec.installed.open(encoding="utf-8", newline="") as stream:
+                present = {row[10] for row in csv.reader(stream)}
+            if not {row[10] for row in rich_rows(spec)} <= present:
+                raise ValueError(f"entry keys of the snapshot are missing from {spec.unit_id}")
+        elif spec.installed.read_bytes() != installed:
             raise ValueError(f"stale installed file for {spec.unit_id}; rerun with --install")
         if not spec.audit.exists() or spec.audit.read_bytes() != audit:
             raise ValueError(f"stale audit for {spec.unit_id}; rerun with --install")

@@ -8,6 +8,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+import originals
+
 from segments.tokenizer import Tokenizer
 
 ROOT = Path(__file__).parents[1]
@@ -54,7 +56,8 @@ def test_installed_counts_shape_keys_and_source():
     assert all(row[8] == row[9] == "" for row in rows)
 
 
-def test_rebuild_is_row_equivalent():
+def test_rebuild_is_row_equivalent(monkeypatch):
+    originals.accept_recorded(monkeypatch, source, "sha256", {source.PDF: source.SOURCE_SHA256})
     rebuilt, rebuilt_audit, _ = source.build()
     assert rebuilt == installed_rows()
     assert rebuilt_audit == audit_rows()

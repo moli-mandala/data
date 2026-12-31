@@ -15,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 import make_cldf
+from etymology_assignments import read_assignments
 
 ROOT = Path(__file__).resolve().parent
 ADAPTER_PATH = ROOT / "data/other/forms/raw_data/integrate_manual_surveys_2026.py"
@@ -69,6 +70,11 @@ def verify():
                 if r["Source_Key"] in expected and r["Status"] == "active"}
     assert registry == set(key_ids.items()), "Persistent identity registry mismatch"
     edges = [r for r in rows("cldf/edges.csv") if r["Child_ID"] in ids]
+    actual_edges = {(e["Child_ID"], e["Parent_ID"], e["Kind"], e["Rank"]) for e in edges}
+    assert len(edges) == len(actual_edges), "Duplicate edges"
+    # The surveys name no etyma; a link beyond their own variants comes from a reviewed sidecar.
+    reviewed = {(r["Form_ID"], r["Etymon_ID"], r["Kind"], r["Rank"]) for r in read_assignments()}
+    linked = {child for child, _, _, _ in actual_edges}
     expected_edges = set()
     for key, (name, raw) in expected.items():
         row = compiled[key_ids[key]]
@@ -80,10 +86,9 @@ def verify():
         assert "�" not in row["Form"] and row["Form"].strip()
         if raw.variant_of_key:
             expected_edges.add((row["ID"], key_ids[raw.variant_of_key], "variant", "1"))
-        assert row["Status"] == ("" if raw.variant_of_key else "unlinked"), (key, "status")
-    actual_edges = {(e["Child_ID"], e["Parent_ID"], e["Kind"], e["Rank"]) for e in edges}
-    assert len(edges) == len(actual_edges) == 46
-    assert actual_edges == expected_edges, "Variant or ancestry graph mismatch"
+        assert row["Status"] == ("" if row["ID"] in linked else "unlinked"), (key, "status")
+    assert len(expected_edges) == 46
+    assert actual_edges - reviewed == expected_edges, "Variant or ancestry graph mismatch"
     concepts = Counter(r["Form_ID"] for r in rows("cldf/form_concepts.csv") if r["Form_ID"] in ids)
     alignments = Counter(r["Form_ID"] for r in rows("cldf/alignments.csv") if r["Form_ID"] in ids)
     paths = inputs + ["cldf/" + p for p in ["forms.csv", "edges.csv", "form-source-keys.csv",
@@ -102,7 +107,8 @@ def verify():
             "nodes_with_alignments": sum(key_ids[k] in alignments for k in keys),
             "representative": {"entry_key": min(keys), "form_id": key_ids[min(keys)]},
         } for name, keys in source_keys.items()},
-        "variant_edges": len(edges), "conversion_errors": 0,
+        "variant_edges": len(expected_edges), "reviewed_edges": len(edges) - len(expected_edges),
+        "conversion_errors": 0,
         "sha256": {p: sha256(p) for p in paths},
         "deferred": ["New full build prohibited by user", "Full suite requires suitable authorized runner",
                      "Global retrospective manifest regeneration", "Browser refresh prohibited; browser QA not run"],

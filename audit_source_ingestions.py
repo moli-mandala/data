@@ -36,6 +36,9 @@ ROOT = Path(__file__).resolve().parent
 MASTER = ROOT / "SOURCE_INGESTION_CHECKLIST.md"
 OUTPUT_DIR = ROOT / "source_checklists"
 MANIFEST = OUTPUT_DIR / "manifest.json"
+# A list of every installed row, 62 MB. Git has the rows themselves, so a new version is not kept
+# with each rebuild: the committed file is the one of September 2026, `--records` writes today's,
+# and tests/test_source_checklists.py checks today's rows without writing them.
 INSTALLED_RECORD_AUDIT = OUTPUT_DIR / "installed-record-audit.csv.gz"
 
 CORE_INPUTS = (
@@ -2792,7 +2795,15 @@ def infer_profiles(path: Path, uid: str, rows: list[list[str]]) -> list[str]:
         source = row[7].split(";", 1)[0].split("[", 1)[0]
         rule = meta.transcription_rule(source, path, row[0])
         if not rule:
-            unmatched = True
+            # A rule for certain languages says in the file's settings which rows stay unconverted.
+            settings = meta.file_paths.get(meta.stem_for(path))
+            if settings and any(
+                scoped.get("languages") or scoped.get("exclude_languages")
+                for scoped in meta.transcription_rules(source, path)
+            ):
+                routes.add(str(settings.relative_to(ROOT)))
+            else:
+                unmatched = True
             continue
         matched = True
         profile = rule.get("profile")
@@ -3258,7 +3269,6 @@ def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
     outputs[MANIFEST] = (
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ).encode("utf-8")
-    outputs[INSTALLED_RECORD_AUDIT] = render_installed_record_audit(units)
     return units, outputs
 
 
@@ -3287,8 +3297,11 @@ def check_outputs(outputs: dict[Path, bytes]) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if generated reviews are stale")
+    parser.add_argument("--records", action="store_true", help="also write the list of every installed row")
     args = parser.parse_args()
     units, outputs = expected_outputs()
+    if args.records:
+        outputs[INSTALLED_RECORD_AUDIT] = render_installed_record_audit(units)
     if args.check:
         problems = check_outputs(outputs)
         if problems:

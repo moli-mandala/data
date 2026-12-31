@@ -9,6 +9,7 @@ from pathlib import Path
 
 from segments import Tokenizer
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
+import compiled as tables
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('perder_dameli_2013',ROOT/'data/other/forms/raw_data/perder_dameli_2013.py')
@@ -181,8 +182,7 @@ def test_fresh_visual_sample_has_no_material_errors(tmp_path):
 
 def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
     rows={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open())}
-    aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader((ROOT/'cldf/form-id-aliases.csv').open())}
-    keys={r['Source_Key']:aliases.get(r['Legacy_ID'],r['Legacy_ID']) for r in csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()) if r['Source_Key'].startswith(source.SOURCE_ID+':')}
+    keys={key:form_id for key,form_id in tables.form_ids().items() if key.startswith(source.SOURCE_ID+':')}
     assert set(keys)==set(BY_KEY)
     for key,r in BY_KEY.items():
         compiled=rows[keys[key]]
@@ -207,6 +207,10 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
         kind='component' if len(parents)>1 else 'derived'
         for parent in parents:
             expected.add((keys[parent],kind,'1'))
+        # Links that later curation added to a word that the source leaves without an etymon.
+        curated={(parent,kind,'1') for parent,kind in tables.curated_links(keys[key])}
+        assert not r['Parameter_ID'] or curated<=expected,(key,curated)
+        expected|=curated
         assert actual==expected,(key,actual,expected)
         if not expected:
             assert rows[keys[key]]['Status']=='unlinked'

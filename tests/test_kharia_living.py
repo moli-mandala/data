@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import unicodedata
 
+from etymology_assignments import read_assignments
 from make_cldf import parse_file
 from segments.tokenizer import Tokenizer
 
@@ -117,7 +118,9 @@ def test_compiled_source_identity_and_variant_graph():
     expected = {(identities[key], identities[row[11]], 'variant', '1')
                 for key, row in raw.items() if row[11]}
     assert len(expected) == 68
-    assert actual == expected
+    # The dictionary names no etyma itself; every other link is one of the reviewed sidecar's.
+    reviewed = {(r['Form_ID'], r['Etymon_ID'], r['Kind'], r['Rank']) for r in read_assignments()}
+    assert actual - reviewed == expected
     references = list(csv.DictReader((ROOT/'cldf/references.csv').open()))
     assert any(r['ID'] == 'living-kharia2026' for r in references)
 

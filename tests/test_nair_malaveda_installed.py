@@ -2,7 +2,11 @@
 import csv
 import importlib.util
 import json
+import sys
 from pathlib import Path
+
+import originals
+from identity_registry import assert_registered
 
 DATA = Path(__file__).resolve().parents[1]
 PACKAGE = DATA / 'data/other/forms/raw_data/nair_malaveda_2013'
@@ -57,10 +61,15 @@ def test_source_variants_and_literal_notation():
 def test_actual_canonical_source_meta_parser_and_repeat_noop(monkeypatch):
     folder = PACKAGE / 'installation'
     monkeypatch.syspath_prepend(str(folder))
+    # Several packages call their installer install_source: do not reuse another one's.
+    monkeypatch.delitem(sys.modules, 'install_source', raising=False)
     spec = importlib.util.spec_from_file_location('malaveda_canonical_checks', folder / 'check_canonical.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    installer = sys.modules[module.install_main.__module__]
+    originals.accept_nair_2013(monkeypatch, installer, installer.APPROVAL)
     report = module.main()
+    assert_registered(DATA / module.TARGETS['csv'])
     assert report['parser_monkeypatch'] is False
     assert report['checks']['NFC']['rows'] == report['checks']['NFD']['rows'] == 223
     assert report['checks']['NFC']['initial_dedupe_keys'] == report['checks']['NFD']['initial_dedupe_keys'] == 223

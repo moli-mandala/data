@@ -111,7 +111,8 @@ def test_source_owned_links_do_not_depend_on_duplicate_overlay_rows():
         }
     conflicts = []
     for row in assignments:
-        if not citation_keys(forms[row["Form_ID"]].get("Source", "")) & source_owned:
+        # A sidecar may name a word of a new source that the committed tables do not have yet.
+        if not citation_keys(forms.get(row["Form_ID"], {}).get("Source", "")) & source_owned:
             continue
         owned = source_links.get(identity.get(row["Form_ID"]), set())
         if owned and row["Etymon_ID"] not in owned and not any(

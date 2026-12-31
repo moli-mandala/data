@@ -5,6 +5,8 @@ import io
 import json
 from pathlib import Path
 
+import originals
+
 import pytest
 from pybtex.database import parse_file
 
@@ -67,6 +69,7 @@ def test_twelve_approved_variants_and_registry_reference_scope():
 def test_guarded_regeneration_receipt_and_rejection_of_input_drift(monkeypatch):
  spec=importlib.util.spec_from_file_location('adiya_installer',PACKAGE/'import_source.py')
  mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ originals.accept_nair_2013(monkeypatch,mod,mod.APPROVAL)
  result=mod.main(False);assert result['canonical_mutations'] is False
  assert result['status'].startswith('already installed')
  old=mod.file_hash

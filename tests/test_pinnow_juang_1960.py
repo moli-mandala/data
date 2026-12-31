@@ -5,6 +5,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import compiled
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "data/other/forms/raw_data/pinnow_juang_1960.py"
@@ -133,29 +135,16 @@ def test_manifest_profile_sample_and_offline_rebuild():
 
 
 def test_compiled_rows_survive_when_current_cldf_is_built():
-    path = ROOT / "cldf/forms.csv"
-    if not path.exists():
-        return
-    with path.open(encoding="utf-8", newline="") as handle:
-        all_rows = list(csv.DictReader(handle))
-    if "Entry_Key" in (all_rows[0] if all_rows else {}):
-        rows = [r for r in all_rows if r.get("Entry_Key", "").startswith(source.SOURCE_KEY + ":")]
-        linked = sum(bool(row["Parameter_ID"]) for row in rows)
-    else:
-        compiled = {row["ID"]: row for row in all_rows}
-        with (ROOT / "cldf/form-source-keys.csv").open(encoding="utf-8", newline="") as handle:
-            key_rows = [
-                row for row in csv.DictReader(handle)
-                if row["Source_Key"].startswith(source.SOURCE_KEY + ":")
-            ]
-        ids = {row["Legacy_ID"] for row in key_rows}
-        rows = [compiled[form_id] for form_id in ids]
-        linked = sum(bool(__import__("re").match(r"m\d+-", form_id)) for form_id in ids)
-    if not rows:
-        return
-    assert len(rows) == 1818
-    assert {row["Language_ID"] for row in rows} == {"ju"}
-    assert linked == 72
+    given = {row[10]: row for row in installed_rows()}
+    built = compiled.by_entry_key(given)
+    assert len(built) == 1818
+    assert {row["Language_ID"] for row in built.values()} == {"ju"}
+    with_etymon = {key for key, row in given.items() if row[1]}
+    assert len(with_etymon) == 72
+    assert all(built[key]["Status"] == "" for key in with_etymon)
+    compiled.assert_linked_only_by_curation(
+        [row for key, row in built.items() if key not in with_etymon], own=built.values()
+    )
 
 
 SOURCE_KEY = source.SOURCE_KEY

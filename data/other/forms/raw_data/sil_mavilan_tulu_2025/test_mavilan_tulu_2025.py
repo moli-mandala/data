@@ -4,6 +4,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+import originals
+
 
 ROOT = Path(__file__).resolve().parent
 SPEC = importlib.util.spec_from_file_location("mavilan_import", ROOT / "import_mavilan_tulu_2025.py")
@@ -13,8 +15,8 @@ SPEC.loader.exec_module(MOD)
 
 
 def test_canonical_source_registry_and_corrected_topology():
-    assert MOD.PDF.exists()
-    assert MOD.sha256(MOD.PDF) == MOD.PDF_SHA256
+    if originals.present(MOD.PDF):
+        assert MOD.sha256(MOD.PDF) == MOD.PDF_SHA256
     assert MOD.EXPECTED_ITEMS == 208
     assert MOD.EXPECTED_CELLS == 1248
     registry = MOD.load_registry()

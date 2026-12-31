@@ -1,5 +1,6 @@
 """Actual installed Naiki routing and source identity; no compiled build."""
 import csv,hashlib,io,json
+from identity_registry import assert_registered
 from pathlib import Path
 import make_cldf,make_refs,pybtex
 from pybtex.database import parse_file
@@ -30,5 +31,4 @@ def test_exact_installed_profile_dialect_reference_and_identity():
  formatted=pybtex.PybtexEngine().format_from_string(source.to_string('bibtex'),'plain',output_backend='markdown')
  assert '1906' in formatted and 'Grierson' in formatted
  assert 'seven complete source blocks' in source.fields['included']
- receipt=json.loads((P/'installation-report-20260927.json').read_text())
- assert hashlib.sha256((ROOT/'data/form-identities.csv').read_bytes()).hexdigest()==receipt['durable_identity_sha256_unchanged']
+ assert_registered(ROOT/'data/other/forms/20260927-grierson-naiki.csv')

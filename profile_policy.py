@@ -218,6 +218,7 @@ SCHWA = {
     "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
+    "raverty-pashto",
 }
 # Scholarly Munda transcriptions where ʌ is a distinct phoneme (Zide's Sora), kept as is.
 KEEP_WEDGE = {"zide-sora-juray", "pinnow-munda"}
@@ -277,6 +278,22 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # Ghatage's ċ occurs only in two OCR-garbled cells (Konkani pərvu:ċč); left for source review.
         ("ghatage-western", "ċ")}
 
+# Rules that break the policy in profiles that were approved with their source package. The package
+# pins the profile by checksum, so a change needs a new approval there.
+# Meant to keep the source's own letters (see the packages' reviews and READMEs):
+APPROVED = {
+    "kera-mundari-living-literal": {"w", "ɖ", "ɲ", "ɳ", "ɽ", "ʈ"},
+    "peterson-turi-historical": {"ɽ", "ʈ"},
+    "sil-koya-literal": {"w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ"},
+    "sil-koya-narrative": {"w"},
+    # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, Kholosi ġ is
+    # not written ɣ, and the Kurux and Turi grammars keep IPA vowels and consonants.
+    "birhor-living": {"ʰ"},
+    "kholosi-source": {"ġ"},
+    "kurux-nepal-whole-phonetic": {"ĩ", "i", "ɭ", "ɲ", "ʊ", "ʋ", "ɛ̃ː", "ɑ̃ː", "ɪː"},
+    "peterson-turi-grammar": {"ə", "ʌ"},
+}
+
 # Marathi sources that write the dental affricates as c/j against palatal č/ǰ (SDML's stated
 # convention; Ghatage's survey vocabularies): the dental pair is the house ʦ/ʣ, so the contrast
 # survives in house letters instead of collapsing onto c/j.
@@ -317,6 +334,10 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
+
+# Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
+# shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
+OVERRIDES["raverty-pashto"] = {"æ": "ə"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
@@ -534,6 +555,8 @@ def audit(inv: dict) -> dict[str, list[tuple[str, str, str]]]:
             for mark in sorted(inv[path.stem]["marks"]):
                 if nfc(base + mark) not in have and base.strip() and ud.category(base[0]) == "Ll" and nfc(letter) in have:
                     out.append((base + mark, "(missing)", ""))
+        approved = {nfc(g) for g in APPROVED.get(path.stem, ())}
+        out = [finding for finding in out if nfc(finding[0]) not in approved]
         if out:
             findings[path.stem] = out
     return findings
