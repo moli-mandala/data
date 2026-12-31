@@ -42,7 +42,9 @@ def test_laws_can_be_told_apart_and_belong_to_known_languages(path):
         assert {word.lstrip("-") for word in languages.split()} <= known, id_
     for id_, _, _, kind, _, place in irregular:
         assert kind in KINDS, id_
-        assert re.fullmatch(r"(before|after|instead of) \S+", place) and place.split()[-1] in ids, id_
+        assert re.fullmatch(r"(before|after|instead of) \S+(, \S+)*", place), id_
+        named = set(re.sub(r"^(before|after|instead of) ", "", place).split(", "))
+        assert named <= {law[0] for law in laws}, id_
 
 
 def test_every_reason_names_a_word_and_a_kind():
