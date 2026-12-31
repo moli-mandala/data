@@ -1814,6 +1814,25 @@ the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) a
 [Grierson](data/other/forms/raw_data/grierson_bihar_1885/README.md) and the
 [review](source_checklists/20261231-jukes-bihar-review.md).
 
+## *Candrakānta Abhidhāna*, the Assamese dictionary (31 December 2026)
+
+`data/other/forms/20261231-candrakanta-assamese.csv` has the whole of the *Candrakānta Abhidhāna*
+(3rd edition, 1987), read from the digital edition of Digital Dictionaries of South Asia: 36,873 rows
+from 26,659 articles, with the printed Assamese script. The dictionary explains its words in Assamese
+and only some of them in English too. 6,632 meanings were translated by Claude, the note on the word
+says so, and the Assamese stands in the entry text. DSAL's text types ব for ৱ and has many slips; the
+repairs are listed in the package. No scan of the book is online, so they rest on the text itself and
+on other Assamese dictionaries.
+
+5,933 words stand under or are borrowed from a headword of CDIAL, either because CDIAL prints the same
+word or because the dictionary names its Sanskrit source. Sanskrit words that were adapted in speech
+(*yantra* > *yatan*) are loans. 2,196 words are tied to the old texts that the book quotes for them, and
+through these to a date.
+
+Rebuild with `make ingest SOURCE=20261231-candrakanta-assamese` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/candrakanta_assamese_1987/README.md) and
+[review](source_checklists/20261231-candrakanta-assamese-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the
@@ -1840,25 +1859,28 @@ the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) a
 [Sen](data/other/forms/raw_data/sen_bengali_1971/README.md) and the
 [review](source_checklists/20261231-sircar-sen-review.md).
 
-## Sheth's Prakrit–Hindi dictionary (14 September 2026)
+## Sheth's Prakrit–Hindi dictionary (14 September and 31 December 2026)
 
-`data/other/forms/20260914-sheth.csv` installs 42,118 structurally resolved
-headword/sense/alternate records from the pinned DDSA transcription of Sheth's
-*Paia-sadda-mahannavo* (1923–1928). All 41,638 digital articles are audited;
-31,501 articles are represented and 10,137 unresolved articles remain audit-only.
-The import preserves native Devanagari and source romanization, scoped grammar,
-See references and etymological prose, and explicit alternate-head relationships.
-It reuses Prakrit, Apabhramsha and Ashokan Prakrit plus existing literary dialects.
-The Sanskrit follow-up adds 26,191 source-local counterpart records and 27,484
-source-attributed lexical comparison links; no automatic ancestry is asserted.
-Verified quoted-source tags now cover 30,147 records, with full work names registered
-for frontend filters and pills. Unknown codes and exact locators remain audited.
+The whole of Hargovind Das T. Sheth's *Pāia-sadda-mahaṇṇavo* (Calcutta 1923–1928) is in, read from the digital edition
+of Digital Dictionaries of South Asia: 41,638 articles, 84,328 rows. `data/other/forms/20260914-sheth.csv` has the
+31,501 articles that are one plain definition per sense (42,118 rows). `data/other/forms/20261231-sheth-complex.csv`
+has the other 10,137, those with verb forms, compounds or senses that run on, among them nearly all verbs (42,210 rows, of
+which 11,787 are compounds and 10,414 verb forms and feminines; three articles only continue the one before). Sheth's
+Sanskrit equivalents are rows of their own, 39,116 in two files, compared with the Prakrit words but not given as their
+source.
 
-This is a partial dictionary integration. Embedded compounds/paradigms, damaged
-heads, remaining auxiliary reference identities and printed-supplement reconciliation remain
-open. The full CLDF build and full suite are deferred under the workspace resource
-policy; no browser refresh is included. See the [source package](data/other/forms/raw_data/sheth_2026/README.md)
-and [integration review](source_checklists/20260914-sheth-review.md).
+The digital edition was typed by hand and has many errors. The articles of the second file were compared with scans of
+the printed book, and some 6,600 misread places were corrected; the package lists each. The first file was not
+compared with the book. Rows of both name the texts that Sheth cites, 71,425 in all.
+
+16,127 of these Prakrit rows and 12,353 Sanskrit ones have a link of their own to CDIAL. A word is linked where
+Turner cites it, or where Sheth's Sanskrit equivalent is Turner's headword; compounds and verb forms follow their headword.
+
+Rebuild the second file with `make ingest SOURCE=20261231-sheth-complex`. See the
+[source package](data/other/forms/raw_data/sheth_2026/README.md), the reviews of
+[September](source_checklists/20260914-sheth-review.md) and
+[December](source_checklists/20261231-sheth-complex-review.md), and the
+[review of the links](curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md).
 
 ## Callewaert's *Dictionary of Bhakti* (31 December 2026)
 
@@ -1897,6 +1919,24 @@ are linked to CDIAL, where Turner quotes the same Sinhala word with the same mea
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
+
+## The Pali Text Society's Pali–English Dictionary (31 December 2026)
+
+`data/other/forms/20261231-pts-pali.csv` has the whole of T. W. Rhys Davids and William Stede's *Pali Text Society's
+Pali–English Dictionary* (1921–25): 19,623 rows from 16,280 articles. The text is the digital edition of the Digital South
+Asia Library, used with permission via the SARVA project; the Society has put the book under CC BY-NC 3.0. Verb forms,
+feminines and other derived words that the book explains inside an article have rows of their own, compounds and phrases
+stand in the entry texts, and 511 articles (rejected readings, mere references, affixes) are in the audit only. 507 slips of
+the digital text and of the book are corrected from a scan of the first edition and listed in the package.
+
+5,553 rows are linked to CDIAL, where it has the same Pali word with a like meaning or the headword that the book names. 8,842
+are formed from other Pali words. For about 1,930 of these the book gives only a root, the Sanskrit word or no origin at all,
+and Claude chose the word; `Etymology` always has the book's own words. 1,291 rows have no link. The 118,792 passages that the
+book cites are in `citations.csv.gz`, from which `attestations.py` dates the words.
+
+Rebuild with `make ingest SOURCE=20261231-pts-pali` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/pts_pali_1921/README.md) and the
+[review](source_checklists/20261231-pts-pali-review.md).
 
 ## Origins for the dictionaries added on 31 December 2026
 

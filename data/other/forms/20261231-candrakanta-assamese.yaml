@@ -1,0 +1,27 @@
+file: 20261231-candrakanta-assamese.csv
+defaults:
+  transcription:
+    profile: candrakanta
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 168
+  importer:
+    commands:
+      - [data/other/forms/raw_data/candrakanta_assamese_1987/import_source.py, --install]
+    note: >-
+      Needs DSAL's 922 pages, which are not redistributed (name the archive with --pages or
+      $CANDRAKANTA_PAGES), and the real cldf/forms.csv and cldf/edges.csv, from which the links are made.
+sources:
+  candrakanta1987:
+    identity:
+      dedupe_by_entry_key: true
+      # Rows on a numbered section of a CDIAL entry (13574-2) would otherwise be numbered under that
+      # section and take over old addresses of the words already there.
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: "Aryaman Arora; Anthropic Claude"
+      ocr: false
+      etymology_provenance: mixed
