@@ -1,0 +1,27 @@
+file: 20261231-macalister-jaipuri.csv
+defaults:
+  transcription:
+    profile: cdial
+  identity:
+    legacy_ids: stem
+    append_order: 140
+  importer:
+    commands:
+    - - data/other/forms/raw_data/macalister_jaipuri_1898/import_source.py
+      - --install
+    note: >-
+      extract.py makes entries.tsv from the saved DSAL pages; README.md beside it says where
+      they come from and how the files that were written by hand were checked.
+sources:
+  macalister1898:
+    identity:
+      dedupe_by_entry_key: true
+      # Some rows hang on a numbered section of a CDIAL entry (10428-4). Without this they would
+      # be numbered under that section and take over old addresses of the words already there.
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: jambu
