@@ -1166,6 +1166,22 @@ with `make ingest SOURCE=20261231-raverty-pashto`. See the
 [package notes](data/other/forms/raw_data/raverty_pashto_1867/README.md) and the
 [review](source_checklists/20261231-raverty-pashto-review.md).
 
+#### Molesworth's Marathi dictionary (1857)
+
+`data/other/forms/20261231-molesworth-marathi.csv` has 83,349 rows from the 63,787 articles of J. T. Molesworth's
+*Dictionary, Maráṭhí and English* (second edition), with other spellings, phrases and the words that are explained
+inside another word's article. The text is the digital edition of the Digital South Asia Library, used with
+permission via the SARVA project. Every headword and the whole English text were compared with scans of the book,
+and the corrections are in tables beside the importer. The Devanagari is transcribed as Turner writes Marathi, with
+the short *a* only where it is said and च and ज in the two sounds that Molesworth describes. The complete articles
+are entry texts, and `Gloss` has a short meaning. His letters C, R, W and N. D. are the dialects
+`molesworth-konkan`, `-rajapur`, `-wari` and `-north-desh`; S, (S), P, A, T and Port. give the loan tags, but H
+(Hindustani) does not. 9,260 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
+the Sanskrit headword; 3,398 of them are borrowed, because one of the two books says so. 10,909 name the Marathi words
+that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth-marathi`. See the
+[package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the
+[review](source_checklists/20261231-molesworth-marathi-review.md).
+
 #### DBIA
 
 `data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian

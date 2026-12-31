@@ -1,0 +1,26 @@
+file: 20261231-molesworth-marathi.csv
+defaults:
+  transcription:
+  - profile: cdial
+  identity:
+    legacy_ids: stem
+    append_order: 170
+  importer:
+    commands:
+    - [data/other/forms/raw_data/molesworth_marathi_1857/import_molesworth.py]
+    note: >-
+      Starts from audit.jsonl.gz, which holds every article as DSAL gives it. With the folder of the 920 saved
+      pages as an argument it starts from the pages and checks them against manifest.json.
+sources:
+  molesworth1857:
+    identity:
+      dedupe_by_entry_key: true
+      # A row on a numbered headword of CDIAL (12642-2) would otherwise be called 12642-2-1, an address that an
+      # older word may have.
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: mixed
