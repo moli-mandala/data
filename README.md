@@ -125,6 +125,10 @@ dedupe_by_meaning: true` folds a word that its source lists several times with o
 `notes: munda_archive: true` spells out the coded remarks of the Munda Lexical Archive
 (`munda_archive_notes.py`).
 
+The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
+takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose
+the whole meaning and writes `N. of` out as "name of".
+
 For raw data files that list lemmata, the columns are:
 1. Language ID
 2. Param ID (entry)
@@ -343,7 +347,10 @@ Database* v1.0 reconstruction table is installed separately at
 levels represented as distinct proto-language IDs. Its reproducible importer, complete record
 audit, manifest, and seeded sample are under `data/other/forms/raw_data/`. Integer records that
 collapse a DEDR `N`/`NA` pair and records pointing to absent DEDR slots remain audited but
-unlinked rather than being assigned heuristically.
+unlinked rather than being assigned heuristically. The records from Krishnamurti 2003 keep his notation in
+the audit (`n. ‘fear’ SD I, Te.`); the importer installs the meaning and the word class, and notes the
+branch where he reconstructs the form for one branch only (128 of the forms that the table calls
+Proto-Dravidian). `--from-audit` installs again without the download.
 
 The compiled DEDR entry header follows a fixed evidence hierarchy in `unify_cldf.py`: take the form
 that Aryaman accepted for this entry in `data/reconstructions/dravidian.csv`, either one of Jambu's own

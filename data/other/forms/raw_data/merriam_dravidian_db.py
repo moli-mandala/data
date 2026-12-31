@@ -19,6 +19,7 @@ import io
 import json
 import os
 import random
+import re
 import tempfile
 import urllib.request
 from collections import Counter
@@ -120,6 +121,21 @@ CORRECTED_NUMBERS = {
     "6687": "5062",
 }
 
+# Most records from Krishnamurti 2003 keep his notation: “n. ‘fear’ SD I, Te.”.
+LABEL = re.compile(r"(n|v\.t|v\.i|adj)\. (?=['‘])")
+LABEL_TAGS = {"n": "noun", "v.t": "verb tr", "v.i": "verb intr", "adj": "adj"}
+BRANCHES = {
+    "PSD II": "Proto-South Dravidian II", "PSD I": "Proto-South Dravidian I", "PSD": "Proto-South Dravidian",
+    "PCD": "Proto-Central Dravidian", "PND": "Proto-North Dravidian", "SD II": "South Dravidian II",
+    "SD I": "South Dravidian I", "SD": "South Dravidian", "CD": "Central Dravidian",
+    "ND": "North Dravidian", "Kur–Malt": "Kurux and Malto", "Tel.": "Telugu", "Te.": "Telugu",
+    "Tu.": "Tulu", "Br.": "Brahui", "Go": "Gondi", "Pre-Te.": "Pre-Telugu", "Pre-Telugu": "Pre-Telugu",
+    "Pre-Gondi": "Pre-Gondi",
+}
+_BRANCH = "|".join(map(re.escape, BRANCHES))
+FOR_A_BRANCH = re.compile(rf"(?:^|\s+)\(?(?P<branch>(?:{_BRANCH})(?:(?:, | \+ )(?:{_BRANCH}))*)\)?$")
+QUOTED = re.compile(r"(?<![^\s(])['‘]([^'‘’]+(?:’s [^'‘’]+)?)['’](?!\w)")
+
 AUDIT_FIELDS = FIELDS + [
     "status", "reason", "language_id", "parameter_id", "entry_key",
     "installed_source",
@@ -152,6 +168,12 @@ def load_source(path: Path | None) -> tuple[bytes, list[dict[str, str]]]:
     return data, rows
 
 
+def load_audit(path: Path = AUDIT) -> list[dict[str, str]]:
+    """The upstream records as the audit keeps them, to read them again without the download."""
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+        return [{field: row[field] for field in FIELDS} for row in csv.DictReader(handle)]
+
+
 def parameter_ids(path: Path = PARAMS) -> set[str]:
     with path.open(encoding="utf-8", newline="") as handle:
         return {row[0] for row in csv.reader(handle) if row}
@@ -180,19 +202,46 @@ def source_citation(row: dict[str, str]) -> str:
     return ";".join(filter(None, (primary, auxiliary)))
 
 
+MEANINGS_BY_HAND = {
+    "‘ear’ (some languages of SD I and II)":
+        ("ear", "", "reconstructed for some languages of South Dravidian I and II"),
+    "‘stomach, foetus’ SD II except Te., was-Vr- / -nc- Tu.":
+        ("stomach, foetus", "", "reconstructed for South Dravidian II except Telugu; Tulu was-Vr- / -nc-"),
+    "‘to fight’ v.t.": ("to fight", "verb tr", ""),
+}
+
+
+def read_meaning(meaning: str) -> tuple[str, str, str]:
+    """The English meaning, the tags of its label, and the branch for which the form is reconstructed."""
+    if meaning in MEANINGS_BY_HAND:
+        return MEANINGS_BY_HAND[meaning]
+    tags = note = ""
+    if label := LABEL.match(meaning):
+        meaning, tags = meaning[label.end():], LABEL_TAGS[label[1]]
+    if branch := FOR_A_BRANCH.search(meaning):
+        meaning = meaning[: branch.start()]
+        names = re.sub(_BRANCH, lambda name: BRANCHES[name[0]], branch["branch"]).replace(" + ", ", ")
+        _first, *others = re.split(r"; (?=['‘])", meaning)
+        note = f"{others[-1]} in {names}" if others else f"reconstructed for {names}"
+    return QUOTED.sub(r"\1", meaning) if QUOTED.match(meaning) else meaning, tags, note
+
+
 def installed_row(row: dict[str, str], language_id: str, parameter_id: str) -> list[str]:
     entry_key = f'{SOURCE_KEY}:pdr:{row["id_pdr"]}'
     ancillary = row["note"].strip()
     if ancillary == row["classification"].strip():
         ancillary = ""
+    gloss, tags, branch = row["meaning"].strip(), "", ""
+    if row["reference"] == "Krishnamurti, 2003":
+        gloss, tags, branch = read_meaning(gloss)
     return [
         language_id,
         parameter_id,
         row["reconstruction"].strip(),
-        row["meaning"].strip(),
+        gloss,
         "",
         "",
-        ancillary,
+        "; ".join(filter(None, (ancillary, branch))),
         source_citation(row),
         "",
         f'Upstream reconstruction attribution: {row["reference"]}.',
@@ -200,7 +249,7 @@ def installed_row(row: dict[str, str], language_id: str, parameter_id: str) -> l
         "",
         "",
         "",
-        "",
+        tags,
     ]
 
 
@@ -239,13 +288,14 @@ def write_csv(path: Path, rows: list[list[str]]) -> None:
 
 def write_audit(path: Path, rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "wt", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=AUDIT_FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    text = io.StringIO(newline="")
+    writer = csv.DictWriter(text, fieldnames=AUDIT_FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    path.write_bytes(gzip.compress(text.getvalue().encode("utf-8"), mtime=0))
 
 
-def write_manifest(path: Path, data: bytes, installed, audit) -> None:
+def write_manifest(path: Path, installed, audit) -> None:
     statuses = Counter(row["status"] for row in audit)
     classifications = Counter(row[0] for row in installed)
     references = Counter(row["reference"] for row in audit if row["status"] in {"ingested", "unlinked"})
@@ -255,7 +305,7 @@ def write_manifest(path: Path, data: bytes, installed, audit) -> None:
         "version": SOURCE_VERSION,
         "license": "CC BY 4.0",
         "url": SOURCE_URL,
-        "source_sha256": sha256(data),
+        "source_sha256": SOURCE_SHA256,
         "source_records": len(audit),
         "installed_rows": len(installed),
         "audit_statuses": dict(sorted(statuses.items())),
@@ -296,15 +346,16 @@ def main() -> None:
     parser.add_argument("--input", type=Path, help="Pinned pdr_03.csv; downloads the DOI file when omitted")
     parser.add_argument("--install", action="store_true", help="Write canonical installed CSV, audit, and manifest")
     parser.add_argument("--output", type=Path, help="Write a preview CSV to this path")
+    parser.add_argument("--from-audit", action="store_true", help="Install again from the audit's records")
     args = parser.parse_args()
 
-    data, rows = load_source(args.input)
+    rows = load_audit() if args.from_audit else load_source(args.input)[1]
     installed, audit = transform(rows, parameter_ids())
-    if args.install:
+    if args.install or args.from_audit:
         write_csv(OUTPUT, installed)
         write_audit(AUDIT, audit)
         write_sample(SAMPLE, audit)
-        write_manifest(MANIFEST, data, installed, audit)
+        write_manifest(MANIFEST, installed, audit)
         destination = OUTPUT
     else:
         destination = args.output or Path(tempfile.gettempdir()) / "merriam-dravidian-db-preview.csv"

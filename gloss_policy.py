@@ -3,9 +3,9 @@
 The source files stay as their importers write them. ``assign_form_ids`` calls ``public_gloss``
 beside ``form_note_policy``, once all identities are settled, so nothing here can change an ID.
 
-Every meaning gets its joined letters apart (``ﬁre``), and a sense that it repeats word for word is
-said once. The files of the Munda Lexical Archive cite words in typing code; see
-``munda_archive_notes``.
+Every meaning gets its joined letters apart (``ﬁre``), a sense that it repeats word for word is
+said once, quotation marks around the whole of it go, and ``N. of`` is written out. The files of the
+Munda Lexical Archive cite words in typing code; see ``munda_archive_notes``.
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ from form_note_policy import citation_keys, munda_archive_style
 from munda_archive_notes import public_meaning
 
 LIGATURES = str.maketrans({"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl"})
+QUOTED = re.compile(r"“([^“”]+)”|‘([^‘]+)’|\"([^\"]+)\"|'([^']+)'")
+NAME_OF = re.compile(r"\bN\. of\b")
 NUMBERED = re.compile(r"(?:^|[\s(])\(?[1-9][0-9]?[.)]\s")
 
 
@@ -44,9 +46,15 @@ def say_once(gloss: str) -> str:
     return gloss if len(kept) == len(parts) else "; ".join(kept.values())
 
 
+def unquoted(gloss: str) -> str:
+    """``“width”`` is ``width``; marks around a part of the meaning stay."""
+    whole = QUOTED.fullmatch(gloss)
+    return next(filter(None, whole.groups())) if whole else gloss
+
+
 def public_gloss(gloss: str, source: str) -> str:
     if not gloss:
         return gloss
     if style := munda_archive_style(citation_keys(source)):
         gloss = public_meaning(gloss, ho=style == "ho")
-    return say_once(gloss.translate(LIGATURES))
+    return say_once(NAME_OF.sub("name of", unquoted(gloss.translate(LIGATURES))))

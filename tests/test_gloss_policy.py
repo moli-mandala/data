@@ -1,6 +1,6 @@
 """What the site shows as the meaning (gloss_policy)."""
 
-from gloss_policy import public_gloss, say_once, senses
+from gloss_policy import public_gloss, say_once, senses, unquoted
 
 
 def test_joined_letters_are_set_apart():
@@ -21,3 +21,15 @@ def test_a_repeated_sense_is_said_once():
 def test_senses_are_cut_only_between_them():
     assert senses("to flow (river; stream); to run") == ["to flow (river; stream)", "to run"]
     assert senses("ridge &lt; heap; hill") == ["ridge &lt; heap", "hill"]
+
+
+def test_quotation_marks_around_the_whole_meaning_go():
+    assert public_gloss("“width”", "wolf-kota") == "width"
+    assert unquoted("'cloud'") == "cloud"
+    assert unquoted("‘Shiva’s consort’") == "Shiva’s consort"
+    assert unquoted("“footprint”; tire track") == "“footprint”; tire track"
+    assert unquoted("“that” or “this”") == "“that” or “this”"
+
+
+def test_name_of_is_written_out():
+    assert public_gloss("dwarf 2. N. of Vishnu", "uchida-rajapurohit2018") == "dwarf 2. name of Vishnu"
