@@ -130,6 +130,7 @@ class Parents:
         self.book = book
         self.words = [w for w in book.words if w.forms]
         self.at = {(w.page, w.entry, w.paragraph): w for w in self.words if not w.run}
+        self.passing = {(w.page, w.entry, w.paragraph, w.run): w for w in self.words if w.run}
         self.known = {letters(form.native) for w in self.words for form in w.forms}
         self.articles, self.heads = defaultdict(list), defaultdict(list)
         self.mains, self.places = [], {}             # the main words, and how many of them stand before each word
@@ -171,7 +172,8 @@ class Parents:
         if fixed == "none":
             return None, "decided by hand"
         if fixed:
-            return self.at[tuple(map(int, fixed.split(":")))], "decided by hand"
+            place = tuple(int(part) for part in fixed.split(":") if part != "run")           # 50:1:1, or 50:1:0:run:1 for a word explained in passing
+            return self.passing[place] if len(place) == 4 else self.at[place], "decided by hand"
         found, how = self._parent(word)
         nearer = self.base(word, found) if found and word.step and not word.run else None
         if nearer:

@@ -129,7 +129,7 @@ class Origins:
 
     def line(self, word: Word) -> str:
         """Everything that the book says on the origin of a word, and of its single senses."""
-        whole = self._fixed(word, 0)
+        whole = self._fixed(word, 0) if not word.run else self.book.decision(word, f"origin {word.run}")
         if whole is not None:
             return whole
         line = self._line(word)

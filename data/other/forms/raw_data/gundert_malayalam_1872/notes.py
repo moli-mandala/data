@@ -185,7 +185,9 @@ class Notes:
             if set(where) >= set(numbers):
                 whole.append(name)
             elif GRAMMAR.get(name, "").startswith("verb") and all(set(GRAMMAR.get(other, "").split()) & {"tr", "intr"} for other in said):
-                whole.append(name)                                         # 1. v. n. to dry 2. v. a. to make dry
+                whole.append(name)                                          # 1. to drive in 2. v. n. to be fixed
+                if not self.book.decision(word, "labels"):
+                    whole.append("v. a" if "intr" in GRAMMAR[name].split() else "v. n")
             elif name not in REGIONS and name not in USAGE:
                 notes += [(number, self._grammar(name)) for number in where]
             elif decided is None and REGIONS.get(name) != "Malabar":
@@ -196,8 +198,9 @@ class Notes:
                 notes.append(("", SUBJECTS[name]))
             elif name in ("Superl", "superl", "Compr", "Compar"):
                 notes.append(("", "superlative" if name.lower() == "superl" else "comparative"))
-        if decided and decided != "none":
-            notes.append(("", decided))
+        for part in re.split(r"; (?=\d+(?:, \d+)*: )", decided) if decided and decided != "none" else ():
+            found = re.fullmatch(r"(\d+(?:, \d+)*): (.*)", part)
+            notes.append((found[1], found[2]) if found else ("", part))
         for number in numbers:
             if {(number, "participle"), (number, "passive")} <= set(notes):                # ``1. (part. pass. of ⟨വിദ്⟩). Known``
                 notes[notes.index((number, "participle"))] = (number, "past participle")
@@ -268,8 +271,8 @@ class Notes:
                 where[text].append(number)
         out: dict[str, list[str]] = {}
         for text, numbers in where.items():
-            out.setdefault("" if "" in numbers else ", ".join(sorted(numbers)), []).append(text)
-        return out.pop("", []) + [f"{numbers}: {', '.join(texts)}" for numbers, texts in sorted(out.items())]
+            out.setdefault("" if "" in numbers else ", ".join(sorted(numbers, key=lambda number: int(number.split(",")[0]))), []).append(text)
+        return out.pop("", []) + [f"{numbers}: {', '.join(texts)}" for numbers, texts in sorted(out.items(), key=lambda item: [int(n) for n in item[0].split(",")])]
 
     def further(self, word: Word, form: Form) -> tuple[list[str], list[str]]:
         """Tags and notes of a word that is printed beside the first one."""

@@ -197,6 +197,9 @@ class Book:
         if languages:                                      # misprints: L. for S., P. for T.; or labels that name no language: Pers. pronoun
             par.languages = [name for name in languages.split() if name != "none"]
         chosen = bool(fixed) and fixed != "="             # the words are written out in editorial.csv
+        own = self.decision(word, "own")
+        if own:                                            # the numbers of this word's senses; the others here belong to the main word or to a word in passing
+            par.senses = [sense for sense in par.senses if not sense.number or sense.number in own.split(",")]
         apart = (self.decision(word, "apart") or "").split("|")                            # words that only look like spellings of the first
         if chosen:                                         # ``അടീ@f``: a word with its label
             out = [Form(name, "beside" if i else "", [labels] if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
