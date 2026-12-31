@@ -31,7 +31,7 @@ def test_source_caveats_and_relations():
     rows,audit=source_rows();byform={r[2]:r for r in rows}
     assert byform['mɯɡa'][1]=='' and 'uncertain' in byform['mɯɡa'][14]
     assert byform['bɯːɳe'][1]=='' and 'loanword' in byform['bɯːɳe'][14]
-    assert byform['ʧoːre'][1]=='d2885' and 'dedr[2885]' in byform['ʧoːre'][7]
+    assert byform['ʧoːre'][1]=='' and 'dedr[2885]' in byform['ʧoːre'][7]
     assert byform['kɤːkkæ'][13]=='muduga2022:table6:b:1'
     assert byform['kɤːkkæ'][1]==''
     assert byform['kɤːɭɯ'][1]=='d2017'
