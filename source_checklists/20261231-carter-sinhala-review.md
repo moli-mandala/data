@@ -133,10 +133,10 @@ same commit without it, which are the ones that main has committed since (byte f
 The whole test suite on these tables has 4,067 tests. 4 fail, and the same 4 fail on main's tables; none of them is about this
 source. Its own 104 tests pass. `make check-sources` and `profile_policy.py check` pass.
 
-Until the tables are rebuilt with this source, two tests that pass on main fail with it, because they compare the committed
-tables and `source_checklists/` with the installed sources:
-`test_source_checklist_machine_gates_are_clean_before_full_validation` and
-`test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empty`.
+The committed tables lack this source until the next rebuild. `tests/test_source_checklists.py` would have failed for every
+new source until then, so it now checks a source that `manifest.json` does not list in its own files and in
+`cldf/sources.bib`. What only the tables can show is checked once they contain it: that its grammar tags arrive, its line in
+`references.csv` and its checklist.
 
 ## Not done here
 

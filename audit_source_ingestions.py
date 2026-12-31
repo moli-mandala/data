@@ -3271,9 +3271,18 @@ def render_installed_record_audit(units: list[Unit]) -> bytes:
     return compressed.getvalue()
 
 
-def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
+def split_at_last_rebuild(units: list[Unit]) -> tuple[list[Unit], list[Unit]]:
+    """The units that the last rebuild of the tables knew, and the sources added since then.
+
+    A rebuild writes the manifest with every unit. A source that it does not list has no rows in
+    cldf/, no line in references.csv and no checklist until the next rebuild writes them.
+    """
+    listed = {unit["id"] for unit in json.loads(MANIFEST.read_text(encoding="utf-8"))["units"]}
+    return [unit for unit in units if unit.id in listed], [unit for unit in units if unit.id not in listed]
+
+
+def render_outputs(units: list[Unit]) -> dict[Path, bytes]:
     master = MASTER.read_text(encoding="utf-8")
-    units = build_units()
     outputs = {
         OUTPUT_DIR / f"{unit.id}.md": render_unit(unit, master).encode("utf-8")
         for unit in units
@@ -3286,7 +3295,12 @@ def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
     outputs[MANIFEST] = (
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ).encode("utf-8")
-    return units, outputs
+    return outputs
+
+
+def expected_outputs() -> tuple[list[Unit], dict[Path, bytes]]:
+    units = build_units()
+    return units, render_outputs(units)
 
 
 def write_outputs(outputs: dict[Path, bytes]) -> None:
