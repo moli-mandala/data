@@ -43,18 +43,17 @@ def test_cached_dedr_commentary_extraction_is_reproducible_and_complete():
     assert serialized(audits) == audit_rows()
 
     assert len(audits) == 5627
-    assert len(references) == 5623 == len({row.Form_ID for row in references})
-    assert len(blocks) == 1572
-    assert len({row.Form_ID for row in blocks}) == 1470
+    assert len(references) == 5627 == len({row.Form_ID for row in references})
+    assert len(blocks) == 1573
+    assert len({row.Form_ID for row in blocks}) == 1471
     assert Counter(row.Kind for row in blocks) == {
-        "comparison": 1528,
+        "comparison": 1529,
         "source-note": 44,
     }
     assert Counter(row.Status for row in audits) == {
-        "installed": 1470,
-        "reflex-only": 3827,
+        "installed": 1471,
+        "reflex-only": 3830,
         "structured-only": 326,
-        "duplicate-excluded": 4,
     }
     assert all(row.Raw_Article for row in audits)
 

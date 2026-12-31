@@ -3,7 +3,7 @@
 - Installed input: `data/dedr/dedr_new.csv`
 - Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 76082
+- Installed rows: 76085
 - Compiled rows carrying this unit's citation keys: 102508
 - Input rows with checked grammatical evidence: 5376
 - Compiled rows with canonical grammatical tags: 30764
@@ -13,11 +13,11 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi; 76082 installed records
+- [x] 1. Establish the source and scope — source keys: A-Gondi, Ag-Tam, Andronov-Tam, Annamalai-Tam, Asher-Radhakrishnan-Tam, B-K-Tulu, B-Telugu, BB-Konda, Badaga-Kannada, Bark-Kannada, Bleses-Kurux, Coorg-Kannada, Devanesan-Tam, F-Kuwi, Gowda-Kannada, Grignard-Kurux, Gul-Kannada, Hahn-Kurux, Hal-Kannada, Hav-Kannada, HavS-Kannada, Hislop-Drav, Hock-Kannada, Inscr-Telugu, Inscr1-Telugu, Inscr2-Telugu, Isr-Kuwi, K-Kui, K-Telugu, K-also-Telugu, K2-Kannada, Kauṭ-Mal, Kitt-Kannada, Koll-Tam, KoyaT-Gondi, L-Gondi, LSB-BettaKurumba, LuS-Gondi, M-Gondi, Mah-Kuwi, Menon-Mal, Merolu-Telugu, Mirdha-Kurux, Nanj-Kannada, Oll-Gadaba, PBh-Kannada, PN-Tam, PPTI-Tam, PR-Tam, Pat-Gondi, Pat-Kolami, Ph-Gondi, Rabakavi-Kannada, S-Gadaba, S-Kuwi, S2-Gadaba, S3-Gadaba, SR-Gondi, SR-Kolami, Sak-Toda, Shanmugam-Kodagu, Sholiga-Kannada, Tiga-Kurux, Tinn-Tam, Tipt-Kannada, Tiyya-Mal, Tr-Gondi, UNR-Kannada, UPU-Kannada, VPK-Telugu, W-Gondi, Z-Irula, Z2-Irula, Zvelebil1980-Irula, dedr, Ḍ-Kuwi, Ṭ-Kuwi; 76085 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/dedr/parse.py, data/dedr/audit.py, data/dedr/entry_texts.py, data/cross_family.py
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 77 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 76082}; blank forms 0
+- [x] 5. Emit the rich import schema — row widths {'15': 76085}; blank forms 0
 - [x] 6. Parse structured linguistic information — 5376 input rows carry checked grammatical evidence; 30764 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dedr.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
@@ -30,10 +30,11 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 76082 installed records; 102508 compiled citation attestations.
+- Counts: 76085 installed records; 102508 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dedr.txt`.
+- Website errors: DSAL's page text mistypes four article numbers (2187 as 1287, 2188 as 1288, 2885 as 2835, 5382 as 5282). `website_number_corrections` in `data/dedr/abbrevs.py` restores them for 49 records. One garbled Tamil line (1347) is repaired in `source_markup_repairs`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 
