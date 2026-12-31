@@ -99,6 +99,11 @@ def unique(items):
     return list(dict.fromkeys(filter(None, items)))
 
 
+def ringed(text):
+    """The parser writes the vowel that Sheth prints after the ring (°ाहिव) with a danda."""
+    return re.sub(r"°[।|]", "°ा", text)
+
+
 class Builder:
     """Rows and audit of one article after another."""
 
@@ -244,13 +249,13 @@ class Builder:
                 notes.append("Printed as " + ", ".join(entry.printed) + " under " +
                              ", ".join(head[0].natives) + ".")
             grammar = [*tags, self.formation(entry) if entry.kind == "compound" else ""]
-            equivalents = "; ".join(unique(sense.etyma or entry.etyma)).replace("°।", "°ा")
+            equivalents = ringed("; ".join(unique(sense.etyma or entry.etyma)))
             for variant, native in enumerate(natives, 1):
                 key = f"{base}:s{index}:v{variant}"
                 printed, spelling = "", native
                 if entry.kind == "compound" and head:
                     spelling = entry.printed[min(variant - 1, len(entry.printed) - 1)]
-                    printed = "compound " + spelling.replace("°।", "°ा").replace("°|", "°ा")
+                    printed = "compound " + ringed(spelling)
                 elif entry.kind == "article":
                     printed = "run-on headword " + native
                 number = sense.number.replace("–", "-").translate(DIGITS)
@@ -258,7 +263,7 @@ class Builder:
                 doubt = "uncertain" if doubts & {"", native, spelling} else ""
                 row = [
                     self.language(spoken), "", segment.romanize(native), gloss, native, "",
-                    " ".join(filter(None, notes)),
+                    ringed(" ".join(filter(None, notes))),
                     self.locator(printed, "sense " + number if number else ""), "", equivalents, key,
                     f"{base}:s{index}:v1" if variant > 1 else "", "", parent if variant == 1 else "",
                     self.tags([*grammar, doubt], spoken, references, key)]

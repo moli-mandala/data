@@ -1081,6 +1081,7 @@ REPAIRS = {
     "p891:e1": [("°कार वि <etymology>°कार</etymology>", "°कार पुं <etymology>°कार</etymology>")],
     "p913:e5": [("<b>sukkilaya</b></hw>", "<b>sukkilaya</b>, <b>सुक्किल्ल</b> <b>sukkilla</b></hw>")],
     "p926:e23": [("<b>suhāa</b></hw>", "<b>suhāa</b>, <b>सुहाव</b> <b>suhāva</b></hw>")],
+    "p624:e45": [("शस्त्र-विशेष; फुरफलगावरण- गाहिय", "शस्त्र-विशेष; 'फुरफलगावरण- गहिय")],
     "p646:e1": [("निकर; जइव्वं", "निकर; 'जइव्वं")],
     # part-of-speech labels: all 19,900 were compared with the six OCR texts, and these read on the page
     "p31:e48": [("<category>ति</category>", "<category>वि</category>")],
@@ -1176,6 +1177,9 @@ REPAIRS = {
     "p165:e42": [("उब्बं धंती", "उब्बंधंती")],
     "p492:e10": [("होली; धूलि", "होली; 'धूलि")],
     "p636:e22": [("'बीया; 'लाउ", "बीया; 'लाउ")],
+    # quotations and Sanskrit words, second reading
+    "p824:e20": [("व्युत् + व्यव + छिद्", "व्युत्, व्यव + छिद्")],
+    "p938:e36": [("आदिअप्पा, भवि-", "आदिअप्पा भवि-")],
 }
 # Headwords that DDSA misread.  Each stands out of alphabetical order as DDSA has it, and the reading
 # given here restores the order and agrees with the Sanskrit equivalent, the printed forms or the
@@ -3954,12 +3958,23 @@ class Parser:
         words = [t.text for t in self.tokens[i + 1:j] if t.kind == "WRD"]
         if previous.kind == "WRD" and previous.text in QUOTE_LEADS and len(words) < 5:
             return j + 1, "gloss"
+        if len(words) == 1 and self.kind(after) == "COM" and self.kind(self.after(after)) == "QUO" and (
+                self.quote_span(self.after(after))[1] == "gloss"):
+            return j + 1, "gloss"  # "'भू', 'पच्' आदि"
+        if len(words) == 1 and previous.kind == "COM" and self.named(self.tokens.index(previous)):
+            return j + 1, "gloss"  # "गुजराती में 'मकोडो', 'मंकोडो'"
         if self.kind(after) == "WRD" and not (
                 self.label(after) or self.dotted_pos(after) or self.see(after)
                 or self.lost_headword_tail(after)) and (
                 previous.kind != "SEM" or self.hindi[unbroken(self.text(after))] > 1):
             return j + 1, "gloss"
         return j + 1, "example"
+
+    def named(self, i):
+        """Does the comma at i follow a quoted word that words such as "गुजराती में" introduce?"""
+        marks = [j for j in range(i) if self.tokens[j].kind == "QUO"]
+        return len(marks) > 1 and self.before(i).kind == "QUO" and (
+            self.before(marks[-2]).text in QUOTE_LEADS)
 
     def quotation(self, i):
         end, kind = self.quote_span(i)
