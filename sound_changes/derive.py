@@ -13,7 +13,8 @@ rules) or, for verbs, a verb formation (VERB_MENU, every @morph rule and @morph 
 Outputs (cldf/):
   alignments.csv    the Indo-Aryan rows are replaced: one column per segment, composed from the
                     derivation (each rule's before → after diff), so every column knows which rules
-                    changed it. Change = "kept", or the rule refs that changed the column
+                    changed it. The etymon's segments keep their Vedic accent, which the rules'
+                    scores (and derivations.csv) leave out. Change = "kept", or the rule refs that changed the column
                     ("<Chain>:<line>", "+aka"/"v:anaka" for the variant step), plus "?" when the
                     chain's prediction and the attested form still differ there (unexplained).
   derivations.csv   per form: chain, variant ("d:anakam" = a verb formation on a noun headword,
@@ -123,6 +124,15 @@ def variants_for(word, rules, vextra=(), eextra=()):
 
 def score_tokens(toks):
     return sca.canon(sca.deacc_pred(sca.realize(toks, "chain")))
+
+
+def accented_etymon(word):
+    """The headword's segments with their Vedic accents, one per score_tokens(word) segment.
+
+    The rules are scored without accents, but the alignment shows the ancestor's own sounds, and the
+    site classes its words by accent from them.
+    """
+    return sca.canon(tuple(str(t) for t in word))
 
 
 def ned(p, g):
@@ -259,6 +269,7 @@ def derive_chain(task):
         v, name, x, rs = best
         # the trace: the variant step, the chain's rules, the source tail
         head = score_tokens(words[key])
+        accented = accented_etymon(words[key])
         cols = Columns(head)
         steps = []
         if name:
@@ -303,7 +314,7 @@ def derive_chain(task):
             ch = " ".join(dict.fromkeys(by))
             if unexplained:
                 ch = (ch + " ?").strip()
-            rows.append((ety_seg, ety_idx, g, ch or "kept"))
+            rows.append((accented[ety_idx] if ety_seg is not None else None, ety_idx, g, ch or "kept"))
 
         for g in extra.pop(None, []):
             emit(None, -1, g, [], True)
@@ -322,7 +333,7 @@ def derive_chain(task):
                     emit(c["ety"], idx, g, c["by"], g != c["cur"])
             for g2 in extra.pop(id(c), []):
                 emit(None, -1, g2, [], True)
-        out.append({"form": fid, "lang": lang, "origin": eid, "variant": name, "etymon": list(head),
+        out.append({"form": fid, "lang": lang, "origin": eid, "variant": name, "etymon": list(head), "accented": list(accented),
                     "steps": steps, "pred": list(pred), "gold": list(gold), "ned": round(v, 4),
                     "cols": rows})
 
@@ -464,7 +475,7 @@ def main():
         n = 0
         for _, out, _ in results:
             for d in out:
-                ety = d["etymon"]
+                ety = d["accented"]
                 for pos, (es, ei, rs, ch) in enumerate(d["cols"]):
                     prev = (ety[ei - 1] if ei > 0 else "#") if ei >= 0 else ""
                     nxt = (ety[ei + 1] if ei + 1 < len(ety) else "#") if ei >= 0 else ""
