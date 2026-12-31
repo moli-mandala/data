@@ -75,11 +75,16 @@ def syllables(word: str) -> list[tuple[str, str]]:
 
 
 def transliterate(text: str, final: str = "") -> str:
-    """Malayalam script → the Dravidianist transcription of the DEDR; a final virama is written ``final``."""
+    """Malayalam script → the Dravidianist transcription of the DEDR; a final virama is written ``final``.
+
+    Not after y, ḻ and ṟ: Gundert's own romanisation has kāy, kīḻ and attāṟ, but irumbụ with the half-u.
+    """
     out = []
     for letter, vowel in syllables(text):
         if letter in CONSONANTS:
-            out.append(CONSONANTS[letter] + (final if vowel == VIRAMA else vowel))
+            if vowel == VIRAMA:
+                vowel = "" if letter in "യഴറ" else final
+            out.append(CONSONANTS[letter] + vowel)
         elif letter in VOWELS:
             out.append(vowel)
         else:
