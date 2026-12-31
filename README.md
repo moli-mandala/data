@@ -327,7 +327,14 @@ curated Krishnamurti/Pfeiffer head when present; otherwise use the first source-
 row explicitly classified as Proto-Dravidian; otherwise use the first surviving DEDR reflex as a
 display-only head tagged `not-reconstructed`. The last form is deliberately left unstarred and is
 not asserted as Proto-Dravidian. `cldf/pdr-headword-audit.csv` records the selected tier, source
-form, citation, and four obsolete DEDR slots for which no defensible head is available.
+form, and citation, also for the one number that has neither a Proto-Dravidian form nor a word (92).
+
+Most entries of that last tier have a reconstruction for one branch of the family. Once all links are made,
+`branch_headwords.py` puts it at the head in place of the cited word, with the branch (Proto-South Dravidian I and so
+on) as the language of the entry; the word stays in the list below it. A form can only head words of its own branch, so
+the cited word stays where the entry also has an inherited word from elsewhere, and the audit names the languages that
+the form leaves out. `uv run python branch_headwords.py --list` prints each decision. Where Aryaman accepted a form of
+Jambu's own for a branch, no published one is considered. Aryaman Arora accepted these headwords on 31 December 2026.
 
 #### CDIAL
 

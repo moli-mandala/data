@@ -518,8 +518,9 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
     Existing parameter heads come from the curated Krishnamurti/Pfeiffer reconstruction file and
     win over all others. A blank head next takes the first source-ordered Merriam database row explicitly
     classified as Proto-Dravidian. If neither exists, the first surviving DEDR reflex supplies a
-    visibly non-reconstructed display head. Obsolete DEDR slots without any of those evidence
-    layers remain blank and are reported as unresolved.
+    visibly non-reconstructed display head, which ``branch_headwords.py`` later replaces with the
+    reconstruction of a branch where one covers the words. Obsolete DEDR slots without any of those
+    evidence layers remain blank and are reported as unresolved.
 
     The function mutates only the in-memory parameter names and returns a complete decision audit;
     independently keyed Merriam rows remain graph nodes and are never folded into the entry, and
