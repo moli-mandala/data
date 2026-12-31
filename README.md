@@ -1449,6 +1449,24 @@ the full CLDF build, full suite and browser refresh remain pending. See the
 [source package](data/other/forms/raw_data/yoshioka_2026/README.md) and
 [review](source_checklists/20260914-yoshioka-review.md).
 
+## Maniku's Dhivehi vocabulary (31 December 2026)
+
+`data/other/forms/20261231-maniku-dhivehi.csv` has the whole of Hassan Ahmed Maniku's *A Concise
+Etymological Vocabulary of Dhivehi Language* (Colombo 2000), read from the digital edition of
+Digital Dictionaries of South Asia: 3,137 rows from 2,231 entries. Besides the headwords these are
+602 dialect and spelling variants, 202 other words that the entries name, 25 spellings of a copper
+plate of 1194 (Old Dhivehi) and 77 foreign words from which a headword was borrowed. Eight atolls
+and islands are new dialects.
+
+The author lists related words but does not say which Dhivehi words were inherited and which were
+borrowed. The links to CDIAL are therefore made here, and `links.csv` in the package gives the
+reason for each. 826 headwords are inherited and 359 borrowed, and 480 more are marked as loanwords.
+For 284 of the words without a link the audit lists the numbers that are possible. The displayed
+form comes from the Thaana spelling, because the official Latin spelling is ambiguous. Rebuild with
+`make ingest SOURCE=20261231-maniku-dhivehi`. See the
+[source package](data/other/forms/raw_data/maniku_dhivehi_2000/README.md) and
+[review](source_checklists/20261231-maniku-dhivehi-review.md).
+
 ## Dialect site coordinates de-duplicated (17 September 2026)
 
 191 registered dialects that had been pinned to one shared display point — every survey site

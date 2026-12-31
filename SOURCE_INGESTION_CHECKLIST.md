@@ -214,6 +214,10 @@ Use `|` between multiple source-local parent keys, spaces between tags, and `;` 
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
 
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
+
 - [ ] `Form` is the Jambu display transcription after the configured profile runs.
 - [ ] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.

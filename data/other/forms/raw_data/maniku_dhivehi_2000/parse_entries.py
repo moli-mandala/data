@@ -398,6 +398,7 @@ class NoteForm:
     gloss: str = ""
     evidence: str = ""
     cdial: str = ""                # only for an old form that differs from its headword here
+    parts: str = ""                # keys of the entries of which a compound consists
 
 
 def _region_codes(text: str) -> tuple[str, ...]:

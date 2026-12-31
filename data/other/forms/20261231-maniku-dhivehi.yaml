@@ -12,7 +12,7 @@ defaults:
       languages: [H, Pers, Ar]
   identity:
     legacy_ids: stem
-    append_order: 117
+    append_order: 141
   importer:
     commands:
       - [data/other/forms/raw_data/maniku_dhivehi_2000/import_source.py, --install]
@@ -23,6 +23,9 @@ sources:
   maniku2000:
     identity:
       dedupe_by_entry_key: true
+      # Rows on a numbered section of a CDIAL entry (13574-2) would otherwise be called 13574-2-1,
+      # an address that an older word already has.
+      legacy_ids: file-order
     forms:
       split_alternates: false
     reference:
