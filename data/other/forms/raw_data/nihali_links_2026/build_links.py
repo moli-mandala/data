@@ -56,6 +56,9 @@ KEPT = {
 }
 NOTES = {"word": "", "language": "The source names only the language of the donor.",
          "Jambu": "Proposed in Jambu from form and meaning."}
+DOUBTS = {"word": "The source names this donor, but form or meaning is not close enough to be sure.",
+          "language": "The source names only the language of the donor; this word of it is a guess.",
+          "Jambu": "Proposed in Jambu from form and meaning; not certain."}
 
 
 def read(path: Path, delimiter: str = ",") -> list[list[str]]:
@@ -133,7 +136,10 @@ def prepare():
                       and word_of[rows[key][2][11]]["Donor"] != word["Donor"]]
             for key in alone + others:
                 if rows[key][2][1].lstrip(">") != donor or word["Origin"] != "loan":
-                    link(key, donor, "borrowed", "accepted" if word["Origin"] == "loan" else "uncertain", NOTES[word["Basis"]])
+                    if word["Origin"] == "loan":
+                        link(key, donor, "borrowed", "accepted", NOTES[word["Basis"]])
+                    else:
+                        link(key, donor, "borrowed", "uncertain", DOUBTS[word["Basis"]])
         elif word["Origin"] in ("unknown", "partly borrowed"):
             for key in alone[1:]:
                 link(key, ids[alone[0]], "variant")
