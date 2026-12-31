@@ -653,3 +653,19 @@ def test_a_respelled_word_keeps_its_id():
     # A list entry that names no generated word stops the build.
     with pytest.raises(ValueError, match="matches 0 generated rows"):
         assign_ids(after, registry, None, [{"Form_ID": mapping["0-10"], "Original": "accu", "Reason": ""}])
+
+
+def test_curated_links_lead_where_the_build_lets_them():
+    """The build stops, after some minutes, at the first link whose target it does not allow.
+
+    Here its rule runs on the committed tables. What they lack waits for a rebuild and counts as an entry.
+    """
+    import csv
+    from pathlib import Path
+    from assign_form_ids import overlay, validate_assignments
+
+    with (Path(__file__).resolve().parents[1] / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
+        forms = [{"ID": row["ID"], "Status": row["Status"]} for row in csv.DictReader(stream)]
+    links = overlay.read_assignments()
+    waiting = {link[end] for link in links for end in ("Form_ID", "Etymon_ID")} - {row["ID"] for row in forms}
+    validate_assignments(forms + [{"ID": name, "Status": "entry"} for name in waiting], links)
