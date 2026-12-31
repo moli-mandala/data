@@ -40,7 +40,7 @@
 | `corrections.csv` | by hand: 1,365 repairs inside articles (`find` → `replace`, with their kind) |
 | `references.csv` | by hand: 339 references ("See X") and the article they mean |
 | `homonyms.csv` | by hand: 1,639 choices between words spelled alike, for the parts of compounds |
-| `dedr.csv`, `loans.csv` | by hand: 504 decisions on DEDR entries, 318 on Turner's headwords |
+| `dedr.csv`, `loans.csv` | by hand: 504 decisions on DEDR entries, 362 on Turner's headwords |
 | `editorial.csv` | by hand: 43 meanings, notes or origins worded anew, each with its reason |
 | `works.txt`, `more-signs.txt`, `commentaries.txt` | the book's list of cited texts, other spellings of its abbreviations, and the names of commentaries |
 | `capitals.txt` | names that keep their capital letter at the start of a meaning |
@@ -108,11 +108,11 @@ listed in the audit; they are no links (11,204 articles).
 | link of the row | rows |
 |---|---:|
 | under an entry of DEDR (`Parameter_ID`) | 10,967 |
-| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 7,700 |
+| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 7,695 |
 | variant of another row (`Variant_Of_Key`) | 3,975 |
 | derived from one word (`Derivation_Parent_Keys`) | 16,006 |
 | compound of several words (`Derivation_Parent_Keys`) | 46,248 |
-| a loan without a link | 16,184 |
+| a loan without a link | 16,189 |
 | none | 16,400 |
 
 **Which homonym.** The book seldom says which of several words spelled alike a compound contains. The choice goes
