@@ -246,7 +246,7 @@ class Builder:
                 notes.append("Source cross-reference: " + "; ".join(
                     see + self.neighbour(entry, see) for see in seen))
             if entry.kind == "compound" and head and len(head[0].natives) > 1 and index == 1:
-                notes.append("Printed as " + ", ".join(entry.printed) + " under " +
+                notes.append("Printed as " + ", ".join(map(segment.repair_letters, entry.printed)) + " under " +
                              ", ".join(head[0].natives) + ".")
             grammar = [*tags, self.formation(entry) if entry.kind == "compound" else ""]
             equivalents = ringed("; ".join(unique(sense.etyma or entry.etyma)))
@@ -255,7 +255,7 @@ class Builder:
                 printed, spelling = "", native
                 if entry.kind == "compound" and head:
                     spelling = entry.printed[min(variant - 1, len(entry.printed) - 1)]
-                    printed = "compound " + ringed(spelling)
+                    printed = "compound " + ringed(segment.repair_letters(spelling))
                 elif entry.kind == "article":
                     printed = "run-on headword " + native
                 number = sense.number.replace("–", "-").translate(DIGITS)
