@@ -1735,12 +1735,12 @@ quotations or the PDF. See the
 
 ## Carter's Sinhalese–English dictionary (31 December 2026)
 
-`data/other/forms/20261231-carter-sinhala.csv` has 63,636 rows from the 56,937 articles of Charles Carter's dictionary of
+`data/other/forms/20261231-carter-sinhala.csv` has 63,640 rows from the 56,937 articles of Charles Carter's dictionary of
 1924, the first full Sinhala dictionary in Jambu. The text is the digital edition of the Digital South Asia Library, used
 with permission via the SARVA project. It mistypes about one headword in ten and lacks page 259, so every Sinhala word was
-compared with the page images: `spellings.tsv` lists 9,551 corrected words with the evidence for each, and `repairs.tsv`
-689 other repairs. Carter's Sinhala synonyms are in the audit only, and inflected forms are in the notes. 3,168 rows
-are linked to CDIAL, where Turner quotes the same Sinhala word with the same meaning or Carter names the source word; 218 of
+compared with the page images: `spellings.tsv` lists 9,561 corrected words with the evidence for each, and `repairs.tsv`
+805 other repairs. Carter's Sinhala synonyms are in the audit only, and inflected forms are in the notes. 3,169 rows
+are linked to CDIAL, where Turner quotes the same Sinhala word with the same meaning or Carter names the source word; 221 of
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).

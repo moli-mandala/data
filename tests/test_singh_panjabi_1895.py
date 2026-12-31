@@ -297,6 +297,17 @@ def test_links_are_those_of_the_table():
     assert headword["1.1"]["parents"] == "" and "13276 ā" in headword["1.1"]["considered"]
 
 
+def test_loans_lead_to_words_that_turner_still_has():
+    """A word of CDIAL gets a new address when it is filed under another language, and a link to the old one stops the build."""
+    wanted = {line["Etymon_ID"] for line in table(importer.LINKS.relative_to(ROOT)) if line["Etymon_ID"].startswith("f_")}
+    with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
+        named = {line["Form_ID"]: (line["Language_ID"], line["Original"]) for line in csv.DictReader(handle) if line["Form_ID"] in wanted}
+    with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as handle:
+        printed = {(line[0], line[2]) for line in csv.reader(handle)}
+    assert named.keys() == wanted
+    assert not {address: word for address, word in named.items() if word not in printed}
+
+
 def test_a_loan_is_marked_where_the_book_or_turner_names_the_lender():
     for line in rows().values():
         loan, lenders = "loanword" in line["Tags"].split(), [tag for tag in line["Tags"].split() if tag.startswith("loan:")]
