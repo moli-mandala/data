@@ -1670,7 +1670,7 @@ other places needed a repair; the package lists them all. The Tamil definitions 
 `citations.csv.gz` names the 825 texts that the book cites, word by word.
 
 The links follow the Lexicon's own etymologies. 62,254 words are linked to the words that they are made of, 3,975 are
-variants, and 23,914 are loans, of which 7,700 are linked to a headword of CDIAL. 10,967 words stand under an entry of DEDR,
+variants, and 23,914 are loans, of which 7,692 are linked to a headword of CDIAL. 10,967 words stand under an entry of DEDR,
 which took most of its Tamil words from this book. What the Lexicon calls probable, or only compares, is in the etymology text
 and the audit and is not linked. 16 dialects are new.
 
