@@ -39,12 +39,12 @@ Reviews: [14 September](../../../../../source_checklists/20260914-sheth-review.m
 | `complex-audit.jsonl.gz` | one record for each of the 10,137 articles: rows, repairs, what was left out and why, every cited work |
 | `complex-report.json`, `complex-sample.json` | its counts and the last seeded sample |
 | `joint-vowels.tsv` | 1,000 compounds whose first vowel DDSA dropped (`article`, number of the ring, DDSA's reading, the book's) |
-| `definition-words.tsv` | 2,177 misread Hindi words in definitions; `scans` says how many of six OCR texts have the new reading |
-| `quotation-words.tsv` | 893 misread words in Prakrit quotations, forms and headwords |
+| `definition-words.tsv` | 2,201 misread Hindi words in definitions; `scans` says how many of six OCR texts have the new reading |
+| `quotation-words.tsv` | 955 misread words in Prakrit quotations, forms and headwords |
 | `cited-works.tsv` | 753 odd spellings of cited works, for one article or (`*`) for all |
 | `../sheth_references.py`, `sheth_sources.tsv`, `sheth_sources.py` (in the root) | reader and list of the cited works |
-| `complex-cases.tsv` | 75 places that were once read wrongly, with the right value; the tests compare them |
-| `print-review.tsv` | 936 odd readings that were looked up in the printed book; see below |
+| `complex-cases.tsv` | 95 places that were once read wrongly, with the right value; the tests compare them |
+| `print-review.tsv` | 1,095 odd readings that were looked up in the printed book; see below |
 
 ## How an article is read (31 December)
 
@@ -133,16 +133,16 @@ to look it up again:
 
 | Kind | Rows | Meaning |
 |---|---:|---|
-| `printed-so` | 219 | an odd reading that the book itself has; kept |
-| `regular-kept` | 106 | DDSA has the regular reading, and the book has another one or is worn there; DDSA's is kept |
+| `printed-so` | 220 | an odd reading that the book itself has; kept |
+| `emended` | 210 | changed against both the book and DDSA |
+| `hindi-as-printed` | 118 | an odd Hindi word that the book itself has |
 | `installed` | 94 | a mistake in a row of the first part, found on the way and not changed |
-| `hindi-as-printed` | 92 | an odd Hindi word that the book itself has |
-| `quotation-as-printed` | 60 | an odd reading in a quotation that the book itself has; kept |
+| `quotation-as-printed` | 62 | an odd reading in a quotation that the book itself has; kept |
 | `number-missing` | 59 | the book leaves out the number of the last sense; the sense has a row of its own |
 | `no-label` | 57 | the book gives no part of speech |
-| `word-as-printed` | 46 | an odd headword, compound, form or Sanskrit equivalent that the book itself has; kept |
+| `regular-kept` | 48 | DDSA has the regular reading, and the book has another one or is worn there; DDSA's is kept |
+| `word-as-printed` | 48 | an odd headword, compound, form or Sanskrit equivalent that the book itself has; kept |
 | `numbers-irregular` | 38 | the numbers of the senses are out of order in the book itself; kept |
-| `emended` | 24 | changed against both the book and DDSA |
 | `reference-unresolved` | 24 | the book names no work here |
 | `one-meaning` | 23 | two sentences without numbers in the book; kept as one sense |
 | `target-missing` | 19 | the book sends the reader to a word that the dictionary does not have in this spelling |
