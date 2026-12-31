@@ -159,6 +159,8 @@ class Glosses:
             if literal:
                 out.literal = literal.group(1)
             text = self.clean(sense.meaning[literal.end():] if literal else sense.meaning)
+            if not out.senses:                             # ``Tīṇṭal, esp. atmospheric pollution``: nothing went before
+                text = re.sub(r"^(?:especially|chiefly|mostly):? (?!of )", "", text)
             if text.startswith("of ") and "N. pr" in word.par.labels + sense.labels:       # N. pr. of men
                 text = "name " + re.sub(r"(?<=^of )(?:wo)?man\b", lambda m: m.group(0)[:-2] + "en", text)
             if not text:
