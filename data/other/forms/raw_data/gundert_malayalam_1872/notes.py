@@ -36,6 +36,9 @@ CLASSES = [(re.compile(pattern), tags) for pattern, tags in (              # as 
     (r"[Nn]eute?r\b|n\b", "n"), (r"[Dd]imin\b", "diminutive"), (r"intens\b", "intensive"), (r"desid\b", "desiderative"), (r"mod\b", "modern"),
     (r"Old\b", "archaic"),
 )]
+KINDS = {                                                                  # what a word is to the one beside which it is printed
+    "feminine of": {"f", "fem"}, "plural of": {"pl", "plur", "Pl"}, "instrumental of": {"Instr"}, "masculine of": {"m", "masc"}, "neuter of": {"n", "neutr"},
+}
 REFERENCES = {
     "=": "=", "i. q.": "=", "i.q.": "=", "id. =": "=", "id =": "=", "the same as": "=", "same as": "=", "see": "see", "see also": "see", "see under": "see",
     "comp.": "compare", "cfr.": "compare", "compare": "compare", "opp.": "opposed to", "opp. to": "opposed to", "like": "like", "VN. of": "verbal noun of",
@@ -283,6 +286,6 @@ class Notes:
                 notes.append(SUBJECTS[name])
         if form.relation == "beside":
             labels = set(form.labels)
-            what = "feminine of" if {"f", "fem"} & labels else "plural of" if {"pl", "plur", "Pl"} & labels else "instrumental of" if "Instr" in labels else "="
+            what = next((text for text, names in KINDS.items() if names & labels), "=")
             notes.append(f"{what} {self._name(word, word.native)}")
         return tags, notes

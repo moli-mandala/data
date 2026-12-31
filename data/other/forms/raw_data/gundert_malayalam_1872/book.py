@@ -18,6 +18,7 @@ WORD = re.compile(rf"[{LETTER}]+")
 SIGN = "".join(SIGNS)
 PAST = re.compile(r"(?:ച്ചു|ന്നു|ന്തു|ഞ്ഞു|ട്ടു|യ്തു|ണ്ടു|ങ്ങി|ക്കി|റ്റി|ട്ടി|ണ്ടി|ത്തി|ഴുതു|ാൻ|ാൾ|ാർ|ും|േണം|ച്ചാറെ)$")
 INFLECTED = {"f", "fem", "pl", "plur", "Pl", "Instr"}
+GENDERS = {"f", "fem", "m", "masc", "n", "neutr"}
 VERBS = {"CV", "cv", "C.V", "C. V", "denV", "Den. V", "den V", "v. a", "a. v", "v. n", "n. v", "Inf", "act. V", "freqV", "Freq", "def. V", "defV", "2nd. CV", "2nd CV", "2d CV"}
 
 
@@ -37,6 +38,11 @@ class Form:
     def inflected(self) -> bool:
         """Whether it is another form of the first word: its feminine, its plural."""
         return bool(INFLECTED & set(self.labels))
+
+    @property
+    def gender(self) -> bool:
+        """Whether it is the first word in another gender: ``(m. ⟨കനീയാൻ⟩)``."""
+        return bool(GENDERS & set(self.labels))
 
 
 @dataclass(eq=False)
@@ -136,7 +142,7 @@ class Book:
                     native, _, label = name.partition("@")
                     form = Form(native, "", label.split("+") if label else [])
                     if forms:
-                        form.relation = "variant" if variant(forms[0].native, native) and not form.inflected else "beside"
+                        form.relation = "variant" if variant(forms[0].native, native) and not form.inflected and "=" not in form.labels else "beside"
                     forms.append(form)
                 out[int(row["page"]), int(row["entry"]), int(row["paragraph"])].append((forms, row["gloss"]))
         return out
@@ -175,7 +181,7 @@ class Book:
                 word.beside.append(form)
                 short = [one for one in word.also if form.native.startswith(one[2])]           # the note names it once, and in full: ``(& ⟨ഉദു⟩...)``
                 word.also = [one for one in word.also if one not in short]
-                if form.relation == "beside":                                                  # a spelling needs no note: its row hangs on this one
+                if form.relation == "beside" and not form.gender:                              # a spelling or a feminine needs no note: its row hangs on this one
                     word.also.append(("#" + form.sense if form.sense else short[0][0] if short else "", ". ".join(form.labels), form.native))
 
     @staticmethod

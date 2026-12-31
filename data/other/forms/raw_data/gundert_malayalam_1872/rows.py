@@ -10,6 +10,7 @@ from pathlib import Path
 from book import Book, Form, Word
 from etymology import Origins
 from gloss import Glosses
+from links import Links
 from malayalam import LETTER, VIRAMA
 from notes import Notes
 from parents import Parents
@@ -63,6 +64,7 @@ class Rows:
         self.origins = Origins(book, self.glosses, folder)
         self.notes = Notes(book, self.glosses)
         self.parents = Parents(book)
+        self.links = Links(folder)
         self.forms: list[dict[str, str]] = []
         self.made: dict[Word, list[str]] = defaultdict(list)             # the rows of each word
         self.remarks: dict[Word, list[str]] = defaultdict(list)          # what else the audit says about it
@@ -129,11 +131,12 @@ class Rows:
     def sanskrit(word: Word) -> bool:
         return "S" in word.par.languages or bool(word.up and "S" in word.up.par.languages)
 
-    def add(self, word: Word, key: str, form: Form, tags: list[str], **values: str) -> None:
-        sanskrit = self.sanskrit(word) or "loan:Sanskrit" in tags and "Tdbh" not in word.par.languages
+    def add(self, word: Word, key: str, form: Form, tags: list[str], loan: list[str], like: str, **values: str) -> None:
+        """``loan``: the tags that follow from what the book says of the origin; ``like``: the key of the row whose origin this one shares."""
+        sanskrit = self.sanskrit(word) or "loan:Sanskrit" in loan and "Tdbh" not in word.par.languages
         row = dict.fromkeys(FIELDS, "") | {
             "Language_ID": LANGUAGE, "Form": written(form.native, sanskrit), "Native": form.native,
-            "Source": self.source(word), "Entry_Key": key, "Tags": " ".join(dict.fromkeys(tags)), **values}
+            "Source": self.source(word), "Entry_Key": key, "Tags": " ".join(dict.fromkeys(tags + self.links.tags(key, like, loan))), **values}
         self.forms.append({name: unicodedata.normalize("NFC", value) for name, value in row.items()})
         self.made[word].append(key)
 
@@ -150,6 +153,7 @@ class Rows:
         order = {word: number for number, word in enumerate(self.book.words)}
         place = {key: order[word] for word, keys in self.made.items() for key in keys}
         self.forms.sort(key=lambda row: place[row["Entry_Key"]])           # behind the word beside which they are printed
+        self.links.attach(self.forms)
 
     def _tags(self, word: Word) -> tuple[list[str], list[str], str]:
         """The tags, the notes and the origin of a word."""
@@ -168,7 +172,8 @@ class Rows:
         tags, notes, line = self._tags(word)
         main, base = self.main.get(word), self.base.get(word)
         self.add(
-            word, word.key, word.forms[0], tags + ["multiword-expression"] * (" " in word.native) + ["alternate"] * bool(main) + self._loan(word),
+            word, word.key, word.forms[0], tags + ["multiword-expression"] * (" " in word.native) + ["alternate"] * bool(main),
+            self._loan(word), main.key if main else "",
             Gloss=numbered(self.glosses.meaning(word).gloss), Notes=referred("; ".join(notes)), Etymology=referred(sentence(line)) if line else "",
             Variant_Of_Key=main.key if main else "", Derivation_Parent_Keys=base.key if base else "")
 
@@ -200,12 +205,12 @@ class Rows:
         else:
             general = [tag for tag in self._tags(word)[0] if tag in SHARED or tag in VERBAL and form.native.endswith("ക")]
             decided = form.base or self.book.decision(word, f"base {number}" + f" {word.run}" * bool(word.run))
-            base = main if form.inflected else self.base.get(main)
+            base = main if form.inflected or form.gender else self.base.get(main)
             if decided:
                 base = self.home(self.book.at(decided)) if decided != "none" else None
             relation = {"Derivation_Parent_Keys": base.key if base else ""}
         self.add(
             word, f"{word.key}:{'variant' if form.relation == 'variant' else 'also'}:{number}", form,
-            [*general, *tags, *["alternate"] * (form.relation == "variant"), *["multiword-expression"] * (" " in form.native),
-             *([] if form.native_word else self._loan(word))],
+            [*general, *tags, *["alternate"] * (form.relation == "variant"), *["multiword-expression"] * (" " in form.native)],
+            [] if form.native_word else self._loan(word), "" if form.native_word else main.key,
             Gloss=numbered(meaning), Notes=referred("; ".join(notes)), **relation)
