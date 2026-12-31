@@ -164,9 +164,9 @@ WORD_CLASSES = [
     (r"rel\. (?:pron\.|adv\.|adj\.|conj\.)", ("relative",)),
     (r"pronom\. adj\.", ("pron", "adj")), (r"pronom\. adv\.", ("pron", "adv")),
     (r"nom\. prop\.", ("noun", "proper-noun")),
-    (r"(?:s|subst)\.", ("noun",)), (r"adj\.|adj(?= [A-Z])", ("adj",)), (r"adv\.", ("adv",)), (r"pron\.", ("pron",)),
+    (r"(?:s|subst)\.|S\.(?= [A-Z][a-z])", ("noun",)), (r"adj\.|adj(?= [A-Z])", ("adj",)), (r"adv\.", ("adv",)), (r"pron\.", ("pron",)),
     (r"interj\.", ("interj",)), (r"conj\.", ("conj",)), (r"postp\.", ("postp",)), (r"prep\.", ("prep",)),
-    (r"num\.", ("num",)), (r"tr\.(?= To\b)", ("tr",)), (r"intr\.(?= (?:\([a-z.]+\) )?To\b)", ("intr",)),
+    (r"num\.", ("num",)), (r"tr\.(?= (?:To\b|=))", ("tr",)), (r"intr\.(?= (?:\([a-z.]+\) )?To\b)", ("intr",)),
 ]
 NUMBERS = {"pl": "pl", "f": "f", "m": "m", "sg": "sg", "indecl": "indecl", "invar": "indecl", "absol": "abs", "obl": "obl"}
 INFLECTION = re.compile(
@@ -190,6 +190,8 @@ def take_word_class(text: str) -> tuple[tuple[str, ...], str] | None:
 
 def label(words: str) -> str | None:
     words = re.sub(r"^(?:chiefly|esp\.|mostly|usu\.)\s+", "", words.strip().lower())
+    if words in ("1", "i"):                                          # (1) is a number; (1.) is DSAL's reading of (l.)
+        return None
     return LABELS.get(words) or LABELS.get(words.rstrip("."))
 
 
@@ -236,16 +238,17 @@ def references(text: str) -> tuple[list[tuple[str, str]], str]:
     """[(form, homonym number)] of a list such as ``{khewā}¹ or {khawā}``, and the text after it."""
     out = []
     while True:
-        found = re.match(rf"\s*\*?\s*(-\s?)?\{{([^{{}}]*)\}}\s*([{SUPERSCRIPT}](?:\s?,\s?[{SUPERSCRIPT}])*)?(\s?-)?", text)
+        found = re.match(rf"\s*\*?\s*(-\s?)?\{{([^{{}}]*)\}}\s*([{SUPERSCRIPT}](?:\s?,\s?[{SUPERSCRIPT}])*)?"
+                         rf"(\s?-)?([{SUPERSCRIPT}](?:\s?,\s?[{SUPERSCRIPT}])*)?", text)
         if not found:
             return out, text
-        dash, form, number, tail = found.groups()
+        dash, form, number, tail, after = found.groups()
         form = ("-" if dash else "") + plain(form) + ("-" if tail and tail.strip() else "")
-        numbers = [str(SUPERSCRIPT.index(n) + 1) for n in re.findall(rf"[{SUPERSCRIPT}]", number or "")]
+        numbers = [str(SUPERSCRIPT.index(n) + 1) for n in re.findall(rf"[{SUPERSCRIPT}]", number or after or "")]
         for part in re.split(r",\s*", form):
             out += [(part.strip(), n) for n in numbers or [""]]
         text = text[found.end():]
-        more = re.match(r"\s*(?:,|\bor\b|\band\b)\s*(?:(?:l|pop|1)\.\s*)?(?=\*?\s?-?\s?\{)", text)
+        more = re.match(r"\s*(?:,?\s*\b(?:or|and)\b|,)\s*(?:(?:l|pop|1)\.\s*)?(?=\*?\s?-?\s?\{)", text)
         if not more:
             return out, text
         text = text[more.end():]
@@ -381,28 +384,32 @@ def opening(text: str) -> tuple[dict, str]:
 
 # ---------------------------------------------------------------- the meanings and phrases
 
-FRAME = (r"(?:(?:more )?usu\.|usually|esp\.|especially|only|also|common(?:ly)?|chiefly)?\s*(?:in\s+|with\s+)?(?:the\s+)?"
+FRAME = (r"(?:(?:more )?usu\.|\(usu\.\)|usually|esp\.|especially|only|also|common(?:ly)?|chiefly)?\s*(?:in\s+|with\s+)?(?:the\s+)?"
          r"(?:cmpds?\.|compounds?|phrs?\.|phrases?|pvbs?\.|expressions?|c\.|pl\.|Pl\.)?\s*")
 USAGE = re.compile(
-    r"(?:[-*]?\s?\{|(?:Pvbs?|Exx?|Phr?|Prov|Emph|Cmph|Intens|Riddle|[Cc]f)\b|(?:\([^()]*\)\s*)+[-*]?\{|" + FRAME + r"\{)")
+    r"(?:[-*]?\s?\{|(?:s\. )?(?:obl|pl|f)\. \{|(?:Pvbs?|Exx?|Phr?|Prov|[Ee]mph|Cmph|Intens|Riddle|[Cc]f)\b|(?:\([^()]*\)\s*)+[-*]?\{|" + FRAME + r"\{)")
 EMBEDDED = re.compile(r"[,;:.]?\s*\b(?:in\s|only\s|(?:more )?usu\.\s|usually\s|esp\.\s)" + FRAME + r"-?\{")
-EXAMPLE = re.compile(r"[,;:]?\s*(?:\be\. ?g\.\s*[-(*'\"]*\{|(?<=[a-z]), as -?\{|(?<=[a-z]):\s*\{|(?<=[a-z)])(?<!\bpop)(?<!\busu)(?<!\besp)(?<!\b[a-z])\.\s*-?\{|\bRiddle\b)")
+EXAMPLE = re.compile(r"[,;:]?\s*(?:\b(?:e\. ?g|ex)\.\s*[-(*'\"]*\{|(?<=[a-z]), as -?\{|(?<=[a-z]):\s*\{|(?<=[a-z)])(?<!\bpop)(?<!\busu)(?<!\besp)(?<!\bviz)(?<!\b[a-z])\.\s*-?\{|\bRiddle\b)")
 REMARK = re.compile(
-    r"(?:The following|In the fol|Frequently|Usually|Used as|Used in|It is|It has|In cmpds|\(In cmpds|A is using|With the |For compounds)")
-SENTENCE = re.compile(r"(?<=[a-zāīū)])\.\s+(?=(?:The|This|These|There|It|One|For|When|If|He|She|They|Each|Two|All|In|See|On|"
-                      r"His|Its|Also|Used|Many|Some|Two|Three|Every|After|Before|Its)\b)")
+    r"(?:with nomina actionis|The following|In the fol|Frequently|Usually|Used as|Used in|It is|It has|In cmpds|\(In cmpds|A is using|With the |For compounds)")
+SENTENCE = re.compile(                                               # a full stop, then a remark on the meaning
+    r"(?<=[a-zāīū)'}])(?<!\badv)(?<!\badj)(?<!\bvb)(?<!\bs)(?<!tr)(?<!postp)(?<!interj)\.\s+(?=(?:The|This|These|There|It|One|For|When|If|He|She|They|Each|Two|All|In|See|On|His|Its|Also|Used|Many|"
+    r"Some|Three|Every|After|Before|According|From|Arms|Upon|Various)\b|\([A-Z][a-z]* [a-z])")
 POINTER = re.compile(
     r"(?:l\. |pop\. |Darj\. |vulg\. |W\. |Tarai |incorr\. )?=|(?:cf\.|v\.|v\.s\.v{1,2}\.|[Ss]ee\b|opposite of|opp\.|"
     r"opposed to|less usual|more usu|emph\.|f\.|obl\.|past|pop\.|W\.|E\.|Darj\.|l\.|also|rapid|contemptuous|polite|same as|"
-    r"corr\.|incorr\.|pl\.|usu\. pl\.|smaller|bigger|larger|inferior|usu\. in|in cmpds|only in|c\. )[^()]*(?:\{|$)")
+    r"corr\.|incorr\.|pl\.|usu\. pl\.|smaller|bigger|larger|inferior|usu\. in\b|in cmpds|only in|c\. )[^()]*(?:\{|$)")
 EXPAND = [
     (r"\bpartic\.|\bpart\.(?= kind)", "particular"), (r"\busu\.", "usually"), (r"\besp\.", "especially"),
     (r"\bopp\. (?=to\b)", "opposed "), (r"\bopp\.", "opposed to"), (r"\bcmpds\.", "compounds"), (r"\bcmpd\.", "compound"),
     (r"\borig\.", "originally"), (r"\bperh\.", "perhaps"), (r"\bprob\.", "probably"), (r"\blit\.", "literally"),
     (r"\bmetaph\.|\bmet\.", "metaphorically"), (r"\bfollg\.", "following"), (r"\bpvbs?\.", "proverb"),
-    (r"\bphr\.", "phrase"), (r"\bc\. inf\.", "with the infinitive"), (r"\bc\. obl\. or dir\.|\bc\. dir\. or obl\.",
-     "with the oblique or direct case"), (r"\bc\. obl\.", "with the oblique"), (r"\bc\. dir\.", "with the direct case"),
-    (r"\bc\. (?=\S)", "with "), (r"\bobl\.", "oblique"), (r"\bpop\. (?=name)", "popular "), (r"\bpop\.", "colloquially"),
+    (r"\bphr\.", "phrase"), (r"\bc\. inf(?:\.|initive)", "with the infinitive"),
+    (r"\bc\. absol\.", "with the absolutive"), (r"\bc\. nom\.", "with the nominative"),
+    (r"\bc\. obl\. inf\.", "with the oblique infinitive"), (r"\bc\. dir\. inf\.", "with the direct infinitive"),
+    (r"\bc\. obl\. or dir\.|\bc\. dir\. or obl\.", "with the oblique or direct case"), (r"\bc\. obl\.", "with the oblique"),
+    (r"\bc\. dir\b\.?", "with the direct case"), (r"\bc\. ?(?=\S|$)", "with "), (r"\binf\.", "infinitive"),
+    (r"\bobl\.", "oblique"), (r"\bpop\. (?=name|epithet)", "popular "), (r"\bpop\.", "colloquially"),
     (r"\bl\. (?=\S)", "learned "), (r"\bneg\.", "negative"), (r"\bemph\.", "emphatic"), (r"\bpres\. part\.", "present participle"),
     (r"\bpast part\.", "past participle"), (r"\bsg\.", "singular"), (r"\bpl\.", "plural"), (r"\bvulg\.", "vulgar"),
     (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babsol\.", "absolutive"),
@@ -410,6 +417,7 @@ EXPAND = [
     (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "correctly"), (r"\bincorr\.", "incorrectly"),
     (r"\bmil\.", "military"), (r"\bv\.s\.vv?\.", "see"), (r"(?<![.\w])v\.(?= )", "see"), (r"\bs\.v\.", "under"),
 ]
+RESTRICTION = re.compile(r"(?:c\.|usu\.|only\b|in (?:l\. )?cmpds)")
 SENSE_LABELS = {
     "l": "learned", "pop": "colloquial", "mil": "military", "nep. mil": "Nepalese military", "darj": "Darjeeling",
     "w": "western", "e": "eastern", "tarai": "Tarai", "gram": "grammar", "math": "mathematics", "med": "medicine",
@@ -440,7 +448,7 @@ def lower_first(text: str) -> str:
             return found.group(0)
         return found.group(1) + first[0].lower() + first[1:]
 
-    return re.sub(r"^((?:\([^()]*\)\s*|['‘“\"]\s*)*)([^\W\d_]+(?:['-][^\W\d_]+)*)", word, text)
+    return re.sub(r"^((?:\([^()]*\)\s*|⟦[^⟧]*⟧\s*|['‘“\"]\s*)*)([^\W\d_]+(?:['-][^\W\d_]+)*)", word, text)
 
 
 def spell_out(text: str) -> str:
@@ -472,9 +480,21 @@ def tidy(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip(" ,;")
 
 
+def sentences(text: str) -> list[str]:
+    """A meaning, then the sentences that follow it; ``X (used of a slave. If … he.)`` is cut inside its parenthesis."""
+    first, *further = SENTENCE.split(text)
+    if first.count("(") > first.count(")"):
+        first += ")"
+    elif further:
+        further[0] = further[0].removeprefix("(")
+    if further and "".join(further).count(")") > "".join(further).count("("):
+        further[-1] = re.sub(r"\)(?=[^()]*$)", "", further[-1])
+    return [first, *(sentence.strip(" .") for sentence in further)]
+
+
 def sense(text: str) -> dict:
     """One meaning: its words, with the examples and pointers in parentheses taken out."""
-    out = {"tags": [], "usage": [], "notes": [], "literal": []}
+    out = {"tags": [], "usage": [], "notes": [], "literal": [], "limits": []}
     text = text.strip()
     limited = re.match(r"\(([^(){}]*)\)\s*(?=(?:s|adj|adv|vb|interj|pron|conj|tr|intr)\.)", text)
     if limited:                                                      # — (gram.) s. The predicate
@@ -488,26 +508,33 @@ def sense(text: str) -> dict:
     text = re.sub(r"^Exclam\.\s+(?!of)", "exclamation: ", text)
     governs = re.match(r"c\. (?:(?:obl|dir|gen)\.(?: or )?)*(?:\{[^{}]*\}(?:,? (?:or|and) )?)*[.,]?\s*(?=\S)", text)
     if governs:                                                      # postp. c. {ko}. Besides, in addition to
-        out["notes"].append(governs.group(0).strip(" ,."))
-        text = text[governs.end():]
+        out["limits"].append(governs.group(0).strip(" ,."))
+        text = f"⟦0⟧ {text[governs.end():]}"
+    text, *further = sentences(text)
     kept, last = [], 0
     for start, end in groups(text, "(", ")"):
         content = text[start + 1:end - 1].strip()
         example = re.search(r"(?:^|[,:—]?\s*(?:usu\. |as )?)e\. ?g\. ?[-*'\"]?\{", content)
-        words = None
-        if re.fullmatch(QV, content):
-            words = ""
-        elif example:                                               # (of water: e.g. {…} …)
+        same = re.search(r"[;:,]?\s*(=\s*(?:usu\.|more usu\.|l\.|pop\.)?\s*[-*]?\{.*)$", content)
+        if example:                                                 # (of water: e.g. {…} …)
             out["usage"].append(content[example.start():].strip(" ,:—"))
-            before = content[:example.start()].strip(" ,:—")
-            words = f"({before})" if before else ""
+            content = content[:example.start()].strip(" ,:—")
+        elif same and same.start() and not POINTER.match(content):   # (usu. built of stone: = {pāṭi})
+            out["notes"].append(same.group(1))
+            content = content[:same.start()].strip()
+        words = f"({content})" if example or same else None
+        if not content or re.fullmatch(QV, content):
+            words = ""
         elif label_set(content) or content.lower().rstrip(".") in SENSE_LABELS:
             words = f"({label_words(content)})"
+        elif POINTER.match(content) and RESTRICTION.match(content):  # be necessary (c. inf.)
+            out["limits"].append(content.strip(" ;,"))
+            words = f"⟦{len(out['limits']) - 1}⟧"
         elif POINTER.match(content):
-            out["notes"].append(content)
+            out["notes"].append(content.strip(" ;,"))
             words = ""
         elif content.startswith("lit."):
-            out["literal"].append(plain(content[4:]).strip(" '"))
+            out["literal"].append(plain(content[4:]).strip(" ';—"))
             words = ""
         if words is not None:
             kept.append(text[last:start] + words)
@@ -524,17 +551,20 @@ def sense(text: str) -> dict:
             out["usage"].insert(0, text[found.start():].strip(" ,;:."))
             text = text[:found.start()]
     text = re.sub(rf"\s*{QV}(?=\W|$)", " ", text)
-    sentences = SENTENCE.split(text)
-    out["usage"] += [s.strip() for s in sentences[1:] if s.strip()]
-    text = tidy(spell_out(sentences[0]))
-    text = re.sub(r"(?<!etc)(?<!A\.D)(?<!B\.C)\.$", "", text).strip(" ,;")
-    out["text"] = "" if text == "(?)" else lower_first(text)
+    out["usage"] += further
+    text = tidy(spell_out(text))
+    text = re.sub(r"(?<!etc)(?<!A\.D)(?<!B\.C)\.*$", "", text).strip(" ,;:")
+    out["text"] = "" if text == "(?)" or not re.sub("⟦[^⟧]*⟧", "", text).strip() else lower_first(text)
+    if not out["text"]:
+        out["notes"] += out["limits"]
+        out["limits"] = []
+    out["text"] = re.sub("⟦([0-9])⟧", lambda m: f"⟦{plain(spell_out(out['limits'][int(m.group(1))]))}⟧", out["text"])
     return out
 
 
 def definition(text: str, started: bool = True) -> dict:
     """Meanings, phrases and remarks of the text after the opening (``started``: a meaning comes first)."""
-    out = {"senses": [], "usage": [], "notes": [], "literal": [], "tags": []}
+    out = {"senses": [], "usage": [], "notes": [], "literal": [], "tags": [], "limits": []}
     mode, previous = "sense", ""
     for i, part in enumerate(split_dashes(text)):
         if not part.strip(" .;,"):
@@ -545,7 +575,8 @@ def definition(text: str, started: bool = True) -> dict:
             out["usage"].append(part)
             previous = part
             continue
-        elif USAGE.match(part) and not re.match(r"\([^()]*\)\s*(?:s|adj|adv|vb)\.", part):
+        elif (USAGE.match(part) and not re.match(r"\([^()]*\)\s*(?:s|adj|adv|vb)\.", part)) \
+                or re.fullmatch(r"\([A-Z].*[a-z)]\. [A-Z].*\)[\s.]*", part):
             mode, previous = "usage", part
             out["usage"].append(part)
             continue
@@ -558,8 +589,12 @@ def definition(text: str, started: bool = True) -> dict:
         read = sense(part)
         if read["text"]:
             out["senses"].append(read["text"])
-        for key in ("usage", "notes", "literal", "tags"):
+        for key in ("usage", "notes", "literal", "tags", "limits"):
             out[key] += read[key]
+    if len(out["senses"]) == 1 and ";" not in re.sub("⟦[^⟧]*⟧", "", out["senses"][0]):
+        out["senses"] = [lower_first(tidy(re.sub("⟦[^⟧]*⟧", "", out["senses"][0])))]
+        out["notes"] = out["limits"] + out["notes"]
+    out["senses"] = [text.replace("⟦", "(").replace("⟧", ")") for text in out["senses"]]
     return out
 
 
