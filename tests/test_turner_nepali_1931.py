@@ -64,8 +64,8 @@ def article(text):
 def test_counts_of_the_audit_the_rows_and_the_manifest_agree():
     assert len(AUDIT) == 26505 and len(ROWS) == 27305 and {len(line) for line in RAW} == {15}
     status = Counter(a["status"].split(":")[0] for a in AUDIT)
-    assert status == {"entry": 19191, "variant": 5699, "equals": 595, "phrase": 570, "addendum": 239,
-                      "grammatical form": 166, "own row": 37, "left out": 8}
+    assert status == {"entry": 19191, "variant": 5700, "equals": 595, "phrase": 570, "addendum": 239,
+                      "grammatical form": 167, "own row": 35, "left out": 8}
     assert MANIFEST["counts"]["article_status"] == status
     assert (MANIFEST["counts"]["articles"], MANIFEST["counts"]["rows"]) == (26505, 27305)
     assert Counter(key.split(":")[3] for key in BY_KEY if key.count(":") > 2) == {
@@ -184,7 +184,7 @@ def test_sidecar_ids_are_those_of_a_build():
         assert not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
         assert link["Kind"] in ("reflex", "borrowed") and link["Status"] == "accepted" and link["Source"]
         ranks.setdefault(link["Form_ID"], []).append(int(link["Rank"]))
-    assert (len(SIDECAR), len(ranks)) == (505, 398)
+    assert (len(SIDECAR), len(ranks)) == (504, 397)
     assert all(rank == list(range(1, len(rank) + 1)) for rank in ranks.values())
     assert row("7.1")["Form"] == "aṅgul" and row("7.1")["Borrowed_From_Key"] == "id:134"
 
@@ -203,7 +203,7 @@ def test_links_follow_the_audit():
         found = in_sidecar or {(line["Parameter_ID"], "reflex") if line["Parameter_ID"] else (line["Borrowed_From_Key"][3:], "borrowed")}
         assert (link["parent"], link["kind"]) in found, line["Entry_Key"]
         assert not link["rule"].startswith("doubtful")
-    assert kinds == {"reflex": 4947, "borrowed": 2124}
+    assert kinds == {"reflex": 4945, "borrowed": 2123}
 
 
 def test_representative_links():
@@ -426,11 +426,34 @@ def test_stems_and_meanings():
 # ------------------------------------------------------------------ decisions by hand and the review
 
 
+def test_a_word_without_a_meaning_does_not_fit_every_meaning(tmp_path):
+    """CDIAL prints N. ho under the call hṓ without a meaning; ho 'yes' is another word."""
+    (tmp_path / "cldf").mkdir()
+    with (tmp_path / "cldf/forms.csv").open("w", encoding="utf-8", newline="") as handle:
+        table = csv.writer(handle)
+        table.writerows([
+            ["ID", "Language_ID", "Form", "Original", "Gloss", "Source", "Tags", "Redirect"],
+            ["14172", "Indo-Aryan", "hṓ", "hṓ", "", "CDIAL", "", ""], ["f_1", "N", "ho", "", "", "CDIAL", "", ""],
+            ["2574", "Indo-Aryan", "ká", "ká", "", "CDIAL", "", ""], ["f_2", "N", "kas", "", "", "CDIAL", "", ""],
+            ["f_3", "H", "kaun", "", "who?", "CDIAL", "", ""]])
+    with (tmp_path / "cldf/edges.csv").open("w", encoding="utf-8", newline="") as handle:
+        table = csv.writer(handle)
+        table.writerows([["Child_ID", "Parent_ID", "Kind", "Rank"],
+                         ["f_1", "14172", "reflex", "1"], ["f_2", "2574", "reflex", "1"], ["f_3", "2574", "reflex", "1"]])
+    cdial = match.Cdial(tmp_path, "N")
+    assert not cdial.same_word("ho", "yes").parent
+    assert not cdial.same_word("kas", "a tight grip").parent
+    assert cdial.same_word("kas", "who?, which?, what?").parent == "2574"      # another word of the article means that
+    assert row("642.49")["Variant_Of_Key"] == row("641.2")["Entry_Key"]        # ho 'yes' is a form of hunu
+    assert row("173.24")["Parameter_ID"] == "4775"                             # cāhā 'desire', not cāhā 'snipe'
+    assert not row("105.37")["Parameter_ID"] and row("105.36")["Parameter_ID"] == "2574"     # ko of the genitive, ko 'who?'
+
+
 def test_decisions_have_reasons_and_places():
     places = {a["entry"] for a in AUDIT}
     decisions = read(PKG / "editorial.csv")
     assert Counter(d["field"] for d in decisions) == {
-        "etymon": 441, "target": 121, "gloss": 88, "loan": 31, "usage": 24, "notes": 9, "under": 9, "skip": 8, "forms": 2}
+        "etymon": 447, "target": 121, "gloss": 88, "loan": 31, "usage": 24, "notes": 9, "under": 9, "skip": 8, "forms": 2}
     assert all(f"{d['page']}.{d['entry']}" in places and d["reason"] for d in decisions)
     assert Counter(d["field"] for d in read(PKG / "print.csv")) == {
         "queried": 313, "printed page": 250, "devanagari": 1, "article": 1}
