@@ -50,6 +50,7 @@ CHECKED_PROFILE_FILES = {
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
     "carter-sinhala": ["20261231-carter-sinhala.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
+    "jukes-jatki": ["20261231-jukes-jatki.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
     "sil-bhumij": ["20260914-sil-bhumij.csv"],

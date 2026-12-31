@@ -1,0 +1,25 @@
+file: 20261231-jukes-jatki.csv
+defaults:
+  # Jukes marks length with an acute, the implosives with a dot, two dots or a bar, and the
+  # Perso-Arabic letters with dots; ṇṛ is his retroflex nasal, a bare ṇ nasalization.
+  transcription:
+    profile: jukes-jatki
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 161
+  importer:
+    commands:
+      - [data/other/forms/raw_data/jukes_jatki_1900/import_source.py, --install]
+    note: >-
+      Reads records.csv and places.csv beside it; the scan (public domain, archive.org) is not needed.
+sources:
+  jukes1900jatki:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic
+      ocr: true
+      etymology_provenance: jambu

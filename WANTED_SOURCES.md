@@ -90,13 +90,9 @@ No usable copy of these was found online (checked December 2026).
 
 | Source | Online copy | Status |
 |---|---|---|
-| Jukes, A. 1900. *Dictionary of the Jatki or Western Panjábi Language* (Saraiki). Lahore: Religious Book and Tract Society; London: Kegan Paul, Trench, Trübner. | [scan](https://archive.org/details/204912920SaraikiDictionary). Its text layer garbles the Perso-Arabic words. | wanted |
-| Grierson, George Abraham. 1885. *Bihar Peasant Life*. Calcutta: Bengal Secretariat Press. 2nd ed. Patna: Government Printing, 1926. | [1885](https://archive.org/details/cu31924072688025), [1926](https://archive.org/details/dli.ernet.238211). The native-script words need reading again. | wanted |
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
 | *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volume 1 (farming). The six volumes on the left are being read; for the others a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
-
-Jukes and *Bihar Peasant Life* are being turned into entries (31 December 2026).
 
 ## Prakrit: suggested titles
 
