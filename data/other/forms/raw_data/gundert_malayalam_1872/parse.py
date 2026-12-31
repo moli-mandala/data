@@ -443,8 +443,8 @@ def enclosed(text: str, i: int) -> bool:
     return opens >= 0 and ")" not in text[opens:i] and bracket(text, opens) > i and not re.search("[a-z]{2}", re.sub(M, "", text[opens:i]))
 
 
-def senses(text: str) -> list[Sense]:
-    """Split at the numbers 1., 2., 3. … where they stand in order."""
+def cuts(text: str) -> list[tuple[int, int, str]]:
+    """The numbers 1., 2., 3. … that stand in order, each with its beginning and end."""
     cuts, expected = [], 1
     for match in SENSE.finditer(text):
         before = text[:match.start()]
@@ -459,11 +459,16 @@ def senses(text: str) -> list[Sense]:
         if int(match.group(1)) == expected and not inside:
             cuts.append((match.start(), match.end(), match.group(1)))
             expected += 1
-    out = []
-    if not cuts or text[:cuts[0][0]].strip(" .,;:—"):
-        out.append(Sense("", text[:cuts[0][0]] if cuts else text))
-    for k, (_, end, number) in enumerate(cuts):
-        out.append(Sense(number, text[end:cuts[k + 1][0] if k + 1 < len(cuts) else len(text)]))
+    return cuts
+
+
+def senses(text: str) -> list[Sense]:
+    """Split at the numbers of the meanings."""
+    numbers, out = cuts(text), []
+    if not numbers or text[:numbers[0][0]].strip(" .,;:—"):
+        out.append(Sense("", text[:numbers[0][0]] if numbers else text))
+    for k, (_, end, number) in enumerate(numbers):
+        out.append(Sense(number, text[end:numbers[k + 1][0] if k + 1 < len(numbers) else len(text)]))
     for sense in out:
         define(sense)
     return out

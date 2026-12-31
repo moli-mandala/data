@@ -144,6 +144,8 @@ class Glosses:
                 return Meaning([(number, text.strip()) for number, text in zip(parts[1::2], parts[2::2])], "hand", other)
             return Meaning([("", fixed)], "hand", other)
         out = Meaning()
+        if fixed == "none" and self.book.decision(word, "same") == "none":     # not even the meaning of the word to which it points
+            return out
         for sense in word.par.senses if not fixed else ():
             alone = self.book.decision(word, f"gloss {sense.number}") if sense.number else None
             if alone:                                      # the meaning of this one sense, which stands behind an example
