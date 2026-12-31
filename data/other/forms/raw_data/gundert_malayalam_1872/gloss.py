@@ -54,7 +54,7 @@ class Glosses:
     def clean(self, text: str) -> str:
         text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
         text = MALAYALAM.sub(lambda m: translit(joined(m.group(1))), text)
-        text = expand(text).strip()
+        text = re.sub(r"(?<=[a-z])- (?!(?:or|and|&|to)\b)(?=[a-z])", "-", expand(text)).strip()            # morning- star, at the end of a line
         text = FIRST.sub(lambda m: self.lower(m.group(0)), text, count=1) if FIRST.match(text) else text
         return SEPARATOR.sub(lambda m: m.group(1) + self.lower(m.group(2)), text)
 
