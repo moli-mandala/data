@@ -25,8 +25,8 @@ which are in the audit only.
 | rows | |
 |---|---:|
 | under an entry of DEDR | 10,967 |
-| borrowed, linked to CDIAL | 7,695 |
-| borrowed, without a link | 16,189 |
+| borrowed, linked to CDIAL | 7,692 |
+| borrowed, without a link | 16,192 |
 | variant of another article | 3,975 |
 | derived from another article | 16,006 |
 | compound of other articles | 46,248 |
@@ -49,9 +49,11 @@ thirteen others under 10. For 704 the book has only the asterisk with which it m
 - **The Sanskrit words of loans are linked to CDIAL** where the form and the meaning fit. CDIAL prints many Sanskrit words only
   inside an entry; 384 loans were found there. 2,127 links whose meanings share no word were read one by one. Where
   CDIAL has two words spelled alike, the meaning does not always show which one is meant: *maṇi* 'gem' stood under 9732
-  'hump of camel' and not under 9731 'jewel'. A comparison with the loans of Gwynn's Telugu dictionary, and a look through the
-  loans whose meaning fits two such headwords equally well, found 39 of these, which are corrected, and 5 whose word CDIAL does
-  not have, which have no link now. 362 loans in all are decided by hand (`loans.csv`).
+  'hump of camel' and not under 9731 'jewel'. A comparison with the loans of Gwynn's Telugu dictionary showed 38 of these. Then
+  the loans of all 519 headwords that have such a double were looked through, 123 loans that fit a neighbouring entry better and
+  172 that lead to a plant, an animal or a place without naming one, which gave 27 more (*cuntari* 'beautiful woman' stood under
+  the tree *sundarī*). 57 of the 65 lead to another entry now, and 8 have no link, because CDIAL lacks the word that is meant.
+  383 loans in all are decided by hand (`loans.csv`).
 - **Nothing that the book hedges is linked.** 11,204 articles have an origin with *prob.*, *perh.* or *cf.*, or a reference that
   fits several words or none; the audit lists them with the words considered (`left_open`).
 - **"See X" is often a synonym.** It makes a word a variant only if X is spelled nearly alike. The meaning of X is taken over in
@@ -122,7 +124,7 @@ brought to main since.
   installed file arrives with the relation it should have: 93,282 to the parts of compounds, 16,006 to the word that a word is
   derived from, 3,975 variants, 7,700 loans and 10,967 under DEDR. Of the 75 words of DEDR's appendix the build makes 69 loans
   of the Indo-Aryan word behind the set, as it should, and the other 6 stay with the two sets that Jambu takes to be Dravidian.
-  After this build 39 loans were moved to another headword of CDIAL and 5 lost their link (see "Decisions to review"); no other
+  After this build 57 loans were moved to another headword of CDIAL and 8 lost their link (see "Decisions to review"); no other
   row changed.
 - **Meanings.** 31,482 of the new words are linked to a concept; 15 concepts are new. For 502 words of other sources a link
   to a meaning changes (437 are lost, 136 are new), because `concepts.py` looks up one spelling for all meanings that differ

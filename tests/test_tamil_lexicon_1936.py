@@ -224,7 +224,7 @@ def test_links_follow_the_audit():
         assert ("alternate" in line["Tags"].split()) == bool(told.get("variant_of")), a["key"]
         if told.get("rule") == "loan":
             assert {"loanword", f"loan:{told['donor']}"} <= set(line["Tags"].split()), a["key"]
-    assert kinds == {"dedr": 10967, "cdial": 7695, "variant_of": 3975, "parents": 62254, "loan": 16189, "none": 16400}
+    assert kinds == {"dedr": 10967, "cdial": 7692, "variant_of": 3975, "parents": 62254, "loan": 16192, "none": 16400}
     assert COUNTS["row_links"]["compound of other words"] + COUNTS["row_links"]["derived from another word"] == 62254
 
 
@@ -244,6 +244,8 @@ def test_representative_links():
     # of two words that Turner spells alike: akkiṉi 'fire', caṅkam 'conch', maṇi 'gem' (not 9732 'hump of camel'), vaṇṇam 'colour'
     assert [row(place)["Borrowed_From_Key"] for place in ("5.13", "1222.20", "3040.9", "3484.1")] == [
         "id:55", "id:12263", "id:9731", "id:11338"]
+    # cuntari 'beautiful woman' is no tree (13475), and cōrakaṉ 'thief' no perfume (4932)
+    assert [row(place)["Borrowed_From_Key"] for place in ("1516.6", "1674.15")] == ["id:13474", "id:4931"]
     # pīmacēṉaṉ is the hero Bhīma, and Turner has only the camphor of that name
     assert not row("2735.13")["Borrowed_From_Key"]
     # tulāpi 'spendthrift' comes from Telugu, which Turner does not list
