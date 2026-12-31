@@ -65,6 +65,9 @@ FIELDS = {
     "i642": {"note": "??"}, "i367": {"note": "??cf. wa-"},
     "i1235": {"note": "![ul@~ +]"}, "i1322": {"note": "??to climb over a fence?"},
     "i1274": {"note": "!FW. ??what kind, relative or interrogative?"},
+    "i90": {"note": "!cf. tur, tur-tia"}, "i128": {"note": "!cf. a`-Da"}, "i350": {"note": "![+ tItur]"},
+    "i615": {"note": "!cf. -piˀ suffix of many bird names"},
+    "i864": {"gloss": "sister (used by female addresser only)"},
 }
 NO_GLOSS = {"", "G", "G ??", "G--![hilaG +]", "!no VI form"}
 
@@ -91,6 +94,7 @@ def forms(printed: str) -> list[str]:
 def quoted(text: str) -> str:
     """A remark with its Gtaˀ words in one notation; English words are left alone."""
     text = re.sub(r"(?<=er)`s\b|(?<=ck)`s\b", "'s", text).replace("Des.", "Des. ").replace(";;", "; ").replace("e:ba", "e: ba")
+    text = text.replace("%", "")  # marks a botanical name
     words = [ascii_word(piece) if re.search(r"[`@]|[aeiou]~|[a-z][DTRGNO]", piece) else piece
              for piece in re.sub(r"[<>]", "", text.replace("ɗ", "ɖ")).split()]
     text = re.sub(r"\s+([,.;)])", r"\1", " ".join(words)).replace(".,", ",").replace(",,", ", ")

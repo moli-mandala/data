@@ -447,6 +447,7 @@ def senses(text: str) -> dict:
             if re.fullmatch(r"\(?\?+\)?|[^\s:]+:\s*[-−]?|\*?(\S+)-\1|same form as simple(?: causative| CAUS)?", item):
                 continue
             item = re.sub(r"\s*\(?(?:possible, )?CAUS preferred\)?", "", item).strip()
+            item = re.sub(r"^\?\?\s*", "", item)  # doubt about the voice, not about the meaning
             if re.match(r"No apparent|Probably|No\b.*difference|Speakers|However|Most commonly|Combining form me-", item):
                 out["remarks"].append(item)
             elif item:
@@ -497,6 +498,24 @@ def balance(text: str) -> str:
     return "".join(char for index, char in enumerate(text) if index not in opened + stray)
 
 
+def mend(text: str) -> str:
+    """A note or donor statement with the brackets and quotation marks closed that the lexicon leaves open."""
+    text = re.sub(r":’(?=\w)", ": ‘", re.sub(r",- (?=\w)", ", -", text)).strip(" ,:;")
+    kept, opened = [], []
+    for index, char in enumerate(text):
+        if char in "(‘":
+            opened.append(char)
+        elif char == ")":
+            if "(" not in opened:
+                continue
+            opened.remove("(")
+        elif char == "’" and "‘" in opened and not re.match(r"’\w", text[index:]):
+            while opened.pop() == "(":  # "‘year (of a calendar; era’"
+                kept.append(")")
+        kept.append(char)
+    return "".join(kept) + "".join(")" if char == "(" else "’" for char in reversed(opened))
+
+
 def plain(text: str) -> str:
     """A gloss without the lexicon's shorthand."""
     text = expand(text)
@@ -512,6 +531,7 @@ def plain(text: str) -> str:
     text = re.sub(r"„([^„“”]*)[“”]", r"“\1”", text).replace("(my translation)", "(Peterson’s translation)")
     text = squeeze(balance(HOMONYM.sub("", text))).strip(" ,;")
     text = re.sub(r"^interj\. (?=\w)", "", text)
+    text = re.sub(r", see$", "", text)  # its target is a citation, which is a note
     if match := re.match(OPENERS, text):
         text = match.group(0).lower() + text[match.end():]
     if re.fullmatch(r"‘[^‘’]*(?:’\w[^‘’]*)*’(?:[,;] ‘[^‘’]*(?:’\w[^‘’]*)*’)*", text):
@@ -576,8 +596,10 @@ def remark_notes(remarks: list[str], common: set[str]) -> list[str]:
     notes: list[str] = []
     for remark in remarks:
         text = expand(remark).strip(" .;")
-        if re.match(r"No (?:apparent|clear)|no apparent|(?:Found|Used|Described|From|Occurs)(?: in)?$", text) or len(text) < 4:
+        if re.match(r"No (?:apparent|clear)|no apparent|(?:Found|Used|Described|From|Occurs)(?: in(?: the following forms:?)?)?$",
+                    text) or len(text) < 4:
             continue
+        text = re.sub(r"^Cf\.", "cf.", text)
         text = re.sub(r"\bI (consulted|questioned|asked|worked)", r"Peterson \1", text)
         if re.match(r"[‘““(\[].*[’”)]$", text) and not re.search(r"\d", text):  # translation of an example
             continue
@@ -629,8 +651,8 @@ def build(lines: list[dict], repairs: dict[tuple[int, str], str]) -> tuple[list[
         head, body = split_head(entry)
         printed = squeeze(head)
         forms, notes = headwords(head)
-        body = body if (page, printed) not in repairs else repairs[page, printed]
-        if (page, printed) in repairs:
+        if (page, printed) in repairs and (page, printed) not in used:  # the first entry of that name
+            body = repairs[page, printed]
             used.add((page, printed))
         item = {
             "id": key.split(":")[1], "raw": printed, "keys": [],
@@ -670,7 +692,8 @@ def build(lines: list[dict], repairs: dict[tuple[int, str], str]) -> tuple[list[
         notes += remark_notes(remarks, common)
         if parsed["see"]:
             notes.append("see also " + ", ".join(expand(text) for text in parsed["see"]).replace(";", ","))
-        etymology = [donor_text(donor) for donor in parsed["donors"] if donor]
+        notes = list(dict.fromkeys(map(mend, notes)))
+        etymology = [(mend(text), loan) for text, loan in map(donor_text, filter(None, parsed["donors"]))]
         tags = ["loanword"] if any(loan for _, loan in etymology) else []
         for pattern, tag in CLASS:
             if re.search(pattern, gloss):

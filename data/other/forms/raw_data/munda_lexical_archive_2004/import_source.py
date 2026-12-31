@@ -65,7 +65,7 @@ LANGUAGES = {"Kh": "Kharia", "Sa": "Santali", "Mu": "Mundari", "So": "Sora", "Gu
              "De": "Desia", "Des": "Desia", "Engl": "English", "Eng": "English", "Tel": "Telugu",
              "Tam": "Tamil", "Sad": "Sadani", "As": "Assamese", "Pk": "Prakrit", "Pkt": "Prakrit",
              "Pers": "Persian", "Port": "Portuguese", "Kur": "Kurux", "Malt": "Malto",
-             "MuN": "Naguri Mundari", "MuH": "Hasada Mundari"}
+             "MuN": "Naguri Mundari", "MuH": "Hasada Mundari", "HoB": "Ho", "KJ": "Kharia-Juang", "IA": "Indo-Aryan"}
 DONOR = re.compile(r"\W*(?:Loan|IA|Des?|Or|O|H|Hi|Hindi|Skt?|B|Engl?|English|Marathi|Tel|Sad|Nep|Pers|"
                    r"Port|Arabic|Oriya|Desia)\b(?P<doubt>\.?\??)")
 # Queries of the archive's editors about their own layout or analysis, not about form or meaning.
@@ -80,32 +80,64 @@ WORDS = {"Nom.": "nominal", "Caus.": "causative", "Pl.": "plural", "Fem.": "femi
          "Var.": "variant", "Orig.": "original"}
 SENTENCE = re.compile(r"(?<!\w)(?:Nom\.|Caus\.|Pl\.|Fem\.|Masc\.|Syn\.|Ant\.|Gen\.|Loc\.|Acc\.|Cf\.|E\.g\.|Ex\.|See |"
                       r"Lit\.|Dial\.|Var\.|Orig\.)")
+# Labels inside the commentary, and what the editors wrote there to themselves.
+LABELS = {"NCF": "combining form", "CF": "combining form", "FF": "full form", "CAUS": "causative", "PRON": "pronoun",
+          "ADJ": "adjective", "ADV": "adverb", "INTERJ": "interjection", "EXCLAM": "exclamation", "BOUND": "bound form",
+          "ONOM": "onomatopoeic", "IA": "Indo-Aryan", "NHZ": "N. H. Zide",
+          **{word: word.lower() for word in ("VERB", "PREPOSITION", "PLURAL", "SUFFIX", "PARTICLE", "NEGATIVE",
+                                             "CONDITIONAL", "PARTICIPLE", "IDIOM")}}
+EDITORIAL = re.compile(r"Phonology:.*|CHECK HEADWORD|SEE FILE.*|; REGEN.*|\[\[NEWLY FETCHED.*|\?* ?phonotactics\b\?*|"
+                       r"but this does not exist otherwise.*|\?assuming .*|\(ND/nd\?\)|\bLDLL\b|"
+                       r",? ?\bcf\. \d+[a-z]?(?:(?:, |-)\d+[a-z]?)*\.?\s*$|(?<=cf\. )\d+[a-z]? (?=<)|^analysis\W*$")
 NAME = re.compile(r"(?:man|woman|boy|girl)'s \^?(?:nick)?\^?name|proper name|goddess")  # among the noun phrases, {NP}
 PLACEHOLDERS = {"X", "x", "G", "g", "F", "di"}  # the archive's stand-ins for a missing gloss
 # Slips of the printed text that hide a delimiter; the letters of the record are unchanged.
 REPAIRS = {
     "gutob": {"{N. `a ^rope, a ^sling, a ^net'.": "{N} ``a ^rope, a ^sling, a ^net''.",
               "``^rectum. Cf. <mula>": "``^rectum''. Cf. <mula>", "<g[in]ir>. N}": "<g[in]ir> {N}",
-              "<zo~ki>. NB}": "<zo~ki> {NB}", "o?~-Doi>": "o~?-Doi>", "``^armpit. ??recte": "``^armpit''. ??recte"},
+              "<zo~ki>. NB}": "<zo~ki> {NB}", "o?~-Doi>": "o~?-Doi>", "``^armpit. ??recte": "``^armpit''. ??recte",
+              "#8720.        ; ": "#8720.\n", "`to not be. !": "`to not be'. !", "cloth, etc.. !<maj": "cloth, etc.'. !<maj",
+              "_#V0345": "@V0345", "over'. V0698": "over'. @V0698", "xDMKbefore": "before",
+              "animate N or PRON": "animate noun or pronoun"},
     "juang": {"<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
               "ripe ^fruit. *Kh.": "ripe ^fruit''. *Kh.", "ripe ^fruit [M]. *Kh.": "ripe ^fruit [M]''. *Kh.",
-              "``^cooked'?. *H.": "``^cooked''?. *H.", " Syn. 0.": ""},
-    "korku": {"<u<i~ta>": "<ui~ta>", "#16521.o <puri koro>": "<puri koro>"}, "remo": {},
+              "``^cooked'?. *H.": "``^cooked''?. *H.", " Syn. 0.": "", "(older than speaker[P],": "(older than speaker) [P],",
+              "^idol'''": "^idol''", "``bachelors''. ^dormitory": "``bachelors' ^dormitory",
+              "in the village'.": "in the village''.", "<biri'd>''. {ADJ} ``prob. ": "<biri'd>. |prob. ", "<dvarA>'": "<dvarA>",
+              "_#H.<jvArA>": "Cf. H.<jvArA>", "``??', <lur>(:)'": "``??''", "``??', <luD>(:)'": "``??''",
+              "Semantics cf. DED, etc.; ": "", "H. kOa>": "H. <kOa>", "<panO}": "<panO>", ">/-tAm>": "/-tAm>",
+              "leucXryphXs": "leucoryphos", "<dOrPONO>": "<dOrpONO>"},
+    "korku": {"<u<i~ta>": "<ui~ta>", "#16521.o <puri koro>": "<puri koro>", "your parents' curse": "your parents’ curse"},
+    "remo": {"``^!applied": "``''. !applied", "{ADJ ``": "{ADJ} ``", "<lekhon-kaRi.": "<lekhon-kaRi>.",
+             "hubrsoso/da''": "hubrsoso/da", "<Danay-e). |": "<Danay-e>. |", "?original unclear": "??original unclear"},
     "sora": {"{AsOG-taG-ab>(L)": "<AsOG-taG-ab>(L)", "<eRAGOr>)": "<eRAGOr>", "<Olay>) {N}": "<Olay> {N}",
              "{N} (1) ``^leaf''": "{N} ``^leaf''", "``X''. !ACCUSATIVE CASE.": "``accusative case''.",
              "^infatuated (#R)''": "^infatuated''",
              "<OnDOD-le>(L);. cf. Sogad dialect <kOnDOta>; cf. <OnDOD-le>,,<kOnDOD-le> upward) {ADV}":
-             "<OnDOD-le>(L) {ADV}"},
+             "<OnDOD-le>(L) {ADV}",
+             # second senses, which the archive prints after the compounds of the first
+             "#50072. (2) ``^page, ^paper, ^letter, ^book''. <iD-Ol>":
+             "#50072.\n<Ol>\\\\<Ola>(LMy) {N} ``^page, ^paper, ^letter, ^book''\n<iD-Ol>",
+             "?? #40193. (2) ``": "#40193.\n<Ola>//<Ol>(@) {N} ``", "`ola leaf'. {V(lay)}": "`ola leaf'.\n{V(lay)}",
+             "#49020. (2) {SX}": "#49020.\n<-JEn> {SX}", "`my house'. <DOG-JEn>": "`my house'.\n<DOG-JEn>",
+             "<JEn-i> (1) {PRON}": "<JEn-i> {PRON}",
+             "<tAb+b-Da>(My) {V(liJ)} ``id.,": "<tAb+b-Da>(My) {V(liJ)} ``to sink, to be immersed, to drown,",
+             "``id., spec. in water": "``to sink something, to immerse, to drown (tr.), spec. in water",
+             "made of <s.>": "made of <sun.sun-Ab>", "to ????OCATIVE PARTICLE": "vocative particle??",
+             "2nd pl. <amben>": "2nd pl. (<amben>", "[kAJiD>": "<kAJiD>", "Bil. (am>": "Bil. <am>",
+             "{AbmAG-bOj>": "<AbmAG-bOj>", "<D[An]Oj>,d[An]Oj.dOj>": "<D[An]Oj>, <D[An]Oj.DOj>",
+             "!(is latter var. @?)??.": "", "!(is <A-mAG> @?; cf. mAG-JEn (?))??.": "",
+             "''. V(liJ) ``": "''. {V(liJ)} ``", "((^edge))": "(^edge)", "((^exchange))": "(^exchange)"},
 }
 
 CONSONANTS = {"D": "ḍ", "T": "ṭ", "R": "ṛ", "N": "ṇ", "L": "ḷ", "G": "ŋ", "J": "ñ", "O": "ɔ", "E": "ɛ",
-              "A": "ə", "I": "ɪ", "U": "ʊ", "S": "ṣ", "$": "ś", "?": "ʔ", "'": "ʔ", "@": "ə", "w": "v",
+              "A": "ə", "I": "ɪ", "U": "ʊ", "S": "ṣ", "$": "ś", "?": "ʔ", "'": "ʔ", "@": "ə", "w": "v", "Y": "y",
               "+": "ɨ", "~": "\u0303", ":": "\u0304", "[": "", "]": "", ".": "-", "=": "-"}
 
 
 def letters(text: str) -> str:
     """The archive's ASCII as the letters that Jambu displays (see README.md for the evidence)."""
-    text = re.sub(r"(?<=[kgcjTDtdpb])h", "ʰ", text)
+    text = re.sub(r"(?<=[a-zA])H", "ḥ", re.sub(r"(?<=[kgcjTDtdpb])h", "ʰ", text))
     text = re.sub(r"\.{2}", ".", re.sub(r"\s*=\s*", "=", text))
     return unicodedata.normalize("NFC", "".join(CONSONANTS.get(char, char) for char in text))
 
@@ -121,7 +153,7 @@ def records(name: str) -> list[dict]:
                 raw += line if raw.endswith("-") else " " + line
             for old, new in REPAIRS[name].items():
                 raw = raw.replace(old, new)
-            for piece in re.split(r"(?<=\d\.)(?=[?+]+<)", raw):
+            for piece in re.split(r"(?<=\d\.)(?=[?+]+<)|\n", raw):
                 found.append({"page": lines[0][0], "raw": piece})
             lines.clear()
 
@@ -188,6 +220,9 @@ def segments(rest: str) -> list[tuple[str, str]]:
             continue
         fresh = index == 0 or rest[index - 1] in " .)]'>"
         token = ""
+        if query := re.compile(r"\?{2,}(?=\))").match(rest, index):  # "(form??)" doubts the form, not the entry
+            index = query.end()
+            continue
         if rest.startswith("??", index):
             token = "??"
         elif rest[index] in "|!":
@@ -197,9 +232,9 @@ def segments(rest: str) -> list[tuple[str, str]]:
             index += 1
         elif rest[index] == "*" and fresh and re.match(r"\*[\\^$?~*]*(?:[A-Z]|perh|prob|poss|form|\?)", rest[index:]):
             token = "*"
-        elif rest[index] == "@" and re.match(r"@[@*]*[A-Z\d:(.*,]", rest[index:]):
+        elif rest[index] == "@" and re.match(r"@[@*]*[A-Z\d:(.*,?]", rest[index:]):
             token = "@"
-        elif rest[index] == "%" and re.match(r"%\d+\.", rest[index:]):
+        elif rest[index] == "%" and re.match(r"%\d+v?\.", rest[index:]):
             token = "%"
         elif index and rest[index - 1] == " " and SENTENCE.match(rest, index):
             compared = re.match(r"Cf\.\s*([A-Z][a-z]{0,3})\.?\s*<", rest[index:])
@@ -221,24 +256,44 @@ def segments(rest: str) -> list[tuple[str, str]]:
     return [(mark, text.strip()) for mark, text in found if re.search(r"[\w<]", text)]
 
 
+def closed(text: str) -> str:
+    """Close a bracket that the archive leaves open, and drop one that nothing opened."""
+    kept, awaited = [], []
+    for char in text:
+        if char in "([":
+            awaited.append(")" if char == "(" else "]")
+        elif char in ")]":
+            if char not in awaited:
+                continue
+            awaited.remove(char)
+        kept.append(char)
+    return "".join(kept) + "".join(reversed(awaited))
+
+
 def readable(text: str) -> str:
     """Commentary or gloss text with its forms in Jambu's letters and the archive's markup removed."""
-    text = re.sub(r"\{[^{}]*\}\s*(?=`)|(?<=>)[A-Z]{1,3}\b", "", text)
+    text = re.sub(r"(?<=>)Ram\b", " (Ramamurti)", EDITORIAL.sub("", text))
+    text = re.sub(r"\{[^{}]*\}\s*(?=`)|(?<=>)(?:[A-Z]{1,3}|[A-Z]\d+|My|Mon(?:osi)?)\b|\s*\[[:*]\]", "", text)
+    text = re.sub(r"(?<=>)\s*V[A-Z]{1,3}(?:\(-\w+\))?(?=\s+`)", "", text)  # the class of a cited verb
+    text = re.sub(r"(?<![\w<>])'([^'`<>]+)'(?!\w)", r"`\1'", text)
+    text = re.sub(r"\[([^\[\]]*(?:[a-z][?~]|[a-z]'?[TDRNLGJOEA])[^\[\]]*)\]", lambda m: f"[{letters(m[1])}]", text)
     text = re.sub(r"[\\^]+([VCK]\d+)", r"Munda Etyma \1", text)
-    text = re.sub(r"(?<![A-Z]\.)\b([A-Z][a-zH-N]{0,3})\.?(?:\([A-Z]{1,3}\))?(?=\s*[~$?*]*<|\s*[,;]|\s*$)",
+    text = re.sub(r"(?<![A-Z]\.)\b([A-Z][a-zA-Z]{0,3})\.?(?:\([A-Z]{1,3}\))?(?=\s*[~$?*]*<|\s*[,;`]|\s*\.?\s*$)",
                   lambda m: LANGUAGES.get(m[1], m[0]), text)
     text = re.sub(r"(?<=>)\((?:[A-Z][A-Za-z]{0,3}\d*|[:*])\)[A-Z]?|(?<=>)[A-Z]\b|(?<=[a-z])\([A-Z]{1,3}\d?\)", "", text)
     text = re.sub(r"\s*\\+\s*(?=<)", " / ", re.sub(r"<[?\s]*>", "", text))
-    text = re.sub(r"(?<=[\w.])(?=[~$]*<)", " ", re.sub(r"^\s*\^\d+\w?\.?", "", text))
+    text = re.sub(r"(?<=[\w.])(?=[~$*]*<)", " ", re.sub(r"^\s*\^\d+\w?\.?", "", text))
     text = re.sub(r"<[^<>]*>|[^<>]+", lambda m: m[0] if m[0].startswith("<") else
                   re.sub(r"~(?=\s*$)|[$^\\](?=[A-Z*?^\\]|$)", "", m[0]), text)
+    text = re.sub(r"\b[A-Z]{2,}\b(?![^<>]*>)", lambda m: LABELS.get(m[0], m[0]), text)
     text = re.sub(r"<+([^<>]*)>+", lambda m: letters(m[1]) if m[1].strip() else "", text)
     text = re.sub(r"``?(.*?)''?(?!\w)", lambda m: f"‘{m[1]}’" if m[1].strip(" ?") else "", text)
-    text = re.sub(r"[<>{}`]", "", text.replace("->", "→").replace("|", "/").replace(",,", ", "))
+    text = re.sub(r"(?<![\w-])([A-Za-z])(\w*[a-z][TDRNLG]\w*)", lambda m: m[1] + letters(m[2]), text)
+    text = re.sub(r"[<>{}`]", "", text.replace("->", "→").replace("|", "/"))
     text = text.replace("^", "").replace("_", " ").replace("%", "").replace("\\", " / ")
-    text = re.sub(r"\s+", " ", text)
-    text = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\?{2,}", "?", text))
-    return re.sub(r"\(\s*\)", "", text).strip(" .;,|")
+    text = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\?{2,}", "?", re.sub(r"\s+", " ", text)))
+    text = re.sub(r"([,;])(?:\s*[,;])+\s*|(?<=’)(,)(?=\w)", lambda m: f"{m[1] or m[2]} ", re.sub(r"\(\s*\)", "", text))
+    return closed(text.strip(" .;:,|"))
 
 
 def commentary(rest: str) -> tuple[str, str, list[str], list[str]]:
@@ -264,8 +319,7 @@ def commentary(rest: str) -> tuple[str, str, list[str], list[str]]:
                 if "?" in donor["doubt"]:
                     tags.append("uncertain")
             if donor and not re.search(r"<[^<>]*\w[^<>]*>", text):
-                shown = re.sub(r"\W+$", "", shown)
-                shown = "Marked as a loanword" if shown.startswith("Loan") else f"From {LANGUAGES.get(shown, shown)}"
+                shown = "Marked as a loanword" if shown.startswith("Loan") else f"From {shown.removesuffix(' loan')}"
             elif not shown.startswith(("cf.", "Cf.", "From", "from")):
                 shown = f"cf. {shown}"
             etymology.append(shown[0].upper() + shown[1:])
@@ -301,7 +355,7 @@ def grammar(label: str) -> tuple[list[str], list[str]]:
         tags.append("caus")
         if base := re.search(r"(?i)caus\.? of (<[^<>]*>.*)", label):
             notes.append(f"causative of {readable(base[1].rstrip(')'))}")
-    if tags and tags[0] == "verb" and (kind := re.match(r"\(?-?([a-zA-Z]+)\)?(?:$|[,|])", inner)) and kind[1] != "CAUS":
+    if tags and tags[0] == "verb" and (kind := re.match(r"\(?-?([a-z]+[JE]?)\)?(?:$|[,|])", inner)):
         notes.append(f"verb class -{letters(kind[1])}")
     if "NCF" in label:
         notes.append("combining form")

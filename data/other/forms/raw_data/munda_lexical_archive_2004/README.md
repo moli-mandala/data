@@ -6,11 +6,11 @@ The archive's site is offline. Its ASCII files are reprinted in `IndianLexicon.p
 
 | File | PDF pages | Key | Records | Read as entries | Copies | Left out | Rows |
 |---|---|---|---:|---:|---:|---:|---:|
-| Sora | 4333–4651 | `DSSO` | 7,949 | 5,258 | 2,325 | 366 | 6,071 |
-| Gutob | 3458–3603 | `DSGU` | 3,226 | 2,243 | 741 | 242 | 2,558 |
+| Sora | 4333–4651 | `DSSO` | 7,955 | 5,260 | 2,328 | 367 | 6,074 |
+| Gutob | 3458–3603 | `DSGU` | 3,227 | 2,243 | 742 | 242 | 2,558 |
 | Korku | 3964–4101 | `DSKO` | 3,258 | 2,575 | 467 | 216 | 2,913 |
-| Juang | 3604–3812 | `DSJU` | 3,897 | 1,609 | 1,040 | 1,248 | 1,950 |
-| Remo | 4102–4332 | `DSRE` | 4,922 | 1,280 | 976 | 2,666 | 1,449 |
+| Juang | 3604–3812 | `DSJU` | 3,897 | 1,607 | 1,040 | 1,250 | 1,948 |
+| Remo | 4102–4332 | `DSRE` | 4,922 | 1,279 | 976 | 2,667 | 1,447 |
 
 ## How a record is read
 
@@ -19,7 +19,7 @@ The archive's site is offline. Its ASCII files are reprinted in `IndianLexicon.p
 - **Copies.** The archive prints a compound under its own headword and again under each of its parts. The copies have the same number except for its last digit, so they are one entry here, read from the fullest copy.
 - **Left out.** Example sentences (`{S}`), records whose gloss is empty or a placeholder (`X`, `G`, `F`, `di`), and in two files the forms that Jambu has from the original source: `(P)` in Juang is Pinnow 1960, and `(B)` in Remo is Bhattacharya 1968.
 - **Several forms.** Forms joined by commas are variants. `/`, `//`, `\` and `\\` separate a full form from its combining form, and `|` a masculine from a feminine form.
-- **Commentary.** `*…` goes into `Etymology`, `|…` into `Notes` as an analysis, and `??` gives the tag `uncertain`, unless it is only about the layout. The audit keeps each record whole.
+- **Commentary.** `*…` goes into `Etymology`, `|…` into `Notes` as an analysis, and `??` gives the tag `uncertain`, unless it is only about the layout. Labels such as `NCF` are written out, and remarks of the editors to themselves (“CHECK HEADWORD”) are dropped. The audit keeps each record whole.
 - **Witnesses.** Letters after a form stay in `Notes`. In the Juang file M is Matson 1964, and K and D are the Keonjhar and Dhenkanal dialects in Dasgupta 1978. In the Remo file F is Fernandez 1968 and H is not explained. The Sora file does not explain its letters.
 
 ## Letters

@@ -31,6 +31,7 @@ GLOSS_FIXES = [
     (r"\betc,(?=$|\))", "etc."), (r"\binan,, ", "inan., "), (r"\bFa, ", "Fa. "),
     (r"^neighbours\); ", "neighbour(s); "), (r"\(j\)\)'$", "(j)'"), (r"wifeE$", "wife"),
     (r"^wakeup; getup$", "wake up; get up"), (r"^c pounding platform", "a pounding platform"),
+    (r"\bof hoRa\b", "of hoɽa"), (r"\bof khaD\b", "of khaɖ"), (r"'oT'", "'oʈ'"), (r"on the day of$", "on the day of …"),
 ]
 NOTE_FIXES = [(r"\bpos, suffix, pres, ", "pos. suffix, pres. "), (r"kindle; bum\b", "kindle; burn"),
               (r"moiaː d/", "moiaːd/"), (r"\.\"$", '"')]

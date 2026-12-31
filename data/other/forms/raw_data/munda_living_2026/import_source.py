@@ -74,9 +74,21 @@ CLAUSE = re.compile(
 # Words that keep their capital: calendar, faiths, peoples, places, names of plants and fish, "I".
 NAMES = re.compile(r"(?:April|August|December|February|January|July|June|March|May|Sept(?:ember)?|(?:Sun|Mon|Tues|Wednes|Thurs|Fri|"
                    r"Satur)day|God|I|Indian|Hindu|Desia|Magur|Orda|Boyla|Bhatra|Kandh|Brahmin|China|OK|MLA)\b")
-NO_GLOSS = {"id to be determined"}  # the dictionary's own placeholder
+NO_GLOSS = {"id to be determined",  # the dictionary's own placeholder, and two glosses that only repeat the word
+            "dãhadãhalata", "aki"}
+# Slips of typing in the glosses.
+GLOSS_REPAIRS = [(r"<([^<>]*)>(?= \w)", r"(\1)"), (r"\s*//\s*", ", "), (r",\s*,", ","), (r"(?<=\w)_(?=\))", ""),
+                 (r"^([^()]*)\)$", r"\1"), (r"(?<=[a-z])- (?=\w)", "-"), (r"(?<=\w)-$", ""), (r"\b1st(?=[A-Z])", "1st "),
+                 (r"^([^'‘]*)'$", r"\1"), (r"‘(\w+)'", r"‘\1’"), (r"^sed in\b", "used in"), (r"(?<=north) >", " to")]
 NOT_LEXICAL = {"my name is", "[it] is one hundred [kilometers]", "food be obstructed in my throat while eating",
                "our district… our village"}
+
+# Verbs whose "to" or "be" stands at the end without a comma ("chop to, with axe", "proud be").
+STRANDED = [(r"^([\w ]+), (cause|want|try) to$", r"to \2 to \1"), (r"^([\w ]+), has to$", r"has to \1"),
+            (r"^pieces, bring to$", "to bring to pieces"), (r"^squeeze, tight to$", "to squeeze tight"),
+            (r"^wounded, be to$", "to be wounded"), (r"^break, spoiled be$", "to break, be spoiled"),
+            (r"^(?:be )?(\w+)(?: to)? be(?=,|$)", r"to be \1"),
+            (r"^(?!.*\bup to\b)(?!(?:in|due|has|according|where)\b)((?:\w+ ){0,2}\w+(?:, \w+)?) to(?=$|, (?:with|to)\b)", r"to \1")]
 
 # Botanical names that the Gtaʔ dictionary runs together ("Azadirachtaindica").
 GENUS = re.compile(r"\b(Alangium|Alternanthera|Andrographis|Anogeissus|Anthocephalus|Ardisia|Aristolochia|"
@@ -171,14 +183,18 @@ def tidy_gloss(gloss: str) -> tuple[str, list[str], str]:
         tags.append("uncertain")
     if re.fullmatch(r"[‘'][^‘’']*['’]", gloss):
         gloss = gloss[1:-1]
+    for old, new in GLOSS_REPAIRS:
+        gloss = re.sub(old, new, gloss)
     gloss = re.sub(r"(?<!\bsp)(?<!\betc)(?<!\bpl)\s*\.$", "", gloss)
     turned = re.sub(r"(?:(?<=^)|(?<=[,;] ))([^,;]+), (to be|to|be)(?=[,;]|$)", turn, gloss)
     if re.match(r"[A-Z][a-z]", turned):  # the Gutob list also has "Drench to", "Deaf be"
         turned = re.sub(r"^([^,;]+) (to be|to|be)$", turn, turned)
     if re.search(r"(?:^|[,;] )to (?!be |selves|the |you|me|us|him|her|where|some|a |an )[a-z]", turned):
         tags.append("verb")
-    gloss = turned
-    return gloss, [tag for tag in tags if tag], etymology
+    for old, new in STRANDED:
+        turned = re.sub(old, new, turned)
+    turned = re.sub(r"^(to (?:be )?)([A-Z])(?=[a-z])", lambda m: m[1] + m[2].lower(), turned)
+    return turned, [tag for tag in tags if tag], etymology
 
 
 def lower_case(name: str, gloss: str) -> str:
@@ -219,7 +235,7 @@ def explain(name: str, item: dict) -> tuple[list[str], str, list[str]]:
     tags += ["reduplicated"] if text.startswith("(reduplicated)") else []
     notes += ["idiomatic"] if text.startswith("(idiomatic)") else []
     if item.get("morphology"):
-        gloss = item.get("interlinearization", "")
+        gloss = item.get("interlinearization", "").replace("_", " ")
         notes.append(f"analysis: {item['morphology']}" + (f" ‘{gloss}’" if gloss else ""))
     if name == "gta" and item.get("phonetic"):
         notes.append(f"also written {item['phonetic']}")
