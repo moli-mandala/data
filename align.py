@@ -367,6 +367,11 @@ def main():
 
     rank1 = rank1_map(load_edges())
     lang_of = {row["ID"]: row["Language_ID"] for row in rows}
+    # A Munda entry without a reconstruction is headed by one of its cognates, not by an ancestor
+    cited_heads = {
+        row["ID"] for row in rows
+        if row["Language_ID"] == "PMu" and "not-reconstructed" in row["Tags"].split()
+    }
 
     keep_family = None if args.family == "ALL" else args.family
     seen_origins: set[str] = set()
@@ -379,7 +384,7 @@ def main():
         ety_cache: dict[str, list[Seg]] = {}
         for row in rows:
             origin = aligned_parent(rank1, lang_of, row["ID"], PROTO_LANGS)
-            if not origin:
+            if not origin or origin in cited_heads:
                 continue
             meta = etymon.get(origin)
             if not meta:

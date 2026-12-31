@@ -2,6 +2,7 @@ import csv
 import io
 import importlib.util
 from pathlib import Path
+from unicodedata import normalize
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,3 +157,45 @@ def test_registry_updates_remove_languages_and_replace_dialect_slice(tmp_path):
     with dialects.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
     assert [row["ID"] for row in rows] == ["keep", "new"]
+
+
+def test_the_two_gadaba_lists_go_to_gutob_and_gorum(tmp_path):
+    cldf = fixture_cldf(tmp_path)
+    with (cldf / "languages.csv").open("a", encoding="utf-8") as stream:
+        stream.write("GADABA,GADABA,bodo1267,Bodo Gadaba,gbj,Eurasia,18.4,82.8,,Gadabā,30,3,,\n")
+    with (cldf / "parameters.csv").open("a", encoding="utf-8") as stream:
+        for concept in ("3_three,Three", "7_seven,Seven", "26_hand,Hand", "97_deer,Deer"):
+            stream.write(f"{concept},,,,1,1\n")
+    with (cldf / "forms.csv").open("a", encoding="utf-8") as stream:
+        for concept, number, form in (
+            ("3_three", 1, "ig-rō yāgi"), ("7_seven", 1, "guligi"), ("26_hand", 1, "tītī"),
+            ("26_hand", 2, "siyyī"), ("97_deer", 1, "lōṅgā ālu"),
+        ):
+            stream.write(f"GADABA-{concept}-{number},,GADABA,{concept},{form},{form},x,,,,,,\n")
+    registry = fixture_registry(tmp_path)
+    with registry.open("a", encoding="utf-8") as stream:
+        stream.write("gu,Gutob,bodo1267,,,Munda,,\ngo,Gorum,pare1266,,,Munda,,\n")
+        stream.write("Gadaba,Gadaba,mudh1235,,,C. Dravidian,,\n")
+    parents, _ = MODULE.resolve_parents(cldf, registry)
+    assert [(r[2], r[4]) for r in MODULE.import_dialects(cldf, parents)][1:] == [
+        ("gu", "Gadabā of Bastar (LSI 1928)"), ("go", "Gadabā of Vizagapatam (LSI 1928)"),
+    ]
+    rows = [r for r in MODULE.import_rows(cldf, parents) if "GADABA" in r[0]]
+    assert [(r[0].removeprefix("LSI-GADABA"), r[2], r[10].split("-", 2)[2]) for r in rows] == [
+        ("", "ig-rō", "3_three-1"), ("OFVIZAGAPATAM", "guligi", "7_seven-1"),
+        ("", "tītī", "26_hand-1"), ("OFVIZAGAPATAM", "siyyī", "26_hand-2"),
+        ("OFVIZAGAPATAM", "ālu", "97_deer-1"), ("OFVIZAGAPATAM", "yāgi", "3_three-1:2"),
+    ]
+
+
+def test_installed_gadaba_words_are_munda():
+    with (ROOT / "data/other/forms/20260813-grierson-lsi.csv").open(encoding="utf-8") as stream:
+        rows = [row for row in csv.reader(stream) if row[0].startswith("LSI-GADABA")]
+    with (ROOT / "cldf/dialects.csv").open(encoding="utf-8", newline="") as stream:
+        parent = {row["Source_Language_ID"]: row["Language_ID"] for row in csv.DictReader(stream)}
+    words = {(parent[row[0]], row[3]): normalize("NFC", row[2]) for row in rows}
+    assert len(rows) == 223
+    # numerals in -gi are Gorum's; Gutob has tir and muirō
+    assert [words["go", n] for n in ("One", "Six", "Seven", "Ten")] == [
+        "bōyi", "turigi", "guligi", "galigi"]
+    assert [words["gu", n] for n in ("One", "Six", "Eye", "Water")] == ["mui-rō", "tir", "mōō", "ḍā̃"]

@@ -361,10 +361,12 @@ states that scanning was done with the author's permission but gives no explicit
 retrostandardization of Grierson's 1928 *Linguistic Survey of India: Comparative Vocabulary*
 into `data/other/forms/20260813-grierson-lsi.csv`. Historical source varieties are retained as
 `LSI-` aliases in `cldf/dialects.csv`, normalized onto existing Jambu parent languages during the
-build, and tagged with their exact LSI lect label. The current mapping admits 28,552 forms from
-153 varieties; unmatched comparative controls and distinct languages with no existing parent are
+build, and tagged with their exact LSI lect label. The current mapping admits 28,553 forms from
+154 varieties; unmatched comparative controls and distinct languages with no existing parent are
 documented in `data/other/forms/raw_data/20260813-grierson-lsi-audit.csv` rather than forced into
-an inappropriate language. Forms are unetymologised, carry immutable upstream keys, and cite the
+an inappropriate language. The Survey's "Gadabā" is not the Dravidian Gadaba: the volume runs a
+Gutob list from Bastar and a Gorum list from Vizagapatam together, and the importer separates them
+as volume iv prints them. Forms are unetymologised, carry immutable upstream keys, and cite the
 printed page range plus upstream form and concept IDs. Upstream Glottolog-derived coordinates are
 retained as dialect metadata with an explicit warning that they are not historical survey sites.
 The build converts the upstream CLTS segmentation to Jambu house transcription for the displayed
@@ -1094,9 +1096,12 @@ Gutob and Remo; Asuri, Birhor, and Turi are independently registered languages. 
 no locality or dialect field, so no site distinction is invented.
 
 Pinnow's 553 source set labels are preserved on every record. Proto-Munda linkage is deliberately
-narrower: a form is attached to a Rau etymon only when Rau's 2019 table prints the same Pinnow set
-number. Duplicate Rau cross-references (`V3`, `V278`) are disambiguated only where the source form
-or gloss uniquely selects a branch; three mixed hill/forest alternants remain unlinked. The
+narrower: this importer attaches a form to a Rau etymon only when Rau's 2019 table prints the same
+Pinnow set number. Three numbers that Rau misprints (`V315` for `V314` 'fowl', `V190` for `V189`
+'wipe', and `K508`) are corrected in `RAU_CORRECTIONS`. Duplicate Rau cross-references (`V3`,
+`V278`) are disambiguated only where the source form or gloss uniquely selects a branch; three
+mixed hill/forest alternants remain unlinked. Pinnow's other sets are linked through Stampe's
+"Munda Etyma" (below). The
 identity profile `conversion/pinnow-munda.txt` preserves the Unicode source transcription in both
 display and `Phonemic`. The complete per-variant audit, deterministic 20-record review sample, and
 manifest sit beside the importer; `--offline --install` rebuilds from that checked-in audit.
@@ -1109,11 +1114,11 @@ alternants yields 920 parameters and 2,919 form rows without OCR. Proto-Kherwari
 Pre-Mundari are registered as historical/reconstructed Munda stages without invented
 Glottocodes or coordinates.
 
-Reflex alignment requires a shared source locator and gloss. Eleven damaged locator
+Reflex alignment requires a shared source locator and gloss. Nine damaged locator
 matches are recovered only where the exact gloss selects one reconstruction, and two
 further shifted records have uniquely compatible forms and meanings recorded explicitly
-in the audit. Three comparison records lacking any source reconstruction remain installed
-and unlinked. Slash alternatives and optional segments are preserved as printed; the
+in the audit. Five comparison records lack a reconstruction in SEAlang's copy and are
+installed without a link; Stampe's "Munda Etyma" (below) has it for four of them. Slash alternatives and optional segments are preserved as printed; the
 identity profile `conversion/munda-proto-kherwarian.txt` checks the complete Unicode
 inventory. A full audit, deterministic 20-record sample, manifest, and offline rebuild are
 checked in beside the importer.
@@ -1209,7 +1214,23 @@ A word is linked to an etymon only where a source names the connection, and
 `munda_batch_2026/links.tsv` lists every such link with its evidence. 116 records are the very
 words that Rau 2019 cites from Peterson and the archive; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
-Munda 1968. Everything else is unlinked.
+Munda 1968. The importers link nothing else; the next package does.
+
+`data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
+from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
+and Munda 1968, and `sets.tsv`, which says what each of its 1,184 sets stands for in Jambu: a
+Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry of
+`data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
+a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
+common. A word of a Kherwarian language may also match the word that a set cites from another one.
+Similar sound alone never links a word. 13,820 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them.
+
+260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
+entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
+proto-form. Two more entries are Proto-Kherwarian forms that SEAlang's copy of Munda 1968 lacks. The
+links stand in the etymology sidecars of the words' sources, and each cites its set. After a new Munda
+source has been built, `link.py` finds its links too; the package README says how.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`

@@ -6,5 +6,6 @@ sources:
   pinnow1959versuch:
     transcription:
     - profile: pinnow-munda
+      exclude_languages: [PMu]   # heads of 20261231-munda-etyma.csv, already in house spelling
     identity:
       dedupe_by_entry_key: true
