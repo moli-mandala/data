@@ -1,7 +1,7 @@
 # Source ingestion checklist — 20260926-grierson-holiya
 
 - Installed input: `data/other/forms/20260926-grierson-holiya.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 900
 - Compiled rows carrying this unit's citation keys: 900
@@ -23,7 +23,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260813-grierson-lsi-audit.csv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_grierson_haijong_1903.py, tests/test_grierson_haijong_full_recovery.py, tests/test_grierson_handuri_1916.py, tests/test_grierson_holiya_1906.py, tests/test_grierson_kaikadi_1906.py, tests/test_grierson_kaikadi_full_1906.py, tests/test_grierson_kanjari_1922.py, tests/test_grierson_koda_birbhum_1906.py, tests/test_grierson_koda_full_preview.py, tests/test_grierson_korvi_1906.py, tests/test_grierson_korvi_full_proposal.py, tests/test_grierson_lsi.py, tests/test_grierson_malvi_rangri_1908.py, tests/test_grierson_malvi_rangri_full_stage.py, tests/test_grierson_sansi_1922.py, tests/test_grierson_sansi_full_stage.py, tests/test_grierson_shoracholi_1916.py, tests/test_grierson_sikalgari_1922.py, tests/test_grierson_sikalgari_full_stage.py, tests/test_grierson_simla_siraji_1916.py, tests/test_grierson_simla_siraji_full_stage.py, tests/test_grierson_sodochi_1916.py, tests/test_grierson_suketi_1916.py, tests/test_grierson_suketi_full_stage.py, tests/test_grierson_turi_1906.py, tests/test_grierson_turi_full_stage.py, tests/test_metry_holiya_numerals_2017.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_grierson_haijong_1903.py, tests/test_grierson_haijong_full_recovery.py, tests/test_grierson_handuri_1916.py, tests/test_grierson_holiya_1906.py, tests/test_grierson_kaikadi_1906.py, tests/test_grierson_kaikadi_full_1906.py, tests/test_grierson_kanjari_1922.py, tests/test_grierson_koda_birbhum_1906.py, tests/test_grierson_koda_full_preview.py, tests/test_grierson_kolami_basim_installed.py, tests/test_grierson_korvi_1906.py, tests/test_grierson_korvi_full_proposal.py, tests/test_grierson_kui_source.py, tests/test_grierson_lsi.py, tests/test_grierson_malvi_rangri_1908.py, tests/test_grierson_malvi_rangri_full_stage.py, tests/test_grierson_naiki_installation.py, tests/test_grierson_naiki_notes_addendum.py, tests/test_grierson_naiki_profile_proposal.py, tests/test_grierson_naiki_prose_recovery.py, tests/test_grierson_naiki_relational_recovery.py, tests/test_grierson_naiki_utterances.py, tests/test_grierson_sansi_1922.py, tests/test_grierson_sansi_full_stage.py, tests/test_grierson_shoracholi_1916.py, tests/test_grierson_sikalgari_1922.py, tests/test_grierson_sikalgari_full_stage.py, tests/test_grierson_simla_siraji_1916.py, tests/test_grierson_simla_siraji_full_stage.py, tests/test_grierson_sodochi_1916.py, tests/test_grierson_suketi_1916.py, tests/test_grierson_suketi_full_stage.py, tests/test_grierson_turi_1906.py, tests/test_grierson_turi_full_stage.py, tests/test_metry_holiya_numerals_2017.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

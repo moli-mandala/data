@@ -1,24 +1,24 @@
 # Source ingestion checklist — 20260813-bhaskararao-toda
 
 - Installed input: `data/other/forms/20260813-bhaskararao-toda.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 8859
-- Compiled rows carrying this unit's citation keys: 8879
-- Input rows with checked grammatical evidence: 8859
-- Compiled rows with canonical grammatical tags: 8879
+- Installed rows: 8858
+- Compiled rows carrying this unit's citation keys: 8878
+- Input rows with checked grammatical evidence: 8858
+- Compiled rows with canonical grammatical tags: 8878
 - Source keys: bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984; 8859 installed records
+- [x] 1. Establish the source and scope — source keys: bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984; 8858 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/bhaskararao_toda.py
-- [x] 3. Plan the installed files and identifiers — 8859 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 8858 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 8859}; blank forms 0
-- [x] 6. Parse structured linguistic information — 8859 input rows carry checked grammatical evidence; 8879 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 8858}; blank forms 0
+- [x] 6. Parse structured linguistic information — 8858 input rows carry checked grammatical evidence; 8878 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/toda.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 8859 installed records; 8879 compiled citation attestations.
+- Counts: 8858 installed records; 8878 compiled citation attestations.
 - Exclusions: 2 of 7,560 dictionary records have replacement-glyph-only heads and remain audit-only; 7,558 readable records emit 8,859 installed rows after variant expansion.
 - Unresolved cases: the 2 corrupt heads are preserved without conjectural reconstruction.
 - Transcription: `conversion/toda.txt`.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

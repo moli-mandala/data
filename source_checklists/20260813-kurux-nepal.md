@@ -1,39 +1,39 @@
 # Source ingestion checklist — 20260813-kurux-nepal
 
 - Installed input: `data/other/forms/20260813-kurux-nepal.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary
-- Installed rows: 1336
-- Compiled rows carrying this unit's citation keys: 1319
-- Input rows with checked grammatical evidence: 189
-- Compiled rows with canonical grammatical tags: 188
+- Installed rows: 1984
+- Compiled rows carrying this unit's citation keys: 2465
+- Input rows with checked grammatical evidence: 736
+- Compiled rows with canonical grammatical tags: 1045
 - Source keys: shackelford-swenson-chaudhary-maggard2022kurux
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: shackelford-swenson-chaudhary-maggard2022kurux; 1336 installed records
+- [x] 1. Establish the source and scope — source keys: shackelford-swenson-chaudhary-maggard2022kurux; 1984 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/census_nepal.py, data/other/forms/raw_data/kurux_nepal.py
-- [x] 3. Plan the installed files and identifiers — 1336 unique immutable Entry_Key values
-- [x] 4. Model languages and dialects before emitting forms — 4 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'11': 1336}; blank forms 0
-- [x] 6. Parse structured linguistic information — 189 input rows carry checked grammatical evidence; 188 compiled rows carry canonical grammatical tags
-- [x] 7. Build and verify the sound profile — profile route: conversion/kurux-nepal.txt; replacement characters in input forms: 0
+- [x] 3. Plan the installed files and identifiers — 1984 unique immutable Entry_Key values
+- [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
+- [x] 5. Emit the rich import schema — row widths {'15': 1984}; blank forms 0
+- [x] 6. Parse structured linguistic information — 736 input rows carry checked grammatical evidence; 1045 compiled rows carry canonical grammatical tags
+- [x] 7. Build and verify the sound profile — profile route: conversion/kurux-nepal-whole-phonetic.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260826-sil-kurux-audit.csv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_census_nepal.py, tests/test_kurux_nepal.py, tests/test_sil_kurux_2011_manual.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_census_nepal.py, tests/test_kurux_nepal.py, tests/test_kurux_nepal_whole_installation.py, tests/test_kurux_nepal_whole_proposal.py, tests/test_sil_kurux_2011_manual.py, tests/test_turner_nepali_1931.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 1336 installed records; 1319 compiled citation attestations.
+- Counts: 1984 installed records; 2465 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
-- Transcription: `conversion/kurux-nepal.txt`.
+- Transcription: `conversion/kurux-nepal-whole-phonetic.txt`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

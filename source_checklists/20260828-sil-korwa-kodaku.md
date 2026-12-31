@@ -1,24 +1,24 @@
 # Source ingestion checklist — 20260828-sil-korwa-kodaku
 
 - Installed input: `data/other/forms/20260828-sil-korwa-kodaku.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
-- Installed rows: 4458
-- Compiled rows carrying this unit's citation keys: 1743
-- Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Installed rows: 4459
+- Compiled rows carrying this unit's citation keys: 6864
+- Input rows with checked grammatical evidence: 691
+- Compiled rows with canonical grammatical tags: 1326
 - Source keys: behera2022korwakodaku
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: behera2022korwakodaku; 4458 installed records
+- [x] 1. Establish the source and scope — source keys: behera2022korwakodaku; 4459 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/sil_korwa_kodaku_2022/extract_scaffolds.py, data/other/forms/raw_data/sil_korwa_kodaku_2022/import_korwa_kodaku.py
-- [x] 3. Plan the installed files and identifiers — 4458 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 4459 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 2 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 4458}; blank forms 0
-- [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
+- [x] 5. Emit the rich import schema — row widths {'15': 4459}; blank forms 0
+- [x] 6. Parse structured linguistic information — 691 input rows carry checked grammatical evidence; 1326 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/sil-korwa-kodaku.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 4458 installed records; 1743 compiled citation attestations.
+- Counts: 4459 installed records; 6864 compiled citation attestations.
 - Exclusions: 1,453 attested comparison-control responses, seventeen blank or unlisted control cells, fifty target cells printed or assigned `NO ENTRY`, and two responses carrying unidentified source site codes are audit-only; 4,458 variant-expanded rows from nine Korwa and nine Kodaku lists install.
 - Unresolved cases: PDF page 73 item 83 `buluŋg` bears unidentified source code `u`, and PDF page 84 item 173 `nɐʔa` bears unidentified source code `n`; both remain diplomatically transcribed in the unresolved ledger but are not reassigned.
 - Transcription: `conversion/sil-korwa-kodaku.txt`; Appendix B.5 is typeset Unicode rather than handwritten, but every one of its 2,900 printed response rows and all 5,250 conceptual cells were manually checked across PDF pages 66–90; OCR and text extraction served only as comparison scaffolds.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

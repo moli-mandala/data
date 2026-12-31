@@ -1,23 +1,23 @@
 # Source ingestion checklist — cdial-cdial
 
 - Installed input: `data/cdial/cdial.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 158638
-- Compiled rows carrying this unit's citation keys: 161272
+- Installed rows: 158658
+- Compiled rows carrying this unit's citation keys: 161301
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 56796
+- Compiled rows with canonical grammatical tags: 56946
 - Source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB; 158638 installed records
+- [x] 1. Establish the source and scope — source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB; 158658 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/cdial/parse.py, data/cdial/audit.py
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 276 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'9': 158638}; blank forms 0
+- [x] 5. Emit the rich import schema — row widths {'9': 158658}; blank forms 0
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
 - [x] 7. Build and verify the sound profile — profile route: conversion/cdial.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 158638 installed records; 161272 compiled citation attestations.
+- Counts: 158658 installed records; 161301 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/cdial.txt`.
@@ -256,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
