@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from describe import markdown, remark_tags
 from entries import Dictionary, Entry, brackets, house, native
@@ -25,6 +25,7 @@ FIELDS = ("Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", 
 TEXT_FIELDS = ("Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source")
 CDIAL = re.compile(r"\d+[a-z]?(?:-\d+x?)?")
 NUMBER = re.compile(r"\d+")
+ABROAD = {"P", "A", "T", "E", "PORT."}                      # language letters of words that came from outside India
 # remarks before a second spelling that no tag expresses
 REMARKS = ((r"\b[Cc]orr|\bincor|\bimprop", "a corrupt form"), (r"\bprop", "the proper form"), (r"in comp", "in compounds"),
            (r"\brarely", "rare"), (r"in P\.", "in Persian"), (r"in Urdū", "in Urdū"))
@@ -98,12 +99,7 @@ class Rows:
             groups[self.root(entry)].append(entry)
         for root, members in groups.items():
             others = [m for m in members if m is not root and self.links.get(m)]
-            top = self.links.get(root) or Link()
-            if not top and not root.sub and others and len({self.links[m].parent.split("-")[0] for m in others}) == 1:
-                # the same parent, but a loan in one form and inherited in another: a Sanskrit word is the loan
-                kind = "borrowed" if "S" in root.record.letters.split() else "reflex"
-                top = next((self.links[m] for m in others if self.links[m].kind == kind), self.links[others[0]])
-                self.log["link taken from a variant"] += 1
+            top = self.links.get(root) or self.lent(root, others)
             self.placed[root] = top
             for member in others:
                 link = self.links[member]
@@ -115,6 +111,25 @@ class Rows:
                 self.placed[member] = link
                 self.apart[member] = f"= {root.form}"
                 self.log["variant with a link of its own"] += 1
+
+    def lent(self, root: Entry, others: list[Entry]) -> Link:
+        """The link that a main word without one takes from its variants, if they agree on the parent.
+
+        None for a word formed from another one, or for one that was read by hand and left without a link: what the
+        variant belongs to is then another word.  Nor does a Persian, Arabic, Turkish or English word take a parent in
+        CDIAL.  A Sanskrit word is a loan in any case, even if its Hindi variant is inherited.
+        """
+        own, letters = self.links.get(root), set(root.record.letters.split())
+        if root.sub or self.parents(root) or own is not None and own.rule.startswith("read by hand"):
+            return Link()
+        if len({self.links[m].parent.split("-")[0] for m in others}) != 1:
+            return Link()
+        kind = "borrowed" if "S" in letters else "reflex"
+        found = next((self.links[m] for m in others if self.links[m].kind == kind), self.links[others[0]])
+        if letters and letters <= ABROAD and CDIAL.fullmatch(found.parent):
+            return Link()
+        self.log["link taken from a variant"] += 1
+        return replace(found, kind="borrowed", others=[(parent, "borrowed") for parent, _kind in found.others]) if "S" in letters else found
 
     @staticmethod
     def firm(member: Entry, link: Link) -> bool:

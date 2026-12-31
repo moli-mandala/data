@@ -27,6 +27,7 @@ RELATIONS = [
     ("participle", [], rf"{PART}{OF}"),
     ("imperative", [], rf"(?:2nd\spers\.\s(?:pl|sing)\.\s)?imperat\.\s(?:&\sv\.\s?n\.\s)?{OF}"),
     ("verbal noun", [], rf"(?:v\.\s?n[.,]|inf\.\s?n\.|verb\.?\s?n\.)\s?{OF}"),
+    ("root", [], rf"(?:contrac\.\s)?(?:rts?|root|base)\.?\s?{OF}"),
     ("abstract noun", [], rf"abstr?\.\s?(?:s(?:ubst)?|n)\.\s?{OF}"),
     ("adjective", [], rf"(?:rel|poss)\.\s?(?:noun|n\.|adj\.)\s?{OF}"),
     ("noun", [], rf"(?:intens\.\s?n|n\.\s?of\s(?:un|unity|ag|agency|agent|place|time|instr|intens)|subst|coll\.\s?n|frequent|intens)\.?\s?{OF}"),

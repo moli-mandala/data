@@ -22,7 +22,8 @@ REVIEWS = [                                                         # rounds of 
     {"seed": "platts-urdu-r1", "size": 40, "compared_with": "the digital text", "material_errors": 2, "classes": [
         "compounds in an article of several braced headwords hung on the first of them: hung on the one they contain (about 375)",
         "forms of the headword itself had the tag of a compound (406)"]},
-    {"seed": "platts-urdu-r2", "size": 40, "compared_with": "the digital text and the page images", "material_errors": 0, "classes": []},
+    {"seed": "platts-urdu-r2", "size": 40, "compared_with": "the digital text", "material_errors": 2, "classes": [
+        "short meanings of articles that begin with a reference to another word: they give the first meanings of that word (164)"]},
 ]
 # rules of link.py in which CDIAL itself prints the word; in the others the Sanskrit word is Platts's
 PRINTED = re.compile(r"\bin CDIAL\b|\bCDIAL prints|\bof CDIAL print|CDIAL: |CDIAL names")
@@ -225,7 +226,8 @@ def statistics(rows: Rows, sidecars: dict[str, list[dict]]) -> dict:
         "decided_by_reading": {
             "links": len(table("links_by_hand.csv")), "meanings": len(table("meanings_by_hand.csv")),
             "which of several words of one spelling is meant": len(table("homonyms_by_hand.csv")),
-            "one word or two synonyms": len(table("same_word_by_hand.csv"))},
+            "one word or two synonyms": len(table("same_word_by_hand.csv")),
+            "which word a word is formed from": len(table("sources_by_hand.csv"))},
     }
 
 

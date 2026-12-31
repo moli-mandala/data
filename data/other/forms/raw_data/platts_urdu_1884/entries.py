@@ -389,7 +389,9 @@ def decisions(name: str, entries: dict[str, Entry]) -> list[tuple[Entry, dict[st
 
     ``meanings_by_hand.csv``: short meanings, and tags of word classes that are not printed, for words that the rules
     read badly (pronouns, affixes …); ``homonyms_by_hand.csv``: which of several words of one spelling an article means;
-    ``same_word_by_hand.csv``: whether the word that an article is equated with is another form of it, or a synonym.
+    ``same_word_by_hand.csv``: whether the word that an article is equated with is another form of it, or a synonym;
+    ``sources_by_hand.csv``: the word that a headword is formed from, or is a form of, where its bracket names one that
+    has homonyms or is no headword, or says only "(see X)".
     """
     out = []
     with (HERE / name).open(encoding="utf-8", newline="") as handle:
@@ -411,91 +413,11 @@ def first_senses(gloss: str, limit: int) -> str:
     return kept.rstrip(" ;,")
 
 
-# the source of words whose bracket names a word that has homonyms, or that is no headword
-SOURCES = {
-    "platts1884:p0039:e049": ["platts1884:p0140:e038"],                               # badlā, exchange
-    "platts1884:p0059:e022": ["platts1884:p0749:e016"],                               # ẓaʻīf, weak
-    "platts1884:p0077:e009": ["platts1884:p0077:e006"],                               # alag, apart
-    "platts1884:p0086:e066": ["platts1884:p0086:e055"],                               # ant, end
-    "platts1884:p0119:e012": ["platts1884:p0124:e011", "platts1884:p0495:e033"],      # bāl, hair, and ḵẖor, eating
-    "platts1884:p0134:e028": ["platts1884:p0134:e023"],                               # bajr, hard
-    "platts1884:p0145:e028": ["platts1884:p0143:e001"],                               # bar, above
-    "platts1884:p0164:e056": ["platts1884:p0164:e049"],                               # balad, oxen
-    "platts1884:p0173:e029": ["platts1884:p0173:e024"],                               # boʼānā, to have sown
-    "platts1884:p0192:e038": ["platts1884:p0183:e047"],                               # bhujnā, parched grain
-    "platts1884:p0193:e043": ["platts1884:p0193:e049"],                               # bhaṅgī, one who drinks bhaṅg
-    "platts1884:p0193:e044": ["platts1884:p0193:e050"],                               # bhaṅgī, sweeper
-    "platts1884:p0210:e032": ["platts1884:p0210:e020"],                               # beg, lord
-    "platts1884:p0216:e003": ["platts1884:p0214:e011", "platts1884:p0720:e001"],      # pāt, throne, and shāh, king
-    "platts1884:p0226:e015": ["platts1884:p0226:e014"],                               # pathnā, to be made into cakes
-    "platts1884:p0255:e005": ["platts1884:p0234:e002"],                               # par, wing
-    "platts1884:p0278:e017": ["platts1884:p0276:e041"],                               # pota, treasury
-    "platts1884:p0367:e004": ["platts1884:p0368:e014"],                               # ṭewnā, to sharpen
-    "platts1884:p0371:e003": ["platts1884:p0370:e051"],                               # jār, paramour
-    "platts1884:p0379:e023": ["platts1884:p0379:e019"],                               # jurānā, to obtain
-    "platts1884:p0386:e018": ["platts1884:p0386:e016"],                               # jalālī, awful
-    "platts1884:p0386:e041": ["platts1884:p0387:e016"],                               # jalnā, to burn
-    "platts1884:p0392:e017": ["platts1884:p0392:e002"],                               # jang, war
-    "platts1884:p0394:e016": ["platts1884:p0394:e010"],                               # juwārā, maize
-    "platts1884:p0406:e045": ["platts1884:p0405:e043"],                               # jhallā, basket
-    "platts1884:p0430:e029": ["platts1884:p0417:e005"],                               # ćārā, fodder
-    "platts1884:p0467:e030": ["platts1884:p0465:e043"],                               # ćhuwānā, to cause to touch
-    "platts1884:p0477:e010": ["platts1884:p0477:e009"],                               # ḥazīn, sorrowful
-    "platts1884:p0515:e008": ["platts1884:p0508:e030"],                               # dar, door
-    "platts1884:p0526:e010": ["platts1884:p0525:e020"],                               # dam, breath, temper
-    "platts1884:p0526:e048": ["platts1884:p0525:e020"],                               # dam, breath
-    "platts1884:p0536:e027": ["platts1884:p0530:e007"],                               # dūʼā, of two
-    "platts1884:p0540:e026": ["platts1884:p0540:e020"],                               # dhappā, slap
-    "platts1884:p0553:e009": ["platts1884:p0552:e015"],                               # dhonā, to wash
-    "platts1884:p0563:e030": ["platts1884:p0563:e029"],                               # ḍāṅwāṅ-ḍol, wandering
-    "platts1884:p0565:e035": [],                                                      # not ḍak, sting
-    "platts1884:p0605:e039": ["platts1884:p0602:e012"],                               # raw, going
-    "platts1884:p0610:e001": ["platts1884:p0609:e046"],                               # rahas, merriment
-    "platts1884:p0611:e005": ["platts1884:p0610:e049"],                               # ret, sand
-    "platts1884:p0637:e033": ["platts1884:p0690:e029", "platts1884:p0307:e011"],      # su and tān, tone
-    "platts1884:p0640:e042": ["platts1884:p0636:e039"],                               # sat, being, true
-    "platts1884:p0661:e014": ["platts1884:p0660:e011"],                               # sasā, hare
-    "platts1884:p0661:e061": ["platts1884:p0661:e059"],                               # saʻd, auspiciousness
-    "platts1884:p0769:e043": [],                                                      # not gurāz, boar
-    "platts1884:p0773:e041": ["platts1884:p0926:e001"],                               # gol, round
-    "platts1884:p0779:e004": [],                                                      # not far, light
-    "platts1884:p0790:e012": ["platts1884:p0790:e007"],                               # qurb, nearness
-    "platts1884:p0808:e035": ["platts1884:p0808:e032"],                               # kāh, diminishing
-    "platts1884:p0870:e018": ["platts1884:p0867:e013"],                               # khātā, ledger
-    "platts1884:p0873:e049": ["platts1884:p0873:e044"],                               # kharā, good
-    "platts1884:p0874:e011": ["platts1884:p0873:e044"],                               # kharā, good
-    "platts1884:p0877:e001": [],                                                      # not khas, a caste
-    "platts1884:p0899:e035": ["platts1884:p0899:e031"],                               # gadgad, inarticulate
-    "platts1884:p0926:e018": ["platts1884:p0926:e020"],                               # gola, cannon-ball
-    "platts1884:p0949:e049": [],                                                      # not lap, hollow of the hand
-    "platts1884:p0977:e005": [],                                                      # not māh, moon
-    "platts1884:p0987:e028": ["platts1884:p0977:e004"],                               # mā, what
-    "platts1884:p0990:e014": ["platts1884:p0990:e007"],                               # matt, intoxicated
-    "platts1884:p1046:e001": ["platts1884:p1048:e022"],                               # maʻrifat, knowledge
-    "platts1884:p1047:e007": ["platts1884:p0767:e017"],                               # ʻaib, fault
-    "platts1884:p1081:e036": ["platts1884:p1069:e001"],                               # man, mind
-    "platts1884:p1107:e023": [],                                                      # not mem, madam
-    "platts1884:p1120:e022": ["platts1884:p1120:e009"],                               # nāʼī, barber
-    "platts1884:p1127:e027": ["platts1884:p1127:e025"],                               # ni-dhan, without wealth
-    "platts1884:p1168:e038": ["platts1884:p1168:e006"],                               # nīl, blue
-    "platts1884:p1169:e001": ["platts1884:p1168:e006"],                               # nīl, blue
-    "platts1884:p1169:e009": ["platts1884:p1169:e007"],                               # nem, rule
-    "platts1884:p1176:e031": ["platts1884:p1171:e029"],                               # wa, and
-    **dict.fromkeys([
-        "platts1884:p0198:e042", "platts1884:p0201:e002", "platts1884:p0225:e020", "platts1884:p0333:e002", "platts1884:p0416:e025",
-        "platts1884:p0426:e029", "platts1884:p0467:e036", "platts1884:p0502:e031", "platts1884:p0507:e025", "platts1884:p0513:e051",
-        "platts1884:p0559:e001", "platts1884:p0586:e007", "platts1884:p0746:e032", "platts1884:p0780:e031", "platts1884:p0786:e022", "platts1884:p0845:e036", "platts1884:p0887:e029",
-        "platts1884:p0937:e055", "platts1884:p1005:e004", "platts1884:p1037:e009", "platts1884:p1106:e010", "platts1884:p1117:e031",
-        "platts1884:p0085:e026", "platts1884:p0102:e029", "platts1884:p0257:e026", "platts1884:p0444:e037", "platts1884:p0807:e040",
-        "platts1884:p1056:e027", "platts1884:p1162:e002",
-    ], []),
-}
-
 # "the next", "the preceding", "the same verb": words that point to a neighbour on the page
 NEAR = re.compile(r"(?<!['‘])\b(?:(?:the )?(next)\b|the (?:preceding|foregoing|above)\b(?! word| verb)|the same (verb|conj\.))")
 
 # what kind of word a derived word comes from, to tell homonyms apart
-SOURCE_CLASS = {"adjective": "s.m.", "abstract noun": "adj.", "verbal noun": "v.n.", "participle": "v.n.", "causative": "v.n.",
+SOURCE_CLASS = {"adjective": "s.m.", "abstract noun": "adj.", "verbal noun": "v.n.", "root": "v.n.", "participle": "v.n.", "causative": "v.n.",
                 "imperative": "v.n.", "diminutive": "s.m.", "feminine": "s.m.", "plural": "s.m.", "dual": "s.m.", "comparison": "adj."}
 
 
@@ -532,6 +454,7 @@ class Dictionary:
                       for entry, row in decisions("homonyms_by_hand.csv", self.keyed)}
         self.same = {entry: row["Same"] == "yes" for entry, row in decisions("same_word_by_hand.csv", self.keyed)}
         self.used: set = set()                          # the rows of these two tables that a reference came to
+        self.sources = {entry: self.sources_of(row) for entry, row in decisions("sources_by_hand.csv", self.keyed)}
         self.heads, self.subs = Index(), Index()
         for entry in self.entries:
             for word in entry.spellings:
@@ -935,6 +858,13 @@ class Dictionary:
     def named_by_hand(self, reference: refer.Reference) -> str:
         return "= " + " or ".join(self.keyed[w].form if w in self.keyed else w for w, _d, _a in reference.targets)
 
+    def sources_of(self, row: dict[str, str]) -> tuple[str, list[Entry]]:
+        """A row of ``sources_by_hand.csv``: "derived", "variant" or "none", and the words that it names."""
+        found = [self.keyed[f"{KEY}:{key}"] for key in row["Source"].split("|") if key]
+        if "|".join(e.form for e in found) != row["Word"] or bool(found) != (row["Relation"] in {"derived", "variant"}):
+            raise ValueError(f"sources_by_hand.csv: {row['Entry']} names {[e.form for e in found]}, not {row['Word']}")
+        return row["Relation"], found
+
     def source(self, entry: Entry, word: relate.Word, relation: relate.Relation, first: bool = True) -> list[Entry]:
         """The headwords that a bracket can mean by one word."""
         if word.roman in (refer.NEXT, refer.PREVIOUS):
@@ -1003,15 +933,17 @@ class Dictionary:
 
     def read_origins(self) -> None:
         """Words that their bracket derives from another headword: "(caus. of X)", "[X, q.v.+āʼī = Prk. …]"."""
+        related = [entry.key for entry in self.sources if entry.variant_of or entry.derived_from]
+        if related:
+            raise ValueError(f"sources_by_hand.csv: these are already related to another word: {related}")
+        for entry, (relation, found) in self.sources.items():
+            for source in found:
+                self.attach(entry, relation, source, "sum")
+            said = next(filter(None, (relate.relations(b, entry.record.article.word_class, entry.form) for b in brackets(entry))), None)
+            if said and relation == "derived":
+                entry.tags += [tag for tag in said.tags if tag not in entry.tags]
         for entry in self.entries:
-            if entry.variant_of or entry.derived_from or entry.lead not in (None, entry):
-                continue
-            if entry.key in SOURCES:
-                for key in SOURCES[entry.key]:
-                    self.attach(entry, "derived", self.keyed[key], "sum")
-                said = next(filter(None, (relate.relations(b, entry.record.article.word_class, entry.form) for b in brackets(entry))), None)
-                if said and SOURCES[entry.key]:
-                    entry.tags += [tag for tag in said.tags if tag not in entry.tags]
+            if entry.variant_of or entry.derived_from or entry.lead not in (None, entry) or entry in self.sources:
                 continue
             for bracket in brackets(entry):
                 if NOT_ORIGIN.match(plain(bracket)) or QUALITY.fullmatch(plain(bracket)):
@@ -1127,7 +1059,7 @@ class Dictionary:
         ``same_word_by_hand.csv`` calls synonyms; pairs with other consonants are only the ones that it lists.
         """
         for entry in self.entries:
-            if entry.lead not in (None, entry) or entry in self.plans or entry.variant_of or entry.derived_from or entry.key in SOURCES:
+            if entry.lead not in (None, entry) or entry in self.plans or entry.variant_of or entry.derived_from or entry in self.sources:
                 continue
             reference = refer.equals(entry.record.article.text)
             if not reference or not entry.gloss:

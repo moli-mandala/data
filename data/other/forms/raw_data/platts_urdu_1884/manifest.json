@@ -41,63 +41,64 @@
   "counts": {
     "articles": 56285,
     "article_status": {
-      "no link": 25360,
-      "variant of another word": 13298,
-      "formed from another word": 6932,
-      "under a CDIAL entry": 4964,
-      "borrowed from a CDIAL headword": 3958,
-      "linked in the etymology sidecar": 1729,
-      "compound of other words": 44
+      "no link": 22788,
+      "variant of another word": 13378,
+      "formed from another word": 8569,
+      "under a CDIAL entry": 5564,
+      "borrowed from a CDIAL headword": 4000,
+      "linked in the etymology sidecar": 1904,
+      "compound of other words": 82
     },
     "compounds": {
-      "with a row": 27858,
-      "without a word class: in the article only": 9080,
-      "printed twice, one row": 1657
+      "with a row": 27851,
+      "without a word class: in the article only": 9078,
+      "printed twice, one row": 1664
     },
-    "rows": 98215,
+    "rows": 98218,
     "rows_by_file": {
-      "20261231-platts-urdu": 70305,
+      "20261231-platts-urdu": 70308,
       "20261231-platts-urdu-persoarabic": 27910
     },
     "rows_by_kind": {
       "headword": 56285,
-      "compound": 27858,
-      "other spelling of a headword": 9626,
-      "other spelling of a compound": 4446
+      "compound": 27851,
+      "other spelling of a headword": 9634,
+      "other spelling of a compound": 4448
     },
     "row_links": {
-      "formed from another word": 36124,
-      "variant of another word": 25675,
-      "no link": 25458,
-      "under a CDIAL entry": 4993,
-      "borrowed from a CDIAL headword": 3958,
-      "linked in the etymology sidecar": 1733,
-      "compound of other words": 274
+      "formed from another word": 37756,
+      "variant of another word": 25763,
+      "no link": 22886,
+      "under a CDIAL entry": 5593,
+      "borrowed from a CDIAL headword": 4000,
+      "linked in the etymology sidecar": 1908,
+      "compound of other words": 312
     },
     "sidecar_links": {
-      "20261231-platts-urdu": 1512,
+      "20261231-platts-urdu": 1715,
       "20261231-platts-urdu-persoarabic": 326
     },
     "entry_texts": {
-      "definition": 33789,
+      "definition": 33790,
       "usage": 10925
     },
-    "without_gloss": 208,
+    "without_gloss": 42,
     "repairs": {
-      "passages": 1818,
-      "typing errors in the English": 703,
+      "passages": 1856,
+      "typing errors in the English": 702,
       "headwords": {
-        "roman": 678,
-        "devanagari": 627,
-        "arabic": 275
+        "roman": 690,
+        "devanagari": 637,
+        "arabic": 317
       },
       "language letters": 122
     },
     "decided_by_reading": {
-      "links": 923,
-      "meanings": 151,
-      "which of several words of one spelling is meant": 203,
-      "one word or two synonyms": 251
+      "links": 1773,
+      "meanings": 213,
+      "which of several words of one spelling is meant": 298,
+      "one word or two synonyms": 250,
+      "which word a word is formed from": 1055
     }
   },
   "seeded_sample_history": [
@@ -114,9 +115,11 @@
     {
       "seed": "platts-urdu-r2",
       "size": 40,
-      "compared_with": "the digital text and the page images",
-      "material_errors": 0,
-      "classes": []
+      "compared_with": "the digital text",
+      "material_errors": 2,
+      "classes": [
+        "short meanings of articles that begin with a reference to another word: they give the first meanings of that word (164)"
+      ]
     }
   ],
   "seeded_sample": {
