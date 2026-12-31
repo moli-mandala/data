@@ -102,6 +102,24 @@
   included  = {Yes}
 }
 
+@book{turner1931,
+  shorthand    = {ND},
+  title        = {A Comparative and Etymological Dictionary of the {N}epali Language},
+  author       = {Turner, Ralph Lilley},
+  year         = {1931},
+  address      = {London},
+  publisher    = {Kegan Paul, Trench, Trübner},
+  pagetotal    = {xxiii + 932},
+  note         = {With indexes of all words quoted from other Indo-Aryan languages compiled by Dorothy Rivers Turner. Read in the digital edition of Digital Dictionaries of South Asia (University of Chicago), with its typing errors corrected from the 1980 reprint (New Delhi: Allied Publishers)},
+  url          = {https://dsal.uchicago.edu/dictionaries/turner/},
+  license      = {Digital text used with permission via the SARVA project; the saved pages are not redistributed},
+  included     = {The whole dictionary with its Addenda: all 26,504 articles of the digital edition and one that only the printed corrigenda have (27,305 rows). The indexes of words from other languages are left out},
+  provenance   = {data/other/forms/20261231-turner-nepali.csv; data/other/entry_texts/20261231-turner-nepali.csv; data/other/forms/etymologies/20261231-turner-nepali.csv; data/other/forms/raw_data/turner_nepali_1931/README.md; data/other/forms/raw_data/turner_nepali_1931/audit.jsonl.gz; data/other/forms/raw_data/turner_nepali_1931/corrections.csv},
+  ocr          = {No},
+  etymology_provenance = {source-mapped},
+  jambu_editor = {Aryaman Arora and Anthropic}
+}
+
 @book{mayrhofer-kewa,
   author       = {Mayrhofer, Manfred},
   title        = {Kurzgefasstes etymologisches Wörterbuch des Altindischen},
@@ -321,6 +339,22 @@
   publisher = {Ergon-Verlag},
   location  = {Heidelberg},
   included  = {Yes}
+}
+
+@book{maniku2000,
+  title        = {A Concise Etymological Vocabulary of {D}hivehi Language},
+  author       = {Maniku, Hassan Ahmed},
+  year         = {2000},
+  address      = {Colombo},
+  publisher    = {The Royal Asiatic Society of Sri Lanka},
+  url          = {https://dsal.uchicago.edu/dictionaries/maniku/},
+  note         = {Digital edition by Digital Dictionaries of South Asia (University of Chicago). The author names related Sinhala, Sanskrit, Pali, Arabic, Persian, Urdu and other words; he does not say of each word whether it is inherited or borrowed},
+  license      = {Used by permission via the SARVA project; the saved pages are not redistributed},
+  included     = {The whole vocabulary, pp. 1--261: all 2,231 entries, with the dialect and spelling variants, other words, forms of 1194 and donor words that the entries name},
+  provenance   = {261 DSAL pages fetched on 2026-12-31 (page addresses and SHA-256 checksums in manifest.json); importer, hand-kept decisions and audit: data/other/forms/raw_data/maniku_dhivehi_2000/; installed data/other/forms/20261231-maniku-dhivehi.csv. Links to CDIAL are Jambu's; their basis is recorded word by word in links.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @misc{IndoLanguages,
@@ -1711,6 +1745,23 @@
   ocr          = {Yes}
 }
 
+@book{callewaert2009,
+  author       = {Callewaert, Winand M.},
+  title        = {Dictionary of {B}hakti: {N}orth-{I}ndian {B}hakti Texts into {K}haṛī {B}olī {H}indī and {E}nglish},
+  note         = {Three volumes, with the assistance of Swapna Sharma},
+  year         = {2009},
+  address      = {New Delhi},
+  publisher    = {D. K. Printworld},
+  isbn         = {978-81-246-0529-5},
+  url          = {https://archive.org/details/20231001_20231001_1754},
+  license      = {© the author, all rights reserved. The author posted the PDF on Academia, https://kuleuven.academia.edu/WinandCallewaert, and gave no licence; the archive.org copy joins those parts. The PDF and the verses it quotes are not redistributed here},
+  included     = {Whole dictionary, PDF pp. 17--2205: 28,595 entries. Every headword and every single-word form printed under one is installed as Old Hindi (OH), Old Awadhi (OAw), Braj (Brj) or Old Punjabi (OP), by the texts that the dictionary quotes for it, with 937 Persian and Arabic donor forms; 3,411 idioms, phrases and word fragments, all citations and the occurrence counts are in the audit only. Citations give the page of the PDF, whose numbers differ from the printed book's},
+  provenance   = {Dictionary_of_Bhakti_Full.pdf (2,205 pp., SHA-256 8010c6fcc59906cd22f7baf616eb131c449f078229a9eb13c9127565533034a2), born-digital text with the Hindi in the legacy font Pavitri; importer, parsed entries, decisions and audit: data/other/forms/raw_data/callewaert_bhakti_2009/; installed data/other/forms/20261231-callewaert-bhakti.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic}
+}
+
 @article{schmidt,
   author   = {Schmidt, Ruth Laila and Kaul, Vijay Kumar},
   title    = {A Comparative Analysis of Shina and Kashmiri Vocabularies},
@@ -1970,10 +2021,13 @@
   year         = {2009},
   doi          = {10.5070/H90023672},
   url          = {https://repositories.cdlib.org/uc/item/4566c4bw},
-  note         = {Source siglum PKED in Rau 2019},
-  included     = {Partial: the Kharia reflexes cited by Rau 2019},
-  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; source expansion follows the published lexicon record},
-  ocr          = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  note         = {Source siglum PKED in Rau 2019. PDF SHA-256 88713cf50516eb7dd26f750cd38b2d880b21c5037ef27af1230d840ac80a1d7f},
+  license      = {Copyright 2009, all rights reserved; the PDF is not redistributed and only extracted linguistic facts are installed},
+  included     = {The whole lexicon, pp. 1--212: 5,944 entries and phrases with a meaning, 7,290 rows. A phrase printed under two headwords is one row that cites both places, and cross-references give variants. Example sentences and the longer remarks on grammar are not extracted. 88 entries that Rau 2019 cites are linked to his Proto-Munda etyma; five of his citations stay separate},
+  provenance   = {Read from the PDF's text layer, not by OCR. data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/peterson_kharia_2009/; data/other/forms/20261231-peterson-kharia.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora, OpenAI Codex and Anthropic Claude}
 }
 
 @misc{PJDW,
@@ -2157,10 +2211,18 @@
 }
 
 @misc{DSGU,
-  author       = {Donegan, Patricia J. and Stampe, David}, title = {Munda Lexical Archive: Gutob lexical file (source siglum DSGU)},
-  year         = {2004}, howpublished = {Electronic lexical archive}, url = {http://sealang.net/munda/main.htm},
-  note         = {Archive-internal record identifiers preserved by Rau 2019}, included = {Partial: the cited Gutob archive records},
-  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; source identity checked against the Munda Lexical Archive and SEAlang catalog}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  author       = {Donegan, Patricia J. and Stampe, David},
+  title        = {Munda Lexical Archive: Gutob lexical file (source siglum DSGU)},
+  year         = {2004},
+  howpublished = {Electronic lexical archive},
+  url          = {https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf},
+  note         = {Read from the reprint of the archive's ASCII files in IndianLexicon.pdf (5,111 pages, SHA-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0), because the archive's own site is offline. Archive-internal record identifiers preserved by Rau 2019.},
+  license      = {Source-specific same-conditions reuse: derived work explicitly permits copying, correction, augmentation, translation, transliteration, rearrangement, redistribution and republication under those same conditions for unrestricted use by speakers and students; see source package LICENSE},
+  included     = {The whole file: 3,227 records, of which 2,237 give 2,532 rows, 747 are copies or repeats of a lexeme that stands elsewhere in it, and 243 have no usable gloss or are example sentences. 16 records that Rau 2019 cites are linked to his Proto-Munda etyma; one of his citations stays separate},
+  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-gutob.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora, OpenAI Codex and Anthropic Claude}
 }
 
 @misc{soratxt,
@@ -2254,9 +2316,18 @@
 }
 
 @misc{DSKO,
-  author       = {Donegan, Patricia J. and Stampe, David}, title = {Munda Lexical Archive: Korku lexical file (source siglum DSKO)}, year = {2004},
-  howpublished = {Electronic lexical archive}, url = {http://sealang.net/munda/main.htm}, note = {Archive-internal record identifiers preserved by Rau 2019},
-  included     = {Partial: the cited Korku archive records}, provenance = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  author       = {Donegan, Patricia J. and Stampe, David},
+  title        = {Munda Lexical Archive: Korku lexical file (source siglum DSKO)},
+  year         = {2004},
+  howpublished = {Electronic lexical archive},
+  url          = {https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf},
+  note         = {Read from the reprint of the archive's ASCII files in IndianLexicon.pdf (5,111 pages, SHA-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0), because the archive's own site is offline. Archive-internal record identifiers preserved by Rau 2019.},
+  license      = {Source-specific same-conditions reuse: derived work explicitly permits copying, correction, augmentation, translation, transliteration, rearrangement, redistribution and republication under those same conditions for unrestricted use by speakers and students; see source package LICENSE},
+  included     = {The whole file: 3,258 records, of which 2,566 give 2,897 rows, 476 are copies or repeats of a lexeme that stands elsewhere in it, and 216 have no usable gloss or are example sentences. Seven records that Rau 2019 cites are linked to his Proto-Munda etyma; one of his citations stays separate},
+  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-korku.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora, OpenAI Codex and Anthropic Claude}
 }
 
 @misc{DSKW,
@@ -2303,9 +2374,18 @@
 }
 
 @misc{DSJU,
-  author       = {Donegan, Patricia J. and Stampe, David}, title = {Munda Lexical Archive: Juang lexical file (source siglum DSJU)}, year = {2004},
-  howpublished = {Electronic lexical archive}, url = {http://sealang.net/munda/main.htm}, note = {Archive-internal record identifiers preserved by Rau 2019},
-  included     = {Partial: the cited Juang archive records}, provenance = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  author       = {Donegan, Patricia J. and Stampe, David},
+  title        = {Munda Lexical Archive: Juang lexical file (source siglum DSJU)},
+  year         = {2004},
+  howpublished = {Electronic lexical archive},
+  url          = {https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf},
+  note         = {Read from the reprint of the archive's ASCII files in IndianLexicon.pdf (5,111 pages, SHA-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0), because the archive's own site is offline. Archive-internal record identifiers preserved by Rau 2019.},
+  license      = {Source-specific same-conditions reuse: derived work explicitly permits copying, correction, augmentation, translation, transliteration, rearrangement, redistribution and republication under those same conditions for unrestricted use by speakers and students; see source package LICENSE},
+  included     = {The whole file: 3,898 records, of which 1,582 give 1,896 rows, 1,065 are copies or repeats of a lexeme that stands elsewhere in it, and 1,251 have no usable gloss, are example sentences or come only from a source that Jambu already has. Forms that the archive has only from Pinnow 1960 are left out, because Jambu has that source as PJDW. Four records that Rau 2019 cites are linked to his Proto-Munda etyma; one of his citations stays separate},
+  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-juang.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora, OpenAI Codex and Anthropic Claude}
 }
 
 @book{BSDV1,
@@ -2362,9 +2442,429 @@
 }
 
 @misc{DSRE,
-  author       = {Donegan, Patricia J. and Stampe, David}, title = {Munda Lexical Archive: Remo lexical file (source siglum DSRE)}, year = {2004},
-  howpublished = {Electronic lexical archive}, url = {http://sealang.net/munda/main.htm}, note = {Archive-internal record identifier preserved by Rau 2019},
-  included     = {Partial: the cited Remo archive record}, provenance = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  author       = {Donegan, Patricia J. and Stampe, David},
+  title        = {Munda Lexical Archive: Remo lexical file (source siglum DSRE)},
+  year         = {2004},
+  howpublished = {Electronic lexical archive},
+  url          = {https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf},
+  note         = {Read from the reprint of the archive's ASCII files in IndianLexicon.pdf (5,111 pages, SHA-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0), because the archive's own site is offline. Archive-internal record identifiers preserved by Rau 2019.},
+  license      = {Source-specific same-conditions reuse: derived work explicitly permits copying, correction, augmentation, translation, transliteration, rearrangement, redistribution and republication under those same conditions for unrestricted use by speakers and students; see source package LICENSE},
+  included     = {The whole file: 4,922 records, of which 1,250 give 1,401 rows, 1,005 are copies or repeats of a lexeme that stands elsewhere in it, and 2,667 have no usable gloss, are example sentences or come only from a source that Jambu already has. Forms that the archive has only from Bhattacharya 1968 are left out, because Jambu has that dictionary. The one record that Rau 2019 cites is linked to his Proto-Munda etymon},
+  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-remo.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora, OpenAI Codex and Anthropic Claude}
+}
+
+@incollection{suresh2002bhumij,
+  author       = {Suresh, J.},
+  title        = {Bhumij},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {250--270},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 267--269: all 250 printed prompts, 261 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{gopalakrishnan2002bonda,
+  author       = {Gopalakrishnan, N.},
+  title        = {Bonda},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {271--282},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 279--281: all 250 printed prompts, 255 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{vedamanickam2002didei,
+  author       = {Vedamanickam, P. Edward},
+  title        = {Didei},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {283--298},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 295--297: all 250 printed prompts, 263 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{mukherjee2002gadaba,
+  author       = {Mukherjee, Sibasis},
+  title        = {Gadaba (Gutob)},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {299--314},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 311--313: all 250 printed prompts, 253 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{suresh2002ho,
+  author       = {Suresh, J.},
+  title        = {Ho},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {315--334},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 331--333: all 250 printed prompts, 262 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{rajendran2002juang,
+  author       = {Rajendran, S.},
+  title        = {Juang},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {335--371},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 366--368: all 250 printed prompts, 264 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{rajendran2002kharia,
+  author       = {Rajendran, S.},
+  title        = {Kharia},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {372--397},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 394--396: all 250 printed prompts, 250 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{suresh2002mundari,
+  author       = {Suresh, J.},
+  title        = {Mundari},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {398--423},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 415--417: all 250 printed prompts, 247 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{senkuttuvan2002parengi,
+  author       = {Senkuttuvan, R.},
+  title        = {Parengi},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {424--439},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 437--439: all 250 printed prompts, 264 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {The list is not served by SEAlang and was read twice from the scan. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{suresh2002santali,
+  author       = {Suresh, J.},
+  title        = {Santali},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {440--456},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 452--454: all 250 printed prompts, 252 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@incollection{anand2002savara,
+  author       = {Anand, R. Selvin},
+  title        = {Savara},
+  booktitle    = {Linguistic Survey of India, Special Studies: Orissa},
+  publisher    = {Language Division, Office of the Registrar General, India},
+  address      = {Kolkata},
+  year         = {2002},
+  pages        = {457--475},
+  url          = {https://archive.org/details/PARI.linguistic-survey-of-india---orissa},
+  note         = {Supervision and guidance B. P. Mahapatra, C. Sivashanmugam and S. S. Bhattacharya. Image-only scan, SHA-256 93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2},
+  license      = {Indian government publication; no explicit redistribution licence found. The scan is not redistributed},
+  included     = {Word list only, pp. 471--473: all 250 printed prompts, 255 installed rows. The grammatical sketch and its examples are not extracted},
+  provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@article{osada1991turi,
+  author       = {Osada, Toshiki},
+  title        = {Father Ponette's Field Note on Turi with a Comparative Vocabulary},
+  journal      = {Journal of Asian and African Studies},
+  volume       = {42},
+  pages        = {175--189},
+  year         = {1991},
+  doi          = {10.15026/21782},
+  url          = {https://tufs.repo.nii.ac.jp/records/1835},
+  note         = {Words of Ernest Turi of Nawni, Raigarh district, written down by Father Ponette and edited by Osada with cognates from Santali, Mundari, Ho and Sadri. PDF SHA-256 37efdb569f0135d1f07a5f8f302b64dd0df50ca2ce41052ae90e85e3d03079e6},
+  license      = {In copyright; free to read in the repository of the Tokyo University of Foreign Studies. The PDF is not redistributed and only extracted linguistic facts are installed},
+  included     = {The whole vocabulary, pp. 176--189: 515 records, 525 rows, with Osada's comparisons as notes. 126 rows are linked to the Proto-Munda etyma of Rau 2019 through the Pinnow sets that Osada cites, or to the Proto-Kherwarian forms on the pages of Munda 1968 that he cites},
+  provenance   = {Keyed from the printed pages. Importer, keyed text and audit: data/other/forms/raw_data/turi_osada_1991/; installed data/other/forms/20261231-osada-turi.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@article{kobayashi2003kherwarian,
+  author       = {Kobayashi, Masato and Murmu, Ganesh and Osada, Toshiki},
+  title        = {Report on a Preliminary Survey of the Dialects of Kherwarian Languages},
+  journal      = {Journal of Asian and African Studies},
+  volume       = {66},
+  pages        = {331--364},
+  year         = {2003},
+  doi          = {10.15026/20195},
+  url          = {https://tufs.repo.nii.ac.jp/records/1980},
+  note         = {Narrow transcriptions of 12 speakers of Ho, Mundari and Santali, recorded in February 2003. PDF SHA-256 c38838a9170fd46474bd58318c75f8e30bfb24160b2c2fbed5c589c10277da71},
+  license      = {In copyright; free to read in the repository of the Tokyo University of Foreign Studies. The PDF is not redistributed and only extracted linguistic facts are installed},
+  included     = {The word tables, pp. 347--364: 275 prompts for each of 12 speakers, 3,517 rows; 15 cells are blank in print. The discussion of dialect differences is not extracted},
+  provenance   = {Text from SEAlang's copy, every cell compared with the printed tables. Importer, checked cells and audit: data/other/forms/raw_data/kherwarian_kobayashi_2003/; installed data/other/forms/20261231-kobayashi-kherwarian.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@book{nagaraja1999korku,
+  author       = {Nagaraja, K. S.},
+  title        = {Korku Language: Grammar, Texts, and Vocabulary},
+  publisher    = {Institute for the Study of Languages and Cultures of Asia and Africa, Tokyo University of Foreign Studies},
+  address      = {Tokyo},
+  year         = {1999},
+  isbn         = {4872977459},
+  url          = {http://sealang.net/munda/dictionary/search.pl?caller=database&include=nagaraja1999korku},
+  note         = {Structured SEAlang Munda Dictionary snapshot captured 2026-12-31; HTML SHA-256 8bfd4edbfd6b340bdc7c06f9edb1106b94907167e314863a245d26c0600a6bfe; the result page states no separate reuse licence. The printed book was not available for checking},
+  license      = {In copyright; the book is not redistributed and only extracted linguistic facts are installed},
+  included     = {The vocabulary, pp. 288--346, and the word comparison with Mundari, pp. 347--354: 2,425 records, 2,493 rows. The grammar and the texts are not extracted},
+  provenance   = {Importer, extracted table and audit: data/other/forms/raw_data/korku_nagaraja_1999/; installed data/other/forms/20261231-nagaraja-korku.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@book{minegishi2001santali,
+  author       = {Minegishi, Makoto and Murmu, Ganesh},
+  title        = {Santali Basic Lexicon with Grammatical Notes},
+  publisher    = {Institute for the Study of Languages and Cultures of Asia and Africa, Tokyo University of Foreign Studies},
+  address      = {Tokyo},
+  series       = {Asian and African Basic Lexicon Series},
+  number       = {38},
+  year         = {2001},
+  isbn         = {4872977912},
+  doi          = {10.15026/0002000648},
+  url          = {https://tufs.repo.nii.ac.jp/records/2000648},
+  note         = {Singhbhum Santali of Ganesh Murmu, collected 1989--2000. Image-only scan, SHA-256 1818db0e0305e8ef03389384be35b339b9c0734524b50a64185d32e402c058de},
+  license      = {CC BY 4.0},
+  included     = {The whole lexicon, pp. 1--199: 1,266 entries and sections, 1,262 rows, with the printed Devanagari. Example sentences, Japanese glosses and most notes are not extracted},
+  provenance   = {Keyed from the scan and checked against its Devanagari, its index numbers and SEAlang's copy. Importer, keyed text and audit: data/other/forms/raw_data/santali_minegishi_murmu_2001/; installed data/other/forms/20261231-minegishi-santali.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@unpublished{mahapatra-gta-ms,
+  author       = {Mahapatra, Khageswar},
+  title        = {Gta' Word List},
+  url          = {http://sealang.net/munda/dictionary/search.pl?caller=database&include=mahapatra0000gta},
+  note         = {Unpublished manuscript, Santiniketan, no date; keyed by David Stampe. Structured SEAlang Munda Dictionary snapshot captured 2026-12-31; HTML SHA-256 654a9df1e4fe36d39b39ad4a4f879364fff4a6e7bb1146b11fa4a314b0bb5019; the result page states no separate reuse licence},
+  license      = {Not stated; only extracted linguistic facts are installed},
+  included     = {Everything in the copy, which stops at the letter ɖ: 1,345 records, 1,304 rows; 58 records without a gloss are left out},
+  provenance   = {Importer, extracted table and audit: data/other/forms/raw_data/gta_mahapatra_ms/; installed data/other/forms/20261231-mahapatra-gta.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{DSSO,
+  author       = {Donegan, Patricia J. and Stampe, David},
+  title        = {Munda Lexical Archive: Sora lexical file (source siglum DSSO)},
+  year         = {2004},
+  howpublished = {Electronic lexical archive},
+  url          = {https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf},
+  note         = {Read from the reprint of the archive's ASCII files in IndianLexicon.pdf (5,111 pages, SHA-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0), because the archive's own site is offline.},
+  license      = {Source-specific same-conditions reuse: derived work explicitly permits copying, correction, augmentation, translation, transliteration, rearrangement, redistribution and republication under those same conditions for unrestricted use by speakers and students; see source package LICENSE},
+  included     = {The whole file: 7,955 records, of which 5,233 give 6,000 rows, 2,353 are copies or repeats of a lexeme that stands elsewhere in it, and 369 have no usable gloss or are example sentences},
+  provenance   = {data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-sora.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-gutob2026,
+  author       = {Anderson, Gregory D. S. and Gomango, Opino and Jora, Bikram},
+  title        = {Gutob Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/gutob},
+  urldate      = {2026-12-31},
+  note         = {Collected with the speakers Bondu Kirsani, Tankadhar Sisa, Kamla Sisa and Radha Kirsani of Koraput district; archived at PARADISEC as GA2. Supported by National Science Foundation award 1500092. Public snapshot SHA-256 2f4618de5778ce86333f6fbff0f269e2c64cc1ffaad0aba1d99aff16b32f5e03, last modified 2026-11-03},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 7,175 of 13,338 entries, 7,518 rows; 2,738 entries that repeat an earlier form and gloss are merged into it. Left out: 3,425 sentences and other whole clauses},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-gutob-living.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-gta2026,
+  author       = {Anderson, Gregory D. S. and Gomango, Opino},
+  title        = {Gtaʔ Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/gta},
+  urldate      = {2026-12-31},
+  note         = {Main consultant Budra Raspeda; archived at PARADISEC as GA1. Supported by National Endowment for the Humanities grant PD 50025-13. Public snapshot SHA-256 207e18efde3738967d6b5390f282e1c0482737c9afaf2f1e0fda52487a7858cf, last modified 2026-10-23},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 6,027 of 6,378 entries, 6,279 rows; 145 entries that repeat an earlier form and gloss are merged into it. Left out: 68 sentences and other whole clauses and 138 entries without a gloss},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-gta-living.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-remo2026,
+  author       = {{Living Tongues Institute for Endangered Languages}},
+  title        = {Remo Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/remo},
+  urldate      = {2026-12-31},
+  note         = {The dictionary page names no compiler. Transcribers named in the entries: Andrew Cheng, Cameron French and JBP. Public snapshot SHA-256 7702654fedc73bbd2862e558e2c79b5437b8855bc8072a03dbfa946e337db2d8, last modified 2026-10-23},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 946 of 5,138 entries, 950 rows; 7 entries that repeat an earlier form and gloss are merged into it. Left out: 1,381 sentences and other whole clauses, 6 entries without a gloss and 2,798 entries copied from Bhattacharya 1968, which Jambu has from its own source},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-remo-living.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-ho2026,
+  author       = {Anderson, Gregory D. S. and Harrison, K. David and Pucilowski, Anna},
+  title        = {Ho Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/ho},
+  urldate      = {2026-12-31},
+  note         = {Begun in 2003, online since 2010. Ganesh Birua put the headwords into Warang Chiti in 2023. Public snapshot SHA-256 f5939af784b8856749088af02c11638b57acb297bd8185ef8c20c211a58e04f1, last modified 2026-10-23},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 2,578 of 3,029 entries, 2,856 rows; 443 entries that repeat an earlier form and gloss are merged into it. Left out: 5 sentences and other whole clauses and 3 entries without a gloss},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-ho-living.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-sora2026,
+  author       = {Gomango, Opino},
+  title        = {Sora Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/sora},
+  urldate      = {2026-12-31},
+  note         = {Project led by Opino Gomango since 2008. Public snapshot SHA-256 b84ffed88ae1f9c14dbe5483bb72effdd26419a810e800875672126f527c1104, last modified 2026-10-23},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 1,293 of 1,417 entries, 1,303 rows; 20 entries that repeat an earlier form and gloss are merged into it. Left out: 13 sentences and other whole clauses and 91 entries without a gloss},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-sora-living.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-santali2026,
+  author       = {{Living Tongues Institute for Endangered Languages}},
+  title        = {Santali Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/santali},
+  urldate      = {2026-12-31},
+  note         = {The dictionary page names no compiler. Public snapshot SHA-256 06a938dc0951c5b3f51f4ad3ede0a8b9be62952af3a0bc5a0c8d6514b863d7a0, last modified 2026-10-23},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 457 of 463 entries, 480 rows; 5 entries that repeat an earlier form and gloss are merged into it. Left out: one sentence},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-santali-living.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{living-korku2026,
+  author       = {{Living Tongues Institute for Endangered Languages}},
+  title        = {Korku Living Dictionary},
+  year         = {2026},
+  publisher    = {Living Tongues Institute for Endangered Languages},
+  url          = {https://livingdictionaries.app/korku},
+  urldate      = {2026-12-31},
+  note         = {The dictionary page names no compiler. Public snapshot SHA-256 96d7bb4acb2777925eb9fd922962f3a699d01998833ac86d632e464985a9f374, last modified 2026-10-23},
+  license      = {Used with permission: user-confirmed Living Dictionaries reuse authorization per Sarva; no Creative Commons or public-domain license inferred},
+  included     = {All words and phrases: 68 of 69 entries, 68 rows; 1 entry that repeats an earlier form and gloss is merged into it},
+  provenance   = {data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-korku-living.csv},
+  ocr          = {No},
+  etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @misc{Zide,
@@ -3643,7 +4143,7 @@
   address      = {Leiden},
   year         = {2011},
   included     = {No; cited indirectly. 266 of the installed Proto-Indo-Iranian etyma credit this work for their reconstruction, with the head-word and page the citing article gives},
-  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv. Jambu holds no copy: the work is published as part of Brill's Indo-European Etymological Dictionaries Online and has no open edition},
+  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv and, for 19 further etyma, data/other/params/20261231-piir-links.csv. Jambu holds no copy: the work is published as part of Brill's Indo-European Etymological Dictionaries Online and has no open edition},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude},
   note        = {The single most-cited authority for Proto-Indo-Iranian reconstructions of Old Indo-Aryan lemmas; the highest-value direct ingestion target for this layer}
@@ -3657,7 +4157,7 @@
   year         = {1986--2001},
   volume       = {I--III},
   included     = {No; cited indirectly for 110 installed etyma},
-  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv. Distinct from the predecessor KEWA (source key mayrhofer-kewa), whose article scans are already installed on CDIAL entries},
+  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv and, for 71 further etyma, data/other/params/20261231-piir-links.csv. Distinct from the predecessor KEWA (source key mayrhofer-kewa), whose article scans are already installed on CDIAL entries},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
@@ -3673,7 +4173,7 @@
   url          = {https://archive.org/details/etymological-dictionary-of-the-iranian-verb},
   isbn         = {978-90-04-15496-7},
   included     = {Dictionary body pp. 1--475 complete: 701 Proto-Iranian verbal roots (etymon layer), 12,960 attested Iranian forms (Old, Middle and modern Iranian), 3,817 typed prose blocks (Sanskrit, PIE and IE cognates, miscellaneous comparanda, commentary, references); inflected-form paradigms, non-Iranian comparanda and preverb-only senses are accounted for in the audit},
-  provenance   = {Publisher PDF (625 pp., SHA-256 in the manifest; not redistributed), born-digital text layer with custom glyph encodings decoded from the embedded fonts: data/other/forms/raw_data/cheung_ediv_2007/ (import_source.py, glyphs.csv, audit.csv, sample.csv, manifest.json); installed data/other/forms/20261025-cheung-ediv.csv, data/other/params/20261025-cheung-ediv.csv and data/other/entry_texts/20261025-cheung-ediv.csv; also cited through data/other/params/20260827-wiktionary-piir.csv},
+  provenance   = {Publisher PDF (625 pp., SHA-256 in the manifest; not redistributed), born-digital text layer with custom glyph encodings decoded from the embedded fonts: data/other/forms/raw_data/cheung_ediv_2007/ (import_source.py, glyphs.csv, audit.csv, sample.csv, manifest.json); installed data/other/forms/20261025-cheung-ediv.csv, data/other/params/20261025-cheung-ediv.csv and data/other/entry_texts/20261025-cheung-ediv.csv; also cited through data/other/params/20260827-wiktionary-piir.csv and data/other/params/20261231-piir-links.csv},
   ocr          = {No},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude},
@@ -3701,7 +4201,7 @@
   year         = {2000--2015},
   volume       = {1--3 used (a--\={a}, 2000; b, \v{c}, d, 2003; f, g, h, 2007)},
   included     = {Partial: the reconstructed Proto-Iranian lemma layer of vols. 1--3 (printed dictionary pp. 63--327, 40--502 and 44--493), 587 of the 589 printed article headwords (2 left out as illegible; 168 see-reference entries kept in the audit); English glosses are an editorial translation of the opening Russian gloss; the reflex citations and comparative prose are not installed (deferred: the Latin-script citations are not recoverable from the Russian-mode OCR layer at the required accuracy)},
-  provenance   = {Scan with ABBYY FineReader 10 Russian text layer (1324 PDF pages, SHA-256 in the manifest; not redistributed). Headword lines re-read with Tesseract script/Latin plus glyph geometry (346 rows) or by manual collation of headword crops (241 rows), 2026-10-26: data/other/forms/raw_data/esija_2000/ (import_source.py, esija_ocr.py, manual-lemmas.csv, glosses_en.csv, 20261025-esija-audit.csv, 20261025-esija-manifest.json); installed data/other/params/20261025-esija.csv; also cited through data/other/params/20260827-wiktionary-piir.csv},
+  provenance   = {Scan with ABBYY FineReader 10 Russian text layer (1324 PDF pages, SHA-256 in the manifest; not redistributed). Headword lines re-read with Tesseract script/Latin plus glyph geometry (346 rows) or by manual collation of headword crops (241 rows), 2026-10-26: data/other/forms/raw_data/esija_2000/ (import_source.py, esija_ocr.py, manual-lemmas.csv, glosses_en.csv, 20261025-esija-audit.csv, 20261025-esija-manifest.json); installed data/other/params/20261025-esija.csv; also cited through data/other/params/20260827-wiktionary-piir.csv and data/other/params/20261231-piir-links.csv, which takes over the Aryan (Proto-Indo-Iranian) reconstruction of the articles it cites},
   ocr          = {Yes},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude (OCR repair, manual collation, English translation of glosses)},
@@ -3716,7 +4216,7 @@
   address      = {Wiesbaden},
   year         = {2001},
   included     = {No; cited indirectly for 40 installed etyma},
-  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv},
+  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv and, for 8 further etyma, data/other/params/20261231-piir-links.csv},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
@@ -3729,7 +4229,7 @@
   year         = {2014},
   url          = {https://archive.org/details/LIPP_2014},
   included     = {No; cited indirectly for 38 installed etyma},
-  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv},
+  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv and, for 2 further etyma, data/other/params/20261231-piir-links.csv},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
@@ -3745,7 +4245,7 @@
   year         = {2001},
   url          = {https://hdl.handle.net/1887/2691},
   included     = {No; cited indirectly for 28 installed etyma},
-  provenance   = {Open access in the Leiden University repository. Cited through data/other/params/20260827-wiktionary-piir.csv},
+  provenance   = {Open access in the Leiden University repository. Cited through data/other/params/20260827-wiktionary-piir.csv and, for 1 further etymon, data/other/params/20261231-piir-links.csv},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude},
   note         = {Lists roughly 120 Proto-Indo-Iranian lexemes without an Indo-European etymology, argued to be substrate borrowings; the open-access paper with the largest set of Proto-Indo-Iranian reconstructions and a direct ingestion candidate}
@@ -3770,7 +4270,7 @@
   address      = {New York},
   year         = {2006},
   included     = {No; cited indirectly},
-  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv},
+  provenance   = {Cited through data/other/params/20260827-wiktionary-piir.csv and, for 3 further etyma, data/other/params/20261231-piir-links.csv},
   etymology_provenance = {source},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
@@ -4502,6 +5002,23 @@
     provenance = {data/other/forms/20260911-nirmaan-mewari.csv; data/other/forms/raw_data/20260911-nirmaan-mewari-audit.jsonl; data/other/forms/raw_data/nirmaan_mewari.py},
     jambu_editor = {Aryaman Arora; OpenAI Codex},
     ocr = {No}
+}
+
+@book{macalister1898,
+  author = {Macalister, George},
+  title = {A Dictionary of the Dialects Spoken in the State of Jeypore},
+  year = {1898},
+  edition = {First},
+  publisher = {Allahabad Mission Press},
+  address = {Allahabad},
+  url = {https://dsal.uchicago.edu/dictionaries/macalister/},
+  note = {The vocabulary of his Specimens of the Dialects Spoken in the State of Jeypore; read in the digital edition of the Digital South Asia Library, University of Chicago},
+  included = {Yes: the 1,905 printed entries on pp. 1--32, except entry 44 on p. 6, whose headword is unreadable in the print (1,915 rows)},
+  license = {Text in the public domain (published 1898); DSAL offers its digital edition under CC BY-NC-ND 2.0, and it is used here with permission via the SARVA project},
+  provenance = {data/other/forms/20261231-macalister-jaipuri.csv; data/other/entry_texts/20261231-macalister-jaipuri.csv; data/other/forms/raw_data/macalister_jaipuri_1898/README.md; data/other/forms/raw_data/macalister_jaipuri_1898/audit.csv},
+  ocr = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{seligmann1911vedda,
@@ -7897,4 +8414,69 @@
   etymology_provenance = {none},
   jambu_editor = {Aryaman Arora and Anthropic},
   license      = {Copyrighted scan not redistributed; extracted linguistic facts used for scholarship and research}
+}
+
+@book{sircar1966ieg,
+  shorthand    = {IEG},
+  title        = {Indian Epigraphical Glossary},
+  author       = {Sircar, D. C.},
+  year         = {1966},
+  address      = {Delhi, Varanasi, Patna},
+  publisher    = {Motilal Banarsidass},
+  pagetotal    = {xvi + 560},
+  url          = {https://www.sanskrit-lexicon.uni-koeln.de/scans/IEGScan/2020/web/index.php},
+  license      = {Digital edition: CC BY-NC-SA 3.0, © 2014 The Sanskrit Library and Thomas Malten},
+  included     = {Glossary (pp. 1--387), Appendix I on privileges attached to land grants (388--408), Appendix II on Dravidian taxes (409--427), Appendix III on coins and weights (428--442) and the 23 entries added in the Addenda et Corrigenda (556--560): 7932 records, of which 7881 are installed as 7931 headword rows and 409 variant spellings. English, Greek, Roman and modern names and three records of the digital edition that repeat others are in the audit only},
+  provenance   = {Cologne Digital Sanskrit Dictionaries, IEG, version 2020 (typed and proofread text, iegtxt.zip, SHA-256 c6e924ad483651c193c9c39777829994d00057b9542b1f67b161898c8f8be305, not redistributed), checked against the scan archive.org/details/indianepigraphic00sircuoft; importer and audit: data/other/forms/raw_data/sircar_ieg_1966/; installed data/other/forms/20261231-sircar-ieg.csv},
+  ocr          = {No},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic}
+}
+
+@book{sen1971bengali,
+  shorthand    = {EDB},
+  title        = {An Etymological Dictionary of Bengali: c. 1000--1800 A.D.},
+  author       = {Sen, Sukumar},
+  year         = {1971},
+  volumes      = {2},
+  address      = {Calcutta},
+  publisher    = {Eastern Publishers},
+  pagetotal    = {968},
+  url          = {https://archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen},
+  license      = {In copyright, © 1971 Subhadra Kumar Sen; scans not redistributed, only lexical facts (headword, short meaning, etymon, cross-references, sigla) are taken over},
+  included     = {Whole dictionary: the 14,647 entries of pp. 1--940 and the 551 of the Addenda et Corrigenda (pp. 941--968), 182 of which correct a main entry and are merged into it. Installed as 15,405 headword rows (Middle Bengali, or Old Bengali for words of the Caryā songs and other early texts), 1,438 alternate spellings and 1,038 Persian, Arabic, Portuguese and other source words. Not installed: the quotations, their translations, and the compounds and inflected forms quoted inside an entry},
+  provenance   = {Read by OCR from two scans of different copies (archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen, SHA-1 81bd7e7573ffdeb642e19ca6985b35c3ce64b972; archive.org/details/etymological-dictionary-of-bengali, SHA-1 3f685378a565e4af8f04f5ccfec688f8ca7ee006) and corrected against the page images; entries as a table, importer and audit: data/other/forms/raw_data/sen_bengali_1971/; installed data/other/forms/20261231-sen-bengali.csv},
+  ocr          = {Yes},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic}
+}
+
+@misc{wiktionary-20261201,
+  title        = {English Wiktionary, database dump of 1 December 2026},
+  author       = {Wiktionary, English},
+  year         = {2026},
+  howpublished = {Wiki},
+  url          = {https://dumps.wikimedia.org/enwiktionary/20261201/},
+  included     = {Partial, two uses. (1) Proto-Indo-Iranian forms printed in the etymology sections of Sanskrit entries and of a few Prakrit, Avestan, Persian and Latin ones, and on Proto-Indo-European, Proto-Iranian and Proto-Indo-Iranian pages: 363 page sections, cited for 342 Proto-Indo-Iranian etyma. (2) The etymologies of 124 Proto-Indo-Iranian verbs and nouns, cited where the word hangs from its root. The headwords of those Proto-Indo-Iranian pages are a separate source, wiktionary-piir},
+  provenance   = {CC BY-SA 4.0. enwiktionary-20261201-pages-articles-multistream.xml.bz2, SHA-1 ec882a459bacad8369a244245976e0121aa68385. Every citation gives the page and its revision; the page ids, revisions, dates and the printed lines are in data/other/params/raw_data/piir_links_2026/pages.csv; installed etyma data/other/params/20261231-piir-links.csv},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude},
+  license      = {CC BY-SA 4.0},
+  note         = {A tertiary source. Where the cited section credits Mayrhofer, Lubotsky, LIV or another printed work, the etymon cites that work too}
+}
+
+@book{fick1890vwis,
+  title        = {Vergleichendes W{\"o}rterbuch der indogermanischen Sprachen. Erster Teil: Wortschatz der Grundsprache, der arischen und der westeurop{\"a}ischen Spracheinheit},
+  author       = {Fick, August},
+  edition      = {4},
+  publisher    = {Vandenhoeck \& Ruprecht},
+  address      = {G{\"o}ttingen},
+  year         = {1890},
+  volume       = {1},
+  url          = {https://archive.org/details/bub_gb_9ESiOMKunX0C},
+  included     = {Partial: Part II, the vocabulary of the Aryan (Indo-Iranian) unity (pp. 155--343), cited for 44 Proto-Indo-Iranian etyma. The form of 22 of them rests on it, because no newer consulted work prints one},
+  provenance   = {Public domain. Headwords read in the text layer of the archive.org scan bub\_gb\_9ESiOMKunX0C; cited through data/other/params/20261231-piir-links.csv},
+  ocr          = {Yes},
+  etymology_provenance = {source},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }

@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parent
 FORMS = ROOT / "cldf/forms.csv"
 REGISTRY = ROOT / "data/form-identities.csv"
 ALIASES = ROOT / "cldf/form-id-aliases.csv"
+# Words whose source spelling was corrected (Form_ID, the new Original, Reason): they keep their ID.
+RESPELLINGS = ROOT / "data/form-respellings.csv"
 # Curated etymology decisions live in per-source sidecars (see etymology_assignments.py); a single
 # overlay file is still accepted through --assignments for tests and one-off tools.
 SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
@@ -195,8 +197,100 @@ def folded_node_split(registry_row: dict[str, str], row: dict[str, str]) -> bool
     return registry_parts <= row_parts and registry_sources <= row_sources
 
 
+def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[str, str]:
+    """The addresses this build adds. A published positional address keeps naming its word.
+
+    Adding one row to CDIAL moves every later row to a position that was the address of another
+    word, so the new position of a row is recorded only where the old address names no live word.
+    """
+    live = set(mapping.values())
+    return {
+        old: new for old, new in mapping.items()
+        if old != new and not (legacy_position(old) and old_aliases.get(old) in live)
+    }
+
+
+def settle_unchanged_records(
+    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str]
+) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
+    """Fingerprints of the generated rows, and the identities of the records that did not change.
+
+    A row added to or removed from a parser's output shifts every position below it, so a
+    position can name a neighbouring homograph (CDIAL M. vās 'scent' and vās 'restingplace').
+    Where a fingerprint has as many generated rows as active identities, file order pairs them.
+    These identities are settled first and no other row may take them.
+    """
+    fingerprints: dict[str, str] = {}
+    rows_by_fp: dict[str, list[str]] = defaultdict(list)
+    identities_by_fp: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in forms:
+        if has_dictionary_entry_id(row):
+            continue
+        source_key = source_keys.get(row["ID"], "")
+        fp = fingerprints[row["ID"]] = fingerprint(row, source_key)
+        if not source_key:
+            rows_by_fp[fp].append(row["ID"])
+    for row in registry:
+        if row.get("Status") == "active" and row.get("Fingerprint") and not row.get("Source_Key"):
+            identities_by_fp[row["Fingerprint"]].append(row)
+
+    settled: dict[str, dict[str, str]] = {}
+    for fp, old_ids in rows_by_fp.items():
+        identities = identities_by_fp.get(fp, [])
+        if len(old_ids) != len(identities):
+            continue
+        positions = [legacy_position(old_id) for old_id in old_ids]
+        old_positions = [legacy_position(row.get("Legacy_ID", "")) for row in identities]
+        if None in positions or None in old_positions:
+            continue
+        if sorted(layer for layer, _ in positions) != sorted(layer for layer, _ in old_positions):
+            continue
+        for (_, old_id), (_, identity) in zip(
+            sorted(zip(positions, old_ids), key=lambda item: item[0]),
+            sorted(zip(old_positions, identities), key=lambda item: item[0]),
+        ):
+            settled[old_id] = identity
+    return fingerprints, settled
+
+
+def settle_respelled_records(
+    forms: list[dict[str, str]], registry: list[dict[str, str]], respellings: list[dict[str, str]],
+    settled: dict[str, dict[str, str]],
+) -> None:
+    """Give each word on the reviewed respelling list its old identity under its new spelling."""
+    pending = {}
+    by_form_id = {row["Form_ID"]: row for row in registry}
+    for respelling in respellings:
+        identity = by_form_id.get(respelling["Form_ID"])
+        # Nothing is left to do once the registry holds the new spelling.
+        if (
+            identity and identity.get("Status") == "active"
+            and normalized(identity["Original"]) != normalized(respelling["Original"])
+        ):
+            pending[identity["Form_ID"]] = (
+                primary_source(identity["Source"]), normalized(identity["Language_ID"]),
+                normalized(respelling["Original"]), normalized(identity["Gloss"]),
+            )
+    if not pending:
+        return
+    wanted = set(pending.values())
+    rows: dict[tuple[str, ...], list[str]] = defaultdict(list)
+    for row in forms:
+        key = (
+            primary_source(row.get("Source", "")), normalized(row.get("Language_ID", "")),
+            normalized(row.get("Original", "") or row.get("Form", "")), normalized(row.get("Gloss", "")),
+        )
+        if key in wanted and row["ID"] not in settled:
+            rows[key].append(row["ID"])
+    for form_id, key in pending.items():
+        if len(rows[key]) != 1:
+            raise ValueError(f"respelled form {form_id} matches {len(rows[key])} generated rows: {key}")
+        settled[rows[key][0]] = by_form_id[form_id]
+
+
 def assign_ids(
-    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str] | None = None
+    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str] | None = None,
+    respellings: list[dict[str, str]] | None = None,
 ) -> tuple[dict[str, str], list[dict[str, str]]]:
     source_keys = source_keys or {}
     by_form_id = {row["Form_ID"]: row for row in registry if row.get("Form_ID")}
@@ -229,15 +323,20 @@ def assign_ids(
     claimed: set[str] = set()
     mapping: dict[str, str] = {}
     snapshots: dict[str, dict[str, str]] = {}
+    fingerprints, settled = settle_unchanged_records(forms, registry, source_keys)
+    settle_respelled_records(forms, registry, respellings or [], settled)
+    reserved = {identity["Form_ID"] for identity in settled.values()}
 
     for row in forms:
         old_id = row["ID"]
         if has_dictionary_entry_id(row):
             continue
         source_key = source_keys.get(old_id, "")
-        fp = fingerprint(row, source_key)
-        match = by_form_id.get(old_id)
+        fp = fingerprints[old_id]
+        match = by_form_id.get(old_id) or settled.get(old_id)
         legacy_match = by_legacy.get(old_id)
+        if legacy_match and not match and legacy_match["Form_ID"] in reserved:
+            legacy_match = None
         if legacy_match and legacy_match["Form_ID"] in claimed:
             # An identity an earlier row already took cannot identify this one. When a row above
             # two same-fingerprint nodes (one form and gloss attested in two dialects) is removed,
@@ -276,12 +375,16 @@ def assign_ids(
                 primary_source(row.get("Source", "")), normalized(row.get("Language_ID", "")),
                 normalized(row.get("Original", "") or row.get("Form", "")),
             )
-            candidates = [candidate for candidate in by_record.get(record_key, []) if candidate["Form_ID"] not in claimed]
+            candidates = [candidate for candidate in by_record.get(record_key, [])
+                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in reserved]
             active = [candidate for candidate in candidates if candidate.get("Status") == "active"]
+            # An unchanged gloss names the record more surely than its position does.
+            active = [candidate for candidate in active if candidate.get("Fingerprint") == fp] or active
             if active:
                 match = nearest_legacy_position(old_id, active, max_distance=5000)
         if not match:
-            candidates = [candidate for candidate in by_fp.get(fp, []) if candidate["Form_ID"] not in claimed]
+            candidates = [candidate for candidate in by_fp.get(fp, [])
+                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in reserved]
             if len(candidates) == 1:
                 match = candidates[0]
             elif len(candidates) > 1:
@@ -301,7 +404,7 @@ def assign_ids(
             candidates = [
                 candidate
                 for candidate in by_fp.get(legacy_fp, [])
-                if candidate["Form_ID"] not in claimed
+                if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in reserved
             ]
             if len(candidates) == 1:
                 match = candidates[0]
@@ -389,7 +492,7 @@ def rewrite_graph_file(path: Path, columns: tuple[str, ...], mapping: dict[str, 
     write_rows(path, fields, rows)
 
 
-ACCEPTED = {"accepted", "yes", "active"}
+ACCEPTED = overlay.ACCEPTED
 REJECTED = {"rejected", "no"}
 
 
@@ -472,6 +575,9 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
             raise ValueError(f"unsupported assignment kind {assignment.get('Kind')!r} for {form_id}")
         if not re.fullmatch(r"[1-9]\d*", assignment.get("Rank", "1")):
             raise ValueError(f"bad assignment rank {assignment.get('Rank')!r} for {form_id}")
+        if status == "uncertain" and assignment.get("Rank", "1") != "1":
+            raise ValueError(f"uncertain assignment for {form_id} is not rank 1; "
+                             "a lower rank is a hypothesis already")
         pos = assignment.get("Pos", "")
         if assignment.get("Kind") == "component":
             if not re.fullmatch(r"[1-9]\d*", pos):
@@ -499,7 +605,7 @@ def apply_assignments(
 ) -> int:
     """Patch the curated overlay into cldf/edges.csv (rank-1 upserts replace the accepted
     etymology; rank≥2 upserts add hypotheses; rejected rows delete generated non-primary edges).
-    A form gaining a rank-1 edge stops being `unlinked`."""
+    A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form."""
     fields, edges = read_rows(edges_path)
     if not fields:
         raise ValueError(f"{edges_path} missing — run unify_cldf.py first")
@@ -533,6 +639,9 @@ def apply_assignments(
                 by_pair[(form_id, etymon_id)] = [e for e in group if e["Rank"] == "1"]
                 changed += len(doomed)
             continue
+        if status == "uncertain":
+            form = by_form[form_id]
+            form["Tags"] = " ".join(dict.fromkeys([*form.get("Tags", "").split(), "uncertain"]))
         if kind in {"derived", "component"}:
             # Derivations are non-attestation edges, so do not put them in the
             # reflex/loan rank-1 index or replace an unrelated ancestry edge.
@@ -645,13 +754,14 @@ def main() -> None:
         for row in source_key_rows
         if row.get("Legacy_ID") and row.get("Source_Key")
     }
-    mapping, next_registry = assign_ids(forms, registry, source_keys)
+    _, respellings = read_rows(RESPELLINGS)
+    mapping, next_registry = assign_ids(forms, registry, source_keys, [] if args.fresh else respellings)
 
     _, old_aliases = read_rows(args.aliases)
     if args.fresh:
         old_aliases = []
     aliases = {row["Legacy_ID"]: row["Form_ID"] for row in old_aliases if row.get("Legacy_ID")}
-    aliases.update({old: new for old, new in mapping.items() if old != new})
+    aliases.update(new_aliases(mapping, aliases))
 
     for row in forms:
         row["ID"] = mapping.get(row["ID"], row["ID"])
@@ -698,6 +808,9 @@ def main() -> None:
     from nuristani_grouping import apply_to_build
     grouped = apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
 
+    import dravidian_loans
+    loans = dravidian_loans.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
+
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
@@ -733,7 +846,9 @@ def main() -> None:
     print(
         f"assigned {len(mapping):,} durable form IDs; "
         f"preserved {len(aliases):,} aliases; applied {changed:,} etymology assignments; "
-        f"updated {len(grouped):,} Nuristani/CDIAL grouping records"
+        f"updated {len(grouped):,} Nuristani/CDIAL grouping records; "
+        f"recorded {loans['loan set']:,} words of Dravidian loan sets and "
+        f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed"
         + (f"; dropped {len(stale):,} assignments on retired dictionary sub-entries"
            if stale else "")
     )

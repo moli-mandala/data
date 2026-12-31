@@ -28,12 +28,12 @@ def test_exact_counts_and_complete_audit():
     installed = installed_rows()
     audit = audit_rows()
     assert len(audit) == 6697
-    assert len(installed) == 6672
+    assert len(installed) == 6676
     assert {len(row) for row in installed} == {15}
     statuses = {}
     for row in audit:
         statuses[row["status"]] = statuses.get(row["status"], 0) + 1
-    assert statuses == {"ingested": 6666, "ambiguous": 17, "unresolved": 8, "unlinked": 6}
+    assert statuses == {"ingested": 6670, "ambiguous": 17, "unresolved": 4, "unlinked": 6}
 
 
 def test_levels_ids_sources_and_transcription_are_preserved():
@@ -60,16 +60,28 @@ def test_ambiguous_and_invalid_dedr_targets_are_not_installed():
     assert audit["612"]["status"] == "ambiguous"
     assert audit["612"]["parameter_id"] == "d583"
     assert "merriam2026dravidiandb:pdr:612" not in installed_keys
-    assert audit["2375"]["status"] == "unresolved"
-    assert audit["2375"]["parameter_id"] == "d2187"
-    assert "merriam2026dravidiandb:pdr:2375" not in installed_keys
+    assert audit["4681"]["status"] == "unresolved"
+    assert audit["4681"]["parameter_id"] == "d4453"
+    assert "merriam2026dravidiandb:pdr:4681" not in installed_keys
+
+
+def test_corrected_numbers_keep_the_upstream_number_in_the_citation():
+    by_key = {row[10]: row for row in installed_rows()}
+    audit = {row["id_pdr"]: row for row in audit_rows()}
+    for record, number in source.CORRECTED_NUMBERS.items():
+        row = by_key[f"merriam2026dravidiandb:pdr:{record}"]
+        assert row[1] == f"d{number}"
+        assert "krishnamurti" in row[7]
+        assert audit[record]["number"] != number
+        assert f'DEDR {audit[record]["number"]}]' in row[7]
+        assert "corrected against DEDR" in audit[record]["reason"]
 
 
 def test_manifest_and_compiled_rows():
     manifest = json.loads(source.MANIFEST.read_text(encoding="utf-8"))
     assert manifest["source_sha256"] == source.SOURCE_SHA256
     assert manifest["license"] == "CC BY 4.0"
-    assert manifest["installed_rows"] == 6672
+    assert manifest["installed_rows"] == 6676
 
     compiled_path = ROOT / "cldf/forms.csv"
     if not compiled_path.exists():
@@ -83,7 +95,7 @@ def test_manifest_and_compiled_rows():
     # The focused source tests may run before the full CLDF rebuild.
     if not source_rows:
         return
-    assert len(source_rows) == 6672
+    assert len(source_rows) == 6676
     assert {row["Language_ID"] for row in source_rows} == set(source.CLASSIFICATION_LANGUAGE.values())
     assert all(row["Form"].startswith("*") for row in source_rows)
     record_one = next(row for row in source_rows if "record 1," in row["Source"])
@@ -95,8 +107,8 @@ def test_manifest_and_compiled_rows():
             row for row in csv.DictReader(handle)
             if row["Source_Key"].startswith("merriam2026dravidiandb:pdr:")
         ]
-    assert len(keys) == 6672
-    assert len({row["Source_Key"] for row in keys}) == 6672
+    assert len(keys) == 6676
+    assert len({row["Source_Key"] for row in keys}) == 6676
 
 
 def test_seeded_review_sample():

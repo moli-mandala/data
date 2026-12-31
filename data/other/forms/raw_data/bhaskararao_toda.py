@@ -317,6 +317,31 @@ def read_dedr_ids(path: Path) -> dict[str, str]:
     return result
 
 
+def complete_stem(head: str, stem: str) -> str:
+    """Restore the part of a compound head that the dictionary leaves out of its S2 stem.
+
+    ``tok oːx- (oːy-)`` prints only the last verb of the second stem; the stem is ``tok oːy-``.
+    Kept on its own, ``oːy-`` looks like a separate word with the origin of ``tok``.
+    """
+    if " " in stem:
+        return stem
+    boundary = max(head.rfind(" "), head.rstrip("-").rfind("-")) + 1
+    prefix, last = head[:boundary], head[boundary:]
+    bare_prefix = re.sub(r"[-\s]", "", prefix)
+    if bare_prefix and stem.replace("-", "").startswith(bare_prefix):
+        return stem  # the whole second stem is printed: ``peːs-el- (peːs-eṯ-)``
+    if not bare_prefix:
+        prefix, last = "", head
+    # The verb begins where the longest string that head and stem share begins. That is not
+    # always a space or hyphen: ``muːneɫ- (eṯ-)`` is ``muːneṯ-``. A simple verb shares its own
+    # beginning, so nothing is added to it.
+    for size in range(len(stem), 0, -1):
+        start = last.rfind(stem[:size])
+        if start >= 0:
+            return prefix + last[:start].rstrip("(") + stem
+    return prefix + stem
+
+
 def _head_forms(head: str) -> tuple[str, list[str], str]:
     head = _clean_spacing(head)
     sense = ""
@@ -333,6 +358,7 @@ def _head_forms(head: str) -> tuple[str, list[str], str]:
         if candidates and all(candidate.endswith("-") for candidate in candidates):
             variants = candidates
             head = head[: trailing.start()].strip()
+            variants = [complete_stem(head, variant) for variant in variants]
     return head, list(dict.fromkeys(form for form in variants if form != head)), sense
 
 

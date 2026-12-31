@@ -67,6 +67,59 @@ COLLAPSED_LETTERED_NUMBERS = {
     "3621", "4145", "4265", "5400", "5410",
 }
 
+# Records attributed to Krishnamurti 2003 whose DEDR number cannot be right: the form and its meaning
+# are absent from the numbered article and both present in the article given here (checked against the
+# DEDR pages, 2026-12-31). data/dedr/pdr.csv had the same wrong numbers and is corrected the same way.
+# The citation keeps the upstream number. Keyed by id_pdr; see source_checklists/dedr-pdr.md.
+CORRECTED_NUMBERS = {
+    "5820": "234",
+    "5823": "377",
+    "5824": "377",
+    "5840": "586",
+    "5857": "1578",
+    "5861": "1705",
+    "5948": "5393",
+    "5976": "178",
+    "5987": "273",
+    "6009": "377",
+    "6010": "377",
+    "6011": "379",
+    "6040": "672",
+    "6056": "517",
+    "6075": "586",
+    "6088": "1107",
+    "6102": "1219",
+    "6103": "1337",
+    "6134": "1458",
+    "6146": "1541",
+    "6156": "1578",
+    "6162": "1705",
+    "6165": "1864",
+    "6192": "1931",
+    "6211": "2163",
+    "6238": "2460",
+    "6241": "2475",
+    "6261": "2778",
+    "6282": "3085",
+    "6305": "3246",
+    "6322": "3524",
+    "6327": "3570",
+    "6342": "3726",
+    "6349": "3753",
+    "6360": "3821",
+    "6403": "4343",
+    "6509": "5339",
+    "6512": "5393",
+    "6543": "925",
+    "6545": "1234",
+    "6572": "3184",
+    "6605": "5062",
+    "6625": "925",
+    "6627": "1234",
+    "6654": "3184",
+    "6687": "5062",
+}
+
 AUDIT_FIELDS = FIELDS + [
     "status", "reason", "language_id", "parameter_id", "entry_key",
     "installed_source",
@@ -108,6 +161,11 @@ def classify(row: dict[str, str], valid_parameters: set[str]) -> tuple[str, str,
     number = row["number"]
     if number == "0":
         return "unlinked", "source supplies no DEDR number", ""
+    if row["id_pdr"] in CORRECTED_NUMBERS:
+        corrected = f'd{CORRECTED_NUMBERS[row["id_pdr"]]}'
+        if corrected not in valid_parameters:
+            raise ValueError(f"Corrected DEDR target {corrected} is not registered")
+        return "ingested", f"upstream DEDR number {number} corrected against DEDR", corrected
     parameter = f"d{number}"
     if number in COLLAPSED_LETTERED_NUMBERS:
         return "ambiguous", "source collapses distinct DEDR N and N-A entries", parameter

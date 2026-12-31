@@ -140,6 +140,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   `grouping:cdial` in the edge Note and `etymology-group` in Tags. They assert neither inheritance
   nor borrowing. `nuristani_grouping.py`, called after curated assignments, keeps mapped PNur
   reconstructions and attestations as siblings under CDIAL; obsolete blank PII nodes redirect.
+- A Dravidian word is never a `reflex` of an Indo-Aryan entry. `dravidian_loans.py`, called after
+  the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
+  to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
+  turns any other such `reflex` link into `borrowed`. Settle a set in that table, not in a sidecar.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
@@ -152,7 +156,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   a row belongs to the sidecar of the source that owns its *child*. Read them with
   `etymology_assignments.read_assignments()`, write with `write_assignments(rows, SidecarResolver())`,
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
-  generated hypothesis edge.
+  generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
+  ("prob. < IA") and tags the child `uncertain`.
 - `make_cldf.py` merge-joins are **order-deterministic** (dict.fromkeys) — set-based joins
   once re-minted ~650 durable f_ ids per rebuild; `reconcile_form_ids.py` repaired the
   historic drift once and is a no-op on current builds.

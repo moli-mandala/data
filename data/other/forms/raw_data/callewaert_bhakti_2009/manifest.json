@@ -1,0 +1,93 @@
+{
+  "source_id": "callewaert2009",
+  "bibliography": "Callewaert, Winand M., with the assistance of Swapna Sharma. 2009. Dictionary of Bhakti: North-Indian Bhakti Texts into Khaṛī Bolī Hindī and English. 3 vols. New Delhi: D.K. Printworld. ISBN 978-81-246-0529-5 (set).",
+  "licence": "None given. The book is © the author, all rights reserved; the author posted it in parts on Academia (https://kuleuven.academia.edu/WinandCallewaert) without a licence, and the archive.org file joins them. Neither the PDF nor the verses it quotes are redistributed here.",
+  "pdf": {
+    "filename": "Dictionary_of_Bhakti_Full.pdf",
+    "url": "https://archive.org/details/20231001_20231001_1754",
+    "sha256": "8010c6fcc59906cd22f7baf616eb131c449f078229a9eb13c9127565533034a2",
+    "sha1": "1db40cabf1f877834df944bd01ce774941d717a8",
+    "bytes": 32179342,
+    "pages": 2205,
+    "redistributed": false
+  },
+  "pages": {
+    "front_matter_pdf": [
+      1,
+      16
+    ],
+    "dictionary_pdf": [
+      17,
+      2205
+    ],
+    "blank_pdf": [
+      1325
+    ],
+    "page_number_minus_pdf_page": {
+      "17-670": -16,
+      "671-1037": -11,
+      "1038-1326": -10,
+      "1327-2205": 1
+    },
+    "note": "The numbers printed at the top of this PDF's pages skip at the breaks between the author's files and run to 2206; those of the printed book run to 2187. Citations therefore give the PDF page and column."
+  },
+  "extraction": {
+    "method": "glyphs of the text layer read with pdfminer; the Hindi font (Pavitri, no Unicode map) decoded with a character map checked against the page images; no OCR",
+    "ocr": false
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-callewaert-bhakti.csv",
+    "records": "data/other/forms/raw_data/callewaert_bhakti_2009/records.jsonl.gz",
+    "audit": "data/other/forms/raw_data/callewaert_bhakti_2009/audit.csv.gz",
+    "sample": "data/other/forms/raw_data/callewaert_bhakti_2009/sample.csv"
+  },
+  "counts": {
+    "entries": 28595,
+    "printed_forms_and_phrases": 60002,
+    "audit_outcomes": {
+      "form: installed": 27844,
+      "headword: installed": 28747,
+      "phrase: audit only": 3411
+    },
+    "phrases_and_fragments_left_out": {
+      "fragment": 17,
+      "phrase": 3394
+    },
+    "rows": 63992,
+    "rows_by_language": {
+      "OH": 32579,
+      "OAw": 17056,
+      "Brj": 13306,
+      "Pers": 551,
+      "Ar": 386,
+      "OP": 114
+    },
+    "donor_rows": 937,
+    "variants": 20966,
+    "loanwords": 1458,
+    "derived_or_compound_with_parent": 4154,
+    "linked_to_cdial": 2,
+    "see_references_linked": 1458,
+    "without_definition": 159,
+    "with_origin_bracket": 32876,
+    "decisions_by_hand": {
+      "corrections": 103,
+      "readings": 44,
+      "definitions": 102,
+      "references": 181,
+      "relations": 194,
+      "donors": 43
+    }
+  },
+  "seeded_sample": {
+    "seed": "callewaert-bhakti-2026-12-31-3",
+    "size": 20,
+    "material_errors": 0
+  },
+  "outputs_sha256": {
+    "data/other/forms/20261231-callewaert-bhakti.csv": "2094b8b548cab25349be9d12b192994d0e74dcb9a2b7a353e28d73648f2afe29",
+    "data/other/forms/raw_data/callewaert_bhakti_2009/records.jsonl.gz": "95e6e3cbb0a838efbf21260359971f194fdac16dc7dd60c7363e1cc7bed7348d",
+    "data/other/forms/raw_data/callewaert_bhakti_2009/audit.csv.gz": "f4e25246294145da7eaf87bfe122684f1fbd1fdcff8c40f73c5bde074c1547bf",
+    "data/other/forms/raw_data/callewaert_bhakti_2009/sample.csv": "9aabd0157b910da25b5ca9453ed7ca1f7c1568693a1ed88b02945520abd86b51"
+  }
+}

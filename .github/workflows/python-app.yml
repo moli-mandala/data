@@ -37,18 +37,29 @@ jobs:
 
       # forms.csv, alignments.csv and form-identities.csv are about 500 MB in Git LFS. Without
       # them every test of the compiled data reads a pointer file. Cache them so that LFS
-      # bandwidth is only spent when one of them changes.
+      # bandwidth (10 GB a month on GitHub's free plan) is only spent when one of them changes.
       - name: Identify the Git LFS files
         id: lfs
         run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
+      - name: Look for them in the cache
+        id: lfs-cache
+        uses: actions/cache/restore@v4
         with:
           path: data/.git/lfs
           key: lfs-${{ steps.lfs.outputs.key }}
 
       - name: Fetch the Git LFS files
         run: git lfs pull
+
+      # Saved here and not at the end of the job, where nothing is kept when a test has failed.
+      # Pull requests can read what a run on main has saved.
+      - name: Keep them for later runs
+        if: steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data/.git/lfs
+          key: lfs-${{ steps.lfs.outputs.key }}
 
       - uses: astral-sh/setup-uv@v6
         with:

@@ -10,12 +10,14 @@ from collections import Counter
 from copy import copy
 
 from utils import mapping, superscript, change
+import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import extract_tags
 from form_grammar import extract_gloss_tags
 from tamil_morphology import append_note, extract_tamil_verb_morphology
 from entry_text_sources import read_entry_text_sources
+from dravidian_loans import drop_replaced_comparisons, is_loan, move_texts, read_loan_sets
 from dedr_variants import (
     canonical_dedr_marks,
     expand_attached_sound_variants,
@@ -59,8 +61,12 @@ CROSS_FAMILY_DIRECTIONS = {
 CROSS_FAMILY_CONFIDENCES = {"high", "medium", "low"}
 
 
-def write_cross_family_comparisons(parameter_ids):
-    """Validate and install article-level DEDR/CDIAL comparisons as a CLDF sidecar."""
+def write_cross_family_comparisons(parameter_ids, loan_sets=None):
+    """Validate and install article-level DEDR/CDIAL comparisons as a CLDF sidecar.
+
+    A comparison of a set that is now linked to its donor is left out. Returns what DEDR prints
+    in those, for the donor's page.
+    """
     source_paths = [
         "data/cross-family-comparisons.csv",
         "data/manual-cross-family-comparisons.csv",
@@ -124,10 +130,12 @@ def write_cross_family_comparisons(parameter_ids):
         if not row["Evidence"].strip():
             raise ValueError(f"Comparison {comparison_id} lacks printed evidence")
 
+    rows, loan_notes = drop_replaced_comparisons(rows, loan_sets or {})
     with open(target_path, "w", encoding="utf-8", newline="") as fout:
         writer = csv.DictWriter(fout, fieldnames=CROSS_FAMILY_COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
+    return loan_notes
 
 
 class Row:
@@ -491,11 +499,15 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
     read = csv.reader(lines)
     result = []
     deferred_alternates = []
+    corrections = form_corrections.load() if is_manual else {}
 
     i = 0
     for row in tqdm(read, total=len(lines)):
         row = Row(row, id=f"{file_num}-{i}")
         row.input_file = os.path.basename(file)
+        if not form_corrections.apply(row, corrections):
+            i += 1
+            continue
         source_key = row.source.split(";", 1)[0].split("[", 1)[0]
         row.gloss, gloss_tags = extract_gloss_tags(
             row.gloss,
@@ -564,7 +576,7 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         uses_dedr_transcription = (
             "dedr" in file
             or row.source.split("[", 1)[0] in {
-                "burrow-emeneau1972den1", "burrow-emeneau1972den2",
+                "burrow-emeneau1972den1", "burrow-emeneau1972den2", "dbia",
             }
         )
         # DEDR variants are expanded from the source spelling; mark normalisation (raised
@@ -959,6 +971,7 @@ def main():
                     "chattisgarhi", "bagri", "dhundari", "hadothi", "marwari", "mewari",
                     "mewati",
                 }
+                or getattr(row, "separated", False)
             )
             else "",
         )
@@ -1196,12 +1209,18 @@ def main():
                 )
                 included_params.add(compiled[0])
 
-        # DBIA articles are form-less PDr loan-set entries.  Unmatched printed IA
-        # terms are retained as source-local IA comparison entries in the same file.
-        # Their HTML Description contains the full OCR transcription or a typed stub.
+        # DBIA articles are form-less loan sets, whose HTML Description is the full OCR
+        # transcription. Once a set is linked to its donor, the donor's page shows that text.
+        loan_sets = read_loan_sets()
+        loan_articles = {}
         with open("data/dbia/params.csv", "r") as f:
             read = csv.reader(f)
             for row in read:
+                if is_loan(loan_sets, row[0]):
+                    loan_articles[row[0]] = [
+                        "comparison", "html", row[3], loan_sets[row[0]]["Source"]
+                    ]
+                    row[3] = ""
                 params.writerow(row[:5] + ["", ""])
                 included_params.add(row[0])
 
@@ -1226,7 +1245,7 @@ def main():
             params.writerow([ancestor_id, "", "Indo-ir", "", "", "", ""])
             included_params.add(ancestor_id)
 
-    write_cross_family_comparisons(included_params)
+    loan_notes = write_cross_family_comparisons(included_params, loan_sets)
 
     # Preserve source-level prose as explicitly typed blocks. ``assign_form_ids.py`` rewrites
     # source-local entry IDs (including Strand PNur IDs) to their durable public Form_IDs.
@@ -1236,7 +1255,7 @@ def main():
     with open("cldf/entry-texts.csv", "w", encoding="utf-8", newline="") as fout:
         texts = csv.writer(fout)
         texts.writerow(["Form_ID", "Position", "Kind", "Format", "Content", "Source"])
-        texts.writerows(munda_entry_texts)
+        texts.writerows(move_texts(munda_entry_texts, loan_sets, {**loan_notes, **loan_articles}))
 
     # A dangling Language_ID makes the CLDF invalid and used to pass as an easily missed print.
     missing_languages = sorted(lang_set - cldf_langs)

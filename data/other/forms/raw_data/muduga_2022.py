@@ -73,7 +73,9 @@ def records(lines):
     return result
 
 def build(rr):
-    valid={r[0] for r in csv.reader((ROOT/'data/dedr/params.csv').open())}
+    # DEDR 2885 was missing from the entry list when these rows were reviewed and frozen
+    # (nair_muduga_2013/scope/legacy-baseline.jsonl). The link to it is in etymologies/20260912-muduga.csv.
+    valid={r[0] for r in csv.reader((ROOT/'data/dedr/params.csv').open())}-{'d2885'}
     rows=[];audit=[]
     for rec in rr:
         r=dict(rec); form=r['form'];gloss=r['gloss'];dedr=r['dedr']

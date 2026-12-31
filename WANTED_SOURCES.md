@@ -81,9 +81,6 @@ No usable copy of these was found online (checked December 2026).
 | Grierson, George Abraham. 1885. *Bihar Peasant Life*. Calcutta: Bengal Secretariat Press. 2nd ed. Patna: Government Printing, 1926. | [1885](https://archive.org/details/cu31924072688025), [1926](https://archive.org/details/dli.ernet.238211). The native-script words need reading again. | wanted |
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
 | *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [1 farming, 1962](https://archive.org/details/in.ernet.dli.2015.388892), [2, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [house-building, 1968](https://archive.org/details/mandalikavruttip021237mbp), [12 smithing, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [arts, 1997](https://archive.org/details/mandalikavruttip021236mbp), [Dakshinamurti (ed.), 1985](https://archive.org/details/in.ernet.dli.2015.492081). Telugu text layer unusable, so all need new OCR. Volumes 4–11 not matched up yet. | wanted |
-| Callewaert, Winand M., with Swapna Sharma. 2009. *Dictionary of Bhakti: North-Indian Bhakti Texts into Khaṛī Bolī, Hindī and English*. 3 vols. New Delhi: D. K. Printworld. | [one PDF](https://archive.org/details/20231001_20231001_1754), 2,205 pages: the parts the author posted on [Academia](https://kuleuven.academia.edu/WinandCallewaert), joined together. The book is © the author, all rights reserved, and the author states no licence for the download. It is typeset text, not a scan, but the Hindi is in an old font (Pavitri) that needs a character map. It ends on page 2206 where the printed book ends on 2187, so cite this file's pages. | wanted |
-| Sen, Sukumar. 1971. *An Etymological Dictionary of Bengali: c. 1000–1800 A.D.* 2 vols. Calcutta: Eastern Publishers. | [scan](https://archive.org/details/etymological-dictionary-of-bengali). Text layer is fair but loses the diacritics. | wanted |
-| Sircar, D. C. 1966. *Indian Epigraphical Glossary*. Delhi: Motilal Banarsidass. | [scan](https://archive.org/details/indianepigraphic00sircuoft). Text layer is good but loses the diacritics. | wanted |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Prakrit: suggested titles
@@ -107,9 +104,9 @@ Sheth's dictionary is partly in and the Gāndhārī dictionary of gandhari.org i
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Four are in Jambu: Turner's Indo-Aryan dictionary and Burrow and Emeneau's Dravidian one, plus parts of
-Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an
-etymology). The other 64 are below.
+Asia library. Five are in Jambu: Turner's Indo-Aryan and Nepali dictionaries and Burrow and Emeneau's Dravidian one,
+plus parts of Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to
+an etymology). The other 63 are below.
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -153,7 +150,6 @@ title page says:
 | 1 | Marathi | Molesworth, J. T. 1857. *A Dictionary, Marathi and English*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/molesworth/) | CC BY-NC-ND | none found | wanted |
 | 3 | Marathi | Vaze, Shridhar Ganesh. 1911. *The Aryabhushan School Dictionary, Marathi–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/vaze/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69858) | wanted |
 | 3 | Nepali | Schmidt, Ruth Laila. 1993. *A Practical Dictionary of Modern Nepali*. [DSAL](https://dsal.uchicago.edu/dictionaries/schmidt/) | reserved | [scan](https://archive.org/details/egaw-a-practical-dictionary-of-modern-nepali-ruth-laila) | wanted |
-| 1 | Nepali | Turner, R. L. 1931. *A Comparative and Etymological Dictionary of the Nepali Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/turner/) | reserved | [scan](https://archive.org/details/in.ernet.dli.2015.120366) | wanted |
 | 2 | Newar | Jørgensen, Hans. 1936. *A Dictionary of the Classical Newārī*. [DSAL](https://dsal.uchicago.edu/dictionaries/jorgensen/) | none | [scan](https://archive.org/details/adictionaryofclassicalnewaribyhansjorgensen) | wanted |
 | 2 | Newar | Malla, Kamal P. 2000. *A Dictionary of Classical Newari*. [DSAL](https://dsal.uchicago.edu/dictionaries/malla/) | reserved | [scan](https://archive.org/details/ADictionaryOfClassicalNewariKamalP.Malla) | wanted |
 | 2 | Newar | Manandhar, Thakur Lal. 1986. *Newari–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/manandhar/) | reserved | none found | wanted |
@@ -199,18 +195,6 @@ and three Urdu dictionaries (Mujtahidi 2007, *Nūrullughāt* 1924–1931, *Urdū
 
 ## Munda
 
-**In progress**
-
-- Office of the Registrar General, India. 2002. Linguistic Survey of India: Special Studies, Orissa. Eleven Munda word lists. (Remo, Gtaʔ, Gutob, Bhumij, Ho, Juang, Kharia, Mundari, Gorum (Parengi), Santali, Sora)
-- Osada, Toshiki. 1991. Father Ponette’s field note on Turi. Journal of Asian and African Studies 42: 175–189. (Turi)
-- Kobayashi, Masato, Ganesh Murmu and Toshiki Osada. 2003. Survey of Kherwarian speech forms. Journal of Asian and African Studies 66: 331–364. (Ho, Mundari, Santali)
-- Nagaraja, K. S. 1999. Korku Language: Grammar, Texts, and Vocabulary. Tokyo: ILCAA. (Korku)
-- Minegishi, Makoto and Ganesh Murmu. 2001. Santali Basic Lexicon with Grammatical Notes. Tokyo: ILCAA. (Santali)
-- Mahapatra, Khageswar. n.d. Gta’ word list. Manuscript. (Gtaʔ)
-- Donegan, Patricia J. and David Stampe. 2004. Munda Lexical Archive. (Sora, Gutob, Korku, Juang, Remo)
-- Living Tongues Institute for Endangered Languages. 2026. Living Dictionaries. (Gutob, Gtaʔ, Ho, Sora, Remo, Santali, Korku)
-- Peterson, John. 2009. A Kharia–English Lexicon. Himalayan Linguistics. (Kharia)
-
 **Odisha government dictionaries, 2018.** Odia to one tribal language each, with example sentences, by the Special
 Development Council of the Government of Odisha, [released under CC BY 4.0](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/).
 Order 1, wanted. Most files need an old Odia font converted rather than OCR:
@@ -231,9 +215,12 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 3 | Santali | Phillips, Jeremiah. 1852. An Introduction to the Sántál Language. Calcutta. | [copy](https://archive.org/details/anintroductiont03philgoog) | Earliest large Santali vocabulary. |
 | 3 | Santali | Santali–English–Japanese word list. 1990. Journal of Asian and African Studies, ILCAA, Tokyo. DOI 10.15026/21764. | [copy](https://doi.org/10.15026/21764) |  |
 | 1 | Mundari | Bhaduri, Manindra Bhusan. 1931. A Mundari–English Dictionary. Calcutta: University of Calcutta. | [copy](https://archive.org/details/dli.calcutta.10338) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
+| 2 | Mundari | Osada, Toshiki and Madhu Purti. 2022. *Mundago kyōhon* (Mundari textbook, in Japanese). Tokyo: ILCAA. | [copy](https://tufs.repo.nii.ac.jp/records/53622) | CC BY-NC 3.0. |
 | 3 | Mundari | Hoffmann, Johann. 1903. Mundari Grammar. Calcutta: Bengal Secretariat Press. | [copy](https://archive.org/details/in.ernet.dli.2015.285071) |  |
 | 3 | Mundari | Nottrott, Alfred. 1882. Grammatik der Kolh-Sprache. Gütersloh: Bertelsmann. | [copy](https://archive.org/details/grammatikderkolh00nottuoft) |  |
 | 3 | Mundari | Haldar, Rakhal Das. 1871. An introduction to the Mundári language. Journal of the Asiatic Society of Bengal 40. | [copy](https://archive.org/details/biostor-281138) |  |
+| 3 | Asuri | Konow, Sten. 1906. Asurī. In Grierson (ed.), *Linguistic Survey of India* 4. | [SEAlang’s copy](http://sealang.net/munda/dictionary/search.pl?caller=database&include=konow1906asuri) | 239 words. |
+| 3 | Gtaʔ | Mahapatra, Khageswar. n.d. *Gta’ Word List*. Manuscript, Santiniketan. | none found | Partly in: the digital copy that Jambu has stops at the letter *ḍ*. |
 | 2 | Kharia | Floor, H., V. Gheysens and G. Druart. 1934. Dictionary of the Kharia Language. Calcutta: Tea Districts Labour Association. | [copy](https://archive.org/details/dli.ministry.01715) | Rough OCR. |
 | 2 | Ho | Burrows, Lionel. 1915. Ho Grammar, with Vocabulary. Calcutta: Catholic Orphan Press. | [copy](https://archive.org/details/hogrammarwithvoc00burruoft) | Out of copyright. |
 | 2 | Ho | Tickell, Samuel Richard. 1840. Vocabulary of the Ho language. Journal of the Asiatic Society of Bengal 9. | [copy](https://archive.org/details/biostor-293061) | Oldest Ho vocabulary. |
