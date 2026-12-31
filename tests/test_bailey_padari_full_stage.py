@@ -58,13 +58,9 @@ def test_explicit_header_metadata():
  assert not set(r['bailey1908padari:p80:verb:beat:fut:f:3'][14].split())&{'1sg','2sg','3sg','1pl','2pl','3pl'}
 
 
-def test_correlative_schema_frontend_parity():
+def test_correlative_is_a_registered_tag():
  import tags
  assert 'correlative' in tags.GRAMMATICAL_TAGS
- frontend=(DATA.parent/'jambu-static/src/lib/tags.ts').read_text()
- grammatical=frontend.split('const GRAMMATICAL',1)[-1] if 'const GRAMMATICAL' in frontend else frontend
- assert "'demonstrative', 'correlative', 'personal'" in grammatical
- assert "correlative: 'correlative'" in frontend
 
 def test_n_u_variation_and_comparison_class():
  r={r[10]:r for r in rows()}

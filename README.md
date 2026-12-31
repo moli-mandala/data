@@ -48,6 +48,7 @@ The final CLDF database is in `cldf/`. It includes the following:
 - `forms.csv`: Lemmata.
 - `languages.csv`: Base languages and their metadata (coordinates, Glottolog ID).
 - `dialects.csv`: Dialect-tag metadata and the source lect IDs normalized to each base language.
+- `tags.csv`: The other tags of the forms, with the name and group that the site shows for each.
 - `parameters.csv`: Entries, including headwords and etymological notes.
 - `sources.bib`: References in BibTeX format.
 
@@ -310,6 +311,13 @@ Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser ke
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
 words that it does apply to were read one by one and are `borrowed` rows in `data/cdial/etymologies.csv`,
 quoting Turner; `Status=uncertain` marks those that he questions ("← H.?", "prob. ← Sk.").
+
+An arrow that points the other way lists the loans that other languages took from a word ("H. *makkhan* m.
+(→ N. *makkhan*)"). `data/cdial/loan_lists.py` takes these lists out of the text, and `parse.py` stores each
+word in them once, with the lending language in its section label (`2:H →`, or `2:H →?` where Turner doubts the
+loan). `unify_cldf.py` hangs it on the word whose note prints the list, or on the headword.
+`data/cdial/loan-lists.csv` says how to read the lists that no rule can read, for example where a bracket or a
+full stop is missing, or where the lending word is Persian and the arrow no concern of the entry (`↛`).
 
 Survey word lists (SIL's and similar ones) give no origins, so their words were linked to CDIAL by meaning and
 shape, and learned loans such as Hindi *nadī* 'river' were filed as inherited. A survey word is `borrowed` from
@@ -1673,6 +1681,18 @@ the PDF. This repository has the headwords, short definitions and places of the 
 quotations or the PDF. See the
 [source package](data/other/forms/raw_data/callewaert_bhakti_2009/README.md) and the
 [review](source_checklists/20261231-callewaert-bhakti.md).
+
+## Carter's Sinhalese–English dictionary (31 December 2026)
+
+`data/other/forms/20261231-carter-sinhala.csv` has 63,636 rows from the 56,937 articles of Charles Carter's dictionary of
+1924, the first full Sinhala dictionary in Jambu. The text is the digital edition of the Digital South Asia Library, used
+with permission via the SARVA project. It mistypes about one headword in ten and lacks page 259, so every Sinhala word was
+compared with the page images: `spellings.tsv` lists 9,551 corrected words with the evidence for each, and `repairs.tsv`
+689 other repairs. Carter's Sinhala synonyms are in the audit only, and inflected forms are in the notes. 3,168 rows
+are linked to CDIAL, where Turner quotes the same Sinhala word with the same meaning or Carter names the source word; 218 of
+them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
+[package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
+[review](source_checklists/20261231-carter-sinhala-review.md).
 
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 

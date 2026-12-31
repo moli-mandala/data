@@ -90,7 +90,7 @@ in 10 pairs one word is Nepali and the other a loan (`tār`, v. `tāṛ`, which 
 The first of these that applies decides (`link.py`):
 
 1. CDIAL prints the same Nepali word with a compatible meaning. Its parent is taken over, because CDIAL
-   is Turner's later judgement (4,614 words).
+   is Turner's later judgement (4,605 words).
 2. The bracket opens with the Sanskrit or reconstructed word that the Nepali word continues, and CDIAL
    has one such headword (156 words).
 3. The bracket calls the word a loan. The parent is the lender's own word if CDIAL prints it, or else
@@ -104,7 +104,7 @@ remark, so the 1931 bracket decides there (`kero` 'plantain', "lw. EH. or Bi.").
 marks ("N. cā̃d ← H."), and its compiled table does not show it. Where CDIAL takes a loan back
 ("wrongly ← Sk."), the word is inherited: `jwālo`, `juwān` and `seu`.
 
-`editorial.csv` overrides the first three: 389 words get a parent chosen by hand, 45 get none, and 31
+`editorial.csv` overrides the first three: 395 words get a parent chosen by hand, 45 get none, and 31
 are called loans by the end of the bracket or by CDIAL's text. It was filled by reading every link whose
 two meanings share no word, every Nepali word of CDIAL that no link reached, and every remark in CDIAL's
 text beside a Nepali word (`←`, `→`, "lw.", "ND …", "rather").
@@ -114,14 +114,14 @@ Never linked, but listed in the audit: 930 claims with "perh.", "prob." or "?", 
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 4,406 |
+| under a CDIAL entry (`Parameter_ID`) | 4,403 |
 | borrowed from a CDIAL headword (`Borrowed_From_Key`) | 1,820 |
-| in the etymology sidecar | 398 |
-| variant of another row (`Variant_Of_Key`) | 7,066 |
+| in the etymology sidecar | 397 |
+| variant of another row (`Variant_Of_Key`) | 7,068 |
 | derived from one word, or from several (`Derivation_Parent_Keys`) | 3,135 + 832 |
-| none | 9,648 |
+| none | 9,650 |
 
-The sidecar `data/other/forms/etymologies/20261231-turner-nepali.csv` holds 505 links that the source
+The sidecar `data/other/forms/etymologies/20261231-turner-nepali.csv` holds 504 links that the source
 file cannot express: a parent that is a word of a modern language, a word that CDIAL lists under
 several entries, or a loan from a numbered section of an entry. Its IDs follow from the order of the
 rows, so run the importer again after any change to the rows.

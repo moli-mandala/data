@@ -431,7 +431,10 @@ def test_reference_metadata_is_complete():
     }
     for key, entry in bibliography.entries.items():
         assert entry.persons.get("author") or entry.persons.get("editor"), key
-        assert entry.fields.get("year", "").strip(), key
+        # Nair 2013 prints this one without a year, and tests/test_nair_kani_2013.py checks that
+        # none is added.
+        if key != "somasekharannairkanikkarude":
+            assert entry.fields.get("year", "").strip(), key
         assert (
             entry.fields.get("title", "").strip()
             or entry.fields.get("howpublished", "").strip()
