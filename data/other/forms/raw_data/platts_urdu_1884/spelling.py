@@ -89,6 +89,8 @@ def devanagari(text: str) -> str:
 # ------------------------------------------------------------------------------------- profile
 
 ASPIRATE = re.compile(r"(?:[kgjṭḍtdpbṛ]|ć)h(?!̥)")
+# clusters that only Sanskrit words have, and spellings of Sanskrit words that begin otherwise
+SANSKRIT = re.compile(r"ksh|shṭ|shṇ|shy|bishn|biśesh|pushp|jyotish")
 
 
 def route(form: str, deva: list[str], label: str) -> str:
@@ -98,7 +100,9 @@ def route(form: str, deva: list[str], label: str) -> str:
     if "sh" in form.replace("s-h", ""):
         if letters:
             return INDIC if "ष" in letters else PERSO if "श" in letters else INDIC
-        return PERSO
+        # Platts writes श as ś, so sh is ष in a word that he calls Sanskrit
+        marks = set(label.split())
+        return INDIC if "S" in marks or not marks & {"P", "A", "T"} and SANSKRIT.search(form) else PERSO
     if letters:
         return INDIC
     if re.search(r"\b[HS]\b", label) or re.match(ASPIRATE, form):      # no Persian word begins with an aspirate

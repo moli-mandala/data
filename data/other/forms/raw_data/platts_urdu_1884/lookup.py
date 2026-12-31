@@ -32,6 +32,19 @@ def fold(form: str) -> str:
     return form
 
 
+SPELLED = [(nfc(a), b) for a, b in [("ě", "e"), ("ǒ", "o"), ("ẉ", ""), ("v", "w"), ("ṇ", "n")]]
+
+
+def same_letters(one: str, other: str) -> bool:
+    """Whether two forms differ only in how Platts writes one sound: bhāwī and bhāvī, kāṅdh and kāndh, not faṣd and fasād."""
+    def key(form):
+        form = loose(form)
+        for a, b in SPELLED:
+            form = form.replace(a, b)
+        return re.sub(r"[ṅñṉ](?=[^\Waāiīuūeo])", "n", form)
+    return key(one) == key(other)
+
+
 def bare(form: str) -> str:
     """``fold`` without any mark or doubled letter: for a reference in which DSAL or Platts lost one."""
     text = unicodedata.normalize("NFD", fold(form))
@@ -152,6 +165,10 @@ class Index:
                     return found
         return []
 
+
+    def exactly(self, form: str) -> list:
+        """Items with this spelling, hyphens and hamza aside."""
+        return self.tables[1].get(loose(form), [])
 
     def nearest(self, form: str, without=()) -> list:
         """Items whose spelling differs from ``form`` in marks and doubled letters only."""

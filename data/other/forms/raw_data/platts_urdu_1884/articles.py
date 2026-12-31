@@ -27,6 +27,7 @@ class Spelling:
     arab: list[str] = field(default_factory=list)
     remark: str = ""                # "vulg", "and H", "(dialec.)" … as printed before it
     word_class: str = ""            # if it is not that of the first spelling: "X, s.m., or Y, s.f."
+    profile: str = ""               # the sound profile that reads it rightly
 
 
 @dataclass(eq=False)
@@ -104,6 +105,8 @@ def load(folder: Path = HERE) -> list[Record]:
     with (folder / "headword_corrections.csv").open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             heads[int(row["Page"]), int(row["Entry"])].append(row)
+    with (folder / "letter_corrections.csv").open(encoding="utf-8", newline="") as handle:
+        wrong = {(int(row["Page"]), int(row["Entry"])): row for row in csv.DictReader(handle)}
     out = []
     for page, number, part, raw, html, fixes in corrected(folder / "corrections.csv", folder / "word_corrections.csv"):
         article = read_article(page, number, html)
@@ -111,10 +114,16 @@ def load(folder: Path = HERE) -> list[Record]:
         correct_heads(article, changes)
         breaks = re.findall(r'<pb n="(\d+)"', html)
         letters = re.sub(r"\s*(?:&|or)\s*|\s+", " ", LETTERS.get(article.label, article.label)).strip()
+        fix = wrong.pop((page, number), None)
+        if fix:
+            if letters != fix["DSAL"]:
+                raise ValueError(f"p. {page}, entry {number}: letter correction does not fit: {fix}")
+            letters = fix["Corrected"]
+            changes = [*changes, {"Field": "language letter", **{k: fix[k] for k in ("DSAL", "Corrected", "Reason")}}]
         out.append(Record(len(out), article, raw, fixes, int(breaks[0]) - 1 if breaks else page,
                           letters, spellings(article), changes, part))
-    if heads:
-        raise ValueError(f"headword corrections for articles that do not exist: {sorted(heads)[:5]}")
+    if heads or wrong:
+        raise ValueError(f"headword corrections for articles that do not exist: {sorted([*heads, *wrong])[:5]}")
     return out
 
 

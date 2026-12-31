@@ -179,4 +179,29 @@ JNA = {k: k.replace("n", "ñ", 1) if k.startswith("jn") else k.replace("jn", "j�
     "rājnī", "sarvajn", "vijn", "yajna", "yājn")}
 JNA["sanjn"] = "sañjñ"
 INDIC.update(JNA)
-PERSO = {"kaṭhar": "kaṭhar"}
+PERSO = {
+ "kaṭhar": "kaṭhar",
+ # Hindi words beside Persian ones in a compound: angūr bandhnā, gosht-kā lothṛā
+ "bandhnā": "bandʰnā",
+ "bāṅdhnā": "bā̃dʰnā",
+ "auṅdhī": "ãũdʰī",
+ "bhar-": "bʰar-",
+ "-bhar": "-bʰar",
+ "bhartī": "bʰartī",
+ "bhatā": "bʰatā",
+ "bhabūkā": "bʰabūkā",
+ "patthar": "pattʰar",
+ "samajhnā": "samajʰnā",
+ "sambhālnā": "sambʰālnā",
+ "hāth": "hātʰ",
+ "hāthī": "hātʰī",
+ "lothṛā": "lotʰṛā",
+ "dhaggaṛ": "dʰaggaṛ",
+ "dhūʼeṅ": "dʰūẽ",
+ "dhūʼāṅ": "dʰūā̃",
+ "jhāṛū": "jʰāṛū",
+ "jhāṅj": "jʰā̃j",
+ "jhaṛnā": "jʰaṛnā",
+ "anḍe": "aṇḍe",
+ "mushṭī": "muṣṭī",
+}

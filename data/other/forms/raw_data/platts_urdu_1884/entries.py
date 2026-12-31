@@ -14,7 +14,7 @@ import relate
 import spelling
 from articles import Record, Spelling, groups
 from describe import Case, class_tags, remark_tags, senses, short_gloss
-from lookup import Index, alike, bare, complete, fold, likeness, loose, script_key
+from lookup import Index, alike, bare, complete, fold, likeness, loose, same_letters, script_key
 from match import converter, shares
 from parse import ITEM, Sub, plain
 from scripts import arab_key, roman_arab_key, single
@@ -33,7 +33,6 @@ class Entry:
     key: str
     record: Record
     spellings: list[Spelling]
-    profile: str = INDIC
     tags: list[str] = field(default_factory=list)
     gloss: str = ""
     etymology: str = ""
@@ -51,6 +50,10 @@ class Entry:
     @property
     def form(self) -> str:
         return self.spellings[0].form
+
+    @property
+    def profile(self) -> str:
+        return self.spellings[0].profile
 
     @property
     def pointer(self) -> bool:
@@ -142,9 +145,11 @@ def loan_tags(letters: str, found: list[str]) -> list[str]:
     return ["loanword", *(f"loan:{name}" for name in languages)] if languages else []
 
 
-def profile_of(word: Spelling, letters: str) -> str:
+def profile_of(word: Spelling, letters: str, first: Spelling | None = None) -> str:
     if word.deva and word.deva[0] in OWN_H:
         return PERSO
+    if first and not word.deva and "sh" in word.form and "ष" in "".join(first.deva):
+        return INDIC
     return spelling.route(word.form, word.deva, letters)
 
 
@@ -169,7 +174,9 @@ def head_entry(record: Record, case: Case) -> Entry:
     for word in words[1:]:                       # a spelling printed in roman alone: is the Urdu one the same?
         if not word.deva and not word.arab:
             word.arab = [a for a in first.arab if fits(a, word.form)]
-    entry = Entry(record.key, record, words, profile_of(first, record.letters))
+    for word in words:
+        word.profile = profile_of(word, record.letters, first)
+    entry = Entry(record.key, record, words)
     found = article.own.brackets + article.shared.brackets
     entry.tags = class_tags(article.word_class)
     for bracket in found:
@@ -296,6 +303,9 @@ MEANINGS = {
 }
 
 
+# word classes that are not printed: naʻūẕu is an Arabic verb form, "1st pers. pl. of aor."
+TAGS = {"platts1884:p1144:e001": ["verb", "pl"]}
+
 # articles that only refer to other words, though the rules read a meaning in them
 NO_MEANING = {
     "platts1884:p0039:e033", "platts1884:p0051:e040", "platts1884:p0135:e049", "platts1884:p0292:e038",
@@ -372,6 +382,8 @@ class Dictionary:
             everything[key].gloss = ""
         for key, gloss in MEANINGS.items():
             everything[key].gloss = gloss
+        for key, tags in TAGS.items():
+            everything[key].tags = tags
         self.heads, self.subs = Index(), Index()
         for entry in self.entries:
             for word in entry.spellings:
@@ -381,11 +393,39 @@ class Dictionary:
                     self.subs.add(new, word.form)
         self.log = Counter()
         self.italics: dict[int, set[str]] = {}
+        self.route_compounds()
 
     def by_key(self, key: str) -> Entry:
         if not hasattr(self, "_keys"):
             self._keys = {e.key: e for e in self.entries}
         return self._keys[key]
+
+    def part_profile(self, part: str, letters: set[str]) -> str:
+        """The profile that a word inside a compound needs; "" if both read it the same way."""
+        if house(part, INDIC) == house(part, PERSO):
+            return ""
+        for form in (part, re.sub("e$", "ā", part), re.sub("e$", "a", part), re.sub("oṅ$", "ā", part), re.sub("oṅ$", "", part)):
+            known = {w.profile for e in self.heads.exactly(form) for w in e.spellings if loose(w.form) == loose(form)}
+            if known:
+                break
+        if len(known) == 1:
+            return known.pop()
+        if letters and letters <= {"P", "A", "T"} or "sh" in part:
+            return spelling.route(part, [], " ".join(letters))
+        return INDIC
+
+    def route_compounds(self) -> None:
+        """Choose the profile of every compound by the words in it."""
+        self.mixed: list[tuple[Entry, Spelling, dict[str, str]]] = []
+        for entry in self.entries:
+            letters = set(entry.record.letters.split()) - {"?"}
+            for new in entry.compounds:
+                for word in new.spellings:
+                    parts = {part: self.part_profile(part, letters) for part in re.split(r"[- ]", word.form)}
+                    wanted = {p for p in parts.values() if p}
+                    word.profile = PERSO if PERSO in wanted or not wanted and letters and letters <= {"P", "A", "T"} else INDIC
+                    if len(wanted) > 1:
+                        self.mixed.append((new, word, parts))
 
     def group(self, entry: Entry) -> list[Entry]:
         return self.members.get(entry, [entry])
@@ -471,7 +511,7 @@ class Dictionary:
         if not out:
             own = house(entry.form, entry.profile)
             near = [(likeness(bare(entry.form), bare(w.form)), c) for c in named for w in c.spellings
-                    if alike(own, house(w.form, c.profile))]
+                    if alike(own, house(w.form, w.profile))]
             best = max((score for score, _c in near), default=0)
             out = [c for score, c in near if score == best >= 0.85]
         if not out:
@@ -569,7 +609,7 @@ class Dictionary:
 
     def same_shape(self, one: Entry, other: Entry) -> bool:
         a = house(one.form, one.profile)
-        return any(alike(a, house(w.form, profile_of(w, other.record.letters))) for w in other.spellings)
+        return any(alike(a, house(w.form, w.profile)) for w in other.spellings)
 
     def above(self, entry: Entry) -> set[Entry]:
         """Everything that an entry hangs on."""
@@ -666,8 +706,14 @@ class Dictionary:
         found = [e for e in self.heads.find(roman, (word.deva, word.arab), own) if possible(e)]
         if not found and "S" in letters | ({"S"} if word.deva else set()) and re.search(r"[^aāeiouīūĕǒ]a$", roman):
             found = [e for e in self.heads.find(roman[:-1], (word.deva, word.arab), own) if "S" in e.record.letters and possible(e)]
-        near = not found
-        if near:
+        # another letter of the same sound (faṣd, fasād): right only if the meaning agrees, or with "q.v."
+        def exact(e: Entry) -> bool:
+            own_script = {script_key(a) for w in entry.spellings for a in w.arab}
+            return any(same_letters(w.form, x) for w in e.spellings for x in ([roman, roman[:-1]] if roman.endswith("a") else [roman])) or any(
+                script_key(a) == script_key(word.arab) or any(o.startswith(script_key(a)) for o in own_script) for w in e.spellings for a in w.arab)
+
+        near = not found or not word.seen and not any(map(exact, found))
+        if not found:
             found = [e for e in self.heads.nearest(roman, own) if possible(e)]
         tests = [
             lambda e: bool(e.gloss),
