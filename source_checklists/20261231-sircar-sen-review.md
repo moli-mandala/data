@@ -120,7 +120,8 @@ and Hindi (1).
   Bengali on 745 instead of 146. That changes the derivation of two older words (*gā̃tʰā-gʰara*
   'library' and *bʰājai* 'is broken').
 - Test suite on the built tables: 3,580 tests, of which 176 fail. All 176 fail on main too, most of them
-  because they need files outside the repository or assert old counts. The 36 new tests pass.
+  because they need files outside the repository or assert old counts. The 36 new tests pass; the one
+  that makes Sircar's rows again from Cologne's archive is skipped where that file is missing.
 - With main's committed tables, as in GitHub's check, 179 tests fail and main has 178 of them. The other
   one is `test_grammar_gate_is_evidence_based_and_only_verified_tagless_units_are_empty`, which looks for
   each source's grammar labels in those tables. It passes once they are rebuilt, and it fails in the same
