@@ -6,6 +6,7 @@ from pathlib import Path
 
 from data.cross_family import build, classify_claim
 from dravidian_loans import drop_replaced_comparisons, read_loan_sets
+from edges_util import DRAVIDIAN_BRANCHES
 
 
 ROOT = Path(__file__).parents[1]
@@ -171,9 +172,7 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
             # Sheth's own Sanskrit equivalents: Prakrit article vs. its source-local Sanskrit node.
             assert {left["Language_ID"], right["Language_ID"]} <= {"Pk", "Ap", "As", "Sk"}
         else:
-            assert {left["Language_ID"], right["Language_ID"]} in (
-                {"PDr", "Indo-Aryan"},
-                {"PBr", "Indo-Aryan"},
-            )
+            (other,) = {left["Language_ID"], right["Language_ID"]} - {"Indo-Aryan"}
+            assert other in {"PDr", *DRAVIDIAN_BRANCHES, "PBr"}
         assert row["Source"].split("[", 1)[0] in references
         assert row["Evidence"].strip()

@@ -67,11 +67,15 @@ by `make all`. The stages, for when you need to run one by hand:
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
    `--list` shows what each rule changes. The step stops when the table is respelled already: his k would become kk
    twice. Give a new source of reconstructions its own spelling in the source file, and a rule here if it needs one.
-5b. `attestations.py` — `cldf/attestations.csv` (for each word that a dictionary cites from a text, the
+5b. `branch_headwords.py` — heads a DEDR entry that has no Proto-Dravidian form with the reconstruction of a branch
+   (`Language_ID` PSTDr, PSD1, PSD2, PCDr, PNDr or PKMDr) where that covers all inherited words of the entry. So a
+   `d…` entry is not always `PDr`: use `edges_util.DRAVIDIAN_BRANCHES`. A new link to a word of another branch puts the
+   cited word back, unless the link is `borrowed`. A published form that fits none of the words goes into `MISFITS`.
+5c. `attestations.py` — `cldf/attestations.csv` (for each word that a dictionary cites from a text, the
    years of the earliest such text) and `cldf/texts.csv`, from the citations of the dictionaries and
    the hand-edited tables of signs and dates in `data/texts/`. See `data/texts/README.md`, also for
    how an importer hands over its citations. Reads the word tables and writes nothing else.
-5c. `concepts.py` — `cldf/concepts.csv` and `cldf/form_concepts.csv`: the Concepticon meanings that
+5d. `concepts.py` — `cldf/concepts.csv` and `cldf/form_concepts.csv`: the Concepticon meanings that
    the glosses are matched with by their spelling (pysem). `gloss_homonyms.py` corrects this for the
    English words with several meanings that are listed in the hand-edited `gloss_homonyms.tsv`: it
    tells the insect 'fly' from 'to fly' by the rest of the gloss, the word's relatives, its tags, its
@@ -79,7 +83,7 @@ by `make all`. The stages, for when you need to run one by hand:
    or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
    the finished `edges.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
-   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda entries tagged
+   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda and Dravidian entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
    `Origin_ID` relationships, so it **must run last** (before `make_refs.py`).
 7. `sound_changes/derive.py` — Indo-Aryan: rule-based derivations. Runs each form's lect chain
@@ -116,7 +120,7 @@ paths:
 
 ```bash
 make all                      # parsers (only if stale) + every stage → cldf/
-make forms                    # parsers + make_cldf → assign_form_ids: the content-only build (~3× faster; no alignments/refs)
+make forms                    # parsers + make_cldf → attestations: the content-only build (~3× faster; no alignments/refs)
 make cdial | make dedr        # re-parse one dictionary (only when parse.py / helpers / the page snapshot changed)
 make parser-diff P=cdial      # what a parser change did: glosses filled/blanked/edited vs HEAD, in seconds
 cd data/cdial && uv run python parse.py --entry 10132 134   # one entry, rows to stdout, <1 s
@@ -170,6 +174,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   only what Aryaman answered. `unify_cldf.py` heads the entry with an accepted form and keeps a
   published one below it as a variant (Aryaman's decision, 2026-12-31). In `dravidian.csv` a row of
   the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
+  The forms in `burushaski.csv` go to the entries that `burushaski_cognates.py` makes; `Proto_Form` in
+  `data/burushaski_cognates.csv` stays blank.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

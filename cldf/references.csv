@@ -51,7 +51,7 @@ URL: [https://samskrtam\.ru/sanskrit\-lexicon/KEWA/](https://samskrtam.ru/sanskr
 dedr,B1984,"Thomas Burrow and Murray Barnson Emeneau\.
 *A Dravidian Etymological Dictionary*\.
 Clarendon Press, Oxford, 2 edition, 1984\.
-URL: [https://dsal\.uchicago\.edu/dictionaries/burrow/](https://dsal.uchicago.edu/dictionaries/burrow/)\.",Yes,data/dedr/dedr_new.csv; data/other/forms/20260912-keed.csv; data/other/forms/20260912-muduga.csv; data/other/forms/20260913-zoller-linguistic-data.csv,Aryaman Arora,No,source
+URL: [https://dsal\.uchicago\.edu/dictionaries/burrow/](https://dsal.uchicago.edu/dictionaries/burrow/)\.",Yes,data/dedr/dedr_new.csv; data/other/forms/20260912-keed.csv; data/other/forms/20260912-muduga.csv; data/other/forms/20260913-zoller-linguistic-data.csv; data/other/forms/20261231-tamil-lexicon.csv,Aryaman Arora,No,source
 dbia,E1962,"M\. B\. Emeneau and T\. Burrow\.
 *Dravidian Borrowings from Indo\-Aryan*\.
 Volume 26 of University of California Publications in Linguistics\.
@@ -162,11 +162,11 @@ Gorum\.
 *The Munda languages*, pages 381–433, 2008\.",Partial,data/munda/forms.csv,Aryaman Arora,No,
 berger,B1998,"Hermann Berger\.
 *Die Burushaski\-Sprache von Hunza und Nager*\.
-Harrassowitz, Wiesbaden, 1998\.",Partial: 39 hand-reviewed lexical and component rows retained as the historical hand-entered tranche beside the complete OCR-assisted import,"data/other/forms/20220930-berger.csv; aligned source evidence in data/other/forms/raw_data/20260828-berger-audit.csv.gz; English definitions in data/other/forms/raw_data/20260828-berger-editorial.csv; September 2026 repair package data/other/forms/raw_data/berger_2026/ (native font/position snapshot, source-key protection, reviewed readings, translations, complete audit, references, and manifest)",Aryaman Arora and OpenAI Codex,Yes,source
+Harrassowitz, Wiesbaden, 1998\.","Partial: 37 words that were entered by hand in 2022, now with the spelling and meaning of the complete reading (berger-auto)",data/other/forms/20220930-berger.csv; reading of December 2026 in data/other/forms/raw_data/berger_reading_2026/reading.csv,Aryaman Arora and OpenAI Codex and Anthropic Claude,Yes,source
 berger-auto,B1998a,"Hermann Berger\.
 *Die Burushaski\-Sprache von Hunza und Nager\. Teil III: Wörterbuch Burushaski–Deutsch, Deutsch–Burushaski*\.
 Harrassowitz, Wiesbaden, 1998\.
-OCR\-assisted complete Burushaski–German dictionary, with source\-positioned OCR and font evidence, image\-reviewed corrections, and explicitly unreviewed machine translations\.","Complete lexical dictionary on printed pp. 9--486. The preface on p. 8, the weaker duplicate scan of pp. 94--95, the proper-name appendix, the German--Burushaski index, and back matter are excluded","Pinned source scan SHA-256 864cd94f8c41237aae2408e154f7b8d9e21c911b90f7d3ff6dd261568f05c0dc; 300 dpi OCR in data/other/forms/raw_data/berger.py; line-and-column reconstruction, conservative Turner linking, and installation in data/other/forms/raw_data/berger_cleanup.py; English editorial layer data/other/forms/raw_data/20260828-berger-editorial.csv; identity crosswalk data/other/forms/raw_data/20260828-berger-entry-map.csv; audit, seeded review, and manifest data/other/forms/raw_data/20260828-berger-audit.csv.gz, data/other/forms/raw_data/20260828-berger-sample.csv, and data/other/forms/raw_data/20260828-berger-manifest.json; installed rows data/other/forms/20260726-berger-auto.csv; September 2026 repair package data/other/forms/raw_data/berger_2026/ (native font/position snapshot, source-key protection, reviewed readings, translations, complete audit, references, and manifest)",Aryaman Arora and OpenAI Codex,Yes,source
+The whole Burushaski–German dictionary, read in December 2026 by Claude from the two text layers of the scan and translated from the German\.","Complete dictionary on printed pp. 9--486. The example sentences and text references inside the articles, the appendix of proper names and the German--Burushaski index are not included","Source scan SHA-256 864cd94f8c41237aae2408e154f7b8d9e21c911b90f7d3ff6dd261568f05c0dc; its two text layers in data/other/forms/raw_data/berger_2026/; reading, former entries, checks and importer in data/other/forms/raw_data/berger_reading_2026/; installed rows in data/other/forms/20260726-berger-auto.csv. The rows of August and September 2026 are on record in data/other/forms/raw_data/berger_2026/",Aryaman Arora and OpenAI Codex and Anthropic Claude,Yes,source
 morgenstierne,M1929—1944,"Georg Morgenstierne\.
 *Indo\-Iranian Frontier Languages*\.
 Instituttet for Sammenlignende Kulturforskning, Oslo, 1929–1944\.",Partial,data/other/forms/20221003-strand3.csv,Aryaman Arora,No,
@@ -371,10 +371,11 @@ Pat-Gondi,P1935,"S\. B\. Patwardhan\.
 *First Gondi Manual*\.
 Society for Promoting Christian Knowledge, London, 1935\.
 Chanda dialect\. Abbreviated as Pat\.",Yes,data/dedr/dedr_new.csv,Aryaman Arora,No,
-VPK-Telugu,K1962,"Bhadriraju Krishnamurti\.
+VPK-Telugu,K1974,"Bhadriraju Krishnamurti and Thoomati Donappa\.
 *Māṇḍalika Vṛittipadakōśam \(A Telugu Dialect Dictionary of Occupational Vocabularies\), Vol\. I\. Agriculture*\.
-Hyderabad, 1962\.
-Most of the items from this source were provided by the author\. Abbreviated as VPK\.",Yes,data/dedr/dedr_new.csv,Aryaman Arora,No,
+Andhra Pradesh Sahitya Akademi, Hyderabad, second edition, 1974\.
+Editor and compiler Bhadriraju Krishnamurti, assistant editor Thoomati Donappa\. First edition 1962, which DEDR quotes as VPK; most of DEDR's items were provided by the author\. Page numbers are those of the second edition\.
+URL: [https://archive\.org/details/in\.ernet\.dli\.2015\.388892](https://archive.org/details/in.ernet.dli.2015.388892)\.","Yes: the entries of all scanned pages of the dictionary, pp. 1--323 (9,421 entries, 12,171 rows). Pp. 148, 187, 188 and 267 are missing from the scans, and seven pages are cut off at one edge",data/other/forms/20261231-krishnamurti-vpk-agriculture.csv; data/other/forms/raw_data/vpk_agriculture_1974/README.md; data/other/forms/raw_data/vpk_agriculture_1974/entries.csv; data/other/forms/raw_data/vpk_agriculture_1974/audit.csv; source_checklists/20261231-krishnamurti-vpk-agriculture-review.md; data/dedr/dedr_new.csv,Aryaman Arora and Anthropic Claude,Yes,mixed
 Kitt-Kannada,K1894,"F\. Kittel\.
 *A Kannaḍa\-English Dictionary*\.
 Mangalore, 1894\.
@@ -645,8 +646,9 @@ Oxford University Press, Oxford, England; New York, 1993\.
 URL: [https://dsal\.uchicago\.edu/dictionaries/mcgregor/](https://dsal.uchicago.edu/dictionaries/mcgregor/)\.",No,data/other/forms/20230403-arora.csv,Aryaman Arora,No,
 singh,S1895,"Maya Singh\.
 *The Panjabi Dictionary*\.
-Munshi Gulab Singh \\\\&amp; Sons, Lahore, 1895\.
-URL: [https://dsal\.uchicago\.edu/dictionaries/singh/](https://dsal.uchicago.edu/dictionaries/singh/)\.",No,data/other/forms/20230403-arora.csv,Aryaman Arora,No,
+Munshi Gulab Singh and Sons, Lahore, 1895\.
+Digital edition by Digital Dictionaries of South Asia \(University of Chicago\), compared with a scan of the 1961 reprint \(https://archive\.org/details/dli\.ernet\.240991\)\. Words that the book marks \(M\.\) are Multani and stand under Saraiki, \(Poṭ\.\) are Pothohari, and \(K\.\) are from Kangra\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/singh/](https://dsal.uchicago.edu/dictionaries/singh/)\.","The whole dictionary, pp. 1--1221: all 28,874 entries and their compounds; phrases, proverbs and remarks are kept as texts of the headwords","1,221 DSAL pages fetched on 2026-12-31; importer, hand-kept corrections and decisions, and audit: data/other/forms/raw_data/singh_panjabi_1895/; installed data/other/forms/20261231-singh-panjabi.csv. Links to CDIAL are Jambu's; the basis of each is recorded in links.csv",Aryaman Arora and Anthropic Claude,No,mixed
 boehm,B1998b,"Edward Daniel Boehm\.
 A phonological reconstruction of proto\-tharu\.
 Master's thesis, The University of Texas at Arlington, 1998\.",Yes,data/other/forms/20230524-tharu.csv,Aryaman Arora,No,jambu
@@ -725,10 +727,10 @@ Gta' lexical source pgeg\.
 Source siglum in the deposited Proto\-Munda cognate dataset, 2019\.
 The deposit does not expand PGEG; retained as an unresolved upstream source identity\.
 URL: [https://zenodo\.org/records/3380874](https://zenodo.org/records/3380874)\.",Partial: the Gta' reflexes cited under PGEG by Rau 2019,"data/munda/rau_2019.csv; data/munda/forms.csv; the published Zenodo deposit and SEAlang catalog were checked, but do not provide a defensible expansion of this siglum",Aryaman Arora and OpenAI Codex,No,source
-CDES,C1899,"Andrew Campbell\.
-*A Santali\-English Dictionary*\.
-Santal Mission Press, Pokhuria, Manbhum, 1899\.
-Source siglum CDES in Rau 2019\.",Partial: the Santali reflexes cited by Rau 2019,data/munda/rau_2019.csv; data/munda/forms.csv; bibliographic identity checked against Glottolog and the Munda bibliography,Aryaman Arora and OpenAI Codex,No,source
+CDES,C1905,"Andrew Campbell\.
+*An English\-Santali Dictionary*\.
+Santal Mission Press, Pokhuria, Manbhum, 1905\.
+Source siglum CDES in Rau 2019\. His page numbers follow the English alphabet \(bone 19, climb 32, eye 67, louse 116, tongue 203, weave 219\), so this is the companion volume of the Santali\-English Dictionary of 1899 \(CSED\)\.",Partial: the Santali reflexes cited by Rau 2019,data/munda/rau_2019.csv; data/munda/forms.csv; bibliographic identity checked against Glottolog and the Munda bibliography,Aryaman Arora and OpenAI Codex,No,source
 BMED,B1931,"Manindra Bhusan Bhaduri\.
 *A Mundari\-English Dictionary*\.
 Calcutta University Press, Calcutta, 1931\.
@@ -768,10 +770,10 @@ GZ65,Z1965,"Norman H\. Zide\.
 Gutob verb lexicon\.
 Unpublished manuscript, University of Chicago Munda Languages Project, 1965\.
 Source siglum GZ65 in Rau 2019\.",Partial: the cited Gutob reflexes,data/munda/rau_2019.csv; data/munda/forms.csv; identity follows catalogs of the Chicago Munda materials,Aryaman Arora and OpenAI Codex,No,source
-CDSE,C1899a,"Andrew Campbell\.
+CDSE,C1899,"Andrew Campbell\.
 *A Santali\-English Dictionary*\.
 Santal Mission Press, Pokhuria, Manbhum, 1899\.
-Variant source siglum CDSE in Rau 2019\.",Partial: the cited Santali reflexes,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+Variant source siglum in Rau 2019, used twice, with pages that do not fit this edition: 171 for dereń ‘a horn’ \(p\. 128\) and 20 for dap̓ ‘to cover’ \(p\. 120\)\.",Nothing of its own any more: both words stand with their full entries under CSED,data/munda/rau_2019.csv,Aryaman Arora and OpenAI Codex,No,source
 GZ63,Z1963b,"Norman H\. Zide, Bimal Prasad Das, and R\. DeArmond\.
 Gutob\-english wordlist and english\-gutob wordlist\.
 Unpublished mimeograph, University of Chicago Munda Languages Project, 1963\.
@@ -790,6 +792,14 @@ EMV5,H1930—1950,"Johann Hoffmann and Arthur Van Emelen\.
 *Encyclopaedia Mundarica, Volume 5*\.
 Superintendent, Government Printing, Bihar and Orissa, Patna, 1930–1950\.
 Source siglum EMV5 in Rau 2019\.",Partial: the cited Mundari reflexes,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+jambu2026munda,Jambu 2026,"Jambu\.
+Proto\-Munda forms and sound laws of the Jambu database\.
+Part of the database, 2026\.
+Not a publication\. Forms that Anthropic Claude worked out from the words in Jambu by means of sound laws that a computer applies, for the entries that have no published reconstruction or where the published one does not explain the words\. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu\-reconstruction\. The links of words to entries under this source rest on the same laws and on a common meaning\.","The accepted forms, and links of words that had no origin. data/reconstructions/README.md says how both were found and how far they can be trusted","data/reconstructions/ (munda.csv, munda-words.csv); reconstructions.py; data/other/forms/etymologies/",Aryaman Arora and Anthropic Claude,No,jambu
+jambu2026dravidian,Jambu 2026a,"Jambu\.
+Proto\-Dravidian forms and sound laws of the Jambu database\.
+Part of the database, 2026\.
+Not a publication\. Forms that Anthropic Claude worked out from the words in Jambu by means of sound laws that a computer applies, for entries of DEDR that have no published Proto\-Dravidian form or where no published one explains the words\. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu\-reconstruction\. The texts under this source also say why one of several published forms heads an entry\.","The accepted forms, and a text on each entry whose headword Jambu chose. data/reconstructions/README.md says how both were found and how far they can be trusted",data/reconstructions/dravidian.csv; reconstructions.py,Aryaman Arora and Anthropic Claude,No,jambu
 stampe1985etyma,S1985,"David Stampe\.
 Munda etyma\.
 Electronic file STAMPE\-DM–MP\.NEW\.84, 20 June 1985, in the Munda Lexical Archive, 1985\.
@@ -878,10 +888,11 @@ Munda lexical archive: gutob text file\.
 Electronic lexical archive, 2004\.
 Source siglum GTXT in Rau 2019\.
 URL: [http://sealang\.net/munda/main\.htm](http://sealang.net/munda/main.htm)\.",Partial: the cited Gutob text record,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
-CSED,C1899b,"Andrew Campbell\.
+CSED,C1899a,"Andrew Campbell\.
 *A Santali\-English Dictionary*\.
 Santal Mission Press, Pokhuria, Manbhum, 1899\.
-Variant source siglum CSED in Rau 2019\.",Partial: the cited Santali reflexes,data/munda/rau_2019.csv; data/munda/forms.csv,Aryaman Arora and OpenAI Codex,No,source
+Source siglum CSED in Rau 2019\. Pages 677–707 are a supplement with an alphabet of its own\.
+URL: [https://archive\.org/details/cu31924096339464](https://archive.org/details/cu31924096339464)\.","The whole dictionary, pp. 1--707: 19,497 entries, 24,198 rows. Example sentences and the compounds explained in smaller type are not extracted. 33 words that Rau 2019 cites are linked to his Proto-Munda etyma; two of his citations stay separate","Read by OCR from two scans of different copies, archive.org cu31924096339464 (Cornell) and asantalienglish00campgoog (Harvard), and corrected by hand. Importer, table of records, corrections and audit: data/other/forms/raw_data/campbell_santali_1899/; installed data/other/forms/20261231-campbell-santali.csv; data/munda/rau_2019.csv; data/munda/forms.csv",Aryaman Arora and Anthropic Claude,Yes,mixed
 BSD3,B1932,"Paul Olaf Bodding\.
 *A Santali Dictionary: Santali\-English, Volume 3*\.
 Det Norske Videnskaps\-Akademi, Oslo, 1932\.
@@ -1709,7 +1720,7 @@ gundert1872,G1872,"Hermann Gundert\.
 *A Malayalam and English Dictionary*\.
 C\. Stolz, Mangalore, 1872\.
 Also published by Trübner and Co\., London, and the Missionshaus, Basel\. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the scan of the book at archive\.org\.
-URL: [https://dsal\.uchicago\.edu/dictionaries/gundert/](https://dsal.uchicago.edu/dictionaries/gundert/)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora and Anthropic Claude,No,
+URL: [https://dsal\.uchicago\.edu/dictionaries/gundert/](https://dsal.uchicago.edu/dictionaries/gundert/)\.","Yes: the dictionary as far as the digital edition has it, pp. 1--1082: 9,291 articles with the words explained inside them. The appendix, pp. 1083--1116, is missing there. Gundert's examples are in the audit only",data/other/forms/20261231-gundert-malayalam.csv; data/other/forms/etymologies/20261231-gundert-malayalam.csv; data/other/forms/raw_data/gundert_malayalam_1872/README.md; data/other/forms/raw_data/gundert_malayalam_1872/audit.jsonl.gz; data/other/forms/raw_data/gundert_malayalam_1872/corrections.csv; source_checklists/20261231-gundert-malayalam-review.md,Aryaman Arora and Anthropic Claude,No,mixed
 rekhta-dictionary2026,R2026,"Rekhta Foundation\.
 Rekhta dictionary\.
 2026\.
@@ -2139,6 +2150,11 @@ keed-vr,N1959,"D\. L\. Narasimhaachar\.
 Vaddārādhane\.
 1959\.
 Bibliographical identification as printed in KEED 2018, pp\. ix–xii; cited indirectly through that dictionary\.",No,KEED auxiliary source catalogue,Codex,No,
+gwynn1991,G1991,"J\. P\. L\. Gwynn\.
+*A Telugu\-English Dictionary*\.
+Oxford University Press, Delhi, 1991\.
+Assisted by J\. Venkateswara Sastry\. Read in the digital edition of Digital Dictionaries of South Asia \(University of Chicago\), with its typing errors corrected from the images of the printed pages\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/gwynn/](https://dsal.uchicago.edu/dictionaries/gwynn/)\.","The whole dictionary, pp. 1--574: 27,673 articles (30,669 rows) and 5,162 texts with its examples",data/other/forms/20261231-gwynn-telugu.csv; data/other/entry_texts/20261231-gwynn-telugu.csv; data/other/forms/etymologies/20261231-gwynn-telugu.csv; data/other/forms/raw_data/gwynn_telugu_1991/README.md; data/other/forms/raw_data/gwynn_telugu_1991/audit.jsonl.gz; data/other/forms/raw_data/gwynn_telugu_1991/corrections.csv,Aryaman Arora and Anthropic Claude,No,jambu
 uchida-rajapurohit2018,U2018,"N\. Učida and B\. B\. Rajapurohit\.
 *Kannada\-English Etymological Dictionary*\.
 Number 54 \(E1\) in Asian and African Lexicon\.
@@ -2149,12 +2165,13 @@ URL: [https://publication\.aa\-ken\.jp/KEED\\\_2018\.pdf](https://publication.aa
 madras-tamil-lexicon,U1924—1936,"University of Madras\.
 *Tamil Lexicon*\.
 University of Madras, Madras, 1924–1936\.
-Cited as TLex by Arsenault and Abraham; Tamil comparison data, not additional Muduga field attestations\.",No,"Arsenault and Abraham, Tables 4c and 9a",Codex,No,
+With the Supplement of 1938–1939\. Read in the digital edition of Digital Dictionaries of South Asia \(University of Chicago\), with its typing errors corrected from the two spellings of each headword and from scans of the first edition\. Arsenault and Abraham cite the book as TLex for two Tamil words that they compare with Muduga ones\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/tamil\-lex/](https://dsal.uchicago.edu/dictionaries/tamil-lex/)\.","The whole dictionary with its Supplement: 117,480 words from 117,804 articles, with their English meanings, origins and cognates, and the names of the Tamil texts cited for them. Letters of the alphabet, syllables and signs for numbers are left out",data/other/forms/20261231-tamil-lexicon.csv; data/other/entry_texts/20261231-tamil-lexicon.csv; data/other/forms/raw_data/tamil_lexicon_1936/README.md; data/other/forms/raw_data/tamil_lexicon_1936/audit.jsonl.gz; data/other/forms/raw_data/tamil_lexicon_1936/headwords.csv; data/other/forms/raw_data/tamil_lexicon_1936/corrections.csv,Aryaman Arora and Anthropic Claude,No,source-mapped
 praharaj1931,P1931—1940,"Gopal Chandra Praharaj\.
 *Pūrṇṇachandra Oṛiā Bhāshākosha: A Lexicon of the Oriya Language*\.
 Utkal Sahitya Press, Cuttack, 1931–1940\.
 Read in the digital edition of the Digital South Asia Library, University of Chicago, with typing errors corrected from the scans at https://archive\.org/details/Purnachandra\.Odia\.Bhashakosha\.Complete\.
-URL: [https://dsal\.uchicago\.edu/dictionaries/praharaj/](https://dsal.uchicago.edu/dictionaries/praharaj/)\.",No,Named by another source; no words were taken directly from it,Aryaman Arora and Anthropic Claude,No,
+URL: [https://dsal\.uchicago\.edu/dictionaries/praharaj/](https://dsal.uchicago.edu/dictionaries/praharaj/)\.","Yes: the whole dictionary, all 148,261 entries of the digital edition. Its synonyms from Bengali, Hindi and other languages, its definitions in Odia and its quotations are left out",data/other/forms/20261231-praharaj-odia.csv; data/other/forms/etymologies/20261231-praharaj-odia.csv; data/other/forms/raw_data/praharaj_odia_1931/README.md; data/other/forms/raw_data/praharaj_odia_1931/audit.jsonl.gz; source_checklists/20261231-praharaj-odia-review.md,Aryaman Arora and Anthropic Claude,No,mixed
 zoller2023,Z2023,"Claus Peter Zoller\.
 *Indo\-Aryan and the Linguistic History and Prehistory of North India*\.
 Number 20 in Neuindische Studien\.
@@ -2176,6 +2193,11 @@ A sociolinguistic survey among the Dhurwa of Madhya Pradesh and Orissa\.
 *Journal of Language Survey Reports*, 2021\-034:1–19, 2021\.
 Data collected in 1986\.
 URL: [https://www\.sil\.org/resources/archives/89899](https://www.sil.org/resources/archives/89899)\.","Appendix B, printed pp. 12--16: 809 target attestations across Tiriya, Nethanar, Dharba and Kukanar, from 797 attested target cells. All 1000 cells manually reviewed; three target blanks and all 200 cells of the unidentified fifth column (199 responses and two blanks) excluded","data/other/forms/20260914-sil-dhurwa.csv; data/other/forms/raw_data/sil_dhurwa_2021/checkpoint_audit.tsv; data/other/forms/raw_data/20260914-sil-dhurwa-integration-audit.csv; canonical 24-page PDF SHA-256 92965cbf77b88685a3f46e59053ce027b4a600037c8043d518c477ac7eac341e; frozen cell-by-cell manual source-image transcription; extracted lexical facts only, no open-data licence asserted, PDF not redistributed",Aryaman Arora and OpenAI Codex,No,none
+carter1924,C1924,"Charles Carter\.
+*A Sinhalese–English Dictionary*\.
+Baptist Missionary Society, Colombo, 1924\.
+Published after the author's death in 1914\. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the page images\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/carter/](https://dsal.uchicago.edu/dictionaries/carter/)\.","Yes: the whole book, the dictionary (pp. 1--733) and its appendix of plant names (pp. 734--806): 56,825 articles (63,640 rows). 29 references without a clear target are in the audit only, and so are Carter's Sinhala synonyms",data/other/forms/20261231-carter-sinhala.csv; data/other/forms/raw_data/carter_sinhala_1924/README.md; data/other/forms/raw_data/carter_sinhala_1924/audit.jsonl.gz; source_checklists/20261231-carter-sinhala-review.md,Aryaman Arora and Anthropic Claude,No,mixed
 sheth1923,S1923—1928,"Hargovind Das T\. Sheth\.
 *Paia\-sadda\-mahannavo*\.
 Published by the author, Calcutta, 1923–1928\.
@@ -2298,6 +2320,12 @@ Koda online dictionary\.
 Publisher dictionary website; local query snapshot dated 25–26 September 2026, 2026\.
 The publisher's 2022 Koda–Bangla–Hindi–English print edition, ISBN 978\-81\-957226\-1\-7, was used for visual comparison\. The online dictionary is treated as a distinct dated source snapshot; its records are not silently equated with print\.
 URL: [https://cfelvb\.in/dictionary\.php](https://cfelvb.in/dictionary.php)\.",All 2448 publisher record IDs matched to the complete 2450-entry printed dictionary scope: 3223 source-stage rows including every explicit native alternative and parenthesized food combination; two print-only entries have no matching publisher record. Unrelated website content is outside the print-bounded snapshot,"data/other/forms/20260925-cfel-koda-adornments.csv (historical filename retained); data/other/forms/raw_data/cfel_koda_api_2026/full-proposal-audit.jsonl; raw publisher records, stable IDs and response hashes retained",OpenAI Codex,No,none
+grierson1932kashmiri,G1932,"George Abraham Grierson\.
+*A Dictionary of the Kashmiri Language, Compiled Partly from Materials Left by the Late Paṇḍit Īśvara Kaula*\.
+Number 229 in Bibliotheca Indica\.
+Asiatic Society of Bengal, Calcutta, 1932\.
+Assisted by Mahāmahōpādhyāya Mukundarāma Śāstrī; published in four parts, 1916–1932\. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from the page images there\.
+URL: [https://dsal\.uchicago\.edu/dictionaries/grierson/](https://dsal.uchicago.edu/dictionaries/grierson/)\.","The whole dictionary with its Addenda, pp. 1--1247 of the digital edition: 21,163 articles, read as 43,406 words, forms and phrases, of which 40,668 are installed (56,042 rows). Examples, the {Paṇḍits'} Sanskrit glosses and entries that only refer to another are listed in the audit",data/other/forms/20261231-grierson-kashmiri.csv; data/other/forms/etymologies/20261231-grierson-kashmiri.csv; data/other/forms/raw_data/grierson_kashmiri_1932/README.md; data/other/forms/raw_data/grierson_kashmiri_1932/audit.jsonl.gz; data/other/forms/raw_data/grierson_kashmiri_1932/corrections.csv; data/other/forms/raw_data/grierson_kashmiri_1932/citations.csv.gz,Aryaman Arora and Anthropic,No,source-mapped
 grierson1922lsi11,G1922,"George Abraham Grierson\.
 *Linguistic Survey of India\. Volume XI: Gipsy Languages*\.
 Office of the Superintendent of Government Printing, India, Calcutta, 1922\.
@@ -2954,6 +2982,14 @@ sen1971bengali,EDB,"Sukumar Sen\.
 *An Etymological Dictionary of Bengali: c\. 1000–1800 A\.D\.*
 Eastern Publishers, Calcutta, 1971\.
 URL: [https://archive\.org/details/etymological\-dictionary\-of\-bengali\-by\-sukumar\-sen](https://archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen)\.","Whole dictionary: the 14,647 entries of pp. 1--940 and the 551 of the Addenda et Corrigenda (pp. 941--968), 182 of which correct a main entry and are merged into it. Installed as 15,405 headword rows (Middle Bengali, or Old Bengali for words of the Caryā songs and other early texts), 1,438 alternate spellings and 1,038 Persian, Arabic, Portuguese and other source words. Not installed: the quotations, their translations, and the compounds and inflected forms quoted inside an entry","Read by OCR from two scans of different copies (archive.org/details/etymological-dictionary-of-bengali-by-sukumar-sen, SHA-1 81bd7e7573ffdeb642e19ca6985b35c3ce64b972; archive.org/details/etymological-dictionary-of-bengali, SHA-1 3f685378a565e4af8f04f5ccfec688f8ca7ee006) and corrected against the page images; entries as a table, importer and audit: data/other/forms/raw_data/sen_bengali_1971/; installed data/other/forms/20261231-sen-bengali.csv",Aryaman Arora and Anthropic,Yes,source
+grierson1885bihar,BPL,"George Abraham Grierson\.
+*Bihār Peasant Life: Being a Discursive Catalogue of the Surroundings of the People of That Province*\.
+Bengal Secretariat Press, Calcutta, 1885\.
+URL: [https://archive\.org/details/cu31924072688025](https://archive.org/details/cu31924072688025)\.","Pages 1--431, the appendix (pp. i--xvii) and the addenda and corrections printed before p. 1: 15,000 mentions of a Bihari word with its meaning, installed as 14,258 rows of a word with one meaning. Words inside proverbs, verses and oaths are left out","Page images of archive.org/details/cu31924072688025 (Cornell University Library, PDF SHA-1 13f983be2cd86c69fb1deada2fde051247c38363), the Devanagari words read by eye and compared with the transliteration and the index; words as a table, importer and audit: data/other/forms/raw_data/grierson_bihar_1885/; installed data/other/forms/20261231-grierson-bihar.csv",Aryaman Arora and Anthropic,Yes,jambu
+jukes1900jatki,J1900,"A\. Jukes\.
+*Dictionary of the Jatki or Western Panjábi Language*\.
+Religious Book and Tract Society; Kegan Paul, Trench, Trübner, Lahore and London, 1900\.
+URL: [https://archive\.org/details/204912920SaraikiDictionary](https://archive.org/details/204912920SaraikiDictionary)\.","Whole dictionary, pp. 1--344: 12,164 entries, installed as 12,456 rows. Left out are 24 headings with the names of the letters and 33 words of a list on the date palm that repeat entries","Page images of archive.org/details/204912920SaraikiDictionary (PDF SHA-1 02c1451d52ed3e413df1ad8a166aea0d51788a64), the headwords read by eye in both scripts, the English text by OCR and corrected by eye; dictionary as a table, importer and audit: data/other/forms/raw_data/jukes_jatki_1900/; installed data/other/forms/20261231-jukes-jatki.csv",Aryaman Arora and Anthropic,Yes,jambu
 wiktionary-20261201,W2026a,"English Wiktionary\.
 English wiktionary, database dump of 1 december 2026\.
 Wiki, 2026\.
@@ -3375,7 +3411,7 @@ LM,LM,"Jules Bloch, La Formation de la Langue Marathe. Paris, 1920.",No,data/cdi
 LNH,LNH,"T. Grahame Bailey, Languages of the Northern Himalayas. Asiatic Society’s Monographs XII. London, 1908.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 LOL,LOL,"G. C. Praharaja, A Lexicon of the Oriya Language: Pūrṇṇachandra Orḍiā Bhāshā-kosha. Cuttack, 1931–1940.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 LStH,LStH,"T. Grahame Bailey, Linguistic Studies from the Himalayas. London, 1920.",No,data/cdial/cdial.csv,Aryaman Arora,No,
-Laufer,Laufer,"Bernard Laufer, Sino-Iranica: Chinese Contributions to the History of Civilisation in Ancient Iran. Chicago, 1919.",No,cldf/forms.csv (upstream import path unavailable),Aryaman Arora,No,
+Laufer,Laufer,"Bernard Laufer, Sino-Iranica: Chinese Contributions to the History of Civilisation in Ancient Iran. Chicago, 1919.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 Lor,Lor,(or Lorimer) Personally communicated by Lt. Col. D. L. R. Lorimer C.I.E.,No,data/cdial/cdial.csv,Aryaman Arora,No,
 Lorimer BurLg,Lorimer BurLg,"D. L. R. Lorimer, The Burushaski Language. Oslo, 1935.",No,data/cdial/cdial.csv,Aryaman Arora,No,
 Lorimer ḌumLg,Lorimer ḌumLg,"D. L. R. Lorimer, The Ḍumāki Language: Outlines of the Speech of the Ḍoma or Bēricho of Hunza. [Publications de la Commission d'Enquête Linguistique, iv.] Nijmegen, 1939.",No,data/cdial/cdial.csv,Aryaman Arora,No,

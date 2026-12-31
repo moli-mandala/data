@@ -81,6 +81,23 @@
   jambu_editor = {Aryaman Arora; OpenAI Codex}
 }
 
+@book{molesworth1857,
+  author       = {Molesworth, James Thomas},
+  title        = {A Dictionary, {Marathi} and {English}},
+  edition      = {2},
+  publisher    = {Bombay Education Society's Press},
+  address      = {Bombay},
+  year         = {1857},
+  url          = {https://dsal.uchicago.edu/dictionaries/molesworth/},
+  note         = {Compiled by J. T. Molesworth, assisted by George and Thomas Candy; second edition, revised and enlarged by J. T. Molesworth; printed for Government. Read in the digital edition of the Digital South Asia Library, University of Chicago, with its typing errors corrected from three scans at archive.org: 10522290bsb and india.history.resource.18455 show the printing of 1857, and molesworthsmarat0000ngka shows the facsimile of 1975 (Pune: Shubhada-Saraswat Publications, second impression 1982), which has most of the book's own errata corrected},
+  included     = {Yes: the whole dictionary, 63,787 articles (83,349 rows with further headwords, other spellings and the words that are explained inside the article of another word). The preface is not included},
+  license      = {Text in the public domain (published 1857); DSAL offers its digital edition under CC BY-NC-ND, and it is used here with permission via the SARVA project},
+  provenance   = {data/other/forms/20261231-molesworth-marathi.csv; data/other/entry_texts/20261231-molesworth-marathi.csv; data/other/forms/etymologies/20261231-molesworth-marathi.csv; data/other/forms/raw_data/molesworth_marathi_1857/README.md; data/other/forms/raw_data/molesworth_marathi_1857/audit.jsonl.gz; data/other/forms/raw_data/molesworth_marathi_1857/corrections.csv},
+  ocr          = {No},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
 @unpublished{wolf-kota,
   author       = {Wolf, Richard K.},
   title        = {Kota Dictionary},
@@ -2248,6 +2265,20 @@
   note         = {Not a publication. Forms that Anthropic Claude worked out from the words in Jambu by means of sound laws that a computer applies, for entries of DEDR that have no published Proto-Dravidian form or where no published one explains the words. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. The texts under this source also say why one of several published forms heads an entry},
   included     = {The accepted forms, and a text on each entry whose headword Jambu chose. data/reconstructions/README.md says how both were found and how far they can be trusted},
   provenance   = {data/reconstructions/dravidian.csv; reconstructions.py},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{jambu2026burushaski,
+  author       = {{Jambu}},
+  title        = {{Proto-Burushaski} forms and sound laws of the {Jambu} database},
+  year         = {2026},
+  shorthand    = {Jambu 2026},
+  howpublished = {Part of the database},
+  note         = {Not a publication. Forms that Anthropic Claude worked out by means of sound laws that a computer applies, from the words that Berger's dictionary (1998) gives for Hunza or Nager and for Yasin. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. Berger's own study of the older sounds (2008) was not available},
+  included     = {The accepted forms, and a text on each of their entries. data/reconstructions/README.md says how they were found and how far they can be trusted},
+  provenance   = {data/reconstructions/burushaski.csv; reconstructions.py},
   ocr          = {No},
   etymology_provenance = {jambu},
   jambu_editor = {Aryaman Arora and Anthropic Claude}

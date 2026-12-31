@@ -24,12 +24,14 @@ import unicodedata
 from pathlib import Path
 from typing import Callable, Iterable, NamedTuple
 
+from edges_util import DRAVIDIAN_BRANCHES
+
 ROOT = Path(__file__).resolve().parent
 FORMS = ROOT / "cldf/forms.csv"
 EDGES = ROOT / "cldf/edges.csv"
 HEADWORDS = ROOT / "cldf/pdr-headword-audit.csv"
 
-BRANCHES = {"PSTDr", "PSD1", "PSD2", "PCDr", "PNDr", "PKMDr"}
+BRANCHES = set(DRAVIDIAN_BRANCHES)
 DRAVIDIAN = {"PDr", *BRANCHES}
 # Books that write Proto-Dravidian in Krishnamurti's system
 KRISHNAMURTI = {"krishnamurti", "pfeiffer2018", "southworth2006proto", "southworth2005m", "kobayashi2022", "jambu2026dravidian"}
