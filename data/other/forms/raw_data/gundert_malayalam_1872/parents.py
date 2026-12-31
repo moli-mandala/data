@@ -201,7 +201,7 @@ class Parents:
             if size > 1 and (not best or size > best[2]):
                 best = other, "begins with the word above it", size
         good = best and any(self.member(rest) for rest in rests(text, best[0]))
-        for other in article[:article.index(word)] if word.step and word in article else []:
+        for other in article[:article.index(here or word)] if word.step and (here or word) in article else []:
             if other in near or other.native == word.native or best and other is best[0]:
                 continue
             for rest in sorted(set(rests(text, other))):

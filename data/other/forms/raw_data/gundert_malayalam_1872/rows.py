@@ -159,9 +159,12 @@ class Rows:
         main = self.main.get(main, main)
         if (main.key, form.native) in self.taken:
             return
-        meaning = self.glosses.meaning(word).gloss
+        meaning = self.glosses.meaning(word).gloss or self.glosses.meaning(main).gloss
+        pointer = word in self.elsewhere or not meaning                    # ``⟨ഭഗവതി, ഭഗവാൻ⟩ see ⟨ഭഗം⟩``
         for other in self.book.find(form.native, but=word):
-            if other not in self.elsewhere and other.native == form.native and other is not main and (
+            if other in self.elsewhere or other is main:
+                continue
+            if pointer or other.native == form.native and (
                     content(meaning) & content(self.glosses.meaning(other).gloss) or self.main.get(other) is main):
                 self.remarks[word].append(f"{form.native} has a row of its own: {other.key}")
                 return

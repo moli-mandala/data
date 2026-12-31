@@ -11,7 +11,7 @@ from pathlib import Path
 import parse
 from labels import GRAMMAR, LANGUAGES, REGIONS, USAGE, alternatives
 from malayalam import LETTER, SIGNS, VIRAMA
-from words import UNLIKELY, aksharas, begin, complete, joined, middle, spelled, variant
+from words import UNLIKELY, aksharas, begin, complete, joined, middle, parted, spelled, variant
 
 KEY = "gundert1872"
 WORD = re.compile(rf"[{LETTER}]+")
@@ -25,6 +25,9 @@ class Form:
     native: str
     relation: str = ""                          # "" for the word itself, "variant" or "beside" for the next ones
     labels: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self.native = parted(self.native)
 
 
 @dataclass(eq=False)
@@ -232,6 +235,8 @@ class Book:
                 out.append(Form(form, relation, labels))
                 full = form
         word.forms = out
+        if chosen:                                         # ``⟨അഹങ്കാരി⟩, f. — ⟨രിണി⟩``: the label belongs to the second word
+            par.first = [name for name in par.first if not any(name in form.labels for form in out[1:])]
         if not out:
             word.status = "left out: the word is printed short or damaged"
             return

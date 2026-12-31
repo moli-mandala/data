@@ -46,6 +46,11 @@ def latin(text: str) -> str:
     return text
 
 
+def parted(word: str) -> str:
+    """``കലിഇറക്കുക`` is two words: the letters for vowels without a consonant stand only at the beginning of one."""
+    return re.sub(rf"(?<=[{C}{V}{FINAL}{VIRAMA}])(?=[അ-ഔ])", " ", word)
+
+
 def spelled(word: str) -> str:
     """A Malayalam word for comparison: without blanks, the final half-u, and the doubling that Gundert is not firm in."""
     word = re.sub(r"\s+", "", word)
