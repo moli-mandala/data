@@ -2070,12 +2070,12 @@
 
 @book{CDES,
   author       = {Campbell, Andrew},
-  title        = {A Santali-English Dictionary},
-  year         = {1899},
+  title        = {An English-Santali Dictionary},
+  year         = {1905},
   publisher    = {Santal Mission Press},
   address      = {Pokhuria, Manbhum},
-  pages        = {707},
-  note         = {Source siglum CDES in Rau 2019},
+  pages        = {234},
+  note         = {Source siglum CDES in Rau 2019. His page numbers follow the English alphabet (bone 19, climb 32, eye 67, louse 116, tongue 203, weave 219), so this is the companion volume of the Santali-English Dictionary of 1899 (CSED)},
   included     = {Partial: the Santali reflexes cited by Rau 2019},
   provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv; bibliographic identity checked against Glottolog and the Munda bibliography},
   ocr          = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
@@ -2192,8 +2192,9 @@
 @book{CDSE,
   author       = {Campbell, Andrew}, title = {A Santali-English Dictionary}, year = {1899},
   publisher    = {Santal Mission Press}, address = {Pokhuria, Manbhum}, pages = {707},
-  note         = {Variant source siglum CDSE in Rau 2019}, included = {Partial: the cited Santali reflexes},
-  provenance   = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  note         = {Variant source siglum in Rau 2019, used twice, with pages that do not fit this edition: 171 for dereń ‘a horn’ (p. 128) and 20 for dap̓ ‘to cover’ (p. 120)},
+  included     = {Nothing of its own any more: both words stand with their full entries under CSED},
+  provenance   = {data/munda/rau_2019.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
 }
 
 @misc{GZ63,
@@ -2378,9 +2379,20 @@
 }
 
 @book{CSED,
-  author       = {Campbell, Andrew}, title = {A Santali-English Dictionary}, year = {1899},
-  publisher    = {Santal Mission Press}, address = {Pokhuria, Manbhum}, pages = {707}, note = {Variant source siglum CSED in Rau 2019},
-  included     = {Partial: the cited Santali reflexes}, provenance = {data/munda/rau_2019.csv; data/munda/forms.csv}, ocr = {No}, etymology_provenance = {source}, jambu_editor = {Aryaman Arora and OpenAI Codex}
+  author       = {Campbell, Andrew},
+  title        = {A Santali-English Dictionary},
+  publisher    = {Santal Mission Press},
+  address      = {Pokhuria, Manbhum},
+  year         = {1899},
+  pages        = {707},
+  url          = {https://archive.org/details/cu31924096339464},
+  note         = {Source siglum CSED in Rau 2019. Pages 677--707 are a supplement with an alphabet of its own},
+  license      = {Public domain},
+  included     = {The whole dictionary, pp. 1--707: 19,497 entries, 24,198 rows. Example sentences and the compounds explained in smaller type are not extracted. 33 words that Rau 2019 cites are linked to his Proto-Munda etyma; two of his citations stay separate},
+  provenance   = {Read by OCR from two scans of different copies, archive.org cu31924096339464 (Cornell) and asantalienglish00campgoog (Harvard), and corrected by hand. Importer, table of records, corrections and audit: data/other/forms/raw_data/campbell_santali_1899/; installed data/other/forms/20261231-campbell-santali.csv; data/munda/rau_2019.csv; data/munda/forms.csv},
+  ocr          = {Yes},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @book{BSD3,

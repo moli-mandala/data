@@ -93,6 +93,8 @@ ASPIRATE_H = {
     # The Gtaʔ dictionary writes bho:l beside bʰo:l 'good'; the others have Ch in Indo-Aryan loans,
     # and the Santali one buɽhi beside cʰitlikɑ (no stop + h across a boundary in either).
     "munda-living", "santali-living",
+    # Campbell's preface: kh gh ch jh ṭh ḍh th dh ph bh are single aspirated letters.
+    "campbell-santali",
     # sil-noira and sil-northern-dhule-bhils also write aspirates as Ch (and breathy stops as
     # Cɦ). They carry hand-added rules for exactly the sequences their lists attest, because
     # their frozen source packages require every profile rule to occur in the staged forms.
@@ -206,6 +208,7 @@ SCHWA = {
     "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
+    "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
     "munda-living", "santali-living",  # Living Dictionaries: Gtaʔ, Hill Remo, Sora and Santali ə beside a
