@@ -3,21 +3,21 @@
 - Installed input: `data/cdial/cdial.csv`
 - Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 158658
+- Installed rows: 159070
 - Compiled rows carrying this unit's citation keys: 161301
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 56946
-- Source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB
+- Source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Laufer, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, ThomasEIS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB; 158658 installed records
+- [x] 1. Establish the source and scope — source keys: ABORI, AFD, AKŚ, AO, BHS, BKPD, BKhoT, BR, BSBU, BSL, BSOAS, BSOS, Bailey ShGr, BelvalkarVol, Bender Nal, Bloch IA, Bloch LM, Brough Dhp, Buddruss, Buddruss Kan, Buddruss Woṭ, Burrow KharDoc, Burrow Shwa, C.Shackle, CDIAL, CII, COJ, CPD, Childers DPL, DED, DGW, DSL, Dave, Dave GujLg, EA, EGS, EOL, ES, EVP, EVSh, EWA, EZ, El, Emeneau Sk. bhōgin-, FOK, FestskrBroch, Finck AZ, G.M, GHA, GS, GWZS, Geiger PLS, Grahame Bailey, Grierson BPL, Grierson KD, Grierson Tor, Grām, Gupta Grām, HJ, Hendriksen, Hettiaratchi Indeclinables, Him.I, Hultzsch As, HŚS, IEW, IF, IIFL, IIJ, IL, JA, JAOS, JGLS, Ju, KZ, Kern Toev, KhubSD, LFG, LM, LNH, LOL, LSI, LStH, Laufer, Lor, Lorimer BurLg, Lorimer ḌumLg, Lüders BSBU, Lüders PhilInd, MO, MSL, Master GrOM, Maya Singh PD, Mayrhofer HPa, Miklosich Mund, Molesworth MD, Morgenstierne, Morgenstierne ID, ND, NIA, NOGaw, NOPhal, NTS, ODBL, PMWS, PSM, PTSD, PW, Panse Jñān, PhonPj, Pischel GrPk, Platts UD, Pokorny, RM, RTMV2, Raghu Vira, Risley, S. K. Chatterji, S. Varma, S.M.Katre, SBAW, SED, SN, SSS, Saksena, Sampson, Schmidt Nachtr, SigGr, Stein RājatTrans, TPS, ThomasEIS, Tulpule OMR, Vīsaḷa, WP, WR, Woolner Gloss, ZDMG, ŚSB; 159070 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/cdial/parse.py, data/cdial/audit.py
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
-- [x] 4. Model languages and dialects before emitting forms — 276 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'9': 158658}; blank forms 0
+- [x] 4. Model languages and dialects before emitting forms — 281 input language/lect IDs; registry gaps: none
+- [x] 5. Emit the rich import schema — row widths {'9': 159070}; blank forms 0
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
 - [x] 7. Build and verify the sound profile — profile route: conversion/cdial.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 158658 installed records; 161301 compiled citation attestations.
+- Counts: 159070 installed records; 161301 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/cdial.txt`.

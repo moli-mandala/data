@@ -5,8 +5,10 @@ language code. It answers three questions from the compiled tables in ``cldf/``.
 
 ``same_word(form, meaning)``
     Does CDIAL already print this word of this language? The form must agree after the repository's
-    sound profile and the meanings must share a content word. The answer is the parent that Jambu
-    already gives CDIAL's word, so an entry's own sub-parts ("4696-2") and loans are followed too.
+    sound profile and the meanings must share a content word. A word that CDIAL prints without a
+    meaning is compared with all the meanings in its article; pronouns and particles, whose articles
+    have none, are linked by hand. The answer is the parent that Jambu already gives CDIAL's word, so
+    an entry's own sub-parts ("4696-2") and loans are followed too.
 
 ``etymon(sanskrit, meaning)``
     Does CDIAL have the Sanskrit word that the source itself names as the origin? Accents and the
@@ -163,6 +165,7 @@ class Cdial:
         self.heads: dict[str, list[Head]] = defaultdict(list)
         self.head: dict[str, Head] = {}
         self.under: dict[str, set[str]] = defaultdict(set)                    # entry → the meanings of its reflexes
+        self.gloss: dict[str, str] = {}                                       # CDIAL's word → its meaning
         rows, glosses = {}, {}
         for row in self.read(repository / "cldf/forms.csv"):
             if row["Language_ID"] == "Indo-Aryan" and re.fullmatch(r"\d+[a-z]?(?:-\d+x?)?", row["ID"]):
@@ -171,7 +174,7 @@ class Cdial:
                     self.head[head.ident] = head
                     self.heads[sanskrit(head.form)].append(head)
             elif re.search(r"(?:^|;)CDIAL(?:\[|;|$)", row["Source"]):
-                glosses[row["ID"]] = row["Gloss"]
+                glosses[row["ID"]] = self.gloss[row["ID"]] = row["Gloss"]
                 if row["Language_ID"] in (language, *donors):
                     rows[row["ID"]] = row
         for edge in self.read(repository / "cldf/edges.csv"):
@@ -204,7 +207,7 @@ class Cdial:
         found = self.words.get((self.language, spelling(form)), [])
         if not found:
             return Match()
-        fitting = [w for w in found if not w.gloss or shares(meaning, w.gloss)]
+        fitting = [w for w in found if (shares(meaning, w.gloss) if w.gloss else self.supports(w.parent, meaning))]
         parents = {(w.parent, w.kind) for w in fitting}
         rule = "same word and meaning in CDIAL"
         if len(parents) > 1:                                 # a word with a meaning beats one without
@@ -266,9 +269,13 @@ class Cdial:
                      else "CDIAL does not print the lender's word", rejected=shown)
 
     def supports(self, ident: str, meaning: str) -> bool:
-        """Whether the meaning shares a content word with an entry's headword or its reflexes."""
+        """Whether the meaning shares a content word with an entry's headword or its reflexes.
+
+        ``ident`` may also be a word that lent others (``f_…``): then it is that word and its loans.
+        """
         head = self.head.get(ident)
-        return shares(meaning, "; ".join([head.gloss if head else "", *self.under[ident.split("-")[0]]]))
+        own = head.gloss if head else self.gloss.get(ident, "")
+        return shares(meaning, "; ".join([own, *self.under.get(ident.split("-")[0], ())]))
 
     @staticmethod
     def _show(item: Word | Head) -> str:

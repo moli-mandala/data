@@ -175,7 +175,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   reflexes hung on numeric CDIAL etyma collide with section-form IDs like `3643-2`.
 - **cognateset = `subnum:info`**. `subnum` is `parse.py`'s paragraph counter; `info` is the form
   number and is what re-homes a reflex to its section. Borrowed rows are tagged
-  `subnum:<parent-lang> →`. Non-numeric `info` carries forward under the most recent numeric section.
+  `subnum:<parent-lang> →` (`→?` if Turner doubts the loan) and hang on the word whose note lists them.
+  Non-numeric `info` carries forward under the most recent numeric section.
 
 ## Tags & Sanskrit eras
 

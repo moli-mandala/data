@@ -323,5 +323,10 @@ abbrevs = {
     "Wj": "Wanji (Iranian)",
     "WPah.poet": "Examples from West Pahāṛī poetry taken from Him.I, with phonetic representation of vowels",
     "X": "Khufi dialect of Iranian Shughnī Group",
-    "Ning": ""
+    "Ning": "",
+    # Turner writes these names out; loan-lists.csv puts the codes of cldf/languages.csv in their place
+    "Kanashi": "Kanāshī",
+    "Kinnauri": "Kanauri",
+    "Lar": "Iranian dialect of Lar in South Persia",
+    "mu": "Muṇḍāri"
 }
