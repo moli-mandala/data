@@ -1,0 +1,666 @@
+# Proto-Dravidian to 22 modern languages.
+# Order is chronology: every law works on what the laws above it have left.
+# A law without a reference was worked out by Claude on the words in Jambu and has not been checked by anyone.
+# Only the root is compared (first consonant, first vowel, the consonant or cluster after it), because endings differ from word to word.
+
+%book Subrahmanyam = P. S. Subrahmanyam, Dravidian Comparative Phonology, Annamalainagar 1983
+
+%sound ł = liquid alveolar voiceless
+%sound ł̣ = liquid retroflex voiceless
+%sound ζ = sibilant dental voiced
+
+# sd1 South Dravidian, sd2 South-Central with Telugu, gk Gondi to Kuwi, pm Pengo Manda Kui Kuwi, cd Central, nd North, tm Tamil Malayalam, kt Kota Toda, kolp Kolami Naikri Naiki
+
+%lang Tamil = sd1 tm
+%lang Malayalam = sd1 tm
+%lang Kota = sd1 kt
+%lang Toda = sd1 kt
+%lang Kannada = sd1
+%lang Kodagu = sd1
+%lang Tulu = sd1
+%lang Telugu = sd2
+%lang Gondi = sd2 gk
+%lang Konda = sd2 gk
+%lang Pengo = sd2 gk pm
+%lang Manda = sd2 gk pm
+%lang Kui = sd2 gk pm
+%lang Kuwi = sd2 gk pm
+%lang Kolami = cd kolp
+%lang Naikri = cd kolp
+%lang Naiki = cd kolp
+%lang Parji = cd
+%lang Gadaba = cd
+%lang Kurux = nd
+%lang Malto = nd
+%lang Brahui = nd
+
+class F = i ī e ē ; front vowels
+class Rx = ṭ ṇ ḷ ẓ ; retroflex
+class Vl = ā ī ū ē ō ; long vowels
+class Vs = a i u e o ; short vowels
+class Sn = m n ṇ ñ ŋ l ḷ r y v ẓ ; sonorants
+
+%stage first | First consonants
+
+## voiceless | Voiced first stops lose their voice | Tamil Malayalam Toda | | Subrahmanyam § 20.1
+; *guṇṭ- > Tamil kuṇṭu 'pit', against Kannada guṇḍi
+{g ḍ d b j} > {k ṭ t p c} / # _
+
+## s-lost | *ś is lost | sd1 Telugu
+; *śup- > Tamil uppu 'salt', against Parji cup
+ś > ∅ / # _
+
+## s-c | *ś falls together with c | gk cd nd
+ś > c / # _
+
+## y-e | ā becomes ē after y at the start of a word | sd2 cd nd | | Subrahmanyam § 32.1
+; *yāṇṭu > Telugu ēḍu 'year', against Tamil āṇṭu
+ā > ē / # y _
+
+## ny-e | ā becomes ē after ñ at the start of a word | -Tamil -Malayalam -Kota -Toda | | Subrahmanyam § 5.4
+; *ñāŋk-al > Kannada nēgal 'plough'
+ā > ē / # ñ _
+
+## y-lost | y is lost at the start of a word | -Tamil | | Subrahmanyam § 32.1
+y > ∅ / # _
+
+## ny-n | ñ becomes n at the start of a word | -Tamil -Malayalam | | Subrahmanyam § 28
+ñ > n / # _
+
+## n-lost | n is lost at the start of a word | Naiki | | Subrahmanyam § 30.2
+; *nettVr > ettur 'blood'
+n > ∅ / # _
+
+## n-d | n becomes d before front vowels | Brahui | | Subrahmanyam § 30.3
+; *nīr > dīr 'water'
+n > d / # _ F
+
+## k-c-tm | k becomes c before front vowels, not before a retroflex | tm | | Subrahmanyam § 22.1
+; *kev-i > Tamil cevi 'ear', but *kiṭ-a > kiṭa 'lie'
+k > c / # _ F // _ V Rx
+
+## k-c-te | k becomes c before front vowels | Telugu | | Subrahmanyam § 22.1
+; *key > cēyu 'do'
+k > c / # _ F
+
+## k-x-ku | k becomes x, not before high vowels | Kurux | | Subrahmanyam § 22.1
+k > x / # _ {a ā e ē o ō}
+
+## k-q | k becomes q, not before high vowels | Malto | | Subrahmanyam § 22.1
+k > q / # _ {a ā e ē o ō}
+
+## k-x-br | k becomes x, not before i | Brahui | | Subrahmanyam § 22.1
+k > x / # _ {a ā e ē o ō u ū}
+
+## c-k | c becomes k before u and e | nd | | Subrahmanyam § 23.1
+; *cuṭ- > Kurux kuṛ- 'be hot'
+c > k / # _ {u ū e ē}
+
+## c-t | c becomes t | Toda | | Subrahmanyam § 23.1
+c > t / # _
+
+## c-s | c becomes s | Kannada Tulu gk kolp Gadaba | | Subrahmanyam § 23.1
+c > s / # _
+
+## s-h | s becomes h | Pengo Manda Kuwi | | Subrahmanyam § 23.1
+s > h / # _
+
+## v-b | v becomes b | Kannada Kodagu Tulu nd | | Subrahmanyam § 36.1
+; *vāy > Kannada bāy 'mouth'
+v > b / # _
+
+## v-p | v becomes p | Toda | | Subrahmanyam § 36.1
+v > p / # _
+
+%stage vowels | Vowels
+
+## tm-raise | e and o become i and u before a consonant and a | tm | | Subrahmanyam § 15.1
+; *koṭ-ay > Tamil kuṭai 'umbrella'. Spoken Tamil goes the other way
+{e o} > {i u} / _ C a
+
+## to-lower | u becomes o before a consonant and a, but ɨ next to a labial; i becomes e before l, r, ṯ, ḷ and ẓ | Toda | | Subrahmanyam § 8.2, 15.1
+; *puṯ-am > pɨṟ- 'outside', *cil- > tes̱-
+u > ɨ / # {p m} _ C (C) (C) a | # (C) _ {p m} (p) a
+u > o / # (C) _ C a
+i > e / # (C) _ {l r ṯ ḷ ẓ} a
+
+## lower | i and u become e and o before a consonant and a | Kota Kannada Kodagu Telugu gk | | Subrahmanyam § 15.1, 15.2
+; *kuṭ-am > Kannada koḍa 'pot', against Tamil kuṭam
+{i u} > {e o} / _ C a
+
+## ka-raise | e and o become i and u before a consonant and i or u | Kannada | | Subrahmanyam § 19
+; *kev-i > kivi 'ear'
+{e o} > {i u} / _ C {i u}
+
+## ko-front | Back vowels become front vowels before the ending -ay | Kota | | Subrahmanyam § 18
+; *kupp-ay > kip 'heap'
+{u ū o ō} > {i ī e ē} / _ C (C) (C) a y
+
+## kd-a | i and e become a before a retroflex and a | Kodagu | | Subrahmanyam § 17.1
+{i e} > a / {k c p m} _ Rx a
+
+## kd-round | Front vowels become back and rounded between a labial and a retroflex | Kodagu Tulu | | Subrahmanyam § 17.1, 17.2
+{i ī e ē} > {u ū o ō} / # {p b m} _ Rx
+
+## kd-back | Front vowels become central before a retroflex | Kodagu | | Subrahmanyam § 17.1
+{i ī e ē} > {ɨ ɨ̄ ə ə̄} / _ Rx
+
+## pa-e | a becomes e before an alveolar | Parji | | Subrahmanyam § 4.3, 5.3
+; *kal > kel 'stone', but *kaṇ > kan 'eye'
+{a ā} > {e ē} / _ {l r ṯ n}
+
+## mn-u | o becomes u | Manda | | Subrahmanyam § 12.1, 13.1
+; *kōl > kūl 'stick'
+{o ō} > {u ū}
+
+## br-i | Short e and o are given up | Brahui | | Subrahmanyam § 10.4, 12.3
+{e o} > {i ō}
+
+## to-o | o breaks | Toda | | Subrahmanyam § 12.2, 13.2
+; *kōl > kvɨ̄s̱ 'stick'; before the ending -ay it is vā, and after p and m the v is lost
+ō > ā / # {p m} _ C (C) (C) a y
+ō > ɨ̄ / # {p m} _
+ō > v ā / # (C) _ C (C) (C) a y
+ō > v ɨ̄ / # (C) _
+o > a / # {p m} _ {r l ṯ} | # {p m} _ C (C) (C) a y
+o > ɨ / # {p m} _
+o > v a / # (C) _ {r l ṯ} | # (C) _ C (C) (C) a y
+o > v ɨ / # (C) _
+
+## to-a | a becomes o | Toda | | Subrahmanyam § 4.2, 5.2
+; *kaṇ > koṇ 'eye'. It stays before r, l and ṯ, before a retroflex with a, and before the ending -ay
+a > o / # (C) _ // _ {r l ṯ} | _ Rx a | _ C (C) (C) a y
+ā > ō / # (C) _ // _ C (C) (C) a y
+
+## to-i | i becomes ɨ | Toda | | Subrahmanyam § 6.2
+; not before y and c
+i > ɨ / # (C) _ // _ {c y}
+
+## to-e | e becomes ø | Toda | | Subrahmanyam § 10.2, 11.2
+; e stays before r, l and ṯ. It is raised before y, a palatal stop or an i in the next syllable
+e > ɨ / # (C) _ {y c ñ}
+e > i / # (C) _ C i
+{e} > {ø} / # (C) _ // _ {r l ṯ}
+{ē} > {ø̄} / # (C) _ // _ (C) y
+
+%stage nasals | Nasal and stop
+
+## nas-double | The nasal is lost before a double stop | tm kt Kodagu | | Subrahmanyam § 21.2
+; *moṇṭṭ- > Tamil moṭṭai, against Kannada moṇṭu
+N > ∅ / _ T1 T1
+
+## nas-single | A double stop becomes single after a nasal | -tm -kt -Kodagu | | Subrahmanyam § 21.2
+; *moṇṭṭ- > Kannada moṇṭu 'blunt'. These stops stay voiceless
+{k c ṭ ṯ t p} > {kʰ cʰ ṭʰ ṯʰ tʰ pʰ} / N _ T
+T > ∅ / N T _
+
+## ma-nas | The stop is assimilated to the nasal | Malayalam | | Subrahmanyam § 22.5
+; *aŋk- > aŋŋ-, *vant- > vann-
+{k c t ṯ} > {ŋ ñ n n} / N _
+
+## te-nt | nṯ becomes ṇḍ | Telugu | | Subrahmanyam § 25.3
+; *mūnṯ > mūḍu 'three', with the nasal lost by the next law but one
+n ṯ > ṇ ḍ
+
+## mp-m | mp becomes m | Telugu Gondi Konda Pengo Manda Kuwi kolp | | Subrahmanyam § 27.4
+; *ampu > Telugu ammu, Kolami am 'arrow'
+p > ∅ / m _
+
+## long-nas | The nasal is lost before a stop after a long vowel | Kannada Telugu | | Subrahmanyam § 22.8, 24.5
+; *mūnṯ > Kannada mūṟu, Telugu mūḍu 'three'
+N > ∅ / Vl _ T
+
+## pm-nt | nṯ becomes nj | pm | | Subrahmanyam § 25.3
+; *panṯi > Kui paji, Pengo panji 'pig'
+n ṯ > ñ j
+
+## nas-voice | Stops are voiced after a nasal | -tm | | Subrahmanyam § 21.1
+{k c ṭ ṯ t p} > {g j ḍ ḏ d b} / N _
+
+## kn-ng | g is lost after its nasal | Konda | | Subrahmanyam § 22.4
+; *taŋk-ay > taŋi 'younger sister'
+g > ∅ / ŋ _
+
+## kn-nj | ñj becomes nz | Konda
+; *pañc- > panz-
+ñ j > n z
+
+## mt-ng | g becomes a fricative after its nasal | Malto | | Subrahmanyam § 22.4
+g > ɣ / ŋ _
+
+%stage stops | Stops after vowels
+
+## lenis | A single stop after a vowel becomes voiced or a fricative | Kota Toda Kannada Kodagu Tulu sd2 cd nd | | Subrahmanyam § 20.2
+; written here as v, ɣ, z, ḍ and δ; each language goes on from there
+p > v / V _ V | V _ #
+k > ɣ / V _ V | V _ #
+c > z / V _ V | V _ #
+ṭ > ḍ / V _ V | V _ #
+t > δ / V _ V | V _ #
+
+## k-g | ɣ becomes g | Kota Kannada Kodagu Tulu Telugu Konda Pengo Manda Kui cd | | Subrahmanyam § 22.2
+ɣ > g / V _ V | V _ #
+
+## k-x2 | ɣ becomes x | Toda Kurux Brahui | | Subrahmanyam § 22.2
+ɣ > x / V _
+
+## g-y | ɣ becomes y | Gondi Kuwi | | Subrahmanyam § 22.2
+ɣ > y / V _ V | V _ #
+
+## g-v | g becomes v | Parji | | Subrahmanyam § 22.2
+; in the northern dialect; the southern one has y
+g > v / V _ V | V _ #
+
+## kk-ku | Double k becomes x after a long vowel | Kurux | | Subrahmanyam § 22.3
+; *kākk-ay > xāxā 'crow'
+k k > x / Vl _
+
+## kk-mt | Double k becomes q after a long vowel | Malto | | Subrahmanyam § 22.3
+; *kākk-ay > qāqe 'crow'
+k k > q / Vl _
+
+## t-d | δ becomes d | Kota Kannada Kodagu Tulu Telugu gk cd nd | | Subrahmanyam § 26.2
+δ > d
+
+## to-theta | δ becomes θ, v becomes f | Toda | | Subrahmanyam § 26.2, 27.2
+{δ v} > {θ f} / V _
+
+## c-inside | c after a vowel becomes s | Toda Kannada Kodagu Tulu Telugu Gondi Konda kolp nd | | Subrahmanyam § 23.2
+z > s / V _ V | V _ #
+
+## c-y | c after a vowel becomes y | Parji Gadaba | | Subrahmanyam § 23.2
+; *pac- > pay 'green'
+z > y / V _ V | V _ #
+
+## c-ko | c after a vowel stays | Kota | | Subrahmanyam § 23.2
+z > c / V _ V | V _ #
+
+## c-h | c after a vowel becomes h | pm | | Subrahmanyam § 23.2
+z > h / V _ V | V _ #
+
+## ma-c | c becomes y after a vowel | Malayalam | | Subrahmanyam § 23.2
+c > y / V _ V | V _ #
+
+## rt | ḍ becomes ṛ after a vowel | kt Gondi Naikri Naiki Gadaba nd | | Subrahmanyam § 24.1
+; *kaṭ- > Kurux kaṛ-
+ḍ > ṛ / V _ V | V _ #
+
+## alv-r | The alveolar stop becomes r | Kota Kodagu Gondi Kuwi kolp Gadaba Brahui | | Subrahmanyam § 25.1
+; *āṯu > Gondi ār- 'river'
+ṯ > r / V _ V | V _ #
+
+## alv-trill | The alveolar stop becomes a trill | tm Toda Kannada Telugu Konda | | Subrahmanyam § 25.1
+ṯ > ṟ / V _ V | V _ #
+
+## alv-tu | The alveolar stop becomes d, and j before i | Tulu | | Subrahmanyam § 25.1
+ṯ > j / V _ i
+ṯ > d / V _ V | V _ #
+
+## alv-pa | The alveolar stop becomes d | Parji | | Subrahmanyam § 25.1
+ṯ > d / V _ V | V _ #
+
+## alv-pe | The alveolar stop becomes z | Pengo | | Subrahmanyam § 25.1
+ṯ > z / V _ V | V _ #
+
+## alv-ki | The alveolar stop becomes j | Kui | | Subrahmanyam § 25.1
+; *āṯu > ēju 'water'
+ṯ > j / V _ V | V _ #
+
+## alv-mn | The alveolar stop becomes y | Manda | | Subrahmanyam § 25.1
+ṯ > y / V _ V | V _ #
+
+## alv-nd | The alveolar stop becomes s | Kurux Malto | | Subrahmanyam § 25.1
+ṯ > s / V _ V | V _ #
+
+## liquid-first | ṯ and ṭ that came to the front | Telugu gk
+; after the metathesis below; nothing else begins with ṯ
+ṯ > r / # (C) _
+ṭ > ṛ / # C _
+
+## zh-te-first | ẓ that came after a consonant becomes r | Telugu | | Subrahmanyam § 37.9
+ẓ > r / # C _
+
+## s-first | s, h and v are lost before a liquid that came to the front | Pengo Manda Kuwi
+; *veḷ-a- > Pengo ṛazba 'whiteness'
+{s h v} > ∅ / # _ {r ṛ l ḷ ẓ}
+
+## n-first | n is lost before a liquid that came to the front | Telugu gk
+; *nuẓ- > Pengo ṛug-, *nil- > Manda li- 'to stand'
+n > ∅ / # _ {r ṛ l ḷ ẓ ḍ}
+
+## alv2-tm | The other alveolar stops are written ṟ | tm | | Subrahmanyam § 25.2
+; *koṯṯ- > koṟṟ-, *tinṯ- > tinṟ-
+ṯ > ṟ
+
+## alv2-tt | The double alveolar stop becomes tt | Kannada Kodagu Tulu Gondi cd nd | | Subrahmanyam § 25.2
+ṯ ṯ > t t
+
+## alv2-te | The double alveolar stop becomes ṭṭ | Telugu | | Subrahmanyam § 25.2
+ṯ ṯ > ṭ ṭ
+
+## alv2-kn | The double alveolar stop becomes a voiceless trill, and nḏ becomes nṟ | Konda | | Subrahmanyam § 25.2, 25.3
+ṯ ṯ > ṟʰ
+ḏ > ṟ / n _
+
+## alv2-c | The double alveolar stop becomes c | Pengo Manda Kuwi | | Subrahmanyam § 25.2
+ṯ ṯ > c c
+
+## alv2-ki | The double alveolar stop becomes s | Kui | | Subrahmanyam § 25.2
+ṯ ṯ > s
+
+## alv-n | ḏ becomes d after n | Kannada Kodagu Tulu Gondi cd nd | | Subrahmanyam § 25.3
+ḏ > d / n _
+
+## cc-s | Double c becomes s | Konda Kui Brahui | | Subrahmanyam § 23.3
+; *mucc- > Konda mus- 'to cover'
+c c > s
+
+## cc-s-long | Double c becomes s after a long vowel | Gondi Gadaba | | Subrahmanyam § 23.3
+c c > s / Vl _
+
+## to-nas | The nasal is lost before a voiced stop | Toda | | Subrahmanyam § 21.1
+; *kuṇṭ- > kuḍ-
+ñ j > z
+N > ∅ / _ T
+
+## short-long | A double stop becomes single after a long vowel | Kannada Kodagu Tulu Telugu | | Subrahmanyam § 20.2
+T1 T1 > T1 / Vl _
+
+## short-all | Double stops become single | Kota Toda gk cd nd | | Subrahmanyam § 20.2
+T1 T1 > T1
+
+%stage sonorants | Nasals, liquids and glides
+
+## zh-tm | ẓ stays | tm Kannada | | Subrahmanyam § 37.1
+ẓ > ṛ̆
+
+## zh-ko | ẓ becomes y at the end of a word, ṛ elsewhere | Kota | | Subrahmanyam § 37.4
+ẓ > y / V _ #
+ẓ > ṛ
+
+## zh-kd | ẓ becomes ḷ, and y between a and i | Kodagu | | Subrahmanyam § 37.6
+ẓ > y / a _ i
+ẓ > ḷ
+
+## zh-r | ẓ becomes r | Tulu kolp Brahui | | Subrahmanyam § 37.8, 37.11
+ẓ > r
+
+## zh-te | ẓ becomes ḍ | Telugu | | Subrahmanyam § 37.9
+ẓ > ḍ
+
+## zh-rr | ẓ becomes ṛ | Toda gk Parji Gadaba | | Subrahmanyam § 37.1, 37.5
+ẓ > ṛ
+
+## zh-nd | ẓ is lost | Kurux Malto | | Subrahmanyam § 37.10
+ẓ > ∅
+
+## l-ki | l becomes ḍ after a vowel | Kui | | Subrahmanyam § 34.1
+; *il > iḍu 'house', *kāl > kāḍu 'leg'. Before another consonant, and in some dialects everywhere, l stays
+l > ḍ / V _ V | V _ #
+
+## ll-to | l becomes a voiceless sibilant | Toda | | Subrahmanyam § 34.3
+; *kāl > kōs̱ 'leg'
+l > s̱ / V _
+
+## lv-to | ḷ becomes voiceless | Toda | | Subrahmanyam § 35.3
+ḷ > ł̣
+
+## lv-r | Single ḷ becomes ṛ | Gondi Konda Pengo Manda Kuwi | | Subrahmanyam § 35.1
+ḷ > ṛ // _ ḷ | ḷ _
+
+## lv-l | ḷ becomes l | Telugu gk cd nd -Naikri | | Subrahmanyam § 35.1
+ḷ > l
+
+## nn-n | ṇ becomes n | Telugu Gondi cd nd | | Subrahmanyam § 29.1
+; *kaṇ > Telugu kannu, Gondi kan 'eye'
+ṇ > n // _ {ṭ ḍ ṭʰ}
+
+## y-ki | y becomes j | Kui | | Subrahmanyam § 32.2
+; *kay > kaju 'hand'
+y > j / # (C) V _
+
+## aspirates | The voiceless stops after a nasal are written plain | -tm
+{kʰ cʰ ṭʰ ṯʰ tʰ pʰ} > {k c ṭ t t p}
+
+%stage cut | What is compared
+
+## cut | The comparison ends with the consonant after the first vowel
+; Endings differ from word to word in Dravidian, so what follows the root is left out of the test
+Vs > ∅ / V C (C) (C) _ | V _
+y > ∅ / V C (C) (C) V _ #
+
+## length | The length of nasals, liquids and glides is not compared
+Sn1 Sn1 > Sn1
+
+%irregular
+
+## metathesis | The liquid goes before the vowel, which becomes long if a follows | Telugu gk | sporadic | Subrahmanyam § 16.1 | before k-c-tm
+; *par-a- > Kui prā-, *kuṯ-a- > krō-
+{i e} {r l ṯ ṭ ḷ ẓ} a (y) > $2 ē / # (C) _
+{u o} {r l ṯ ṭ ḷ ẓ} a (y) > $2 ō / # (C) _
+a {r l ṯ ṭ ḷ ẓ} a (y) > $2 ā / # (C) _
+V1 {r l ṯ ṭ ḷ ẓ} > $2 $1 / # (C) _ (V) (y)
+
+## metathesis-a | The liquid goes before the vowel, and what comes out is ā | Kui Kuwi | sporadic | Subrahmanyam § 15.2, 16.1 | before k-c-tm
+; *kuṯ-ay > Kui krāpa
+{a i e u o} {r l ṯ ṭ ḷ ẓ} a (y) > $2 ā / # (C) _
+
+## metathesis-short | The liquid goes before the vowel, which stays short before a | Telugu gk | sporadic | Subrahmanyam § 16.1 | before k-c-tm
+; *ir-aṇṭ- > Telugu reṇḍu 'two'
+{i e} {r l ṯ ṭ ḷ ẓ} a (y) > $2 e / # (C) _
+{u o} {r l ṯ ṭ ḷ ẓ} a (y) > $2 o / # (C) _
+a {r l ṯ ṭ ḷ ẓ} a (y) > $2 a / # (C) _
+
+## metathesis-long | The liquid goes before the vowel, which becomes long before another vowel too | Telugu gk | sporadic | Subrahmanyam § 16.1 | before k-c-tm
+V1 {r l ṯ ṭ ḷ ẓ} > $2 $1[long] / # (C) _ (V) (y)
+
+## root-long | The root has a long vowel here | | affix | | before k-c-tm
+{a i u e o} > {ā ī ū ē ō} / # (C) _
+
+## root-short | The root has a short vowel here | | affix | | before k-c-tm
+{ā ī ū ē ō} > {a i u e o} / # (C) _
+
+## root-double | The root ends in a double stop here | | affix | Subrahmanyam § 20.2 | before k-c-tm
+{k c ṭ ṯ t} > {k c ṭ ṯ t} $1 / # (C) V _ V | # (C) V _ #
+v > p p / # (C) V _ V | # (C) V _ #
+
+## root-single | The root ends in a single stop here | | affix | Subrahmanyam § 20.2 | before k-c-tm
+T1 T1 > T1 / # (C) V _
+
+## root-nasal | The root has a nasal before its stop here | | affix | | before k-c-tm
+k > ŋ k / # (C) V _
+c > ñ c / # (C) V _
+ṭ > ṇ ṭ / # (C) V _
+ṯ > n ṯ / # (C) V _
+t > n t / # (C) V _
+v > m p / # (C) V _
+
+## root-no-nasal | The root has no nasal before its stop here | | affix | | before k-c-tm
+N > ∅ / # (C) V _ T
+
+## root-e | The vowel goes with a suffix that begins with a | Telugu sd1 gk | affix | Subrahmanyam § 15 | before k-c-tm
+{i u} > {e o} / # (C) _
+
+## root-i | The vowel goes with a suffix that begins with i or u | Telugu sd1 gk | affix | Subrahmanyam § 15 | before k-c-tm
+{e o} > {i u} / # (C) _
+
+## voiced-here | The first stop is voiced here | -tm -Toda | sporadic | Subrahmanyam § 20.1 | before k-c-tm
+{k c ṭ t p} > {g j ḍ d b} / # _
+
+## voiceless-here | The first stop is voiceless here | -tm -Toda | sporadic | Subrahmanyam § 20.1 | before k-c-tm
+{g j ḍ d b} > {k c ṭ t p} / # _
+
+## c-kept | c stays c at the start of a word | Kannada Tulu gk kolp Gadaba | loan | | instead of c-s
+
+## c-lost | c is lost at the start of a word, as *ś is | sd1 Telugu | sporadic | Subrahmanyam § 23.1 | before k-c-tm
+c > ∅ / # _
+
+## s-kept | *ś is not lost | sd1 Telugu | loan | | before s-lost
+ś > c / # _
+
+## go-h-lost | s is lost at the start of a word | Gondi | dialect | Subrahmanyam § 23.1.3 | after c-s
+s > ∅ / # _
+
+## te-s | c becomes s at the start of a word | Telugu | sporadic | | after c-s
+c > s / # _
+
+## to-s | c becomes s at the start of a word | Toda | loan | Subrahmanyam § 23.1.2 | before c-t
+c > s / # _
+
+## to-p-lost | p is lost at the start of a word, as in Badaga | Toda | loan | | after v-p
+p > ∅ / # _
+
+## k-kept-te | k stays k before a front vowel | Telugu | loan | Subrahmanyam § 22.1 | instead of k-c-te
+
+## k-kept-tm | k stays k before a front vowel | tm | loan | Subrahmanyam § 22.1 | instead of k-c-tm
+
+## k-c-all | k becomes c before a front vowel, as in the neighbouring languages | Kota Toda Kannada Kodagu Tulu kolp Parji Gadaba | loan | Subrahmanyam § 22.1 | before c-s
+k > c / # _ F
+
+## tt-t | ṭ becomes ṯ between vowels | gk | sporadic | Subrahmanyam § 24.3 | before k-c-tm
+; *nāṭ- > Gondi nār, Konda nāṟu, Pengo nāz, Kui nāju 'village'
+ṭ > ṯ / # (C) V _ V | # (C) V _ #
+
+## tu-r | The alveolar stop becomes r, as in Kannada | Tulu | loan | Subrahmanyam § 25.1 | before alv-tu
+ṯ > r / V _ V | V _ #
+
+## mt-r | The alveolar stop becomes r | Kurux Malto Parji | sporadic | Subrahmanyam § 25.1 | before alv-tu
+ṯ > r / V _ V | V _ #
+
+## r-tr | ṟ is written r | Telugu Kannada tm | dialect | Subrahmanyam § 25.1.3 | after alv-n
+ṟ > r
+
+## to-lv | ḷ stays ḷ | Toda | loan | Subrahmanyam § 35.3 | instead of lv-to
+
+## to-l | l stays l | Toda | loan | Subrahmanyam § 34.3 | instead of ll-to
+
+## to-dd | ṭ becomes ḍ | Toda | loan | Subrahmanyam § 24.2 | before to-nas
+ṛ > ḍ / V _
+
+## ko-lv | ẓ becomes ḷ, as in Badaga and spoken Tamil | Kota Toda | loan | Subrahmanyam § 37.4.1 | before zh-ko
+ẓ > ḷ
+
+## ko-j | l becomes j | Kota | dialect | Subrahmanyam § 34.1.2 | before zh-ko
+l > j / V _
+
+## tu-lv | ẓ becomes ḷ, as in the Brahmin dialect | Tulu | dialect | Subrahmanyam § 37.1.2 | before zh-tm
+ẓ > ḷ
+
+## tu-l-r | l becomes r | Tulu | dialect | Subrahmanyam § 34.1.3 | after length
+l > r / V _ #
+
+## ki-l | l stays l | Kui | dialect | Subrahmanyam § 34.1 | instead of l-ki
+
+## ki-lv | ḷ becomes ḍ | Kui | dialect | Subrahmanyam § 35.1 | before lv-l
+ḷ > ḍ / V _
+
+## go-lv | ḷ becomes l | Gondi Konda Pengo Manda Kuwi | dialect | Subrahmanyam § 35.1 | before lv-r
+ḷ > l / V _
+
+## nd-zh | ẓ becomes ṛ | Kurux Malto | sporadic | Subrahmanyam § 37.10 | before zh-nd
+ẓ > ṛ
+
+## nn-kept | ṇ stays ṇ | Gadaba Gondi Telugu | dialect | Subrahmanyam § 29.1 | instead of nn-n
+
+## nn-n-too | ṇ becomes n | Konda Pengo Manda Kui Kuwi Tulu | dialect | Subrahmanyam § 29.1 | before y-ki
+ṇ > n / V _ V | V _ #
+
+## mb | mp becomes mb | Telugu Gondi Konda Pengo Manda Kuwi kolp | loan | Subrahmanyam § 27.4 | instead of mp-m
+
+## br-h | h stands before the first vowel | Brahui | sporadic | | after length
+∅ > h / # _ V
+
+## ma-nc | The stop stays after its nasal | Malayalam | loan | Subrahmanyam § 22.5 | instead of ma-nas
+
+## te-lv | ḷ stays ḷ | Telugu | loan | Subrahmanyam § 35.1.2 | instead of lv-l
+
+## n-lost-too | n is lost at the start of a word, as in Naiki | Kolami Naikri Parji Kui Manda Gondi | sporadic | Subrahmanyam § 30.2 | after n-lost
+n > ∅ / # _
+
+## pa-a | a stays a before an alveolar | Parji | dialect | Subrahmanyam § 4.3 | instead of pa-e
+
+## k-kept-nd | k stays k | Kurux Malto Brahui | sporadic | Subrahmanyam § 22.1.3 | instead of k-x-ku
+
+## k-kept-mt | k stays k | Malto | sporadic | Subrahmanyam § 22.1.3 | instead of k-q
+
+## k-kept-br | k stays k | Brahui | sporadic | Subrahmanyam § 22.1.3 | instead of k-x-br
+
+## nd-lower | i and u became e and o | nd | sporadic | Subrahmanyam § 15 | before k-c-tm
+{i u} > {e o} / # (C) _
+
+## d-first | A dental at the start becomes retroflex before a retroflex, and d also elsewhere | Telugu gk Parji | sporadic | | before k-c-tm
+{t d} > {ṭ ḍ} / # _
+
+## lv-l-tu | ḷ becomes l, as in the common dialect | Tulu Kodagu | dialect | Subrahmanyam § 35.1 | before lv-to
+ḷ > l
+
+## c-j | c after a vowel becomes j | Tulu Kodagu Kurux Malto Kota | dialect | Subrahmanyam § 23.2 | after c-ko
+{s c} > j / V _ V | V _ #
+
+## tu-u-i | u becomes i after a labial | Tulu Kodagu | sporadic | | before kd-round
+u > i / # {p b m} _
+
+## front-kept | The front vowel is not rounded after a labial | Tulu Kodagu | dialect | Subrahmanyam § 17.2 | instead of kd-round
+
+## kd-a-e | a becomes e before a dental or alveolar | Kodagu Kannada Tulu | sporadic | | before kd-round
+a > e / # (C) _ {n r l ṯ y}
+
+## ko-nas-lost | The nasal is lost before its stop | Kota | dialect | Subrahmanyam § 22.6 | after nas-voice
+N > ∅ / _ T
+
+## ki-r | The alveolar stop becomes r | Kui | dialect | Subrahmanyam § 25.1 | before alv-ki
+ṯ > r / V _
+
+## kw-y | The alveolar stop becomes y | Kuwi | dialect | Subrahmanyam § 25.1 | before alv-r
+ṯ > y / V _ V | V _ #
+
+## cd-d | The alveolar stop becomes d | Kolami Naikri Naiki | dialect | Subrahmanyam § 25.1 | before alv-r
+ṯ > d / V _ V | V _ #
+
+## kl-rr | ḍ becomes ṛ, as in the Kinwat dialect | Kolami | dialect | Subrahmanyam § 24.1 | after rt
+ḍ > ṛ / V _ V | V _ #
+
+## tt-te | The double alveolar stop becomes ṭ, as in Telugu | kolp | loan | Subrahmanyam § 25.2 | before alv2-tt
+ṯ ṯ > ṭ ṭ
+
+## s-kept-s | s stays s | Pengo Manda Kuwi | loan | Subrahmanyam § 23.1 | instead of s-h
+
+## go-rr | r becomes ṛ | Gondi | dialect | Subrahmanyam § 33.1 | after zh-rr
+r > ṛ / V _
+
+## nd-zh-s | ẓ and the c of a suffix become s | Kurux Malto | affix | | before zh-nd
+ẓ > s / V _
+
+## tr-r | r is written ṟ | Telugu Kannada tm | spelling | | after alv-trill
+r > ṟ / V _
+
+## to-u-i | ɨ stays i | Toda | loan | Subrahmanyam § 6.2 | instead of to-i
+
+## rt-h | The alveolar stop becomes h before a suffix with a stop | Gondi Kui Kuwi | affix | Subrahmanyam § 25.1 | before alv-r
+; *kaṯ-p- > Kui kahpa 'to learn'
+ṯ > h / V _
+
+## go-a-e | a and e change places | Gondi | dialect | Subrahmanyam § 4, 10 | before lenis
+{a e} > {e a} / # (C) _
+
+## pa-e-pal | a becomes e before a palatal sound too | Parji | dialect | | before lenis
+a > e / # (C) _ {y ñ}
+
+## pa-nj | j is lost after its nasal | Parji | dialect | Subrahmanyam § 23.4 | after nas-voice
+j > ∅ / ñ _
+
+## to-e-kept | e stays e | Toda | sporadic | Subrahmanyam § 10.2, 11.2 | instead of to-e
+
+## to-zh-v | ẓ becomes v at the end of a word | Toda | affix | Subrahmanyam § 37.5.4 | before zh-rr
+; *maẓ-ay > mav 'rain'. The ending that was lost decides
+ẓ > v
+
+## to-zh-y | ẓ becomes y before i | Toda | affix | Subrahmanyam § 37.5 | before zh-rr
+ẓ > y
+
+## to-zh-dd | ẓ becomes ḍ in verbs | Toda | affix | Subrahmanyam § 37.5.2 | before zh-rr
+; *kaẓ-i > koḍy- '(time) passes'
+ẓ > ḍ
+
+## ki-s | The alveolar stop becomes s | Kui | dialect | Subrahmanyam § 25.1 | before alv-ki
+ṯ > s / V _

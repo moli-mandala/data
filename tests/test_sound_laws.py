@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "sound_laws"
-NUMBERS = r"\d+[a-z]?(–\d+[a-z]?)?"
+NUMBERS = r"\d+(\.\d+)*[a-z]?(–\d+[a-z]?)?"
 KINDS = {"loan", "analogy", "affix", "dialect", "sporadic", "etymology", "spelling", "data"}
 
 

@@ -6,7 +6,7 @@
 - Installed rows: 8340
 - Compiled rows carrying this unit's citation keys: 8340
 - Input rows with checked grammatical evidence: 368
-- Compiled rows with canonical grammatical tags: 368
+- Compiled rows with canonical grammatical tags: 372
 - Source keys: sircar1966ieg
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 8340 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 22 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 8340}; blank forms 0
-- [x] 6. Parse structured linguistic information — 368 input rows carry checked grammatical evidence; 368 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 368 input rows carry checked grammatical evidence; 372 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/sircar-ieg-vernacular.txt, conversion/sircar-ieg.txt, data/other/forms/20261231-sircar-ieg.yaml; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants

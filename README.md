@@ -204,9 +204,11 @@ entry and has no link of its own, because `assign_form_ids.py` refuses a link to
 
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
-CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's
-`Form` and `Original` are intentionally blank because Jambu does not reconstruct Proto-Burushaski.
-This applies to all PBr comparative sets, including the pre-existing Berger/HKAT/Yoshioka groups.
+CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node, whose `Form` and `Original`
+are blank. So are those of the Berger/HKAT/Yoshioka groups, except where Aryaman has accepted one of
+Jambu's own forms (`data/reconstructions/burushaski.csv`). `burushaski_cognates.py` puts such a form at
+the head of its entry during the build, and also makes an entry for a word that Berger derives from
+another one if its form was accepted. That entry is `derived` from the entry of its base.
 The PBr--CDIAL link is emitted only in `cldf/comparisons.csv` as `related`
 with undetermined direction. Exact Berger page locators and etymology snippets are retained;
 CDIAL cross-reference chains cite both the article that prints the Burushaski item and the terminal
@@ -368,7 +370,14 @@ curated Krishnamurti/Pfeiffer head when present; otherwise use the first source-
 row explicitly classified as Proto-Dravidian; otherwise use the first surviving DEDR reflex as a
 display-only head tagged `not-reconstructed`. The last form is deliberately left unstarred and is
 not asserted as Proto-Dravidian. `cldf/pdr-headword-audit.csv` records the selected tier, source
-form, citation, and four obsolete DEDR slots for which no defensible head is available.
+form, and citation, also for the one number that has neither a Proto-Dravidian form nor a word (92).
+
+Most entries of that last tier have a reconstruction for one branch of the family. Once all links are made,
+`branch_headwords.py` puts it at the head in place of the cited word, with the branch (Proto-South Dravidian I and so
+on) as the language of the entry; the word stays in the list below it. A form can only head words of its own branch, so
+the cited word stays where the entry also has an inherited word from elsewhere, and the audit names the languages that
+the form leaves out. `uv run python branch_headwords.py --list` prints each decision. Where Aryaman accepted a form of
+Jambu's own for a branch, no published one is considered. Aryaman Arora accepted these headwords on 31 December 2026.
 
 #### CDIAL
 
@@ -1236,6 +1245,22 @@ with `make ingest SOURCE=20261231-raverty-pashto`. See the
 [package notes](data/other/forms/raw_data/raverty_pashto_1867/README.md) and the
 [review](source_checklists/20261231-raverty-pashto-review.md).
 
+#### Molesworth's Marathi dictionary (1857)
+
+`data/other/forms/20261231-molesworth-marathi.csv` has 83,349 rows from the 63,787 articles of J. T. Molesworth's
+*Dictionary, Maráṭhí and English* (second edition), with other spellings, phrases and the words that are explained
+inside another word's article. The text is the digital edition of the Digital South Asia Library, used with
+permission via the SARVA project. Every headword and the whole English text were compared with scans of the book,
+and the corrections are in tables beside the importer. The Devanagari is transcribed as Turner writes Marathi, with
+the short *a* only where it is said and च and ज in the two sounds that Molesworth describes. The complete articles
+are entry texts, and `Gloss` has a short meaning. His letters C, R, W and N. D. are the dialects
+`molesworth-konkan`, `-rajapur`, `-wari` and `-north-desh`; S, (S), P, A, T and Port. give the loan tags, but H
+(Hindustani) does not. 9,260 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
+the Sanskrit headword; 3,398 of them are borrowed, because one of the two books says so. 10,909 name the Marathi words
+that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth-marathi`. See the
+[package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the
+[review](source_checklists/20261231-molesworth-marathi-review.md).
+
 #### DBIA
 
 `data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian
@@ -1407,7 +1432,8 @@ the sound laws and those that do not, and `munda-words.csv` the words that would
 form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there, also for the Dravidian forms.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian and Burushaski
+forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`

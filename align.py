@@ -367,10 +367,10 @@ def main():
 
     rank1 = rank1_map(load_edges())
     lang_of = {row["ID"]: row["Language_ID"] for row in rows}
-    # A Munda entry without a reconstruction is headed by one of its cognates, not by an ancestor
+    # A Munda or Dravidian entry without a reconstruction is headed by one of its words, not by an ancestor
     cited_heads = {
         row["ID"] for row in rows
-        if row["Language_ID"] == "PMu" and "not-reconstructed" in row["Tags"].split()
+        if row["Language_ID"] in {"PMu", "PDr"} and "not-reconstructed" in row["Tags"].split()
     }
 
     keep_family = None if args.family == "ALL" else args.family

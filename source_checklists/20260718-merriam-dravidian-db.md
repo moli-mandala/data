@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 6676
-- Compiled rows carrying this unit's citation keys: 7947
+- Compiled rows carrying this unit's citation keys: 7898
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 2
 - Source keys: krishnamurti, merriam2026dravidiandb, starostin2006dravidian
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 6676 installed records; 7947 compiled citation attestations.
+- Counts: 6676 installed records; 7898 compiled citation attestations.
 - Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; eight records whose numeric DEDR slots do not exist are also retained only in the audit.
 - Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the eight absent DEDR slots or the letter-suffix collisions.
 - Transcription: `conversion/merriam-reconstruction.txt` identity-preserves the source's mixed Starostin, Krishnamurti, and Merriam notation; Original remains diplomatic and display Form receives only the reconstruction marker.

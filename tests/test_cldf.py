@@ -9,6 +9,7 @@ from pycldf import Dataset
 from segments.tokenizer import Tokenizer
 
 from data.dedr.cleanup import is_footer_misparse
+from edges_util import DRAVIDIAN_BRANCHES
 
 
 def form_aliases():
@@ -279,7 +280,9 @@ def test_cross_family_descendants_are_borrowings():
             continue
         child_clade = clades.get(row["Language_ID"])
         origin_clade = clades.get(origin["Language_ID"])
-        dravidian_loan = child_clade in dravidian and origin["Language_ID"] != "PDr"
+        # a word can come from Proto-Dravidian or from the reconstruction of its own branch
+        dravidian_loan = child_clade in dravidian and origin["Language_ID"] != "PDr" and (
+            child_clade not in DRAVIDIAN_BRANCHES.get(origin["Language_ID"], ()))
         # Proto-Indo-Iranian is shown with Old Indo-Aryan, but it is the common ancestor of both
         # branches: an Iranian word under it is inherited.
         ia_loan = (

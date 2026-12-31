@@ -120,9 +120,10 @@ def test_manifest_and_compiled_rows():
         return
     with compiled_path.open(encoding="utf-8", newline="") as handle:
         compiled = list(csv.DictReader(handle))
+    # The entries that one of these forms heads cite its record too, but keep their own number (d…).
     source_rows = [
         row for row in compiled
-        if "merriam2026dravidiandb[" in row["Source"] and row["Status"] != "entry"
+        if "merriam2026dravidiandb[" in row["Source"] and row["ID"].startswith("f_")
     ]
     # The focused source tests may run before the full CLDF rebuild.
     if not source_rows:
