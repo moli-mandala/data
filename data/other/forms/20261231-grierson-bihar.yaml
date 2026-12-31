@@ -1,0 +1,24 @@
+file: 20261231-grierson-bihar.csv
+defaults:
+  # The importer writes the book's Devanagari in the letters of Turner's dictionary, which cites the
+  # book for most of its Bihari words.
+  transcription:
+    profile: cdial
+  identity:
+    legacy_ids: stem
+    append_order: 162
+  importer:
+    commands:
+      - [data/other/forms/raw_data/grierson_bihar_1885/import_source.py, --install]
+    note: >-
+      Reads records.csv and places.csv beside it; the scan (public domain, archive.org) is not needed.
+sources:
+  grierson1885bihar:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic
+      ocr: true
+      etymology_provenance: jambu

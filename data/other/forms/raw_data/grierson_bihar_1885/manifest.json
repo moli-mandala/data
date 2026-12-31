@@ -1,0 +1,116 @@
+{
+  "source_id": "grierson1885bihar",
+  "bibliography": "Grierson, George Abraham. 1885. Bihar Peasant Life: Being a Discursive Catalogue of the Surroundings of the People of That Province. Calcutta: Bengal Secretariat Press.",
+  "edition": "first edition, read from page images of one copy (Cornell University Library)",
+  "scans": [
+    {
+      "url": "https://archive.org/details/cu31924072688025",
+      "sha1": "13f983be2cd86c69fb1deada2fde051247c38363"
+    }
+  ],
+  "licence": "public domain (published 1885, author died 1941)",
+  "redistributed": "the words, their meanings and places; no running text and no page images",
+  "scope": {
+    "included": "pp. 1–431, the appendix (pp. i–xvii), and the addenda and corrections printed before p. 1",
+    "excluded": [
+      "words inside proverbs, verses and oaths",
+      "repeated mentions of a word in the same passage",
+      "the index and the plates, which have no further words"
+    ]
+  },
+  "counts": {
+    "records": 15000,
+    "audit_statuses": {
+      "installed": 14258,
+      "merged_into_first_mention": 742
+    },
+    "form_count": 14258,
+    "different_words": 10347,
+    "rows_with_places": 8279,
+    "link_statuses": {
+      "unmatched": 6826,
+      "inherited": 5417,
+      "candidates_not_accepted": 1694,
+      "borrowed": 286,
+      "ambiguous": 35
+    },
+    "link_bases": {
+      "Bihari word in Turner": 3452,
+      "Bihari word in Turner, spelt otherwise": 780,
+      "same word of another language in Turner": 705,
+      "word of another language in Turner, spelt otherwise": 505,
+      "learned form of Turner's headword": 170,
+      "read in Turner's entry": 91
+    },
+    "cdial_entries": 1736,
+    "corrections": 88,
+    "rows_by_place": {
+      "cdial-Bi-gaya": 1157,
+      "cdial-Bi-patna": 1098,
+      "cdial-Bi-south-bhagalpur": 894,
+      "cdial-Bi-shahabad": 843,
+      "cdial-Bi-south-munger": 626,
+      "grierson-Bi-north": 622,
+      "grierson-Bi-west": 545,
+      "cdial-Bi-camparan": 500,
+      "cdial-Bi-saran": 440,
+      "grierson-Bi-northeast-tirhut": 428,
+      "cdial-Bi-southwest-shahabad": 415,
+      "grierson-Bi-south": 412,
+      "grierson-Bi-tirhut": 410,
+      "grierson-Bi-southeast": 351,
+      "cdial-Bi-east-tirhut": 348,
+      "grierson-Bi-southeast-tirhut": 338,
+      "grierson-Bi-east": 305,
+      "grierson-Bi-northwest": 286,
+      "grierson-Bi-northwest-tirhut": 139,
+      "grierson-Bi-west-tirhut": 123,
+      "grierson-Bi-southwest-tirhut": 102,
+      "grierson-Bi-southwest": 82,
+      "grierson-Bi-south-tirhut": 68,
+      "grierson-Bi-north-tirhut": 41,
+      "grierson-Bi-northeast": 33,
+      "grierson-Bi-west-shahabad": 9,
+      "grierson-Bi-east-munger": 6,
+      "grierson-Bi-northwest-shahabad": 4,
+      "grierson-Bi-hazaribagh": 3,
+      "grierson-Bi-north-bhagalpur": 2,
+      "grierson-Bi-east-bhagalpur": 2,
+      "grierson-Bi-southwest-gaya": 1,
+      "grierson-Bi-north-saran": 1
+    }
+  },
+  "seeded_sample": {
+    "seed": "grierson-bihar-2026-12-31",
+    "size": 20,
+    "material_errors": 0,
+    "records": [
+      "102.4",
+      "1458.15",
+      "444.1",
+      "893.5",
+      "239.4",
+      "858.3",
+      "652.13",
+      "363.7",
+      "94.1",
+      "656.9",
+      "969.6",
+      "1465.5",
+      "1251.4",
+      "754.6",
+      "415.8",
+      "479.3",
+      "545.5",
+      "661.3",
+      "1482.5",
+      "585.41"
+    ]
+  },
+  "seeded_sample_history": [],
+  "outputs": {
+    "forms": "data/other/forms/20261231-grierson-bihar.csv",
+    "audit": "data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
+    "sample": "data/other/forms/raw_data/grierson_bihar_1885/sample.csv"
+  }
+}

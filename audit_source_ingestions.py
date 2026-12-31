@@ -1163,6 +1163,27 @@ CORE_REVIEW_FILES["20260914-sheth"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
+    "importers": ["data/other/forms/raw_data/jukes_jatki_1900/import_source.py"],
+    "audits": ["data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
+               "data/other/forms/raw_data/jukes_jatki_1900/corrections.csv",
+               "data/other/forms/raw_data/jukes_jatki_1900/manifest.json",
+               "data/other/forms/raw_data/jukes_jatki_1900/sample.csv"],
+    "tests": ["tests/test_jukes_jatki.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/jukes-jatki.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
+    "importers": ["data/other/forms/raw_data/grierson_bihar_1885/import_source.py"],
+    "audits": ["data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
+               "data/other/forms/raw_data/grierson_bihar_1885/corrections.csv",
+               "data/other/forms/raw_data/grierson_bihar_1885/manifest.json",
+               "data/other/forms/raw_data/grierson_bihar_1885/sample.csv"],
+    "tests": ["tests/test_bihar_peasant_life.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
 CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
     "importers": ["data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
                   "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",

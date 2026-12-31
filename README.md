@@ -1691,6 +1691,29 @@ Current source profiles reproduce every compiled display form; source transcript
 locators and dialect tags survive unchanged. No database was rebuilt. Full-build,
 repository-wide suite and global retrospective audit gates remain unclaimed. See the [integration review](source_checklists/20260914-manual-surveys-review.md).
 
+## Jukes's Saraiki dictionary and Grierson's *Bihar Peasant Life* (31 December 2026)
+
+`data/other/forms/20261231-jukes-jatki.csv` has the whole of A. Jukes's *Dictionary of the Jatki or Western
+Panjábi Language* (1900): 12,475 rows from 12,164 entries, with the word in Jukes's roman spelling and in the
+Perso-Arabic script. Words that he marks for Shahpur, the Salt Range, Hazara or another place have a dialect
+tag (1,643 rows).
+
+`data/other/forms/20261231-grierson-bihar.csv` has the words of George A. Grierson's *Bihar Peasant Life*
+(1885), from tools and crops to dues and customs: 14,258 rows, one for each word with one meaning. `Native` is
+the Devanagari of the book, and `Form` is made from it in the letters of Turner's dictionary. The language is
+Bihari, and 8,279 rows have the districts where Grierson noted the word.
+
+Both books are in the public domain and were read from page images, because the text layers of the scans have
+no usable native script. Neither gives etymologies. The links to Turner's *Comparative Dictionary* were
+assigned here, and the audits give the basis of each: 9,141 rows are inherited and 401 are loans, from
+Sanskrit or from another modern language. Words that Turner has under two numbers, or only in a similar form,
+are not linked, and the audits list the numbers.
+
+Rebuild with `make ingest SOURCE=20261231-jukes-jatki` and `make ingest SOURCE=20261231-grierson-bihar`. See
+the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) and
+[Grierson](data/other/forms/raw_data/grierson_bihar_1885/README.md) and the
+[review](source_checklists/20261231-jukes-bihar-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the
