@@ -186,9 +186,12 @@ def test_compiled_forms_are_gondi_dialect_records_linked_only_by_curation():
     assert all(row["Language_ID"] == "Gondi" for row in rows)
     compiled.assert_linked_only_by_curation(rows)
     assert all(row["Cognateset"] == "" for row in rows)
-    tags = {tag for row in rows for tag in row["Tags"].split()}
+    # The list prints no grammar. Beside the site, only a link that is not settled gives a tag.
+    tags = {tag for row in rows for tag in row["Tags"].split() if tag != "uncertain"}
     assert len(tags) == SITES
     assert all(tag.startswith("dialect:Gondi:beine_") for tag in tags)
+    unsettled = {row["ID"] for row in rows if "uncertain" in row["Tags"].split()}
+    assert unsettled == compiled.unsettled_links("20260825-gondi-beine")
 
     assert len({key for key in compiled.form_ids() if key.startswith("beine:")}) == INSTALLED_ROWS
     eat = compiled.by_entry_key(["beine:rui:eat:1"])["beine:rui:eat:1"]

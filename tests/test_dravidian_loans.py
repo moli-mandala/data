@@ -139,6 +139,94 @@ def test_words_that_a_list_only_marks_as_loans_lead_to_turner():
     assert not {"hɑjarɑgo", "hojāre", "hajar", "xaṛc"} & {word for _, word in links}
 
 
+def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
+    headwords = {row[0] for row in rows("data/cdial/params.csv")}
+    merged = {row[0] for row in rows("cldf/merges.csv")}
+    # The sidecars name the donors that Turner lacks by their permanent IDs.
+    donors = {new: old for old, new in rows("cldf/form-id-aliases.csv") if old.startswith("loan-")}
+    reasons = (
+        "No origin in the source; ",
+        "The dictionary refers to this article of DBIA",
+        "The source itself names a Sanskrit, Hindi or Tamil word; ",
+        "The dictionary itself compares ",
+        "The dictionary refers to this entry of DEDR's appendix; ",
+    )
+    links, count = {}, 0
+    for path in sorted((ROOT / "data/other/forms/etymologies").glob("*.csv")):
+        for row in read_assignments([path]):
+            if not row["Notes"].startswith(reasons):
+                continue
+            count += 1
+            entry = row["Etymon_ID"]
+            assert row["Kind"] == "borrowed" and row["Rank"] == "1", row
+            assert entry in donors or entry.split("-")[0] in headwords, row
+            assert entry.split("-")[0] not in merged, row
+            assert entry in donors or row["Source"].endswith(f"CDIAL[{entry}]"), row
+            # DEDR (4316) calls Kannada būdi 'ashes' only probably a loan.
+            assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
+            word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
+            links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
+    assert count == 7090
+    for source, word, etymon in (
+        ("gondi-beine", "abar", "549"),
+        ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
+        ("gondi-beine", "reti", "10816"),  # 'sand', not its derivative *rētraḍ-
+        ("sil-palakkad", "madyanam", "9818"),
+        ("sil-kurux", "jinhor", "10434"),  # 'maize'
+        ("hockings-badaga", "manasu", "9822"),
+        ("hockings-badaga", "pūje", "8317"),  # the noun, not pūjáyati 'honours'
+        ("hockings-badaga", "lajje", "10910"),  # the dictionary compares Skt. lajjā
+        ("bhaskararao-toda", "sōty", "5185"),  # 'caste', with "Skt. jāti" in the meaning
+        ("sircar-ieg", "haṇa", "7715"),
+        ("bhaskararao-toda", "sōpm", "12393"),
+        ("bhaskararao-toda", "sōpt-", "12393"),  # its oblique stem
+        ("grierson-lsi", "bʰaŋgāry", "loan-dbia-234"),  # not in Turner
+        ("bhaskararao-toda", "sotɨrm", "13363"),  # 'inn', Skt. sattra-
+        ("bhaskararao-toda", "kōs̱t-", "3084"),  # oblique stem of kōs̱m 'time'
+        ("wolf-kota", "cākm", "12393"),  # 'curse', beside cāpm
+        ("kurux-nepal", "dahaṛe", "5523-5"),  # 'path', Hindi ḍahar
+        ("hockings-badaga", "oppa", "2556"),  # the dictionary names DEDR's appendix, 19
+        ("keed", "gamana", "4027"),
+        ("vijayan-eravallan-numerals", "āi̯rɔ̃", "13307"),  # 'thousand', Tamil āyiram
+    ):
+        assert links[source, word] == {etymon}, word
+    # Persian sāl 'year' and māh 'month' are not in Turner. DEDR has Gondi kanḍike 'meat' (1175), Kurux
+    # mamus 'mother's brother' (4813), Gondi mansal 'man' (4791), Kurux partā 'mountain' (4567) and Toda
+    # muḷigy 'radish' (5004) among the Dravidian words.
+    # The loan set of Badaga gaddige 'seat' is open: Turner takes the Indo-Aryan word from Dravidian.
+    native = {"sāl", "sal", "mahina", "mahīna", "kanḍike", "mamus", "mansal", "gaddige", "partā", "muḷigy"}
+    assert not native & {word for _, word in links}
+
+
+def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
+    came = re.compile(r"Came through (?:Hindi or a neighbouring Indo-Aryan language|Bengali); (.+) < (.+)")
+    named = re.compile(r"Not in Turner; .+; (.+) < (.+)")
+    donors, headwords, elsewhere, count = {}, {}, set(), [0, 0]
+    for row in read_assignments():
+        through = came.fullmatch(row["Notes"]) or named.fullmatch(row["Notes"])
+        if not through:
+            elsewhere |= {row["Etymon_ID"]} if row["Kind"] == "borrowed" else set()
+            continue
+        count[through.re is named] += 1
+        assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "accepted"), row
+        assert re.fullmatch(r"f_[a-z2-7]{13}", row["Etymon_ID"]) and row["Source"], row
+        donors.setdefault(through[1], set()).add(row["Etymon_ID"])
+        headwords.setdefault(row["Etymon_ID"], set()).add(through[2])
+    assert count == [498, 14]
+    assert all(len(words) == 1 for words in headwords.values())
+    for word, hindi, donor in (
+        ("hapta", "hafta", "f_s4nms4eshmvdm"),
+        ("mahina", "mahīnā", "f_n4lkgn2ws3cvw"),
+        ("sal", "sāl", "f_thgcjhj7vr5i2"),
+        ("dupar", "dupahar", "f_pqghvk5xbgj24"),
+        ("garam", "garam", "f_cdko5w5xxg5qg"),
+        ("poz̡ōrm", "bāzār", "f_hnrvqsehfdk5s"),
+    ):
+        assert donors[word] == {donor} and headwords[donor] == {hindi}, word
+        assert donor in elsewhere  # the lists of Indo-Aryan languages lead to the same word
+    assert donors["tohoni"] == {"f_sttfx62nfksli"}  # 'elbow', as in the lists of Tharu and Danuwar
+
+
 def loan_set(set_id, donor, decision="loan", uncertain=""):
     return dict(Set_ID=set_id, Decision=decision, Donor_ID=donor, Donor_Form="", Note="",
                 Uncertain=uncertain, Source=f"dbia[no. {set_id[4:]}]")

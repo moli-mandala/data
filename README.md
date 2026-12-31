@@ -174,6 +174,21 @@ a `borrowed` row in the list's etymology sidecar links the word to it, and the n
 list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
 through Persian, Arabic, Balochi or English, or are compounds.
 
+Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
+survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
+Turner's own words and with the loans that DEDR, Emeneau and Burrow, and KEED already link. Where
+spelling and meaning agree with one of these better than with any Dravidian entry, a `borrowed` row in
+the list's etymology sidecar links the word, for example Gondi *abar* 'sky' to *abhrá* (CDIAL 549).
+Its note begins with "No origin in the source", or says what the source does give: some words of the
+Badaga dictionary carry the number of a DBIA article, some of the Toda dictionary a Sanskrit word.
+An oblique stem that the Toda dictionary lists by itself is linked like its noun.
+Each pair of spelling and meaning was read, but the link is Jambu's own judgment. It names the entry
+from which the word ultimately comes, not the language that passed it on. Words of Persian, Arabic or
+Portuguese origin that came through Hindi or Bengali lead to the Hindi or Bengali word, and their note
+begins with "Came through": Gondi *hapta* 'week' to *haftā*. Compounds, words of English origin, and
+words that may as well be Dravidian have no such row. Neither have loans whose source word is not an
+entry and has no link of its own, because `assign_form_ids.py` refuses a link to such a word.
+
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's
@@ -1626,7 +1641,7 @@ The Kannada–English Etymological Dictionary (2018 second / first electronic ed
 
 Reproduce with `uv run python data/other/forms/raw_data/keed_2018.py --install` and `uv run python data/other/forms/raw_data/muduga_2022.py --install`. The sibling directories contain pinned evidence, complete coverage/record audits and reference/dialect maps. Installed files are `20260912-keed.csv` and `20260912-muduga.csv`. Only source-supported, validated DEDR/CDIAL links and explicit donor/variant/derivation relations are accepted; uncertain or unavailable references remain visible. See [the full review](source_checklists/20260912-keed-muduga-review.md) for transcription, exclusions, unresolved cases and validation.
 
-KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
+KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. So are fourteen words without a stated origin that match an entry of Turner's in form and meaning, such as *gamana* 'movement'; their notes begin with "No origin in the source". The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
 
 ## Gwynn's Telugu dictionary (31 December 2026)
 
