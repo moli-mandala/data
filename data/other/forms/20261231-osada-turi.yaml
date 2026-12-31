@@ -1,0 +1,18 @@
+file: 20261231-osada-turi.csv
+defaults:
+  transcription:
+    profile: osada-turi
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 116
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/turi_osada_1991/import_source.py, --install]
+    note: Keyed from the printed article; offline, no download needed.
+sources:
+  osada1991turi:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}

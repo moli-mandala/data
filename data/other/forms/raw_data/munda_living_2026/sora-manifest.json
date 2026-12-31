@@ -1,0 +1,25 @@
+{
+ "inputs": {
+  "snapshot": "https://snapshots.livingdictionaries.app/dictionaries/sora.db.gz",
+  "snapshot_sha256_prefix": "b84ffed8",
+  "sora-entries.jsonl.gz": "1dd5ad67e0e7ce0a81c65596467772b46a418e93469863830d316e4d957420f2"
+ },
+ "installed_rows": 1304,
+ "record_status": {
+  "ingested": 1294,
+  "no gloss": 91,
+  "repeat": 20,
+  "sentence": 12
+ },
+ "rows_by_language": {
+  "so": 1304
+ },
+ "rows_by_source": {
+  "living-sora2026": 1304
+ },
+ "sample_seed": 1417,
+ "source_records": 1417,
+ "stem": "20261231-sora-living",
+ "uncertain_rows": 0,
+ "variant_rows": 10
+}

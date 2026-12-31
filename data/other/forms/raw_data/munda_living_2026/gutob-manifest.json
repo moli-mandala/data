@@ -1,0 +1,24 @@
+{
+ "inputs": {
+  "gutob-entries.jsonl.gz": "b87ddf112f78612daad964ddb5a2434e9aa2ddd9dc654afd409f420d312f81b7",
+  "snapshot": "https://snapshots.livingdictionaries.app/dictionaries/gutob.db.gz",
+  "snapshot_sha256_prefix": "2f4618de"
+ },
+ "installed_rows": 7558,
+ "record_status": {
+  "ingested": 7203,
+  "repeat": 2710,
+  "sentence": 3425
+ },
+ "rows_by_language": {
+  "gu": 7558
+ },
+ "rows_by_source": {
+  "living-gutob2026": 7558
+ },
+ "sample_seed": 13338,
+ "source_records": 13338,
+ "stem": "20261231-gutob-living",
+ "uncertain_rows": 2,
+ "variant_rows": 355
+}

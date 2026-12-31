@@ -1,0 +1,154 @@
+"""Shared output helpers for the Munda sources installed on 2026-12-31.
+
+Every importer of this batch builds rows with :func:`row` and one audit item per source record,
+then hands both to :func:`finish`, which checks the rich-schema invariants and writes the source
+CSV, the audit, the manifest and the seeded review sample.  Nothing here touches ``cldf/``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import random
+import re
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[5]
+FORMS = ROOT / "data/other/forms"
+RAW = FORMS / "raw_data"
+WIDTH = 15
+FIELDS = [
+    "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source",
+    "Cognateset", "Etymology", "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key",
+    "Derivation_Parent_Keys", "Tags",
+]
+SAMPLE_SIZE = 20
+
+
+def nfc(value: str) -> str:
+    return unicodedata.normalize("NFC", value.replace("\xa0", " ")).strip()
+
+
+def squeeze(value: str) -> str:
+    return re.sub(r"\s+", " ", nfc(value))
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def row(language: str, form: str, gloss: str, source: str, key: str, *, native: str = "",
+        phonemic: str = "", notes: str = "", etymology: str = "", variant_of: str = "",
+        borrowed_from: str = "", parents=(), tags=()) -> list[str]:
+    """One line of the 15-column rich import schema; Parameter_ID stays blank (unlinked)."""
+    return [
+        language, "", squeeze(form), squeeze(gloss), nfc(native), nfc(phonemic), squeeze(notes),
+        source, "", squeeze(etymology), key, variant_of, borrowed_from, "|".join(parents),
+        " ".join(dict.fromkeys(tag for tag in tags if tag)),
+    ]
+
+
+def split_top_level(text: str, separators: str) -> list[str]:
+    """Split on separators that stand outside round and square brackets."""
+    pieces, start, depth = [], 0, 0
+    for index, char in enumerate(text):
+        if char in "([":
+            depth += 1
+        elif char in ")]":
+            depth = max(depth - 1, 0)
+        elif char in separators and not depth:
+            pieces.append(text[start:index])
+            start = index + 1
+    pieces.append(text[start:])
+    return [piece.strip() for piece in pieces if piece.strip()]
+
+
+def check_rows(rows: list[list[str]], audit: list[dict]) -> None:
+    keys = [item[10] for item in rows]
+    if len(keys) != len(set(keys)):
+        raise ValueError(f"repeated Entry_Key: {[k for k, n in Counter(keys).items() if n > 1][:5]}")
+    known = set(keys)
+    for item in rows:
+        if len(item) != WIDTH:
+            raise ValueError(f"expected {WIDTH} columns: {item}")
+        if not item[0] or not item[2] or not item[7] or not item[10]:
+            raise ValueError(f"missing language, form, source or key: {item}")
+        for column in (2, 3, 4, 5, 6, 9):
+            if any(unicodedata.category(char) == "Cc" for char in item[column]) or "\ufffd" in item[column]:
+                raise ValueError(f"control or replacement character: {item}")
+        for parent in filter(None, [item[11], item[12], *item[13].split("|")]):
+            if parent not in known:
+                raise ValueError(f"unknown parent key {parent!r} in {item}")
+    emitted = [key for item in audit for key in item.get("keys", [])]
+    if sorted(emitted) != sorted(keys):
+        raise ValueError("audit keys and installed keys differ")
+
+
+def sample(rows: list[list[str]], audit: list[dict], seed: int) -> list[dict]:
+    """A reproducible 20-row review sample, printed beside its exact source record."""
+    by_key = {key: item for item in audit for key in item.get("keys", [])}
+    picked = random.Random(seed).sample(range(len(rows)), min(SAMPLE_SIZE, len(rows)))
+    return [
+        {"entry_key": rows[i][10], "language": rows[i][0], "form": rows[i][2], "gloss": rows[i][3],
+         "phonemic": rows[i][5], "notes": rows[i][6], "etymology": rows[i][9], "tags": rows[i][14],
+         "variant_of": rows[i][11], "source_record": by_key[rows[i][10]]["raw"]}
+        for i in sorted(picked)
+    ]
+
+
+def write_jsonl(path: Path, items) -> None:
+    with path.open("w", encoding="utf-8") as stream:
+        for item in items:
+            stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream]
+
+
+def read_rows(path: Path) -> list[list[str]]:
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.reader(stream))
+
+
+def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[dict], *,
+           seed: int, inputs: dict, install: bool) -> dict:
+    """Validate, then write ``<stem>.csv`` plus ``<name>-{audit.jsonl,manifest.json,sample.json}``."""
+    check_rows(rows, audit)
+    summary = {
+        "stem": stem,
+        "inputs": inputs,
+        "source_records": len(audit),
+        "installed_rows": len(rows),
+        "record_status": dict(sorted(Counter(item["status"] for item in audit).items())),
+        "rows_by_language": dict(sorted(Counter(item[0] for item in rows).items())),
+        "rows_by_source": dict(sorted(Counter(item[7].split("[", 1)[0] for item in rows).items())),
+        "variant_rows": sum(bool(item[11]) for item in rows),
+        "uncertain_rows": sum("uncertain" in item[14].split() for item in rows),
+        "sample_seed": seed,
+    }
+    if install:
+        with (FORMS / f"{stem}.csv").open("w", encoding="utf-8", newline="") as stream:
+            csv.writer(stream, lineterminator="\n").writerows(rows)
+        write_jsonl(here / f"{name}-audit.jsonl", audit)
+        (here / f"{name}-manifest.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        (here / f"{name}-sample.json").write_text(
+            json.dumps(sample(rows, audit, seed), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return summary
+
+
+def arguments(description: str) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--install", action="store_true",
+                        help="write the canonical source CSV, audit, manifest and sample")
+    return parser.parse_args()

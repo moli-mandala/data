@@ -1,0 +1,18 @@
+file: 20261231-donegan-stampe-juang.csv
+defaults:
+  transcription:
+    profile: mla-juang
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 124
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/munda_lexical_archive_2004/import_source.py, --install]
+    note: One importer writes all five archive files; juang.txt is cut from IndianLexicon.pdf by extract.py.
+sources:
+  DSJU:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: source}

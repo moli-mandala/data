@@ -84,6 +84,15 @@ ASPIRATE_H = {
     # Tulpule's Old Marathi (every C+h checked against the Devanagari column), Weinreich's
     # Domaaki (kh ph ċh), and the Bengali rows of the SIL Bangladesh lists (bhat, dhula).
     "tulpule-old-marathi", "weinreich-domaaki", "sil-bangladesh-bengali",
+    # Nagaraja's Korku aphya 'three' and phul 'flower' are apʰija and pʰul in Stahl 2021;
+    # Minegishi's own 1990 list of the same speaker writes akʰriñ, dʰon where the book has kh, dh.
+    "nagaraja-korku", "minegishi-santali",
+    # The archive's Korku (Girard) and Juang (Pinnow, Matson, Dasgupta) spell aspirates Ch; its Remo
+    # and Gutob have them only in Oriya loans.
+    "mla-korku", "mla-juang", "mla-remo",
+    # The Gtaʔ dictionary writes bho:l beside bʰo:l 'good'; the others have Ch in Indo-Aryan loans,
+    # and the Santali one buɽhi beside cʰitlikɑ (no stop + h across a boundary in either).
+    "munda-living", "santali-living",
     # sil-noira and sil-northern-dhule-bhils also write aspirates as Ch (and breathy stops as
     # Cɦ). They carry hand-added rules for exactly the sequences their lists attest, because
     # their frozen source packages require every profile rule to occur in the staged forms.
@@ -194,6 +203,12 @@ SCHWA = {
     "thakali", "western-tamang", "yamphu", "chhulung", "sil-adi", "sil-amri-karbi",
     "sil-bangladesh", "sil-meitei", "sil-lahul", "tagin-puroik", "kusunda-aaley-bodt",
     "kusunda-gipan", "kusunda-watters", "sil-kullu",
+    "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
+    "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
+    "minegishi-santali",  # Singhbhum Santali ə is a phoneme
+    "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
+    "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
+    "munda-living", "santali-living",  # Living Dictionaries: Gtaʔ, Hill Remo, Sora and Santali ə beside a
     "cfel-koda-api", "cfel-koda-print",  # Publisher IPA: Munda schwa retained as a distinct quality.
     "pinnow-munda", "pinnow-juang", "munda-proto-kherwarian", "zide-sora-juray",
     "bhattacharya-bonda", "bahl-korwa", "kharia-living", "sil-korku", "sil-ho", "sil-bhumij",
@@ -287,6 +302,8 @@ OVERRIDES["more-ipa"] = {"ɑ": "ā", **{c: c.lower() for c in "ABDFIKMNPSTU"}}
 OVERRIDES["sil-ho"] = {"|": "-"}
 OVERRIDES["selected-orissa"] = {"R": "ṛ"}   # the 2002 Orissa key: R is the retroflex flap
 OVERRIDES["dadra-varli"] = {"L": "ḷ"}
+# The Santali Living Dictionary writes the glide y and the affricate j (jɔ̃kʰ 'leech', tɑyom 'behind').
+OVERRIDES["santali-living"] = {"j": "j"}
 # Berger's Burushaski ċ is the retroflex affricate (Lorimer's c̣; ċhil 'water'), which the
 # profile already writes ʦ̣ for the few image-reviewed c̣ rows.
 OVERRIDES["berger"] = {"ċ": "ʦ̣", "ċh": "ʦ̣ʰ"}

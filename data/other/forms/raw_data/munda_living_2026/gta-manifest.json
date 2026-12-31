@@ -1,0 +1,25 @@
+{
+ "inputs": {
+  "gta-entries.jsonl.gz": "5ffba927d6b3282bfa8684c0eaa12768b5d14c455b31a0355da4537a0149bc0a",
+  "snapshot": "https://snapshots.livingdictionaries.app/dictionaries/gta.db.gz",
+  "snapshot_sha256_prefix": "207e18ef"
+ },
+ "installed_rows": 6286,
+ "record_status": {
+  "ingested": 6032,
+  "no gloss": 136,
+  "repeat": 142,
+  "sentence": 68
+ },
+ "rows_by_language": {
+  "gt": 6286
+ },
+ "rows_by_source": {
+  "living-gta2026": 6286
+ },
+ "sample_seed": 6378,
+ "source_records": 6378,
+ "stem": "20261231-gta-living",
+ "uncertain_rows": 97,
+ "variant_rows": 254
+}
