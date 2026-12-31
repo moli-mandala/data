@@ -1753,7 +1753,7 @@ these languages has a row in each. Another 937 rows are the Persian and Arabic w
 sources.
 
 All links are the book's own: 20,966 rows are variants, 4,154 compounds or derivatives, and 1,458 loanwords.
-The book gives a number of Turner's *Comparative Dictionary* only once; 28,254 words were linked to it
+The book gives a number of Turner's *Comparative Dictionary* only once; 28,256 words were linked to it
 afterwards (see [Origins for the new dictionaries](#origins-for-the-dictionaries-added-on-31-december-2026)).
 3,411 idioms, phrases and word fragments are in the audit only.
 
@@ -1781,8 +1781,8 @@ them are borrowed, because one of the two books says so. Regenerate with `make i
 Seven dictionaries added on this day do not say to which entry of Turner's *Comparative Dictionary* (CDIAL)
 their words belong, so most of the words came in without an origin. Every such word was compared, by sound and
 meaning, with the headwords of CDIAL, with all words that already stood under them and with Platts's *Dictionary
-of Urdu, Classical Hindi, and English*, and the proposals were read source by source. 34,048 words now have an origin:
-28,254 of the *Dictionary of Bhakti*, 1,997 of Sen's Bengali, 1,361 of Turner's Nepali, 1,338 of Sircar's
+of Urdu, Classical Hindi, and English*, and the proposals were read source by source. 34,050 words now have an origin:
+28,256 of the *Dictionary of Bhakti*, 1,997 of Sen's Bengali, 1,361 of Turner's Nepali, 1,338 of Sircar's
 glossary, 601 of Raverty's Pashto, 331 of Macalister's Jaipuri and 166 of Maniku's Dhivehi. The rows are in the
 etymology sidecars.
 

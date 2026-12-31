@@ -90,7 +90,7 @@ one language only.
   text.
 - `Etymology` holds the bracket, with its abbreviations written out.
 - The dictionary cites Turner's *Comparative Dictionary* by number once (kandha, 2720), and that is the only
-  link that the importer makes to it. 28,254 more words were linked afterwards, in the etymology sidecar; see
+  link that the importer makes to it. 28,256 more words were linked afterwards, in the etymology sidecar; see
   the [review](../../../../../source_checklists/20261231-origins-review.md).
 
 **Keys** are positions: `callewaert2009:p0039:c1:e04` is the fourth entry that begins in column 1 of PDF page

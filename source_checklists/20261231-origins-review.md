@@ -1,12 +1,12 @@
 # Origins for the dictionaries added on 31 December 2026
 
 Seven Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
-Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 34,048 of
+Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 34,050 of
 their unlinked words an origin. The rows are in the etymology sidecars `data/other/forms/etymologies/<source>.csv`.
 
 | source | words | inherited | borrowed | derived | compounds | corrected |
 |---|---:|---:|---:|---:|---:|---:|
-| `20261231-callewaert-bhakti` | 28,254 | 16,676 | 7,921 | 243 | 3,414 | |
+| `20261231-callewaert-bhakti` | 28,256 | 16,672 | 7,927 | 243 | 3,414 | |
 | `20261231-sen-bengali` | 1,997 | 1,396 | 169 | 202 | 45 | 185 |
 | `20261231-turner-nepali` | 1,361 | 457 | 296 | 441 | 167 | |
 | `20261231-sircar-ieg` | 1,338 | 813 | 24 | 30 | 471 | |
@@ -37,11 +37,10 @@ were, except the 187 corrected ones and two in the Nepali importer's `editorial.
    whose base alone has an entry have a `derived` link.
 
 Sircar's Sanskrit words that are CDIAL headwords are `reflex`, as with the other Sanskrit sources. Pashto is
-Iranian, so an Indo-Aryan word there is always `borrowed`. 211 words are `uncertain`: 120 Nepali (mostly
-Turner's own "cf." and "perhaps"), 47 in the *Dictionary of Bhakti*, 33 Pashto, 10 of Sircar's and one of
-Maniku's. The 47 are forms of seven words on whose origin the dictionaries disagree: *kāni* 'respect',
-*lauṭi* 'to return', *kahā̃* 'where', *lekʰai* 'to consider', *kʰeha* 'dust', *ceṭaka* 'magic' and *lesi* 'to
-light a lamp'.
+Iranian, so an Indo-Aryan word there is always `borrowed`. 207 words are `uncertain`: 120 Nepali (mostly
+Turner's own "cf." and "perhaps"), 43 in the *Dictionary of Bhakti*, 33 Pashto, 10 of Sircar's and one of
+Maniku's. The 43 are forms of six words on whose origin the dictionaries disagree: *kāni* 'respect',
+*lauṭi* 'to return', *kahā̃* 'where', *lekʰai* 'to consider', *kʰeha* 'dust' and *lesi* 'to light a lamp'.
 
 ## Corrected links
 
