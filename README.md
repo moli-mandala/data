@@ -272,6 +272,11 @@ form, citation, and four obsolete DEDR slots for which no defensible head is ava
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
 The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
 
+Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
+but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
+words that it does apply to were read one by one and are `borrowed` rows in `data/cdial/etymologies.csv`,
+quoting Turner; `Status=uncertain` marks those that he questions ("← H.?", "prob. ← Sk.").
+
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
 legacy numbers require an explicit reviewed row in `data/cross-family-comparison-overrides.csv`.
@@ -1297,6 +1302,21 @@ See [the ingestion review](source_checklists/20260911-nirmaan-mewari-review.md) 
 transcription decisions, focused validation, pre-existing dialect-test failures, rights status,
 unresolved cases and reproducible commands.
 
+### Macalister's dictionary of the dialects of Jaipur State (1898)
+
+`data/other/forms/20261231-macalister-jaipuri.csv` has 1,915 rows from the 1,905 entries of George
+Macalister's *Dictionary of the Dialects Spoken in the State of Jeypore*. The text comes from the
+Digital South Asia Library's edition, used with permission via the SARVA project. Every headword was
+compared with the page images: 91 were mistyped and are corrected, and one is blotted in the print
+and held. The dialect labels become 13 registered dialects under Dhundari, Shekhawati, Mewati,
+Mewari and Braj, after the *Linguistic Survey of India*. The Devanagari spelling is kept in
+`Native`; `Form` leaves out the inherent vowels that are not spoken. The source gives no
+etymologies. 149 rows were linked to a CDIAL entry by hand, eight of them as loans, and the audit
+lists the candidates that were not accepted. Regenerate with
+`make ingest SOURCE=20261231-macalister-jaipuri`. The
+[package notes](data/other/forms/raw_data/macalister_jaipuri_1898/README.md) describe the
+corrections, the spelling rule, the links and the reviews.
+
 ## Seligmann and Seligmann's Vedda vocabulary (1911)
 
 `data/other/forms/20260911-seligmann-vedda.csv` installs 502 lexical forms from all
@@ -1526,6 +1546,31 @@ heads, remaining auxiliary reference identities and printed-supplement reconcili
 open. The full CLDF build and full suite are deferred under the workspace resource
 policy; no browser refresh is included. See the [source package](data/other/forms/raw_data/sheth_2026/README.md)
 and [integration review](source_checklists/20260914-sheth-review.md).
+
+## Callewaert's *Dictionary of Bhakti* (31 December 2026)
+
+`data/other/forms/20261231-callewaert-bhakti.csv` holds the whole of Winand Callewaert's *Dictionary of
+Bhakti* (3 volumes, 2009): 63,992 rows from 28,595 entries. The source is the author's typeset PDF, as
+archive.org has it. Its Hindi is in the old font Pavitri, which the importer decodes, so no OCR is involved.
+Rebuild with `make ingest SOURCE=20261231-callewaert-bhakti`.
+
+The book does not say which language a word is in, only which texts it is quoted from. Words from the
+*Rāmacaritamānasa* and the *Padmāvata* are filed under Old Awadhi (17,056 rows), those from seven Kṛṣṇa
+poets under Braj (13,306), those from four songs of Kevalarāma under Old Punjabi (114), and all others, among
+them Kabīr, Dādū and the Ādi Granth, under Old Hindi (32,579). A form that is quoted from texts in two of
+these languages has a row in each. Another 937 rows are the Persian and Arabic words that the book names as
+sources.
+
+All links are the book's own: 20,966 rows are variants, 4,154 compounds or derivatives, and 1,458 loanwords.
+The book gives a number of Turner's *Comparative Dictionary* only once, and no other word has been linked to
+it. 3,411 idioms, phrases and word fragments are in the audit only.
+
+Citations give the page of the PDF, as in `callewaert2009[PDF p. 39, col. 1]`, because its page numbers differ
+from those of the printed book. The book is © the author with all rights reserved, and no licence comes with
+the PDF. This repository has the headwords, short definitions and places of the quotations, but not the
+quotations or the PDF. See the
+[source package](data/other/forms/raw_data/callewaert_bhakti_2009/README.md) and the
+[review](source_checklists/20261231-callewaert-bhakti.md).
 
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 
