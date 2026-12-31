@@ -6,7 +6,7 @@ sources, the main one first.  ``Origin`` is ``loan``, ``uncertain loan``, ``part
 of which the donor covers only one word; it gets no link) or ``unknown``.  ``Basis`` says who names the
 donor: the ``word`` stands in the source's own remark, the remark names only the ``language``, or the
 origin was proposed in ``Jambu`` from form and meaning.  ``Donor`` is an entry of the database, the key
-of a word in Platts's or Molesworth's dictionary, or ``new:…`` for a word that no source in Jambu has.
+of a word in Molesworth's or Platts's dictionary, or ``new:…`` for a word that no source in Jambu has.
 
     python3 data/other/forms/raw_data/nihali_links_2026/build_links.py [--install]
 
@@ -23,6 +23,7 @@ import csv
 import re
 import sys
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,6 +39,8 @@ DATABASE = ["20260817-mundlay-nihali", "20260817-nagaraja-nihali-wiktionary",
             "20260817-nihali-database-bhattacharya", "20260817-nihali-database-konow"]
 STEMS = [*DATABASE, "20260829-sil-noira", "20261231-mohan-nihali"]
 PARAMS = ROOT / "data/other/params/20260901-nihali-provisional.csv"
+# Dictionaries that are sources of Jambu themselves: a donor from one of them is its own word there.
+DICTIONARIES = ["20261231-molesworth-marathi"]
 # Donor records of 2026-09-01 that words of other languages lead to as well.  They keep their permanent
 # IDs, and a Nihali word with the same donor leads to them too.
 KEPT = {
@@ -49,8 +52,6 @@ KEPT = {
                         "platts1884[p. 387]"],
     "f_7ml5fdgjgadxu": ["platts1884:p0983:e012", "H", "mālik", "possessor, owner, master, lord", "platts1884[p. 983]"],
     "f_4bfd26dpljlzy": ["new:H:bhedra", "H", "bhedra", "tomato", SOURCE],
-    "f_6yp345n5tcerc": ["molesworth1857:p828:e32", "M", "sarkār", "government of a state", "molesworth1857[p. 828]"],
-    "f_wppiummj7wltc": ["molesworth1857:p563:e12", "M", "badak", "duck or teal", "molesworth1857[p. 563]"],
     "f_n4k6ek3nveppo": ["new:Eng:doctor", "Eng", "doctor", "doctor", SOURCE],
     "f_j3jiehdg5zrla": ["platts1884:ḵẖūb", "H", "ḵẖūb", "much, very", "platts1884[s.v. ḵẖūb]"],
 }
@@ -95,19 +96,29 @@ def donor_record(word: dict) -> tuple[str, list[str]]:
     return name, [name, language, form, word["Donor_Gloss"], source]
 
 
+@lru_cache(maxsize=1)
 def prepare():
     """The links by source, the donor records and the origin of every record."""
     words = read_words()
-    rows, ids = {}, {}
+    rows, ids, own = {}, {}, {}
     registered = {line["Source_Key"]: line["Form_ID"] for line in csv.DictReader(
         (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline=""))
-        if line["Status"] == "active" and line["Language_ID"] == "Ni" and line["Source_Key"]}
+        if line["Status"] == "active" and line["Language_ID"] in ("Ni", "M") and line["Source_Key"]}
+
+    def identity(key: str, stem: str, number: int) -> str:
+        # A source that no release has yet: the ID that the build will give the row.
+        return registered.get(key) or mint_id(fingerprint({}, key), f"{stem}-{number}", set())
+
     for stem in STEMS:
         for number, row in enumerate(read(FORMS / f"{stem}.csv")):
             if row[0] == "Ni":
                 rows[row[10]] = (stem, number, row)
-                # A source that no release has yet: the ID that the build will give the row.
-                ids[row[10]] = registered.get(row[10]) or mint_id(fingerprint({}, row[10]), f"{stem}-{number}", set())
+                ids[row[10]] = identity(row[10], stem, number)
+    donor_keys = {word["Donor"] for word in words}
+    for stem in DICTIONARIES:
+        for number, row in enumerate(read(FORMS / f"{stem}.csv")):
+            if row[10] in donor_keys:
+                own[row[10]] = (identity(row[10], stem, number), row[2])
     word_of = {key: word for word in words for key in word["Records"]}
     if len(word_of) != sum(len(word["Records"]) for word in words):
         raise ValueError("words.tsv: a record stands with two words")
@@ -128,7 +139,11 @@ def prepare():
         alone = [key for key in word["Records"] if not rows[key][2][11]]
         if word["Origin"] in ("loan", "uncertain loan"):
             donor = word["Donor"]
-            if not re.fullmatch(r"f_\w+|d?\d+\S*", donor):
+            if donor in own:
+                donor, form = own[donor]
+                if form != word["Donor_Form"]:
+                    raise ValueError(f"words.tsv: {word['Donor']} is {form}, not {word['Donor_Form']}")
+            elif not re.fullmatch(r"f_\w+|d?\d+\S*", donor):
                 donor, line = donor_record(word)
                 if donors.setdefault(donor, line) != line:
                     raise ValueError(f"words.tsv describes {word['Donor']} in two ways")
