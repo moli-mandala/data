@@ -1,0 +1,27 @@
+"""Survey words that keep a sound which inherited words have lost are loans from Sanskrit."""
+import csv
+from pathlib import Path
+
+SIDECARS = Path(__file__).parents[1] / "data/other/forms/etymologies"
+MARK = "Loan from Sanskrit, not inherited: the word keeps "
+
+
+def survey_loans():
+    rows = []
+    for path in sorted(SIDECARS.glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as handle:
+            rows += [row for row in csv.DictReader(handle) if MARK in row["Notes"]]
+    return rows
+
+
+def test_survey_loans_are_borrowed_from_one_entry():
+    rows = survey_loans()
+    assert len({row["Form_ID"] for row in rows}) == len(rows) >= 850
+    for row in rows:
+        assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "accepted"), row
+
+
+def test_reviewed_examples():
+    etymon = {row["Form_ID"]: row["Etymon_ID"] for row in survey_loans()}
+    assert etymon["f_3l63l26erjvwi"] == "6943"  # Bundeli nadī 'river', not the inherited naī
+    assert etymon["f_66hvf5l5gxctq"] == "6943"  # Mewari nadī
