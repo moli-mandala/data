@@ -535,3 +535,22 @@ def test_a_published_positional_address_keeps_naming_its_word():
     published = {"0-10": "f_scent", "0-11": "f_place", "0-12": "f_gone"}
     mapping = {"0-10": "f_today", "0-11": "f_scent", "0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
     assert new_aliases(mapping, published) == {"0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
+
+
+def test_a_respelled_word_keeps_its_id():
+    import pytest
+
+    mapping, registry = assign_ids([form("0-10", "accī˅", gloss="flame"), form("0-11", "acci", gloss="eye")], [])
+    respellings = [{"Form_ID": mapping["0-10"], "Original": "accī", "Reason": "printed so"}]
+    after = [
+        form("0-10", "acci", gloss="flame"), form("0-11", "accī", gloss="flame"), form("0-12", "acci", gloss="eye"),
+    ]
+    remapped, registry = assign_ids(after, registry, None, respellings)
+    assert remapped["0-11"] == mapping["0-10"]
+    assert remapped["0-12"] == mapping["0-11"]
+    assert remapped["0-10"] not in mapping.values()
+    # The next build finds the new spelling in the registry and needs no help.
+    assert assign_ids(after, registry, None, respellings)[0] == remapped
+    # A list entry that names no generated word stops the build.
+    with pytest.raises(ValueError, match="matches 0 generated rows"):
+        assign_ids(after, registry, None, [{"Form_ID": mapping["0-10"], "Original": "accu", "Reason": ""}])

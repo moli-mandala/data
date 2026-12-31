@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parent
 FORMS = ROOT / "cldf/forms.csv"
 REGISTRY = ROOT / "data/form-identities.csv"
 ALIASES = ROOT / "cldf/form-id-aliases.csv"
+# Words whose source spelling was corrected (Form_ID, the new Original, Reason): they keep their ID.
+RESPELLINGS = ROOT / "data/form-respellings.csv"
 # Curated etymology decisions live in per-source sidecars (see etymology_assignments.py); a single
 # overlay file is still accepted through --assignments for tests and one-off tools.
 SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
@@ -251,8 +253,44 @@ def settle_unchanged_records(
     return fingerprints, settled
 
 
+def settle_respelled_records(
+    forms: list[dict[str, str]], registry: list[dict[str, str]], respellings: list[dict[str, str]],
+    settled: dict[str, dict[str, str]],
+) -> None:
+    """Give each word on the reviewed respelling list its old identity under its new spelling."""
+    pending = {}
+    by_form_id = {row["Form_ID"]: row for row in registry}
+    for respelling in respellings:
+        identity = by_form_id.get(respelling["Form_ID"])
+        # Nothing is left to do once the registry holds the new spelling.
+        if (
+            identity and identity.get("Status") == "active"
+            and normalized(identity["Original"]) != normalized(respelling["Original"])
+        ):
+            pending[identity["Form_ID"]] = (
+                primary_source(identity["Source"]), normalized(identity["Language_ID"]),
+                normalized(respelling["Original"]), normalized(identity["Gloss"]),
+            )
+    if not pending:
+        return
+    wanted = set(pending.values())
+    rows: dict[tuple[str, ...], list[str]] = defaultdict(list)
+    for row in forms:
+        key = (
+            primary_source(row.get("Source", "")), normalized(row.get("Language_ID", "")),
+            normalized(row.get("Original", "") or row.get("Form", "")), normalized(row.get("Gloss", "")),
+        )
+        if key in wanted and row["ID"] not in settled:
+            rows[key].append(row["ID"])
+    for form_id, key in pending.items():
+        if len(rows[key]) != 1:
+            raise ValueError(f"respelled form {form_id} matches {len(rows[key])} generated rows: {key}")
+        settled[rows[key][0]] = by_form_id[form_id]
+
+
 def assign_ids(
-    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str] | None = None
+    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str] | None = None,
+    respellings: list[dict[str, str]] | None = None,
 ) -> tuple[dict[str, str], list[dict[str, str]]]:
     source_keys = source_keys or {}
     by_form_id = {row["Form_ID"]: row for row in registry if row.get("Form_ID")}
@@ -286,6 +324,7 @@ def assign_ids(
     mapping: dict[str, str] = {}
     snapshots: dict[str, dict[str, str]] = {}
     fingerprints, settled = settle_unchanged_records(forms, registry, source_keys)
+    settle_respelled_records(forms, registry, respellings or [], settled)
     reserved = {identity["Form_ID"] for identity in settled.values()}
 
     for row in forms:
@@ -709,7 +748,8 @@ def main() -> None:
         for row in source_key_rows
         if row.get("Legacy_ID") and row.get("Source_Key")
     }
-    mapping, next_registry = assign_ids(forms, registry, source_keys)
+    _, respellings = read_rows(RESPELLINGS)
+    mapping, next_registry = assign_ids(forms, registry, source_keys, [] if args.fresh else respellings)
 
     _, old_aliases = read_rows(args.aliases)
     if args.fresh:

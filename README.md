@@ -85,7 +85,8 @@ application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs ea
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
-`cldf/form-id-aliases.csv`. Manual etymology links are stored next to the source they annotate,
+`cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
+`data/form-respellings.csv` lists the ID with the new spelling. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
