@@ -168,7 +168,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   Aryaman has accepted them there (`Decision`). `reconstructions.py install` then writes them into a
   source of their own and links their words. Never add one to a published source; `Decision` holds
   only what Aryaman answered. `unify_cldf.py` heads the entry with an accepted form and keeps a
-  published one below it as a variant (Aryaman's decision, 2026-12-31).
+  published one below it as a variant (Aryaman's decision, 2026-12-31). In `dravidian.csv` a row of
+  the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
