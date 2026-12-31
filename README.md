@@ -1288,8 +1288,9 @@ source has been built, `link.py` finds its links too; the package README says ho
 Rau's form does not explain the words. `munda.csv` has one row for each, with the languages that follow
 the sound laws and those that do not, and `munda-words.csv` the words that would hang on them. Only a
 form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
-`jambu-reconstruction` and the source `jambu2026munda`; a published form stays the headword of its entry.
-After a decision, run `uv run python reconstructions.py install`. See the README there.
+`jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
+on, and a published form stays below it as a variant. After a decision, run
+`uv run python reconstructions.py install`. See the README there.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`

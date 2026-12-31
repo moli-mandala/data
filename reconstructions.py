@@ -10,14 +10,15 @@ A proposal has no effect until Aryaman Arora has accepted it (``accepted`` in th
 
 ``install`` writes
 
-* the accepted forms, as the source ``data/other/forms/<stem>.csv`` with its settings, and the entries of accepted
-  new sets in ``data/other/params/<stem>.csv``.  While nothing is accepted, these files do not exist;
+* the accepted forms, as the source ``data/other/forms/<stem>.csv`` with its settings, the entries of accepted new
+  sets in ``data/other/params/<stem>.csv``, and what each form rests on, which its entry shows, in
+  ``data/other/entry_texts/<stem>.csv``.  While nothing is accepted, these files do not exist;
 * the links of the words, in the etymology sidecars of their own sources.  A link to an entry that Jambu has anyway
   does not depend on a proposal.  A link to a new set waits until the set is accepted;
 * a line in ``data/form-respellings.csv`` for each entry that gets a new headword, so that it keeps its address.
 
-A published form stays the headword of its entry, with Jambu's own form below it as a variant.  Where an entry had only a
-cited word at its head, ``select_own_headwords`` puts the accepted form in its place during the build.
+An accepted form heads its entry; ``select_own_headwords`` puts it there during the build.  A published form stays below
+it as a variant, with its own source.  A cited word, which is no reconstruction, gives way.
 """
 
 from __future__ import annotations
@@ -34,10 +35,12 @@ ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / "data/reconstructions"
 FORMS = ROOT / "data/other/forms"
 PARAMS = ROOT / "data/other/params"
+TEXTS = ROOT / "data/other/entry_texts"
 REGISTRY = ROOT / "data/form-identities.csv"
 RESPELLINGS = ROOT / "data/form-respellings.csv"
 LANGUAGES = ROOT / "cldf/languages.csv"
 OWN_TAG = "jambu-reconstruction"
+TEXT_POSITION = 1  # below what Rau's entry says itself
 KINDS = {"published", "none", "new"}
 DECISIONS = {"", "accepted", "rejected"}
 
@@ -96,11 +99,12 @@ def entries() -> dict[str, dict]:
 
 
 def select_own_headwords(params: list[dict], forms_by_param: dict[str, list[dict]]) -> set[str]:
-    """Head an entry that had no reconstruction with Jambu's own accepted one.
+    """Head each entry that has an accepted reconstruction of Jambu's own with that form.
 
-    A published reconstruction stays the headword.  Only a blank head, or a cited word with the tag
-    ``not-reconstructed``, gives way; its sources stay with the entry.  Changes ``params`` in place and returns the
-    IDs of the rows for the cited words, which the entry no longer needs.
+    A published form keeps its row, which makes it a variant below the new headword.  The entry goes on naming the
+    source of the old one first, because the set is from there, and keeps its other tags (``verb``).  Changes ``params``
+    and the row of the own form in place and returns the IDs of the rows for cited words (tag ``not-reconstructed``),
+    which the entry no longer needs.
     """
     def tags(row: dict) -> list[str]:
         return (row.get("Tags") or "").split()
@@ -112,14 +116,16 @@ def select_own_headwords(params: list[dict], forms_by_param: dict[str, list[dict
     for entry in params:
         rows = [r for r in forms_by_param.get(entry["ID"], ()) if r["Language_ID"] == entry["Language_ID"]]
         own = next((r for r in rows if OWN_TAG in tags(r)), None)
-        if own is None:
+        if own is None or same(own["Form"], entry["Name"]):
             continue
-        heads = [r for r in rows if r is not own and same(r["Form"], entry["Name"])]
-        if entry["Name"].strip() and not any("not-reconstructed" in tags(r) for r in heads):
-            continue
+        heads = [r for r in rows if same(r["Form"], entry["Name"])]
+        if entry["Name"].strip() and not heads:
+            raise ValueError(f"{entry['ID']}: {entry['Name']} has no row of its own and would be lost below {own['Form']}")
+        sources = [entry.get("Source", "") or ";".join(r["Source"] for r in heads), own["Source"]]
         entry["Name"] = own["Form"]
-        entry["Source"] = ";".join(dict.fromkeys(filter(None, (entry.get("Source", ""), own["Source"]))))
-        replaced.update(r["ID"] for r in heads)
+        entry["Source"] = ";".join(dict.fromkeys(filter(None, sources)))
+        own["Tags"] = " ".join(dict.fromkeys(tag for r in (*heads, own) for tag in tags(r) if tag != "not-reconstructed"))
+        replaced.update(r["ID"] for r in heads if "not-reconstructed" in tags(r))
     return replaced
 
 
@@ -136,8 +142,9 @@ def listed(codes: str, names: dict[str, str]) -> str:
 
 
 def note(row: dict, names: dict[str, str]) -> str:
-    """What the form rests on, in a sentence or two."""
-    parts = [f"Regular in {listed(row['Regular'], names)}" + (
+    """What the form rests on, in a few sentences.  Its entry shows them."""
+    parts = [f"{row['Form']} is Jambu’s own form" + (f", in place of {row['Head']}." if row["Kind"] == "published" else ".")]
+    parts += [f"Regular in {listed(row['Regular'], names)}" + (
         f", but not in {listed(row['Irregular'], names)}." if row["Irregular"] else ".")] if row["Regular"] else []
     parts.append(row["Reason"])
     if row["Alternatives"]:
@@ -151,11 +158,11 @@ def accepted(family: Family) -> list[dict]:
     return [row for row in proposals(family) if row["Decision"] == "accepted"]
 
 
-def form_rows(family: Family, names: dict[str, str]) -> list[list[str]]:
+def form_rows(family: Family) -> list[list[str]]:
     rows = []
     for row in accepted(family):
         key = row["ID"] if row["Kind"] == "new" else f"jambu-{row['ID']}"
-        rows.append([row["Language_ID"], row["ID"], row["Form"], row["Gloss"], "", "", note(row, names),
+        rows.append([row["Language_ID"], row["ID"], row["Form"], row["Gloss"], "", "", "",
                      family.source, "", "", key, "", "", "", OWN_TAG])
     return rows
 
@@ -165,8 +172,15 @@ def entry_rows(family: Family) -> list[list[str]]:
             for row in accepted(family) if row["Kind"] == "new"]
 
 
+def text_rows(family: Family, names: dict[str, str]) -> list[list[str]]:
+    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names), family.source] for row in accepted(family)]
+    return [["Form_ID", "Position", "Kind", "Format", "Content", "Source"], *rows] if rows else []
+
+
 SETTINGS = """file: {stem}.csv
 defaults:
+  transcription:
+    convert: false
   identity:
     legacy_ids: stem
     append_order: {order}
@@ -204,8 +218,9 @@ def link_rows(family: Family, names: dict[str, str]) -> list[dict]:
 
 def respelling_rows(family: Family) -> list[dict]:
     return [{"Form_ID": entries()[row["ID"]]["Form_ID"], "Original": row["Form"],
-             "Reason": f"{family.mark}own reconstruction in place of the cited word {row['Head']}"}
-            for row in accepted(family) if row["Kind"] == "none"]
+             "Reason": f"{family.mark}own reconstruction in place of the "
+                      f"{'published form' if row['Kind'] == 'published' else 'cited word'} {row['Head']}"}
+            for row in accepted(family) if row["Kind"] != "new"]
 
 
 def csv_text(rows: list[list[str]]) -> str:
@@ -217,11 +232,12 @@ def csv_text(rows: list[list[str]]) -> str:
 
 def source_files(family: Family, names: dict[str, str]) -> dict[Path, str | None]:
     """The text of each file of the source; None for a file that must not exist."""
-    forms, entries = form_rows(family, names), entry_rows(family)
+    forms, entries, texts = form_rows(family), entry_rows(family), text_rows(family, names)
     settings = SETTINGS.format(stem=family.stem, order=family.order, name=family.name, source=family.source)
     return {FORMS / f"{family.stem}.csv": csv_text(forms) if forms else None,
             FORMS / f"{family.stem}.yaml": settings if forms else None,
-            PARAMS / f"{family.stem}.csv": csv_text(entries) if entries else None}
+            PARAMS / f"{family.stem}.csv": csv_text(entries) if entries else None,
+            TEXTS / f"{family.stem}.csv": csv_text(texts) if texts else None}
 
 
 def sidecar_rows(family: Family, names: dict[str, str]) -> tuple[list, list[str]]:

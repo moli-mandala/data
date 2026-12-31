@@ -58,10 +58,16 @@ def test_an_accepted_form_is_marked_as_jambus_own(decided):
     forms = list(csv.reader(R.source_files(MUNDA, names)[R.FORMS / f"{MUNDA.stem}.csv"].splitlines()))
     assert {tuple(row[i] for i in (0, 1, 2, 7, 14)) for row in forms} == {
         ("PMu", row["ID"], row["Form"], "jambu2026munda", "jambu-reconstruction") for row in chosen.values()}
-    assert all(len(row) == 15 and row[6] for row in forms)
-    # only the new set needs an entry, only the cited word gives up the headword
+    assert all(len(row) == 15 for row in forms)
+    # only the new set needs an entry; the other two entries get a new headword and keep their address
     assert [row[:3] for row in R.entry_rows(MUNDA)] == [[chosen["new"]["ID"], "PMu", chosen["new"]["Form"]]]
-    assert [row["Original"] for row in R.respelling_rows(MUNDA)] == [chosen["none"]["Form"]]
+    assert {row["Original"] for row in R.respelling_rows(MUNDA)} == {chosen[kind]["Form"] for kind in ("published", "none")}
+    # each entry says what its form rests on, and which published form it replaces
+    texts = {row[0]: row[4] for row in R.text_rows(MUNDA, names)[1:]}
+    assert set(texts) == {row["ID"] for row in chosen.values()}
+    for row in chosen.values():
+        assert texts[row["ID"]].startswith(f"{row['Form']} is Jambu’s own form") and row["Reason"] in texts[row["ID"]]
+    assert f"in place of {chosen['published']['Head']}." in texts[chosen["published"]["ID"]]
     linked = {link["Etymon_ID"] for link in R.link_rows(MUNDA, names)}
     assert {i for i in linked if i.startswith("pmu-")} == {chosen["new"]["ID"]}
 
@@ -78,18 +84,30 @@ def build_row(ident, form, tags="", source="", language="PMu"):
     return {"ID": ident, "Language_ID": language, "Form": form, "Tags": tags, "Source": source}
 
 
-@pytest.mark.parametrize("head, head_tags, expected, dropped", [
-    ("*siiˀ", "", "*siiˀ", set()),                            # a published form stays
-    ("kaʔ", "not-reconstructed", "*aˀk", {"head"}),           # a cited word gives way
-    ("", "", "*aˀk", set()),                                  # so does a blank
+@pytest.mark.parametrize("head, head_tags, entry_source, sources, own_tags, dropped", [
+    # a published form stays below, with its row
+    ("*siiˀ", "verb", "", "rau;jambu2026munda", "verb jambu-reconstruction", set()),
+    # a cited word gives way
+    ("kaʔ", "not-reconstructed", "pinnow1959versuch[set V6]", "pinnow1959versuch[set V6];jambu2026munda",
+     "jambu-reconstruction", {"head"}),
+    # so does a blank
+    ("", "", "", "jambu2026munda", "jambu-reconstruction", set()),
 ])
-def test_which_form_heads_the_entry(head, head_tags, expected, dropped):
-    entry = {"ID": "e", "Language_ID": "PMu", "Name": head, "Source": "pinnow1959versuch[set V6]"}
-    rows = [build_row("head", head, head_tags)] if head else []
+def test_an_accepted_form_heads_its_entry(head, head_tags, entry_source, sources, own_tags, dropped):
+    entry = {"ID": "e", "Language_ID": "PMu", "Name": head, "Source": entry_source}
+    rows = [build_row("head", head, head_tags, "rau")] if head else []
     rows += [build_row("own", "*aˀk", R.OWN_TAG, "jambu2026munda"), build_row("word", "ak'", language="sa")]
     assert R.select_own_headwords([entry], {"e": rows}) == dropped
-    assert entry["Name"] == expected
-    assert ("jambu2026munda" in entry["Source"]) == (expected == "*aˀk")
+    assert (entry["Name"], entry["Source"]) == ("*aˀk", sources)
+    assert next(row["Tags"] for row in rows if row["ID"] == "own") == own_tags
+    # a second run finds nothing to do
+    assert R.select_own_headwords([entry], {"e": rows}) == set()
+
+
+def test_a_published_form_without_a_row_of_its_own_is_not_lost():
+    entry = {"ID": "e", "Language_ID": "PMu", "Name": "*siiˀ", "Source": "rau"}
+    with pytest.raises(ValueError, match="would be lost"):
+        R.select_own_headwords([entry], {"e": [build_row("own", "*siˀ", R.OWN_TAG, "jambu2026munda")]})
 
 
 def test_an_entry_without_an_own_form_is_left_alone():
