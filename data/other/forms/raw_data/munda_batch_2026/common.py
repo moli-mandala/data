@@ -71,6 +71,16 @@ def split_top_level(text: str, separators: str) -> list[str]:
     return [piece.strip() for piece in pieces if piece.strip()]
 
 
+def optional(form: str) -> list[str]:
+    """``aleŋ(ga)`` stands for aleŋga and aleŋ; the longer spelling comes first."""
+    match = re.search(r"\(([^()]*)\)", form)
+    if not match:
+        return [squeeze(form)]
+    before, after = form[: match.start()], form[match.end():]
+    readings = [item for part in (before + match.group(1) + after, before + after) for item in optional(part)]
+    return list(dict.fromkeys(readings))
+
+
 def check_rows(rows: list[list[str]], audit: list[dict]) -> None:
     keys = [item[10] for item in rows]
     if len(keys) != len(set(keys)):

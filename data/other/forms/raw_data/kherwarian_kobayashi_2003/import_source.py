@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[4]), str(HERE.parent / "munda_batch_2026")]
 
-from common import arguments, finish, row, sha256, split_top_level  # noqa: E402
+from common import arguments, finish, optional, row, sha256, split_top_level  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 STEM = "20261231-kobayashi-kherwarian"
@@ -49,7 +49,7 @@ PAGES = {
     "sa": {359: 0, 360: 47, 361: 97, 362: 146, 363: 194, 364: 239},
 }
 WRITTEN = "Written by the speaker on the questionnaire but not recorded."
-PARTLY = "The bracketed part was written by the speaker but not heard in the recording."
+PARTLY = "Printed {}: the speaker wrote the bracketed part, but it was not heard in the recording."
 
 
 def read(name: str) -> list[dict]:
@@ -62,13 +62,13 @@ def page(language: str, index: int) -> int:
 
 
 def answers(cell: str) -> list[tuple[str, str]]:
-    """The comma-separated answers of one cell with the note each needs."""
+    """The comma-separated answers of one cell, each with the note it needs."""
     found = []
     for piece in split_top_level(cell, ","):
         if piece.startswith("(") and piece.endswith(")") and piece.count("(") == 1:
             found += [(form, WRITTEN) for form in split_top_level(piece[1:-1], ",")]
         else:
-            found.append((piece, PARTLY if "(" in piece else ""))
+            found.append((piece, PARTLY.format(piece) if "(" in piece else ""))
     return found
 
 
@@ -93,13 +93,15 @@ def prepare() -> tuple[list[list[str]], list[dict]]:
             hindi = f"Hindi prompt: {prompt['hindi']}." if prompt["hindi"] else ""
             for position, (form, note) in enumerate(answers(cell), 1):
                 key = record + (f":answer:{position}" if position > 1 else "")
-                query = "?" in form
-                rows.append(row(
-                    language, form, prompt["prompt"],
-                    f"{SOURCE}[p. {page(language, index)}, item {number}, speaker {speaker}]", key,
-                    notes=" ".join(filter(None, [hindi, note])),
-                    tags=[tag, "uncertain" if query else ""]))
-                entry["keys"].append(key)
+                written, *heard = optional(form)
+                readings = [(heard[0], key, ""), (written, f"{key}:written", key)] if heard else [(form, key, "")]
+                for reading, reading_key, base in readings:
+                    rows.append(row(
+                        language, reading, prompt["prompt"],
+                        f"{SOURCE}[p. {page(language, index)}, item {number}, speaker {speaker}]", reading_key,
+                        notes=" ".join(filter(None, [hindi, note])), variant_of=base,
+                        tags=[tag, "uncertain" if "?" in form else ""]))
+                    entry["keys"].append(reading_key)
     return rows, audit
 
 

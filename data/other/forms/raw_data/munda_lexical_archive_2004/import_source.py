@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[4]), str(HERE.parent / "munda_batch_2026")]
 
-from common import arguments, finish, row, sha256, split_top_level  # noqa: E402
+from common import arguments, finish, optional, row, sha256, split_top_level  # noqa: E402
 
 PDF_SHA256 = "b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0"
 STEM = "20261231-donegan-stampe-{}"
@@ -86,7 +86,7 @@ PLACEHOLDERS = {"X", "x", "G", "g", "F", "di"}  # the archive's stand-ins for a 
 REPAIRS = {
     "gutob": {"{N. `a ^rope, a ^sling, a ^net'.": "{N} ``a ^rope, a ^sling, a ^net''.",
               "``^rectum. Cf. <mula>": "``^rectum''. Cf. <mula>", "<g[in]ir>. N}": "<g[in]ir> {N}",
-              "<zo~ki>. NB}": "<zo~ki> {NB}", "``^armpit. ??recte": "``^armpit''. ??recte"},
+              "<zo~ki>. NB}": "<zo~ki> {NB}", "o?~-Doi>": "o~?-Doi>", "``^armpit. ??recte": "``^armpit''. ??recte"},
     "juang": {"<ObLeb->M)": "<ObLeb->(M)", "``^courtyard [K], ^door [MP]. Cf.": "``^courtyard [K], ^door [MP]''. Cf.",
               "ripe ^fruit. *Kh.": "ripe ^fruit''. *Kh.", "ripe ^fruit [M]. *Kh.": "ripe ^fruit [M]''. *Kh.",
               "``^cooked'?. *H.": "``^cooked''?. *H.", " Syn. 0.": ""},
@@ -346,8 +346,10 @@ def expand(heads: list[dict]) -> list[dict]:
     for index, head in enumerate(heads):
         for side, form in enumerate(re.split(r"\s*\|\s*|(?<=-ge) = |(?<=[a-zA-Z]) = (?=\S+[-+ ][lr])", head["form"])):
             witness = head["witness"] or next((later["witness"] for later in heads[index:] if later["witness"]), "")
-            found.append({**head, "form": form, "witness": witness,
-                          "side": side if "|" in head["form"] else 1 if head["separator"] == "|" else 0})
+            place = side if "|" in head["form"] else 1 if head["separator"] == "|" else 0
+            readings = optional(form.replace("(-)", "-"))  # -(ba) leaves no hyphen behind
+            readings = [readings[0], *(reading.rstrip("-") for reading in readings[1:])]
+            found += [{**head, "form": reading, "witness": witness, "side": place} for reading in readings]
     for index, head in enumerate(found):  # full//combining and combining\\full
         if head["separator"].startswith("/"):
             for later in found[index:]:

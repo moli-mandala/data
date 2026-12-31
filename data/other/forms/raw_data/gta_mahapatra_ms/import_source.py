@@ -18,7 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[4]), str(HERE.parent / "munda_batch_2026")]
 
-from common import arguments, finish, row, sha256  # noqa: E402
+from common import arguments, finish, optional, row, sha256  # noqa: E402
 from sealang import read  # noqa: E402
 
 STEM = "20261231-mahapatra-gta"
@@ -85,7 +85,7 @@ def forms(printed: str) -> list[str]:
     text = re.sub(r"\s*\+\s*", " ", text)
     if text == "e/ə/we-nɗiaˀ":
         return ["e-nɖiaˀ", "ə-nɖiaˀ", "we-nɖiaˀ"]
-    return [tidy(piece) for piece in re.split(r", ?|/", text)]
+    return [form for piece in re.split(r", ?|/", text) for form in optional(tidy(piece))]
 
 
 def quoted(text: str) -> str:

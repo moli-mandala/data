@@ -28,7 +28,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[4]), str(HERE.parent / "munda_batch_2026")]
 
-from common import finish, row, sha256, split_top_level, squeeze  # noqa: E402
+from common import finish, optional, row, sha256, split_top_level, squeeze  # noqa: E402
 
 STEM = "20261231-peterson-kharia"
 KEY = "PKED"
@@ -137,15 +137,6 @@ RESPELL = {
     "pono-moswar": "ponomoswar", "yoloʔ-siŋ": "yoloʔsiŋ", "hay re! hayri!": "hay re!, hayri!",
     "saŋghro saŋgh(a) roy": "saŋghro, saŋgh(a)roy", "rani raɳi": "rani, raɳi", "a=ye=bar": "a=ye=bar, a=ye=pe", "a=na": "a=na, a=na=bar", "caʈ … paʈ…": "caʈ … paʈ",
 }
-
-
-def optional(form: str) -> list[str]:
-    """``aleŋ(ga)`` stands for aleŋga and aleŋ; the longer spelling comes first."""
-    match = re.search(r"\(([^()]*)\)", form)
-    if not match:
-        return [squeeze(form)]
-    before, after = form[: match.start()], form[match.end():]
-    return [item for part in (before + match.group(1) + after, before + after) for item in optional(part)]
 
 
 def slashes(form: str) -> list[str]:

@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[4]), str(HERE.parent / "munda_batch_2026")]
 
-from common import arguments, finish, row, sha256  # noqa: E402
+from common import arguments, finish, optional, row, sha256  # noqa: E402
 from sealang import read  # noqa: E402
 
 STEM = "20261231-nagaraja-korku"
@@ -41,6 +41,7 @@ CELLS = {
     "kekerkeʈ -kakaːnɖo": ["kekerkeʈ-kakaːnɖo"],
     "aʈir/aʈr e": ["aʈir", "aʈre"],
     "kapaʈiy~u": ["kapaʈiyu~"],
+    "silij [meɖa]": ["silij meɖa", "silij"],
 }
 # Headwords joined by "/" that are different words, not two shapes of one word.
 SYNONYMS = {"kawdi/cikhor", "khaɖa/ɖega", "khaːʈ/koɖu", "khaːʈmola/kimaʈon", "coːja/coːban",
@@ -94,7 +95,8 @@ def prepare() -> tuple[list[list[str]], list[dict]]:
         printed, gloss = record["form"], fix(record["gloss"], GLOSS_FIXES)
         etymology = comparison(record["note"])
         base = ""
-        for index, form in enumerate(dict.fromkeys(headwords(printed)), 1):
+        readings = [form for word in headwords(printed) for form in optional(word)]
+        for index, form in enumerate(dict.fromkeys(readings), 1):
             kept = seen.get((form, gloss))
             if kept:
                 if f"p. {page}]" not in kept[7]:
