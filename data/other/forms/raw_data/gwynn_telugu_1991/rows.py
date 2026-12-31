@@ -323,6 +323,8 @@ class Rows:
                 if loan.plain:                                      # everything else goes to the sidecar
                     row["Borrowed_From_Key"] = f"id:{loan.numbers[0]}"
             if word.link.parents or loan:
+                if self.book.decision(word, "from"):
+                    raise SystemExit(f"editorial.csv: {row['Form']} on {word.place} has an origin of its own")
                 row["Derivation_Parent_Keys"] = ""
 
     def _loan(self, word: Word, row: dict):
@@ -345,12 +347,21 @@ class Rows:
                 Tags=tags if main else [*tags, "alternate"])
             self.taken.setdefault((word.key, plain_form(form)), row)
         word.status = "entry"
-        if not word.first:                                          # the others of a heading have their own origin and no examples
-            self.forms[-len(word.forms)]["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(target.key for target in self.parents(word)))
+        self.forms[-len(word.forms)]["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(target.key for target in self.parents(word)))
+        if not word.first:                                          # the others of a heading have no examples
             self._usage(word)
 
     def parents(self, word: Word) -> list[Word]:
-        """The verb behind a causative or a verbal noun, and the word whose inflected form got meanings of its own."""
+        """The word that this one is made of.
+
+        That is the loan that editorial.csv names ("from", as in {kaSTam=118.24} for {kaSTapaDu}), the verb behind a
+        causative or a verbal noun, or the word whose inflected form got meanings of its own.
+        """
+        if made := self.book.decision(word, "from"):
+            form, _, place = made.partition("=")
+            return [self.main_of(self.best(form, self.book.by_place[tuple(map(int, place.split(".")))].family))]
+        if word.first:
+            return []
         kinds = ("derivation", "inflection") if self.kinds[word][1] else ("derivation",)
         return [self.main_of(target) for _, relation in relations(word) if relation.kind in kinds for target in self.resolve(word, relation)]
 
