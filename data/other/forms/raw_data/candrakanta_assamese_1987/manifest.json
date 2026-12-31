@@ -1,0 +1,313 @@
+{
+  "source_id": "candrakanta1987",
+  "bibliography": "Candrakānta Abhidhāna: A Comprehensive Dictionary of the Assamese Language. 3rd edition, chief editor Maheswar Neog, editor Upendranath Goswami. Guwahati: Gauhati University, 1987.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/candrakanta/",
+    "pages": 922,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/candrakanta_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "0b9591bd1dc9839561b2cceaa2a30b5ab17ab81e19377f94d0a23bf43fc061ca",
+    "redistributed": false,
+    "edition_named_by_dsal": "Second edition, 1962",
+    "rights_line_of_dsal": "Copyright 1962 by Assam Sahitya Sabha",
+    "permission": "used with permission via the SARVA project"
+  },
+  "scope": {
+    "included": "the whole dictionary, pages 1-922",
+    "excluded": [
+      "front matter",
+      "articles that only name a letter of the alphabet: audit only"
+    ]
+  },
+  "links_made_with": {
+    "forms.csv": "f0bf788b972ccca8db5e75e6af3d82111339737629c87fdc5bf48211a7f93207",
+    "edges.csv": "6c811fa1f240e332ec2436b4b0a45be8a4205457c8d33065cd257d7bc030f833"
+  },
+  "tables_made_by_hand": {
+    "headwords": 2329,
+    "words": 3548,
+    "corrections": 1169,
+    "english": 1451,
+    "translations": 6632,
+    "editorial": 2094,
+    "origin-glosses": 196,
+    "cdial-loans": 22,
+    "titles": 207
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-candrakanta-assamese.csv",
+    "entry_texts": "data/other/entry_texts/20261231-candrakanta-assamese.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-candrakanta-assamese.csv",
+    "citations": "data/other/forms/raw_data/candrakanta_assamese_1987/citations.csv",
+    "audit": "data/other/forms/raw_data/candrakanta_assamese_1987/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/candrakanta_assamese_1987/sample.csv"
+  },
+  "counts": {
+    "entries_of_dsal": 26619,
+    "not_articles": {
+      "typed twice": 7,
+      "goes on": 2
+    },
+    "headwords_typed_into_the_article_before": 49,
+    "articles": 26659,
+    "articles_without_a_row": 34,
+    "words_by_kind": {
+      "word": 33131,
+      "phrase": 2116,
+      "feminine": 755,
+      "reference": 244,
+      "own article": 220,
+      "spelling": 195,
+      "letter": 34,
+      "under another headword too": 20,
+      "masculine": 4
+    },
+    "rows": 36873,
+    "rows_by_key": {
+      "headword": 26625,
+      "sub": 7467,
+      "variant": 1481,
+      "inflection": 802,
+      "synonym": 498
+    },
+    "rows_by_link": {
+      "no link": 15424,
+      "derived from other words of the dictionary": 7379,
+      "loan without a link": 5232,
+      "under a CDIAL entry": 3124,
+      "variant of another row": 2805,
+      "borrowed from a CDIAL headword": 2740,
+      "linked in the etymology sidecar": 169
+    },
+    "sidecar_links": 240,
+    "rows_without_a_meaning": 1699,
+    "meanings_translated_for_jambu": 6632,
+    "entry_texts": 26625,
+    "citations_of_old_texts": 2358,
+    "rows_with_a_citation": 2196,
+    "corrections": 1169
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "candrakanta-r1",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r2",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "a wrong translation: the definition names a word that has two meanings"
+      ]
+    },
+    {
+      "seed": "candrakanta-r3",
+      "size": 40,
+      "material_errors": 1,
+      "classes": [
+        "a typing slip in the English that makes another word (abated for bathed)"
+      ]
+    },
+    {
+      "seed": "candrakanta-r4",
+      "size": 40,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r5",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "the numbered meanings behind a derived word that go on with the headword"
+      ]
+    },
+    {
+      "seed": "candrakanta-r6",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r7",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a reshaped loan from Sanskrit counted as inherited"
+      ]
+    },
+    {
+      "seed": "candrakanta-r8",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "words that the bracket labels Old Assamese, called Sanskrit"
+      ]
+    },
+    {
+      "seed": "candrakanta-r9",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a wrong translation: the article only names a word that has its own article in another spelling"
+      ]
+    },
+    {
+      "seed": "candrakanta-r10",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a loan from Sanskrit that keeps a single p between vowels counted as inherited"
+      ]
+    },
+    {
+      "seed": "candrakanta-r11",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r12",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a cross-reference that led to the wrong one of two words of nearly the same spelling"
+      ]
+    },
+    {
+      "seed": "candrakanta-r13",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a word of the definition typed in bold, which hid the feminine form before it"
+      ]
+    },
+    {
+      "seed": "candrakanta-r14",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r15",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r16",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r17",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "an origin that the book marks with a question mark given as certain"
+      ]
+    },
+    {
+      "seed": "candrakanta-r18",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a word-class label typed into the headword"
+      ]
+    },
+    {
+      "seed": "candrakanta-r19",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r20",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a typing slip in the English that makes another word (or for of)"
+      ]
+    },
+    {
+      "seed": "candrakanta-r21",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a dot lost under a letter of the headword"
+      ]
+    },
+    {
+      "seed": "candrakanta-r22",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r23",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r24",
+      "size": 20,
+      "material_errors": 2,
+      "classes": [
+        "a typing slip in the English that makes another word (to bundle for a bundle)",
+        "a further word left out because the word before it stands in bold twice"
+      ]
+    },
+    {
+      "seed": "candrakanta-r25",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r26",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "candrakanta-r27",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    }
+  ],
+  "seeded_sample": {
+    "seed": "candrakanta-r27",
+    "size": 20,
+    "unit_ids": [
+      "397.18",
+      "378.31",
+      "878.7",
+      "835.22",
+      "211.22",
+      "724.6",
+      "310.25",
+      "268.28",
+      "466.18",
+      "137.4",
+      "839.17",
+      "518.9",
+      "485.22",
+      "343.7",
+      "505.21",
+      "857.2",
+      "686.31",
+      "897.22",
+      "865.28",
+      "302.26"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

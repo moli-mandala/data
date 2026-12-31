@@ -69,6 +69,7 @@ each of them.
 | Callewaert, *Dictionary of Bhakti* | all | `callewaert_bhakti_2009/audit.csv.gz` |
 | Rhys Davids and Stede, *Pali–English Dictionary* | those with a passage that has the word itself, some 16,500 | `pts_pali_1921/citations.csv.gz` |
 | Sen, Old and Middle Bengali | all | `sen_bengali_1971/records.csv` |
+| *Candrakānta Abhidhāna*, Assamese | those that it quotes from a text, some 2,200 | `candrakanta_assamese_1987/citations.csv` |
 | Gandhari.org | all | `20260805-gandhari-org-audit.csv` |
 | Sircar, inscriptions | those with a reference to a dated corpus | `sircar_ieg_1966/audit.csv` |
 | Uchida and Rajapurohit, *Kannada–English Etymological Dictionary* | those that it quotes from a text, some 1,200 | the `Source` cell of the word: `keed-pb[Pb.10.76]` after the dictionary's own key. Each such key has a line with `*` |
