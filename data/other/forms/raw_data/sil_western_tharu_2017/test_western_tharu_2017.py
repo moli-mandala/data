@@ -4,6 +4,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+import originals
+
 import pytest
 
 
@@ -17,8 +19,8 @@ SPEC.loader.exec_module(MOD)
 
 
 def test_canonical_source_and_exact_topology():
-    assert MOD.PDF.exists()
-    assert MOD.sha256(MOD.PDF) == MOD.PDF_SHA256
+    if originals.present(MOD.PDF):
+        assert MOD.sha256(MOD.PDF) == MOD.PDF_SHA256
     assert (MOD.EXPECTED_ITEMS, MOD.EXPECTED_LISTS, MOD.EXPECTED_CELLS) == (210, 16, 3360)
     registry = MOD.load_registry()
     assert len(registry) == 16

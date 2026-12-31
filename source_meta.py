@@ -233,13 +233,18 @@ class SourceMeta:
         profile = rule.get("profile")
         return profile, bool(rule.get("convert", profile is not None))
 
+    def transcription_rules(self, citation_key: str, file: str | os.PathLike[str]) -> list[dict]:
+        """The rules that can apply to a citation in a file, in the order in which they are tried."""
+        return [
+            *self.source(citation_key).get("transcription", []),
+            *self.file_defaults(file).get("transcription", []),
+        ]
+
     def transcription_rule(
         self, citation_key: str, file: str | os.PathLike[str], language: str
     ) -> dict:
         """Return the same first matching rule used by transcription()."""
-        rules = list(self.source(citation_key).get("transcription", []))
-        rules += self.file_defaults(file).get("transcription", [])
-        for rule in rules:
+        for rule in self.transcription_rules(citation_key, file):
             if "languages" in rule and language not in rule["languages"]:
                 continue
             if "exclude_languages" in rule and language in rule["exclude_languages"]:

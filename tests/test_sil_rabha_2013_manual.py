@@ -5,6 +5,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+import originals
+
 
 ROOT = Path(__file__).parents[1]
 WORKSPACE = ROOT.parent
@@ -47,8 +49,10 @@ def manual_rows():
 
 def test_source_pin_and_appendix_topology():
     manifest = json.loads((PACKAGE / "source_manifest.json").read_text(encoding="utf-8"))
-    assert PDF.stat().st_size == manifest["bytes"] == 1_118_896
-    assert hashlib.sha256(PDF.read_bytes()).hexdigest() == manifest["sha256"]
+    assert manifest["bytes"] == 1_118_896
+    if originals.present(PDF):
+        assert PDF.stat().st_size == manifest["bytes"]
+        assert hashlib.sha256(PDF.read_bytes()).hexdigest() == manifest["sha256"]
     assert manifest["physical_pages"] == 37
 
     appendix = manifest["lexical_appendix"]

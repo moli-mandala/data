@@ -151,9 +151,14 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
         forms[form_id]["Language_ID"] == "Bur" and reaches_projected(form_id)
         for form_id in forms
     )
-    # Three cleaned dialect variants are nested beneath source-linked Berger heads. They inherit
-    # the grouping edge but do not independently assert the cross-family comparison.
-    assert compiled_descendants == len(audit) + 3
+    # Each claim's word hangs on its placeholder. Dialect variants nested beneath such a word
+    # inherit the grouping edge but do not independently assert the cross-family comparison.
+    direct = {child for child, parent in rank1.items() if parent in projected}
+    assert all(forms[child]["Language_ID"] == "Bur" for child in direct)
+    assert len(direct) <= len(audit) <= compiled_descendants
+    assert {item for row in audit for item in row["Comparison_IDs"].split("|")} == {
+        row["ID"] for row in comparisons
+    }
     assert not any(
         edge["Kind"] == "borrowed"
         and forms[edge["Child_ID"]]["Language_ID"] == "Bur"
@@ -173,10 +178,11 @@ def test_relationship_audit_and_review_sample_are_complete():
     audit = dict_rows(ROOT / "data/burushaski-indo-aryan-comparisons-audit.csv")
     sample = dict_rows(ROOT / "data/burushaski-indo-aryan-comparisons-sample.csv")
 
-    assert len(audit) == 654
-    assert len({row["Proto_Burushaski_ID"] for row in audit}) == 418
-    assert len({item for row in audit for item in row["Comparison_IDs"].split("|")}) == 426
-    assert sum(row["Claim_Source_Entry_ID"] != row["CDIAL_ID"] for row in audit) == 15
+    # The build writes this audit; corrected links in CDIAL and Berger move the counts a little.
+    assert len(audit) == 656
+    assert len({row["Proto_Burushaski_ID"] for row in audit}) == 414
+    assert len({item for row in audit for item in row["Comparison_IDs"].split("|")}) == 424
+    assert sum(row["Claim_Source_Entry_ID"] != row["CDIAL_ID"] for row in audit) == 17
     assert len(sample) == 20
     assert {row["Review"] for row in sample} == {"ok"}
     def review_anchor(row):

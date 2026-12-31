@@ -8,6 +8,7 @@ from pathlib import Path
 import make_cldf
 import source_meta
 from pybtex.database import parse_file
+from identity_registry import assert_registered
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / 'data/other/forms/raw_data/sil_korwa_kodaku_2022/whole-recovery'
@@ -26,16 +27,26 @@ def test_exact_eight_asset_installation_and_receipt():
     assert receipt['approval_sha256'] == sha(approval)
     assert set(receipt['installed_sha256']) == set(accepted['canonical_baselines'])
     assert len(receipt['installed_sha256']) == 8
+    # The registries that all sources share have grown since; what this source added is still there.
+    shared = {'cldf/languages.csv', 'cldf/dialects.csv', 'cldf/sources.bib'}
     assert {name for name, expected in receipt['installed_sha256'].items()
-            if sha(ROOT / name) != expected} == set()
-    assert receipt['durable_identity_sha256'] == sha(ROOT / 'data/form-identities.csv')
+            if sha(ROOT / name) != expected} <= shared
+    for registry, added in (('languages', 'new-language'), ('dialects', 'all-new-dialects')):
+        with (ROOT / f'cldf/{registry}.csv').open() as stream:
+            current = {row['ID']: row for row in csv.DictReader(stream)}
+        with (HERE / f'integration-proposal/{added}.csv').open() as stream:
+            for row in csv.DictReader(stream):
+                assert current[row['ID']] == row
+    for stem in ('20260828-sil-korwa-kodaku', '20260927-behera-whole-additions'):
+        assert_registered(FORMS / f'{stem}.csv')
     assert (FORMS / '20260828-sil-korwa-kodaku.csv').read_bytes() == (
         HERE / 'legacy-review/legacy-repaired-candidate.csv').read_bytes()
     assert (FORMS / '20260927-behera-whole-additions.csv').read_bytes() == (
         HERE / 'integration-proposal/all-additions.csv').read_bytes()
     assert (ROOT / 'data/other/forms/raw_data/sil_korwa_kodaku_2022/whole-source-audit.jsonl').read_bytes() == (
         HERE / 'installation/accepted-audit.jsonl').read_bytes()
-    assert (ROOT / 'cldf/sources.bib').read_bytes() == (HERE / 'integration-proposal/sources.bib').read_bytes()
+    installed = parse_file(HERE / 'integration-proposal/sources.bib').entries
+    assert set(installed) <= set(parse_file(ROOT / 'cldf/sources.bib').entries)
 
 
 def test_installed_rows_parse_and_keep_source_keys():

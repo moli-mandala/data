@@ -3,10 +3,11 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+import originals
 
 
 HERE = Path(__file__).resolve().parent
@@ -19,16 +20,15 @@ def read_dicts(path: Path, delimiter: str = ",") -> list[dict[str, str]]:
         return list(csv.DictReader(stream, delimiter=delimiter))
 
 
-def test_preintegration_artifacts_are_fresh_and_pdf_is_pinned() -> None:
-    result = subprocess.run(
-        [sys.executable, str(HERE / "preintegration_audit.py")],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    assert "cells=3570" in result.stdout
-    assert "staged_forms=2714" in result.stdout
-    assert "unresolved=0" in result.stdout
+def test_preintegration_artifacts_are_fresh_and_pdf_is_pinned(monkeypatch, capsys) -> None:
+    if not originals.present(pre.PDF, "its checksum, page count, page size and title"):
+        # Everything else is still audited, against the values recorded for the book.
+        recorded = json.loads((HERE / "preintegration_manifest.json").read_text(encoding="utf-8"))["pdf"]
+        monkeypatch.setattr(pre, "pdf_metadata", lambda: recorded)
+    output = originals.run_main(monkeypatch, capsys, pre)
+    assert "cells=3570" in output
+    assert "staged_forms=2714" in output
+    assert "unresolved=0" in output
     pdf = pre.pdf_metadata()
     assert pdf == {
         "path": "tmp/pdfs/noira_2015/silesr2015_012.pdf",

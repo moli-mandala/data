@@ -147,8 +147,11 @@ def main():
         provenance = entry.fields.get("provenance", "").strip() or "; ".join(
             sorted(provenance_by_ref.get(key, ()))
         )
-        if key in used_refs and not provenance:
-            provenance = "cldf/forms.csv (upstream import path unavailable)"
+        if not provenance:
+            provenance = (
+                "cldf/forms.csv (upstream import path unavailable)" if key in used_refs
+                else "Named by another source; no words were taken directly from it"
+            )
         editor = entry.fields.get("jambu_editor", "").strip() or JAMBU_EDITOR_OVERRIDES.get(
             key, DEFAULT_JAMBU_EDITOR
         )

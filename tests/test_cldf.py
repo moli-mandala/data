@@ -120,7 +120,8 @@ def test_dedr_old_edition_references_are_structured_on_entry():
         rows = {row["ID"]: row for row in csv.DictReader(f)}
 
     assert rows["d4229"]["Etymology"] == ""
-    assert rows["d4229"]["Source"] == "dedr[entry 4229, DEDS 687]"
+    # A headword that DEDR does not give also cites the sources of its words.
+    assert rows["d4229"]["Source"].split(";")[0] == "dedr[entry 4229, DEDS 687]"
 
 
 def test_cdial_headword_references_are_structured_on_entry_not_only_reflexes():
@@ -314,8 +315,18 @@ def test_backstrom_poc_cloth_forms_link_to_pota_not_avajjharati():
         and "cloth" in row["Gloss"].split(";")
         and row["Origin_ID"] in {"770", "8400"}
     ]
-    assert len(cloth) == 19
+    assert len(cloth) == 14
     assert {row["Origin_ID"] for row in cloth} == {"8400"}
+
+    # The five Burushaski words are compared with the same entry, not derived from it.
+    burushaski = {
+        row["Origin_ID"] for row in forms
+        if "backstrom1992" in row["Source"].split(";")
+        and "cloth" in row["Gloss"].split(";") and row["Form"] == "pacī" and row["Language_ID"] == "Bur"
+    }
+    with open("cldf/comparisons.csv", encoding="utf-8") as f:
+        compared = {row["Entry_ID"]: row["Compared_Entry_ID"] for row in csv.DictReader(f)}
+    assert {compared[head] for head in burushaski} == {"8400"}
 
 
 def test_audited_schmidt_assignments_are_applied_to_source_rows():
@@ -440,13 +451,14 @@ def test_reference_editor_credits_for_assisted_sources():
     with open("cldf/references.csv", encoding="utf-8") as f:
         references = {row["ID"]: row for row in csv.DictReader(f)}
 
-    assert references["backstrom1992"]["Editor"] == "Aryaman Arora; OpenAI Codex"
-    assert references["schmidt"]["Editor"] == "Aryaman Arora; OpenAI Codex"
-    assert references["lehr"]["Editor"] == "Aryaman Arora; OpenAI Codex"
-    assert references["shackle-auto"]["Editor"] == "OpenAI Codex"
-    assert references["canvin2025"]["Editor"] == (
-        "Aryaman Arora; OpenAI Codex; Claude Opus 4.8"
-    )
+    def editors(key):  # names are joined with ";" or "and"
+        return re.split(r"; |, | and ", references[key]["Editor"])
+
+    assert editors("backstrom1992") == ["Aryaman Arora", "OpenAI Codex"]
+    assert editors("schmidt") == ["Aryaman Arora", "OpenAI Codex"]
+    assert editors("lehr") == ["Aryaman Arora", "OpenAI Codex"]
+    assert editors("shackle-auto") == ["OpenAI Codex"]
+    assert editors("canvin2025") == ["Aryaman Arora", "OpenAI Codex", "Claude Opus 4.8"]
 
 
 def test_ocr_provenance_is_explicit_on_references():
@@ -454,17 +466,53 @@ def test_ocr_provenance_is_explicit_on_references():
         references = {row["ID"]: row for row in csv.DictReader(f)}
 
     assert {key for key, row in references.items() if row["OCR"] == "Yes"} == {
+        "adimathara2019mudhili",
         "andersen1990",
+        "bailey1920baghi",
+        "bailey1920bilaspuri",
+        "bailey1920kagani",
+        "bailey1920northjubbal",
+        "bailey1920rampur",
+        "bailey1920rohru",
+        "bailey1920surkhuli",
         "berger",
         "berger-auto",
+        "bhat1971koraga",
+        "bhattacharya1957ollari",
+        "census2002orissa",
+        "cust1884korku",
+        "dalton1872haldarjuang",
+        "das1987yerava",
         "dbia",
+        "devagnanavaram-et-al2021koya",
+        "ernest-oleary-kelsall2018irula",
+        "fick1890vwis",
+        "friendpereira1902khonds",
+        "frye1851kondh",
         "ghatage-kasargod1970",
+        "ghatage-konkani1963",
+        "ghatage-kudali1965",
+        "grierson1903haijong",
+        "grierson1906kolamibasim",
+        "grierson1906kui",
+        "grierson1906lsi4",
+        "grierson1906naiki",
+        "grierson1922lsi11",
+        "hahn1900asur",
         "hockings-pilotraichoor1992",
+        "kamioka-yamada1979lari",
+        "letchmajee1902kui",
+        "niranjan2010chakma",
         "paranavitana",
+        "pradhan-tripathi2022koda",
+        "pradhan-tripathi2022koda-native",
+        "rastorgueva2000esija",
+        "seligmann1911vedda",
+        "sen1971bengali",
         "shackle-auto",
+        "smith1876khond",
         "southworth2005m",
         "srinivasa",
-        "seligmann1911vedda",
     }
     assert set(row["OCR"] for row in references.values()) <= {"Yes", "No"}
 
@@ -492,9 +540,12 @@ def test_both_shackle_sources_use_cdial_phonetic_conversion_and_tags():
     with open("cldf/forms.csv", encoding="utf-8") as f:
         rows = [
             row for row in csv.DictReader(f)
-            if row["Source"] in {"shackle", "shackle-auto"}
+            if row["Source"].split("[")[0] in {"shackle", "shackle-auto"}
         ]
 
+    # The automatic reading now cites its pages: shackle-auto[p. 301].
+    for row in rows:
+        row["Source"] = row["Source"].split("[")[0]
     assert {row["Source"] for row in rows} == {"shackle", "shackle-auto"}
     pos_prefix = re.compile(
         r"^\((?:vt|vi|vs|m|f|n|adj|adv|pr|pron|ppn|pp|num|cj|conj|intj|ger|inf)\)\s"

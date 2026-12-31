@@ -3,6 +3,7 @@ import csv
 import hashlib
 import io
 import json
+from identity_registry import assert_registered
 from pathlib import Path
 
 import make_cldf
@@ -42,5 +43,4 @@ def test_registered_dialects_reference_profile_and_identity():
     rule=meta.transcription_rule('living-kera-mundari2026',CANON,'mu')
     assert rule['convert'] is False and rule['preserve_hyphens'] is True
     assert meta.flag('living-kera-mundari2026','reference','etymology_provenance')=='source'
-    receipt=json.loads((P/'installation-report-20260927.json').read_text())
-    assert hashlib.sha256((ROOT/'data/form-identities.csv').read_bytes()).hexdigest()==receipt['durable_identity_sha256_unchanged']
+    assert_registered(ROOT/'data/other/forms/20260927-kera-mundari-living.csv')

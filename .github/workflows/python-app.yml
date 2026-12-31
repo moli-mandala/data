@@ -70,6 +70,27 @@ jobs:
       - name: Install the locked build environment
         run: uv sync --locked --dev
 
+      # Most scanned books are not public, so the tests that compare with them skip that step here
+      # and say so in the summary (tests/originals.py). Nair's survey of the Kerala languages is
+      # freely available from its publisher. The tests check its checksum, and do without it if the
+      # download fails.
+      - name: Look for Nair 2013 in the cache
+        id: nair
+        uses: actions/cache@v4
+        with:
+          path: tmp/pdfs
+          key: nair2013-4d2588987dab
+
+      - name: Fetch Nair 2013
+        if: steps.nair.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          mkdir -p ../tmp/pdfs
+          file=../tmp/pdfs/tribal-languages-kerala-nair2013.pdf
+          curl --fail --location --silent --show-error --retry 3 --max-time 300 --output "$file" \
+            https://languageinindia.com/july2013/ravisankarkeralatriballanguages.pdf ||
+            { rm -f "$file"; exit 1; }
+
       - name: Test with pytest
         run: uv run pytest -q -ra --junitxml=../test-results.xml
 

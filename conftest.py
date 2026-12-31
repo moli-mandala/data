@@ -1,10 +1,17 @@
-"""Keep superseded source tests as provenance without collecting them as live tests.
+"""Keep archived source tests as provenance without collecting them where they lie.
 
-These four files were archived alongside their pilot importers. Their original
+The four legacy-pilot files were archived alongside their pilot importers. Their original
 relative-path assumptions are invalid at the archival location. Current full-source
 coverage is exercised by the corresponding tests/*_full_stage.py modules.
+
+The others are pinned by checksum in the approval or freeze file of their package, so they
+cannot be edited, and they were written for the moment before the source was installed.
+tests/test_archived_source_tests.py runs every one of them, unchanged, in that state. Only the
+two copies of the Irula test of source categories expect a label that the site has since
+shortened; tests/test_nair_irula_source_categories.py makes the same checks with today's label.
 """
 
+import hashlib
 import sys
 from pathlib import Path
 
@@ -17,7 +24,24 @@ collect_ignore = [
     "data/other/forms/raw_data/bailey_padari_1908/legacy-pilot/test_bailey_padari_1908.py",
     "data/other/forms/raw_data/grierson_malvi_rangri_1908/legacy-pilot/test_grierson_malvi_rangri_1908.py",
     "data/other/forms/raw_data/grierson_suketi_1916/legacy-pilot/test_grierson_suketi_1916.py",
+    "data/other/forms/raw_data/grierson_kolami_basim_1906/installation/test_transaction_core.py",
+    "data/other/forms/raw_data/grierson_kolami_basim_1906/metadata-profile-proposal/profile-fixture/test_preliminary_profile.py",
+    "data/other/forms/raw_data/grierson_kui_1906/installer-review/test_installer_preflight.py",
+    "data/other/forms/raw_data/nair_irula_2013/installation/test_installer.py",
+    "data/other/forms/raw_data/nair_irula_2013/revision1-before-metadata-refinement/test_source_categories.py",
+    "data/other/forms/raw_data/nair_irula_2013/test_source_categories.py",
+    "data/other/forms/raw_data/nair_malaveda_2013/installation/test_installer.py",
+    "data/other/forms/raw_data/nair_mannan_2013/installation/test_installer.py",
+    "data/other/forms/raw_data/nair_mannan_2013/revision1/test_nair_mannan_proposal.py",
+    "data/other/forms/raw_data/nair_muduga_2013/source-stage/test_nair_muduga_installer.py",
+    "data/other/forms/raw_data/nair_muduga_2013/source-stage/test_nair_muduga_source.py",
+    "data/other/forms/raw_data/nair_mullu_kurumba_2013/installation/test_installer.py",
+    "data/other/forms/raw_data/nair_mullu_kurumba_2013/revision1/test_nair_mullu_kurumba_proposal.py",
 ]
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def pytest_collectstart(collector):
