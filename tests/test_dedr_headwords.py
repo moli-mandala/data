@@ -116,6 +116,15 @@ def test_an_accepted_form_comes_before_every_other_tier():
     assert decisions["d3"]["Source"].endswith("starostin2006dravidian")
 
 
+def test_no_published_form_is_lost_below_an_accepted_one():
+    entry = {"ID": "d1", "Language_ID": "PDr", "Name": "*legacy"}
+    with pytest.raises(ValueError, match="would be lost"):
+        select_pdr_headwords([entry], {"d1": [own("own1", "d1", "PDr", "*own")]})
+    with pytest.raises(ValueError, match="no Proto-Dravidian form"):
+        select_pdr_headwords([entry], {"d1": [form("legacy", "d1", "PDr", "*legacy", "krishnamurti")]}, {
+            "d1": {"Form": "*x", "Printed": "*x", "Source": "krishnamurti"}})
+
+
 def test_an_accepted_form_is_found_by_the_spelling_of_its_source():
     # the second stem of Starostin's *ar_- (*-d_-) stands in the notes, so the shown form is shorter
     entry = {"ID": "d315", "Language_ID": "PDr", "Name": ""}
@@ -124,15 +133,6 @@ def test_an_accepted_form_is_found_by_the_spelling_of_its_source():
     choice = {"Form": "*aṯ-", "Printed": "*ar_- (*-d_-)", "Source": "starostin2006dravidian"}
     decisions = select_pdr_headwords([entry], {"d315": [row]}, {"d315": choice})
     assert entry["Name"] == "*aṯ-" and decisions["d315"]["Source_Form_ID"] == "m"
-
-
-def test_no_published_form_is_lost_below_an_accepted_one():
-    entry = {"ID": "d1", "Language_ID": "PDr", "Name": "*legacy"}
-    with pytest.raises(ValueError, match="would be lost"):
-        select_pdr_headwords([entry], {"d1": [own("own1", "d1", "PDr", "*own")]})
-    with pytest.raises(ValueError, match="no Proto-Dravidian form"):
-        select_pdr_headwords([entry], {"d1": [form("legacy", "d1", "PDr", "*legacy", "krishnamurti")]}, {
-            "d1": {"Form": "*x", "Printed": "*x", "Source": "krishnamurti"}})
 
 
 def test_compiled_pdr_headword_audit_and_forms_follow_policy():

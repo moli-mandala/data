@@ -482,8 +482,8 @@ def is_dedr_entry(p):
 
 
 def spellings(row):
-    """A form as it is shown and as its source prints it, which may have a second stem in brackets."""
-    return {nfc(row.get(column) or "").strip("*- ") for column in ("Form", "Original")}
+    """The spellings of a reconstruction, in its row and as its author prints it, without what stands around them."""
+    return {nfc(row.get(column) or "").strip("*- ") for column in ("Form", "Original")} - {""}
 
 
 def accepted_pdr_headword(p, group, choice):
