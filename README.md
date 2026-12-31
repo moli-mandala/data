@@ -113,6 +113,14 @@ side, such as Kalasha *deh* 'village' beside *grom*: only *grom* comes from *gr�
 build stops if a corrected entry has another form by now, and `make check-sources` also reports
 entries that no longer exist.
 
+Some sources print a second stem or an inflected form behind the word: DEDR's Tamil *tin (tiṉp-,
+tiṉṟ-)* 'to eat'. With `forms: stems_in_notes: true` in its settings, such a bracket moves from the
+word to its notes (`second_stems.py`), so that Form is one word that can be compared and aligned.
+Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `identity:
+dedupe_by_meaning: true` folds a word that its source lists several times with one meaning, and
+`notes: munda_archive: true` spells out the coded remarks of the Munda Lexical Archive
+(`munda_archive_notes.py`).
+
 For raw data files that list lemmata, the columns are:
 1. Language ID
 2. Param ID (entry)
@@ -255,6 +263,23 @@ spelling, and form IDs are fingerprinted on `Original`, so a profile change neve
 The DEDR and related parsing scripts are all in `data/dedr/`. Originally, Suresh supplied a SQL database scraped from the online version (`data/dedr/dedr_new_entry_oct2013_edited.sql`) which was converted into a CSV at (`data/dedr/dedr.csv`). **These are now deprecated**.
 
 The current CSV format of the DEDR is generated using `data/dedr/parse.py`, which scrapes the website and caches it in `data/dedr/dedr.pickle`, and then divides the entry into language spans (e.g. *Tam. word 'meaning', word2 'meaning2'...* is one span) and parses each span into forms and associated references and glosses using complicated regexes. The output is at `data/dedr/dedr_new.csv`.
+
+The website's mark-up is irregular, so `parser_utils.py` first repairs bold and italic runs,
+brackets, line-end hyphens, length marks and glottal stops. `remarks.py` then sorts what the book
+prints around a word: references, informants, usage and grammar go to Notes (entry numbers as
+links), an origin such as "(< Te.)" to Etymology, and a question mark before a word or a remark
+"or with 277" becomes the tag `uncertain`. The label of a bracketed plural or case belongs to that
+form and is no tag of the word, and an informant whose dialect is known gives the word to that
+dialect. A word without a printed meaning shares that of the word after it, as the book means it,
+but a derived form (feminine, causative, plural action, adjective) takes the meaning of its base
+and says so in its notes; "X = Y" takes the meaning of Y.
+
+Slips in single articles are corrected in `data/dedr/markup-repairs.csv` (`Entry`, `Old`, `New`,
+`Reason`; the length mark is written `·`). The import stops if a row does not match its article. The
+table also restores the lines that the website lacks: the second printed line of about 50 short
+articles, and the entries 1119, 3993, 4055 and 4453. They come from the SQL copy of 2013 named
+above, which has no appendix, no entry 372 and no italics. `python data/dedr/audit.py --seed N
+--count 20` prints random articles beside the rows that they gave.
 
 DEDR article prose is preserved separately from that reflex inventory. Run
 `python -m data.dedr.entry_texts` for a dry run or add `--install` to regenerate
@@ -1731,7 +1756,8 @@ in both parsers, keeping additions and citations. Two source problems it exposed
 alongside: italic Latin species names set in bold (`<i><b>Linum usitatissimum</b></i>`) no longer
 parse as forms (221 bogus DEDR rows removed, the names restored to their glosses), and the
 fifteen DEDR entries whose digital text opens with `id.` because the printed first gloss was
-lost take that gloss from the printed dictionary (`entry_initial_glosses` in
+lost take that gloss from the printed dictionary (most now with the rest of the lost line, in
+`data/dedr/markup-repairs.csv`; three are left in `entry_initial_glosses` in
 `data/dedr/abbrevs.py`). In CDIAL, a grammatical label printed before a form (`pl. dōnye̯`,
 `imper. bēza`, `obl. hamā`) is now stored as that form's note instead of the preceding form's,
 and only such a detached label opens a new comma-run for definition sharing.

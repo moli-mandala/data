@@ -25,6 +25,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from data.cross_family import (
+    DEDR_LOCATOR_RE,
     SourceEntry,
     _citation,
     dedr_citation_locators,
@@ -32,6 +33,7 @@ from data.cross_family import (
     source_entries,
     source_text,
 )
+from data.dedr.parser_utils import comments
 
 
 HERE = Path(__file__).resolve().parent
@@ -126,12 +128,7 @@ def _terminal_source_note(
     text: str, occupied: list[tuple[int, int]]
 ) -> Fragment | None:
     """Return a terminal old-edition locator, with an immediately preceding bracketed note."""
-    matches = list(re.finditer(
-        r"\b(?:DEDS|DED\s*(?:\(\s*[SN](?:\s*[,\.]\s*N)?\s*\))?|DEN)\s+"
-        r"(?:\d+(?:\s*\(\s*[a-z]\s*\))?|DBIA\s+[A-Z]+)",
-        text,
-        re.IGNORECASE,
-    ))
+    matches = list(DEDR_LOCATOR_RE.finditer(text))
     if not matches:
         return None
     final = matches[-1]
@@ -199,6 +196,14 @@ def extract_entry(
             continue
         fragments.append(Fragment(match.start(), "comparison", content))
         claimed.append((match.start(), end))
+
+    # "For orli/urli, see 994": what the editors say about the article, which parse.py leaves out.
+    markup = re.sub(r"\s+", " ", entry.html)
+    for comment in comments(markup):
+        content = source_text(markup[slice(*comment)], keep_lines=True).strip(" /\n")
+        start, end = _locate(full_text, content)
+        if not _overlaps(start, end, claimed):
+            fragments.append(Fragment(start, "source-note", content))
 
     occupied.extend((fragment.start, fragment.start + len(fragment.content)) for fragment in fragments)
     terminal = _terminal_source_note(full_text, occupied)

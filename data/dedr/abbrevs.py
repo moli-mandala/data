@@ -1,23 +1,16 @@
+import csv
+from pathlib import Path
+
 fixes = [
     'Skt.', 'Pkt.',
     'Panj.', 'OMar.', 'Pali', 'H.', 'Apabhraṃśa', 'Guj.',
     'O.', 'Or.', 'Nahali', 'Mar.', 'Beng.', 'Halbi', 'Nep.', 'Ta.', 'Sgh.'
 ]
 
-# A small set of source entries has an unclosed initial ``<b>`` tag, making
-# the first language's English definition look like more comma-separated
-# headwords.  These are exact definition boundaries in the published text.
+# Entries with an unclosed initial ``<b>`` tag, which makes the first language's English definition
+# look like more comma-separated headwords: the exact start of the definition in the published text.
 shared_gloss_boundaries = {
-    '23': 'wife of an elder brother',
-    '360': 'id.',
-    '1075': 'desire',
-    '1315': 'unhusk with the teeth',
     '1347': 'bonduc nut',
-    '1699': 'munch',
-    '2367': 'in the dry bed of a river or a dried-up tank',
-    '3252': 'essential part',
-    '3594': 'moist',
-    '4251': 'hands',
 }
 
 # Exact replacements in an entry section's HTML, applied after ``repair_botanical_markup`` and
@@ -46,9 +39,6 @@ source_markup_repairs = {
     'a18': [('a class of <b>Mārān</b> Sūdras', 'a class of Mārān Sūdras')],
     # DSAL lost part of the gloss and left the end of a plant name among the forms.
     '1347': [(', bonducella), bonduc nut', ', bonduc nut')],
-    # Cross-references to other entries set like forms.
-    '1225': [('Or with 1221 <b>Ta. kappu</b> (Pfeiffer)', 'Or with 1221 Ta. kappu (Pfeiffer)')],
-    '2661': [('For <b>eli</b>, etc., see 833 <b>Ta. eli</b>.', 'For eli, etc., see 833 Ta. eli.')],
     # The Brahui paradigm is cut by three stray bold tags, and the cross-reference "(for ēt-, see
     # 872 Ma. ēkuka)" is bold together with the next lemma.
     '3098': [('<b><i>Br.</i> tining (tir-, <i>neg.</i> ti-, <i>present</i> ēt-</b> [dial. '
@@ -123,6 +113,42 @@ source_markup_repairs = {
               '<b>bē</b> salt, piquancy, spirit, flavour.')],
 }
 
+# The repairs that need no comment of their own stand in a table, one to a row with its reason. It
+# writes the length mark U+0387 of DSAL's text as an ordinary middle dot. Most rows put back the
+# second printed line of a short article, which DSAL's text lacks in about fifty entries: "akkāttai,
+# akkāḷ, [akkacci, akkaicci elder sister. Ma. akka id.,] wife of an elder brother".
+with open(Path(__file__).with_name('markup-repairs.csv'), encoding='utf-8', newline='') as handle:
+    for repair in csv.DictReader(handle):
+        source_markup_repairs.setdefault(repair['Entry'], []).append(
+            tuple(repair[side].replace('·', '\u0387') for side in ('Old', 'New'))
+        )
+
+# Articles missing from DSAL's text, restored from SQL: {page: [(old, new)]} in the page's HTML.
+# On page 361 the end of 4055 stands behind a second copy of the cross-reference 4054.
+page_repairs = {
+    105: [('<number>1120</number>',
+           '<number>1119</number> <b><i>Ta.</i> kaṭalāṭi</b> <i>Achyranthes aspera</i>. '
+           '<b><i>Ma.</i> kaṭalāṭi</b> id. </div> <div> <number>1120</number>')],
+    355: [('<number>3994</number>',
+           '<number>3993</number> <b><i>Ko.</i> palc</b> <i>Hypericum mysorense</i>. '
+           '<b><i>To.</i> paṟc</b> id. </div> <div> <number>3994</number>')],
+    361: [('<number>4054</number> [see App. 46].thread. ',
+           '<number>4055</number> <b><i>Ta.</i> pācam</b> eye of a needle, sewing, thread. ')],
+    394: [('<number>4454</number>',
+           '<number>4453</number> <b><i>Ka.</i> pogaḍe, pagaḍe</b> <i>Mimusops elengi</i>. '
+           '<b><i>Te.</i> pogaḍa</b> id. </div> <div> <number>4454</number>')],
+}
+
+
+def repaired_page(number, html):
+    """The HTML of a page of the dictionary with its missing articles."""
+    for old, new in page_repairs.get(number, ()):
+        if html.count(old) != 1:
+            raise ValueError(f'page {number}: {old!r} is not there exactly once')
+        html = html.replace(old, new)
+    return html
+
+
 # Genus names shorter than eight letters that the source sets alone in bold italics
 # (``<b><i>Barbus. Ma.</i> keṇṭa</b>``, ``<i><b>Cassia</b></i>``); ``repair_botanical_markup``
 # accepts longer single words without a list. This is every such name in the DSAL text.
@@ -143,20 +169,17 @@ shared_section_glosses = {
 # Latin plant name) was lost in digitisation, or whose first language run is not parsed.
 # The antecedent is supplied from the printed DEDR so ``resolve_idem`` can expand it.
 entry_initial_glosses = {
-    '360': 'castor-oil plant, <i>Ricinus communis</i>',
-    '575': 'sand',
     '1092': 'cart',
     '1667': 'cooing of pigeons',
-    '1699': 'munch',
-    '3796': 'fast, religious observance, vow',
-    '5072': 'fenugreek, <i>Trigonella foenum-graecum</i>',
     '5183': 'eaves',
-    '5391': 'shrub, <i>Dichrostachys cinerea</i>',
-    '5509': 'wood-apple, <i>Feronia elephantum</i>',
 }
 
 abbrevs = {
     'Ta': 'Tam',
+    # Dialects of Tamil that 4707 cites from Hodgson and the Linguistic Survey
+    'Yerukala': 'Yerukula',
+    'Korvī': 'korvi_belgaum_lsi1906',
+    'Kaikāḍī': 'kaikadi_sholapur_lsi1906',
     'Ma': 'Mal',
     'Ir': 'Irula',
     'PālKu': 'PaluKurumba',
@@ -249,6 +272,7 @@ dialects = {
     ('Tr.', 'Gondi'):                       ['Tr-Gondi', 'betul'],
     ('W.', 'Gondi'):                        ['W-Gondi', 'mandla'],
     ('mand.', 'Gondi'):                     [None, 'mandla'],
+    ('Mand.', 'Gondi'):                     [None, 'mandla'],
     ('M.', 'Gondi'):                        ['M-Gondi', 'maria'],
     ('L.', 'Gondi'):                        ['L-Gondi', 'maria'],
     ('SR.', 'Gondi'):                       ['SR-Gondi', 'adil'],

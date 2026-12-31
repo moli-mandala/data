@@ -32,8 +32,8 @@ def serialized(records):
 
 def test_old_ded_locators_are_parsed_in_print_order():
     assert dedr_citation_locators(
-        "DED 57; DED (S, N) 930( b ); DEDS 687; DEN DBIA SI; DED 57"
-    ) == ["DED 57", "DED(S, N) 930(b)", "DEDS 687", "DEN DBIA SI"]
+        "DED 57; DED (S, N) 930( b ); DEDS 687; DEDS (N) 148; DEN DBIA SI; DED 57"
+    ) == ["DED 57", "DED(S, N) 930(b)", "DEDS 687", "DEDS(N) 148", "DEN DBIA SI"]
 
 
 def test_cached_dedr_commentary_extraction_is_reproducible_and_complete():
@@ -42,18 +42,18 @@ def test_cached_dedr_commentary_extraction_is_reproducible_and_complete():
     assert serialized(references) == rows(INSTALLED_REFERENCES)
     assert serialized(audits) == audit_rows()
 
-    assert len(audits) == 5627
-    assert len(references) == 5627 == len({row.Form_ID for row in references})
-    assert len(blocks) == 1573
-    assert len({row.Form_ID for row in blocks}) == 1471
+    assert len(audits) == 5631
+    assert len(references) == 5631 == len({row.Form_ID for row in references})
+    assert len(blocks) == 1612
+    assert len({row.Form_ID for row in blocks}) == 1503
     assert Counter(row.Kind for row in blocks) == {
         "comparison": 1529,
-        "source-note": 44,
+        "source-note": 83,
     }
     assert Counter(row.Status for row in audits) == {
-        "installed": 1471,
-        "reflex-only": 3830,
-        "structured-only": 326,
+        "installed": 1503,
+        "reflex-only": 3803,
+        "structured-only": 325,
     }
     assert all(row.Raw_Article for row in audits)
 
