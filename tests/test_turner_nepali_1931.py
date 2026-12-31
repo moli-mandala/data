@@ -64,8 +64,8 @@ def article(text):
 def test_counts_of_the_audit_the_rows_and_the_manifest_agree():
     assert len(AUDIT) == 26505 and len(ROWS) == 27305 and {len(line) for line in RAW} == {15}
     status = Counter(a["status"].split(":")[0] for a in AUDIT)
-    assert status == {"entry": 19191, "variant": 5708, "equals": 595, "phrase": 570, "addendum": 239,
-                      "grammatical form": 166, "own row": 28, "left out": 8}
+    assert status == {"entry": 19191, "variant": 5699, "equals": 595, "phrase": 570, "addendum": 239,
+                      "grammatical form": 166, "own row": 37, "left out": 8}
     assert MANIFEST["counts"]["article_status"] == status
     assert (MANIFEST["counts"]["articles"], MANIFEST["counts"]["rows"]) == (26505, 27305)
     assert Counter(key.split(":")[3] for key in BY_KEY if key.count(":") > 2) == {
@@ -184,7 +184,7 @@ def test_sidecar_ids_are_those_of_a_build():
         assert not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
         assert link["Kind"] in ("reflex", "borrowed") and link["Status"] == "accepted" and link["Source"]
         ranks.setdefault(link["Form_ID"], []).append(int(link["Rank"]))
-    assert (len(SIDECAR), len(ranks)) == (447, 340)
+    assert (len(SIDECAR), len(ranks)) == (505, 398)
     assert all(rank == list(range(1, len(rank) + 1)) for rank in ranks.values())
     assert row("7.1")["Form"] == "aṅgul" and row("7.1")["Borrowed_From_Key"] == "id:134"
 
@@ -203,7 +203,7 @@ def test_links_follow_the_audit():
         found = in_sidecar or {(line["Parameter_ID"], "reflex") if line["Parameter_ID"] else (line["Borrowed_From_Key"][3:], "borrowed")}
         assert (link["parent"], link["kind"]) in found, line["Entry_Key"]
         assert not link["rule"].startswith("doubtful")
-    assert kinds == {"reflex": 5025, "borrowed": 2016}
+    assert kinds == {"reflex": 4947, "borrowed": 2124}
 
 
 def test_representative_links():
@@ -215,6 +215,30 @@ def test_representative_links():
     assert row("138.4")["Derivation_Parent_Keys"].split("|") == [row("137.27")["Entry_Key"], row("409.18")["Entry_Key"]]
     assert row("136.5")["Parameter_ID"] == "4008" and row("136.5")["Tags"].split()[-1] == "pret"      # gayo 'went'
     assert "loanword" not in row("31.5")["Tags"]
+
+
+def test_loans_are_tagged_and_inherited_words_are_not():
+    kind = {link["Form_ID"]: link["Kind"] for link in SIDECAR}
+    for line in ROWS:
+        how = kind.get(FORM_IDS[line["Entry_Key"]]) or ("reflex" if line["Parameter_ID"] else "borrowed" if line["Borrowed_From_Key"] else "")
+        assert not how or ("loanword" in line["Tags"].split()) == (how == "borrowed"), line["Entry_Key"]
+
+
+def test_loans_that_only_one_of_the_two_dictionaries_marks():
+    def links(place):
+        ident = FORM_IDS[row(place)["Entry_Key"]]
+        return [(link["Etymon_ID"], link["Kind"]) for link in SIDECAR if link["Form_ID"] == ident]
+
+    # CDIAL lists kero 'plantain' among the inherited words; the bracket calls it a loan
+    assert row("104.21")["Borrowed_From_Key"] == "id:2712" and "loan:Bihari" in row("104.21")["Tags"].split()
+    # CDIAL: "N. juwālo, jwālo (ND 226 b 26 wrongly ← Sk.)"
+    assert links("226.36") == [("5312-2", "reflex")] or row("226.36")["Parameter_ID"] == "5312-2"
+    # CDIAL: "H. ḍā̃ṭnā (→ N. ḍā̃ṭnu)"; the bracket only compares
+    assert links("257.31") == [("f_7imghjdcab6e4", "borrowed")]
+    # tāṛ is Hindi and tār the Nepali form; jhagaṛā "has replaced jhagaro in educated speech"
+    for loan, native, entry in (("278.14", "280.12", "5750"), ("227.8", "227.16", "5321-2"), ("414.1", "414.3", "12186-2")):
+        assert "loan:Hindi" in row(loan)["Tags"].split() and links(loan)[0][1] == "borrowed"
+        assert row(native)["Parameter_ID"] == entry and not row(native)["Variant_Of_Key"]
 
 
 def test_spellings_and_inflected_forms_are_variants():
@@ -242,7 +266,7 @@ def test_characters_and_spaces(keyed, normal):
 def test_corrections_apply_exactly_once():
     fixes = read(PKG / "corrections.csv")
     audit = {a["entry"]: a for a in AUDIT}
-    assert len(fixes) == MANIFEST["counts"]["repairs"] == sum(len(a.get("repairs", [])) for a in AUDIT) == 1632
+    assert len(fixes) == MANIFEST["counts"]["repairs"] == sum(len(a.get("repairs", [])) for a in AUDIT) == 1641
     for fix in fixes:
         a = audit[f"{fix['page']}.{fix['entry']}"]
         assert a["html"].count(fix["find"]) == 1 and fix["find"] != fix["replace"] and fix["kind"], fix
@@ -361,6 +385,12 @@ def test_devanagari(roman, printed, native):
     ("caus. of {basnu}", "formed", ["basnu"], False),
     ("der. Sk. {kṣetra}- field", "formed from Sanskrit", ["kṣetra-"], False),
     ("onom.", "sound word", [], False),
+    ("lw., cf. Tib. {khol-mo} mown corn.", "loan", ["khol-mo"], False),
+    ("der. lw. Sk. {saṁskāra}- rite.", "formed from Sanskrit", ["saṁskāra-"], False),
+    ("metath. fr. {piśāc}.", "formed", ["piśāc"], False),
+    ("for {nagat}.", "formed", ["nagat"], False),
+    ("pronom. stem {u}- (v.s.v. {u}¹); — cf. {kasto}", "formed", ["u¹"], False),
+    ("{nāphā} contam. {lābh}.", "formed", ["nāphā", "lābh"], False),
 ])
 def test_claims(bracket, kind, forms, hedged):
     claim, = origin.claims(bracket)
@@ -377,6 +407,9 @@ def test_loans_and_compounds():
     assert (loan.languages, loan.forms, loan.older) == (["Hindi"], ["khet"], ["kṣétra-"])
     loan, = origin.claims("lw. H. {qalam} fr. Pers. fr. Ar.")
     assert loan.languages == ["Hindi", "Persian", "Arabic"]
+    # words that are only compared do not name the lender
+    loan, = origin.claims("lw. cf. A. {lilām}, H. {nīlām}, P. {lalām}, fr. Port. {leilam}.")
+    assert (loan.languages, loan.compared) == (["Portuguese"], True)
     # "and" joins the parts of a word, "or" two spellings of its origin
     parts = [origin.claims(text)[0].compound for text in (
         "der. {gal}² and {phulnu}.", "cmpd. {kān} and {pāt}", "lw. Sk. {agra}- and {aśana}- food", "der. {thān} or {thānu}")]
@@ -397,7 +430,7 @@ def test_decisions_have_reasons_and_places():
     places = {a["entry"] for a in AUDIT}
     decisions = read(PKG / "editorial.csv")
     assert Counter(d["field"] for d in decisions) == {
-        "etymon": 391, "target": 121, "gloss": 88, "usage": 24, "notes": 9, "under": 9, "skip": 8, "forms": 2}
+        "etymon": 441, "target": 121, "gloss": 88, "loan": 31, "usage": 24, "notes": 9, "under": 9, "skip": 8, "forms": 2}
     assert all(f"{d['page']}.{d['entry']}" in places and d["reason"] for d in decisions)
     assert Counter(d["field"] for d in read(PKG / "print.csv")) == {
         "queried": 313, "printed page": 250, "devanagari": 1, "article": 1}

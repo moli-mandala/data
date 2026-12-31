@@ -140,16 +140,23 @@ class Rows:
         self._break_circles()
 
     def _stand_alone(self, article: Article) -> None:
-        """gayo 'went' is the past of jānu 'to go', but it continues another word."""
+        """gayo 'went' is the past of jānu 'to go', but it continues another word. tār, "v. tāṛ", is the Nepali form of
+        a word that has come in once more, as tāṛ, from Hindi."""
         mains = [main for main, _ in self.book.mains(article)]
         link = self.linker.link(article, self.gloss(article))
         article.link = link
         root = self.linker.root
+        by_hand = link.rule == "decided by hand"
         parents = {root(m.link.parent) for m in mains if m.link and m.link.parent}
-        article.alone |= bool(link.parent and root(link.parent) not in parents and (parents or link.rule == "decided by hand"))
+        elsewhere = link.parent and root(link.parent) not in parents and (parents or by_hand)
+        kinds = {m.link.kind for m in mains if m.link}
+        doublet = by_hand and link.kind and len(kinds - {link.kind, ""}) == len(kinds)
+        article.alone |= bool(elsewhere or doublet)
         if article.alone and mains != [article]:
-            article.remarks.append(f"kept apart from {', '.join(m.head for m in mains)}: {link.parent} here, "
-                                   f"{', '.join(sorted(parents)) or 'no link'} there")
+            here, there = link.parent, ", ".join(sorted(parents)) or "no link"
+            if doublet and not elsewhere:
+                here, there = ("inherited", "a loan") if link.kind == "reflex" else ("a loan", "inherited")
+            article.remarks.append(f"kept apart from {', '.join(m.head for m in mains)}: {here} here, {there} there")
 
     def _main(self, article: Article) -> None:
         record, link = article.record, article.link or Link()

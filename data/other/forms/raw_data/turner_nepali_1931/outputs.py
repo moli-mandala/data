@@ -36,6 +36,7 @@ REVIEWS = [                                                         # rounds of 
         "only the first of the two words in 'der. X and Y' was linked (138.4 gal-phulā): 91 words got their second parent"]},
     {"seed": "turner-nepali-r6", "size": 40, "material_errors": 0, "classes": []},
     {"seed": "turner-nepali-r7", "size": 20, "material_errors": 0, "classes": []},
+    {"seed": "turner-nepali-r8", "size": 20, "material_errors": 0, "classes": []},
 ]
 
 

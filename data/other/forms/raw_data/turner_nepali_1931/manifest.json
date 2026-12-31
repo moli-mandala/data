@@ -38,31 +38,31 @@
     "articles": 26505,
     "article_status": {
       "entry": 19191,
-      "variant": 5708,
+      "variant": 5699,
       "equals": 595,
       "phrase": 570,
       "addendum": 239,
       "grammatical form": 166,
-      "own row": 28,
+      "own row": 37,
       "left out": 8
     },
     "rows": 27305,
     "row_links": {
-      "no link": 9749,
-      "variant of another row": 7075,
-      "under a CDIAL entry": 4478,
-      "derived from another word": 3071,
-      "borrowed from a CDIAL headword": 1770,
-      "compound of other words": 822,
-      "linked in the etymology sidecar": 340
+      "no link": 9648,
+      "variant of another row": 7066,
+      "under a CDIAL entry": 4406,
+      "derived from another word": 3135,
+      "borrowed from a CDIAL headword": 1820,
+      "compound of other words": 832,
+      "linked in the etymology sidecar": 398
     },
-    "sidecar_links": 447,
+    "sidecar_links": 505,
     "entry_texts": {
       "usage": 5084,
       "literal-gloss": 62
     },
     "without_gloss": 23,
-    "repairs": 1632
+    "repairs": 1641
   },
   "seeded_sample_history": [
     {
@@ -123,32 +123,38 @@
       "size": 20,
       "material_errors": 0,
       "classes": []
+    },
+    {
+      "seed": "turner-nepali-r8",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
     }
   ],
   "seeded_sample": {
-    "seed": "turner-nepali-r7",
+    "seed": "turner-nepali-r8",
     "size": 20,
     "unit_ids": [
-      "497.25",
-      "44.4",
-      "104.20",
-      "597.36",
-      "275.26",
-      "224.19",
-      "283.25",
-      "626.51",
-      "381.44",
-      "387.1",
-      "523.30",
-      "21.35",
-      "248.30",
-      "130.28",
-      "123.38",
-      "124.30",
-      "617.10",
-      "493.47",
-      "118.10",
-      "337.29"
+      "278.21",
+      "154.24",
+      "556.18",
+      "573.22",
+      "455.44",
+      "389.5",
+      "639.12",
+      "438.15",
+      "99.9",
+      "465.3",
+      "198.40",
+      "35.32",
+      "332.21",
+      "268.8",
+      "383.21",
+      "171.16",
+      "545.12",
+      "171.13",
+      "619.47",
+      "112.16"
     ],
     "material_errors": 0,
     "unreviewed": 0

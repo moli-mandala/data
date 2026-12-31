@@ -1410,14 +1410,16 @@ Reproduce with `uv run python data/other/forms/raw_data/keed_2018.py --install` 
 Etymological Dictionary of the Nepali Language* (1931) with its Addenda, read from the digital
 edition of Digital Dictionaries of South Asia: 27,305 rows from 26,505 articles. Turner's square
 brackets are kept in full as etymologies, and phrases and examples are in the entry texts. The
-digital text had many typing errors; 1,632 repairs, read from a scan of the book, are listed in the
+digital text had many typing errors; 1,641 repairs, read from a scan of the book, are listed in the
 package.
 
-6,588 words are linked directly to an older or lending word. Where CDIAL prints the same Nepali word,
+6,624 words are linked directly to an older or lending word. Where CDIAL prints the same Nepali word,
 its placing is used, because CDIAL is Turner's later judgement. Otherwise the link follows what the
-bracket says, and claims with "perhaps" or a question mark are only listed in the audit. 3,893 more
-words are linked to the Nepali words they are formed from. The W., E. and Darj. labels are three new
-dialects. Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pages). See the
+bracket says, and claims with "perhaps" or a question mark are only listed in the audit. A word is a
+loan if either book calls it one. 3,967 more words are linked to the words they are formed from. The
+W., E. and Darj. labels are three new dialects.
+
+Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/turner_nepali_1931/README.md) and
 [review](source_checklists/20261231-turner-nepali-review.md).
 

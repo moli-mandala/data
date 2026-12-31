@@ -29,9 +29,9 @@ indexes of all words quoted from other Indo-Aryan languages compiled by Dorothy 
 | `headwords.py`, `model.py` | resolve cross-references, complete shortened spellings, word the texts |
 | `origin.py`, `match.py`, `link.py` | what a bracket claims, what CDIAL has, and which parent follows |
 | `rows.py`, `outputs.py`, `devanagari.py` | rows, audit, sample, manifest, the `Native` column |
-| `corrections.csv` | by hand: 1,632 repairs of DSAL's text (`find` → `replace`, with their kind) |
+| `corrections.csv` | by hand: 1,641 repairs of DSAL's text (`find` → `replace`, with their kind) |
 | `print.csv` | by hand: what DSAL left out, namely 313 question marks before headwords, 250 page numbers, one spelling in Devanagari and one article |
-| `editorial.csv` | by hand: 652 decisions on single articles, each with its reason |
+| `editorial.csv` | by hand: 733 decisions on single articles, each with its reason |
 | `audit.jsonl.gz` | every article: DSAL's text, its repairs, status, rows, link, and the links considered and left out |
 | `sample.csv`, `sample-review.csv`, `manifest.json` | the seeded sample, the verdicts on it, counts and checksums |
 
@@ -42,21 +42,22 @@ indexes of all words quoted from other Indo-Aryan languages compiled by Dorothy 
 | article | audit status | articles | rows |
 |---|---|---:|---:|
 | with a meaning of its own | `entry` | 19,191 | 20,109 |
-| `X, v. Y` | `variant` | 5,708 | 5,814 |
+| `X, v. Y` | `variant` | 5,699 | 5,805 |
 | `X = Y q.v.` | `equals` | 595 | 599 |
 | `X, in Z q.v.` (X occurs only in the phrase Z) | `phrase` | 570 | 578 |
 | `X, emph. of Y`, `X, 3rd sg. past of Y` | `grammatical form` | 166 | 177 |
-| `X, v. Y` that keeps a row of its own | `own row` | 28 | 28 |
+| `X, v. Y` that keeps a row of its own | `own row` | 37 | 37 |
 | in the Addenda, on a word of the dictionary | `addendum` | 239 | 0 |
 | no word | `left out: …` | 8 | 0 |
 | | | **26,505** | **27,305** |
 
 There are more rows than articles because an article can print other spellings (`:variant:<n>`, 797
 rows), inflected forms (`:inflection:<n>`, 136 rows) or refer to two words at once (`:homonym:<n>`,
-114 rows). Of the 28 cross-references with a row of their own, 15 name a word that has no article,
-and 13 stand in CDIAL under another entry than the word they name (`gayo` 'went' beside `jānu` 'to
-go'). The text of the 239 articles in the Addenda joins the row of the word they supplement; the
-Addenda have one new word, `allo`.
+114 rows). Of the 37 cross-references with a row of their own, 16 name a word that has no article, 11
+stand in CDIAL under another entry than the word they name (`gayo` 'went' beside `jānu` 'to go'), and
+in 10 pairs one word is Nepali and the other a loan (`tār`, v. `tāṛ`, which is Hindi). The text of the
+239 articles in the Addenda joins the row of the word they supplement; the Addenda have one new word,
+`allo`.
 
 ## Modelling
 
@@ -77,8 +78,8 @@ Addenda have one new word, `allo`.
   goes into the meaning.
 - `Notes` holds remarks on the form: `= X`, `oblique <i>-a</i>`, uses without a tag of their own.
 - `Tags` come from printed labels only: word class, `formal` for l. (learned), `colloquial` for pop.,
-  `archaic` for old and obsol., `uncertain` for a printed question mark. `loanword` and
-  `loan:<Language>` follow what the bracket says.
+  `archaic` for old and obsol., `uncertain` for a printed question mark. `loanword` stands on every
+  borrowed word, and `loan:<Language>` names the lender that the bracket or a decision by hand gives.
 - Inflected forms printed as whole words (`obl. thuna`) are variant rows with the tags of the form.
   Bare endings (`obl. -a`) stay in `Notes`.
 - Phrases, examples and remarks on use go to the entry texts (`usage`, 5,084), literal translations
@@ -89,32 +90,38 @@ Addenda have one new word, `allo`.
 The first of these that applies decides (`link.py`):
 
 1. CDIAL prints the same Nepali word with a compatible meaning. Its parent is taken over, because CDIAL
-   is Turner's later judgement (4,628 words).
+   is Turner's later judgement (4,614 words).
 2. The bracket opens with the Sanskrit or reconstructed word that the Nepali word continues, and CDIAL
-   has one such headword (161 words).
+   has one such headword (156 words).
 3. The bracket calls the word a loan. The parent is the lender's own word if CDIAL prints it, or else
-   the Sanskrit word behind it (1,906 words). Loans from Persian, Arabic, English and other languages
-   outside CDIAL have tags only.
-4. The bracket derives the word from other Nepali words (`der. X`, `cmpd. X and Y`). These are
-   `Derivation_Parent_Keys`.
+   the Sanskrit word behind it (1,912 words). Loans from Persian, Arabic, English and other languages
+   outside CDIAL have tags only, and so have words that Turner only compares ("lw., cf. Tib. …").
+4. The bracket derives the word from other Nepali words (`der. X`, `cmpd. X and Y`, `metath. for X`).
+   These are `Derivation_Parent_Keys`.
 
-`editorial.csv` overrides the first three: 346 words get another parent and 44 get none. It was filled
-by reading every link whose two meanings share no word, and every Nepali word of CDIAL that no link
-reached.
+A word is borrowed if either book says so. CDIAL lists many loans among the inherited words without a
+remark, so the 1931 bracket decides there (`kero` 'plantain', "lw. EH. or Bi."). Other loans only CDIAL
+marks ("N. cā̃d ← H."), and its compiled table does not show it. Where CDIAL takes a loan back
+("wrongly ← Sk."), the word is inherited: `jwālo`, `juwān` and `seu`.
 
-Never linked, but listed in the audit: 884 claims with "perh.", "prob." or "?", comparisons ("cf.",
+`editorial.csv` overrides the first three: 389 words get a parent chosen by hand, 45 get none, and 31
+are called loans by the end of the bracket or by CDIAL's text. It was filled by reading every link whose
+two meanings share no word, every Nepali word of CDIAL that no link reached, and every remark in CDIAL's
+text beside a Nepali word (`←`, `→`, "lw.", "ND …", "rather").
+
+Never linked, but listed in the audit: 930 claims with "perh.", "prob." or "?", comparisons ("cf.",
 "v."), and words that Turner only sets side by side.
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 4,478 |
-| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 1,770 |
-| in the etymology sidecar | 340 |
-| variant of another row (`Variant_Of_Key`) | 7,075 |
-| derived from one word, or from several (`Derivation_Parent_Keys`) | 3,071 + 822 |
-| none | 9,749 |
+| under a CDIAL entry (`Parameter_ID`) | 4,406 |
+| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 1,820 |
+| in the etymology sidecar | 398 |
+| variant of another row (`Variant_Of_Key`) | 7,066 |
+| derived from one word, or from several (`Derivation_Parent_Keys`) | 3,135 + 832 |
+| none | 9,648 |
 
-The sidecar `data/other/forms/etymologies/20261231-turner-nepali.csv` holds 447 links that the source
+The sidecar `data/other/forms/etymologies/20261231-turner-nepali.csv` holds 505 links that the source
 file cannot express: a parent that is a word of a modern language, a word that CDIAL lists under
 several entries, or a loan from a numbered section of an entry. Its IDs follow from the order of the
 rows, so run the importer again after any change to the rows.
@@ -130,11 +137,11 @@ source.
 | letters | 349 | letters missing, swapped or with the wrong mark, mostly in cited words |
 | line end | 285 | `house- building`, where the printed line ends |
 | headword | 252 | the bold headword disagrees with the page |
-| typing slip | 114 | "to window" for "to winnow" |
-| typography | 87 | brackets, italics, raised letters |
-| misprint in the book | 32 | |
+| typing slip | 117 | "to window" for "to winnow" |
+| typography | 91 | brackets, italics, raised letters |
+| misprint in the book | 33 | |
 | lost space | 26 | two words run together |
-| lost words | 20 | a passage skipped between two similar words |
+| lost words | 21 | a passage skipped between two similar words |
 
 They were found by comparing the roman headword with the Devanagari, by aligning every page with the
 machine-read text of two scans, and by reading lists of rare letters, words and abbreviations. The
@@ -147,11 +154,12 @@ same way. Every installed form tokenizes without `�`.
 
 ## Seeded audit
 
-`sample.csv` (seed `turner-nepali-r7`, 20 articles, drawn after the last change to the code) with the
-verdicts in `sample-review.csv`: **0/20 material errors**. Seven earlier rounds, 244 articles, found
-four, each fixed before the next draw: a meaning cut at a Nepali word inside it, a verb's causative
-read as its origin, a stray remark in a meaning, and only one parent for `der. X and Y`
-(`manifest.json`, `seeded_sample_history`). One of the rounds was read against the printed page.
+`sample.csv` (seed `turner-nepali-r8`, 20 articles, drawn after the last change to the importer, the
+repairs and the decisions by hand) with the verdicts in `sample-review.csv`: **0/20 material errors**.
+Eight earlier rounds, 264 articles, found four, each fixed before the next draw: a meaning cut at a
+Nepali word inside it, a verb's causative read as its origin, a stray remark in a meaning, and only one
+parent for `der. X and Y` (`manifest.json`, `seeded_sample_history`). One of the rounds was read against
+the printed page.
 
 Edge cases checked: the first and last pages, the Addenda, articles across a page break, long lists of
 phrases, rare symbols, articles with two brackets, every meaning printed after a phrase, and the eight

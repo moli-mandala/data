@@ -6,8 +6,11 @@ A bracket is a run of statements set off by dashes. How a statement opens says w
     < *X                   the word continues a reconstructed X             inherited
     lw. Sk. X              the word is borrowed from Sanskrit X             loan
     lw. H. X fr. Pers.     borrowed from Hindi, which has it from Persian   loan
+    lw., cf. Tib. X        a loan, and Tibetan X is only compared           loan
     der. X, caus. of X     formed from the Nepali word X                    formed
+    metath. for X, fr. X   an altered form of the Nepali word X             formed
     cmpd. X and Y          compounded of the Nepali words X and Y           formed
+    X contam. Y            a blend of the two                               formed
     der. Sk. X             a derivative of Sanskrit X                       formed (Sanskrit)
     cf., v., v.s.v., see   a comparison or a cross-reference                nothing is claimed
     caus. X q.v.           X is the causative of the word                   nothing is claimed
@@ -27,7 +30,7 @@ LANGUAGES = {
     "Ku.": "Kumaoni", "L.": "Lahnda", "Lep.": "Lepcha", "M.": "Marathi", "New.": "Newari", "O.": "Odia",
     "P.": "Punjabi", "Pa.": "Pali", "Pers.": "Persian", "Pk.": "Prakrit", "Port": "Portuguese",
     "Port.": "Portuguese", "S.": "Sindhi", "Sk.": "Sanskrit", "Tib.": "Tibetan", "Turk.": "Turkish",
-    "Turki": "Turkic", "Chin.": "Chinese", "Mund.": "Munda",
+    "Turki": "Turkic", "Chin.": "Chinese", "Chinese": "Chinese", "Mund.": "Munda",
 }
 ABBREVIATION = "|".join(re.escape(name) for name in sorted(LANGUAGES, key=len, reverse=True))
 CITED = r"\*?\s?-?'?ʻ?\{[^{}]*\}(?:-(?!\s?\{))?[¹²³⁴⁵]?"
@@ -37,20 +40,29 @@ GENDER = r"(?:\s?(?:m|f|n|adj|adv|pl|sg|du|tr|intr|pp|abs|ind)\.(?:\s?(?:and|or)
 SANSKRIT = r"(?:late |Ved\. |ep\. )?Sk\.(?: ?(?:lex|dhātup|gramm|gr|Pa|Pk|inscr)\.)*,?"
 INHERITED = re.compile(rf"(?:{SANSKRIT}|<\s?(?:{SANSKRIT})?|\*(?=\s?\{{))\s*(?=\*?\s?\{{)")
 OLD_WORD = re.compile(
-    rf"(?:der\.?|derivative of|extension of|extension with -\{{[^{{}}]*\}}-? of|caus\. of|pass\. of|redup\. of)"
+    rf"(?:der\.?(?: lw\.)?|derivative of|extension of|extension with -\{{[^{{}}]*\}}-? of|caus\. of|pass\. of|redup\. of|"
+    rf"l\. (?:formation|creation) (?:fr\.|from|after)|formed fr\.)"
     rf"\s(?:fr\. )?(?:{SANSKRIT})\s*(?=\{{)"
 )
 FORMED = re.compile(
-    r"(?P<how>(?:der\.? )?(?:lw\. )?cmpd\.?(?: der\.)?|der\.?(?: fr\.)?|(?:jingle )?redup\.(?: of)?|caus\.(?: of)?|pass\.?(?: of)?|"
-    r"absol(?:utive|\.) of|(?:pres|past)\. part\. of|pp\. of|obl\. of|pl\. of|f\. of|fem\. of|emph\. of|"
-    r"diminutive of|contraction of|extension of|extension with -\{[^{}]*\}-? of|formed fr\.|(?=-?\{[^{}]*\}-?[¹²³⁴⁵]? and -?\{))"
+    r"(?P<how>(?:der\.? )?(?:lw\. )?cmpd\.?(?: der\.| of)?(?: lw\. (?:Sk|H|New)\.)?|der\.?(?: fr\.)?|"
+    r"(?:jingle |emph\. )?redup\.(?: of)?|jingle fr\.|caus\.?(?: of)?|pass\.?(?: of)?|"
+    r"absol(?:utive|\.) of|(?:emph\. )?(?:obl\. (?:of )?)?(?:pres|past)\.? part\.(?: pass\.)? of|participle in -\{ne\} of|pp\. of|"
+    r"obl\.(?: and pl\.)? of|(?:Pers\. |abl\. )?pl\. of|imperat\. of|f\. of|fem\. of|emph\. of|"
+    r"diminutive of|contraction of|contr\.|contracted (?:from|fr\.)|shortened from|metath\.(?: of| for| fr\.)?|"
+    r"extension of|extension (?:with|in) -\{[^{}]*\}-?(?: or -\{[^{}]*\}-?)? of|(?:formed|l\. formation) (?:fr\.|from)|"
+    r"pron(?:om)?\. stem (?:\{[^{}]*\}-? \()?v\.s\.v\.|(?:for|fr\.)(?=\s\{)|"
+    r"(?=-?\{[^{}]*\}-?[¹²³⁴⁵]? and -?\{))"
     r"\s*(?=-?\{)"
 )
-LOAN = re.compile(rf"lw\.?,?\s?(?:der\.\s?)?(?:cmpd\.\s?)?(?P<donors>(?:(?:{ABBREVIATION})(?:,?\s?(?:or|and)?\s?))+)(?P<rest>.*)", re.S)
+BLEND = re.compile(r"contam(?:\.|ination)(?: of)?\s(?=\{)|(?=\{[^{}]*\}[¹²³⁴⁵]? contam\. \{)")
+LOAN = re.compile(
+    rf"(?:eventually |\(as in H\.\) |redup\. )?(?:lw\.?,?|borrowed fr\.)\s?(?P<compared>cf\.|contam\.)?\s?(?:der\.\s?)?(?:cmpd\.\s?)?"
+    rf"(?P<donors>(?:(?:{ABBREVIATION})(?:,?\s?(?:or|and)?\s?))+)(?P<rest>.*)", re.S)
 # {agra}- and {aśana}-, {varṣa}- year, {aśana}- food: the parts of a compound, not two spellings of one word
 MEMBERS = re.compile(
     rf"\s*{CITED}{GENDER}[^{{}}:;<]*?(?:(?<!contam\.)\s(?:and|with|\+)\s+(?:(?:{ABBREVIATION})\s?)?-?|(?<=[a-z]),\s*-?)\{{")
-SOUND = re.compile(r"(?:onom|jingle-word)\b\.?")
+SOUND = re.compile(r"(?:onom|jingle[- ]word)\b\.?")
 
 
 @dataclass
@@ -63,6 +75,7 @@ class Claim:
     gloss: str = ""                              # Turner's meaning of the cited word
     older: list[str] = field(default_factory=list)          # loans: the Sanskrit word behind the donor's word
     compound: bool = False                       # the cited words are the parts of the word
+    compared: bool = False                       # loans: "lw., cf. H. X" says that it is a loan, not that it comes from X
     text: str = ""
 
 
@@ -109,7 +122,8 @@ def claims(bracket: str) -> list[Claim]:
             claim = _loan(found)
         elif found := OLD_WORD.match(plain):
             forms, rest = cited(plain[found.end():])
-            claim = Claim("formed from Sanskrit", found.group(0).split(" Sk.")[0].strip(), forms=forms, gloss=meaning(rest))
+            how = re.split(r" lw\.| Sk\.", found.group(0))[0].strip()
+            claim = Claim("formed from Sanskrit", how, forms=forms, gloss=meaning(rest))
             hedged |= _doubted(rest)
         elif found := INHERITED.match(plain):
             if number and not plain.startswith("<"):
@@ -117,13 +131,20 @@ def claims(bracket: str) -> list[Claim]:
             forms, rest = cited(plain[found.end():])
             claim = Claim("inherited", forms=forms, gloss=meaning(rest))
             hedged |= _doubted(rest) or bool(re.match(r"\s*(?:-?\s*\+|\()\s*\*?\{", rest))
+        elif found := BLEND.match(plain):
+            clause = re.split(r"[;:]| lw\.", plain)[0]
+            forms = [form for word in re.findall(CITED, clause) for form in cited(word)[0]]
+            claim = Claim("formed", "contam.", hedged="?" in clause, forms=forms, compound=True)
         elif found := FORMED.match(plain):
+            how = found.group("how").split(" {")[0]              # "pronom. stem {u}- (v.s.v. {u}": built on the headword {u}
             forms, rest = cited(plain[found.end():])
-            if found.group("how") in ("caus.", "pass.") and re.match(r"\s*q\.\s?v\.", rest):
+            if how in ("caus.", "pass.") and re.match(r"\s*q\.\s?v\.", rest):
                 continue                         # "caus. {pasārnu} q.v." names the word's own causative
-            claim = Claim("formed", (found.group("how") or "cmpd.").strip(), forms=forms, gloss=meaning(rest),
-                          compound="cmpd" in (found.group("how") or "cmpd.") or bool(MEMBERS.match(plain[found.end():])))
-            hedged |= _doubted(rest)
+            if how in ("for", "fr.") and number:
+                continue                         # further on, "for {dār} cf. {dārnu}" explains a part of the word
+            claim = Claim("formed", how.strip() or "cmpd.", forms=forms, gloss=meaning(rest),
+                          compound="cmpd" in (how or "cmpd.") or bool(MEMBERS.match(plain[found.end():])))
+            hedged |= _doubted(rest) or bool(re.match(r"[^()]*\)\s*\?", rest))
         elif SOUND.match(plain):
             claim = Claim("sound word", SOUND.match(plain).group(0))
             hedged |= "?" in plain[:20]
@@ -148,12 +169,14 @@ def _loan(found: re.Match) -> Claim:
         forms, tail = [""], rest[same.end():]
     else:
         forms, tail = cited(rest)
-    claim = Claim("loan", languages=[LANGUAGES[n] for n in names], forms=forms, gloss=meaning(tail))
+    claim = Claim("loan", languages=[LANGUAGES[n] for n in names], forms=forms, gloss=meaning(tail), compared=bool(found.group("compared")))
     claim.compound = "cmpd" in found.group(0)[:found.start("donors")] or bool(MEMBERS.match(rest))
     first = re.split(r"[;:]", re.sub(r"\([^()]*\)", "", tail), maxsplit=1)[0]
     # "fr. Pers." and "lw. Sk." name where the donor had it from; "< Sk." says the donor inherited it
     for source in re.finditer(rf"(?:\bfr\.|\blw\.)\s?((?:(?:{ABBREVIATION})(?![^\W\d_])\s?(?:,|and|or)?\s?)+)", first):
         claim.languages += [LANGUAGES[n] for n in re.findall(ABBREVIATION, source.group(1))]
+    if claim.compared and re.search(rf"(?<!fr\. )\b(?:{ABBREVIATION}) \{{", first):
+        claim.languages = claim.languages[1:]                      # "lw. cf. A. X, H. Y, P. Z, fr. Port. W": the lender stays open
     claim.languages = list(dict.fromkeys(claim.languages))
     behind = re.search(rf"(?:<|\blw\.)\s?(?:{SANSKRIT})\s*(?=\*?\s?\{{)|<\s?(?=\*\s?\{{)", tail)
     if behind and not re.search(rf";|\bcmpd\.|{HEDGE.pattern}", tail[:behind.start()]) and not MEMBERS.match(tail[behind.end():]):
