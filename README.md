@@ -1797,6 +1797,25 @@ the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) a
 [Grierson](data/other/forms/raw_data/grierson_bihar_1885/README.md) and the
 [review](source_checklists/20261231-jukes-bihar-review.md).
 
+## *Candrakānta Abhidhāna*, the Assamese dictionary (31 December 2026)
+
+`data/other/forms/20261231-candrakanta-assamese.csv` has the whole of the *Candrakānta Abhidhāna*
+(3rd edition, 1987), read from the digital edition of Digital Dictionaries of South Asia: 36,873 rows
+from 26,659 articles, with the printed Assamese script. The dictionary explains its words in Assamese
+and only some of them in English too. 6,632 meanings were translated by Claude, the note on the word
+says so, and the Assamese stands in the entry text. DSAL's text types ব for ৱ and has many slips; the
+repairs are listed in the package. No scan of the book is online, so they rest on the text itself and
+on other Assamese dictionaries.
+
+5,933 words stand under or are borrowed from a headword of CDIAL, either because CDIAL prints the same
+word or because the dictionary names its Sanskrit source. Sanskrit words that were adapted in speech
+(*yantra* > *yatan*) are loans. 2,196 words are tied to the old texts that the book quotes for them, and
+through these to a date.
+
+Rebuild with `make ingest SOURCE=20261231-candrakanta-assamese` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/candrakanta_assamese_1987/README.md) and
+[review](source_checklists/20261231-candrakanta-assamese-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the

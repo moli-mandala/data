@@ -1169,6 +1169,18 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
+CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
+    "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
+        "import_source", "script", "text", "parse", "origin", "match", "similar", "link", "citations", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "headwords.csv", "words.csv", "corrections.csv", "english.csv",
+        "translations.csv", "origin-glosses.csv", "titles.csv", "cdial-loans.csv", "editorial.csv", "citations.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_candrakanta_assamese_1987.py"],
+    "profiles": ["conversion/candrakanta.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "importers": ["data/other/forms/raw_data/grierson_bihar_1885/import_source.py"],
     "audits": ["data/other/forms/raw_data/grierson_bihar_1885/audit.csv",
