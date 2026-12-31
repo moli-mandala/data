@@ -140,6 +140,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   `grouping:cdial` in the edge Note and `etymology-group` in Tags. They assert neither inheritance
   nor borrowing. `nuristani_grouping.py`, called after curated assignments, keeps mapped PNur
   reconstructions and attestations as siblings under CDIAL; obsolete blank PII nodes redirect.
+- A Dravidian word is never a `reflex` of an Indo-Aryan entry. `dravidian_loans.py`, called after
+  the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
+  to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
+  turns any other such `reflex` link into `borrowed`. Settle a set in that table, not in a sidecar.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

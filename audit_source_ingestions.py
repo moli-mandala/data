@@ -2096,23 +2096,21 @@ UNIT_REVIEW_NOTES = {
     "dbia-forms": {
         "exclusions": (
             "none of the 337 recoverable dictionary articles or 1,694 conservatively parsed "
-            "Dravidian attestations is excluded; nine cross-reference-only articles have no "
-            "recoverable independent IA headword and therefore emit no comparison"
+            "Dravidian attestations is excluded"
         ),
         "unresolved": (
-            "186 loan sets resolve to canonical CDIAL entries and 142 preserve a source-local "
-            "IA comparison term; DBIA 28, 53, 57, 119, 135, 141, 181, 215, and 332 remain "
-            "comparison-unresolved rather than receiving conjectural donors"
+            "data/dravidian-loan-sets.csv names the donor of 326 articles, five of them with "
+            "DBIA's own doubt; DBIA 28, 73, 80, 104, 134, 141, 181, 184, 196, 332, and 336 stay "
+            "open, because their donor or direction is not settled"
         ),
         "transcription": (
-            "`conversion/dedr.txt`; DBIA articles are form-less Proto-Dravidian grouping nodes, "
-            "not reconstructed PDr forms, while all 1,694 source forms retain OCR provenance "
-            "and the printed loan evidence is preserved on 328 typed cross-family comparisons"
+            "`conversion/dedr.txt`; all 1,694 source forms retain OCR provenance, and the entry "
+            "of the donor shows the printed article of its loan set"
         ),
         "representative": (
-            "`/entries/f_rrab5sdrn3sqs` (DBIA 1, six-language Dravidian loan set compared with "
-            "CDIAL 991 ahaṁkāra) and `/entries/f_4ndxl2xxmlrm2` (DBIA 10, low-confidence "
-            "source-local IA hasti-pippali comparison)"
+            "`/entries/991` (CDIAL 991 ahaṁkāra with the loans of DBIA 1 in six languages; "
+            "`/entries/f_rrab5sdrn3sqs`, DBIA 1 itself, leads there) and DBIA 80 (cowrie), an "
+            "open set that is only compared with CDIAL 2740"
         ),
     },
     "20260805-gandhari-org": {

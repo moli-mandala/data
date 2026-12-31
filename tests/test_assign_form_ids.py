@@ -295,6 +295,8 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
         "--source-keys", str(tmp_path / "source-keys.csv"),
     ])
     monkeypatch.setattr("nuristani_grouping.apply_to_build", lambda *args: [])
+    monkeypatch.setattr(
+        "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
     monkeypatch.setattr("source_key_aliases.apply_source_key_aliases", lambda *args: None)
     for _ in range(2):  # and it stays that way on the next build
         assign_form_ids.main()
