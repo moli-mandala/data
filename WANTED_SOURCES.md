@@ -72,6 +72,12 @@ No usable copy of these was found online (checked December 2026).
     [Volume 1](https://archive.org/details/in.ernet.dli.2015.320104) is on archive.org and parts of volume 2 are on
     [jainqq.org](https://jainqq.org/pagetext/Dictionary_of_Prakrit_for_Jain_Literature_Vol_02_Fasc_01/020318/1).
 
+**Telugu**
+
+15. *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies). Hyderabad. **Needed:** volumes 5–9, 11, 13 and 14.
+    Of volume 1 (Krishnamurti 1962 or 1974), pages 148, 187, 188 and 267 and pages 52 and 54 of the front matter, which
+    both scans lack, and pages 8, 78, 94, 110, 138, 161, 173, 178 and 289, which they cut off at an edge.
+
 ## Requested by title
 
 | Source | Online copy | Status |
@@ -80,7 +86,7 @@ No usable copy of these was found online (checked December 2026).
 | Grierson, George Abraham. 1916–1932. *A Dictionary of the Kashmiri Language*. Calcutta: Asiatic Society of Bengal. | [DSAL](https://dsal.uchicago.edu/dictionaries/grierson/) | in progress: copying the pages |
 | Grierson, George Abraham. 1885. *Bihar Peasant Life*. Calcutta: Bengal Secretariat Press. 2nd ed. Patna: Government Printing, 1926. | [1885](https://archive.org/details/cu31924072688025), [1926](https://archive.org/details/dli.ernet.238211). The native-script words need reading again. | wanted |
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
-| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [1 farming, 1962](https://archive.org/details/in.ernet.dli.2015.388892), [2, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [house-building, 1968](https://archive.org/details/mandalikavruttip021237mbp), [12 smithing, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [arts, 1997](https://archive.org/details/mandalikavruttip021236mbp), [Dakshinamurti (ed.), 1985](https://archive.org/details/in.ernet.dli.2015.492081). Telugu text layer unusable, so all need new OCR. Volumes 4–11 not matched up yet. | wanted |
+| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volume 1 (farming). The six volumes on the left are being read; for the others a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Prakrit: suggested titles
@@ -209,7 +215,6 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
 | 3 | Sora | Ramamurti, G. V. 1931. A Manual of the So:ra: (or Savara) Language. Madras: Government Press. | [copy](https://archive.org/details/aclcpl00000316a867) | Mainly grammar. |
-| 1 | Santali | Campbell, Andrew. 1899. A Santali–English Dictionary. Pokhuria: Santal Mission Press. | [copy](https://archive.org/details/cu31924096339464) | Out of copyright; the cleanest scan of the large Santali dictionaries. |
 | 2 | Santali | Prasad, Swarnalata (ed.). n.d. Santālī–Hindī Śabdkoś. Ranchi: Bihar Tribal Welfare Research Institute. | [copy](https://archive.org/details/dli.language.2521) | Uploaded under CC BY-NC 4.0. A Hindi–Santali companion of 788 images is at [dli.language.2365](https://archive.org/details/dli.language.2365) |
 | 3 | Santali | Prasad, Shivanandan. 1987. Santali Hindi Kosh. Deoghar: Hindi Vidyapith. | [copy](https://archive.org/details/faqg-santali-hindi-kosh-shivanandan-prasad-santali-and-) |  |
 | 3 | Santali | Phillips, Jeremiah. 1852. An Introduction to the Sántál Language. Calcutta. | [copy](https://archive.org/details/anintroductiont03philgoog) | Earliest large Santali vocabulary. |

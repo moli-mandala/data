@@ -93,6 +93,9 @@ unified `Origin_ID` graph so borrowings and redirected entries are aligned to th
 application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs each lect's ordered sound-change chain
 (`sound_changes/`) on the CDIAL headword and writes the resulting rule-labelled alignment and derivation trace.
 
+[`sound_laws/`](sound_laws/README.md) is something else and not part of this build: ordered sound laws without
+exceptions, which the site runs on every old word, with the reasons for the words that do not follow them.
+
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
 rebuilt tables as a pull request that says what changed. Each rebuild keeps about 510 MB of the 10 GB of Git LFS
@@ -1262,9 +1265,15 @@ both places. The importers share `munda_batch_2026/common.py`.
 | `santali_minegishi_murmu_2001` | Minegishi and Murmu 2001, *Santali Basic Lexicon* | Santali | 1,262 |
 | `turi_osada_1991` | Osada 1991, Father Ponette's Turi vocabulary | Turi | 525 |
 
-A word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 116 records are the very
-words that Rau 2019 cites from Peterson and the archive; they replace the excerpts that
+Campbell's *Santali-English Dictionary* of 1899 (`campbell_santali_1899`) was added later on the same
+day with the same code: 24,198 Santali rows from the 19,497 entries on its 707 pages. It was read by
+OCR from two scans, and its package has the whole reading as a table beside the list of corrections.
+1,783 of its words are linked as borrowed to an entry of Turner's CDIAL. Campbell says nothing of their
+origin: these links are Jambu's own, each was read by eye, and the note of each says so.
+
+Apart from these loans, a word is linked to an etymon only where a source names the connection, and
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 151 records are the very
+words that Rau 2019 cites from Peterson, the archive and Campbell; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
@@ -1275,7 +1284,7 @@ Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry
 `data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
 a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
 common. A word of a Kherwarian language may also match the word that a set cites from another one.
-Similar sound alone never links a word. 13,820 words have their etymon from this, and 232
+Similar sound alone never links a word. 14,414 words have their etymon from this, and 232
 Proto-Kherwarian entries an older one above them.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
@@ -1283,6 +1292,14 @@ entry (from Kharia, where the set has one) and the tag `not-reconstructed` says 
 proto-form. Two more entries are Proto-Kherwarian forms that SEAlang's copy of Munda 1968 lacks. The
 links stand in the etymology sidecars of the words' sources, and each cites its set. After a new Munda
 source has been built, `link.py` finds its links too; the package README says how.
+
+`data/reconstructions/` holds proto-forms that Jambu proposes itself, for sets that have none and where
+Rau's form does not explain the words. `munda.csv` has one row for each, with the languages that follow
+the sound laws and those that do not, and `munda-words.csv` the words that would hang on them. Only a
+form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
+`jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
+on, and a published form stays below it as a variant. After a decision, run
+`uv run python reconstructions.py install`. See the README there.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
@@ -1494,6 +1511,21 @@ sources retain original transcription and segmented IPA separately. Source
 cognate sets and loan labels are preserved without guessed etymological parents.
 See `source_checklists/20260911-ia-dravidian-review.md` for scope and validation.
 
+### Telugu dialect dictionary of farming (*Māṇḍalika Vṛttipadakōśam* 1, 1974)
+
+`data/other/forms/20261231-krishnamurti-vpk-agriculture.csv` has 12,171 rows from the 9,421 entries of
+Bhadriraju Krishnamurti's dialect dictionary of Telugu farming words, which DEDR quotes as VPK. Each word
+is tagged with the villages where it was heard in 1958 and 1959; the 121 survey points are new dialects in
+`cldf/dialects.csv`. The text was read from two scans on archive.org with a Telugu recogniser trained on the
+book, and checked against its index and the page images. The meanings are short English translations of the
+Telugu definitions, made for Jambu. The book is in copyright, so the definitions and the page images are not
+in this repository. 820 words are linked to DEDR and DBIA entries that were chosen by hand, and 95 loans to
+their donor in Turner's dictionary. Four pages are missing from both scans. Regenerate with
+`make ingest SOURCE=20261231-krishnamurti-vpk-agriculture`. The
+[package notes](data/other/forms/raw_data/vpk_agriculture_1974/README.md) describe the reading, the villages
+and the links, and the [review record](source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) has
+the build and the checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
@@ -1567,6 +1599,24 @@ Reproduce with `uv run python data/other/forms/raw_data/keed_2018.py --install` 
 
 KEED marks some 10,000 words as Sanskrit and 800 as Hindi, Marathi or Prakrit, mostly without naming the source word or a number. `data/other/forms/etymologies/20260912-keed.csv` links those whose source is an entry in Jambu, after each was compared with Turner's text by form and meaning. The link stands on the word itself (`borrowed`) or, where KEED prints the source word and the import made a row of it, on that row (`reflex`). Verbs in *-isu* are linked to the Sanskrit verb or, where Turner has only the noun, to the noun. A word that KEED derives from an Indo-Aryan word with a Kannada suffix (*kōpisu* 'to become angry') is linked to that word beside its link to the suffix, and another spelling to which KEED refers the reader (*āgasa* beside *ākāśa* 'sky') to the same entry as the main one. Words that DEDR's appendix or DBIA call loans, although KEED leaves their origin open or calls them Kannada, are linked as well, with the citation of that work. The link is `uncertain` where KEED doubts the loan: a question mark at the source word, a Dravidian origin offered beside it, or the word called Kannada. Most other words that KEED marks as Sanskrit are learned formations that Turner does not list; they keep the tag `loanword` and no link.
 
+## Gwynn's Telugu dictionary (31 December 2026)
+
+`data/other/forms/20261231-gwynn-telugu.csv` has the whole of J. P. L. Gwynn's *A Telugu-English
+Dictionary* (1991), read from the digital edition of Digital Dictionaries of South Asia: 30,669 rows
+from 27,673 articles, with the printed Telugu script. Examples, phrases and proverbs are in the entry
+texts. 921 repairs of the digital text, each read from the images of the printed pages, are listed in
+the package.
+
+The book has hardly any etymologies, so the links are Jambu's own. 5,353 words stand under the entries
+of DEDR and DBIA that have the word or the word from which it is formed, and 3,647 are linked as loans to
+an Indo-Aryan headword, nearly always of CDIAL. Where a heading has two words with one meaning
+(*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its own row and origin. The audit names the entries
+that were considered and left out.
+
+Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
+[review](source_checklists/20261231-gwynn-telugu-review.md).
+
 ## Turner's Nepali dictionary (31 December 2026)
 
 `data/other/forms/20261231-turner-nepali.csv` has the whole of R. L. Turner's *Comparative and
@@ -1585,6 +1635,24 @@ W., E. and Darj. labels are three new dialects.
 Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/turner_nepali_1931/README.md) and
 [review](source_checklists/20261231-turner-nepali-review.md).
+
+## Singh's *Panjabi Dictionary* (31 December 2026)
+
+`data/other/forms/20261231-singh-panjabi.csv` has the whole of Bhai Maya Singh's *The Panjabi
+Dictionary* (Lahore 1895), read from the digital edition of Digital Dictionaries of South Asia: 36,084
+rows from 28,874 entries, with roman and Gurmukhi spelling. The words that the book marks as Multani,
+Pothohari or Kangra stand under Saraiki, Pothohari and Kangri. Compounds are rows formed from their
+headword; phrases, proverbs and remarks on plants and customs are in the entry texts. Misprints of the
+book and typing errors of the digital text were corrected from a scan and are listed in the package.
+
+7,584 words are linked to CDIAL. Turner took most of his Panjabi words from this book, so a word is
+linked where CDIAL prints the same word with a like meaning; the doubtful cases were read one by one.
+Words that keep the sounds of Sanskrit, and words that Turner marks as loans, are loans here too. 16,340
+rows have no link yet.
+
+Rebuild with `make ingest SOURCE=20261231-singh-panjabi`. See the
+[source package](data/other/forms/raw_data/singh_panjabi_1895/README.md) and
+[review](source_checklists/20261231-singh-panjabi-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
@@ -1673,12 +1741,12 @@ quotations or the PDF. See the
 
 ## Carter's Sinhalese–English dictionary (31 December 2026)
 
-`data/other/forms/20261231-carter-sinhala.csv` has 63,636 rows from the 56,937 articles of Charles Carter's dictionary of
+`data/other/forms/20261231-carter-sinhala.csv` has 63,640 rows from the 56,937 articles of Charles Carter's dictionary of
 1924, the first full Sinhala dictionary in Jambu. The text is the digital edition of the Digital South Asia Library, used
 with permission via the SARVA project. It mistypes about one headword in ten and lacks page 259, so every Sinhala word was
-compared with the page images: `spellings.tsv` lists 9,551 corrected words with the evidence for each, and `repairs.tsv`
-689 other repairs. Carter's Sinhala synonyms are in the audit only, and inflected forms are in the notes. 3,168 rows
-are linked to CDIAL, where Turner quotes the same Sinhala word with the same meaning or Carter names the source word; 218 of
+compared with the page images: `spellings.tsv` lists 9,561 corrected words with the evidence for each, and `repairs.tsv`
+805 other repairs. Carter's Sinhala synonyms are in the audit only, and inflected forms are in the notes. 3,169 rows
+are linked to CDIAL, where Turner quotes the same Sinhala word with the same meaning or Carter names the source word; 221 of
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).

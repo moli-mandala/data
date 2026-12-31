@@ -89,7 +89,7 @@ def correct(raw: list[Raw]) -> list[Raw]:
         todo.setdefault((int(row["page"]), row["entry"]), []).append(row)
     out = []
     for item in raw:
-        head = joined(clean(item.head)) if item.page <= 200 else clean(item.head)
+        head = clean(joined(clean(item.head))) if item.page <= 200 else clean(item.head)
         text = {"head": re.sub(rf"\s*{JOINT}\s*", JOINT, head), "body": clean(item.body)}
         for row in todo.pop((item.page, item.entry), []):
             letters = "A-Za-z0-9" if row["place"] == "english" else rf"\u0d80-\u0dff\u200d{JOINT}"
