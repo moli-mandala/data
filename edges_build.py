@@ -34,6 +34,8 @@ Rank-1 classification from the legacy columns (Origin_ID / Relation / Variant_Of
 Derivation-list classification (order preserved from cldf/derivation.csv + section_edges):
 
     edge duplicating the child's rank-1 target        → dropped (Khowar double-encoding)
+    child in ``formed`` (Berger derives it from a      → (child, parent, derived, 1), beside its rank-1 edge
+        word of its own language)
     child has a rank-1 edge (attested form)           → (child, parent, reflex, rank 2…);
         children with exactly ONE such edge get Note="review:auto-alternate" (ambiguous between
         alternate etymology and morphological derivation — resolved later in the etymology lab)
@@ -69,11 +71,13 @@ def _strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
-def build_edges(rows, deriv_edges):
+def build_edges(rows, deriv_edges, formed=frozenset()):
     """Classify the finished unified rows + ordered derivation edges into typed edges.
 
     rows        — iterable of 17-column lists (the final state of etyma/reflex/ext rows)
     deriv_edges — ordered (child_id, parent_id) pairs: link_refs output + appended section edges
+    formed      — words with an etymon whose derivation pair names the word that they are formed
+                  from, and so is no alternate etymology (burushaski_cognates.derivations)
 
     Returns (edge_rows, status_by_id, stats). edge_rows are EDGES_HEADER-shaped lists sorted by
     (Child_ID, Kind, Rank, Pos, Parent_ID); status_by_id maps every node id to
@@ -194,7 +198,7 @@ def build_edges(rows, deriv_edges):
             live.append(parent)
         if not live:
             continue
-        if r1 is not None:
+        if r1 is not None and child not in formed:
             # attested child → alternate etymology hypotheses, in stored order
             note = NOTE_ALTERNATE if len(live) == 1 else ""
             next_rank = 2 + alt_ranks[child]

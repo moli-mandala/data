@@ -36,11 +36,11 @@ from source_files import legacy_prefix_files
 from dialects import load_dialect_aliases, normalize_dialect
 from edges_build import build_edges, write_edges
 from burushaski_cognates import apply_catalog as apply_burushaski_catalog
-from burushaski_cognates import load_catalog as load_burushaski_catalog
+from burushaski_cognates import derivations as burushaski_derivations
 from burushaski_comparisons import append_comparisons as append_burushaski_comparisons
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
-from reconstructions import chosen_heads, is_own, select_own_headwords
+from reconstructions import chosen_heads, is_own, load_burushaski_catalog, select_own_headwords
 from utils import language_code
 
 _ADD_PTR = re.compile(r"\s*Add\.\s*\d+\.?")  # the now-defunct "Add. N" pointer after a merge
@@ -1237,6 +1237,8 @@ def main():
     )
     ext_entry_rows.extend(burushaski_rows)
     source_keys.extend(burushaski_source_keys)
+    derived_entries, derived_words = burushaski_derivations(burushaski_catalog, source_id_by_key, section_edges)
+    section_edges.extend(derived_entries)
     n_strand_oia_redirects, n_strand_oia_references = apply_strand_oia_redirects(
         etyma_rows, reflex_rows, load_strand_oia_redirects()
     )
@@ -1275,7 +1277,7 @@ def main():
     combined_deriv = [tuple(e) for e in existing] + list(added)
 
     all_rows = etyma_rows + reflex_rows + ext_entry_rows
-    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv)
+    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv, formed=derived_words)
     write_edges(edge_rows)
 
     def serialize(row):
