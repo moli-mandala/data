@@ -90,6 +90,13 @@ one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-e
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
 
+Corrections to single words of the lexical sources are in `data/other/form-corrections.csv`, which
+`make_cldf.py` applies while it reads them (`form_corrections.py`), so the source files stay as
+their importers write them. Most rows undo a link between two synonyms that a source prints side by
+side, such as Kalasha *deh* 'village' beside *grom*: only *grom* comes from *grā́ma-*. The
+build stops if a corrected entry has another form by now, and `make check-sources` also reports
+entries that no longer exist.
+
 For raw data files that list lemmata, the columns are:
 1. Language ID
 2. Param ID (entry)
@@ -350,7 +357,9 @@ heads represented only by corrupt replacement glyphs remain audit-only. The repo
 PDF libraries, but contains a Unicode text layer outside its visible crop box. The importer uses
 Ghostscript's `txtwrite` XML output and page coordinates to recover that layer without OCR, retain
 Toda's underlines, ogoneks, retroflex dots, and vowel length, and discard the duplicated adjacent
-page outside the crop box. Printed S2/alternate stems become variant rows; every DEDR citation is
+page outside the crop box. Printed S2/alternate stems become variant rows. A compound prints only
+the last part of its S2 stem (`tok oːx- (oːy-)`), so the importer restores the rest (*tok oːy-*);
+every DEDR citation is
 resolved to its etymon. The complete source text and parse decisions are preserved in
 `data/other/forms/raw_data/20260813-bhaskararao-toda-audit.csv`.
 

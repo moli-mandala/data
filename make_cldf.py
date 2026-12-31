@@ -10,6 +10,7 @@ from collections import Counter
 from copy import copy
 
 from utils import mapping, superscript, change
+import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import extract_tags
@@ -491,11 +492,15 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
     read = csv.reader(lines)
     result = []
     deferred_alternates = []
+    corrections = form_corrections.load() if is_manual else {}
 
     i = 0
     for row in tqdm(read, total=len(lines)):
         row = Row(row, id=f"{file_num}-{i}")
         row.input_file = os.path.basename(file)
+        if not form_corrections.apply(row, corrections):
+            i += 1
+            continue
         source_key = row.source.split(";", 1)[0].split("[", 1)[0]
         row.gloss, gloss_tags = extract_gloss_tags(
             row.gloss,
@@ -959,6 +964,7 @@ def main():
                     "chattisgarhi", "bagri", "dhundari", "hadothi", "marwari", "mewari",
                     "mewati",
                 }
+                or getattr(row, "separated", False)
             )
             else "",
         )

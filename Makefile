@@ -20,6 +20,7 @@ sources:
 check-sources:
 	$(PY) source_meta.py
 	$(PY) etymology_assignments.py check
+	$(PY) form_corrections.py
 
 # Etymology-lab research passes. DECISIONS is the pass's decisions JSON; PASS names the ledger
 # files written beside it. check-pass validates against the compiled graph without writing.

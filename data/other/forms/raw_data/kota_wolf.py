@@ -311,7 +311,37 @@ def read_dedr_ids(path: Path) -> dict[str, str]:
     return result
 
 
+# Heads whose slashes or commas are not separators between whole words. ``verāḷ/āc`` and
+# ``kaṇḍōn/ōḷ`` give only the ending of the second word (DEDR 5513 has Kota vera·c, DEDR 1172
+# kaṇḍo·ḷ); the others list verb endings inside brackets.
+HEAD_REPAIRS: dict[str, tuple[str, list[str], str]] = {
+    "verāḷ/āc": ("verāḷ", ["verāc"], ""),
+    "kaṇḍōn/ōḷ": ("kaṇḍōn", ["kaṇḍōḷ"], ""),
+    "kidarc- (ōkvo/ō/īko)": ("kidarc-", [], "Printed with (ōkvo/ō/īko)"),
+    "paryd- (ōkvo/ō/īko)": ("paryd-", [], "Printed with (ōkvo/ō/īko)"),
+    "koṛng-/koṛngīṛ- (koṛngy-/koṛngī- [pe, ko, etc.])": (
+        "koṛng-", ["koṛngīṛ-", "koṛngy-", "koṛngī-"],
+        "Conjugational stem(s): koṛngy-/koṛngī- [pe, ko, etc.]",
+    ),
+}
+
+
+def complete_stem(head: str, stem: str) -> str:
+    """Restore the first part of a compound that Wolf leaves out of a second stem.
+
+    ``arg gī- (gic-)`` stands for ``arg gī- (arg gic-)``. Kept on its own, ``gic-`` looks like a
+    separate word with the origin of the whole compound.
+    """
+    compound = re.fullmatch(r"([^()\[\];]*\s)[^\s()]+-(?:\s\([^()]*\))?", head)
+    if not compound or not re.match(r"[^\s()\[\]-]+-(?:\s\([^()]*\))?$", stem):
+        return stem
+    return compound.group(1) + stem
+
+
 def _head_forms(head: str) -> tuple[str, list[str], str]:
+    if head in HEAD_REPAIRS:
+        form, variants, annotation = HEAD_REPAIRS[head]
+        return form, list(variants), annotation
     annotation = ""
     # Remove only source/etymon annotations, retaining lexical parentheses such
     # as nōm(b). Conjugational stems are emitted below as variants.
@@ -332,7 +362,7 @@ def _head_forms(head: str) -> tuple[str, list[str], str]:
     forms = [form for form in forms if form and not form.lower().startswith("or with ")]
     if not forms:
         return "", [], annotation
-    variants = list(dict.fromkeys(forms[1:] + inflections))
+    variants = [complete_stem(forms[0], form) for form in dict.fromkeys(forms[1:] + inflections)]
     variants = [form for form in variants if form != forms[0]]
     return forms[0], variants, annotation
 
