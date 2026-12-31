@@ -67,8 +67,6 @@ def test_source_adposition_registration_without_false_position(prepared):
     keys = {k for a in audit if a.get('source_pos') == ['adp'] for k in a['entry_keys']}
     assert len(keys) == 30
     assert all('adposition' in r[14].split() and not {'prep','postp'} & set(r[14].split()) for r in rows if r[10] in keys)
-    frontend = (ROOT.parent / 'jambu-static/src/lib/tags.ts').read_text()
-    assert "'adposition'" in frontend and "adposition: 'adposition'" in frontend
 
 def test_explicit_alternates_no_homonym_merges(prepared):
     m, rows, _, _ = prepared

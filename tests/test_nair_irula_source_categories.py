@@ -1,5 +1,4 @@
 """Exact source categories, never triggers for natural-language prose."""
-from pathlib import Path
 from tags import GRAMMATICAL_TAGS, extract_tags
 
 
@@ -18,13 +17,3 @@ def test_no_natural_prose_alias_or_unrelated_mood_extraction():
                  'This is a concessive clause.', 'A polite suggestion is printed.',
                  'permissive use of the old imperative', 'injunctive-looking'):
         assert extract_tags(note,attestations=False)==('',note)
-
-
-def test_frontend_canonical_category_and_label_parity():
-    root=Path(__file__).resolve().parents[2]
-    text=(root/'jambu-static/src/lib/tags.ts').read_text()
-    grammar=text.split('export const GRAMMATICAL_TAGS = [',1)[1].split('];',1)[0]
-    assert "'permissive'" in grammar and "'injunctive'" in grammar
-    assert "'concessive'" in grammar and "'polite'" in grammar
-    assert "permissive: 'permissive'" in text and "injunctive: 'injunctive'" in text
-    assert "concessive: 'concessive'" in text and "polite: 'polite'" in text

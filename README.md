@@ -48,6 +48,7 @@ The final CLDF database is in `cldf/`. It includes the following:
 - `forms.csv`: Lemmata.
 - `languages.csv`: Base languages and their metadata (coordinates, Glottolog ID).
 - `dialects.csv`: Dialect-tag metadata and the source lect IDs normalized to each base language.
+- `tags.csv`: The other tags of the forms, with the name and group that the site shows for each.
 - `parameters.csv`: Entries, including headwords and etymological notes.
 - `sources.bib`: References in BibTeX format.
 

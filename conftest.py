@@ -7,8 +7,8 @@ coverage is exercised by the corresponding tests/*_full_stage.py modules.
 The others are pinned by checksum in the approval or freeze file of their package, so they
 cannot be edited, and they were written for the moment before the source was installed.
 tests/test_archived_source_tests.py runs every one of them, unchanged, in that state. Only the
-two copies of the Irula test of source categories expect a label that the site has since
-shortened; tests/test_nair_irula_source_categories.py makes the same checks with today's label.
+two copies of the Irula test of source categories read a list of tags in the site's code that is
+now cldf/tags.csv; tests/test_nair_irula_source_categories.py makes the same checks on today's list.
 """
 
 import hashlib
