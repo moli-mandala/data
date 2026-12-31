@@ -289,7 +289,7 @@ def readable(text: str) -> str:
     text = re.sub(r"<+([^<>]*)>+", lambda m: letters(m[1]) if m[1].strip() else "", text)
     text = re.sub(r"``?(.*?)''?(?!\w)", lambda m: f"‘{m[1]}’" if m[1].strip(" ?") else "", text)
     text = re.sub(r"(?<![\w-])([A-Za-z])(\w*[a-z][TDRNLG]\w*)", lambda m: m[1] + letters(m[2]), text)
-    text = re.sub(r"[<>{}`]", "", text.replace("->", "→").replace("|", "/"))
+    text = re.sub(r"[<>{}`]|''", "", text.replace("->", "→").replace("|", "/"))
     text = text.replace("^", "").replace("_", " ").replace("%", "").replace("\\", " / ")
     text = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"\?{2,}", "?", re.sub(r"\s+", " ", text)))
     text = re.sub(r"([,;])(?:\s*[,;])+\s*|(?<=’)(,)(?=\w)", lambda m: f"{m[1] or m[2]} ", re.sub(r"\(\s*\)", "", text))

@@ -6,7 +6,7 @@ Khageswar Mahapatra, *Gta' Word List*, unpublished manuscript, Santiniketan, wit
 
 ## What is installed
 
-1,308 rows. 58 records have no gloss and are left out. 250 rows are tagged `uncertain`, because the copy marks the form or the meaning with a question mark.
+1,308 rows. 58 records have no gloss and are left out. 248 rows are tagged `uncertain`, because the copy marks the form or the meaning with a question mark.
 
 The notes of the copy are sorted as follows: comments (`!`) stay in `Notes`; words marked as Desia, Oriya or simply loans go into `Etymology` with the tag `loanword`; partner words (`[+ x]`) become “used with x”. `M:` quotes the glosses of a second source that the copy does not name, and they are kept as notes. Some notes were left in the copy's ASCII notation; the importer converts them.
 

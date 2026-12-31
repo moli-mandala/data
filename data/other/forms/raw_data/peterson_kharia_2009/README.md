@@ -4,7 +4,7 @@ John Peterson, "A Kharia-English Lexicon", *Himalayan Linguistics Archive* 5 (20
 
 ## How it was read
 
-The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns in order and uses the fonts to tell headwords, phrases, raised glottal stops and homonym numbers apart. `repairs.tsv` rewrites 155 entries whose definition mixes the meaning with discussion or cannot be split by rule. Printed page 1 is page 16 of the file.
+The PDF has a text layer, so there is no OCR. `extract.py` puts the two columns in order and uses the fonts to tell headwords, phrases, raised glottal stops and homonym numbers apart. `repairs.tsv` rewrites 160 entries whose definition mixes the meaning with discussion or cannot be split by rule. Printed page 1 is page 16 of the file.
 
 ## What is installed
 

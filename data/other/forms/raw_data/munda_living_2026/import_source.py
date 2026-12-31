@@ -179,8 +179,9 @@ def tidy_gloss(gloss: str) -> tuple[str, list[str], str]:
     for match in LABEL.finditer(gloss):
         tags += LABELS[re.sub(r"\s", "", match[1])].split()
     gloss = re.sub(r"\s+(?=[,;])", "", squeeze(LABEL.sub("", gloss))).strip(" ,;")
-    if gloss.endswith("?"):
+    if gloss.endswith("?") or "??" in gloss:
         tags.append("uncertain")
+        gloss = re.sub(r"\s*\?\?+", "", gloss)
     if re.fullmatch(r"[‘'][^‘’']*['’]", gloss):
         gloss = gloss[1:-1]
     for old, new in GLOSS_REPAIRS:

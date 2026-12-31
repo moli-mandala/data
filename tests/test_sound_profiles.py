@@ -31,6 +31,21 @@ EXCLUDED_FILES = {
 }
 
 CHECKED_PROFILE_FILES = {
+    "orissa-munda": ["20261231-orissa-munda.csv"],
+    "osada-turi": ["20261231-osada-turi.csv"],
+    "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
+    "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
+    "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
+    "minegishi-santali": ["20261231-minegishi-santali.csv"],
+    "mla-sora": ["20261231-donegan-stampe-sora.csv"],
+    "mla-gutob": ["20261231-donegan-stampe-gutob.csv"],
+    "mla-korku": ["20261231-donegan-stampe-korku.csv"],
+    "mla-juang": ["20261231-donegan-stampe-juang.csv"],
+    "mla-remo": ["20261231-donegan-stampe-remo.csv"],
+    # The Gtaʔ dictionary is left out here: its j-spellings are converted from their Phonemic form.
+    "munda-living": [f"20261231-{name}-living.csv" for name in ("gutob", "remo", "ho", "sora", "korku")],
+    "santali-living": ["20261231-santali-living.csv"],
+    "peterson-kharia": ["20261231-peterson-kharia.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
     "sil-bhumij": ["20260914-sil-bhumij.csv"],
@@ -482,6 +497,47 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("sil-western-tharu", "tʌɾʌi + ja") == "taraī + yā"
     assert convert("sil-western-tharu", "pʌtʰːʌɾ") == "pattʰar"
     assert convert("sil-western-tharu", "tʌĩ") == "taī̃"
+
+
+def test_munda_profiles_give_each_source_its_own_letters():
+    """Capitals differ from file to file of the Munda Lexical Archive, and j is /j/ or /dʒ/."""
+    for profile, source, house in [
+        ("orissa-munda", "paDa:utan honko", "paḍāutan honko"),
+        ("orissa-munda", "ruMgO", "ruŋgɔ"),
+        ("orissa-munda", "lag?", "lagʔ"),
+        ("orissa-munda", "arjM`", "arjñ"),
+        ("osada-turi", "jaṅ kaṭu", "jaŋ kaṭu"),
+        ("osada-turi", "boˀ", "boʔ"),
+        ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),
+        ("kobayashi-kherwarian", "muːʧʰ", "mūcʰ"),
+        ("kobayashi-kherwarian", "apaˈrob˺", "aparob'"),
+        ("nagaraja-korku", "kheʈikaːma-iʈhaːc", "kʰeṭikāma-iṭʰāc"),
+        ("mahapatra-gta", "biŋ.biŋ", "biŋ-biŋ"),
+        ("mahapatra-gta", "=ci", "-ci"),
+        ("minegishi-santali", "seṃdra", "seṁdra"),
+        ("minegishi-santali", "rẽgec˺", "rẽgec'"),
+        ("minegishi-santali", "jarwa", "jarva"),
+        ("mla-sora", "J[An][r]Am", "ñənrəm"),
+        ("mla-sora", "yar-DoG", "yar-ḍoŋ"),
+        ("mla-gutob", "me'n", "meʔn"),
+        ("mla-gutob", "bolia.bolia loTei", "bolia-bolia loṭei"),
+        ("mla-korku", "pota'", "potaʔ"),
+        ("mla-korku", "rukho", "rukʰo"),
+        ("mla-korku", "tuGan", "tuŋan"),
+        ("mla-juang", "baitaLu", "baitaḷu"),
+        ("mla-juang", "Debena bOrsO", "ḍebena bɔrsɔ"),
+        ("mla-remo", "urai~", "uraĩ"),
+        ("mla-remo", "jur=gA=ta", "jur-gə-ta"),
+        ("munda-living", "kiɽaʔ ʤati", "kiṛaʔ jati"),
+        ("munda-living", "ɟaŋ", "jaŋ"),
+        ("munda-living", "kuɖ̚", "kuḍ'"),
+        ("munda-living", "rowa", "rova"),
+        ("santali-living", "hɑ̃ɽu", "hãṛu"),
+        ("peterson-kharia", "boɖhay", "boḍʰay"),
+        ("peterson-kharia", "suruˀb", "suruʔb"),
+        ("peterson-kharia", "jawab", "javab"),
+    ]:
+        assert convert(profile, source) == house, (profile, source)
 
 
 def test_new_profiles_cover_every_installed_source_form():
