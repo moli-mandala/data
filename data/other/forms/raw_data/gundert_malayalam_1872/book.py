@@ -160,6 +160,8 @@ class Book:
     # ------------------------------------------------------------------ the words of a paragraph
 
     def decision(self, word: Word, name: str) -> str | None:
+        if word.run and not name.endswith(f" {word.run}"):         # a decision is about the word of the paragraph, "parent 2" about the second one in it
+            return None
         where = (word.page, word.entry, word.paragraph, name)
         if where in self.decisions:
             self.used.add(where)
@@ -245,7 +247,9 @@ class Book:
                     out.append(Form(form, "variant", re.findall(r"[A-Za-z]+\d?(?=\.)", how)))
                 elif len(aksharas(form)) > 1 or form in self.known:
                     word.also.append((number, how.strip("( "), form))
-        word.also += [("", "also", form) for form in (self.decision(word, "also") or "").split("|") if form]
+        for form, _, how in (name.partition("@") for name in (self.decision(word, "also") or "").split("|")):
+            if form:
+                word.also.append(("", how or "also", form))
 
     @staticmethod
     def _optional(text: str) -> list[str]:

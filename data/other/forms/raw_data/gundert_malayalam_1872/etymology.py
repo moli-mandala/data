@@ -23,6 +23,7 @@ LETTERS = {name: SOUNDS for name in ("Arabic", "Persian", "Turkish", "Syriac", "
 INDIAN = {"č": "c", "ǰ": "j", "ń": "ñ", "ǹ": "n", "γ": "g", "r\u0300": "ṟ", "ω": "ō", "\u0313": ""}                 # in Dravidian and Sanskrit words that he prints in Latin letters
 FOREIGN = re.compile("|".join(INDIAN))
 QUOTED = re.compile(rf"\b({'|'.join(LETTERS)})((?:, [A-Z][a-z]+)*) <i>([^<]*)</i>")
+ANALYSIS = re.compile(r"⟨|^(?:trans|VN|Voc|caus|part|p\. ?p|pass\. part|desid|desider|superl|intens|Imp|Imper|Instr|adv|hon|v\. ?[acnt]|CV|radic|Tdbh)\b")      # no meaning but a remark on the form
 UNSURE = re.compile(r"\b(?:perhaps|probably|or)\b|\?")
 
 
@@ -79,7 +80,18 @@ class Origins:
             plain = self._read(word, text) if fixed is None else fixed
             if plain and plain not in out:
                 out.append(plain)
-        return out
+        literal, fixed = self.glosses.literal(word), self._fixed(word, -1)                 # (part. of ⟨വഹ്⟩) before the meaning
+        literal = re.sub(r"^(VN|part|Imper)\.?,?\s*(?=⟨)", r"\1. of ", literal)
+        plain = fixed if fixed is not None else self._read(word, literal) if ANALYSIS.search(literal) else ""
+        return out + [plain] * bool(plain and plain not in out)
+
+    def literal(self, word: Word) -> str:
+        """``literally ‘not falling’``, unless that stands beside the word of the donor language."""
+        text = self.glosses.literal(word).strip(" .,;")
+        if not text or ANALYSIS.search(text) or self._fixed(word, -1) is not None:
+            return ""
+        meant = " or ".join(f"‘{part}’" for part in re.findall('["“]([^"”]+)["”]', text)) or f"‘{text.rstrip('?')}’"
+        return ("perhaps literally " if text.endswith("?") else "literally ") + meant
 
     def _read(self, word: Word, text: str) -> str:
         plain = self.spelled(word, text)
@@ -121,7 +133,11 @@ class Origins:
             first = f"Sanskrit, {rest.pop(0)}"
         if first and rest and rest[0].startswith("‘"):                                  # S. (to congeal, see ⟨മൂരി⟩)
             first = f"{first} {rest.pop(0)}"
-        return "; ".join(part for part in [first, *rest] if part)
+        line = "; ".join(part for part in [first, *rest] if part)
+        literal = self.literal(word)
+        if not literal or literal.endswith(line[line.rfind("‘"):] if line.endswith("’") else "|"):
+            return line
+        return f"{line}, {literal}" if line in ("Sanskrit", "Vedic Sanskrit") else "; ".join(filter(None, (line, literal)))
 
     def _languages(self, word: Word) -> str:
         found = names(word)
@@ -138,9 +154,9 @@ class Origins:
             return "Vedic Sanskrit"
         if found == ["Sanskrit"] or not word.par.donor:
             return ", ".join(found)
-        sure, meant = word.par.donor.rstrip("?"), word.par.literal
+        sure, meant = word.par.donor.rstrip("?"), self.glosses.literal(word)
         line = f"{', '.join(found)} <i>{foreign_word(found[0], sure)}</i>" + "?" * word.par.donor.endswith("?")
-        return f"{line} ‘{meant.strip()}’" if meant and re.fullmatch(r"[a-z][a-z' -]+", meant) else line
+        return f"{line} ‘{meant.strip()}’" if meant and re.fullmatch(r"[a-z][a-z', -]+", meant) else line
 
     def loans(self, word: Word) -> list[str]:
         """The languages from which Gundert says that Malayalam has the word."""

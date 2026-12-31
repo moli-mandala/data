@@ -15,6 +15,8 @@ SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-
 MALAYALAM = re.compile(r"⟨([^⟩]*)⟩")
 ROMAN = re.compile(r"\b(?:I{1,3}|IV)\b")
 FIRST = re.compile(r"[A-Z][A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’-]*")
+LITERAL = re.compile(r"\(((?!(?:in|with|of|as|also|before|bef|often|from|fr|for|rare|old|or|and|done|said|song|loc|mod|vu|fig|abusing)\b)[a-z][A-Za-z '’,?-]{2,60})\)"
+                     r"\s*[.,;:]?\s*(?:[—–-]\s*)?(?=[A-Za-z0-9])")           # (drinking twice), an elephant
 
 
 @dataclass
@@ -25,6 +27,7 @@ class Meaning:
     how: str = ""                                          # "", "hand", "=", "id.", "see", "Tdbh"
     target: Word | None = None
     others: dict[str, Word] = field(default_factory=dict)  # sense → the word whose meaning it took
+    literal: str = ""                                      # what the word means literally: (not falling) Vishṇu
 
     @property
     def gloss(self) -> str:
@@ -114,7 +117,10 @@ class Glosses:
             return Meaning([("", fixed)], "hand")
         out = Meaning()
         for sense in word.par.senses if not fixed else ():
-            text = self.clean(sense.meaning)
+            literal = LITERAL.match(sense.meaning) if not out.senses and not word.par.literal else None
+            if literal:
+                out.literal = literal.group(1)
+            text = self.clean(sense.meaning[literal.end():] if literal else sense.meaning)
             if not text:
                 for how, refer in sense.refers:
                     if how != "=" and how != "id.":
@@ -135,6 +141,11 @@ class Glosses:
             if senses and other and (how[:3] != "see" or variant(word.native, other.native)):
                 return Meaning(list(senses), "see" if how[:3] == "see" else how, other)
         return out
+
+    def literal(self, word: Word) -> str:
+        """What a word means literally, as the book gives it in brackets before the meaning."""
+        text = self.book.decision(word, "literal") or word.par.literal or self.meaning(word).literal
+        return "" if text == "none" else text
 
     @staticmethod
     def tadbhava(word: Word) -> list[str]:
