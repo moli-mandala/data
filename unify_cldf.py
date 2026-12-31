@@ -40,6 +40,7 @@ from burushaski_cognates import load_catalog as load_burushaski_catalog
 from burushaski_comparisons import append_comparisons as append_burushaski_comparisons
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
+from reconstructions import chosen_heads, is_own, select_own_headwords
 from utils import language_code
 
 _ADD_PTR = re.compile(r"\s*Add\.\s*\d+\.?")  # the now-defunct "Add. N" pointer after a merge
@@ -476,25 +477,76 @@ def citation_keys(source: str) -> set[str]:
     }
 
 
-def select_pdr_headwords(params, forms_by_param):
+def is_dedr_entry(p):
+    return p.get("Language_ID") == "PDr" and bool(DEDR_PARAMETER_ID.fullmatch(p["ID"]))
+
+
+def accepted_pdr_headword(p, group, choice):
+    """The form that Aryaman accepted as the head of this DEDR entry (``data/reconstructions/dravidian.csv``).
+
+    Returns the headword, its row, the tier and a note, or None.  The form is either Jambu's own reconstruction, which
+    has a row with its own tag, or one of the published forms, which ``choice`` names.  That one keeps the spelling of
+    its author in its own row; the headword may be spelled like Krishnamurti's forms.
+    """
+    proto = [row for row in group if row.get("Language_ID") == "PDr"]
+    if own := next((row for row in proto if is_own(row)), None):
+        head, row, tier = own["Form"], own, "jambu-own"
+        note = "Jambu's own reconstruction, accepted by Aryaman Arora."
+    elif choice:
+        row = next((
+            row for row in proto
+            if nfc(row["Form"]) == nfc(choice["Printed"]) and choice["Source"] in citation_keys(row["Source"])
+        ), None)
+        if row is None:
+            raise ValueError(f"{p['ID']}: no Proto-Dravidian form {choice['Printed']} of {choice['Source']}")
+        head, tier = choice["Form"], "jambu-choice"
+        note = "Published form that Aryaman Arora accepted in place of another published one."
+    else:
+        return None
+    # The row of the old head may be spelled in Jambu's letters, with the letters of its author beside it.
+    old = nfc(p.get("Name", "")).strip("*- ")
+    rows = {nfc(other.get(column) or "").strip("*- ") for other in proto for column in ("Form", "Original")}
+    if old and old not in rows:
+        raise ValueError(f"{p['ID']}: {p['Name']} has no row of its own and would be lost below {head}")
+    return head, row, tier, note
+
+
+def select_pdr_headwords(params, forms_by_param, choices=None):
     """Apply the editorial headword hierarchy to DEDR Proto-Dravidian entries.
 
+    A form that Aryaman Arora accepted for this entry comes first (``accepted_pdr_headword``).
     Existing parameter heads come from the curated Krishnamurti/Pfeiffer reconstruction file and
-    always win. A blank head next takes the first source-ordered Merriam database row explicitly
+    win over all others. A blank head next takes the first source-ordered Merriam database row explicitly
     classified as Proto-Dravidian. If neither exists, the first surviving DEDR reflex supplies a
     visibly non-reconstructed display head. Obsolete DEDR slots without any of those evidence
     layers remain blank and are reported as unresolved.
 
     The function mutates only the in-memory parameter names and returns a complete decision audit;
-    independently keyed Merriam rows remain graph nodes and are never folded into the entry.
+    independently keyed Merriam rows remain graph nodes and are never folded into the entry, and
+    neither is a published form that ``choices`` names (the rows of ``chosen_heads``).
     """
+    choices = choices or {}
     decisions = {}
     for p in params:
         parameter_id = p["ID"]
-        if p.get("Language_ID") != "PDr" or not DEDR_PARAMETER_ID.fullmatch(parameter_id):
+        if not is_dedr_entry(p):
             continue
 
         group = forms_by_param.get(parameter_id, ())
+        if accepted := accepted_pdr_headword(p, group, choices.get(parameter_id)):
+            p["Name"], row, tier, note = accepted
+            decisions[parameter_id] = {
+                "Parameter_ID": parameter_id,
+                "Headword": p["Name"],
+                "Strategy": tier,
+                # The own form is folded into the entry, the published one remains a node.
+                "Source_Form_ID": row["ID"] if tier == "jambu-choice" else "",
+                "Source_Language_ID": row["Language_ID"],
+                "Source": row["Source"],
+                "Tags": row["Tags"] if tier == "jambu-own" else "",
+                "Note": note,
+            }
+            continue
         strategy = "krishnamurti-pfeiffer"
         selected = next(
             (
@@ -653,12 +705,15 @@ def main():
     for r in forms:
         forms_by_param[r["Parameter_ID"]].append(r)
 
-    pdr_headwords = select_pdr_headwords(params, forms_by_param)
+    # Rows of cited words that gave way to an accepted reconstruction of Jambu's own.
+    replaced_heads = select_own_headwords([p for p in params if not is_dedr_entry(p)], forms_by_param)
+
+    pdr_headwords = select_pdr_headwords(params, forms_by_param, chosen_heads())
     write_pdr_headword_audit(pdr_headwords)
 
     # For each etymon, locate its self-reflex: the form in the etymon's own language whose Form is
     # the head-word. Its parsed data folds up onto the etymon and the reflex row is then dropped.
-    self_reflex_ids = set()
+    self_reflex_ids = set(replaced_heads)
     folded = {}  # etymon ID -> the self-reflex form row
     for p in params:
         for r in forms_by_param.get(p["ID"], ()):
@@ -666,8 +721,11 @@ def main():
             # equals the legacy DEDR display head, keep that sourced node rather than folding it
             # into the dictionary entry and losing its upstream record identity.
             is_merriam_reconstruction = "merriam2026dravidiandb[" in r.get("Source", "")
+            # So does a published form that was picked as the head: the entry would hide whose it is.
+            is_chosen_head = pdr_headwords.get(p["ID"], {}).get("Strategy") == "jambu-choice"
             if (
                 not is_merriam_reconstruction
+                and not is_chosen_head
                 and r["Language_ID"] == p["Language_ID"]
                 and nfc(r["Form"]) == nfc(p["Name"])
             ):

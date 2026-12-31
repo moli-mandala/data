@@ -66,8 +66,9 @@ CONSONANTS = {
 }
 _SUBST = sorted(CONSONANTS.items(), key=lambda kv: -len(kv[0]))
 
-# Source letters with no single house value: ``ċ`` is Turner's and Zoller's ʦ but Berger's
-# retroflex ʦ̣, so every profile that outputs it must decide in OVERRIDES (or KEEP it).
+# Source letters with no single house value: ``ċ`` is the dental affricate ʦ of Turner, Zoller and
+# Berger, but Nured and Ghatage's cells leave it open, so every profile that outputs it must decide
+# in OVERRIDES (or KEEP it).
 UNRESOLVED = {"ċ"}
 
 # Sources that write aspiration as a plain h after the stop (``kh``, ``t̪h``, ``tʃh``): the
@@ -78,7 +79,7 @@ UNRESOLVED = {"ċ"}
 # plain C+h there may be a genuine sequence (Kuki-Chin əthɔu̯).
 ASPIRATE_H = {
     "house",  # Tulpule's Old Marathi, Paranavitana's Sigiri and the other IAST-style sources
-    "berger",  # Burushaski aspirates kh th ph ch ċh čh
+    "berger",  # Burushaski aspirates kh qh th ṭh ph ċh ćh c̣h
     "zoller-2023", "strand", "kannauji", "sil-bareli-pauri", "sil-jaunsari",
     "sil-eastern-gujari", "dadra-varli", "census-danuwar",
     # Tulpule's Old Marathi (every C+h checked against the Devanagari column), Weinreich's
@@ -93,6 +94,8 @@ ASPIRATE_H = {
     # The Gtaʔ dictionary writes bho:l beside bʰo:l 'good'; the others have Ch in Indo-Aryan loans,
     # and the Santali one buɽhi beside cʰitlikɑ (no stop + h across a boundary in either).
     "munda-living", "santali-living",
+    # Campbell's preface: kh gh ch jh ṭh ḍh th dh ph bh are single aspirated letters.
+    "campbell-santali",
     # sil-noira and sil-northern-dhule-bhils also write aspirates as Ch (and breathy stops as
     # Cɦ). They carry hand-added rules for exactly the sequences their lists attest, because
     # their frozen source packages require every profile rule to occur in the staged forms.
@@ -196,7 +199,7 @@ SCHWA = {
     "berger", "yoshioka", "buddruss-grangali", "buddruss-wama", "buddruss-waigali",
     "buddruss-shina", "degener-shina", "drasi", "liljegren", "liljegren-hindukush", "kalasha",
     "khowar", "kalkoti", "strand", "nured", "perder-dameli", "dameli-donors",
-    "schmidt-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
+    "schmidt-kashmiri", "grierson-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
     "boretzky-romani", "zargari", "domari-aleppo", "house",
     "dewas-rai", "eastern-magar", "gurung", "humla", "magar-2024", "maikoti-kham", "majhi-bote",
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
@@ -206,6 +209,7 @@ SCHWA = {
     "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
+    "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
     "munda-living", "santali-living",  # Living Dictionaries: Gtaʔ, Hill Remo, Sora and Santali ə beside a
@@ -257,6 +261,9 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # plain c elsewhere. Preserve the reviewed historical glyph without
         # assigning an unsupported IPA value or erasing its visible mark.
         ("bailey-bhalesi-1908", "č"),
+        # Grierson's Kashmiri dictionary writes the acute only in words quoted from Elmslie's
+        # vocabulary (1872), who marks the long vowel with it: hálú, kúl.
+        *(("grierson-kashmiri", vowel) for vowel in "áéíìóú"),
         # Chhattisgarhi / Magahi survey ɔ and æ are Hindi au and ai (Turner writes ai/au)
         ("chattisgarhi", "ɔ"), ("chattisgarhi", "æ"), ("magahi-survey", "ɔ"), ("magahi-survey", "æ"),
         # the Chhattisgarhi and Malvi surveys use ɨ for a centralised short i
@@ -321,9 +328,9 @@ OVERRIDES["selected-orissa"] = {"R": "ṛ"}   # the 2002 Orissa key: R is the re
 OVERRIDES["dadra-varli"] = {"L": "ḷ"}
 # The Santali Living Dictionary writes the glide y and the affricate j (jɔ̃kʰ 'leech', tɑyom 'behind').
 OVERRIDES["santali-living"] = {"j": "j"}
-# Berger's Burushaski ċ is the retroflex affricate (Lorimer's c̣; ċhil 'water'), which the
-# profile already writes ʦ̣ for the few image-reviewed c̣ rows.
-OVERRIDES["berger"] = {"ċ": "ʦ̣", "ċh": "ʦ̣ʰ"}
+# Berger's Burushaski ċ is the dental affricate (ċhil 'water', Yoshioka's chil), ć the palatal and c̣
+# the retroflex one (ćhúmo 'fish', c̣ham 'hunger'; Yoshioka čhúmo, c̣ham).
+OVERRIDES["berger"] = {"ċ": "ʦ", "ċh": "ʦʰ"}
 # Zoller's ċ is the dental affricate and c̣ the retroflex one, as in his 2005 Indus Kohistani
 # profile (and CDIAL for ċ).
 OVERRIDES["zoller-2023"] = {"ċ": "ʦ", "ċh": "ʦʰ", "c̣": "ʦ̣"}
@@ -334,6 +341,9 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
+
+# Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
+OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
 
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.

@@ -1,0 +1,16 @@
+file: 20261231-jambu-dravidian.csv
+defaults:
+  transcription:
+    convert: false
+  identity:
+    legacy_ids: stem
+    append_order: 901
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [reconstructions.py, install]
+    note: Writes the accepted rows of data/reconstructions/dravidian.csv.
+sources:
+  jambu2026dravidian:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

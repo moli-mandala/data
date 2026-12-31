@@ -28,6 +28,7 @@ from typing import Iterable, Sequence
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / "data/burushaski_cognates.csv"
 BERGER = ROOT / "data/other/forms/20260726-berger-auto.csv"
+BERGER_HAND = ROOT / "data/other/forms/20220930-berger.csv"
 HKAT = ROOT / "data/other/forms/20260810-liljegren-hindukush.csv"
 YOSHIOKA = ROOT / "data/other/forms/20260726-yoshioka-eastern-burushaski.csv"
 SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
@@ -86,30 +87,38 @@ def _safe_set_id(prefix: str, key: str) -> str:
     return f"{prefix}-{tail}"
 
 
-def discover_berger_sets(rows: Sequence[SourceForm]) -> list[dict[str, str]]:
+def is_yasin(row: SourceForm) -> bool:
+    """Berger's Yasin forms carry the code of their dialect; older files called it a language."""
+    return row.language == "Werch" or any(
+        tag.startswith("dialect:Bur:Berger-YS:") for tag in row.tags.split()
+    )
+
+
+def discover_berger_sets(
+    rows: Sequence[SourceForm], comparisons: dict[str, str] | None = None
+) -> list[dict[str, str]]:
     """Accept Berger's explicit Hunza/Yasin lexical correspondences.
 
-    Rows linked to a CDIAL etymon are excluded: those are potential loans and
-    already have an etymological parent.  Treating them as inherited merely
-    because two dialects share them would manufacture a false reconstruction.
+    Rows linked to a CDIAL etymon, loans and derived words must be left out of ``rows``: the
+    first two are not inherited merely because two dialects share them, and a derived word
+    already hangs on its base. ``comparisons`` holds what Berger says of a word's relations
+    outside Burushaski; the set quotes it, because a word that Shina has too may be a loan.
     """
     by_key = {row.key: row for row in rows if row.key}
     children: dict[str, list[SourceForm]] = defaultdict(list)
     for row in rows:
         parent = by_key.get(row.parent_key)
-        if parent and row.language != parent.language:
+        if parent and is_yasin(row) and not is_yasin(parent):
             children[parent.key].append(row)
 
     out = []
     for parent_key, variants in sorted(children.items()):
         parent = by_key[parent_key]
-        # The second rich column is not retained by SourceForm. It is present in
-        # the source citation only for loans, so recover it from the raw rows in
-        # generate_catalog before calling this function.
-        members = [parent, *variants]
-        keys = list(dict.fromkeys(member.key for member in members))
-        if len(keys) < 2:
-            continue
+        keys = list(dict.fromkeys(member.key for member in [parent, *variants]))
+        note = "Form intentionally blank; Berger explicitly supplies the Hunza/Yasin correspondence."
+        compared = (comparisons or {}).get(parent.key, "")
+        if re.match(r"(?:Shina|Khowar|Wakhi|Balti|Tibetan|Turkic|Urdu|Persian|Arabic|Kashmiri)\b", compared):
+            note += f" He also compares {compared}, so the word may be a loan."
         out.append({
             "Set_ID": _safe_set_id("berger", parent.key),
             "Proto_Form": "",
@@ -117,9 +126,22 @@ def discover_berger_sets(rows: Sequence[SourceForm]) -> list[dict[str, str]]:
             "Evidence_Keys": "|".join(keys),
             "Method": "source-explicit-dialect-correspondence",
             "Status": "accepted",
-            "Notes": "Form intentionally blank; Berger explicitly supplies the Hunza/Yasin correspondence.",
+            "Notes": note,
         })
     return out
+
+
+def berger_sets(paths: Sequence[Path] = (BERGER, BERGER_HAND)) -> list[dict[str, str]]:
+    """The Hunza/Yasin sets of Berger's dictionary as the two source files have it now."""
+    rows, comparisons = [], {}
+    for path in paths:
+        rows += read_rich_rows(path)
+        with path.open(encoding="utf-8", newline="") as stream:
+            for row in csv.reader(stream):
+                # Only words without a Turner number, a base or a loan tag are eligible.
+                if not row[1] and not row[13] and "loanword" not in row[14].split():
+                    comparisons[row[10]] = row[9]
+    return discover_berger_sets([row for row in rows if row.key in comparisons], comparisons)
 
 
 def _hkat_concept(row: SourceForm) -> str:
@@ -203,7 +225,7 @@ def attach_yoshioka_evidence(
 
 
 def generate_catalog(
-    berger_path: Path = BERGER,
+    berger_paths: Sequence[Path] = (BERGER, BERGER_HAND),
     hkat_path: Path = HKAT,
     yoshioka_path: Path = YOSHIOKA,
     source_keys_path: Path | None = SOURCE_KEYS,
@@ -212,13 +234,6 @@ def generate_catalog(
     if source_keys_path and source_keys_path.exists():
         with source_keys_path.open(encoding="utf-8", newline="") as stream:
             available = {row["Source_Key"] for row in csv.DictReader(stream)}
-    berger_raw = list(csv.reader(berger_path.open(encoding="utf-8", newline="")))
-    # Only unetymologised Berger entries are eligible for inherited Proto-Burushaski sets.
-    eligible_keys = {row[10] for row in berger_raw if len(row) == 15 and not row[1]}
-    berger = [
-        row for row in read_rich_rows(berger_path)
-        if row.key in eligible_keys and (available is None or row.key in available)
-    ]
     hkat = [
         row for row in read_rich_rows(hkat_path)
         if available is None or row.key in available
@@ -229,15 +244,16 @@ def generate_catalog(
     ]
     hkat_sets = discover_hkat_sets(hkat)
     attach_yoshioka_evidence(hkat_sets, hkat, yoshioka)
-    sets = discover_berger_sets(berger) + hkat_sets
-    # make_cldf's legacy cross-source deduper can subsume an OCR record into an
-    # older identical spelling. Such a source key is intentionally absent from
-    # the graph sidecar and therefore cannot be cited as independent evidence.
+    # make_cldf's cross-source deduper can subsume an HKAT or Yoshioka record into an older
+    # identical spelling. Such a source key is intentionally absent from the graph sidecar and
+    # therefore cannot be cited as independent evidence. Berger's rows are never subsumed (his
+    # file keeps one row for each entry key), so his new words need not wait for a rebuild.
     if available is not None:
-        sets = [
-            row for row in sets
+        hkat_sets = [
+            row for row in hkat_sets
             if all(key in available for key in row["Evidence_Keys"].split("|"))
         ]
+    sets = berger_sets(berger_paths) + hkat_sets
     ids = [row["Set_ID"] for row in sets]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate Proto-Burushaski set IDs")

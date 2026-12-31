@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 import tags
+from assign_form_ids import fingerprint, mint_id
 from source_meta import SourceMeta
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,7 @@ PACKAGES = {
         "20261231-korku-living": (69, 68),
     },
     "peterson_kharia_2009": {"20261231-peterson-kharia": (6755, 7290)},
+    "campbell_santali_1899": {"20261231-campbell-santali": (19497, 24198)},
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
@@ -158,7 +160,7 @@ def test_a_repeated_word_cites_both_places():
 
 def test_links_rest_on_what_the_sources_say():
     links = table(BATCH / "links.tsv", delimiter="\t")
-    assert Counter(item["Route"] for item in links) == {"rau": 116, "munda1968": 89, "pinnow": 37}
+    assert Counter(item["Route"] for item in links) == {"rau": 151, "munda1968": 89, "pinnow": 37}
     installed = {row[10]: row for stem in STEMS for row in rows(stem)}
     linked = {item["Entry_Key"]: item["Parameter_ID"] for item in links}
     assert len(linked) == len(links)
@@ -167,7 +169,7 @@ def test_links_rest_on_what_the_sources_say():
         key for key, row in installed.items() if key in linked or row[11] in linked}
 
     # Rau's table: one line for each etymon, in the order of data/munda/params.csv.
-    sigla = {"kh": "PKED", "gu": "DSGU", "ko": "DSKO", "ju": "DSJU", "re": "DSRE"}
+    sigla = {"kh": "PKED", "gu": "DSGU", "ko": "DSKO", "ju": "DSJU", "re": "DSRE", "sa": ("CSED", "CDSE")}
     rau = {f"m{int(item['ID'][2:])}": item for item in table("data/munda/rau_2019.csv")}
     pinnow = {(item["Pinnow_Set"].replace(" ", ""), item["Parameter_ID"])
               for item in table("data/other/forms/raw_data/20260828-pinnow-munda-audit.csv")}
@@ -191,12 +193,12 @@ def test_links_rest_on_what_the_sources_say():
 
 def test_a_linked_word_replaces_the_excerpt_that_jambu_had():
     excerpts = {(row[0], row[1]) for row in plain_rows("data/munda/forms.csv")
-                if row[7].split("[")[0] in {"PKED", "DSGU", "DSKO", "DSJU", "DSRE"}}
+                if row[7].split("[")[0] in {"PKED", "DSGU", "DSKO", "DSJU", "DSRE", "CSED", "CDSE"}}
     linked = {(row[0], row[1]) for stem in STEMS for row in rows(stem) if row[1] and row[0] != "Turi"}
     assert not excerpts & linked
-    # Eight citations have no entry of their own in the full sources, or could be either of two.
+    # Ten citations have no entry of their own in the full sources, could be either of two, or are loans there.
     assert excerpts == {("kh", "m10"), ("kh", "m13"), ("kh", "m76"), ("kh", "m93"), ("kh", "m115"),
-                        ("gu", "m115"), ("ko", "m66"), ("ju", "m91")}
+                        ("gu", "m115"), ("ko", "m66"), ("ju", "m91"), ("sa", "m85"), ("sa", "m97")}
 
 
 def test_a_replaced_excerpt_sends_its_old_address_to_the_full_entry():
@@ -205,13 +207,13 @@ def test_a_replaced_excerpt_sends_its_old_address_to_the_full_entry():
     path = ROOT / "data/other/form_aliases/20261231-munda.csv"
     with path.open(encoding="utf-8", newline="") as handle:
         redirects = list(csv.DictReader(handle))
-    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 88
+    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 118
     previous = [{"Form_ID": row["Retired_Form_ID"], "Source_Key": ""} for row in redirects]
     # ``entry`` finds every target among the installed rows.
     current = [{"Form_ID": f"new {key}", "Source_Key": entry(key)[10], "Status": "active"}
                for key in {row["Target_Source_Key"] for row in redirects}]
     aliases = {"m1-6": "f_nl2t3fdcwfkls"}
-    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 88
+    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 118
     assert aliases["f_nl2t3fdcwfkls"] == aliases["m1-6"] == "new peterson2009-kharia:p041.05"
     # The broken pieces of "jhelo(g, b, m)" all lead to the one entry.
     assert Counter(aliases.values())["new peterson2009-kharia:p092.16"] == 3
@@ -306,3 +308,62 @@ def test_slips_of_the_digital_copies_are_not_taken_over():
     assert entry(written[11])[2] == "bakˈlaː"
     assert Counter(row[0] for row in rows("20261231-orissa-munda")) == {
         "mu": 508, "go": 264, "ju": 264, "gt": 263, "ho": 262, "re": 255, "so": 255, "gu": 253, "sa": 252, "kh": 250}
+
+
+def test_campbell_keeps_the_words_and_reads_his_references():
+    def word(key):
+        return entry(f"campbell1899santali:{key}")
+
+    whole = rows("20261231-campbell-santali")
+    assert (whole[0][2], whole[0][7]) == ("a", "CSED[p. 1]") and (whole[-1][2], whole[-1][7]) == ("unimre", "CSED[p. 707]")
+    # The supplement begins the alphabet again on p. 677.
+    assert word("677a01")[2:4] == ["abaṛ", "to cry, to be peevish"]
+    # A brace joins spellings, the words for a man and a woman, or a verb and its middle voice.
+    assert [word("187a04" + suffix)[2:4] for suffix in ("", ":v2")] == [
+        [form, "including, reckoning, enumerating"] for form in ("ghalok̓", "ghalok̓te")]
+    blind = word("013b12:v2")
+    assert (blind[2], blind[11], blind[14]) == ("ạndhri", "campbell1899santali:013b12", "f")
+    washed = word("001b15:v2")
+    assert (washed[2], washed[11], washed[13]) == ("abukok̓", "", "campbell1899santali:001b15")
+    # Once it joins two words with a meaning each, and three times two names of one sept.
+    assert [word("146b08" + suffix)[3] for suffix in ("", ":v2")] == ["bachelorhood", "spinsterhood"]
+    assert word("405b10:v2")[2:4] == ["mạńjhi khil guạ soren", "a sub-sept of the Santal sept Cõṛẽ or Guạ Soren"]
+    # "Cf." alone gives a word the meaning of the entry that it names, and a note says so.
+    freed = word("017b13")
+    assert freed[2:4] == ["apaṛak̓", word("019a02")[3]] and freed[6] == "Campbell gives only “Cf. aṛak̓”."
+    assert freed[13] == "campbell1899santali:019a02" and freed[14] == "reciprocal"
+    # After a meaning it is a cross-reference, and "emphatic form of" names the parent.
+    assert word("707b09")[3] == "then" and word("707b09")[6] == "Cf. unre."
+    assert word("041b01")[13:] == ["campbell1899santali:040b15", "emph"]
+    beam = word("062a07")
+    assert beam[2:4] == ["bhim", "beam"] and beam[9] == "Corruption of English “beam”." and beam[14] == "loanword"
+    assert word("232b10")[2:4] == ["hõbaṅ … hõbaṅ", "neither … nor"]
+
+
+def test_campbell_links_lead_to_munda_etyma_and_to_entries_of_turner():
+    stem, book = "20261231-campbell-santali", "campbell1899santali:"
+    installed = {row[10].removeprefix(book): row for row in rows(stem)}
+    # The ID of a new word follows from its Entry_Key and its place in the file.
+    key_of = {mint_id(fingerprint({}, book + key), f"{stem}-{i}", set()): key for i, key in enumerate(installed)}
+    links = table(f"data/other/forms/etymologies/{stem}.csv")
+    etymon = {key_of[link["Form_ID"]]: link["Etymon_ID"] for link in links}
+    assert len(etymon) == len(links)
+    assert Counter(link["Kind"] for link in links) == {"reflex": 579, "borrowed": 1783}
+    assert {(link["Rank"], link["Status"]) for link in links} == {("1", "accepted")}
+    # A linked word has no other parent; its variants and derivatives follow it.
+    assert not [key for key in etymon if any(installed[key][i] for i in (1, 8, 11, 12, 13))]
+
+    loans = [link for link in links if link["Kind"] == "borrowed"]
+    numbers = {row[0] for row in plain_rows("data/cdial/params.csv")}
+    numbers -= {row["Addendum_ID"] for row in table("cldf/merges.csv")}
+    assert {link["Etymon_ID"].split("-")[0] for link in loans} <= numbers
+    assert len({link["Etymon_ID"] for link in loans}) == 1352
+    for link in loans:
+        form = installed[key_of[link["Form_ID"]]][2]
+        assert link["Source"] == f"CDIAL[{link['Etymon_ID']}]"
+        assert link["Notes"].startswith(f"No origin in the dictionary; sound and meaning match Turner's entry; {form} < ")
+    # sakar < śarkarā, porob < párvan, chạti 'breast' < *chātti, joṛao 'to join' < *yōṭayati
+    assert [etymon[key] for key in ("552b04", "510b07", "099b01", "701a15")] == ["12338", "7947", "5014", "10496-4"]
+    # kaḍa 'buffalo' and gaḍa 'pit' may as well be native, dhak dhak 'to throb' is a sound imitation, kusum
+    # 'Schleichera' is not Turner's safflower, and nandan 'poor' fits two words.
+    assert not {"288a04", "170a11", "130a02", "349b15", "435a03"} & set(etymon)

@@ -609,8 +609,8 @@
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 22319,
-      "compiled_rows": 29295,
+      "compiled_grammar_tagged_rows": 22318,
+      "compiled_rows": 29293,
       "entry_key_count": 0,
       "id": "munda-forms",
       "importers": [
@@ -636,11 +636,11 @@
         "conversion/house.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1107,
+      "row_count": 1074,
       "row_widths": {
-        "8": 1107
+        "8": 1074
       },
-      "source_grammar_evidence_rows": 398,
+      "source_grammar_evidence_rows": 386,
       "source_key_counts": {
         "A": 1,
         "AG": 1,
@@ -655,8 +655,7 @@
         "BSDV2": 1,
         "BSDV5": 2,
         "CDES": 62,
-        "CDSE": 2,
-        "CSED": 33,
+        "CSED": 2,
         "DHED": 71,
         "DSBO": 1,
         "DSGT": 2,
@@ -714,7 +713,6 @@
         "BSDV2",
         "BSDV5",
         "CDES",
-        "CDSE",
         "CSED",
         "DHED",
         "DSBO",
@@ -1811,23 +1809,21 @@
         "Etymological/comparative source"
       ],
       "audits": [
-        "data/other/forms/raw_data/berger_2026/audit.jsonl.gz",
-        "data/other/forms/raw_data/berger_2026/summary.json",
-        "source_checklists/20260914-berger-repair.md",
-        "data/other/forms/raw_data/20260828-berger-audit.csv.gz",
-        "data/other/forms/raw_data/20260828-berger-sample.csv",
-        "data/other/forms/raw_data/20260828-berger-manifest.json",
-        "data/other/forms/raw_data/20260828-berger-entry-map.csv",
-        "data/other/forms/raw_data/20260828-berger-editorial.csv",
+        "data/other/forms/raw_data/berger_reading_2026/reading.csv",
+        "data/other/forms/raw_data/berger_reading_2026/retired.csv",
+        "data/other/forms/raw_data/berger_reading_2026/former-sets.csv",
+        "data/other/forms/raw_data/berger_reading_2026/skipped.csv",
+        "data/other/forms/raw_data/berger_reading_2026/sample-review.csv",
+        "data/other/forms/raw_data/berger_reading_2026/manifest.json",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 3501,
       "compiled_rows": 3782,
-      "entry_key_count": 39,
+      "entry_key_count": 37,
       "id": "20220930-berger",
       "importers": [
-        "data/other/forms/raw_data/berger_cleanup.py"
+        "data/other/forms/raw_data/berger_reading_2026/import_source.py"
       ],
       "installed_file": "data/other/forms/20220930-berger.csv",
       "languages": [
@@ -1837,23 +1833,24 @@
         "conversion/berger.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 39,
+      "row_count": 37,
       "row_widths": {
-        "15": 39
+        "15": 37
       },
-      "source_grammar_evidence_rows": 39,
+      "source_grammar_evidence_rows": 13,
       "source_key_counts": {
-        "berger": 39
+        "berger": 37
       },
       "source_keys": [
         "berger"
       ],
       "tests": [
+        "tests/test_berger_reading.py",
         "tests/test_berger_repair.py",
         "tests/test_berger_cleanup.py",
         "tests/test_berger.py"
       ],
-      "unique_entry_key_count": 39,
+      "unique_entry_key_count": 37,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -3383,23 +3380,21 @@
         "Etymological/comparative source"
       ],
       "audits": [
-        "data/other/forms/raw_data/berger_2026/audit.jsonl.gz",
-        "data/other/forms/raw_data/berger_2026/summary.json",
-        "source_checklists/20260914-berger-repair.md",
-        "data/other/forms/raw_data/20260828-berger-audit.csv.gz",
-        "data/other/forms/raw_data/20260828-berger-sample.csv",
-        "data/other/forms/raw_data/20260828-berger-manifest.json",
-        "data/other/forms/raw_data/20260828-berger-entry-map.csv",
-        "data/other/forms/raw_data/20260828-berger-editorial.csv",
+        "data/other/forms/raw_data/berger_reading_2026/reading.csv",
+        "data/other/forms/raw_data/berger_reading_2026/retired.csv",
+        "data/other/forms/raw_data/berger_reading_2026/former-sets.csv",
+        "data/other/forms/raw_data/berger_reading_2026/skipped.csv",
+        "data/other/forms/raw_data/berger_reading_2026/sample-review.csv",
+        "data/other/forms/raw_data/berger_reading_2026/manifest.json",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
-      "compiled_grammar_tagged_rows": 15230,
-      "compiled_rows": 15511,
-      "entry_key_count": 11733,
+      "compiled_grammar_tagged_rows": 11729,
+      "compiled_rows": 11729,
+      "entry_key_count": 11418,
       "id": "20260726-berger-auto",
       "importers": [
-        "data/other/forms/raw_data/berger_cleanup.py"
+        "data/other/forms/raw_data/berger_reading_2026/import_source.py"
       ],
       "installed_file": "data/other/forms/20260726-berger-auto.csv",
       "languages": [
@@ -3409,25 +3404,24 @@
         "conversion/berger.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 11733,
+      "row_count": 11418,
       "row_widths": {
-        "15": 11733
+        "15": 11418
       },
-      "source_grammar_evidence_rows": 11733,
+      "source_grammar_evidence_rows": 8194,
       "source_key_counts": {
-        "berger": 1,
-        "berger-auto": 11732
+        "berger-auto": 11418
       },
       "source_keys": [
-        "berger",
         "berger-auto"
       ],
       "tests": [
+        "tests/test_berger_reading.py",
         "tests/test_berger_repair.py",
         "tests/test_berger_cleanup.py",
         "tests/test_berger.py"
       ],
-      "unique_entry_key_count": 11733,
+      "unique_entry_key_count": 11418,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

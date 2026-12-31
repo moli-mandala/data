@@ -69,17 +69,19 @@ def origins(place):
     return [(line["Etymon_ID"], line["Kind"]) for line in SIDECAR if line["Form_ID"] == ident]
 
 
-def build(*articles, further=None):
+def build(*articles, further=None, made_of=None):
     """The rows that short articles in the notation of parse.show give, without the empty fields.
 
-    ``further`` names the words of a heading that are no spellings of the first, by the number of the article.
+    ``further`` names the words of a heading that are no spellings of the first, by the number of the article, and
+    ``made_of`` the word that a word was made of.
     """
     words = []
     for number, article in enumerate(articles, 1):
         script, text = article if isinstance(article, tuple) else ("", article)
         found = entries.read(1000, number, script.split(", ") if script else [], parse.unshow(parse.tidy(text)))
         words.append(book.Word(found, text, []))
-    made = rows.Rows(book.Book(words, {(1000, number, "words"): value for number, value in (further or {}).items()}))
+    made = rows.Rows(book.Book(words, {(1000, number, "words"): value for number, value in (further or {}).items()}
+                               | {(1000, number, field): value for (number, field), value in (made_of or {}).items()}))
     made.build()
     usage = {text["Entry_Key"]: text["Content"] for text in made.texts}
     out = []
@@ -220,7 +222,7 @@ def test_sidecar_ids_are_those_of_a_build():
     for line in SIDECAR:
         assert line["Kind"] in ("reflex", "borrowed") and line["Status"] == "accepted" and line["Source"]
         ranks.setdefault(line["Form_ID"], []).append(int(line["Rank"]))
-    assert (len(SIDECAR), len(ranks)) == (611, 358) and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
+    assert (len(SIDECAR), len(ranks)) == (648, 387) and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
     named = {name for name, word in WORDS if in_sidecar(word)}
     ids = outputs.permanent_ids(ROWS, named, STEM, ROOT)
     assert set(ids.values()) == set(ranks)
@@ -239,7 +241,7 @@ def test_links_follow_the_audit():
         counts["one Dravidian entry"] += len(dravidian) == 1
         counts["several Dravidian entries"] += len(dravidian) > 1
         counts["Sanskrit"] += bool(sanskrit)
-    assert counts == {"one Dravidian entry": 5136, "several Dravidian entries": 217, "Sanskrit": 3647}
+    assert counts == {"one Dravidian entry": 5473, "several Dravidian entries": 222, "Sanskrit": 4159}
 
 
 def test_representative_links():
@@ -264,9 +266,22 @@ def test_a_derived_word_has_an_origin_of_its_base_word():
         for name in word.get("rows", []):
             origin[spelling.house(BY_KEY[name]["Form"])].update(word.get("dravidian", {}).get("parents", []))
     formed = [(line, base[1]) for line in read(PKG / "editorial.csv") if (base := re.fullmatch(r"formed from (.+), which has this origin", line["reason"]))]
-    assert len(formed) == 1094
+    assert len(formed) == 1393
     for line, base in formed:                                                                       # gaṭṭipaḍu 'to become hard', gaṭṭi 'hard'
         assert set(line["value"].split("|")) <= origin[base], (line["page"], line["entry"], base)
+
+
+def test_a_word_made_from_a_loan_leads_to_it():
+    loan = {name for name, word in WORDS if "sanskrit" in word}
+    made = [line for line in read(PKG / "editorial.csv") if line["field"].startswith("from")]
+    assert len(made) == 598
+    for line in made:                                                                               # kaṣṭapaḍu 'to toil', kaṣṭam 'difficulty'
+        number = line["field"].partition(" ")[2]
+        parent = BY_KEY[key(f"{line['page']}.{line['entry']}", f"synonym:{number}" if number else "")]["Derivation_Parent_Keys"]
+        spelled = {other["Form"] for other in ROWS if parent in (other["Entry_Key"], other["Variant_Of_Key"])}
+        assert parent in loan and line["value"].partition("=")[0] in spelled, line
+    assert (row("118.27")["Form"], row("118.27")["Derivation_Parent_Keys"]) == ("kaSTapaDu", key("118.24"))
+    assert row("180.43")["Derivation_Parent_Keys"] == key("180.42")                                 # calam 'obstinacy', not calam 'shaking'
 
 
 def test_a_linked_word_is_not_among_those_left_out():
@@ -301,7 +316,7 @@ def test_where_gwynn_says_that_a_word_is_borrowed():
 def test_corrections_apply_exactly_once():
     fixes = read(PKG / "corrections.csv")
     audit = {a["entry"]: a for a in AUDIT}
-    assert len(fixes) == MANIFEST["counts"]["repairs"] == sum(len(a.get("repairs", [])) for a in AUDIT) == 921
+    assert len(fixes) == MANIFEST["counts"]["repairs"] == sum(len(a.get("repairs", [])) for a in AUDIT) == 923
     assert {fix["basis"] for fix in fixes} == {"print", "misprint", "layout"} and {fix["field"] for fix in fixes} == {"text", "script", "split"}
     for fix in fixes:
         made = audit[f"{fix['page']}.{fix['entry']}"]["repairs"] if fix["field"] != "split" else [f"{fix['find']} → {fix['replace']}"]
@@ -320,9 +335,9 @@ def test_a_correction_that_does_not_fit_stops_the_import():
 
 def test_decisions_are_recorded():
     made = read(PKG / "editorial.csv")
-    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 3662
+    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 4603
     assert {re.sub(r" \d$", "", line["field"]) for line in made} == {
-        "forms", "words", "kind", "variant_of", "target", "gloss", "notes", "tags", "usage", "parent"}
+        "forms", "words", "kind", "variant_of", "target", "gloss", "notes", "tags", "usage", "parent", "from"}
     assert all(line["reason"] for line in made)
 
 
@@ -383,6 +398,12 @@ def test_cross_references():
     assert build(main, "{prawahincu} _same as_ {paaru}^2^ _sense 1_.")[1] == {
         "Form": "prawahincu", "Gloss": "to flow", "Notes": "= <i>pāru</i>² (sense 1)", "Tags": "verb intr"}
     assert build(main, "{paarincu} _causative of_ {paaru}^2^ to let flow.")[1]["Derivation_Parent_Keys"] == key("1000.1")
+    # editorial.csv names the loan that a word was made of; a word of the same heading can have been made of another one
+    loans_of_it = "{bhayam} _n_. fear.", "{bhiiti} _n_. fear."
+    made = build(*loans_of_it, "{bhayapaDu, bhiiticendu} _v.i_. to be afraid.", further={3: "bhiiticendu"},
+                 made_of={(3, "from"): "bhayam=1000.1", (3, "from 1"): "bhiiti=1000.2"})
+    assert [(line["Form"], line.get("Derivation_Parent_Keys")) for line in made] == [
+        ("bhayam", None), ("bhiiti", None), ("bhayapaDu", key("1000.1")), ("bhiiticendu", key("1000.2"))]
     # one row for each of two homonyms
     assert [(line["Form"], line["Gloss"], line.get("Variant_Of_Key")) for line in
             build("{peelu}^1^ _n_. louse.", "{peelu}^2^ _v.i_. to burst.", "{pEElu} _same as_ {peelu}^1^,^2^.")[2:]] == [
@@ -452,8 +473,10 @@ def test_words_of_dedr_and_gwynn_compare():
 
 def test_words_of_turner_and_gwynn_compare():
     for telugu, sanskrit in {"pʰalam": "phála", "aŋkam": "aṅká", "rāju": "rā́jan", "manassu": "mánas", "vākku": "vā́c", "dēśam": "dēśá",
-                             "gr̩ham": "gr̥há", "ṭaŋkasāla": "ṭaṅkaśālā", "śʰānti": "śānti", "maŋgaḷam": "maṅgala", "nissaraṇam": "niḣsaraṇa"}.items():
-        assert loans.agree(telugu, sanskrit.replace("ph", "pʰ").replace("ṅ", "ŋ").replace("r̥", "r̩")), telugu
+                             "gr̩ham": "gr̥há", "ṭaŋkasāla": "ṭaṅkaśālā", "śʰānti": "śānti", "maŋgaḷam": "maṅgala",
+                             "nissaraṇam": "niḣsaraṇa", "kampincu": "kámpatē", "prēmincu": "prēmán", "vardʰillu": "várdhatē",
+                             "kōpagillu": "kōpa"}.items():
+        assert loans.agree(telugu, sanskrit.replace("ph", "pʰ").replace("dh", "dʰ").replace("ṅ", "ŋ").replace("r̥", "r̩")), telugu
     # a changed shape needs the word of another language, and the length of a vowel counts
     assert not loans.agree("rakkasi", "rākṣasī") and loans.agree("rakkasi", "rakkʰasī") and not loans.agree("kalam", "kāla")
     assert loans.close("rakkasi", "rākṣasī") and not loans.close("rakkasi", "rājan")
@@ -464,9 +487,9 @@ def test_words_of_turner_and_gwynn_compare():
 def test_loans_were_read():
     pairs = read(PKG / "loans.csv")
     named = {(f"{line['page']}.{line['entry']}", line["form"]) for line in pairs}
-    assert (len(pairs), len(named)) == (3659, 3647) and Counter(line["basis"] for line in pairs) == {"meaning": 2298, "read": 1361}
+    assert (len(pairs), len(named)) == (4172, 4159) and Counter(line["basis"] for line in pairs) == {"meaning": 2546, "read": 1626}
     # a word that does not agree with its Sanskrit source is close to it, or to the word of another language that is named
-    assert sum(bool(line["through"]) for line in pairs) == 384 and len(loans.read(PKG / "loans.csv")) == len({(line["page"], line["entry"]) for line in pairs})
+    assert sum(bool(line["through"]) for line in pairs) == 452 and len(loans.read(PKG / "loans.csv")) == len({(line["page"], line["entry"]) for line in pairs})
     # each has found its word, under the main spelling or another one
     made = {(a["entry"], word["sanskrit"].get("as") or spelling.house(BY_KEY[name]["Form"]))
             for a in AUDIT for number, word in enumerate([a, *a.get("others", [])]) if "sanskrit" in word

@@ -69,7 +69,7 @@ REVIEW_SAMPLE_ANCHORS = {
     "berger-auto": (
         "berger-entry-3723", "berger-entry-7319", "berger-entry-997",
         "berger-entry-6368", "berger-entry-1602", "berger:p395:c2:e008",
-        "berger-entry-4654", "berger-entry-5209", "berger-entry-6054:dialect:2",
+        "berger-entry-4654", "berger-entry-5209", "berger-entry-6054",
         "berger-entry-5243",
     ),
     "berger": ("berger-entry-57", "berger-entry-386", "berger-entry-347"),
