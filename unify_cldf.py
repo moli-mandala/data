@@ -515,6 +515,11 @@ def accepted_pdr_headword(p, group, choice):
     return head, row, tier, note
 
 
+def doubt_of(row):
+    """The tag of a published form that its own source doubts ("*aṭ- (?)"): the entry it heads has it too."""
+    return "uncertain" if "uncertain" in (row.get("Tags") or "").split() else ""
+
+
 def select_pdr_headwords(params, forms_by_param, choices=None):
     """Apply the editorial headword hierarchy to DEDR Proto-Dravidian entries.
 
@@ -577,6 +582,7 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
             if selected:
                 strategy = "merriam-pdr"
                 p["Name"] = selected["Form"]
+                tags = doubt_of(selected)
                 note = "First source-ordered Merriam database reconstruction classified as PDr."
             else:
                 selected = next(

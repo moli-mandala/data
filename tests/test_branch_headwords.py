@@ -56,6 +56,11 @@ def test_the_form_of_the_branch_heads_the_entry_and_the_cited_word_stays_below()
             decision["Tags"]) == ("merriam-branch", "*pal-", "w1", "PSD1", "")
 
 
+def test_a_form_that_its_source_doubts_is_marked_at_the_head_too():
+    rows, _, decision = tables(("Tamil", "pal"), ("PSD1", "*pal-", "", "noun uncertain"))
+    assert (rows["d1"]["Form"], rows["d1"]["Tags"], decision["Tags"]) == ("*pal-", "uncertain", "uncertain")
+
+
 def test_a_form_does_not_head_words_of_another_branch():
     rows, kinds, decision = tables(("Tamil", "pal"), ("PSD1", "*pal-"), ("Telugu", "palu"), ("Gadaba", "pal"))
     assert (rows["d1"]["Form"], rows["d1"]["Language_ID"], rows["d1"]["Tags"]) == ("pal", "PDr", "not-reconstructed")

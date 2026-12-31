@@ -70,6 +70,17 @@ def test_headword_precedence_and_non_reconstruction_tag():
     assert "dbia1" not in decisions
 
 
+def test_the_doubt_of_a_published_form_stands_on_the_entry_it_heads():
+    params = [{"ID": number, "Language_ID": "PDr", "Name": ""} for number in ("d101", "d102", "d103")]
+    doubted = form("m1", "d101", "PDr", "*aṭ-", "merriam2026dravidiandb[record 109, DEDR 101]") | {"Tags": "noun uncertain"}
+    sure = form("m2", "d102", "PDr", "*aṭ-", "merriam2026dravidiandb[record 110, DEDR 102]") | {"Tags": "noun"}
+    # the doubt of a chosen form is settled by the choice
+    chosen = form("m3", "d103", "PDr", "*aṭ-", "merriam2026dravidiandb[record 111, DEDR 103]") | {"Tags": "uncertain"}
+    choice = {"Form": "*aṭ-", "Printed": "*aṭ-", "Source": "merriam2026dravidiandb"}
+    decisions = select_pdr_headwords(params, {"d101": [doubted], "d102": [sure], "d103": [chosen]}, {"d103": choice})
+    assert [decisions[p["ID"]]["Tags"] for p in params] == ["uncertain", "", ""]
+
+
 def own(form_id, parameter_id, language_id, value):
     return form(form_id, parameter_id, language_id, value, "jambu2026dravidian") | {"Tags": reconstructions.OWN_TAG}
 
