@@ -23,7 +23,8 @@ BIBLIOGRAPHY = ("Turner, Ralph Lilley. 1931. A Comparative and Etymological Dict
                 "London: Kegan Paul, Trench, Trübner.")
 REVIEWS = [                                                         # rounds of the review, the last one in sample-review.csv
     {"seed": "turner-nepali-r1", "size": 20, "material_errors": 1, "classes": [
-        "a meaning was cut off at a Nepali word inside it (87.31 kābhre): the parser now tells an example from a cited name"]},
+        "a meaning was cut off at a Nepali word inside it (87.31 kābhre): the parser now tells an example from a name in the "
+        "meaning, and editorial.csv has the cases that it cannot tell"]},
     {"seed": "turner-nepali-r2", "size": 40, "material_errors": 0, "classes": []},
     {"seed": "turner-nepali-print", "size": 24, "material_errors": 0, "read_against": "the printed page", "classes": [
         "not material: one slip each in the brackets of 68.28 and 261.4, repaired in corrections.csv"]},
@@ -187,7 +188,8 @@ def manifest(root: Path, repository: Path, outputs: dict[str, Path], counts: dic
             "scan": "https://archive.org/details/pydw-a-comparative-and-etymological-dictionary-of-the-n",
         },
         "scope": {
-            "included": "all 26,504 articles of the dictionary and its Addenda (DSAL pages 1-654)",
+            "included": "all 26,504 articles of the dictionary and its Addenda (DSAL pages 1-654), and karsimlā, which only the "
+                        "printed corrigenda have",
             "excluded": ["introduction, abbreviations and the indexes of words from other languages",
                          "eight headings that are no words (letters, remarks on spelling, an empty heading): audit only"],
         },

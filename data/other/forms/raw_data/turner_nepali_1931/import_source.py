@@ -72,19 +72,22 @@ def repair(text: str, repairs: list[dict[str, str]]) -> str:
 
 
 def load(archive: Path) -> list[Article]:
-    """Every article of DSAL's pages, repaired and parsed."""
+    """Every article of DSAL's pages, repaired and parsed, and the one that DSAL lacks."""
     repairs, printed = defaultdict(list), defaultdict(dict)
     for row in table("corrections.csv"):
         repairs[place(row)].append(row)
     for row in table("print.csv"):
         printed[place(row)][row["field"]] = row["value"]
-    articles = []
-    for where, (native, raw) in extract.articles(archive)[0].items():
+    articles, found = [], extract.articles(archive)[0]
+    inserted = {where: extra["article"].split(" ", 1) for where, extra in printed.items() if "article" in extra}
+    for where, (native, raw) in (found | inserted).items():
         record = parse.read_article(repair(raw, repairs[where]))
         extra = printed[where]
         record["queried"] |= "queried" in extra
         articles.append(Article(*where, native, raw, record, extra.get("printed page", str(where[0])), extra.get("devanagari", ""),
                                 [f"{row['find']} → {row['replace']}" for row in repairs[where]]))
+        if where in inserted:
+            articles[-1].remarks.append("not in DSAL's text: the corrigenda at the end of the book insert this article")
     return articles
 
 
