@@ -1656,6 +1656,28 @@ Rebuild with `make ingest SOURCE=20261231-singh-panjabi`. See the
 [source package](data/other/forms/raw_data/singh_panjabi_1895/README.md) and
 [review](source_checklists/20261231-singh-panjabi-review.md).
 
+## Grierson's Kashmiri dictionary (31 December 2026)
+
+`data/other/forms/20261231-grierson-kashmiri.csv` has the whole of George A. Grierson's *Dictionary of the
+Kashmiri Language* (1916–1932) with its Addenda: 56,042 rows from 21,163 articles. The text is the digital
+edition of the Digital South Asia Library, used with permission via the SARVA project. Besides the headwords
+the rows are the compounds and phrases of each article (20,900), the case forms, feminines and participles
+that the book prints (12,700), and other spellings (4,100). The romanisation and the Nāgarī of every word were
+compared by program, and `corrections.csv` lists 521 repairs of the text.
+
+Phrases and compounds are derived from their headword; spellings and forms are its variants. "The same as X"
+gives a link where the two are spellings of one word, and otherwise a note. Words that Grierson also writes
+in Persian letters are loans from Persian (3,790 rows). Turner took most of his Kashmiri words from this book:
+2,488 entries are linked to the CDIAL entry in which he quotes them, and no other links were added. The package has
+the works that each word is quoted from (26,281 references), and an audit of every article.
+
+The profile for Turner's own Kashmiri words (`conversion/cdial.txt`) gained four letters and lost a mistyped
+one, so that the two sources write the same word alike; 66 of his words changed their spelling.
+
+Rebuild with `make ingest SOURCE=20261231-grierson-kashmiri`. See the
+[source package](data/other/forms/raw_data/grierson_kashmiri_1932/README.md) and
+[review](source_checklists/20261231-grierson-kashmiri-review.md).
+
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
 `20260914-sil-ho.csv`, `20260914-sil-bhumij.csv`, and `20260914-sil-dhurwa.csv`
