@@ -65,6 +65,8 @@ DIALECTS = {
     "चूपै": "dialect:Pk:cpais:Culika-Paishachi",
 }
 DIGITS = str.maketrans("0123456789", "०१२३४५६७८९")
+# the labels in segment.MISLABELLED
+LABELS = {"वि": "adjective", "पुं": "masculine noun"}
 # the labels that open an example inside a sense
 EXAMPLES = {"noun f": "Feminine (स्त्री.)", "adv": "Adverb (क्रिवि.)"}
 
@@ -113,6 +115,11 @@ def inflection(label):
     if "प्रयो" in wider:
         tags, name = [*tags, "caus"], "causative " + name
     return " ".join(tags), name
+
+
+def gendered(tags):
+    """Whether a word with these tags can have a feminine: an adjective, or a noun that is feminine too."""
+    return bool({"adj", "f", "mf", "fn"} & set(" ".join(tags).split()))
 
 
 def ringed(text):
@@ -247,6 +254,9 @@ class Builder:
                     references += form.references
             if entry.intro and index == 1:
                 notes.append("Source usage note: " + text(entry.intro))
+            for label in (issue.split(":")[1].split(">")[0] for issue in entry.issues
+                          if index == 1 and issue.startswith("label-corrected:")):
+                notes.append(f"Sheth prints the label {label}. ({LABELS[label]}) here, but the word is a verb.")
             if sense.enumeration:
                 notes.append("Source list: " + "; ".join(map(text, sense.enumeration)))
             seen = unique([*(entry.crossreferences if index == 1 else ()), *sense.crossreferences])
@@ -292,7 +302,7 @@ class Builder:
                 if entry.kind != "compound" or head is None:
                     self.counterpart(row, variant)
         self.first.setdefault(self.key, list(zip(first, natives)))
-        self.forms(entry, base, first, natives, [sense for sense, *_ in kept], lects)
+        self.forms(entry, base, first, natives, [(sense, tags) for sense, _, tags, _ in kept], lects)
         return first
 
     @staticmethod
@@ -411,12 +421,16 @@ class Builder:
                 printed += " Sheth marks the form with a question mark."
             elif remark:
                 printed += f" Sheth adds “{remark.group(1)}”."
-            # A form printed inside an earlier numbered sense belongs to that sense; the list at the
-            # end of the article belongs to the word.
+            # A form printed inside an earlier numbered sense belongs to that sense; the list at the end
+            # of the article belongs to the word, but in "१ न. विनाश। २ वि. विनाशक; स्त्री. °णी" only the
+            # adjective has a feminine.
             owner = parents[at]
-            if senses and form.sense < len(entry.senses) - 1 and entry.senses[form.sense].number:
-                at = next((i for i, sense in enumerate(senses, 1) if sense is entry.senses[form.sense]), 1)
-                owner = f"{base}:s{at}:v1"
+            if senses and entry.senses[form.sense].number:
+                at, tags_there = next(((i, there) for i, (sense, there) in enumerate(senses, 1)
+                                       if sense is entry.senses[form.sense]), (1, senses[0][1]))
+                if form.sense < len(entry.senses) - 1 or (
+                        form.label == "स्त्री" and gendered(tags_there) and not gendered(senses[0][1])):
+                    owner = f"{base}:s{at}:v1"
             self.rows.append([
                 self.language(labels), "", segment.romanize(form.native), "; ".join(form.gloss), form.native, "",
                 " ".join(filter(None, map(segment.quoted, form.quotes))), self.locator("form " + form.native), "",

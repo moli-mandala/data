@@ -745,7 +745,8 @@ REPAIRS = {
     "p314:e1": [("°देवविमान-विशेष", "देवविमान-विशेष"), ("(पउम ५९, )", "(पउम ५९, २)")],
     "p339:e32": [("खुज्जमाण देखो छु", "छुज्जमाण देखो छु")],
     "p348:e19": [("°घोस पवुं", "°घोस पुं")],
-    "p351:e30": [("°म. मंत वि", "°म, °मंत वि")],
+    "p351:e30": [("°म. मंत वि", "°म, °मंत वि"),
+                 ("°हर पुं <etymology>°घर</etymology>", "°हर पुं <etymology>°धर</etymology>")],
     "p458:e8": [("°दस मिया", "°दसमिया")],
     "p484:e1": [("(महा। °सम्म पुं</reference>", "(महा)</reference>। °सम्म पुं"),
                  ("°न्यि वि", "°त्थि वि"),
@@ -753,7 +754,7 @@ REPAIRS = {
     "p498:e1": [("°बंध पुंट", "°बंध पुं")],
     "p531:e33": [("°हाट, दूकान", "हाट, दूकान")],
     "p598:e10": [("२ करंडग", "°करंडग")],
-    "p680:e1": [("ि, °वीहि स्", "ि, °वीही स्"), ("°कव्व देवो °मह — कव्व", "°कव्व देखो °मह-कव्व"),
+    "p680:e1": [("सयग, °सयय", "°सयग, °सयय"), ("ि, °वीहि स्", "ि, °वीही स्"), ("°कव्व देवो °मह — कव्व", "°कव्व देखो °मह-कव्व"),
                  ("°कूम्भ पुं <etymology>°कूम</etymology> कूमवितार",
                   "°कुम्म पुं <etymology>°कूर्म</etymology> कूर्मावतार"),
                  ("°परित्रा", "°परिन्ना"),
@@ -1035,7 +1036,7 @@ REPAIRS = {
     "p737:e41": [("इ, वच्चइ <r", "इ, वच्चउ <r")],
     "p811:e38": [(">, विहीरइ <r", ">, विहीरह <r")],
     "p849:e9": [("संभारेोइ", "संभारेह")],
-    "p939:e1": [("ु, हणिअ <r", "ु, हणीअ <r")],
+    "p939:e1": [("ु, हणिअ <r", "ु, हणीअ <r"), ("हणणए", "हण्णए")],
     "p221:e1": [
         (">। °राई, °", ">। °राइ, °"),
         ("करनेवाला <reference>(जीव)</reference> <reference>(ठा", "करनेवाला <remark>(जीव)</remark> <reference>(ठा"),
@@ -1146,7 +1147,7 @@ REPAIRS = {
     "p262:e42": [("= कुट्ठ्", "= कुट्ट्")],
     "p314:e2": [("चद-प्पभा", "चंद-प्पभा")],
     "p382:e20": [("-गुम्भ", "-गुम्म")],
-    "p435:e1": [("देखो °पायणा", "देखो °पायण")],
+    "p435:e1": [("देखो °पायणा", "देखो °पायण"), ("मच्छली, पकड़ने", "मच्छली पकड़ने")],
     "p460:e32": [("देखो दारण", "देखो दारग")],
     "p467:e39": [("देखो दुगुछ।", "देखो दुगुंछ।")],
     "p502:e27": [("देखो पगडढ", "देखो पगड्ढ")],
@@ -1246,12 +1247,37 @@ REPAIRS = {
     "p264:e35": [("(णाया १, ट १ २)", "(णाया १, १२)")],
     "p288:e6": [("(पउम ५९, ट २)", "(पउम ५९, २)")],
     "p544:e46": [("(पउम ९३, १९; गच्छ १, स २४)", "(पउम ९३, १९; गच्छ १, २४)")],
-    "p643:e11": [("(सुर २, स १९१", "(सुर २, १९१")],
+    "p643:e11": [("(सुर २, स १९१", "(सुर २, १९१"), ("भणणए", "भण्णए")],
     # a word of the definition in brackets, marked as a reference
     "p91:e4": [("रहित <reference>(जीव)</reference> <reference>(ठा", "रहित <remark>(जीव)</remark> <reference>(ठा")],
     "p159:e7": [("जाय वह <reference>(कर्म)</reference> <reference>(पणण", "जाय वह <remark>(कर्म)</remark> <reference>(पणण")],
     "p604:e28": [("शरीरवाला <reference>(जीव)</reference>, <reference>(पणण", "शरीरवाला <remark>(जीव)</remark> <reference>(पणण")],
     "p604:e29": [("शरीरवाला <reference>(जीव)</reference>, <reference>(आचानि", "शरीरवाला <remark>(जीव)</remark> <reference>(आचानि")],
+    # a hyphen that DDSA reads as a long dash
+    "p332:e54": [("चों — <reference>(? चो)</reference> वाल- याओ", "चों-<reference>(? चो)</reference>वालयाओ")],
+    "p686:e62": [("वीरुणा — <reference>(? णी)</reference>", "वीरुणा-<reference>(? णी)</reference>")],
+    "p798:e38": [("क्खिम — -'", "क्खिम —'")],
+    # false full stops and commas inside definitions, labels without their stop, lost sense numbers
+    "p27:e28": [("कर्म, 'अडखम्मि", "कर्म. 'अडखम्मि")],
+    "p29:e35": [("°तुल्लवि <", "°तुल्ल वि <")],
+    "p169:e10": [("<definition> भाफ निकलना", "<definition>२ भाफ निकलना")],
+    "p178:e16": [("विशेष। बोलना", "विशेष बोलना")],
+    "p286:e1": [("चिन्ता, करनेवाला", "चिन्ता करनेवाला")],
+    "p358:e11": [("बिछाय। जाता", "बिछाया जाता")],
+    "p455:e36": [("<definition>इन्द्रिय-</definition> निग्रह", "<definition>२ इन्द्रिय-निग्रह</definition>")],
+    "p659:e25": [("बतलानेवाला। शास्त्र", "बतलानेवाला शास्त्र")],
+    "p664:e5": [("स्त्री 'मंती", "स्त्री. 'मंती")],
+    "p763:e34": [("मुँहवाला। एक", "मुँहवाला एक")],
+    "p279:e43": [("(पउम ३, ५२)</reference> ऐरवत", "(पउम ३, ५२)</reference>। ऐरवत")],
+    "p883:e3": [("२०८)</reference></definition> सर्वं-", "२०८)</reference>।</definition> सर्वं-")],
+    # Sanskrit equivalents one letter away from a commoner word, looked up in the book.
+    "p284:e1": [("<etymology>°+मृग</etymology>", "<etymology>°मृग</etymology>")],
+    "p502:e32": [("°घर वि <etymology>°घर</etymology>", "°धर वि <etymology>°धर</etymology>")],
+    "p758:e41": [("<etymology>°परिध</etymology>", "<etymology>°परिघ</etymology>")],
+    "p881:e27": [("<etymology>°घर</etymology>", "<etymology>°धर</etymology>")],
+    "p928:e1": [("<etymology>°मालका</etymology>", "<etymology>°मालिका</etymology>")],
+    # The book prints आसा as well; the word is ओसा 'dew', as the compound °चारण shows.
+    "p187:e20": [("<var>देखो आसा</var>", "<var>देखो ओसा</var>")],
 }
 # Headwords that DDSA misread.  Each stands out of alphabetical order as DDSA has it, and the reading
 # given here restores the order and agrees with the Sanskrit equivalent, the printed forms or the
@@ -2969,6 +2995,12 @@ FRAGMENTS = {"p63:e30": "p63:e29", "p66:e12": "p66:e11", "p133:e24": "p133:e23",
 FRAGMENT_FORMS = {"p63:e30", "p66:e12"}  # their forms belong to the article before; the others repeat it
 # Words whose reading stays open after the repair, or whose damage has no sure repair.
 DOUBTFUL = {("p128:e1", "आह")}
+# Verbs that the book itself labels as adjectives or nouns: article -> printed label.  The definition
+# ("to come before"), the root in the brackets and the cited forms show what they are.
+MISLABELLED = {
+    "p60:e28": "वि", "p179:e37": "पुं", "p180:e40": "पुं", "p187:e48": "वि", "p339:e28": "वि", "p672:e20": "वि",
+    "p783:e21": "वि", "p784:e42": "वि", "p803:e42": "पुं", "p816:e32": "वि",
+}
 # "°कोस [°कोश]" printed under अंगुलि is a compound of that headword, although DSAL gives it an article
 # of its own: entry -> (entry of the headword, the headword).
 CONTINUED = {
@@ -3042,12 +3074,15 @@ with (Path(__file__).parent / "sheth_2026" / "joint-vowels.tsv").open(encoding="
         JOINTS[_row["article"]].append((int(_row["ring"]), _row["ddsa"], _row["printed"]))
 
 
-# Hindi words of the definitions that DDSA misreads: those that none of six OCR texts of the printed
-# book confirms, where at least three of them agree on another, common word, and rare words that a
-# look at the page shows to be another one.  The column "scans" has the number of OCR texts that read
-# the printed word and, where it was read by eye, the reading of most of them.  A word that occurs
-# more than once in its article has the number of the occurrence.  A comma or hyphen after the word
-# is one that DDSA drops, a word without its stop or comma one that DDSA adds.
+# Words of the definitions that DDSA misreads, breaks in two, joins or gives with a wrong sign: a space
+# or a long dash for the hyphen of a compound, a hyphen for a long dash.  They were found by comparing
+# every word with six OCR texts of the printed book, and each was then looked at on a clean scan of it
+# (Tyxh_paia-sadda-mahannavo at archive.org).  OCR prefers common words to the rare or misspelt one
+# that the book has, so its majority alone decides nothing; where DDSA has a slip of the book, the
+# word stays.  The column "scans" has the number of OCR texts that read the printed word and, where
+# that is under three, the reading of most of them.  A word that occurs more than once in its article
+# has the number of the occurrence.  A comma after the word is one that DDSA drops, a word without
+# its stop or comma one that DDSA adds.
 DEFINITIONS = collections.defaultdict(list)
 with (Path(__file__).parent / "sheth_2026" / "definition-words.tsv").open(encoding="utf-8") as _table:
     for _row in csv.DictReader(_table, delimiter="\t"):
@@ -3086,6 +3121,7 @@ def repair_signs(text):
     text = re.sub(r"र्[इई]", "ई", text).replace("श्रृ", "शृ")
     text = re.sub(r"ङ(?!्)(?=[कखगघम])", "ङ्", text)
     text = re.sub(r"ङ(?!्)", "ह", text)
+    text = re.sub(r"(?<=[क-हािीुूृेैोौ]):", "ः", text)  # the visarga, typed as a colon (छ:, पुन:)
     text = re.sub(r"ः(?=\s+[‘'])", ";", text)  # the semicolon before an example
     return re.sub(r"ज्भ", "ज्झ", text.replace("व्भ", "ब्भ"))
 
@@ -3181,6 +3217,9 @@ def cited_works(references, catalogue):
 ORDINAL = re.compile(r"(?:वाँ|वां|वीं|वें|वी|वाी|रा|री|रे|था|थी|ठा|ठी|ला|ली|लाख|हजार|करोड)$")
 # A quoted word that Hindi grammar needs belongs to the definition, not to the examples.
 QUOTE_LEADS = {"में", "को", "का", "की", "के", "जिसे", "अर्थात्", "यथा", "शब्द", "अक्षर", "नाम"}
+# A second sentence of a numbered definition that is no other sense: the word in another language, or
+# the beginning of a list ("the arts of men are these: 1 …").
+REMARK = re.compile(r"गु०|गुजराती में|मराठी में|[^;]* ये हैं")
 # Single letters, digits and marks that stand alone after a full stop: dirt on the page.
 STRAY = re.compile(r"[क-ह]़?|[A-Za-z]|[<>]|ऑ|[०-९]+")
 
@@ -3322,6 +3361,12 @@ class Parser:
             j = self.step(i)
             assert j > i, (i, self.tokens[i])
             i = j
+        self.close_entry()
+        label = MISLABELLED.get(key.partition(":")[2])
+        if label:
+            assert self.entries[0].tags == POS[label].split(), (key, self.entries[0].tags)
+            self.entries[0].tags = ["verb"]
+            self.entries[0].issues.append(f"label-corrected:{label}>क्रि")
         for entry in self.entries:
             for part in [entry, *entry.senses]:
                 if "verb" in (part.tags or entry.tags):
@@ -3350,6 +3395,8 @@ class Parser:
             token.role = token.role or role
 
     def open_entry(self, entry):
+        if self.entries:
+            self.close_entry()
         self.entries.append(entry)
         self.entry, self.last = entry, None
         self.sense = Sense()
@@ -3581,8 +3628,11 @@ class Parser:
             elif self.before(start).kind in ("DASH", "COL"):
                 self.entry.lead = intro
                 self.sense.gloss.clear()
-        elif self.sense.number and value == self.last_number(self.sense.number) + 2 \
+        elif value == (self.last_number(self.sense.number) if self.sense.number else 1) + 2 \
                 and len(self.sense.cuts) == 1:
+            if not self.sense.number:  # "X. Y. 3 Z": the first numeral is missing too
+                self.sense.number = "१"
+                self.entry.issues.append("sense-numeral-restored:१")
             self.restore_numeral()
         if self.sense.number or not self.empty():
             self.sense = Sense()
@@ -3599,10 +3649,16 @@ class Parser:
                 j = self.after(j)
         return j
 
+    def close_entry(self):
+        """"1 X. Y.": the second sentence is the last sense.  The book itself leaves out its numeral."""
+        if self.sense.number and len(self.sense.cuts) == 1 \
+                and not REMARK.match(self.sense.gloss[self.sense.cuts[0][0]]):
+            self.restore_numeral()
+
     def restore_numeral(self):
-        """"1 X. Y. 3 Z": the second sentence is the sense whose numeral DDSA lost."""
+        """"1 X. Y. 3 Z": the second sentence is the sense whose numeral DDSA or the book lost."""
         sense = self.sense
-        gloss, quotes, crossreferences, references = sense.cuts.pop()
+        gloss, quotes, crossreferences, references, forms = sense.cuts.pop()
         value = str(self.last_number(sense.number) + 1)
         lost = Sense(number=value.translate(str.maketrans("0123456789", "०१२३४५६७८९")),
                      gloss=sense.gloss[gloss:], quotes=sense.quotes[quotes:],
@@ -3611,6 +3667,8 @@ class Parser:
         del sense.gloss[gloss:], sense.quotes[quotes:]
         del sense.crossreferences[crossreferences:], sense.references[references:]
         self.entry.senses.append(lost)
+        for form in self.entry.forms[forms:]:
+            form.sense = len(self.entry.senses) - 1
         self.entry.issues.append("sense-numeral-restored:" + lost.number)
         self.sense = lost
 
@@ -4326,7 +4384,7 @@ class Parser:
         if self.sense.gloss and self.before(start).kind == "DAN":
             sense = self.sense
             sense.cuts.append((len(sense.gloss), len(sense.quotes), len(sense.crossreferences),
-                               len(sense.references)))
+                               len(sense.references), len(self.entry.forms)))
         self.sense.gloss.append(text)
 
 
