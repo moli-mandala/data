@@ -361,10 +361,12 @@ states that scanning was done with the author's permission but gives no explicit
 retrostandardization of Grierson's 1928 *Linguistic Survey of India: Comparative Vocabulary*
 into `data/other/forms/20260813-grierson-lsi.csv`. Historical source varieties are retained as
 `LSI-` aliases in `cldf/dialects.csv`, normalized onto existing Jambu parent languages during the
-build, and tagged with their exact LSI lect label. The current mapping admits 28,552 forms from
-153 varieties; unmatched comparative controls and distinct languages with no existing parent are
+build, and tagged with their exact LSI lect label. The current mapping admits 28,553 forms from
+154 varieties; unmatched comparative controls and distinct languages with no existing parent are
 documented in `data/other/forms/raw_data/20260813-grierson-lsi-audit.csv` rather than forced into
-an inappropriate language. Forms are unetymologised, carry immutable upstream keys, and cite the
+an inappropriate language. The Survey's "Gadabā" is not the Dravidian Gadaba: the volume runs a
+Gutob list from Bastar and a Gorum list from Vizagapatam together, and the importer separates them
+as volume iv prints them. Forms are unetymologised, carry immutable upstream keys, and cite the
 printed page range plus upstream form and concept IDs. Upstream Glottolog-derived coordinates are
 retained as dialect metadata with an explicit warning that they are not historical survey sites.
 The build converts the upstream CLTS segmentation to Jambu house transcription for the displayed
