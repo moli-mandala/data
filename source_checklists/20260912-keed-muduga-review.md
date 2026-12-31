@@ -93,3 +93,12 @@ The overall full-build/full-suite gates are therefore **not globally green**: th
 Files changed for this work: both dated installed CSVs; the two reproducible importers and their pinned evidence/coverage/audits; `conversion/keed.txt` and `conversion/muduga.txt`; source-profile and append-order routing in `utils.py`/`make_cldf.py`; `cldf/dialects.csv` and `cldf/sources.bib`; canonical figurative/pejorative tags in `tags.py` and the frontend tag registry; source regression tests plus the KEWA secondary-citation test; README and ingestion catalogue/review artifacts; and regenerated CLDF outputs/durable identity state. The checkout contained many prior uncommitted ingestions; those unrelated edits were preserved.
 
 The lexical additions are installed and compiled. Browser refresh, serving, commit and deployment were not part of this turn.
+
+## Loans in KEED, corrected on 31 December 2026
+
+The counts above are those of the first installation. Since then:
+
+- Eleven words of KEED's remarks are no longer taken for source words: "cf." and "onom." after the language, the gloss of "Pe. bow", and a printing code. KEED has 43,109 rows, 1,585 of them source words. The permanent IDs of the eleven lead to the Kannada words (`data/other/form_aliases/20261231-keed.csv`).
+- The font draws ā̃ with the glyph of r̥̄. The remarks and five source words now have ā̃ (M. sā̃cā, H. pʰā̃sī).
+- `loanword` no longer depends on the punctuation of the label ("Sk.x", "H./M. x", "< Sk. x", "‰Pk. x"), and a plain loan is no longer `uncertain` only because its remark lists several numbers.
+- 4,319 loans from Indo-Aryan are linked to their source, 4,300 of them in the etymology sidecar and 19 by the number that KEED prints; the README describes how. Where KEED's number belongs to another entry, the link names the right one: maithuna- T10722 (10341), ṭʰak- C5849 (5489), dʰāvatī C6882 (6802), śūka- T12503 (12560), vājăṇē̃ T12225 (11513), kaṭāra- D2860 (Turner's 2860), kʰōṭā D3931.2 (Turner's 3931), tavā D5670 (Turner's 5670), vaggʰāraṇā- A13 (12191) and peḍe D47 (appendix 47). T6701 at ḍʰakke 'pair of drums' is Turner's word for 'push'; his drum is 5525, but he does not name ḍhakkā there, so the printed number stays.
