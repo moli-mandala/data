@@ -44,7 +44,7 @@ Reviews: [14 September](../../../../../source_checklists/20260914-sheth-review.m
 | `cited-works.tsv` | 753 odd spellings of cited works, for one article or (`*`) for all |
 | `../sheth_references.py`, `sheth_sources.tsv`, `sheth_sources.py` (in the root) | reader and list of the cited works |
 | `complex-cases.tsv` | 95 places that were once read wrongly, with the right value; the tests compare them |
-| `print-review.tsv` | 1,095 odd readings that were looked up in the printed book; see below |
+| `print-review.tsv` | 1,096 odd readings that were looked up in the printed book; see below |
 
 ## How an article is read (31 December)
 
@@ -76,29 +76,40 @@ An article runs: headword, label, `[Sanskrit]`, `१` definition (works), `२` 
 ## Repairs to DDSA's text (31 December)
 
 DDSA typed the book by hand and without proof-reading. Every reading that looked odd was looked up in scans of
-the printed book. About 2,400 places were repaired by hand, besides the tables above. The audit names each of
-them.
+the printed book, and all words were compared with six machine-read texts of these scans. About 2,400 places were
+repaired by hand, besides the tables above. The audit names each of them.
 
-The rule: **follow the printed book.** There are three exceptions. Where the book has an evident misprint or
-worn type and DDSA has the regular word, DDSA's reading stays (`regular-kept` below). A reading of both is
-changed only where the order of the alphabet, the cited forms or the dictionary's own headword prove it
-(`emended`). Where the book has a slip and DDSA has the same slip, it stays and is listed.
+The rule: **follow the printed book.** Where DDSA agrees with the book, the reading stays, slip or not, and odd ones
+are listed. There are two exceptions. Where the book has an evident misprint, worn type or letters that cannot be
+told apart, the row has the regular word, which DDSA has as a rule (`regular-kept` below). Where the book has another
+legible reading and it is wrong, it is changed only if the order of the alphabet, the cited forms, the Sanskrit word
+or the dictionary's own headword prove it (`emended`).
 
 What DDSA gets wrong, for whoever corrects the first part or reads the text elsewhere:
 
-- letters that look alike: इ/ह, ब/व, भ/म, ल/स, म/स, घ/ध, य/प/थ, ट/च, ट्ट/ट्ठ, च/व, प/ष, ण/णा, द्र/द्ग, ख/रव, श/स,
-  ृ/ू/ु, े/ो, ी/ो, and the old झ read as भ;
+- letters that look alike: इ/ह, ब/व, भ/म, ल/स, म/स, घ/ध, न/म, न/त, म/य, य/प/थ, ट/च, ट्ट/ट्ठ, ड्ड/ड्डु, च/व, प/ष, ण/णा, द्र/द्ग,
+  प्र/ग्र, ख/रव, श/स, ृ/ू/ु, ए/ो, े/ो, ी/ो, and the old झ read as भ;
 - a dropped long vowel after the ring: `°पन्न` for `°ापन्न` (1,000 places); lost rings and lost sense numbers;
 - a false or lost anusvara, above all after र् (पर्वंत for पर्वत); a lost virama at the end of a word (भगवान);
-- ण्ण, ण्ह, ज्ज read as णण, णह, ज in quotations and verb forms; about 3 % of the words there are misread;
-- about 1.7 % of the Hindi words in the definitions;
+- **the dot on an i-sign** (हिं, सिं, विं, भिं, लिं), lost in some 140 places, one in fifteen. The type has two shapes
+  for "i with a dot", and typists and all machine readings take the second for a plain i. Only the page shows it. All
+  50,000 i-signs were checked with a small classifier trained on the page images, which finds nine dots of ten, so
+  about fifteen may still be missing;
+- ण्ण, ण्ह, ज्ज read as णण, णह, ज in quotations and verb forms, and doubled letters lost in compounds (त्ति as ति);
+  about 3 % of the words of the quotations are misread;
+- about 1.7 % of the Hindi words in the definitions, sometimes as another real word (अमृत for अनृत);
+- **the long ॄ of the roots** तॄ, जॄ, गॄ, कॄ "scatter" and पॄ, with the short sign in 30 of 31 places. The book
+  prints two hooks under the letter; the short sign is one ligature with it (तृ, कृ "do"). No machine reading shows it;
+- about 550 of the 25,126 words in Sanskrit brackets (चरय् for चिरय्, क्लिम् for क्लम्, हृद् for ह्रद्): vowel signs, rings
+  and viramas, the old ligatures क्ल and दृ, स्त्र for स्र;
 - ा read as the full stop ।, false or lost commas and full stops, words cut in two or run together;
-- labels misread or lost (वकृ, कृ, संकृ; the bracket's दे read as द), 35 of 19,900 parts of speech;
+- labels misread or lost (वकृ, कृ, संकृ; the bracket's दे read as द), 35 of 19,900 parts of speech, 28 of 2,126 words
+  after "see";
 - abbreviations of cited works misread, and the `;` between two works lost in about 185 places;
 - omitted words, lines and senses, and short articles run into the one before.
 
-A misreading that gives another word of the language, such as सक्ति for शक्ति, can only be found by chance. Some
-will have stayed.
+What is left: a misreading that gives another word of the language, where all machine readings share it. Of the last
+60 articles that were drawn at random and read against the page, none had an error; earlier samples had one in twenty.
 
 ## The printed book
 
@@ -108,9 +119,9 @@ on neighbouring pages at DDSA; none is missing. Scans on archive.org:
 
 | Item | Page *n* is image | |
 |---|---|---|
-| `Tyxh_paia-sadda-mahannavo-a-comprehensive-prakrit-hindi-dictionary-of-haragovind-das-` | *n* + 79 | clean |
-| `PaiaSaddaMahannavoOCRPlusBookmarks` | *n* + 69 | worn; never decide from this one alone |
-| `cxmi-paia-sadda-mahannavo-a-comprehensive-prakrit-hindi` | *n* + 76 | reprint of 1986 |
+| `Tyxh_paia-sadda-mahannavo-a-comprehensive-prakrit-hindi-dictionary-of-haragovind-das-` | *n* + 79 | clean; the one to look at |
+| `PaiaSaddaMahannavoOCRPlusBookmarks` | *n* + 69 | worn, and some dots are gone; never decide from this one alone |
+| `cxmi-paia-sadda-mahannavo-a-comprehensive-prakrit-hindi` | *n* + 76 | reprint of 1986, with more dots gone (p. 287 गंतुं, p. 658 भोउं) |
 
 The list of cited texts that is in DDSA's front matter lacks two of its ten pages. They are images 23 and 24 of the
 first of these scans.
@@ -134,13 +145,13 @@ to look it up again:
 | Kind | Rows | Meaning |
 |---|---:|---|
 | `printed-so` | 220 | an odd reading that the book itself has; kept |
-| `emended` | 210 | changed against both the book and DDSA |
-| `hindi-as-printed` | 118 | an odd Hindi word that the book itself has |
+| `emended` | 210 | the book has another reading, and so has DDSA (the same or a third); changed because the order of the alphabet, the forms, the Sanskrit or the headword prove it |
+| `hindi-as-printed` | 119 | an odd Hindi word that the book itself has |
 | `installed` | 94 | a mistake in a row of the first part, found on the way and not changed |
 | `quotation-as-printed` | 62 | an odd reading in a quotation that the book itself has; kept |
 | `number-missing` | 59 | the book leaves out the number of the last sense; the sense has a row of its own |
 | `no-label` | 57 | the book gives no part of speech |
-| `regular-kept` | 48 | DDSA has the regular reading, and the book has another one or is worn there; DDSA's is kept |
+| `regular-kept` | 48 | the book has a misprint, worn type or letters that cannot be told apart (घ/ध); the row has the regular reading, as a rule DDSA's |
 | `word-as-printed` | 48 | an odd headword, compound, form or Sanskrit equivalent that the book itself has; kept |
 | `numbers-irregular` | 38 | the numbers of the senses are out of order in the book itself; kept |
 | `reference-unresolved` | 24 | the book names no work here |

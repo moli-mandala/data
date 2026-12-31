@@ -8,10 +8,10 @@ of its Sanskrit equivalent, and corrects some links of the pass of 21 September 
 | | |
 |---|---:|
 | headwords read, by sense | 10,207 headwords in 10,498 lines |
-| lines with a link / without | 5,162 / 5,336 |
-| links of Prakrit rows | 10,541 to 3,750 entries (10,537 accepted, 4 uncertain) |
+| lines with a link / without | 5,165 / 5,333 |
+| links of Prakrit rows | 10,546 to 3,752 entries (10,542 accepted, 4 uncertain) |
 | links of Sanskrit equivalents | 6,609 to 1,965 entries (all accepted) |
-| new Prakrit rows that lead to an entry of Turner, compounds, forms and spellings included | 26,680 of 42,210 |
+| new Prakrit rows that lead to an entry of Turner, compounds, forms and spellings included | 26,688 of 42,210 |
 | links of September corrected | 32 lines in `corrections-20260914.tsv` |
 
 Only headwords have links of their own. A second spelling hangs on the first, and a compound, a verb form or a
@@ -45,10 +45,10 @@ loses a row.
 |---|---:|---|
 | `headword+word` | 5,237 | Sheth's Sanskrit equivalent is Turner's headword, and Turner cites this Prakrit word there with this meaning |
 | `word` | 3,271 | Turner cites this Prakrit word in this meaning; the equivalent is missing, spelled otherwise or a root |
-| `headword` | 751 | the equivalent is the headword; Turner cites no such Prakrit word |
-| `root` | 373 | a verb with the prefix and the root of the headword; Turner cites no such Prakrit verb |
+| `headword` | 751 | the equivalent is the headword; Turner cites no such Prakrit word, or only another form of it |
+| `root` | 379 | a verb with the root, and the prefix, of the headword; Turner cites no such Prakrit verb, or only another form of it |
 | `reference` | 329 | the article only says "see X", and this is the link of X |
-| `form` | 286 | Turner cites another form of the same word |
+| `form` | 285 | Turner cites another form of the same word |
 | `reference+word` | 238 | the article only says "see X", and Turner cites the word himself |
 | `reading` | 56 | read by form and meaning; mostly numerals and spellings that differ |
 
@@ -110,4 +110,5 @@ Real variants of spelling stay (*āśrava*, *kuśūla*, *śyāla*, *śasya* and 
   only at entries with the status `entry`, and some 510 entries have none in the tables. 7,118 "see X" rows of the
   first part have no link either.
 - *ṇimia* [न्यस्त] under 7612 looks like a match by meaning only.
-- 880 of the new senses without a link are deśī words, for which Turner has no entry.
+- 8,317 of the 18,863 new senses that could have a link of their own have none. 880 of them are deśī words, for which
+  Turner has no entry.

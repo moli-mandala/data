@@ -1691,10 +1691,10 @@ Sanskrit equivalents are rows of their own, 39,116 in two files, compared with t
 source.
 
 The digital edition was typed by hand and has many errors. The articles of the second file were compared with scans of
-the printed book, and some 6,300 misread places were corrected; the package lists each. The first file was not
+the printed book, and some 6,600 misread places were corrected; the package lists each. The first file was not
 compared with the book. Rows of both name the texts that Sheth cites, 71,425 in all.
 
-16,122 of these Prakrit rows and 12,353 Sanskrit ones have a link of their own to CDIAL. A word is linked where
+16,127 of these Prakrit rows and 12,353 Sanskrit ones have a link of their own to CDIAL. A word is linked where
 Turner cites it, or where Sheth's Sanskrit equivalent is Turner's headword; compounds and verb forms follow their headword.
 
 Rebuild the second file with `make ingest SOURCE=20261231-sheth-complex`. See the

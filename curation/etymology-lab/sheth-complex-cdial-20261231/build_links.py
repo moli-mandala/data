@@ -94,8 +94,9 @@ def prakrit_note(decision: dict[str, str]) -> str:
     elif basis == "form":
         note = f"Another form of a word of this entry: {turner(cited)}.{bracket(equivalent)}"
     elif basis == "root":
-        note = (f"Sheth derives the verb from {equivalent}, the prefix and root of {head};"
-                " Turner cites no such Prakrit verb.")
+        parts = "prefix and root" if "+" in equivalent else "root"
+        note = f"Sheth derives the verb from {equivalent}, the {parts} of {head}; " + (
+            f"{turner(cited)}, not this form." if cited else "Turner cites no such Prakrit verb.")
     elif basis == "reading":
         note = f"Read by form and meaning; Turner cites no such Prakrit word.{bracket(equivalent)}"
     elif basis == "reference":
