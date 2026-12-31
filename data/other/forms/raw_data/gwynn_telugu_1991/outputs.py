@@ -78,9 +78,9 @@ def permanent_ids(forms: list[dict], wanted: set[str], stem: str, repository: Pa
 
 
 def sidecar_words(rows: Rows) -> list[Word]:
-    """Articles with several origins, with a numbered section of CDIAL, or with an origin that only one meaning has."""
+    """Articles with several origins, with a numbered section of CDIAL, with an origin that only one meaning has, or with a Dravidian lender."""
     return [word for word in rows.book.words
-            if (word.link and len(word.link.parents) > 1) or (word.loan and not word.loan.plain)]
+            if (word.link and (len(word.link.parents) > 1 or word.link.lender)) or (word.loan and not word.loan.plain)]
 
 
 def cited(parent: str, linker: link.Dravidian) -> str:
@@ -102,17 +102,17 @@ def links(rows: Rows, stem: str, repository: Path) -> list[dict]:
     ids = permanent_ids(rows.forms, {word.key for word in words}, stem, repository)
     out = []
     for word in words:
-        if word.loan:
-            found = [(number, "borrowed", f"CDIAL[{number}]", loan_note(*named)) for number, *named in
-                     zip(word.loan.numbers, word.loan.sanskrit, word.loan.through, word.loan.senses)]
-        else:
-            found = []
-            for parent, named in zip(word.link.parents, word.link.words):
-                if not rows.linker.entries[parent]:
-                    raise SystemExit(f"{word.key}: {parent} has no ID before the next build, so the sidecar cannot name it")
-                named = re.sub(r"\s*\.? DEDS?(?:\(S\))? [\dS, ]+(?='$)", "", named.removeprefix(parent).strip())
-                book = "DBIA" if parent.startswith("dbia") else "DEDR"
-                found.append((rows.linker.entries[parent], "reflex", cited(parent, rows.linker), f"{book} has {named} here" if named else ""))
+        found = [(number, "borrowed", f"CDIAL[{number}]", loan_note(*named)) for number, *named in
+                 zip(word.loan.numbers, word.loan.sanskrit, word.loan.through, word.loan.senses)] if word.loan else []
+        for parent, named in zip(word.link.parents, word.link.words):
+            if not rows.linker.entries[parent]:
+                raise SystemExit(f"{word.key}: {parent} has no ID before the next build, so the sidecar cannot name it")
+            if word.link.lender:
+                found.append((word.link.lender[0], "borrowed", cited(parent, rows.linker), word.link.lender[1]))
+                continue
+            named = named.removeprefix(parent).strip()
+            book = "DBIA" if parent.startswith("dbia") else "DEDR"
+            found.append((rows.linker.entries[parent], "reflex", cited(parent, rows.linker), f"{book} has {named} here" if named else ""))
         for rank, (parent, kind, source, note) in enumerate(found, 1):
             out.append(dict(zip(LINK_FIELDS, (ids[word.key], parent, kind, rank, "accepted", source, note, ""))))
     return out
@@ -124,12 +124,15 @@ def origin(word: Word) -> dict:
     """What a word was linked to, and what was considered."""
     out = {}
     if word.link:
-        out["dravidian"] = {"parents": word.link.parents, "rule": word.link.rule, "words": word.link.words, "rejected": word.link.rejected}
+        out["dravidian"] = {"parents": word.link.parents, "borrowed_from": word.link.lender and word.link.lender[1], "rule": word.link.rule,
+                            "words": word.link.words, "rejected": word.link.rejected}
     if word.loan:
         out["sanskrit"] = {"cdial": word.loan.numbers, "words": word.loan.sanskrit, "basis": word.loan.basis, "senses": [s for s in word.loan.senses if s],
                            "through": [word for word in word.loan.through if word],
                            "as": word.loan.form if word.loan.form != spelling.house(word.main) else ""}
     out = {name: {field: value for field, value in found.items() if value} for name, found in out.items()}
+    if word.parts:
+        out["compound"] = [part.key for part in word.parts]
     return {name: found for name, found in out.items() if found}
 
 
@@ -189,9 +192,12 @@ def statistics(rows: Rows, sidecar: list[dict]) -> dict:
             return "borrowed from a CDIAL headword" if re.fullmatch(r"id:\d.*", row["Borrowed_From_Key"]) else "borrowed from a source that CDIAL lacks"
         if row["Entry_Key"] in linked:
             return f"in the etymology sidecar: {linked[row['Entry_Key']]}"
+        if "|" in row["Derivation_Parent_Keys"]:
+            return "compound of two words of the dictionary"
         return "derived from another word of the dictionary" if row["Derivation_Parent_Keys"] else "no link"
 
-    linked = {word.key: "borrowed from Indo-Aryan" if word.loan else "under several Dravidian entries" for word in sidecar_words(rows)}
+    linked = {word.key: "borrowed from Indo-Aryan" if word.loan else "borrowed from Tamil, Kannada or Tulu" if word.link.lender else
+              "under several Dravidian entries" for word in sidecar_words(rows)}
     words = [*rows.book.by_place.values(), *rows.book.left_out]
     return {
         "articles": len(words), "article_status": dict(Counter(word.status for word in words).most_common()),

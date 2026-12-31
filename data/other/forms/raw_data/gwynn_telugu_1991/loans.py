@@ -46,6 +46,10 @@ ENDINGS = [
     ("agincu", ("a", "ā")),                                         # iccagincu (iccʰā́)
     ("agillu", ("a", "ā")),                                         # kōpagillu (kōpa)
     ("am", ("a", "an", "as")),                                      # phalam, nāmam (nāman), manam (manas)
+    ("amulu", ("a",)),                                              # plurals: ṣaḍaŋgamulu,
+    ("ālu", ("a",)),                                                # taṇḍulālu,
+    ("alu", ("a", "ā")),                                            # tilalu,
+    ("ulu", ("a", "u")),                                            # yakṣulu
     ("uḍu", ("a", "u", "i")),                                       # dēvuḍu, bʰānuḍu, sakʰuḍu
     ("ntuḍu", ("nt", "t")),                                         # balavantuḍu
     ("āju", ("ājan",)),
@@ -95,8 +99,8 @@ def agree(telugu: str, sanskrit: str) -> bool:
 
 
 def bones(form: str) -> str:
-    """The consonants of a word without dots, aspiration and doubling, with one letter for every nasal and ḍ for Hindi ṛ."""
-    form = unicodedata.normalize("NFD", form.replace("ʰ", "").replace("ṛ", "ḍ")).replace("ŋ", "n").replace("m", "n")
+    """The consonants of a word without dots, aspiration, voice and doubling, with one letter for every nasal and ḍ for Hindi ṛ."""
+    form = unicodedata.normalize("NFD", form.replace("ʰ", "").replace("ṛ", "ḍ")).translate(str.maketrans("ŋmgjdb", "nnkctp"))
     return re.sub(r"(.)\1+", r"\1", "".join(letter for letter in form if letter.isalpha() and letter not in "aeiouæ"))
 
 

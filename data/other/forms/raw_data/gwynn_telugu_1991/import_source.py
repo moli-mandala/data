@@ -9,7 +9,7 @@ not redistributed: pass the archive with ``--pages`` or ``$GWYNN_TELUGU_PAGES``.
     python data/other/forms/raw_data/gwynn_telugu_1991/import_source.py --pages pages.tar.xz --install  # write
 
 ``corrections.csv`` repairs DSAL's text from the page images, ``editorial.csv`` holds the decisions made by
-hand. See README.md for the policy.
+hand, ``loans.csv`` the words from Indo-Aryan and ``compounds.csv`` those made of two others. See README.md for the policy.
 """
 
 from __future__ import annotations
@@ -95,6 +95,15 @@ def load(archive: Path) -> list[Word]:
     return sorted(words, key=lambda word: word.place)
 
 
+def compounds() -> dict[tuple[int, float], dict[str, list[tuple]]]:
+    """The two words that a word is made of, each with its article: {"aŋkagaṇitam": [("aŋkam", (1, 1)), ("gaṇitam", (155, 43))]}."""
+    found = defaultdict(dict)
+    for row in table("compounds.csv"):
+        parts = [row[name].partition("=") for name in ("first", "second")]
+        found[place(row)][row["form"]] = [(form, place(dict(zip(("page", "entry"), at.split(".", 1))))) for form, _, at in parts]
+    return found
+
+
 def build_book(archive: Path) -> Book:
     return Book(load(archive), {(*place(row), row["field"]): row["value"] for row in table("editorial.csv")})
 
@@ -104,7 +113,7 @@ def installed() -> list[dict[str, str]]:
 
 
 def build(archive: Path) -> Rows:
-    rows = Rows(build_book(archive), Dravidian(ROOT), loans.read())
+    rows = Rows(build_book(archive), Dravidian(ROOT), loans.read(), compounds())
     rows.build()
     if unused := set(rows.book.editorial) - rows.book.used:
         raise SystemExit(f"editorial.csv has decisions that change nothing: {sorted(unused)}")
