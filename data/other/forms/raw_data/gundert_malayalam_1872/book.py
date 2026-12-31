@@ -10,11 +10,12 @@ from pathlib import Path
 
 import parse
 from labels import GRAMMAR, LANGUAGES, REGIONS, USAGE, alternatives
-from malayalam import LETTER, VIRAMA
+from malayalam import LETTER, SIGNS, VIRAMA
 from words import UNLIKELY, aksharas, begin, complete, joined, middle, spelled, variant
 
 KEY = "gundert1872"
 WORD = re.compile(rf"[{LETTER}]+")
+SIGN = "".join(SIGNS)
 PAST = re.compile(r"(?:ച്ചു|ന്നു|ന്തു|ഞ്ഞു|ട്ടു|യ്തു|ണ്ടു|ങ്ങി|ക്കി|റ്റി|ട്ടി|ണ്ടി|ത്തി|ഴുതു|ാൻ|ാൾ|ാർ|ും|േണം|ച്ചാറെ)$")
 VERBS = {"CV", "cv", "C.V", "C. V", "denV", "Den. V", "den V", "v. a", "a. v", "v. n", "n. v", "Inf", "act. V", "freqV", "Freq", "def. V", "defV", "2nd. CV", "2nd CV", "2d CV"}
 
@@ -24,7 +25,6 @@ class Form:
     native: str
     relation: str = ""                          # "" for the word itself, "variant" or "beside" for the next ones
     labels: list[str] = field(default_factory=list)
-    gloss: str | None = None                    # a further word that has a meaning of its own
 
 
 @dataclass(eq=False)
@@ -45,12 +45,12 @@ class Word:
     gloss: str = ""
     remarks: list[str] = field(default_factory=list)
     also: list[tuple[str, str, str]] = field(default_factory=list)      # further words for the notes: (sense, label, word)
-    keys: list[str] = field(default_factory=list)
-    link: object = None
+    run: int = 0                                # a word explained in the middle of the paragraph, from runs.csv
+    meaning: str = ""                           # its meaning, written out there
 
     @property
     def key(self) -> str:
-        return f"{KEY}:p{self.page}:e{self.entry}" + (f":sub:{self.paragraph}" if self.paragraph else "")
+        return f"{KEY}:p{self.page}:e{self.entry}" + (f":sub:{self.paragraph}" if self.paragraph else "") + (f":run:{self.run}" if self.run else "")
 
     @property
     def native(self) -> str:
@@ -73,13 +73,8 @@ class Book:
         with (folder / "editorial.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 self.decisions[int(row["page"]), int(row["entry"]), int(row["paragraph"]), row["field"]] = row["value"]
-        self.kinds = defaultdict(list)
-        with (folder / "kinds.csv").open(encoding="utf-8", newline="") as handle:
-            for row in csv.DictReader(handle):
-                for name in row["words"].split("|"):
-                    native, _, region = name.partition("@")
-                    self.kinds[int(row["page"]), int(row["entry"]), int(row["paragraph"])].append(
-                        Form(native, "kind", [region] if region else [], row["gloss"]))
+        self.kinds = self._listed(folder / "kinds.csv")            # words of a list of kinds: ``Kinds: ⟨X, Y⟩ ibex, ⟨Z⟩ goat``
+        self.runs = self._listed(folder / "runs.csv")              # words that are explained in the middle of a paragraph
         layout = {}
         with (folder / "print.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
@@ -89,6 +84,7 @@ class Book:
         self.known = {f for word in self.words for f in word.par.forms[:1] if WORD.fullmatch(f)}
         for word in self.words:
             self._forms(word)
+        self._passing()
         self.index: dict[str, list[Word]] = defaultdict(list)
         for word in self.words:
             for form in word.forms:
@@ -119,6 +115,48 @@ class Book:
                     under = word
             self.words.append(word)
 
+    @staticmethod
+    def _listed(file: Path) -> dict[tuple[int, int, int], list[tuple[list[Form], str]]]:
+        """The words written out by hand for a paragraph, with their meanings: ``മലയാട്@So|വരയാട്@Palg,ibex``."""
+        out = defaultdict(list)
+        with file.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                forms = []
+                for name in row["words"].split("|"):
+                    native, _, label = name.partition("@")
+                    relation = "" if not forms else "variant" if variant(forms[0].native, native) and not label else "beside"
+                    forms.append(Form(native, relation, [label] if label else []))
+                out[int(row["page"]), int(row["entry"]), int(row["paragraph"])].append((forms, row["gloss"]))
+        return out
+
+    def _passing(self) -> None:
+        """Add the words that the book explains in passing, behind the word of the paragraph in which they stand."""
+        words, self.words, missing = self.words, [], {*self.kinds, *self.runs}
+        for word in words:
+            self.words.append(word)
+            where = word.page, word.entry, word.paragraph
+            missing.discard(where)
+            here = {form.native for form in word.forms}
+            for number, (forms, meaning) in enumerate(self.kinds.get(where, []) + self.runs.get(where, []), 1):
+                again = here.intersection(form.native for form in forms)
+                if again:
+                    raise ValueError(f"a word stands twice in {word.key}: {again}")
+                here.update(form.native for form in forms)
+                self.words.append(Word(*where, "", parse.Paragraph(""), word.printed, word.step + 1, self._above(word, forms[0].native),
+                                       forms=forms, run=number, meaning=meaning))
+        if missing:
+            raise ValueError(f"kinds.csv or runs.csv names paragraphs that do not exist: {sorted(missing)}")
+
+    @staticmethod
+    def _above(word: Word, native: str) -> Word | None:
+        """What a word that is explained in passing hangs on: the nearest word above it with which it begins, or else the main word."""
+        while word:
+            stem = re.sub(rf"(?:ക്ക?|[{SIGN}{VIRAMA}ംൻർൽൾൺ])+$", "", word.native)
+            if stem and native.startswith(stem) or not word.up:
+                return word
+            word = word.up
+        return None
+
     # ------------------------------------------------------------------ the words of a paragraph
 
     def decision(self, word: Word, name: str) -> str | None:
@@ -131,9 +169,8 @@ class Book:
         return {c for c in re.split(r"\s+(?=I)|(?<=[.\w])\s*(?:&|and|or)\s*|:\s*|(?<=V)\.\s*(?:I|1)|[.,:]\s*$", word.par.prefix) if c}
 
     def _forms(self, word: Word) -> None:
-        kinds = self.kinds.get((word.page, word.entry, word.paragraph))
-        if kinds:                                       # a list of kinds, written out by hand in kinds.csv
-            word.forms = kinds
+        if (word.page, word.entry, word.paragraph) in self.kinds:
+            word.status = "left out: a list of kinds"
             return
         par, fixed = word.par, self.decision(word, "headword")
         printed = [form for form in par.forms if form.strip("—")]
@@ -150,10 +187,13 @@ class Book:
             printed = self._phrase(word, printed)
             if not printed:
                 return
+        labels = self.decision(word, "labels")
+        if labels:                                         # the labels of the paragraph, where they belong to a quotation
+            par.labels = [name for name in labels.split("|") if name != "none"]
         chosen = bool(fixed) and fixed != "="             # the words are written out in editorial.csv
         apart = (self.decision(word, "apart") or "").split("|")                            # words that only look like spellings of the first
         if chosen:                                         # ``അടീ@f``: a word with its label
-            out = [Form(name, "beside" if i else "", labels.split(".") if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
+            out = [Form(name, "beside" if i else "", [labels] if labels else []) for i, (name, _, labels) in enumerate(text.partition("@") for text in printed)]
             for form in out[1:]:
                 form.relation = "variant" if variant(out[0].native, form.native) and form.native not in apart and not form.labels else "beside"
             printed = []
@@ -183,7 +223,7 @@ class Book:
                     continue
                 if any(form == f.native for f in out):
                     continue
-                labels = [x.strip() for x in re.findall(rf"(?:{alternatives([*GRAMMAR, *REGIONS, *USAGE])})(?=\.)", how)] if out else par.first
+                labels = [x.strip() for x in re.findall(rf"(?<![\w.])(?:{alternatives([*GRAMMAR, *REGIONS, *USAGE])})(?=\.)", how)] if out else par.first
                 same = out and variant(out[0].native, form) and form not in apart and not {"f", "fem", "pl", "plur"} & set(labels)
                 relation = "" if not out else "variant" if same else "beside"
                 out.append(Form(form, relation, labels))

@@ -42,7 +42,7 @@ class Glosses:
         self.book = book
         self.capital = set((folder / "capitals.txt").read_text(encoding="utf-8").split())
         self.before, self.after, self.done = {}, {}, {}
-        rows = [word for word in book.words if word.forms]
+        rows = [word for word in book.words if word.forms and not word.run]
         for one, two in zip(rows, rows[1:]):
             self.before[two], self.after[one] = one, two
 
@@ -106,7 +106,7 @@ class Glosses:
         return self.done[word]
 
     def _meaning(self, word: Word) -> Meaning:
-        fixed = self.book.decision(word, "gloss")
+        fixed = word.meaning or self.book.decision(word, "gloss")
         if fixed and fixed != "none":
             parts = re.split(r"(?:^|\s)(\d)\. ", fixed)
             if len(parts) > 2 and not parts[0]:
