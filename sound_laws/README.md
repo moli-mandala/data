@@ -7,7 +7,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 | file | what |
 |---|---|
 | `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
-| `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words of the Dravidian Etymological Dictionary. Only the root of a word is compared |
+| `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how each Proto-Dravidian form is read as a root |
 | `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
 | `exceptions.csv` | reasons for single words |
@@ -85,6 +85,9 @@ Telugu has *e* and *o* for *i* and *u*. The site cuts the later words by itself.
 
 An entry without a row is not tested: there are 86 whose form cannot be read as one root (*\*kUḷak-*, *\*aḌ[Ḍ]- (?)*), and
 those that have a form of one branch or none at all.
+
+The laws of the last stage of `dravidian.laws`, `cut`, only end the comparison after the root. They are no sound changes, so
+the pages of words do not name them among the laws that changed a word.
 
 ## Another language
 
