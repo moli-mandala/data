@@ -1,0 +1,31 @@
+file: 20261231-maniku-dhivehi.csv
+defaults:
+  transcription:
+    # Dhivehi forms are converted from the phonemes that the importer derives from the Thaana
+    # spelling; Original keeps the official Latin spelling of the source.
+    - profile: maniku-dhivehi
+      input: phonemic
+      preserve_hyphens: true
+      languages: [Md, OMd]
+    - profile: maniku-donors
+      preserve_hyphens: true
+      languages: [H, Pers, Ar]
+  identity:
+    legacy_ids: stem
+    append_order: 117
+  importer:
+    commands:
+      - [data/other/forms/raw_data/maniku_dhivehi_2000/import_source.py, --install]
+    note: >-
+      Reads source_entries.csv, which extract_pages.py made from the saved DSAL pages; the pages
+      themselves are not needed.
+sources:
+  maniku2000:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: "Aryaman Arora; Anthropic Claude"
+      ocr: false
+      etymology_provenance: mixed
