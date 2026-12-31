@@ -148,6 +148,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
         "No origin in the source; ",
         "The dictionary refers to this article of DBIA",
         "The source itself names a Sanskrit, Hindi or Tamil word; ",
+        "The dictionary itself compares ",
     )
     links, count = {}, 0
     for path in sorted((ROOT / "data/other/forms/etymologies").glob("*.csv")):
@@ -168,9 +169,11 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
+        ("gondi-beine", "reti", "10816"),  # 'sand', not its derivative *rētraḍ-
         ("sil-palakkad", "madyanam", "9818"),
         ("sil-kurux", "jinhor", "10434"),  # 'maize'
         ("hockings-badaga", "manasu", "9822"),
+        ("hockings-badaga", "pūje", "8317"),  # the noun, not pūjáyati 'honours'
         ("bhaskararao-toda", "sōpm", "12393"),
         ("bhaskararao-toda", "sōpt-", "12393"),  # its oblique stem
         ("grierson-lsi", "bʰaŋgāry", "loan-dbia-234"),  # not in Turner
