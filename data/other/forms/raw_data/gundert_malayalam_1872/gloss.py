@@ -8,7 +8,7 @@ from pathlib import Path
 
 from book import Book, Word
 from english import expand
-from words import joined, translit, variant
+from words import joined, latin, translit, variant
 
 WORD = re.compile(r"[A-Za-zÀ-ɏ̀-ͯ'’-]+")
 SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)(?![À-ɏḀ-ỿ̀-ͯ])")
@@ -106,6 +106,7 @@ class Glosses:
         if word not in self.done:
             self.done[word] = Meaning()                    # a reference that comes back here finds nothing
             self.done[word] = self._meaning(word)
+            self.done[word].senses = [(number, latin(text)) for number, text in self.done[word].senses]
         return self.done[word]
 
     def _meaning(self, word: Word) -> Meaning:

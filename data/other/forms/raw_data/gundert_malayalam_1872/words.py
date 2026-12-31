@@ -28,6 +28,19 @@ def translit(word: str, final: str = "u") -> str:
     return re.sub("chś|chch|cch", "cch", text)
 
 
+LATIN = [(re.compile(pattern), right) for pattern, right in (
+    ("t\u0301t\u0301", "ṟṟ"), ("r\u0300", "ṟ"), ("R\u0300", "Ṟ"), ("č", "c"), ("Č", "C"), ("ǰ", "j"), ("ń", "ñ"), ("ǹ", "n"), ("ġ", "g"), ("γ", "k"), ("δ", "t"), ("ϰ", "kh"),
+    (r"š(?=[ṭṇpn])|(?<=[Kk])š|(?<=r̥)š(?=i)|(?<=[Pp]uru)š|(?<=Ni)š(?=adh)|(?<=Vi)š(?=u\b)|(?<=Pi)š(?=ār)", "ṣ"), ("š", "ś"), ("Š", "Ś"),
+)]
+
+
+def latin(text: str) -> str:
+    """The names that Gundert prints in Latin letters, in the letters used here: ``Kr̥šṇa`` is Kr̥ṣṇa, ``Kur̀umbar`` Kuṟumbar."""
+    for pattern, right in LATIN:
+        text = pattern.sub(right, text)
+    return text
+
+
 def spelled(word: str) -> str:
     """A Malayalam word for comparison: without blanks, the final half-u, and the doubling that Gundert is not firm in."""
     word = re.sub(r"\s+", "", word)

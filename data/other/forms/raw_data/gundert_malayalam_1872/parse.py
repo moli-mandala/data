@@ -389,7 +389,7 @@ def zone(text: str, i: int, p, opening: bool) -> int:
                 pending = value + "."
             since = i = end
             continue
-        same = re.match(r"id\.|q\. ?v\.|sic\.?|do\.", rest)
+        same = re.match(r"id\.|q\. ?v\.|sic\b\.?|do\.", rest)
         if same:
             if rest[0] == "i" or rest[0] == "d":
                 p.refers.append(("id.", ""))

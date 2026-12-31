@@ -36,15 +36,16 @@ SPELT = [(re.compile(pattern), right) for pattern, right in (
     (r"\b(?:Jan)\.(?=\W|$)", "January"), (r"\bFebr?\.(?=\W|$)", "February"), (r"\bApr\.(?=\W|$)", "April"), (r"\bAug\.(?=\W|$)", "August"), (r"\bSept\.(?=\W|$)", "September"),
     (r"\bOct\b\.?(?=\W|$)", "October"), (r"\bNov\.(?=\W|$)", "November"), (r"\bDec\.(?=\W|$)", "December"),
     (r"\bChrist\.(?=[\s)])", "Christian"), (r"\bMuh(?:am?m?)?\.(?=\W|$)", "Muhammadan"), (r"\bMuhammedan", "Muhammadan"), (r"\bRup\.(?=\W|$)", "rupee"),
-    (r"\bpct\.(?=\W|$)", "per cent"), (r"\bA\.? ?(?=1[0-8]\d\d\b)", "A.D. "), (r"\bN\. ?pr\.? of\b", "name of"),
+    (r"\bpct\b\.?(?=\W|$)", "per cent"), (r"\bA\.? ?(?=1[0-8]\d\d\b)", "A.D. "), (r"\bN\. ?pr\.? of\b", "name of"),
     (r"\b(?:in the |of the )?S\. ?E\.(?=\W|$)|\bSE\.(?=\W|$)", "southeast"), (r"\bSW\.(?=\W|$)", "southwest"), (r"\bNE\.(?=\W|$)", "northeast"), (r"\bNW\.(?=\W|$)", "northwest"),
     (r"\blit\. ", "literally "), (r"\bopp\. (?=[A-Za-z])", "opposed to "), (r"\bgen\. (?=[a-z(])", "generally "), (r"\bsimpl\. ", ""), (r"\bhonorif\.(?=\W|$)", "honorifically"),
     (r"\b[Ii]nterj\.(?=\W|$)", "interjection:"), (r"\bfem\.(?=\W|$)", "feminine"), (r"\bneutr?\.(?=\W|$)", "neuter"), (r"\bmasc\.(?=\W|$)", "masculine"), (r"\bpers\. (?=[a-z])", "personal "),
     (r"\((?:[Aa]rch)\.\)", "(architecture)"), (r"\(carp\.\)", "(carpentry)"), (r"\(script\.\)", "(Scripture)"), (r"\(eccl\.\)", "(ecclesiastical)"), (r"\(myth\.\)", "(mythical)"), (r"\((?:hunt|huntg)\.\)", "(hunting)"),
     (r"\(arith\.\)", "(arithmetic)"), (r"\(math\.\)", "(mathematics)"), (r"\(omin\.\)", "(ominous)"), (r"\((?:gram|gramm)\.\)", "(grammar)"), (r"\(temp\.\)", "(in time)"), (r"\((?:loc|local)\.?\)", "(in place)"), (r"\(obj\.\)", "(objective)"), (r"\(subj\.\)", "(subjective)"),
     (r"\b[Ss]uperl\. of\b", "superlative of"), (r"\bcompr?\. of\b", "comparative of"), (r"\bpurgat\.", "purgative"), (r"\b(?:Rh|Buch|Jerd|Ainsl|Plin|B|D|Rottl|Fra Paol|fra\. paol|Roxb|Linn|L)\.(?=\s*\))", ""),
-    (r"\bacc\. to\b", "according to"), (r"\badj\. (?=noun)", "adjectival "), (r"\bemph\.(?=\W|$)", "emphatic"), (r"\bTrav\.(?=\W|$)", "Travancore"), (r"\bCann\.(?=\W|$)", "Cannanore"), (r"\bCochi\b", "Cochin"),
+    (r"\bacc\. to\b", "according to"), (r"\badj\. (?=noun)", "adjectival "), (r"\bemph\.(?=\W|$)", "emphatic"), (r"\bTrav\.(?=\W|$)", "Travancore"), (r"\bCann\.(?=\W|$)", "Cannanore"), (r"\bCochi\b", "Cochin"), (r"\bKaḍatt\b\.?(?=\W|$)", "Kaḍattuvanāḍu"),
     (r"\s*&\s*", " and "), (r"\s+[—–]\s+(?=[A-Za-z(])", "; "), (r"[.,;]\s*;", ";"),
+    (r"\bin [Aa]rithm\b\.?", "in arithmetic"), (r"(?<=[a-z])-(or|and) (?=[a-z]+-)", r"- \1 "),
     (r"\(\s+", "("), (r"[\s,;]+\)", ")"), (r"(?<=\d)((?:st|nd|rd|th)?)\s?[—–]\s?(?=\d)", r"\1–"),
 )]
 

@@ -22,7 +22,7 @@ REGIONS = {
     "so": "South Malabar", "Palg": "Palghat", "palg": "Palghat", "Trav": "Travancore", "Cal": "Calicut", "Coch": "Cochin",
     "Can": "Cannanore", "Cann": "Cannanore", "Tell": "Tellicherry", "Tellich": "Tellicherry", "Talip": "Talipparamba",
     "Kaḍ": "Kadattanad", "Er̀": "Eranad", "Weṭṭ": "Vettattunad", "Cher̀": "Cheranad", "Col": "Kolattunad",
-    "Malap": "Malappuram", "Mal": "Malabar", "Mpl": "Mappila", "Nasr": "Nasrani",
+    "Malap": "Malappuram", "Mal": "Malabar", "Mpl": "Mappila", "Mapl": "Mappila", "Nasr": "Nasrani",
 }
 USAGE = {
     "po": "poetic", "vu": "vulgar", "obs": "archaic", "obsol": "archaic", "mod": "modern", "hon": "honorific", "loc": "dialectal",
@@ -47,7 +47,7 @@ WORKS = set("""TR Bhr KR CG Bhg KU AR MR RC Nal TP Mud PT SiPu Sipu CC CCh Anj V
 VilvP Vil Sah CS Anach Gan UR Ti SG GnP KM KN KumK Genov PP CrArj DM TrP HNK Sil Som EP CrP ChR DN PR SidD Asht PrC Chintar ChintAr Onap BR SitVij
 AdwS Vednt PatR Tatw CatR VedD CartV Rup Cr ChS Ch Swab Sund Bhadr Bhod Bhavad UmV Cat Pat MM Sk Matsy MBh Gr Pañch Jew JM Ghōs Arj Pal
 Mārk Pu MatsyaPu Sakt Cākya Āch KKu Kum Bhāg Nāl Vētāḷa SB ŚP VS TrPu Cam Cūḍ VivR BrhmP BhrmP Prahl VeY HK HV SiR EM Hor Stuti Bh Bhgs Si
-SiP PM Sahy Amar TrPur Vyav Vivah Kal Hitop Bhag Vēd""".split()) | {"Ch Vr", "Ch P", "Tr P", "Si Pu", "Si P", "Adw S", "Vilv P", "Swarg Kaly", "Vil P"}
+SiP PM Sahy Amar TrPur Vyav Vivah Kal Hitop Bhag Vēd""".split()) | {"Ch Vr", "Ch P", "Tr P", "Si Pu", "Si P", "Adw S", "Vilv P", "Swarg Kaly", "Vil P", "Brhm P", "GuP", "Hyd"}
 AUTHORITIES = {"V1": "Verapoly dictionary", "V2": "Verapoly dictionary", "V": "Verapoly dictionary", "B": "Bailey", "W": "Wilson",
                "Winsl": "Winslow", "Rh": "Rheede", "D": "Day", "J": "Jerdon", "Buch": "Buchanan", "Arb": "Arbuthnot", "Cur": "Curian"}
 
