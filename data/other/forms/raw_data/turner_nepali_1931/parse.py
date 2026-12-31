@@ -400,7 +400,7 @@ POINTER = re.compile(
     r"opposed to|less usual|more usu|emph\.|f\.|obl\.|past|pop\.|W\.|E\.|Darj\.|l\.|also|rapid|contemptuous|polite|same as|"
     r"corr\.|incorr\.|pl\.|usu\. pl\.|smaller|bigger|larger|inferior|usu\. in\b|in cmpds|only in|c\. )[^()]*(?:\{|$)")
 EXPAND = [
-    (r"\bpartic\.|\bpart\.(?= kind)", "particular"), (r"\busu\.", "usually"), (r"\besp\.", "especially"),
+    (r"\bpartic\.(?= in\b)", "particularly"), (r"\bpartic\.|\bpart\.(?= kind)", "particular"), (r"\busu\.", "usually"), (r"\besp\.", "especially"),
     (r"\bopp\. (?=to\b)", "opposed "), (r"\bopp\.", "opposed to"), (r"\(w\. ", "(with "), (r"\(tr\.\)", "(transitive)"), (r"\(intr\.\)", "(intransitive)"),
     (r"\bof pron\.", "of pronouns"), (r"\(with adj\.\)", "(with adjectives)"), (r"\badj\. (?=to\b|of\b)", "adjective "), (r"\bin Sk\. ", "in Sanskrit "), (r"\bcmpds\.", "compounds"), (r"\bcmpd\.", "compound"),
     (r"\borig\.", "originally"), (r"\bperh\.", "perhaps"), (r"\bprob\.", "probably"), (r"\blit\.", "literally"),
@@ -415,7 +415,9 @@ EXPAND = [
     (r"\bpast part\.", "past participle"), (r"\bcont\. pres\.", "continuous present"), (r"\bpres\.(?! part)", "present"), (r"\bfut\.", "future"), (r"\bsg\.|\bsing\.(?= is\b)", "singular"), (r"\bpl(?:ur)?\.", "plural"), (r"\bvulg\.", "vulgar"),
     (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babs(?:ol)?\.", "absolutive"),
     (r"\bimperat\.\.?", "imperative"), (r"\bpass\.", "passive"), (r"\bcaus\.", "causative"), (r"\bgram\.", "grammar"),
-    (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "correctly"), (r"\b[Ii]ncorr\. (?=for\b)", "incorrect "), (r"\bincorr\.", "incorrectly"),
+    (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "corruptly"), (r"\b[Ii]ncorr\. (?=for\b)", "incorrect "), (r"\bincorr\.", "incorrectly"),
+    (r"\bPvbs?\.", "Proverb:"), (r"\bPhr?\.(?= )", "Phrase:"), (r"\bPl\.", "Plural"), (r"\bobsc\.", "obscene"),
+    (r"\beuphem\.", "euphemistic"), (r"\bex\.", "e.g."), (r"\brel\.", "relative"), (r"\bpron\.", "pronoun"), (r"\bBh\.", "Bhānubhakta"),
     (r"\bmil\.", "military"), (r"\bv\.s\.vv?\.", "see"), (r"(?<![.\w])v\.(?= )", "see"), (r"\bs\.v\.", "under"),
 ]
 RESTRICTION = re.compile(r"(?:c\.|usu\.|only\b|in (?:l\. )?cmpds)")

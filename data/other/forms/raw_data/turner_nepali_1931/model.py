@@ -187,7 +187,7 @@ POINTER = re.compile(rf"(?:cf\.\s*|see\s*|(?:usu(?:ally|\.) |esp\. |only )?in\s+
                      rf"(?:{parse.QV}|v\. ?s\. ?v{{1,2}}\.?|qq\. ?v\.)?[\s.]*$")
 
 
-CLASSES = {"s": "noun", "adj": "adjective", "adv": "adverb", "postp": "postposition", "vb": "verb", "tr": "transitive",
+CLASSES = {"s": "noun", "pron": "pronoun", "adj": "adjective", "adv": "adverb", "postp": "postposition", "vb": "verb", "tr": "transitive",
            "intr": "intransitive", "pl": "plural", "f": "feminine", "l": "learned", "W": "Western", "med": "medicine"}
 CLASS = rf"(?:{'|'.join(CLASSES)})\."
 CLASS_LABEL = re.compile(rf"(?<!\()\b({CLASS}(?: (?:and )?{CLASS})*) (?=[\w(])(\w?)|\(({CLASS})\)")

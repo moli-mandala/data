@@ -56,9 +56,15 @@ def permanent_ids(forms: list[dict], wanted: set[str], stem: str, repository: Pa
     return known
 
 
+def sidecar_articles(rows: Rows) -> list[Article]:
+    """The articles whose link needs the sidecar; a variant hangs on its main word instead."""
+    variants = {row["Entry_Key"] for row in rows.forms if row["Variant_Of_Key"]}
+    return [a for a in rows.book.articles if a.link and a.link.sidecar and a.keys and a.keys[0] not in variants]
+
+
 def links(rows: Rows, stem: str, repository: Path) -> list[dict]:
     """The etymology sidecar: parents that are words of a modern language, and words that CDIAL lists more than once."""
-    articles = [a for a in rows.book.articles if a.link and a.link.sidecar and a.keys]
+    articles = sidecar_articles(rows)
     ids = permanent_ids(rows.forms, {a.keys[0] for a in articles}, stem, repository)
     parents = {parent for a in articles for parent in (a.link.parent, *(p for p, _ in a.link.others))}
     names = {row["ID"]: row["Name"] for row in Cdial.read(repository / "cldf/languages.csv")}
@@ -134,7 +140,7 @@ def statistics(rows: Rows, articles: list[Article], sidecar: list[dict]) -> dict
         parts = row["Derivation_Parent_Keys"].count("|") + bool(row["Derivation_Parent_Keys"])
         return ["no link", "derived from another word"][parts] if parts < 2 else "compound of other words"
 
-    linked = {a.keys[0] for a in rows.book.articles if a.link and a.link.sidecar and a.keys}
+    linked = {a.keys[0] for a in sidecar_articles(rows)}
     status = Counter("left out" if a.status.startswith("left out") else a.status for a in articles)
     return {
         "articles": len(articles), "article_status": dict(status.most_common()),
