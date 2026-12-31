@@ -1180,6 +1180,26 @@ CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20261231-molesworth-marathi"] = {
+    "importers": ["data/other/forms/raw_data/molesworth_marathi_1857/import_molesworth.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/extract.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/parse.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/meaning.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/origin.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/romanise.py",
+                  "data/other/forms/raw_data/molesworth_marathi_1857/link.py"],
+    "audits": ["data/other/forms/raw_data/molesworth_marathi_1857/audit.jsonl.gz",
+               "data/other/forms/raw_data/molesworth_marathi_1857/manifest.json",
+               "data/other/forms/raw_data/molesworth_marathi_1857/corrections.csv",
+               "data/other/forms/raw_data/molesworth_marathi_1857/spelling.csv",
+               "data/other/forms/raw_data/molesworth_marathi_1857/links.csv",
+               "data/other/forms/raw_data/molesworth_marathi_1857/sample-review.csv"],
+    "tests": ["tests/test_molesworth_1857.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
     "importers": ["data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
                   "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",
