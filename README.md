@@ -1439,6 +1439,31 @@ open. The full CLDF build and full suite are deferred under the workspace resour
 policy; no browser refresh is included. See the [source package](data/other/forms/raw_data/sheth_2026/README.md)
 and [integration review](source_checklists/20260914-sheth-review.md).
 
+## Callewaert's *Dictionary of Bhakti* (31 December 2026)
+
+`data/other/forms/20261231-callewaert-bhakti.csv` holds the whole of Winand Callewaert's *Dictionary of
+Bhakti* (3 volumes, 2009): 63,992 rows from 28,595 entries. The source is the author's typeset PDF, as
+archive.org has it. Its Hindi is in the old font Pavitri, which the importer decodes, so no OCR is involved.
+Rebuild with `make ingest SOURCE=20261231-callewaert-bhakti`.
+
+The book does not say which language a word is in, only which texts it is quoted from. Words from the
+*Rāmacaritamānasa* and the *Padmāvata* are filed under Old Awadhi (17,056 rows), those from seven Kṛṣṇa
+poets under Braj (13,306), those from four songs of Kevalarāma under Old Punjabi (114), and all others, among
+them Kabīr, Dādū and the Ādi Granth, under Old Hindi (32,579). A form that is quoted from texts in two of
+these languages has a row in each. Another 937 rows are the Persian and Arabic words that the book names as
+sources.
+
+All links are the book's own: 20,966 rows are variants, 4,154 compounds or derivatives, and 1,458 loanwords.
+The book gives a number of Turner's *Comparative Dictionary* only once, and no other word has been linked to
+it. 3,411 idioms, phrases and word fragments are in the audit only.
+
+Citations give the page of the PDF, as in `callewaert2009[PDF p. 39, col. 1]`, because its page numbers differ
+from those of the printed book. The book is © the author with all rights reserved, and no licence comes with
+the PDF. This repository has the headwords, short definitions and places of the quotations, but not the
+quotations or the PDF. See the
+[source package](data/other/forms/raw_data/callewaert_bhakti_2009/README.md) and the
+[review](source_checklists/20261231-callewaert-bhakti.md).
+
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 
 The corrected Yoshioka source has 4,886 rows from 3,233 entries/senses. Native
