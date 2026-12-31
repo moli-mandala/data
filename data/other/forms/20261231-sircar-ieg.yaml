@@ -1,0 +1,29 @@
+file: 20261231-sircar-ieg.csv
+defaults:
+  # Sircar writes Sanskrit and Prakrit e/o for the long vowels and marks short e/o with a breve.
+  # In vernacular words he marks length only now and then, so a plain e/o stays unmarked there.
+  # Persian, Arabic, Greek, Old Persian and Bactrian words keep his spelling.
+  transcription:
+    - profile: sircar-ieg
+      languages: [Sk, Pk, Pa]
+    - profile: sircar-ieg-vernacular
+      exclude_languages: [Pers, Ar, Gk, OPers, Bactr]
+  identity:
+    legacy_ids: stem
+    append_order: 150
+  importer:
+    commands:
+      - [data/other/forms/raw_data/sircar_ieg_1966/import_source.py, --install]
+    note: >-
+      Fetches iegtxt.zip (CC BY-NC-SA 3.0, not redistributed) from the Cologne Digital Sanskrit
+      Dictionaries unless --zip or IEG_ZIP names a local copy; the SHA-256 is checked.
+sources:
+  sircar1966ieg:
+    identity:
+      dedupe_by_entry_key: true
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic
+      ocr: false
+      etymology_provenance: source

@@ -297,6 +297,9 @@ OVERRIDES["zoller-2023"] = {"ċ": "ʦ", "ċh": "ʦʰ", "c̣": "ʦ̣"}
 # them in Form: its importer gives homonyms one entry key (baṣ¹ 'share', baṣ³ 'river fork'), so the
 # printed number is all that keeps them from merging (test_cldf.py).
 OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
+# Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
+# ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
+OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"

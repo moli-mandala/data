@@ -1419,6 +1419,31 @@ Current source profiles reproduce every compiled display form; source transcript
 locators and dialect tags survive unchanged. No database was rebuilt. Full-build,
 repository-wide suite and global retrospective audit gates remain unclaimed. See the [integration review](source_checklists/20260914-manual-surveys-review.md).
 
+## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
+
+`data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the
+technical terms, titles, taxes and coins of Indian inscriptions, 8,340 rows from 7,881 articles. The
+text is the typed edition of the Cologne Digital Sanskrit Dictionaries (CC BY-NC-SA 3.0), which the
+importer downloads. Sircar labels a word's language only when it is not Sanskrit, and not always then,
+so 6,903 rows are Sanskrit, 1,437 belong to 21 other languages (Tamil 707, Kannada 224, Telugu 133 …),
+and the 344 whose language was decided by the shape of the word are tagged `uncertain`. The book cites
+no etymological dictionary, and no links were added.
+
+`data/other/forms/20261231-sen-bengali.csv` has Sukumar Sen's *An Etymological Dictionary of Bengali:
+c. 1000–1800 A.D.* (1971), read by OCR from two scans and corrected against the page images: 17,881 rows
+from 15,198 entries. Words are Middle Bengali (15,340 rows), or Old Bengali where Sen cites the Caryā
+songs or another early text (1,503); 1,038 rows are the Persian, Arabic, Portuguese and other words that
+he gives as sources. Sen names Sanskrit etyma but not the numbers of Turner's *Comparative Dictionary*,
+so those were assigned here for 4,703 entries by comparing the forms, 1,111 of them by hand, and the
+audit gives the basis of each: 3,496 rows are inherited and 1,495 are loans from Sanskrit. The book is
+in copyright. This repository has its words, short meanings, etyma and references, but not the
+quotations or the scans.
+
+Rebuild with `make ingest SOURCE=20261231-sircar-ieg` and `make ingest SOURCE=20261231-sen-bengali`. See
+the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) and
+[Sen](data/other/forms/raw_data/sen_bengali_1971/README.md) and the
+[review](source_checklists/20261231-sircar-sen-review.md).
+
 ## Sheth's Prakrit–Hindi dictionary (14 September 2026)
 
 `data/other/forms/20260914-sheth.csv` installs 42,118 structurally resolved
