@@ -184,8 +184,8 @@ abbrevs = {
     'Ta': 'Tam',
     # Dialects of Tamil that 4707 cites from Hodgson and the Linguistic Survey
     'Yerukala': 'Yerukula',
-    'Korvī': 'korvi_belgaum_lsi1906',
-    'Kaikāḍī': 'kaikadi_sholapur_lsi1906',
+    'Korvī': 'Yerukula',
+    'Kaikāḍī': 'Kaikadi',
     'Ma': 'Mal',
     'Ir': 'Irula',
     'PālKu': 'PaluKurumba',

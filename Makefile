@@ -48,7 +48,7 @@ DEDR_CSV := data/dedr/dedr_new.csv
 $(CDIAL_CSV): data/cdial/parse.py data/cdial/loan_lists.py data/cdial/loan-lists.csv data/cdial/abbrevs.py data/cdial/references.py data/dedr/parser_utils.py data/cdial/cdial.pickle
 	cd data/cdial && $(PY) parse.py
 
-$(DEDR_CSV): data/dedr/parse.py data/dedr/parser_utils.py data/dedr/cleanup.py data/dedr/abbrevs.py data/dedr/dedr.pickle
+$(DEDR_CSV): data/dedr/parse.py data/dedr/parser_utils.py data/dedr/remarks.py data/dedr/cleanup.py data/dedr/abbrevs.py data/dedr/markup-repairs.csv data/dedr/dedr.pickle
 	cd data/dedr && $(PY) parse.py
 
 # Shape-inferred extended reflexes (-kk-, -ḍ-, -l-, -r-) that Turner left on the bare etymon;
