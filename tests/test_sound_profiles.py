@@ -154,6 +154,8 @@ CHECKED_PROFILE_FILES = {
          "wne"},
     )],
 }
+# The second part of Sheth's dictionary: its compounds, verb forms and articles of many senses.
+CHECKED_PROFILE_FILES["sheth-ddsa"] += ["20261231-sheth-complex.csv", "20261231-sheth-complex-sanskrit.csv"]
 
 
 def convert(profile: str, value: str) -> str:
