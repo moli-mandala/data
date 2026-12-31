@@ -167,6 +167,7 @@ def note(text: str) -> str:
     """A remark on the form in words, with Nepali in italics: ``obl. -{a}`` → oblique <i>-a</i>."""
     text = re.sub(r"(?<![^\s(])-\s?\{", "{-", text)
     text = re.sub(rf",?\s*{parse.QV}(?=\W|$)", "", text)
+    text = re.sub(r"(?<=\})\s*id\.$", "", re.sub(r"^f\. id\.$", "feminine the same", text))
     text = parse.spell_out(re.sub(r"\s*=+\s*(?=\S)", " = ", text).strip())
     return parse.to_html(text).strip(" .,;:")
 
@@ -176,19 +177,19 @@ def markdown(text: str) -> str:
     text = re.sub(r"([\\*_\[\]`])", r"\\\1", re.sub(r"\s+", " ", text)).replace("<", "&lt;")
     text = re.sub(r"(?<![^\s(])-\s?\{", "{-", text)
     text = re.sub(r"\{\s*([^{}]*?)\s*\}", r"*\1*", text).replace(parse.RAISE, "<sup>").replace(parse.LOWER, "</sup>")
-    return re.sub(r"\s+([,;:.)])", r"\1", text).strip()
+    return re.sub(r"\s+([,;:.!?)])", r"\1", text).strip()
 
 
 OPENING = [
-    (r"(?:e\. ?g\.|Exx?\.|ex\.)\s*", ""), (r"Pvbs?\.\s*", "proverb: "), (r"Phr\.\s*", "phrase: "), (r"Riddle\b[.:]?\s*", "riddle: "),
+    (r"\?\s*(?=[-*]?\{)", "(?) "), (r"(?:e\. ?g\.|Exx?\.|ex\.)\s*", ""), (r"Pvbs?\.\s*", "proverb: "), (r"Phr\.\s*", "phrase: "), (r"Riddle\b[.:]?\s*", "riddle: "),
     (r"[Ee]mph\.\s*(?=-?\{)", "emphatic "), (r"Intens\.\s*(?=-?\{)", "intensive "), (r"\(usu\.\)\s*", "usually "),
 ]
-POINTER = re.compile(rf"(?:cf\.\s*|see\s*|(?:usu(?:ally|\.) |esp\. |only )?in\s+)?(?P<phrases>(?:-?\s?\{{[^{{}}]*\}}[¹²³⁴⁵]?-?[\s.,;]*(?:or |and )?)+)"
+POINTER = re.compile(rf"(?:cf\.\s*|see\s*|(?:usu(?:ally|\.) |esp\. |only |and perh\. )?in\s+(?:cmpds?\.\s+)?)?(?P<phrases>(?:-?\s?\{{[^{{}}]*\}}[¹²³⁴⁵]?-?[\s.,;]*(?:or |and )?)+)"
                      rf"(?:{parse.QV}|v\. ?s\. ?v{{1,2}}\.?|qq\. ?v\.)?[\s.]*$")
 
 
 CLASSES = {"s": "noun", "pron": "pronoun", "adj": "adjective", "adv": "adverb", "postp": "postposition", "vb": "verb", "tr": "transitive",
-           "intr": "intransitive", "pl": "plural", "f": "feminine", "l": "learned", "W": "Western", "med": "medicine"}
+           "intr": "intransitive", "pl": "plural", "f": "feminine", "l": "learned", "W": "Western", "med": "medicine", "intens": "intensive"}
 CLASS = rf"(?:{'|'.join(CLASSES)})\."
 CLASS_LABEL = re.compile(rf"(?<!\()\b({CLASS}(?: (?:and )?{CLASS})*) (?=[\w(])(\w?)|\(({CLASS})\)")
 
@@ -200,9 +201,14 @@ def classes(text: str) -> str:
         names = names.replace("verb transitive", "transitive").replace("verb intransitive", "intransitive")
         return f"({names})" + (f" {found.group(2).lower()}" if found.group(1) else "")
 
+    text = re.sub(r"(?<=\}) (tr|intens)\.?$", lambda m: f" ({CLASSES[m.group(1)]})", text.strip())
     text = re.sub(r"\badj\. inf(?:\.|initive)", "the adjectival infinitive", text)
     text = re.sub(r"\b(Sk|H)\.", lambda m: {"Sk": "Sanskrit", "H": "Hindi"}[m.group(1)], text)
     return "".join(piece if piece.startswith("{") else CLASS_LABEL.sub(words, piece) for piece in re.split(r"(\{[^{}]*\})", text))
+
+
+SAME = re.compile(r"([})](?: (?:pl|postp)\.)?)\.?\s*\bid\.?(?=\W|$)")                     # {bhã̄ṛā bartan} pl. id.
+TRANSLATED = re.compile(r"^in (?=(?:\*[^*]*\*(?:,? (?:or|and) |, )?)+,?(?: \([a-z]+\))? [A-Za-z])")     # in *tite-pāti* Artemisia
 
 
 def usage(items: list[str], affix: bool = False) -> tuple[list[str], list[str]]:
@@ -233,8 +239,9 @@ def usage(items: list[str], affix: bool = False) -> tuple[list[str], list[str]]:
             for pattern, words in OPENING:
                 part = re.sub(rf"^{pattern}", words, part)
             part = re.sub(rf"\s*{parse.QV}(?=\W|$)", "", part)
-            part = parse.spell_out(classes(re.sub(r"(?<=[})])\s*id\.?(?=\W|$)", " the same", part)))
+            part = parse.spell_out(classes(SAME.sub(r"\1 the same", part)))
             part = re.sub(r"\.$", "", markdown(part)) if not re.search(r"\b(?:etc|A\.D|B\.C)\.$", part) else markdown(part)
+            part = TRANSLATED.sub("", part)
             listing = part.endswith(":") or "following varieties are distinguished" in part
             lines.append(part)
     return lines, list(dict.fromkeys(pointers))

@@ -10,6 +10,7 @@ A bracket is a run of statements set off by dashes. How a statement opens says w
     cmpd. X and Y          compounded of the Nepali words X and Y           formed
     der. Sk. X             a derivative of Sanskrit X                       formed (Sanskrit)
     cf., v., v.s.v., see   a comparison or a cross-reference                nothing is claimed
+    caus. X q.v.           X is the causative of the word                   nothing is claimed
 
 Only claims that Turner makes without "perhaps", "possibly", "probably" or a question mark are
 returned as plain; the others are marked ``hedged`` and are never turned into links.
@@ -118,6 +119,8 @@ def claims(bracket: str) -> list[Claim]:
             hedged |= _doubted(rest) or bool(re.match(r"\s*(?:-?\s*\+|\()\s*\*?\{", rest))
         elif found := FORMED.match(plain):
             forms, rest = cited(plain[found.end():])
+            if found.group("how") in ("caus.", "pass.") and re.match(r"\s*q\.\s?v\.", rest):
+                continue                         # "caus. {pasārnu} q.v." names the word's own causative
             claim = Claim("formed", (found.group("how") or "cmpd.").strip(), forms=forms, gloss=meaning(rest))
             hedged |= _doubted(rest)
         elif SOUND.match(plain):

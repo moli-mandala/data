@@ -133,8 +133,10 @@ def statistics(rows: Rows, articles: list[Article], sidecar: list[dict]) -> dict
     def kind(row: dict) -> str:
         if row["Variant_Of_Key"]:
             return "variant of another row"
+        if row["Borrowed_From_Key"]:
+            return "borrowed from a CDIAL headword"
         if row["Parameter_ID"]:
-            return "borrowed from a CDIAL headword" if row["Parameter_ID"].startswith(">") else "under a CDIAL entry"
+            return "under a CDIAL entry"
         if row["Entry_Key"] in linked:
             return "linked in the etymology sidecar"
         parts = row["Derivation_Parent_Keys"].count("|") + bool(row["Derivation_Parent_Keys"])

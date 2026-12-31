@@ -56,14 +56,18 @@ def place(row: dict[str, str]) -> tuple[int, int]:
 
 
 def repair(text: str, repairs: list[dict[str, str]]) -> str:
-    """Apply the repairs of one article; every piece has to occur exactly once."""
+    """Apply the repairs of one article; every piece has to occur exactly once, and no two may overlap."""
     found = []
     for row in repairs:
         if text.count(row["find"]) != 1:
             raise SystemExit(f"correction does not fit: {row}")
         found.append((text.index(row["find"]), row))
+    before = len(text)
     for start, row in sorted(found, key=lambda pair: -pair[0]):
-        text = text[:start] + row["replace"] + text[start + len(row["find"]):]
+        end = start + len(row["find"])
+        if end > before:
+            raise SystemExit(f"two corrections overlap: {row}")
+        text, before = text[:start] + row["replace"] + text[end:], start
     return text
 
 

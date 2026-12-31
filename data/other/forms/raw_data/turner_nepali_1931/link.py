@@ -43,8 +43,9 @@ class Link:
 
     @property
     def sidecar(self) -> bool:
-        """Whether the etymology sidecar has to hold the link: a parent without a number, or several parents."""
-        return self.parent.startswith("f_") or bool(self.others)
+        """Whether the etymology sidecar has to hold the link: a parent without a number, several parents, or a loan
+        from a numbered form inside an article (13574-2), which the build would drop from ``Borrowed_From_Key``."""
+        return self.parent.startswith("f_") or bool(self.others) or (self.kind == "borrowed" and "-" in self.parent)
 
 
 class Linker:

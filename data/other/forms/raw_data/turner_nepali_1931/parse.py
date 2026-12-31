@@ -70,7 +70,9 @@ def normalise(article: str) -> str:
         piece = re.sub("[\x00-\x08\x0b-\x1f]", "", characters(piece))
         out.append(piece.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
     text = nfc("".join(out))
+    text = re.sub(r"</i>([aiuwĕ])(?![^\W\d_])", r"</i><sup>\1</sup>", text)   # K. zonᵘ keyed as <i>zon</i>u
     text = re.sub(r"</i>(<sup>[^<]*</sup>)", r"\1</i>", text)       # raised letters belong to the word
+    text = re.sub(r"(<sup>[^<]*</sup>)</i><i>", r"\1", text)
     text = re.sub(r"\s+", " ", text)
     text = re.sub(r"<i>(\s*)(.*?)(\s*)</i>", r"\1<i>\2</i>\3", text)
     text = re.sub(r"\s*<i></i>\s*", " ", text)
@@ -387,9 +389,13 @@ def opening(text: str) -> tuple[dict, str]:
 FRAME = (r"(?:(?:more )?usu\.|\(usu\.\)|usually|esp\.|especially|only|also|common(?:ly)?|chiefly)?\s*(?:in\s+|with\s+)?(?:the\s+)?"
          r"(?:cmpds?\.|compounds?|phrs?\.|phrases?|pvbs?\.|expressions?|c\.|pl\.|Pl\.)?\s*")
 USAGE = re.compile(
-    r"(?:[-*]?\s?\{|(?:s\. )?(?:obl|pl|f)\. \{|(?:Pvbs?|Exx?|Phr?|Prov|[Ee]mph|Cmph|Intens|Riddle|[Cc]f)\b|(?:\([^()]*\)\s*)+[-*]?\{|" + FRAME + r"\{)")
+    r"(?:(?:\? )?[-*]?\s?\{|(?:s\. )?(?:obl|pl|f)\. \{|(?:Pvbs?|Exx?|Phr?|Prov|[Ee]mph|Cmph|Intens|Riddle|[Cc]f)\b|(?:\([^()]*\)\s*)+[-*]?\{|"
+    r"and perh\. in \{|" + FRAME + r"\{)")
 EMBEDDED = re.compile(r"[,;:.]?\s*\b(?:in\s|only\s|(?:more )?usu\.\s|usually\s|esp\.\s)" + FRAME + r"-?\{")
-EXAMPLE = re.compile(r"[,;:]?\s*(?:\b(?:e\. ?g|ex)\.\s*[-(*'\"]*\{|(?<=[a-z]), as -?\{|(?<=[a-z]):\s*\{|(?<=[a-z)])(?<!\bpop)(?<!\busu)(?<!\besp)(?<!\bviz)(?<!\b[a-z])\.\s*-?\{|\bRiddle\b)")
+SHORTENED = "pop usu esp viz opp corr emph vulg poet dir obl absol part partic phr pvb cmpd cmpds".split()
+EXAMPLE = re.compile(
+    r"[,;:]?\s*(?:\b(?:e\. ?g|ex)\.\s*[-(*'\"]*\{|(?<=[a-z]), as -?\{|(?<=[a-z]):\s*\{|(?<=[a-z)])"
+    + "".join(rf"(?<!\b{word})" for word in SHORTENED) + r"(?<!\b[a-z])\.\s*-?\{|\bRiddle\b)")
 REMARK = re.compile(
     r"(?:with nomina actionis|The following|In the fol|Frequently|Usually|Used as|Used in|It is|It has|In cmpds|\(In cmpds|A is using|With the |For compounds)")
 SENTENCE = re.compile(                                               # a full stop, then a remark on the meaning
@@ -400,17 +406,17 @@ POINTER = re.compile(
     r"opposed to|less usual|more usu|emph\.|f\.|obl\.|past|pop\.|W\.|E\.|Darj\.|l\.|also|rapid|contemptuous|polite|same as|"
     r"corr\.|incorr\.|pl\.|usu\. pl\.|smaller|bigger|larger|inferior|usu\. in\b|in cmpds|only in|c\. )[^()]*(?:\{|$)")
 EXPAND = [
-    (r"\bpartic\.(?= in\b)", "particularly"), (r"\bpartic\.|\bpart\.(?= kind)", "particular"), (r"\busu\.", "usually"), (r"\besp\.", "especially"),
-    (r"\bopp\. (?=to\b)", "opposed "), (r"\bopp\.", "opposed to"), (r"\(w\. ", "(with "), (r"\(tr\.\)", "(transitive)"), (r"\(intr\.\)", "(intransitive)"),
-    (r"\bof pron\.", "of pronouns"), (r"\(with adj\.\)", "(with adjectives)"), (r"\badj\. (?=to\b|of\b)", "adjective "), (r"\bin Sk\. ", "in Sanskrit "), (r"\bcmpds\.", "compounds"), (r"\bcmpd\.", "compound"),
+    (r"\bpartic\.(?= in\b)", "particularly"), (r"\bpartic\b[.,]?|\bpart\.(?= kind)", "particular"), (r"\busu\.", "usually"), (r"\besp\.", "especially"),
+    (r"\bopp\. (?=to\b)", "opposed "), (r"\bopp\. (?=of\b)", "opposite "), (r"\bopp\.", "opposed to"), (r"\(w\. ", "(with "), (r"\(tr\.\)", "(transitive)"), (r"\(intr\.\)", "(intransitive)"),
+    (r"\bof pron\.", "of pronouns"), (r"\(with adj\.\)", "(with adjectives)"), (r"\badj\. (?=to\b|of\b)", "adjective "), (r"\bas adj\b\.?", "as adjective"), (r"\bin Sk\. ", "in Sanskrit "), (r"\bcmpds\.", "compounds"), (r"\bcmpd\.", "compound"),
     (r"\borig\.", "originally"), (r"\bperh\.", "perhaps"), (r"\bprob\.", "probably"), (r"\blit\.", "literally"),
-    (r"\bmetaph\.|\bmet\.", "metaphorically"), (r"\bfollg\.", "following"), (r"\bpvbs?\.", "proverb"),
+    (r"\bmetaph\.|\bmet\.", "metaphorically"), (r"\bfollg\.", "following"), (r"\bin (?=(?:pvb|cmpd)\.\s*$)", "in the "), (r"\bpvbs?\.", "proverb"),
     (r"\bphr\.", "phrase"), (r"\bc\. inf(?:\.|initive)", "with the infinitive"),
     (r"\bc\. absol\.", "with the absolutive"), (r"\bc\. nom\.", "with the nominative"),
     (r"\bc\. obl\. inf\.", "with the oblique infinitive"), (r"\bc\. dir\. inf\.", "with the direct infinitive"),
     (r"\bc\. obl\. or dir\.|\bc\. dir\. or obl\.", "with the oblique or direct case"), (r"\bc\. obl\.", "with the oblique"),
     (r"\bc\. dir\b\.?", "with the direct case"), (r"\bc\. ?(?=\S|$)", "with "), (r"\binf\.", "infinitive"),
-    (r"\b[Oo]bl\.", "oblique"), (r"\bpop\. (?=name|epithet)", "popular "), (r"\bpop\.", "colloquially"),
+    (r"\b[Oo]bl\b\.?", "oblique"), (r"\bpop\. (?=name|epithet)", "popular "), (r"\bpop\.", "colloquially"),
     (r"\bl\. (?=\S|$)", "learned "), (r"\bneg\.", "negative"), (r"\bemph\.", "emphatic"), (r"\bpres\. part\.", "present participle"),
     (r"\bpast part\.", "past participle"), (r"\bcont\. pres\.", "continuous present"), (r"\bpres\.(?! part)", "present"), (r"\bfut\.", "future"), (r"\bsg\.|\bsing\.(?= is\b)", "singular"), (r"\bpl(?:ur)?\.", "plural"), (r"\bvulg\.", "vulgar"),
     (r"\bf\.", "feminine"), (r"\bfem\.", "feminine"), (r"\bdir\.", "direct"), (r"\babs(?:ol)?\.", "absolutive"),
@@ -418,6 +424,7 @@ EXPAND = [
     (r"\bhonor\.", "honorific"), (r"\bDarj\.", "Darjeeling"), (r"\bcorr\.", "corruptly"), (r"\b[Ii]ncorr\. (?=for\b)", "incorrect "), (r"\bincorr\.", "incorrectly"),
     (r"\bPvbs?\.", "Proverb:"), (r"\bPhr?\.(?= )", "Phrase:"), (r"\bPl\.", "Plural"), (r"\bobsc\.", "obscene"),
     (r"\beuphem\.", "euphemistic"), (r"\bex\.", "e.g."), (r"\brel\.", "relative"), (r"\bpron\.", "pronoun"), (r"\bBh\.", "Bhānubhakta"),
+    (r"\bE\.(?= Nepal\b)", "eastern"), (r"\bW\.(?= Nepal\b)|(?<== )W\.", "western"), (r"\bW\.(?= of\b)", "west"), (r"(?<== )N\.", "Nepali"),
     (r"\bmil\.", "military"), (r"\bv\.s\.vv?\.", "see"), (r"(?<![.\w])v\.(?= )", "see"), (r"\bs\.v\.", "under"),
 ]
 RESTRICTION = re.compile(r"(?:c\.|usu\.|only\b|in (?:l\. )?cmpds)")
@@ -466,20 +473,24 @@ def spell_out(text: str) -> str:
 
 
 def expand_headword(text: str, head: str) -> str:
-    """``a° ko ketu`` under ``akās`` is ``akās ko ketu``."""
+    """``a° ko ketu`` under ``akās`` is ``akās ko ketu``; ``m°-jato`` under ``mato-jato`` is just that word."""
     word = head.strip("-")
+    first, _, last = word.partition("-")
 
     def full(found: re.Match) -> str:
-        return word if fold(word).startswith(fold(found.group(1))) else found.group(0)
+        if not fold(word).startswith(fold(found.group(1))):
+            return found.group(0)
+        return first if last and re.match(rf"-{re.escape(last)}(?!\w)", text[found.end():]) else word
 
     return re.sub(r"(?<![^\W\d_])([^\W\d_][^\W\d_]{0,3})°", full, text)
 
 
 def tidy(text: str) -> str:
     text = plain(text)
+    text = re.sub(r"(?<![^\s(])' ([^']+) '(?![^\s.,;)])", r"'\1'", text)
     text = re.sub(r"\s+([,;:.!?)\]])", r"\1", text)
     text = re.sub(r"\(\s+", "(", text)
-    text = re.sub(r"\(\s*[,;:]?\s*\)", "", text)
+    text = re.sub(r"(?<=[a-z]{4})\.\)$", ")", re.sub(r"\(\s*[,;:]?\s*\)", "", text))
     return re.sub(r"\s+", " ", text).strip(" ,;")
 
 
@@ -499,7 +510,7 @@ def sense(text: str, head: str) -> dict:
     """One meaning: its words, with the examples and pointers in parentheses taken out."""
     out = {"tags": [], "usage": [], "notes": [], "literal": [], "limits": []}
     text = text.strip()
-    limited = re.match(r"\(([^(){}]*)\)\s*(?=(?:s|adj|adv|vb|interj|pron|conj|tr|intr)\.)", text)
+    limited = re.match(r"\(([^(){}]*)\)\s*(?=(?:s|adj|adv|vb|interj|pron|conj|postp|tr|intr)\.)", text)
     if limited:                                                      # — (gram.) s. The predicate
         text = text[limited.end():]
         limited = label_words(limited.group(1))
@@ -544,7 +555,7 @@ def sense(text: str, head: str) -> dict:
             last = end
     text = "".join(kept) + text[last:]
     found = re.search(r"[.;,]?\s*=+\s*((?:usu\.|more usu\.|l\.|pop\.)?\s*[-*]?\{[^{}]*\}.*)$", text) or re.search(
-        r"[.;,:]?\s*(v\.\s?s\.v{1,2}\.\s*-?\{[^{}]*\}[\s.]*)$", text)
+        r"[.;,:]?\s*(v\.\s?(?:s\.v{1,2}\.)?\s*-?\{[^{}]*\}[\s.]*)$", text)
     if found:                                                        # a meaning given as "= X q.v.", or a pointer
         out["notes"].append(("" if found.group(1).startswith("v") else "= ") + found.group(1))
         text = text[:found.start()]
@@ -559,8 +570,12 @@ def sense(text: str, head: str) -> dict:
             text = text[:found.start()]
     text = re.sub(rf"\s*{QV}(?=\W|$)", " ", text)
     out["usage"] += further
-    text = tidy(spell_out(text))
+    text = re.sub(r"^\? (?=\w)", "(?) ", tidy(spell_out(text)).lstrip(" .,;:"))
     text = re.sub(r"(?<!etc)(?<!A\.D)(?<!B\.C)\.*$", "", text).strip(" ,;:")
+    if re.fullmatch(r"\([^()?]*\)", text):                          # (mil.) = {naik}: the label belongs to the synonym
+        named = next((i for i, note in enumerate(out["notes"]) if note.startswith("=")), None)
+        out["notes"].append(f"{text} {out['notes'].pop(named)}" if named is not None else text[1:-1])
+        text = ""
     out["text"] = "" if text == "(?)" or not re.sub("⟦[^⟧]*⟧", "", text).strip() else lower_first(text)
     if not out["text"]:
         out["notes"] += out["limits"]
@@ -628,6 +643,7 @@ def read_article(article: str) -> dict:
     rest = text["rest"]
     spans = groups(rest, "[", "]")
     body = rest[:spans[0][0]] if spans else rest
+    body = re.sub(r"\{[^{}]*\}", lambda m: re.sub(r"(?<=[\w°]) - ?(?=\w)", "-", m.group()), body)    # {m° -gāi}
     found, left = opening(body)
     record = {
         "head": text["head"], "homonyms": text["homonyms"], "kind": "entry", "targets": [], "what": "",
@@ -671,9 +687,11 @@ def read_article(article: str) -> dict:
         match = PHRASE.match(left)
         record["kind"], record["what"] = "phrase", left[:match.end()].strip()
         left = left[match.end():]
-        listed = re.fullmatch(rf"((?:\s*-?\{{[^{{}}]*\}}[\s.,;—]*(?:or |and |ra )?)+)(?:{QV}|v\.\s?s\.v{{1,2}}\.?)?[\s.]*", left)
+        number = rf"\s?[{SUPERSCRIPT}](?:\s?,\s?[{SUPERSCRIPT}])*"
+        listed = re.fullmatch(rf"((?:\s*-?\{{[^{{}}]*\}}(?:{number})?[\s.,;—]*(?:or |and |ra )?)+)(?:{QV}|v\.\s?s\.v{{1,2}}\.?)?[\s.]*", left)
         if listed:                                                   # in {luṭ-pāṭ}. — {piṭ-pāṭ} qq.v.
             record["phrases"] = [plain(f) for f in re.findall(r"-?\{[^{}]*\}", listed.group(1))]
+            record["targets"] = references(listed.group(1))[0] if re.search(rf"\}}{number}", listed.group(1)) else []
             left = ""
         else:
             record["phrases"], left = phrase_list(left)
@@ -688,7 +706,7 @@ def read_article(article: str) -> dict:
         if pointer:                                                  # in {lumre jhumre} v. {lumre}
             record["targets"], left = references(left[pointer.end():])
         elif re.match(rf"\s*(?:{QV}|v\.s\.v{{1,2}}\.?)(?=\W|$)", left) or not left.strip(" .,;"):
-            record["targets"] = [(phrase, "") for phrase in record["phrases"]]
+            record["targets"] = record["targets"] or [(phrase, "") for phrase in record["phrases"]]
         if record["targets"]:
             started = False
             left = re.sub(rf"^[\s,]*(?:{QV}|v\.s\.v{{1,2}}\.?)(?=\W|$)", "", left)

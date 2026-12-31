@@ -79,8 +79,10 @@ class Rows:
                 return own if own.startswith("(in ") or not phrases else f"({word} {', '.join(phrases)}) {own}"
             out = []
             for phrase in phrases:
-                found = [a for a in self.book.heads.find(phrase, but=article)[1]] or (
+                found = self.book.heads.find(phrase, but=article)[1] or (
                     article.targets if article.record["targets"] and len(phrases) == 1 else [])
+                if any(number for form, number in article.record["targets"] if form == phrase):     # in {tān-tun}¹
+                    found = [a for a in found if a in article.targets]
                 meanings = [g for a in found for g in [self.gloss(a, seen)] if g]
                 if meanings:
                     out.append(f"({word} {phrase}) {'; '.join(dict.fromkeys(meanings))}")
@@ -163,9 +165,10 @@ class Rows:
         if not record["tags"]:
             meaning = re.sub(r"^\([^()]*\) ", "", self.gloss(article))
             tags += [tag for pattern, tag in DESCRIBED if re.match(pattern, meaning)]
-        parameter = "" if link.sidecar else link.parent
+        parent = "" if link.sidecar else link.parent
+        borrowed = f"id:{parent}" if parent and link.kind == "borrowed" else ""
         row = self.add(
-            article, article.key, article.head, Parameter_ID=(">" if parameter and link.kind == "borrowed" else "") + parameter,
+            article, article.key, article.head, Parameter_ID="" if borrowed else parent, Borrowed_From_Key=borrowed,
             Gloss=self.gloss(article), Native=article.written or devanagari(article.head, article.native), Notes="; ".join(notes),
             Etymology=etymology(article), Tags=tags)
         if not link.parent:
