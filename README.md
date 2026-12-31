@@ -1021,9 +1021,10 @@ Iranian languages have first-class clades — `Old Iranian`, `Middle Iranian`, `
 `NW Iranian`, `E. Iranian` and `Pamir` — mirrored in `../jambu-static/src/lib/clades.ts` and
 `cladeTree.ts` (family `Iranian`; concept reflex rollups count it as Indo-Iranian). A
 Proto-Iranian etymon layer `PIr` holds two independent dictionaries' reconstructions, which are
-deliberately not merged: Cheung's verbal roots and Rastorgueva & Edel'man's ESIJa lemmata. No
-PIr→PIIr or Iranian→CDIAL ancestry is inferred; Sanskrit and IE comparanda are prose. Decisions
-and the batch plan: `source_checklists/20261025-iranic-extension.md`. Base languages follow
+deliberately not merged: Cheung's verbal roots and Rastorgueva & Edel'man's ESIJa lemmata. The two
+meet one level up, under Proto-Indo-Iranian parents (next section). No Iranian word is linked to
+CDIAL directly; Sanskrit and IE comparanda are prose. Decisions and the batch plan:
+`source_checklists/20261025-iranic-extension.md`. Base languages follow
 Glottolog language-level languoids (glottolog-cldf v5.2); villages, script corpora (Manichaean,
 Book Pahlavi, Buddhist/Christian Sogdian…) and stages (Old/Young Avestan, Old/Late Khotanese) are
 dialect tags. Old and Middle Iranian forms keep their philological transliteration; modern forms
@@ -1039,6 +1040,20 @@ convert Iranist consonants to house symbols (`š→ś ž→ź č→c ǰ→j c→
 Cheung's PDF uses custom glyph encodings, decoded from the embedded fonts (`glyphs.csv`). ESIJa
 headwords were re-read from crops (Tesseract plus glyph geometry, or manual collation in
 `manual-lemmas.csv`). Each package README records its counts, audit and review items.
+
+#### Proto-Indo-Iranian parents of the Proto-Iranian layer (2026-12-31)
+
+`data/other/params/20261231-piir-links.csv` joins the Iranian and the Indo-Aryan half. Where Cheung
+or ESIJa names an Indo-Aryan cognate without reservation, the `PIr` entry and the CDIAL root or
+headword descend from one Proto-Indo-Iranian (`Indo-ir`) etymon: 798 of the 1,288 `PIr` entries, under
+651 etyma, of which 150 come from the Wiktionary layer (`20260827-wiktionary-piir`) and 501 are new.
+A printed reconstruction is used wherever one was found (English Wiktionary with the works that it
+credits, ESIJa's "Aryan" forms, Cheung, Fick 1890); the 27 forms made by Jambu say so in their entry
+text. The other 490 entries stay without a parent: 338 have no Indo-Aryan cognate in the two
+dictionaries, and 152 comparisons are listed as doubtful with the reason for each (5 of them are kept
+as second proposals). Verbs and nouns of the Wiktionary layer that are formed from a new root point
+to it with a `derived` link. The decisions are the tables in
+`data/other/params/raw_data/piir_links_2026/`, and its `build.py` writes everything else.
 
 #### DBIA
 

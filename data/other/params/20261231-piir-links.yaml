@@ -1,0 +1,20 @@
+file: 20261231-piir-links.csv
+defaults:
+  importer:
+    commands:
+      - [data/other/params/raw_data/piir_links_2026/build.py, --install]
+    note: >-
+      writes the Proto-Indo-Iranian etyma, their entry texts, the audit and the links in the
+      etymology sidecars from the hand-made tables in data/other/params/raw_data/piir_links_2026/;
+      needs the identity registry data/form-identities.csv (git lfs pull, or --registry)
+sources:
+  wiktionary-20261201:
+    reference:
+      editor: "Aryaman Arora; Anthropic Claude"
+      ocr: false
+      etymology_provenance: source
+  fick1890vwis:
+    reference:
+      editor: "Aryaman Arora; Anthropic Claude"
+      ocr: true
+      etymology_provenance: source

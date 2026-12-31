@@ -21,8 +21,9 @@ legacy pre-ID is renumbered (see `source_files.appended_source_files`).
   clade `Old Iranian`). Cheung's roots and ESIJa's lemmata are etymon entries (params) in `PIr`.
   Attested reflexes cite their etymon in `Parameter_ID`. The two dictionaries' entries stay
   distinct records (source-defined); they are not merged.
-- No PIr→PIIr or Iranian→CDIAL ancestry is inferred. Sanskrit/IE comparanda printed by the
-  dictionaries are comparison prose (entry texts), not graph edges.
+- Neither importer infers PIr→PIIr or Iranian→CDIAL ancestry. Sanskrit/IE comparanda printed by the
+  dictionaries are comparison prose (entry texts), not graph edges. Since 2026-12-31 a separate
+  package adds the PIIr parents: `data/other/params/raw_data/piir_links_2026/`.
 - **Clades** (`languages.csv` `Clade`, synced to `jambu-static/src/lib/clades.ts`/`cladeTree.ts`):
   `Old Iranian` (Av, OPers, PIr, Median), `Middle Iranian` (MPrs, Pahl, Parth, Sogd, Khot,
   Bactrian, Khwarezmian, Tumshuqese), `SW Iranian` (Persian, Tajik, Luri, Larestani, Kumzari,
