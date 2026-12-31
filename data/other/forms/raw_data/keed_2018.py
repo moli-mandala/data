@@ -81,11 +81,9 @@ def build():
             if re.search(r'(?<!\w)'+re.escape(label)+r'(?!\w)', ' '.join(u['aux_citations'])):tags.append(tag)
         unresolved=[]
         for citation in u['aux_citations']:
-            found=False
-            for label,bib in sorted(biblios.items(),key=lambda x:-len(x[0])):
-                if label.startswith('Si') and re.search(r'Si\.\s*&\s*Pl',citation):continue
-                if re.search(r'(?<!\w)'+re.escape(label)+r'(?![^\W\d_])',citation):citations.append(bib+'['+parser.tidy(citation).replace(';',',').replace('[','(').replace(']',')')+']');found=True
-            if not found and not any(label in citation for label in dialects) and citation not in ('C.','NK','SK','SK.'):
+            named=[biblios[label] for label in parser.works(citation) if biblios[label]]
+            citations.extend(bib+'['+parser.tidy(citation).replace(';',',').replace('[','(').replace(']',')')+']' for bib in named)
+            if not named and not any(label in citation for label in dialects) and citation not in ('C.','NK','SK','SK.'):
                 unresolved.append(citation)
         if unresolved:issues.append('reference: unresolved auxiliary citation')
         if ref_targets and not param and not borrow and not parents and not any(map(parser.settled_loan,ety)):issues.append('etymology: complex comparison retained without an accepted ancestor')

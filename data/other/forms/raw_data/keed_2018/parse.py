@@ -9,6 +9,24 @@ REG={'Ĺ':'archaic','đ':'formal','Ď':'dialectal','Ě':'poetic','*':'colloquial
 HEAD=re.compile(r'(?m)^(?P<reg>[ĹđĎĚ♠♢?* ]*)(?P<native>[\u0c80-\u0cff, /\-\n]+?)\s*(?P<hom>[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]*)\s*\{R\}(?P<form>[^{}]*?)\{/R\}\s*\[(?P<ipa>[^]]*)\]',re.S)
 GR=re.compile(r'(?<![\w])\(?(?:'+ '|'.join(re.escape(x) for x in sorted(GRAM,key=len,reverse=True))+r')\)?')
 def tidy(s):return unicodedata.normalize('NFC',re.sub(r'\s+',' ',re.sub(r'(?<=[\w])-\n+(?=[\w])','',s)).strip())
+def _spelled(text):
+ """The font draws the haček of Š and Č in several ways, and "Dh." with a wrong d or a raised h."""
+ text=unicodedata.normalize('NFC',re.sub(r'(?<=[SC])[\u0301\u0306]','\u030c',unicodedata.normalize('NFD',tidy(text))))
+ return re.sub(r'(?<!\w)[Šś]md\b(?:\.?\s*[Dḍ][hʰ])?',lambda m:'Šmd.Dh' if m[0][-1] in 'hʰ' else 'Šmd',text)
+def _label(label):
+ """A label of the reference map, its full stops and blanks left open: "St. & Pl." is also "St & Pl."."""
+ parts=[re.escape(part) for part in _spelled(label).replace('.',' ').split()]
+ if len(label.rstrip('.'))>1:return r'\.?\s*'.join(parts)+r'(?:\.|(?![^\W\d_]|[\u0300-\u036f]))'
+ # The "V" of "Pb.8.82 V" marks prose in the Pampa-Bhārata; the number of Kittel's "V." comes after it.
+ if label[0]=='V':return r'(?<!\d )V\.?(?=\s*\d)'
+ # Other single letters need a full stop, a number or "(Kitt.)" behind them, unlike those of "as B.A" and "A for B".
+ return parts[0]+r'(?:\.(?![^\W\d_])|(?=\s*[\d(,;]))'
+_LABELS=sorted((label for label in REFERENCE_ALIASES if label.rstrip('.')==label or label.rstrip('.') not in REFERENCE_ALIASES),key=len,reverse=True)
+_WORK=re.compile(r'(?<![\w.\u0300-\u036f])(?:'+'|'.join(f'({_label(label)})' for label in _LABELS)+')')
+def works(reference):
+ """The labels of the works that a reference names, longest first. "Abh.P." is not also a "P.", nor "Šmd.Dh." a "Šmd."."""
+ named={_LABELS[m.lastindex-1] for m in _WORK.finditer(_spelled(reference))}
+ return [label for label in _LABELS if label in named]
 # Remarks that open with the language a word comes from, however the label is punctuated: "Sk. x", "Sk.x", "H./M. x",
 # "Ar.-Pe. x", "‰Pk. x" (borrowed from), "< Sk. x". A question mark at the label, or a second one after "/", leaves the
 # language open. M., Mr. and OM. are Marathi, Pl. is Pali and U. is Urdu.
@@ -119,7 +137,7 @@ def parse(u):
   # Source bibliographical parentheses, distinguished from ordinary English parentheses.
   def cit(m):
    v=m[1]
-   if any(re.search(r'(?<!\w)'+re.escape(label)+r'(?![^\W\d_])',v) for label in REFERENCE_ALIASES):citations.append(v);return ''
+   if works(v):citations.append(v);return ''
    if re.search(r'ĩX-ī',v):citations.append(v);return ''
    if re.search(r'Kitt|KPN|^(?:[A-ZŠČ][A-Za-zŠČâ.]*\.?\s*\d)|\b(?:My\.|NK|SK\.|Hav\.|Nanj\.)',v):citations.append(v);return ''
    return m[0]
