@@ -1082,6 +1082,22 @@ CORE_REVIEW_FILES = {
     },
 }
 
+CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
+    "importers": ["data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/parse.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/rows.py",
+                  "data/other/forms/raw_data/grierson_kashmiri_1932/cdial.py"],
+    "audits": ["data/other/forms/raw_data/grierson_kashmiri_1932/audit.jsonl.gz",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/corrections.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/cdial-links.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/sample-review.csv",
+               "data/other/forms/raw_data/grierson_kashmiri_1932/report.json"],
+    "tests": ["tests/test_koshur_1932.py"],
+    "profiles": ["conversion/grierson-kashmiri.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',

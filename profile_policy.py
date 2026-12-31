@@ -196,7 +196,7 @@ SCHWA = {
     "berger", "yoshioka", "buddruss-grangali", "buddruss-wama", "buddruss-waigali",
     "buddruss-shina", "degener-shina", "drasi", "liljegren", "liljegren-hindukush", "kalasha",
     "khowar", "kalkoti", "strand", "nured", "perder-dameli", "dameli-donors",
-    "schmidt-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
+    "schmidt-kashmiri", "grierson-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
     "boretzky-romani", "zargari", "domari-aleppo", "house",
     "dewas-rai", "eastern-magar", "gurung", "humla", "magar-2024", "maikoti-kham", "majhi-bote",
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
@@ -257,6 +257,9 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # plain c elsewhere. Preserve the reviewed historical glyph without
         # assigning an unsupported IPA value or erasing its visible mark.
         ("bailey-bhalesi-1908", "č"),
+        # Grierson's Kashmiri dictionary writes the acute only in words quoted from Elmslie's
+        # vocabulary (1872), who marks the long vowel with it: hálú, kúl.
+        *(("grierson-kashmiri", vowel) for vowel in "áéíìóú"),
         # Chhattisgarhi / Magahi survey ɔ and æ are Hindi au and ai (Turner writes ai/au)
         ("chattisgarhi", "ɔ"), ("chattisgarhi", "æ"), ("magahi-survey", "ɔ"), ("magahi-survey", "æ"),
         # the Chhattisgarhi and Malvi surveys use ɨ for a centralised short i
