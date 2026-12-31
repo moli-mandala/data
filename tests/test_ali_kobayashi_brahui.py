@@ -124,3 +124,6 @@ def test_forms_point_to_their_word(rows):
 def test_homonyms_stay_apart(rows):
     assert {row[3] for row in rows.values() if row[2] == "nan"} == {"night", "we"}
     assert brahui.DEFAULT_OUTPUT.with_suffix(".yaml").read_text().count("dedupe_by_entry_key: true") == 1
+    # A noun beside its own adjective still leads to it, without being a variant of it.
+    flower = rows["ali-kobayashi2024:p718:e72"]
+    assert (flower[2], flower[3], flower[11], rows[flower[13]][3]) == ("pʰull", "flower", "", "flowery")

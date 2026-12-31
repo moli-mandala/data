@@ -260,6 +260,14 @@ LAST_BRACKET = re.compile(r"(?P<rest>.*?)\s*\((?P<inside>[^()]*)\)")
 
 # Definitions that lost or misplaced a part, or name another form instead of the word itself.
 HEADWORDS = {"p702:e14": "habakka mann-ing"}
+# The same word in another class, with a meaning and an article of its own
+CONVERTED = {
+    "p700:e13": "p700:e12",  # garrī “mange” beside “mangey”
+    "p715:e3": "p715:e2",  # mūnjā “sadly” beside “sad”
+    "p717:e27": "p717:e26",  # pakkā “cement” beside “determined”, Urdu for firm
+    "p718:e72": "p718:e71",  # pʰull “flower” beside “flowery”
+    "p723:e58": "p723:e57",  # siyāl “relative” beside “equal”
+}
 SECOND_HALF = {"p702:e15": "p702:e14"}  # “habakka mann-ing … to be stunned” stands on two lines
 CORRECTED = {
     "p692:e59": "vt. to pick up (binā PST.3SG)",
@@ -419,9 +427,10 @@ def entry_row(entry: Entry, reading: Reading) -> tuple[list[str], dict[str, str]
         tags.append("variant")
     tags_text = " ".join(dict.fromkeys(tags))
     source = f"{SOURCE_ID}[p. {entry.printed_page}]"
+    origin = f"{SOURCE_ID}:{CONVERTED[entry.place]}" if entry.place in CONVERTED else reading.parent
     row = [
         LANGUAGE_ID, "", headword, reading.gloss, "", headword, reading.notes, source,
-        "", etymology, entry.key, reading.parent, "", reading.parent, tags_text,
+        "", etymology, entry.key, reading.parent, "", origin, tags_text,
     ]
     audit = {
         "Printed_Page": str(entry.printed_page),

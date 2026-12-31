@@ -105,7 +105,9 @@ Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The commit
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
 `cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
-`data/form-respellings.csv` lists the ID with the new spelling. Manual etymology links are stored next to the source they annotate,
+`data/form-respellings.csv` lists the ID with the new spelling, or `data/dedr/form-respellings.csv` for the words of
+DEDR, with the language where that was wrong too. The ID of a row that was no word of its own leads on to the word
+that `data/other/form_aliases/` names. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.

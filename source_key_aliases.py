@@ -22,23 +22,26 @@ def apply_source_key_aliases(aliases, previous_registry, next_registry, active_i
             for row in csv.DictReader(stream):
                 # A row that never had a source key is retired by its public ID instead.
                 retired_id = row.get('Retired_Form_ID') or ''
-                old, target = retired_id or row['Retired_Source_Key'], row['Target_Source_Key']
+                # So is a word that has no source key and takes over the address of another row.
+                target_id = row.get('Target_Form_ID') or ''
+                old, target = retired_id or row['Retired_Source_Key'], target_id or row['Target_Source_Key']
                 if old == target or not row['Reason'].strip():
                     raise ValueError(f'{path}: invalid source alias {old}')
-                if target not in active_keys:
+                target_id = target_id if target_id in active_ids else active_keys.get(target)
+                if not target_id:
                     raise ValueError(f'{path}: missing active source alias target {target}')
                 if old in active_keys:
                     raise ValueError(f'{path}: cannot alias still-active source key {old}')
                 if retired_id and known_ids and retired_id not in known_ids:
                     raise ValueError(f'{path}: unknown retired ID {retired_id}')
                 for old_id in [retired_id] if retired_id else previous[old]:
-                    if old_id == active_keys[target]:
+                    if old_id == target_id:
                         continue
-                    if old_id in active_ids and old_id != active_keys[target]:
+                    if old_id in active_ids:
                         raise ValueError(f'{path}: source alias would replace active ID {old_id}')
-                    if old_id in replacements and replacements[old_id] != active_keys[target]:
+                    if replacements.get(old_id, target_id) != target_id:
                         raise ValueError(f'{path}: conflicting source alias for {old_id}')
-                    replacements[old_id] = active_keys[target]
+                    replacements[old_id] = target_id
     # Existing legacy URLs that ended at a retired opaque ID must follow it too.
     for alias, target in list(aliases.items()):
         if target in replacements:
