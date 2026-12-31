@@ -122,6 +122,20 @@ Cross-dictionary loan relationships accepted by Jambu's editors are curated in
 cross-family comparisons, which remain in `data/cross-family-comparisons.csv` even when the source
 hedges or leaves direction unresolved.
 
+Two works collect the loanwords of the Dravidian languages in numbered sets of their own: Emeneau
+and Burrow's *Dravidian Borrowings from Indo-Aryan* (`dbiaN`) and the appendix of DEDR, which
+supplements it (`daN`). `data/dravidian-loan-sets.csv` holds one decision for each of these 398
+sets, read from its printed article. In a `loan` set every word is borrowed from `Donor_ID`, a CDIAL
+entry or, where CDIAL lacks the word, an entry in
+`data/other/params/20261231-dravidian-loan-donors.csv`; `Uncertain` repeats the source's own doubt.
+An `open` set, whose source leaves the donor or the direction unsettled, stays a blank
+Proto-Dravidian entry with at most a comparison. `dravidian_loans.py` applies the table at the end
+of `assign_form_ids.py`: it links the words to the donor as `borrowed`, redirects the set there, and
+moves the article's text to the donor's page. The same step turns any other link that would make a
+Dravidian word inherited from Indo-Aryan into a loan. A single loanword in an otherwise Dravidian
+DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDIAL lacks the word
+that DEDR names as its donor, that donor is in the same donor file.
+
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node; the grouping node's
@@ -1024,11 +1038,10 @@ headwords were re-read from crops (Tesseract plus glyph geometry, or manual coll
 #### DBIA
 
 `data/dbia/parse.py` conservatively extracts Emeneau and Burrow's *Dravidian Borrowings from
-Indo-Aryan* into `forms.csv` and `params.csv`. It preserves each complete OCR entry, records
-two-column boundary repairs and match decisions in `parse_audit.csv`, and writes high-confidence
-normalized headword matches to `cdial_redirects.csv`. During unification, matched `dbiaN` entries remain as
-resolvable redirect stubs while their Dravidian loans and source transcription are folded into the
-canonical CDIAL entry.
+Indo-Aryan* into `forms.csv` and `params.csv`. It preserves each complete OCR entry and records
+two-column boundary repairs in `parse_audit.csv`. The donor of each article is recorded in
+`data/dravidian-loan-sets.csv` (see the loan relationships above): the words of a settled set become
+loans from that donor, and only a set left open there gets a row in `comparisons.csv`.
 
 #### Munda
 
