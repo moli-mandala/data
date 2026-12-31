@@ -106,17 +106,17 @@ REFERENCE = re.compile(
     r"-\{i:[^{}]*\}\)|(?:also|vulg\.|pop\.|prop\.|or)\s\{i:|(?:(?:it is )?(?:also|commonly|usually|generally|sometimes) )*(?:called|[Ww]ritten|spelt|termed|pronounced)\b|(?:doub\. )?caus\. of|rel\. (?:n|adj)|n\. of|abst\.|intens\. (?:of|fr)|f\. ?-|fem\.|pl\.|dim\.|S\.|A\.|P\.|H\.|Prk|prob\.|\{)"
 )
 OPERATOR = re.compile(
-    r"^(?:=|\(?[Ff]or (?:all|this|these|other|comp\w*\.?|words?|forms?|verbs?|phrases)(?!\w).*\b(?:s\.\s?v|under the form|[Ss]ee \{)|[Ss]ee\b|v\.\s?s\.\s?v|i\.\s?q|q\.\s?v|qq?\.|cf\.|[Cc]orr\.|incorr|contrac|dialec\.|a dialec|the (?:Braj|Hind|old|pop|emphat|obl|contrac|dialec)"
-    r"|[Oo]f and\b|(?:of|acc\. of|obl\. of),? and =|&c\.?\s*=|cf\s|(?:doub\. )?(?:[Cc]aus|[Ii]ntens)\.\s*(?:of|form of)?\s*(?:,|and\b|&|=|\{)"
-    r"|(?:pl(?:ur)?|fem|dim|f|m)\.\s*of\s(?:\{|next|the next)|of \{i:[^{}]*\}\s*="
-    r"|(?:per met\.\s)?(?:(?:[Aa]n?|[Tt]he|[Oo]ld|colloq\.|rustic|[Pp]oet(?:ical|\.)|dialec\.|corr\.|contrac\.|regular|emphat\w*\.?|[Pp]rob\.|Hind[īi]|Urd[ūu]|H\.|Braj|pop\.|vulg\.|or|and|in|\(or|\))[\s)]+)*"
-    r"(?:[Cc]orr\.|[Cc]ontrac\.|forms?|var\.|variant|variety)\s(?:\([^()]*\)\s)?(?:of|for|fr\.)\s(?:\([^()]*\)\s)?(?:\{|the next\b|next\b)"
-    r"|(?:the )?(?:regular |old )?(?:past|perf|pres|imperf)\.\s(?:conj\.\s)?part\.\sof\s(?:\{|next)|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:, (?:or )?\{i:[^{}]*\})*(?:,? qq?\.\s?(?:q\.\s?)?v\.?)?$|prop\.\s*(?:\{|=)|[Ss]yn\.|\{i:id(?:em)?|[Ii]dem\b|for\s*\{|incor|vulg\.\s*\{|or\s*\{[^}]*\}$)"
+    r"^(?:=|\(?[Ff]or (?:all|this|these|other|comp\w*\.?|words?|forms?|verbs?|phrases)(?!\w).*\b(?:s\.\s?v|under the form|[Ss]ee \{)|[Ss]ee\b|v\.\s?s\.\s?v|i\.\s?q|q\.\s?v|qq?\.|cf\.|[Cc]orr\.|[Ii]ncorr?\.|incorrect(?:ly)?\)?\s(?:=|\{|for\b|form)|contr(?:act?)?\.|contract(?:ion|ed)?\s(?:of|for|from|form)\b|dialec\.|a dialec|(?:prob\. )?a mis(?:take|transcription) for|the (?:Braj|Hind|old|pop|emphat|obl|contrac|dialec)"
+    r"|[Oo]f and\b|(?:of|acc\. of|obl\. of),? and =|&c\.?\s*=|cf\s|(?:doub\. )?(?:[Cc]aus\.|[Ii]ntens(?:\.|ives?))\s*(?:of|form of)?\s*(?:,|and\b|&|=|\{)"
+    r"|(?:pl(?:ur)?|fem|dim|f|m)\.\s*of\s(?:\{|next|the next)|of \{i:[^{}]*\}\s*=|of (?:the )?next\b|of (?:[A-Z]\w*\.\s)?\{[ip]:"
+    r"|(?:per met\.\s)?(?:(?:[Aa]n?|[Tt]he|[Oo]ld|colloq\.|rustic|[Pp]oet(?:ical|\.)|incorrect|[Aa]r(?:ab)?\.|dialec\.|corr\.|contrac\.|regular|emphat\w*\.?|[Pp]rob\.|Hind[īi]|Urd[ūu]|H\.|Braj|pop\.|vulg\.|or|and|in|\(or|\))[\s)]+)*"
+    r"(?:[Cc]orr\.|[Cc]orruptions?|[Cc]ontrac\.|forms?|var\.|variant|variety)\s(?:\([^()]*\)\s)?(?:of|for|fr\.)\s(?:\([^()]*\)\s)?(?:\{|the next\b|next\b)"
+    r"|(?:the )?(?:regular |old )?(?:past|perf|pres|imperf)\.\s(?:conj\.\s)?part\.\sof\s(?:\{|next)|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:, (?:or )?\{i:[^{}]*\})*(?:,? qq?\.\s?(?:q\.\s?)?v\.?)?$|[Pp]rop\.\s*(?:\{|=)|[Ss]yn\.|\{i:id(?:em)?|[Ii]dem\b|(?:local,? |rustic |used (?:only )?in comp\. )?for\s*(?:[A-Z]\.\s)?\{|vulg\.\s*\{|or\s*\{[^}]*\}$)"
 )
 LATIN = re.compile(r"\{i:([^{}]*)\}")
 # what follows a meaning and is no part of it: "heap, pile, cf. X", "remedy, &c. = X, q.v.", "the spleen; v. X"
 APPENDIX = re.compile(
-    r"[\s,;.(]*(?:&c\.?\s*)?(?:\b(?:[Cc]f\.?|i\.\s?q\.|v\.|(?:and |but )?see(?: also)?|also|syn\.|pop\.|prop\.|vulg\.|corr\.|Lat\.)\s*(?:(?:the|its) (?:form|com\. form)\s*)?(?=\{[ipd]:)"
+    r"[\s,;.(]*(?:&c\.?\s*)?(?:\b(?:[Cc]f\.?|i\.\s?q\.|v\.|(?:and |but )?[Ss]ee(?: also)?|also|syn\.|pop\.|prop\.|vulg\.|corr\.|Lat\.)\s*(?:(?:the|its) (?:form|com\. form)\s*)?(?=\{[ipd]:)"
     r"|=\s*(?=\{[ipd]:|[A-Z]\.\s?\{|1˚|(?:the\s)?(?:next|preceding|above)\b)|qq?\.\s?(?:q\.\s?)?v\b)"
 )
 VIZ = re.compile(r",?\s*\bviz\.,?\s*1˚.*$")
@@ -174,6 +174,8 @@ def without_label(part: str) -> str:
         if label and label.end() and (label.end() == len(part) or part[label.end()] in " ,(") and "." in label.group():
             part = re.sub(r"^\(\?\)\s*", "", part[label.end():].strip(" ,"))
         part = re.sub(r"^v\.\s(?=[A-Z])", "", part)
+        part = re.sub(r"^(?:correl\. \([^()]*\),|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:,? q\.\s?v\.)?,?)\s+([A-Z])(?=[a-z])",
+                      lambda m: m.group(1).lower(), part)
         part = re.sub(r"^(?:doub\. )?(?:caus|intens)\. of \{i:[^{}]*\}(?:,? q\.v\.)?,?\s*(?:v\.\s?[tn]\.)\s*", "", part)
         if part == before:
             return part
@@ -187,6 +189,37 @@ OWN_MEANING = re.compile(
 )
 
 
+def pair_quotes(gloss: str) -> str:
+    """Drop a quotation mark that has lost its partner; "the boys' game" keeps its own."""
+    gloss = re.sub(r"(?<![\w.,;])'(?=(?:Alī|alī|Amr|amr|Irāq|Abbās)\b)", "ʻ", gloss)
+    gloss = re.sub(r"(?<!\w)ʻ(?=[a-z][\w ,()-]*[.,]?')", "'", gloss)                  # ʻking-injurer,'
+    gloss = gloss.replace('ʼ"', "'\"")
+    if gloss.count('"') % 2:
+        gloss = gloss.replace('"', "")
+    if re.search(r"(?<!\w)'", gloss):
+        gloss = re.sub(r"(?<=\w)ʼ(?=[\s;,.()]|$)", "'", gloss)                          # 'the root of the Aranḍʼ
+    marks, opened = list(gloss), None
+    for i, ch in enumerate(gloss):
+        if ch != "'":
+            continue
+        before, after = gloss[i - 1:i] or " ", gloss[i + 1:i + 2] or " "
+        if before.isalnum() and (after.isalnum() or after == "-"):                      # king's, bees'-wax
+            continue
+        if before in ' (["—-' and after not in " ,;.()":
+            if opened is not None:
+                marks[opened] = ""
+            opened = i
+            continue
+        plural = before == "s" and re.match(r"\s[a-z]", gloss[i + 1:])
+        if opened is not None and not (plural and re.match(r"[^']*[^\s(]'", gloss[i + 1:])):
+            opened = None
+        elif not plural:
+            marks[i] = ""
+    if opened is not None:
+        marks[opened] = ""
+    return re.sub(r",(?=\s*(?:[;)]|$))", "", "".join(marks))
+
+
 def senses(marked: str) -> list[str]:
     """The meanings of an article, one by one, without references, labels or numbers."""
     text = _parens(re.sub(r"\b([Ww]hether|[Ee]ither|or) ?(?:—|\.\.\.) ?or\b", r"\1 … or", marked))
@@ -198,14 +231,16 @@ def senses(marked: str) -> list[str]:
             parts.append(text[start:i])
             start = i + 1
     parts.append(text[start:])
-    out = []
+    out, pointing = [], False
     for part in parts:
         part = part.strip(" ,.:")
         part = re.sub(r"^\d˚\.?\s*,?\s*", "", part)
         part = without_label(part)
         part = re.sub(r"^(?:met\.|fig\.|\{i:(?:met|fig|Met|Fig)\.?\}|also,?|hence,?|esp\.|and|or),?\s+(?=\S)", "", part)
         part = OWN_MEANING.sub("", part)
+        part = re.sub(r"^is (?=the )", "", part)
         if not part or OPERATOR.match(part) or re.fullmatch(r"\([^()]*\)", part):
+            pointing = pointing or bool(part)
             continue
         inner = COMPOUND.match(part)                    # "both: (in comp., e.g.) ubhaya-tas, adv. From both sides"
         if inner and out:
@@ -213,14 +248,17 @@ def senses(marked: str) -> list[str]:
         part = part[inner.end():] if inner else part
         if ITEM.search(part) and not re.search(r"\w", NAMES.sub("", part)) and re.search(r"q\.\s?v|[^\x00-\xff]", part):
             continue                                                              # "bhanḍeriyā, qq.v."
+        if pointing and re.fullmatch(r"\{i:[a-z][^{}]*\}", part):
+            continue                                                              # "= besh; and bhes; qq.v."
+        pointing = False
         part = VIZ.sub("", part)
         end = next((m.start() for m in APPENDIX.finditer(part) if depths(part + " ")[m.end()] == 0), None)
         if end is not None and re.search(r"[A-Za-z]{2}", plain(part[:end])):
             part = part[:end]
         part = re.sub(r",?\s*(?:&c\.?|q\.\s?v\.?)\s*$", "", part).strip(" ,.:")
-        words = plain(part)
+        words = plain(re.sub(r"\{[pdgh]:[^{}]*\}\s*(?=\{i:)", "", part))                # "the letter अ a"
         if re.search(r"\w", words):
-            out.append(words)
+            out.append(words + "." if re.search(r"\b[A-Z]\.\s?[A-Z]$", words) else words)
     return out
 
 
@@ -237,12 +275,12 @@ class Case:
                 (self.upper if word[:1].isupper() else self.lower)[word.casefold()] += 1
 
     def __call__(self, meaning: str) -> str:
-        match = re.match(r"((?:\([^()]*\),?\s)?[‘'\"(]*)([^\W\d_]+)", meaning)
+        match = re.match(r"((?:\([^()]*\),?\s|orig\.\s)?[‘'\"(]*)([^\W\d_]+)", meaning)
         if not match or not match.group(2)[:1].isupper():
             return meaning
         word = match.group(2)
         key = word.casefold()
-        if self.upper[key] > self.lower[key] or len(word) > 1 and word.isupper():
+        if word == "I" or self.upper[key] > self.lower[key] or len(word) > 1 and word.isupper() or re.match(r"\.\s?[A-Z]\b", meaning[match.end():]):
             return meaning
         at = match.start(2)
         return meaning[:at] + meaning[at].lower() + meaning[at + 1:]
@@ -275,7 +313,7 @@ def short_gloss(marked: str, case: Case, limit: int = 80) -> str:
         cuts = [m.start() for m in re.finditer(r",\s", gloss) if level[m.start()] == 0 and 24 < m.start() <= limit * 1.25]
         if cuts:
             gloss = gloss[:cuts[-1]]
-    return gloss
+    return pair_quotes(re.sub(r"\(\s+", "(", gloss))
 
 
 # --------------------------------------------------------------------------------- full article

@@ -89,7 +89,7 @@ def read_sum(text: str) -> Relation | None:
     pieces = re.split(r"\s*\+\s*", left)
     out = []
     for i, piece in enumerate(pieces):
-        match = PIECE.fullmatch(piece.strip(" ,."))
+        match = PIECE.fullmatch(re.sub(r"(?<!v)\.$", "", piece.strip(" ,")))
         if not match:
             continue
         roman, deva, arab = spellings(match.group("word"))

@@ -15,13 +15,13 @@ NEXT, PREVIOUS = "→", "←"
 
 WORD = r"(?:\{[pd]:[^{}]*\}[,;]?\s?)*\{i:[^{}]*\}|(?:\{[pd]:[^{}]*\}\s?)+"
 NEAR = r"(?:the\s+)?(?:next|(?:three\s+)?following(?:\s+words?)?)\b|(?:the\s+)?(?:above|preceding|foregoing)\b"
-TARGET = re.compile(rf"(?:\(?\d[˚)],?\s?)?(?:(?:H|S|P|A|T|Prk|Hindī|Persian|Arabic)\.?\s|\(Old H\.\)\s)?(?P<word>{WORD}|{NEAR})")
+TARGET = re.compile(rf"(?:\(?\d[˚)],?\s?)?(?:(?:H|S|P|A|T|Prk|Hindī|Persian|Arabic|Pers|Ar)\.?\s|\(Old H\.\)\s)?(?P<word>{WORD}|{NEAR})")
 BETWEEN = re.compile(r"\s*(?:,|;|&|and|or|=|\?|\(\?\)|&c\.?)*\s*(?:(?:,|;)?\s*(?:and|or|&|also|=|prop\.|vulg\.|pop\.|corr\. of|the more com\.|com\.|i\.q\.)\s*)?(?:—\s*(?=\d˚))?")
 SEEN = re.compile(r"\s*(?:,|;)?\s*(?:&c\.,?\s*)?(?:\{i:)?q\.?\s?(?:q\.?\s?)?v\.?\}?")
 UNDER = re.compile(r"\s*,?\s*(?:s\.?\s?[vr]\.|under)\s*")
 
 QUALITY = (r"(?:(?:(?:[Aa]n?|[Tt]he|another|emphatic|poetical|incorrect|prob|evidently|merely|perhaps|dialec(?:t(?:ic)?)?|poet|old|Old|obs|Braj|Brij|Dakh|vulg|pop|rustic|local|prov|Panj|"
-           r"Prk|H|P|Hind[īi]|Hindī|Hind|com|less com|rare|colloq|emphat|obl|orig|prop|more prop|fuller|longer|older|redupl|contracted|format|"
+           r"Prk|H|P|arab|Hind[īi]|Hindī|Hind|com|less com|rare|colloq|emphat|obl|orig|prop|more prop|fuller|longer|older|redupl|contracted|format|"
            r"the com|corr|incorr?|in|Urd[uū]|[A-Z]\w+)\b\.?,?\s*(?:\((?:or|and)[^()]*\)\s*)?(?:and|or|but|,|&)?\s*)*)")
 KINDS = [
     ("causative", re.compile(r"(?:doub\.\s*)?[Cc]aus\.\s*of\s+")),
@@ -32,16 +32,17 @@ KINDS = [
     ("compound", re.compile(r"(?:\{i:)?(?:[Ss]ee\s+(?:under\s+(?:the m\.\s+)?|s\.?\s?[vm]\.\s*(?:=\s*)?)|v\.\s?s\.\s?v\.\s*(?:of\s+)?)\}?(?:Braj pron\.\s+)?")),
     ("same", re.compile(r"[Ss]ee\s+(?:the\s+)?(?:(?:more\s+|usual\s+)?(?:pop|com|correct|proper|usual|other|orig|old|regular)\w*\.?\s+)?forms?\s+")),
     ("see", re.compile(r"[Ss]ee\s+(?:also\s+)?(?:the\s+(?:\{i:Hindī\}\s+)?)?")),
-    ("corruption", re.compile(rf"{QUALITY}(?:[Ii]n)?[Cc]orr?(?:upt(?:ion)?|up|ect)?\.?\s*(?:(?:(?:and|or|but)\s+(?:dialec|contrac|com)\.\s*)?(?:forms?|word)\s+)?(?:of|for|from|fr\.|or)\s+(?:\([^()]*\)\s)?(?:the\s+)?")),
+    ("corruption", re.compile(rf"{QUALITY}(?:[Ii]n)?[Cc]orr?(?:upt(?:ions?)?|up|ect)?\.?\s*(?:(?:(?:and|or|but)\s+(?:dialec|contrac|com)\.\s*)?(?:forms?|word)\s+)?(?:of|for|from|fr\.|or)\s+(?:\([^()]*\)\s)?(?:the\s+)?")),
+    ("corruption", re.compile(r"(?:prob\.\s)?a\s(?:mistake|mistranscription)\sfor\s+")),
     ("contraction", re.compile(rf"{QUALITY}[Cc]ontr(?:ac(?:t(?:ion|ed)?)?)?\.?\s*(?:\([^()]*\)\s*)?(?:forms?\s+)?(?:of|for|from|fr\.)\s+")),
-    ("intensive", re.compile(r"[Ii]ntens\.?\s*(?:(?:forms? )?of)?\s*,?\s*(?:and|&)?\s*=?\s*")),
+    ("intensive", re.compile(r"[Ii]ntens(?:ives?)?\.?\s*(?:(?:forms? )?of)?\s*,?\s*(?:and|&)?\s*=?\s*")),
     ("same", re.compile(rf"{QUALITY}(?:(?:dialec|corr|or|rustic)\.?\s)*(?:forms?|var(?:iety|iant|\.)?)\s+(?:of|for)\s*,?\s*(?:the\s+pron\.\s+)?(?:and|&)?\s*=?\s*")),
     ("feminine", re.compile(r"[Ff]em\.\s*of\s+")),
     ("diminutive", re.compile(r"[Dd]im(?:in)?\.\s*(?:of|fr\.)\s+")),
     ("plural", re.compile(r"(?:;\s)?(?:A\s|a\s)?(?:format\.\s+|[Ii]rreg\.\s)?(?:Ar\.\s|Braj\.?\s)?[Pp]l(?:ur)?\.\s*of\s+(?:the\s)?")),
     ("same", re.compile(rf"{QUALITY}(?:\{{i:)?i\.\s?q\.\}}?\s*")),
     ("same", re.compile(rf"(?:of,?\s+(?:and|&)\s*)?{QUALITY}(?:forms?,?\s*)?=\s*(?:the\s+)?")),
-    ("same", re.compile(r"(?:prop|more prop|more com|vulg|pop|com|poet|dialec|rustic|used for|for)\.?,?\s+(?:for\s+)?(?=(?:[A-Z]\.\s)?\{)")),
+    ("same", re.compile(r"(?:[Pp]rop|more prop|more com|vulg|pop|com|poet|dialec|rustic|local|used for|used (?:only )?in comp\. for|for)\.?,?\s+(?:for\s+)?(?=(?:[A-Z]\.\s)?\{)")),
     ("form", re.compile(r"[Oo]f\s+")),
 ]
 
@@ -181,6 +182,13 @@ def read_references(text: str) -> tuple[list[Reference], bool]:
             return out, False
         out.append(reference)
     return out, bool(out)
+
+
+def leading(text: str) -> list[Reference]:
+    """The pointer before a meaning of the article's own: "= X, q.v.; a slip of paper"."""
+    match = re.match(r"=\s(?:\(1\)\s)?([^;—]*?q\.\s?v\.(?:\s?s\.\s?v\.\s\{[^{}]*\})?)(?=\s*(?:[;:—(]|$))", text)
+    reference = read_clause(f"= {match.group(1)}") if match else None
+    return [reference] if reference else []
 
 
 def read_loosely(text: str) -> list[Reference]:

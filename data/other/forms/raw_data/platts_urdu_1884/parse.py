@@ -241,6 +241,15 @@ def read_heads(text: str) -> list[Head]:
             heads[-1].arab.extend(arab)
         else:
             heads.append(Head("", deva, arab, remark))
+    for i, head in enumerate(heads):       # "{d:उपाव}, {d:उपाऊ} {i:upāʼo}, {i:upāʼū}": first the scripts, then the roman forms
+        run = [head]
+        for other in heads[i + 1:]:
+            if other.deva or other.arab or other.remark != head.remark:
+                break
+            run.append(other)
+        if len(run) == len(head.deva) > 1:
+            for one, script in zip(run, list(head.deva)):
+                one.deva = [script]
     return heads
 
 
