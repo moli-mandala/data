@@ -123,10 +123,10 @@ cross-family comparisons, which remain in `data/cross-family-comparisons.csv` ev
 hedges or leaves direction unresolved.
 
 Two works collect the loanwords of the Dravidian languages in numbered sets of their own: Emeneau
-and Burrow's *Dravidian Borrowings from Indo-Aryan* (`dbiaN`) and the appendix of DEDR, which
-supplements it (`daN`). `data/dravidian-loan-sets.csv` holds one decision for each of these 398
-sets, read from its printed article. In a `loan` set every word is borrowed from `Donor_ID`, a CDIAL
-entry or, where CDIAL lacks the word, an entry in
+and Burrow's *Dravidian Borrowings from Indo-Aryan* (`dbiaN`, with `a` or `b` where an article has
+two parts) and the appendix of DEDR, which supplements it (`daN`). `data/dravidian-loan-sets.csv`
+holds one decision for each of these 404 sets, read from its printed article. In a `loan` set every
+word is borrowed from `Donor_ID`, a CDIAL entry or, where CDIAL lacks the word, an entry in
 `data/other/params/20261231-dravidian-loan-donors.csv`; `Uncertain` repeats the source's own doubt.
 An `open` set, whose source leaves the donor or the direction unsettled, stays a blank
 Proto-Dravidian entry with at most a comparison. `dravidian_loans.py` applies the table at the end
@@ -1039,9 +1039,12 @@ headwords were re-read from crops (Tesseract plus glyph geometry, or manual coll
 
 #### DBIA
 
-`data/dbia/parse.py` conservatively extracts Emeneau and Burrow's *Dravidian Borrowings from
-Indo-Aryan* into `forms.csv` and `params.csv`. It preserves each complete OCR entry and records
-two-column boundary repairs in `parse_audit.csv`. The donor of each article is recorded in
+`data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian
+Borrowings from Indo-Aryan*, read from a scan of the book: one row for each language of an article, in
+a short notation that `data/dbia/parse.py` explains. The importer writes `forms.csv` from it, with a
+row for each word. To correct a word or a meaning, edit `citations.csv`, keep its `Source_Key`, and
+run the importer. The article texts in `params.csv` still come from older OCR text (`dbia.txt`), and
+`parse_audit.csv` records their extraction. The donor of each article is in
 `data/dravidian-loan-sets.csv` (see the loan relationships above): the words of a settled set become
 loans from that donor, and only a set left open there gets a row in `comparisons.csv`.
 

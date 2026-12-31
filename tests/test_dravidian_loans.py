@@ -30,11 +30,11 @@ def plain(headword):
 def test_every_set_of_dbia_and_the_dedr_appendix_has_one_decision():
     dbia = [row[0] for row in rows("data/dbia/params.csv")]
     appendix = [row[0] for row in rows("data/dedr/params.csv") if re.fullmatch(r"da\d+", row[0])]
-    assert (len(dbia), len(appendix)) == (337, 61)
+    assert (len(dbia), len(appendix)) == (343, 61)
 
     sets = read_loan_sets(ROOT)
     assert list(sets) == dbia + appendix
-    assert sum(row["Decision"] == "loan" for row in sets.values()) == 384
+    assert sum(row["Decision"] == "loan" for row in sets.values()) == 390
     # These sets say in the table why they are not recorded as loans.
     assert {i for i, row in sets.items() if row["Decision"] == "open"} == {
         "dbia28", "dbia73", "dbia80", "dbia104", "dbia134", "dbia141", "dbia181", "dbia184",

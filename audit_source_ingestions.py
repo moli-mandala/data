@@ -258,7 +258,9 @@ CORE_REVIEW_FILES = {
     },
     "dbia-forms": {
         "importers": ["data/dbia/parse.py"],
-        "audits": ["data/dbia/parse_audit.csv", "data/dbia/comparisons.csv"],
+        "audits": [
+            "data/dbia/citations.csv", "data/dbia/parse_audit.csv", "data/dbia/comparisons.csv",
+        ],
         "tests": ["tests/test_dbia.py", "tests/test_cross_family.py"],
         "profiles": ["conversion/dedr.txt"],
         "addenda": [
@@ -2095,17 +2097,17 @@ UNIT_REVIEW_NOTES = {
     },
     "dbia-forms": {
         "exclusions": (
-            "none of the 337 recoverable dictionary articles or 1,694 conservatively parsed "
-            "Dravidian attestations is excluded"
+            "none of the 1,828 Dravidian citations in the 337 articles is excluded; "
+            "data/dbia/citations.csv holds them as read from a scan, and each word is a row"
         ),
         "unresolved": (
-            "data/dravidian-loan-sets.csv names the donor of 326 articles, five of them with "
-            "DBIA's own doubt; DBIA 28, 73, 80, 104, 134, 141, 181, 184, 196, 332, and 336 stay "
-            "open, because their donor or direction is not settled"
+            "data/dravidian-loan-sets.csv names the donor of 332 of the 343 articles and parts of "
+            "articles, six of them with doubt; DBIA 28, 73, 80, 104, 134, 141, 181, 184, 196, 332, "
+            "and 336 stay open, because their donor or direction is not settled"
         ),
         "transcription": (
-            "`conversion/dedr.txt`; all 1,694 source forms retain OCR provenance, and the entry "
-            "of the donor shows the printed article of its loan set"
+            "`conversion/dedr.txt` for the 3,345 words; the entry of the donor shows the article "
+            "of its loan set, whose text is still that of the OCR"
         ),
         "representative": (
             "`/entries/991` (CDIAL 991 ahaṁkāra with the loans of DBIA 1 in six languages; "
