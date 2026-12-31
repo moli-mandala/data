@@ -15,6 +15,7 @@ import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import extract_tags
 from form_grammar import extract_gloss_tags
+from second_stems import split_second_stems
 from tamil_morphology import append_note, extract_tamil_verb_morphology
 from entry_text_sources import read_entry_text_sources
 from dravidian_loans import drop_replaced_comparisons, is_loan, move_texts, read_loan_sets
@@ -158,6 +159,7 @@ class Row:
         )
         self.source = row[7]
         self.variant_of = ""  # for a comma-listed alternate: the id of the first (main) form
+        self.drops_hyphens = False  # whether the conversion shows words without their final hyphen
         self.cognateset = '' if len(row) < 9 else row[8]
         # Optional tenth manual-import column: source-specific etymological analysis.
         self.etymology = '' if len(row) < 10 else row[9]
@@ -860,6 +862,7 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 boundary_marks = "1234⁴5⁵67⁷,;."
                 if not conversion_rule.get("preserve_hyphens", False):
                     boundary_marks += "-"
+                row.drops_hyphens = "-" in boundary_marks
                 reformed = reformed.strip(boundary_marks)
                 reformed = convertors[row_ipa](reformed, column="IPA")
                 reformed = reformed.replace(" ", "").replace("#", " ")
@@ -1093,6 +1096,12 @@ def main():
                                 morphology.review_reason,
                             ]
                         )
+            if meta.flag(source_key, "forms", "stems_in_notes", False):
+                row.form, stems, row.tags = split_second_stems(
+                    row.form, row.old_form, row.tags, drop_hyphen=row.drops_hyphens
+                )
+                if stems:
+                    row.notes = append_note(row.notes, stems)
 
             key = tuple(row.formatted[1:])
             if key not in done:
