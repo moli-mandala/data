@@ -205,3 +205,11 @@ PERSO = {
  "anḍe": "aṇḍe",
  "mushṭī": "muṣṭī",
 }
+
+# forms without Devanagari in which sh is ष although Platts calls the word Hindi, and forms in which it is ش
+# although the Sanskrit words poshī, doshī and mesh exist
+SH_INDIC = {
+ "du-bhāshī", "du-bhāshiya", "sat-bhishā", "baishnavottar", "purushātmya", "nayanaushadh", "nainaushadh",
+ "keṅćwe-mār aushad", "meshāṇḍ-kosh", "bān-kosh", "sapan-dosh", "vīj-koshī", "shaṇ-mukh", "shaṇ-darśan", "shaṇ-mātra",
+}
+SH_PERSO = {"dūr-andeshī", "gāʼo-mesh"}

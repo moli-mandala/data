@@ -15,6 +15,7 @@ import relate
 import spelling
 from articles import Record, Spelling, groups
 from describe import Case, class_tags, senses, short_gloss
+from exceptions import SH_INDIC, SH_PERSO
 from lookup import Index, alike, bare, complete, fold, likeness, loose, same_letters, script_key
 from match import converter, shares
 from origins import NOT_ORIGIN, QUALITY
@@ -97,6 +98,8 @@ def brackets(entry: Entry) -> list[str]:
 def profile_of(word: Spelling, letters: str, first: Spelling | None = None) -> str:
     if word.deva and word.deva[0] in OWN_H:
         return PERSO
+    if word.form in SH_INDIC:
+        return INDIC
     if first and not word.deva and "sh" in word.form and "ष" in "".join(first.deva):
         return INDIC
     return spelling.route(word.form, word.deva, letters)
@@ -213,6 +216,37 @@ BY_HAND = {
     "platts1884:p1104:e005": ("form", ["meṭnā"], []),
     "platts1884:p0258:e023": ("compound", [], []),          # "See s.v. para": the article has no para-hit
     "platts1884:p0686:e031": ("compound", [], []),          # nor that of saṅg a word like saṅg-ḵẖẉāra
+    "platts1884:p0977:e021:compound:1": ("same", ["māṭ-kī bhājī"], []),
+    "platts1884:p0944:e002": ("contraction", ["lākshā"], []),
+    "platts1884:p0697:e025": ("same", ["suratī"], []),
+    "platts1884:p0002:e001:compound:22": ("same", ["āb-i-ḥayāt"], []),
+    "platts1884:p0169:e018:compound:29": ("same", ["band-o-bast-i ćand-roza"], []),
+    "platts1884:p0185:e041:compound:4": ("same", ["bhārat-varsha"], []),
+    "platts1884:p0197:e024:compound:3": ("same", ["bhūm-ćampak"], []),
+    "platts1884:p0237:e001:compound:1": ("same", ["prāṇa-sthān"], []),
+    "platts1884:p0304:e015:compound:3": ("plural", ["tās̤īr"], []),
+    "platts1884:p0385:e003:compound:40": ("same", ["jala-ja"], []),
+    "platts1884:p0415:e045:compound:2": ("same", ["jethāṅśā"], []),
+    "platts1884:p0455:e034:compound:29": ("same", ["ćhātī pīṭnā"], []),
+    "platts1884:p0531:e019:compound:1": ("same", ["ʻalaʼd-dawām"], []),
+    "platts1884:p0542:e002:compound:85": ("same", ["dharm-jnān"], []),
+    "platts1884:p0578:e007:compound:8": ("same", ["ẕī-qaʻd"], []),
+    "platts1884:p0593:e017:compound:1": ("same", ["rasoʼiyā"], []),
+    "platts1884:p0640:e041:compound:2": ("same", ["sad-bhāv"], []),
+    "platts1884:p0650:e001:compound:3": ("same", ["sur-varćā"], []),
+    "platts1884:p0650:e001:compound:4": ("same", ["sur-vrātā"], []),
+    "platts1884:p0671:e011:compound:1": ("same", ["śalyoddhāra"], []),
+    "platts1884:p0737:e006:compound:1": ("same", ["vārāh-kshetr"], []),
+    "platts1884:p0763:e027:compound:7": ("same", ["ʻalāqa-dār"], []),
+    "platts1884:p0870:e020:compound:6": ("same", ["shaṭ-śāstr"], []),
+    "platts1884:p0887:e031:compound:3": ("same", ["kitnā"], []),
+    "platts1884:p0894:e005:compound:2": ("same", ["gāṅʼo-wāsī"], []),
+    "platts1884:p0901:e029:compound:8": ("same", ["grām-bāsī"], []),
+    "platts1884:p0935:e018:compound:1": ("same", ["ghuṅgarālā"], []),
+    "platts1884:p1211:e046:compound:1": ("same", ["benī-mādhab"], []),
+    "platts1884:p1217:e001:compound:6": ("same", ["hāni-kar"], []),
+    "platts1884:p1250:e029:compound:2": ("same", ["yaś-kām"], []),
+    "platts1884:p1252:e015:compound:5": ("same", ["jam-dwitīyā"], []),
 }
 # short meanings that the rules do not find
 MEANINGS = {
@@ -249,6 +283,23 @@ MEANINGS = {
     "platts1884:p1220:e001": "she was",
     "platts1884:p1242:e030": "a pagoda (a gold coin of Southern India, worth about eight shillings)",
     "platts1884:p1243:e030": "he (she, or it) is; he (she, or it) may be",
+    "platts1884:p0435:e031:compound:19": "the ruddy goose, commonly called the Brāhmanī goose",
+    "platts1884:p0555:e030:compound:1": "a Hindū festival celebrated on the day of the new moon of Kārttik",
+    "platts1884:p1114:e015:compound:1": "to cause to disappear; to cause to perish, destroy",
+    "platts1884:p0072:e026:compound:1": "that portion of the ḵẖarīf crop which is gathered in the month Aghan",
+    "platts1884:p0981:e003:compound:1": "a species of egg-plant, Solanum diffusum, and its fruit",
+    "platts1884:p0420:e026:compound:1": "land irrigated from wells",
+    "platts1884:p0461:e015:compound:1": "to walk with the legs far apart",
+    "platts1884:p0974:e027:compound:1": "a miser, niggard; one who is slow in paying his debts",
+    "platts1884:p0082:e044:compound:2": "security and tranquillity",
+    "platts1884:p0132:e047": "assembled",
+    "platts1884:p0347:e001": "of or from him",
+    "platts1884:p0390:e005:compound:1": "of whom, whose",
+    "platts1884:p1235:e009:compound:1": "ours too, ours also",
+    "platts1884:p1240:e010:compound:2": "in that very place, in the very same place",
+    "platts1884:p1251:e022": "one even",
+    "platts1884:p1252:e040": "this name",
+    "platts1884:p1252:e047": "or not",
 }
 
 
@@ -375,7 +426,10 @@ class Dictionary:
                 for word in new.spellings:
                     parts = {part: self.part_profile(part, letters) for part in re.split(r"[- ]", word.form)}
                     wanted = {p for p in parts.values() if p}
-                    word.profile = PERSO if PERSO in wanted or not wanted and letters and letters <= {"P", "A", "T"} else INDIC
+                    foreign = bool(letters) and letters <= {"P", "A", "T"}
+                    word.profile = PERSO if PERSO in wanted or foreign and (not wanted or "sh" in word.form) else INDIC
+                    if word.form in SH_INDIC or word.form in SH_PERSO:
+                        word.profile = INDIC if word.form in SH_INDIC else PERSO
                     if len(wanted) > 1:
                         self.mixed.append((new, word, parts))
 
@@ -390,9 +444,10 @@ class Dictionary:
     def neighbour(self, entry: Entry, step: int) -> list[Entry]:
         """The headword, or within an article the compound, before or after this one."""
         if entry.sub:
-            row = entry.derived_from[0].compounds
+            head = entry.derived_from[0]
+            row = [head, *head.compounds]
             i = row.index(entry) + step
-            return row[i:i + 1] if i >= 0 else []
+            return row[i:i + 1]
         i, own = self.place[entry], self.group(entry)
         while 0 <= i < len(self.entries) and self.entries[i] in own:
             i += step
@@ -435,6 +490,13 @@ class Dictionary:
                 found = found[:1]
         return found
 
+    def within(self, entry: Entry, roman: str) -> list[Entry]:
+        """What a reference in a compound names word for word in the same article: another compound, or the headword."""
+        def shape(form):
+            return re.sub(r"[\s-]+", " ", form)
+        head, wanted = entry.derived_from[0], shape(spelling.roman(roman))
+        return [c for c in (*self.compounds_of(head), head) if c is not entry and wanted in {shape(w.form) for w in c.spellings}]
+
     def named(self, entry: Entry, target: tuple[str, str, str], reference: refer.Reference | None = None) -> list[Entry]:
         """The headwords, or failing that the compounds, that a reference can mean."""
         roman, deva, arab = target
@@ -442,6 +504,10 @@ class Dictionary:
             return self.neighbour(entry, 1)
         if roman == refer.PREVIOUS:
             return self.neighbour(entry, -1)
+        if entry.sub:
+            found = self.within(entry, roman)
+            if found:
+                return self.narrow(entry, found, reference)
         own = self.group(entry)
         found = self.heads.find(roman, (deva, arab), own) or self.subs.find(roman, (), own)
         if not found:

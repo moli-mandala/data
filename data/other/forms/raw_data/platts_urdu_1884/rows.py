@@ -99,11 +99,11 @@ class Rows:
         for root, members in groups.items():
             others = [m for m in members if m is not root and self.links.get(m)]
             top = self.links.get(root) or Link()
-            if not top and not root.sub and others:
-                found = {(self.links[m].parent.split("-")[0], self.links[m].kind) for m in others}
-                if len(found) == 1:
-                    top = self.links[others[0]]
-                    self.log["link taken from a variant"] += 1
+            if not top and not root.sub and others and len({self.links[m].parent.split("-")[0] for m in others}) == 1:
+                # the same parent, but a loan in one form and inherited in another: a Sanskrit word is the loan
+                kind = "borrowed" if "S" in root.record.letters.split() else "reflex"
+                top = next((self.links[m] for m in others if self.links[m].kind == kind), self.links[others[0]])
+                self.log["link taken from a variant"] += 1
             self.placed[root] = top
             for member in others:
                 link = self.links[member]
@@ -127,6 +127,8 @@ class Rows:
         if root.sub:
             return loan_tags(entry.record.letters, brackets(entry))
         tags = loan_tags(root.record.letters, brackets(root)) or (loan_tags(entry.record.letters, brackets(entry)) if root is not entry else [])
+        if link.kind == "borrowed" and link.lender:
+            return ["loanword"] if link.lender == "?" else ["loanword", f"loan:{link.lender}"]
         if not tags and link.kind == "borrowed" and CDIAL.fullmatch(link.parent):
             tags = ["loanword", "loan:Sanskrit"]
         return tags

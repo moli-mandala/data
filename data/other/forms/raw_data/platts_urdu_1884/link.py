@@ -8,6 +8,9 @@ Three questions are asked in this order; ``links_by_hand.csv`` decides the cases
    alike, so ``regular.py`` decides which of the two a word marked H is: the sound changes of Hindi lead to it
    (reflex), or only the few changes that a loan from Sanskrit undergoes (borrowed).
 3. For words marked P or A: does Jambu have this Persian or Arabic word, with a fitting meaning?
+
+A word is a loan if either book calls it one: a word marked S always is, and CDIAL's remarks ("H. {pakkā} (← P.)"),
+which its compiled tables mostly lose, are in ``links_by_hand.csv`` with the lender's name.
 """
 from __future__ import annotations
 
@@ -35,6 +38,7 @@ class Link:
     others: list[tuple[str, str]] = field(default_factory=list)      # further parents
     rejected: list[str] = field(default_factory=list)
     measures: tuple[float, float] | None = None         # distance as an inherited word, as a loan
+    lender: str = ""                                    # the language it was borrowed from, "?" if not known exactly
 
     def __bool__(self) -> bool:
         return bool(self.parent)
@@ -85,11 +89,16 @@ class Linker:
             if language == "H":
                 self.by_nasals[nasals(key)] += words
         self.form: dict[str, str] = {}                  # CDIAL number → headword as the sound rules read it
+        self.tongue: dict[str, str] = {}                # f_… ID → name of the language, for lenders in Indo-Aryan
+        with (repository / "cldf/languages.csv").open(encoding="utf-8", newline="") as handle:
+            names = {row["ID"]: row["Name"] for row in csv.DictReader(handle)}
         self.donors: dict[str, dict[str, list[dict]]] = {"Pers": defaultdict(list), "Ar": defaultdict(list)}
         donors = []
         for row in match.Cdial._read(repository / "cldf/forms.csv"):
             if row["ID"] in self.cdial.head:
                 self.form[row["ID"]] = row["Form"]
+            elif row["Language_ID"] in {"P", "L", "S", "G", "M", "B", "N"} and row["Source"].startswith("CDIAL"):
+                self.tongue[row["ID"]] = names[row["Language_ID"]]
             elif row["Language_ID"] in self.donors and row["Gloss"] and not row["Redirect"] and not re.search(r"dialect:|loan-source", row["Tags"]):
                 donors.append(row)
         rooted = {e["Child_ID"] for e in match.Cdial._read(repository / "cldf/edges.csv") if e["Rank"] == "1"}
@@ -117,7 +126,7 @@ class Linker:
                     second.rule += ", nasal written differently"
                     found = second
                     break
-        return Link(found.parent, found.kind, found.rule, found.others, found.rejected)
+        return Link(found.parent, found.kind, found.rule, found.others, found.rejected, lender=self.tongue.get(found.parent, ""))
 
     # --------------------------------------------------------------------------- rule 2
 
@@ -230,11 +239,15 @@ class Linker:
             row = self.hand[entry.key]
             parents = [p for p in row["Etymon_ID"].split() if p]
             return Link(parents[0] if parents else "", row["Kind"] if parents else "", "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""),
-                        [(p, row["Kind"]) for p in parents[1:]])
+                        [(p, row["Kind"]) for p in parents[1:]], lender=row["Lender"])
         letters = [x for x in entry.record.letters.split() if x != "?"]
         foreign = bool(letters) and set(letters) <= {"P", "A", "T", "E", "PORT."}
         text = entry.etymology or ("" if not entry.lead or entry.lead is entry else entry.lead.etymology)
         citation = None if entry.derived_from else cited(text)
+        sanskrit = "S" in letters and "H" not in letters
+        loan = self.sanskrit(entry) if sanskrit else Link()
+        if loan:
+            return loan
         named = ""
         if citation and not foreign:
             heads = self.headwords(citation.forms) or self.headwords(citation.bases)
@@ -245,6 +258,8 @@ class Linker:
             if word is not entry.spellings[0] and not alike(house(entry.form, entry.profile), form):
                 continue
             answer = self.printed(form, entry.gloss, named)
+            if answer and sanskrit and answer.kind == "reflex":     # a loan, whether or not CDIAL says so
+                answer.kind, answer.rule = "borrowed", answer.rule + ", which Platts marks as Sanskrit"
             if answer and not (foreign and answer.kind != "borrowed"):
                 return answer
             if answer:                                      # P. barg "leaf" beside CDIAL's Hindi word of the same shape
@@ -253,12 +268,7 @@ class Linker:
         if foreign:
             answer = self.foreign(entry, letters)
             return answer if answer or answer.rule else first
-        if letters == ["S"]:
-            answer = self.sanskrit(entry)
-        elif "S" in letters and "H" not in letters:
-            answer = self.sanskrit(entry)
-        else:
-            answer = self.hindi(entry, citation)
+        answer = loan if sanskrit else self.hindi(entry, citation)
         if not answer:
             answer.rejected += [r for r in first.rejected if r not in answer.rejected]
             answer.rule = answer.rule or first.rule

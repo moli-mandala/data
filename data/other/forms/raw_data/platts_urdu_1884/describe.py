@@ -180,6 +180,13 @@ def without_label(part: str) -> str:
     return part
 
 
+# "= X (-ko), To adopt, rear": a reference that a meaning follows
+OWN_MEANING = re.compile(
+    rf"^(?:=|contrac\.)\s\{{i:[^{{}}]*\}}(?:\s\((?:-|with)[^()]*\))?,\s(?:(?:{CLASS.pattern})[\s,]+)?"
+    r"(?=(?:To|A|An|The)\s[a-z])"
+)
+
+
 def senses(marked: str) -> list[str]:
     """The meanings of an article, one by one, without references, labels or numbers."""
     text = _parens(re.sub(r"\b([Ww]hether|[Ee]ither|or) ?(?:—|\.\.\.) ?or\b", r"\1 … or", marked))
@@ -197,6 +204,7 @@ def senses(marked: str) -> list[str]:
         part = re.sub(r"^\d˚\.?\s*,?\s*", "", part)
         part = without_label(part)
         part = re.sub(r"^(?:met\.|fig\.|\{i:(?:met|fig|Met|Fig)\.?\}|also,?|hence,?|esp\.|and|or),?\s+(?=\S)", "", part)
+        part = OWN_MEANING.sub("", part)
         if not part or OPERATOR.match(part) or re.fullmatch(r"\([^()]*\)", part):
             continue
         inner = COMPOUND.match(part)                    # "both: (in comp., e.g.) ubhaya-tas, adv. From both sides"
