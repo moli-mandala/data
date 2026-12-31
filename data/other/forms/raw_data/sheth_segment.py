@@ -1138,6 +1138,10 @@ REPAIRS = {
     "p879:e12": [("<category>अक</category>", "<category>सक</category>")],
     "p887:e18": [("६ पुं. ", "६ पुंन. ")],
     "p891:e14": [("<category>अक</category>", "<category>सक</category>")],
+    # labels of compounds that DDSA leaves out (36 others have none in the book either)
+    "p31:e13": [("°णिहण, निहण <etymology>", "°णिहण, °निहण वि <etymology>")],
+    "p400:e30": [("°पसिणवागरण <etymology>", "°पसिणवागरण वि <etymology>")],
+    "p537:e1": [("°र, °रस. ब. <etymology>", "°र, °रस त्रि. ब. <etymology>")],
     # cross-references: each was looked up among all headwords and compounds, and compared with the OCR texts
     "p4:e28": [("अइसंघाण", "अइसंधाण")],
     "p52:e9": [("पुर्वोक्त", "पूर्वोक्त")],
@@ -1162,7 +1166,8 @@ REPAIRS = {
     "p837:e18": [("देखो संजविअ", "देखो संजमिअ")],
     "p838:e5": [("= स + योजय्", "= सं + योजय्")],
     "p886:e24": [("और तिसरा", "और तीसरा")],
-    "p912:e36": [("देखो सुंकं", "देखो सुंक")],
+    # The book prints शुक्ल too, a slip: its article सुंक (p. 911) says "देखो सुक्क = शुल्क".
+    "p912:e36": [("देखो सुंकं", "देखो सुंक"), ("<etymology>शुक्ल</etymology>", "<etymology>शुल्क</etymology>")],
     # quotation marks lost, or put before words of the definition
     "p163:e26": [("'उप्पलंग को चौरासीलाख", "'उप्पलंग' को चौरासी लाख")],
     "p202:e36": [("में ऊल'", "में 'ऊल'")],
@@ -1274,6 +1279,7 @@ REPAIRS = {
     "p284:e1": [("<etymology>°+मृग</etymology>", "<etymology>°मृग</etymology>")],
     "p502:e32": [("°घर वि <etymology>°घर</etymology>", "°धर वि <etymology>°धर</etymology>")],
     "p758:e41": [("<etymology>°परिध</etymology>", "<etymology>°परिघ</etymology>")],
+    "p861:e16": [("<etymology>सक्ति</etymology>", "<etymology>शक्ति</etymology>")],
     "p881:e27": [("<etymology>°घर</etymology>", "<etymology>°धर</etymology>")],
     "p928:e1": [("<etymology>°मालका</etymology>", "<etymology>°मालिका</etymology>")],
     # The book prints आसा as well; the word is ओसा 'dew', as the compound °चारण shows.
