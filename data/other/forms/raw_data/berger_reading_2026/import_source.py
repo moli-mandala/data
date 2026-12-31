@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -63,7 +64,10 @@ def notes(entry: dict[str, str], by_key: dict[str, dict[str, str]]) -> str:
     """What Berger says of the word itself, in English."""
     said = []
     if entry["plural"]:
-        said.append(f"{'Plural stem' if 'verb' in entry['pos'].split() else 'Plural'}: {entry['plural']}.")
+        # Where the word itself is a plural, the ending after it makes what Berger calls "D.pl.".
+        double = "pl" in entry["number"].split() and not re.search("double|like the", entry["plural"])
+        name = "Plural stem" if "verb" in entry["pos"].split() else "Double plural" if double else "Plural"
+        said.append(f"{name}: {entry['plural']}.")
     if entry["stem"]:
         said.append(f"Present stem: {entry['stem']}.")
     if entry["article"]:
