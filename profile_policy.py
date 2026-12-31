@@ -174,6 +174,10 @@ LONG_A = {
     # Nepal surveys in the LinSuN convention (ʌ = अ, a = आ)
     "dewas-rai", "eastern-magar", "magar-2024", "maikoti-kham", "mewahang", "sampang",
     "thakali", "western-tamang", "yamphu", "majhi-bote", "north-gorkha",
+    # Grainger 1980: ʌ ɪ ʊ short, a i u long; in his Balochi and Brahui lists only a is
+    "grainger-sind", "grainger-sind-length",
+    # Theses on Kachchhi: ə short, a long; Rohra also has ɪ ʊ short, i u long
+    "neela-halai", "rohra-kachi",
 }
 LONG_I = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
@@ -182,13 +186,14 @@ LONG_I = {
     "sil-bonda-further", "sil-gadaba", "sil-kurumba-2012", "sil-irula", "sil-dhurwa-2021",
     "pahari", "northern", "ssnp", "kurux-nepal", "census-ascii", "more-ascii",
     # Woods' Halbi: the Devanagari column shows his plain i/u/a are ī/ū/ā throughout
-    "halbi-woods",
+    "halbi-woods", "grainger-sind", "rohra-kachi", "jahdhami-oman",
 }
 LONG_U = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
     "sil-western-tharu", "sil-noira", "sil-bareli-pauri", "sil-eastern-gujari", "sil-malvi",
     "sil-nimadi", "sil-desia", "sil-korwa-kodaku", "sil-bonda-didayi",
     "sil-bonda-further", "northern", "ssnp", "halbi-woods", "census-ascii", "more-ascii",
+    "grainger-sind", "rohra-kachi", "jahdhami-oman",
 }
 # ə is a distinct vowel: Turner writes it for Dardic, Nuristani, Kashmiri, Burushaski and
 # Romani; it is a phoneme in the Tibeto-Burman, Munda, Kusunda and Nihali sources.
