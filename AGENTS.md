@@ -79,6 +79,9 @@ by `make all`. The stages, for when you need to run one by hand:
 
 Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly.
 
+`sound_laws/` is not part of the pipeline: the site runs these laws itself, in the reader's browser, on its page
+*Sound laws* and on the pages of words. `sound_laws/README.md` says how they are written.
+
 ## Importers, scratch, and research passes
 
 - Regenerate a source CSV with `make ingest SOURCE=<stem>`; `make sources` lists the sources whose

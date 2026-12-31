@@ -93,6 +93,9 @@ unified `Origin_ID` graph so borrowings and redirected entries are aligned to th
 application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs each lect's ordered sound-change chain
 (`sound_changes/`) on the CDIAL headword and writes the resulting rule-labelled alignment and derivation trace.
 
+[`sound_laws/`](sound_laws/README.md) is something else and not part of this build: ordered sound laws without
+exceptions, which the site runs on every old word, with the reasons for the words that do not follow them.
+
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
 rebuilt tables as a pull request that says what changed. Each rebuild keeps about 510 MB of the 10 GB of Git LFS
