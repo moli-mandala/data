@@ -1,10 +1,10 @@
 # Source ingestion checklist — 20260718-merriam-dravidian-db
 
 - Installed input: `data/other/forms/20260718-merriam-dravidian-db.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 6676
-- Compiled rows carrying this unit's citation keys: 7953
+- Compiled rows carrying this unit's citation keys: 7947
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 2
 - Source keys: krishnamurti, merriam2026dravidiandb, starostin2006dravidian
@@ -23,17 +23,16 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_ia_dravidian.py, tests/test_merriam_dravidian_db.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_dravidian_loans.py, tests/test_ia_dravidian.py, tests/test_merriam_dravidian_db.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 6676 installed records; 7953 compiled citation attestations.
-- Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; four records whose numeric DEDR slots do not exist are also retained only in the audit.
-- Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the four absent DEDR slots or the letter-suffix collisions.
-- Corrected numbers: 46 records attributed to Krishnamurti repeat wrong DEDR numbers and are filed under the article that has their form and meaning (`CORRECTED_NUMBERS` in the importer). The citation keeps the upstream number and the audit gives the reason. Other records with doubtful upstream numbers are unchanged.
+- Counts: 6676 installed records; 7947 compiled citation attestations.
+- Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; eight records whose numeric DEDR slots do not exist are also retained only in the audit.
+- Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the eight absent DEDR slots or the letter-suffix collisions.
 - Transcription: `conversion/merriam-reconstruction.txt` identity-preserves the source's mixed Starostin, Krishnamurti, and Merriam notation; Original remains diplomatic and display Form receives only the reconstruction marker.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: the Proto-Kurukh–Malto, Proto-South Dravidian I/II, Proto-Central Dravidian, Proto-Northern Dravidian, Proto-South Total Dravidian, and Proto-Dravidian entries cited by `merriam2026dravidiandb`.
@@ -257,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.

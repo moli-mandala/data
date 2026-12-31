@@ -1,10 +1,10 @@
 # Source ingestion checklist — dedr-pdr
 
 - Installed input: `data/dedr/pdr.csv`
-- Canonical checklist SHA-256: `85e38ca842519c4b80ff58ab75d3882865b688dbe866041805b8c4f4c9163201`
+- Canonical checklist SHA-256: `48d1d19d7942329cf4d0965e4032bf97e5448b47f07e60b8b794273eaef780a0`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 1365
-- Compiled rows carrying this unit's citation keys: 2399
+- Compiled rows carrying this unit's citation keys: 2402
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 59
 - Source keys: kobayashi2022, krishnamurti, pfeiffer2018, southworth2005m, southworth2006proto
@@ -30,11 +30,10 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1365 installed records; 2399 compiled citation attestations.
+- Counts: 1365 installed records; 2402 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dedr.txt`.
-- Corrected 2026-12-31: every row's form and meaning was compared with the text of the DEDR article it is numbered for. 57 rows had a wrong article number and were moved to the article that has both; the gloss 'son' at 2910 was a slip for 'sun'; *kiṯṯ-eli 'mouse' (small + rat) no longer comes before the plain root at 1594. A row moved to an occupied article is placed after the rows already there, so that article keeps its headword. Three moves rest on form and meaning alone: *cer- (2599 to 2778), *kiẓ-ank- (1347 to 1578) and *ār-ak- (5265 to 379). *cār- and *cēr- (2484) went to 2460 and 2814, which is likely but not certain. *cōṭ-am 'boat' (2861) and *tē- (3451) match no article clearly and were left.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 
@@ -257,6 +256,10 @@ Prefer the 15-column source CSV even when many fields are blank. It is headerles
 Use `|` between multiple source-local parent keys, spaces between tags, and `;` between CLDF
 citations. A blank `Parameter_ID` in a manual import means an attested but unetymologised form and
 is retained as an `unlinked` node.
+
+A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or, for a numbered
+head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
+the row `marked borrowing`.
 
 - [x] `Form` is the Jambu display transcription after the configured profile runs.
 - [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
