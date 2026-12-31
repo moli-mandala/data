@@ -149,6 +149,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
         "The dictionary refers to this article of DBIA",
         "The source itself names a Sanskrit, Hindi or Tamil word; ",
         "The dictionary itself compares ",
+        "The dictionary refers to this entry of DEDR's appendix; ",
     )
     links, count = {}, 0
     for path in sorted((ROOT / "data/other/forms/etymologies").glob("*.csv")):
@@ -165,7 +166,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
-    assert count == 6688
+    assert count == 7089
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
@@ -180,12 +181,20 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
         ("bhaskararao-toda", "sōpm", "12393"),
         ("bhaskararao-toda", "sōpt-", "12393"),  # its oblique stem
         ("grierson-lsi", "bʰaŋgāry", "loan-dbia-234"),  # not in Turner
+        ("bhaskararao-toda", "sotɨrm", "13363"),  # 'inn', Skt. sattra-
+        ("bhaskararao-toda", "kōs̱t-", "3084"),  # oblique stem of kōs̱m 'time'
+        ("wolf-kota", "cākm", "12393"),  # 'curse', beside cāpm
+        ("kurux-nepal", "dahaṛe", "5523-5"),  # 'path', Hindi ḍahar
+        ("hockings-badaga", "oppa", "2556"),  # the dictionary names DEDR's appendix, 19
+        ("keed", "gamana", "4027"),
+        ("vijayan-eravallan-numerals", "āi̯rɔ̃", "13307"),  # 'thousand', Tamil āyiram
     ):
         assert links[source, word] == {etymon}, word
     # Persian sāl 'year' and māh 'month' are not in Turner. DEDR has Gondi kanḍike 'meat' (1175), Kurux
-    # mamus 'mother's brother' (4813) and Gondi mansal 'man' (4791) among the Dravidian words.
+    # mamus 'mother's brother' (4813), Gondi mansal 'man' (4791), Kurux partā 'mountain' (4567) and Toda
+    # muḷigy 'radish' (5004) among the Dravidian words.
     # The loan set of Badaga gaddige 'seat' is open: Turner takes the Indo-Aryan word from Dravidian.
-    native = {"sāl", "sal", "mahina", "mahīna", "kanḍike", "mamus", "mansal", "gaddige"}
+    native = {"sāl", "sal", "mahina", "mahīna", "kanḍike", "mamus", "mansal", "gaddige", "partā", "muḷigy"}
     assert not native & {word for _, word in links}
 
 
@@ -203,7 +212,7 @@ def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
         assert re.fullmatch(r"f_[a-z2-7]{13}", row["Etymon_ID"]) and row["Source"], row
         donors.setdefault(through[1], set()).add(row["Etymon_ID"])
         headwords.setdefault(row["Etymon_ID"], set()).add(through[2])
-    assert count == [467, 10]
+    assert count == [498, 14]
     assert all(len(words) == 1 for words in headwords.values())
     for word, hindi, donor in (
         ("hapta", "hafta", "f_s4nms4eshmvdm"),
@@ -211,6 +220,7 @@ def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
         ("sal", "sāl", "f_thgcjhj7vr5i2"),
         ("dupar", "dupahar", "f_pqghvk5xbgj24"),
         ("garam", "garam", "f_cdko5w5xxg5qg"),
+        ("poz̡ōrm", "bāzār", "f_hnrvqsehfdk5s"),
     ):
         assert donors[word] == {donor} and headwords[donor] == {hindi}, word
         assert donor in elsewhere  # the lists of Indo-Aryan languages lead to the same word
