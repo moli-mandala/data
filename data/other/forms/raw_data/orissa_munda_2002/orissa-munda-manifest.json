@@ -1,0 +1,59 @@
+{
+ "inputs": {
+  "keyed/bhumij.txt": "e4e7de3ca07baa333867f7ec19c9315afb170b9b7535a720aebe2b83cc72e7ab",
+  "keyed/bonda.txt": "515d1137220e5062341701e4025f69cf3aa1608a8000d918bbce07f071b1626e",
+  "keyed/didei.txt": "b983e0abd0fb06184ba2495e5a515d63dc3bf79e5bf007313ad6a05e29a50284",
+  "keyed/gutob.txt": "ea19783d7780c1ce29e7b65c735d130cc369e61fdcec9bccaf6c402a27afa825",
+  "keyed/ho.txt": "bf4203f66c454480f2f0ae3fb13d0f30a59eae6e7077c9455da03e0c360a3ab2",
+  "keyed/juang.txt": "e7bffd892dacdc6753a8c65760bed1570f516e72b2f8a991bb26b53e9526ecea",
+  "keyed/kharia.txt": "4b9f09b3c7059499836db4a4d1dc474ee70e52413a0e2b454a48bd65bace0b70",
+  "keyed/mundari.txt": "2fcd0a65dbcfec5e0c696385b4141faa4314578d8300812916367d8a5e04245c",
+  "keyed/parengi.txt": "add9ecd5d67577fa3e2d85e886d92c6ed041521bac509bccf7855f298780f86b",
+  "keyed/santali.txt": "80f14019acba53658cc4b62cc0586f08046a1db0dc0634358e4dde223a2fc723",
+  "keyed/savara.txt": "25f690a5504a721afd9a17d675624f829128b73cb13f32b3666c07de07002e19",
+  "prompts.txt": "69c63ebce3bb71b14b53711f5f25e0f3a925ce32e6d58cefc8543b2a9372392a",
+  "scan": {
+   "retrieved": "2026-12-31",
+   "sha256": "93620cdb9ae81dfeff5182d3f7f7a36bcf8872e53a149fe7b71b9be1ec2b7ea2",
+   "url": "https://archive.org/download/PARI.linguistic-survey-of-india---orissa/linguistic-survey-of-india---orissa.pdf"
+  }
+ },
+ "installed_rows": 2826,
+ "linked_rows": 0,
+ "record_status": {
+  "excluded": 2,
+  "ingested": 2727,
+  "merged": 21
+ },
+ "repeated_words": 0,
+ "rows_by_language": {
+  "go": 264,
+  "gt": 263,
+  "gu": 253,
+  "ho": 262,
+  "ju": 264,
+  "kh": 250,
+  "mu": 508,
+  "re": 255,
+  "sa": 252,
+  "so": 255
+ },
+ "rows_by_source": {
+  "anand2002savara": 255,
+  "gopalakrishnan2002bonda": 255,
+  "mukherjee2002gadaba": 253,
+  "rajendran2002juang": 264,
+  "rajendran2002kharia": 250,
+  "senkuttuvan2002parengi": 264,
+  "suresh2002bhumij": 261,
+  "suresh2002ho": 262,
+  "suresh2002mundari": 247,
+  "suresh2002santali": 252,
+  "vedamanickam2002didei": 263
+ },
+ "sample_seed": 20020250,
+ "source_records": 2750,
+ "stem": "20261231-orissa-munda",
+ "uncertain_rows": 8,
+ "variant_rows": 9
+}

@@ -1,0 +1,18 @@
+file: 20261231-kobayashi-kherwarian.csv
+defaults:
+  transcription:
+    profile: kobayashi-kherwarian
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 117
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/kherwarian_kobayashi_2003/import_source.py, --install]
+    note: Twelve speakers' word tables, checked cell by cell against the printed article; offline.
+sources:
+  kobayashi2003kherwarian:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: none}
