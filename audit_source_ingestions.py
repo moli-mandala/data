@@ -1134,6 +1134,23 @@ CORE_REVIEW_FILES["20260914-sheth"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
+    "importers": ["data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
+                  "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",
+                  "data/other/forms/raw_data/carter_sinhala_1924/carter_parse.py",
+                  "data/other/forms/raw_data/carter_sinhala_1924/sinhala.py"],
+    "audits": ["data/other/forms/raw_data/carter_sinhala_1924/audit.jsonl.gz",
+               "data/other/forms/raw_data/carter_sinhala_1924/report.json",
+               "data/other/forms/raw_data/carter_sinhala_1924/pages.tsv",
+               "data/other/forms/raw_data/carter_sinhala_1924/spellings.tsv",
+               "data/other/forms/raw_data/carter_sinhala_1924/repairs.tsv",
+               "data/other/forms/raw_data/carter_sinhala_1924/sample.tsv"],
+    "tests": ["tests/test_carter_sinhala_1924.py"],
+    "profiles": ["conversion/carter-sinhala.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 ADDENDUM_HEADINGS = {
     "Dictionary or glossary",
     "Survey wordlists or comparative tables",

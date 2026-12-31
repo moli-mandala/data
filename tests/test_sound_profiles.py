@@ -47,6 +47,7 @@ CHECKED_PROFILE_FILES = {
     "munda-living": [f"20261231-{name}-living.csv" for name in ("gutob", "remo", "ho", "sora", "korku")],
     "santali-living": ["20261231-santali-living.csv"],
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
+    "carter-sinhala": ["20261231-carter-sinhala.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
