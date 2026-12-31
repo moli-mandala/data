@@ -1214,7 +1214,23 @@ A word is linked to an etymon only where a source names the connection, and
 `munda_batch_2026/links.tsv` lists every such link with its evidence. 116 records are the very
 words that Rau 2019 cites from Peterson and the archive; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
-Munda 1968. Everything else is unlinked.
+Munda 1968. The importers link nothing else; the next package does.
+
+`data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
+from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
+and Munda 1968, and `sets.tsv`, which says what each of its 1,184 sets stands for in Jambu: a
+Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry of
+`data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
+a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
+common. A word of a Kherwarian language may also match the word that a set cites from another one.
+Similar sound alone never links a word. 13,820 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them.
+
+260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
+entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
+proto-form. Two more entries are Proto-Kherwarian forms that SEAlang's copy of Munda 1968 lacks. The
+links stand in the etymology sidecars of the words' sources, and each cites its set. After a new Munda
+source has been built, `link.py` finds its links too; the package README says how.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
