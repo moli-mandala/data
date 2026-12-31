@@ -1037,8 +1037,9 @@ def test_the_studys_own_records_are_out_of_the_database():
     assert "nihprov-" not in (ROOT / "data/etymologies.csv").read_text(encoding="utf-8")
     redirects = dicts(ROOT / "data/other/form_aliases/20261231-nihali-provisional.csv")
     # Each of its 2,743 records leads on to a real word, but for eight that other languages use too and
-    # two whose word and meaning stayed the same: those keep their addresses.
-    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 2733
+    # two whose word and meaning stayed the same: those keep their addresses. One more redirect is for
+    # half a remark, "a)", that stood among the words.
+    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 2734
     assert len(origins().KEPT) == 8
     assert all(bool(row["Target_Source_Key"]) != bool(row["Target_ID"]) and row["Reason"] for row in redirects)
 
