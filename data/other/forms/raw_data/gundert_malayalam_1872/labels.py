@@ -30,6 +30,7 @@ USAGE = {
     "rev": "", "med": "", "gram": "", "gramm": "", "astrol": "", "astr": "", "astron": "", "math": "", "phil": "", "superst": "",
     "epist": "", "doc": "", "huntg": "", "prov": "", "Mantr": "", "Tantr": "",
 }
+USAGE |= {name.capitalize(): tag for name, tag in USAGE.items() if name in ("vu", "po", "obs", "obsol", "mod", "hon", "med", "math", "astr", "jud")}
 GRAMMAR = {
     "N. pr": "proper-noun", "Npr": "proper-noun", "VN": "noun", "CV": "caus", "denV": "", "den V": "", "defV": "", "freqV": "",
     "v. a": "tr", "a. v": "tr", "v. t": "tr", "v. n": "intr", "n. v": "intr", "v. i": "intr", "v. int": "intr", "v. tr": "tr",

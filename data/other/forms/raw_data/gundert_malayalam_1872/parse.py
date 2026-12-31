@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from english import adjectives
-from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, USE, WORK
+from labels import AUTHORITY, GRAMMATICAL, LANGUAGE, LANGUAGES, REGION, USAGE, USE, WORK
 from words import joined as rejoined, variant
 
 M = r"⟨[^⟩]*⟩"
@@ -42,6 +42,7 @@ FURTHER = re.compile(rf"\s*((?:(?:and|or|also|&|better|rather|often|commonly|usu
 UNMARKED = re.compile(r"\s*([^\s⟨⟩⟦⟧(.]+)[\s,]+(?=(?:a?[TMC]|T[eu]|S|Ar|P|H|5|4|Port|Tdbh|E)\b\.?,?\s)")
 
 
+BESIDE = re.compile(r"\.?\s*⟨([^⟩ .=',]+(?:, [^⟩ .=',]+)*)⟩(?!\s*(?:q\. ?v\.|[1-36-9]))")
 DONORS = {"Ar", "P", "H", "Hind", "Dakh", "Port", "Syr", "Turk", "Heb", "Hebr", "Dutch", "Fr", "Mahr", "Malay", "Beng", "Guz", "Pers"}
 
 
@@ -100,7 +101,8 @@ def label(text: str, i: int):
                           ("source", AUTHORITY), ("source", WORK)):
         match = pattern.match(text, i)
         if match:
-            return kind, " ".join(match.group(match.lastindex).replace(".", ". ").split()), match.end()
+            value = " ".join(match.group(match.lastindex).replace(".", ". ").split())
+            return kind, value.lower() if kind == "use" and value.lower() in USAGE else value, match.end()
     return None
 
 
@@ -194,7 +196,29 @@ def read(text: str, head: bool = False) -> Paragraph:
         p.roman.append(unmarked.group(1))
         j = unmarked.end(1) - 1
     p.senses = senses(text[zone(text, j + 1, p, True):])
+    if head and not p.refers and not any(sense.meaning or sense.refers for sense in p.senses):
+        at = capital(text, j + 1)                          # the meaning stands behind an example: ``⟨അ'ത്തെ തുടങ്ങി⟩ Bhr. Inward sacrifice``
+        late = senses(text[at:]) if at else []
+        if any(sense.meaning for sense in late):
+            p.senses = late
     return p
+
+
+def capital(text: str, start: int) -> int:
+    """Where the first English word with a capital letter stands outside brackets, or 0; examples are translated in small letters."""
+    i = start
+    while i < len(text):
+        if text[i] in "([" and bracket(text, i) > i:
+            i = bracket(text, i)
+        elif text[i] in "⟨⟦":
+            i = text.index("⟩" if text[i] == "⟨" else "⟧", i) + 1
+        elif re.match(r"[A-Z]", text[i]) and not re.match(r"[\w.]", text[i - 1]):
+            if re.match(r"(?:(?:To|An?|The) )?[A-Z]?[a-z]+\b(?!\.)", text[i:]) and not label(text, i) and not re.match(r"In\b|Kinds?\b", text[i:]):
+                return i
+            i += re.match(r"\S+", text[i:]).end()
+        else:
+            i += 1
+    return 0
 
 
 def further(inner: str) -> list[tuple[str, str]]:
@@ -220,6 +244,14 @@ def zone(text: str, i: int, p, opening: bool) -> int:
             j = text.index("⟧", i) + 1
             p.roman.append(text[i + 1:j - 1]) if opening else p.remarks.append(rest[:j - i])
             i, pending = j, ""
+            beside = BESIDE.match(text, i) if opening and p.forms else None
+            if beside and p.roman[-1] == "See":
+                p.roman.pop()
+                p.refers.append(("see", f"⟨{beside.group(1)}⟩"))
+                i = beside.end()
+            elif beside and beside.group(1)[0] == p.forms[0][0]:              # ``⟨എളന്ത⟩ ⟦eḷanδa,⟧ ⟨എളുന്ത⟩ A plank``
+                p.more += [("", word) for word in beside.group(1).split(", ")]
+                i = beside.end()
             continue
         if opening:
             five = re.match(r"([54])\.(?=\D)", rest) if not p.languages else None
@@ -250,6 +282,11 @@ def zone(text: str, i: int, p, opening: bool) -> int:
                             p.more.append((how + (" —" if word.strip()[0] in "—-" and "—" not in how else ""), word.strip(" —-") + ("—" if begins else "")))
                     i, pending = i + form.end() + (begins.end() if begins else 0), ""
                     continue
+            cognate = re.match(rf"({M})\s*,?\s*(?=[(A-Z1]|⟨)", rest) if p.languages and re.search(r"[A-Z][a-z]?\.\s*$", text[:i]) else None
+            if cognate and not re.search(r"[.=' ]", rejoined(cognate.group(1)).replace(", ", "")):       # ``T. M. ⟨ഇരഞ്ഞി⟩ C. Tu. Mimusops``
+                p.origin.append(f"{p.languages[-1]}. {cognate.group(1)}")
+                i += cognate.end()
+                continue
         if re.match(r"&\s?(?!⟨)|and (?=[A-Z][a-z]?\.)|—\s?(?=\(|v\. ?[an]\.|[an]\. ?v\.)", rest):
             i += re.match(r"&\s?|and |—\s?", rest).end()
             continue
@@ -454,7 +491,7 @@ def define(sense: Sense) -> None:
         voice = re.match(r"(?:a\. ?v|v\. ?a|n\. ?v|v\. ?n|v\. ?t|v\. ?i|v\. ?intens|v\. ?freq|a\. ?c)\b\.?(?:\s?(?:&|and)\s?(?:act|n)\.)?", text[i:]) if not re.search(r"\w$", out) else None
         if voice:                                          # ``to be spilled; v. a. to scatter``
             sense.labels.append(voice.group(0).strip("."))
-            out = out.rstrip(" (,") + ("; " if out.strip(" (,.;:") else "")
+            out = out.rstrip(" (,.;:—–") + ("; " if out.strip(" (,.;:—–") else "")
             i = skip(text, i + voice.end(), " .,;:")
             continue
         if found and found[0] == "grammar" and found[1] in ("part", "VN", "part. pass", "CV", "denV") and out.rstrip()[-1:] in ("", ".", ";", ","):
@@ -497,6 +534,7 @@ def languages(text: str, i: int, out: str, sense: Sense) -> tuple[int, str]:
         return j, out
     if {"M", "aM", "S", "Tdbh"} & set(names) or not before:
         sense.remarks.append(text[start:j].strip())
+        before = re.sub(r"[\s.,;:]*[—–]$", ";", before)
         return j, (before + ("; " if before[-1] not in ".,;:(" else " ") if before else "")
     end = re.match(r"[^⟨⟦.;—]*(?:[.;]\s*)?" if set(names) <= {"T", "aT", "C", "aC", "Te", "Tu"} else r"(?:\"[^\"]*\"|[^\s⟨⟦]*)[.,;]?\s*", rest).end()
     sense.remarks.append(text[start:j + end].strip())

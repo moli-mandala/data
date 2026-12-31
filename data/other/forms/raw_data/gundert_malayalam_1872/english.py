@@ -57,8 +57,8 @@ def adjectives(text: str) -> str:
 
 def expand(text: str) -> str:
     """Write out the abbreviations of a meaning."""
-    if re.match(r"a\. ", text):                            # ``a. creeper`` typed for ``a creeper``, or the first of a. … b. …
-        text = text[3:] if re.search(r"\bb\.\)? ", text) or re.match(r"a\. (?:adj\.|adv\.|to |an? |the |in |with)", text) else "a " + text[3:]
+    if re.match(r"[Aa]\. ", text):                         # ``a. creeper`` typed for ``a creeper``, or the first of a. … b. …
+        text = text[3:] if re.search(r"\bb\.\)? ", text) or re.match(r"[Aa]\. (?:adj\.|adv\.|to |an? |the |in |with)", text) else "a " + text[3:]
         text = re.sub(r"[\s,;.]*\b[bcde]\.\)? ", "; ", text)
     text = re.sub(r"(?:^|(?<=\s))a\.\) ?(?=.*\bb\.\) )", "", text)
     text = re.sub(r"[\s,;.]*(?<=[\s,;.])[bcde]\.\) ", "; ", text)
