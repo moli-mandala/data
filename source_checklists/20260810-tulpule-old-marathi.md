@@ -14,7 +14,7 @@
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
 - [x] 1. Establish the source and scope — source keys: tulpule1999; 4718 installed records
-- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/southworth_marathi.py, data/other/forms/raw_data/tulpule.py
+- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/southworth_marathi.py, data/other/forms/raw_data/tulpule.py, data/other/forms/raw_data/tulpule_citations.py
 - [x] 3. Plan the installed files and identifiers — 4718 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 4718}; blank forms 0
