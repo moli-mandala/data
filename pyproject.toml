@@ -23,7 +23,19 @@ dependencies = [
 package = false
 
 [dependency-groups]
-dev = ["pycldf==1.43.0", "pytest==8.4.1"]
+dev = [
+    # numpy and scipy are imported by tests/test_kamioka_lari.py through its OCR module.
+    "numpy==2.5.3",
+    "pycldf==1.43.0",
+    "pytest==8.4.1",
+    "scipy>=1.15",
+]
 plots = [
     "plotnine>=0.15.8",
 ]
+
+[tool.pytest.ini_options]
+# Source packages under data/other/forms/raw_data reuse test basenames (test_source.py,
+# test_installer.py, ...), which pytest's default import mode refuses to load together.
+addopts = ["--import-mode=importlib"]
+pythonpath = [".", "tests"]
