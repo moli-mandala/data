@@ -1923,23 +1923,24 @@ Rebuild with `make ingest SOURCE=20261231-pts-pali` (needs DSAL's saved pages). 
 
 ## Origins for the dictionaries added on 31 December 2026
 
-Seven dictionaries added on this day do not say to which entry of Turner's *Comparative Dictionary* (CDIAL)
+Eight dictionaries added on this day do not say to which entry of Turner's *Comparative Dictionary* (CDIAL)
 their words belong, so most of the words came in without an origin. Every such word was compared, by sound and
 meaning, with the headwords of CDIAL, with all words that already stood under them and with Platts's *Dictionary
-of Urdu, Classical Hindi, and English*, and the proposals were read source by source. 34,050 words now have an origin:
-28,256 of the *Dictionary of Bhakti*, 1,997 of Sen's Bengali, 1,361 of Turner's Nepali, 1,338 of Sircar's
-glossary, 601 of Raverty's Pashto, 331 of Macalister's Jaipuri and 166 of Maniku's Dhivehi. The rows are in the
-etymology sidecars.
+of Urdu, Classical Hindi, and English*, and the proposals were read source by source. 39,345 words now have an
+origin: 28,296 of the *Dictionary of Bhakti*, 5,249 of Singh's Panjabi, 1,999 of Sen's Bengali, 1,364 of
+Turner's Nepali, 1,339 of Sircar's glossary, 601 of Raverty's Pashto, 331 of Macalister's Jaipuri and 166 of
+Maniku's Dhivehi. The rows are in the etymology sidecars.
 
-A word is a loan from Sanskrit if the book says so, if it keeps a sound that the inherited words of its
-language have lost or changed, or if another dictionary marks the same word as a loan; `Notes` names the
-reason. Compounds are linked to each of their parts. 185 links of Sen's words were corrected: Turner's own entry
-for the Bengali word stands first, and Sen's etymon second where the two differ. Learned Sanskrit words that
-CDIAL lacks are still without an origin. See the [review](source_checklists/20261231-origins-review.md) for the
-method, the checks and what is open.
+A word is a loan from Sanskrit if the book says so, if it keeps a sound that the inherited words of its language
+have lost or changed, or if another dictionary marks the same word as a loan; `Notes` names the reason. In
+Panjabi, words of Hindi shape (`hāṛ` 'bone' beside `haḍḍ`) are loans from Hindi. Compounds are linked to each of
+their parts. 185 links of Sen's words were corrected: Turner's own entry for the Bengali word stands first, and
+Sen's etymon second where the two differ. Learned Sanskrit words that CDIAL lacks are still without an origin.
+See the [review](source_checklists/20261231-origins-review.md) for the method, the checks and what is open.
 
-The importers of Turner's Nepali and Raverty's Pashto write their sidecars themselves. They keep the rows that
-were added for other words, and an importer that does the same should use `etymology_assignments.with_later_rows`.
+The importers of Turner's Nepali, Raverty's Pashto and Singh's Panjabi write their sidecars themselves. They
+keep the rows that were added for other words, and an importer that does the same should use
+`etymology_assignments.with_later_rows`.
 
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 
