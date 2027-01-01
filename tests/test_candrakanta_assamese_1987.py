@@ -159,7 +159,7 @@ def test_tags_are_registered():
         assert tag in GENDER_TAGS | GRAMMATICAL_TAGS or re.fullmatch(r"loan:[A-Z][A-Za-z-]+", tag), tag
     assert all("loanword" in tags(line) for line in ROWS if "loan:" in line["Tags"])
     assert {tag: used[tag] for tag in ("loan:Sanskrit", "loan:Arabic", "loan:Persian", "loan:English", "loan:Hindi", "loan:Ahom")} == {
-        "loan:Sanskrit": 6541, "loan:Arabic": 448, "loan:Persian": 393, "loan:English": 298, "loan:Hindi": 268, "loan:Ahom": 52}
+        "loan:Sanskrit": 6542, "loan:Arabic": 448, "loan:Persian": 393, "loan:English": 298, "loan:Hindi": 268, "loan:Ahom": 52}
 
 
 def test_forms_are_the_transliteration_of_the_assamese_words():

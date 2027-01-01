@@ -152,10 +152,10 @@ says is not said of the spellings that stand only at the first.
 The first of these that applies decides (`link.py`):
 
 1. **CDIAL prints the same Assamese word** with a compatible meaning, or a spelling that sounds the
-   same. Its entry is taken over (2,675 words). The word is a loan if the bracket names a modern Indo-Aryan
+   same. Its entry is taken over (2,674 words). The word is a loan if the bracket names a modern Indo-Aryan
    language or if Turner's text calls it one. Where the bracket names Ahom or Persian, CDIAL's entry stays
    and a note gives the origin that this book sees.
-2. **The bracket names a Sanskrit word that is a headword of CDIAL** (2,698 words). The Assamese word
+2. **The bracket names a Sanskrit word that is a headword of CDIAL** (2,699 words). The Assamese word
    continues it if its consonants show the changes of the spoken language (*hasta* > *hāt*), and is a
    loan if it keeps them.
 3. **The bracket names another modern language.** The word is a loan. It hangs on that language's word
@@ -184,8 +184,8 @@ Where CDIAL lists such a word as inherited, CDIAL is followed (*thal* 'land', 13
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 3,124 |
-| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 2,740 |
+| under a CDIAL entry (`Parameter_ID`) | 3,123 |
+| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 2,741 |
 | in the etymology sidecar | 169 |
 | spelling or form of another row (`Variant_Of_Key`) | 2,805 |
 | derived from other words of the dictionary (`Derivation_Parent_Keys`) | 7,379 |

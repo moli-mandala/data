@@ -1118,9 +1118,7 @@ def main():
                 # WITHOUT a comma is a genuine multi-word head-word (e.g. "kaḥ punar"), kept whole.
                 headword = headword.split(",")[0].strip()
                 reformed = ""
-                if " " in headword:
-                    reformed = headword
-                elif "˚" not in headword:
+                if "˚" not in headword:
                     reformed = (
                         convertors["cdial"](headword.strip("-123456,;"), column="IPA")
                         .replace(" ", "")

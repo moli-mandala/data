@@ -401,7 +401,7 @@ def test_the_dictionary_self_reference_assignments_all_point_at_live_sub_entries
         if row["Etymon_ID"]
         and re.fullmatch(re.escape(row["Etymon_ID"]) + r"-\d+[a-z]*", row["Form_ID"])
     ]
-    assert len(self_refs) == 2599
+    assert len(self_refs) == 2594
     assert all(row["Form_ID"] in live for row in self_refs)
 
 
@@ -669,3 +669,30 @@ def test_a_respelled_word_keeps_its_id():
     # A list entry that names no generated word stops the build.
     with pytest.raises(ValueError, match="matches 0 generated rows"):
         assign_ids(after, registry, None, [{"Form_ID": mapping["0-10"], "Original": "accu", "Reason": ""}])
+
+
+def test_a_respelled_word_can_also_change_its_language_and_meaning():
+    def word(position, original, language, gloss):
+        return form(position, original, gloss=gloss) | {"Language_ID": language}
+
+    before = [
+        word("0-10", "kvṇɪ", "ktg", "elbow"), word("0-11", "kanṛu", "ktg", "ear"),
+        word("0-12", "ṛī", "H", "foal"),
+        word("0-20", "ghvṇḍɪ", "ktg", "doll"), word("0-30", "ghvṇḍɪ", "ktg", "doll"),
+    ]
+    mapping, registry = assign_ids(before, [])
+    respellings = [
+        {"Form_ID": mapping["0-10"], "Original": "kʊṇɪ", "Language_ID": "", "Gloss": "", "Reason": ""},
+        {"Form_ID": mapping["0-11"], "Original": "kanṛu", "Language_ID": "WPah", "Gloss": "", "Reason": ""},
+        {"Form_ID": mapping["0-12"], "Original": "ghoṛī", "Language_ID": "", "Gloss": "horse", "Reason": ""},
+        {"Form_ID": mapping["0-30"], "Original": "ghʊṇḍɪ", "Language_ID": "", "Gloss": "", "Reason": ""},
+        {"Form_ID": mapping["0-20"], "Original": "ghʊṇḍɪ", "Language_ID": "", "Gloss": "", "Reason": ""},
+    ]
+    after = [
+        word("0-9", "kʊṇɪ", "ktg", "elbow"), word("0-10", "kanṛu", "WPah", "ear"),
+        word("0-11", "ghoṛī", "H", "horse"),
+        word("0-18", "ghʊṇḍɪ", "ktg", "doll"), word("0-28", "ghʊṇḍɪ", "ktg", "doll"),
+    ]
+    remapped, registry = assign_ids(after, registry, None, respellings)
+    assert [remapped[new] for new in ("0-9", "0-10", "0-11", "0-18", "0-28")] == list(mapping.values())
+    assert assign_ids(after, registry, None, respellings)[0] == remapped

@@ -9,8 +9,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
+from data.cdial import corrections
 from infer_extensions import OUT_CSV
-from unify_cldf import loan_sources, section_flags
+from unify_cldf import lending_language, loan_sources, section_flags
 from utils import language_code
 
 CDIAL = Path(__file__).parents[1] / "data/cdial"
@@ -88,10 +89,11 @@ def test_examples_after_a_contrast_are_no_loans(loan_lists):
     assert take(loan_lists, "H. <i>a</i> (→ N. <i>b</i>: but S. <i>c</i>)")[1] == [("N. <i>b</i>", False, "")]
 
 
-def test_readings_must_fit_the_entry(loan_lists):
-    assert loan_lists.corrected("EP. <i>maknā</i>", [("EP. <i>", "P. <i>")]) == "P. <i>maknā</i>"
-    with pytest.raises(ValueError, match="stands 0 times"):
-        loan_lists.corrected("P. <i>maknā</i>", [("EP. <i>", "P. <i>")])
+def test_readings_must_fit_the_entry():
+    corrected, readings = corrections.corrected, [("loan-lists.csv", "EP. <i>", "P. <i>")]
+    assert corrected("EP. <i>maknā</i>", readings) == "P. <i>maknā</i>"
+    with pytest.raises(ValueError, match="loan-lists.csv: .* stands 0 times"):
+        corrected("P. <i>maknā</i>", readings)
     with (CDIAL / "loan-lists.csv").open(encoding="utf-8", newline="") as handle:
         table = list(csv.DictReader(handle))
     assert len(table) > 100
@@ -117,7 +119,8 @@ def test_each_loan_is_stored_once(rows):
 
 
 def test_every_section_label_names_one_lending_language(rows):
-    labels = {row[8].partition(":")[2] for row in rows if "→" in row[8]}
+    # 12772 has a heading of Turner's own with an arrow: ``Pre-IA. *ċvitra- … Kaf. c̣- → Ind. *ciṭṭa-``
+    labels = {row[8].partition(":")[2] for row in rows if "→" in row[8] and row[1] != "12772"}
     assert all(label.endswith((" →", " →?")) for label in labels)
     codes = set()
     for table, column in (("languages.csv", "ID"), ("dialects.csv", "Source_Language_ID")):
@@ -161,6 +164,12 @@ def test_a_loan_hangs_on_the_word_whose_note_lists_it():
     assert loan_sources(forms, {"Indo-Aryan", "Sh", "H", "N", "MIA"}, aliases) == {
         "1": "head", "2": "plain", "3": "gilgit", "4": "hindi-2", "5": "hindi-3", "6": "5",
     }
+
+
+def test_the_label_before_the_arrow_names_the_lender():
+    assert [lending_language(heading) for heading in ("H →", "WPah.poet →?", "Indo-Aryan →")] == ["H", "WPah.poet", "Indo-Aryan"]
+    # 12772: S. ciṭo, P. ciṭṭā 'white'
+    assert lending_language("Pre-IA. <i>*ċvitra</i>- &gt; <i>*ċritta</i>- &gt; Kaf. <i>c̣</i>- → Ind. <i>*ciṭṭa</i>-") == "Kaf"
 
 
 def test_a_doubted_loan_is_uncertain():

@@ -99,7 +99,7 @@ def test_counts():
     kinds = Counter(" of ".join(re.findall("[a-z]+", name.split(":", 3)[-1])[::-1]) if name.count(":") > 2 else "first" for name in BY_KEY)
     assert kinds == {"first": 63787, "head": 18494, "word": 958, "head of word": 110}
     assert {name: sum(bool(line[name]) for line in ROWS) for name in FIELDS} == {
-        "Language_ID": 83349, "Parameter_ID": 5726, "Form": 83349, "Gloss": 83349, "Native": 83349, "Phonemic": 0, "Notes": 222,
+        "Language_ID": 83349, "Parameter_ID": 5724, "Form": 83349, "Gloss": 83349, "Native": 83349, "Phonemic": 0, "Notes": 222,
         "Source": 83349, "Cognateset": 0, "Etymology": 46682, "Entry_Key": 83349, "Variant_Of_Key": 17819, "Borrowed_From_Key": 3347,
         "Derivation_Parent_Keys": 10909, "Tags": 82161}
 
@@ -357,7 +357,7 @@ def test_corrected_texts(place, wrong, right):
 
 def test_a_correction_must_find_its_text():
     fixes = read(PKG / "corrections.csv")
-    assert Counter(fix["Field"] for fix in fixes) == {"text": 802, "end": 37, "heads": 15, "join": 1}
+    assert Counter(fix["Field"] for fix in fixes) == {"text": 803, "end": 37, "heads": 15, "join": 1}
     assert all(fix["Old"] != fix["New"] for fix in fixes if fix["Field"] != "join")
     with pytest.raises(SystemExit, match="is not once in"):
         importer.article_texts([(1, 1, ["क"], "One."), (1, 2, ["ख"], "Two.")],

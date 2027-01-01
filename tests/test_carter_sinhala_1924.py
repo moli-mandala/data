@@ -270,7 +270,7 @@ def test_the_link_stands_on_the_word_that_turner_quotes(installed, audit):
             quoted = {C.spelling(c["form"]) for c in x["candidates"] if c["parameter"] == x["parameter"] and "form" in c}
             if C.spelling(form[f"carter1924:p{x['page']}:e{x['entry']}"]) not in quoted:
                 other.add(f"{x['page']}:{x['entry']}")
-    assert other == {"38:43"}  # anū 'ninety', which Turner quotes as anūva
+    assert other == {"38:43", "339:14"}  # anū 'ninety' and the prefix nu, which Turner quotes as anūva and no
 
 
 def test_a_loan_in_turners_table_has_to_be_listed(tmp_path, monkeypatch):
