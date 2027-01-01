@@ -738,6 +738,7 @@ page,entry,paragraph,field,value,reason
 82,11,1,parent,none,
 82,11,1,verb,yes,
 82,15,0,gloss,Telugu,
+82,16,1,gloss,daily meals given to Brahmans at the Malabar temples,the region sign belongs to the sentence
 82,16,1,headword,=,a phrase with a meaning of its own
 82,16,1,where,none,the label is a word of the sentence
 82,20,0,apart,ആപത്തി,
@@ -916,6 +917,7 @@ page,entry,paragraph,field,value,reason
 102,6,1,gloss,=,
 102,6,1,same,103:5,
 102,6,1,variant,yes,
+102,8,0,gloss,"the middle caste of shepherds and cowherds, rather foreigners in Malabar",the region sign belongs to the sentence
 103,1,0,gloss,"1. to hit against, press against 2. to fall out, quarrel, compete 3. to converse",
 103,5,0,gloss,"1. Taurus 2. the 2nd month, May–June",
 103,5,1,gloss,"beginning of the monsoon, general armistice till the 10th of Tulām",the meaning stops in front of a Malayalam word
@@ -964,8 +966,8 @@ page,entry,paragraph,field,value,reason
 107,9,3,headword,none,an inflected form or a phrase
 107,10,1,gloss,"""Indra's net"", sorcery, superior juggling",
 107,10,2,gloss,rainbow,
-107,10,5,gloss,"Cissus pedata, used for sōmavaḷḷi",
-107,10,5,where,used in Malabar for <i>sōmavaḷḷi</i>,what the label belongs to
+107,10,5,gloss,"Cissus pedata, used in Malabar for sōmavaḷḷi",the region sign belongs to the sentence
+107,10,5,where,none,the label is a word of the sentence
 107,10,6,headword,none,an inflected form or a phrase
 107,10,7,gloss,"1. male power, semen 2. organ, sense",
 107,11,0,also,-ഉൽകണ്ഠയാകിയൊരിന്ധനം,
@@ -1117,6 +1119,7 @@ page,entry,paragraph,field,value,reason
 120,4,6,note,none,
 120,4,10,gloss,1. to be in labour 2. to do the work of a midwife (vēṟṟi),
 121,1,1,gloss,1. northeast 2. an angle in geometry,
+121,1,4,parent,121:1:0,"ruler, not from īśita 'supremacy'"
 121,1,5,gloss 2,"lord, God (often as an interjection)",
 121,1,5,gloss 3,Siva,
 121,1,6,gloss,by God's favour,
@@ -1176,6 +1179,7 @@ page,entry,paragraph,field,value,reason
 125,1,1,gloss,=,
 125,1,1,same,124:1,
 125,1,1,variant,yes,
+125,1,2,gloss,"1. to break in pieces; to breach, as a fort 3. to castrate",the meaning goes on behind the quotation
 125,2,0,gloss,the body,the meaning of the word that it is equated with
 125,4,0,gloss,"to have on, wear",
 125,4,3,parent 1,125:4:3,
@@ -1320,7 +1324,10 @@ page,entry,paragraph,field,value,reason
 142,1,3,headword,ഉറകൂടുക|ഉറതിരിക|ഉറപിടിക്ക,
 142,1,4,headword,none,an inflected form or a phrase
 142,3,0,gloss,to sleep,
+142,4,0,parent,142:4:1,
 142,4,1,parent,none,
+142,4,2,parent,142:4:1,
+142,4,3,parent,142:4:1,
 142,5,0,gloss,"nearness, relationship",
 142,5,1,parent,142:4:1,the book: from uṟal
 143,1,1,gloss,a venomous spider,
@@ -1619,6 +1626,7 @@ page,entry,paragraph,field,value,reason
 173,5,1,parent,173:5:0:run:2,aiśvarya + -vant
 173,9,0,headword,none,letter of the alphabet
 173,9,1,gloss,oh!,
+174,1,0,parent 2,174:1:0,
 174,1,4,gloss,"equal, consistent, agreeable, right",
 174,1,12,parent,174:1:0,
 174,1,16,gloss 1,"equality, harmony; alike; double",
@@ -1922,6 +1930,7 @@ page,entry,paragraph,field,value,reason
 202,5,1,gloss 3,"to ooze through, as oil",the meaning stands behind an example
 202,6,0,gloss,younger,
 202,7,0,gloss,"1. to sound, low as oxen 2. to burn as charcoal 3. rancidity 4. to draw a bow",
+203,1,7,parent,203:1:1,
 203,6,0,gloss,"asbestus, used medicinally in fluxes",
 203,6,0,note,none,
 203,7,3,gloss,"fields which annually yield one crop, in September",the rest translates an example
@@ -2102,6 +2111,7 @@ page,entry,paragraph,field,value,reason
 217,5,0,gloss,"1. a mark as of small-pox; scar; mole 2. stag, buck",
 217,6,0,gloss,"1. a particle, especially 1/16 of the moon's diameter; a division of time, 8 seconds 2. art, science",
 217,7,2,gloss,a network for suspending pots,the meaning of the word that it is equated with
+217,12,0,parent 1,859:3:0,
 218,1,0,gloss,1. to get confused 2. to quarrel 3. to anoint the body with perfumes,the printed meaning leans on the words around it
 218,7,6,apart,കലശോദധി,
 218,9,0,gloss,to quarrel,
@@ -2147,6 +2157,7 @@ page,entry,paragraph,field,value,reason
 222,12,1,variant,yes,
 223,2,4,gloss,"to gargle, swallow",
 223,2,4,headword,കവിളുക|കവിൾകൊള്ളുക,
+223,2,4,parent 1,399:1:0,a kind of cōḷam
 223,2,6,base 1,none,
 223,3,2,gloss,=,
 223,3,2,same,205:9,
@@ -2811,6 +2822,7 @@ page,entry,paragraph,field,value,reason
 298,1,8,parent,297:1:0,
 298,1,9,parent,297:1:0,
 298,1,12,parent,297:1:0,
+298,1,15,parent 1,297:1:0,"kai 'hand', not kaikka 'to be bitter'"
 298,1,16,parent,297:1:0,
 298,1,17,parent,297:1:0,
 298,1,20,gloss,"to receive, take charge of; to obtain, acknowledge; to assume, possess; to agree to, to mind",
@@ -2930,12 +2942,13 @@ page,entry,paragraph,field,value,reason
 308,1,1,gloss,"1. horned, male of cattle; a sword-fish; an insect that bores through books and clothes 2. what is hornlike, projecting; a bank in water; a valiant, arrogant person",
 308,1,2,apart,കൊമ്പിച്ചി,
 308,1,2,gloss,a cow,
+308,3,0,parent 1,308:4:0,from koyka 'to reap'
 308,4,3,gloss,to get reaped,the printed meaning leans on the words around it
 308,7,0,verb,yes,
 308,7,2,gloss,"cord, rope; whip, scourge",
 308,9,0,gloss,nibbling,
 308,10,0,gloss,"1. tongs of a crab, mandibles; hard words 2. a deadly kind of apasmāram or fit",
-308,11,0,gloss,"a bunch of things, assemblage; fry, spawn",
+308,11,0,gloss,"a bunch of things, assemblage","""fry, spawn"" is the meaning of mīnkoṟumpu"
 309,1,0,gloss,"victory, royalty, power",
 309,4,2,gloss,a woman of the blacksmith caste,the meaning of the word that it is equated with
 309,5,0,gloss,"1. Quilon, former emporium of trade 2. the date of its foundation (A.D. 824/5), an era 3. a year",
@@ -3370,6 +3383,7 @@ page,entry,paragraph,field,value,reason
 354,10,2,gloss,"to adjust a quarrel; (of seconds) to part combatants, to prevent fighting",
 354,10,2,headword,ചാതിക്കാരം പിടിക്ക|ചാതിക്കാരം ഏല്ക്ക,
 354,10,3,headword,ചാതിക്ക,
+354,10,3,note,= <i>jātikka</i>,"the book prints only the first letters, jā—"
 354,12,0,gloss 2,anniversary of a funeral ceremony,
 354,13,0,gloss,"1. a demon, goblin 2. name of men 3. cock",
 354,15,0,gloss 3,"(plural) two very unlucky times, chiefly for sowing, in astrology",the meaning stands behind an example
@@ -3380,6 +3394,11 @@ page,entry,paragraph,field,value,reason
 354,28,0,headword,none,explained in the article of the word itself
 354,29,0,loan,S,
 354,30,1,gloss,a beautiful woman,the meaning of the word that it is equated with
+354,31,0,gloss,a forester woman,"f. of ciṅkan; ""a play"" is ciṅkikkaḷi"
+354,31,0,headword,ചിങ്കി,ciṅkikkaḷi is another word with its own meaning
+354,31,0,note,feminine of <i>ciṅkan</i>,the bracket says so
+354,31,0,parent,354:31:0:1,the feminine of ciṅkan
+354,31,0,parent 1,none,the feminine is made from it
 354,32,0,headword,ചിങ്കു|ശിങ്കു,
 354,33,4,gloss,Ceylon,the meaning of the word that it is equated with
 354,33,4,headword,ചിങ്ങളം|ചിങ്കളം,
@@ -3535,6 +3554,7 @@ page,entry,paragraph,field,value,reason
 369,3,4,variant,yes,
 369,3,5,gloss,name of a woman,
 369,5,1,gloss,devotee's cloth of rags or bark,
+369,6,2,parent 1,369:6:0,"the rice of cīrakaccampāvu, not of cīram 'rag'"
 369,7,0,gloss,Seringapatam,the meaning of the word that it is equated with
 370,1,3,gloss 3,a worthless thing,the meaning stands behind an example
 370,2,0,gloss,"cloth, especially bag; the maw of animals",
@@ -3553,6 +3573,7 @@ page,entry,paragraph,field,value,reason
 370,13,0,where,"in North Malabar <i>cukkānam</i> ‘dregs, lees’",what the label belongs to
 370,13,1,gloss,"helm, rudder; paddle",
 370,13,2,parent 1,370:13:1,made from cukkān
+371,5,1,gloss,"to keep watch on a burning-ground, 40 days after a death in Rājas' families","""such"" refers to the headword"
 371,6,0,gloss,"1. to burn, to be hot, to feel hot 2. to burn; to make hot; to toast, roast, bake, boil",
 371,9,0,gloss,"1. speck 2. variegated surface, soft down as on young palm leaves; scales of fish; a kind of cloth 3. blotch, scab, spots on the skin, yellow or dark; scurf",
 371,9,0,note,2: ‘scales of fish’: North Malabar,the book counts from the second meaning on
@@ -4005,7 +4026,7 @@ page,entry,paragraph,field,value,reason
 418,10,0,gloss,1. they themselves 2. you 3. honorary title of Head-Brahmans; a distinction of Sūdras; the Muhammadan high-priest at Ponnāni; head-priest in each mosque,
 419,1,1,gloss,"1. carpenter's work 2. one day's work of a builder, mason 3. past of takkuka",
 419,1,5,parent 1,419:1:1,made from taccu
-419,1,8,gloss,"modern popular romances of poets, chiefly about Taccōḷi Otēnan (in Caḍattuvanāḍu)",
+419,1,8,gloss,"modern popular romances of North Malabar poets, chiefly about Taccōḷi Otēnan (in Caḍattuvanāḍu)",the region sign belongs to the sentence
 419,1,8,where,none,the label is a word of the sentence
 420,1,0,gloss 5,(with valikka) to harrow (North Malabar),the meaning stands behind an example
 420,1,7,gloss,"1. to be obstructed; to be caught, entangled 2. to step between; to help, to give satisfaction 3. to stop",
@@ -4100,6 +4121,7 @@ page,entry,paragraph,field,value,reason
 431,1,16,gloss,to be like; to be favorable; to come right,
 431,1,18,headword,=,a phrase with a meaning of its own
 432,1,1,parent,432:1:0,
+432,3,3,gloss,the highest Tantri in South Malabar,the region sign belongs to the sentence
 432,3,4,gloss,1. pushing through; a boat 2. the sun,
 432,7,0,gloss,1. tremulous; shaking 2. clear,
 432,9,0,gloss,"1. grit, granule, sand 2. bit; bubble in water, as from a sinking stone 3. rough, uncultivated 4. astounding",
@@ -4176,6 +4198,7 @@ page,entry,paragraph,field,value,reason
 441,5,0,gloss,"1. to shoot; to sprout, as posts planted; to ripen, as a plantain bunch 2. to thrive",
 441,6,0,parent 1,none,
 441,9,0,gloss,"spirituous liquor, arrack",
+441,9,0,variant 1,441:9:0,
 441,10,0,gloss,"witness, proof",the meaning of the word that it is equated with
 441,10,1,gloss,a bolt; in Cochin a horizontal bolt attached to a door-post,the printed meaning leans on the words around it
 442,2,1,gloss,to abuse,the printed meaning leans on the words around it
@@ -4198,6 +4221,7 @@ page,entry,paragraph,field,value,reason
 444,4,0,gloss,gleaning after reaping or cropping,
 444,5,0,gloss,"1. opportunity 2. a measure 3. vile, worthless",
 444,5,0,note,1: = <i>tākku</i> (sense 2); 3: = <i>tāḻppu</i>,
+444,5,0,parent 3,449:2:0,from tāḻuka 'to sink'
 444,9,1,apart,താമസശീലൻ,
 444,10,0,loan,S,
 445,3,0,gloss,"1. mother; wet-nurse 2. the handle of a spade, hatchet 3. name of women",
@@ -4340,6 +4364,7 @@ page,entry,paragraph,field,value,reason
 460,9,0,gloss,=,
 460,9,0,same,451:1:5,
 460,9,0,variant,yes,
+461,1,5,gloss,"to prevent the fire from spreading, when the grass on the ground is burnt","""such fire"" refers to the word before"
 461,1,21,headword,തീപ്പിടിക്ക,
 461,1,26,parent,461:1:0,
 461,1,27,parent,461:1:0,
@@ -4527,9 +4552,10 @@ page,entry,paragraph,field,value,reason
 480,10,2,gloss,"quickly, suddenly",= terikkanē
 480,11,0,gloss 2,to be benumbed; to curdle,the meaning stands behind an example
 480,11,0,gloss 3,to close with the enemy; to show fight,the meaning stands behind an example
+480,11,0,parent 1,480:11:0,
 482,1,0,gloss,"1. a slip, stumble, mistake 2. something aside or out of order; failing to pay the whole amount; a balance due 3. throwing stones, fillipping marbles",
 482,1,1,gloss,"1. to slip, fail, mistake, err 2. to be asunder or aside 3. to shoot with a cross-bow",
-482,1,5,gloss,"1. to make to slip or err 2. to get out of the way, remove, deliver; to balk 3. to shoot or throw with a bow",the printed meaning leans on the words around it
+482,1,5,gloss,"1. to make to slip or err; to corrupt, seduce, deceive 2. to get out of the way, remove, deliver; to balk 3. to shoot or throw with a bow",the meaning goes on behind the quotation
 482,3,0,gloss 2,a little; a moment,the meaning stands behind an example
 482,4,0,gloss,to glitter,the meaning of the word that it is equated with
 482,4,0,note,none,
@@ -4547,6 +4573,7 @@ page,entry,paragraph,field,value,reason
 484,1,3,gloss,"sour belching, caused by an evil eye",
 484,1,3,headword,പുളിന്തേക്കു|പുളിന്തേക്കൽ,
 484,1,3,labels,No,
+484,1,3,parent,484:1:0,
 484,1,4,gloss,"1. to rub, smear; to white-wash, paint 2. to clean, polish, sharpen",
 484,1,7,gloss,to prescribe and apply liniments; to get white-washed,
 484,5,0,gloss,"1. to seek; to pursue, hunt 2. to pray 3. to acquire",
@@ -4571,14 +4598,16 @@ page,entry,paragraph,field,value,reason
 486,6,1,gloss,"to use, as medicine",
 487,1,0,where,colloquially <i>tēviṭiyāḷ</i>,in the phrase tēviṭiyā(ḷ) makan
 487,1,1,gloss,a pine; Erythroxylon sideroxylon,
-487,1,2,parent,486:6:0,
-487,1,3,parent,486:6:0,
-487,1,5,parent,486:6:0,
+487,1,1,parent,512:3:7,
+487,1,2,parent,512:3:0,
+487,1,3,parent,512:3:0,
+487,1,5,parent,512:3:0,
+487,1,6,parent,512:3:0,
 487,1,8,gloss,=,
 487,1,8,same,487:1,
 487,1,8,variant,yes,
 487,1,9,gloss,a small harmless snake,
-487,1,9,parent,486:6:0,
+487,1,9,parent,487:1:9:1,
 487,1,9,parent 1,512:6:0,dēvi
 487,1,9,without,No,
 487,1,10,parent,486:6:0,
@@ -4682,6 +4711,7 @@ page,entry,paragraph,field,value,reason
 498,2,0,gloss,"dexterous, clever",
 498,2,5,apart,ദക്ഷിണാപദം|ദക്ഷിണാപഥം,
 498,2,6,gloss,people of the south,the meaning of the word that it is equated with
+498,2,8,parent,498:2:3,
 499,1,0,gloss,"1. a stick, staff; a handle 2. a measure of 96 viral (4 kōl); a very high measure 3. using one's power, one of the 4 means 4. an army, column 5. punishment; fine, penalty 6. hard labour; difficulty 7. any disease, even slight illness",
 499,1,1,gloss,the famous jungle in the Deccan,
 499,1,15,gloss,"hard work and its result, expertness; gymnastic exercise",
@@ -5427,7 +5457,7 @@ page,entry,paragraph,field,value,reason
 585,5,0,parent 1,116:1:0,
 585,5,0,parent 2,279:6:0,from kuḻampu 'thickened fluid'
 585,5,0,parent 3,279:6:0,from kuḻampu 'thickened fluid'
-585,5,0,where,in North Malabar <i>poṅṅu</i>,what the label belongs to
+585,5,0,where,"2: Travancore, in North Malabar <i>poṅṅu</i>",what the labels belong to
 585,7,0,gloss,"1. a snap with the thumb and middle finger 2. a moment, ¼ mātra 3. (figuratively) a knack",
 585,10,0,gloss,"the gums (of infants before teething, or of old people)",
 586,1,0,headword,none,an inflected form or a phrase
@@ -5527,7 +5557,7 @@ page,entry,paragraph,field,value,reason
 597,1,0,gloss,"to spread, as fire, plants, odour; to creep, climb",
 597,1,4,gloss,none,
 597,8,1,gloss,large leather vessel for oil,
-598,1,0,gloss,"1. a step, stair, especially threshold 2. a bench, plank in a boat, a sill of a door or window 3. degree, measure, especially of rice; weight of gold; regular allowance 4. at the rate of; according to",
+598,1,0,gloss,"1. a step, stair, especially threshold; (in Palghat) any door of a compound or yard 2. a bench, plank in a boat, a sill of a door or window 3. degree, measure, especially of rice; weight of gold; regular allowance 4. at the rate of; according to",the meaning goes on behind the quotations
 598,1,0,where,none,the label is a word of the sentence
 598,1,4,gloss,half of the amount,
 598,1,4,headword,പടിപ്പാതി,
@@ -5573,6 +5603,8 @@ page,entry,paragraph,field,value,reason
 604,3,0,gloss,"to worship, salute; to acknowledge superiority",
 604,5,4,headword,none,an inflected form or a phrase
 604,6,4,headword,none,explained in the article of the word itself
+604,6,7,gloss,1. the hereditary secretary of State in Travancore 2. a Gumasten of the pravr̥ttikkāran,the region sign belongs to the sentence
+604,6,7,where,none,the label is a word of the sentence
 604,7,0,gloss,name of a certain Sūdra tribe,
 604,9,0,gloss,a feast,
 605,2,0,gloss 3,a doctor,the meaning stands behind an example
@@ -5605,6 +5637,7 @@ page,entry,paragraph,field,value,reason
 607,2,4,headword,പതിന്മൂന്നു,
 607,2,5,gloss,"ten, in multiplication",
 607,3,1,verb,yes,
+607,8,0,gloss,"to be soft, tender, moderate, pliable","""only M."" says that the word is found in Malayalam alone"
 607,9,0,gloss,(with pataykka) to bubble up,
 608,2,0,gloss,"a patacoon, Europe coin",
 608,3,0,gloss,"a large chest to keep rice, treasure; a granary",
@@ -5657,6 +5690,7 @@ page,entry,paragraph,field,value,reason
 613,7,10,headword,=,a phrase with a meaning of its own
 613,8,0,gloss,"a thin, crisp cake of uḻunnu",
 613,8,0,loan,S,
+614,1,1,gloss,a river in Orissa; a river in Travancore; especially Hampe near Tungabhadra,the region sign belongs to the sentence
 614,1,1,where,none,the label is a word of the sentence
 614,2,0,gloss,a top for play made of aṭakka and wood,
 614,4,0,gloss,"gum, resin",the next word of the paragraph has senses of its own
@@ -5702,6 +5736,7 @@ page,entry,paragraph,field,value,reason
 620,1,4,gloss,"1. breath, life 2. name of women",
 620,1,4,variant,yes,
 620,1,4,without,fem|N. pr,the label is in the meaning
+620,1,9,parent,615:9:0,
 620,1,14,gloss,desertion; (of land) escheated to Government,
 620,3,0,gloss,"1. way, manner 2. a horse 3. (in parinūlppuṭava) cotton",
 620,4,0,literal,none,
@@ -5804,6 +5839,8 @@ page,entry,paragraph,field,value,reason
 631,3,0,note,perhaps = <i>palaka</i>,
 631,4,0,gloss,"1. a weight, generally of 10 rupees or ½ rātel 2. flesh 3. fruit",
 631,6,3,gloss,to begin to dawn,
+631,7,0,gloss,"cakes, sweetmeats; any slight repast","""esp."" belongs to the Malayalam word behind it"
+631,7,0,note,especially <i>neyyappam</i>,"""esp."" belongs to the Malayalam word behind it"
 632,1,0,gloss,"flight, running away",
 632,4,1,gloss,Butea frondosa,the meaning of the word that it is equated with
 632,7,2,headword,=,a phrase with a meaning of its own
@@ -6044,6 +6081,7 @@ page,entry,paragraph,field,value,reason
 665,1,2,parent,664:8:0,
 665,1,3,parent,665:1:0,
 665,3,2,gloss,other,
+665,4,1,parent 1,665:4:0,
 665,4,3,gloss,1. birth 2. what is born 3. that with which one is born; disposition; bodily marks,
 666,1,2,parent,666:1:0,
 666,2,0,gloss 3,name of women,the meaning stands behind an example
@@ -6140,6 +6178,7 @@ page,entry,paragraph,field,value,reason
 676,1,18,where,none,the label is a word of the sentence
 676,1,20,gloss,name of a Sūdra subdivision,
 676,1,22,headword,none,an inflected form or a phrase
+676,2,4,parent 1,676:2:4,"the local name of putrañjīvi, not from putu 'new'"
 676,2,4,without,So,the label belongs to puttiraññi
 676,2,11,gloss,for children's sake,
 676,3,1,gloss,1. to put on 2. to copulate 3. to undertake,
@@ -6412,6 +6451,7 @@ page,entry,paragraph,field,value,reason
 706,1,7,gloss,"instead of, for",
 706,1,10,without,mod,the label belongs to pērīsta
 706,3,1,gloss,"a carrier, as the possessor of a bullock with two water-bags",
+706,8,0,gloss,a leader; the first minister of the Mahrattas,the meaning goes on behind the quotation
 706,10,0,gloss,a foreman; title of the 4 collectors over the 4 provinces of Travancore and of 1 in Cochin; in Malabar a revenue or police-officer,
 706,11,0,gloss,"a basket of reeds (in Palghat of bamboo-slips, in North Malabar of eḻuttōla)",
 706,11,0,where,none,the label is a word of the sentence
@@ -6992,7 +7032,9 @@ page,entry,paragraph,field,value,reason
 779,3,0,gloss,1. the earth 2. a disk,
 779,3,0,note,1: = <i>maṇtalam</i>; 2: = <i>maṇḍalam</i>,
 779,4,0,gloss 3,to be seated on the heels,the meaning stands behind an example
+779,6,1,gloss,"1. a Tahsildar's Katchēri in Travancore 2. a Taluk, with about 12 pravr̥tti",the region sign belongs to the sentence
 779,6,1,headword,=,a phrase with a meaning of its own
+779,6,1,where,none,the label is a word of the sentence
 779,7,0,gloss,"cream; canji, froth",
 779,8,0,gloss,"1. a disk, circle; province, empire; troop 2. a period of 40 days",
 780,2,3,gloss,"1. earthy, stupid 2. a small alligator 3. an inferior plantain kind",
@@ -7086,6 +7128,7 @@ page,entry,paragraph,field,value,reason
 791,1,10,gloss,"a tree, Vitex alata? Vangueria spinosa?",
 791,1,14,gloss,Odianthum melanoleucum (?),
 791,2,0,gloss,Mysore,
+791,2,1,gloss,the king of Mysore,"M. stands for the headword of the article, Mysore"
 791,4,1,gloss,name of a king of North Malabar who introduced Brahmans in Tauḷawa,
 791,5,0,gloss,centre,
 791,8,0,gloss,Mahe,
@@ -7206,6 +7249,9 @@ page,entry,paragraph,field,value,reason
 804,9,1,gloss,name of a woman,
 804,10,0,gloss,slate-stone; soap-stone used for making vessels,
 804,10,1,gloss,a ceremony after kuṭṭiyūṇ,
+804,11,0,gloss,=,
+804,11,0,same,804:8:1,
+804,11,0,variant,yes,
 805,1,2,gloss,name of women,
 805,2,0,gloss,belonging to Magadha,
 805,3,0,gloss 2,the month Kumbham,the meaning stops in front of a Malayalam word
@@ -7288,6 +7334,7 @@ page,entry,paragraph,field,value,reason
 812,7,0,gloss,"1. a change; the measure of a man with extended arms (across the chest), a fathom 2. plural of persons 3. lord",
 812,8,0,loan,S,
 813,1,1,parent,none,
+813,2,0,gloss,1. the sun 2. the king of Travancore,the region sign belongs to the sentence
 813,2,0,where,none,the label is a word of the sentence
 813,7,0,gloss,a spider-web,
 813,8,0,gloss 2,the chest,the meaning stops in front of a Malayalam word
@@ -7317,9 +7364,11 @@ page,entry,paragraph,field,value,reason
 816,2,1,parent,none,
 816,2,2,parent,none,
 816,3,0,gloss,1. a mango tree 2. flour,
-816,4,1,gloss,the gall-nut,see മാചി
+816,4,1,gloss,=,"""see māca—"": the same word as māci and mācu"
 816,4,1,headword,മാശി,
-816,4,1,note,see <i>māci</i>,the reference is printed short
+816,4,1,same,805:6,"""see māca—"""
+816,4,1,variant,yes,"""see māca—"""
+816,4,1,variant 1,805:7,"""see māca—"""
 816,5,0,gloss,a kidney-bean; weight of 5 to 8 kunni,
 816,5,1,parent,816:5:0,māṣa + -ka
 816,6,6,gloss 2,a monthly ceremony for deceased ancestors; a ceremony performed 80 days after a relation's death,
@@ -7426,6 +7475,7 @@ page,entry,paragraph,field,value,reason
 825,2,7,parent,823:4:0,
 825,2,8,gloss,a meeting of three ways,the meaning of the word that it is equated with
 825,2,8,parent,823:4:0,
+825,3,1,base 1,825:3:1,
 825,3,3,gloss,a means of liberation,the meaning of the word that it is equated with
 827,1,0,gloss,"1. the face, front 2. the mouth; opening; entrance; means 3. aspect, view 4. direction 5. division of country 6. (in compounds) beginning with, and so forth",
 827,1,3,gloss,in the presence of,
@@ -7532,6 +7582,7 @@ page,entry,paragraph,field,value,reason
 838,8,1,gloss,none,
 838,9,1,gloss 2,the author of the Murāri Nāṭaka,the meaning stands behind an example
 839,1,0,gloss,Erythrina indica,
+839,1,1,gloss,"a fief under Kōlattiri, holding the southern kāriṣam",the last word is printed in Malayalam
 839,3,1,gloss,"(of oysters, barnacles, etc.) to adhere to rocks, timber, vessels (foul bottom)",
 839,3,1,headword,മുരുകെട്ടുക|മുരുപിടിക്ക,
 839,3,2,gloss,Subrahmaṇya; a man's name among the Nāyars,
@@ -7769,6 +7820,7 @@ page,entry,paragraph,field,value,reason
 866,1,0,note,none,
 866,1,0,note 1,2: = <i>mukti</i>; 4: Nasrani,
 866,1,0,own,0,the numbered senses here belong to another word
+866,1,0,parent 2,866:1:0:1,
 866,1,1,gloss,one who desires final emancipation,the meaning of the word that it is equated with
 866,1,1,headword,മോക്ഷകാമി,
 866,1,1,parent,866:1:0:run:1,mōkṣa + kāmin
@@ -7780,6 +7832,7 @@ page,entry,paragraph,field,value,reason
 866,1,7,gloss,bliss-bestowing,
 866,1,7,parent,866:1:0:run:1,mōkṣa + sādhana
 866,1,8,parent,866:1:0:run:1,mōkṣa + artha
+866,1,9,base 1,866:1:0:1,
 866,5,1,note,"= <i>mūñcuka</i>, <i>mōkuka</i>",the reference is printed short
 866,6,1,parent,none,
 866,9,1,gloss,a term of abuse,
@@ -7789,6 +7842,7 @@ page,entry,paragraph,field,value,reason
 867,3,3,headword,none,an inflected form or a phrase
 867,3,5,gloss,none,
 867,4,0,gloss,"1. the face; the snout 2. a brass ewer to draw water, water vessel of kings",
+867,4,2,parent,853:1:33,
 867,4,3,gloss,=,
 867,4,3,same,823:9:1,
 867,4,3,variant,yes,
@@ -7897,7 +7951,9 @@ page,entry,paragraph,field,value,reason
 877,3,0,gloss,1. dyed; red 2. attached 3. blood,
 878,1,0,gloss,"1. preserving, protection 2. remedy; cure; salvation as through an incarnation 3. an amulet, charm; ashes rubbed on the forehead 4. (imperative) save!",
 878,1,2,gloss,"protection, preservation; government",
+878,1,3,gloss,salvation (in modern Christian use),"the remark ""mod. Christ."" written out"
 878,1,3,loan,S,
+878,1,3,where,none,the label is a word of the sentence
 878,1,9,gloss,"the regent of old Kēraḷa, chosen by Brahman representatives for 3 to 12 years; the 18 headmen of the armed Brahmans",
 878,1,10,gloss,"income of state, taxes",the meaning of the word that it is equated with
 878,1,18,gloss,"salvation, eternal bliss",
@@ -7943,6 +7999,8 @@ page,entry,paragraph,field,value,reason
 884,2,0,gloss,"1. a line, row 2. contented, agreed",
 884,2,0,loan,S Ar,
 884,2,4,parent,884:2:0,rāji 'a line'
+884,2,8,parent,884:2:7,
+884,2,9,parent,884:2:7,
 884,2,10,headword,=,a phrase with a meaning of its own
 884,2,11,gloss,a queen,
 884,5,0,gloss,"1. name of a woman, Kr̥ṣṇa's beloved 2. a lunar asterism",
@@ -8043,6 +8101,7 @@ page,entry,paragraph,field,value,reason
 891,11,5,gloss,none,
 891,11,5,headword,ലജ്ജിതത്വം,
 891,15,0,gloss,Latin,the meaning of the word that it is equated with
+891,17,0,gloss,Muhammadan colonists on the southern Tamil coast; also Muhammadan weavers,the region sign belongs to the sentence
 891,17,0,where,none,the label is a word of the sentence
 892,3,4,gloss,suspended,
 892,3,5,gloss,"pot-bellied; Gaṇapati, Siva; a glutton",
@@ -8117,6 +8176,7 @@ page,entry,paragraph,field,value,reason
 900,4,4,gloss,a weapon of the old Kēraḷa Brahmans,
 900,5,5,gloss,"sly, roguish",
 900,5,5,headword,വഞ്ചിതം,
+900,6,4,gloss,a peak in the southern Ghats,the region sign belongs to the sentence
 900,6,4,where,none,the label is a word of the sentence
 900,6,8,gloss,a large cooking vessel in palaces,
 900,6,8,headword,വഞ്ചരക്കു,
@@ -8224,6 +8284,7 @@ page,entry,paragraph,field,value,reason
 909,2,14,gloss,backwards,
 909,2,14,headword,വയ്യോക്കി,
 910,1,4,parent 1,910:1:0,
+910,1,5,parent 2,910:1:5,
 910,1,8,gloss,to have sketched,
 910,1,8,headword,വരെപ്പിക്ക,
 910,2,1,gloss,two boons,
@@ -8350,6 +8411,8 @@ page,entry,paragraph,field,value,reason
 925,1,3,gloss,"1. law-suit 2. quarrel, grudge 3. (in South Malabar) intercourse, use",
 925,1,5,gloss,"to get oneself dismissed, take humble leave",
 925,2,0,where,1: in Travancore <i>vayana</i>,the label belongs to vayana
+925,3,0,parent 1,925:3:0:2,from vaḻalan
+925,3,0,parent 2,none,only compared with the name of the snake
 927,1,0,gloss,"1. way, road, path 2. succession 3. manner, means 4. usage; proper course, right behaviour",
 927,1,6,gloss,1. on the way 2. successively,
 927,1,10,gloss,provisions for a journey,the meaning of the word that it is equated with
@@ -8518,6 +8581,7 @@ page,entry,paragraph,field,value,reason
 944,2,0,gloss,"1. to be tight, dense 2. to throb with pain 3. to clash with",
 944,2,0,note,2: South Malabar,
 944,2,4,gloss,"1. consideration, thought 2. discussion, consultation 3. care; superintendence; the officer in charge",
+944,2,8,parent,944:2:7,
 944,2,11,gloss,"senseless; slack, tardy",the next word of the paragraph has senses of its own
 944,2,11,languages 1,S,
 944,2,13,gloss,"action, behaviour",
@@ -8565,8 +8629,11 @@ page,entry,paragraph,field,value,reason
 949,2,2,loan,S,
 950,1,4,gloss,a judge,
 950,1,11,gloss,the writing of fate,the meaning of the word that it is equated with
+950,1,13,parent,950:1:3,
+950,1,15,parent,949:2:2,
 950,1,15,variant,none,a word of its own
 950,1,16,gloss,"governable, compliant",the next word of the paragraph has senses of its own
+950,1,17,parent,950:1:3,
 950,4,0,gloss,"1. action; exertion 2. sin and its consequences; pain, misery, grief",
 950,4,2,gloss,Garuḍa's mother,
 950,4,3,gloss,=,
@@ -8584,6 +8651,7 @@ page,entry,paragraph,field,value,reason
 951,1,11,gloss,"disciplined, meek; humble; continent",
 951,1,12,apart,വിനീതത,
 951,1,12,gloss,=,
+951,1,15,parent,951:1:13,
 951,1,17,gloss,to amuse,
 951,1,17,headword,വിനോദിപ്പിക്ക,
 951,4,3,gloss,the Indian lute,the meaning of the word that it is equated with
@@ -8674,6 +8742,8 @@ page,entry,paragraph,field,value,reason
 960,2,6,parent,943:1:0,
 961,1,8,gloss,a king,
 961,1,19,gloss,preference,
+961,1,22,parent,961:1:14,
+961,1,24,parent,961:1:14,
 961,1,25,where,‘a Substantive’: grammatical term,what the label belongs to
 961,1,29,gloss,to rest,
 962,1,0,gloss 1,all; also with superlative meaning in compounds,
@@ -8682,6 +8752,8 @@ page,entry,paragraph,field,value,reason
 962,2,6,gloss,the whole world,the meaning of the word that it is equated with
 962,2,7,gloss,"1. to trust, confide 2. to believe 3. to take refuge in 4. to form a connexion, marry",
 962,2,9,gloss,"1. trusted; a confidant; also confident, bold 2. trusty, faithful",
+962,2,15,parent,962:2:11,
+962,2,19,parent,962:2:11,
 962,2,21,gloss,"trustiness, fidelity",
 962,2,21,headword,വിശ്വാസ്യത,
 962,2,22,headword,none,an inflected form or a phrase
@@ -8759,6 +8831,7 @@ page,entry,paragraph,field,value,reason
 970,1,12,parent,970:1:0,
 970,1,13,without,No,the label belongs to keṭṭukalyāṇam
 970,2,0,gloss 1,"to be paid or discharged; to be complete, as a fast; to be revenged",
+970,2,1,gloss,"to discharge what is due, repay; (with pōrāyka) to avenge",the meaning goes on behind the quotations
 971,2,0,gloss,"vain, spoiled",
 971,2,2,headword,none,explained in the article of the word itself
 971,2,3,gloss,an elevated spot behind the hearth to stand vessels upon or to dry anything,
@@ -8829,6 +8902,7 @@ page,entry,paragraph,field,value,reason
 979,1,2,parent,none,
 979,2,0,gloss,heat; security of weather; light,
 979,2,3,parent,988:8:0,vēṭṭa 'hunting' + kariyan
+979,2,4,gloss,"a dynasty of Brahmans (or Kshatriyas), derived from Chēramān's minister Tōlan, now extinct; called Tānūr Rāja by the Portuguese","""Tānnūr Rāja of Port."" written out"
 979,2,4,parent,979:2:2,veṭṭam
 979,3,1,gloss,1. leaves used to remove the oil after bathing 2. a plant,
 980,1,1,gloss,unboiled areca-nut; also Sentia Indica,
@@ -8950,6 +9024,7 @@ page,entry,paragraph,field,value,reason
 992,1,19,apart,വേദവിരോധം,
 992,1,25,gloss,"the aim and completion of the Vēdas, pantheism especially as thought by the Adwaitas",
 992,2,2,loan,S,
+993,1,0,gloss,"heat, hot season; summer; drought",the meaning goes on behind the quotations
 993,1,2,gloss,Heliotropium Indicum,
 993,7,0,where,none,the label is a word of the sentence
 994,1,1,also,-വേറുവേർതിരിക,
@@ -9147,10 +9222,21 @@ page,entry,paragraph,field,value,reason
 1015,2,6,gloss,=,
 1015,2,6,variant,yes,
 1015,3,1,gloss,"any mechanical art, especially sculpture and architecture",
+1016,1,2,parent,1016:1:4,
+1016,1,5,parent,1016:1:4,
+1016,1,6,parent,1016:1:4,
+1016,1,7,parent,1016:1:4,
 1016,1,8,note,or <i>śrībali</i>?,
+1016,1,8,parent,1016:1:4,
+1016,1,9,parent,1016:1:4,
 1016,1,10,gloss,name of a Sanyāsi through whose advice Calicut prospered,
 1016,1,10,headword,ശിവയോഗികൾ|ശിവാങ്ങൾ|ശിവമയന്മാർ,
+1016,1,10,parent,1016:1:4,
+1016,1,11,parent,1016:1:4,
+1016,1,13,parent,1016:1:4,
 1016,1,14,gloss,to sing the praise of Siva,the printed meaning leans on the words around it
+1016,1,14,parent,1016:1:4,
+1016,1,15,parent,1016:1:4,
 1016,3,0,also,ശിബിക,
 1016,3,0,literal,none,
 1016,3,0,parent 2,635:1:0,
@@ -9318,6 +9404,7 @@ page,entry,paragraph,field,value,reason
 1038,1,18,gloss,1. presence 2. eye to eye,
 1038,1,20,gloss,men of the Tīyar caste,the meaning of the word that it is equated with
 1038,1,23,gloss,"proper, fit",
+1038,1,30,parent,1038:1:27,
 1038,1,35,headword,none,explained in the article of the word itself
 1038,1,37,gloss,1. to commit to 2. to finish,
 1038,1,39,parent,1027:5:0,
@@ -9352,11 +9439,13 @@ page,entry,paragraph,field,value,reason
 1046,1,80,gloss,"1. to consent, agree 2. to admit 3. to entrust to",
 1046,1,83,gloss,bruising; throng; combat,
 1046,1,100,gloss,"joined, endowed",
+1046,1,103,parent 2,1046:1:103,the verb of saṁrakṣakan
 1046,1,123,apart,സംവാഹനം,
 1046,1,132,parent 1,1046:1:132,
 1046,1,142,gloss,connected with,
 1046,1,145,gloss,"contact; intercourse, intimacy",
 1046,1,147,gloss,"1. moving about, world, life in the world; transmigration 2. worldly concerns, wife, family 3. talk",
+1046,1,148,parent,1046:1:147,
 1046,1,162,gloss,1. associated with 2. being,
 1046,1,171,gloss,"combined, compact",
 1046,1,173,gloss,destroying; compactness (of body),
@@ -9364,6 +9453,7 @@ page,entry,paragraph,field,value,reason
 1046,1,181,gloss,"a pond, lake",the meaning of the word that it is equated with
 1046,1,181,variant,yes,
 1046,2,0,gloss,1. going 2. a pond 3. (in compounds) a necklace,
+1046,2,0,note,(3) = <i>kōva</i>,the book prints kova for its own word kōva 319:6
 1046,2,3,gloss,(with māla) a gold chain round the neck,
 1046,2,8,gloss,"to dally, caress",
 1046,2,8,headword,സരസിക്ക,
@@ -9608,6 +9698,7 @@ page,entry,paragraph,field,value,reason
 1078,3,3,gloss,=,
 1078,3,3,note,see <i>svahastākṣaram</i>,the reference is printed short
 1078,3,3,same,1074:1:5,
+1078,10,2,gloss,captivating; handsome; (in compounds) who seizes,the meaning goes on behind the quotation
 1078,10,3,headword,ഹാരികന്മാർ,
 1078,11,3,gloss,name of a place,
 1079,1,2,gloss,old Delhi,= hastinam
