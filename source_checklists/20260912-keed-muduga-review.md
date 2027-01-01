@@ -102,3 +102,15 @@ The counts above are those of the first installation. Since then:
 - The font draws ā̃ with the glyph of r̥̄. The remarks and five source words now have ā̃ (M. sā̃cā, H. pʰā̃sī).
 - `loanword` no longer depends on the punctuation of the label ("Sk.x", "H./M. x", "< Sk. x", "‰Pk. x"), and a plain loan is no longer `uncertain` only because its remark lists several numbers.
 - 4,319 loans from Indo-Aryan are linked to their source, 4,300 of them in the etymology sidecar and 19 by the number that KEED prints; the README describes how. Where KEED's number belongs to another entry, the link names the right one: maithuna- T10722 (10341), ṭʰak- C5849 (5489), dʰāvatī C6882 (6802), śūka- T12503 (12560), vājăṇē̃ T12225 (11513), kaṭāra- D2860 (Turner's 2860), kʰōṭā D3931.2 (Turner's 3931), tavā D5670 (Turner's 5670), vaggʰāraṇā- A13 (12191) and peḍe D47 (appendix 47). T6701 at ḍʰakke 'pair of drums' is Turner's word for 'push'; his drum is 5525, but he does not name ḍhakkā there, so the printed number stays.
+
+## Source words behind longer remarks, added on 31 December 2026
+
+Until then only a remark of one word in plain letters and its numbers ("Sk. nīca- T7540") made a row for the source word. 1,342 loans have another one, such as "H. bacāvă", "H./M. ārtī < Sk. ārātrika-? T1315" or "M. kʰātărī ‰Ar. ḫāṭir"; 756 of them showed no origin at all, and the rest went to Turner past the Hindi, Marathi or Prakrit word that KEED names. All of these remarks were read.
+
+- 1,222 more loans point to their source word. 925 source words have a new row (Marathi, Persian, Hindi, Sanskrit, Arabic, Prakrit, English, Portuguese and seven others), shared by all loans from the word, and so have 32 words that KEED names as the origin of one of them. The rows stand behind the 43,109 older ones, which keep their number: KEED now has 44,066.
+- 420 of the 925 have an entry in Turner, DEDR's appendix or DBIA (`raw_data/keed_2018/source-words.csv`), from KEED's number, from the link that the loan had, or found by comparison. The others are not in Turner, most of them Persian, Arabic and English.
+- 500 links in the etymology sidecar went from the loan to its source word. Marathi cʰāvṇī (KEED's own number is 5018, the verb) now stands with H. chāunī under 5017.
+- KEED only guesses at āyattā-, *cakralikā- and svataṃtra-; the five loans keep their link to avidʰavā-, śaṣkulī- and svá-.
+- The table `MISPRINTS` in `parse.py` corrects 21 remarks that name the source word wrongly or in the wrong place ("Pt. cristAo", "M. kakară" for nikară); the note of the row quotes the print.
+- `uncertain` stays where KEED doubts the loan. 154 words lose it, because the question mark was about the older history of the source word ("M. kʰaṇă <?"); none gains it.
+- r̥ is now the vowel r̩ in Kannada and Sanskrit words, as in Jambu's other Sanskrit words, and the flap ṛ in Hindi ones. It was ṛ in all of them, 493 words. English and Portuguese words are as printed; 30 English ones had been taken for Indian spellings ("incʰ", "vill").

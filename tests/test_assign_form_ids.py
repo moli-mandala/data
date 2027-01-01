@@ -7,6 +7,7 @@ from assign_form_ids import (
     fingerprint,
     has_dictionary_entry_id,
     is_retired_subentry,
+    never_published,
     new_aliases,
 )
 
@@ -303,18 +304,12 @@ def test_only_cdial_and_dedr_entries_keep_source_ids():
     assert mapping["3643-2-reflex"].startswith("f_")
 
 
-def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_resolve(tmp_path, monkeypatch):
+def whole_step(tmp_path, monkeypatch, forms, registry, aliases):
+    """A function that runs assign_form_ids.py on small tables and returns the words' IDs and the old addresses."""
     import csv
     import sys
 
     import assign_form_ids
-
-    entries = [form(form_id, form_id, relation="") for form_id in ("d583A", "d4896(a)")]
-    for row in entries:
-        row.update(Language_ID="PDr", Source="dedr", Status="entry", Redirect="")
-        assert has_dictionary_entry_id(row)
-    addendum = dict(entries[0], ID="da12")
-    assert not has_dictionary_entry_id(addendum)
 
     def write(name, fields, rows):
         path = tmp_path / name
@@ -324,13 +319,14 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
             writer.writerows(rows)
         return path
 
-    # The previous build published d583A under an opaque ID.
-    opaque = "f_sqb2ndl3tvi5u"
-    fields = list(dict.fromkeys([*entries[0], "Status", "Redirect"]))
-    forms = write("forms.csv", fields, entries)
-    registry = write("registry.csv", assign_form_ids.REGISTRY_FIELDS, [
-        {"Form_ID": opaque, "Legacy_ID": "d583A", "Status": "active", "Language_ID": "PDr"}])
-    aliases = write("aliases.csv", ["Legacy_ID", "Form_ID"], [{"Legacy_ID": "d583A", "Form_ID": opaque}])
+    def read(path):
+        with path.open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    forms = write("forms.csv", list(forms[0]), forms)
+    registry = write("registry.csv", assign_form_ids.REGISTRY_FIELDS, registry)
+    aliases = write("aliases.csv", ["Legacy_ID", "Form_ID"],
+                    [{"Legacy_ID": old, "Form_ID": new} for old, new in aliases.items()])
     write("edges.csv", ["Child_ID", "Parent_ID", "Kind", "Rank", "Pos", "Source", "Note"], [])
     monkeypatch.setattr(sys, "argv", [
         "assign_form_ids.py", "--forms", str(forms), "--registry", str(registry),
@@ -341,12 +337,39 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
     monkeypatch.setattr(
         "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
     monkeypatch.setattr("source_key_aliases.apply_source_key_aliases", lambda *args: None)
-    for _ in range(2):  # and it stays that way on the next build
+
+    def run():
         assign_form_ids.main()
-        with forms.open(encoding="utf-8", newline="") as handle:
-            assert [row["ID"] for row in csv.DictReader(handle)] == ["d583A", "d4896(a)"]
-        with aliases.open(encoding="utf-8", newline="") as handle:
-            assert list(csv.DictReader(handle)) == [{"Legacy_ID": opaque, "Form_ID": "d583A"}]
+        return [row["ID"] for row in read(forms)], {row["Legacy_ID"]: row["Form_ID"] for row in read(aliases)}
+
+    return run
+
+
+def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_resolve(tmp_path, monkeypatch):
+    entries = [form(form_id, form_id, relation="") for form_id in ("d583A", "d4896(a)")]
+    for row in entries:
+        row.update(Language_ID="PDr", Source="dedr", Status="entry", Redirect="")
+        assert has_dictionary_entry_id(row)
+    addendum = dict(entries[0], ID="da12")
+    assert not has_dictionary_entry_id(addendum)
+
+    # The previous build published d583A under an opaque ID.
+    opaque = "f_sqb2ndl3tvi5u"
+    run = whole_step(tmp_path, monkeypatch, entries, [
+        {"Form_ID": opaque, "Legacy_ID": "d583A", "Status": "active", "Language_ID": "PDr"}], {"d583A": opaque})
+    for _ in range(2):  # and it stays that way on the next build
+        assert run() == (["d583A", "d4896(a)"], {opaque: "d583A"})
+
+
+def test_a_new_dictionary_file_adds_no_positional_addresses(tmp_path, monkeypatch):
+    words = [form("20260914-sheth-0", "pāṇia"), form("20260914-sheth-1", "jala"), form("20270101-platts-0", "pānī")]
+    run = whole_step(tmp_path, monkeypatch, words, [], {"20260914-sheth-0": "f_gone", "20260914-sheth-7": "f_old"})
+    (pania, jala, pani), addresses = run()
+    assert addresses == {"20260914-sheth-0": pania, "20260914-sheth-1": jala, "20260914-sheth-7": "f_old"}
+    assert pani.startswith("f_")
+
+    for address in ("0-12", "40-7", "10186-2-1", "cheung-ediv-baH-1", "20260914-sheth-9", "f_hope"):
+        assert not never_published(address, {"0", "20260914-sheth"}), address
 
 
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():

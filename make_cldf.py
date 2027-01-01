@@ -299,7 +299,7 @@ PRESERVE_SOURCE_PROFILE_INPUT = {
     "sheth-ddsa",
     "sil-ho", "sil-bhumij", "sil-dhurwa-2021",
     "zoller-2023",
-    "keed", "muduga",
+    "keed", "keed-hindi", "muduga",
     "kharia-living", "sdml", "bajjika", "ia-dravidian-ipa", "census-ipa", "census-dravidian", "census-ascii", "census-danuwar", "more-ascii", "more-himachal", "more-ipa", "selected-angika", "selected-majhi", "selected-koraga", "selected-orissa",
     "dadra-varli", "ghatage-western",
     "seligmann-vedda",

@@ -210,6 +210,17 @@ def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[st
     }
 
 
+def never_published(legacy_id: str, published_layers: set[str]) -> bool:
+    """Whether an address is a position in a dictionary file that is new in this build.
+
+    The words of a new ``data/other/forms/<date>-<name>.csv`` have permanent IDs from the start, so
+    nobody has a link to their positions. Recording them would add 45 bytes a word to a table that
+    GitHub refuses above 100 MB. Positions in the files that the table already has stay in use.
+    """
+    position = legacy_position(legacy_id)
+    return bool(position and re.match(r"\d{8}-", position[0]) and position[0] not in published_layers)
+
+
 def settle_unchanged_records(
     forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str]
 ) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
@@ -800,6 +811,7 @@ def main() -> None:
     if args.fresh:
         old_aliases = []
     aliases = {row["Legacy_ID"]: row["Form_ID"] for row in old_aliases if row.get("Legacy_ID")}
+    published_layers = {position[0] for position in map(legacy_position, aliases) if position}
     aliases.update(new_aliases(mapping, aliases))
 
     for row in forms:
@@ -879,7 +891,7 @@ def main() -> None:
         [
             {"Legacy_ID": legacy, "Form_ID": form_id}
             for legacy, form_id in sorted(aliases.items())
-            if legacy != form_id
+            if legacy != form_id and not never_published(legacy, published_layers)
         ],
     )
     print(

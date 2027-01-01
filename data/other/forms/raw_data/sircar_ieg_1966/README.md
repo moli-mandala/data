@@ -40,7 +40,7 @@ variants, for alternate headwords and for "also spelt X".
   "derived from Persian X". A word explained only in that way keeps the statement as its gloss, and
   so do abbreviations ("abbreviation of dramma").
 - The importer makes no etymological links, because the book does not cite Turner or any other dictionary
-  entry by number. 1,338 words were linked afterwards, in the etymology sidecar; see the
+  entry by number. 1,339 words were linked afterwards, in the etymology sidecar; see the
   [review](../../../../../source_checklists/20261231-origins-review.md).
 
 ## Language
