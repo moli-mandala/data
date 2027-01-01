@@ -55,7 +55,7 @@ How far this carries, counting each language once per set:
 | `Form` | the proposed form. Blank where none is proposed; `Reason` says why |
 | `Grade` | how many of the six branches (North Munda, Kharia, Juang, Sora-Gorum, Gutob-Remo, Gtaʔ) follow the laws. A: four or more, and at most one does not. B: four or more, or three and at most one does not. C: three, or two whose words differ by regular laws. D: less. For the forms of single branches see below |
 | `Expected` | what the laws give in each language that has a word |
-| `Regular`, `Irregular`, `Other_Word` | the languages whose word is just that, breaks a law, or is another word |
+| `Regular`, `Irregular`, `Other_Word` | the languages whose word is just that, breaks a law, or is another word. In the sets of single branches a language is regular when one of its words or their variants is what the laws give, perhaps with something more |
 | `Alternatives` | other forms that explain nearly as much |
 | `Reason` | why this form, and what does not fit |
 | `Stampe_1985` | the set of Stampe's *Munda Etyma* that already joins some of these words, with the languages that it cites |
@@ -75,8 +75,8 @@ The sets of single branches have all their words here, also the irregular ones, 
 | `Fit` | Meaning | Words |
 |---|---|---:|
 | `regular` | just what the laws give | 657 |
-| `with a-`, `with the infix -b-`, `doubled`, `in a compound`, `in its variant …` | what the laws give, with something more | 120 |
-| `irregular: …` | the word belongs here, but the laws give what stands after the colon. Another remark can stand before it: `with -bu, irregular: ram` | 354 |
+| `with a-`, `with the infix -b-`, `doubled`, `in a compound`, `in its variant …` | what the laws give, with something more | 134 |
+| `irregular: …` | the word belongs here, but the laws give what stands after the colon. Another remark can stand before it: `with -bu, irregular: ram` | 340 |
 | `because …` | the form of a branch that hangs on an older entry (its own ID stands in `Form_ID`), and why it does | 6 more |
 
 ## Forms for single branches
@@ -84,6 +84,8 @@ The sets of single branches have all their words here, also the irregular ones, 
 278 forms stand for words that only two close languages share. Nothing shows that Proto-Munda had these words, so they get levels of their own, with the languages `PSG`, `PGR` and `PKJ`.
 
 Claude compared the words of the same meaning in the two languages and took the form from which the laws of the branch lead to both. These laws are in `sound_laws/sora-gorum.laws`, `gutob-remo.laws` and `kharia-juang.laws`. Most are those of `munda.laws` that come after the changes common to the branch. Words that both languages have from a neighbour, such as Odia, were left out where Claude recognised them.
+
+A hyphen stands between the parts of a compound, as in *\*or-el* ‘plough’, and `Expected` takes each part through the laws by itself. In Sora and Gorum a later part counts as standing after a vowel. So Gorum *orel* keeps its *e*, which becomes *i* after an *r* of the same part.
 
 Two sets have words of Gorum only (`psg-095` and `psg-198`), because those of Sora stand in Jambu as short forms of another word. Their `Reason` says of which.
 
@@ -93,8 +95,8 @@ Five of the forms hang on an older entry, because Pinnow or Stampe has already p
 |---|---|---:|
 | A | both languages follow the laws, and their words differ, so neither has simply taken the word from the other | 53 |
 | B | both follow the laws, but the words look alike or are short | 59 |
-| C | short words that look alike, or one language is slightly off | 131 |
-| D | weaker than that | 35 |
+| C | short words that look alike, or one language is slightly off or has an ending that nothing explains | 132 |
+| D | weaker than that | 34 |
 
 With two languages there is little to test. When the meanings are shuffled, a form of three sounds still finds a regular word in the other language in about 1.3% of the tries, and a form of five or more in 0.3%. So short words may be alike by chance.
 
@@ -239,7 +241,7 @@ Burling published 112 forms in 1959 (*Proto-Bodo*). `data/other/forms/raw_data/s
 
 How far this carries, counting each variety once per set:
 
-- 79% of 1,519 cases come out exactly. But the laws were found on the same words, so new words would fit less often.
+- 79% of 1,517 cases come out exactly, some of them with an ending or a prefix. But the laws were found on the same words, so new words would fit less often.
 - When a variety is left out and the form is worked out again from the others, 74% of 1,497 are right. Copying the word of another variety of its branch would be right for 38% on average.
 - When a whole branch is left out, it is 59% of 1,487. Copying a word from another branch gives 24%.
 - A word of another meaning fits in 0.2%.
@@ -258,9 +260,9 @@ The forms are spelled like Burling's, with a hyphen after a prefix, as in *\*bə
 | `Kind` | `published` or `new`, as above |
 | `Head`, `Head_Source` | Burling's form, which headed the entry before |
 | `Form` | the proposed form |
-| `Grade` | A: the laws lead to words in all three branches (61 forms). B: in two (75). C: in one, though others have the word (16). D: only one branch has the word, or no word follows the laws (two) |
+| `Grade` | A: the laws lead to words in all three branches (61 forms). B: in two (76). C: in one, though others have the word (16). D: only one branch has the word (one) |
 | `Expected` | what the laws give in each variety that has the word |
-| `Regular`, `Irregular` | the varieties in which at least one word is just that, or none is |
+| `Regular`, `Irregular` | the varieties in which at least one word is what the laws give, perhaps with something more, or none is |
 | `Reason` | why this form, and what does not fit |
 | `Decision`, `Comment` | as for Munda |
 
@@ -268,7 +270,7 @@ The forms are spelled like Burling's, with a hyphen after a prefix, as in *\*bə
 
 All 7,535 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
 
-Each village counts here. 3,132 words are just what the laws give, 1,589 have something more, and 2,814 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
+Each village counts here. 3,132 words are just what the laws give, 1,666 have something more, and 2,737 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
 
 ## Open questions
 

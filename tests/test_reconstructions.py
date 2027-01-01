@@ -2,7 +2,7 @@
 import csv
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
@@ -172,6 +172,31 @@ def test_a_form_of_one_munda_branch_rests_on_its_two_languages():
     for word in below.values():
         assert word["Fit"].startswith("because ")
         assert (word["Form_ID"] in notes or address({"ID": word["Form_ID"]}) in notes) == (word["ID"] not in waiting)
+
+
+def test_a_language_called_regular_has_a_word_that_fits():
+    """`Regular` and `Irregular` sum up what the list of words says of each language or variety."""
+    for family in (MUNDA, BODO_GARO):
+        fits, below = defaultdict(list), set()
+        for word in R.words(family):
+            if word["Fit"].startswith("because "):
+                below.add(word["Form_ID"])
+            else:
+                language = word.get("Variety") or word["Language_ID"].replace("Juray", "so")
+                fits[word["ID"], language].append("irregular" not in word["Fit"])
+        for row in R.proposals(family):
+            if family is MUNDA and not R.is_branch(row):
+                continue
+            regular, irregular = row["Regular"].split(), row["Irregular"].split()
+            for language in regular + irregular:
+                found = fits.get((row["ID"], language))
+                if found is None:
+                    assert "stand" in row["Reason"] and "in Jambu as" in row["Reason"], (row["ID"], language)
+                elif row["ID"] in below and language in regular:
+                    continue  # words that fit may stand at the older entry
+                else:
+                    assert any(found) == (language in regular), (row["ID"], language)
+            assert {language for key, language in fits if key == row["ID"]} <= {*regular, *irregular}, row["ID"]
 
 
 def test_a_link_says_what_the_sound_laws_make_of_the_form(monkeypatch):
