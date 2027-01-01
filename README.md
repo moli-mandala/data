@@ -39,7 +39,7 @@ full compiled integration remains pending. See the
 
 Before doing things, install the locked environment with `uv sync --dev` (Python 3.12, see `pyproject.toml`).
 
-To recreate the CLDF database from raw data, just run `make parse` in root. To verify the output is valid CLDF, run `uv run pytest` in root folder.
+To recreate the CLDF database from raw data, just run `make parse` in root. To verify the output is valid CLDF, run `uv run pytest` in root folder. GitHub runs the tests of a pull request in four parts side by side; `uv run pytest --part 2/4` runs the second of them alone.
 
 ### CLDF structure
 
