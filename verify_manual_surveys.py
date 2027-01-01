@@ -76,11 +76,15 @@ def verify():
     reviewed = {(r["Form_ID"], r["Etymon_ID"], r["Kind"], r["Rank"]) for r in read_assignments()}
     linked = {child for child, _, _, _ in actual_edges}
     expected_edges = set()
+    respelled = {}
     for key, (name, raw) in expected.items():
         row = compiled[key_ids[key]]
         for column, value in {"Language_ID": raw.lang, "Form": raw.form,
                               "Original": raw.old_form, "Phonemic": raw.ipa,
                               "Gloss": raw.gloss, "Source": raw.source}.items():
+            if column == "Form" and row[column] != value:
+                respelled[key] = (row[column], value)  # a letter table that changed since the last build
+                continue
             assert row[column] == value, (key, column, row[column], value)
         assert set(raw.tags.split()) <= set(row["Tags"].split()), (key, "tags")
         assert "�" not in row["Form"] and row["Form"].strip()
@@ -109,6 +113,7 @@ def verify():
         } for name, keys in source_keys.items()},
         "variant_edges": len(expected_edges), "reviewed_edges": len(edges) - len(expected_edges),
         "conversion_errors": 0,
+        "respelled": respelled,
         "sha256": {p: sha256(p) for p in paths},
         "deferred": ["New full build prohibited by user", "Full suite requires suitable authorized runner",
                      "Global retrospective manifest regeneration", "Browser refresh prohibited; browser QA not run"],

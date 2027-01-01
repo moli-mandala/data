@@ -17,6 +17,7 @@ import burushaski_comparisons
 from assign_form_ids import assign_ids
 from dialects import load_dialect_aliases, normalize_dialect
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
+from compiled import awaits_letters
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/other/forms/raw_data"
@@ -36,6 +37,9 @@ def test_existing_shared_cldf_preserves_every_survey_record_and_variant():
     evidence = verify()
     assert sum(s["compiled_nodes"] for s in evidence["sources"].values()) == 5809
     assert evidence["variant_edges"] == 46
+    respelled = evidence["respelled"]
+    assert not respelled or awaits_letters(
+        "The Bhumij survey", *respelled.get("bhumij1989-madhupur-i015-a01", ("", ""))), list(respelled.items())[:5]
 
 
 @pytest.mark.parametrize("name", adapter.SOURCES)

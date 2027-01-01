@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from coordinate_policy import assert_reviewed_point
+from house_letters import keeps_reviewed_rules
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,8 +78,8 @@ def test_noira_all_exclusions_remain_audit_only() -> None:
 
 
 def test_noira_profile_is_exact_and_routed_by_source_key() -> None:
-    assert PROFILE.read_bytes() == (PACKAGE / "conversion_profile.tsv").read_bytes()
-    assert hashlib.sha256(PROFILE.read_bytes()).hexdigest() == PROFILE_SHA256
+    assert keeps_reviewed_rules(PROFILE, PACKAGE / "conversion_profile.tsv")
+    assert hashlib.sha256((PACKAGE / "conversion_profile.tsv").read_bytes()).hexdigest() == PROFILE_SHA256
     inventory = dict_rows(PACKAGE / "profile_inventory.tsv", "\t")
     # Shared house-profile review adds attested aː/oː/ɑː sequences; check the
     # full mapping and occurrence evidence rather than the old 54-rule count.

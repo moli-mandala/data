@@ -95,9 +95,39 @@ def routed_rows(stem: str, key: str):
     ("sil-bangladesh-bengali", "bhuʈːa", "bʰuṭṭa"),
     ("zoller-2023", "buṛhī", "buṛʰī"),
     ("zoller-2023", "gɦɒrɔsiya", "gʰɒrɔsiya"),
+    # the tables that took two letters for two sounds until January 2027
+    ("sil-korwa-kodaku", "mʊrt̪han", "murtʰan"),
+    ("gondi-beine", "phʰəli", "pʰali"),
+    ("sil-nimadi", "sʌBhi", "sabʰi"),
+    ("pinnow-munda", "chik-chiki", "cʰik-cʰiki"),
+    ("bailey-kagani-1920", "k̲h̲ŭs̲h̲", "xŭś"),
+    # the Himachal census: Mandi and Kullu write c and ch, nine other lists only ch for plain c
+    ("more-himachal", "choTa", "cʰoṭa"),
+    ("more-himachal-ch", "chanda ma:", "canda mā"),
+    ("more-himachal-ch", "bachha", "bacʰa"),
 ])
 def test_difficult_mappings(profile, source, expected):
     assert convert(profile, source) == expected
+
+
+@pytest.mark.parametrize("profile, source, expected", [
+    ("more-ipa", "tsul", "ʦul"),                        # Kisan 'hair'
+    ("more-ipa", "tseɦəra", "ʦehara"),                  # Kisan 'face'
+    ("santali-cluster", "ʈʃando", "cando"),             # 'sun'
+    ("sil-lahul", "dzupho", "ʣupʰo"),                   # 'body'
+    ("gondi-beine", "tsʰi̯ati", "ʦʰi̯ati"),              # 'breast'
+    ("gondi-beine", "dzʰunal", "ʣʰunal"),               # 'old'
+    ("bailey-north-jubbal-1920", "pătshu", "păʦʰu"),    # 'behind'
+    ("bailey-north-jubbal-1920", "păts̲h̲i", "pătśi"),    # t before Bailey's underlined s̲h̲
+])
+def test_an_affricate_is_one_letter(profile, source, expected):
+    assert convert(profile, source) == expected
+
+
+def test_checked_consonants_of_the_linguistic_survey_are_marked():
+    """Grierson prints the checked final consonants of Santali and Mundari raised: dāᵏ 'water', tetᵗ. They get
+    the mark ' of the other Santali and Mundari sources."""
+    assert convert("lsi", "ʌːpuː+t̪eːt̪̚+t̪ʌk̚") == "āpū tēt' tak'"
 
 
 def test_tulpule_every_digraph_is_a_devanagari_aspirate_or_murmured_sonorant():

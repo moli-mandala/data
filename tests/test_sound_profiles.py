@@ -480,10 +480,10 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("sil-jaunsari", "d̪ant̪") == "dant"
     assert convert("sil-jaunsari", "jɛ dʒɛ") == "yɛ jɛ"
     assert convert("sil-bareli-pauri", "bɦuklu tʃe, bɦuklu hʌtɔ̪") == "bʰūklū ce, bʰūklū hatɔ"
-    assert convert("sil-bareli-pauri", "pats̪[") == "pats["
-    assert convert("sil-bareli-pauri", "βid̪zʌ̪we") == "βīdzave"
+    assert convert("sil-bareli-pauri", "pats̪[") == "paʦ["
+    assert convert("sil-bareli-pauri", "βid̪zʌ̪we") == "βīʣave"
     assert convert("sil-nimadi", "bʱuklʌgi, bʱuklʌgti̪tʰ̪i") == "bʰūklagi, bʰūklagtitʰi"
-    assert convert("sil-nimadi", "sʌBhi") == "sabhi"
+    assert convert("sil-nimadi", "sʌBhi") == "sabʰi"
     assert convert("sil-nimadi", "sʌbⁱ") == "sabi"
     assert convert("sil-malvi", "kʰʌⁱlo, ɠʰajlijo") == "kʰailo, gʰaylīyo"
     assert convert("sil-malvi", "vʌdʒʌndɑ̻ɾ") == "vajandār"
@@ -492,18 +492,18 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("sil-dogri", "t͡ʃɪʈːə") == "ciṭṭa"
     assert convert("sil-dogri", "teɾkman, indɾadʰənʊʃ") == "terkman, īndradʰanuś"
     assert convert("sil-lahul", "ɾəɳdʒ.kɾiɳdʒ") == "rəṇj.kriṇj"
-    assert convert("sil-lahul", "ŋɐʒɐtshʌmtʃe") == "ŋaźaʦhamce"
+    assert convert("sil-lahul", "ŋɐʒɐtshʌmtʃe") == "ŋaźaʦʰamce"
     assert convert("sil-lahul", "k̚ t̪ɐ") == "k̚ ta"
     assert convert("sil-bishnupriya", "dʰiɾɛ dʰiɾɛ") == "dʰīrɛ dʰīrɛ"
     assert convert("sil-bishnupriya", "tʃãd") == "cãd"
     assert convert("sil-bishnupriya", "mou̯") == "mou̯"
-    assert convert("sil-meitei", "nɔːŋthɐːŋkupːɐʔ") == "nɔ̄ŋthāŋkuppaʔ"
+    assert convert("sil-meitei", "nɔːŋthɐːŋkupːɐʔ") == "nɔ̄ŋtʰāŋkuppaʔ"
     assert convert("sil-meitei", "laŋʃoi̯") == "laŋśoi̯"
     assert convert("sil-meitei", "ʐʑ") == "źj"
     assert convert("sil-bangladesh", "tʃɨnoŋ") == "cɨnoŋ"
     assert convert("sil-bangladesh", "kʰɔɲ") == "kʰɔñ"
     assert convert("sil-bangladesh", "kiʃprĩ") == "kiśprĩ"
-    assert convert("sil-bangladesh", "əthɔu̯") == "əthɔu̯"
+    assert convert("sil-bangladesh", "əthɔu̯") == "ətʰɔu̯"
     assert convert("sil-western-tharu", "tʌɾʌi + ja") == "taraī + yā"
     assert convert("sil-western-tharu", "pʌtʰːʌɾ") == "pattʰar"
     assert convert("sil-western-tharu", "tʌĩ") == "taī̃"
@@ -517,7 +517,7 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("orissa-munda", "lag?", "lagʔ"),
         ("orissa-munda", "arjM`", "arjñ"),
         ("orissa-munda", "u?phe", "uʔpʰe"),
-        ("orissa-munda", "che:ne:", "chēnē"),  # its own chapter has /ceNe/: ch is not always an aspirate
+        ("orissa-munda", "che:ne:", "cēnē"),  # its own chapter has /ceNe/: ch is the plain c
         ("osada-turi", "jaṅ kaṭu", "jaŋ kaṭu"),
         ("osada-turi", "boˀ", "boʔ"),
         ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),

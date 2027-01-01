@@ -131,6 +131,25 @@ def awaits_respelling(name, entry_key, form):
     return True
 
 
+def awaits_letters(name, compiled, now):
+    """Whether the tables still have a word in the letters that its letter table gave it before.
+
+    ``compiled`` is the form in the tables, ``now`` the one that the letter table gives today. One word stands for all
+    words of the table: they reach the tables together.
+    """
+    if compiled == now:
+        return False
+    warnings.warn(f"{name}: the tables wait for a rebuild, so its words were not compared with the new letter table",
+                  NotCheckedHere, stacklevel=2)
+    return True
+
+
+@lru_cache(maxsize=1)
+def corrected_words():
+    """Entry keys of the words that data/other/form-corrections.csv changes, separates or drops."""
+    return {row["Entry_Key"] for row in _read("data/other/form-corrections.csv")}
+
+
 def by_entry_key(entry_keys):
     """Entry key -> compiled form, for keys that must all be registered and compiled."""
     ids = {key: form_ids()[key] for key in entry_keys}

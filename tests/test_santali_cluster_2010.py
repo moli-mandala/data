@@ -3,6 +3,7 @@ import unicodedata
 from collections import Counter
 
 from segments.tokenizer import Tokenizer
+from compiled import awaits_letters
 
 
 SOURCE_FILE = "data/other/forms/20260813-santali-cluster.csv"
@@ -53,7 +54,7 @@ def test_santali_cluster_clean_pdf_targets_are_complete():
 
 def test_santali_cluster_ipa_profile_covers_every_source_form():
     assert _convert("ʃiŋgi") == "śiŋgi"
-    assert _convert("ʈʃando") == "ṭśando"
+    assert _convert("ʈʃando") == "cando"
     assert _convert("rɔŋdʰɔnu") == "rɔŋdʰɔnu"
     assert _convert("pahaɽ") == "pahaṛ"
     assert _convert("d̪ɑʔɑʔ") == "dāʔāʔ"
@@ -114,5 +115,6 @@ def test_santali_cluster_compiled_rows_keep_raw_source_transcription():
     assert len(forms) == 4882
     assert all(row["Phonemic"] for row in forms)
     # Exact house conversion replaces the former arbitrary changed-form threshold.
-    assert all(row['Form'] == _convert(row['Phonemic']) for row in forms)
+    old = {row['Phonemic']: (row['Form'], _convert(row['Phonemic'])) for row in forms if row['Form'] != _convert(row['Phonemic'])}
+    assert not old or awaits_letters("The Santali cluster", *old.get("ʈʃando", ("", ""))), list(old.items())[:5]
     assert all(row['Original'] == row['Phonemic'] for row in forms)

@@ -1,6 +1,7 @@
 """Source topology checks; no assertion that unreviewed candidates are installable."""
 import json
 from pathlib import Path
+from house_letters import keeps_reviewed_rules
 ROOT=Path(__file__).resolve().parents[1]/'data/other/forms/raw_data/cfel_mahali_2024'
 
 def records():
@@ -49,7 +50,7 @@ def test_installed_source_matches_review_and_whole_source_audit():
     with (ROOT/'review-draft.csv').open() as stream:
         assert rows==list(csv.reader(stream))
     assert len(rows)==2451
-    assert (ROOT/'cfel-mahali.txt').read_bytes()==(ROOT.parents[4]/'conversion/cfel-mahali.txt').read_bytes()
+    assert keeps_reviewed_rules(ROOT.parents[4]/'conversion/cfel-mahali.txt', ROOT/'cfel-mahali.txt')
     assert not any('\x00' in ''.join(row) for row in rows)
 
 def test_reported_count_and_source_locators_reconcile():

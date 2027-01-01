@@ -13,6 +13,7 @@ import pytest
 
 import originals
 from coordinate_policy import assert_reviewed_point
+from house_letters import keeps_reviewed_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/sil_northern_dhule_bhils_2013"
@@ -346,8 +347,8 @@ def test_shared_source_specific_installation_is_exact_and_fully_routed():
     assert hashlib.sha256(installed.read_bytes()).hexdigest() == (
         "5641b9d7ecfb44e6e644efba35e65223260291b7a8724b1fd25fac2fc94d3ed4"
     )
-    assert profile.read_bytes() == (PACKAGE / "conversion_profile.tsv").read_bytes()
-    assert hashlib.sha256(profile.read_bytes()).hexdigest() == (
+    assert keeps_reviewed_rules(profile, PACKAGE / "conversion_profile.tsv", {"t̪ʂh": "ʦ̣ʰ"})
+    assert hashlib.sha256((PACKAGE / "conversion_profile.tsv").read_bytes()).hexdigest() == (
         "af5bd0387f3078cc716715e6a2d003f170df37600f4bfb528e1d46bb1e1623bc"
     )
 

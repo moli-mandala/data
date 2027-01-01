@@ -18,6 +18,8 @@ import pytest
 import yaml
 from pybtex.database import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
+from house_letters import keeps_reviewed_rules
+from profile_policy import hunterian_display  # Hunterian ch/chh/Ch → house spelling
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / 'data/other/forms/raw_data/grierson_kui_1906'
@@ -120,6 +122,7 @@ def test_approved_assets_and_all_original_fields_survive_actual_parser(installed
         assert (r.variant_of_key, r.borrowed_from_key, r.derivation_parent_keys) == tuple(raw[i] for i in (11, 12, 13))
         assert r.tags == raw[14]
         expected = ud.normalize('NFC', raw[2]).lower().replace('ṅ', 'ŋ').strip('1234⁴5⁵67⁷,;.')
+        expected = hunterian_display(expected.replace('k̲h̲', 'x'))
         assert ud.normalize('NFC', r.form) == expected, r.entry_key
         assert '\ufffd' not in r.form
         assert not r.native and not r.ipa
@@ -232,7 +235,7 @@ def test_registered_profile_references_dialects_and_settings(installed):
     rows, _ = installed
     languages = {r['ID'] for r in csv.DictReader((ROOT / 'cldf/languages.csv').open())}
     assert {r[0] for r in rows} <= languages
-    assert (ROOT / 'conversion/grierson-kui-1906.txt').read_bytes() == (INTEGRATION / 'literal-preservation.txt').read_bytes()
+    assert keeps_reviewed_rules(ROOT / 'conversion/grierson-kui-1906.txt', INTEGRATION / 'literal-preservation.txt')
     settings = yaml.safe_load(CANONICAL.with_suffix('.yaml').read_text())
     assert settings['defaults']['identity']['dedupe_by_entry_key'] is True
     assert settings['defaults']['transcription']['profile'] == 'grierson-kui-1906'

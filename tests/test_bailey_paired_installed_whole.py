@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 from pybtex.database import parse_file
+from house_letters import bailey_display
 
 D = Path(__file__).resolve().parents[1]
 P = D/'data/other/forms/raw_data/bailey_rampur_1920'
@@ -53,7 +54,7 @@ def test_actual_canonical_parser_and_metadata(name,count):
     assert len(parsed) == stats['converted'] == count
     for item,row in zip(parsed,raw):
         assert (item.entry_key,item.old_form,item.notes,item.source,item.tags) == (row[10],row[2],row[6],row[7],row[14])
-        expected = unicodedata.normalize('NFC',row[2]).lower().replace('w','v').replace('ṅ','ŋ')
+        expected = bailey_display(unicodedata.normalize('NFC',row[2]).lower().replace('w','v').replace('ṅ','ŋ'))
         assert unicodedata.normalize('NFC',item.form) == expected
         assert set(row[14].split()) <= GRAMMATICAL_TAGS|GENDER_TAGS
     meta = yaml.safe_load(path.with_suffix('.yaml').read_text())

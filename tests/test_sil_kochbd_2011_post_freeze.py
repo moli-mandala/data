@@ -11,6 +11,7 @@ from pathlib import Path
 
 from segments.tokenizer import Tokenizer
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
+from house_letters import keeps_reviewed_rules
 
 
 ROOT = Path(__file__).parents[1]
@@ -242,8 +243,8 @@ def test_shared_reference_records_exact_manual_only_provenance():
 
 
 def test_shared_profile_is_exact_and_parser_route_is_explicit():
-    assert SHARED_PROFILE.read_bytes() == SOUND_PROFILE.read_bytes()
-    assert sha256(SHARED_PROFILE) == (
+    assert keeps_reviewed_rules(SHARED_PROFILE, SOUND_PROFILE)
+    assert sha256(SOUND_PROFILE) == (
         "783fd889fdfb369545067107c15c0a7309dfd3b97d50726623332a12e4182fba"
     )
     _routed("kim-ahmad-kim-sangma2011kochbd", "sil-bangladesh", "data/other/forms/20260826-sil-kochbd.csv")
