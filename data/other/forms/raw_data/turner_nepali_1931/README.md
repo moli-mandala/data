@@ -126,7 +126,7 @@ file cannot express: a parent that is a word of a modern language, a word that C
 several entries, or a loan from a numbered section of an entry. Its IDs follow from the order of the
 rows, so run the importer again after any change to the rows.
 
-After them stand 1,529 links that were added to 1,361 of the words without one; see the
+After them stand 1,532 links that were added to 1,364 of the words without one; see the
 [review](../../../../../source_checklists/20261231-origins-review.md). The importer keeps them.
 
 A word that CDIAL lists has two rows under the same entry, one from each book, as with every other
