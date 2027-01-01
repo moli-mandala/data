@@ -344,14 +344,14 @@ def test_the_installed_files_are_what_the_importer_builds(built):
 
 def test_counts():
     counts = MANIFEST["counts"]
-    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90243, 90243, 90243)
+    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90229, 90229, 90229)
     assert counts["entries_by_type"] == {"loan": 44939, "native": 18500} and counts["entries_added_in_the_revised_edition"] == 1262
     assert counts["rows_by_kind"] == {
-        "entry": 63436, "compound": 23750, "other spelling": 1852, "inflected form": 946, "form with a meaning of its own": 259}
-    # no entry of the book is lost: the three without a row are letters of the alphabet
+        "entry": 63419, "compound": 23749, "other spelling": 1857, "inflected form": 945, "form with a meaning of its own": 259}
+    # no entry of the book is lost: the twenty without a row are letters, and remarks on how syllables are spelled
     entries = [line for line in AUDIT if line["Kind"] == "entry"]
     assert len({line["Entry"] for line in entries}) == 63439
-    assert {line["Entry"] for line in entries if line["Entry"] not in BY_KEY} == rows.LETTERS
+    assert {line["Entry"] for line in entries if line["Entry"] not in BY_KEY} == rows.LETTERS | rows.SYLLABLES
     # they are numbered on each page of the digital edition without a gap
     numbers = Counter()
     for line in entries:
@@ -368,7 +368,7 @@ def test_every_compound_is_a_row_or_has_a_reason():
         if line["Kind"] == "compound":
             assert (line["Outcome"] == "row") == (line["Entry"] in BY_KEY), line
             out[line["Rule"] if line["Outcome"] == "no row" else "row"] += 1
-    assert out.pop("row") == 23750 and dict(out) == MANIFEST["counts"]["compounds_without_a_row"]
+    assert out.pop("row") == 23749 and dict(out) == MANIFEST["counts"]["compounds_without_a_row"]
     assert set(out) == {"no meaning", "a sentence", "an entry of its own", "corrected by hand"}
 
 
@@ -394,8 +394,11 @@ def test_fields_are_clean():
         assert not re.search("[\u0c80-\u0cff�<>\x00-\x09\x0b-\x1f]|&(?:amp|lt|gt);|  |^ | $", written, re.M), (name, written)
         gloss = row["Gloss"]
         assert not re.match(r"[,;:.)=]", gloss) and not gloss.endswith((",", ";", ":", "=")), (name, gloss)
+        for meaning in re.split(r"(?:^|; )\(\d+\) ", gloss):
+            assert not re.match(r"'s\b|&", meaning) and not re.search(r"\b[Cc]f$", meaning), (name, gloss)
         # the marks of the book's texts and regions, and its cross-references, are no part of a meaning
         assert not re.search(r"\((?:My|C|Śmd|Bp|Te|Tu|Mhr)\.|\bq\. v\.|\bTbh\. of\b|\bP\. p\. of\b|^of No\.", gloss), (name, gloss)
+        assert not re.search(r"^(?:common|used)$|\b(?:with this initial|beginning thus)\b", gloss), (name, gloss)
         if gloss.startswith("(1)"):
             numbers = [int(number) for number in re.findall(r"(?:^|; )\((\d+)\) ", gloss)]
             assert numbers[0] == 1 and numbers == sorted(numbers), (name, gloss)
@@ -421,7 +424,7 @@ def test_the_new_dialects():
 def test_texts_that_are_cited():
     signs = {line["Siglum"] for line in read(ROOT / "data/texts/sigla.csv") if line["Source"] == "kittel1968"}
     cited = read(PKG / "citations.csv.gz")
-    assert list(cited[0]) == ["Entry_Key", "Siglum", "Locator"] and len(cited) == MANIFEST["counts"]["citations"] == 89625
+    assert list(cited[0]) == ["Entry_Key", "Siglum", "Locator"] and len(cited) == MANIFEST["counts"]["citations"] == 89623
     assert {line["Siglum"] for line in cited} <= signs and len({line["Siglum"] for line in cited}) == 70
     assert {line["Entry_Key"].removeprefix("kittel1968:") for line in cited} <= set(BY_KEY)
     assert len({(line["Entry_Key"], line["Siglum"]) for line in cited}) == len(cited)
@@ -472,12 +475,12 @@ def test_links_come_from_the_table():
     made = {name: row["Parameter_ID"] or row["Borrowed_From_Key"].removeprefix("id:") for name, row in BY_KEY.items()
             if row["Parameter_ID"] or row["Borrowed_From_Key"]}
     assert made == {name: line["Target"] for name, line in LINKS.items() if line["Target"]}
-    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (16341, 104)
+    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (16346, 117)
     for name, line in LINKS.items():
         assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
     assert MANIFEST["counts"]["rows_by_link"] == {
-        "none": 32252, "formed from other rows": 25077, "other spelling or form of another row": 16573,
-        "borrowed from a headword of CDIAL": 9468, "under an entry of DEDR": 6549,
+        "none": 32255, "formed from other rows": 25076, "other spelling or form of another row": 16552,
+        "borrowed from a headword of CDIAL": 9470, "under an entry of DEDR": 6552,
         "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 302,
         "borrowed from a word that CDIAL lacks": 22}
 
@@ -486,6 +489,8 @@ def test_links_come_from_the_table():
     ("p171:e16", "ār̤pu", "Parameter_ID", "d407"),                                     # DEDR writes r here, Kittel r̤
     ("p869:e12", "dharaṇi", "Borrowed_From_Key", "id:6744"),
     ("p1070:e2", "peṇal", "Variant_Of_Key", "kittel1968:p1040:e4"),
+    ("p391:e25", "karaga", "Borrowed_From_Key", "id:2781"),                           # a water-jar: karaka 'water vessel', not 2782 'hail'
+    ("p509:e6", "kēru", "Variant_Of_Key", "kittel1968:p508:e37"),                     # a wall: kēr 1, not kēr 2, the marking-nut tree
 ])
 def test_links_of_known_words(name, form, field, target):
     assert BY_KEY[name]["Form"] == form and BY_KEY[name][field] == target
@@ -515,7 +520,7 @@ def test_every_line_of_the_tables_is_used(built):
     for line in read(PKG / "slips.tsv", delimiter="\t"):
         assert line["Typed"] in (by_entry[line["Entry"].split(":sub:")[0]] if line["Entry"] else whole) and line["Typed"] != line["Read"], line
     readings = json.loads((PKG / "readings.json").read_text(encoding="utf-8"))
-    assert len(readings) == 1714 and {name.split("/")[0] for name in readings} <= set(by_entry)
+    assert len(readings) == 1739 and {name.split("/")[0] for name in readings} <= set(by_entry)
 
 
 def test_the_samples():

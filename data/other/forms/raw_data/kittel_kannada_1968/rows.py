@@ -8,7 +8,7 @@ the key of the entry before theirs, get
 - ``:form:<n>`` forms that it gives with a meaning of their own (ಶೀಘ್ರಂ "quickly" under ಶೀಘ್ರ "quick"),
 - ``:sub:<n>`` the compounds that run on under the entry, if they have a meaning and are no sentences.
 
-Three entries for letters of the alphabet give no row. The audit has a line for each entry, compound, spelling, form and
+Twenty entries for letters and syllables give no row. The audit has a line for each entry, compound, spelling, form and
 reference, with what became of it.
 """
 
@@ -32,6 +32,11 @@ COLUMNS = (
 AUDIT_COLUMNS = "Entry Page Column Type Kind Native Outcome Rule Evidence".split()
 LONGEST_COMPOUND = 4                                             # words; what is longer is a sentence or a proverb
 LETTERS = {"p346:e2", "p346:e3", "p619:e28"}                     # the signs ೱ and ೲ, and "ಙ್. ಂ": no sound can be given
+# "ಯಿ. for Kannaḍa words with this initial see ಇ": a remark on the spelling of other words
+SYLLABLES = set(
+    """p287:e19 p535:e3 p536:e27 p612:e15 p708:e15 p715:e15 p806:e11 p964:e11 p967:e21 p1399:e15 p1399:e22 p1502:e12 p1502:e16
+    p1511:e37 p1512:e5 p1679:e2 p1780:e16""".split()
+)
 
 REGIONS = {                                                      # Kittel's label → (dialect tag, name in a note)
     "My": ("dialect:Kannada:keed_my:Mysore", "Mysore"),
@@ -142,7 +147,7 @@ class Rows:
             for key, record in [(word.key, word.record), *((f"{word.key}:sub:{number}", each) for number, each in compounds)]:
                 if f"{SOURCE}:{key}" not in places:
                     key = self.instead.get(key, word.key)
-                for text, *place in record.get("cited", []) if word.key not in LETTERS else []:
+                for text, *place in record.get("cited", []) if word.key not in LETTERS | SYLLABLES else []:
                     places[f"{SOURCE}:{key}"][text] += place
         return [(key, text, "; ".join(dict.fromkeys(of))) for key, texts in places.items() for text, of in texts.items()]
 
@@ -173,8 +178,9 @@ class Rows:
     # ------------------------------------------------------------------ entries
 
     def _entry(self, word: Word) -> None:
-        if word.key in LETTERS:
-            self._report(word, "entry", word.native, "no row", "a letter of the alphabet")
+        if word.key in LETTERS | SYLLABLES:
+            why = "a letter of the alphabet" if word.key in LETTERS else "a remark on the spelling of other words"
+            self._report(word, "entry", word.native, "no row", why)
             return
         gloss = definition(self.words.meaning(word))
         notes, tags = self._notes(word), self._tags(word)

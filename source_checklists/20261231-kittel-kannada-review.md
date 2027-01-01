@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | F. Kittel, *Kannada-English Dictionary*, revised and enlarged by M. Mariappa Bhat, 4 volumes, Madras 1968–1971; the digital edition of the Digital South Asia Library (DSAL), 1,781 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `kittel1968` |
-| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,243 rows) and `.yaml`, `append_order` 126 |
+| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,229 rows) and `.yaml`, `append_order` 126 |
 | Package | `data/other/forms/raw_data/kittel_kannada_1968/` |
 | Profile | `conversion/kittel-kannada.txt`, new |
 | Tests | `tests/test_kittel_1968.py` |
@@ -22,24 +22,25 @@ word of Jambu had.
 
 | rows | |
 |---|---:|
-| entries | 63,436 |
-| compounds printed under an entry | 23,750 |
-| other spellings that have no entry | 1,852 |
-| participles, plurals and cases that the book prints as whole words | 946 |
+| entries | 63,419 |
+| compounds printed under an entry | 23,749 |
+| other spellings that have no entry | 1,857 |
+| participles, plurals and cases that the book prints as whole words | 945 |
 | forms with a meaning of their own | 259 |
 
-Three entries are signs without a sound of their own and give no row. 3,443 compounds are in the audit only, because they have
-no meaning in the book, are sentences, or have an entry of their own.
+Twenty entries give no row: three are signs without a sound of their own, and 17 only say where words with a certain syllable
+are to be sought. 3,444 compounds are in the audit only, because they have no meaning in the book, are sentences, or have an
+entry of their own.
 
 | links | rows |
 |---|---:|
-| under an entry of DEDR | 6,549 |
+| under an entry of DEDR | 6,552 |
 | under a loan set of DBIA or of DEDR's appendix | 302 |
-| borrowed from a headword of CDIAL | 9,468 |
+| borrowed from a headword of CDIAL | 9,470 |
 | borrowed from an Indo-Aryan word that CDIAL lacks | 22 |
-| other spelling or form of another row | 16,573 |
-| formed from other rows | 25,077 |
-| none | 32,252 |
+| other spelling or form of another row | 16,552 |
+| formed from other rows | 25,076 |
+| none | 32,255 |
 
 ## Decisions to review
 
@@ -52,10 +53,13 @@ no meaning in the book, are sentences, or have an entry of their own.
 - **One link in each row.** A word's own origin goes first. Otherwise it hangs on the word that it is a spelling or form of, or
   on the words that it is made from. So 76% of the native entries reach an older word, and 27% of the others.
 - **"=" does not always mean the same word.** Between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one if their sounds agree; 454 pairs were decided by hand.
+  joins are taken as one if their sounds agree; 478 pairs were decided by hand.
 - **Loans go to Turner's headword,** whichever language passed them on, as in data PR 49. Verbs in `-isu` go to the Sanskrit
   verb where he has it. Agent nouns, abstract nouns, participles, gerundives and derivatives with vr̥ddhi are not linked to the
   simpler word that he has instead.
+- **Homonyms go by their meaning.** Turner has several entries for many Sanskrit words, so a Tadbhava does not always take the
+  link of the word that Kittel names: `karaga` 'water-jar' is under 2781 'water vessel', its source `karaka` under 2782 'hail'.
+  A word with the meanings of two homonyms goes to the one of its first meaning, unless KEED's link to the other one fits too.
 - **KEED's wrong numbers.** Some 30 DEDR numbers that KEED prints belong to another entry (780 for `iṭṭi`, which is 782). Kittel's
   words stand under the right one. KEED's own rows are left as they are.
 - **Two rows for one word.** Words that both dictionaries have stay in Jambu twice, once from each book, as with other
@@ -67,10 +71,10 @@ no meaning in the book, are sentences, or have an entry of their own.
 - **Regions.** "My." (Mysore) and the like become a dialect tag only if the word is limited to the region. Where it holds for
   one of several meanings, it is in `Notes`.
 - **Quotations are left out,** with proverbs and sentences. Which text is cited for a word, and where, is in `citations.csv.gz`:
-  89,625 references to 70 texts and glossaries, all of them in `data/texts/`.
+  89,623 references to 70 texts and glossaries, all of them in `data/texts/`.
 - **Transcription.** Kittel's `r̤` is the letter ಱ and becomes ṟ, his `l̤` is ೞ and becomes ṛ̆. DEDR's `r̤` is the letter ೞ. The vowel
   `ṛi` becomes r̩, as in CDIAL's Sanskrit.
-- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 306 typing errors in the English, 1,714
+- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,739
   entries and compounds read by eye, and lost signs that the parser puts back. Where DSAL's text was in doubt, the page image
   decided.
 
@@ -93,6 +97,10 @@ were there already from KEED.
 - 34 links drawn at random were read again, without an error.
 - The English words of every entry were compared with those of its rows, and so were all 16,523 numbered meanings. Some 60 short
   entries got the full meaning that stands elsewhere in the book, and some 330 rows a small lost part, such as "R. Br." or "(one)".
+- Some 1,900 words whose meaning differs from the first meaning of the word that they hang on were read. About 110 hung on the
+  wrong one of two words that are spelled alike (`kēru` 'wall' on `kēr` 'marking-nut tree') and were moved.
+- Lists of meanings that consist of function words, end in the middle or begin with a mark showed some 30 that held only a remark
+  of the book ('common' from "common Tadbhava of X") or had lost a word. They were repaired.
 - The importer refuses a decision or a correction whose word or text it does not find.
 - No person has checked the links, and the type size is read by program: a wrong one makes a native word look like a loan, or
   the reverse. The check of the least certain lines found 18 of them.
