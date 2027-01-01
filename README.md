@@ -1784,6 +1784,18 @@ Turner's Nepali dictionary. Eighteen Hindi and Urdu source words that neither Tu
 source of Jambu has are in `data/other/params/20270101-nepal-loan-donors.csv`. The book itself warns
 that many words came through the Nepali words of the questionnaire.
 
+### Gustafsson's Adivasi Oriya dictionary (1 January 2027)
+
+`data/other/forms/raw_data/gustafsson_1989/import_source.py --install` writes the dictionary of the
+Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The book prints each
+headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
+compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
+are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
+from the English index. `links.csv` holds the origins: 1,320 inherited words, 1,549 loans, among them
+601 from Telugu by the words of Gwynn's dictionary, and 4,976 words and phrases made of other words of
+the book. 113 source words, nearly all English, are in
+`data/other/params/20270101-adivasi-odia-loan-donors.csv`.
+
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
 The pinned `data/other/forms/raw_data/selected_surveys.py` importer installs four

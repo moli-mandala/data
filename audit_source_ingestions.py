@@ -1163,6 +1163,15 @@ CORE_REVIEW_FILES["20270101-rai-kuegler"] = {
     "addenda": ["Dictionary or glossary"],
 }
 
+CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
+    "importers": ["data/other/forms/raw_data/gustafsson_1989/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/gustafsson_1989/{name}"
+               for name in ("audit.csv", "entries.csv", "errata.csv", "links.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_gustafsson_1989.py"],
+    "profiles": ["conversion/gustafsson-adiwasi.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
 CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
     "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
                   for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],

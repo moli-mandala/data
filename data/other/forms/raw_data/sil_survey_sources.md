@@ -226,7 +226,7 @@ for research that earns no money and forbid publishing the files again, so none 
 | Record | Work | Scope | Jambu state |
 |---|---|---|---|
 | [36876](https://www.sil.org/resources/archives/36876) | Rai and Kuegler 1975, Danuwar Rai vocabulary | subject list in Devanagari with an English index, 1,959 entries | **installed** (2,805 rows, `20270101-rai-kuegler.csv`) |
-| [37224](https://www.sil.org/resources/archives/37224) | Gustafsson 1989, Adiwasi Oriya–Telugu–English dictionary | over 9,000 entries, 1,048 pp.; open scan at [archive.org](https://archive.org/details/dli.language.0087) | next |
+| [37224](https://www.sil.org/resources/archives/37224) | Gustafsson 1989, Adiwasi Oriya–Telugu–English dictionary | over 9,000 entries, 1,048 pp.; open scan at [archive.org](https://archive.org/details/dli.language.0087) without ten of the pages | **installed** (9,315 rows, `20270101-gustafsson-adiwasi.csv`) |
 | [8633](https://www.sil.org/resources/archives/8633) | Hale 1973, word lists of 13 languages of Nepal (*Clause, sentence, and discourse patterns* IV) | Nepali, Gurung, Tamang, Thakali, Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari, Chepang; open [scan](https://archive.org/details/micro_IA41153137_0731), part of it typed in [Lexibank](https://doi.org/10.5281/zenodo.13143140) from STEDT | next |
 | [81509](https://www.sil.org/resources/archives/81509) | McAlpine 2000, *India and Nepal Word Lists* | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | file wanted |
 | [36955](https://www.sil.org/resources/archives/36955) | Kotapish and Kotapish 1975, Darai–English, English–Darai glossary | 152 pp. | file wanted |

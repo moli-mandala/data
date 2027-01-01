@@ -41,6 +41,11 @@ def names(gloss):
     return {label for _cid, label, _pos in map_glosses([gloss])[gloss]}
 
 
+def test_an_is_an_article_like_a():
+    assert names("an elephant") == names("a elephant") == {"ELEPHANT"}
+    assert names("a dog; an old man") == {"DOG", "OLD MAN"}
+
+
 def test_a_number_inside_a_text_is_no_numeral():
     assert names("7") == {"SEVEN"}
     assert names("5 (five)") == {"FIVE"}

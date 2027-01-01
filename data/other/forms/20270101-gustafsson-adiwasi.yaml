@@ -1,0 +1,25 @@
+file: 20270101-gustafsson-adiwasi.csv
+defaults:
+  transcription:
+    profile: gustafsson-adiwasi
+  identity:
+    legacy_ids: stem
+    append_order: 202
+  importer:
+    commands:
+    - - data/other/forms/raw_data/gustafsson_1989/import_source.py
+      - --install
+    note: >-
+      entries.csv holds the entries as read from the scan, errata.csv what the book's own list of
+      errata changes; README.md beside them says how they were read and checked.
+sources:
+  gustafsson1989adiwasi:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: true
+      etymology_provenance: jambu
