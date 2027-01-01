@@ -37,6 +37,8 @@ CHECKED_PROFILE_FILES = {
     "odia-tribal-sounds": [("20261231-odia-tribal.csv", {
         "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})],
     "osada-turi": ["20261231-osada-turi.csv"],
+    "mohan-nihali": ["20261231-mohan-nihali.csv"],
+    "desilva-vedda": ["20261231-desilva-vedda.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],

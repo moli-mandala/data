@@ -21,8 +21,30 @@ import re
 # upstream record identifiers already live in their CLDF citation locators, except for the three
 # legacy sources normalized specially below.
 import source_meta
+from munda_archive_notes import is_doubted, public_remarks
 
 AUDIT_ONLY_NOTE_SOURCES = source_meta.load().keys_where("notes", "audit_only")
+# Sources whose remarks are typed in the code of the Munda Lexical Archive, with its style.
+MUNDA_ARCHIVE_SOURCES = {
+    key: style for style in (True, "ho")
+    for key in source_meta.load().keys_where("notes", "munda_archive", style)
+}
+
+
+def munda_archive_style(keys: tuple[str, ...]) -> bool | str | None:
+    """How the archive typed the file that a word comes from (``MUNDA_ARCHIVE_SOURCES``)."""
+    return next((MUNDA_ARCHIVE_SOURCES[key] for key in keys if key in MUNDA_ARCHIVE_SOURCES), None)
+
+
+def unfounded_tags(gloss: str, notes: str, source: str, etymology: str) -> set[str]:
+    """Tags of an archive row that rest only on its typing code or on the editors' layout queries.
+
+    The first import of these files could not read the code and called every word with a capital
+    letter uncertain. Call this with the notes of the source row, before the note policy.
+    """
+    if not munda_archive_style(citation_keys(source)):
+        return set()
+    return set() if is_doubted(gloss, notes, etymology) else {"uncertain"}
 
 
 def citation_keys(citation: str) -> tuple[str, ...]:
@@ -60,6 +82,9 @@ def apply_form_note_policy(
     local source/audit files, while the compiled public note is blank.
     """
     keys = citation_keys(source)
+    if style := munda_archive_style(keys):
+        notes, etymology = public_remarks(notes, etymology, ho=style == "ho")
+        return notes, source, etymology, ()
     policy_keys = [key for key in keys if key in AUDIT_ONLY_NOTE_SOURCES]
     if not policy_keys:
         return notes, source, etymology, ()

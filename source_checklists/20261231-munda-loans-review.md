@@ -6,7 +6,7 @@ This is the review of links that were added to words already in Jambu. No source
 |---|---|
 | Lists | the 19 Munda lists of 2026-12-31 other than Campbell's Santali dictionary (`20261231-munda-batch.md`, `20261231-orissa-munda.md`), and a few words of Campbell's |
 | Written | 7,107 loans in the 19 etymology sidecars, 19 links in Campbell's (18 loans and one Munda word), two for each of 39 words kerī and kairī 'mango', and seven links of Munda words to Munda etyma in other lists |
-| New file | `data/other/params/20261231-munda-loan-donors.csv`: 362 source words that CDIAL lacks |
+| New file | `data/other/params/20261231-munda-loan-donors.csv`: 374 source words that CDIAL lacks. 12 of them came on 2027-01-01 in place of records of the older Nihali file, which were withdrawn |
 | Tests | `tests/test_munda_batch_2026.py` |
 
 ## The loans
@@ -48,7 +48,7 @@ an Indo-Aryan one (1,945 words), only calls it a loan (66), or says nothing (3,9
 
 **Words that CDIAL lacks.** 834 come from Persian, Arabic or another language beyond India, mostly through
 Hindi or Odia, 200 from English, four from Portuguese, and 81 are Indo-Aryan. Where Jambu had
-the source word, the link leads there. For the others the new file has it, with the page in Platts (253),
+the source word, the link leads there. For the others the new file has it, with the page in Platts (264),
 McGregor or Praharaj. An English word cites the lists that have borrowed it. The build turns the keys of this
 file into permanent IDs.
 

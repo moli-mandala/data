@@ -24,12 +24,13 @@ import base64
 import csv
 import hashlib
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import etymology_assignments as overlay
 from edges_build import validate_edge_dicts
-from form_note_policy import apply_form_note_policy
+from form_note_policy import apply_form_note_policy, unfounded_tags
+from gloss_policy import public_gloss
 
 
 ROOT = Path(__file__).resolve().parent
@@ -37,7 +38,7 @@ FORMS = ROOT / "cldf/forms.csv"
 REGISTRY = ROOT / "data/form-identities.csv"
 ALIASES = ROOT / "cldf/form-id-aliases.csv"
 # Words whose source spelling was corrected (Form_ID, the new Original, Reason): they keep their ID.
-RESPELLINGS = ROOT / "data/form-respellings.csv"
+RESPELLINGS = [ROOT / "data/form-respellings.csv", ROOT / "data/dedr/form-respellings.csv"]
 # Curated etymology decisions live in per-source sidecars (see etymology_assignments.py); a single
 # overlay file is still accepted through --assignments for tests and one-off tools.
 SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
@@ -134,6 +135,9 @@ def write_rows(path: Path, fields: list[str], rows: list[dict[str, str]]) -> Non
 # DEDR numbers a few supplementary entries with a letter: d583A, d4896(a). Same shape as
 # ``unify_cldf.DEDR_PARAMETER_ID``.
 DEDR_ENTRY_ID = re.compile(r"d\d+(?:[A-Za-z]|\([a-z]\))?")
+# The words below a numbered entry have its number in their positional ID (d12-3, da5-1, dbia7-2),
+# all others that of their file.
+ENTRY_LAYER = re.compile(r"[a-z]+\d+(?:[A-Za-z]|\([a-z]\))?")
 
 
 def has_dictionary_entry_id(row: dict[str, str]) -> bool:
@@ -210,6 +214,17 @@ def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[st
     }
 
 
+def never_published(legacy_id: str, published_layers: set[str]) -> bool:
+    """Whether an address is a position in a dictionary file that is new in this build.
+
+    The words of a new ``data/other/forms/<date>-<name>.csv`` have permanent IDs from the start, so
+    nobody has a link to their positions. Recording them would add 45 bytes a word to a table that
+    GitHub refuses above 100 MB. Positions in the files that the table already has stay in use.
+    """
+    position = legacy_position(legacy_id)
+    return bool(position and re.match(r"\d{8}-", position[0]) and position[0] not in published_layers)
+
+
 def settle_unchanged_records(
     forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str]
 ) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
@@ -236,18 +251,24 @@ def settle_unchanged_records(
 
     settled: dict[str, dict[str, str]] = {}
     for fp, old_ids in rows_by_fp.items():
-        identities = identities_by_fp.get(fp, [])
-        if len(old_ids) != len(identities):
+        rows = [(legacy_position(old_id), old_id) for old_id in old_ids]
+        identities = [
+            (legacy_position(identity.get("Legacy_ID", "")), identity)
+            for identity in identities_by_fp.get(fp, [])
+        ]
+        if not identities or None in dict(rows) or any(position is None for position, _ in identities):
             continue
-        positions = [legacy_position(old_id) for old_id in old_ids]
-        old_positions = [legacy_position(row.get("Legacy_ID", "")) for row in identities]
-        if None in positions or None in old_positions:
-            continue
-        if sorted(layer for layer, _ in positions) != sorted(layer for layer, _ in old_positions):
-            continue
+        layers = Counter(layer for (layer, _), _ in rows)
+        old_layers = Counter(layer for (layer, _), _ in identities)
+        # A word can stand in two numbered entries. When the gloss of the one is corrected and then
+        # equals that of the other (Konda iyoṇḍ in DEDR 410 and 5153), the other keeps its identity.
+        unchanged = layers if layers == old_layers else {
+            layer for layer, count in layers.items()
+            if ENTRY_LAYER.fullmatch(layer) and old_layers[layer] == count
+        }
         for (_, old_id), (_, identity) in zip(
-            sorted(zip(positions, old_ids), key=lambda item: item[0]),
-            sorted(zip(old_positions, identities), key=lambda item: item[0]),
+            sorted((item for item in rows if item[0][0] in unchanged), key=lambda item: item[0]),
+            sorted((item for item in identities if item[0][0] in unchanged), key=lambda item: item[0]),
         ):
             settled[old_id] = identity
     return fingerprints, settled
@@ -259,38 +280,54 @@ def settle_respelled_records(
 ) -> None:
     """Give each word on the reviewed respelling list its old identity under its new spelling.
 
-    A word that was stored under the wrong language, or with the wrong meaning as well, has the
-    right one in the column ``Language_ID`` or ``Gloss``; a blank there means that it stays.
+    A word that was stored under the wrong language, or with the wrong meaning as well, has the right one in the
+    column ``Language_ID`` or ``Gloss``; a blank there means that it stays. The word of a numbered entry is looked
+    for in that entry, whatever its meaning is now. Equal words, such as one form in several dialects or entries,
+    pair in file order.
     """
-    pending: dict[tuple[str, ...], list[str]] = defaultdict(list)
     by_form_id = {row["Form_ID"]: row for row in registry}
+    pending: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
     for respelling in respellings:
         identity = by_form_id.get(respelling["Form_ID"])
         if not identity or identity.get("Status") != "active":
             continue
-        spelling, language, gloss = (
-            normalized(respelling.get(column) or identity[column]) for column in ("Original", "Language_ID", "Gloss")
+        language, spelling, gloss = (
+            normalized(respelling.get(column) or identity[column]) for column in ("Language_ID", "Original", "Gloss")
         )
         # Nothing is left to do once the registry holds the new spelling and language.
-        if (spelling, language) != (normalized(identity["Original"]), normalized(identity["Language_ID"])):
-            pending[primary_source(identity["Source"]), language, spelling, gloss].append(identity["Form_ID"])
+        if (language, spelling) == (normalized(identity["Language_ID"]), normalized(identity["Original"])):
+            continue
+        entry = (legacy_position(identity.get("Legacy_ID", "")) or ("",))[0]
+        place = ("entry", entry) if ENTRY_LAYER.fullmatch(entry) else ("meaning", gloss)
+        pending[(primary_source(identity["Source"]), language, spelling, *place)].append(identity)
     if not pending:
         return
+    wanted = {key[:3] for key in pending}
     rows: dict[tuple[str, ...], list[str]] = defaultdict(list)
     for row in forms:
-        key = (
+        word = (
             primary_source(row.get("Source", "")), normalized(row.get("Language_ID", "")),
-            normalized(row.get("Original", "") or row.get("Form", "")), normalized(row.get("Gloss", "")),
+            normalized(row.get("Original", "") or row.get("Form", "")),
         )
-        if key in pending and row["ID"] not in settled:
-            rows[key].append(row["ID"])
-    for key, form_ids in pending.items():
-        if len(rows[key]) != len(form_ids):
-            raise ValueError(f"respelled form {', '.join(form_ids)} matches {len(rows[key])} generated rows: {key}")
-        # One word that stands in several entries is paired in file order.
-        rows[key].sort(key=lambda row_id: legacy_position(row_id) or ("", 0))
-        form_ids.sort(key=lambda form_id: legacy_position(by_form_id[form_id].get("Legacy_ID", "")) or ("", 0))
-        settled.update((row_id, by_form_id[form_id]) for row_id, form_id in zip(rows[key], form_ids))
+        if word in wanted and row["ID"] not in settled:
+            rows[(*word, "meaning", normalized(row.get("Gloss", "")))].append(row["ID"])
+            rows[(*word, "entry", (legacy_position(row["ID"]) or ("",))[0])].append(row["ID"])
+    file_order = lambda legacy_id: legacy_position(legacy_id) or ("", 0)
+    for key, identities in pending.items():
+        found = sorted(rows[key], key=file_order)
+        # An entry can hold the word once more than before, but a meaning that several words share names none of them.
+        if len(found) < len(identities) or (key[3] == "meaning" and len(found) > len(identities)):
+            names = ", ".join(identity["Form_ID"] for identity in identities)
+            raise ValueError(f"respelled form {names} matches {len(found)} generated rows: {key}")
+        for old_id, identity in zip(found, sorted(identities, key=lambda row: file_order(row["Legacy_ID"]))):
+            settled[old_id] = identity
+
+
+def folded_into(lost: dict[str, str], row: dict[str, str]) -> tuple[bool, bool]:
+    """Whether a row has the meaning of a lost record, and whether it stands in the same entry or file."""
+    meanings = {normalized(row.get("Gloss", "")), *map(normalized, row.get("Gloss", "").split("; "))}
+    here, there = legacy_position(row["ID"]), legacy_position(lost.get("Legacy_ID", ""))
+    return normalized(lost.get("Gloss", "")) in meanings, bool(here and there and here[0] == there[0])
 
 
 def assign_ids(
@@ -340,6 +377,7 @@ def assign_ids(
         and by_legacy[old_id].get("Fingerprint") == fp
     }
     kept = reserved | in_place
+    keys_in_use = set(source_keys.values())
 
     for row in forms:
         old_id = row["ID"]
@@ -350,6 +388,11 @@ def assign_ids(
         match = by_form_id.get(old_id) or settled.get(old_id)
         legacy_match = by_legacy.get(old_id)
         if legacy_match and not match and legacy_match["Form_ID"] in reserved:
+            legacy_match = None
+        if legacy_match and not source_key and legacy_match.get("Source_Key") in keys_in_use:
+            # The record that this position named has a key and is still in the build. A new word
+            # of an entry can come to stand there and cite one of the same books (DEDR's Kannada
+            # āca in entry 343, above the same word of KEED, whose article cites the entry).
             legacy_match = None
         if legacy_match and legacy_match["Form_ID"] in claimed:
             # An identity an earlier row already took cannot identify this one. When a row above
@@ -461,32 +504,40 @@ def assign_ids(
 
     # The reverse of a split: a transcription change can make make_cldf fold survey sites that
     # used to be separate nodes into one ("; "-joined Originals). The sites that lost their own
-    # node are aliased to the survivor so their curated etymologies follow them.
+    # node are aliased to the survivor so their curated etymologies follow them. A source that
+    # folds by meaning keeps one row for each meaning of a word, so of several rows the one with
+    # the meaning of the lost record is its survivor.
     by_site: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
     for candidate in registry:
         if candidate.get("Status") == "active" and candidate["Form_ID"] not in claimed:
             for part in candidate.get("Original", "").split("; "):
                 by_site[(normalized(candidate.get("Language_ID", "")), normalized(part))].append(candidate)
+    survivors: dict[str, dict[str, dict[str, str]]] = defaultdict(dict)
     for row in forms:
         original = row.get("Original", "") or row.get("Form", "")
-        if ("; " not in original and ";" not in row.get("Source", "")) or has_dictionary_entry_id(row):
+        if has_dictionary_entry_id(row) or row["ID"] not in mapping:
             continue
-        survivor = mapping.get(row["ID"])
-        if not survivor:
-            continue
+        folded = "; " in original or ";" in row.get("Source", "")
         sources = set(source_identity(row.get("Source", "")).split(";"))
         parts = {normalized(part) for part in original.split("; ")}
         for part in parts:
             for candidate in by_site.get((normalized(row.get("Language_ID", "")), part), []):
-                if candidate["Form_ID"] in claimed:
-                    continue
-                # every site the old node carried is now inside this node
+                # every site the old node carried is now inside this node, or both records cite one place in the book
+                # and mean the same
                 if (
                     {normalized(p) for p in candidate.get("Original", "").split("; ")} <= parts
                     and set(source_identity(candidate.get("Source", "")).split(";")) <= sources
+                    and (folded or ("[" in row["Source"] and candidate["Source"] == row["Source"]
+                                    and folded_into(candidate, row)[0]))
                 ):
-                    mapping[candidate["Form_ID"]] = survivor
-                    claimed.add(candidate["Form_ID"])
+                    survivors[candidate["Form_ID"]][row["ID"]] = row
+    for form_id, rows in survivors.items():
+        lost = by_form_id[form_id]
+        row = max(rows.values(), key=lambda row: folded_into(lost, row))
+        # another dictionary's homograph in another entry holds neither
+        if any(folded_into(lost, row)):
+            mapping[form_id] = mapping[row["ID"]]
+            claimed.add(form_id)
 
     # A parser may stop storing one printed word several times, as CDIAL's did with loans that
     # several languages may have lent. The copies are aliased to the one that stays in their place.
@@ -523,6 +574,8 @@ def rewrite_graph_file(path: Path, columns: tuple[str, ...], mapping: dict[str, 
 
 ACCEPTED = overlay.ACCEPTED
 REJECTED = {"rejected", "no"}
+# Kinds of link that only name another attested word: the word that was lent, or the main word.
+NAMES_A_WORD = {"borrowed", "variant"}
 
 
 # A dictionary sub-entry is identified as ``<entry>-<n>`` (CDIAL 103-2 under
@@ -573,18 +626,26 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
     # Resolve chains to existing linkable nodes without depending on CSV order;
     # an unassigned base or a cycle of unlinked nodes is still not a valid target.
     pending = [
-        (a.get("Form_ID", "").strip(), a.get("Etymon_ID", "").strip())
+        (a.get("Form_ID", "").strip(), a.get("Etymon_ID", "").strip(), a.get("Kind"))
         for a in assignments
         if a.get("Status", "accepted").strip().lower() in ACCEPTED
         and a.get("Rank", "1") == "1"
         and a.get("Kind") in {"reflex", "borrowed", "derived", "component"}
     ]
+    # A loan only names the word that was lent, and a variant only its main word. Neither needs an
+    # origin of its own to stand there, and importers link such words the same way
+    # (Borrowed_From_Key, Variant_Of_Key). One that has a row here must be settled first.
+    settled = by_id.keys() - {child for child, _, _ in pending}
     parents = defaultdict(set)
-    for child, parent in pending:
-        parents[child].add(parent)
+    for child, parent, kind in pending:
+        parents[child].add((parent, kind))
+
+    def may_lead_to(target: str, kind: str) -> bool:
+        return target in linkable or (kind in NAMES_A_WORD and target in settled)
+
     while True:
         additions = {child for child, targets in parents.items()
-                     if child in by_id and targets <= linkable} - linkable
+                     if child in by_id and all(may_lead_to(*target) for target in targets)} - linkable
         if not additions:
             break
         linkable.update(additions)
@@ -598,7 +659,7 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
             raise ValueError(f"etymology assignment references missing form {form_id}")
         if status in REJECTED:
             continue
-        if etymon_id not in linkable:
+        if not may_lead_to(etymon_id, assignment.get("Kind")):
             raise ValueError(f"etymology assignment for {form_id} references missing etymon {etymon_id}")
         if assignment.get("Kind") not in {"reflex", "borrowed", "variant", "derived", "component"}:
             raise ValueError(f"unsupported assignment kind {assignment.get('Kind')!r} for {form_id}")
@@ -783,13 +844,14 @@ def main() -> None:
         for row in source_key_rows
         if row.get("Legacy_ID") and row.get("Source_Key")
     }
-    _, respellings = read_rows(RESPELLINGS)
+    respellings = [row for path in RESPELLINGS for row in read_rows(path)[1]]
     mapping, next_registry = assign_ids(forms, registry, source_keys, [] if args.fresh else respellings)
 
     _, old_aliases = read_rows(args.aliases)
     if args.fresh:
         old_aliases = []
     aliases = {row["Legacy_ID"]: row["Form_ID"] for row in old_aliases if row.get("Legacy_ID")}
+    published_layers = {position[0] for position in map(legacy_position, aliases) if position}
     aliases.update(new_aliases(mapping, aliases))
 
     for row in forms:
@@ -844,14 +906,19 @@ def main() -> None:
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
     for row in forms:
+        withdrawn_tags = unfounded_tags(
+            row.get("Gloss", ""), row.get("Description", ""), row.get("Source", ""), row.get("Etymology", "")
+        )
         notes, source, etymology, promoted_tags = apply_form_note_policy(
             row.get("Description", ""), row.get("Source", ""), row.get("Etymology", "")
         )
+        row["Gloss"] = public_gloss(row.get("Gloss", ""), row.get("Source", ""))
         row["Description"] = notes
         row["Source"] = source
         row["Etymology"] = etymology
         row["Tags"] = " ".join(
-            dict.fromkeys(filter(None, [*row.get("Tags", "").split(), *promoted_tags]))
+            tag for tag in dict.fromkeys([*row.get("Tags", "").split(), *promoted_tags])
+            if tag not in withdrawn_tags
         )
 
     write_rows(args.forms, fields, forms)
@@ -869,7 +936,7 @@ def main() -> None:
         [
             {"Legacy_ID": legacy, "Form_ID": form_id}
             for legacy, form_id in sorted(aliases.items())
-            if legacy != form_id
+            if legacy != form_id and not never_published(legacy, published_layers)
         ],
     )
     print(

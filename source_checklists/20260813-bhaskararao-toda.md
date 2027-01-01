@@ -3,22 +3,22 @@
 - Installed input: `data/other/forms/20260813-bhaskararao-toda.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
-- Installed rows: 8858
-- Compiled rows carrying this unit's citation keys: 8878
-- Input rows with checked grammatical evidence: 8858
+- Installed rows: 8181
+- Compiled rows carrying this unit's citation keys: 8881
+- Input rows with checked grammatical evidence: 8181
 - Compiled rows with canonical grammatical tags: 8878
-- Source keys: bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984
+- Source keys: Sak-Toda, bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984; 8858 installed records
+- [x] 1. Establish the source and scope — source keys: Sak-Toda, bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984; 8181 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/bhaskararao_toda.py
-- [x] 3. Plan the installed files and identifiers — 8858 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 8181 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 8858}; blank forms 0
-- [x] 6. Parse structured linguistic information — 8858 input rows carry checked grammatical evidence; 8878 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 8181}; blank forms 0
+- [x] 6. Parse structured linguistic information — 8181 input rows carry checked grammatical evidence; 8878 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/toda.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 8858 installed records; 8878 compiled citation attestations.
+- Counts: 8181 installed records; 8881 compiled citation attestations.
 - Exclusions: 2 of 7,560 dictionary records have replacement-glyph-only heads and remain audit-only; 7,558 readable records emit 8,859 installed rows after variant expansion.
 - Unresolved cases: the 2 corrupt heads are preserved without conjectural reconstruction.
 - Transcription: `conversion/toda.txt`.

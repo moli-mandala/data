@@ -1,0 +1,292 @@
+# Proto-Burushaski to the Burushaski of Hunza, Nager and Yasin.
+# Order is chronology: every law works on what the laws above it have left.
+# Worked out by Claude on the native words of Berger's dictionary of 1998 that Yasin has beside Hunza or Nager. Nobody has
+# checked them yet. Berger's own study of the older sounds, Beiträge zur historischen Laut- und Formenlehre des Burushaski
+# (2008), was not available, only what Čašule quotes from it.
+# The spelling is that of the tables: ʦ c ʦ̣ for the affricates, ɣ for Berger's ġ and ŋ for ṅ. One sound is added: *ẹ, a
+# vowel between i and e. A long vowel counts as two, because the accent can stand on either half: ā̂ is á a, ā̌ is a á.
+# "-" at the beginning stands for the prefix that nouns of the body and of the family and most verbs need, "-́" for one
+# that has the accent, and a "-" at the end for the ending of a verb.
+
+%book Berger = H. Berger, Die Burushaski-Sprache von Hunza und Nager III: Wörterbuch Burushaski–Deutsch, Deutsch–Burushaski (1998)
+%book Čašule = I. Čašule, The Indo-European etymology of Burushaski -skir ‘father-in-law’ and -skus ‘mother-in-law’, Acta Orientalia 72 (2011)
+
+%sound - = laryngeal prefix
+%sound -́ = laryngeal prefix
+%sound ʦ = stop alveolar voiceless
+%sound ʦ̣ = stop retroflex voiceless
+%sound ʣ̣ = stop retroflex voiced
+%sound ỵ = glide retroflex voiced
+%sound q = stop uvular voiceless
+%sound x = fricative uvular voiceless
+%sound ɣ = fricative uvular voiced
+class Q = {q qʰ x ɣ} ; uvulars
+
+# the dialects of Berger's dictionary, as in cldf/dialects.csv: hz Hunza, ng Nager, ys Yasin; hn Hunza and Nager
+%lang Berger-HZ = hz hn
+%lang Berger-NG = ng hn
+%lang Berger-YS = ys
+
+%stage common | Before Hunza and Nager parted
+
+## gk-y | g and k become y between a prefix and a | hn | | Berger p. 473
+; *-gál- > -yál- ‘break’ in Hunza, but Yasin has -gál-. Berger derives -yáran- ‘shear’ from *-gáran- in the same way, but there Yasin has y too.
+{g k} > y / - _ a
+
+## h-w | h becomes w between the prefix du- and a | hn
+; *du-hā̂lt- > du-wā̂lt- ‘be washed’ in Hunza and Nager, but Yasin has du-hált-.
+? analogy | h comes back where the simple verb has it, as in du-hákin- ‘learn’ beside hákin-
+h > w / u - _ a
+
+## h-y | h becomes y between a prefix and a | hn
+; *-hā̌lmun > -yā̌lmun ‘rib’ in Hunza and Nager, but Yasin has -hálmun.
+? analogy | w instead of y comes from the forms with gu- ‘your’ and mu- ‘her’
+h > y / - _ a
+
+## h-loss | h is lost inside the word | hn
+; *du-húśkin- > du-úśkin- ‘trickle’ in Hunza and Nager. At the beginning of a word it stays: *huróɣo > huróɣo ‘sweat’.
+h > ∅ / V _ V | - _ V | -́ _ V | C _ V
+
+## ny-y | ny becomes y before a vowel, and n at the end of a stem | hn | | Čašule p. 171
+; *unyúm > uyúm ‘big’, *ɣány- > ɣán- ‘count’. Plurals do the same: dan ‘stone’ has dayó in Hunza, but danjó in Yasin, from *dan-yó.
+n > ∅ / _ y V
+y > ∅ / n _ -
+
+## w-u | w and ẹ become u after a prefix | hn
+; *-wẹ́lji > -úlji ‘dream’, but Yasin has -wélji.
+w ẹ[acc] > u[acc] / - _ | -́ _
+w ẹ[-acc] > u[-acc] / - _ | -́ _
+
+## nng | ŋ becomes m between two u | hn
+; *-yúŋus > -úmus ‘tongue’, but Yasin has -yúŋus.
+ŋ > m / u _ u
+
+## yi | y is lost before a high vowel after a prefix | hn
+; *-yẹ́k > -ík ‘name’, but Yasin has -yék.
+y > ∅ / - _ {ẹ i u}
+
+## k-ry | k becomes ỵ at the end of a verb after a or u | hn
+; *du-húk- > du-úỵ- ‘melt’, but Yasin has du-húk-.
+k > ỵ / {a u} _ -
+
+## o-final | An unaccented u at the end becomes o | hn
+; *altʰámbu > altʰámbo ‘eight’ in Nager, but Yasin has altámbu.
+u[-acc] > o / _ # // u[acc] _
+
+## au-oo | aú becomes a long o | hn
+; *baú- > bō̌- ‘alight’ in Hunza, but Yasin has baú-.
+a u[acc] > o o[acc]
+
+## st | t becomes ʦ after s, and ṭ becomes ʦ̣ after ṣ | hn
+; *d-́stʰal- > d-́sʦʰal- ‘wake somebody’ in Nager, but Yasin has d-́stal-.
+{t tʰ} > {ʦ ʦʰ} / s _
+{ṭ ṭʰ} > {ʦ̣ ʦ̣ʰ} / ṣ _
+
+## sd | d becomes t after s |
+; *-́sdaɣa- > -́staɣa- ‘hide something’ in Nager and Yasin, from *daɣá- ‘hide’. The t stays, because the law before this one was over.
+d > t / s _
+
+## s-final | A stop after s or ṣ is lost at the end of the word | hn
+; *-yást > -yás ‘sister’ in Hunza, but Yasin has -yást. The Hunza plural -yástaro still has the t.
+{t ʦ ṭ ʦ̣} > ∅ / {s ṣ} _ #
+
+## raising | ẹ becomes i | hn
+; *mẹn- > min- ‘drink’, but Yasin has men-.
+ẹ[acc] > i[acc]
+ẹ[-acc] > i[-acc]
+
+## hn-cluster | i is put into s, ś or ṣ and a stop at the beginning | hn
+; *ṣqám > ṣiqám ‘green’, but Yasin has iṣqám.
+∅ > i / # S _ T
+
+%stage hunza | After Hunza and Nager parted
+
+## lth | tʰ loses its aspiration after l | hz ys
+; *áltʰar > áltar ‘twenty’ in Hunza and Yasin, but Nager has áltʰar.
+tʰ > t / l _
+
+## hz-deasp | A stop after the accent loses its aspiration | hz
+; *d-́qʰar- > d-́qar- ‘split’, but Nager has d-́qʰar-.
+{pʰ tʰ ṭʰ kʰ qʰ ʦʰ cʰ ʦ̣ʰ} > {p t ṭ k q ʦ c ʦ̣} / V[acc] C* (V) C* _ | -́ C* (V) C* _
+
+## hz-oi | ó becomes ú between ɣ and a final i | hz
+; *duɣói > duɣúi ‘noon’, but Nager has duɣói. Only this word and *daɣóẹ > daɣúi ‘raw’ show it.
+o[acc] > u[acc] / ɣ _ {i ẹ} #
+
+%stage yasin | Yasin alone
+
+## ys-ny | ny becomes in at the end of a stem, and u is lost before it at the beginning | ys
+; *d-́smany- > d-́smain- ‘let curdle’, *unyám > nyam ‘sweet’.
+u[-acc] > ∅ / # _ n y
+n y > i n / V _ -
+
+## ys-cluster | i is put before s, ś or ṣ and a stop at the beginning | ys
+; *ṣqám > iṣqám ‘green’, but Hunza has ṣiqám.
+∅ > i / # _ S T
+
+## ys-affricates | The affricates lose their aspiration | ys
+; *ʦʰẹ́l > ʦel ‘water’, but Hunza has ʦʰil.
+{ʦʰ cʰ ʦ̣ʰ} > {ʦ c ʦ̣}
+
+## ys-s-stop | A stop after s, ś or ṣ loses its aspiration | ys
+; *d-́skʰaṭ- > d-́skaṭ- ‘stop somebody’, but Nager has d-́skʰaṭ-.
+{pʰ tʰ ṭʰ kʰ} > {p t ṭ k} / S _
+
+## ys-qh | qʰ becomes x | ys
+; *qʰuróŋ > xoróŋ ‘cloud’.
+qʰ > x
+
+## ys-length | Long vowels become short | ys
+; *bā̂lt > balt ‘apple’, but Hunza has bā̂lt.
+V1[acc] V1 > V1[acc]
+V1 V1[acc] > V1[acc]
+V1 V1 > V1
+
+## ys-ryu | ỵ is lost together with an unaccented u after it | ys
+; *qaqáỵum > qaqám ‘bitter’, but Hunza has ɣaqáỵum.
+ỵ u[-acc] > ∅ / V[acc] _
+
+## ys-ry | ỵ is lost | ys
+; *giỵál > giál ‘pancake’, but Hunza has giỵál.
+ỵ > ∅
+
+## ys-uvular | i becomes e after a uvular, and u becomes o if it has the accent | ys
+; *ɣúrʦ- > ɣórʦ- ‘sink’, *-qʰís- > -xés- ‘tear’.
+{i ẹ} > e / Q _
+u[acc] > o[acc] / Q _
+
+## ys-mid | ẹ becomes e | ys
+; *mẹn- > men- ‘drink’, but Hunza has min-.
+ẹ[acc] > e[acc]
+ẹ[-acc] > e[-acc]
+
+## ys-harmony-o | u becomes o before a syllable with an accented o | ys
+; *duró > doró ‘work’.
+u[-acc] > o / _ (-) C C* o[acc]
+
+## ys-harmony-e | The prefix di- becomes de- before e | ys
+; *di-pʰẹ́rʦ- > de-pʰérʦ- ‘come out’.
+i[-acc] > e / # d _ - C C* e
+
+## ys-o-after-o | An unaccented u at the end becomes o after o | ys
+; Yasin has no word that ends in an unaccented u after o, but 20 that end in o, such as xóro ‘stones’. One word shows the change itself: *-tʰóɣuỵ ‘first hair of a child’ is -tʰógo, there with g for ɣ.
+u[-acc] > o / o C* _ # | o[acc] C* _ #
+
+## ys-kuin | u is lost in the unaccented ending -kuin | ys
+; *giśáṣkuin > giśáṣkin ‘weaver’.
+u[-acc] > ∅ / k _ i n #
+
+## ys-as | Unaccented -as at the end becomes -es | ys
+; *-wáldas > -wáldes ‘back’.
+? sporadic | -tátas ‘palm of the hand’ and búndas ‘tick’ keep a
+a[-acc] > e / _ s #
+
+%stage cut | Only for the comparison
+
+## prefix-sign | The sign of the prefix is left out |
+; This is no sound change. It lets both words be compared, because many nouns and verbs are quoted with the prefix in one dialect and without it in the other.
+- > ∅
+-́ > ∅
+
+%irregular
+
+## asp-kept | The aspiration stays after the accent | hz | sporadic | | instead of hz-deasp
+
+## asp-here | A stop has an aspiration here | | sporadic | | after prefix-sign
+{p t ṭ k q} > {pʰ tʰ ṭʰ kʰ qʰ}
+
+## u-front | u is e or i here | ys | sporadic | | after prefix-sign
+; Hunza has -ʦʰú ‘footprint’, Yasin -ʦé. There are too many cases for chance, but no condition was found.
+u[acc] > e[acc]
+u[-acc] > e[-acc]
+u[acc] > i[acc]
+u[-acc] > i[-acc]
+
+## i-back | i is u here | | sporadic | Čašule p. 164 | after prefix-sign
+; Yasin has huríski ‘male’, Hunza hiríski. Berger saw i and u change places before r and l.
+{i ẹ}[acc] > u[acc]
+i[-acc] > u[-acc]
+
+## e-back | e is o here | | sporadic | | after prefix-sign
+; Yasin has os ‘that’, Hunza es.
+e[acc] > o[acc]
+e[-acc] > o[-acc]
+
+## a-front | a is e here | | sporadic | | after prefix-sign
+; Hunza has je ‘I’, Yasin ja.
+a[acc] > e[acc]
+a[-acc] > e[-acc]
+
+## a-high | a is i here | | sporadic | | after prefix-sign
+a[-acc] > i[-acc]
+
+## o-high | o is u here | | sporadic | | after prefix-sign
+o[acc] > u[acc]
+o[-acc] > u[-acc]
+
+## u-low | u is o here | | sporadic | | after prefix-sign
+; Yasin has dórgin- ‘swarm round’, Hunza dúrgin-.
+u[acc] > o[acc]
+u[-acc] > o[-acc]
+
+## e-high | e is i here | | sporadic | | after prefix-sign
+e[acc] > i[acc]
+e[-acc] > i[-acc]
+
+## break | A vowel stands between two consonants | | sporadic | | after prefix-sign
+∅ > i / C _ C
+∅ > u / C _ C
+∅ > a / C _ C
+
+## vowel-lost | An unaccented vowel is lost | | sporadic | | after prefix-sign
+; Hunza has gáṭkus ‘a part of the mill’, Nager gáṭukus.
+V[-acc] > ∅ / C _ C | V _ | _ V
+
+## final-lost | The last sound is lost | | sporadic | | after prefix-sign
+V > ∅ / _ #
+C > ∅ / _ #
+
+## b-m | b and m change places | | sporadic | | after prefix-sign
+; Hunza has miśíndo ‘six’, Yasin biśíndu. All but one of the words have another nasal.
+b > m
+m > b
+
+## uvular | Velar and uvular change places | | sporadic | | after prefix-sign
+; Nager has bargúndo ‘yeast, sourdough’, Hunza barɣúndo.
+{k g} > {q ɣ}
+{q ɣ} > {k g}
+ɣ > q
+q > ɣ
+
+## g-lost | g is lost after ŋ or between vowels | | sporadic | Berger p. 157 | after prefix-sign
+; Hunza has géŋiṣ ‘leather bag’, Yasin gíŋgiṣ, and Hunza ʦʰiír ‘goat’, Nager ʦʰigír. Berger derives gō̌- ‘pluck’ from *gagú- in the same way.
+g > ∅ / ŋ _ | V _ V
+
+## l-lost | l is lost beside another consonant | | sporadic | | after prefix-sign
+; Nager has -́tir- ‘show’, Hunza -́ltir-.
+l > ∅ / _ C | C _
+
+## s-ts | s becomes ʦ | | sporadic | | after prefix-sign
+; Hunza has tʰenʦ ‘fifteen days’, Yasin tʰens.
+s > ʦ
+
+## sibilant | The place of a sibilant changes | | sporadic | | after prefix-sign
+s > ṣ
+s > ś
+ś > ṣ
+ṣ > ś
+c > ʦ̣
+
+## nasal | A nasal is put before a stop | | sporadic | | after prefix-sign
+; Hunza has huntí ‘nine’, Yasin hutí.
+∅ > n / _ T
+∅ > m / _ {b p}
+
+## n-stem | The verb has a stem with n | ys | affix | | after prefix-sign
+; Yasin has damén- ‘measure’, Hunza damí-.
+∅ > n / V _ #
+
+## e-prefix | The word has e after d-, probably the prefix ‘him, it’ | ys | affix | | after prefix-sign
+; Berger quotes deṣqalt- ‘reach’ and five more Yasin verbs in this way, most others with a sign that stands for any prefix, like d-́stal- ‘wake somebody’.
+∅ > e[acc] / # d _ C
+∅ > e[-acc] / # d _ C

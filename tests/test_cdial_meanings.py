@@ -164,3 +164,17 @@ def test_the_two_tables_of_readings_say_what_they_do():
         scopes = list(csv.DictReader(handle))
     assert len(scopes) > 100
     assert {row["Passed_On"] for row in scopes} == {"yes", "no"}
+
+
+def test_a_misspelt_headword_is_right_in_the_text_of_its_entry_too():
+    """link_refs.py finds the entry that Turner refers to by this text: pāráyati¹ 'brings over' (8106) was
+    typed pāyáyati¹, so that pārá- 'bringing across' led to pāráyati² 'fills' (8107)."""
+    with (CDIAL / "params.csv").open(encoding="utf-8", newline="") as handle:
+        heads = {row[0]: row for row in csv.reader(handle)}
+    with (CDIAL / "text-corrections.csv").open(encoding="utf-8", newline="") as handle:
+        respelt = [row for row in csv.DictReader(handle) if re.fullmatch("<b>[^<]*</b>[¹²³⁴⁵]?", row["Printed"])]
+    assert len(respelt) >= 12
+    for row in respelt:
+        text = heads[row["Entry_ID"]][3]
+        assert row["Read_As"] in text and row["Printed"] not in text, row["Entry_ID"]
+    assert (heads["8106"][1], heads["8107"][1]) == ("pāráyati", "pāráyati")
