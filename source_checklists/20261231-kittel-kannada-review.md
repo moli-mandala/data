@@ -117,12 +117,14 @@ All stages of `make all` were run on main at `8731951d` with and without this so
 - **Dates.** 49,029 of the new words get a year from the texts that the book cites for them.
 - **Meanings.** 33,116 of the new words are linked to a concept.
 - **Spelling.** `errors.txt` is empty; every letter has a rule.
-- **Sizes.** `form-source-keys.csv` comes to 77.9 MB and `form-id-aliases.csv` to 75.1 MB (73.1 and 71.0 without this source).
-  They are not in Git LFS, and GitHub refuses a file above 100 MB.
+- **Sizes.** `form-source-keys.csv` grows from 73.1 to 77.9 MB and `form-id-aliases.csv` from 71.0 to 75.1 MB. They are not in
+  Git LFS, and GitHub refuses a file above 100 MB.
+- **With the newest main** (`0b157cf3`, which has the Pali and Assamese imports and the second Prakrit one) a second build, as far
+  as the alignments, also keeps all rows and links. It has 1,888,107 words, and the two files come to 84.5 and 80.4 MB.
 
-The whole test suite passes with this source, on the committed tables (4,773 tests) and on the rebuilt ones (4,780); some 30 tests
-are skipped that need a book which the repository does not have. `make check-sources` passes, and `profile_policy.py check`
-reports no violation.
+The whole test suite passes with this source: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
+`8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a
+book that the repository does not have. `make check-sources` passes, and `profile_policy.py check` reports no violation.
 
 ## Not done here
 
