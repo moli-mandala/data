@@ -1,0 +1,17 @@
+file: 20261231-amin-lasi.csv
+defaults:
+  # Read from the article's phonetic column; the spelling is used only where that column is empty (table 16).
+  transcription: {profile: amin-lasi, input: phonemic, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 183
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/amin_lasi_2021/import_source.py, --install]
+    note: Typed from the page images of the article; offline, no download needed.
+sources:
+  amin2021lasi:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

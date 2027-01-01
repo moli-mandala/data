@@ -59,7 +59,9 @@ by `make all`. The stages, for when you need to run one by hand:
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
    per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
-   build. Its committed `data/form-identities.csv` registry is
+   build. `cldf/etymology-files.csv` records the sidecars as this build read them: a link that one of them
+   has gained since may be missing in the tables until the next rebuild, and the tests allow for it
+   (`awaiting_rebuild` in `tests/compiled.py`). Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. After it,
    `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
@@ -179,6 +181,9 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
   The forms in `burushaski.csv` go to the entries that `burushaski_cognates.py` and
   `burushaski_comparisons.py` make; `Proto_Form` in `data/burushaski_cognates.csv` stays blank.
+  `munda.csv` also holds the forms of three pairs of languages (`PSG`, `PGR`, `PKJ`), for words that only
+  these two share. Burling's Proto-Bodo-Garo forms are a published source (`raw_data/stedt_proto_forms/`);
+  its entries have the IDs of `bodo-garo.csv`, where a row stands only if Jambu's own form differs or is new.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

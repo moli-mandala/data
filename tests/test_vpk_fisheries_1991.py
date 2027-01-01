@@ -246,7 +246,7 @@ def test_a_compound_that_leads_back_to_itself_is_refused(tmp_path, monkeypatch):
 
 def test_links_and_loans_are_the_accepted_candidates():
     links, loans = package("links.csv"), package("loans.csv")
-    assert (len(links), len(loans)) == (889, 261) and all(item["Same_Word"] for item in links)
+    assert (len(links), len(loans)) == (889, 264) and all(item["Same_Word"] for item in links)
     accepted = {(item["Entry_Key"], item["Parameter_ID"]) for item in package("link_candidates.csv") if item["Linked"] == "yes"}
     assert accepted == {(item["Entry_Key"], item["Parameter_ID"]) for item in links} | {
         (item["Entry_Key"], item["Borrowed_From"].removeprefix("id:")) for item in loans}
@@ -272,10 +272,11 @@ def test_words_of_the_tamil_villages_are_loans():
     """In three fishing villages near the Tamil border many words are Tamil: wind, rope, star.  They come from the DEDR entry
     of the Tamil word by borrowing, not by descent."""
     lent = {item["Entry_Key"]: item["Borrowed_From"] for item in package("loans.csv") if item["Borrowed_From"].startswith("id:d")}
-    assert len(lent) == 37
+    assert len(lent) == 38
     assert {"081-1-12": "id:d1481", "077-2-32-s1": "id:d1254", "369-2-42": "id:d5496", "060-1-22": "id:d1094"}.items() <= lent.items()
     assert [by_key()[key][2] for key in ("081-1-12", "077-2-32-s1", "369-2-42")] == ["kāt", "kavuru", "viḍiñjiveḷḷi"]
-    elsewhere = {"060-1-22", "077-2-32-s2"}  # the sailors' name of a wind, and the rope at Ramayapatnam
+    # The sailors' name of a wind, the rope at Ramayapatnam, and ṭēki 'ray', an older loan that the whole coast has.
+    elsewhere = {"060-1-22", "077-2-32-s2", "170-2-27"}
     villages = {"vpk-tada", "vpk-pulinjeri-kuppam", "vpk-ramachandrapuram"}
     for key in lent:
         heard = set(re.findall(r"dialect:Telugu:([^: ]+)", by_key()[key][14]))

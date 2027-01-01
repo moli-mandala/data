@@ -1,5 +1,8 @@
 import csv,importlib.util,json,unicodedata
 from pathlib import Path
+
+from compiled import form_ids
+
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/other/params/raw_data'
 def audit():return json.loads((RAW/'20260910-sh-bro-donors-audit.json').read_text())
@@ -7,8 +10,10 @@ def test_reproducible_source_subset():
  s=importlib.util.spec_from_file_location('sh_bro_donors',RAW/'sh_bro_donors.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
  assert m.OUTPUT.read_bytes()==m.render().encode()
  assert len(audit())==123
- assert sum(q['Status']=='install' for q in audit())==94
+ assert sum(q['Status']=='install' for q in audit())==87
  assert sum(q['Status']=='reuse-existing-supplement' for q in audit())==29
+ # Words of Berger's Burushaski dictionary, which are in the database themselves.
+ assert {q['Language_ID'] for q in audit() if q['Status']=='word-of-the-dictionary'}=={'Bur'}
 
 def test_source_transcription_and_homonyms():
  d=audit();h={q['Form']:q for q in d}
@@ -31,7 +36,9 @@ def test_compiled_donor_heads():
  refs={q['ID'] for q in csv.DictReader((ROOT/'cldf/references.csv').open())}
  for q in audit():
   key=q['ID'] if q['Status']=='install' else q['ResolvedParameter'];ident=aliases.get(key,key)
+  if q['Status']=='word-of-the-dictionary':ident=form_ids()[key]
   assert ident in forms,key
-  f=forms[ident];assert f['Language_ID']==q['Language_ID'] and f['Status']=='entry'
+  f=forms[ident];assert f['Language_ID']==q['Language_ID']
+  assert (f['Status']=='entry')==(q['Status']!='word-of-the-dictionary')
   if q['Status']=='install':assert f['Form']==q['Form'] and f['Gloss']==q['Gloss']
   for citation in f['Source'].split(';'):assert citation.split('[',1)[0] in refs

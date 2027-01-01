@@ -214,6 +214,66 @@ accessible through *Acta Orientalia*, not SIL. Bhattacharya's 1976 *The Tribal L
 Kerala* remains a high-value Glottolog wordlist candidate, but no verifiable accessible full scan was
 found. These are discovery leads, not SIL provenance claims.
 
+### 2027-01-01 dictionaries, vocabularies and older word lists
+
+The survey reports are one half of SIL's work on South Asia. This list has the other half: books of
+words in SIL's Language and Culture Archives, and six reports that came out after the census above.
+All 612 survey reports of 1999–2026 and the 590 works that Glottolog lists under SIL for the
+languages of South Asia were gone through for it. SIL's site shows the record pages to everyone but
+answers automatic downloads with a check by Cloudflare, so the files marked "wanted" have to be
+downloaded by a person. They are in `WANTED_SOURCES.md` with their links. SIL's terms allow copies
+for research that earns no money and forbid publishing the files again, so none is in this repository.
+
+| Record | Work | Scope | Jambu state |
+|---|---|---|---|
+| [36876](https://www.sil.org/resources/archives/36876) | Rai and Kuegler 1975, Danuwar Rai vocabulary | subject list in Devanagari with an English index, 1,959 entries | **installed** (2,805 rows, `20270101-rai-kuegler.csv`) |
+| [37224](https://www.sil.org/resources/archives/37224) | Gustafsson 1989, Adiwasi Oriya–Telugu–English dictionary | over 9,000 entries, 1,048 pp.; open scan at [archive.org](https://archive.org/details/dli.language.0087) without ten of the pages | **installed** (9,315 rows, `20270101-gustafsson-adiwasi.csv`) |
+| [8633](https://www.sil.org/resources/archives/8633) | Hale 1973, word lists of 13 languages of Nepal (*Clause, sentence, and discourse patterns* IV) | Nepali, Gurung, Tamang, Thakali, Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari, Chepang; open [scan](https://archive.org/details/micro_IA41153137_0731), part of it typed in [Lexibank](https://doi.org/10.5281/zenodo.13143140) from STEDT | next |
+| [81509](https://www.sil.org/resources/archives/81509) | McAlpine 2000, *India and Nepal Word Lists* | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | file wanted |
+| [36955](https://www.sil.org/resources/archives/36955) | Kotapish and Kotapish 1975, Darai–English, English–Darai glossary | 152 pp. | file wanted |
+| [36872](https://www.sil.org/resources/archives/36872) | Glover, Glover and Gurung 1976, Gurung–Nepali–English glossary | 223 pp. | file wanted |
+| [36863](https://www.sil.org/resources/archives/36863) | Watters 2004, dictionary of Kham, Taka dialect | 439 pp. | file wanted |
+| [36861](https://www.sil.org/resources/archives/36861) | Hari and Lama 2004, Hyolmo–Nepali–English dictionary | 848 pp. | file wanted |
+| [37019](https://www.sil.org/resources/archives/37019) | Maibaum and Strahm 2005, Jirel–Nepali–English dictionary | 869 pp. | file wanted |
+| [84746](https://www.sil.org/resources/archives/84746) | Tamang and Tamang 2017, Western Tamang–Nepali dictionary | 591 pp. | file wanted |
+| [48156](https://www.sil.org/resources/archives/48156) | Caughley, Chepang–Nepali–English dictionary | 341 pp. | file wanted |
+| [37033](https://www.sil.org/resources/archives/37033) | Wong 2006, Sampang–Nepali–English dictionary | 292 pp. | file wanted |
+| [38572](https://www.sil.org/resources/archives/38572) | Malistani and Gehring 1993, Hazaragi–Dari–English glossary | 210 pp. | file wanted |
+| [57452](https://www.sil.org/resources/archives/57452) | Pendur and others 2010, Adilabad Gondi, Telugu, English and Hindi by subject | 462 pp. | file wanted |
+| [57449](https://www.sil.org/resources/archives/57449) | Johnson and Ramesh 2010, Kolami, Telugu, English and Hindi by subject | 280 pp. | file wanted |
+| [39044](https://www.sil.org/resources/archives/39044) | Yun 2005, Pashai word list and texts | 41 pp. | file wanted |
+| [111049](https://www.sil.org/resources/archives/111049) | Lee 2026, Bahing (Bayung) survey | 364 pp. | file wanted |
+| [111056](https://www.sil.org/resources/archives/111056) | Clark 2026, Walungge, Dhokpya and Thudam | 180 pp. | file wanted |
+| [111058](https://www.sil.org/resources/archives/111058) | Canvin and Joseph 2026, Samvedi of Maharashtra | 20 pp. | file wanted |
+| [111061](https://www.sil.org/resources/archives/111061) | Eppele 2026, Bantawa survey | 157 pp. | file wanted |
+| [111062](https://www.sil.org/resources/archives/111062) | Varenkamp 2026, *Tamang Tam* (Eastern Tamang) | 83 pp. | file wanted |
+| [57804](https://www.sil.org/resources/archives/57804) | Hilty and Mitchell 2014, Lohorung survey | 151 pp. | file wanted |
+
+Two more sources hold SIL's own word lists: Keller's
+[survey of Ladakh](https://archive.org/details/ladakh-survey-report) (fieldwork 1985–86, handwritten
+lists) and Hale and Pike 1970, [*Tone Systems of Tibeto-Burman Languages of Nepal*
+II](https://archive.org/details/micro_IA41153125_0127).
+
+**Left out on purpose.** The vocabulary booklets of 1971–72 (Khaling 37051, Magar 36932, Kham 37021,
+Sunwar 37006, Newari 36999, Chepang 36902, Gurung 36953, Tamang 37008, Sherpa 36971, Jirel 36847,
+Thakali 36858, Chitwan Tharu 36904, Nepali 36931): the lists of 1973 took their words over.
+The Dangaura Tharu report 68057: its lists are in Jambu from `mitchell-eichentopf2013tharu`.
+The Kolami phrase book 57067.
+
+**Newer survey reports without a word list**, looked at on 1 January 2027: 2010-013 to 2010-018
+(Tajikistan), 2012-012 Mirpuri, 2012-021, 2018-001, 2018-002, 2018-006, 2019-001 and Kagate 2016-004.
+
+**Records without a file at SIL.** The other six volumes of the Andhra Pradesh dictionaries by
+subject (2010, with Telugu, English and Hindi): Adivasi Oriya 57445, Sora 57446, Kuvi 57447, Konda
+57448, Lambadi 57450, Koya 57451. Penny and Penny, Gondi dictionary 50241; Yun 2005,
+Pashai–English–Pashto dictionary 39063; Baart 1997, Kalam Kohistani 3145; Baart and Sagar 2004, Kalam
+Kohistani texts 38926; Holzhausen and others 1975, Kulung glossary 37002; Chaudhary and Boehm 2008,
+Tharu spelling dictionary 36960; Dhimal and Toba 2002, Dhimal glossary 1269; Willson 1999, *Basic
+Burushaski Vocabulary* 2288; Gustafsson 1974, Kotia Oriya glossary 37233; Efimov 2011, *Ormuri* 47999;
+Liljegren and Haider 2011, *Palula Vocabulary* 47593. Online dictionaries: Anjum 2021, Gojri 94122;
+Southern Balochi 85171; Marwari 63768; and SIL Nepal's 17 dictionaries on Webonary, whose site asks
+Claude and similar programs not to read it, so these would need an export from SIL.
+
 ## Why these
 
 Per the coverage audit of 2026-08-26, 23 Dravidian lects of the Nilgiri/Wayanad/Kerala tribal belt

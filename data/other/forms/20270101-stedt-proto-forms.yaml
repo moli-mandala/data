@@ -1,0 +1,16 @@
+file: 20270101-stedt-proto-forms.csv
+defaults:
+  transcription:
+    convert: false
+  identity:
+    legacy_ids: stem
+    append_order: 904
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/stedt_proto_forms/build.py, --install]
+    note: Writes the forms that have an entry from the tables in data/other/forms/raw_data/stedt_proto_forms/.
+sources:
+  burling1959protobodo:
+    forms: {split_alternates: false}
+    reference: {editor: Anthropic Claude, ocr: false, etymology_provenance: source}

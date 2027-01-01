@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | F. Kittel, *Kannada-English Dictionary*, revised and enlarged by M. Mariappa Bhat, 4 volumes, Madras 1968–1971; the digital edition of the Digital South Asia Library (DSAL), 1,781 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `kittel1968` |
-| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,230 rows) and `.yaml`, `append_order` 126 |
+| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,231 rows) and `.yaml`, `append_order` 126 |
 | Package | `data/other/forms/raw_data/kittel_kannada_1968/` |
 | Profile | `conversion/kittel-kannada.txt`, new |
 | Tests | `tests/test_kittel_1968.py` |
@@ -23,24 +23,25 @@ word of Jambu had.
 | rows | |
 |---|---:|
 | entries | 63,419 |
-| compounds printed under an entry | 23,749 |
-| other spellings that have no entry | 1,858 |
+| compounds printed under an entry | 23,751 |
+| other spellings that have no entry | 1,857 |
 | participles, plurals and cases that the book prints as whole words | 945 |
 | forms with a meaning of their own | 259 |
 
 Twenty entries give no row: three are signs without a sound of their own, and 17 only say where words with a certain syllable
-are to be sought. 3,444 compounds are in the audit only, because they have no meaning in the book, are sentences, or have an
+are to be sought. 3,442 compounds are in the audit only, because they have no meaning in the book, are sentences, or have an
 entry of their own.
 
 | links | rows |
 |---|---:|
-| under an entry of DEDR | 6,552 |
-| under a loan set of DBIA or of DEDR's appendix | 302 |
-| borrowed from a headword of CDIAL | 9,470 |
-| borrowed from an Indo-Aryan word that CDIAL lacks | 22 |
-| other spelling or form of another row | 16,554 |
-| formed from other rows | 25,075 |
-| none | 32,255 |
+| under an entry of DEDR | 6,641 |
+| under a loan set of DBIA or of DEDR's appendix | 307 |
+| borrowed from a headword of CDIAL | 9,872 |
+| borrowed from a word that CDIAL lacks | 153 |
+| borrowed from a source word of another dictionary | 620 |
+| other spelling or form of another row | 16,636 |
+| formed from other rows | 48,567 |
+| none | 7,435 |
 
 ## Decisions to review
 
@@ -51,12 +52,25 @@ entry of their own.
   before his opinion: `jōḷa` 'millet' stands under DEDR 2896 although he calls it a Tadbhava of *yavanāla*. His opinion stays in
   `Etymology`, and such words have no `loanword`.
 - **One link in each row.** A word's own origin goes first. Otherwise it hangs on the word that it is a spelling or form of, or
-  on the words that it is made from. So 76% of the native entries reach an older word, and 27% of the others.
+  on the words that it is made from. So 80% of the native entries reach an older word, and 82% of the others.
+- **Learned compounds hang on their parts.** Kittel divides some 20,000 learned words at a hyphen (`kāla-kṣēpa` 'spending the
+  time'), and 3,600 more are formed from another entry by an ending or a stronger vowel (`durjanate` 'wickedness' from
+  `durjana` 'a bad man'). Most were made in Sanskrit and borrowed ready-made. The link says from which words of the book they are
+  made, and not in which language that was done; `loanword` stays. Many parts are spelled like several entries. Which one is
+  meant was decided by the meaning and stands in `parts.tsv` and `formed.tsv`.
+- **Source words that other dictionaries name.** 620 loans that Turner does not explain hang on a source word that Jambu has from
+  KEED (485), the Dictionary of Bhakti (72), Sen's Bengali dictionary (60) or a word list (3): `cādara` 'sheet' on Persian
+  *chādar*. Most are Persian and Arabic.
 - **"=" does not always mean the same word.** Between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one if their sounds agree; 476 pairs were decided by hand.
+  joins are taken as one if their sounds agree; 480 pairs were decided by hand.
 - **Loans go to Turner's headword,** whichever language passed them on, as in data PR 49. Verbs in `-isu` go to the Sanskrit
   verb where he has it. Agent nouns, abstract nouns, participles, gerundives and derivatives with vr̥ddhi are not linked to the
-  simpler word that he has instead.
+  simpler word that he has instead, but hang on that word in Kittel.
+- **Words that came through Marathi or Hindustani** go to Turner's headword too, if he has the word that Kittel names:
+  `aṭhara` '18', from Marathi *aṭharā*, is under 946 *aṣṭā́daśa*. Persian, Arabic and English words lead to the record that Jambu
+  has of them in another loan source, such as Hindi *sipāhī* for `sipāyi` 'soldier'. Such rows have no `loan:Sanskrit`, and the
+  column `Evidence` of `links.tsv` begins with the word that Kannada took over. 528 links were added on 2027-01-01 in this way
+  and by reading once more the words that had none.
 - **Homonyms go by their meaning.** Turner has several entries for many Sanskrit words, so a Tadbhava does not always take the
   link of the word that Kittel names: `karaga` 'water-jar' is under 2781 'water vessel', its source `karaka` under 2782 'hail'.
   A word with the meanings of two homonyms goes to the one of its first meaning, unless KEED's link to the other one fits too.
@@ -67,14 +81,15 @@ entry of their own.
 - **Compounds are rows,** and hang on both of their members. The book gives them in Kannada script only, so their roman spelling
   is made from the script by Kittel's rules.
 - **Meanings from another entry.** An entry that only says "= X" or "Tadbhava of X" takes the meaning of X. One that only repeats
-  a part of what stands among the compounds of X ("anxiety, etc. see s. X") takes that in full.
+  a part of what stands among the compounds of X ("anxiety, etc. see s. X") takes that in full. One that names nothing with a
+  meaning takes that of the word that it is a spelling of.
 - **Regions.** "My." (Mysore) and the like become a dialect tag only if the word is limited to the region. Where it holds for
   one of several meanings, it is in `Notes`.
 - **Quotations are left out,** with proverbs and sentences. Which text is cited for a word, and where, is in `citations.csv.gz`:
-  89,623 references to 70 texts and glossaries, all of them in `data/texts/`.
+  89,625 references to 70 texts and glossaries, all of them in `data/texts/`.
 - **Transcription.** Kittel's `r̤` is the letter ಱ and becomes ṟ, his `l̤` is ೞ and becomes ṛ̆. DEDR's `r̤` is the letter ೞ. The vowel
   `ṛi` becomes r̩, as in CDIAL's Sanskrit.
-- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,752
+- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,946
   entries and compounds read by eye, and lost signs that the parser puts back. Where DSAL's text was in doubt, the page image
   decided.
 
@@ -94,11 +109,23 @@ were there already from KEED.
 
 - Eight random samples, 180 rows, were compared field by field with the images of the printed pages. The first seven had eight
   material errors. Each kind of error was repaired in the whole book. The last sample has 0/20 (`sample-review.csv`).
-- 34 links drawn at random were read again, without an error.
+- 34 links to other works drawn at random were read again, without an error, and later 60 links to source words of other
+  dictionaries, without an error either.
+- Of 157 links between the entries drawn at random, one was wrong: `karmakṣama` hung on `kamra` 'desirous', because the book
+  misprints its part *karma* so. A list of the words whose printed parts do not add up to the headword showed nine more parts that
+  a misprint had led to a wrong entry or to none. Then all words were listed that share no word of their meaning with the entry of
+  a part, but with another entry of the same spelling: eleven links were wrong, such as that of `viṣamuṣṭi`, a shrub of the kind
+  Strychnos, to `muṣṭi` 'fist' in place of `muṣṭi` 'the vomit nut'. Last, 1,200 entries were read whose meaning fits none of the
+  words that hang on them: 41 of these words hung on the wrong one, such as `ēkāha` 'the period of one day' on `aha` 'becoming' in
+  place of `ahan` 'a day'. All are repaired.
 - The English words of every entry were compared with those of its rows, and so were all 16,523 numbered meanings. Some 60 short
   entries got the full meaning that stands elsewhere in the book, and some 330 rows a small lost part, such as "R. Br." or "(one)".
 - Some 1,900 words whose meaning differs from the first meaning of the word that they hang on were read. About 110 hung on the
   wrong one of two words that are spelled alike (`kēru` 'wall' on `kēr` 'marking-nut tree') and were moved.
+- The book often names a language once for several words ("Te. ಅಲುಗು, to be angry; ಅಲಕೆ, anger"). The words after the first were
+  missing in some 700 rows and have been added. All of these rows were read.
+- Of the entries that only name another word of the book, 70 had no meaning and have one now (`mana` 'mind'), and six had taken
+  the wrong part of the other word's meanings (`accari` 'wonder' had 'a man who wonders').
 - Lists of meanings that consist of function words, end in the middle or begin with a mark showed some 30 that held only a remark
   of the book ('common' from "common Tadbhava of X") or had lost a word. They were repaired.
 - The importer refuses a decision or a correction whose word or text it does not find.
@@ -114,6 +141,10 @@ for 'fat', such as Ashkun *śikā́*, went from the substance to 'obese'. Nine c
 such as Gondi *koṛvinj*. In the final build 191 older words change, most of them for the better: "A dog" and "A surname"
 had no meaning until now. Some 20 change for the worse, among them four words for 'wind' that look like Kannada `muri` 'to
 wind' (Tagin *duri*).
+
+The links added on 2027-01-01 would have moved four older words for 'leave, holiday', such as Hindi *chuṭṭī*, to the verb 'to
+leave'. Four clue words more for 'leave' prevent that. They also take the verb away from Tamil *viṭai* 'leave, permission',
+Malayalam *viṭuti* and Marathi *mokḷīk*, which had it wrongly.
 
 ## Build and tests
 
@@ -132,14 +163,24 @@ tables compared row by row.
   corrected version was built as far as the alignments. All its rows and links arrive there too. The tables have 1,887,597 words,
   and the two files come to 84.5 and 80.4 MB.
 
-The whole test suite passes with this source: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
-`8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a
-book that the repository does not have. The corrected version passes its own tests on the tables built with main at `16e31007`. `make check-sources` passes, and `profile_policy.py check` reports no violation.
+- **The links of 2027-01-01** were built as far as the concepts on main at `0b444344`, in a state that lacked only the last 41
+  corrections named above. Against the tables of main, two rows are new, one is gone and 25,797 are changed, all of them this
+  source's. `edges.csv` grows from 1,116,448 to 1,161,182. All links arrive, and no word, link or address of another source
+  changes. Five words of other sources get another concept: three words for 'leave, permission' (Tamil `viṭai`) rightly lose the
+  verb LEAVE, Marathi `brāhmaṇya` loses STATE, and Braj `kamāna` gains BOW.
+
+The first version passed the whole test suite: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
+`8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a book
+that the repository does not have. On the tables of the last trial build 5,699 tests pass and two fail. One of these wants the
+alignments of Indo-Aryan words, which `derive.py` makes and the trial left out. The other wants a new copy of this source's
+checklist, because its documents had changed after the build; the copy is made. `make check-sources` passes, and
+`profile_policy.py check` reports no violation.
 
 ## Not done here
 
-- The compiled tables in `cldf/`, the generated checklist, `source_checklists/manifest.json` and `cldf/references.csv` are left to
-  the next rebuild. Only the hand-edited `dialects.csv` and `sources.bib` are changed.
+- The compiled tables in `cldf/` are left to the next rebuild. Since data PR 113 they hold this source without the links of
+  2027-01-01.
 - The browser database was not refreshed (gate 13); that belongs to the rebuild too.
-- Words from Marathi, Hindustani, Persian, Arabic, Portuguese and English have a loan tag and no link, and so do the many Sanskrit
-  compounds and derivatives that Turner does not list.
+- Some 770 loans beside which Kittel puts a word of Marathi, Hindustani or another living language lead to no older word,
+  because none was found for them in Turner or among the source words that Jambu has. The same holds for some 4,200 other
+  loans, mostly simple Sanskrit words that Turner does not list, and for 2,439 native words that DEDR does not have.

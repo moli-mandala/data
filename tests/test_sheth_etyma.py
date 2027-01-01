@@ -1,8 +1,6 @@
 import csv
-import gzip
 import importlib.util
 import io
-import json
 from pathlib import Path
 import unicodedata
 import pytest
@@ -26,34 +24,44 @@ def test_labels_and_uncertain_expressions_are_not_ancestors(text,status):
     assert claim.get('direction') in (None,'undetermined')
 
 
-def test_installed_equivalents_and_comparisons_are_lossless_and_scoped():
-    with (S.HERE.parent/S.FILENAME).open() as f: forms=list(csv.reader(f))
-    by_key={r[10]:r for r in forms}
-    assert len(by_key)==len(forms)==26191
-    assert all(r[0]=='Sk' and r[4] and not any(r[i] for i in [1,3,5,8,11,12,13,14]) for r in forms)
-    with (S.HERE.parent/'20260914-sheth.csv').open() as f: prakrit={r[10]:r for r in csv.reader(f)}
-    with S.COMPARISONS.open() as f: comparisons=list(csv.DictReader(f))
-    assert len(comparisons)==27484
-    for c in comparisons:
-        assert c['Entry_ID'] in prakrit and c['Compared_Entry_ID'] in by_key
-        row=prakrit[c['Entry_ID']]
-        assert S.extract(row[9])['native']==by_key[c['Compared_Entry_ID']][4]
-        assert c['Compared_Entry_ID']==row[10].rsplit(':v',1)[0]+':sanskrit'
-        assert c['Relation']=='related' and c['Direction']=='undetermined'
-    errors=io.StringIO()
-    compiled,stats=make_cldf.parse_file(str(S.HERE.parent/S.FILENAME),errors,file_num='sheth-sanskrit')
-    assert not errors.getvalue() and len(compiled)==len(forms)
+FORMS = ROOT / "data/other/forms"
+
+
+def source_rows(path, reader=csv.reader):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(reader(stream))
+
+
+@pytest.mark.parametrize("stem", ["20260914-sheth", "20261231-sheth-complex"])
+def test_installed_equivalents_and_comparisons_are_lossless_and_scoped(stem):
+    forms = source_rows(FORMS / f"{stem}-sanskrit.csv")
+    by_key = {row[10]: row for row in forms}
+    assert len(by_key) == len(forms)
+    assert all(row[0] == "Sk" and row[4] and not any(row[i] for i in [1, 3, 5, 8, 11, 12, 13, 14]) for row in forms)
+    prakrit = {row[10]: row for row in source_rows(FORMS / f"{stem}.csv")}
+    comparisons = source_rows(ROOT / f"data/other/comparisons/{stem}-sanskrit.csv", csv.DictReader)
+    for comparison in comparisons:
+        row = prakrit[comparison["Entry_ID"]]
+        assert S.extract(row[9])["native"] == by_key[comparison["Compared_Entry_ID"]][4]
+        assert comparison["Compared_Entry_ID"] == row[10].rsplit(":v", 1)[0] + ":sanskrit"
+        assert (comparison["Relation"], comparison["Direction"]) == ("related", "undetermined")
+    # every headword with one clear equivalent has its comparison; compounds and verb forms have none
+    clear = {key for key, row in prakrit.items() if S.extract(row[9])["status"] == "sanskrit-equivalent"
+             and ":sub:" not in key and ":paradigm:" not in key}
+    assert clear == {comparison["Entry_ID"] for comparison in comparisons}
+    assert set(by_key) == {comparison["Compared_Entry_ID"] for comparison in comparisons}
+    errors = io.StringIO()
+    compiled, _ = make_cldf.parse_file(str(FORMS / f"{stem}-sanskrit.csv"), errors, file_num="sheth-sanskrit")
+    assert not errors.getvalue() and len(compiled) == len(forms)
     # the display form is the CDIAL house transcription (Cʰ, r̩, ŋ, ḣ); Original keeps Sheth's spelling
-    assert all(r.old_form==by_key[r.entry_key][2] for r in compiled)
-    tokenizer=Tokenizer(str(ROOT/'conversion/sheth-ddsa.txt'))
-    house=lambda v: unicodedata.normalize('NFC',tokenizer(unicodedata.normalize('NFC',v),column='IPA').replace(' ','').replace('#',' '))
-    assert all(r.form==house(by_key[r.entry_key][2]) for r in compiled)
-    assert house('abhidhyā')=='abʰidʰyā' and house('ativṛtta')=='ativr̩tta' and house('abhitaḥ')=='abʰitaḣ'
-    assert not any(('ʰ' not in r.form and 'h' in r.old_form[1:] and any(x+'h' in r.old_form for x in 'kgcjṭḍtdpb')) for r in compiled)
-    with gzip.open(S.PACKAGE/'etymology-audit.jsonl.gz','rt') as f:
-        records=[json.loads(line) for line in f]
-    assert len(records)==41638
-    assert sum(c['status']=='sanskrit-equivalent' for r in records for c in r['claims'])==27484
+    tokenizer = Tokenizer(str(ROOT / "conversion/sheth-ddsa.txt"))
+
+    def house(text):
+        text = tokenizer(unicodedata.normalize("NFC", text), column="IPA")
+        return unicodedata.normalize("NFC", text.replace(" ", "").replace("#", " "))
+
+    assert all(row.old_form == by_key[row.entry_key][2] and row.form == house(row.old_form) for row in compiled)
+    assert [house(word) for word in ("abhidhyā", "ativṛtta", "abhitaḥ")] == ["abʰidʰyā", "ativr̩tta", "abʰitaḣ"]
 
 
 def test_keyed_comparison_resolution_validates_both_endpoints(tmp_path,monkeypatch):

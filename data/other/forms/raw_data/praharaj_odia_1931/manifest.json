@@ -1,0 +1,133 @@
+{
+  "source_id": "praharaj1931",
+  "bibliography": "Praharaj, Gopal Chandra. 1931-1940. Purnnachandra Ordia Bhashakosha. 7 volumes. Cuttack: Utkal Sahitya Press.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/praharaj/",
+    "pages": 9272,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/praharaj_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "10010996a7416496daf7c2a7d9319a9da62aa5113f4c44f9942eef53a4479b6b",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "the first edition in seven volumes, 1931-1940",
+    "scan": "https://archive.org/details/Purnachandra.Odia.Bhashakosha.Complete"
+  },
+  "scope": {
+    "included": "all 148,261 entries of the digital edition",
+    "excluded": [
+      "the synonyms from Bengali, Hindi and other languages",
+      "the definitions and remarks in Odia, unless an entry has no English meaning",
+      "the quotations (the works that they name are in citations.csv.gz)",
+      "the front matter and lists of abbreviations"
+    ]
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-praharaj-odia.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-praharaj-odia.csv",
+    "origins": "data/other/forms/raw_data/praharaj_odia_1931/origins.csv.gz",
+    "citations": "data/other/forms/raw_data/praharaj_odia_1931/citations.csv.gz",
+    "audit": "data/other/forms/raw_data/praharaj_odia_1931/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/praharaj_odia_1931/sample.csv"
+  },
+  "counts": {
+    "entries": 148261,
+    "entries_that_repeat_one": 12290,
+    "words": 142708,
+    "rows": 164393,
+    "row_kinds": {
+      "word": 124177,
+      "spelling with its own entry": 12247,
+      "alternate headword": 10898,
+      "listed spelling": 9004,
+      "further word": 6284,
+      "synonym in the headword": 1783
+    },
+    "row_links": {
+      "no link": 115535,
+      "a spelling or form of another row": 32149,
+      "borrowed from a word of CDIAL": 7622,
+      "inherited from an entry of CDIAL": 5901,
+      "linked in the etymology sidecar": 2169,
+      "derived from another word of the book": 1017
+    },
+    "marks": {
+      "sanskrit": 62913,
+      "native": 53031,
+      "regional": 10160,
+      "foreign": 9665,
+      "rustic": 6130,
+      "none": 809
+    },
+    "without_gloss": 357,
+    "repairs": {
+      "headword": 2989,
+      "english": 2244,
+      "spoken": 1354
+    }
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "praharaj-odia-r1",
+      "entries": "1-20",
+      "material_errors": 1,
+      "note": "a reference (See) was read as an English meaning; the rule was repaired for all such entries"
+    },
+    {
+      "seed": "praharaj-odia-r1",
+      "entries": "21-40",
+      "material_errors": 0,
+      "note": "one source word was missing, because the digital text lacks its opening bracket; 55 more such notes were found and are read now"
+    },
+    {
+      "seed": "praharaj-odia-r1",
+      "entries": "41-60",
+      "material_errors": 0,
+      "note": ""
+    },
+    {
+      "seed": "praharaj-odia-r2",
+      "entries": "1-21",
+      "material_errors": 1,
+      "note": "the sign that opens an example (ଉ—) was read as the name of the language Urdu; 66 words had that label and have lost it"
+    },
+    {
+      "seed": "praharaj-odia-r2",
+      "entries": "22-41",
+      "material_errors": 0,
+      "note": "beside one entry, two senses had run together, because the second number lacks its stroke; 24 such words are divided now"
+    }
+  ],
+  "seeded_sample": {
+    "seed": "praharaj-odia-r2",
+    "entries": "22-41",
+    "size": 20,
+    "unit_ids": [
+      "p5028:e18",
+      "p5379:e18",
+      "p1280:e4",
+      "p4636:e1",
+      "p1493:e17",
+      "p4486:e9",
+      "p160:e14",
+      "p28:e6",
+      "p7123:e3",
+      "p2388:e10",
+      "p4671:e13",
+      "p6587:e13",
+      "p3026:e18",
+      "p8487:e12",
+      "p623:e2",
+      "p2053:e14",
+      "p1125:e3",
+      "p2725:e13",
+      "p2842:e6",
+      "p4074:e18"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

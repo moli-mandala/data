@@ -30,7 +30,7 @@ prints ṣ as `~` or `f` and ṭ as `{` or `t`.
 
 | file | what it is |
 |---|---|
-| `reading.csv` | the reading, 11,455 lines; **correct words here** |
+| `reading.csv` | the reading, 11,468 lines; **correct words here** |
 | `import_source.py` | writes the source files, the redirects and the Hunza–Yasin sets from it |
 | `retired.csv` | 2,810 former entries, the entry that each now leads to, and why |
 | `former-sets.csv` | the 587 comparison sets of September with the word that headed each |
@@ -42,18 +42,18 @@ prints ṣ as `~` or `f` and ṭ as `{` or `t`.
 .venv/bin/python data/other/forms/raw_data/berger_reading_2026/import_source.py --install
 ```
 
-writes `20260726-berger-auto.csv` (11,418 rows), `20220930-berger.csv` (37 rows, in the order they
-always had), two files in `data/other/form_aliases/`, and the 1,194 sets of
-`data/burushaski_cognates.csv` that begin with `berger-`. Without `--install` nothing is written.
+writes `20260726-berger-auto.csv` (11,431 rows), `20220930-berger.csv` (37 rows, in the order they
+always had), two files in `data/other/form_aliases/`, and the 1,198 sets of
+`data/burushaski_cognates.csv`. Without `--install` nothing is written.
 `--sample SEED` prints twenty entries beside the text of the scan.
 
 ## Lines of `reading.csv`
 
 | `kind` | lines | what it is |
 |---|---:|---|
-| `entry` | 7,518 | headwords, and derived words and expressions with a meaning of their own |
-| `variant` | 1,819 | second forms: another dialect, another spelling, a feminine |
-| `yasin` | 1,955 | the Yasin form that Berger cites in brackets, *(ys. …)* |
+| `entry` | 7,524 | headwords, and derived words and expressions with a meaning of their own |
+| `variant` | 1,824 | second forms: another dialect, another spelling, a feminine |
+| `yasin` | 1,957 | the Yasin form that Berger cites in brackets, *(ys. …)* |
 | `plural` | 163 | plurals that Berger prints in full because they are irregular |
 
 - `key` is the permanent name of the line. Words that the older rows had right in substance keep
@@ -89,7 +89,15 @@ always had), two files in `data/other/form_aliases/`, and the 1,194 sets of
   corrections. In the last three, 60 entries, all meanings were right and one headword had a wrong
   letter (*páći* for *pác̣i* 'side', corrected). The last sample is in `sample-review.csv`.
 
+- On 2027-01-01 the words of the other Burushaski sources were looked up in the reading
+  (`../burushaski_links_2026/`). That showed 13 forms that it lacked, among them *bis* ‘fat’ and *hiṅ* ‘door’.
+  It also led to a second look at Berger's remarks on compounds and derived words, and some 25 of them, misread from the small
+  italics, were corrected.
+
 ## What is still uncertain
+
+- The first lines of the articles *bis* and *hiṅ* (pp. 55 and 199) are missing in both layers. The two headwords rest on Yoshioka's
+  citations from Berger and on the rest of the article.
 
 - 123 headwords have ṭ in the OCR where the other layer has a plain *t*, which it prints for either.
 - *ś* and *ṣ* look alike in the OCR. Where the other layer does not settle it, the reading follows

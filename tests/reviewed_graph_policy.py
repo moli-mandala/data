@@ -11,7 +11,7 @@ def assert_reviewed_source_graph(forms, source_edges=()):
     """No unreviewed outgoing edge; exact approved edges and linked status survive.
 
     In tables from before a change of the sources, links that were added since may be missing, and
-    those of words that were given up or joined, or that have another link now, may still be there."""
+    those that they correct or that belong to words that were given up or joined may still be there."""
     by_id = {r['ID']: r for r in forms}
     expected = set(source_edges)
     for row in read_assignments():
@@ -21,9 +21,9 @@ def assert_reviewed_source_graph(forms, source_edges=()):
         actual_rows = [(r['Child_ID'],r['Parent_ID'],r['Kind'],r['Rank'],r['Pos']) for r in csv.DictReader(stream) if r['Child_ID'] in by_id or r['Parent_ID'] in by_id]
     actual = set(actual_rows)
     assert len(actual_rows) == len(actual), 'Duplicate compiled edge tuples'
-    waiting = expected - actual
-    assert {edge[0] for edge in actual - expected} <= joined_words(by_id.values()) | {edge[0] for edge in waiting}
-    assert {edge[:3] for edge in waiting} <= awaiting_rebuild()
+    waiting = awaiting_rebuild()
+    assert {edge[0] for edge in actual - expected} <= joined_words(by_id.values()) | {link[0] for link in waiting}
+    assert {edge[:3] for edge in expected - actual} <= waiting
     linked = {r[0] for r in actual}
     for fid, row in by_id.items():
         assert row['Status'] == ('' if fid in linked else 'unlinked')
