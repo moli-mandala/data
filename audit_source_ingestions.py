@@ -1140,6 +1140,17 @@ CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
+    "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
+                  for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],
+    "audits": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}"
+               for name in ("audit.csv.gz", "links.tsv", "readings.json", "manifest.json", "sample-review.csv")],
+    "tests": ["tests/test_kittel_1968.py"],
+    "profiles": ["conversion/kittel-kannada.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20260914-sheth"] = {
     "importers": ["data/other/forms/raw_data/sheth.py",
                   "data/other/forms/raw_data/sheth_parse.py",

@@ -461,6 +461,12 @@ def nfc(s: str) -> str:
     return unicodedata.normalize("NFC", s)
 
 
+def section_entry(target):
+    """The CDIAL entry of a numbered head-form: "13574-2" → "13574", "7799q-2" → "7799q"; "" for anything else."""
+    section = re.fullmatch(r"(\d+[a-z]?)-\d+", target)
+    return section[1] if section else ""
+
+
 # Main entries include occasional lettered supplements (d583A, d4896(a)). Keep this deliberately
 # narrower than every PDr parameter: da1...da61 are addenda folded into main DEDR entries during
 # unification, while DBIA's form-less comparison groupings are not DEDR entries at all.
@@ -697,8 +703,7 @@ def main():
             target = value[3:]
             # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
             # that no entry has is caught with the edges.
-            section = re.fullmatch(r"(\d+)-\d+", target)
-            known = target in graph_node_ids or (section and section[1] in params_by_id)
+            known = target in graph_node_ids or section_entry(target) in params_by_id
             return target if known else ""
         return source_id_by_key.get(value, "")
 
