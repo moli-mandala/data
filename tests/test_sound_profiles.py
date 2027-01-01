@@ -54,6 +54,7 @@ CHECKED_PROFILE_FILES = {
     "pts-pali": ["20261231-pts-pali.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "jukes-jatki": ["20261231-jukes-jatki.csv"],
+    "mewaram-sindhi": ["20261231-mewaram-sindhi.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
     "sil-bhumij": ["20260914-sil-bhumij.csv"],
