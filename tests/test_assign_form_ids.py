@@ -668,6 +668,22 @@ def test_a_respelled_dictionary_word_keeps_its_id_within_its_entry():
         assign_ids(after[:2], registry, None, respellings[:2])
 
 
+def test_old_positions_tell_a_respelled_word_from_equal_ones():
+    """Eight villages say sɐt̪ 'seven', and the list had one of them as sɐt ̪ (Bundeli)."""
+    import pytest
+
+    village = [form(f"30-{n}", "sɐt̪", gloss="seven") for n in range(4)]
+    village[2]["Original"] = "sɐt ̪"
+    mapping, registry = assign_ids(village, [])
+    after = [form(f"30-{n}", "sɐt̪", gloss="seven") for n in range(4)]
+    respellings = [{"Form_ID": mapping["30-2"], "Original": "sɐt̪", "Reason": "mark put back on its letter"}]
+    assert assign_ids(after, registry, None, respellings)[0] == mapping
+    # Once the rows have moved, nothing tells which of them is meant.
+    moved = [form("30-0", "sɐt̪", gloss="seven"), *(form(f"30-{n}", "sɐt̪", gloss="seven") for n in (11, 12, 13))]
+    with pytest.raises(ValueError, match="matches"):
+        assign_ids(moved, registry, None, respellings)
+
+
 def test_a_folded_word_leads_to_the_row_with_its_meaning():
     before = [
         record("7-1", "gal=gi", "eight", "DSGO[entry 1]"), record("7-2", "gal=gi", "seven", "DSGO[entry 2]"),

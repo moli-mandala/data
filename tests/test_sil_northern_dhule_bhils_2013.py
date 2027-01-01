@@ -328,8 +328,8 @@ def test_preintegration_freeze_reconciliation_and_render_contract_are_exact(monk
         "varghesekumar2015noira|same-source-representation-differs": 627,
         "varkey-vunnamatla2018bareli|both-blank": 8,
         "varkey-vunnamatla2018bareli|dhule-attested-bareli-excluded": 4,
-        "varkey-vunnamatla2018bareli|exact-single-form": 261,
-        "varkey-vunnamatla2018bareli|same-source-representation-differs": 567,
+        "varkey-vunnamatla2018bareli|exact-single-form": 294,
+        "varkey-vunnamatla2018bareli|same-source-representation-differs": 534,
     }
     reconciliation = rows(PACKAGE / "cross_source_reconciliation.tsv")
     assert len(reconciliation) == 1470

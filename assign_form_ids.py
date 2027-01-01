@@ -272,7 +272,7 @@ def settle_respelled_records(
     A word that was stored under the wrong language, or with the wrong meaning as well, has the right one in the
     column ``Language_ID`` or ``Gloss``; a blank there means that it stays. The word of a numbered entry is looked
     for in that entry, whatever its meaning is now. Equal words, such as one form in several dialects or entries,
-    pair in file order.
+    pair in file order. Where other records had the spelling before, the old positions tell which are meant.
     """
     by_form_id = {row["Form_ID"]: row for row in registry}
     pending: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
@@ -304,6 +304,10 @@ def settle_respelled_records(
     file_order = lambda legacy_id: legacy_position(legacy_id) or ("", 0)
     for key, identities in pending.items():
         found = sorted(rows[key], key=file_order)
+        old_places = {identity["Legacy_ID"] for identity in identities}
+        if len(found) > len(identities) and old_places <= set(found):
+            # Other villages of the language had this spelling before. The words still stand at their old positions.
+            found = [row_id for row_id in found if row_id in old_places]
         # An entry can hold the word once more than before, but a meaning that several words share names none of them.
         if len(found) < len(identities) or (key[3] == "meaning" and len(found) > len(identities)):
             names = ", ".join(identity["Form_ID"] for identity in identities)

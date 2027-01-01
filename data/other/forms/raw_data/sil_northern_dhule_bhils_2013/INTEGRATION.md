@@ -83,7 +83,7 @@ It proves:
   and the Noira package excludes every republication in favour of ESR 2013-004.
 - ESR 2018-011 explicitly labels Mandvi, Amalwadi, Segwi, and Shahana as coming
   from Watters's Dhule report: all 840 conceptual cells are accounted for.
-  There are 261 literal single-form matches, 567 publication-representation
+  There are 294 literal single-form matches, 534 publication-representation
   differences, eight cells blank in both, and four item-70 cells attested in
   Dhule but excluded/disqualified in Bareli.
 - Those four lists contribute 832 of the 2,497 staged Dhule attestations; the

@@ -32,6 +32,7 @@ import argparse
 import csv
 import hashlib
 import re
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -39,6 +40,9 @@ from typing import NamedTuple
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from slipped_marks import LISTS as SLIPPED, restore_form  # noqa: E402
+
 REPO = HERE.parents[3]
 ROOT = HERE.parents[4]
 PDF_DIR = ROOT / "tmp/pdfs/sil-surveys"
@@ -376,12 +380,14 @@ def build(report: Report, sites, records, unparsed, notused=()):
                 audit.append({**base, "Status": "excluded", "Entry_Key": "",
                               "Reason": "printed gap: the item was not elicited at this site"})
                 continue
+            stem = Path(report.installed).stem
+            form = restore_form(stem, rec["form"]) if stem in SLIPPED else rec["form"]
             sid = site_id(report, code, site[0])
             seen[(rec["item"], sid)] += 1
             key = f"{report.key_prefix}:i{int(rec['item']):03d}:{code}:{seen[(rec['item'], sid)]}"
             rows.append({
-                "Language_ID": language, "Parameter_ID": "", "Form": rec["form"],
-                "Gloss": rec["gloss"], "Native": "", "Phonemic": rec["form"],
+                "Language_ID": language, "Parameter_ID": "", "Form": form,
+                "Gloss": rec["gloss"], "Native": "", "Phonemic": form,
                 "Notes": f"lexical-similarity group {rec['group']}",
                 "Source": (f"{report.source_key}[wordlist item {rec['item']}, "
                            f"site {code} {site[0]}]"),

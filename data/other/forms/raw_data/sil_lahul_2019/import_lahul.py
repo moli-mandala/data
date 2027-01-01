@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -13,6 +14,9 @@ from urllib.parse import quote
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent))
+from slipped_marks import restore_form  # noqa: E402
+
 REPO = HERE.parents[4]
 FORMS = REPO / "data/other/forms"
 RAW_ROOT = FORMS / "raw_data"
@@ -130,6 +134,7 @@ def build() -> tuple[list[dict[str, str]], list[dict[str, str]], dict]:
         lexical = row["Status"] == "response"
         install = target and lexical
         code, site = row["Lect_Code"], row["Site"]
+        form = restore_form(INSTALLED.stem, row["Form"])   # the snapshot has the text layer's order of marks
         language_id = LANGUAGES[code][0] if target else ""
         did = dialect_id(code, site) if target else ""
         citation = locator(row)
@@ -146,10 +151,10 @@ def build() -> tuple[list[dict[str, str]], list[dict[str, str]], dict]:
             installed.append({
                 "Language_ID": language_id,
                 "Parameter_ID": "",
-                "Form": row["Form"],
+                "Form": form,
                 "Gloss": row["Gloss"],
                 "Native": "",
-                "Phonemic": row["Form"],
+                "Phonemic": form,
                 "Notes": notes,
                 "Source": citation,
                 "Cognateset": "",
@@ -186,7 +191,7 @@ def build() -> tuple[list[dict[str, str]], list[dict[str, str]], dict]:
             "Similarity_Group": row["Similarity_Group"],
             "Response_Index": row["Response_Index"],
             "Raw_Form": row["Raw_Form"],
-            "Form": row["Form"],
+            "Form": form,
             "Review": row["Review"],
             "Uncertainty": "",
             "Source_Scope": row["Source_Scope"],

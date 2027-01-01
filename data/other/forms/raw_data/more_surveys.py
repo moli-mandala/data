@@ -9,6 +9,8 @@ ROOT=Path(__file__).resolve().parents[4]
 RAW=Path(__file__).with_name('more_surveys_2026')
 sys.path.insert(0,str(ROOT))
 from dialects import dialect_tag
+sys.path.append(str(RAW.parent))
+from slipped_marks import LISTS as SLIPPED,restore_form
 SOURCES={'jharkhand':'census2023jharkhand','himachal':'census2023himachal','rajasthan':'census2011rajasthan','west-bengal':'census2016westbengal','kisan':'mahato2014kisan'}
 EXPECTED={'jharkhand':4000,'himachal':7042,'rajasthan':3500,'west-bengal':1500,'kisan':1050}
 def load(n):return json.loads((RAW/n).read_text())
@@ -31,6 +33,8 @@ def parse(k,r):
  if '(cid:' in text or '�' in text:return []
  # Printed physical line wraps are retained as a space unless individually reviewed.
  text=space(text)
+ name=f'20260911-more-{k}'
+ if name in SLIPPED:text=restore_form(name,text) # marks that the PDF reader set one letter too late
  review=[]
  if '\n' in r['text']:review.append('transcription: physical line wrap; boundary retained as space')
  # Every source has printed inconsistencies. Preserve supplied form-gloss pairings.
@@ -81,7 +85,9 @@ def build(out):
    key=cellkey(k,r);m=meta['lects'][k][r['column']];parts=parse(k,r)
    a={'entry_key':key,'raw':r,'mapping':m,'status':'unlinked' if parts else 'excluded','reason':'' if parts else 'Source blank/placeholder or damaged source glyph (see raw images/text)','readings':[]}
    for j,p in enumerate(parts,1):
-    form=space(p['form']);assert form and not any(x in form for x in ['§','�','(cid:']),key
+    form=space(p['form'])
+    if f'20260911-more-{k}' in SLIPPED:form=restore_form(f'20260911-more-{k}',form)
+    assert form and not any(x in form for x in ['§','�','(cid:']),key
     tags=[dt[m['id']]]+p.get('tags',[])
     if p.get('review') or k!='kisan':tags.append('uncertain')
     citation=f"{source}[p. {r['printed_page']}, item {r['item']}, {m['source_label']}]"

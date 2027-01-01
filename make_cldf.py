@@ -635,6 +635,13 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
             expand_slash_alternates(row.ipa, whole_forms)
             if slash_alternates and len(forms) == 1 and row.ipa else []
         )
+        # Meanings listed in the order of the forms, "go / he went" for "dʒɐ / ɡəʋ", are given to them
+        # one by one. Such forms are words of their own, no variants of the first.
+        meanings = row.gloss.split(" / ") if slash_alternates and len(forms) == 1 and meta.flag(
+            source_key, "gloss", "slash_parallel",
+            meta.file_flag(settings_file, "gloss", "slash_parallel", False),
+        ) else []
+        own_meanings = len(meanings) == len(pieces) > 1
         base_ipa = row.ipa
         base_entry_key, base_variant_of_key = row.entry_key, row.variant_of_key
         main_id = None
@@ -653,6 +660,9 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                     ipa_alternates[alt_k]
                     if len(ipa_alternates) == alternate_count[fj] > 1 else base_ipa
                 )
+            if own_meanings:
+                row.gloss = meanings[alt_k].strip()
+                row.separated = True
             # Editorial notes inside a cited form -- DEDR's citations and usage notes, Merriam's
             # "(< *…)" derivations -- move to the row's notes before conversion; Original (and
             # so the identity fingerprint) keeps the source text.
@@ -681,10 +691,10 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 # a later slash alternate: a child of the first alternate of its cell, with a
                 # stable child key when the source has immutable record keys
                 row.id = f"{piece_id}.{alt_k + 1}"
-                row.variant_of = piece_id
+                row.variant_of = "" if own_meanings else piece_id
                 if base_entry_key:
                     row.entry_key = f"{base_entry_key}:variant:{alt_k + 1}"
-                    row.variant_of_key = base_entry_key
+                    row.variant_of_key = "" if own_meanings else base_entry_key
             else:
                 if is_cdial or stable_manual_id or not epid or re.fullmatch(r"\d+[a-z]?", epid):
                     row.id = f"{file_num}-{i}"

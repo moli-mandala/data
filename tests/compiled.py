@@ -6,6 +6,7 @@ when rows are added or removed, and then ends at a neighbouring word.
 """
 
 import csv
+import unicodedata
 import warnings
 from collections import defaultdict
 from functools import lru_cache
@@ -85,6 +86,23 @@ def awaits_rebuild(name, new_keys):
     if new_keys & form_ids().keys():
         return False
     warnings.warn(f"{name}: the tables wait for a rebuild, so its words were not compared with them",
+                  NotCheckedHere, stacklevel=2)
+    return True
+
+
+@lru_cache(maxsize=1)
+def _registered_spellings():
+    return {row["Source_Key"]: row["Original"] for row in _read("data/form-identities.csv") if row["Status"] == "active"}
+
+
+def awaits_respelling(name, entry_key, form):
+    """Whether the tables still have a word as it was spelled before its source file was corrected.
+
+    One corrected word stands for all those of the correction: they reach the tables together.
+    """
+    if unicodedata.normalize("NFC", _registered_spellings()[entry_key]) == unicodedata.normalize("NFC", form):
+        return False
+    warnings.warn(f"{name}: the tables wait for a rebuild, so its corrected words were not compared with them",
                   NotCheckedHere, stacklevel=2)
     return True
 

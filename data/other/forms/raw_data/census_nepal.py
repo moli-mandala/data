@@ -10,6 +10,8 @@ ROOT=Path(__file__).resolve().parents[4]
 RAW=Path(__file__).with_name('census_nepal_2026')
 sys.path.insert(0,str(ROOT))
 from dialects import dialect_tag
+sys.path.append(str(RAW.parent))
+from slipped_marks import LISTS as SLIPPED,restore_form
 SOURCES={'tamil-nadu':'census2023tamilnadu','uttar-pradesh':'census2023uttarpradesh','bihar':'census2020bihar','sikkim2':'census2012sikkim2','danuwar':'regmi-thakur2016danuwar','tharu':'mitchell-eichentopf2013tharu'}
 PROFILES={k:('census-ascii' if k in ('bihar','sikkim2') else 'census-danuwar' if k=='danuwar' else 'census-ipa') for k in SOURCES}
 EXPECTED={'tamil-nadu':5988,'uttar-pradesh':5988,'bihar':3500,'sikkim2':1500,'danuwar':1050,'tharu':2360}
@@ -71,6 +73,8 @@ def lexical_parts(k,r):
  wrap=load('layout-corrections.json').get(k,{}).get(str(r['item'])+':'+str(r['column']))
  if wrap is not None:text=wrap
  text=' '.join(text.split())
+ name=f'20260911-census-{k}'
+ if name in SLIPPED:text=restore_form(name,text) # before the cell is split: /mɑ/̃ is one word, mɑ̃
  gloss=' '.join(r['gloss'].split())
  if k=='danuwar':
   gloss={49:'lightning',87:'chicken (young bird)',207:'we (inclusive)',208:'we (exclusive)'}.get(r['item'],gloss)
@@ -128,6 +132,7 @@ def build(out):
    a=dict(entry_key=key,upstream=r,mapping=m,readings=[],status='skipped',reason='Blank, source omission, unresolved corrupt glyph, or nonlexical placeholder' if not parts else '')
    for vi,part in enumerate(parts,1):
     form=part['form'];gloss=part['gloss'];pk=key+f':v{vi}'
+    if f'20260911-census-{k}' in SLIPPED:form=restore_form(f'20260911-census-{k}',form)
     loc=(f'Comparison row {r["row"]}, item {r["item"]}, {m["source_label"]}' if k=='tharu' else f'p. {r["printed_page"]}, item {r["item"]}, {m["source_label"]}')
     citation=SOURCES[k]+'['+loc+']'
     if k=='tharu' and col>=5:

@@ -38,6 +38,8 @@ Schema::
           keyed_duplicates_allowed: true      # a repeated Entry_Key still yields stable keys
         gloss:
           source_defined_tags: true     # verb labels printed in the source table
+          slash_parallel: true          # with slash_alternates: "go / he went" lists the meanings
+                                        #   of the forms in their order
         notes:
           audit_only: true              # Notes are ingestion metadata, kept out of public notes
           sanskrit_attestations: true   # Sanskrit work loci in notes tag the OIA rows (CDIAL)
@@ -78,7 +80,7 @@ TOP_LEVEL_KEYS = {"file", "defaults", "sources"}
 SECTIONS = {
     "transcription": None,  # rules; validated separately
     "forms": {"split_alternates", "slash_alternates", "stems_in_notes", "exclude_languages"},
-    "gloss": {"grammar_tags", "source_defined_tags"},
+    "gloss": {"grammar_tags", "source_defined_tags", "slash_parallel"},
     "identity": {
         "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "key_dialect_prefix",
         "keyed_duplicates_allowed",

@@ -16,6 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SSNP = "data/other/forms/20260725-ssnp.csv"
+BUNDELI = "data/other/forms/20230522-bundeli.csv"
 NURED = "data/other/forms/20260818-nured-org.csv"
 
 
@@ -78,7 +79,7 @@ def test_only_declared_sources_split_slashes():
                 if block.get("forms", {}).get("slash_alternates")}
     declared |= {key for key, block in meta.sources.items()
                  if block.get("forms", {}).get("slash_alternates")}
-    assert declared == {"20260725-ssnp", "nured", "cheung2007ediv"}
+    assert declared == {"20260725-ssnp", "nured", "cheung2007ediv", "20230522-bundeli"}
     assert meta.flag("cheung2007ediv", "forms", "slash_alternates") == "whole"
 
 
@@ -109,6 +110,27 @@ def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):
     assert [(row.form, row.ipa) for row in cell] == [("ser", "ser"), ("sir", "sɪr")]
     kho = [row for row in rows if row.old_form == "kʌpɑl / sor" and "location KTR" in row.source]
     assert [row.form for row in kho] == ["kapāl", "sor"]
+
+
+def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
+    """The Bundeli prompts name two forms, "he hears / he heard", and so do the answers (`gloss.slash_parallel`)."""
+    with (ROOT / BUNDELI).open(encoding="utf-8", newline="") as stream:
+        raw = list(csv.reader(stream))
+    rows, _ = make_cldf.parse_file(BUNDELI, errors=io.StringIO(), file_num="F", param_counter={})
+    pairs = [r for r in raw if "/" in r[2]]
+    assert len(pairs) == 506 and len(rows) == len(raw) + 508
+    assert all(len(r[2].split(" / ")) == len(r[3].split(" / ")) for r in pairs)
+    assert not any("/" in row.form for row in rows)
+    hear = {row.gloss: row for row in rows if row.lang == "bundeli_kaliputra" and row.gloss in {"he hears", "he heard"}}
+    assert (hear["he hears"].form, hear["he heard"].form) == ("sūnrao", "sūnlav")
+    # a form of the past is no variant of the present, and no other word spelled like it is folded with it
+    assert not any(row.variant_of for row in hear.values()) and all(row.separated for row in hear.values())
+    assert hear["he heard"].id == hear["he hears"].id + ".2"
+    # three forms: two for the present and one for the past
+    burn = [(row.form, row.gloss) for row in rows if row.lang == "bundeli_sakera" and "burn" in row.gloss]
+    assert burn == [("barat", "it burns"), ("barao", "it burns"), ("bargav", "it burned")]
+    # an answer without a second form keeps the whole prompt
+    assert any(row.gloss == "evening/afternoon" for row in rows)
 
 
 def test_nured_word_alternates_get_stable_child_keys(make_cldf):

@@ -4,7 +4,7 @@ import pytest
 from segments import Tokenizer
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('census_nepal',ROOT/'data/other/forms/raw_data/census_nepal.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-COUNTS={'tamil-nadu':5995,'uttar-pradesh':5931,'bihar':4177,'sikkim2':1729,'danuwar':1051,'tharu':1520}
+COUNTS={'tamil-nadu':5988,'uttar-pradesh':5905,'bihar':4177,'sikkim2':1729,'danuwar':1051,'tharu':1520}
 def rows(k):return list(csv.reader((ROOT/f'data/other/forms/20260911-census-{k}.csv').open()))
 @pytest.mark.parametrize('k',COUNTS)
 def test_counts_provenance_registry_and_symbols(k):

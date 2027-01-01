@@ -41,7 +41,7 @@ def test_annotation_scope_and_line_wraps():
  def find(k,item,col):return [r for r in rows(k) if f':i{item}:c{col}:' in r[10]]
  assert [(r[2],r[3]) for r in find('jharkhand',38,7)]==[('engDa','my daughter'),('ningDa','your daughter'),('tangDa','his/her daughter')]
  assert [r[2] for r in find('kisan',4,3)]==['muɦərən','tseɦəra']
- assert find('kisan',8,3)[0][2]=='tʰ̪tʰ̪na'
+ assert find('kisan',8,3)[0][2]=='t̪ʰt̪ʰna'
  rr=find('rajasthan',24,1);assert 'sg' in rr[0][14].split() and 'pl' in rr[1][14].split()
  rr=find('jharkhand',31,1);assert 'Sikaripara' not in rr[0][14] and 'Sikaripara' in rr[2][14]
  assert [r[2] for r in find('rajasthan',104,0)]==['pAg','pAglya']
