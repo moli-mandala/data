@@ -102,7 +102,9 @@ def test_generated_snapshot_is_well_formed_when_present():
     assert {row[6] for row in rows} == {""}
     assert all(row[7].startswith("gandhari[entry ") and row[7].endswith("]") for row in rows)
     assert all(row[14] for row in rows)
-    assert all(row[1] and row[2] and row[10].startswith("gandhari:") for row in rows)
+    assert all(row[2] and row[10].startswith("gandhari:") for row in rows)
+    unlinked = {f"gandhari:{entry_id}" for entry_id, number in gandhari.HOMONYMS.items() if not number}
+    assert {row[10] for row in rows if not row[1]} == unlinked
     assert len({row[10] for row in rows}) == len(rows)
     assert any(row[2] == "agachadi" and row[1] == "1044" for row in rows)
     assert Counter(row[14] for row in rows) == {
@@ -118,6 +120,48 @@ def test_generated_snapshot_is_well_formed_when_present():
         "pron relative": 1,
         "noun n": 1,
     }
+
+
+def test_a_word_goes_to_the_homonym_that_has_its_meaning(tmp_path):
+    def entry(entry_id, lemma, etymon, pos):
+        return {
+            "_id": entry_id, "_lem": lemma, "_def": "x", "_pos": pos,
+            "_etymology": f"(Skt. <i>{etymon}</i>)",
+        }
+
+    params = tmp_path / "params.csv"
+    params.write_text("6506,dūṣya¹,,\n10467,yā́ma,,\n", encoding="utf-8")
+    output, audit = tmp_path / "forms.csv", tmp_path / "audit.csv"
+    gandhari.build([
+        entry("817", "duśa", "dūṣya", "n."),  # 'clothes' is dūṣya of 6502
+        entry("6820", "Yama", "yāma", "adj."),  # Turner has no yāma 'of the god Yama'
+        entry("99", "duśa", "dūṣya", "n."),
+    ], output, audit, params)
+    with output.open(encoding="utf-8", newline="") as handle:
+        assert [row[1] for row in csv.reader(handle)] == ["6502", "", "6506"]
+    with audit.open(encoding="utf-8", newline="") as handle:
+        assert {(row["Status"], row["CDIAL_ID"]) for row in csv.DictReader(handle)} == {
+            ("matched", "6502"), ("matched", ""), ("matched", "6506"),
+        }
+
+
+def test_installed_homonyms_are_the_corrected_ones():
+    root = Path(__file__).parents[1]
+    with (root / "data/other/forms/20260805-gandhari-org.csv").open(encoding="utf-8", newline="") as handle:
+        installed = {row[10].split(":")[1]: row[1] for row in csv.reader(handle)}
+    with (root / "data/cdial/params.csv").open(encoding="utf-8", newline="") as handle:
+        numbers = {row[0] for row in csv.reader(handle)}
+    for entry_id, number in gandhari.HOMONYMS.items():
+        assert installed[entry_id] == number
+        assert not number or number in numbers
+    with (root / "data/other/forms/raw_data/20260805-gandhari-org-audit.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        audited = {
+            row["Gandhari_ID"]: row["CDIAL_ID"]
+            for row in csv.DictReader(handle) if row["Status"] == "matched"
+        }
+    assert audited == installed
 
 
 def test_checked_in_audit_accounts_for_every_cached_source_record():

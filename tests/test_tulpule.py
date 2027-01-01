@@ -83,6 +83,58 @@ def test_build_emits_rich_source_keyed_rows(tmp_path):
     assert row[14] == "m noun"
 
 
+def entry(page, ordinal, forms, etymology, tags="m noun"):
+    return tulpule.Entry(page, ordinal, forms, "", tags, etymology, "x")
+
+
+def build(tmp_path, entries, index):
+    output = tmp_path / "forms.csv"
+    tulpule.build(entries, output, tmp_path / "audit.csv", index=index)
+    return list(csv.reader(output.open(encoding="utf-8")))
+
+
+def test_a_word_goes_to_the_homonym_that_has_its_meaning(tmp_path):
+    # Turner has pravāla 'young shoot' under 8800 and pravāla 'coral' under 8794 pravāḍa
+    index = {"pravāla": [("8800", "pravāla¹")], "ādhi": [("1167", "ādhí")]}
+    rows = build(tmp_path, [
+        entry(415, 8, (("पवळ", "pavaḷa"),), "Sk. pravāla"),
+        entry(415, 9, (("पवळ", "pavaḷa"),), "Sk. pravāla"),
+        entry(60, 5, (("आधी", "ādhī"),), "Sk. ādhi"),  # 'impatience', no such word in Turner
+    ], index)
+    assert [row[1] for row in rows] == ["8794", "8800", ""]
+
+
+def test_the_halves_of_a_phrase_are_one_form(tmp_path):
+    index = {"maṅgala": [("9706", "maṅgala")], "kuṭila": [("3231", "kuṭila")]}
+    phrase = (("मंगल", "maṅgala"), ("महश्री", "mahaśrī"), ("मंगलं", "maṅgalaṁ"), ("माहाश्री", "māhāśrī"))
+    rows = build(tmp_path, [
+        entry(528, 1, phrase, "Sk. maṅgala"),
+        entry(200, 4, (("कुटिल", "kuṭila"), ("कुटिळ", "kuṭiḷa")), "Sk. kuṭila", "adj"),
+    ], index)
+    assert [(row[2], row[4], row[10], row[11], row[14]) for row in rows] == [
+        ("maṅgala mahaśrī", "मंगल महश्री", "tulpule:p528:e1:v1", "", "m noun multiword-expression"),
+        ("maṅgalaṁ māhāśrī", "मंगलं माहाश्री", "tulpule:p528:e1:v3", "tulpule:p528:e1:v1",
+         "m noun multiword-expression"),
+        ("kuṭila", "कुटिल", "tulpule:p200:e4:v1", "", "adj"),
+        ("kuṭiḷa", "कुटिळ", "tulpule:p200:e4:v2", "tulpule:p200:e4:v1", "adj"),
+    ]
+
+
+def test_installed_list_has_the_corrected_homonyms_and_phrases():
+    with (ROOT / "data/other/forms/20260810-tulpule-old-marathi.csv").open(encoding="utf-8", newline="") as stream:
+        rows = {row[10]: row for row in csv.reader(stream)}
+    with (ROOT / "data/cdial/params.csv").open(encoding="utf-8", newline="") as stream:
+        numbers = {row[0] for row in csv.reader(stream)}
+    for key, number in tulpule.HOMONYMS.items():
+        assert rows[f"tulpule:{key}:v1"][1] == number
+        assert not number or number in numbers
+    assert rows["tulpule:p230:e6:v1"][2] == "cāṅga bōlā"
+    with (ROOT / "data/other/form_aliases/20270101-tulpule-phrases.csv").open(encoding="utf-8", newline="") as stream:
+        retired = {row["Retired_Source_Key"]: row["Target_Source_Key"] for row in csv.DictReader(stream)}
+    assert {key.rsplit(":v", 1)[0].split(":", 1)[1] for key in retired} == tulpule.PHRASES
+    assert not retired.keys() & rows.keys() and set(retired.values()) <= rows.keys()
+
+
 def test_generated_snapshot_is_source_tagged_and_linked_when_present():
     source = ROOT / "data/other/forms/20260810-tulpule-old-marathi.csv"
     if not source.exists():
@@ -91,7 +143,9 @@ def test_generated_snapshot_is_source_tagged_and_linked_when_present():
     assert rows
     assert {len(row) for row in rows} == {15}
     assert {row[0] for row in rows} == {"OM"}
-    assert all(row[1] and row[2] and row[3] for row in rows)
+    assert all(row[2] and row[3] for row in rows)
+    unlinked = {f"tulpule:{entry}" for entry, number in tulpule.HOMONYMS.items() if not number}
+    assert {row[10].rsplit(":v", 1)[0] for row in rows if not row[1]} == unlinked
     assert all(row[7].startswith("tulpule1999[p. ") for row in rows)
     assert all(row[10].startswith("tulpule:p") for row in rows)
     assert len({row[10] for row in rows}) == len(rows)
@@ -105,7 +159,7 @@ def test_root_links_lead_to_the_root_that_the_dictionary_names():
     roots = {row["ID"]: row["Name"] for row in link_refs.extract_roots(entries)[0]}
     with (ROOT / "data/other/forms/20260810-tulpule-old-marathi.csv").open(encoding="utf-8", newline="") as stream:
         linked = [row for row in csv.reader(stream) if re.fullmatch(r"r\d+", row[1])]
-    assert len(linked) == 710
+    assert len(linked) == 708
     for row in linked:
         text = row[9].replace("ṃ", "ṁ").replace("√suc", "√śuc")
         assert roots[row[1]].strip("√¹²³⁴⁵") in re.findall(r"√\s*([^\s/;,()?-]+)", text), row[:3]
