@@ -54,7 +54,7 @@ The books give no origins, but for a few remarks. All links were assigned here, 
 | Loans | 142 | 55 | 26 |
 | Second forms, which take the origin of their main form | 8 | 31 | 7 |
 | Open | 275 | 463 | 465 |
-| Of these links uncertain | 72 | 48 | 49 |
+| Of these links uncertain | 71 | 48 | 49 |
 
 - **Lenders.** Thar: Persian 68, Sanskrit 44, Arabic 17, Hindi 10, and one each from Panjabi, Sindhi and English. The
   river: Persian 22, Arabic 11, Hindi 8, English 5, a neighbouring language that cannot be named 4, Panjabi 2, and one each
@@ -63,7 +63,8 @@ The books give no origins, but for a few remarks. All links were assigned here, 
   compared with the linked words of every Indo-Aryan language in Jambu, and with the origins that McGregor's Hindi and
   Platts's Urdu dictionary give. Each link names a word of Turner's, or of the dictionary that supports it, which shows it.
 - **Who made them.** The 16th column, `Link_Source`, names the works that support a link and then Claude's version,
-  `claude-opus-5-6`. For a second form it names the book.
+  `claude-opus-5-6`. For a second form it names the book. It is empty for the 115 loans whose source word Jambu does not
+  have, because there is no link then; the reason in the tenth column cites the dictionary.
 - **A check against the two dictionaries.** The linked words of all sources of Sindh were set beside the origins that
   McGregor and Platts give for the same word. 2,307 agree. 137 differ, in 84 kinds; all were read, and one link was
   wrong (*cāləṇ* 'to walk' below). In the others the word is another one, or the section named here fits better.

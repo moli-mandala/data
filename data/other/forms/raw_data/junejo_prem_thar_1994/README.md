@@ -55,7 +55,7 @@ Thari stands under Dhatki because Jambu has the older word lists of Thar there. 
 
 ## Origins
 
-The book has no etymologies, but for a few remarks. `links.csv` holds those that were added for Jambu: each word was looked up in Turner's *Comparative Dictionary* and in Mewaram's dictionary, by form and by meaning. 979 words have an entry of Turner's, and 142 are loans. A `?` marks the 72 that are not certain. The last column of the installed file, `Link_Source`, names the works that support each link and the version of Claude that made it. Expressions of several words and words without a clear counterpart have no origin.
+The book has no etymologies, but for a few remarks. `links.csv` holds those that were added for Jambu: each word was looked up in Turner's *Comparative Dictionary* and in Mewaram's dictionary, by form and by meaning. 979 words have an entry of Turner's, and 142 are loans. A `?` marks the 71 that are not certain. The last column of the installed file, `Link_Source`, names the works that support each link and the version of Claude that made it. It is empty for a loan whose source word Jambu does not have, since there is no link; the reason in the tenth column cites the dictionary. Expressions of several words and words without a clear counterpart have no origin.
 
 ```sh
 make ingest SOURCE=20270101-junejo-prem-thar

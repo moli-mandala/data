@@ -235,7 +235,10 @@ def test_origins_are_entries_or_lenders():
 
 
 def test_the_newer_links_say_who_made_them():
-    """Link_Source: the works that support a link, then the version of Claude that made it; for a second form, the book."""
+    """Link_Source: the works that support a link, then the version of Claude that made it; for a second form, the book.
+
+    A loan whose source word Jambu lacks has no link, so it names nobody; its reason cites the work.
+    """
     bibliography = (ROOT / "cldf/sources.bib").read_text(encoding="utf-8")
     cited = set()
     for package, (stem, *_) in PACKAGES.items():
@@ -246,7 +249,7 @@ def test_the_newer_links_say_who_made_them():
             address = row[1] or row[12].removeprefix("id:")
             if row[11]:
                 assert row[15] == row[7]
-            elif address or "loanword" in row[14].split():
+            elif address:
                 *works, version = row[15].split(";")
                 assert version == "claude-opus-5-6"
                 assert ("platts1884" in row[15], "mcgregor" in row[15]) == ("Platts p." in reasons[row[10]], "McGregor p." in reasons[row[10]])
@@ -264,7 +267,10 @@ def test_links_added_or_corrected_later_say_so_too():
     """later-links.csv names the links of the older sources that are newer than the sources, and what they were before."""
     later = {line["Entry_Key"]: line for line in table("data/other/forms/raw_data/sindh_batch_2026/later-links.csv")}
     named = {row[10]: row for stem in set(STEMS) - CITED for row in rows(stem) if len(row) != 15}
-    assert set(named) == {key for key in later if not key.startswith("zubair:")}
+    unlinked = {key for key in later if not key.startswith("zubair:")} - set(named)
+    assert set(named) <= set(later) and len(unlinked) == 5
+    for key in unlinked:  # loans whose source word Jambu lacks
+        assert "loanword" in entry(key)[14].split() and not entry(key)[12]
     for key, row in named.items():
         lender = [tag.removeprefix("loan:") for tag in row[14].split() if tag.startswith("loan:")]
         assert len(row) == 16 and row[15].split(";")[-1] == later[key]["Version"] == "claude-opus-5-6"

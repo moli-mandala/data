@@ -104,7 +104,9 @@ def link_source(entry: str, reason: str, version: str) -> str:
     works = [f"CDIAL[{number[1]}]"] if number else []
     if re.fullmatch(r"d\d+", entry):
         works = [f"dedr[entry {entry[1:]}]"]
-    works += [f"{key}[p. {page}]" for name, key in WORKS.items() for page in re.findall(rf"{name} p\. (\d+)", reason)]
+    for name, key in WORKS.items():
+        pages = re.findall(rf"{name} (p\. \d+|pp\. \d+(?:–| and )\d+)", reason)
+        works += [f"{key}[{page.replace(' and ', ', ')}]" for page in pages]
     return ";".join([*works, version])
 
 
@@ -119,8 +121,13 @@ def later_links() -> dict[str, str]:
 
 
 def cite_links(rows: list[list[str]], links: list[dict], version: str = "") -> None:
-    """Add the 16th column. That two forms are variants of one word is what the source itself says."""
-    by_key = {link["Entry_Key"]: link for link in links}
+    """Add the 16th column, which says who linked the word to another one of Jambu.
+
+    That two forms are variants of one word is what the source itself says. A
+    loan whose source word Jambu lacks has no link, so nobody to name; the
+    reason in the tenth column cites the work that explains it.
+    """
+    by_key = {link["Entry_Key"]: link for link in links if link["Parameter_ID"]}
     later = {} if version else later_links()
     def why(link: dict) -> str:
         return f"{link['Same_Word']}; {link['Why_Borrowed']}"
@@ -128,7 +135,7 @@ def cite_links(rows: list[list[str]], links: list[dict], version: str = "") -> N
     for item in rows:
         link = by_key.get(item[10])
         if not version:
-            if item[10] in later:
+            if link and item[10] in later:
                 item.append(link_source(link["Parameter_ID"].removesuffix("?"), why(link), later[item[10]]))
             continue
         if item[11]:

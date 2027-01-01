@@ -1767,8 +1767,9 @@ Sindhi explanations stay out. Short vowels that neither the book nor a dictionar
 word says so. `left-out.tsv` lists the words that are not in, with the reason.
 
 The 16th column of these files, `Link_Source`, names the works that support an origin and the version of Claude that worked
-it out. The sources of the two sections above came in without that column. 89 of their origins were added or corrected
-later; these rows have it, and `raw_data/sindh_batch_2026/later-links.csv` lists them with what stood there before. See the
+it out. It is empty for a loan whose source word Jambu does not have, because there is no link then. The sources of the two
+sections above came in without that column. 89 of their origins were added or corrected later; the rows of those that link
+to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
