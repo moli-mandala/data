@@ -46,10 +46,12 @@ class Word:
     keys: list[str] = field(default_factory=list)                    # rows made from the article
     link: object = None                                              # link.Link: entries of DEDR and DBIA
     loan: object = None                                              # loans.Loan: entries of CDIAL
+    parts: list[Word] = field(default_factory=list)                  # the two words that a compound is made of
     remarks: list[str] = field(default_factory=list)
     first: Word | None = None                                        # of another word in a heading: the one that the article is about
     others: list[Word] = field(default_factory=list)                 # of that one: the others, which have the same meaning
     elsewhere: dict[str, str] = field(default_factory=dict)          # others that have a row in another article: its page and number
+    tail: str = ""                                                   # of another word in a heading: the end of its key
 
     @property
     def family(self) -> list[Word]:
@@ -68,7 +70,7 @@ class Word:
     @property
     def key(self) -> str:
         """DSAL's page and the number of the article on it."""
-        return f"{KEY}:p{self.article.page}:e{self.article.number}" + (f":synonym:{self.number}" if self.first else "")
+        return f"{KEY}:p{self.article.page}:e{self.article.number}{self.tail}"
 
     @property
     def main(self) -> str:
@@ -160,6 +162,7 @@ class Book:
 
         The decision "words" names them, each with its spellings ("a/b|c"). "c=401.12" is a word whose row in that article
         is enough. A word can also stand inside the article, beside one of the meanings: "(also {dhruwiiya})".
+        "key 1" keeps the key that the first of them had before it was set apart, because permanent IDs hang on the keys.
         """
         inside = [(clean(form), "") for node in word.nodes() for reference in node.meaning.references for form, _ in reference.words]
         for item in filter(None, (self.decision(word, "words") or "").split("|")):
@@ -171,7 +174,8 @@ class Book:
             if place:
                 word.elsewhere[named] = place
             else:
-                word.others.append(Word(word.article, word.raw, [], forms, root=word.root, first=word))
+                word.others.append(other := Word(word.article, word.raw, [], forms, root=word.root, first=word))
+                other.tail = ":" + (self.decision(other, "key") or f"synonym:{other.number}")
 
     def _forms(self, word: Word) -> None:
         fixed = self.decision(word, "forms")
