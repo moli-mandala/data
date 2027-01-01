@@ -114,19 +114,19 @@ Never linked, but listed in the audit: 930 claims with "perh.", "prob." or "?", 
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 4,400 |
+| under a CDIAL entry (`Parameter_ID`) | 4,405 |
 | borrowed from a CDIAL headword (`Borrowed_From_Key`) | 1,824 |
-| in the etymology sidecar | 396 |
+| in the etymology sidecar | 391 |
 | variant of another row (`Variant_Of_Key`) | 7,068 |
 | derived from one word, or from several (`Derivation_Parent_Keys`) | 3,135 + 832 |
 | none | 9,650 |
 
-The sidecar `data/other/forms/etymologies/20261231-turner-nepali.csv` holds 503 links that the source
+The sidecar `data/other/forms/etymologies/20261231-turner-nepali.csv` holds 493 links that the source
 file cannot express: a parent that is a word of a modern language, a word that CDIAL lists under
 several entries, or a loan from a numbered section of an entry. Its IDs follow from the order of the
 rows, so run the importer again after any change to the rows.
 
-After them stand 1,529 links that were added to 1,361 of the words without one; see the
+After them stand 1,532 links that were added to 1,364 of the words without one; see the
 [review](../../../../../source_checklists/20261231-origins-review.md). The importer keeps them.
 
 A word that CDIAL lists has two rows under the same entry, one from each book, as with every other

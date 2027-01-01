@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import re
 from pathlib import Path
 from segments import Tokenizer
 
@@ -90,9 +91,9 @@ def test_grammar_and_source_transcription_regressions():
     assert 'tr' not in by_key['gorum-mla2004:31890:sense:1:head:2'][14].split()
     assert (ROOT/'gorum-mla.txt').read_bytes() == (DATA/'conversion/gorum-mla.txt').read_bytes()
     tokenizer = Tokenizer(str(DATA/'conversion/gorum-mla.txt'))
-    for row in rows:
-        result = tokenizer(row[2], column='IPA').replace(' ', '').replace('#', ' ')
-        assert result == row[2] and '�' not in result
+    shown = {row[2]: tokenizer(row[2], column='IPA').replace(' ', '').replace('#', ' ') for row in rows}
+    assert shown['ab=ar'] == 'ab-ar' and shown['abDaG'] == 'abḍaŋ' and shown['amsi?'] == 'amsiʔ'
+    assert not re.search(r"[A-Z?'~:=.\[\]�]", ''.join(shown.values()))
 
 
 def test_scoped_parser_preserves_complete_source():
@@ -101,6 +102,9 @@ def test_scoped_parser_preserves_complete_source():
     errors = io.StringIO()
     rows, stats = make_cldf.parse_file(str(module.CSV), errors, name=module.CSV.stem)
     assert len(rows) == stats['converted'] == 7493
+    # the pronunciations in brackets are typed in the same code
+    spoken = {row.old_form: row.ipa for row in rows if row.ipa}
+    assert spoken['soleki'] == 'sɔlɛki' and spoken['aDazog'] == 'aḍazoʔg'
     assert not errors.getvalue()
     assert 'same conditions' in (ROOT/'LICENSE').read_text()
     assert hashlib.sha256(module.SOURCE.read_bytes()).hexdigest() == module.SOURCE_SHA256

@@ -33,6 +33,7 @@ from typing import NamedTuple
 
 
 import etymology_assignments as overlay
+from edges_util import DRAVIDIAN_BRANCHES
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DB = ROOT.parents[1] / "neojambu" / "data.db"
@@ -314,7 +315,7 @@ def restored_kind(
     parent = forms[etymon_id]
     child_clade = clades.get(child["Language_ID"], "")
     parent_clade = clades.get(parent["Language_ID"], "")
-    if child_clade in DRAVIDIAN_CLADES and parent["Language_ID"] != "PDr":
+    if child_clade in DRAVIDIAN_CLADES and parent["Language_ID"] not in {"PDr", *DRAVIDIAN_BRANCHES}:
         return "borrowed"
     if parent_clade in INDO_ARYAN_CLADES and child_clade not in INDO_ARYAN_CLADES:
         return "borrowed"

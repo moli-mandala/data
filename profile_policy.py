@@ -293,12 +293,13 @@ APPROVED = {
     "peterson-turi-historical": {"ɽ", "ʈ"},
     "sil-koya-literal": {"w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ"},
     "sil-koya-narrative": {"w"},
-    # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, Kholosi ġ is
-    # not written ɣ, and the Kurux and Turi grammars keep IPA vowels and consonants.
+    # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, and the Kurux
+    # and Turi grammars keep IPA vowels and consonants.
     "birhor-living": {"ʰ"},
-    "kholosi-source": {"ġ"},
     "kurux-nepal-whole-phonetic": {"ĩ", "i", "ɭ", "ɲ", "ʊ", "ʋ", "ɛ̃ː", "ɑ̃ː", "ɪː"},
     "peterson-turi-grammar": {"ə", "ʌ"},
+    # The colon of Deeney's Ho is the checked vowel (a: is aʔ) and no length mark; length is a_.
+    "ho-mla": {"a:", "e:", "i:", "o:", "u:", "r:"},
 }
 
 # Marathi sources that write the dental affricates as c/j against palatal č/ǰ (SDML's stated
@@ -341,6 +342,9 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
+# Pali e/o are long except before two consonants, and Turner writes them so (Pa. ē, ettha); the
+# profile has a rule for each group of consonants.
+OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}

@@ -89,9 +89,10 @@ def test_representative_records_and_editorial_decisions():
     exact = next(row for row in sources["Nagaraja"] if row[10] == "nagaraja2014-wiktionary:61")
     assert exact[1] == ">1062"
     assert exact[14] == "loanword"
-    uncertain = next(row for row in sources["Nagaraja"] if row[2] == "raccho")
-    assert uncertain[1] == ""
-    assert "uncertain" in uncertain[14]
+    # "Hindi?" does not make a loan doubtful: the reviewed table of origins decides (nihali_links_2026).
+    asked = next(row for row in sources["Nagaraja"] if row[2] == "raccho")
+    assert asked[1] == ""
+    assert asked[9].startswith("Nagaraja: Hindi?") and asked[14] == "loanword"
     private_use = next(row for row in sources["Nagaraja"] if "\uf0e2" in row[2])
     assert "uncertain" in private_use[14]
 

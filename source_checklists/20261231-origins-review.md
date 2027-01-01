@@ -1,21 +1,22 @@
 # Origins for the dictionaries added on 31 December 2026
 
-Seven Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
-Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 34,050 of
+Eight Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
+Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 39,345 of
 their unlinked words an origin. The rows are in the etymology sidecars `data/other/forms/etymologies/<source>.csv`.
 
 | source | words | inherited | borrowed | derived | compounds | corrected |
 |---|---:|---:|---:|---:|---:|---:|
-| `20261231-callewaert-bhakti` | 28,256 | 16,672 | 7,927 | 243 | 3,414 | |
-| `20261231-sen-bengali` | 1,997 | 1,396 | 169 | 202 | 45 | 185 |
-| `20261231-turner-nepali` | 1,361 | 457 | 296 | 441 | 167 | |
-| `20261231-sircar-ieg` | 1,338 | 813 | 24 | 30 | 471 | |
+| `20261231-callewaert-bhakti` | 28,296 | 16,660 | 7,926 | 295 | 3,415 | |
+| `20261231-singh-panjabi` | 5,249 | 1,748 | 824 | 2,576 | 101 | 23 |
+| `20261231-sen-bengali` | 1,999 | 1,396 | 171 | 202 | 45 | 185 |
+| `20261231-turner-nepali` | 1,364 | 458 | 294 | 445 | 167 | |
+| `20261231-sircar-ieg` | 1,339 | 814 | 24 | 30 | 471 | |
 | `20261231-raverty-pashto` | 601 | | 593 | 4 | 4 | |
 | `20261231-macalister-jaipuri` | 331 | 284 | 13 | 30 | 4 | |
 | `20261231-maniku-dhivehi` | 166 | 115 | 28 | | 21 | 2 |
 
 The Munda sources of the same day are not part of it. Links that a source's importer had made stay as they
-were, except the 187 corrected ones and two in the Nepali importer's `editorial.csv`.
+were, except the 210 corrected ones and two in the Nepali importer's `editorial.csv`.
 
 ## How a word got its origin
 
@@ -37,13 +38,46 @@ were, except the 187 corrected ones and two in the Nepali importer's `editorial.
    whose base alone has an entry have a `derived` link.
 
 Sircar's Sanskrit words that are CDIAL headwords are `reflex`, as with the other Sanskrit sources. Pashto is
-Iranian, so an Indo-Aryan word there is always `borrowed`. 207 words are `uncertain`: 120 Nepali (mostly
-Turner's own "cf." and "perhaps"), 43 in the *Dictionary of Bhakti*, 33 Pashto, 10 of Sircar's and one of
-Maniku's. The 43 are forms of six words on whose origin the dictionaries disagree: *kāni* 'respect',
-*lauṭi* 'to return', *kahā̃* 'where', *lekʰai* 'to consider', *kʰeha* 'dust' and *lesi* 'to light a lamp'.
+Iranian, so an Indo-Aryan word there is always `borrowed`. 242 words are `uncertain`: 120 Nepali (mostly
+Turner's own "cf." and "perhaps"), 61 Panjabi, 33 Pashto, 21 in the *Dictionary of Bhakti*, 6 of Sircar's and
+one of Maniku's. The 21 are forms of four words on whose origin the dictionaries disagree: *kāni* 'respect',
+*lauṭi* 'to return', *kʰeha* 'dust' and *lesi* 'to light a lamp'.
+
+## Singh's Panjabi
+
+Turner took most of his Panjabi words from this book, so its importer had already linked 7,598 words that CDIAL
+prints. This pass took the others.
+
+- 2,089 of the words lead to another word of the book: agent nouns, causatives, wages, diminutives and phrases
+  whose base has an origin (*gʰarāṭaṇ* 'the wife of a miller' from *gʰarāṭ*).
+- **Loans from Hindi.** Turner lists *haḍḍ* 'bone', *kaṇḍā* 'thorn' and *bannʰ* 'dam' as Panjabi. The book also
+  has *hāṛ*, *kā̃ṭā* and *bā̃dʰ*, with the long vowel, the voiceless stop and the *ndʰ* of Hindi. A comparison
+  that only asks whether the Hindi word is inherited takes them for inherited too. 62 such words are loans from
+  Hindi now, and their notes name the Panjabi word.
+- **23 links of the importer led to a homonym**, such as *ḍā̃d* 'ox', which stood under *dardurá* 'frog' and belongs
+  to *dāntá* 'tamed', or *jammaṇ* 'birth', which stood under the rennet that curdles milk. They are corrected in
+  the importer's `link-decisions.csv`. Three words that the book derives from Persian have their Indo-Aryan
+  origin now (*irk* 'elbow', *baiṇt* 'cane', *pʰālsā*).
+- 11,111 rows have no origin yet: see the [README](../data/other/forms/raw_data/singh_panjabi_1895/README.md).
+
+## *kahā̃* 'where?'
+
+Turner's Nepali dictionary (p. 81) explains *kahā̃* as the stem of the pronoun *ko* 'who?' with the ending of
+*yahā̃* 'here', *jahā̃* and *tyahā̃*. So it is `derived` from 2574 *ká* and no longer stands under 1605 *ihá* 'here'. The
+same holds for *kahũ* 'somewhere', and for *jahā̃* (10391 *yá*), *tahā̃* (5612 *tá*) and *vahā̃* (972 *asáu*). This
+gave a link to 53 words of the *Dictionary of Bhakti*, to three in the dictionaries of Turner and Sen, and to 141
+words for 'where?' in 21 survey lists. Another 21, in seven lists whose tests compare every link with the built tables
+(Bhatri, Bajjika, Kochila Tharu and the censuses of Bihar, Sikkim, Uttar Pradesh and the Tharu), follow right before
+the next rebuild.
+Five words stay under 1605, because older lists of the repository put them there by hand: *kahā̃* and *kahvā̃* of the
+Rana, Dang and Chitwan Tharu, and Old Panjabi *kahāṁ*, *kaha*.
 
 ## Corrected links
 
+- **The first version of this pass:** the verb *lekʰai* 'to consider' belongs to the noun 11108 *lēkʰya*, under which
+  Turner lists verbs like it, and not to 11104 *lēkʰayati* 'writes' (10 words). *upāsana* 'worship' (7 words) stood under
+  2317, which is 'exercise in archery', and belongs to 2318 *upāsā*. *saraki* 'to be moved aside' belongs to 13250-2
+  *\*sarakkati*. The Kannada titles *gauḍa* and *gāvuṇḍa* in Sircar's glossary are no longer uncertain.
 - **Sen's Bengali, 185 words.** The importer had matched Sen's etymon with a CDIAL headword of the same
   spelling but another meaning, or Sen's etymon differs from the entry in which Turner lists this very
   Bengali word. Turner's entry now has rank 1. Where the old link is really Sen's own etymon (94 words), it
@@ -86,5 +120,5 @@ Maniku's. The 43 are forms of six words on whose origin the dictionaries disagre
 - Sixty-three Nepali words that Turner refers to another Nepali word which has no origin itself.
 - A word that looks like an entry only in sound or only in meaning was left without a link.
 
-The importers of Turner's Nepali and Raverty's Pashto write their sidecars themselves. They now keep the
-rows that were added for other words (`etymology_assignments.with_later_rows`).
+The importers of Turner's Nepali, Raverty's Pashto and Singh's Panjabi write their sidecars themselves. They keep
+the rows that were added for other words (`etymology_assignments.with_later_rows`).

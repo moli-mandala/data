@@ -36,11 +36,11 @@ from source_files import legacy_prefix_files
 from dialects import load_dialect_aliases, normalize_dialect
 from edges_build import build_edges, write_edges
 from burushaski_cognates import apply_catalog as apply_burushaski_catalog
-from burushaski_cognates import load_catalog as load_burushaski_catalog
+from burushaski_cognates import derivations as burushaski_derivations
 from burushaski_comparisons import append_comparisons as append_burushaski_comparisons
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
-from reconstructions import chosen_heads, is_own, select_own_headwords
+from reconstructions import chosen_heads, is_own, load_burushaski_catalog, select_own_headwords
 from utils import language_code
 
 _ADD_PTR = re.compile(r"\s*Add\.\s*\d+\.?")  # the now-defunct "Add. N" pointer after a merge
@@ -243,6 +243,12 @@ def strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
+def lending_language(info):
+    """The label before the arrow: H in "H →", Kaf in "Pre-IA. <i>*ċvitra</i>- &gt; Kaf. <i>c̣</i>- → Ind. …"."""
+    labels = re.sub(r"<i>.*?</i>-?", " ", info.partition("→")[0]).split()
+    return labels[-1].rstrip(".") if labels else ""
+
+
 def loan_sources(forms, language_ids, dialect_aliases):
     """The form that each borrowed sub-reflex comes from, {form ID: source form ID}.
 
@@ -265,7 +271,7 @@ def loan_sources(forms, language_ids, dialect_aliases):
         if "→" not in info:
             continue
         language, dialect = normalize_dialect(
-            language_code(info.split("→")[0].strip()), "", dialect_aliases, language_ids
+            language_code(lending_language(info)), "", dialect_aliases, language_ids
         )
         candidates = [
             other for other in lists.get(key(row, language), ())
@@ -278,6 +284,7 @@ def loan_sources(forms, language_ids, dialect_aliases):
 
 
 _EXT_MORPH = re.compile(r"<i>([^<]+)</i>")
+_BRACKETS = re.compile(r"\([^()]*\)|\[[^][]*\]")
 # Turner's pleonastic extension morphemes. A section headed "with -X-" / "-X- or -Y-" / "-X- (cf. …)"
 # is only read as an extension when X is one of these; anything else ("with -ima-", "with -u-,
 # -uka-", "-uḍa- (< *kuḍa-", "with -cc-") is a suffix or sound variant, not an extended stem.
@@ -305,8 +312,10 @@ def ext_morpheme(info: str) -> str | None:
     morpheme is a known pleonastic extension — returned as ``-kk-`` (tags stripped), else None. These
     sections mark reflexes descending from a morphologically extended stem of the headword. When a
     header offers alternatives ("-l- or -ll-", "-kk- and -l-") the first morpheme names the node."""
+    info = _BRACKETS.sub("", info)  # "sukumāra- [Perh. ← MIA. … with ext. -la-]" is about the headword
     if _explicit_ext_header(info):
-        m = _EXT_MORPH.search(info)
+        ext = re.search(r"\bext\b", info, re.I)  # "in which -t- > -l-, or ext. -ll-" names -ll-
+        m = ext and _EXT_MORPH.search(info, ext.end()) or _EXT_MORPH.search(info)
         return f"-{m.group(1)}-" if m else None
     m = _EXT_WITH.match(info)
     if m and m.group(1) in _PLEONASTIC and not _EXT_NOT.search(info):
@@ -369,7 +378,11 @@ def contamination(info: str) -> str | None:
 
 _OIA_VOWELS = set("aāiīuūeēoōṛṝḷ")
 
-_UNCERTAIN = re.compile(r"(?i)^(poss|prob|perh|dub|doubtful|maybe|uncertain)\b")  # \b excludes "Possessive"
+# ``poss. < *amaulya-``, ``Conn. with S. chero doubtful``: Turner doubts that the group belongs here.
+# \b excludes "Possessive"
+_UNCERTAIN = re.compile(
+    r"(?i)^(?:(?:or|here also|just) )?(?:poss|prob|perh|dub|maybe|uncertain)\b|doubtful|connexion|\bconn\.|relationship"
+)
 _REDUP = re.compile(r"(?i)^redup")
 # a leading grammatical label on a section header ("Adj. forms", "f. *X", "tr. with e") → tag token.
 # Causatives and explicit-morpheme derivative sections are promoted to their own entries. Generic
@@ -392,7 +405,8 @@ def section_flags(info: str) -> list[str]:
     out = []
     if is_derivation_section(info):
         out.append("derived")
-    if _UNCERTAIN.match(p) or p.endswith("→?"):  # "H →?": probably borrowed from the Hindi word
+    # a doubt in brackets is about something else; "H →?": probably borrowed from the Hindi word
+    if _UNCERTAIN.search(_BRACKETS.sub("", p).strip()) or p.endswith("→?"):
         out.append("uncertain")
     if _REDUP.match(p):
         out.append("reduplicated")
@@ -415,8 +429,9 @@ _WITH_SUB = re.compile(r"(?i)-?<i>([^<]+)</i>-?\s+in place of\s+-?<i>([^<]+)</i>
 _WITH_INIT = re.compile(r"(?i)^with\s+<i>([^<]+)</i>-")
 # a "< <form>" reference (italic or smallcaps) — the source of an alternate/replacement etymology
 _ETYM_REF = re.compile(r"(?:&lt;|<)\s*-?(?:<i>(\*?[^<]+?)</i>|<smallcaps>(\*?[^<]+?)</smallcaps>)")
+# not the ending of "Replaced by MIA. caus. form in -<i>āvēi</i>" nor a reference in brackets
 _REPLACED_BY = re.compile(
-    r"(?i)^replaced\s+by\b[^<]*?(?:<i>(\*?[^<]+?)</i>|<smallcaps>(\*?[^<]+?)</smallcaps>)"
+    r"(?i)^replaced\s+by\b[^<(]*?(?<!-)(?:<i>(\*?[^<]+?)</i>|<smallcaps>(\*?[^<]+?)</smallcaps>)"
 )
 
 
@@ -461,11 +476,18 @@ def nfc(s: str) -> str:
     return unicodedata.normalize("NFC", s)
 
 
+def section_entry(target):
+    """The CDIAL entry of a numbered head-form: "13574-2" → "13574", "7799q-2" → "7799q"; "" for anything else."""
+    section = re.fullmatch(r"(\d+[a-z]?)-\d+", target)
+    return section[1] if section else ""
+
+
 # Main entries include occasional lettered supplements (d583A, d4896(a)). Keep this deliberately
 # narrower than every PDr parameter: da1...da61 are addenda folded into main DEDR entries during
 # unification, while DBIA's form-less comparison groupings are not DEDR entries at all.
 DEDR_PARAMETER_ID = re.compile(r"d\d+(?:[A-Za-z]|\([a-z]\))?")
 PDR_HEADWORD_AUDIT = "cldf/pdr-headword-audit.csv"
+PDR_BOOKS = {"krishnamurti", "pfeiffer2018", "southworth2006proto", "southworth2005m", "kobayashi2022"}  # data/dedr/pdr.csv
 
 
 def citation_keys(source: str) -> set[str]:
@@ -479,6 +501,11 @@ def citation_keys(source: str) -> set[str]:
 
 def is_dedr_entry(p):
     return p.get("Language_ID") == "PDr" and bool(DEDR_PARAMETER_ID.fullmatch(p["ID"]))
+
+
+def spellings(row):
+    """The spellings of a reconstruction, in its row and as its author prints it, without what stands around them."""
+    return {nfc(row.get(column) or "").strip("*- ") for column in ("Form", "Original")} - {""}
 
 
 def accepted_pdr_headword(p, group, choice):
@@ -495,7 +522,7 @@ def accepted_pdr_headword(p, group, choice):
     elif choice:
         row = next((
             row for row in proto
-            if nfc(row["Form"]) == nfc(choice["Printed"]) and choice["Source"] in citation_keys(row["Source"])
+            if nfc(choice["Printed"]).strip("*- ") in spellings(row) and choice["Source"] in citation_keys(row["Source"])
         ), None)
         if row is None:
             raise ValueError(f"{p['ID']}: no Proto-Dravidian form {choice['Printed']} of {choice['Source']}")
@@ -505,10 +532,14 @@ def accepted_pdr_headword(p, group, choice):
         return None
     # The row of the old head may be spelled in Jambu's letters, with the letters of its author beside it.
     old = nfc(p.get("Name", "")).strip("*- ")
-    rows = {nfc(other.get(column) or "").strip("*- ") for other in proto for column in ("Form", "Original")}
-    if old and old not in rows:
+    if old and not any(old in spellings(other) for other in proto):
         raise ValueError(f"{p['ID']}: {p['Name']} has no row of its own and would be lost below {head}")
     return head, row, tier, note
+
+
+def doubt_of(row):
+    """The tag of a published form that its own source doubts ("*aṭ- (?)"): the entry it heads has it too."""
+    return "uncertain" if "uncertain" in (row.get("Tags") or "").split() else ""
 
 
 def select_pdr_headwords(params, forms_by_param, choices=None):
@@ -518,8 +549,9 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
     Existing parameter heads come from the curated Krishnamurti/Pfeiffer reconstruction file and
     win over all others. A blank head next takes the first source-ordered Merriam database row explicitly
     classified as Proto-Dravidian. If neither exists, the first surviving DEDR reflex supplies a
-    visibly non-reconstructed display head. Obsolete DEDR slots without any of those evidence
-    layers remain blank and are reported as unresolved.
+    visibly non-reconstructed display head, which ``branch_headwords.py`` later replaces with the
+    reconstruction of a branch where one covers the words. Obsolete DEDR slots without any of those
+    evidence layers remain blank and are reported as unresolved.
 
     The function mutates only the in-memory parameter names and returns a complete decision audit;
     independently keyed Merriam rows remain graph nodes and are never folded into the entry, and
@@ -548,15 +580,14 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
             }
             continue
         strategy = "krishnamurti-pfeiffer"
-        selected = next(
-            (
-                row for row in group
-                if row.get("Language_ID") == "PDr"
-                and nfc(row.get("Form", "")) == nfc(p.get("Name", ""))
-                and citation_keys(row.get("Source", "")) & {"krishnamurti", "pfeiffer2018"}
-            ),
-            None,
-        )
+        head = nfc(p.get("Name", ""))
+        printed = [
+            row for row in group
+            if row.get("Language_ID") == "PDr" and citation_keys(row.get("Source", "")) & PDR_BOOKS
+        ]
+        # The row of the form can lack the hyphen at its end, and *kam(p)a- has one for each of its two readings.
+        selected = next((row for row in printed if nfc(row["Form"]) == head), None) or next(
+            (row for row in printed if head.strip("*- ") in spellings(row)), None)
         tags = ""
         note = "Existing curated Krishnamurti/Pfeiffer reconstruction retained."
 
@@ -572,6 +603,7 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
             if selected:
                 strategy = "merriam-pdr"
                 p["Name"] = selected["Form"]
+                tags = doubt_of(selected)
                 note = "First source-ordered Merriam database reconstruction classified as PDr."
             else:
                 selected = next(
@@ -696,8 +728,7 @@ def main():
             target = value[3:]
             # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
             # that no entry has is caught with the edges.
-            section = re.fullmatch(r"(\d+)-\d+", target)
-            known = target in graph_node_ids or (section and section[1] in params_by_id)
+            known = target in graph_node_ids or section_entry(target) in params_by_id
             return target if known else ""
         return source_id_by_key.get(value, "")
 
@@ -1034,7 +1065,7 @@ def main():
 
             cog = r["Cognateset"] or ""
             # a borrowed sub-reflex ("<subnum>:<lang> →") → child of the form it was borrowed from
-            arrow_lang = cog.partition(":")[2].split("→")[0].strip() if "→" in cog else ""
+            arrow_lang = lending_language(cog.partition(":")[2]) if "→" in cog else ""
             if source := loan_source.get(r["ID"]):
                 # the head-word and its numbered forms have become entries
                 borrowed_from = (
@@ -1215,7 +1246,7 @@ def main():
             continue
         for i in (G, NA, PH, OR, TG):
             mrow[i] = mrow[i] or nrow[i]
-        mrow[SR_] = ";".join(x for x in (mrow[SR_], nrow[SR_]) if x)
+        mrow[SR_] = ";".join(dict.fromkeys(x for x in f"{mrow[SR_]};{nrow[SR_]}".split(";") if x))
         # keep BOTH etymology snippets as separate blocks — the main entry's own header, then each
         # merged addendum's — joined by ADD_DELIM (the webapp renders one accented block each).
         # Previously the main's snippet was overwritten by the addendum's, silently dropping it for
@@ -1237,6 +1268,8 @@ def main():
     )
     ext_entry_rows.extend(burushaski_rows)
     source_keys.extend(burushaski_source_keys)
+    derived_entries, derived_words = burushaski_derivations(burushaski_catalog, source_id_by_key, section_edges)
+    section_edges.extend(derived_entries)
     n_strand_oia_redirects, n_strand_oia_references = apply_strand_oia_redirects(
         etyma_rows, reflex_rows, load_strand_oia_redirects()
     )
@@ -1251,6 +1284,7 @@ def main():
         source_id_by_key,
         INDO_ARYAN_CLADES,
         source_entry_by_id,
+        burushaski_catalog,
     )
     ext_entry_rows.extend(burushaski_comparison_rows)
     source_keys.extend(burushaski_comparison_source_keys)
@@ -1275,7 +1309,7 @@ def main():
     combined_deriv = [tuple(e) for e in existing] + list(added)
 
     all_rows = etyma_rows + reflex_rows + ext_entry_rows
-    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv)
+    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv, formed=derived_words)
     write_edges(edge_rows)
 
     def serialize(row):

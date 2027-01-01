@@ -3,11 +3,13 @@ import csv
 import importlib.util
 import io
 import json
+import re
 from pathlib import Path
 
 from segments import Tokenizer
 
-PACKAGE = Path(__file__).resolve().parents[1] / "data/other/forms/raw_data/ho_mla_2004"
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "data/other/forms/raw_data/ho_mla_2004"
 
 
 def prepared():
@@ -83,7 +85,7 @@ def test_full_profile_and_actual_parser_roundtrip():
     import make_cldf
 
     rows, _, _ = prepared()
-    tokenizer = Tokenizer(str(PACKAGE / "expression-recovery-profile.txt"))
+    tokenizer = Tokenizer(str(ROOT / "conversion/ho-mla.txt"))
     errors = io.StringIO()
     parsed, stats = make_cldf.parse_file(str(PACKAGE.parents[1] / "20260925-donegan-stampe-ho.csv"), errors, name="20260925-donegan-stampe-ho")
     assert not errors.getvalue() and len(parsed) == stats["converted"] == 2227
@@ -96,5 +98,5 @@ def test_full_profile_and_actual_parser_roundtrip():
         assert parsed_row.notes == raw[6]
         assert parsed_row.tags == raw[14]
         normalized = tokenizer(raw[2], column="IPA").replace(" ", "").replace("#", " ")
-        assert normalized == " ".join(raw[2].replace("w", "v").split())
-        assert parsed_row.form == normalized
+        assert parsed_row.form == " ".join(normalized.split())
+        assert not re.search("[A-Z_=~?:�]", parsed_row.form)  # nothing of the archive's typing code is left

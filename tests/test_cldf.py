@@ -8,7 +8,9 @@ import pytest
 from pycldf import Dataset
 from segments.tokenizer import Tokenizer
 
+import compiled
 from data.dedr.cleanup import is_footer_misparse
+from edges_util import DRAVIDIAN_BRANCHES
 
 
 def form_aliases():
@@ -236,10 +238,12 @@ def test_marked_origins_are_borrowings_with_valid_targets():
     # the short hela retains the same accepted borrowing as long hēla.
     hela = forms["f_j4mz5kstxb6qg"]
     assert (hela["Original"], hela["Gloss"], hela["Origin_ID"]) == ("hela", "all", "14158")
-    assert len(marked) == 562
-    assert sum({"marked", "borrowing"} <= set(row["Tags"].split()) for row in marked) == 550
+    # Nagaraja's "oːḍow/oḍaw" 'buffalo' gives two words, both marked, from the next rebuild on.
+    second_word = "nagaraja2014-wiktionary:1285:variant:2" in compiled.form_ids()
+    assert len(marked) == 562 + second_word
+    assert sum({"marked", "borrowing"} <= set(row["Tags"].split()) for row in marked) == 550 + second_word
     assert sum("semi-tatsama" in row["Tags"].split() for row in marked) == 12
-    assert sum(row["Language_ID"] == "Ni" for row in marked) == 139
+    assert sum(row["Language_ID"] == "Ni" for row in marked) == 139 + second_word
     for row in marked:
         assert row["Origin_ID"] in forms
         assert row["Relation"] == "borrowed"
@@ -279,7 +283,9 @@ def test_cross_family_descendants_are_borrowings():
             continue
         child_clade = clades.get(row["Language_ID"])
         origin_clade = clades.get(origin["Language_ID"])
-        dravidian_loan = child_clade in dravidian and origin["Language_ID"] != "PDr"
+        # a word can come from Proto-Dravidian or from the reconstruction of its own branch
+        dravidian_loan = child_clade in dravidian and origin["Language_ID"] != "PDr" and (
+            child_clade not in DRAVIDIAN_BRANCHES.get(origin["Language_ID"], ()))
         # Proto-Indo-Iranian is shown with Old Indo-Aryan, but it is the common ancestor of both
         # branches: an Iranian word under it is inherited.
         ia_loan = (
@@ -469,8 +475,8 @@ def test_ocr_provenance_is_explicit_on_references():
         references = {row["ID"]: row for row in csv.DictReader(f)}
 
     # Until 2026 only DEDR cited VPK-Telugu, and only Rau cited CSED (Campbell's Santali dictionary). Their
-    # rows say "Yes" from the first rebuild with the books themselves.
-    assert {key for key, row in references.items() if row["OCR"] == "Yes"} - {"VPK-Telugu", "CSED"} == {
+    # rows say "Yes" from the first rebuild with the books themselves, and VPK3-Telugu has a row from then on.
+    assert {key for key, row in references.items() if row["OCR"] == "Yes"} - {"VPK-Telugu", "VPK3-Telugu", "CSED"} == {
         "adimathara2019mudhili",
         "andersen1990",
         "bailey1920baghi",

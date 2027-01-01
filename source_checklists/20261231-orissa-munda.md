@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 2826
-- Compiled rows carrying this unit's citation keys: 2826
+- Compiled rows carrying this unit's citation keys: 2832
 - Input rows with checked grammatical evidence: 12
 - Compiled rows with canonical grammatical tags: 12
 - Source keys: anand2002savara, gopalakrishnan2002bonda, mukherjee2002gadaba, rajendran2002juang, rajendran2002kharia, senkuttuvan2002parengi, suresh2002bhumij, suresh2002ho, suresh2002mundari, suresh2002santali, vedamanickam2002didei
@@ -23,14 +23,14 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv, data/other/forms/raw_data/20260828-pinnow-munda-audit.csv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_kera_mundari_living_installation.py, tests/test_kera_mundari_living_source.py, tests/test_munda.py, tests/test_munda_batch_2026.py, tests/test_munda_etyma_1985.py, tests/test_munda_proto_kherwarian_1968.py, tests/test_pinnow_munda_1959.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_kera_mundari_living_installation.py, tests/test_kera_mundari_living_source.py, tests/test_munda.py, tests/test_munda_archive_notes.py, tests/test_munda_batch_2026.py, tests/test_munda_etyma_1985.py, tests/test_munda_proto_kherwarian_1968.py, tests/test_pinnow_munda_1959.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 2826 installed records; 2826 compiled citation attestations.
+- Counts: 2826 installed records; 2832 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/orissa-munda.txt`.

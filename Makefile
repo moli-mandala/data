@@ -45,10 +45,13 @@ punjabi:
 CDIAL_CSV := data/cdial/cdial.csv
 DEDR_CSV := data/dedr/dedr_new.csv
 
-$(CDIAL_CSV): data/cdial/parse.py data/cdial/loan_lists.py data/cdial/loan-lists.csv data/cdial/abbrevs.py data/cdial/references.py data/dedr/parser_utils.py data/cdial/cdial.pickle
+CDIAL_PARSER := $(addprefix data/cdial/,parse.py abbrevs.py corrections.py loan_lists.py meanings.py mentions.py \
+	references.py shortened.py loan-lists.csv meaning-scopes.csv text-corrections.csv)
+
+$(CDIAL_CSV): $(CDIAL_PARSER) data/dedr/parser_utils.py data/cdial/cdial.pickle
 	cd data/cdial && $(PY) parse.py
 
-$(DEDR_CSV): data/dedr/parse.py data/dedr/parser_utils.py data/dedr/cleanup.py data/dedr/abbrevs.py data/dedr/dedr.pickle
+$(DEDR_CSV): data/dedr/parse.py data/dedr/parser_utils.py data/dedr/remarks.py data/dedr/cleanup.py data/dedr/abbrevs.py data/dedr/markup-repairs.csv data/dedr/dedr.pickle
 	cd data/dedr && $(PY) parse.py
 
 # Shape-inferred extended reflexes (-kk-, -ḍ-, -l-, -r-) that Turner left on the bare etymon;
@@ -80,6 +83,8 @@ forms: parsers
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
 	$(PY) reconstruction_spelling.py
+	$(PY) branch_headwords.py
+	$(PY) form_source_keys.py
 	$(PY) attestations.py
 
 all: parsers
@@ -88,6 +93,8 @@ all: parsers
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
 	$(PY) reconstruction_spelling.py
+	$(PY) branch_headwords.py
+	$(PY) form_source_keys.py
 	$(PY) attestations.py
 	$(PY) concepts.py
 	$(PY) align.py
@@ -113,6 +120,7 @@ wiktionary-piir-refresh:
 	$(MAKE) wiktionary-piir
 
 burushaski-cognates:
+	$(PY) form_source_keys.py
 	$(PY) burushaski_cognates.py
 
 dedr_params:

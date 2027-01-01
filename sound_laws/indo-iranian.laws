@@ -1,0 +1,299 @@
+# Proto-Indo-Iranian to Old Indo-Aryan and to Proto-Iranian. README.md says how a law is written.
+# Order is chronology: every law works on what the laws above it have left.
+# Put together by Claude from the books below. Nobody has checked it yet. A reference says that the book treats the change
+# there, not that its formula or its place in the order is the same.
+# The old words stand in the nominative, as the books cite them (*Hagníš), so the laws give a nominative too (agníḣ), and
+# that is compared with the nominative of the word in the dictionary (agní). A root ends in "-", which the last law cuts off.
+# H is a laryngeal, whichever of the three it was. ć ȷ́ ȷ́ʰ are the older palatals, which became ś j h in Old Indo-Aryan, and
+# č ǰ ǰʰ the younger ones, from k g gʰ before an old *e. ˢ and ᶻ are the sounds that stood between two dentals.
+
+%sound ˢ = sibilant dental voiceless
+%sound ᶻ = sibilant dental voiced
+
+%lang Indo-Aryan = oia
+%lang PIr = ir
+
+%book Bartholomae = Christian Bartholomae, “Vorgeschichte der iranischen Sprachen”, in: Grundriss der iranischen Philologie, volume 1, part 1, Strassburg 1895–1901, 1–151 | https://archive.org/details/bub_gb_sbxfAAAAMAAJ/page/{}/mode/1up | 3=n18 5=n19 28=n25 34=n26 39=n28 42=n29 50=n30 51=n31 52=n32 56=n35 57=n36 60=n37 70=n40 79=n42
+%book Jackson = A. V. Williams Jackson, An Avesta Grammar in Comparison with Sanskrit, part 1, Stuttgart 1892 | https://archive.org/details/avestagrammarinc00jack/page/{}/mode/1up | 47=n66 50=n67 54=n69 77=n81 78=n83 82=n84 89=n89 100=n92 110=n95 142=n102 143=n102 144=n102 146=n103 151=n103 158=n105 168=n108
+%book Kümmel = Martin Joachim Kümmel, “Indo-Iranian”, in: Thomas Olander (ed.), The Indo-European Language Family: A Phylogenetic Perspective, Cambridge 2022, 246–268 | https://doi.org/10.1017/9781108758666.014
+%book Macdonell = A. A. Macdonell, Vedic Grammar, Strassburg 1910 | https://archive.org/details/vedicgrammar00macd/page/{}/mode/1up | 8=n12 15=n13 17=n14 19=n16 26=n23 32=n28 34=n29 35=n30 40=n36 41=n36 42=n37 44=n40 46=n42 47=n43 48=n45 50=n47 52=n48 53=n50 54=n51 56=n52 58=n55 60=n58 61=n59 62=n60 66=n64
+%book Wackernagel = Jakob Wackernagel, Altindische Grammatik, volume 1: Lautlehre, Göttingen 1896 | https://archive.org/details/altindischegram02debrgoog/page/{}/mode/1up | 15=n110 21=n115 32=n128 34=n130 40=n137 48=n145 79=n180 101=n211 105=n217 116=n226 121=n232 132=n248 136=n251 145=n259 152=n270 163=n277 167=n279 173=n287 181=n293 191=n307 196=n316 197=n317 200=n320 203=n323 209=n332 213=n338 217=n343 224=n350 225=n352 228=n354 229=n356 237=n366 261=n397
+
+%stage oia | Old Indo-Aryan | before the Rigveda, of about 1500 to 1000 BCE
+
+## tst | The sibilant between two dentals is lost | oia | | Wackernagel § 152; Macdonell § 44; Kümmel p. 252
+; *matˢtás > mattáḣ ‘drunk’, *bʰadᶻdʰás > baddʰáḣ ‘tied’. In Iranian the first dental is lost instead.
+{ˢ ᶻ} > ∅ / {t d} _ {t d tʰ dʰ}
+
+## lar-first | A laryngeal at the beginning of a word is lost | oia | | Kümmel p. 252
+; *Hagníš > agníḣ ‘fire’, *Háćwas > áśvaḣ ‘horse’
+H > ∅ / # _
+
+## first-stop | At the beginning a stop is lost before another stop, before st and before m | oia | | Wackernagel § 229; Macdonell § 62; Kümmel p. 252
+; *pstánas > stánaḣ ‘breast’, where Avestan has fštāna-, and *dmáHnas > mā́naḣ ‘house’. Turī́ya ‘fourth’ has lost the k of *ktur- in the same way.
+{p t k} > ∅ / # _ {p t k} | # _ s {p t k}
+d > ∅ / # _ m
+
+## grassmann | The first of two aspirates loses its breath (Grassmann’s law) | oia | | Wackernagel § 105; Macdonell § 32; Kümmel p. 247
+; *bʰaHȷ́ʰúš > bāhúḣ ‘arm’, *dʰáyȷ́ʰas > dēháḣ ‘body’. Iranian has lost the breath of all voiced aspirates, so it cannot show whether the law is older.
+{bʰ dʰ gʰ ȷ́ʰ ǰʰ kʰ tʰ pʰ} > {b d g ȷ́ ǰ k t p} / _ {V R H}* ({b d g ȷ́ ǰ}) {bʰ dʰ gʰ ȷ́ʰ ǰʰ kʰ tʰ pʰ}
+
+## zd | z and ž are lost before d, and the vowel before them is long | oia | | Wackernagel § 34, 40, 145, 237–238; Macdonell § 15, 17, 62; Kümmel p. 252
+; *niždás > nīḍáḣ ‘nest’. With a the vowel is ē, as in ēdʰí ‘be!’ from *Hazdʰí. In cuneiform texts from the kingdom of Mitanni the name Priyamazdʰa, Vedic Priyámēdʰa, still has its z.
+a z > ē / _ {d dʰ}
+i ž d > ī ḍ
+i ž dʰ > ī ḍʰ
+u ž d > ū ḍ
+u ž dʰ > ū ḍʰ
+r̩ ž d > r̩ ḍ
+r̩ ž dʰ > r̩ ḍʰ
+
+## s-palatal | s and š before č and ć become cʰ, which is long between vowels | oia | | Wackernagel § 132–134; Macdonell § 40
+; *sčágas > cʰágaḣ ‘goat’, *púšćas > púccʰaḣ ‘tail’, *śćaHyáH > cʰāyā́ ‘shade’
+{s š ś} {ć č} > c cʰ / V (H) _
+{s š ś} {ć č} > cʰ
+
+## ks | ćš, kš and their voiced partners all become kṣ | oia | | Wackernagel § 116, 209; Macdonell § 34, 56; Kümmel p. 252
+; *Háćšas > ákṣaḣ ‘axle’, *kšiHrám > kṣīrám ‘milk’. Avestan keeps them apart: dašina- ‘right’ is dákṣiṇa-, but xšaθra- ‘rule’ is kṣatrá-.
+{ć č k} š > k ṣ
+{g gʰ ȷ́ʰ ȷ́ ǰ ǰʰ} {ž žʰ} > k ṣ
+
+## st-retroflex | A dental after š becomes retroflex, and ć before t becomes ṣ | oia | | Wackernagel § 145; Macdonell § 42, 56
+; *Haštā́ > aṣṭā́ ‘eight’, *dr̩štás > dr̩ṣṭáḣ ‘seen’, *kr̩šnás > kr̩ṣṇáḣ ‘black’
+š t > ṣ ṭ
+š tʰ > ṣ ṭʰ
+š d > ṣ ḍ
+š n > ṣ ṇ
+ć t > ṣ ṭ
+ć tʰ > ṣ ṭʰ
+
+## sh | š becomes ṣ | oia | | Wackernagel § 203; Macdonell § 56–57; Kümmel p. 252
+; *mayšás > mēṣáḣ ‘ram’
+š > ṣ
+
+## ss | s becomes ś before ś in the next syllable | oia | | Wackernagel § 197; Macdonell § 53; Bartholomae § 50
+; *swáćuras > śváśuraḣ ‘father-in-law’, *swaćrúH > śvaśrū́ ‘mother-in-law’. Avestan xᵛasura- still has the two sounds.
+s > ś / _ (w) V (r) ć
+
+## t-lar | A voiceless stop and a laryngeal become an aspirate | oia | | Wackernagel § 101; Kümmel p. 250
+; *HwásištHas > vásiṣṭʰaḣ ‘best’, *skHal- > skʰal ‘stumble’
+{t ṭ k p} H > {tʰ ṭʰ kʰ pʰ} / _ V | _ -
+
+## lar-y | Between a consonant and y a laryngeal is lost (Pinault’s law) | oia
+; *ćráyHyas > śrḗyaḣ ‘better’
+H > ∅ / C _ y
+
+## lar-root | At the end of a root a laryngeal is lost after a consonant | oia
+; *čarH- > car ‘move’. Indian grammar calls such roots seṭ, ‘with i’, because the laryngeal comes back as i before many endings: caritá. With r̩ the root has r̩̄: *ćr̩H- > śr̩̄ ‘break’.
+r̩ H > r̩̄ / _ -
+H > ∅ / C _ -
+
+## i-lar | After i and u a laryngeal before a vowel leaves y or v | oia | | Wackernagel § 181; Macdonell § 48
+; *priHás > priyáḣ ‘dear’
+H > y / i _ V
+H > v / u _ V
+
+## r-lar-v | r̩H before a vowel becomes ir, but ur after a labial or before u | oia | | Wackernagel § 21–24; Kümmel p. 252
+; *gr̩Híš > giríḣ ‘mountain’, *gr̩Húš > gurúḣ ‘heavy’, *pr̩Húš > purúḣ ‘much’
+r̩ H > u r / {p pʰ b bʰ m w} _ V
+r̩ H > u r / _ u
+r̩ H > i r / _ V
+
+## r-lar-c | r̩H before a consonant becomes īr, but ūr after a labial | oia | | Wackernagel § 21–24, 228; Macdonell § 62; Kümmel p. 252
+; *dr̩Hgʰás > dīrgʰáḣ ‘long’, *pr̩Hnás > pūrṇáḣ ‘full’. At the beginning w is lost before ūr: *Hwŕ̩HnaH > ū́rṇā ‘wool’.
+w r̩ H > ū r / # _ C
+r̩ H > ū r / {p pʰ b bʰ m w} _
+r̩ H > ī r
+
+## lar-long | A vowel before a laryngeal becomes long | oia | | Wackernagel § 79–80; Macdonell § 26–28
+; *bʰráHtā > bʰrā́tā ‘brother’, *bʰuHtás > bʰūtáḣ ‘become’. The two books have the facts; laryngeals were not known then.
+{a i u} H > {ā ī ū} / _ C | _ # | _ -
+
+## lar-i | A laryngeal between consonants becomes i | oia | | Wackernagel § 15; Macdonell § 8; Kümmel p. 251–252
+; *pHtā́ > pitā́ ‘father’, *ǰánHs > jániḣ ‘woman’. In Iranian it is mostly lost there, as in *dúgdā ‘daughter’ beside duhitā́.
+H > i / C _ C | C _ #
+
+## lar-loss | Everywhere else a laryngeal is lost | oia
+; *támHas > támaḣ ‘darkness’, *sHáytuš > sḗtuḣ ‘bridge’
+H > ∅
+
+## aa | Two vowels that meet become one | oia | | Wackernagel § 48; Macdonell § 19–20
+; *HwáHatas > vā́taḣ ‘wind’. The metre of the Rigveda often still counts two syllables where the text writes one long vowel.
+{a ā} {a ā} > ā
+{a ā} i > ē
+{a ā} u > ō
+{a ā} r̩ > ā r
+
+## ay | ay and aw become ē and ō, āy and āw become ai and au | oia | | Wackernagel § 32; Macdonell § 15–16
+; *daywás > dēváḣ ‘god’, *gʰawrás > gʰōráḣ ‘terrible’, *gā́wš > gáuḣ ‘cow’. The book on training horses by Kikkuli of Mitanni, of about 1400 BCE, still has aika- for ḗka ‘one’.
+ā y > a i / _ C | _ # | _ -
+ā w > a u / _ C | _ # | _ -
+a y > ē / _ C | _ # | _ -
+a w > ō / _ C | _ # | _ - // _ y
+
+## palatals | ć becomes ś, and ȷ́ ǰ and their aspirates become j and h | oia | | Wackernagel § 121, 136, 200, 213–215; Macdonell § 35, 41, 54, 58; Kümmel p. 252
+; *ćukrás > śukráḣ ‘white’, *ȷ́ánHas > jánaḣ ‘race’, *aȷ́ʰám > ahám ‘I’. Two older sounds have become one in j and in h.
+{ć č} > {ś c}
+{ȷ́ ǰ} > j
+{ȷ́ʰ ǰʰ} > h
+
+## w-v | w becomes v | oia | | Wackernagel § 196; Macdonell § 50
+; *ćwitrás > śvitráḣ ‘white’
+w > v
+
+## final-cluster | Of several consonants at the end only the first stays | oia | | Wackernagel § 261; Macdonell § 62, 66
+; *ćarHáts > śarát ‘autumn’
+C > ∅ / V C (C) _ #
+C > ∅ / V C _ C #
+
+## nasal-place | A nasal is formed where the next consonant is formed | oia | | Wackernagel § 163, 224; Macdonell § 46, 60
+; *anguli- > aŋgúli ‘finger’, *Hyaȷ́nás > yajñáḣ ‘worship’, *Hámsas > áṁsaḣ ‘shoulder’
+{n m} > ŋ / _ {k kʰ g gʰ}
+{n m} > ñ / _ {c cʰ j}
+{n m} > ṇ / _ {ṭ ṭʰ ḍ ḍʰ}
+{n m} > ṁ / _ {ś ṣ s h}
+n > ñ / j _
+
+## n-retroflex | n becomes ṇ after r or ṣ in the same word | oia | | Wackernagel § 167; Macdonell § 47
+; *parnám > parṇám ‘leaf’, *Harunás > aruṇáḣ ‘reddish brown’. A consonant made with the tip of the tongue or a palatal between them prevents it.
+n > ṇ / {r r̩ ṣ} {V k kʰ g gʰ p pʰ b bʰ m y v h ṁ ŋ}* _ {V m n y v}
+
+## visarga | s and r become ḣ at the end | oia | | Wackernagel § 225; Macdonell § 61, 66
+; *daywás > dēváḣ ‘god’. This is how the word ends before a pause.
+{s ṣ r} > ḣ / V _ #
+
+%stage ir | Proto-Iranian | before the oldest Avestan texts, of about 1000 BCE
+
+## ir-tst | The first of two dentals with a sibilant between them is lost | ir | | Bartholomae § 39–41; Jackson § 151; Kümmel p. 252
+; *adᶻdʰáH > *azdā́ ‘known’. Avestan čisti- ‘insight’ stands beside Old Indo-Aryan cítti- in the same way.
+t ˢ t > s t
+t ˢ tʰ > s t
+d ᶻ d > z d
+d ᶻ dʰ > z d
+
+## ir-bartholomae | After a voiced aspirate t becomes d, also across a laryngeal (Bartholomae’s law) | ir | | Bartholomae § 52–53; Jackson § 89; Kümmel p. 246–247
+; *dʰúgʰHtā > *dúgdā ‘daughter’. Old Avestan dugᵊdā keeps it; Persian duxtar has the t again, from the other words for relatives.
+{bʰ dʰ gʰ} (H) t > {b d g} d
+
+## ir-asp | The voiced aspirates lose their breath | ir | | Bartholomae § 3; Jackson § 82; Kümmel p. 252
+; *bʰráHtā > *brā́tā ‘brother’, *gʰawrás > *gauráh ‘terrible’
+{bʰ dʰ gʰ ȷ́ʰ ǰʰ žʰ} > {b d g ȷ́ ǰ ž}
+
+## ir-sth | After s and š the voiceless aspirates lose their breath too | ir | | Bartholomae § 3; Jackson § 78
+; *Hangúštʰas > *angúštah ‘finger’
+{t p k} H > {t p k} / {s š} _
+{tʰ pʰ kʰ} > {t p k} / {s š} _
+
+## ir-th | Elsewhere the voiceless aspirates become f θ x | ir | | Bartholomae § 3; Jackson § 77; Kümmel p. 252
+; *pʰáynas > *fáinah ‘foam’, *guHtʰás > *gūθáh ‘excrement’, *kʰáHs > *xā́h ‘well’
+{t k p} H > {θ x f} / _ V | _ -
+{tʰ kʰ pʰ} > {θ x f}
+
+## ir-ps | s becomes š after p | ir | | Bartholomae § 39, 42; Jackson § 144
+; *Hápsas > *áfšah ‘front of the body’
+s > š / p _
+
+## ir-ksh | ćš becomes š | ir | | Bartholomae § 28, 34; Jackson § 158; Kümmel p. 252
+; *dáćšinas > *dášinah ‘right’, *Háćšas > *ášah ‘axle’
+{ć č} š > š
+
+## ir-h | s becomes h before a vowel or a sonorant and at the end | ir | | Bartholomae § 39, 42; Jackson § 110; Kümmel p. 252
+; *saptá > *haptá ‘seven’, *asmá > *ahmá ‘us’. It stays before p t k and n.
+s > h / _ {V w y r m l H} | _ # | _ - // t _
+
+## ir-ts | ts becomes s | ir | | Bartholomae § 5, 42; Jackson § 143
+; *pā́ts > *pā́s ‘foot’. Avestan masya- ‘fish’ has it beside Old Indo-Aryan mátsya-.
+t s > s
+
+## ir-spirant | p t k become f θ x before a consonant | ir | | Bartholomae § 3; Jackson § 77–79; Kümmel p. 252
+; *čakrám > *čaxrám ‘wheel’. They stay before t and after s and š: *saptá > *haptá ‘seven’.
+? spelling | The book writes the older stop
+{p t k} > {f θ x} / _ {C - t H} // {s š} _
+
+## ir-sc | s is lost before ć and č | ir | | Bartholomae § 51; Jackson § 142
+; *sčágas > *čágah ‘goat’. Avestan ǰasaiti beside gáccʰati ‘comes’ has the same loss before ć.
+{s ś š} ć > ć
+s č > č
+
+## ir-palatal | ć and ȷ́ become ś and ź | ir | | Bartholomae § 28–32; Jackson § 146, 168–169; Kümmel p. 252
+; *dáća > *dáśa ‘ten’, *aȷ́ʰám > *aźám ‘I’. The letters stand for two sounds that became s and z in Avestan and θ and d in Old Persian. They were probably ts and dz.
+{ć ȷ́} > {ś ź}
+
+## ir-l | l becomes r | ir | | Bartholomae § 56–57; Jackson § 100; Kümmel p. 249–250
+; *layȷ́ʰ- > *raiź- ‘lick’. Most of Indo-European l had become r before; the old words that are written with l here have it in Old Indo-Aryan.
+? spelling | The book writes the older l
+l > r
+
+## ir-i-lar | After i and u a laryngeal before a vowel leaves y or w | ir
+; *súHar > *húwar ‘sun’
+H > y / i _ V
+H > w / u _ V
+
+## ir-long | A vowel before a laryngeal becomes long | ir | | Kümmel p. 263
+; *bʰráHtā > *brā́tā ‘brother’, *griHwáH > *grīwā́ ‘neck’. After i and u the laryngeal may have been lost only later: some words have a short vowel there in Sogdian and Khotanese.
+{a i u} H > {ā ī ū} / _ C | _ # | _ -
+
+## ir-r | r̩ becomes ar before a laryngeal and at the beginning | ir | | Bartholomae § 57, 60; Jackson § 47–48; Kümmel p. 252
+; *dr̩Hgʰás > *dargáh ‘long’, *Hr̩štíš > *arštíš ‘spear’
+r̩ H > a r
+r̩ > a r / # _ | H _
+
+## ir-lar | Everywhere else the laryngeals are lost | ir | | Kümmel p. 252, 263
+; *Hagníš > *agníš ‘fire’, *daHiwā́ > *daiwā́ ‘husband’s brother’. A few words of Western Iranian still seem to show one at the beginning, such as Middle Persian xirs ‘bear’.
+H > ∅
+
+## ir-aa | Two vowels that meet become one | ir | | Jackson § 50
+; *wáHr̩ > *wā́r ‘water’
+{a ā} {a ā} > ā
+{a ā} i > a i
+{a ā} u > a u
+
+## ir-ay | ay and aw are written ai and au | ir | | Bartholomae § 70, 79; Jackson § 54–59
+; *daywás > *daiwáh ‘god’. In Iranian they stay two sounds.
+{y w} > {i u} / V _ C | V _ # | V _ - // _ y
+
+%stage cut | What is compared
+
+## cut | The hyphen of a root is left out
+- > ∅
+
+%irregular
+
+## h-dh | h stands for bʰ, dʰ or gʰ | oia | dialect | Wackernagel § 217–219; Macdonell § 58 | after palatals
+; *sadʰá > sahá ‘together with’, where sadʰa- stays in compounds, and *gʰr̩dʰás > gr̩háḣ ‘house’. The aspirate was weakened in some dialects already in the time of the Rigveda.
+{bʰ dʰ gʰ} > h / # _ V | V _ V | V _ -
+
+## l-r | l stands for r | oia | dialect | Wackernagel § 191–193; Macdonell § 52; Kümmel p. 249–250 | before n-retroflex
+; *Hrawpāćás > lōpāśáḣ ‘fox, jackal’. The further east, the more words have l.
+r > l
+
+## s-sh | s becomes ś before a later ṣ | oia | sporadic | Wackernagel § 197; Macdonell § 53 | after sh
+; *Hsúškas > śúṣkaḣ ‘dry’
+s > ś / _ {V L G k}* ṣ
+
+## st-sth | tʰ for t before ā, as before a laryngeal in other forms | oia | analogy | Kümmel p. 250 | after t-lar
+; *stáHnam > stʰā́nam ‘place’, after forms such as tíṣṭʰati ‘stands’, where the laryngeal stood before the vowel
+t > tʰ / s _ {a ā} | V _ {a ā}
+
+## n-nn | n becomes ṇ without r or ṣ | oia | sporadic | Wackernagel § 173; Macdonell § 47 | before cut
+; *ran- > raṇ ‘delight’
+n > ṇ / V _ - | V _ V
+
+## root-short | The root has a short vowel, as if it had no laryngeal | oia ir | analogy | | before cut
+; *swaHd- > svad ‘be sweet’
+{ā ī ū r̩̄} > {a i u r̩} / _ - | _ C -
+
+## root-high | The root has a long vowel, as if it had a laryngeal | oia | analogy | | before cut
+{i u r̩} > {ī ū r̩̄} / _ -
+
+## root-nasal | The nasal of the present has gone into the root | oia ir | analogy | | before nasal-place
+; *Hidʰ- > indʰ ‘kindle’, from the present inddʰḗ
+∅ > n / V _ C -
+
+## lar-none | The laryngeal of the old form has left no trace | oia | etymology | | before lar-i
+; *sáwHmas > sṓmaḣ ‘soma’
+H > ∅ / {y w} _ C
+
+## root-long | The vowel of the root is long | oia ir | affix | | before grassmann
+; *áryas > ā́ryaḣ ‘Aryan’. Words derived from others often have a longer vowel in the first syllable.
+a > ā / # (C) (C) _

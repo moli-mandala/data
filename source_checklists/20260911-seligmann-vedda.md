@@ -6,7 +6,7 @@
 - Installed rows: 502
 - Compiled rows carrying this unit's citation keys: 502
 - Input rows with checked grammatical evidence: 144
-- Compiled rows with canonical grammatical tags: 144
+- Compiled rows with canonical grammatical tags: 178
 - Source keys: seligmann1911vedda
 - Full-source state: 502 lexical forms compiled; full repository validation remains blocked by unrelated failures
 
@@ -19,7 +19,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 502 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 502}; blank forms 0
-- [x] 6. Parse structured linguistic information — 144 input rows carry checked grammatical evidence; 144 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 144 input rows carry checked grammatical evidence; 178 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/seligmann-vedda.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -34,7 +34,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - Counts: 502 installed records; 502 compiled citation attestations.
 - Exclusions: comparative etymological words, narrative chapters, songs, index and following Kaele-base appendix; all 185 numbered vocabulary articles represented.
 - Unresolved cases: 44 forms with ambiguous T. labels, one source-questioned spelling, one disputed bee identification; typed reasons retained in audit.
-- Transcription: image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA or ancestry.
+- Transcription: image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA; the links to Sinhala are Jambu's (etymology file, 2026-12-31).
 - Validation: 23 focused tests passed; all 502 source keys survive, no prior IDs lost; detailed build/full-suite limitations in 20260911-seligmann-vedda-review.md.
 - Representative app entries: compiled IDs f_aw5odjy4i3h32 (areca-nut), f_26m3xiszzhwvu (tears), f_6sjop4tp2fyzg (water); browser refresh not requested.
 

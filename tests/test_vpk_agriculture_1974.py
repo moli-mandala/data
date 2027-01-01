@@ -254,9 +254,11 @@ def test_words_that_dedr_quotes_from_this_book_have_its_etymon():
             linked[number].add(bare(row[2]))
     quoted = [row for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline=""))
               if row[0] == "Telugu" and "VPK" in " ".join(row)]
-    assert len(quoted) == 105
-    # neriyu 'to become grey' is not in the volume, and āradoṇḍa is printed under doṇḍa.
-    assert [(row[1], row[2]) for row in quoted if row[1] not in linked] == [("d3500", "āradoṇḍa"), ("d3609", "neriyu")]
+    assert len(quoted) == 148
+    # DEDR's amaḍa-kāya is a bitter cucumber, and the volume's a weed with blue flowers. neriyu 'to become grey' is not
+    # in the volume, and āradoṇḍa is printed under doṇḍa.
+    assert [(row[1], row[2]) for row in quoted if row[1] not in linked] == [
+        ("d389", "āmaḍa-kāya"), ("d389", "amaḍa-kāya"), ("d3500", "āradoṇḍa"), ("d3609", "neriyu")]
 
 
 def test_mistakes_that_the_review_found_stay_corrected():

@@ -24,12 +24,14 @@ import unicodedata
 from pathlib import Path
 from typing import Callable, Iterable, NamedTuple
 
+from edges_util import DRAVIDIAN_BRANCHES
+
 ROOT = Path(__file__).resolve().parent
 FORMS = ROOT / "cldf/forms.csv"
 EDGES = ROOT / "cldf/edges.csv"
 HEADWORDS = ROOT / "cldf/pdr-headword-audit.csv"
 
-BRANCHES = {"PSTDr", "PSD1", "PSD2", "PCDr", "PNDr", "PKMDr"}
+BRANCHES = set(DRAVIDIAN_BRANCHES)
 DRAVIDIAN = {"PDr", *BRANCHES}
 # Books that write Proto-Dravidian in Krishnamurti's system
 KRISHNAMURTI = {"krishnamurti", "pfeiffer2018", "southworth2006proto", "southworth2005m", "kobayashi2022", "jambu2026dravidian"}
@@ -202,8 +204,7 @@ FAMILIES = {
     ],
     "Old Indo-Aryan": [
         Rule("r̥", "r̩", language("Indo-Aryan"), syllabic, "the roots had r̥, the words r̩"),
-        Rule("kh dh", "kʰ dʰ", lambda row: row["Language_ID"] == "Indo-Aryan" and row["Form"].startswith("√"),
-             replace(aspirated, "ʰ"), "aspirates have a raised h in all words"),
+        Rule("kh dh", "kʰ dʰ", language("Indo-Aryan"), replace(aspirated, "ʰ"), "aspirates have a raised h in all words"),
         Rule("ṅ", "ŋ", language("Indo-Aryan"), replace("ṅ", "ŋ"), "the words have ŋ"),
     ],
     "Proto-Iranian": [

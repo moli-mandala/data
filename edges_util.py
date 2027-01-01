@@ -14,8 +14,18 @@ from collections import defaultdict
 
 EDGES = "cldf/edges.csv"
 
+# The reconstructed languages of the branches of Dravidian, each with the clades whose words can come from it.
+# Such a form heads a DEDR entry that has no Proto-Dravidian one (branch_headwords.py).
+DRAVIDIAN_BRANCHES = {
+    "PSTDr": {"S. Dravidian I", "S. Dravidian II"},
+    "PSD1": {"S. Dravidian I"},
+    "PSD2": {"S. Dravidian II"},
+    "PCDr": {"C. Dravidian"},
+    "PNDr": {"N. Dravidian", "Brahui"},
+    "PKMDr": {"N. Dravidian"},
+}
 # Languages whose head-forms are alignable reconstructions (mirrors align.py's PROTO_LANGS).
-PROTO_LANGS = {"Indo-Aryan", "PDr", "PMu", "PNur", "PA", "PIA", "OIA"}
+PROTO_LANGS = {"Indo-Aryan", "PDr", *DRAVIDIAN_BRANCHES, "PMu", "PNur", "PA", "PIA", "OIA"}
 
 
 def load_edges(path: str = EDGES):

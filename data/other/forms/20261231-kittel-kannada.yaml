@@ -1,0 +1,25 @@
+file: 20261231-kittel-kannada.csv
+defaults:
+  transcription:
+    profile: kittel-kannada
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 126
+  importer:
+    commands:
+      - [data/other/forms/raw_data/kittel_kannada_1968/import_source.py, --install]
+    note: >-
+      Reads records.jsonl.gz and the tables beside it. Add --pages pages.tar.xz to read DSAL's pages (not
+      redistributed) again.
+sources:
+  kittel1968:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: mixed

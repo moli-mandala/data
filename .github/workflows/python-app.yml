@@ -10,9 +10,57 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  # forms.csv, alignments.csv and form-identities.csv are some 800 MB in Git LFS, and GitHub's
+  # free plan has 10 GB of LFS downloads a month. This job downloads them only when one of them has
+  # changed, and before the tests start: otherwise every part of the tests would do it for itself.
+  large-files:
+    name: Large files
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: data
+
+      - name: Identify the Git LFS files
+        id: lfs
+        working-directory: data
+        run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Look for them in the cache
+        id: lfs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/.git/lfs
+          key: lfs-${{ steps.lfs.outputs.key }}
+          lookup-only: true
+
+      - name: Fetch the Git LFS files
+        if: steps.lfs-cache.outputs.cache-hit != 'true'
+        working-directory: data
+        run: git lfs pull
+
+      # Pull requests can read what a run on main has saved.
+      - name: Keep them for the tests and for later runs
+        if: steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data/.git/lfs
+          key: lfs-${{ steps.lfs.outputs.key }}
+
+  # One machine needs 30 to 45 minutes or more for the whole suite, and it has not enough memory for
+  # several parts at once. So each part gets a machine of its own; `--part` in conftest.py divides the
+  # test files.
+  test:
+    name: Tests, part ${{ matrix.part }}
+    needs: large-files
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
 
     # The tests expect the local workspace layout: this repository in data/ and a scratch directory
     # in tmp/ beside it.
@@ -28,31 +76,19 @@ jobs:
       - name: Create the workspace scratch directory
         run: mkdir -p ../tmp
 
-      # forms.csv, alignments.csv and form-identities.csv are about 500 MB in Git LFS. Without
-      # them every test of the compiled data reads a pointer file. Cache them so that LFS
-      # bandwidth (10 GB a month on GitHub's free plan) is only spent when one of them changes.
       - name: Identify the Git LFS files
         id: lfs
         run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - name: Look for them in the cache
-        id: lfs-cache
+      - name: Take them from the cache
         uses: actions/cache/restore@v4
         with:
           path: data/.git/lfs
           key: lfs-${{ steps.lfs.outputs.key }}
 
-      - name: Fetch the Git LFS files
+      # Without the files every test of the compiled data would read a pointer.
+      - name: Put the Git LFS files in place
         run: git lfs pull
-
-      # Saved here and not at the end of the job, where nothing is kept when a test has failed.
-      # Pull requests can read what a run on main has saved.
-      - name: Keep them for later runs
-        if: steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: data/.git/lfs
-          key: lfs-${{ steps.lfs.outputs.key }}
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -85,12 +121,12 @@ jobs:
             { rm -f "$file"; exit 1; }
 
       - name: Test with pytest
-        run: uv run pytest -q -ra --junitxml=../test-results.xml
+        run: uv run pytest -q -ra --part ${{ matrix.part }}/4 --junitxml=../test-results.xml
 
       - name: Keep the per-test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: test-results-${{ matrix.part }}
           path: test-results.xml
           if-no-files-found: ignore

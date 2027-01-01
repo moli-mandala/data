@@ -205,10 +205,11 @@ def test_scientific_abbreviation_is_not_a_form():
 
 
 def test_grammatical_markup_maps_to_schema_tags():
+    # the plural in the bracket is another form of the word, not a property of it
     assert grammatical_tags(
         '<i>fem.</i> kir̤avi (<i>pl.</i> kir̤avikaḷ)',
         'to split (<i>tr.</i>); <i>n.</i> a split',
-    ) == ['f', 'pl', 'tr', 'noun']
+    ) == ['f', 'tr', 'noun']
     assert grammatical_tags('<i>sg. m.</i>', '<i>pl. neut.</i>') == [
         'sg', 'm', 'pl', 'n'
     ]
@@ -285,7 +286,7 @@ def test_botanical_authority_is_not_parsed_as_a_form():
     # 2628: the bracketed correction stays in the gloss and the next form keeps its dialect
     gondi = {row[2]: row for row in rows if row[1] == "d2628"}
     assert gondi["sarēkā"][3].endswith("Roxb. [better, <i>B. latifolia</i> Roxb.]")
-    assert gondi["saṛēka"][6] == "Ch."
+    assert gondi["saṛēka"][6] == "Ch.; Burrow & Bhattacharya 1960, no. 3342"
 
 
 def test_compiled_graph_has_no_botanical_authority_forms():
@@ -412,11 +413,11 @@ def test_italic_latin_gloss_inside_the_bold_run_ends_the_lemma():
     # 210: "alari Nerium odorum" and "Plumeria acuminata" were forms
     assert _lemmas(' araḷi, alari <i>Nerium odorum; Plumeria acuminata</i></b>. DED 173.') == [
         ('araḷi, alari', '<i>Nerium odorum; Plumeria acuminata</i>. DED 173.')]
-    # 560: a name between two forms of one run
+    # 560: a name between two forms of one run, and one before its author
     assert _lemmas(' uka-maram <i>(D. speciosa), Careya arborea</i>; malay-uka '
                    '<i>Aleurites moluccana</i></b> Rh.') == [
         ('uka-maram', '<i>(D. speciosa), Careya arborea</i>;'),
-        ('malay-uka <i>Aleurites moluccana</i>', 'Rh.'),
+        ('malay-uka', '<i>Aleurites moluccana</i> Rh.'),
     ]
     # not a source title (588), a grammar label, or text that is not a following form (62)
     for span in (' (Keikádi dialect; Hislop, <i>Papers relating to the Aboriginal Tribes of the Central '
@@ -443,7 +444,7 @@ def test_capitalised_dedr_forms_are_only_documented_proper_names():
     assert 'title of Veḷḷāḷa caste' in {row[2]: row[3] for row in entry('d4198')}['piḷḷai']
     # misfiled forms are under their own languages (74, 2531, 3512 lost its Tamil rows)
     assert {(row[0], row[2]) for row in entry('d74')} >= {('Kannada', 'aḍalu'), ('Telugu', 'aḍalu')}
-    assert ('salur', 'cinup ( cinpul)') in {(row[0], row[2]) for row in entry('d2531')}
+    assert ('salur', 'cinup (pl. cinpul)') in {(row[0], row[2]) for row in entry('d2531')}
     assert [row[2] for row in entry('d3512') if row[0] == 'Tam'] == ['toy (-v-, -nt-)', 'toyvu']
     # the LSB source closes after the label's italics and still maps to its bibliography key
     ebbi = next(row for row in entry('d226') if row[2] == 'ebbi')

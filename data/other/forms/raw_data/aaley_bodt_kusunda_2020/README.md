@@ -11,11 +11,22 @@ list of 250 concepts*. The source audio/PDF deposit is DOI
 
 All 662 v2.1 CLDF lexemes are installed. The source has 250 prompt records and
 three columns of lexical evidence: Gyani Maiya Sen Kusunda, Kamala Khatri (Sen
-Kusunda), and the authors' tentative ground-form reconstruction. Speakers are
-provenance, not dialects; all rows therefore use canonical `Language_ID`
-`Kusunda`. The source's reconstruction rows receive a display asterisk during
-the CLDF build while `Original` and `Phonemic` preserve the released unstarred
-IPA.
+Kusunda), and the authors' tentative ground-form reconstruction.
+
+- The 451 words of the two speakers are the rows of
+  `data/other/forms/20260901-aaley-bodt-kusunda.csv`. Speakers are provenance,
+  not dialects; all rows therefore use canonical `Language_ID` `Kusunda`.
+- The 211 ground forms are 203 entries of Proto-Kusunda (`PKus`, `pkus-1` to
+  `pkus-250`, numbered like the prompts) in
+  `data/other/params/20260901-aaley-bodt-kusunda.csv`. Until 2026-12-31 they
+  stood among the words of Kusunda; their old addresses lead to the entries
+  (`data/other/form_aliases/20261231-kusunda-ground-forms.csv`). Where the
+  authors give the same ground form for prompts of one word, the prompts share
+  an entry (`SAME_WORD` in the importer: ‘rain’ and ‘water’, ‘earth’ and ‘mud’,
+  ‘good’ and ‘correct’, ‘feather’ and ‘wing’, ‘he/she’ and ‘that’, and ‘ice’,
+  ‘snow’, ‘frost’ and ‘hail’).
+- The authors' remarks on a ground form stand on its entry
+  (`data/other/entry_texts/20260901-aaley-bodt-kusunda.csv`).
 
 The audit contains exactly 750 rows, one per prompt x source-lect cell. Of
 these, 662 map to released forms and 88 are blank or source-marked missing.
@@ -23,11 +34,12 @@ Full upstream `Value`, selected `Form`, segments, raw source cells, comments,
 speaker mapping, and source-local CLDF IDs are retained. The six form-selection
 repairs declared by the release remain frozen in `snapshot/lexemes.tsv`.
 
-The source makes no historical-etymology claims, so every installed row has a
-blank `Parameter_ID` and remains an unlinked lexical node. Explicit Nepali loan
-labels are structured only when the corresponding selected cell is directly
-marked `< NEP`; other uncertain loan or Gorkha-source remarks stay visible in
-the audit/notes and carry `uncertain` when installed.
+`Parameter_ID` holds the entry of the ground form that the source gives for the
+same prompt: 397 words. The other 54 are words for which the authors reconstruct
+nothing, words that differ from the ground form altogether (`OTHER_WORD`) and
+words that the source marks as Nepali (`< NEP`); these last lead to the Nepali
+word itself, in `../kusunda_links_2026/` and the etymology file. Four words with
+a doubtful remark, such as “but told by Uday!”, carry `uncertain`.
 
 ## Transcription
 
@@ -59,12 +71,8 @@ Its seeded 20-row sample (`20260901`) is marked in the audit; all 20 selected
 rows were compared across the raw TSV, released CLDF, installed fields, and
 rendered source table with zero material errors.
 
-## Inspected but excluded
+## The other Kusunda sources
 
-- Watters (2006), *Notes on Kusunda Grammar*, Appendix A: a separate
-  all-rights-reserved vocabulary of about 850 items, requiring its own
-  font-decoding and lexical-entry review.
-- Aaley (2021), *Kusunda Gipan*: an all-rights-reserved pedagogical book in a
-  legacy Nepali font, not a source representation of this 250-concept dataset.
-
-Neither source was silently combined with the open Aaley--Bodt release.
+Watters (2006), *Notes on Kusunda Grammar*, Appendix A, and Aaley (2021),
+*Kusunda Gipan*, have packages of their own beside this one. Their words lead to
+the entries of this package through `../kusunda_links_2026/`.

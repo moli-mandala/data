@@ -1,0 +1,233 @@
+{
+  "source_id": "rhysdavids1921",
+  "bibliography": "Rhys Davids, Thomas William, and William Stede. 1921–1925. The Pali Text Society's Pali–English Dictionary. Chipstead: Pali Text Society.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/pali/",
+    "pages": 733,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/pali_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "f61682edcdc24f947b348e2b0f7f0fbe5d603070302399ff4ccfef0472f98b11",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project",
+    "licence": "the Pali Text Society put the dictionary under CC BY-NC 3.0 on 10 May 2013, https://palitextsociety.org/copyright-information/"
+  },
+  "print": {
+    "checked_against": "the first edition, 1921-1925",
+    "scan": "https://archive.org/details/palitextsocietys00pali"
+  },
+  "scope": {
+    "included": "all 16,280 articles of DSAL's text (pages 1-733), which has the book's Additions and Corrections worked in",
+    "excluded": [
+      "preface, lists of abbreviations and afterword",
+      "articles that are no words (counts.left_out): audit only"
+    ]
+  },
+  "links_made_with": {
+    "forms.csv": "4b7de4ce5fd6e1a7bfb5ac8f1df758dff4a131ee17b947d5be5bb46f9719c764",
+    "edges.csv": "5330d7d0f87d74a02e9207b1d88cfe7da03f2a3b420885481f3b047941f59400"
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-pts-pali.csv",
+    "entry_texts": "data/other/entry_texts/20261231-pts-pali.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-pts-pali.csv",
+    "audit": "data/other/forms/raw_data/pts_pali_1921/audit.jsonl.gz",
+    "citations": "data/other/forms/raw_data/pts_pali_1921/citations.csv.gz",
+    "sample": "data/other/forms/raw_data/pts_pali_1921/sample.csv"
+  },
+  "counts": {
+    "articles": 16280,
+    "article_status": {
+      "own": 14604,
+      "variant": 590,
+      "left out": 511,
+      "inflected": 264,
+      "derived": 165,
+      "equal": 120,
+      "own, no meaning": 26
+    },
+    "left_out": {
+      "reading doubted or rejected by the book": 253,
+      "cross-reference only": 233,
+      "letter, affix or sound": 18,
+      "root quoted from the grammarians' lists": 6,
+      "only in the negative appaṭivāṇa": 1
+    },
+    "rows": 19623,
+    "row_kinds": {
+      "article": 15769,
+      "inflection": 3163,
+      "variant": 691
+    },
+    "row_links": {
+      "under a CDIAL entry": 5461,
+      "derived from another word": 5193,
+      "form or spelling of another row": 3937,
+      "compound of other words": 3649,
+      "no link": 1291,
+      "several CDIAL entries, in the etymology sidecar": 85,
+      "borrowed from a CDIAL headword": 7
+    },
+    "sidecar_links": 172,
+    "entry_texts": {
+      "usage": 3145
+    },
+    "without_gloss": 317,
+    "citations": {
+      "of the word itself": 68879,
+      "compound": 41473,
+      "comparison": 8406,
+      "form": 34
+    },
+    "corrections": 507,
+    "decisions": 8544
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "pts-pali-r1",
+      "size": 66,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "pts-pali-r2",
+      "size": 60,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "pts-pali-r3",
+      "size": 22,
+      "material_errors": 1,
+      "classes": [
+        "a shortened form was completed from the headword and not from the word before it (issikā)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r4",
+      "size": 22,
+      "material_errors": 2,
+      "classes": [
+        "a remark was taken for the meaning (kāyika)",
+        "a form named only in the middle of a sentence was missing (mudutara)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r5",
+      "size": 70,
+      "material_errors": 1,
+      "classes": [
+        "the meaning of a phrase was taken for that of the verb (vipañciyati)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r6",
+      "size": 62,
+      "material_errors": 1,
+      "classes": [
+        "a derived word had the headword's meaning instead of its own (lajjitā)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r7",
+      "size": 62,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "pts-pali-r8",
+      "size": 24,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "pts-pali-r9",
+      "size": 34,
+      "material_errors": 2,
+      "read_against": "the printed page",
+      "classes": [
+        "a homonym was linked to the verb of the other one (pamāya² 'crushing')",
+        "a letter mis-keyed in the digital text (sithilī)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r10",
+      "size": 26,
+      "material_errors": 1,
+      "classes": [
+        "the potential of a causative was called one of the simple verb (ghātaye)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r11",
+      "size": 22,
+      "material_errors": 1,
+      "classes": [
+        "the feminine of the second of two words was given to both (lāja & lājā f.); not material: a sense after '(of hair:)' and one after '(opp. purima)' were left out, and the rule behind the second had cut 72 rows"
+      ]
+    },
+    {
+      "seed": "pts-pali-r12",
+      "size": 20,
+      "material_errors": 0,
+      "read_against": "the printed page",
+      "classes": [
+        "not material: a comma that the digital text lacks (vilanghaka), repaired in corrections.csv"
+      ]
+    },
+    {
+      "seed": "pts-pali-r13",
+      "size": 40,
+      "material_errors": 3,
+      "classes": [
+        "a sense behind 'usually as adj.' was left out (parivāra 'surrounded by')",
+        "a phrase carried the meaning of the word that it is combined with (tāṇa, akkhāti)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r14",
+      "size": 30,
+      "material_errors": 1,
+      "classes": [
+        "a form of a verb stood under CDIAL's noun of the same spelling (nivatti)"
+      ]
+    },
+    {
+      "seed": "pts-pali-r15",
+      "size": 30,
+      "material_errors": 0,
+      "classes": [
+        "not material: a second word of the heading behind the reference was not a row (anussukin)"
+      ]
+    }
+  ],
+  "seeded_sample": {
+    "seed": "pts-pali-r15",
+    "size": 20,
+    "unit_ids": [
+      "296.7",
+      "662.1",
+      "290.2",
+      "371.24",
+      "621.34",
+      "297.13",
+      "367.4",
+      "169.15",
+      "371.16",
+      "425.18",
+      "392.7",
+      "430.25",
+      "111.14",
+      "693.15",
+      "357.21",
+      "45.14",
+      "69.22",
+      "135.19",
+      "469.2",
+      "429.24"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}
