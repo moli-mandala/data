@@ -1981,6 +1981,26 @@ method, the checks and what is open.
 The importers of Turner's Nepali and Raverty's Pashto write their sidecars themselves. They keep the rows that
 were added for other words, and an importer that does the same should use `etymology_assignments.with_later_rows`.
 
+## Kittel's Kannada dictionary (31 December 2026)
+
+`data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
+edition of M. Mariappa Bhat (1968–1971): 90,230 rows, from 63,439 entries and the compounds printed under them. The text is
+the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
+words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
+page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but
+`citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
+
+It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
+and Turner, so the links to their dictionaries are Jambu's own. 6,552 words stand under an entry of DEDR and 302 under a loan
+set of DBIA or DEDR's appendix. 9,492 are linked as loans to an Indo-Aryan headword, nearly always of CDIAL; a Tadbhava takes
+the link of the Sanskrit word that Kittel names. Compounds are linked to their members, and other spellings to the word that
+has the origin. 76% of the native entries reach an older word in this way, and 27% of the others, most of which are learned
+Sanskrit words that Turner does not have. Two dialects are new, Mangalore and the Bēḍas of Dharwar.
+
+Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
+[package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the
+[review](source_checklists/20261231-kittel-kannada-review.md).
+
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 
 The corrected Yoshioka source has 4,886 rows from 3,233 entries/senses. Native
