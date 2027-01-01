@@ -38,7 +38,7 @@ from __future__ import annotations
 import csv
 import sys
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import nullcontext
 from dataclasses import dataclass
 from functools import cache
@@ -63,6 +63,7 @@ OWN_TAG = "jambu-reconstruction"
 LOAN_TAG = "loanword"
 OLD_LOAN = "Old loan: "  # so begins the reason of a borrowed word, and then it says what shows that it is one
 TEXT_POSITION = 1  # below what Rau's entry says itself
+ABOVE_THE_END = 3  # so many lines of a sidecar stay below new links
 KINDS = {"published", "none", "new", "chosen"}
 DECISIONS = {"", "accepted", "rejected"}
 LANGUAGE_COLUMNS = ("Regular", "Exception", "Irregular", "Other_Word", "Head_Regular")
@@ -392,13 +393,18 @@ def source_files(family: Family, names: dict[str, str]) -> dict[Path, str | None
 
 
 def sidecar_rows(family: Family, names: dict[str, str]) -> tuple[list, list[str]]:
-    """All rows of all sidecars as install leaves them, and the words that another decision has linked since."""
+    """All rows of all sidecars as install leaves them, and the words that another decision has linked since.
+
+    A link that is there already keeps its place.  New ones go a few lines above the end of their sidecar, because two
+    branches that both add rows at the very end cannot be merged without help.
+    """
     from etymology_assignments import ACCEPTED, AssignmentRow, SidecarResolver, read_assignments
 
-    others = [row for row in read_assignments() if not row["Notes"].startswith(family.mark)]
-    taken = {row["Form_ID"] for row in others if row["Rank"] == "1" and row["Status"] in ACCEPTED}
+    present = read_assignments()
+    taken = {row["Form_ID"] for row in present
+             if row["Rank"] == "1" and row["Status"] in ACCEPTED and not row["Notes"].startswith(family.mark)}
     resolver = SidecarResolver(registry().values())
-    rows, left = [], []
+    links, left = {}, []
     for row in link_rows(family, names):
         if row["Form_ID"] in taken:
             left.append(row["Form_ID"])
@@ -406,13 +412,36 @@ def sidecar_rows(family: Family, names: dict[str, str]) -> tuple[list, list[str]
         path = resolver.path_for(row["Form_ID"])
         if path is None:
             raise ValueError(f"no source found for the word {row['Form_ID']}")
-        rows.append(AssignmentRow(row, path=path))
-    return others + rows, left
+        links[path, row["Form_ID"], row["Etymon_ID"]] = AssignmentRow(row, path=path)
+    sidecars, new = defaultdict(list), defaultdict(list)
+    for row in present:
+        if row["Notes"].startswith(family.mark):
+            row = links.pop((row.path, row["Form_ID"], row["Etymon_ID"]), None)
+        if row is not None:
+            sidecars[row.path].append(row)
+    for (path, *_), row in links.items():
+        new[path].append(row)
+    for path, rows in new.items():
+        place = max(len(sidecars[path]) - ABOVE_THE_END, 0)
+        sidecars[path][place:place] = rows
+    return [row for rows in sidecars.values() for row in rows], left
+
+
+def write_sidecars(rows: list) -> None:
+    """Writes only the sidecars that change, so that the lines of the others stay as they are."""
+    from etymology_assignments import assignment_files, read_assignments, write_file
+
+    sidecars = defaultdict(list)
+    for row in rows:
+        sidecars[row.path].append(row)
+    for path in {*assignment_files(), *sidecars}:
+        if path not in sidecars:
+            path.unlink()
+        elif read_assignments([path]) != sidecars[path]:
+            write_file(path, sidecars[path])
 
 
 def install() -> None:
-    from etymology_assignments import write_assignments
-
     problems = check(files=False)
     if problems:
         sys.exit("\n".join(problems))
@@ -424,7 +453,7 @@ def install() -> None:
             else:
                 path.write_text(text, encoding="utf-8")
         rows, left = sidecar_rows(family, names)
-        write_assignments(rows)
+        write_sidecars(rows)
         respelled, mine, new = read(RESPELLINGS), [], respelling_rows(family)
         for row in respelled:
             if row["Reason"].startswith(family.mark):
