@@ -394,6 +394,8 @@ BY_HAND = {
     "platts1884:p1204:e049": ("form", ["platts1884:p1204:e047"], []),
     "platts1884:p1209:e038": ("form", ["platts1884:p1209:e039"], []),
 }
+# "next" in the remark on the first headword of a brace that means its companion there: śanai "(contrac. of next)", = śanais
+NEXT_IN_BRACE = {"platts1884:p0155:e030", "platts1884:p0735:e003", "platts1884:p1157:e013"}
 # articles that only refer to other words, though the rules read a meaning in them
 NO_MEANING = {
     "platts1884:p0039:e033", "platts1884:p0051:e040", "platts1884:p0135:e049", "platts1884:p0292:e038",
@@ -557,6 +559,8 @@ class Dictionary:
             i = row.index(entry) + step
             return row[i:i + 1]
         i, own = self.place[entry], self.group(entry)
+        if entry.key in NEXT_IN_BRACE:
+            return own[1:2]
         while 0 <= i < len(self.entries) and self.entries[i] in own:
             i += step
         return [self.entries[i]] if 0 <= i < len(self.entries) else []
@@ -1140,8 +1144,10 @@ class Dictionary:
         for lead, members in self.members.items():
             if members[0] is not lead:
                 continue
+            relation, found = self.sources.get(lead, ("", []))
             for entry in members[1:]:
-                if entry.variant_of or entry.derived_from:
+                # decided by hand: the first is a form of this one, as zīj of zīć
+                if entry.variant_of or entry.derived_from or relation == "variant" and entry in found:
                     continue
                 self.used.add(entry)
                 if self.same.get(entry, self.same_shape(entry, lead)):

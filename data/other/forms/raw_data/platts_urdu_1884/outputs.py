@@ -32,6 +32,8 @@ REVIEWS = [                                                         # rounds of 
     {"seed": "platts-urdu-r4", "size": 40, "compared_with": "the digital text and the page images", "material_errors": 0, "classes": [
         "Hindi words whose entry in Turner has the meaning in other words, so that the test of the meaning refused it (7 links by hand)",
         "English words torn in two at a line end of the book: 'With out helpers' (19)"]},
+    {"seed": "platts-urdu-r5", "size": 40, "compared_with": "the digital text", "material_errors": 0, "classes": [
+        "Arabic plurals, comparatives and other forms whose base stands in Urdu script only: hung on that word (72)"]},
 ]
 # rules of link.py in which CDIAL itself prints the word; in the others the Sanskrit word is Platts's
 PRINTED = re.compile(r"\bin CDIAL\b|\bCDIAL prints|\bof CDIAL print|CDIAL: |CDIAL names")

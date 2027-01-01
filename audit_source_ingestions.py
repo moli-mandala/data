@@ -1224,6 +1224,25 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
+
+# One dictionary in two files, which differ in their sound profile.
+for _stem in ("20261231-platts-urdu", "20261231-platts-urdu-persoarabic"):
+    CORE_REVIEW_FILES[_stem] = {
+        "importers": [f"data/other/forms/raw_data/platts_urdu_1884/{name}.py" for name in (
+            "import_source", "extract", "articles", "parse", "scripts", "spelling", "profiles", "exceptions",
+            "describe", "origins", "refer", "relate", "lookup", "entries", "match", "cited", "regular", "link",
+            "rows", "outputs")],
+        "audits": [f"data/other/forms/raw_data/platts_urdu_1884/{name}" for name in (
+            "audit.jsonl.gz", "manifest.json", "articles.jsonl.xz", "pages.csv", "corrections.csv",
+            "word_corrections.csv", "headword_corrections.csv", "letter_corrections.csv", "meanings_by_hand.csv",
+            "homonyms_by_hand.csv", "same_word_by_hand.csv", "sources_by_hand.csv", "sources_by_form.csv",
+            "links_by_hand.csv", "link_notes.csv", "sample.csv", "sample-review.csv")],
+        "tests": ["tests/test_platts_urdu_1884.py"],
+        "profiles": [f"conversion/{_stem.removeprefix('20261231-')}.txt"],
+        "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                    "Etymological/comparative source"],
+    }
+
 CORE_REVIEW_FILES["20261231-biswas-bengali"] = {
     "importers": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}.py" for name in (
         "import_source", "extract", "repair", "parse", "labels", "meaning", "letters", "romanise", "book",
@@ -1295,24 +1314,6 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
-
-# One dictionary in two files, which differ in their sound profile.
-for _stem in ("20261231-platts-urdu", "20261231-platts-urdu-persoarabic"):
-    CORE_REVIEW_FILES[_stem] = {
-        "importers": [f"data/other/forms/raw_data/platts_urdu_1884/{name}.py" for name in (
-            "import_source", "extract", "articles", "parse", "scripts", "spelling", "profiles", "exceptions",
-            "describe", "origins", "refer", "relate", "lookup", "entries", "match", "cited", "regular", "link",
-            "rows", "outputs")],
-        "audits": [f"data/other/forms/raw_data/platts_urdu_1884/{name}" for name in (
-            "audit.jsonl.gz", "manifest.json", "articles.jsonl.xz", "pages.csv", "corrections.csv",
-            "word_corrections.csv", "headword_corrections.csv", "letter_corrections.csv", "meanings_by_hand.csv",
-            "homonyms_by_hand.csv", "same_word_by_hand.csv", "sources_by_hand.csv", "sources_by_form.csv",
-            "links_by_hand.csv", "link_notes.csv", "sample.csv", "sample-review.csv")],
-        "tests": ["tests/test_platts_urdu_1884.py"],
-        "profiles": [f"conversion/{_stem.removeprefix('20261231-')}.txt"],
-        "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
-                    "Etymological/comparative source"],
-    }
 
 CORE_REVIEW_FILES["20261231-pts-pali"] = {
     "importers": [f"data/other/forms/raw_data/pts_pali_1921/{name}.py" for name in (
