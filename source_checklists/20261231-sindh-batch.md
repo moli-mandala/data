@@ -151,7 +151,33 @@ Choices that somebody else might make differently:
 
 ## Build and tests
 
-(Filled in after the last build.)
+Two complete builds were compared: `main` at 52e70949 without the batch, and the batch at 992f893e merged with the
+same `main`.
+
+- `cldf/forms.csv` grows from 1,888,405 to 1,897,213 rows. The 8,808 new rows are exactly those of this batch. No
+  older row is gone, and none has changed.
+- `cldf/edges.csv` grows from 1,074,911 to 1,081,608 rows, and none is removed. Languages grow from 617 to 624 and
+  dialects from 2,512 to 2,539.
+- In `cldf/derivations.csv` 21 older Gujarati, Sindhi and Siraiki words get another derivation (such as Gujarati
+  *lahevũ* under 10948). Their origin is the same, but the step that looks for the ending of a word picks another
+  one. The likely reason is that it counts how often an ending occurs in a language, which was not followed up. The
+  alignments of the same words change with them.
+- The inherited Sansi words of the survey arrive as inherited, which needed the clade `Punjabic` (see above).
+
+The whole test suite ran on the tables of the second build, in 12 parts: 5,313 tests passed, 30 were skipped, and 3
+failed. Of the three,
+
+- `test_reference_metadata_is_complete` found `grainger1980sind` without the institution that a report needs. No
+  institution issued it, so it is now a typescript (`@misc`). The test passes since.
+- `test_every_used_reference_has_provenance` passes on the same tables once `make_refs.py`, a later step of
+  `make all`, has run.
+- `test_every_installed_ingestion_unit_has_a_fresh_checklist_copy` waits for `audit_source_ingestions.py`, the last
+  step of `make all` (see below).
+
+After the merge with `main` at 41133c10 the 57 tests of this batch, those of the dialects, the coordinates, the sound
+profiles, the source checklists and the meanings, and the two on references pass with the committed tables.
+`source_meta.py` and `profile_policy.py check` find nothing. The new rules for shown meanings (`gloss_policy.py`)
+leave all 8,808 meanings as they are.
 
 ## Gates not run
 
