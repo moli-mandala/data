@@ -1,0 +1,18 @@
+file: 20261231-desilva-vedda.csv
+defaults:
+  transcription:
+    profile: desilva-vedda
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 191
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/isolates_2026/import_source.py, --install, desilva-vedda]
+    note: Offline; the words stand in raw_data/isolates_2026/desilva-vedda.tsv.
+sources:
+  desilva1972vedda:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

@@ -107,6 +107,26 @@ def test_only_an_accepted_form_can_head_a_proto_burushaski_entry():
     assert (form, original, tags, source) == ("*áḍa", "*áḍa", "jambu-reconstruction", "jambu2026burushaski")
 
 
+def test_one_word_of_both_dialects_is_enough_for_proto_hunza_nager_only():
+    def word(*dialects):
+        tags = " ".join(f"dialect:Bur:Berger-{code}" for code in dialects)
+        return ["w", "Bur", "akíyum", "ugly", "", "", "", "", "", tags, "berger", "", "", "local", "", "", ""]
+
+    item = catalog_row("hunza-nager-w", "word", "*akíyum", "jambu2026burushaski")
+    both = word("HZ:Hunza", "NG:Nager")
+    proto, _ = apply_catalog([both], {"word": "w"}, [item | {"Language_ID": "PHN"}])
+    assert proto[0][:3] == ["pbsk-hunza-nager-w", "PHN", "*akíyum"]
+    assert (both[11], both[13]) == ("pbsk-hunza-nager-w", "reflex")
+    for dialects, language in ((("HZ:Hunza", "NG:Nager"), "PBr"), (("HZ:Hunza",), "PHN")):
+        with pytest.raises(ValueError, match="fewer than two"):
+            apply_catalog([word(*dialects)], {"word": "w"}, [item | {"Language_ID": language}])
+
+
+def test_the_sets_of_comparisons_are_left_to_the_module_that_makes_them():
+    item = catalog_row("ia-3138-0", "gone|gone-yasin", "*qʰús", "jambu2026burushaski")
+    assert apply_catalog([], {}, [item]) == ([], [])
+
+
 def test_the_entry_of_a_derived_word_is_derived_from_the_entry_of_its_base():
     catalog = [catalog_row("base", "b|b-yasin"), catalog_row("derived", "d|d-yasin"), catalog_row("alone", "a|a-yasin")]
     ids = {key: key.upper() for key in ("b", "b-yasin", "d", "d-yasin", "a", "a-yasin", "x")}

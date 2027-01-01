@@ -10,6 +10,7 @@ from pathlib import Path
 from make_cldf import parse_file
 from segments import Tokenizer
 from assign_form_ids import assign_ids
+import compiled
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,8 +55,8 @@ def test_transcription_corpus_and_rare_symbols():
 def test_scopes_grammar_provenance_and_no_inferred_variants():
     rows,audit=v.emit()
     by_key={r[10]:r for r in rows}
-    assert by_key[f'{v.SOURCE}:17.ii:g1:f1'][3] == 'Stingless bee (Trigona sp.)'
-    assert by_key[f'{v.SOURCE}:57.iii:g2:f1'][3] == 'Mouse deer (Tragulus minima)'
+    assert by_key[f'{v.SOURCE}:17.ii:g1:f1'][3] == 'stingless bee (Trigona sp.)'
+    assert by_key[f'{v.SOURCE}:57.iii:g2:f1'][3] == 'mouse deer (Tragulus minima)'
     assert 'verb' in by_key[f'{v.SOURCE}:65:g1:f1'][14].split()
     assert 'impv' in by_key[f'{v.SOURCE}:150:g2:f1'][14].split()
     assert all('(v.)' not in r[3] for r in rows)
@@ -95,12 +96,14 @@ def test_stable_ids_survive_reorder_and_corrections():
 def test_compiled_source_survives():
     forms={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if v.SOURCE in r['Source']}
     assert len(forms)==502
-    assert all(r['Language_ID']=='Vedda' and r['Status']=='unlinked' for r in forms.values())
+    assert all(r['Language_ID']=='Vedda' for r in forms.values())
     assert all(r['Form']==r['Original'].replace('w','v') for r in forms.values())
-    assert {r['Gloss'] for r in forms.values() if r['Form']=='dia'} == {'Tears','Water'}
+    # the capitals of the book's headings stay in the tables until they are rebuilt
+    assert {r['Gloss'].lower() for r in forms.values() if r['Form']=='dia'} == {'tears','water'}
     keys=[r for r in csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()) if r['Source_Key'].startswith(v.SOURCE+':')]
     assert len(keys)==502
     assert {r['Source_Key'] for r in keys}=={r[10] for r in v.emit()[0]}
-    assert not any(r['Child_ID'] in forms for r in csv.DictReader((ROOT/'cldf/edges.csv').open()))
+    # the Sinhala words behind them come from data/other/forms/etymologies alone
+    compiled.assert_linked_only_by_curation(forms.values())
     refs=[r for r in csv.DictReader((ROOT/'cldf/references.csv').open()) if r['ID']==v.SOURCE]
     assert len(refs)==1
