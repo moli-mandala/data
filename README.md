@@ -203,8 +203,7 @@ through Persian, Arabic, Balochi or English, or are compounds.
 
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
-entries in `data/other/params/20261231-munda-loan-donors.csv` unless Jambu had them already. The Odisha
-government's dictionaries of 2018 have the same kind of file, `20261231-odia-tribal-loan-donors.csv`.
+entries in `data/other/params/20261231-munda-loan-donors.csv` unless Jambu had them already.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -1455,7 +1454,7 @@ words that Rau 2019 cites from Peterson, the archive and Campbell; they replace 
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
-The Odisha government's dictionaries of 2018 add 19,760 words of eight Munda languages. They are
+The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
 [a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026).
 
 `data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
@@ -1936,8 +1935,9 @@ headwords, which stand in the note of each word. The Gondi volume prints no Gond
 of the Gondi sentences.
 
 The books name no origins. 13,254 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
-to Turner, DEDR or a source word, and 138 of these are marked as uncertain. The Munda words are to be linked together with those of
-the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
+to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
+Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
+those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
 
 Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
 [source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
