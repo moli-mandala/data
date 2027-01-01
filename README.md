@@ -106,7 +106,8 @@ Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The commit
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
 `cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
 `data/form-respellings.csv` lists the ID with the new spelling, or `data/dedr/form-respellings.csv` for the words of
-DEDR, with the language where that was wrong too. The ID of a row that was no word of its own leads on to the word
+DEDR. If the correction also gives the word another language or meaning, the columns `Language_ID` and `Gloss` name
+the new one; empty, they say that it stays. The ID of a row that was no word of its own leads on to the word
 that `data/other/form_aliases/` names. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
@@ -385,6 +386,24 @@ Jambu's own for a branch, no published one is considered. Aryaman Arora accepted
 
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
 The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
+It also types his ʊ as `v` (Ḍ. *svt* 'seven' is *sʊt* in the book) and has "n/a" for ε with a macron and an accent;
+`parse.py` restores both.
+
+Turner prints a meaning once for a run of words, and he names many words only to explain others. `parse.py` has
+four helpers for this:
+
+- `mentions.py` finds the words that are only named ("with *ṭ* after *kuṭṭáti*", "cf. Pers. *angišt*"). They stay
+  in the note of the word they explain and get no row.
+- `meanings.py` decides which words a printed meaning covers. Where only reading tells, `meaning-scopes.csv` lists
+  the meaning and its words: at 4516 'foal' belongs to WPah. *ghoṛu* alone and not to the words for 'horse' around it.
+  `*` stands for all words of that language, and `Passed_On` says whether the languages after it take the meaning too.
+- `shortened.py` writes out the forms that Turner shortens with `°`.
+- `corrections.py` reads `text-corrections.csv`, the places that no rule reads rightly, each with its reason: slips of
+  the digital text, such as a lost quotation mark, and what Turner corrects in his Addenda. A printed text that does
+  not occur exactly once in its entry stops the parse.
+
+Many entries have several numbered headwords, and the paragraphs of their words begin with the same numbers. A group
+behind a dash in such a paragraph hangs on the numbered headword too, unless its own heading names another stem.
 
 Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
@@ -1257,7 +1276,7 @@ and the corrections are in tables beside the importer. The Devanagari is transcr
 the short *a* only where it is said and च and ज in the two sounds that Molesworth describes. The complete articles
 are entry texts, and `Gloss` has a short meaning. His letters C, R, W and N. D. are the dialects
 `molesworth-konkan`, `-rajapur`, `-wari` and `-north-desh`; S, (S), P, A, T and Port. give the loan tags, but H
-(Hindustani) does not. 9,260 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
+(Hindustani) does not. 9,258 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
 the Sanskrit headword; 3,398 of them are borrowed, because one of the two books says so. 10,909 name the Marathi words
 that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth-marathi`. See the
 [package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the

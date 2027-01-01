@@ -269,9 +269,10 @@ def settle_respelled_records(
 ) -> None:
     """Give each word on the reviewed respelling list its old identity under its new spelling.
 
-    ``Language_ID`` of the list names the language of a word that stood under a wrong one. The word of a numbered
-    entry is looked for in that entry, where its meaning may have been corrected as well; every other word must have
-    kept its meaning. Equal words, such as one form in several dialects, pair in file order.
+    A word that was stored under the wrong language, or with the wrong meaning as well, has the right one in the
+    column ``Language_ID`` or ``Gloss``; a blank there means that it stays. The word of a numbered entry is looked
+    for in that entry, whatever its meaning is now. Equal words, such as one form in several dialects or entries,
+    pair in file order.
     """
     by_form_id = {row["Form_ID"]: row for row in registry}
     pending: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
@@ -279,13 +280,14 @@ def settle_respelled_records(
         identity = by_form_id.get(respelling["Form_ID"])
         if not identity or identity.get("Status") != "active":
             continue
-        language = normalized(respelling.get("Language_ID") or identity["Language_ID"])
-        spelling = normalized(respelling["Original"])
-        # Nothing is left to do once the registry holds the new spelling.
+        language, spelling, gloss = (
+            normalized(respelling.get(column) or identity[column]) for column in ("Language_ID", "Original", "Gloss")
+        )
+        # Nothing is left to do once the registry holds the new spelling and language.
         if (language, spelling) == (normalized(identity["Language_ID"]), normalized(identity["Original"])):
             continue
         entry = (legacy_position(identity.get("Legacy_ID", "")) or ("",))[0]
-        place = ("entry", entry) if ENTRY_LAYER.fullmatch(entry) else ("meaning", normalized(identity["Gloss"]))
+        place = ("entry", entry) if ENTRY_LAYER.fullmatch(entry) else ("meaning", gloss)
         pending[(primary_source(identity["Source"]), language, spelling, *place)].append(identity)
     if not pending:
         return

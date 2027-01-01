@@ -190,7 +190,7 @@ def test_sidecar_ids_are_those_of_a_build():
     for link in OWN:
         assert link["Kind"] in ("reflex", "borrowed") and link["Status"] == "accepted"
         ranks.setdefault(link["Form_ID"], []).append(int(link["Rank"]))
-    assert (len(OWN), len(ranks)) == (503, 396)
+    assert (len(OWN), len(ranks)) == (493, 391)
     assert all(rank == list(range(1, len(rank) + 1)) for rank in ranks.values())
     assert row("7.1")["Form"] == "aṅgul" and row("7.1")["Borrowed_From_Key"] == "id:134"
 
@@ -510,10 +510,13 @@ def compiled():
 # Corrected here after the tables were built last: cāh and cāhā 'desire', kas 'a tight grip', the genitive
 # ko, ho 'yes'; copalnu 'to immerse' and saubhāgya 'happiness', which stood under another entry; and seven
 # words that the CDIAL table lists as loans since then, uchranu, cã̄d, tāwā, nipher, musuro, hirā and hori.
+# kaṇḍeulo and ṭiṭihari belong to groups of their entries (2670, 5461) that have another number since then, and
+# udhinu, khodalnu, dābilo, dhutāhā and rĩdhnu no longer belong to an entry that only names them.
 # The next build brings them in.
 AWAITING_REBUILD = {f"turner1931:{key}" for key in (
     "p80:e24", "p105:e37", "p173:e18", "p173:e24", "p642:e49", "p184:e13", "p624:e43",
-    "p46:e13", "p170:e29", "p281:e33", "p346:e5", "p516:e16", "p639:e25", "p643:e24")}
+    "p46:e13", "p170:e29", "p281:e33", "p346:e5", "p516:e16", "p639:e25", "p643:e24",
+    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42")}
 
 
 def test_every_row_survives_the_build(compiled):
