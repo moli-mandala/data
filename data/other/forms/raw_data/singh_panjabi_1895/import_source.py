@@ -28,6 +28,7 @@ sys.path[:0] = [str(folder) for folder in (HERE, ROOT) if str(folder) not in sys
 import assign_form_ids as ids  # noqa: E402
 import extract  # noqa: E402
 import rows as made  # noqa: E402
+from etymology_assignments import with_later_rows  # noqa: E402
 
 STEM = '20261231-singh-panjabi'
 FORMS = ROOT / f'data/other/forms/{STEM}.csv'
@@ -75,6 +76,12 @@ def check(rows, texts, links, audit):
     entries = {f'{entry.page}.{entry.number}' for entry in extract.entries()}
     assert {line['Entry'].split(':')[0] for line in audit if line['Kind'] == 'headword'} == entries, 'an entry is not in the audit'
     assert {line['Entry_Key'] for line in audit} == set(keys), 'audit and rows differ'
+
+
+def with_later_links(rows, links):
+    """The importer's own lines of the etymology file, then those that were added to other words afterwards."""
+    linked = (form_id(row['Entry_Key'], n) for n, row in enumerate(rows) if row['Parameter_ID'] or row['Variant_Of_Key'] or row['Borrowed_From_Key'])
+    return with_later_rows(links, LINKS, linked)
 
 
 def written(fields, lines, header=True):
@@ -131,7 +138,7 @@ def main():
     if options.install:
         FORMS.write_bytes(written(made.FIELDS, rows, header=False))
         TEXTS.write_bytes(written(made.TEXT_FIELDS, texts))
-        LINKS.write_bytes(written(made.LINK_FIELDS, links))
+        LINKS.write_bytes(written(made.LINK_FIELDS, with_later_links(rows, links)))
         AUDIT.write_bytes(lzma.compress(written(made.AUDIT_FIELDS, audit), preset=9))
         MANIFEST.write_text(json.dumps(counts, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(json.dumps(counts, ensure_ascii=False, indent=1))

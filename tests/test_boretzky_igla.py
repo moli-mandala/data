@@ -291,21 +291,50 @@ def test_accepted_links_reproduce_the_printed_etymon():
     assert BY_FORM["drakh"][0]["Parameter_ID"] == "6628"     # ai. drākṣā -> drā́kṣā-,
 
 
+def test_a_headword_that_the_addenda_repeat_is_still_one_entry():
+    """CDIAL's Addenda add to 2830 kárṇa- under the number 14363, and Jambu joins the two."""
+    linked = {form: BY_FORM[form][0]["Parameter_ID"] for form in ("kan", "jakh", "dand", "biš", "kerel")}
+    assert linked == {"kan": "2830", "jakh": "43", "dand": "6152", "biš": "11616", "kerel": "2814"}
+
+
+def test_entries_chosen_by_reading_name_a_word_that_cdial_has():
+    with boretzky.ENTRIES.open(encoding="utf-8", newline="") as handle:
+        entries = {row["Headword"]: row for row in csv.DictReader(handle)}
+    with (ROOT / "data/cdial/params.csv").open(encoding="utf-8", newline="") as handle:
+        heads = {row[0]: row[1].strip(" ,.") for row in csv.reader(handle)}
+    with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as handle:
+        words = {(row[0], row[2]) for row in csv.reader(handle)}
+    assert len(entries) == 162
+    assert all(heads[row["CDIAL_ID"]] == row["CDIAL_Headword"] for row in entries.values())
+    # In all but twelve of these entries CDIAL itself has the Romani word; in the others the book's words decide.
+    assert {head for head, row in entries.items() if not row["CDIAL_Romani"]} == {
+        "barvalo, baravalo", "dar", "enderja, venderja", "goj", "kaliko", "keti, kici", "naj², nane", "phuro",
+        "šax", "šelo", "vaj", "-var"}
+    quoted = {tuple(word.split(" '")[0].split(" ", 1)) for row in entries.values()
+              for word in row["CDIAL_Romani"].split("'; ") if word}
+    assert quoted <= words
+    # Salt is not "reaping", to exchange not "to fill", a wasp no seed of safflower, and beautiful not Friday.
+    chosen = {head: entries[head]["CDIAL_ID"] for head in ("lon", "pařuvel", "birovli", "khelel", "šukar", "phral")}
+    assert chosen == {"lon": "10978", "pařuvel": "8106", "birovli": "11330", "khelel": "3918", "šukar": "12506",
+                      "phral": "9661"}
+    assert all(BY_FORM[head][0]["Parameter_ID"] == entry for head, entry in chosen.items())
+
+
 def test_ambiguous_rejected_and_absent_etyma_stay_unlinked():
     statuses = Counter(row["Status"] for row in AUDIT)
     assert statuses["ingested"]
     # A bracket the source itself withdraws never produces a link.
     assert BY_FORM["kerno"][0]["Parameter_ID"] == ""
-    # A nominative citation form that is not the CDIAL headword stays unmatched rather
-    # than being forced onto a near neighbour.
-    assert BY_FORM["phral"][0]["Parameter_ID"] == ""
+    # A cited form that is no CDIAL headword stays unmatched rather than being forced
+    # onto a near neighbour: džukel 'dog' "[< ai. jakuṭa- (Valt)]".
+    assert BY_FORM["džukel"][0]["Parameter_ID"] == ""
     # A form the source leaves without an etymology stays a first-class unlinked node.
     assert BY_FORM["bili"][0]["Parameter_ID"] == ""
     # Non-Indic lists are never linked even when they cite an Old Indo-Aryan comparison.
     assert BY_FORM["tromal"][0]["Parameter_ID"] == ""
     # Two etyma offered as alternatives are both recorded and neither is chosen,
     # whether the source writes them "ai. X/Y" or "< ai. X ... oder < ai. Y".
-    assert BY_FORM["čačo"][0]["Parameter_ID"] == ""
+    assert BY_FORM["khino"][0]["Parameter_ID"] == ""
     assert BY_FORM["thovel"][0]["Parameter_ID"] == ""
 
 
@@ -316,10 +345,10 @@ def test_the_audit_records_every_etymon_candidate_including_the_rejected_ones():
     assert kerno["Etymon_Status"] == "rejected-by-source"
     assert kerno["Parameter_ID"] == ""
     phral = by_key["boretzky1994romani:ind:324:R:26"]
-    assert (phral["Etymon_Cited"], phral["Etymon_Status"]) == ("bhrātā", "unmatched")
+    assert (phral["Etymon_Cited"], phral["Etymon_Status"]) == ("bhrātā", "chosen-by-reading")
     assert Counter(row["Etymon_Status"] for row in AUDIT if row["Status"] == "ingested") == {
-        "no-etymon": 599, "linked": 286, "unmatched": 101, "ambiguous": 105,
-        "source-alternatives": 32, "rejected-by-source": 17,
+        "no-etymon": 555, "linked": 341, "chosen-by-reading": 176, "unmatched": 49,
+        "ambiguous": 1, "source-alternatives": 6, "rejected-by-source": 12,
     }
 
 

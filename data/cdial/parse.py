@@ -23,7 +23,7 @@ from tqdm import tqdm
 
 from abbrevs import abbrevs, spellings
 import mentions
-from corrections import corrected, corrections
+from corrections import corrected, corrections, of_headwords
 from loan_lists import MARKS, _pairs, marked_list, restore, take_lists
 from meanings import Ditto, closest, fits, from_group, inherited, is_verbal_gloss, labels, scopes, with_label
 from references import entry_source_field, source_field
@@ -879,8 +879,11 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
             # a common origin that is a derived form from the headword (e.g. -kk- extensions)
             ditto = Ditto()
             loan_lists = []
-            printed_head = re.split('<br/>', str(entry), maxsplit=1)[0]
-            text = plain_labels(corrected(str(entry), readings.get(number.strip(), ())))
+            own_readings = readings.get(number.strip(), ())
+            # The text that is stored stays as printed, but for a misspelt headword: link_refs.py
+            # finds the entry that Turner refers to by the headword in its text.
+            printed_head = re.split('<br/>', corrected(str(entry), of_headwords(own_readings)), maxsplit=1)[0]
+            text = plain_labels(corrected(str(entry), own_readings))
             text = take_lists(text, loan_lists)
             head_split = list(re.split(r'(<br/>)', text))
             data = head_split

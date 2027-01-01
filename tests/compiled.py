@@ -2,7 +2,8 @@
 
 A word is found by its entry key through the registry of permanent IDs, data/form-identities.csv.
 The older route through form-source-keys.csv and form-id-aliases.csv goes by positions, which move
-when rows are added or removed, and then ends at a neighbouring word.
+when rows are added or removed, and then ends at a neighbouring word. It does not lead to the words of
+new dictionary files at all, because the second table has no positions in them.
 """
 
 import csv
