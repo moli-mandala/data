@@ -53,8 +53,8 @@ Rau 2019 cites this dictionary 97 times under his Proto-Munda etyma, and `data/m
 | Words | The link leads to |
 |---:|---|
 | 1,523 | 1,167 entries of Turner's *Comparative Dictionary of the Indo-Aryan Languages* |
-| 379 | 338 source words that Jambu did not have, in `../../../params/20261231-bhaduri-loan-donors.csv`, with the page in Platts's Urdu dictionary (302), McGregor's Hindi dictionary (27) or, for an English word, in this book (9) |
-| 260 | source words that other lists had brought in already, and six new ones in `20261231-munda-loan-donors.csv` beside theirs |
+| 369 | 329 source words that Jambu did not have, in `../../../params/20261231-bhaduri-loan-donors.csv`, with the page in Platts's Urdu dictionary (293), McGregor's Hindi dictionary (27) or, for an English word, in this book (9) |
+| 270 | source words that other lists had brought in already, and six new ones in `20261231-munda-loan-donors.csv` beside theirs |
 
 The links are Jambu's own, also where Bhaduri compares a Hindi or Sanskrit word, and the note of each says which of the two it is. A program proposed them by sound and meaning. Claude read the proposals, and then also the 2,443 words for which there was none; about 190 loans were only found that way, because Jambu had lacked the Persian, Arabic, English or Sanskrit word behind them.
 

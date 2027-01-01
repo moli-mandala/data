@@ -456,7 +456,8 @@ def test_bhaduri_links_lead_to_munda_etyma_to_turner_and_to_source_words():
         "2", "reflex", "rau"]
     assert (etymon["144-21"]["Etymon_ID"], etymon["144-21"]["Status"]) == ("8100", "uncertain")
 
-    donors = {row[0]: row for path in ("20261231-munda-loan-donors", "20261231-bhaduri-loan-donors")
+    donors = {row[0]: row for path in ("20261231-munda-loan-donors", "20261231-bhaduri-loan-donors",
+                                       "20260901-nihali-provisional")
               for row in plain_rows(f"data/other/params/{path}.csv")}
     loans = {key: link for key, link in etymon.items() if link["Kind"] == "borrowed"}
     assert sum(link["Source"].startswith("CDIAL[") for link in loans.values()) == 1523
@@ -490,9 +491,10 @@ def test_bhaduri_links_lead_to_munda_etyma_to_turner_and_to_source_words():
 
 def test_source_words_of_bhaduris_loans_are_listed_once_and_used():
     words = plain_rows("data/other/params/20261231-bhaduri-loan-donors.csv")
-    assert len(words) == len({row[0] for row in words}) == 338 and {len(row) for row in words} == {5}
-    before = {(row[1], row[2], row[3]) for row in plain_rows("data/other/params/20261231-munda-loan-donors.csv")}
-    assert not before & {(row[1], row[2], row[3]) for row in words}
+    assert len(words) == len({row[0] for row in words}) == 329 and {len(row) for row in words} == {5}
+    before = {(row[1], row[2]) for path in ("20261231-munda-loan-donors", "20260901-nihali-provisional")
+              for row in plain_rows(f"data/other/params/{path}.csv")}
+    assert not before & {(row[1], row[2]) for row in words}
     assert all(row[0].startswith("loan-munda-") and re.fullmatch(r"(platts1884|mcgregor|BMED)\[p\. \d+, s\.v\. .+\]", row[4])
                for row in words)
 

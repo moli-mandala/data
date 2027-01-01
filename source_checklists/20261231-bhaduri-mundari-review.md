@@ -9,7 +9,7 @@ this is the review.
 | Source | Manindra Bhusan Bhaduri, *A Mundari-English Dictionary*, Calcutta University Press, 1931, 229 pages and two pages of errata; read from the scan `dli.calcutta.10338` on archive.org |
 | Licence | published in 1931, so in the public domain in the United States since 1 January 2027; the year of the author's death is not known here |
 | Citation key | `BMED`, the siglum of Rau 2019, which Jambu had already for 97 words |
-| Installed | `data/other/forms/20261231-bhaduri-mundari.csv` (6,691 rows) and `.yaml`, `append_order` 176; its etymology sidecar (2,818 rows); `data/other/params/20261231-bhaduri-loan-donors.csv` (338 source words), and six more in `20261231-munda-loan-donors.csv` |
+| Installed | `data/other/forms/20261231-bhaduri-mundari.csv` (6,691 rows) and `.yaml`, `append_order` 176; its etymology sidecar (2,818 rows); `data/other/params/20261231-bhaduri-loan-donors.csv` (329 source words), and six more in `20261231-munda-loan-donors.csv` |
 | Package | `data/other/forms/raw_data/bhaduri_mundari_1931/` |
 | Profile | `conversion/bhaduri-mundari.txt`, new |
 | Tests | `tests/test_munda_batch_2026.py`, with the other Munda sources of the same day |
@@ -69,7 +69,7 @@ No new language or dialect.
   inside the meanings, which were all compared with the image too, two lacked a dot.
 - 138 corrections are in a table of their own: 96 from the book's errata, 42 further misprints.
 - **Loans.** After the proposals of the program, Claude read all 2,443 words for which it had none. About 190 more loans
-  came from that. The 338 new source words were looked up on their pages.
+  came from that. The 329 new source words were looked up on their pages.
 
 ## Build and tests
 
