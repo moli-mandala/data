@@ -27,7 +27,8 @@ Schema::
         transcription: <rules>
         forms:
           split_alternates: false       # commas are source notation, not alternate forms
-          slash_alternates: true        # "A / B" (and word-level "x A/B") list alternate forms
+          slash_alternates: true        # "A / B" (and word-level "x A/B") list alternate forms;
+                                        #   `whole`: every slash stands between two full forms
           stems_in_notes: true          # "tin- (tint-)": the bracketed stem goes to the notes
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
@@ -158,6 +159,8 @@ def _validate_block(block: Any, where: str) -> dict:
         unknown = set(block[section]) - allowed
         if unknown:
             raise SourceMetaError(f"{where}.{section}: unknown keys {sorted(unknown)}")
+    if block.get("forms", {}).get("slash_alternates", False) not in (True, False, "whole"):
+        raise SourceMetaError(f"{where}.forms: slash_alternates must be a boolean or `whole`")
     unknown = set(block) - set(SECTIONS)
     if unknown:
         raise SourceMetaError(f"{where}: unknown sections {sorted(unknown)}")

@@ -44,6 +44,30 @@ def test_expansion_rules(make_cldf):
     assert expand("kʌpɑl") == ["kʌpɑl"]
 
 
+def test_a_slash_between_whole_forms(make_cldf):
+    """`slash_alternates: whole`: the principal parts of Cheung's Iranian verbs"""
+    def expand(form):
+        return make_cldf.expand_slash_alternates(form, whole=True)
+
+    assert expand("bastan/band-") == ["bastan", "band-"]
+    assert expand("poy-/poyta/póyna/póyak") == ["poy-", "poyta", "póyna", "póyak"]
+    # the second stem takes a prefix; it is no ending of the first
+    assert expand("bärd-/-bär") == ["bärd-", "-bär"]
+    # a phrase on each side, not two words for one place in a phrase
+    assert expand("å:rɛm tʃi:n/å:r ɛtʃi:n-") == ["å:rɛm tʃi:n", "å:r ɛtʃi:n-"]
+    assert expand("pez-/pez-") == ["pez-"]
+    assert expand("band-") == ["band-"]
+
+
+def test_a_mistyped_setting_stops_the_build(tmp_path):
+    import source_meta
+
+    path = tmp_path / "20990101-x.yaml"
+    path.write_text("sources: {x: {forms: {slash_alternates: hole}}}\n", encoding="utf-8")
+    with pytest.raises(source_meta.SourceMetaError, match="slash_alternates"):
+        source_meta.SourceMeta([path])
+
+
 def test_only_declared_sources_split_slashes():
     import source_meta
 
@@ -54,7 +78,8 @@ def test_only_declared_sources_split_slashes():
                 if block.get("forms", {}).get("slash_alternates")}
     declared |= {key for key, block in meta.sources.items()
                  if block.get("forms", {}).get("slash_alternates")}
-    assert declared == {"20260725-ssnp", "nured"}
+    assert declared == {"20260725-ssnp", "nured", "cheung2007ediv"}
+    assert meta.flag("cheung2007ediv", "forms", "slash_alternates") == "whole"
 
 
 def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):

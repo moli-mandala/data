@@ -219,7 +219,7 @@ from source_files import (  # noqa: E402  (re-exported: tests import these names
 _SPACED_SLASH = re.compile(r"\s/|/\s")
 
 
-def expand_slash_alternates(form):
+def expand_slash_alternates(form, whole=False):
     """The full forms listed by a slash, for sources whose YAML sets `forms.slash_alternates`.
 
     ``ser / sɪr`` (a slash with space on either side) lists alternate whole responses. An unspaced
@@ -227,9 +227,15 @@ def expand_slash_alternates(form):
     alternative that is only an ending (nured ``malín̆/-i``, ``puṇḍrë́/-í``) names a form that
     cannot be spelled out without a morphological analysis, so it stays in Original and adds no
     row. Empty alternatives (a dangling ``ke kʊder/``) are dropped. Anything else is returned
-    unchanged."""
+    unchanged.
+
+    With ``whole`` (`slash_alternates: whole`) every slash stands between two full forms, as in the
+    principal parts of Cheung's Iranian verbs: ``dar ḱat-/dar a-ḱ-``, ``bärd-/-bär``, whose second
+    stem takes a prefix. A form printed on both sides (``pez-/pez-``) counts once."""
     if "/" not in form:
         return [form]
+    if whole:
+        return [part for part in dict.fromkeys(map(str.strip, form.split("/"))) if part] or [form]
     if _SPACED_SLASH.search(form):
         parts = [part.strip() for part in re.split(r"\s*/\s*", form)]
         return [part for part in parts if part] or [form]
@@ -611,21 +617,22 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         # own row, but Original keeps the whole source cell (so the first alternate keeps its
         # durable identity) and the later alternates take non-consuming ids `<id>.<n>`, which
         # leave every following row's positional legacy id unchanged.
-        slash_alternates = bool(meta.flag(
+        slash_alternates = meta.flag(
             source_key, "forms", "slash_alternates",
             meta.file_flag(settings_file, "forms", "slash_alternates", False),
-        ))
+        )
+        whole_forms = slash_alternates == "whole"
         pieces = [
             (fj, form, alternate, alt_k)
             for fj, form in enumerate(forms)
             for alt_k, alternate in enumerate(
-                expand_slash_alternates(form) if slash_alternates else [form]
+                expand_slash_alternates(form, whole_forms) if slash_alternates else [form]
             )
         ]
         alternate_count = Counter(fj for fj, _, _, _ in pieces)
         # The Phonemic analysis splits in parallel when it lists the same alternates.
         ipa_alternates = (
-            expand_slash_alternates(row.ipa)
+            expand_slash_alternates(row.ipa, whole_forms)
             if slash_alternates and len(forms) == 1 and row.ipa else []
         )
         base_ipa = row.ipa

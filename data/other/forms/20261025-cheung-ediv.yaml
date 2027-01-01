@@ -23,6 +23,8 @@ defaults:
       tmp/iranic/cheung/extract.json.gz. Dictionary body printed pp. 1-475 (PDF 26-500).
 sources:
   cheung2007ediv:
+    forms:
+      slash_alternates: whole  # principal parts: "bastan/band-" is two stems of one verb
     identity:
       dedupe_by_entry_key: true
     reference:

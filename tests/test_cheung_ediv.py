@@ -335,8 +335,37 @@ def test_make_cldf_parses_the_source_without_conversion_errors(monkeypatch):
     result, stats = make_cldf.parse_file(f"data/other/forms/{STEM}.csv", errors, file_num="t")
     assert not errors.getvalue()
     assert stats["for_conversion"] == stats["converted"] > 6000
-    sogd = [r for r in result if r.lang == "Sogd"]
+    sogd = [r for r in result if r.lang == "Sogd" and "/" not in r.old_form]
     assert sogd and all(r.form == r.old_form for r in sogd)  # transliteration preserved
+    # each principal part is a word of its own, the later ones a variant of the first
+    assert len(result) == 12960 + 4059 and not any(re.search(r"[/|]", r.form) for r in result)
+    parts = {}
+    for r in result:
+        if r.entry_key.startswith("cheung2007ediv:cheung-ediv-kar:Yi.:"):
+            parts[r.entry_key.split(":", 3)[3]] = (r.form, r.old_form, r.variant_of_key.split(":", 3)[-1])
+    assert parts["ken-/kəṛ-"] == ("ken-", "ken-/kəṛ-", "")
+    assert parts["ken-/kəṛ-:variant:2"] == ("kəṛ-", "ken-/kəṛ-", "ken-/kəṛ-")
+
+
+def test_cells_that_hold_more_than_whole_stems():
+    """The printed cell stays in the Entry_Key and in the audit."""
+    def row(key):
+        r = BY_KEY[f"cheung2007ediv:cheung-ediv-{key}"]
+        return r["Form"], r["Phonemic"], r["Notes"]
+
+    # letters that alternate, a stem in brackets, a Pahlavi word with its transcription
+    assert row("chai1:CHORESMIAN:b/pcy-") == ("bcy-/pcy-", "", "")
+    assert row("pad:YAv.:paβ/θ-") == ("paβ-/paθ-", "", "")
+    assert row("gart:BMP:glt-/gard") == ("glt-", "gard", "")
+    # Samadi's m| says that the imperfect takes the prefix m-; the stem cited is the present
+    assert row("san:CHORESMIAN:m|sn/y-") == ("sn-/sy-", "", "imperfect with m- (m|sn/y-)")
+    assert row("barH:CHORESMIAN:m/βr-") == ("βr-", "", "imperfect with m- (m/βr-)")
+    assert not any("|" in r["Form"] or r["Form"].startswith("m/") for r in FORM_DICTS)
+    assert sum(r["Notes"].count("imperfect with") for r in FORM_DICTS) == 200
+    printed = {r["Entry_Key"]: (r["Form"], r["Phonemic"]) for r in AUDIT_ROWS if r["Status"] == "installed_form"}
+    for r in FORM_DICTS:
+        form, phonemic, remark = importer.stems(r["Language_ID"], *printed[r["Entry_Key"]])
+        assert (form, phonemic) == (r["Form"], r["Phonemic"]) and r["Notes"].endswith(remark), r["Entry_Key"]
 
 
 # ----------------------------------------------------------------------------- review fixes
