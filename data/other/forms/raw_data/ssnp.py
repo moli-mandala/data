@@ -12,8 +12,13 @@ The appendices use a legacy SIL phonetic font. PDF extraction exposes its
 keystrokes (for example ``V`` for /ʌ/, ``K`` for /ŋ/, and a following ``3``
 for nasalisation), not the IPA glyphs visible on the page.  This script decodes
 those keystrokes to Unicode IPA while retaining the untouched extraction in
-``ssnp_wordlists.csv`` for audit. Rows whose table boundary cannot be
-determined uniquely are retained and marked ``heuristic`` in the audit table.
+``ssnp_wordlists.csv`` for audit.
+
+A table line has one cell for each of three meanings, with nothing but blanks
+between words and cells alike. Most lines have three answers. The others were
+divided by reading them beside the other villages' answers (``mum phʌli``
+'groundnut' is two words everywhere); ``ssnp_divisions.csv`` holds the result,
+and a line with more than three answers that is not in it stops the import.
 """
 
 from __future__ import annotations
@@ -57,6 +62,18 @@ PAGE_LINE = re.compile(
     r"[BD]\.1\s+(?:Hindko|Swat Kohistan|Indus Kohistan)\s+Word Lists\b|"
     r"\d+\s*$|.*\bSurvey Data\s*$|Hindko Word Lists\s*$|Location Code,)", re.I
 )
+# A table heading, also "92 . horns" with the dot set apart.
+NUMBERED_HEADING = re.compile(r"^\s*\d{1,3}\s*\.\s*\S")
+# Two headings wrap together: "200. You hear! / 201. You see! /" and below it "Listen! Look!".
+WRAPPED_HEADINGS = {
+    ("indus kohistani", "200"): "You hear! / Listen!",
+    ("indus kohistani", "201"): "You see! / Look!",
+}
+# A mark set on the letter before it, which the text layer sometimes puts after a blank ("gVrà 3").
+LOOSE_MARK = re.compile(r"\s+(?=[034578†‡‚ëƒ½])")
+NO_ANSWER = re.compile(r"[-—]+")
+GENDER = re.compile(r"\s*\(([mf])\.\)$")
+DIVISIONS = HERE / "ssnp_divisions.csv"
 HEADER_ITEM = re.compile(r"(\d{1,3})\.\s*(.*?)(?=\s+\d{1,3}\.\s*|$)")
 NUMBERED = re.compile(r"^\s*(\d{1,3})\.\s*(.*)$")
 
@@ -65,11 +82,19 @@ NUMBERED = re.compile(r"^\s*(\d{1,3})\.\s*(.*)$")
 # headings occurring in that appendix; all other headings occupy one token
 # (plus an immediately following parenthetical usage label).
 USH_MULTIWORD_GLOSSES = {
-    "fortnight; half", "funeral bier", "handle of ax", "internal organs",
+    "fortnight; half a moon", "funeral bier", "handle of ax", "internal organs",
     "lame, dwarf", "pine cone", "post, pillar", "sheep (fat tail)",
     "shin bone", "sieve (for grain)", "skin bag", "son’s wife",
     "sticks on rafters", "stool (small)", "sugar cane", "tree (cedar)",
     "waterchute (mill)", "web; nest", "wife’s brother", "wife’s mother",
+}
+
+
+# The same for the numbered sentences of that list.
+USH_SENTENCES = {
+    173: "these (things)", 174: "those (things)", 175: "same (thing)", 182: "(you) eat", 183: "(he) bites",
+    184: "(he) was hungry", 185: "(he) drank", 186: "(he) was thirsty", 187: "(he) slept", 188: "lay down!",
+    189: "sit down!", 191: "burn wood!", 192: "(he) died", 193: "(you) killed", 194: "(bird) flew",
 }
 
 
@@ -176,22 +201,12 @@ def logical_lines(text: str, codes: list[str], source: str) -> list[str]:
 
 
 def join_fragments(parts: list[str]) -> str:
-    """Rejoin glyph fragments displaced to a continuation line.
+    """Put a line together that the text layer broke after a raised letter.
 
-    In these extracts an aspirated cluster commonly ends one physical line in
-    ``h`` and its vowel starts the next (``ph`` + ``Ur``).  Only line-boundary
-    pairs are joined; ordinary spaces in the source remain meaningful.
+    The rest of a word stands at the very start of the next line (``kh`` + ``Vm`` is ``khVm``), and a
+    new word keeps the blank before it (``ph`` + `` bài`` is ``ph bài``). A slash stands between blanks.
     """
-    tokens: list[str] = []
-    for part in parts:
-        new = part.strip().split()
-        if tokens and new == ["h"]:
-            tokens[-1] += "h"
-            continue
-        if tokens and new and tokens[-1].endswith("h") and re.match(r"^[AEIOUVQaeiouàáë]", new[0]):
-            tokens[-1] += new.pop(0)
-        tokens.extend(new)
-    return " ".join(tokens)
+    return " ".join(LOOSE_MARK.sub("", "".join(parts)).replace("/", " / ").split())
 
 
 def slash_atoms(text: str) -> list[str]:
@@ -209,71 +224,70 @@ def slash_atoms(text: str) -> list[str]:
     return atoms
 
 
-def split_cells(text: str, count: int) -> tuple[list[str], str]:
-    """Split a row into concept cells, conservatively flagging ambiguity."""
+def split_cells(text: str, count: int, division: dict | None = None) -> tuple[list[str], str]:
+    """The cells of a line, one for each meaning; a line with more or fewer answers needs a reviewed division."""
     atoms = slash_atoms(text)
     if len(atoms) == count:
         return atoms, "exact"
-    if len(atoms) < count:
-        return atoms + [""] * (count - len(atoms)), "short"
+    if division is None:
+        raise ValueError(f"{len(atoms)} answers for {count} meanings and no reviewed division: {text!r}")
+    cells = division["Cells"].split(" | ")
+    letters = [sorted(re.sub(r"[\s/]", "", part)) for part in ("".join(cells) + division["Left_Out"], text)]
+    if len(cells) != count or letters[0] != letters[1]:
+        raise ValueError(f"the reviewed division {cells} does not fit the line {text!r}")
+    return cells, "reviewed"
 
-    # Extra atoms are most often multiword responses in the first column.  A
-    # right-anchored split preserves the two usually single-word later cells.
-    cells = [" ".join(atoms[: len(atoms) - count + 1]), *atoms[-(count - 1) :]]
-    return cells, "heuristic"
+
+def load_divisions(path: Path = DIVISIONS) -> dict[tuple[str, str, str], dict]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    divisions = {(row["Source_File"], row["Location_Code"], row["First_Concept"]): row for row in rows}
+    if len(divisions) != len(rows):
+        raise ValueError(f"a line stands twice in {path}")
+    return divisions
 
 
-def parse_table(name: str, path: Path, codes: list[str]) -> list[Entry]:
-    code_re = re.compile(rf"^\s*({'|'.join(map(re.escape, codes))})\s+(.*)$")
+def parse_table(name: str, path: Path, codes: list[str], divisions: dict[tuple[str, str, str], dict]) -> list[Entry]:
+    code_re = re.compile(rf"^\s*({'|'.join(map(re.escape, codes))})(?:\s+(.*))?$")
     entries: list[Entry] = []
     concepts: list[tuple[str, str]] = []
-    current_code: str | None = None
-    fragments: list[str] = []
-    pending_header = ""
+    heading: list[str] = []
+    current: tuple[str, list[str]] | None = None
 
     def flush() -> None:
-        nonlocal current_code, fragments
-        if current_code is None or not concepts:
-            current_code, fragments = None, []
+        nonlocal current
+        if current is None:
             return
-        raw = " | ".join(part.strip() for part in fragments)
-        payload = join_fragments(fragments)
-        cells, status = split_cells(payload, len(concepts))
+        code, fragments = current
+        key = (name, code, concepts[0][0])
+        cells, status = split_cells(join_fragments(fragments), len(concepts), divisions.get(key))
+        if status == "reviewed":
+            del divisions[key]
+        raw = "|".join(part.rstrip() for part in fragments)
         for (number, gloss), form in zip(concepts, cells):
-            if form and form not in {"---", "----"}:
-                entries.append(Entry(name, current_code, number, gloss, form, status, raw))
-        current_code, fragments = None, []
+            if not NO_ANSWER.fullmatch(form):
+                entries.append(Entry(name, code, number, gloss, form, status, raw))
+        current = None
 
     for line in logical_lines(path.read_text(encoding="utf-8"), codes, name):
-        if pending_header:
-            pending_header += " " + line.strip()
-            items = header_items(pending_header)
-            if len(items) >= 2:
-                concepts = items
-                pending_header = ""
-            continue
-        items = header_items(line)
-        # A real table heading has at least two concepts. This excludes prose
-        # and the numbered page furniture found in some extracts.
-        if len(items) >= 2:
-            flush()
-            concepts = items
-            continue
-        # Some three-column headings wrap after their first numbered item.
-        # Do not append that heading (and its English continuation) to the
-        # final location row of the preceding table.
-        if NUMBERED.match(line):
-            flush()
-            pending_header = line.strip()
-            concepts = []
+        if PAGE_LINE.match(line.strip()):
             continue
         match = code_re.match(line)
-        if match:
+        if match and (concepts or heading):
             flush()
-            current_code, payload = match.groups()
-            fragments = [payload]
-        elif current_code is not None and not PAGE_LINE.match(line.strip()):
-            fragments.append(line)
+            if heading:
+                # A heading may wrap over several lines and ends at the first village.
+                text = re.sub(r"(\d)\s+\.", r"\1.", " ".join(heading))
+                concepts = [(number, WRAPPED_HEADINGS.get((name, number), gloss)) for number, gloss in header_items(text)]
+                heading = []
+            current = (match[1], [match[2] or ""])
+        elif NUMBERED_HEADING.match(line):
+            flush()
+            heading.append(line.strip())
+        elif heading:
+            heading.append(line.strip())
+        elif current is not None:
+            current[1].append(line)
     flush()
     return entries
 
@@ -289,7 +303,7 @@ def concept_glosses() -> dict[int, list[str]]:
 
 
 def split_inline(number: int, text: str, glosses: dict[int, list[str]]) -> tuple[str, str]:
-    for gloss in glosses.get(number, []):
+    for gloss in [*([USH_SENTENCES[number]] if number in USH_SENTENCES else []), *glosses.get(number, [])]:
         if text == gloss:
             return gloss, ""
         if text.startswith(gloss + " "):
@@ -313,8 +327,8 @@ def parse_ushojo(path: Path) -> list[Entry]:
         number, text = current
         gloss, first_form = split_inline(number, text, glosses)
         form = join_fragments([first_form, *continuations])
-        if form and form not in {"---", "----"}:
-            raw = " | ".join([text, *continuations])
+        if form and not NO_ANSWER.fullmatch(form):
+            raw = "|".join([text, *continuations])
             entries.append(Entry("ushojo", "USH", str(number), gloss, form, "inline", raw))
         current, continuations = None, []
 
@@ -355,8 +369,11 @@ def parse_ushojo_supplement(path: Path) -> list[Entry]:
                 (previous_last.endswith("h") and len(words) == 1 and re.match(r"^[AEIOUVQaeiouàáë]", words[0]))
                 or words == ["h"]
             )
-        if continuation and records:
-            records[-1].append(stripped)
+        if line == " a moon":
+            # "fortnight; half a moon", wrapped
+            records[-1][0] = records[-1][0].replace("half ", "half a moon ")
+        elif continuation and records:
+            records[-1].append(line)
         else:
             records.append([stripped])
 
@@ -379,15 +396,18 @@ def parse_ushojo_supplement(path: Path) -> list[Entry]:
         form = join_fragments([first_form, *fragments[1:]])
         entries.append(Entry(
             "ushojo", "USH", f"supp-{index:03d}", gloss, form,
-            "supplement", " | ".join(fragments),
+            "supplement", "|".join(fragments),
         ))
     return entries
 
 
 def extract() -> list[Entry]:
     entries = []
+    divisions = load_divisions()
     for name, codes in TABLE_SOURCES.items():
-        entries.extend(parse_table(name, HERE / name, codes))
+        entries.extend(parse_table(name, HERE / name, codes, divisions))
+    if divisions:
+        raise ValueError(f"reviewed divisions that no line needs: {sorted(divisions)}")
     entries.extend(parse_ushojo(HERE / "ushojo"))
     return entries
 
@@ -397,6 +417,25 @@ def language_id(entry: Entry) -> str:
     source = re.sub(r"[^a-z0-9]+", "-", entry.source_file.lower()).strip("-")
     survey_id = f"SSNP-{source}-{entry.location}"
     return LANGUAGE_ALIASES.get(survey_id, survey_id)
+
+
+def readings(ipa: str) -> list[tuple[str, str]]:
+    """The words of a cell, each with its note: ``ɑ'nɑ(m.) / ɑni(f.)`` are two words.
+
+    An optional part is given with and without it: ``g(h)ɪri`` is ``gɪri / ghɪri``.
+    """
+    if "(" not in ipa:
+        return [(ipa, "")]
+    answers = ipa.split(" / ")
+    genders = [GENDER.search(answer) for answer in answers]
+    if all(genders):
+        return [(GENDER.sub("", answer), gender[1]) for answer, gender in zip(answers, genders)]
+    spelled: list[str] = []
+    for answer in answers:
+        for form in (re.sub(r"\(\w+\)", "", answer), re.sub(r"[()]", "", answer)):
+            if form.replace("'", "") not in {known.replace("'", "") for known in spelled}:
+                spelled.append(form)
+    return [(" / ".join(spelled), "")]
 
 
 def write(entries: list[Entry], audit_path: Path, forms_path: Path) -> None:
@@ -413,10 +452,9 @@ def write(entries: list[Entry], audit_path: Path, forms_path: Path) -> None:
                 f"{SOURCE_BY_FILE[entry.source_file]}"
                 f"[{entry.source_file}, location {entry.location}, item {entry.number}]"
             )
-            ipa = decode_legacy(entry.form)
-            if ipa:
+            for ipa, note in readings(decode_legacy(entry.form)):
                 writer.writerow([
-                    language_id(entry), "", ipa, entry.gloss, "", ipa, "", source,
+                    language_id(entry), "", ipa, entry.gloss, "", ipa, note, source,
                 ])
 
 
@@ -456,7 +494,8 @@ def update_dialect_coordinates(dialect_path: Path, coordinate_path: Path) -> Non
             ).writerow(row)
             line = buffer.getvalue()
         output.append(line)
-    missing = coordinates.keys() - seen
+    # A place filed under an older language stands in cldf/languages.csv and not among the survey's own.
+    missing = coordinates.keys() - seen - set(LANGUAGE_ALIASES.values())
     if missing:
         raise ValueError(f"coordinate IDs missing from dialect registry: {sorted(missing)}")
     with dialect_path.open("w", newline="", encoding="utf-8") as handle:

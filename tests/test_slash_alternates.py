@@ -99,8 +99,8 @@ def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):
         raw = list(csv.reader(stream))
     rows, _ = make_cldf.parse_file(SSNP, errors=io.StringIO(), file_num="F", param_counter={})
     expected_extra = sum(len(make_cldf.expand_slash_alternates(r[2])) - 1 for r in raw)
-    assert sum("/" in r[2] for r in raw) == 925
-    assert expected_extra == 958
+    assert sum("/" in r[2] for r in raw) == 936
+    assert expected_extra == 965
     assert len(rows) == len(raw) + expected_extra
     assert len({row.id for row in rows}) == len(rows)
     # every source record keeps the positional id it had before alternates were split
@@ -125,7 +125,7 @@ def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):
     assert cell[1].variant_of == cell[0].id
     kho = [row for row in rows if row.old_form == "kʌpɑl / sor" and "location KTR" in row.source]
     assert [(row.form, row.variant_of) for row in kho] == [("kapāl", ""), ("sor", "")]
-    assert sum(bool(row.variant_of) for row in alternates) == 366
+    assert sum(bool(row.variant_of) for row in alternates) == 416
 
 
 def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
