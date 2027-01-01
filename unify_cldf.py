@@ -30,6 +30,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+import cognate_sets
 import source_meta
 from source_files import legacy_prefix_files
 
@@ -680,6 +681,7 @@ def write_pdr_headword_audit(decisions, path=PDR_HEADWORD_AUDIT):
 def main():
     with open("cldf/parameters.csv", encoding="utf-8") as f:
         params = list(csv.DictReader(f))
+    params.extend(cognate_sets.entries())
     with open("cldf/forms.csv", encoding="utf-8") as f:
         forms = list(csv.DictReader(f))
     source_entry_by_id = {
@@ -795,7 +797,8 @@ def main():
         is_html = header.lstrip().startswith("<")
         gloss = "" if is_html else header
         etymology = p.get("Etymology", "") or (header if is_html else "")
-        native = phonemic = original = tags = ""
+        native = phonemic = original = ""
+        tags = p.get("Tags", "")
         source = p.get("Source", "") or entry_references.get(p["ID"], "")
         headword_decision = pdr_headwords.get(p["ID"])
         if headword_decision:

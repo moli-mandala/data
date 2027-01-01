@@ -57,7 +57,8 @@ by `make all`. The stages, for when you need to run one by hand:
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
    rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
-   per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
+   per lexical source, `data/<dictionary>/etymologies.csv` for dictionary-entry children, and
+   `data/cognate-sets/<batch>-words.csv` for the words of Jambu's own sets).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
    build. Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
@@ -86,7 +87,7 @@ by `make all`. The stages, for when you need to run one by hand:
    or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
    the finished `edges.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
-   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda and Dravidian entries tagged
+   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
    `Origin_ID` relationships, so it **must run last** (before `make_refs.py`).
 7. `sound_changes/derive.py` — Indo-Aryan: rule-based derivations. Runs each form's lect chain
@@ -94,7 +95,7 @@ by `make all`. The stages, for when you need to run one by hand:
    `sound_changes/chain_borrow.tsv`) on its CDIAL headword and appends the composed alignment rows
    (change = the rules that rewrote each column, `?` where the prediction and the attested form
    still differ) to `cldf/alignments.csv`, plus `derivations.csv`, `sound_rules.csv`,
-   `sound_chains.csv`. Loans are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
+   `sound_chains.csv`. Loans and the words of entries tagged `not-reconstructed` are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
 
 Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly.
 
@@ -179,6 +180,11 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
   The forms in `burushaski.csv` go to the entries that `burushaski_cognates.py` and
   `burushaski_comparisons.py` make; `Proto_Form` in `data/burushaski_cognates.csv` stays blank.
+- Words that no entry of CDIAL or the DEDR covers get a set of Jambu's own, `j1`, `j2` …, in `data/cognate-sets/`.
+  Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
+  One of the words heads the set, tagged `not-reconstructed`, until Aryaman has accepted an old form.
+- What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
+  published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

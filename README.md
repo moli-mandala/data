@@ -117,6 +117,10 @@ one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-e
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
 
+Words that belong together and have no entry in Turner's dictionary or in the DEDR get a set of Jambu's own, such
+as `j17` *dagaḍ* 'stone'. [`data/cognate-sets/`](data/cognate-sets/README.md) has the sets with their permanent
+numbers, and says when words get one and how the version of Claude that worked something out is named as its source.
+
 Corrections to single words of the lexical sources are in `data/other/form-corrections.csv`, which
 `make_cldf.py` applies while it reads them (`form_corrections.py`), so the source files stay as
 their importers write them. Most rows undo a link between two synonyms that a source prints side by

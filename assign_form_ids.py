@@ -27,6 +27,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import cognate_sets
 import etymology_assignments as overlay
 from edges_build import validate_edge_dicts
 from form_note_policy import apply_form_note_policy, unfounded_tags
@@ -143,7 +144,7 @@ ENTRY_LAYER = re.compile(r"[a-z]+\d+(?:[A-Za-z]|\([a-z]\))?")
 
 
 def has_dictionary_entry_id(row: dict[str, str]) -> bool:
-    """Keep only native CDIAL and DEDR entry identifiers as public IDs."""
+    """Keep only native CDIAL and DEDR entry identifiers, and those of Jambu's own sets, as public IDs."""
     form_id = row.get("ID", "")
     language_id = row.get("Language_ID", "")
     sources = {part.strip() for part in row.get("Source", "").split(";")}
@@ -152,7 +153,7 @@ def has_dictionary_entry_id(row: dict[str, str]) -> bool:
         or (row.get("Status") == "entry" and "CDIAL" in sources)
     )
     is_dedr = language_id == "PDr" and bool(DEDR_ENTRY_ID.fullmatch(form_id))
-    return is_cdial or is_dedr
+    return is_cdial or is_dedr or bool(cognate_sets.NUMBER.fullmatch(form_id))
 
 
 def legacy_position(legacy_id: str) -> tuple[str, int] | None:
@@ -853,6 +854,7 @@ def main() -> None:
         (old, new) for old, new in new_aliases(mapping, addresses).items()
         if not legacy_position(old) or new in entries
     )
+    addresses.update(cognate_sets.merged())
 
     for row in forms:
         row["ID"] = mapping.get(row["ID"], row["ID"])

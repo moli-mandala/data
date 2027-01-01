@@ -9,6 +9,7 @@ from collections import Counter
 from copy import copy
 
 from utils import mapping, superscript, language_code
+import cognate_sets
 import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
@@ -1275,6 +1276,10 @@ def main():
         for ancestor_id in ancestor_ids:
             params.writerow([ancestor_id, "", "Indo-ir", "", "", "", ""])
             included_params.add(ancestor_id)
+
+    # unify_cldf.py adds the entries themselves.
+    included_params.update(entry["ID"] for entry in cognate_sets.entries())
+    munda_entry_texts.extend(cognate_sets.texts())
 
     loan_notes = write_cross_family_comparisons(included_params, loan_sets)
 
