@@ -1118,6 +1118,26 @@ CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-mcgregor-hindi"] = {
+    "importers": ["data/other/forms/raw_data/mcgregor_hindi_1993/import_source.py",
+                  "data/other/forms/raw_data/mcgregor_hindi_1993/parse.py",
+                  "data/other/forms/raw_data/mcgregor_hindi_1993/rows.py",
+                  "data/other/forms/raw_data/mcgregor_hindi_1993/cdial.py"],
+    "audits": ["data/other/forms/raw_data/mcgregor_hindi_1993/audit.jsonl.gz",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/corrections.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/slips.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/headwords.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/phrases.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/bases.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/etyma.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/sample-review.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/manifest.json"],
+    "tests": ["tests/test_mcgregor_1993.py"],
+    "profiles": ["conversion/mcgregor-hindi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',
@@ -1463,8 +1483,9 @@ UNIT_PRIMARY_SOURCES = {
     "20260912-muduga": {"arsenault-abraham2022muduga", "dedr"},
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
-    # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).
-    "20230403-arora": {"arora", "mcgregor"},
+    # It also cites Singh's Panjabi and McGregor's Hindi dictionary once each, which are units of their own
+    # (20261231-singh-panjabi, 20261231-mcgregor-hindi).
+    "20230403-arora": {"arora"},
 }
 
 PINNED_LEGACY_UNITS = {
