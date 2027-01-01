@@ -58,7 +58,7 @@ import_carter.py --cdial --install
 | … for a further spelling in the same heading (`…:variant:2`) | 6,815 |
 | … that Carter calls a form or misspelling of another headword (`Variant_Of_Key`) | 1,559 |
 | … that he derives from another headword (`Derivation_Parent_Keys`) | 827 |
-| … inherited, linked to CDIAL | 2,948 |
+| … inherited, linked to CDIAL | 2,945 |
 | … borrowed, linked to CDIAL | 221 |
 | … tagged as loanwords, with or without a link | 1,086 |
 
@@ -79,7 +79,7 @@ import_carter.py --cdial --install
 
 An article is linked in three cases only:
 
-1. CDIAL quotes the same Sinhala word, spelt the same, and shares a word of its meaning with Carter's first sense (2,166).
+1. CDIAL quotes the same Sinhala word, spelt the same, and shares a word of its meaning with Carter's first sense (2,163).
 2. CDIAL quotes the same word and the meanings agree in other words; each was read by hand (845, `cdial-links.tsv`).
 3. Carter himself names the source word, and exactly one CDIAL headword fits (174).
 

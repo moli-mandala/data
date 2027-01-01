@@ -52,6 +52,7 @@ CHECKED_PROFILE_FILES = {
     "santali-living": ["20261231-santali-living.csv"],
     "peterson-kharia": ["20261231-peterson-kharia.csv"],
     "carter-sinhala": ["20261231-carter-sinhala.csv"],
+    "pts-pali": ["20261231-pts-pali.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "jukes-jatki": ["20261231-jukes-jatki.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
@@ -157,6 +158,8 @@ CHECKED_PROFILE_FILES = {
          "wne"},
     )],
 }
+# The second part of Sheth's dictionary: its compounds, verb forms and articles of many senses.
+CHECKED_PROFILE_FILES["sheth-ddsa"] += ["20261231-sheth-complex.csv", "20261231-sheth-complex-sanskrit.csv"]
 
 
 def convert(profile: str, value: str) -> str:
