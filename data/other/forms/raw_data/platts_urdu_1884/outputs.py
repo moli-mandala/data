@@ -96,6 +96,7 @@ def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
             parent = above[parent]
         return parent.split("-")[0]
 
+    decided = {(line["Entry_Key"], line["Etymon_ID"]): line for line in table("link_notes.csv")}
     out = {}
     for stem, mine in by_file(rows).items():
         ids = permanent_ids(mine, stem, repository)
@@ -106,15 +107,19 @@ def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
             by_cdial = bool(PRINTED.search(row.why))
             said = row.why.partition("read by hand: CDIAL: ")[2]
             for rank, (parent, kind) in enumerate(row.links, 1):
-                source, note = f"CDIAL[{number(parent)}]" if by_cdial else locator(row.entry), ""
-                if parent in lender:
+                source, note, status = f"CDIAL[{number(parent)}]" if by_cdial else locator(row.entry), "", "accepted"
+                if line := decided.pop((row.key, parent), None):
+                    source, note, status = line["Source"], line["Notes"], line["Status"]
+                elif parent in lender:
                     language, form = lender[parent]
                     note = f"CDIAL derives the word from {language} {form}" if by_cdial else f"Platts marks the word as {language}"
                 elif said:
                     note = f"CDIAL: {said}"
                 elif rank > 1:
                     note = "CDIAL lists the word under this entry too" if by_cdial else "a headword of the same form and a similar meaning"
-                out[stem].append(dict(zip(LINK_FIELDS, (ids[row.key], parent, kind, rank, "accepted", source, note, ""))))
+                out[stem].append(dict(zip(LINK_FIELDS, (ids[row.key], parent, kind, rank, status, source, note, ""))))
+    if decided:
+        raise ValueError(f"link_notes.csv: no such links: {sorted(decided)}")
     return out
 
 

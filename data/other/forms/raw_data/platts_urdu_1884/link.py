@@ -127,7 +127,8 @@ class Linker:
         if path.exists():
             with path.open(encoding="utf-8", newline="") as handle:
                 self.hand = {row["Entry_Key"]: row for row in csv.DictReader(handle)}
-            odd = [key for key, row in self.hand.items() if row["Kind"] not in (("reflex", "borrowed") if row["Etymon_ID"] else ("",))]
+            odd = [key for key, row in self.hand.items() if not set(row["Kind"].split()) <= {"reflex", "borrowed"}
+                   or len(row["Kind"].split()) not in {min(1, len(row["Etymon_ID"].split())), len(row["Etymon_ID"].split())}]
             if odd:
                 raise ValueError(f"links_by_hand.csv: no such kind of link: {odd}")
 
@@ -269,9 +270,10 @@ class Linker:
             return Link(rule="the name of a letter")
         if entry.key in self.hand:
             row = self.hand[entry.key]
-            parents = [p for p in row["Etymon_ID"].split() if p]
-            return Link(parents[0] if parents else "", row["Kind"] if parents else "", "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""),
-                        [(p, row["Kind"]) for p in parents[1:]], lender=row["Lender"])
+            parents, kinds = row["Etymon_ID"].split(), row["Kind"].split()
+            pairs = list(zip(parents, kinds if len(kinds) == len(parents) else kinds * len(parents)))      # best first
+            parent, kind = pairs[0] if pairs else ("", "")
+            return Link(parent, kind, "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""), pairs[1:], lender=row["Lender"])
         answer = self.find(entry, entry.gloss)
         if not answer and "another meaning" in answer.rule and not entry.sub:
             second = self.find(entry, "; ".join([entry.gloss, *senses(entry.record.article.text)]))
