@@ -1,7 +1,7 @@
 file: 20270101-junejo-lari-dictionary.csv
 defaults:
   transcription: {profile: junejo-lari-dictionary, input: form, preserve_hyphens: true}
-  identity: {legacy_ids: stem, append_order: 202, dedupe_by_entry_key: true}
+  identity: {legacy_ids: stem, append_order: 206, dedupe_by_entry_key: true}
   importer:
     commands: [[data/other/forms/raw_data/junejo_lari_dictionary_2008/import_source.py, --install]]
     note: Typed from the page images of the book and compared with its text on the publisher's site; offline, no download needed.
