@@ -324,7 +324,7 @@ class Rows:
             if loan := self._loan(word, row):
                 word.loan, row["Parameter_ID"] = loan, ""
                 if loan.plain:                                      # everything else goes to the sidecar
-                    row["Borrowed_From_Key"] = f"id:{loan.sources[0]}"
+                    row["Borrowed_From_Key"] = loan.key
             if word.link.parents or loan:
                 if self.book.decision(word, "from"):
                     raise SystemExit(f"editorial.csv: {row['Form']} on {word.place} has an origin of its own")

@@ -80,7 +80,7 @@ def permanent_ids(forms: list[dict], wanted: set[str], stem: str, repository: Pa
 
 def sidecar_words(rows: Rows) -> list[Word]:
     """Articles with several origins or one that only one meaning has, and those that lead to a numbered section of CDIAL, to a word
-    that another dictionary brought in, or to a Dravidian lender."""
+    that is known by its address, or to a Dravidian lender."""
     return [word for word in rows.book.words
             if (word.link and (len(word.link.parents) > 1 or word.link.lender)) or (word.loan and not word.loan.plain)]
 

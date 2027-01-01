@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | J. P. L. Gwynn, assisted by J. Venkateswara Sastry, *A Telugu-English Dictionary*, Delhi 1991; the digital edition of Digital Dictionaries of South Asia (DSAL), 574 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `gwynn1991` |
-| Installed | `data/other/forms/20261231-gwynn-telugu.csv` (30,669 rows) and `.yaml`, `append_order` 169; its etymology sidecar (1,305 links) and entry texts (5,162); 83 source words in `data/other/params/20270101-telugu-loan-donors.csv` |
+| Installed | `data/other/forms/20261231-gwynn-telugu.csv` (30,669 rows) and `.yaml`, `append_order` 169; its etymology sidecar (1,307 links) and entry texts (5,162); 26 English source words in `data/other/params/20270101-telugu-loan-donors.csv` |
 | Package | `data/other/forms/raw_data/gwynn_telugu_1991/` |
 | Profile | `conversion/gwynn-telugu.txt` |
 | Tests | `tests/test_gwynn_telugu_1991.py` |
@@ -24,16 +24,16 @@ considered for a link.
 
 | rows | |
 |---|---:|
-| under an entry of DEDR | 5,796 |
+| under an entry of DEDR | 5,794 |
 | under an entry of DBIA, or of DEDR's appendix of loans | 446 |
 | under several of these entries (sidecar) | 233 |
 | borrowed from a Tamil, Kannada or Tulu word of a DEDR entry (sidecar) | 8 |
-| borrowed from an Indo-Aryan headword of CDIAL (210 of them in the sidecar) | 4,551 |
-| borrowed from a source that CDIAL lacks (571 of them in the sidecar) | 829 |
+| borrowed from an Indo-Aryan headword of CDIAL (211 of them in the sidecar) | 4,556 |
+| borrowed from a source that CDIAL lacks (572 of them in the sidecar) | 849 |
 | other spellings and forms of another row | 3,296 |
-| derived from another word | 3,950 |
+| derived from another word | 3,951 |
 | compounds of two or more words of the dictionary | 7,895 |
-| without a link | 3,665 |
+| without a link | 3,641 |
 
 ## Decisions to review
 
@@ -42,9 +42,9 @@ considered for a link.
   language of 38 rows and says of 21 words what they are made from. Everything else comes from comparing his
   words with those of DEDR, DBIA, CDIAL and the dictionaries of Brown, Kittel, Platts and Molesworth.
 - **Dravidian entries.** A word goes under the entry where Burrow and Emeneau print the same Telugu word
-  with a meaning in common (3,014 words). 3,474 more were placed by hand, each with its reason in
+  with a meaning in common (3,014 words). 3,472 more were placed by hand, each with its reason in
   `editorial.csv`: 320 where the two books word the same meaning differently, 13 where only one of several
-  entries fits, 1,144 where the entry has the word in another spelling or form, 1,764 formed from another
+  entries fits, 1,142 where the entry has the word in another spelling or form, 1,764 formed from another
   word of the dictionary that has the entry (`gaTTipaDu` 'to become hard' from `gaTTi`), and 233 that belong
   under several entries. 272 words with the same form and another meaning are not linked.
 - **Words that DEDR has only from other languages.** Some 145 of these stand under an entry that has no such Telugu
@@ -54,7 +54,7 @@ considered for a link.
 - **Derived words.** Words formed from a Dravidian one have a link of their own to the entry of their base
   word, as in DEDR, which lists such derivatives as words of the entry. Where the base word has several
   entries, the derived word gets the one whose sense it continues. Words formed from a loan, or from a word
-  whose origin is not known (3,909, such as `kaSTapaDu` 'to toil' from `kaSTam` 'difficulty'), are derived
+  whose origin is not known (3,910, such as `kaSTapaDu` 'to toil' from `kaSTam` 'difficulty'), are derived
   from that word itself. This includes Sanskrit derivatives that Turner lacks (`paaNDityam` 'scholarship' from
   `paNDita`). Many of those, and of the Sanskrit compounds, were probably borrowed ready-made. The link says
   from which words they are made, not in which language.
@@ -62,9 +62,9 @@ considered for a link.
   *Tamil Lexicon* (`cintapaNDu` 'ripe tamarind' from `cinta` and `paNDu`): 7,734 of two words, 178 of three and
   four of four. Only words without an entry in DEDR, DBIA or CDIAL are split. An ending or prefix with an article
   of its own in Gwynn counts as a part (`kaari` 'doer').
-- **Compounds of which Gwynn has only one word.** 568 words are derived from the one word that has an article, and
+- **Compounds of which Gwynn has only one word.** 569 words are derived from the one word that has an article, and
   the reason names the other part: `kamalaapaNDu` 'sweet orange' from `paNDu` 'fruit', with Hindi kamlā before it.
-  In 175 of them the other part is not clear, and the reason says so.
+  In 176 of them the other part is not clear, and the reason says so.
 - **Two words in one heading.** Gwynn puts synonyms side by side (`garbhawati, garbhiNi` 'pregnant woman').
   As variants they would all take over the origin of the first word. All headings were read, and 977 words in
   894 of them have a row and an origin of their own. Spellings of one word stay variants.
@@ -74,22 +74,22 @@ considered for a link.
   from the other one are linked to that one: `udayam`, `udayincu` (udayá), `kiirtana`, `kiirtanam` (kīrtana),
   `koTaaru` (kōṣṭhāgāra), `khaNDitangaa` (khaṇḍitá), `daywam` and from it `daywatwam` (daíva), `muNDanam`
   (muṇḍana). Data PR 98 does the same with DBIA's own words.
-- **Loans from Indo-Aryan.** 4,568 pairs were read. In 1,825 the two definitions have no word in common, and
-  the link rests on the form and on knowing the word (`aŋkam` 'digit, act of a play', aṅká 'hook'). 266
+- **Loans from Indo-Aryan.** 4,573 pairs were read. In 1,830 the two definitions have no word in common, and
+  the link rests on the form and on knowing the word (`aŋkam` 'digit, act of a play', aṅká 'hook'). 264
   lookalikes were left out. A link names the word from which the loan ultimately comes, not the language
   that passed it on. In 703 pairs the word has changed its shape (`rakkasi` 'demon', rākṣasī), and
   `loans.csv` then names a word of another language under the same entry that has this shape.
-- **Verbs in `-incu`.** 452 go to the Sanskrit verb or, where Turner has only the noun, to the noun
+- **Verbs in `-incu`.** 454 go to the Sanskrit verb or, where Turner has only the noun, to the noun
   (`preemincu` 'to love', prēmán). This is the rule of the Kannada verbs in *-isu* in KEED.
-- **Loans whose source Turner lacks.** 829 words, most of them from Persian, Arabic, English, Marathi and Hindi, are
+- **Loans whose source Turner lacks.** 849 words, most of them from Persian, Arabic, English, Marathi and Hindi, are
   linked to the place where Jambu has the source word (`donors.csv`). No second record was made for a word that Jambu
-  had already: 359 go to the source word that KEED prints for the same Kannada loan, 177 to a record that was made for
-  loans of other languages, 210 to a word of another dictionary, such as Molesworth's Marathi one, and 84 to the 83
-  new records. The language of the source word says in which form Jambu has it. Whether Telugu has the word from Urdu,
+  had already: 359 go to the source word that KEED prints for the same Kannada loan, 195 to a record that was made for
+  loans of other languages, 270 to a word of another dictionary, such as Molesworth's Marathi and Platts's Urdu one, and
+  26 to 26 new records of English words. The language of the source word says in which form Jambu has it. Whether Telugu has the word from Urdu,
   Marathi, Kannada or straight from Persian is mostly unknown and is not claimed.
 - **Not linked:** learned Sanskrit words that neither Turner nor another source in Jambu has and that are not made
   from a word of the dictionary, and words whose origin was not found although each was read beside Brown, Kittel, the
-  Tamil Lexicon and Platts. So 3,665 rows without a link do not mean 3,665 words without an origin. 38 of these words
+  Tamil Lexicon and Platts. So 3,641 rows without a link do not mean 3,641 words without an origin. 38 of these words
   are also in Kannada, Tamil, Marathi or Gondi (`roNDi` 'haunch') and wait on a list for cognate sets of Jambu's own.
 - **`mukham` 'face'** was under DEDR 4889 because Gwynn lists `mogam` beside it. Now `mukham` is a loan from Sanskrit
   múkha (CDIAL 10158), and `mogam`, Telugu's own word, keeps the entry of DEDR.
@@ -129,13 +129,13 @@ rows).
   DSAL's text was looked at on the page.
 - The Telugu script was compared with the roman spelling of every form. The alphabetical order was
   checked, and every cross-reference leads to an article or is decided by hand.
-- All 4,568 pairs with words of CDIAL and all 830 with other source words were read, and so were the 1,630 links to
+- All 4,573 pairs with words of CDIAL and all 850 with other source words were read, and so were the 1,630 links to
   DEDR and DBIA that rest on the fewest shared words (six were wrong), and the words that agree with them in form but
   not in meaning.
-- The links were compared with those of five other sources, and every difference was read. 2,672 loans go to the same
-  headword as in the Kannada dictionary KEED and 50 to another one, 3,735 and 69 in Kittel's Kannada dictionary, 491
+- The links were compared with those of five other sources, and every difference was read. 2,673 loans go to the same
+  headword as in the Kannada dictionary KEED and 50 to another one, 3,811 and 71 in Kittel's Kannada dictionary, 492
   and 37 in the Dravidian lists of data PR 49. Of the words from Persian, Arabic and English that Kittel's dictionary
-  shares (data PR 111), 262 have the same source there, and 14 are other words of like spelling. 633 words go
+  shares (data PR 111), 266 have the same source there, and 14 are other words of like spelling. 633 words go
   to the same entry as in Krishnamurti's Telugu words of farming and 20 to another one, 329 and 9 in Donappa's of
   fishing (data PR 95). In the first two pull requests the comparisons also showed 71 loans and 26 other links that
   had been missed or were wrong. What still differs are words that are only spelled alike, and a few where DEDR goes
@@ -147,7 +147,7 @@ rows).
 - **Brown's dictionary.** C. P. Brown's *Telugu–English Dictionary* of 1903 marks where a word comes from. In 460
   cases its mark contradicts the link here. All were read, and four links changed, such as `keeki` 'peacock' (Sanskrit
   kēkā 'peacock's cry').
-- **Like headwords.** For 802 of the loans CDIAL has other headwords of the same spelling, and each loan was read
+- **Like headwords.** For 800 of the loans CDIAL has other headwords of the same spelling, and each loan was read
   beside them. The 877 loans whose meaning is worded differently were read beside headwords of nearly the same
   spelling as well. Four more stood under the wrong one (`bhṛngam` 'large black bee' under the shrike).
 - **The same test on all dictionaries.** The 70,936 loans from Turner's entries that Jambu then had were compared with
