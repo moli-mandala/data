@@ -7,20 +7,20 @@
 - Compiled rows carrying this unit's citation keys: 189
 - Input rows with checked grammatical evidence: 467
 - Compiled rows with canonical grammatical tags: 189
-- Source keys: jambu2026munda
+- Source keys: claude-opus-5-6, jambu2026munda
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: jambu2026munda; 467 installed records
+- [ ] 1. Establish the source and scope — source keys: claude-opus-5-6, jambu2026munda; 467 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/munda_proto_kherwarian_1968.py, data/other/forms/raw_data/pinnow_munda_1959.py
 - [x] 3. Plan the installed files and identifiers — 467 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 4 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 467}; blank forms 0
 - [x] 6. Parse structured linguistic information — 467 input rows carry checked grammatical evidence; 189 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: data/other/forms/20261231-jambu-munda.yaml; replacement characters in input forms: 0
-- [x] 8. Parse references and provenance — unresolved keys: none
+- [ ] 8. Parse references and provenance — unresolved keys: claude-opus-5-6
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv, data/other/forms/raw_data/20260828-pinnow-munda-audit.csv, source_checklists/installed-record-audit.csv.gz
 - [x] 11. Add focused regression tests — tests: tests/test_kera_mundari_living_installation.py, tests/test_kera_mundari_living_source.py, tests/test_munda.py, tests/test_munda_archive_notes.py, tests/test_munda_batch_2026.py, tests/test_munda_etyma_1985.py, tests/test_munda_proto_kherwarian_1968.py, tests/test_neojambu_etymology_restoration.py, tests/test_pinnow_munda_1959.py, tests/test_source_checklists.py
@@ -32,7 +32,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 - Counts: 467 installed records; 189 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
-- Unresolved cases: none detected.
+- Unresolved cases: references ['claude-opus-5-6'].
 - Transcription: `data/other/forms/20261231-jambu-munda.yaml`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
@@ -58,7 +58,7 @@ completion gates only after the user explicitly requests that refresh.
 
 Before calling an ingest complete, all of these should be true:
 
-- [x] The exact source, edition/version/revision, licence, coverage, and exclusions are recorded.
+- [ ] The exact source, edition/version/revision, licence, coverage, and exclusions are recorded.
 - [x] A reproducible importer exists under `data/other/forms/raw_data/` (or the appropriate
       established source directory).
 - [x] The importer preserves stable upstream/local entry keys and exact page/item provenance.
@@ -75,7 +75,7 @@ Before calling an ingest complete, all of these should be true:
       etymological information has been structured wherever the model supports it.
 - [x] The source has an explicit sound-profile route (or a documented, tested reason no conversion
       is needed), with complete input-symbol coverage and difficult mappings reviewed.
-- [x] Every cited key has a correct BibTeX record, formatted reference metadata, provenance, and
+- [ ] Every cited key has a correct BibTeX record, formatted reference metadata, provenance, and
       OCR/editor attribution.
 - [x] Etymological links reproduce source claims and are conservative: ambiguous or unsupported
       matches remain unlinked and visible in the audit.
@@ -118,23 +118,23 @@ These defaults are intentional and apply unless a source-specific review records
 
 ## 1. Establish the source and scope
 
-- [x] Identify the bibliographically canonical source.
+- [ ] Identify the bibliographically canonical source.
   - Compare a PDF, website, API, repository, and later edition instead of assuming they are
     identical. Prefer the richer/newer authoritative representation when appropriate, as with the
     live Kullui API, and document the choice.
   - For an online dataset, pin a release tag, DOI, commit, snapshot revision, or dated export.
   - Record the source URL/DOI/handle and the date or version represented by the import.
-- [x] Confirm that the source can be redistributed or that the extracted facts can be included.
+- [ ] Confirm that the source can be redistributed or that the extracted facts can be included.
   Record the licence when known.
-- [x] Define the exact included portion.
+- [ ] Define the exact included portion.
   - Pages, chapters, appendices, database version, tables, target lects, and source-record count.
   - Explicit exclusions: control languages, supplements, indexes, bibliography/footer material,
     duplicate scans, illegible blank entries, or source types outside the task.
-- [x] Decide whether this is a new canonical source or a supplement/replacement for an existing
+- [ ] Decide whether this is a new canonical source or a supplement/replacement for an existing
   ingest. Check for overlapping editions, duplicated wordlists, and prior hand-entered rows.
-- [x] Write down expected source units before parsing: articles, numbered entries, rows, concepts,
+- [ ] Write down expected source units before parsing: articles, numbered entries, rows, concepts,
   lects, pages, or columns. These become completeness assertions.
-- [x] Decide what the source actually claims:
+- [ ] Decide what the source actually claims:
   - lexical attestations only;
   - inherited cognacy;
   - borrowing/donor relations;
@@ -345,7 +345,7 @@ the row `marked borrowing`.
 
 ## 8. Parse references and provenance
 
-- [x] Add a complete entry to `cldf/sources.bib`. Prefer stable DOI/handle/release URLs and include:
+- [ ] Add a complete entry to `cldf/sources.bib`. Prefer stable DOI/handle/release URLs and include:
   - author/editor, title, year, and publication metadata;
   - URL/DOI;
   - version/revision and licence when applicable;
@@ -353,20 +353,20 @@ the row `marked borrowing`.
   - `provenance` listing installed CSV and audit paths;
   - `jambu_editor` credit;
   - `ocr = {Yes}` when OCR contributed to the installed transcription.
-- [x] Give auxiliary works their own bibliography keys when the source cites them (for example a
+- [ ] Give auxiliary works their own bibliography keys when the source cites them (for example a
   dictionary, field notes, TGT, PB, CDIAL, or DEDR); do not leave their abbreviations in glosses.
-- [x] Use CLDF locators in every row when the source provides them:
+- [ ] Use CLDF locators in every row when the source provides them:
   - `source-id[p. 42]`
   - `source-id[p. 42, col. 2, entry 17]`
   - `source-id[form X, concept Y]`
   - `source-id[revision N, row X]`
-- [x] Separate multiple citations with `;`. Preserve the source's printed page as the primary
+- [ ] Separate multiple citations with `;`. Preserve the source's printed page as the primary
   locator; include PDF page only in the audit when useful for reproduction.
-- [x] Resolve citation abbreviations and volume/page/item text into structured locators rather
+- [ ] Resolve citation abbreviations and volume/page/item text into structured locators rather
   than leaving the locator in Notes.
-- [x] Run `make_refs.py` (included in `make all`) and check the source in
+- [ ] Run `make_refs.py` (included in `make all`) and check the source in
   `cldf/references.csv`: formatted citation, inclusion status, provenance, editor, and OCR flag.
-- [x] Verify that every used citation key resolves and that no placeholder reference was created
+- [ ] Verify that every used citation key resolves and that no placeholder reference was created
   because of a typo or missing BibTeX record.
 
 ## 9. Model etymology and graph relations conservatively
