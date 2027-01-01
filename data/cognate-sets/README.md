@@ -69,12 +69,12 @@ for each version, and its key is the name of the model: `claude-opus-5-6` for Cl
 |---|---|
 | the dictionary itself says it | the dictionary alone: `CDIAL[13917]` |
 | Claude worked it out, and a published work supports it | the work with its page, then the version: `CDIAL[13917];claude-opus-5-6` |
-| Claude worked it out with the sound laws of `data/reconstructions/` | `jambu2026munda;claude-opus-5-6` |
+| Claude worked it out with the sound laws of `data/reconstructions/` | `jambu2026munda`, whose entry in `cldf/sources.bib` names the version. A later version adds its own key |
 | Claude worked it out from the words alone | `claude-opus-5-6` |
 
 A link that stands in the file of a source itself (`Parameter_ID`, `Variant_Of_Key`, `Borrowed_From_Key`, `Derivation_Parent_Keys`)
 names the version in the 16th column of its row, `Link_Source`, in the same form. An empty one says nothing about who made the link.
 
 Claude finds its version in its own instructions, never by guessing. In older rows the version comes from the commit that added them,
-and `claude-unknown` stands where the commit does not say it. `jambu_editor` in `cldf/sources.bib` and `editor` in the settings of a
+and where the commit names none, the row stays as it was. `jambu_editor` in `cldf/sources.bib` and `editor` in the settings of a
 source name the version, too: `Aryaman Arora and Claude Opus 5.6`.

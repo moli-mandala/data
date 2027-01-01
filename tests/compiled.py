@@ -50,12 +50,23 @@ def links_of(form_id):
 @lru_cache(maxsize=1)
 def _in_own_sets():
     """Words of the cognate sets that Jambu made itself: data/cognate-sets. A file that the tables do not know yet is left out."""
-    words = []
-    for path in sorted((DATA / "data/cognate-sets").glob("*-words.csv")):
-        batch = list(_read(path))
-        if any(row["Etymon_ID"] == link["Parent_ID"] for row in batch for link in links_of(row["Form_ID"])):
-            words += batch
-    return words
+    batches = [list(_read(path)) for path in sorted((DATA / "data/cognate-sets").glob("*-words.csv"))]
+    words = {row["Form_ID"] for batch in batches for row in batch}
+    built = {(row["Child_ID"], row["Parent_ID"]) for row in _read("cldf/edges.csv") if row["Child_ID"] in words}
+    return [row for batch in batches if any((word["Form_ID"], word["Etymon_ID"]) in built for word in batch) for row in batch]
+
+
+@lru_cache(maxsize=1)
+def _own_set_links():
+    links = defaultdict(set)
+    for row in _in_own_sets():
+        links[row["Form_ID"]].add((row["Kind"], row["Etymon_ID"]))
+    return links
+
+
+def own_set_links(form_id):
+    """The (kind, parent) pairs that a word of a dictionary has from Jambu's own cognate sets and not from the dictionary."""
+    return _own_set_links().get(form_id, set())
 
 
 @lru_cache(maxsize=1)

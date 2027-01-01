@@ -10,9 +10,9 @@ permissions:
   contents: read
 
 jobs:
-  # forms.csv, alignments.csv and form-identities.csv are some 800 MB in Git LFS, and GitHub's
-  # free plan has 10 GB of LFS downloads a month. This job downloads them only when one of them has
-  # changed, and before the tests start: otherwise every part of the tests would do it for itself.
+  # The largest tables are in Git LFS (.gitattributes), and GitHub's free plan has 10 GB of LFS
+  # downloads a month. This job downloads them only when one of them has changed, and before the tests
+  # start: otherwise every part of the tests would do it for itself.
   large-files:
     name: Large files
     runs-on: ubuntu-latest

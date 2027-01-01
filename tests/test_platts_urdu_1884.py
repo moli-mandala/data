@@ -17,7 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import form_ids
+from compiled import form_ids, own_set_links
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -1315,6 +1315,6 @@ def test_every_link_survives_the_build(compiled):
         parts, found = parents(line), edges[idents[name]]
         relation = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else {
             ("derived" if len(parts) == 1 else "component", idents[part]) for part in parts}
-        older = {(kind, parent) for parent, kind in own_links(name)}
+        older = {(kind, parent) for parent, kind in own_links(name)} | own_set_links(idents[name])
         # a link that somebody has added to the sidecar since comes into the tables with the next build
         assert found == relation | older or found == relation and name not in linked_here or relation and found == older, name
