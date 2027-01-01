@@ -243,6 +243,21 @@ def strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
+def link_sources(forms):
+    """Who made the links that a row of a source file has, {form ID: its Link_Source}.
+
+    A second form in the same cell hangs on the first because the source lists the two together. That link is the
+    source's own, so the column says nothing about it unless the row also names the word that its forms hang on.
+    """
+    return {
+        row["ID"]: row["Link_Source"] for row in forms
+        if row.get("Link_Source") and not (
+            row.get("Variant_Of") and row["Parameter_ID"]
+            and not row.get("Variant_Of_Key") and not row.get("Borrowed_From_Key")
+        )
+    }
+
+
 def lending_language(info):
     """The label before the arrow: H in "H →", Kaf in "Pre-IA. <i>*ċvitra</i>- &gt; Kaf. <i>c̣</i>- → Ind. …"."""
     labels = re.sub(r"<i>.*?</i>-?", " ", info.partition("→")[0]).split()
@@ -1309,7 +1324,9 @@ def main():
     combined_deriv = [tuple(e) for e in existing] + list(added)
 
     all_rows = etyma_rows + reflex_rows + ext_entry_rows
-    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv, formed=derived_words)
+    edge_rows, edge_status, edge_stats = build_edges(
+        all_rows, combined_deriv, formed=derived_words, link_sources=link_sources(forms)
+    )
     write_edges(edge_rows)
 
     def serialize(row):

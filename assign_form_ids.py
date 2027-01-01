@@ -686,7 +686,9 @@ def apply_assignments(
 ) -> int:
     """Patch the curated overlay into cldf/edges.csv (rank-1 upserts replace the accepted
     etymology; rank≥2 upserts add hypotheses; rejected rows delete generated non-primary edges).
-    A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form."""
+    A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form.
+    A row that only repeats the accepted link of a source file says who made it, unless the file
+    does so itself (Link_Source)."""
     fields, edges = read_rows(edges_path)
     if not fields:
         raise ValueError(f"{edges_path} missing — run unify_cldf.py first")
@@ -737,7 +739,7 @@ def apply_assignments(
                 ))
                 changed += 1
             else:
-                values = dict(Source=assignment.get("Source", ""),
+                values = dict(Source=match.get("Source") or assignment.get("Source", ""),
                               Note=assignment.get("Notes", ""))
                 if any(match.get(k, "") != v for k, v in values.items()):
                     match.update(values)
@@ -755,6 +757,9 @@ def apply_assignments(
                         Parent_ID=etymon_id, Kind=kind,
                         Source=assignment.get("Source", ""), Note="",
                     )
+                    changed += 1
+                elif assignment.get("Source") and not existing.get("Source"):
+                    existing["Source"] = assignment["Source"]
                     changed += 1
             else:
                 edge = dict(

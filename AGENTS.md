@@ -193,6 +193,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
   generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
   ("prob. < IA") and tags the child `uncertain`.
+- `Source` in `edges.csv` says who made a link. A link in a source CSV takes it from `Link_Source`, the optional 16th
+  column of the row, a sidecar link from its own `Source`. A sidecar row that repeats a link of the CSV only fills an
+  empty one. Empty says nothing about who made the link. In new files, give a `Link_Source` to every link that the
+  source itself does not state (`data/other/forms/README.md`).
 - `make_cldf.py` merge-joins are **order-deterministic** (dict.fromkeys) — set-based joins
   once re-minted ~650 durable f_ ids per rebuild; `reconcile_form_ids.py` repaired the
   historic drift once and is a no-op on current builds.

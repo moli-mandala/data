@@ -61,12 +61,12 @@ class SourceForm:
 
 
 def read_rich_rows(path: Path) -> list[SourceForm]:
-    """Read Jambu's headerless fifteen-column rich import format."""
+    """Read Jambu's headerless rich import format: fifteen columns, and a sixteenth for who made a link."""
     rows = []
     with path.open(encoding="utf-8", newline="") as stream:
         for raw in csv.reader(stream):
-            if len(raw) != 15:
-                raise ValueError(f"{path}: expected 15 columns, found {len(raw)}")
+            if len(raw) not in (15, 16):
+                raise ValueError(f"{path}: expected 15 or 16 columns, found {len(raw)}")
             rows.append(SourceForm(raw[0], raw[2], raw[3], raw[10], raw[11], raw[14], raw[7]))
     return rows
 
