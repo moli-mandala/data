@@ -128,11 +128,14 @@ A word that turns out to be a loan is better marked as one in the dictionary its
 
 ## Old forms of single words
 
-A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. What descends from another form is
-tested from that one. Mostly the site finds it by itself from the ending of the later word: Hindi *calnā* from *calanaka-*,
-Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle *naṣṭa-* beside
-*náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word is tested from this
-form and no other.
+A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. A modern verb stands there in the
+infinitive, which goes back to a noun made from the old verb. The site runs the laws on both, *cálati* > Hindi *cale* and
+*calanaka-* > *calnā*. The verb is regular if one of them comes out, because either may have taken its stem from the other.
+
+What descends from another form is tested from that one. Mostly the site finds it by itself from the ending of the later
+word, as Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle
+*naṣṭa-* beside *náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word
+is tested from this form and no other.
 
 | column | what |
 |---|---|
