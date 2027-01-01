@@ -11,7 +11,8 @@ which language that was done. They are given last, to entries that hang on nothi
 A part often has the spelling of several entries (ಕಾಲ "time", "black"). ``parts.tsv`` says which one is meant, in one word or,
 if the column Word is empty, usually; without a line for it a part goes to the entry with the number that the book prints, or to
 the only word of this spelling, or to the only one among the loans. A word with a part that no entry fits still hangs on its
-other parts, unless only a prefix is left.
+other parts, unless only a prefix is left. A line for a word that ``model.py`` has linked to its parts, which it does with native
+words and those in a Kannada suffix (ಬಡಿಗೆ-ಕಾಱ "a staff bearer"), corrects that link or takes it away.
 """
 
 from __future__ import annotations
@@ -22,8 +23,8 @@ from collections import defaultdict
 from model import Dictionary, Word
 
 VOWEL = re.compile("[aāiīuūeēoō]")
-# Suffixes that the book prints without a hyphen: -vat "possessing", -tara "more", -maya "made of", -mat, -tama "most",
-# -manta, -tas "from", -dāra "having", -giri "office"
+# Suffixes that the book prints without a hyphen: vanta "possessing", tara "more", maya "made of", mat, tama "most", manta,
+# tas "from", dāra "having", giri "office"
 ENDINGS = set("p1453:e55 p735:e4 p1284:e16 p1267:e7 p733:e3 p1280:e43 p743:e16 p829:e30 p577:e32".split())
 # Prefixes: a-, ati, adhi, an-, anu, apa-, api, abhi, ava, ā, ud, upa, kad, kā, kiṁ, ku-, duḥ-, dur-, duś-, duṣ-, dus-, ni,
 # niḥ-, nir-, niś-, niṣ-, nis-, nī-, parā, pari, pra-, prati, -vi, vī, sa, saṁ, sam, su
@@ -48,6 +49,7 @@ class Formation:
                 raise SystemExit(f"parts.tsv: {row['Word'] or 'usually'} {row['Part']}: {row['Entry']} is not {row['Native']}")
             self.chosen[row["Word"], row["Part"], row["Place"]] = row["Entry"]
         self.decided: set[tuple[str, str, str]] = set()          # the lines of parts.tsv that changed a choice
+        self.corrected = {word for word, _, _ in self.chosen}
 
     def check(self) -> None:
         if self.bases:
@@ -56,6 +58,13 @@ class Formation:
             raise SystemExit(f"parts.tsv has lines that change nothing: {idle}")
 
     def link(self, word: Word) -> None:
+        if word.link:
+            if word.reasons[-1][0] == "division" and word.key in self.corrected:
+                before, word.link = word.link, None
+                self._link_to_parts(word)
+                if word.link != before:
+                    self.decided |= {line for line in self.chosen if line[0] == word.key}
+            return
         named = [(reference[0], self.words.resolve(word, *reference[:2])) for reference in word.record.get("from", [])]
         named = [(native, other.key) for native, other in named if other and not other.head]
         if bases := self.bases.pop(word.key, []):

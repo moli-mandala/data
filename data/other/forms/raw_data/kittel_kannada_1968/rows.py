@@ -126,7 +126,7 @@ class Rows:
             for compound in self.words.compounds[word.key]:
                 self._link_repeated(compound)
         for word in self.words.words:
-            if not word.link and word.key not in LETTERS | SYLLABLES:
+            if word.key not in LETTERS | SYLLABLES:
                 self.formation.link(word)
         self.formation.check()
         for word in self.words.words:
