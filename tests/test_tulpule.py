@@ -1,7 +1,10 @@
 import csv
 import importlib.util
+import re
 import sys
 from pathlib import Path
+
+import link_refs
 
 
 ROOT = Path(__file__).parents[1]
@@ -92,3 +95,17 @@ def test_generated_snapshot_is_source_tagged_and_linked_when_present():
     assert all(row[7].startswith("tulpule1999[p. ") for row in rows)
     assert all(row[10].startswith("tulpule:p") for row in rows)
     assert len({row[10] for row in rows}) == len(rows)
+
+
+def test_root_links_lead_to_the_root_that_the_dictionary_names():
+    # r1, r2 … is the alphabetical list of the roots in Turner's entries, so a root that is corrected there
+    # moves the numbers behind it
+    with (ROOT / "data/cdial/params.csv").open(encoding="utf-8", newline="") as stream:
+        entries = [{"ID": row[0], "Description": row[3]} for row in csv.reader(stream)]
+    roots = {row["ID"]: row["Name"] for row in link_refs.extract_roots(entries)[0]}
+    with (ROOT / "data/other/forms/20260810-tulpule-old-marathi.csv").open(encoding="utf-8", newline="") as stream:
+        linked = [row for row in csv.reader(stream) if re.fullmatch(r"r\d+", row[1])]
+    assert len(linked) == 710
+    for row in linked:
+        text = row[9].replace("ṃ", "ṁ").replace("√suc", "√śuc")
+        assert roots[row[1]].strip("√¹²³⁴⁵") in re.findall(r"√\s*([^\s/;,()?-]+)", text), row[:3]

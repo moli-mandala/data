@@ -118,7 +118,6 @@ abbrevs = {
     "Kho": "Khowār (Dard.)",
     "Khot": "Khotanese (Iranian)",
     "kiś": "See kash",
-    "kiũth": "Kiũthalī dialect of West Pahāṛī",
     "Kmd": "or Kamd. Kāmdeshi (Kaf.), Kāmdesh dialect of Kati",
     "kṇḍ": "Kaṇḍak dialect of Pashai",
     "kng": "See kgr",
@@ -126,7 +125,7 @@ abbrevs = {
     "Koh": "Kohistānī (Dard.)",
     "koh": "Kohistānī dialect of Shina",
     "Kol": "Kōlāmī (Dravidian)",
-    "kōl": "Kōlā dialect of Shina",
+    "kōl": "Kōlā dialect of Shina",
     "kq": "Kauśāmbī (Queen's Edict) Inscription of Aśoka",
     "Kt": "Kati or Katei (Kaf.)",
     "kṭg": "Kotgarhi dialect of West Pahāṛī",
@@ -329,4 +328,17 @@ abbrevs = {
     "Kinnauri": "Kanauri",
     "Lar": "Iranian dialect of Lar in South Persia",
     "mu": "Muṇḍāri"
+}
+
+# Labels that the text spells in another way: parts of a language's area (WH. is western Hindi, Wkc.
+# western Kocī), names written out and slips
+spellings = {
+    "EAw": "Aw", "awān": "awāṇ", "awāṅ": "awāṇ", "Aš": "Aś", "EAś": "Aś", "EB": "B", "bhaḍ": "bhad",
+    "bhid": "bhiḍ", "EBi": "Bi", "NBi": "Bi", "SBi": "Bi", "SEBi": "Bi", "WBi": "Bi", "Braj": "Brj",
+    "braj": "Brj", "bāng": "bāṅg", "dhau": "dh", "Eeur": "eur", "Gauro": "Gau", "Gamb": "Gmb", "EH": "H",
+    "WH": "H", "NKal": "Kal", "Wkc": "kc", "WKt": "Kt", "NKu": "Ku", "kur": "kuṛ", "kol": "kōl", "Kṭg": "kṭg",
+    "WMarw": "Marw", "Mālvī": "Māl", "WN": "N", "Nin̓g": "Niṅg", "OMārw": "OMarw", "Oṛ": "Or", "CP": "P",
+    "EP": "P", "WP": "P", "NWPaš": "Paš", "Pasš": "Paš", "Paś": "Paš", "ishk": "Paš", "pan": "paṅ",
+    "pan̓": "paṅ", "Pkt": "Pk", "ram": "rām", "NS": "S", "Satlaj": "sat", "Śi": "Si", "Savi": "Sv",
+    "uz": "uzb", "Yaghn": "Yghn", "kocī": "kc", "kōlā": "kōl", "bulg": "bul",
 }

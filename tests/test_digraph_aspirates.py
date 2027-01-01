@@ -141,12 +141,12 @@ def test_no_ascii_stop_digraph_survives_conversion(stem, key):
 
 
 def test_cdial_placeholder_vowel_and_markup():
-    # DSAL prints "n/a" for a glyph it could not encode; Turner's own notes show its vowel is ε
-    # (kṭg. nhn/aṇõ: "ε fr. intr. nhn/aṇõ"; bn/a, obl. bέa 'wedding')
-    assert convert("cdial", "gn/arɔ") == "gɛrɔ"
-    assert convert("cdial", "bn/aṇ") == "bɛṇ"
-    assert convert("cdial", "tī́ thn/ar") == "tī́ tʰɛr"
-    assert convert("cdial", "am<superscript>ŕ</superscript>n/aŕə") == "amʳ̆ɛr̆ə"
+    # DSAL has "n/a" for ε̄́, a letter it could not encode (Gaw. khn/aṛī is khε̄́ṛī in the book, page 207);
+    # parse.py writes the letter, so no word reaches the table with "n/a"
+    assert convert("cdial", "gε̄́rɔ") == "gɛ̄́rɔ"
+    assert convert("cdial", "bε̄́ṇ") == "bɛ̄́ṇ"
+    assert convert("cdial", "tī́ thε̄́r") == "tī́ tʰɛ̄́r"
+    assert convert("cdial", "am<superscript>ŕ</superscript>ε̄́ŕə") == "amʳ̆ɛ̄́r̆ə"
     assert convert("cdial", "z<smallcaps>ã</smallcaps>r") == "zãr"
     # superscripts are transitional glides, kept as modifier letters
     assert convert("cdial", "kagŕä<superscript>ŕ</superscript>") == "kagr̆æʳ̆"

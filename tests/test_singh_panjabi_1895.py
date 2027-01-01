@@ -291,7 +291,7 @@ def test_links_are_those_of_the_table():
             assert [link["Rank"] for link in lines] == [str(n) for n in range(1, len(lines) + 1)]
         linked += bool(parents)
         assert not {parent.split("-")[0] for parent in parents} & merged, line          # those pages only redirect
-    assert not in_sidecar and linked == 6373
+    assert not in_sidecar and linked == 6371
     # Every link says what it rests on, and names the entries of CDIAL that were considered and left out.
     assert all(line["rule"] for line in headword.values())
     assert headword["1.1"]["parents"] == "" and "13276 ā" in headword["1.1"]["considered"]

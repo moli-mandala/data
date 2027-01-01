@@ -515,6 +515,39 @@ def antecedent_gloss(gloss):
 
 
 DITTO = re.compile(r"\bdo\.(?!\w)")
+_SIZE = r"(?:very )?(?:small(?:er)?|larger?|big(?:ger)?|little|tiny|great(?:er)?|long(?:er)?|short(?:er)?)\s+"
+
+
+def write_out_idem(gloss, last, ditto_base):
+    """Write out ``id.`` or ``do.`` in one gloss.
+
+    ``last`` is the gloss before it and ``ditto_base`` the last one that had no ``do.``.
+    Returns the gloss and these two for the next one.
+    """
+    match = IDEM.match(gloss)
+    if match:
+        if last:
+            rest = gloss[match.end():]
+            if rest and not rest[0] in ",;. ":
+                rest = " " + rest
+            antecedent = antecedent_gloss(last)
+            # ``id., X`` following ``id., X`` repeats the same addition; do not stack it
+            if rest.strip(" ,;.") and antecedent.endswith(rest.strip(" ,;.")):
+                rest = ""
+            gloss = last = (antecedent + rest).strip()
+        return gloss, last, ditto_base
+    if DITTO.search(gloss):
+        if ditto_base:
+            # ``small do.`` = "small <preceding noun>"; substitute the antecedent's head
+            # sense. Consecutive ``small do.`` rows all refer to the same base.
+            head_sense = re.split(r"[;,]", antecedent_gloss(ditto_base), maxsplit=1)[0].strip()
+            # ``'large cowry', 'small do.'`` is a small cowry
+            if re.search(_SIZE + r"do\.", gloss):
+                head_sense = re.sub(r"^(?:an? |the )?" + _SIZE, "", head_sense)
+            gloss = DITTO.sub(head_sense, gloss)
+    elif gloss.strip():
+        ditto_base = gloss
+    return gloss, gloss if gloss.strip() else last, ditto_base
 
 
 def resolve_idem(rows, previous=""):
@@ -526,33 +559,9 @@ def resolve_idem(rows, previous=""):
     gloss of the preceding section so an ``id.`` opening a section still resolves.
     Returns the last resolved gloss for the caller to carry forward.
     """
-    last = previous
-    ditto_base = previous  # last gloss not itself produced by a ``do.`` substitution
+    last = ditto_base = previous
     for row in rows:
-        gloss = row[3]
-        match = IDEM.match(gloss)
-        if match:
-            if last:
-                rest = gloss[match.end():]
-                if rest and not rest[0] in ",;. ":
-                    rest = " " + rest
-                antecedent = antecedent_gloss(last)
-                # ``id., X`` following ``id., X`` repeats the same addition; do not stack it
-                if rest.strip(" ,;.") and antecedent.endswith(rest.strip(" ,;.")):
-                    rest = ""
-                row[3] = (antecedent + rest).strip()
-                last = row[3]
-            continue
-        if DITTO.search(gloss):
-            if ditto_base:
-                # ``small do.`` = "small <preceding noun>"; substitute the antecedent's head
-                # sense. Consecutive ``small do.`` rows all refer to the same base.
-                head_sense = re.split(r"[;,]", antecedent_gloss(ditto_base), 1)[0].strip()
-                row[3] = gloss = DITTO.sub(head_sense, gloss)
-        elif gloss.strip():
-            ditto_base = gloss
-        if gloss.strip():
-            last = gloss
+        row[3], last, ditto_base = write_out_idem(row[3], last, ditto_base)
     return last
 
 
