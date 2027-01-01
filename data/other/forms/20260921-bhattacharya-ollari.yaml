@@ -14,7 +14,7 @@ defaults:
 sources:
   bhattacharya1957ollari:
     identity:
-      dedupe_by_meaning: village
+      dedupe_by_entry_key: true
     forms:
       split_alternates: false
     reference:
