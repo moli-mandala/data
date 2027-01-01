@@ -1368,6 +1368,59 @@ CORE_REVIEW_FILES["20261231-pts-pali"] = {
                 "Etymological/comparative source"],
 }
 
+# The sources on the languages of Sindh and Kutch: one importer each on shared helpers, one test file.
+CORE_REVIEW_FILES.update({
+    f"20261231-{name}": {
+        "importers": [f"data/other/forms/raw_data/{package}/import_source.py",
+                      *(f"data/other/forms/raw_data/sindh_batch_2026/{helper}.py"
+                        for helper in ("sindh_sources", *helpers))],
+        "audits": [f"data/other/forms/raw_data/{package}/{file}" for file in (
+            f"{name}-audit.jsonl", "links.csv", f"{name}-manifest.json", f"{name}-sample.json")],
+        "tests": ["tests/test_sindh_batch_2026.py"],
+        "profiles": [f"conversion/{profile}.txt" for profile in profiles],
+        "addenda": [*addenda, "Etymological/comparative source"],
+    }
+    for name, package, helpers, profiles, addenda in (
+        ("grainger-sind", "grainger_sind_1980", (), ("grainger-sind", "grainger-sind-length"),
+         ("Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("grierson-sindhi", "grierson_sindhi_1919", ("survey_list",), ("grierson-sindhi-1919", "grierson-lsi"),
+         ("Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("grierson-odki", "grierson_odki_1922", ("survey_list",), ("grierson-lsi",),
+         ("Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("amin-lasi", "amin_lasi_2021", (), ("amin-lasi",), ("Survey wordlists or comparative tables",)),
+        ("memoni-living", "memoni_living_2026", (), ("memoni-living",),
+         ("Dictionary or glossary", "Website/API or external CLDF")),
+        ("neela-halai", "neela_halai_1977", ("thesis",), ("neela-halai",),
+         ("Dictionary or glossary", "OCR-heavy source")),
+        ("rohra-kachi", "rohra_kachi_1966", ("thesis",), ("rohra-kachi",),
+         ("Dictionary or glossary", "OCR-heavy source")),
+        ("jahdhami-oman", "jahdhami_oman_2017", (), ("jahdhami-oman",),
+         ("Survey wordlists or comparative tables",)),
+        ("baloch-jatki", "baloch_jatki_1990", (), ("baloch-jatki",),
+         ("Survey wordlists or comparative tables", "OCR-heavy source")),
+    )
+})
+
+CORE_REVIEW_FILES["20270101-ial-swadesh"] = {
+    "importers": ["data/other/forms/raw_data/ial_swadesh_2026/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/ial_swadesh_2026/{file}" for file in (
+        "ial-swadesh-audit.jsonl", "words.tsv", "readings.tsv", "links.csv", "ial-swadesh-manifest.json",
+        "ial-swadesh-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/ial-swadesh.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20230306-wadiyara"] = {
+    "importers": ["data/other/forms/raw_data/wadiyara.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": ["data/other/forms/raw_data/wadiyara_wordlist.csv", "data/other/forms/raw_data/wadiyara_origins.csv"],
+    "tests": ["tests/test_zubair_2016.py"],
+    "profiles": ["conversion/wadiyara.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
         "import_source", "extract", "tamil", "parse", "origin", "book", "senses", "english", "wording",

@@ -1687,6 +1687,47 @@ words have an origin; `Origin_By` in `words.csv` says whether the dictionary nam
 Regenerate with `make ingest SOURCE=20220913-kholosi`. See the
 [package notes](data/other/forms/raw_data/kholosi_2026/README.md).
 
+### Nine sources on the languages of Sindh and Kutch (31 December 2026)
+
+These lists were added to compare Kholosi with its possible relatives, 8,808 rows in all. Each package in
+`data/other/forms/raw_data/` has a README with the edition, the licence, what was left out and the rebuild
+command, an audit with one line for every source record, and a 20-row sample that was compared with the print.
+All but the Memoni dictionary were typed from page images. The importers share
+`sindh_batch_2026/sindh_sources.py`.
+
+| Package | Source | Languages | Rows |
+|---|---|---|---:|
+| `neela_halai_1977` | Neela 1977, thesis on the speech of the Halai Bhatia | Kachchhi of Jamnagar | 2,807 |
+| `grainger_sind_1980` | Grainger and Grainger 1980, survey of the languages of Sindh | Sindhi, Siraiki, Dhatki, Marwari, Gujarati, Kachi, Parkari and Wadiyara Koli, Odki, Bagri, Vaghri, Sansi, Balochi, Brahui | 2,350 |
+| `rohra_kachi_1966` | Rohra 1966, *Descriptive analysis of Kachi* | Kachchhi of Mandvi | 1,414 |
+| `grierson_sindhi_1919` | *Linguistic Survey of India* VIII.1 | Lasi, Sindhi (with Lari), Kachchhi, Khetrani | 1,243 |
+| `memoni_living_2026` | *Memoni Living Dictionary*, snapshot of 2026-12-31 | Memoni | 486 |
+| `grierson_odki_1922` | *Linguistic Survey of India* XI | Odki of Kutch | 236 |
+| `baloch_jatki_1990` | Baloch 1990, *History of the Sindhi language and literature* | Jatki of Sindh | 131 |
+| `amin_lasi_2021` | Amin and Ali 2021 | Lasi | 107 |
+| `jahdhami_oman_2017` | Al Jahdhami 2017, the words that `20220913-zadjali.csv` lacks | Zadjali | 34 |
+
+The sources give no origins. `links.csv` in each package holds those assigned here, each with the word of
+Turner's *Comparative Dictionary* that shows it: 5,805 words are inherited and 1,664 are loans, mostly from
+Sanskrit, Persian, Arabic and Gujarati. 1,216 words have no origin yet. The importers write the links into the rows, so a
+correction belongs in `links.csv`, not in a sidecar. See the
+[review](source_checklists/20261231-sindh-batch.md) for the method, the checks and what is open.
+
+### The IAL Trust's word lists, and origins for the Wadiyari list (1 January 2027)
+
+`ial_swadesh_2026` holds the *Swadesh Word List* of the IAL Trust in Karachi: 207 everyday meanings in Aer, Dhatki, Odki,
+Sindhi, Siraiki, Punjabi, Southern Balochi, Kachi, Parkari and Tharadari Koli and two kinds of Marwari, 2,820 rows. Aer is
+new in Jambu. The page gives each word in its own script and in phonetic letters, by two hands, so each checks the other;
+`readings.tsv` lists the 413 cells that are not read straight from it. 2,045 words are inherited, 399 are loans and 338 have
+no origin yet.
+
+Zubair's list of Wadiyara Koli (2016; 1,650 meanings, three speakers) has been in Jambu since 2023, and 146 of its rows had an
+origin. `raw_data/wadiyara_origins.csv` now holds the word class and the origin of each word: of 2,639 rows 1,280 are
+inherited and 387 are loans. Words of one spelling but different origin, such as *ɓīz* 'seed' and *ɓīz* 'new moon', are
+now words of their own. In both files the origins are read from a table by the importer, so a correction belongs there and
+not in a sidecar; only the 57 older links of the Wadiyari sidecar stay where they were. See the
+[review](source_checklists/20270101-sindh-second-batch.md).
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on
