@@ -106,8 +106,9 @@ def joined_words(rows):
 
     alike = defaultdict(list)
     for row in rows:
-        village = tuple(tag for tag in row["Tags"].split() if tag.startswith("dialect:"))
-        alike[row["Language_ID"], village, letters(row["Form"]), letters(row["Gloss"])].append(row["ID"])
+        language, tags, form, gloss = (row.get(key, "") for key in ("Language_ID", "Tags", "Form", "Gloss"))
+        village = tuple(tag for tag in tags.split() if tag.startswith("dialect:"))
+        alike[language, village, letters(form), letters(gloss)].append(row["ID"])
     repeated = {word for words in alike.values() for word in words
                 if not curated_links(word) and any(map(curated_links, words))}
     return repeated | retired_words()
