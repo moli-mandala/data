@@ -1,15 +1,15 @@
 # Where the Burushaski words belong
 
 Two reviewed tables say to which word of Berger's dictionary (1998) a word of the other Burushaski sources
-belongs, what Berger's own compounds and derived words are made of, and where his loanwords come from.
+belongs, what the compounds and derived words of that dictionary are made of, and where its loanwords come from.
 `build_links.py` writes them into the etymology files of the seven sources
 (`data/other/forms/etymologies/`) and stops when a word no longer has the form or meaning that the table
 gives.
 
     python3 data/other/forms/raw_data/burushaski_links_2026/build_links.py --install
 
-Berger comes first because he has the most words, marks the dialects and gives most of the remarks on
-origin. Until the end of 2026 a word such as *buá* ‘cow’ stood in Jambu once for each source, without a link
+Berger's dictionary comes first because it has the most words, marks the dialects and has most of the remarks
+on origin. Until the end of 2026 a word such as *buá* ‘cow’ stood in Jambu once for each source, without a link
 between the five.
 
 ## `words.tsv`: 5,416 words
@@ -22,7 +22,7 @@ between the five.
 | Hindu Kush lists (Liljegren) | 203 | 28 | 155 |
 | Linguistic Survey of India (Grierson) | 122 | 6 | 53 |
 | Bashir 2023, sources of Khowar words | 5 | – | – |
-| Berger himself | – | 305 | 139 |
+| Berger's own words | – | 305 | 139 |
 
 | Column | Content |
 |---|---|
@@ -34,14 +34,14 @@ between the five.
 
 **How it was made.** A program listed for each word the words of Berger's that are near it in form and
 meaning, and Claude chose among them line by line. Words from Yasin lead to the Yasin form that Berger
-cites, where he cites one. Yoshioka's headwords are bare roots, so they were compared without prefixes.
+cites, where there is one. Yoshioka's headwords are bare roots, so they were compared without prefixes.
 A word has no line when Berger lacks it. Those are mostly recent loans from Urdu and English and names of
 places.
 
-**Berger's own words.** He analyses 365 words as *a + b* and derives some 180 more from one other word. A
-part that is a word of its own leads there; where he has homonyms, his small number in the second text
+**Berger's own words.** The dictionary analyses 365 words as *a + b* and derives some 180 more from one other word. A
+part that is a word of its own leads there; where there are homonyms, the small number in the second text
 layer of the scan decides (*haġurċáp* ‘gusset under the armpit’ is *haġúr* ‘horse’ with *sap* ‘hoof’ and not
-*sap* ‘feather grass’). Endings such as *-kuṣ* and parts that he marks with `?` or cannot name have no link:
+*sap* ‘feather grass’). Endings such as *-kuṣ* and parts that it marks with `?` or leaves open have no link:
 *lúgbar* ‘refusing’ leads only to *bar* ‘word’. Words that have a number of Turner's keep that and have no
 line. “Probably = X” and a question mark make a link uncertain; a bare “cf. X” or “belongs with X” makes none.
 
@@ -50,16 +50,16 @@ Before, each of them had been a “Proto-Burushaski” entry of its own.
 
 ## `loans.tsv`: 205 words
 
-Berger names a foreign source for 1,115 of his words. The table has those that are not from Urdu or Hindi, and those
+Berger names a foreign source for 1,115 words. The table has those that are not from Urdu or Hindi, and those
 whose Urdu word Platts's dictionary lacks. 186 lead to a source word, 35 of them to a word
 that Jambu had; the others have a record in `data/other/params/20270101-burushaski-loan-donors.csv`, with a
 meaning only where Berger gives one. 19 have none, and `Note` says why. 57 loans have no line because they
 are formed in Burushaski from another loan and lead to that (*laṅgaríkuṣ* ‘work of a cook’ to *laṅgarí* ‘cook’).
 
-- Where Berger writes “<” or “from”, that language is the source. A language that he only
-  compares is not: Shina and Khowar have many of these words too, and who had them first is often open.
-- Where he names a chain, the word leads to the last language that he names, such as Turkic for *śuqá*
-  ‘choga’ and not Shina, Khowar or Urdu, which he cites before it.
+- Where Berger writes “<” or “from”, that language is the source. A language that is only
+  compared is not: Shina and Khowar have many of these words too, and who had them first is often open.
+- Where the dictionary gives a chain, the word leads to the last language in it, such as Turkic for *śuqá*
+  ‘choga’ and not Shina, Khowar or Urdu, which stand before it.
 
 The Urdu loans, 853 words, are decided too and wait until Platts's dictionary is in Jambu.
 
