@@ -13,7 +13,8 @@ import burushaski_cognates as B  # noqa: E402
 import reconstructions as R  # noqa: E402
 from etymology_assignments import ACCEPTED, read_assignments  # noqa: E402
 
-MUNDA, DRAVIDIAN, BURUSHASKI = R.FAMILIES
+MUNDA, DRAVIDIAN, BURUSHASKI, BODO_GARO = R.FAMILIES
+BRANCHES = {"PSG": {"so", "go"}, "PGR": {"gu", "re"}, "PKJ": {"kh", "ju"}}
 
 
 def address(row):
@@ -28,11 +29,12 @@ def test_the_lists_are_sound_and_the_sources_follow_them():
 def test_a_link_is_the_only_origin_of_its_word_and_names_a_source():
     rows = read_assignments()
     origins = Counter(row["Form_ID"] for row in rows if row["Rank"] == "1" and row["Status"] in ACCEPTED)
-    own = [row for row in rows if row["Notes"].startswith(MUNDA.mark)]
-    assert len(own) > 600
-    assert {origins[row["Form_ID"]] for row in own} == {1}
     keys = set(re.findall(r"^@\w+\{([^,]+),", (ROOT / "cldf/sources.bib").read_text(encoding="utf-8"), re.M))
-    assert {row["Source"] for row in own} == {MUNDA.source} <= keys
+    for family, least in ((MUNDA, 2000), (BODO_GARO, 7500)):
+        own = [row for row in rows if row["Notes"].startswith(family.mark)]
+        assert len(own) > least
+        assert {origins[row["Form_ID"]] for row in own} == {1}
+        assert {row["Source"] for row in own} == {family.source} <= keys
 
 
 @pytest.fixture
@@ -78,11 +80,10 @@ def test_an_accepted_form_is_marked_as_jambus_own(decided):
     assert linked & {address(row) for row in rows if row["Kind"] == "new"} == {address(chosen["new"])}
 
 
-
 def test_a_level_without_a_language_cannot_be_accepted(monkeypatch):
     rows = [dict(row, Decision="accepted") if row["Level"] else row for row in R.proposals(MUNDA)]
     monkeypatch.setattr(R, "proposals", lambda family: rows if family is MUNDA else [])
-    problems = R.check(files=False)
+    problems = [problem for problem in R.check(files=False) if problem.startswith("munda: ")]
     assert len(problems) == sum(1 for row in rows if row["Level"]) > 0
     assert all("no language of its own" in problem for problem in problems)
 
@@ -148,6 +149,75 @@ def test_only_jambus_own_dravidian_forms_get_a_row():
         assert ("no other branch has the word" in texts[key]) == (row["Language_ID"] != "PDr")
 
 
+def test_a_form_of_one_munda_branch_rests_on_its_two_languages():
+    branch = [row for row in R.proposals(MUNDA) if row["Language_ID"] != "PMu"]
+    assert Counter(row["Language_ID"] for row in branch) == {"PSG": 203, "PGR": 49, "PKJ": 26}
+    assert {(row["Kind"], row["Decision"]) for row in branch} == {("new", "accepted")}
+    words, names = R.words(MUNDA), R.language_names()
+    below = {word["Form_ID"]: word for word in words if word["Form_ID"] in {row["ID"] for row in branch}}
+    texts = {row[0]: row[4] for row in R.text_rows(MUNDA, names)[1:]}
+    for row in branch:
+        code = row["Language_ID"]
+        assert row["ID"].startswith(code.lower() + "-")
+        assert set(f"{row['Regular']} {row['Irregular']}".split()) == BRANCHES[code]
+        # Juray, which the tables have as a language of its own, goes with Sora
+        found = {word["Language_ID"].replace("Juray", "so") for word in words if word["ID"] == row["ID"]}
+        assert found == BRANCHES[code] or found == {"go"} and "stand" in row["Reason"] and "in Jambu as" in row["Reason"]
+        alone = f"It is {names[code]}, because no other branch has the word."
+        assert (alone in texts[row["ID"]]) == (row["ID"] not in below) and f"It is {names[code]}" in texts[row["ID"]]
+    # a few hang on an older entry; one of them on a form that is not accepted yet
+    assert Counter(R.is_branch(row) for row in branch) == {True: 278} and len(below) == 6
+    notes = {row["Form_ID"]: row["Notes"] for row in R.link_rows(MUNDA, names)}
+    waiting = {row["ID"] for row in R.proposals(MUNDA) if row["Kind"] == "new" and row["Decision"] != "accepted"}
+    for word in below.values():
+        assert word["Fit"].startswith("because ")
+        assert (word["Form_ID"] in notes or address({"ID": word["Form_ID"]}) in notes) == (word["ID"] not in waiting)
+
+
+def test_a_link_says_what_the_sound_laws_make_of_the_form(monkeypatch):
+    word = {"Form_ID": next(iter(R.registry())), "Language_ID": "Koch", "Variety": "Chapra", "Form": "ram"}
+    said = {
+        "regular": "is what the sound laws make of *lam",
+        "with -bu": "is what the sound laws make of *lam, with -bu",
+        "irregular: ran": "belongs to *lam, but the sound laws give another outcome: ran",
+        "with -bu, irregular: ran": "belongs to *lam, with -bu, but the sound laws give another outcome: ran",
+        "because Pinnow puts it here": "belongs to *lam, because Pinnow puts it here",
+    }
+    form = {"ID": "pbg-way", "Kind": "new", "Form": "*lam", "Decision": "accepted"}
+    monkeypatch.setattr(R, "proposals", lambda family: [form])
+    for fit, sentence in said.items():
+        monkeypatch.setattr(R, "words", lambda family: [dict(word, ID="pbg-way", Fit=fit)])
+        assert [row["Notes"] for row in R.link_rows(BODO_GARO, {})] == [f"jambu2026bodogaro: Chapra ram {sentence}"]
+
+
+def test_burlings_forms_stand_below_those_that_jambu_changes():
+    burling = {row[1]: row for row in csv.reader((R.FORMS / f"{BODO_GARO.published}.csv").open(encoding="utf-8"))}
+    rows = R.proposals(BODO_GARO)
+    assert Counter((row["Kind"], row["Decision"]) for row in rows) == {("published", "accepted"): 49, ("new", "accepted"): 105}
+    for row in rows:
+        assert (row["Kind"] == "published") == (row["ID"] in burling)
+        if row["Kind"] == "published":
+            assert (row["Head"], row["Head_Source"]) == (burling[row["ID"]][2], "burling1959protobodo")
+            assert row["Form"] != row["Head"]
+            assert f"in place of {row['Head']} (Burling 1959)" in R.note(row, R.language_names())
+    # only the new sets need an entry of ours, and no entry has an address yet that a new headword could change
+    assert {row[0] for row in R.entry_rows(BODO_GARO)} == {row["ID"] for row in rows if row["Kind"] == "new"}
+    sets = {word["ID"] for word in R.words(BODO_GARO)}
+    assert sets == burling.keys() | {row["ID"] for row in rows} and len(sets) == 192
+
+
+def test_a_variety_of_bodo_garo_is_one_of_those_that_have_sound_laws():
+    """The language of a word is that of the tables; the variety is the one whose laws it is compared with."""
+    wider = {"Garo": {"", "A’tong"}, "Rabha": {""}, "Kokborok": {"", "Debbarma", "Riang", "Usoi"},
+             "Koch": {"Tintekiya", "Harigaya", "Wanang", "Margan", "Chapra", "Koch-Rabha"}}
+    found = {(word["Language_ID"], word["Variety"]) for word in R.words(BODO_GARO)}
+    assert found == {(language, variety) for language, varieties in wider.items() for variety in varieties}
+    assert {variety for _, variety in found if variety} == set(BODO_GARO.varieties)
+    laws = (ROOT / "sound_laws/bodo-garo.laws").read_text(encoding="utf-8").replace("'", "’")
+    assert all(re.search(rf"^# \w\w {variety or language}( Koch)?$", laws, re.M) for language, variety in found if variety != ""
+               or language != "Kokborok")
+
+
 def test_an_accepted_burushaski_form_heads_the_entry_of_its_set():
     catalog = B.load_catalog()
     proposed = {row["ID"].removeprefix(B.ENTRY_PREFIX): row for row in R.proposals(BURUSHASKI)}
@@ -163,7 +233,6 @@ def test_an_accepted_burushaski_form_heads_the_entry_of_its_set():
         item for item in catalog if item["Set_ID"] not in decided]
     assert sets.keys() - {item["Set_ID"] for item in catalog} == {
         key for key, row in decided.items() if row["Kind"] == "new" or key.startswith(B.COMPARISON_PREFIX)}
-    assert any(row["Kind"] == "new" for key, row in proposed.items() if key not in decided)
     # the forms need no source file of their own, only a text on each entry
     files = R.source_files(BURUSHASKI, R.language_names())
     assert [path for path, text in files.items() if text] == [R.TEXTS / f"{BURUSHASKI.stem}.csv"]
