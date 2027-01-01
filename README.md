@@ -1475,6 +1475,9 @@ words that Rau 2019 cites from Peterson, the archive, Campbell and Bhaduri; they
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
+The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
+[a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026).
+
 `data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
 from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
 and Munda 1968, and `sets.tsv`, which says what each of its 1,184 sets stands for in Jambu: a
@@ -2046,6 +2049,29 @@ one, so that the two sources write the same word alike; 66 of his words changed 
 Rebuild with `make ingest SOURCE=20261231-grierson-kashmiri`. See the
 [source package](data/other/forms/raw_data/grierson_kashmiri_1932/README.md) and
 [review](source_checklists/20261231-grierson-kashmiri-review.md).
+
+## The Odisha government's dictionaries of its tribal languages (31 December 2026)
+
+`data/other/forms/20261231-odia-tribal.csv` has twenty small dictionaries that the Government of Odisha printed in 2018 and
+2019 for the first classes of primary school: 42,484 rows from 42,418 entries, 19,767 in Munda, 12,554 in Dravidian and
+10,163 in Indo-Aryan languages. An entry has an Odia headword, the word of the language in Odia letters, and mostly a sentence
+in both. Bhunjia is a new language in Jambu, and Koya had only 58 words before. "Gadaba" is Gutob here. The state has released
+the books under CC BY 4.0.
+
+The form is the book's spelling letter by letter and not a transcription of the sounds: Odia has no letters for the glottal
+stop or the final consonants of Munda. Two profiles turn it into Jambu's letters, one for the Indo-Aryan volumes and Gondi, where
+ଅ and ଆ are *a* and *ā*, and one for the others, where they stand for *ɔ* and *a*. The English meanings were made from the Odia
+headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
+of the Gondi sentences.
+
+The books name no origins. 13,254 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
+to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
+Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
+those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
+
+Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
+[source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
+[review](source_checklists/20261231-odia-tribal-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
