@@ -1058,11 +1058,17 @@ etymon in order to reject it (`ai. śīrṇa- ... paßt lautlich nicht`), reject
 proposing another in the next (`... gehören ... nicht dazu; eher < pa. garahati < ai. garhati`), and
 offer two etyma they do not choose between (`ai. kṣuri-/churī`, `< ai. dhāpayati ... oder < ai.
 sthāpayati`). Rejection is therefore scoped to the semicolon-delimited clause, and a clause naming
-more than one candidate links none of them. Of 1140 rows, 286 carry a CDIAL link and the audit
-records the outcome for every other one: 599 with no OIA etymon cited, 105 ambiguous, 101 unmatched,
-32 source-alternatives, 17 rejected by the source. The Iranian, Armenian and Greek lists assert
-borrowing from donors Jambu does not carry as nodes, so those claims stay in prose and the rows are
-installed unlinked.
+more than one candidate links none of them. A headword that CDIAL's Addenda repeat (14363 *kárṇa-* for
+2830) counts as one entry. For 162 items the cited form fits several headwords, only one with another
+meaning (*lavana-* 'salt' beside *lávana* 'reaping') or none letter for letter (*bhrātā* for
+*bhrā́tr̥*), or the book names the origin in two spellings or only by a Prakrit or Hindi word (Pk.
+*nakka-* 'nose'); there the entry was chosen by reading, and
+`data/other/forms/raw_data/20260825-boretzky-igla-etymologies-entries.csv` has the choices, with what
+the book says and the Romani word that CDIAL itself has in 150 of these entries. Of 1140 rows, 517
+carry a CDIAL link and the audit records the outcome for every other one: 555 with no OIA etymon cited,
+1 ambiguous, 49 unmatched, 6 source-alternatives, 12 rejected by the source. The Iranian, Armenian and
+Greek lists assert borrowing from donors Jambu does not carry as nodes, so those claims stay in prose
+and the rows are installed unlinked.
 
 Per-record provenance is in `data/other/forms/raw_data/20260825-boretzky-igla-etymologies-audit.csv`
 (one row per emitted headword, with the raw printed fields, the cited etymon and its match status)
