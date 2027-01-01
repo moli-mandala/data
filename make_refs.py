@@ -18,6 +18,8 @@ import source_meta
 
 import pybtex
 import pybtex.database
+from pybtex.style.formatting.plain import Style as PlainStyle
+from pybtex.style.template import field, sentence
 
 
 FORM_INPUTS = [
@@ -51,6 +53,16 @@ ETYMOLOGY_PROVENANCE_OVERRIDES = {
 ETYMOLOGY_PROVENANCE_VALUES = {"source", "source-mapped", "jambu", "mixed", "none", ""}
 
 CDIAL_REFERENCE_CATALOG = Path("data/cdial/reference_catalog.json")
+
+
+class SourceStyle(PlainStyle):
+    """pybtex's "plain" style, but with the titles as sources.bib has them. The original writes those of
+    articles, reports and manuscripts in small letters, unless a word stands in braces: "Linguistic
+    survey of india: tamil nadu", "Fieldnotes collected by t. burrow"."""
+
+    def format_title(self, e, which_field, as_sentence=True):
+        title = field(which_field)
+        return sentence[title] if as_sentence else title
 
 
 def cdial_reference_catalog():
@@ -120,7 +132,7 @@ def main():
         entry = sources.entries[key]
         try:
             formatted = engine.format_from_string(
-                entry.to_string("bibtex"), "plain", output_backend="markdown"
+                entry.to_string("bibtex"), SourceStyle, output_backend="markdown"
             )
             formatted = formatted[3:].strip()
             # Pybtex preserves a URL tilde as a LaTeX command, including a separator space that
