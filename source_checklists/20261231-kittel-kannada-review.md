@@ -125,6 +125,10 @@ such as Gondi *koṛvinj*. In the final build 191 older words change, most of th
 had no meaning until now. Some 20 change for the worse, among them four words for 'wind' that look like Kannada `muri` 'to
 wind' (Tagin *duri*).
 
+The links added on 2027-01-01 would have moved four older words for 'leave, holiday', such as Hindi *chuṭṭī*, to the verb 'to
+leave'. Four clue words more for 'leave' prevent that. They also take the verb away from Tamil *viṭai* 'leave, permission',
+Malayalam *viṭuti* and Marathi *mokḷīk*, which had it wrongly.
+
 ## Build and tests
 
 All stages of `make all` were run on main at `8731951d` with and without the first version of this source (90,243 rows), and the
@@ -142,9 +146,14 @@ tables compared row by row.
   corrected version was built as far as the alignments. All its rows and links arrive there too. The tables have 1,887,597 words,
   and the two files come to 84.5 and 80.4 MB.
 
+- **The changes of 2027-01-01** (528 links, comparisons, meanings, members of compounds) were built as far as the alignments on top
+  of the tables that main at `41133c10` gives. Two rows are new and 1,516 change, all of them this source's. All links arrive, and
+  no word, link or address of another source changes, apart from the three words for 'leave' above.
+
 The whole test suite passes with this source: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
 `8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a
-book that the repository does not have. The corrected version passes its own tests on the tables built with main at `16e31007`. `make check-sources` passes, and `profile_policy.py check` reports no violation.
+book that the repository does not have. The corrected version passes its own tests on the tables built with main at `16e31007`, and the version of 2027-01-01 those on
+the tables built on top of `41133c10`. `make check-sources` passes, and `profile_policy.py check` reports no violation.
 
 ## Not done here
 
