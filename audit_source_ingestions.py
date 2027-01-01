@@ -1154,6 +1154,15 @@ CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270101-rai-kuegler"] = {
+    "importers": ["data/other/forms/raw_data/rai_kuegler_1975/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/rai_kuegler_1975/{name}"
+               for name in ("audit.csv", "links.csv", "spellings.csv", "readings.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_rai_kuegler_1975.py"],
+    "profiles": ["conversion/rai-kuegler.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+
 CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
     "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
                   for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],

@@ -247,6 +247,39 @@ Jayatilaka's Sinhala (1935–); Bhaskararao's Telugu; Brown's Telugu (1852) and 
 *nighaṇṭu*s (Ramayya Pantulu 1979–1982, Srihari 2004); Das's (1902) and Jäschke's (1881) Tibetan; Inam Ullah's Torwali;
 and three Urdu dictionaries (Mujtahidi 2007, *Nūrullughāt* 1924–1931, *Urdū lughat* 1977–2010).
 
+## SIL (Summer Institute of Linguistics)
+
+Files to download by hand: SIL's site shows these record pages to everyone, but refuses automatic
+downloads. Each page has the PDF under "Download". The full list of SIL's works on South Asia, with
+what is in Jambu and what has no file at SIL, is in
+[sil_survey_sources.md](data/other/forms/raw_data/sil_survey_sources.md).
+
+| Order | Work | Size | Status |
+|---|---|---|---|
+| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
+| 1 | [Kotapish and Kotapish 1975, Darai–English, English–Darai glossary](https://www.sil.org/resources/archives/36955) | 152 pp. | download needed |
+| 1 | [Malistani and Gehring 1993, Hazaragi–Dari–English glossary](https://www.sil.org/resources/archives/38572) | 210 pp. | download needed |
+| 1 | [Pendur and others 2010, Adilabad Gondi, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57452) | 462 pp. | download needed |
+| 1 | [Johnson and Ramesh 2010, Kolami, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57449) | 280 pp. | download needed |
+| 1 | [Yun 2005, Pashai word list and texts](https://www.sil.org/resources/archives/39044) | 41 pp. | download needed |
+| 1 | [Canvin and Joseph 2026, Samvedi of Maharashtra](https://www.sil.org/resources/archives/111058) | 20 pp. | download needed |
+| 2 | [Glover, Glover and Gurung 1976, Gurung–Nepali–English glossary](https://www.sil.org/resources/archives/36872) | 223 pp. | download needed |
+| 2 | [Watters 2004, dictionary of Kham, Taka dialect](https://www.sil.org/resources/archives/36863) | 439 pp. | download needed |
+| 2 | [Hari and Lama 2004, Hyolmo–Nepali–English dictionary](https://www.sil.org/resources/archives/36861) | 848 pp. | download needed |
+| 2 | [Maibaum and Strahm 2005, Jirel–Nepali–English dictionary](https://www.sil.org/resources/archives/37019) | 869 pp. | download needed |
+| 2 | [Tamang and Tamang 2017, Western Tamang–Nepali dictionary](https://www.sil.org/resources/archives/84746) | 591 pp. | download needed |
+| 2 | [Caughley, Chepang–Nepali–English dictionary](https://www.sil.org/resources/archives/48156) | 341 pp. | download needed |
+| 2 | [Wong 2006, Sampang–Nepali–English dictionary](https://www.sil.org/resources/archives/37033) | 292 pp. | download needed |
+| 2 | [Lee 2026, Bahing (Bayung) survey](https://www.sil.org/resources/archives/111049) | 364 pp. | download needed |
+| 2 | [Clark 2026, Walungge, Dhokpya and Thudam](https://www.sil.org/resources/archives/111056) | 180 pp. | download needed |
+| 2 | [Eppele 2026, Bantawa survey](https://www.sil.org/resources/archives/111061) | 157 pp. | download needed |
+| 2 | [Varenkamp 2026, *Tamang Tam* (Eastern Tamang)](https://www.sil.org/resources/archives/111062) | 83 pp. | download needed |
+| 2 | [Hilty and Mitchell 2014, Lohorung survey](https://www.sil.org/resources/archives/57804) | 151 pp. | download needed |
+
+Not SIL, but of the same kind: the Linguistic Survey of Nepal at Tribhuvan University has
+[64 survey reports](https://cdltu.edu.np/sociolinguistic-survey-reports/) online. They have not been
+gone through yet.
+
 ## Munda
 
 **Odisha government dictionaries, 2018.** Odia to one tribal language each, with example sentences, by the Special

@@ -1773,6 +1773,17 @@ not falsely represented as ingested. See `source_checklists/20260911-more-survey
 for source coverage, omissions, editorial decisions and validation status.
 
 
+### Rai and Kuegler's Danuwar vocabulary (1 January 2027)
+
+`data/other/forms/raw_data/rai_kuegler_1975/import_source.py --install` writes SIL's vocabulary of
+Danuwar from Makwanpur (Kirtipur 1975): 2,805 rows from 1,959 numbered entries. The book gives each
+word twice, in Devanagari and in an English index in Roman letters; the two were compared entry by
+entry, and the 81 differences are in `spellings.csv`. `links.csv` holds the origins, 1,292 inherited
+words, 255 loans and 252 words made of other words of the book. The loans follow the remarks in
+Turner's Nepali dictionary. Eighteen Hindi and Urdu source words that neither Turner nor an older
+source of Jambu has are in `data/other/params/20270101-nepal-loan-donors.csv`. The book itself warns
+that many words came through the Nepali words of the questionnaire.
+
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
 The pinned `data/other/forms/raw_data/selected_surveys.py` importer installs four
