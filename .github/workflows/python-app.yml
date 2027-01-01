@@ -12,7 +12,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The tests take 25 minutes on a fast machine of GitHub's and more than 45 on a slow one, and
+    # every new dictionary adds a little.
+    timeout-minutes: 90
 
     # The tests expect the local workspace layout: this repository in data/ and a scratch directory
     # in tmp/ beside it.
