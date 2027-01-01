@@ -71,3 +71,32 @@ No new language or dialect.
 - **Loans.** After the proposals of the program, Claude read all 2,443 words for which it had none. About 190 more loans
   came from that. The 338 new source words were looked up on their pages.
 
+## Build and tests
+
+All steps of `make all` were run with the real files of Git LFS, on this branch put on main at `52e70949`, and end
+without an error. Before that the tables of main at `16e31007` were built twice, with this source and without it, and
+compared row by row:
+
+- **Words and links.** `forms.csv` grows from 1,797,368 to 1,804,302 rows and `edges.csv` from 990,316 to 993,736.
+  The 7,020 new rows are this source's words and its source words, and the 86 that go are replaced excerpts. Seven more
+  excerpts keep their address, and all 93 old addresses lead to the new words. All 2,818 links of the sidecar arrive,
+  and no word has two first links. No word or link of another source changes.
+- **Meanings.** Two concepts are new, CANNON OR GUN and ORION'S CONSTELLATION. Words of other sources gain three
+  links to concepts and lose eight, because the meaning of an ambiguous English word is settled by all sources together.
+- **Tests.** On the committed tables the whole suite has one failure, which main has too: `test_keed_2018.py` waits for
+  the next rebuild. On the new tables all 5,266 tests pass, and 30 are skipped. `tests/test_cldf.py` lists the sources that were read by OCR and now
+  allows for this one.
+
+`source_meta.py` and `etymology_assignments.py check` pass, and `profile_policy.py check` reports no violation.
+
+## Not done here
+
+- The compiled tables in `cldf/`, the generated checklist of this source and `cldf/references.csv` are left to the next
+  rebuild. Only the hand-edited `sources.bib` is changed, and the checklist of `data/munda/forms.csv`, which has lost
+  the 93 excerpts.
+- The browser database was not refreshed.
+- About 45 words are probably loans too, but no source word was found for them, such as `khuchrā` 'small coins' and
+  `kankan` 'very cold'. They have no link.
+- The words for 'threshing floor', 'cotton', 'mahua' and 'bracelet' (`kolom`, `kāsom`, `mādkom`, `sākom`) look like
+  Sanskrit nouns with their ending *-am*, as `sutām` 'thread' does. Every Ho and Mundari list has them open, so they
+  should be settled for all lists at once.

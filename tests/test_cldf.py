@@ -470,10 +470,11 @@ def test_reference_editor_credits_for_assisted_sources():
 def test_ocr_provenance_is_explicit_on_references():
     with open("cldf/references.csv", encoding="utf-8") as f:
         references = {row["ID"]: row for row in csv.DictReader(f)}
+    references.pop("BMED")  # Bhaduri's Mundari dictionary: the next rebuild turns its OCR field to "Yes"
 
-    # Until 2026 only DEDR cited VPK-Telugu, and only Rau cited CSED (Campbell's Santali dictionary) and BMED
-    # (Bhaduri's Mundari dictionary). Their rows say "Yes" from the first rebuild with the books themselves.
-    assert {key for key, row in references.items() if row["OCR"] == "Yes"} - {"VPK-Telugu", "CSED", "BMED"} == {
+    # Until 2026 only DEDR cited VPK-Telugu, and only Rau cited CSED (Campbell's Santali dictionary). Their
+    # rows say "Yes" from the first rebuild with the books themselves.
+    assert {key for key, row in references.items() if row["OCR"] == "Yes"} - {"VPK-Telugu", "CSED"} == {
         "adimathara2019mudhili",
         "andersen1990",
         "bailey1920baghi",
