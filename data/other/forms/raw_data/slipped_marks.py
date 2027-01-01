@@ -19,6 +19,9 @@ The gap behind a mark that moved goes with it, except before the words named in 
 With ``gap_before_mark`` a space in front of a mark is the reader's too (``kut ̪t ̪ə`` is kut̪t̪ə). ``letters`` are those
 that a list prints with a mark as letters of their own, such as ñ.
 
+Some census tables also have a gap at the colon that marks a long vowel (``ba : p`` is ba:p), which ``gap_at_length``
+closes, and the Tamil Nadu volume prints words letter by letter (``d o s t``); ``spaced`` names these words.
+
 Importers call ``restore_form(list name, form)``; the settings of each list are in ``LISTS`` below. ``python
 slipped_marks.py [--install] LIST…`` does the same for installed files whose original is not at hand.
 """
@@ -128,14 +131,31 @@ def restore(form: str, *, words: frozenset = frozenset(), letters: frozenset = f
 
 class Rules(NamedTuple):
     """How one list is read: see ``restore``. ``signs`` are characters that a font stores under a wrong number,
-    ``readings`` forms that no rule can put right."""
+    ``readings`` forms that no rule can put right, ``spaced`` the right spelling of words with false gaps."""
 
     words: frozenset = frozenset()
     letters: frozenset = frozenset()
     gap_before_mark: bool = False
     signs: dict = {}
     readings: dict = {}
+    spaced: tuple = ()
+    gap_at_length: bool = False
 
+
+# Words of the Tamil Nadu volume that are printed letter by letter, or with a gap before their last letters.
+TAMIL_NADU = (
+    "muŋɡene", "oiriɡɡed", "muɾusuʋutu", "iluttutu", "Ɉaɾdoɾəiɡe", "iɾmaiʈolədu", "ɡuɳdu ma:di", "adelam", "ai",
+    "ail", "dɔŋɡəɾ", "niddi", "restto", "siŋɡəit", "mɛnik", "ja:di", "uɲʧo", "nhəːn", "dɛɭko", "muɡudɔ", "bɛj",
+    "nɛːndu", "bhɛnɖu", "ɾɛɡət", "bɔʈʈɔ", "səvlɔ", "ɡudɛ", "nhənnəjɔ", "ɡuɖɖɛ", "mɛddəl", "ʤhukku", "moːlunnəjɔ",
+    "phəlʤəːtu", "dhɔŋɡəɾhiŋɡini", "bai", "dost", "daŋɡo", "mukko", "bəin", "baɡro", "nallo", "ɡərəm", "diʋo",
+    "Ɉəltis", "ine", "maɳuske", "kai", "kon", "aijeai", "a:ʈu", "neɽɽi", "ni:la", "ʋejiʈ illa:ttai",
+    "ɡo:luɳɖa:kkuɲcai", "ka:ɳiɲcai", "arijakaʈicuɭɭa:", "aɖukka", "teɽi", "eɻuntacinikiɲcai", "baikalicciʋi:ɲcai",
+    "uɽa:kiliruntueɻuntikkuɲcai", "aɳɳa", "appa", "ɡaɳɖa:", "auvaija: aɳɳa tamma ma:ma:", "akka", "o:nʈu", "beʈʈu",
+    "ɦeɳɳu de:ʋaru", "aʋane", "iɖattija: aɳɳa tamma ba:ʋa: ba:maita", "mukɡano:ʈa kaɳɳa:ʈi", "ʤori", "uddəmanəʋe",
+    "eletʈɛ", "meijərkɛ", "atiɡe", "ba:ra", "koɭeana", "amɛ", "aʋaləkʊ", "pːɾʊŋdʰʊkɑːrʊ", "oppɑː", "ɱəɳəʃʊ", "bǝʃʊ",
+    "kɔʈʈəjʃi", "ɔntʊɪllɑːttʊtʊ", "pɔllɑːttəpʊdʰdiː", "akka: taŋɡəijarʊ", "aɲcinaɖʊŋɡɔ:tu", "ʃiŋɡərəilla:tə:",
+    "sattuilla:təmə:", "mocsɛ:nə:lɡo", "təla:kka:ɉi:", "vienaɟagaʈam porðu", "avaɭuʈaija",
+)
 
 LISTS = {
     "20220913-kvari": Rules(signs={"a͂": "ã"}),
@@ -153,16 +173,34 @@ LISTS = {
     "20260828-sil-lahul": Rules(words=frozenset({"sẽŋ"}), readings={"ɐũ ɾ": "ɐũɾ"}),
     "20260828-sil-malvi": Rules(readings={"oɾʌt,beɾʌ̪": "oɾʌt̪,beɾʌ", "ʌ̪ɾwɑdʒɑ": "d̪ʌɾwɑdʒɑ"}),
     "20260828-sil-nimadi": Rules(),
-    "20260911-census-bihar": Rules(readings={
+    "20260911-census-bihar": Rules(gap_at_length=True, readings={
         "chAũRa:chõ uRa": "chAũRa:chõuRa", "bhõ kata": "bhõkata", "bhũ kuwa": "bhũkuwa",
+        "cho:TApAha: RA": "cho:TApAha:RA", "sara: ph": "sara:ph", "bha: ta:": "bha:ta:", "na: Rike:r": "na:Rike:r",
+        "kA: il": "kA:il", "pa: chu": "pa:chu", "pA: R": "pA:R", "mrdh u :r": "mrdhu:r", "duba Ra :": "dubaRa:",
+        "pAh i ne :": "pAhine:", "ri :t u": "ri:tu", "hunAka :sAbkE": "hunAka: sAbkE",
+        "hAmAra :sAb kE": "hAmAra: sAb kE", "S’:er": "S’e:r",
     }),
-    "20260911-census-tamil-nadu": Rules(words=frozenset({"poɳɳʊ", "ke:ɾʊ"}), letters=frozenset("ñ")),
+    "20260911-census-tamil-nadu": Rules(
+        words=frozenset({"poɳɳʊ", "ke:ɾʊ"}), letters=frozenset("ñ"), gap_at_length=True, spaced=TAMIL_NADU),
     "20260911-census-uttar-pradesh": Rules(signs={"ῦ": "ũ"}),
     # The Kangri column writes a length mark as U+06E0, where its other words have a colon.
-    "20260911-more-himachal": Rules(signs={"۠": ":", "ῖ": "ĩ"}, readings={"sal : i": "sa:li", "sa : lehas": "sa:lehas"}),
-    "20260911-more-jharkhand": Rules(letters=frozenset("ñ"), readings={"paıñ kh": "paı̃nkh", "saıñ j": "saı̃nj"}),
+    "20260911-more-himachal": Rules(signs={"۠": ":", "ῖ": "ĩ"}, gap_at_length=True, readings={
+        "sal : i": "sa:li", "sa : lehas": "sa:lehas", "letha: r": "letha:r", "na: r": "na:r", "sre: aL": "sre:aL",
+        "cho: hana.": "cho:hana", ":nnoa": "nnoa", "ch:ar": "cha:r",
+    }),
+    "20260911-more-jharkhand": Rules(letters=frozenset("ñ"), gap_at_length=True, readings={
+        "paıñ kh": "paı̃nkh", "saıñ j": "saı̃nj", "sara: ph": "sara:ph", "a: sge": "a:sge", "pA: R": "pA:R",
+        # the letters are the labels of the feminine, masculine and common gender
+        "F.M.C : bo:lo": "bo:lo",
+    }, spaced=("piTna", "dekhaek")),
     "20260911-more-kisan": Rules(words=frozenset({"kubi"}), signs={"0": "o"}, readings={
         "tsəũ ra": "tsəũra", "tsʰəũ ra": "tsʰəũra", "bhəĩ sə": "bhəĩsə",
+    }),
+    "20260911-more-rajasthan": Rules(letters=frozenset("ñ"), gap_at_length=True, readings={
+        "ra: nD": "ra:nD", "ana: rAs": "ana:rAs", "a: m": "a:m", "ca: l": "ca:l", "e: k": "e:k", "ca: r": "ca:r",
+        "ca:Li: s": "ca:Li:s", "kho: lna": "kho:lna", "ima:nda: r": "ima:nda:r", "te: j": "te:j",
+        "kAmjo: r": "kAmjo:r", "sa: m": "sa:m", "de: r": "de:r", "a: j": "a:j", "khĩ: cNo": "khĩ:cNo",
+        "bi: jNo": "bi:jNo", "pũ: c": "pũ:c", "sa: ph kArna": "sa:ph kArna", "Andha: ro :": "Andha:ro:",
     }),
     "20260911-more-west-bengal": Rules(readings={"d̃t andro": "ãt andro"}),
 }
@@ -175,8 +213,10 @@ def restore_form(name: str, form: str) -> str:
     new = plain
     for wrong, right in rules.signs.items():
         new = new.replace(wrong, right)
-    new = rules.readings.get(new) or restore(
-        new, words=rules.words, letters=rules.letters, gap_before_mark=rules.gap_before_mark)
+    respelt = rules.readings.get(new) or {"".join(w.split()): w for w in rules.spaced}.get("".join(new.split()))
+    if rules.gap_at_length:
+        new = re.sub(r"\s+:\s*", ":", new)
+    new = respelt or restore(new, words=rules.words, letters=rules.letters, gap_before_mark=rules.gap_before_mark)
     return form if new == plain else new
 
 

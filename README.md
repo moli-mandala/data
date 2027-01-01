@@ -288,8 +288,10 @@ scholarly Dravidian). `e ɛ o ɔ æ ɨ` keep their quality (no more `ɛ`→`e`, 
 consonant is doubled. Consonants use the Indological letters (`tʃ dʒ ʃ ʒ ʂ ʈ ɖ ɳ ɽ ɭ ɲ ŋ` →
 `c j ś ź ṣ ṭ ḍ ṇ ṛ ḷ ñ ŋ`, `ʱ`/`Ch` → `Cʰ`, IPA `j` → `y` where the source writes the affricate
 as `dʒ`, `w`/`ʋ` → `v`, `ṃ` → `ṁ`, `ṅ` → `ŋ`); the Marathi sources that contrast dental c/j with
-palatal č/ǰ (SDML, Ghatage) write the dental pair as the house `ʦ`/`ʣ`. Symbols with no house
-counterpart (`ɐ ɑ ɤ ɯ ø ʔ ʕ`, breathy `̤`, half-length `ˑ`, tone and stress marks) stay as the
+palatal č/ǰ (SDML, Ghatage) write the dental pair as the house `ʦ`/`ʣ`. `t d n` are the dental
+letters, so the dental sign of `t̪ d̪ n̪` is not written; where a source contrasts these with alveolar
+or retroflex consonants that it writes `t d n`, the profile gives those as `ṯ ḏ ṉ` or `ṭ ḍ ṇ`.
+Symbols with no house counterpart (`ɐ ɑ ɤ ɯ ø ʔ ʕ`, breathy `̤`, half-length `ˑ`, tone and stress marks) stay as the
 profile author chose; DEDR's `è`, Emeneau's Toda `ü` and the Chhattisgarhi/Magahi `ɔ`/`æ`
 (= Hindi au/ai) are explicit exemptions. `Original`/`Phonemic` always keep the source's own
 spelling, and form IDs are fingerprinted on `Original`, so a profile change never re-mints an ID.

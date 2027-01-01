@@ -63,8 +63,14 @@ CONSONANTS = {
     "ġ": "ɣ", "ʁ": "ɣ",
     # Turner's CDIAL prints Greek ε for the open e every other source writes ɛ
     "ε": "ɛ",
+    # letters that a source's font put in the place of another one: Tamil muȠkil 'cloud', Malayalam maɉ 'bag', Kisan mͻ 'face'
+    "Ƞ": "ŋ", "Ɉ": "j", "ɉ": "y", "ȷ": "y", "ͻ": "ɔ", "ᴐ": "ɔ", "ↄ": "ɔ", "ᴂ": "æ", "Ə": "ə",
 }
 _SUBST = sorted(CONSONANTS.items(), key=lambda kv: -len(kv[0]))
+
+# The house letters t d n are the dental ones, so the dental sign of ``t̪`` is not written. Where a source contrasts them with
+# alveolar or retroflex stops written t and d, its table gives those the house ``ṯ ḏ ṉ`` or ``ṭ ḍ ṇ``.
+DENTAL_SIGN = "\u032a"
 
 # IPA tɕ and dʑ are the palatal affricates c and j. The dotted letters stand for the retroflex ones
 # (ʈʂ, ɖʐ), so a profile that used them for both would make Khowar ɣec 'eye' and c̣han 'leaf' alike.
@@ -100,7 +106,7 @@ ASPIRATE_H = {
     "sil-tripura", "sil-meitei", "sil-amri-karbi", "sil-adi", "sil-bangladesh",
     # Munda: the aspirates of Pinnow's and the surveys' Kherwarian, Juang, Bonda, Gutob and Gtaʔ stand in Indo-Aryan words
     # (bhãĩsa 'buffalo') and in native ones (Santali uṭhav 'lift')
-    "pinnow-munda", "pinnow-juang", "sil-korwa-kodaku", "santali-cluster", "sil-bhumij", "sil-bonda-didayi",
+    "pinnow-munda", "pinnow-juang", "sil-korwa-kodaku", "sil-korwa-additions", "santali-cluster", "sil-bhumij", "sil-bonda-didayi",
     "sil-gutob-gorum", "bhattacharya-bonda", "mahapatra-gta",
     # Tulpule's Old Marathi (every C+h checked against the Devanagari column), Weinreich's
     # Domaaki (kh ph ċh), and the Bengali rows of the SIL Bangladesh lists (bhat, dhula).
@@ -146,7 +152,7 @@ _STOP_OUT = re.compile(r"^[kgcjtdṭḍpbʦʣ][\u0300-\u036f]*$")
 # tables, as Turner's ċ and j̈ are:
 AFFRICATE_TS = {
     # surveys of SIL, the censuses and LinSuN, where they are the local value of c and j or stand beside them
-    "sil-meitei", "sil-korwa-kodaku", "ssnp", "more-ipa", "more-himachal", "more-himachal-ch", "selected-majhi", "sil-northern-dhule-bhils",
+    "sil-meitei", "sil-korwa-kodaku", "sil-korwa-additions", "ssnp", "more-ipa", "more-himachal", "more-himachal-ch", "selected-majhi", "sil-northern-dhule-bhils",
     "sil-bareli-pauri", "sil-kullu", "sil-kurumba-2012", "sil-survey", "gondi-beine", "dewas-rai", "sil-bagheli", "sil-lahul",
     "sil-malvi", "sil-nimadi", "sil-noira", "sil-amri-karbi", "sil-bhumij", "sil-jaunsari", "sil-desia", "sil-koch", "sil-tripura",
     "sil-bangladesh", "sil-korku", "census-dravidian", "rajasthani", "hajong-survey", "mewahang", "northern", "torwali-student",
@@ -312,7 +318,7 @@ SCHWA = {
     "buddruss-shina", "degener-shina", "drasi", "liljegren", "liljegren-hindukush", "kalasha",
     "khowar", "kalkoti", "strand", "nured", "perder-dameli", "dameli-donors",
     "schmidt-kashmiri", "grierson-kashmiri", "torwali-student", "ssnp", "northern", "weinreich-domaaki",
-    "boretzky-romani", "zargari", "domari-aleppo", "house",
+    "boretzky-romani", "zargari", "domari-aleppo", "house", "lehr-pashai",
     "dewas-rai", "eastern-magar", "gurung", "humla", "magar-2024", "maikoti-kham", "majhi-bote",
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
     "thakali", "western-tamang", "yamphu", "chhulung", "sil-adi", "sil-amri-karbi",
@@ -328,10 +334,10 @@ SCHWA = {
     "cfel-koda-api", "cfel-koda-print",  # Publisher IPA: Munda schwa retained as a distinct quality.
     "pinnow-munda", "pinnow-juang", "munda-proto-kherwarian", "zide-sora-juray",
     "bhattacharya-bonda", "bahl-korwa", "kharia-living", "sil-korku", "sil-ho", "sil-bhumij",
-    "santali-cluster", "sil-korwa-kodaku", "sil-bonda-didayi", "sil-bonda-further", "nihali", "nihali-konow",
+    "santali-cluster", "sil-korwa-kodaku", "sil-korwa-additions", "sil-bonda-didayi", "sil-bonda-further", "nihali", "nihali-konow",
     "zoller-2023", "merriam-reconstruction", "muduga", "keed",
     # scholarly Dravidian transcriptions: Kodagu, Toda, Kota, Badaga ə is a phoneme
-    "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
+    "ia-dravidian-ipa", "dravlex-tamil", "census-dravidian", "census-saurashtra", "dedr", "toda", "badaga-hockings", "kudiya",
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
     "raverty-pashto",
@@ -412,12 +418,12 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
 APPROVED = {
     "kera-mundari-living-literal": {"w", "ɖ", "ɲ", "ɳ", "ɽ", "ʈ"},
     "peterson-turi-historical": {"ɽ", "ʈ"},
-    "sil-koya-literal": {"w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ", "tʃ", "dʒ", "ts", "t̪s", "dz", "d̪z̪"},
+    "sil-koya-literal": {"̪", "w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ", "tʃ", "dʒ", "ts", "t̪s", "dz", "d̪z̪"},
     "sil-koya-narrative": {"w"},
     # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, and the Kurux
     # and Turi grammars keep IPA vowels and consonants.
     "birhor-living": {"ʰ"},
-    "kurux-nepal-whole-phonetic": {"ĩ", "i", "ɭ", "ɲ", "ʊ", "ʋ", "ɛ̃ː", "ɑ̃ː", "ɪː"},
+    "kurux-nepal-whole-phonetic": {"̪", "ĩ", "i", "ɭ", "ɲ", "ʊ", "ʋ", "ɛ̃ː", "ɑ̃ː", "ɪː"},
     "peterson-turi-grammar": {"ə", "ʌ"},
     # The colon of Deeney's Ho is the checked vowel (a: is aʔ) and no length mark; length is a_.
     "ho-mla": {"a:", "e:", "i:", "o:", "u:", "r:"},
@@ -527,6 +533,8 @@ def house_output(grapheme: str, out: str, rules: dict[str, str] | None = None,
     ``rules`` maps the profile's other graphemes to their current outputs, so a length bigram
     (``aː``) can be derived from its base rule (``a``); ``profile`` selects the vowel decisions."""
     g, o = nfc(grapheme), nfc(out)
+    if DENTAL_SIGN in o:
+        o = o.replace(DENTAL_SIGN, "")
     vowels = vowel_map(profile) if profile else {}
     if not o.strip() or o == "#":
         return o
@@ -621,7 +629,8 @@ def source_inventory() -> dict[str, dict]:
                 profile, convert = meta.transcription(key, rel, row[0])
                 if not convert or profile is None:
                     continue
-                form = row[5] if profile in ("lsi", "ia-dravidian-ipa") and len(row) > 5 and row[5] else row[2]
+                phonemic = profile in ("lsi", "ia-dravidian-ipa") or meta.transcription_rule(key, rel, row[0]).get("input") == "phonemic"
+                form = row[5] if phonemic and row[5] else row[2]
                 form = nfc(form)
                 d = inv[profile]
                 d["forms"] += 1

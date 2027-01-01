@@ -8,6 +8,10 @@ defaults:
 sources:
   census2023tamilnadu:
     transcription:
+    - profile: census-saurashtra
+      languages:
+      - Saurashtra
+      preserve_hyphens: true
     - profile: census-dravidian
     identity:
       dedupe_by_entry_key: true
