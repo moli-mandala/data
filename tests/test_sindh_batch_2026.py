@@ -1,4 +1,4 @@
-"""The sources on the languages of Sindh and Kutch installed on 2026-12-31: rebuilds, registration, origins, readings.
+"""The sources on the languages of Sindh and Kutch installed since 2026-12-31: rebuilds, registration, origins, readings.
 
 One file for the batch, because its importers share ``raw_data/sindh_batch_2026/sindh_sources.py``.
 Nothing here needs rebuilt tables.
@@ -34,9 +34,10 @@ PACKAGES = {
     "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 979, 273),
     "jahdhami_oman_2017": ("20261231-jahdhami-oman", 100, 34, 10, 13),
     "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 98, 2),
+    "ial_swadesh_2026": ("20270101-ial-swadesh", 2484, 2820, 2045, 399),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
-NEW_LANGUAGES = {"lasi", "memoni", "kachi_koli", "parkari_koli", "vaghri", "od", "jatki_sindh"}
+NEW_LANGUAGES = {"lasi", "memoni", "kachi_koli", "parkari_koli", "vaghri", "od", "jatki_sindh", "aer"}
 
 
 def load(path):
@@ -342,6 +343,27 @@ def test_jatki_of_sindh():
     assert [row[1] for row in jatki if row[2] == "vīz"] == ["11616"]
     # ک is kh and ڪ is k, as in Sindhi.
     assert [(row[2], row[3]) for row in jatki if row[4] in ("کاڙو", "ڪِيني")] == [("kʰāṛō", "what?"), ("kīnē", "whither?")]
+
+
+def test_the_word_list_of_the_ial_trust():
+    words = rows("20270101-ial-swadesh")
+    assert Counter(row[10].split(":")[1] for row in words) == {
+        "balochi": 219, "punjabi": 252, "saraiki": 234, "marwari-n": 270, "sindhi": 232, "dhatki": 288,
+        "kachi-koli": 247, "marwari-s": 256, "odki": 245, "parkari-koli": 251, "tharadari-koli": 233, "aer": 93}
+
+    def read(key):
+        return house(entry(f"ial2026swadesh:{key}"), "20270101-ial-swadesh")
+
+    # ə ɪ ʊ are the short vowels and ɑ i u the long ones. In letters an unwritten short vowel is read a.
+    assert [read(f"{name}:154") for name in ("marwari-n", "kachi-koli")] == ["samundar", "samū̃ɗar"]
+    # Verbs of Aer stand in sentences like "he is eating"; the row has the participle.
+    eat = entry("ial2026swadesh:aer:093")
+    assert eat[1:4] == ["3865", "kʰɑto", "to eat"] and eat[6] == "The list has a sentence, “u kʰɑt̪o hoɛ”."
+    # Two answers of Parkari stand in the column of Dhatki.
+    assert entry("ial2026swadesh:parkari-koli:123")[3] == "to tell a lie"
+    assert not {"ial2026swadesh:dhatki:123", "ial2026swadesh:dhatki:130"} & set(installed())
+    # The letters and the phonetic spelling of one cell can hold two words.
+    assert [entry(f"ial2026swadesh:balochi:057{rest}")[2] for rest in ("", ":2")] == ["ɾutəɡ", "ʤəɽ"]
 
 
 def test_new_languages_are_placed():

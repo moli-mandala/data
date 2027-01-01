@@ -1704,6 +1704,21 @@ Sanskrit, Persian, Arabic and Gujarati. 1,216 words have no origin yet. The impo
 correction belongs in `links.csv`, not in a sidecar. See the
 [review](source_checklists/20261231-sindh-batch.md) for the method, the checks and what is open.
 
+### The IAL Trust's word lists, and origins for the Wadiyari list (1 January 2027)
+
+`ial_swadesh_2026` holds the *Swadesh Word List* of the IAL Trust in Karachi: 207 everyday meanings in Aer, Dhatki, Odki,
+Sindhi, Siraiki, Punjabi, Southern Balochi, Kachi, Parkari and Tharadari Koli and two kinds of Marwari, 2,820 rows. Aer is
+new in Jambu. The page gives each word in its own script and in phonetic letters, by two hands, so each checks the other;
+`readings.tsv` lists the 413 cells that are not read straight from it. 2,045 words are inherited, 399 are loans and 338 have
+no origin yet.
+
+Zubair's list of Wadiyara Koli (2016; 1,650 meanings, three speakers) has been in Jambu since 2023, and 146 of its rows had an
+origin. `raw_data/wadiyara_origins.csv` now holds the word class and the origin of each word: of 2,639 rows 1,280 are
+inherited and 387 are loans. Words of one spelling but different origin, such as *ɓīz* 'seed' and *ɓīz* 'new moon', are
+now words of their own. In both files the origins are read from a table by the importer, so a correction belongs there and
+not in a sidecar; only the 57 older links of the Wadiyari sidecar stay where they were. See the
+[review](source_checklists/20270101-sindh-second-batch.md).
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on

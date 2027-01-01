@@ -1342,6 +1342,26 @@ CORE_REVIEW_FILES.update({
     )
 })
 
+CORE_REVIEW_FILES["20270101-ial-swadesh"] = {
+    "importers": ["data/other/forms/raw_data/ial_swadesh_2026/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/ial_swadesh_2026/{file}" for file in (
+        "ial-swadesh-audit.jsonl", "words.tsv", "readings.tsv", "links.csv", "ial-swadesh-manifest.json",
+        "ial-swadesh-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/ial-swadesh.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20230306-wadiyara"] = {
+    "importers": ["data/other/forms/raw_data/wadiyara.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": ["data/other/forms/raw_data/wadiyara_wordlist.csv", "data/other/forms/raw_data/wadiyara_origins.csv"],
+    "tests": ["tests/test_zubair_2016.py"],
+    "profiles": ["conversion/wadiyara.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
         "import_source", "extract", "tamil", "parse", "origin", "book", "senses", "english", "wording",

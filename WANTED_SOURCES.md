@@ -138,6 +138,12 @@ No usable copy of these was found online (checked December 2026).
 24. Sharma, Jagdish Chander. 1988. *A Descriptive Study of Dialect of Gade-Lohar, an Itinerant Tribe*. Calcutta:
     Anthropological Survey of India. xi + 164 pp. **Needed:** the word list, if there is one, and the tables of forms. Jambu
     has no words of this language of travelling smiths.
+25. Jeffery, David (ed.). 1999. *Sindh Survey Month*. Karachi. Unpublished manuscript. **Needed:** the word lists. In
+    November 1996 linguists and local workers asked 34 groups of Sindh for 125 basic words each. 27 of the groups had not
+    been described before, among them the Goaria, Jogi, Kabutra, Loarki, Jandavra and Rabari, of whose languages Jambu has
+    no words. No copy is online. Zubair's thesis of 2016 describes the survey (pp. 15–17) and prints its classification
+    (pp. 22–24). A copy may be at the [IAL Trust](https://www.ialtrust.org/) in Karachi, which published that thesis, or
+    in [SIL's archive](https://www.sil.org/resources/search/contributor/jeffery-david), which lists three items by Jeffery.
 
 ## Requested by title
 
@@ -149,15 +155,14 @@ No usable copy of these was found online (checked December 2026).
 
 ## Sindhi and its neighbours
 
-For the comparison with Kholosi. Nine sources are in since 31 December 2026 (see [README.md](README.md)), and these
+For the comparison with Kholosi. Ten sources are in since 31 December 2026 (see [README.md](README.md)), and these
 are left. SLA is the Sindhi Language Authority, which has its books as free PDFs in its
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first.
-Five texts that need a scan are [above](#scans-to-request).
+Six texts that need a scan are [above](#scans-to-request).
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Aer, Parkari, Tharadari Koli, Kachi Koli, Dhatki, two kinds of Marwari, Od, Sindhi, Saraiki, Balochi and others | IAL Trust, Karachi. *Swadesh Word List*. 207 meanings | [site](https://www.ialtrust.org/swadeshlanguagelist/) | in progress |
 | 1 | Jatki | Baloch, Nabi Bakhsh Khan, with Muneer Ahmed Mirjat. 2003. *Jatkī Bolī*. Hyderabad: SLA. | [no. 38](https://sindhilanguagelibrary.com/books/info/38) | in progress: the 1,262 words are typed |
 | 1 | The speech of Sibi (Jaghdali, Firaki) and 15 other varieties | Brohi, Dad Muhammad. 1992. *Sibī jī Bolī*. SLA. | [no. 203](https://sindhilanguagelibrary.com/books/info/203) | in progress: 1,492 words are typed, Lasi and the Jadgali of Makran among them |
 | 1 | Lari, Lasi, Thari, Kachchhi | Junejo, Abdul Jabbar. 2008. *Lāṛī aĩ Kachchhī*. SLA. | [no. 78](https://sindhilanguagelibrary.com/books/info/78) | in progress: the Lasi, Thari and Kachchhi words are typed; the Lari dictionary, pp. 32–61, some 700 words, is not |
