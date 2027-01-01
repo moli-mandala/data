@@ -249,7 +249,7 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
+lists, the Linguistic Survey, Biddulph, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
 and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
 `words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
 were made, and `build_links.py --install` there writes the links.
@@ -1632,6 +1632,13 @@ against the page images: Mohan's *Nihali Dictionary* (2018, 897 words of Jamod) 
 Ceylon*: 236 Vedda words, and 159 of the Kǣlē-bāsa or ‘jungle language’, in which Sinhalese hunters avoid the usual names
 of animals (Sinhala, dialect `Kaele-basa`). 328 lead to a Sinhala word or to a Vedda word of another list. The
 [package notes](data/other/forms/raw_data/parker_ceylon_1909/README.md) say how it was read and linked.
+
+## Biddulph's Burushaski of Nager (1880)
+
+`data/other/forms/raw_data/biddulph_nager_1880/import_source.py` installs 748 words from the Burushaski appendix of John
+Biddulph's *Tribes of the Hindoo Koosh*, one of the oldest lists of the language. 661 lead to a word of Berger's, 58 to
+another word of the list and 15 to Shina or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
+explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
 ## Munshi's Burushaski of Srinagar (2019, 2006)
 

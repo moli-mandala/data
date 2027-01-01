@@ -2,7 +2,7 @@
 
 Two reviewed tables say to which word of Berger's dictionary (1998) a word of the other Burushaski sources
 belongs, what the compounds and derived words of that dictionary are made of, and where its loanwords come from.
-`build_links.py` writes them into the etymology files of the nine sources
+`build_links.py` writes them into the etymology files of the ten sources
 (`data/other/forms/etymologies/`) and stops when a word no longer has the form or meaning that the table
 gives.
 
@@ -12,13 +12,14 @@ Berger's dictionary comes first because it has the most words, marks the dialect
 on origin. Until the end of 2026 a word such as *buá* ‘cow’ stood in Jambu once for each source, without a link
 between the five.
 
-## `words.tsv`: 6,227 words
+## `words.tsv`: 6,889 words
 
 | Source | the same word | formed from one | compound or phrase |
 |---|---:|---:|---:|
 | Yoshioka 2012, Eastern Burushaski | 2,093 | 142 | 26 |
 | survey of northern Pakistan (Backstrom 1992) | 1,524 | 22 | 45 |
-| Zoller 2023, words compared with Indo-Aryan | 531 | 14 | 3 |
+| Biddulph 1880, Nager | 631 | 13 | 17 |
+| Zoller 2023, words compared with Indo-Aryan | 532 | 14 | 3 |
 | Munshi 2019 and 2006, Srinagar | 588 | 3 | 1 |
 | Hindu Kush lists (Liljegren) | 203 | 28 | 155 |
 | Sunny 2023, Yasin | 199 | 15 | 5 |
@@ -36,7 +37,7 @@ between the five.
 
 **How it was made.** A program listed for each word the words of Berger's that are near it in form and
 meaning, and Claude chose among them line by line. Words from Yasin lead to the Yasin form that Berger
-cites, where there is one, and words from Srinagar by preference to the Nager form. Yoshioka's headwords are bare roots, so they were compared without prefixes.
+cites, where there is one, and words from Srinagar and Biddulph's by preference to the Nager form. Yoshioka's headwords are bare roots, so they were compared without prefixes.
 A word has no line when Berger lacks it. Those are mostly recent loans from Urdu and English and names of
 places.
 
@@ -50,7 +51,9 @@ line. “Probably = X” and a question mark make a link uncertain; a bare “cf
 Number phrases of the Hindu Kush lists and the Linguistic Survey (*wálti-áltar-tha* ‘400’) are phrases in this sense too.
 Before, each of them had been a “Proto-Burushaski” entry of its own.
 
-## `loans.tsv`: 315 words
+## `loans.tsv`: 330 words
+
+`Donor_Source` cites the foreign word where it does not stand on the page of the loanword.
 
 **Berger, 205 words.** The dictionary names a foreign source for 1,115 words. The table has those that are not from Urdu or Hindi, and those
 whose Urdu word Platts's dictionary lacks. 186 lead to a source word, 35 of them to a word
@@ -77,7 +80,11 @@ Munshi names the source of most, and for 4 that Jambu lacks gives the Kashmiri w
 Kashmiri open, the form decides: *batek* ‘duck’ has the *k* of Kashmiri *batak*. Loans that Berger has too, such as *ġam*
 ‘sorrow’, lead to Berger's word.
 
-The loans from Urdu, 853 of Berger's words, 17 of Sunny's and 83 of Munshi's, are decided too and wait until Platts's
+**Biddulph, 15 words** of Nager that Berger lacks: 14 lead to a Shina word and one to Persian. Five of the Shina words stand in
+Biddulph's own Shina list (pp. xlix–lxiii). Those links are uncertain, because Burushaski and Shina share the
+words and either can have them from the other.
+
+The loans from Urdu, 853 of Berger's words, 17 of Sunny's, 83 of Munshi's and 8 of Biddulph's, are decided too and wait until Platts's
 dictionary is in Jambu.
 
 Loans never lead to an entry of Turner's. Jambu keeps the relation between Burushaski and Indo-Aryan words

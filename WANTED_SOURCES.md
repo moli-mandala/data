@@ -292,14 +292,13 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 ## Language isolates
 
 In are Berger's and Yoshioka's dictionaries of Burushaski, the published part of Sunny's (Yasin, the letter B), the words of
-Munshi's two works on Srinagar, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
 | 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
-| 3 | Burushaski | Biddulph, John. 1880. Tribes of the Hindoo Koosh. (vocabularies) | [scan](https://archive.org/details/dli.pahar.0973) | wanted; also has Shina, Khowar and others |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
 | 3 | Vedda, hunters’ Sinhala | Seligmann, C. G. and Brenda Z. Seligmann. 1911. The Veddas. (appendix on the Kaele-base, after p. 450) | [scan](https://archive.org/details/veddas__00seliuoft) | wanted; the Vedda vocabulary of the book is in |
 
@@ -324,6 +323,9 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
   (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
+- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
+  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
+  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
