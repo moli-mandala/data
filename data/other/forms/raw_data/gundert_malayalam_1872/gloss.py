@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -11,6 +12,7 @@ from english import expand
 from words import begin, joined, latin, translit, variant
 
 WORD = re.compile(r"[A-Za-zÀ-ɏ̀-ͯ'’-]+")
+NAME = re.compile(r"[^\W\d_](?:[^\W\d_]|[\u0300-\u036f])+")
 SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)(?![À-ɏḀ-ỿ̀-ͯ])")
 MALAYALAM = re.compile(r"⟨([^⟩]*)⟩")
 ROMAN = re.compile(r"\b(?:I{1,3}|IV)\b")
@@ -44,6 +46,8 @@ class Glosses:
     def __init__(self, book: Book, folder: Path):
         self.book = book
         self.capital = set((folder / "capitals.txt").read_text(encoding="utf-8").split())
+        with (folder / "names.csv").open(encoding="utf-8", newline="") as table:
+            self.names = {row["printed"]: row["shown"] for row in csv.DictReader(table)}
         self.before, self.after, self.done = {}, {}, {}
         rows = [word for word in book.words if word.forms and not word.run]
         for one, two in zip(rows, rows[1:]):
@@ -54,6 +58,10 @@ class Glosses:
         plain = re.fullmatch(r"[A-Z][a-z][A-Za-z'’-]*|A", word)
         name = word in self.capital or re.sub(r"['’]s$", "", word) in self.capital
         return word[0].lower() + word[1:] if plain and not name else word
+
+    def named(self, text: str) -> str:
+        """One spelling for each name: the book has Kr̥ṣṇa as Cr̥shṇa, Cr̥shna, Kr̥shṇa and five more."""
+        return NAME.sub(lambda m: self.names.get(m.group(0), m.group(0)), text)
 
     def clean(self, text: str) -> str:
         text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
@@ -131,7 +139,7 @@ class Glosses:
         if word not in self.done:
             self.done[word] = Meaning()                    # a reference that comes back here finds nothing
             self.done[word] = self._meaning(word)
-            self.done[word].senses = [(number, latin(text)) for number, text in self.done[word].senses]
+            self.done[word].senses = [(number, self.named(latin(text))) for number, text in self.done[word].senses]
         return self.done[word]
 
     def _meaning(self, word: Word) -> Meaning:

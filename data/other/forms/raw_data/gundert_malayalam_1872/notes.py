@@ -176,7 +176,7 @@ class Notes:
                 example = re.search(rf"(?<![\w.]){re.escape(name)}\.[\s,;:(—=]*⟨", sense.text) or re.search(rf"⟩[\s,;:(]*{re.escape(name)}\.", sense.text)
                 if name == "prov" or USAGE.get(name) == "figurative" and kind != "start" and example:
                     continue                                               # the word stands in a proverb; only the quotation is figurative
-                meant = self.glosses.clean(re.sub(r"\s(?:V[12]|[A-Z]{1,4})$", "", text)).strip(" .,;:") if kind == "part" else ""
+                meant = self.glosses.named(self.glosses.clean(re.sub(r"\s(?:V[12]|[A-Z]{1,4})$", "", text)).strip(" .,;:")) if kind == "part" else ""
                 if kind in ("start", "end") or meant and meant == meaning.gloss:
                     said.setdefault(name, []).append(number)
                 elif decided is None and kind == "part":
