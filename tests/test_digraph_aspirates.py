@@ -69,7 +69,7 @@ def routed_rows(stem: str, key: str):
     ("sil-jaunsari", "d̪ɦəgɐ", "dʰaga"),
     ("sil-jaunsari", "matʃɦi", "macʰi"),
     ("sil-jaunsari", "tshɐppɐɾ", "ʦʰappar"),
-    ("sil-jaunsari", "ɠhal", "ɠhal"),                   # unexplained font ɠ: left for review
+    ("sil-jaunsari", "ɠhal", "gʰal"),                   # the report types ɠ for g here and there
     ("sil-noira", "khum", "kʰūm"),
     ("sil-noira", "dɦukla", "dʰūklā"),
     ("sil-noira", "ijha", "iyhā"),                     # IPA j + h is y + h, not jʰ
@@ -121,6 +121,26 @@ def test_difficult_mappings(profile, source, expected):
     ("bailey-north-jubbal-1920", "păts̲h̲i", "pătśi"),    # t before Bailey's underlined s̲h̲
 ])
 def test_an_affricate_is_one_letter(profile, source, expected):
+    assert convert(profile, source) == expected
+
+
+@pytest.mark.parametrize("profile, source, expected", [
+    ("house", "pat̪a", "pata"),                         # the dental sign: t d n are dental in house letters
+    ("sil-korwa-additions", "tʃʰɔt̪a", "cʰɔta"),        # 'small'
+    ("lehr-pashai", "Lek", "ɬek"),                     # 'woman': L is typed for ɬ
+    ("census-ipa", "Ƞaːj", "ŋāy"),                     # a look-alike of ŋ
+    ("census-saurashtra", "bhaːt", "bʰāt"),
+    ("sil-survey", "patʃ.e", "pacce"),                 # the Idukki list writes a dot for length behind tʃ
+    ("pahari", "go.po", "gopo"),                       # a dot between two syllables
+    ("dravlex-tamil", "mul̪aŋkaːl", "muḻaŋkāl"),
+    ("dravlex-tamil", "on̪ru", "oṉru"),
+    ("pattapu-iso", "muːɖu", "mūḍu"),
+    ("pattapu-iso", "idi", "iḍi"),                     # plain d is the retroflex beside d̪
+    ("khowar-donors", "šahr", "śahr"),                 # Persian word in Bashir's Khowar dictionary
+    ("selected-orissa", "maCi", "maci"),               # 'fly'
+    ("nair-kerala", "aana", "āna"),                    # 'elephant'
+])
+def test_every_sign_of_a_list_has_a_house_letter(profile, source, expected):
     assert convert(profile, source) == expected
 
 

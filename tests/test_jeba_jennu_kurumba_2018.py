@@ -78,9 +78,9 @@ def test_profile_covers_source_and_scoped_conversion():
     import make_cldf
 
     tokenizer = Tokenizer(str(PROFILE))
-    assert tokenizer("ippɐt̪t̪ɐːɾɨ", column="IPA").replace(" ", "") == "ippat̪t̪ārɨ"
-    assert tokenizer("ɜːɭɨ", column="IPA").replace(" ", "") == "ɜ̄ḷɨ"
-    assert tokenizer("on̪d̪ɨ", column="IPA").replace(" ", "") == "on̪d̪ɨ"
+    assert tokenizer("ippɐt̪t̪ɐːɾɨ", column="IPA").replace(" ", "") == "ippattārɨ"
+    assert tokenizer("ɜːɭɨ", column="IPA").replace(" ", "") == "ɛ̄ḷɨ"
+    assert tokenizer("on̪d̪ɨ", column="IPA").replace(" ", "") == "ondɨ"
     for row in installed():
         assert "�" not in tokenizer(row[2], column="IPA"), row[10]
     errors = io.StringIO()

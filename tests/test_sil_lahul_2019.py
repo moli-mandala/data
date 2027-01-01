@@ -105,7 +105,7 @@ def test_source_sound_profile_covers_difficult_lahul_symbols():
             "NFC", profile(value, column="IPA").replace(" ", "").replace("#", " ")
         )
 
-    assert convert("ɾəɳdʒ.kɾiɳdʒ") == "rəṇj.kriṇj"
+    assert convert("ɾəɳdʒ.kɾiɳdʒ") == "rəṇjkriṇj"
     assert convert("ŋɐʒɐtshʌmtʃe") == "ŋaźaʦʰamce"
     assert convert("k̚ t̪ɐ") == "k̚ ta"
 

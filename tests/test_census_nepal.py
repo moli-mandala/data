@@ -52,7 +52,7 @@ def test_profile_interpretations():
  def conv(p,s):return Tokenizer(str(ROOT/'conversion'/(p+'.txt')))(s,column='IPA').replace(' ','').replace('#',' ')
  assert conv('census-ipa','ɖaːɡ')=='ḍāg'
  assert conv('census-ascii','pAhaD')=='pahāḍ'  # the volume's key: A is the short vowel, plain a the long one
- assert conv('census-danuwar','t̺auko')=='t̺āuko'
+ assert conv('census-danuwar','t̺auko')=='ṭāuko'
 def test_reproducible(tmp_path):
  m.build(tmp_path)
  for k in COUNTS:assert (tmp_path/f'20260911-census-{k}.csv').read_bytes()==(ROOT/f'data/other/forms/20260911-census-{k}.csv').read_bytes()

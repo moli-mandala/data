@@ -80,7 +80,7 @@ def test_profile_and_parser_preserve_distinct_layers():
         assert "�" not in tokenizer(row[2], column="IPA"), row[10]
     assert tokenizer("pa:t͡ʃ", column="IPA").replace(" ", "") == "pāc"
     assert tokenizer("koːɽjoːnd", column="IPA").replace(" ", "") == "kōṛyōnd"
-    assert tokenizer("t͡ʃawd̪aːr", column="IPA").replace(" ", "") == "cavd̪ār"
+    assert tokenizer("t͡ʃawd̪aːr", column="IPA").replace(" ", "") == "cavdār"
     errors = io.StringIO()
     rows, stats = make_cldf.parse_file(str(CSV), errors, name="20260925-edward-kumarbhag-numerals")
     original = {r[10]: r for r in installed()}

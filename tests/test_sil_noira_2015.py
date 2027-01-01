@@ -78,7 +78,7 @@ def test_noira_all_exclusions_remain_audit_only() -> None:
 
 
 def test_noira_profile_is_exact_and_routed_by_source_key() -> None:
-    assert keeps_reviewed_rules(PROFILE, PACKAGE / "conversion_profile.tsv")
+    assert keeps_reviewed_rules(PROFILE, PACKAGE / "conversion_profile.tsv", {"ç": "ś"})
     assert hashlib.sha256((PACKAGE / "conversion_profile.tsv").read_bytes()).hexdigest() == PROFILE_SHA256
     inventory = dict_rows(PACKAGE / "profile_inventory.tsv", "\t")
     # Shared house-profile review adds attested aː/oː/ɑː sequences; check the

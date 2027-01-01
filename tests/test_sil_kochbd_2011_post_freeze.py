@@ -243,7 +243,8 @@ def test_shared_reference_records_exact_manual_only_provenance():
 
 
 def test_shared_profile_is_exact_and_parser_route_is_explicit():
-    assert keeps_reviewed_rules(SHARED_PROFILE, SOUND_PROFILE)
+    # the dot between two syllables is not shown
+    assert keeps_reviewed_rules(SHARED_PROFILE, SOUND_PROFILE, {".": "NULL"})
     assert sha256(SOUND_PROFILE) == (
         "783fd889fdfb369545067107c15c0a7309dfd3b97d50726623332a12e4182fba"
     )

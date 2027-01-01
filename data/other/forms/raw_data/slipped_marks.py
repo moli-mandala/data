@@ -213,10 +213,12 @@ def restore_form(name: str, form: str) -> str:
     new = plain
     for wrong, right in rules.signs.items():
         new = new.replace(wrong, right)
-    respelt = rules.readings.get(new) or {"".join(w.split()): w for w in rules.spaced}.get("".join(new.split()))
-    if rules.gap_at_length:
-        new = re.sub(r"\s+:\s*", ":", new)
-    new = respelt or restore(new, words=rules.words, letters=rules.letters, gap_before_mark=rules.gap_before_mark)
+    # An importer may pass a whole cell first and then each of its words, so a reading also counts with the gap closed.
+    closed = (lambda text: re.sub(r"\s+:\s*", ":", text)) if rules.gap_at_length else str
+    readings = {closed(wrong): right for wrong, right in rules.readings.items()}
+    spaced = {"".join(word.split()): word for word in rules.spaced}
+    new = (readings.get(closed(new)) or spaced.get("".join(new.split()))
+           or restore(closed(new), words=rules.words, letters=rules.letters, gap_before_mark=rules.gap_before_mark))
     return form if new == plain else new
 
 

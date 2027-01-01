@@ -136,7 +136,7 @@ def test_references_are_complete_and_authors_match_source_covers():
 def test_display_profiles_preserve_difficult_source_notation():
     def convert(profile, text):
         return make_cldf.convertors[profile](text, column="IPA").replace(" ", "").replace("#", " ")
-    assert convert("sil-ho", "boʔo, bo?o ṯaḏ ɖ ẽ") == "boʔo, bo?o ṯaḏ ḍ ẽ"
+    assert convert("sil-ho", "boʔo, bo?o ṯaḏ ɖ ẽ") == "boʔo, boʔo ṯaḏ ḍ ẽ"
     assert convert("sil-bhumij", "ɖɳʈ tʃ dʒ ʌː") == "ḍṇṭ c j ā"
     assert convert("sil-dhurwa-2021", "ʈɛl dʒ j bom:a") == "ṭɛl j y bommā"
 

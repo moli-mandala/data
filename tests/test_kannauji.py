@@ -53,7 +53,7 @@ def test_kannauji_ipa_profile():
         "tʃhoʈobɦʌija": "cʰoṭobʰaīyā",
         "kʊlhaɖi": "kulʰāḍī",  # Hindi kulhāṛī: the murmured l CDIAL writes lʰ
         "d̪ɦʊã": "dʰuā̃",
-        "mʊh̰": "muh̰",
+        "mʊh̰": "muh",
     }
     for source, expected in cases.items():
         converted = profile(unicodedata.normalize("NFD", source), column="IPA")

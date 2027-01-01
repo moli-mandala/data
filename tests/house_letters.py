@@ -37,3 +37,13 @@ def keeps_reviewed_rules(table: Path, reviewed: Path, changed: dict[str, str] | 
     now, then = rules(table), rules(reviewed) | (changed or {})
     added = [[c for c in unicodedata.normalize("NFD", g) if not unicodedata.combining(c)] for g in now.keys() - then.keys()]
     return then.items() <= now.items() and all(len(letters) > 1 for letters in added)
+
+
+def nair_display(printed: str) -> str:
+    """A word of Nair's Kerala lists (2013) in house letters: double vowels are long, a line below is a macron below."""
+    word = unicodedata.normalize("NFD", printed).lower().strip(".").replace("і", "i")  # one ї is the Ukrainian letter
+    word = re.sub(r"([aieou])(\u0303?)\1\2(?![\u0300-\u036f])", lambda m: m[1] + "\u0304" + m[2], word)
+    word = re.sub(r"([lnrtd])\u0332", lambda m: m[1] + "\u0331", word)
+    for sign, letter in (("s\u030c", "s\u0301"), ("s´", "s\u0301"), ("n\u030c", "ŋ"), ("–", "-"), ("—", "-"), ("+", "-"), ("\\", "")):
+        word = word.replace(sign, letter)
+    return unicodedata.normalize("NFC", word)

@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pytest
 
+import form_corrections
 from alternates import look_alike
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -160,8 +161,9 @@ def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
 ])
 def test_two_answers_in_one_cell_are_two_words(make_cldf, stem, cells, more, variants):
     path = ROOT / f"data/other/forms/{stem}.csv"
+    left_out = {key for key, item in form_corrections.load().items() if item.action == "drop"}
     with path.open(encoding="utf-8", newline="") as stream:
-        raw = list(csv.reader(stream))
+        raw = [row for row in csv.reader(stream) if row[10] not in left_out]
     assert sum("/" in r[2] for r in raw) == cells
     rows, _ = make_cldf.parse_file(str(path.relative_to(ROOT)), errors=io.StringIO(), file_num="F", param_counter={})
     assert len(rows) == len(raw) + more and not any("/" in row.form for row in rows)

@@ -72,7 +72,7 @@ def test_consequential_profile_mappings():
  assert tok('ki:rɨ',column='IPA').replace(' ','')=='kīrɨ'
  tok=Tokenizer(str(ROOT/'conversion/selected-orissa.txt'))
  assert tok('TODcj',column='IPA').replace(' ','')=='ṭɔḍcj'
- assert tok('gẽJbar',column='IPA').replace(' ','')=='gẽJbar'
+ assert tok('gẽJbar',column='IPA').replace(' ','')=='gẽjbar'
 def test_reproducible(tmp_path):
  m.build(tmp_path)
  for k in m.SOURCES:assert (tmp_path/f'20260911-selected-{k}.csv').read_bytes()==(ROOT/f'data/other/forms/20260911-selected-{k}.csv').read_bytes()

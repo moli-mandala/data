@@ -67,8 +67,8 @@ def test_profile_and_scoped_conversion():
     import make_cldf
 
     tokenizer = Tokenizer(str(PROFILE))
-    assert tokenizer("pɑt̠inɑɲd͡ʒʉ", column="IPA").replace(" ", "") == "pat̠inañjʉ"
-    assert tokenizer("ɪɾʉʋat̠ːɪɑɲd͡ʒʉ", column="IPA").replace(" ", "") == "irʉvat̠t̠iañjʉ"
+    assert tokenizer("pɑt̠inɑɲd͡ʒʉ", column="IPA").replace(" ", "") == "patinañjʉ"
+    assert tokenizer("ɪɾʉʋat̠ːɪɑɲd͡ʒʉ", column="IPA").replace(" ", "") == "irʉvattiañjʉ"
     assert tokenizer("əɳːurʉ", column="IPA").replace(" ", "") == "aṇṇurʉ"
     for row in installed():
         assert "�" not in tokenizer(row[2], column="IPA"), row[10]

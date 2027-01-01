@@ -51,6 +51,22 @@ def test_what_is_printed_so_stays():
     assert slipped.restore("p͂a:c") == "pã:c"
 
 
+def test_gaps_inside_a_word_are_closed_where_the_list_says_so():
+    """Some census volumes print a gap before the colon of a long vowel, and some words letter by letter."""
+    for name, read, printed in (
+        ("20260911-more-rajasthan", "raho : ri", "raho:ri"), ("20260911-more-rajasthan", "ca: l", "ca:l"),
+        ("20260911-more-himachal", "sal : i", "sa:li"), ("20260911-more-himachal", "sal:i", "sa:li"),
+        ("20260911-census-bihar", "hunAka :sAbkE", "hunAka: sAbkE"),
+        ("20260911-census-tamil-nadu", "d o s t", "dost"), ("20260911-census-tamil-nadu", "ɡuɳdu m a:di", "ɡuɳdu ma:di"),
+        ("20260911-more-jharkhand", "F.M.C : bo:lo", "bo:lo"),
+        # two words, and a list without such gaps
+        ("20260911-more-rajasthan", "sa: ph kArna", "sa:ph kArna"), ("20260911-more-rajasthan", "ba:p ka: ghAr", "ba:p ka: ghAr"),
+        ("20260911-more-kisan", "tsəũ ra", "tsəũra"), ("20260828-sil-nimadi", "ek : do", "ek : do"),
+    ):
+        assert slipped.restore_form(name, read) == printed
+        assert slipped.restore_form(name, printed) == printed
+
+
 def test_a_form_without_a_slipped_mark_is_returned_as_it_was():
     decomposed = unicodedata.normalize("NFD", "ãkʰĩ")
     assert slipped.restore_form("20220913-kvari", decomposed) == decomposed

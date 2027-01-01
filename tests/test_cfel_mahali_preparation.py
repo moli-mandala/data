@@ -50,7 +50,9 @@ def test_installed_source_matches_review_and_whole_source_audit():
     with (ROOT/'review-draft.csv').open() as stream:
         assert rows==list(csv.reader(stream))
     assert len(rows)==2451
-    assert keeps_reviewed_rules(ROOT.parents[4]/'conversion/cfel-mahali.txt', ROOT/'cfel-mahali.txt')
+    # the question mark stands for the glottal stop; syllable dots and the dental sign are not shown
+    assert keeps_reviewed_rules(ROOT.parents[4]/'conversion/cfel-mahali.txt', ROOT/'cfel-mahali.txt',
+                                {'.': 'NULL', '?': 'ʔ', '\u032a': 'NULL'})
     assert not any('\x00' in ''.join(row) for row in rows)
 
 def test_reported_count_and_source_locators_reconcile():

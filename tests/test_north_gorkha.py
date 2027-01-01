@@ -72,7 +72,7 @@ def test_north_gorkha_profile_converts_ipa_and_covers_every_form():
         "tʃʰee": "cʰee",
         "dʒɛ": "jɛ",
         "ʈʰɹak": "ṭʰrāk",
-        "n̪a": "n̪ā",
+        "n̪a": "nā",
         "li̤:": "lī̤",
         "ki lo": "ki#lo",
     }

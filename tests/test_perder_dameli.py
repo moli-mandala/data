@@ -109,7 +109,7 @@ def test_profile_covers_every_form_and_preserves_distinctions():
     assert convert('ẉi−i')=='ɻi-i'
     assert convert('žǎn žân')=='źǎn źân'
     assert convert('mãã−Ø')=='mā̃-Ø'
-    assert convert('ba.loy')=='ba.loy'
+    assert convert('ba.loy')=='baloy'
     assert convert('uu oo')=='ū ō'
     for r in FORMS:
         assert '�' not in convert(r['Form']),r

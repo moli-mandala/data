@@ -9,6 +9,7 @@ import make_cldf
 import source_meta
 from pybtex.database import parse_file
 from identity_registry import assert_registered
+from originals import without_letter_table
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / 'data/other/forms/raw_data/sil_korwa_kodaku_2022/whole-recovery'
@@ -29,8 +30,13 @@ def test_exact_eight_asset_installation_and_receipt():
     assert len(receipt['installed_sha256']) == 8
     # The registries that all sources share have grown since; what this source added is still there.
     shared = {'cldf/languages.csv', 'cldf/dialects.csv', 'cldf/sources.bib'}
+    # The additions got a letter table later; the package keeps the settings that were approved.
+    settings = 'data/other/forms/20260927-behera-whole-additions.yaml'
+    reviewed = HERE / 'routing-proposal/20260927-behera-whole-additions.yaml'
+    assert sha(reviewed) == receipt['installed_sha256'][settings]
+    assert without_letter_table(ROOT / settings) == without_letter_table(reviewed)
     assert {name for name, expected in receipt['installed_sha256'].items()
-            if sha(ROOT / name) != expected} <= shared
+            if sha(ROOT / name) != expected} <= shared | {settings}
     for registry, added in (('languages', 'new-language'), ('dialects', 'all-new-dialects')):
         with (ROOT / f'cldf/{registry}.csv').open() as stream:
             current = {row['ID']: row for row in csv.DictReader(stream)}
