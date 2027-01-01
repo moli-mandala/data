@@ -22,14 +22,14 @@ it. The audit has every article with DSAL's text, its rows, and the rule by whic
 
 | rows | |
 |---|---:|
-| inherited, under a CDIAL entry | 5,726 |
+| inherited, under a CDIAL entry | 5,724 |
 | borrowed from a CDIAL headword | 3,347 |
 | linked in the sidecar (136 inherited, 51 borrowed) | 187 |
 | other spellings and forms of another row | 17,819 |
 | derived from another Marathi word | 8,209 |
 | compounds of several Marathi words | 2,700 |
 | marked as loanwords, without a link | 17,238 |
-| without a link or a loan mark | 28,123 |
+| without a link or a loan mark | 28,125 |
 
 ## Decisions to review
 
@@ -58,7 +58,7 @@ it. The audit has every article with DSAL's text, its rows, and the rule by whic
   slighting term for the neck", the neck comes first: "neck (light or slighting term)". 1,020 were written by
   hand, mostly because an article speaks about the word, or only names its field ("Weaver's term"), before it
   says what it means, or because a second headword without grammar stands in front of the meaning.
-- **Repairs.** Headwords were corrected in 683 articles and the text at 855 places, all against scans of the
+- **Repairs.** Headwords were corrected in 683 articles and the text at 856 places, all against scans of the
   book. The scan used most is a facsimile of 1975, which has lost some dots and has specks that look like dots.
   So all corrected headwords were read twice, and the printing of 1857 decided the doubtful ones. About 120 of
   the headwords are broken or misprinted in the book itself, where the alphabetical order or the sense shows the

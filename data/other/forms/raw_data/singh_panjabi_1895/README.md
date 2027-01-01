@@ -97,9 +97,9 @@ explanation.
 | decided by reading: the book derives the word from this Sanskrit word | 332 |
 | decided by reading: Turner marks the word as a loan, or perhaps a loan | 148 |
 | decided by reading: other reasons | 38 |
-| CDIAL prints the same Panjabi (Lahnda, Multani, Pothohari, Kangri) word with a like meaning | 5,408 |
+| CDIAL prints the same Panjabi (Lahnda, Multani, Pothohari, Kangri) word with a like meaning | 5,410 |
 | the same, for a spelling that differs in length, nasal vowel, ṇ and n, or b and v | 785 |
-| the same, where several CDIAL entries fit: by the first meaning | 103 |
+| the same, where several CDIAL entries fit: by the first meaning | 101 |
 | **linked** | **7,598** |
 | decided by reading: CDIAL's words of this spelling are other words | 575 |
 
@@ -114,14 +114,14 @@ entries.
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 5,806 |
+| under a CDIAL entry (`Parameter_ID`) | 5,807 |
 | borrowed from a CDIAL headword (`Borrowed_From_Key`) | 238 |
-| in the etymology sidecar | 333 |
-| variant of another row (`Variant_Of_Key`) | 7,796 |
+| in the etymology sidecar | 330 |
+| variant of another row (`Variant_Of_Key`) | 7,798 |
 | formed from another row (`Derivation_Parent_Keys`) | 5,575 |
 | none from the importer | 16,336 |
 
-The sidecar `data/other/forms/etymologies/20261231-singh-panjabi.csv` begins with 521 links that the source
+The sidecar `data/other/forms/etymologies/20261231-singh-panjabi.csv` begins with 514 links that the source
 file cannot express: a word that CDIAL lists under several entries, a loan from a word of a modern
 language, and a loan from a numbered section of an entry. Its IDs follow from the order of the rows, so run
 the importer again after any change to the rows.

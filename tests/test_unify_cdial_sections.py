@@ -5,6 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
 from unify_cldf import (
+    _REPLACED_BY,
+    _ref_form,
     derivation_morpheme,
     ext_morpheme,
     is_derivation_section,
@@ -20,6 +22,15 @@ def test_generic_derivation_sections_are_tags_not_promoted_entries():
     assert section_flags("Deriv. vbs") == ["derived"]
 
 
+def test_only_a_whole_form_replaces_the_headword():
+    def replacement(heading):
+        return _ref_form(_REPLACED_BY.search(heading))
+
+    assert replacement("replaced by MIA. <i>*nibhukka</i>- in") == "*nibhukka"
+    assert replacement("Replaced by MIA. caus. form in -<i>āvēi</i> (see <smallcaps>chādana</smallcaps>-)") is None
+    assert replacement("Replaced by MIA. formation from caus. st. (see <smallcaps>chādayati</smallcaps>¹) in -<i>āpana</i>-") is None
+
+
 def test_derivation_sections_with_explicit_morphemes_remain_branches():
     label = "Deriv. adj. with -<i>la</i>-"
     assert derivation_morpheme(label) == "-la-"
@@ -29,6 +40,15 @@ def test_derivation_sections_with_explicit_morphemes_remain_branches():
     historical = "Deriv. with -<i>er</i>- &lt; -<i>a-tara</i>-"
     assert derivation_morpheme(historical) == "-er-"
     assert section_kind(historical) == ("deriv-morph", "-er-", "ext:er")
+
+
+def test_a_group_whose_origin_turner_doubts_is_uncertain():
+    for heading in ("poss.", "or poss. &lt; *amaulya-,", "Here also prob", "Connexion, if any, with",
+                    "Doubtful conn. with", "Relationship of these not clear with", "More doubtful are", "H →?"):
+        assert section_flags(heading) == ["uncertain"], heading
+    # possessive forms, and a doubt that a bracket casts on something else
+    for heading in ("Possessive adj.", "with -<i>e</i>- (rather than any direct connexion with <i>x</i>)", "3."):
+        assert "uncertain" not in section_flags(heading), heading
 
 
 def test_with_morpheme_headers_are_extensions_only_for_pleonastic_suffixes():
@@ -49,6 +69,12 @@ def test_with_morpheme_headers_are_extensions_only_for_pleonastic_suffixes():
     assert ext_morpheme("with caus. suffix -<i>l</i>-") is None
     assert ext_morpheme("onom. with -<i>k</i>-, -<i>g</i>-") is None
     assert ext_morpheme("with -<i>ima</i>- after <smallcaps>paścimá</smallcaps>-") is None
+
+
+def test_the_suffix_behind_ext_is_the_extension():
+    # 9767 names a change of sounds first; the bracket at 13448 is about the headword
+    assert ext_morpheme("Forms in which -<i>t</i>- &gt; -<i>l</i>-, or ext. -<i>ll</i>-") == "-ll-"
+    assert ext_morpheme("<b>sukumāra-</b> [Perh. ← MIA. <i>suhuma</i>- with ext. -<i>la</i>-]") is None
 
 
 def test_compiled_generic_derivatives_are_flattened_and_explicit_morphemes_are_not():
