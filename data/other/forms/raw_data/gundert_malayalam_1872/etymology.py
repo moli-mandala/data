@@ -30,6 +30,29 @@ CODED = re.compile(rf"(?:=\s*)?(?:prh\.|prob\.|perh\.|hence|whence|better|rather
                    r"|VN\.|CV\.|caus\.|desid)")                             # ``(T. ⟨X⟩ to cut)``, ``fr. ⟨X⟩``
 SANSKRIT_NAME = re.compile(rf"=?\s*⟨([{LETTER}]+(?: [{LETTER}]+)?)⟩ S\.")
 UNSURE = re.compile(r"\b(?:perhaps|probably|or)\b|\?")
+# Sanskrit roots that the book prints without the sign that they end in a consonant: (കൎഷ), (നമ)
+ROOTS = set("""āp ardh ās bah bandh bādh bhar bharj bhāṣ bhuj chad darp darś dhāv har hlād hr̥ṣ īkṣ īś jakṣ juṣ kāṅkṣ karś karṣ kath labh lap lih liṅg lip mad mud
+               mūrch nah nam pad pij prach prāch prath rabh rādh ram riś r̥j ruh sañj sar śās sidh śiṣ skand śliṣ śram sraj śvas śvit tar turv tvac ud uj vah vaj vas
+               viś yam yas yudh""".split())
+ROOT = re.compile(r"((?:^|\b(?:from|root) |[+=] )<i>)([^<]+)a(?=</i>)")
+WORD = r"<i>[^<]*</i>(?: ‘[^’]*’)?"
+EUROPEAN = "Latin|Greek|German|English|French|Portuguese|Dutch|Italian"
+ANCIENT = re.compile(r"(^|; |, |\d: )(Latin|Greek|German|English) (?=<i>)")
+SISTER = re.compile(rf"(\b(?:from|of) {WORD}|= {WORD}), (?=(?:{'|'.join(DRAVIDIAN)})\b)")
+
+
+def parted(line: str) -> str:
+    """The line with a stop before the words that are only compared: ``from div; compare Latin Deus``, ``= iruttu; Telugu lē``."""
+    def compared(found: re.Match) -> str:
+        before, name = line[:found.start()], found.group(2)
+        inner = re.search(rf"(?:{WORD}|[’?])$", before)
+        if found.group(1) == ", " and (not inner or re.search(rf"\b(?:{EUROPEAN}) {WORD}(?:, {WORD})*$", before)):
+            return found.group(0)                                                          # one of several European words
+        if not before or name == "English" and found.group(1) != ", ":                     # a loan from English
+            return found.group(0)
+        return f"{'; ' if found.group(1) == ', ' else found.group(1)}compare {name} "
+
+    return SISTER.sub(r"\1; ", ANCIENT.sub(compared, line))
 
 
 def foreign_word(language: str, word: str) -> str:
@@ -54,6 +77,8 @@ class Origins:
     def __init__(self, book: Book, glosses: Glosses, folder: Path):
         self.book, self.glosses, self.foreign = book, glosses, Foreign(folder)
         self.main = {(word.page, word.entry): word for word in reversed(book.words) if not word.run}
+        heads = [word for word in book.words if not word.run and not word.step]
+        self.before = glosses.before | dict(zip(heads[1:], heads))                          # ``prec.`` at a main word is the main word before it
         self.fixed: dict[tuple[int, int, int, int], str] = {}
         self.used: set[tuple[int, int, int, int]] = set()
         with (folder / "origins.csv").open(encoding="utf-8", newline="") as handle:
@@ -68,7 +93,7 @@ class Origins:
         return self.fixed[where]
 
     def spelled(self, word: Word, text: str, single: bool = False) -> str:
-        near = {name: translit(there[word].native) if word in there else "" for name, there in (("prec", self.glosses.before), ("foll", self.glosses.after))}
+        near = {name: translit(there[word].native) if word in there else "" for name, there in (("prec", self.before), ("foll", self.glosses.after))}
         languages = word.par.languages or self.main[word.page, word.entry].par.languages
         old = "S" in languages and "Tdbh" not in languages and not single
         plain = spell_out(text, word.native, f"{word.page}:{word.entry}:{word.paragraph}", self.foreign, self.book.known, near, old)
@@ -77,6 +102,7 @@ class Origins:
         plain = re.sub(r"<i>√ ?", "root <i>", plain)
         if "S" in languages:                               # the first hundred pages print a Sanskrit root without the sign that it ends in a consonant
             plain = re.sub(r"(root <i>[^<]+[^<aeiouāēīōūk\s])a</i>", r"\1</i>", plain)
+            plain = ROOT.sub(lambda m: m.group(1) + m.group(2) + "a" * (m.group(2) not in ROOTS), plain)
         return re.sub(r",?\?</i>\??", "</i>?", plain).replace(",?", "?")
 
     def remarks(self, word: Word) -> list[str]:
@@ -131,6 +157,9 @@ class Origins:
 
     def line(self, word: Word) -> str:
         """Everything that the book says on the origin of a word, and of its single senses."""
+        return parted(self._whole(word))
+
+    def _whole(self, word: Word) -> str:
         whole = self._fixed(word, 0) if not word.run else self.book.decision(word, f"origin {word.run}")
         if whole is not None:
             return whole
