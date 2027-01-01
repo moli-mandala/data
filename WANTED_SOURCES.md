@@ -253,7 +253,7 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Note |
 |---|---|---|---|---|
-| 2 | Santali | Government of Odisha. 2018. Santali Odia Abhidhan. | [copy](https://archive.org/details/in.gov.tribals.74230) | A scan of 419 pages without text: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series. |
+| 2 | Santali | Majhi, Lasa. 2018 (first printed in 1995). *Santali Odia Abhidhan*. Ed. Chaitanya Prasad Majhi. Government of Odisha: Special Development Council, Mayurbhanj. | [copy](https://archive.org/details/in.gov.tribals.74230) | In progress. A scan of 418 pages without text, some 17,000 entries: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series. |
 | 1 | Sora | Ramamurti, G. V. 1938. Sora–English Dictionary. Madras: Government Press. | [copy](https://archive.org/details/in.ernet.dli.2015.98075) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
