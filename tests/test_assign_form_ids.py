@@ -4,6 +4,7 @@ from assign_form_ids import (
     RESPELLINGS,
     apply_assignments,
     assign_ids,
+    drop_repeated_assignments,
     drop_stale_subentry_assignments,
     fingerprint,
     has_dictionary_entry_id,
@@ -404,6 +405,25 @@ def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirecte
     assert kept == [still_there, positional, opaque]
 
 
+def test_a_link_that_two_words_had_before_they_became_one_is_kept_once():
+    def line(word, etymon, kind="reflex", pos="", note=""):
+        return {"Form_ID": word, "Etymon_ID": etymon, "Kind": kind, "Rank": "1", "Pos": pos, "Notes": note}
+
+    lines = [
+        line("f_one", "12", note="led on"), line("f_one", "12", note="its own"),
+        line("f_two", "7", "component", "1"), line("f_two", "8", "component", "2"),
+        line("f_two", "7", "component", "1"), line("f_two", "8", "component", "2"),
+        line("f_one", "f_one", "variant"), line("f_one", "14"),
+        line("f_two", "9"), line("f_two", "9"),
+    ]
+    kept = drop_repeated_assignments(lines, {0, 4, 5, 6, 7})
+    assert [(row["Form_ID"], row["Etymon_ID"], row["Notes"]) for row in kept] == [
+        ("f_one", "12", "its own"), ("f_two", "7", ""), ("f_two", "8", ""), ("f_one", "14", ""),
+        # The same line written twice by hand is no matter of joined words.
+        ("f_two", "9", ""), ("f_two", "9", ""),
+    ]
+
+
 def test_the_dictionary_self_reference_assignments_all_point_at_live_sub_entries():
     """Guards the corpus against the same capture recurring."""
     import csv
@@ -798,6 +818,75 @@ def test_the_answers_of_one_cell_keep_their_ids_when_the_rows_move():
     remapped, _ = assign_ids(moved, registry, None, respellings)
     assert (remapped["30-2500"], remapped["30-2501"]) == (mapping["30-2501"], mapping["30-2502"])
     assert {remapped["30-2500.2"], remapped["30-2501.2"]}.isdisjoint(mapping.values())
+
+
+def cell(row, village, item, *answers, gloss="tongue"):
+    """The rows of one cell of a survey, whose Source cites village and item and whose Original holds all answers."""
+    return [
+        form(f"40-{row}{f'.{n}' if n > 1 else ''}", " / ".join(answers), gloss=gloss, rendered=answer)
+        | {"Source": f"survey[{village}, item {item}]"} for n, answer in enumerate(answers, 1)
+    ]
+
+
+def test_equal_words_of_several_villages_keep_their_ids_by_the_item_they_cite():
+    """All say jib 'tongue'. One more village says so after a correction, and another one no longer does."""
+    mapping, registry = assign_ids([*cell(1, "A", 10, "zib"), *cell(2, "B", 10, "jib"), *cell(3, "C", 10, "jib"),
+                                    *cell(4, "D", 10, "jib")], [])
+    after = [*cell(1, "A", 10, "jib"), *cell(2, "B", 10, "zib"), *cell(3, "C", 10, "jib"), *cell(4, "D", 10, "jib")]
+    remapped, registry = assign_ids(after, registry)
+    assert (remapped["40-3"], remapped["40-4"]) == (mapping["40-3"], mapping["40-4"])
+    # B's word has no line in the list of respelled words, so its address leads to the one equal word that is new.
+    assert remapped["40-1"] == mapping["40-2"]
+    assert assign_ids(after, registry)[0] == remapped
+
+    # Both answers of a cell have its whole text as their spelling, and their numbers tell them apart.
+    where = {"gloss": "where"}
+    mapping, registry = assign_ids([*cell(1, "A", 11, "kidar", "kitʰe", **where), *cell(2, "B", 11, "kitʰe", **where)], [])
+    after = [*cell(1, "Z", 11, "kidar", "kitʰe", **where), *cell(2, "A", 11, "kidar", "kitʰe", **where)]
+    remapped, _ = assign_ids(after, registry)
+    assert (remapped["40-2"], remapped["40-2.2"]) == (mapping["40-1"], mapping["40-1.2"])
+
+
+def test_a_respelled_word_can_be_named_by_the_cell_that_it_stands_in():
+    """A table line was divided again, so B's 'tongue' lost a word and its neighbour D got one back."""
+    before = [
+        *cell(1, "A", 10, "jib"), *cell(2, "B", 10, "jib khān"), *cell(3, "C", 10, "jib"),
+        *cell(4, "B", 11, "a", "khā", gloss="eat!"), *cell(5, "C", 11, "pī", gloss="eat!"),
+    ]
+    mapping, registry = assign_ids(before, [])
+    line = {"Form_ID": "", "Original": "", "Source": "", "Answer": "", "Reason": "the table line is divided again"}
+    respellings = [
+        line | {"Form_ID": mapping["40-2"], "Original": "jib", "Source": "survey[B, item 10]"},
+        line | {"Form_ID": mapping["40-4"], "Original": "khān / khā", "Source": "survey[B, item 11]", "Answer": "2"},
+        line | {"Form_ID": mapping["40-5"], "Original": "pī", "Source": "survey[C, item 12]"},
+    ]
+    after = [
+        *cell(1, "A", 10, "jib"), *cell(2, "B", 10, "jib"), *cell(3, "C", 10, "jib"),
+        *cell(4, "B", 11, "khān", "khā", gloss="eat!"), *cell(5, "C", 11, "khā", gloss="eat!"),
+        *cell(6, "C", 12, "pī", gloss="drink!"),
+    ]
+    remapped, registry = assign_ids(after, registry, None, respellings)
+    for now, then in (("1", "1"), ("2", "2"), ("3", "3"), ("4.2", "4"), ("6", "5")):
+        assert remapped[f"40-{now}"] == mapping[f"40-{then}"]
+    assert {remapped["40-4"], remapped["40-5"]}.isdisjoint(mapping.values())
+    # The next build finds the words at their places, and a later correction may change them again.
+    assert assign_ids(after, registry, None, respellings)[0] == remapped
+    later = [row | {"Original": "jībh"} if row["ID"] == "40-2" else row for row in after]
+    assert assign_ids(later, registry, None, respellings)[0]["40-3"] == mapping["40-3"]
+
+
+@pytest.mark.parametrize("lines, message", [
+    ([("40-1", "jīb", "A")], "matches 0 generated rows"),
+    ([("40-1", "jib", "B"), ("40-2", "jib", "B")], "two respelled forms name one place"),
+])
+def test_a_cited_cell_must_hold_the_respelled_word(lines, message):
+    mapping, registry = assign_ids([*cell(1, "A", 10, "zib"), *cell(2, "B", 10, "zib")], [])
+    respellings = [
+        {"Form_ID": mapping[row], "Original": word, "Source": f"survey[{village}, item 10]", "Answer": "", "Reason": "-"}
+        for row, word, village in lines
+    ]
+    with pytest.raises(ValueError, match=message):
+        assign_ids([*cell(1, "A", 10, "jib"), *cell(2, "B", 10, "jib")], registry, None, respellings)
 
 
 def test_a_folded_word_leads_to_the_row_with_its_meaning():

@@ -196,7 +196,10 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
     outgoing={}
     for e in edges:
         outgoing.setdefault(e['Child_ID'],[]).append(e)
+    joined=tables.joined_words([rows[keys[key]] for key in BY_KEY])
     for key,r in BY_KEY.items():
+        if keys[key] in joined:
+            continue
         actual={(e['Parent_ID'],e['Kind'],e['Rank']) for e in outgoing.get(keys[key],[])}
         expected=set()
         if r['Parameter_ID']:

@@ -40,7 +40,7 @@ REGISTRY = ROOT / "data/form-identities.csv"
 # that another word has absorbed, and the names of entries in their source files.
 ADDRESSES = ROOT / "cldf/old-addresses.csv"
 # Words whose source spelling was corrected (Form_ID, the new Original, Reason): they keep their ID.
-RESPELLINGS = [ROOT / "data/form-respellings.csv", ROOT / "data/dedr/form-respellings.csv"]
+RESPELLINGS = [ROOT / folder / "form-respellings.csv" for folder in ("data", "data/dedr", "data/other")]
 # Curated etymology decisions live in per-source sidecars (see etymology_assignments.py); a single
 # overlay file is still accepted through --assignments for tests and one-off tools.
 SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
@@ -224,36 +224,49 @@ def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[st
 
 
 def settle_unchanged_records(
-    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str]
-) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
-    """Fingerprints of the generated rows, and the identities of the records that did not change.
+    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str],
+    settled: dict[str, dict[str, str]],
+) -> dict[str, str]:
+    """Fingerprints of the generated rows. The records that did not change get their identities in ``settled``.
 
     A row added to or removed from a parser's output shifts every position below it, so a
     position can name a neighbouring homograph (CDIAL M. vās 'scent' and vās 'restingplace').
-    Where a fingerprint has as many generated rows as active identities, file order pairs them.
+    Equal words of several villages are told apart by the item of the survey that each cites and by their number in it.
+    Where a fingerprint then has as many generated rows as active identities, file order pairs them.
     These identities are settled first and no other row may take them.
     """
     fingerprints: dict[str, str] = {}
-    rows_by_fp: dict[str, list[str]] = defaultdict(list)
+    rows_by_fp: dict[str, list[tuple[str, tuple[str, str]]]] = defaultdict(list)
     identities_by_fp: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in forms:
         if has_dictionary_entry_id(row):
             continue
         source_key = source_keys.get(row["ID"], "")
         fp = fingerprints[row["ID"]] = fingerprint(row, source_key)
-        if not source_key:
-            rows_by_fp[fp].append(row["ID"])
+        if not source_key and row["ID"] not in settled:
+            rows_by_fp[fp].append((row["ID"], place_in_source(row, "ID")))
+    taken = {identity["Form_ID"] for identity in settled.values()}
     for row in registry:
-        if row.get("Status") == "active" and row.get("Fingerprint") and not row.get("Source_Key"):
+        if (
+            row.get("Status") == "active" and row.get("Fingerprint") and not row.get("Source_Key")
+            and row["Form_ID"] not in taken
+        ):
             identities_by_fp[row["Fingerprint"]].append(row)
 
-    settled: dict[str, dict[str, str]] = {}
-    for fp, old_ids in rows_by_fp.items():
-        rows = [(legacy_position(old_id), old_id) for old_id in old_ids]
-        identities = [
-            (legacy_position(identity.get("Legacy_ID", "")), identity)
-            for identity in identities_by_fp.get(fp, [])
-        ]
+    for fp, cited_rows in rows_by_fp.items():
+        records = identities_by_fp.get(fp, [])
+        if len(records) > 1 or len(cited_rows) > 1:
+            places = Counter(place for _, place in cited_rows)
+            old_places = Counter(place_in_source(record, "Legacy_ID") for record in records)
+            in_place = {
+                place: record for record in records
+                if "[" in (place := place_in_source(record, "Legacy_ID"))[0] and old_places[place] == places[place] == 1
+            }
+            settled.update((old_id, in_place[place]) for old_id, place in cited_rows if place in in_place)
+            cited_rows = [(old_id, place) for old_id, place in cited_rows if place not in in_place]
+            records = [record for record in records if place_in_source(record, "Legacy_ID") not in in_place]
+        rows = [(legacy_position(old_id), old_id) for old_id, _ in cited_rows]
+        identities = [(legacy_position(record.get("Legacy_ID", "")), record) for record in records]
         if not identities or None in dict(rows) or any(position is None for position, _ in identities):
             continue
         layers = Counter(layer for (layer, _), _ in rows)
@@ -269,7 +282,47 @@ def settle_unchanged_records(
             sorted((item for item in identities if item[0][0] in unchanged), key=lambda item: item[0]),
         ):
             settled[old_id] = identity
-    return fingerprints, settled
+    return fingerprints
+
+
+def place_in_source(record: dict[str, str], id_column: str) -> tuple[str, str]:
+    """What a record cites, and its number among the answers of one cell ("44-5765.2" is the second)."""
+    return normalized(record.get("Source", "")), record.get(id_column, "").rpartition("-")[2].partition(".")[2]
+
+
+def settle_cited_records(
+    forms: list[dict[str, str]], registry: list[dict[str, str]], respellings: list[dict[str, str]]
+) -> dict[str, dict[str, str]]:
+    """The words of the reviewed respelling list that are named by their place in the book.
+
+    A survey gives the same word for many villages, so its spelling and meaning do not tell which one a line is about.
+    The line cites the village and item where the word stands now (``Source``) and the cell as it is spelled there.
+    ``Answer`` is 2, 3 … for the later answers of a cell that holds several.
+    """
+    by_form_id = {row["Form_ID"]: row for row in registry if row.get("Status") == "active"}
+    wanted: dict[tuple[str, str, str], dict[str, str]] = {}
+    for line in respellings:
+        identity = by_form_id.get(line["Form_ID"])
+        place = (normalized(line["Source"]), normalized(line.get("Answer", "")), normalized(line["Original"]))
+        if identity:
+            if place in wanted:
+                raise ValueError(f"two respelled forms name one place: {place}")
+            wanted[place] = identity
+    settled: dict[str, dict[str, str]] = {}
+    if wanted:
+        for row in forms:
+            cell = normalized(row.get("Original", "") or row.get("Form", ""))
+            identity = wanted.get((*place_in_source(row, "ID"), cell))
+            if identity and identity["Language_ID"] == row.get("Language_ID", ""):
+                settled[row["ID"]] = identity
+    found = Counter(identity["Form_ID"] for identity in settled.values())
+    for place, identity in wanted.items():
+        # Once the registry has the word at this place, a later correction may move or respell it again.
+        before = (*place_in_source(identity, "Legacy_ID"), normalized(identity["Original"]))
+        rows = found[identity["Form_ID"]]
+        if rows > 1 or not rows and place != before:
+            raise ValueError(f"respelled form {identity['Form_ID']} matches {rows} generated rows: {place}")
+    return settled
 
 
 def settle_respelled_records(
@@ -371,8 +424,10 @@ def assign_ids(
     claimed: set[str] = set()
     mapping: dict[str, str] = {}
     snapshots: dict[str, dict[str, str]] = {}
-    fingerprints, settled = settle_unchanged_records(forms, registry, source_keys)
-    settle_respelled_records(forms, registry, respellings or [], settled)
+    cited = [line for line in respellings or [] if line.get("Source")]
+    settled = settle_cited_records(forms, registry, cited)
+    fingerprints = settle_unchanged_records(forms, registry, source_keys, settled)
+    settle_respelled_records(forms, registry, [line for line in respellings or [] if not line.get("Source")], settled)
     reserved = {identity["Form_ID"] for identity in settled.values()}
     # The identity of a record that still stands at its old position is that record's own. A new
     # row with the same word must not take it (Pfeiffer's *cīr is given for d493 and for d2625,
@@ -613,6 +668,29 @@ def drop_stale_subentry_assignments(
     for assignment in assignments:
         (stale if is_retired_subentry(assignment, active_ids) else kept).append(assignment)
     return kept, stale
+
+
+def drop_repeated_assignments(
+    assignments: list[dict[str, str]], led_on: set[int]
+) -> list[dict[str, str]]:
+    """Keep a link once that two words had before they became one entry.
+
+    ``led_on`` holds the places of the rows whose word or parent goes by another ID since. Such a row
+    goes if the entry has the same link already, or if it made one of the two words a variant of the
+    other.
+    """
+    def link(row: dict[str, str]) -> tuple[str, ...]:
+        return tuple(row.get(column) or "" for column in ("Form_ID", "Etymon_ID", "Kind", "Rank", "Pos"))
+
+    seen = {link(row) for place, row in enumerate(assignments) if place not in led_on}
+    kept = []
+    for place, row in enumerate(assignments):
+        if place in led_on:
+            if link(row) in seen or (row["Form_ID"] == row["Etymon_ID"] and row["Kind"] == "variant"):
+                continue
+            seen.add(link(row))
+        kept.append(row)
+    return kept
 
 
 def migrate_assignment_schema(assignments: list[dict[str, str]]) -> None:
@@ -896,11 +974,15 @@ def main() -> None:
     else:
         assignments = overlay.read_assignments()
     assignments, stale = drop_stale_subentry_assignments(assignments, active_ids)
-    for assignment in assignments:
+    led_on = set()
+    for place, assignment in enumerate(assignments):
         for column in ("Form_ID", "Etymon_ID"):
             value = restored_ids.get(assignment.get(column, ""), assignment.get(column, ""))
             assignment[column] = value if value in active_ids else aliases.get(value, value)
+            if assignment[column] != value:
+                led_on.add(place)
     migrate_assignment_schema(assignments)
+    assignments = drop_repeated_assignments(assignments, led_on)
     validate_assignments(forms, assignments)
 
     # Do not mutate sidecar graph files until every assignment has validated. A bad assignment

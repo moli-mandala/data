@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import awaits_rebuild, form_ids
+from compiled import awaits_rebuild, form_ids, joined_words
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -365,4 +365,5 @@ def test_every_installed_row_survives_the_full_build(name):
     # attestations through the per-source sidecar, so only check that the install carries none.
     from etymology_assignments import read_assignments
     reviewed = {row["Form_ID"] for row in read_assignments()}
-    assert all(row["Status"] == "unlinked" or row["ID"] in reviewed for row in compiled)
+    joined = joined_words(compiled)
+    assert all(row["Status"] == "unlinked" or row["ID"] in reviewed or row["ID"] in joined for row in compiled)

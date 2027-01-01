@@ -127,6 +127,10 @@ entries that no longer exist.
 `data/dedr/form-respellings.csv` is the list of respelled words for DEDR, whose words have no keys of their own. The
 ID of a row that was no word of its own, such as a repeated record or a piece of a meaning, leads on to the word that
 a file in `data/other/form_aliases/` names, by its source key or, in the column `Target_ID`, by its ID.
+`data/other/form-respellings.csv` does the same for surveys that give one word for many villages: its columns
+`Source` and `Answer` name the village and item where the corrected word stands, and its number within the cell. Equal
+words of several villages that did not change are told apart by the item that they cite. When two words become one,
+the links of both lead to it, and a link that both had is kept once.
 
 Some sources print a second stem or an inflected form behind the word: DEDR's Tamil *tin (tiṉp-,
 tiṉṟ-)* 'to eat'. With `forms: stems_in_notes: true` in its settings, such a bracket moves from the

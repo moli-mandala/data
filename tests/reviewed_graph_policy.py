@@ -1,7 +1,7 @@
 """Compiled graph assertions for sources subsequently annotated by reviewed sidecars."""
 import csv
 from pathlib import Path
-from compiled import awaiting_rebuild, retired_words
+from compiled import awaiting_rebuild, joined_words
 from etymology_assignments import ACCEPTED, read_assignments
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,7 +11,7 @@ def assert_reviewed_source_graph(forms, source_edges=()):
     """No unreviewed outgoing edge; exact approved edges and linked status survive.
 
     In tables from before a change of the sources, links that were added since may be missing, and
-    those of words that were given up, or that have another link now, may still be there."""
+    those of words that were given up or joined, or that have another link now, may still be there."""
     by_id = {r['ID']: r for r in forms}
     expected = set(source_edges)
     for row in read_assignments():
@@ -22,7 +22,7 @@ def assert_reviewed_source_graph(forms, source_edges=()):
     actual = set(actual_rows)
     assert len(actual_rows) == len(actual), 'Duplicate compiled edge tuples'
     waiting = expected - actual
-    assert {edge[0] for edge in actual - expected} <= retired_words() | {edge[0] for edge in waiting}
+    assert {edge[0] for edge in actual - expected} <= joined_words(by_id.values()) | {edge[0] for edge in waiting}
     assert {edge[:3] for edge in waiting} <= awaiting_rebuild()
     linked = {r[0] for r in actual}
     for fid, row in by_id.items():

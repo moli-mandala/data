@@ -95,6 +95,24 @@ def retired_words():
     return ids - {None}
 
 
+def joined_words(rows):
+    """IDs of the compiled rows that a rebuild joins with another one, whose links stand for both of them now.
+
+    A survey list may give the same word of one village for one meaning twice, which is one entry since
+    ``dedupe_by_meaning: village``. Tables from before that still hold each of them with its own link.
+    """
+    def letters(text):
+        return "".join(char for char in text if char.isalnum() or unicodedata.combining(char))
+
+    alike = defaultdict(list)
+    for row in rows:
+        village = tuple(tag for tag in row["Tags"].split() if tag.startswith("dialect:"))
+        alike[row["Language_ID"], village, letters(row["Form"]), letters(row["Gloss"])].append(row["ID"])
+    repeated = {word for words in alike.values() for word in words
+                if not curated_links(word) and any(map(curated_links, words))}
+    return repeated | retired_words()
+
+
 def awaits_rebuild(name, new_keys):
     """Whether the tables are still those from before a source was replaced by a new version.
 

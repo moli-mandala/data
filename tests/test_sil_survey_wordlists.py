@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import curated_links
+from compiled import curated_links, joined_words
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -137,4 +137,5 @@ def test_every_installed_row_survives_the_full_build(name):
     assert len(compiled) == len(installed(name))
     assert {row["Language_ID"] for row in compiled} == set(REPORTS[name][3])
     # The reports print no origins; only the etymology files may link their words.
-    assert all(row["Status"] == "unlinked" or curated_links(row["ID"]) for row in compiled)
+    joined = joined_words(compiled)
+    assert all(row["Status"] == "unlinked" or curated_links(row["ID"]) or row["ID"] in joined for row in compiled)

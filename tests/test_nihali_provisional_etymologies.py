@@ -1065,7 +1065,7 @@ def test_every_nihali_record_belongs_to_one_word_with_one_origin():
     every = [link for source in links.values() for link in source]
     assert len({link["Form_ID"] for link in every}) == len(every)
     assert Counter((link["Kind"], link["Status"]) for link in every) == {
-        ("borrowed", "accepted"): 2447, ("borrowed", "uncertain"): 579, ("variant", "accepted"): 590,
+        ("borrowed", "accepted"): 2441, ("borrowed", "uncertain"): 579, ("variant", "accepted"): 588,
     }
     # A donor record is a word of a named dictionary page, or one that no source in Jambu has.
     used = {link["Etymon_ID"] for link in every}
