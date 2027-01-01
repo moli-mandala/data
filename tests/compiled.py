@@ -71,17 +71,17 @@ def awaiting_rebuild():
 
     The tables are rebuilt only now and then. A work whose curated links are all missing there was added
     since; once a rebuild has brought in the first of them, the others may no longer be missing, unless
-    the word itself is new and not in the tables either.
+    the word itself, or the entry that it is linked to, is new and not in the tables either.
     """
     built = {(child, link["Parent_ID"], link["Kind"]) for child, links in _links().items() for link in links}
-    known = set(form_ids().values())
+    known = {row["ID"] for row in _read("cldf/forms.csv")}
     batches = defaultdict(set)
     for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
         for row in _read(path.relative_to(DATA)):
             batches[row["Source"].split("[")[0]].add((row["Form_ID"], row["Etymon_ID"], row["Kind"]))
     unbuilt = (batch for batch in batches.values() if not batch & built)
-    new_words = {link for batch in batches.values() for link in batch if link[0] not in known}
-    return new_words.union(*unbuilt)
+    unknown = {link for batch in batches.values() for link in batch if not known.issuperset(link[:2])}
+    return unknown.union(*unbuilt)
 
 
 @lru_cache(maxsize=1)
