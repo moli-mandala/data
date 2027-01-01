@@ -3316,7 +3316,9 @@ def build_units() -> list[Unit]:
         audits = list(dict.fromkeys([*audits, str(INSTALLED_RECORD_AUDIT.relative_to(ROOT))]))
         sources = sorted(source_counter)
         profiles = infer_profiles(path, uid, rows)
-        compiled_keys = UNIT_PRIMARY_SOURCES.get(uid, set(sources))
+        # A model of Claude stands beside the source of what it worked out, in several units (jambu2026munda;claude-opus-5-6).
+        own_keys = {key for key in sources if not key.startswith("claude-")} or set(sources)
+        compiled_keys = UNIT_PRIMARY_SOURCES.get(uid, own_keys)
         compiled_for_unit = {
             row["ID"]: row
             for key in compiled_keys

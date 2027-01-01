@@ -21,6 +21,8 @@ So far there are four families. Aryaman reads and decides on the proposals on a 
 | `bodo-garo.csv` | one row for each proposal. The 38 forms of Burling that stay as they are have none |
 | `bodo-garo-words.csv` | the words of all 192 sets, those of Burling's forms too |
 
+Each row says in `By` which model of Claude worked it out, by its key in `cldf/sources.bib`: `claude-opus-5-6` is Claude Opus 5.6. The accepted form, the text on its entry and the links of its words have this key as their second source, after that of the family.
+
 ## Commands
 
     uv run python reconstructions.py check

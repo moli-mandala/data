@@ -78,8 +78,11 @@ def rows_about_words(name, columns):
         rows = list(reader)
     assert reader.fieldnames == columns
     assert len(rows) == len({row["Form_ID"] for row in rows})
+    models = set(re.findall(r"^@misc\{(claude-[a-z0-9-]+),", (ROOT / "cldf/sources.bib").read_text(encoding="utf-8"), re.M))
     for row in rows:
-        assert row["By"] and re.fullmatch(r"\d{4}-\d\d-\d\d", row["Date"]), row
+        # a person by name, a model of Claude by its key in the bibliography, which has the version
+        assert row["By"] and (row["By"] in models or "claude" not in row["By"].lower()), row
+        assert re.fullmatch(r"\d{4}-\d\d-\d\d", row["Date"]), row
     if rows:
         with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
             missing = {row["Form_ID"] for row in rows}.difference(row["ID"] for row in csv.DictReader(stream))

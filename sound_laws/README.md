@@ -82,7 +82,7 @@ the page goes, and then the page of the scan on which each paragraph begins: `19
 book, and only the first number of a range. An address without `{}`, such as a DOI, has no pages after it and leads to the
 whole work. The page of laws makes these numbers links; one that is not listed is shown as plain text. The title itself
 opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what stands after `/page/` in the
-address of the reader. The references so far were looked up by Claude.
+address of the reader. The references so far were looked up by Claude Opus 5.6.
 
 ## Roots of Dravidian words
 
@@ -127,7 +127,7 @@ page looks for the smallest account by itself: one or two laws that it breaks, o
 | `Law` | the laws that it does not follow, separated by `;` (may be empty) |
 | `Kind` | `loan`, `analogy`, `affix` (another stem or suffix), `dialect`, `sporadic`, `etymology` (it does not belong to this old word), `spelling` or `data` (an error) |
 | `Note` | the reason in a few words |
-| `By`, `Date` | who gave it, and when. `Claude` marks a suggestion that nobody has judged yet |
+| `By`, `Date` | who gave it, and when. A key like `claude-opus-5-6` is a model of Claude (see `cldf/sources.bib`) and marks a suggestion that nobody has judged yet |
 
 A word that turns out to be a loan is better marked as one in the dictionary itself: loans are not tested.
 
