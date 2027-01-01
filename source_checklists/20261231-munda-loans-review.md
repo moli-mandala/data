@@ -56,7 +56,7 @@ file into permanent IDs.
 
 - **An ending of Sanskrit in Munda.** Santali `sutəm` 'thread', `datrom` 'sickle', `catom` 'umbrella', `gotom`
   'ghee', `disom` 'country', `dinəm` 'daily' and others end in -m where Indo-Aryan has nothing. It is
-  the Sanskrit ending -am (*sūtram, dātram, chattram, ghṛtam, dēśam*). 60 words of the 19 lists and nine of
+  the Sanskrit ending -am (*sūtram, dātram, chattram, ghṛtam, dēśam*). 48 words of the 19 lists and nine of
   Campbell's have it, and their notes say so.
 - **kerī and kairī 'mango'.** 39 words of western Indo-Aryan lists. 16 were linked to CDIAL 3475 *kēsarin* 'lion', one
   to 2804 *karīra* 'bamboo shoot'. Aryaman decided on 2026-12-31: the first origin is Proto-Munda

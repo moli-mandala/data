@@ -12,7 +12,7 @@ Its own words are not installed. They are evidence for linking the words that Ja
 | `read_sets.py` | cuts the text out of the PDF, and reads it as sets with a meaning, words and the set numbers of Pinnow and Munda |
 | `sets.tsv` | what each set stands for in Jambu, decided by hand |
 | `link.py` | finds Jambu's words in the sets and writes the links |
-| `not_linked.tsv` | eight words that the rules would link wrongly |
+| `not_linked.tsv` | 20 words that the rules would link wrongly |
 
 ## What a set stands for
 

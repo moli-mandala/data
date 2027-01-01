@@ -109,6 +109,8 @@ HUNTERIAN = {
     "grierson-handuri-1916", "grierson-suketi-1916", "grierson-simla-siraji-1916",
     "grierson-kaikadi-1906", "grierson-holiya-1906", "grierson-haijong-1903",
     "grierson-korvi-1906",
+    # Bhaduri's Mundari: chānḍu 'moon', chhir 'udder'; kh gh th ... in Indo-Aryan loans.
+    "bhaduri-mundari",
     # Deferred with the other Munda sources: Grierson's Koda and Turi, Roy's Birhor and
     # Hislop's Kuri/Muasi keep their literal spelling until Munda C+h is decided.
 }
