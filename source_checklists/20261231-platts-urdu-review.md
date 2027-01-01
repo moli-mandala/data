@@ -86,7 +86,8 @@ Urdu words. Platts's remarks "dialec.", "prov." and "Braj" give the tag `dialect
   concept or none. Most of them for the better: *bet* 'cane' is RATTAN now, and no longer WALKING STICK or SUGAR CANE.
   About ten get a worse one: 'mortar' of four Tamang and Thakali lists is now the building material, 'right' of seven
   lists (Hajong, Mannan, Miji and others) means 'correct', and Sinhala *nāḷiya* 'the pulse' stands under LENTILS.
-- **Tests.** `tests/test_platts_urdu_1884.py` has 625 tests; two of them read the compiled tables and wait for the rebuild. All pass on the trial build.
+- **Tests.** `tests/test_platts_urdu_1884.py` has 626 tests. Two read the compiled tables and wait for the rebuild. On the
+  trial build these two pass as well, and so does the repository's whole suite: 6,294 passed, 30 skipped.
 - `source_meta.py`, `form_corrections.py`, `etymology_assignments.py check` and `profile_policy.py check` report no
   error. The importer, run a second time, writes the same files; a test repeats this with the links that are recorded
   in the audit.
