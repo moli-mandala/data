@@ -97,7 +97,11 @@ def test_the_build_reads_every_word(tables):
     ("vāt", "path, road", {"Parameter_ID": "11366"}),
     ("dem", "tongue", {"Parameter_ID": "5228"}),
     ("sānda", "with", {"Parameter_ID": "13127", "Key": "legacy:20220913-kholosi:row:148"}),
-    ("engelen", "to go out", {"Parameter_ID": "", "Origin_By": ""}),
+    ("kelak", "son", {"Parameter_ID": "", "Origin_By": ""}),
+    # Sindhi ʄ is d in Kholosi, so a word with j for an old j is a loan.
+    ("dānen", "to know", {"Parameter_ID": "5193", "Borrowed_From": ""}),
+    ("jolo", "spider", {"Parameter_ID": "", "Borrowed_From": "kholosi:donor:pers:julah"}),
+    ("jiro", "food", {"Parameter_ID": "", "Borrowed_From": "kholosi:donor:pers:jira"}),
 ])
 def test_some_words(tables, form, gloss, expected):
     row = word(tables, form, gloss)

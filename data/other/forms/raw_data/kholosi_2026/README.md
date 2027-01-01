@@ -22,7 +22,7 @@ were read.
 
 | File | |
 |---|---|
-| `words.csv` | the reviewed list: every word, its variants and the 217 Persian, Larestani, Arabic, English, Balochi and Turkish words that it was borrowed from. **Correct a word here.** |
+| `words.csv` | the reviewed list: every word, its variants and the 218 Persian, Larestani, Arabic, English, Balochi and Turkish words that it was borrowed from. **Correct a word here.** |
 | `sentences.csv` | the example sentences and the words under which they stand |
 | `records.csv` | every record of every source and what became of it |
 | `living-dictionary.csv` | the entries of the Living Dictionary; `export_snapshot.py` makes it from the public snapshot |
@@ -53,19 +53,33 @@ new words their IDs. The build refuses a link to a word that has no origin itsel
 
 ## Origins
 
-Of the 657 words, 183 are linked to Turner's entry as the dictionary says and 59 as Claude proposes. 204 are loans,
-most of them from Persian, 115 are made of other words, and 96 are open. 59 links are marked `uncertain`. The
+Of the 657 words, 180 are linked to Turner's entry as the dictionary says and 70 as Claude proposes. 205 are loans,
+most of them from Persian, 115 are made of other words, and 87 are open. 69 links are marked `uncertain`. The
 donor of a loan is a row of its own, unless Jambu has the word already with an origin (7 loans, `Linked_To`).
 
-These are the least certain: *engelen* 'to go out' and *āngālen* 'to take off' (Sindhi *nikiraṇu*, *nikāraṇu* would
-not explain *ng*; left open), *kām* 'thing, work' (2892), *mek-* (10157), *pʰan-* (9363), *ben* 'other' (6680), *keđa*
-(11225), *len* (11004), *pʰeč* 'tail' (the dictionary's 8151 *píccha-* or 8249 *púccha-*), and *sejen* 'to swell', where
-Sindhi has an implosive that Kholosi otherwise turns into *d*.
+These are the least certain: *engelen* 'to go out' and *āngālen* 'to take off' (7478, 7484: the *ni-k* of Sindhi
+*nikiraṇu*, *nikāraṇu* must have been turned round to *in-k*), *vezāren* 'to cultivate' (11383), *too* 'above' (1765),
+*kām* 'thing, work' (2892), *mek-* (10157), *pʰan-* (9363), *ben* 'other' (6680), *keđa* (11225), *len* (11004), and
+*pʰeč* 'tail' (the dictionary's 8151 *píccha-* or 8249 *púccha-*).
 
-Notes that cite "Baloch 1990" give words of Jatki, the speech of the Jats in Sindh, which shares more with Kholosi than
-the other languages that were compared: Nabi Bakhsh Khan Baloch, *Sindhī bolī ʾain adab jī tārīx* (History of the Sindhi
-language and literature), 3rd ed., Jamshoro: Pakistan Study Centre, University of Sindh, 1990,
-[pp. 39–46](https://archive.org/details/san2020-95/page/n75/mode/1up).
+Sindhi *ʄ*, which comes from an old *j* or *dy*, is *d* in Kholosi (a law proposed by Aryaman Arora): *dem* 'tongue',
+*ad* 'today', *dātro* 'groom', *dānen* 'to know', *daroto* 'old'. Where Sindhi has a plain *j*, Kholosi has it too (*jo*
+'who'). *sejen* 'to swell' is the one exception. So *jolo* 'spider' and *jiro* 'food', which the dictionary compares with
+Sanskrit *jālá-* and *\*jīrayati*, are taken as loans from Persian *jūlāh* 'spider' and *jīra* 'daily allowance'.
+
+The notes and reasons cite these works:
+
+- Baloch 1990: Nabi Bakhsh Khan Baloch, *Sindhī bolī ʾain adab jī tārīx* (History of the Sindhi language and literature),
+  3rd ed., Jamshoro: Pakistan Study Centre, University of Sindh,
+  [pp. 39–46](https://archive.org/details/san2020-95/page/n75/mode/1up). Baloch 2003: his *Jataki boli*, Hyderabad: Sindhi
+  Language Authority ([scan](https://sindhilanguagelibrary.com/books/info/38?lang=sd)). Both are on Jatki, the speech of
+  the Mir Jats in Sindh, which shares more with Kholosi than the other languages that were compared.
+- Brohi 1992: Dad Muhammad Brohi, *Sibi ji boli*, Sindhi Language Authority
+  ([scan](https://sindhilanguagelibrary.com/books/info/203?lang=sd)).
+- Mewaram 1910: Parmanand Mewaram, *A Sindhi–English Dictionary*
+  ([DSAL](https://dsal.uchicago.edu/dictionaries/mewaram/)).
+- Steingass 1892: Francis Steingass, *A Comprehensive Persian–English Dictionary*
+  ([DSAL](https://dsal.uchicago.edu/dictionaries/steingass/)).
 
 ## Not in
 
