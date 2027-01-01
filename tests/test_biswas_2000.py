@@ -405,7 +405,7 @@ def test_a_linked_word_is_not_among_those_left_out():
 
 def test_corrections_apply_exactly_once():
     fixes, audit = read(PKG / "corrections.csv"), {a["entry"]: a for a in AUDIT}
-    assert len(fixes) == repair.NUMBER == MANIFEST["counts"]["corrections"] == sum(len(a.get("corrections", [])) for a in AUDIT) == 2363
+    assert len(fixes) == repair.NUMBER == MANIFEST["counts"]["corrections"] == sum(len(a.get("corrections", [])) for a in AUDIT) == 2396
     for fix in fixes:
         assert f"p{fix['page']}:e{fix['entry']}" in audit and int(fix["times"]) > 0 and fix["find"] != fix["replace"] and fix["reason"], fix
 
