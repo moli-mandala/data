@@ -466,6 +466,7 @@ def nfc(s: str) -> str:
 # unification, while DBIA's form-less comparison groupings are not DEDR entries at all.
 DEDR_PARAMETER_ID = re.compile(r"d\d+(?:[A-Za-z]|\([a-z]\))?")
 PDR_HEADWORD_AUDIT = "cldf/pdr-headword-audit.csv"
+PDR_BOOKS = {"krishnamurti", "pfeiffer2018", "southworth2006proto", "southworth2005m", "kobayashi2022"}  # data/dedr/pdr.csv
 
 
 def citation_keys(source: str) -> set[str]:
@@ -558,15 +559,14 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
             }
             continue
         strategy = "krishnamurti-pfeiffer"
-        selected = next(
-            (
-                row for row in group
-                if row.get("Language_ID") == "PDr"
-                and nfc(row.get("Form", "")) == nfc(p.get("Name", ""))
-                and citation_keys(row.get("Source", "")) & {"krishnamurti", "pfeiffer2018"}
-            ),
-            None,
-        )
+        head = nfc(p.get("Name", ""))
+        printed = [
+            row for row in group
+            if row.get("Language_ID") == "PDr" and citation_keys(row.get("Source", "")) & PDR_BOOKS
+        ]
+        # The row of the form can lack the hyphen at its end, and *kam(p)a- has one for each of its two readings.
+        selected = next((row for row in printed if nfc(row["Form"]) == head), None) or next(
+            (row for row in printed if head.strip("*- ") in spellings(row)), None)
         tags = ""
         note = "Existing curated Krishnamurti/Pfeiffer reconstruction retained."
 

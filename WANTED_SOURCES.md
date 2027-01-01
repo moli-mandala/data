@@ -96,11 +96,10 @@ No usable copy of these was found online (checked December 2026).
 
 ## Prakrit: suggested titles
 
-Sheth's dictionary is partly in and the Gāndhārī dictionary of gandhari.org is in. These would add the most:
+Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These would add the most:
 
 | Order | Source | Online copy | Status |
 |---|---|---|---|
-| 1 | Sheth, Hargovind Das T. 1923–1928. *Pāia-sadda-mahaṇṇavo*. | [DSAL](https://dsal.uchicago.edu/dictionaries/sheth/) | partly in: 31,501 of 41,638 articles |
 | 1 | Hemacandra. *Deśīnāmamālā*. Ed. R. Pischel; 2nd ed. by P. V. Ramanujaswami. 1938. (words with no Sanskrit source) | [scan](https://archive.org/details/in.gov.ignca.8732) | wanted |
 | 1 | Pischel, Richard. 1900. *Grammatik der Prakrit-Sprachen*. (word index) | [scan](https://archive.org/details/grammatikderprak00pisc) | wanted |
 | 2 | Ratnachandra. 1923–1938. *An Illustrated Ardha-Magadhi Dictionary*. 5 vols. | [1](https://archive.org/details/in.ernet.dli.2015.327410), [2](https://archive.org/details/in.ernet.dli.2015.424116), [3](https://archive.org/details/in.ernet.dli.2015.546739), [4](https://archive.org/details/in.ernet.dli.2015.424118), [5](https://archive.org/details/in.ernet.dli.2015.327414) | wanted |
@@ -116,9 +115,9 @@ Sheth's dictionary is partly in and the Gāndhārī dictionary of gandhari.org i
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
 Asia library. Twelve are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
-Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Macalister's Jaipuri, Maniku's Dhivehi, Raverty's Pashto and
-Singh's Panjabi, plus parts of Sheth's Prakrit dictionary (above) and Tulpule's *Dictionary of Old Marathi* (only the
-4,718 rows tied to an etymology). The other 56 are below.
+Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Macalister's Jaipuri, Maniku's Dhivehi, Raverty's Pashto,
+Sheth's Prakrit and Singh's Panjabi, plus part of Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an
+etymology). The other 56 are below.
 
 **In progress** (31 December 2026): the pages of eleven titles are saved and are being turned into entries, although
 the table still calls them wanted: *Candrakanta* (Assamese), Biswas's Bengali–English, McGregor (Hindi), Kittel

@@ -1,0 +1,62 @@
+{
+  "source": "sheth1923",
+  "scope": "The 10,137 DDSA articles that 20260914-sheth.csv does not have",
+  "snapshot_sha256": "bba4a4f23407404fb73a0301bc8b1dee3bdcd4b2745ae091aefe3d4b258f29f6",
+  "counts": {
+    "articles": 10137,
+    "articles:audit-only": 3,
+    "articles:installed-input": 10134,
+    "comparisons": 13649,
+    "language:Ap": 290,
+    "language:As": 5,
+    "language:Pk": 41915,
+    "rows": 42210,
+    "rows:compound": 11787,
+    "rows:form": 10414,
+    "rows:headword": 19909,
+    "rows:run-on headword": 100,
+    "sanskrit rows": 12925,
+    "source-tagged rows": 33579,
+    "variants": 1912
+  },
+  "issues": {
+    "repaired-by-hand": 2436,
+    "definition-corrected": 2160,
+    "quotation-corrected": 950,
+    "joint-vowel-restored": 921,
+    "headword-romanized-from-devanagari": 406,
+    "form-label-without-form": 180,
+    "reading-repaired": 97,
+    "sense-numeral-restored": 91,
+    "article-without-its-own-markup": 74,
+    "quotation-mark-missing": 52,
+    "headword-repaired": 42,
+    "compound-mark-restored": 39,
+    "quotation-rejoined": 28,
+    "broken-word-rejoined": 24,
+    "stray-character": 23,
+    "label-from-ending": 19,
+    "form-queried-in-print": 11,
+    "sense-without-definition": 10,
+    "label-corrected": 10,
+    "repeated-form": 10,
+    "alternate-headword-expanded": 5,
+    "not-an-article": 5,
+    "cross-reference-without-its-word": 3,
+    "headword-queried-in-print": 3,
+    "form-reading-doubtful": 2,
+    "sanskrit-without-brackets": 2,
+    "compound-queried-in-print": 1
+  },
+  "sanskrit_equivalents": {
+    "sanskrit-equivalent": 13649,
+    "compound-analysis": 3310,
+    "desya-label": 1195,
+    "unresolved-expression": 586
+  },
+  "reference_claims": {
+    "resolved": 53962,
+    "unresolved": 30
+  },
+  "seed": 20261231
+}
