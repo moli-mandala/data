@@ -74,9 +74,9 @@ The sets of single branches have all their words here, also the irregular ones, 
 
 | `Fit` | Meaning | Words |
 |---|---|---:|
-| `regular` | just what the laws give | 663 |
-| `with a-`, `with the infix -b-`, `doubled`, `in a compound`, `in its variant …` | what the laws give, with something more | 112 |
-| `irregular: …` | the word belongs here, but the laws give what stands after the colon. Another remark can stand before it: `with -bu, irregular: ram` | 356 |
+| `regular` | just what the laws give | 657 |
+| `with a-`, `with the infix -b-`, `doubled`, `in a compound`, `in its variant …` | what the laws give, with something more | 120 |
+| `irregular: …` | the word belongs here, but the laws give what stands after the colon. Another remark can stand before it: `with -bu, irregular: ram` | 354 |
 | `because …` | the form of a branch that hangs on an older entry (its own ID stands in `Form_ID`), and why it does | 6 more |
 
 ## Forms for single branches
@@ -268,7 +268,7 @@ The forms are spelled like Burling's, with a hyphen after a prefix, as in *\*bə
 
 All 7,535 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
 
-Each village counts here. 3,126 words are just what the laws give, 1,589 have something more, and 2,820 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
+Each village counts here. 3,132 words are just what the laws give, 1,589 have something more, and 2,814 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
 
 ## Open questions
 
