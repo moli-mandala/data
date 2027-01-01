@@ -241,7 +241,7 @@ def test_links_follow_the_audit():
         counts["one Dravidian entry"] += len(dravidian) == 1
         counts["several Dravidian entries"] += len(dravidian) > 1
         counts["Sanskrit"] += bool(sanskrit)
-    assert counts == {"one Dravidian entry": 5465, "several Dravidian entries": 222, "Sanskrit": 4166}
+    assert counts == {"one Dravidian entry": 5473, "several Dravidian entries": 222, "Sanskrit": 4159}
 
 
 def test_representative_links():
@@ -266,7 +266,7 @@ def test_a_derived_word_has_an_origin_of_its_base_word():
         for name in word.get("rows", []):
             origin[spelling.house(BY_KEY[name]["Form"])].update(word.get("dravidian", {}).get("parents", []))
     formed = [(line, base[1]) for line in read(PKG / "editorial.csv") if (base := re.fullmatch(r"formed from (.+), which has this origin", line["reason"]))]
-    assert len(formed) == 1392
+    assert len(formed) == 1393
     for line, base in formed:                                                                       # gaṭṭipaḍu 'to become hard', gaṭṭi 'hard'
         assert set(line["value"].split("|")) <= origin[base], (line["page"], line["entry"], base)
 
@@ -274,7 +274,7 @@ def test_a_derived_word_has_an_origin_of_its_base_word():
 def test_a_word_made_from_a_loan_leads_to_it():
     loan = {name for name, word in WORDS if "sanskrit" in word}
     made = [line for line in read(PKG / "editorial.csv") if line["field"].startswith("from")]
-    assert len(made) == 599
+    assert len(made) == 598
     for line in made:                                                                               # kaṣṭapaḍu 'to toil', kaṣṭam 'difficulty'
         number = line["field"].partition(" ")[2]
         parent = BY_KEY[key(f"{line['page']}.{line['entry']}", f"synonym:{number}" if number else "")]["Derivation_Parent_Keys"]
@@ -335,7 +335,7 @@ def test_a_correction_that_does_not_fit_stops_the_import():
 
 def test_decisions_are_recorded():
     made = read(PKG / "editorial.csv")
-    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 4608
+    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 4603
     assert {re.sub(r" \d$", "", line["field"]) for line in made} == {
         "forms", "words", "kind", "variant_of", "target", "gloss", "notes", "tags", "usage", "parent", "from"}
     assert all(line["reason"] for line in made)
@@ -487,9 +487,9 @@ def test_words_of_turner_and_gwynn_compare():
 def test_loans_were_read():
     pairs = read(PKG / "loans.csv")
     named = {(f"{line['page']}.{line['entry']}", line["form"]) for line in pairs}
-    assert (len(pairs), len(named)) == (4179, 4166) and Counter(line["basis"] for line in pairs) == {"meaning": 2550, "read": 1629}
+    assert (len(pairs), len(named)) == (4172, 4159) and Counter(line["basis"] for line in pairs) == {"meaning": 2546, "read": 1626}
     # a word that does not agree with its Sanskrit source is close to it, or to the word of another language that is named
-    assert sum(bool(line["through"]) for line in pairs) == 453 and len(loans.read(PKG / "loans.csv")) == len({(line["page"], line["entry"]) for line in pairs})
+    assert sum(bool(line["through"]) for line in pairs) == 452 and len(loans.read(PKG / "loans.csv")) == len({(line["page"], line["entry"]) for line in pairs})
     # each has found its word, under the main spelling or another one
     made = {(a["entry"], word["sanskrit"].get("as") or spelling.house(BY_KEY[name]["Form"]))
             for a in AUDIT for number, word in enumerate([a, *a.get("others", [])]) if "sanskrit" in word

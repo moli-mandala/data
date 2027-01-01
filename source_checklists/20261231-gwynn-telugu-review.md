@@ -25,11 +25,11 @@ considered for a link.
 | rows | |
 |---|---:|
 | under an entry of DEDR | 5,019 |
-| under an entry of DBIA, or of DEDR's appendix of loans | 446 |
+| under an entry of DBIA, or of DEDR's appendix of loans | 454 |
 | under several of these entries (sidecar) | 222 |
-| borrowed from an Indo-Aryan headword (165 of them in the sidecar) | 4,166 |
+| borrowed from an Indo-Aryan headword (165 of them in the sidecar) | 4,159 |
 | other spellings and forms of another row | 3,299 |
-| derived from another word, 599 of them from a loan | 619 |
+| derived from another word, 598 of them from a loan | 618 |
 | without a link | 16,898 |
 
 ## Decisions to review
@@ -38,14 +38,14 @@ considered for a link.
   language of 38 rows and says of 21 words what they are made from. Everything else comes from comparing his
   words with those of DEDR, DBIA and CDIAL.
 - **Dravidian entries.** A word goes under the entry where Burrow and Emeneau print the same Telugu word
-  with a meaning in common (3,018 words). 2,669 more were placed by hand, each with its reason in
+  with a meaning in common (3,023 words). 2,672 more were placed by hand, each with its reason in
   `editorial.csv`: 321 where the two books word the same meaning differently, 13 where only one of several
-  entries fits, 724 where the entry has the word in another spelling or form, 1,389 formed from another
+  entries fits, 726 where the entry has the word in another spelling or form, 1,390 formed from another
   word of the dictionary that has the entry (`gaTTipaDu` 'to become hard' from `gaTTi`), and 222 that belong
   under several entries. 314 words with the same form and another meaning are not linked.
 - **Derived words.** Words formed from a Dravidian one have a link of their own to the entry of their base
   word, as in DEDR, which lists such derivatives as words of the entry. Where the base word has several
-  entries, the derived word gets the one whose sense it continues. Words formed from a loan (599, such as
+  entries, the derived word gets the one whose sense it continues. Words formed from a loan (598, such as
   `kaSTapaDu` 'to toil' from `kaSTam` 'difficulty') are derived from the loan itself, because Telugu formed
   them and did not borrow them. Compounds with another full word stay without a link.
 - **Two words in one heading.** Gwynn puts synonyms side by side (`garbhawati, garbhiNi` 'pregnant woman').
@@ -53,10 +53,10 @@ considered for a link.
   892 of them have a row and an origin of their own. Spellings of one word stay variants.
 - **DEDR before DBIA.** Where both have the word, DEDR counts, because it is the later book (`gavva`
   'cowrie', d1342).
-- **Loans from Indo-Aryan.** 4,179 pairs were read. In 1,629 the two definitions have no word in common, and
+- **Loans from Indo-Aryan.** 4,172 pairs were read. In 1,626 the two definitions have no word in common, and
   the link rests on the form and on knowing the word (`aŋkam` 'digit, act of a play', aṅká 'hook'). 402
   lookalikes were left out. A link names the word from which the loan ultimately comes, not the language
-  that passed it on. In 453 pairs the word has changed its shape (`rakkasi` 'demon', rākṣasī), and
+  that passed it on. In 452 pairs the word has changed its shape (`rakkasi` 'demon', rākṣasī), and
   `loans.csv` then names a word of another language under the same entry that has this shape.
 - **Verbs in `-incu`.** 442 go to the Sanskrit verb or, where Turner has only the noun, to the noun
   (`preemincu` 'to love', prēmán). This is the rule of the Kannada verbs in *-isu* in KEED.
@@ -64,7 +64,7 @@ considered for a link.
   link do not mean 16,898 words without an origin.
 - **`same as Y`.** The word takes the meaning of `Y`, with a note that says so. It is a variant of `Y`
   only if it is the same word in another spelling.
-- **Transcription.** Vocalic r is `r̩`, as in CDIAL's Sanskrit, while the profile of DEDR writes
+- **Transcription.** Vocalic r is `r̩`, as in CDIAL's Sanskrit, while the profiles of DEDR and KEED write
   `ṛ`. Gwynn's `EE`, an open vowel that Telugu script does not show, is `ǣ`.
 - **Register.** "class." and "literary" have the tag `formal`, the nearest that Jambu has, and the exact word
   stands in the notes.
@@ -90,7 +90,7 @@ rows).
   DSAL's text was looked at on the page.
 - The Telugu script was compared with the roman spelling of every form. The alphabetical order was
   checked, and every cross-reference leads to an article or is decided by hand.
-- All 4,179 pairs with Indo-Aryan words were read, and so were the 1,630 links to DEDR and DBIA that rest on
+- All 4,172 pairs with Indo-Aryan words were read, and so were the 1,630 links to DEDR and DBIA that rest on
   the fewest shared words (six were wrong), and the words that agree with them in form but not in meaning.
 - The links were compared with those of four other sources, and every difference was read. 2,952 loans go to
   the same headword as in the Kannada dictionary KEED, 3,422 as in Kittel's Kannada dictionary, 473 as in the

@@ -1720,10 +1720,10 @@ from 27,673 articles, with the printed Telugu script. Examples, phrases and prov
 texts. 923 repairs of the digital text, each read from the images of the printed pages, are listed in
 the package.
 
-The book has hardly any etymologies, so the links are Jambu's own. 5,687 words stand under the entries
-of DEDR and DBIA that have the word or the word from which it is formed, and 4,166 are linked as loans to
+The book has hardly any etymologies, so the links are Jambu's own. 5,695 words stand under the entries
+of DEDR and DBIA that have the word or the word from which it is formed, and 4,159 are linked as loans to
 an Indo-Aryan headword, nearly always of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has
-only the noun, to the noun. 599 more words, such as *kaṣṭapaḍu* 'to toil', are derived from one of these
+only the noun, to the noun. 598 more words, such as *kaṣṭapaḍu* 'to toil', are derived from one of these
 loans. Where a heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its
 own row and origin. The audit names the entries that were considered and left out.
 
