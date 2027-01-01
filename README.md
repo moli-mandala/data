@@ -128,10 +128,18 @@ a file in `data/other/form_aliases/` names, by its source key or, in the column 
 Some sources print a second stem or an inflected form behind the word: DEDR's Tamil *tin (tiṉp-,
 tiṉṟ-)* 'to eat'. With `forms: stems_in_notes: true` in its settings, such a bracket moves from the
 word to its notes (`second_stems.py`), so that Form is one word that can be compared and aligned.
-Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `identity:
-dedupe_by_meaning: true` folds a word that its source lists several times with one meaning, and
-`notes: munda_archive: true` spells out the coded remarks of the Munda Lexical Archive
-(`munda_archive_notes.py`).
+Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `notes: munda_archive:
+true` spells out the coded remarks of the Munda Lexical Archive (`munda_archive_notes.py`).
+
+Rows of one language that are spelled alike become one word if they have the same etymon number.
+Most survey lists have no numbers, and there one village can answer two questions alike because one
+word has both senses (*kal* 'yesterday', 'tomorrow') or because two words sound alike (*ŋa* 'five',
+'I'). `one_word.py` tells them apart by the English: the groups of meanings that one word often has
+stand in `one_word_senses.txt`, one group a line, and all other answers are words of their own. A
+source can settle the matter in its settings: `identity: dedupe_by_entry_key: true` keeps each of
+its records, `dedupe_by_meaning: true` folds a word that it lists several times with one meaning,
+and `one_word_except:` says that a glossary by English words repeats one word under each of its
+senses, except the homonyms listed there.
 
 The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
 takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose

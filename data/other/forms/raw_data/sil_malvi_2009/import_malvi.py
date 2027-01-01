@@ -41,6 +41,9 @@ ARCHIVE_URL = (
     "http://www-01.sil.org/silesr/2009/silesr2009-011.pdf"
 )
 OMITTED_PROMPTS = {11: "breast", 23: "urine", 24: "feces"}
+# The English of this heading was not read from the page. The standard Hindi, Gujarati and Marathi
+# lists beside it answer with their words for 'face', and so does prompt 4 of SIL's other lists.
+UNREAD_PROMPTS = {4: "face"}
 
 TARGET_LECTS = [
     "Ujjaini-Malvi-Harsodan", "Ujjaini-Malvi-Chandukhedi",
@@ -400,6 +403,7 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
             status, reason = "excluded", "source explicitly says no entry"
 
         concept = int(row["Concept"])
+        gloss = row["Gloss"] or UNREAD_PROMPTS[concept]
         response_index = int(row["Response_Index"])
         site_id = dialect_id(lect) if target else ""
         page = f"printed p. {row['Printed_Page']}, " if row["Printed_Page"] else ""
@@ -416,13 +420,13 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
             display = LECT_METADATA[lect][0]
             tag = f"dialect:mewari_basad:{site_id}:{quote(display)}"
             forms.append([
-                "mewari_basad", "", form, row["Gloss"], "", form, notes,
+                "mewari_basad", "", form, gloss, "", form, notes,
                 citation, "", "", entry_key, "", "", "", tag,
             ])
         audit.append(dict(zip(AUDIT_FIELDS, [
             "wordlist response" if source_status == "response" else "wordlist matrix cell",
             SOURCE_KEY, row["PDF_Page"], row["Printed_Page"], row["Concept"],
-            row["Gloss"], lect, "Malvi target list" if target else "comparison list",
+            gloss, lect, "Malvi target list" if target else "comparison list",
             row["Category"], row["Response_Index"], row["Raw_Fragments"], form,
             row["Notes"], status, reason, "mewari_basad" if target else "", site_id,
             citation, entry_key,

@@ -10,6 +10,7 @@ from copy import copy
 
 from utils import mapping, superscript, language_code
 from alternates import look_alike
+import one_word
 import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
@@ -913,6 +914,15 @@ def meaning_key(gloss: str) -> str:
     return re.sub(r"[\W_]+", " ", gloss.casefold()).strip()
 
 
+def identity_policy(row, meta, name, default=False):
+    """A setting of the row's source, or else of its file, on what counts as one word."""
+    citation = row.source.split(";", 1)[0].split("[", 1)[0]
+    return meta.flag(
+        citation, "identity", name,
+        meta.file_flag(getattr(row, "input_file", ""), "identity", name, default),
+    )
+
+
 def source_entry_dedupe_key(row, meta):
     """What a source's settings add to the key on which rows are folded into one word.
 
@@ -921,19 +931,25 @@ def source_entry_dedupe_key(row, meta):
     that prints a compound under each of its parts; records without a meaning stay apart.
     The owning input file's identity policy applies where the citation has none of its own.
     """
-    citation = row.source.split(";", 1)[0].split("[", 1)[0]
-
-    def policy(name):
-        return meta.flag(
-            citation, "identity", name,
-            meta.file_flag(getattr(row, "input_file", ""), "identity", name, False),
-        )
-
-    if policy("dedupe_by_meaning"):
+    if identity_policy(row, meta, "dedupe_by_meaning"):
         meaning = meaning_key(row.gloss)
         word_class = " ".join(sorted(WORD_CLASSES.intersection(row.tags.split())))
         return f"meaning:{word_class}:{meaning}" if meaning else f"record:{row.entry_key or row.id}"
-    return row.entry_key if policy("dedupe_by_entry_key") else ""
+    return row.entry_key if identity_policy(row, meta, "dedupe_by_entry_key") else ""
+
+
+def words_spelled_alike(rows, meta):
+    """Sort rows of one village and one spelling into words: a list of places in ``rows`` for each.
+
+    The etymon decides where the source gives one, and so does a setting of the source that says what
+    repeats a word. Without them a word list has only the English to tell one word with two senses
+    from two words that sound alike, see ``one_word``.
+    """
+    if len(rows) == 1 or rows[0].param or source_entry_dedupe_key(rows[0], meta):
+        return [list(range(len(rows)))]
+    return one_word.words(
+        [row.gloss for row in rows], identity_policy(rows[0], meta, "one_word_except", None)
+    )
 
 
 def redirect_folded_records(rows, folded):
@@ -1000,8 +1016,8 @@ def main():
     print(f"merged {strand_merged} legacy Strand rows into Strand3")
 
     # clean up duplicates in results
-    cleaned = {}
-    folded = []  # (record, the row that it went into) for sources that fold by meaning
+    spelled_alike = {}  # key -> places in results
+    folded = {}  # place of a record -> (it, the row that it went into) for sources that fold by meaning
     for i, row in enumerate(tqdm(results)):
         # SSNP survey lists are intentionally unetymologised. The same short
         # form can answer several different prompts, so collapsing blank-param
@@ -1033,18 +1049,21 @@ def main():
             )
             else "",
         )
-        if key not in cleaned:
-            cleaned[key] = (row, i)
-        else:
-            orig_row = cleaned[key][0]
-            if row.cognateset is None or row.cognateset == "":
+        spelled_alike.setdefault(key, []).append(i)
+    for key, places in spelled_alike.items():
+        for word in words_spelled_alike([results[place] for place in places], meta):
+            orig_row = results[places[word[0]]]
+            for place in (places[other] for other in word[1:]):
+                row = results[place]
+                if row.cognateset:
+                    continue
                 # dict.fromkeys, NOT set: set iteration order is hash-randomised per run, and
                 # these joined fields feed the durable-ID fingerprint — a nondeterministic order
                 # here silently re-minted ~650 f_ ids on every rebuild
                 def _merge(*values, sep='; '):
                     return sep.join(dict.fromkeys(x for x in values if x))
                 if key[3].startswith("meaning:"):
-                    folded.append((row, orig_row))
+                    folded[place] = (row, orig_row)
                 else:
                     orig_row.gloss = _merge(orig_row.gloss, row.gloss)
                 orig_row.native = _merge(orig_row.native, row.native)
@@ -1057,11 +1076,8 @@ def main():
                 # extractor; do not recursively concatenate a growing block
                 # when normalised duplicate forms collapse here.
                 orig_row.etymology = orig_row.etymology or row.etymology
-
-                cleaned[key] = (orig_row, cleaned[key][1])
-                results[cleaned[key][1]] = orig_row
-                results[i] = None
-    redirect_folded_records(results, folded)
+                results[place] = None
+    redirect_folded_records(results, [folded[place] for place in sorted(folded)])
 
     tamil_morphology_review = []
 

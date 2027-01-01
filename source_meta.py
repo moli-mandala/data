@@ -33,6 +33,8 @@ Schema::
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
           dedupe_by_meaning: true       # ... on (lang, param, form, meaning, word class)
+          one_word_except:              # a glossary by English words: words that are spelled alike
+          - [Cloud, Wet]                #   are one, but for these homonyms (see one_word.py)
           legacy_ids: file-order        # keep <file>-<row> ids even under a non-numeric etymon
           key_dialect_prefix: "dialect:Kho:"  # Entry_Key is per dialect attestation
           keyed_duplicates_allowed: true      # a repeated Entry_Key still yields stable keys
@@ -82,8 +84,8 @@ SECTIONS = {
     "forms": {"split_alternates", "slash_alternates", "stems_in_notes", "exclude_languages"},
     "gloss": {"grammar_tags", "source_defined_tags", "slash_parallel"},
     "identity": {
-        "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "key_dialect_prefix",
-        "keyed_duplicates_allowed",
+        "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "one_word_except",
+        "key_dialect_prefix", "keyed_duplicates_allowed",
     },
     "notes": {"audit_only", "sanskrit_attestations", "munda_archive"},
     "reference": {"editor", "ocr", "etymology_provenance"},
@@ -163,6 +165,12 @@ def _validate_block(block: Any, where: str) -> dict:
             raise SourceMetaError(f"{where}.{section}: unknown keys {sorted(unknown)}")
     if block.get("forms", {}).get("slash_alternates", False) not in (True, False, "whole"):
         raise SourceMetaError(f"{where}.forms: slash_alternates must be a boolean or `whole`")
+    homonyms = block.get("identity", {}).get("one_word_except", [])
+    if not isinstance(homonyms, list) or not all(
+        isinstance(line, list) and len(line) > 1 and all(isinstance(meaning, str) for meaning in line)
+        for line in homonyms
+    ):
+        raise SourceMetaError(f"{where}.identity: one_word_except must list groups of meanings")
     unknown = set(block) - set(SECTIONS)
     if unknown:
         raise SourceMetaError(f"{where}: unknown sections {sorted(unknown)}")
