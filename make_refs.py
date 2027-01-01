@@ -95,6 +95,19 @@ def collect_provenance():
     return paths_by_ref
 
 
+def own_words_are_in(provenance):
+    """Whether the file with a source's words is in the repository. A dictionary can be cited before that, for the date
+    of a text or the source of a loan, and its record already says what will be in and names the files."""
+    files = re.findall(r"data/other/forms/[^/;\s]+\.csv", provenance.replace("\\_", "_"))
+    return not files or any(Path(name).exists() for name in files)
+
+
+def files_that_cite(key):
+    """The tables of source words of loans and of texts that cite a source."""
+    files = sorted(glob.glob("data/other/params/*.csv")) + ["data/texts/texts.csv"]
+    return [name for name in files if re.search(rf"\b{re.escape(key)}\b", Path(name).read_text(encoding="utf-8"))]
+
+
 def used_references(path="cldf/forms.csv"):
     used = set()
     with open(path, encoding="utf-8") as f:
@@ -156,9 +169,12 @@ def main():
             else:
                 short = short[:-1] + chr(ord(short[-1]) + 1)
         used.add(short)
-        provenance = entry.fields.get("provenance", "").strip() or "; ".join(
-            sorted(provenance_by_ref.get(key, ()))
-        )
+        included = entry.fields.get("included", "No")
+        provenance = entry.fields.get("provenance", "").strip()
+        etymology_provenance = entry.fields.get("etymology_provenance", "").strip().lower()
+        if not own_words_are_in(provenance):
+            included, provenance, etymology_provenance = "No", "; ".join(files_that_cite(key)), ""
+        provenance = provenance or "; ".join(sorted(provenance_by_ref.get(key, ())))
         if not provenance:
             provenance = (
                 "cldf/forms.csv (upstream import path unavailable)" if key in used_refs
@@ -171,7 +187,6 @@ def main():
             entry.fields.get("ocr", "").strip().lower() in {"yes", "true", "1"}
             or key in OCR_OVERRIDES
         )
-        etymology_provenance = entry.fields.get("etymology_provenance", "").strip().lower()
         if not etymology_provenance:
             etymology_provenance = ETYMOLOGY_PROVENANCE_OVERRIDES.get(key, "")
         if etymology_provenance not in ETYMOLOGY_PROVENANCE_VALUES:
@@ -179,7 +194,7 @@ def main():
                 f"Invalid etymology_provenance for {key}: {etymology_provenance!r}"
             )
         rows.append(
-            [key, short, formatted, entry.fields.get("included", "No"), provenance, editor,
+            [key, short, formatted, included, provenance, editor,
              "Yes" if ocr else "No", etymology_provenance]
         )
 

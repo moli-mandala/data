@@ -15,6 +15,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -589,7 +590,9 @@ def test_every_row_survives_the_build(compiled):
     for ident, node in nodes.items():
         line = BY_KEY[keys[ident]]
         assert "�" not in node["Form"] and "marked borrowing" not in node["Tags"], line["Entry_Key"]
-        assert all(node[name] == line[name] for name in ("Language_ID", "Gloss", "Source")), line["Entry_Key"]
+        assert all(node[name] == line[name] for name in ("Language_ID", "Source")), line["Entry_Key"]
+        # Quotation marks around a whole meaning do not reach the tables.
+        assert public_gloss(node["Gloss"], node["Source"]) == public_gloss(line["Gloss"], line["Source"]), line["Entry_Key"]
         assert set(line["Tags"].split()) <= set(node["Tags"].split()), line["Entry_Key"]
 
 

@@ -33,7 +33,7 @@ Bhattacharya with Ramen Bhattacharya (Calcutta: Sahitya Samsad, 2000). Citation 
 | `letters.py`, `romanise.py` | the roman spelling, made from the Bengali script |
 | `book.py`, `words.py`, `relations.py`, `likeness.py` | which words belong together, and what a word takes over from the one that it refers to |
 | `rows.py`, `link.py`, `outputs.py` | rows and entry texts, origins, audit and manifest |
-| `corrections.csv` | by hand: 2,363 corrections of the text (`find` → `replace`, with the reason) |
+| `corrections.csv` | by hand: 2,396 corrections of the text (`find` → `replace`, with the reason) |
 | `editorial.csv` | by hand: 1,228 decisions on single words, each with its reason |
 | `spelling.csv` | by hand: 1,022 decisions on the roman spelling |
 | `sanskrit.txt`, `recorded.csv` | 5,737 words that keep their vowels as Sanskrit words; 81 spellings from a recorded pronunciation |
@@ -202,13 +202,13 @@ number differs from Sen's, or Turner has two entries for the word.
 
 ## Corrections
 
-2,363 places are corrected in `corrections.csv`, and some groups of letters by rule in `repair.py`. In about 700 cases the
+2,396 places are corrected in `corrections.csv`, and some groups of letters by rule in `repair.py`. In about 700 cases the
 reason says that the printing of 1995 has the corrected reading.
 
 | what was wrong | places |
 |---|---:|
 | Bengali letters: a wrong, missing or exchanged sign, another word, lost beginnings of words (pp. 289–291, 435–436, 696–699) | 890 |
-| English words ("enchatment", "Goddes", "of" for "or") | 495 |
+| English words ("enchatment", "Goddes", "of" for "or") | 528 |
 | commas, semicolons, full stops, brackets | 489 |
 | hyphens and blanks | 254 |
 | a dropped ~, the sign for the headword | 100 |

@@ -71,17 +71,29 @@ def test_every_reference_names_a_book_and_every_page_is_one_that_is_cited(path):
     assert books.keys() == cited.keys()
 
 
-def test_every_reason_names_a_word_and_a_kind():
-    with (FOLDER / "exceptions.csv").open(encoding="utf-8", newline="") as stream:
+def rows_about_words(name, columns):
+    """A file in which every row is about one word of the tables, by its ID."""
+    with (FOLDER / name).open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         rows = list(reader)
-    assert reader.fieldnames == ["Form_ID", "Law", "Kind", "Note", "By", "Date"]
+    assert reader.fieldnames == columns
     assert len(rows) == len({row["Form_ID"] for row in rows})
-    ids = {law[0] for path in FOLDER.glob("*.laws") for part in read(path)[1:] for law in part}
     for row in rows:
-        assert row["Kind"] in KINDS and row["By"] and re.fullmatch(r"\d{4}-\d\d-\d\d", row["Date"]), row
-        assert set(filter(None, row["Law"].split(";"))) <= ids, row
+        assert row["By"] and re.fullmatch(r"\d{4}-\d\d-\d\d", row["Date"]), row
     if rows:
         with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
             missing = {row["Form_ID"] for row in rows}.difference(row["ID"] for row in csv.DictReader(stream))
         assert not missing
+    return rows
+
+
+def test_every_reason_names_a_word_and_a_kind():
+    ids = {law[0] for path in FOLDER.glob("*.laws") for part in read(path)[1:] for law in part}
+    for row in rows_about_words("exceptions.csv", ["Form_ID", "Law", "Kind", "Note", "By", "Date"]):
+        assert row["Kind"] in KINDS, row
+        assert set(filter(None, row["Law"].split(";"))) <= ids, row
+
+
+def test_every_old_form_names_a_word_and_says_what_it_is():
+    for row in rows_about_words("old-forms.csv", ["Form_ID", "Old_Form", "Name", "By", "Date"]):
+        assert row["Name"] and re.fullmatch(r"\*?[^\s*]+", row["Old_Form"]), row
