@@ -510,6 +510,13 @@ def test_curated_links_lead_where_the_build_lets_them():
     validate_assignments(forms + [{"ID": name, "Status": "entry"} for name in waiting], links)
 
 
+def test_no_curated_link_names_a_withdrawn_word():
+    """45 Munda loans did, when two pull requests met. Some led back to themselves, and the build stopped."""
+    from etymology_assignments import read_assignments, withdrawn_links
+
+    assert [(link["Form_ID"], link["Etymon_ID"]) for link in withdrawn_links(read_assignments())] == []
+
+
 def test_overlay_components_roundtrip_and_require_all_bases(tmp_path):
     import csv
     import pytest

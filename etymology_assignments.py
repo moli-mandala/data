@@ -346,10 +346,24 @@ def _misfiled(rows: list[AssignmentRow], resolver: SidecarResolver) -> list[tupl
     return out
 
 
+def withdrawn_links(rows: list[AssignmentRow]) -> list[AssignmentRow]:
+    """Links that still name a word which a file in ``data/other/form_aliases`` withdrew.
+
+    A redirect keeps an old address alive. A link would follow it to whatever stands there now, which may be
+    a word of another language or the borrowed word itself, so a link has to name its new word.
+    """
+    withdrawn = set()
+    for path in sorted((ROOT / "data/other/form_aliases").glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as stream:
+            withdrawn |= {row["Retired_Form_ID"] for row in csv.DictReader(stream) if row.get("Retired_Form_ID")}
+    return [row for row in rows if row["Form_ID"] in withdrawn or row["Etymon_ID"] in withdrawn]
+
+
 def cmd_check(_: argparse.Namespace) -> int:
     rows = read_assignments()
     resolver = SidecarResolver()
     misfiled = _misfiled(rows, resolver)
+    withdrawn = withdrawn_links(rows)
     per_file = Counter(str(r.path.relative_to(ROOT)) for r in rows)
     for path, count in sorted(per_file.items()):
         print(f"{count:7,d}  {path}")
@@ -360,8 +374,11 @@ def cmd_check(_: argparse.Namespace) -> int:
             where = target.relative_to(ROOT) if target else "<unresolvable>"
             print(f"  {row['Form_ID']} -> {row['Etymon_ID']}: {row.path.relative_to(ROOT)} should be {where}")
         print("run `uv run python etymology_assignments.py sort` to file them")
-        return 1
-    return 0
+    if withdrawn:
+        print(f"\n{len(withdrawn)} link(s) name a word that data/other/form_aliases withdraws:")
+        for row in withdrawn[:25]:
+            print(f"  {row['Form_ID']} -> {row['Etymon_ID']}: {row.path.relative_to(ROOT)}")
+    return 1 if misfiled or withdrawn else 0
 
 
 def cmd_sort(_: argparse.Namespace) -> int:
