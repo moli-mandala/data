@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 1401
-- Compiled rows carrying this unit's citation keys: 1401
+- Compiled rows carrying this unit's citation keys: 1404
 - Input rows with checked grammatical evidence: 1387
 - Compiled rows with canonical grammatical tags: 1387
 - Source keys: DSRE
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1401 installed records; 1401 compiled citation attestations.
+- Counts: 1401 installed records; 1404 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/mla-remo.txt`.

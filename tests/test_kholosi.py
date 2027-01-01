@@ -161,11 +161,13 @@ def test_settings_and_references():
 
 
 def test_the_tables_hold_the_list(tables):
-    new = [w["Key"] for w in tables["words"] if w["Key"].startswith("living-kholosi2026:")]
-    if compiled.awaits_rebuild("Kholosi", new):
-        return
-    rows = compiled.by_entry_key(w["Key"] for w in tables["words"])
-    assert {row["Language_ID"] for row in rows.values()} == {w["Language_ID"] for w in tables["words"]}
-    for w in tables["words"]:
+    words = tables["words"]
+    # jiro 'food' and jolo 'spider' were made loans after the list had come into the tables.
+    later = {"kholosi:donor:pers:jira", "kholosi:donor:pers:julah"}
+    if compiled.awaits_rebuild("Kholosi", later):
+        words = [w for w in words if not later & {w["Key"], w["Borrowed_From"]}]
+    rows = compiled.by_entry_key(w["Key"] for w in words)
+    assert {row["Language_ID"] for row in rows.values()} == {w["Language_ID"] for w in words}
+    for w in words:
         assert rows[w["Key"]]["Original"] == w["Form"], w["Key"]
         assert set(w["Tags"].split()) - {"uncertain"} <= set(re.split(r"[ ;]+", rows[w["Key"]]["Tags"])), w["Key"]
