@@ -86,7 +86,7 @@ def sidecar(rows, stem, repository):
             if link.uncertain:
                 note = f'Perhaps a loan, {link.remark}' if link.remark.startswith('judged by') else f'CDIAL asks whether the word is a loan from {link.lender}'
             out.append(dict(zip(LINK_FIELDS, (ids[row['Entry_Key']], parent, kind, rank, 'uncertain' if link.uncertain else 'accepted',
-                                              f'CDIAL[{rows.linker.root(parent)}]', note, ''))))
+                                              rows.linker.credit(link, parent), note, ''))))
     return out
 
 
@@ -174,7 +174,7 @@ def sample(rows, printed, verdicts, seed, size=20):
         texts.setdefault(text['Entry_Key'], []).append(f"{text['Kind']}: {text['Content']}")
     for at in units[:size]:
         keys = rows.made.get(at, [])
-        shown = [{k: v for k, v in made[key].items() if v and k not in ('Language_ID', 'Source')} for key in keys]
+        shown = [{k: v for k, v in made[key].items() if v and k not in ('Language_ID', 'Source', 'Link_Source')} for key in keys]
         links = {short(key): rows.links[key].parent for key in keys if key in rows.links and rows.links[key].parent}
         unit = '%d.%d' % at
         out.append({'Unit_ID': unit, 'Printed_Text': ' ¶ '.join(t for a, t in printed.items() if a[:2] == at),
@@ -199,9 +199,11 @@ def statistics(rows, audit, side):
         return ('compound of other words' if '|' in row['Derivation_Parent_Keys'] else 'derived from another word') if row['Derivation_Parent_Keys'] else 'no link'
 
     evidence = Counter(value[1] for record in audit for value in record.get('vowels', {}).values())
+    made_by = [row['Link_Source'] for row in rows.forms if kind(row) not in ('no link', 'linked in the etymology sidecar')] + [row['Source'] for row in side]
     return {'articles': len(audit), 'article_status': dict(Counter(re.sub(r' \d.*', ' another article', r['status']) for r in audit).most_common()),
             'corrections': sum(r.get('corrections', 0) for r in audit),
             'rows': len(rows.forms), 'row_links': dict(Counter(map(kind, rows.forms)).most_common()), 'sidecar_links': len(side),
+            'links_made_by': dict(Counter(re.sub(r'\[.*?]', '', source) or 'the book itself' for source in made_by).most_common()),
             'loans': sum('loanword' in row['Tags'].split() for row in rows.forms),
             'uncertain': sum('uncertain' in row['Tags'].split() for row in rows.forms),
             'vowels_supplied': dict(evidence.most_common()), 'entry_texts': dict(Counter(t['Kind'] for t in rows.texts).most_common()),

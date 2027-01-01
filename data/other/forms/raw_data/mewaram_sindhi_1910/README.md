@@ -203,6 +203,16 @@ and the lunar days *ḇārisi*, *terasi* and *cauḍ̠isi*.
 | derived from another word of the dictionary, or made of two (`Derivation_Parent_Keys`) | 8,780 |
 | none | 12,672 |
 
+`Link_Source`, and `Source` in the sidecar, say who made a link. Claude Opus 5.6 made the decisions and the rules of this import,
+so `claude-opus-5-6` stands wherever neither book has the link itself.
+
+| who | when | links |
+|---|---|---:|
+| empty: the book itself | it gives the two spellings in one article, refers from one word to the other, names it ("*dim.* of") or explains the word in the article of the other | 12,790 |
+| `CDIAL[5273]` | Turner has the same Sindhi word with the same meaning, or his text says that it is a loan | 3,467 |
+| `CDIAL[2071];claude-opus-5-6` | the two books differ in spelling or meaning and reading settled it (`links.csv`), the meaning agrees with that of the entry only, or the loan shows by its sounds | 1,341 |
+| `claude-opus-5-6` | the word hangs on another base than the one that it is printed under: on one in another article (182, `decisions.csv`), on the simple verb beside a causative or the word of its article that has an origin (311), or on the shorter word, where the alphabet puts the longer one first (94) | 587 |
+
 The sidecar `data/other/forms/etymologies/20261231-mewaram-sindhi.csv` has 223 links. Links that are added to it later, for
 words that have none here, follow after these, and the importer keeps them. Until a rebuild of the tables has registered the
 words, their IDs follow from the order of the rows: if rows are added or taken out before that, delete the old links first.
