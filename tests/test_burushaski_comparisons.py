@@ -187,9 +187,11 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
     )
     # Each claim's word hangs on its placeholder. Dialect variants nested beneath such a word
     # inherit the grouping edge but do not independently assert the cross-family comparison.
+    # An entry with an accepted form also has the other words that the form rests on.
     direct = {child for child, parent in rank1.items() if parent in projected}
     assert all(forms[child]["Language_ID"] == "Bur" for child in direct)
-    assert len(direct) <= len(audit) <= compiled_descendants
+    claimed = {child for child in direct if not forms[rank1[child]]["Form"]}
+    assert len(claimed) <= len(audit) <= compiled_descendants
     assert {item for row in audit for item in row["Comparison_IDs"].split("|")} == {
         row["ID"] for row in comparisons
     }
