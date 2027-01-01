@@ -4,8 +4,14 @@ defaults:
   - profile: wadiyara
   gloss:
     grammar_tags: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/wadiyara.py, --install]
+    note: Writes the rows from wadiyara_wordlist.csv and wadiyara_origins.csv; only reading the list again needs the thesis's PDF.
 sources:
   zubair:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}  # the importer gives each word of a cell its own row
     reference:
       etymology_provenance: jambu
     notes:

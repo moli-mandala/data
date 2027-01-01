@@ -17,6 +17,7 @@ import zlib
 from pathlib import Path
 
 import form_source_keys
+import large_tables
 import pytest
 
 ROOT = Path(__file__).resolve().parent
@@ -43,7 +44,9 @@ collect_ignore = [
 
 
 def pytest_configure():
-    form_source_keys.refresh()
+    """Write the tables that the repository holds packed or not at all, if they are missing."""
+    large_tables.unpack()
+    form_source_keys.write_if_outdated()
 
 
 def sha256(path):
@@ -57,7 +60,7 @@ SLOWEST = [
     "test_emeneau_brahui_1997", "test_cldf", "test_source_checklists", "test_singh_panjabi_1895",
     "test_sound_profiles", "test_molesworth_1857", "test_koshur_1932", "test_gwynn_telugu_1991",
     "test_western_surveys_2026", "test_abraham_monpa_2018", "test_raverty_pashto_1867", "test_carter_sinhala_1924",
-    "test_sheth_complex", "test_manual_surveys_integration", "test_ssnp", "test_zoller_2023",
+    "test_sheth_rows", "test_manual_surveys_integration", "test_ssnp", "test_zoller_2023",
     "test_keed_2018", "test_manual_survey_etymologies", "test_callewaert_bhakti", "test_candrakanta_assamese_1987",
 ]
 

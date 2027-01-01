@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
 import sys
 from collections import Counter, defaultdict
@@ -56,6 +57,8 @@ MUNDA_SIDECAR = ROOT / "data/munda/etymologies.csv"
 DBIA_SIDECAR = ROOT / "data/dbia/etymologies.csv"
 DICTIONARY_SIDECARS = (CDIAL_SIDECAR, DEDR_SIDECAR, MUNDA_SIDECAR, DBIA_SIDECAR)
 REGISTRY = ROOT / "data/form-identities.csv"
+# The SHA-256 of every sidecar whose links are in the tables, as ``assign_form_ids.py`` left it.
+BUILT_FILES = ROOT / "cldf/etymology-files.csv"
 LEGACY_OVERLAY = ROOT / "data/etymology-assignments.csv"
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
@@ -163,6 +166,30 @@ def with_later_rows(own: list[dict], sidecar: Path, linked: Iterable[str] = ()) 
     return own + [row for row in read_assignments([sidecar]) if row["Form_ID"] not in done]
 
 
+def _digests() -> dict[str, str]:
+    return {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in assignment_files()}
+
+
+def record_built_files() -> None:
+    """Write down which sidecars, and in which state, went into the tables of this build."""
+    with BUILT_FILES.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["File", "SHA256"])
+        writer.writerows(_digests().items())
+
+
+def changed_since_build() -> list[Path]:
+    """The sidecars that are new or have changed since the tables were built.
+
+    Until the next rebuild the tables lack what was added to them.  A link of any other sidecar has to
+    be in the tables.
+    """
+    with BUILT_FILES.open(encoding="utf-8", newline="") as handle:
+        built = {row["File"]: row["SHA256"] for row in csv.DictReader(handle)}
+    return [ROOT / name for name, digest in _digests().items() if built.get(name) != digest]
+
+
 # --------------------------------------------------------------------------------- resolver
 
 
@@ -176,8 +203,9 @@ class SidecarResolver:
 
     Resolution order for an ``f_…`` form:
 
-    0. a legacy id that names its input by itself — a CDIAL ``√`` root (``r20``) or a proto-form
-       listed in ``data/other/params/<stem>.csv`` (``cheung-ediv-bar``, ``wiir-6625110``);
+    0. a legacy id that names its input by itself — a CDIAL ``√`` root (``r20``), a proto-form or
+       the source word of a loan listed in ``data/other/params/<stem>.csv`` (``cheung-ediv-bar``,
+       ``wiir-6625110``, ``loan-munda-sasta``);
     1. legacy ``<file>-<row>`` id — the converter numbers CDIAL rows, rows without an etymon and
        rows under a numeric CDIAL etymon by input file, so a numeric (or appended-source stem)
        prefix names the file exactly;
@@ -230,7 +258,7 @@ class SidecarResolver:
 
     @property
     def param_stems(self) -> dict[str, str]:
-        """Proto-form id → stem of the params file that lists it (reconstructed languages only)."""
+        """Id of a proto-form or of a loan's source word (``loan-…``) → stem of the params file that lists it."""
         if self._param_stems is None:
             with (ROOT / HISTORICAL_LANGUAGES).open(encoding="utf-8", newline="") as handle:
                 proto = {row["ID"] for row in csv.DictReader(handle) if row["Basis"] == "reconstructed"}
@@ -238,7 +266,7 @@ class SidecarResolver:
             for path in sorted((ROOT / PARAMS_DIR).glob("*.csv")):
                 with path.open(encoding="utf-8", newline="") as handle:
                     for row in csv.reader(handle):
-                        if len(row) > 1 and row[1] in proto:
+                        if len(row) > 1 and (row[1] in proto or row[0].startswith("loan-")):
                             self._param_stems.setdefault(row[0], path.stem)
         return self._param_stems
 

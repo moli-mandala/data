@@ -1,0 +1,522 @@
+# Proto-Bodo-Garo to Garo, A'tong, Koch, Rabha and Kokborok.
+# Order is chronology: every law works on what the laws above it have left.
+# The laws were worked out by Claude on the words in Jambu and have not been checked by anyone.
+# Proto-Bodo-Garo is written as in Burling 1959, with one sound added: *ʦ. c and j stand for the affricates [tʃ] and [dʒ], and y for
+# the glide, in the old forms and in the words. A hyphen in an old form sets off a prefix or the parts of a compound.
+# The words are compared in a simplified spelling: one letter for each sound, without the marks of length and tone.
+
+# The varieties, each with the villages whose lists it is taken from (cldf/dialects.csv)
+# ga Garo
+%lang garobd2012-a-gajni = ga
+%lang garobd2012-d-namchapara = ga
+%lang garobd2012-e-songra = ga
+%lang garobd2012-f-nagar-sontosh = ga
+%lang garobd2012-g-sapmari = ga
+%lang garobd2012-h-digholbag = ga
+%lang garobd2012-i-chunia = ga
+%lang garobd2012-n-utrail = ga
+%lang garobd2012-o-birisiri = ga
+%lang koch2011-garo-tura = ga
+%lang tripura2011-u-gajni = ga
+%lang tripura2011-v-nagar-sontosh = ga
+# at A'tong
+%lang garobd2012-l-bharatpur = at kg
+%lang garobd2012-m-nalchapra = at kg
+%lang tripura2011-w-nalchapra = at kg
+# ra Rabha
+%lang koch2011-rongdani-rabha-tura = ra kg
+%lang rabha_maituri = ra kg
+%lang rabha_rongdani = ra kg
+# ti Tintekiya Koch
+%lang garobd2012-b-nokshi = ti kg ko
+%lang garobd2012-c-kholchanda = ti kg ko
+%lang koch2011-tintekiya-koch-haldibari = ti kg ko
+%lang koch2011-tintekiya-koch-noksi = ti kg ko
+%lang koch2011-tintekiya-koch-santipuri = ti kg ko
+%lang kochbd2011-b-nokshi = ti kg ko
+%lang kochbd2011-c-kholchanda = ti kg ko
+%lang kochbd2011-r-chandabhoi = ti kg ko
+# ha Harigaya Koch
+%lang koch2011-harigaya-koch-ampati = ha kg ko
+%lang koch2011-harigaya-koch-harigaon = ha kg ko
+# wa Wanang Koch
+%lang koch2011-wanang-koch-khalpara = wa kg ko
+%lang koch2011-wanang-koch-khilbui = wa kg ko
+# mg Margan Koch
+%lang koch2011-margan-koch-marganpara = mg kg ko
+# ch Chapra Koch
+%lang kochbd2011-q-uttor-nokshi = ch kg ko
+# kr Koch-Rabha
+%lang koch2011-koch-rabha-debitola = kr kg ko
+# db Debbarma
+%lang tripura2011-p-doluchara = db tr
+%lang tripura2011-q-satchari-tripura-basti = db tr
+%lang tripura2011-r-khumulung = db tr
+# ri Riang
+%lang tripura2011-t-oldlankar = ri tr
+# us Usoi
+%lang tripura2011-a-boro-pharangsia = us tr
+%lang tripura2011-b-choto-madhuk = us tr
+%lang tripura2011-j-robertpara = us tr
+%lang tripura2011-k-bethanipara = us tr
+%lang tripura2011-l-katchaptali = us tr
+# kb the other Kokborok
+%lang tripura2011-c-dolchari = kb tr
+%lang tripura2011-d-lombapara = kb tr
+%lang tripura2011-e-pakkhipara = kb tr
+%lang tripura2011-f-tongpaipara = kb tr
+%lang tripura2011-g-mildhanpara = kb tr
+%lang tripura2011-h-noimail-gutchagram = kb tr
+%lang tripura2011-i-beltolipara = kb tr
+%lang tripura2011-m-laiphu-karbaripara = kb tr
+%lang tripura2011-n-krishna-dayalpara = kb tr
+%lang tripura2011-o-jarichandrapara = kb tr
+%lang tripura2011-s-barbakpur = kb tr
+
+%stage shared | Laws of several branches
+
+## asp | Voiceless stops get a breath before a vowel or r, but not after s | 
+; *ka > Garo kʰa 'to tie', *tu > Riang tʰu 'to sleep', *pai > Tintekiya Koch pʰai 'to come'
+{p t k} > {pʰ tʰ kʰ} / # _ (r) V | V _ (r) V | {C - s} _ (r) V
+
+## asp-s | Voiceless stops get a breath after s too | ga at
+; *sku > Garo skʰu 'nine', *jaʔ-sku > Garo jaskʰu 'knee'
+{p t k} > {pʰ tʰ kʰ} / s _ V
+
+## asp-l | Voiceless stops get a breath before l too | ga kg
+; *ta-pla > Garo tʰapʰara 'ashes', *klam-dəi > Garo kʰramci 'sweat'
+{p t k} > {pʰ tʰ kʰ} / _ l
+
+## asp-asp | Of two breaths in a word the second is lost | ti ha wa tr
+; *ta-pla > Tintekiya Koch tʰapla 'ashes', *a-tə-krəi > Usoi atʰukroi 'star', *tam-pəi > Debbarma tʰampui 'fly'
+{pʰ tʰ kʰ} > {p t k} / {pʰ tʰ kʰ h} V (ʔ) (C) _
+
+## k-glot | kʰ between vowels becomes a glottal stop | ga
+; *ca-kam > Garo cam 'mortar', and also in *bə-kan > beʔen 'flesh', where the vowels do not fit
+kʰ > ʔ / {a ə} _ V
+
+## ng-n | ŋ at the beginning of a word becomes n | ga kg
+; *ŋaʔ > Garo na, A'tong na 'fish'. Seen in this word only
+ŋ > n / # _
+
+## ng-loss | ŋ at the beginning of a syllable is lost | tr
+; *bə-ŋa > Riang ba 'five', *ŋaʔ > Riang a 'fish'
+ŋ > ∅ / # _ V
+ə ŋ > ∅ / _ a
+
+## ya-e | ya becomes e after c | ga
+; *cyat > Garo cet 'eight', *cyaʔl > Garo cel 'far'
+y a > e / c _
+
+## ya-j | cy becomes j | kg
+; *cyaʔl > A'tong jan 'far'. Seen in this word only
+c y > j
+
+## ya-a | y is lost after c | tr
+; *cyaʔl > Riang cal 'far', *cyat > Riang cai 'eight'
+y > ∅ / c _
+
+## kg-gg | k before g becomes g | kg tr
+; *jak-gra > A'tong jagara 'right (side)', *jak-gə-si > Riang yagsi 'left (side)'
+k > g / _ g
+
+%stage kg | A'tong, Rabha and Koch, and what they share with Garo
+
+## p-w | p and j become w and y between vowels | kg
+; *a-pa > A'tong awa 'father', *mə-ja > A'tong mɨya 'yesterday'
+j > y / # m ə _ V
+pʰ > w / # a _ a
+
+## j-t | j becomes t at the beginning before a | ra
+; *jaʔ > Rabha ta 'foot', *jak-si > Rabha tasi 'finger', *jak-skur > Rabha tasikor 'fingernail'
+j > t / # _ a // _ a ʔ l | _ a l
+
+## dev | Voiced stops become voiceless at the beginning of a word and after a consonant | kg
+; *bar > Tintekiya Koch par 'flower', *jaʔ > A'tong ca 'foot', *jak > A'tong cak 'hand'
+{b d g j} > {p t k c} / # _ | C _ // _ a g g | g _ | _ g | # _ a ʔ l
+
+## pre-loss | The prefixes gə-, bə- and kə- are lost | kg
+; *bə-sa > Harigaya Koch sa 'child', *kə-na > A'tong na 'to hear', *bə-muŋ > A'tong muŋ 'name'
+{g k b p kʰ} ə > ∅ / # _ C V | # _ C {r l w} V
+
+## me-be | m of the prefix mə- becomes b before t and s | kg
+; *mət-dəm > Tintekiya Koch butum 'fat (noun)'. Seen in this word only
+m > b / # _ ə (t) {t s}
+
+## sl-l | sl becomes l | ga kg
+; *sliʔ > Garo ri 'heavy', *sloʔŋ > A'tong roŋ 'stone'
+s l > l / # _ 
+
+## hw-w | hw becomes w | ga at
+; *hwar > Garo wal 'night', *bə-hwa > A'tong wa 'tooth'
+h w > w
+
+## hwp | hw becomes pʰ | ko ra
+; *hwar > Tintekiya Koch pʰar 'night', *bə-hwa > Tintekiya Koch pʰa 'tooth'
+h w > pʰ
+
+## w-b | w becomes b at the beginning of a word | ra kr
+; *waʔr > Koch-Rabha bar 'fire', *waʔr-ku > Rabha barkʰu 'smoke'
+w > b / # _ V
+
+## l-n | l at the end of a syllable becomes n | kg
+; *sal > A'tong san 'sun', *cyaʔl > A'tong jan 'far', *bol > Tintekiya Koch pan 'tree'
+l > n / _ # | _ C
+
+## l-r | l becomes r before a vowel | ga at ra
+; *lam > Garo ram 'road', *laʔ > A'tong ra 'to take', *lik > Garo rik 'banana'
+l > r / _ V
+
+## r-l | r at the end of a syllable becomes l | ga at
+; *bar > Garo bal 'flower', *waʔr > A'tong wal 'fire', *bar > Garo bal 'wind'
+r > l / _ # | _ C
+
+## ln | l becomes n before əŋ | ti kr tr
+; *ləŋ > Tintekiya Koch niŋ, Riang nuŋ 'to drink'. Seen in this word only
+l > n / # _ ə ŋ
+
+## ti-si | tʰ becomes s before əi | ga ra
+; *təi > Rabha si 'blood', *təi > Garo si 'to die'
+tʰ > s / _ ə i
+
+## ti-ci | t, tʰ and d become c before əi | ga wa kr ra
+; *dəi > Garo ci 'water', *təi > Wanang Koch ci 'blood', *dəiʔ > Garo ci 'sweet'
+{t tʰ d} > c / _ ə i
+
+## kri-kui | rəi becomes ui after kʰ | ti ha wa
+; *krəi > Tintekiya Koch kʰui 'sour', *ok-krəi > Harigaya Koch uhui 'hungry'
+r ə i > u i / kʰ _
+
+## r-loss-k | r is lost between kʰ and əi | ch db ri us
+; *krəi > Chapra Koch hi 'sour', *ok-krəi > Usoi oukʰoi 'hungry'
+r > ∅ / kʰ _ ə i
+
+## ei-i | əi becomes i | ga ra ko
+; *təi > Tintekiya Koch tʰi 'blood', *dəi > Garo ci 'water', *təi > Tintekiya Koch tʰi 'to die'
+ə i > i
+
+## eu-u | əu becomes u | ga ra ko
+; *cəu > Garo cu 'rice beer', *cəp-bəuʔ > Wanang Koch pu 'snake'
+ə u > u
+
+## s-c | s becomes c after t | ga at
+; *mat-sa > Garo matca, A'tong matca 'tiger'. Seen in this word only
+s > c / t _
+
+## t-loss | t is lost before s and c | ko ra tr
+; *mat-sa > Chapra Koch masa, Debbarma mɨsa 'tiger'. Seen in this word only
+t > ∅ / _ {s c}
+
+## ts-s | ʦ becomes s | kg
+; *ʦaʔ > A'tong sa 'to eat', *gə-ʦak > A'tong sak 'red'
+ʦ > s
+
+## ts-c | ʦ becomes c | ga tr
+; *ʦaʔ > Garo ca 'to eat', *gə-ʦak > Riang kɨcak 'red'
+ʦ > c
+
+## kh-h | kʰ becomes h | ha wa mg ch kr
+; *ka > Chapra Koch ha 'to tie', *kam > Harigaya Koch ham 'to burn', *kau > Margan Koch hau 'head'
+kʰ > h
+
+## k-loss | k is lost before s and before a sound with a breath | ko ra
+; *jak-si > Tintekiya Koch casi 'finger', *mək-kaŋ > Tintekiya Koch mukʰaŋ 'face', *jak-skur > Harigaya Koch casikur 'fingernail'
+k > ∅ / _ {s h kʰ pʰ}
+
+## n-loss | n is lost before c | ti ha wa mg ch tr
+; *han-ceŋ > Tintekiya Koch haceŋ, Debbarma haciŋ 'sand'. Seen in this word only
+n > ∅ / _ c
+
+## c-s | c becomes s between vowels | mg ch
+; *mi-cik > Margan Koch misik 'woman', *han-ceŋ > Margan Koch haseŋ 'sand'
+c > s / V _ V
+
+## ai-ga | ai becomes i after m and n, otherwise e | ga
+; *mai > Garo mi 'rice', *nai > Garo ni 'to look', *brai > Garo bere 'to buy'
+a i > i / N _
+a i > e
+
+## ai-ra | ai becomes e | ra
+; *laiʔ > Rabha re 'to go', *bə-taiʔ > Rabha tʰe 'fruit'
+a i > e
+
+## ai-kr | ai becomes ɨi and au ɨu | kr
+; *pai > Koch-Rabha pʰɨi 'to come', *laiʔ > Koch-Rabha lɨi 'to go', *lauʔ > Koch-Rabha lɨu 'long'
+a i > ɨ i
+a u > ɨ u / {t l} _ // s _
+
+## ai-wa | ai becomes ɨi in words of one syllable | ha wa mg
+; *lai > Harigaya Koch lɨi 'leaf', *pai > Harigaya Koch pʰɨi 'to come', *laiʔ > Wanang Koch lɨi 'to go'
+a i > ɨ i / # C _ (ʔ) #
+
+## au-o | au becomes o | ga ra
+; *dauʔ > Garo do 'bird', *lauʔ > Rabha ro 'long', *sauʔ > Garo so 'rotten'
+a u > o
+
+## ol-an | o becomes a between a labial and n | ko ra
+; *bol > Tintekiya Koch pan 'tree', *ri-mol > Harigaya Koch man 'pestle'
+o > a / {p m} _ n
+
+## ok-uk | o becomes u before kʰ | at ti ha wa
+; *nok-kuŋ > A'tong nukʰuŋ 'roof', *ok-krəi > Harigaya Koch uhui 'hungry'
+o > u / _ (k) {kʰ h}
+
+## ong-ung | o becomes u before ŋ at the end of a longer word | ko ra db -wa
+; *mai-roŋ > Tintekiya Koch mairuŋ 'husked rice', *a-joŋ > Debbarma ayuŋ 'younger brother', *taiʔ-broŋ > Debbarma tʰaipuŋ 'jackfruit'
+o > u / V (ʔ) C (C) _ ŋ #
+
+## a-e | a becomes e between n and m | at wa kr ra
+; *nam > A'tong nem 'good', *nam-ja > A'tong nemca 'bad'
+a > e / n _ m
+
+## ur-or | u becomes o before r at the end | kg -ha -ch
+; *na-cur > Wanang Koch nacor 'ear', *jak-skur > Tintekiya Koch casikor 'fingernail'
+u > o / _ {r l} #
+
+## ski | A vowel grows between s and k | ga kg
+; *jak-skur > Harigaya Koch casikur 'fingernail'. Seen in this word only
+∅ > i / V s _ k | k s _ {k kʰ}
+
+## pre-se | ə becomes e after s in a prefix | ti ha mg
+; *sə-mar > Tintekiya Koch semar 'ant'. Seen in this word only
+ə > e / # s _ C V
+
+## schwa-u | ə becomes u next to m, b and p | ti ha mg ch ra
+; *mən > Tintekiya Koch mun 'ripe', *səm > Tintekiya Koch sum 'salt', *mə-ja > Tintekiya Koch muya 'yesterday'
+ə > u / {m b p} _ | _ m #
+
+## schwa-i | ə becomes i before k, ŋ and n | ti ha mg ch
+; *cək > Tintekiya Koch cik 'cold', *ləŋ > Harigaya Koch liŋ 'to drink', *kəl-dəŋ > Harigaya Koch hintiŋ 'thread'
+ə > i / _ {k ŋ n}
+
+## schwa-ci | ə becomes i after c | kr ra
+; *cək > Koch-Rabha cik 'cold', *cəŋ > Rabha ciŋ 'we'
+ə > i / c _
+
+## schwa-a | ə becomes a before r | ti wa
+; *jaʔ-dər > Tintekiya Koch catar 'root'. Seen in this word only
+ə > a / _ r #
+
+%stage garo | Garo
+
+## pre-ga | The vowel of a prefix is lost before r, n and m | ga
+; *kə-na > Garo kʰɨna 'to hear', *bə-rəi > Garo bri 'four', *bə-muŋ > Garo bimɨŋ 'name'
+ə > ∅ / # {b g kʰ} _ {r n m}
+
+## bi-ga | The prefixes bə- and mə- become bi- and mi- | ga
+; *bə-sa > Garo bisa 'child', *mə-sa > Garo misa 'to dance', *mə-ja > Garo mija 'yesterday'
+ə > i / # {b m} _ C V
+
+## u-ga | u becomes ɨ before a consonant at the end | ga
+; *nuk > Garo nɨk 'to see', *suŋ > Garo sɨŋ 'short', *ruŋ > Garo rɨŋ 'boat'
+u > ɨ / _ (ʔ) {p t k m n ŋ l} #
+
+%stage tripuri | Kokborok
+
+## cow | a is weakened between m and s | tr
+; *maʔ-suʔ > Riang musu 'cow', *mat-sa > Debbarma mɨsa 'tiger'
+a ʔ > ə / # m _ s
+a > ə / # m _ s
+
+## gui | g becomes s before ui | tr
+; *gui > Riang soi 'dog', *gui-sa > Riang sisa 'a few'
+g > s / # _ u i
+
+## ui-i | ui becomes i before s | tr
+; *gui-sa > Riang sisa 'a few'. Seen in this word only
+u > ∅ / _ i s
+
+## d-t | d and g become t and k | tr
+; *guŋ > Usoi kuŋ 'nose', *groŋ > Riang kroŋ 'horn', *a-da > Riang ata 'older brother'
+d > t // _ r
+g > k // g _ | _ g
+
+## jaku | k and g become u after ja | us
+; *jak > Usoi jau 'hand', *jak-pa > Usoi jaupʰa 'palm of the hand', *jak-gra > Usoi jaugra 'right (side)'
+k > u / j a _
+g > u / j a _ g
+
+## br-pr | b becomes p before r | tr
+; *brai > Riang pai 'to buy', *brun > Usoi pũ 'goat', *bri-ja > Riang piya 'bee'
+b > p / _ r
+
+## bri | ə is lost between b and r | tr
+; *bə-rəi > Riang broi 'four'. Seen in this word only
+ə > ∅ / # b _ r
+
+## pr-p | r is lost after p | db ri us
+; *brai > Riang pai 'to buy', *brun > Usoi pũ 'goat', *bri-ja > Riang piya 'bee'
+r > ∅ / {p pʰ} _
+
+## j-yy | j becomes y | tr
+; *jak > Riang yak 'hand', *a-joŋ > Usoi ayoŋ 'younger brother', *jaʔ > Riang ya 'foot'
+j > y
+
+## war-or | wa becomes o before r | tr
+; *hwar > Riang hor 'night', *waʔr > Riang hor 'fire', *waʔr-ku > Riang hoku 'smoke'
+w a > o / _ (ʔ) r
+
+## hwa-ua | əhw becomes u after b | tr
+; *bə-hwa > Riang bua 'tooth'. Seen in this word only
+ə h w > u / b _
+
+## ho | h grows before o at the beginning of a short word | tr
+; *ok > Riang houk 'belly', *waʔr > Riang hor 'fire', *waʔr-ku > Riang hoku 'smoke'
+∅ > h / # _ o k # | # _ o (ʔ) r
+
+## r-loss-c | rkʰ becomes k | tr
+; *waʔr-ku > Riang hoku 'smoke'. Seen in this word only
+r kʰ > k
+
+## sl-hl | sl becomes hl | db ri kb
+; *sliʔ > Riang hili 'heavy', *sloʔŋ > Debbarma holoŋ 'stone'
+s > h / # _ l
+
+## t-loss2 | t at the end of a word is lost after a syllable with r | tr
+; *rut > Riang ru 'to boil', *grut > Riang kuru 'sugarcane', *rat > Kokborok ra 'to cut'
+t > ∅ / r V _ #
+
+## t-r | t at the end of a word becomes r | tr
+; *tat > Riang tʰai 'to kill', *cyat > Riang cai 'eight'
+t > r / _ #
+
+## p-loss | p is lost at the end of a word and before b | tr
+; *cap > Riang ca 'to stand', *kə-nap > Usoi kʰna 'tomorrow', *cəp-bəuʔ > Riang cubu 'snake'
+p > ∅ / _ # | _ b
+
+## uk-u | k is lost after u at the end of a word | tr
+; *nuk > Riang nu 'to see', *suk > Riang su 'to sew', *dauk > Riang tau 'to weave'
+k > ∅ / u _ #
+
+## glot-k | ʔ becomes k after u, and after i that has no vowel before it | tr
+; *lauʔ > Riang lau 'long', *sauʔ > Usoi sau 'rotten', *nauʔ > Usoi nau 'younger sister'
+ʔ > k / u _ # | C i _ #
+
+## glot-k2 | ʔ becomes k between u and t | db ri kb
+; *dauʔ-dəi > Riang tauktoi 'egg'. Seen in this word only
+ʔ > k / u _ t
+
+## k-i | k is lost after i and u at the end of a word | ri
+; *lik > Riang li 'banana', *lauʔ > Riang lau 'long', *sauʔ > Riang sau 'to burn (something)'
+k > ∅ / {u i} _ #
+
+## auk-ok | au becomes o before k | db kb
+; *lauʔ > Debbarma lok 'long', *sauʔ > Debbarma sok 'rotten', *nauʔ > Debbarma nok 'younger sister'
+a u > o / _ k
+
+## ei-ui | əi becomes ui | tr
+; *mə-nəi > Riang munui 'to laugh', *təi > Riang tʰoi 'blood', *dəi > Riang toi 'water'
+ə i > u i
+
+## eu-uu | əu becomes u | tr
+; *cəu > Riang cu 'rice beer', *cəp-bəuʔ > Riang cubu 'snake'
+ə u > u
+
+## em-om | ə becomes o after s before m | tr
+; *səm > Riang som 'salt', *gə-səm > Riang kosom 'black'
+ə > o / s _ m
+
+## ce-ci | e becomes i between s or c and ŋ | tr
+; *seŋ > Usoi siŋ 'to wait', *han-ceŋ > Debbarma haciŋ 'sand'
+e > i / {s c} _ ŋ
+
+## o-ou | o becomes ou before k, and e ei before ŋ | ri us
+; *nok > Riang nouk 'house', *ok > Riang houk 'belly', *greŋ > Riang kreiŋ 'bone'
+o > o u / _ k
+e > e i / _ ŋ
+
+## k-loss3 | k is lost before s and before a sound with a breath | tr
+; *jak-pa > Riang yapʰa 'palm of the hand', *mək-kaŋ > Riang mɨkʰaŋ 'face', *nok-kuŋ > Usoi noukʰuŋ 'roof'
+k > ∅ / _ {s kʰ pʰ}
+
+## bm-m | b is lost before əm | ri us
+; *bə-muŋ > Usoi ɨmuŋ 'name'. Seen in this word only
+b ə > ɨ / # _ m
+
+## ung-oung | u becomes ou before ŋ | ri
+; *ruŋ > Riang rouŋ 'boat', *guŋ > Riang kouŋ 'nose', *bə-muŋ > Riang ɨmouŋ 'name'
+u > o u / _ ŋ | _ ʔ ŋ
+
+## schwa-ng | ə becomes u before ŋ | ri us
+; *cəŋ > Riang cuŋ 'we', *pləŋ > Riang pluŋ 'full', *ləŋ > Riang nuŋ 'to drink'
+ə > u / _ ŋ
+
+## harm | ə takes the colour of the next vowel | tr
+; *mə-nəi > Riang munui 'to laugh', *bə-gur > Usoi muku 'skin', *maʔ-suʔ > Riang musu 'cow'
+ə > u / C _ C (C) u | # b _ pʰ
+
+## pre-im | The prefix bə becomes ɨm, and rə becomes ɨr | ri us
+; *bə-sa > Riang ɨmsa 'child', *bə-sai > Usoi ɨmsai 'husband', *bə-taiʔ > Riang ɨmtʰai 'fruit'
+b ə > ɨ m / # _ {s pʰ tʰ c}
+r ə > ɨ r / # _ y
+
+## harm-o | ə becomes o before a syllable with o and l or m | tr
+; *gə-səm > Riang kosom 'black', *mək-ʔol > Usoi moko 'eye'
+ə > o / C _ C (C) o {l m}
+
+## pre-m | b becomes m before u in a prefix | ri us
+; *bu-su > Riang musu 'thorn', *bə-gur > Usoi muku 'skin'
+b > m / # _ u C V
+
+## n-in | i grows before n at the end of a word | ri
+; *raʔn > Riang rain 'dry', *brun > Riang poin 'goat'
+∅ > i / {a u} _ n # | {a u} _ ʔ n #
+
+## ui-oi | ui becomes oi | ri us
+; *gui > Riang soi 'dog', *təi > Riang tʰoi 'blood', *dəi > Riang toi 'water'
+u > o / _ i // m u n _
+
+## l-loss | l is lost before t and s | tr
+; *kəl-dəŋ > Riang kʰutuŋ 'thread'. Seen in this word only
+l > ∅ / _ {t s}
+
+## middle | A short vowel in the middle of a longer word is lost | tr kr
+; *jak-gə-si > Riang yagsi 'left (side)', *jak-si-dam > Riang yastam 'finger ring'
+{ə i} > ∅ / V (C) C _ {s t k} V
+
+## schwa-y | ə becomes i next to y | tr
+; *mə-ja > Riang miya 'yesterday', *jə-maŋ > Riang imaŋ 'dream'
+ə > i / _ y | # y _ m
+
+## yi-i | y is lost before i at the beginning of a word | tr
+; *jə-maŋ > Riang imaŋ 'dream'. Seen in this word only
+y > ∅ / # _ i
+
+## schwa-m | ə becomes u between m and n and between l and ŋ | db ri
+; *mən > Debbarma mun 'ripe', *pləŋ > Debbarma puluŋ 'full'
+ə > u / m _ n | l _ ŋ
+
+## rl-loss | l and r are lost at the end of a word | us
+; *sal > Usoi sa 'sun', *bar > Usoi ba 'wind', *bir > Usoi bi 'to fly'
+{l r} > ∅ / _ #
+
+## r-i | r becomes i after a at the end of a word | ri
+; *tat > Riang tʰai 'to kill', *cyat > Riang cai 'eight'
+r > i / a _ #
+
+## k-loss2 | k is lost at the end of a word | us
+; *wak > Usoi wa 'pig', *lik > Usoi li 'banana', *nok > Usoi nou 'house'
+k > ∅ / _ #
+
+## nas | m and n at the end of a word leave a nasal vowel | us
+; *lam > Usoi lã 'road', *raʔn > Usoi rã 'dry', *səm > Usoi sõ 'salt'
+V1 {m n} > V1[nasal] / _ #
+V1 ʔ {m n} > V1[nasal] / _ #
+
+## y-j | y becomes j at the beginning of a word | us
+; *jaʔ > Usoi ja 'foot', *jak > Usoi jau 'hand', *joʔŋ > Usoi joŋ 'insect'
+y > j / # _
+
+%stage last | Last changes
+
+## dr-d | dr becomes d | ga tr
+; *drok > Garo dok, Riang douk 'six'. Seen in this word only
+d r > d / # _
+
+## schwa | ə becomes ɨ | 
+; *cək > A'tong cɨk 'cold', *gəl > Garo gɨl 'back (body)', *mə-sa > Riang mɨsa 'to dance'
+ə > ɨ
+
+## glot | ʔ falls | ko ra tr
+; *waʔ > Tintekiya Koch wa 'bamboo', *haʔ > Riang ha 'earth', *laʔ > Riang la 'to take'
+ʔ > ∅

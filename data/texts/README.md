@@ -70,6 +70,7 @@ each of them.
 | Rhys Davids and Stede, *Pali–English Dictionary* | those with a passage that has the word itself, some 16,500 | `pts_pali_1921/citations.csv.gz` |
 | Sen, Old and Middle Bengali | all | `sen_bengali_1971/records.csv` |
 | *Candrakānta Abhidhāna*, Assamese | those that it quotes from a text, some 2,200 | `candrakanta_assamese_1987/citations.csv` |
+| Praharaj, *Purnnachandra Ordia Bhashakosha*, Odia | those that it quotes from a text, some 14,200 | `praharaj_odia_1931/citations.csv.gz` |
 | Gandhari.org | all | `20260805-gandhari-org-audit.csv` |
 | Sircar, inscriptions | those with a reference to a dated corpus | `sircar_ieg_1966/audit.csv` |
 | Kittel, *Kannada–English Dictionary* | all | `kittel_kannada_1968/citations.csv.gz` |
@@ -78,8 +79,8 @@ each of them.
 
 `sigla.csv` also has the signs of dictionaries whose import is not finished: Grierson's Kashmiri dictionary
 (`grierson1932kashmiri`), the *Tamil Lexicon*
-(`madras-tamil-lexicon`), Gundert's Malayalam dictionary (`gundert1872`), Praharaj's Odia dictionary
-(`praharaj1931`) and Mewaram's Sindhi dictionary (`mewaram1910`). Texts that only these cite have no words yet.
+(`madras-tamil-lexicon`), Gundert's Malayalam dictionary (`gundert1872`) and Mewaram's Sindhi dictionary
+(`mewaram1910`). Texts that only these cite have no words yet.
 
 One citation in seven of the *Tamil Lexicon* names a commentary or an editor's note, not the text: `பரிபா.
 5, 11, உரை` is Parimēlaḻakar's commentary, some eight hundred years younger than the Paripāṭal. Its signs

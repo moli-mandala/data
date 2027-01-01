@@ -9,5 +9,10 @@ models/runs
 wandb/
 tmp/
 cldf/forms-legacy.csv
-# An intermediate table of the build, too large for GitHub: see form_source_keys.py
+# The two largest tables, which the repository holds packed: see large_tables.py
+/cldf/forms.csv
+/data/form-identities.csv
+*.unfinished
+# Two tables of the latest build, too large for GitHub: see form_source_keys.py
 cldf/form-source-keys.*
+cldf/form-id-aliases.*

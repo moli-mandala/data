@@ -78,21 +78,25 @@ parser-diff:
 # Content-only build: everything that determines forms/glosses/edges, without the slow
 # alignment and reference stages. Use it to check a parser or importer change end to end.
 forms: parsers
+	$(PY) large_tables.py unpack
 	$(PY) make_cldf.py
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
 	$(PY) reconstruction_spelling.py
 	$(PY) branch_headwords.py
+	$(PY) form_source_keys.py
 	$(PY) attestations.py
 
 all: parsers
+	$(PY) large_tables.py unpack
 	$(PY) make_cldf.py
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
 	$(PY) assign_form_ids.py
 	$(PY) reconstruction_spelling.py
 	$(PY) branch_headwords.py
+	$(PY) form_source_keys.py
 	$(PY) attestations.py
 	$(PY) concepts.py
 	$(PY) align.py
@@ -100,6 +104,7 @@ all: parsers
 	$(PY) make_refs.py
 	$(PY) audit_source_ingestions.py
 	$(MAKE) manual-survey-etymology-check
+	$(PY) large_tables.py pack
 
 manual-survey-etymology-check:
 	$(PY) -m pytest -q tests/test_manual_survey_etymologies.py

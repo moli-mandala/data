@@ -88,6 +88,10 @@ def build():
     # The entry of each source word that a longer remark names. `Loans` are the loans it holds for where one spelling is two words.
     with (PACKAGE/'source-words.csv').open() as f:
         entries={(r['Language'],spelling(r['Word']),loan):r for r in csv.DictReader(f) for loan in r['Loans'].split() or ['']}
+    # The parts of the compounds for which the rule below finds no part, one of two or a wrong one: a remark such as "+ nōṭa"
+    # leaves out the first part, and the entry above it, savinuḍi "sweet words", is often a compound with the same first part.
+    # Homonyms were chosen by their meaning. Without parts the etymology sidecar has them, because DEDR has one of the two.
+    with (PACKAGE/'compound-parts.csv').open() as f:parts={r['Entry_Key']:r['Part_Keys'] for r in csv.DictReader(f)}
     sources=collections.defaultdict(list)
     rows=[];audit=[]
     for u in uu:
@@ -153,7 +157,7 @@ def build():
         commentary='; '.join(ety)
         if u['crossrefs']:commentary+=('; ' if commentary else '')+'Cross-references: '+ '; '.join(n+' ('+r+')'+h for n,r,h in u['crossrefs'])
         if isinstance(borrow,tuple):borrow=' '.join(borrow)          # its row is made at the end
-        row=['Kannada',param,form,u['gloss'],u['native'],u['ipa'],'',';'.join(dict.fromkeys(citations)),'',commentary,key,'',borrow,'|'.join(dict.fromkeys(parents)),' '.join(dict.fromkeys(tags))]
+        row=['Kannada',param,form,u['gloss'],u['native'],u['ipa'],'',';'.join(dict.fromkeys(citations)),'',commentary,key,'',borrow,parts.get(key,'|'.join(dict.fromkeys(parents))),' '.join(dict.fromkeys(tags))]
         emitted=[row]+donors
         abbreviated=re.fullmatch(r'(.+)([rlṟ])/\2u',form)
         if abbreviated:

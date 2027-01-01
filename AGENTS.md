@@ -55,16 +55,18 @@ by `make all`. The stages, for when you need to run one by hand:
    `cldf/forms.csv`, then **delete `parameters.csv`**. Applies the section-restructure, borrowed
    forms, and merges.
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
-   rewrite graph references, preserve old IDs in `cldf/form-id-aliases.csv`, and apply the curated
+   rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
    per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
-   build. Its committed `data/form-identities.csv` registry is
+   build. `cldf/etymology-files.csv` records the sidecars as this build read them: a link that one of them
+   has gained since may be missing in the tables until the next rebuild, and the tests allow for it
+   (`awaiting_rebuild` in `tests/compiled.py`). Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
-   `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. GitHub refuses files
-   over 100 MB, so that table is not committed (`form_source_keys.py` makes it from the registry for the
-   tests), and a new dictionary file adds no positions to the alias table. Look up a word by its
-   `Entry_Key` in the registry, as `tests/compiled.py` does, not through these two tables.
+   `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. After it,
+   `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
+   permanent ID) from the registry. GitHub refuses files over
+   100 MB, so neither is committed; `conftest.py` makes them for the tests.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
    heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
@@ -122,6 +124,7 @@ parsers need, lxml included, so plain `uv run python …` works; `make` targets 
 paths:
 
 ```bash
+uv run python large_tables.py unpack   # after a clone or a pull: the two largest tables are stored packed
 make all                      # parsers (only if stale) + every stage → cldf/
 make forms                    # parsers + make_cldf → attestations: the content-only build (~3× faster; no alignments/refs)
 make cdial | make dedr        # re-parse one dictionary (only when parse.py / helpers / the page snapshot changed)
@@ -179,6 +182,9 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
   The forms in `burushaski.csv` go to the entries that `burushaski_cognates.py` and
   `burushaski_comparisons.py` make; `Proto_Form` in `data/burushaski_cognates.csv` stays blank.
+  `munda.csv` also holds the forms of three pairs of languages (`PSG`, `PGR`, `PKJ`), for words that only
+  these two share. Burling's Proto-Bodo-Garo forms are a published source (`raw_data/stedt_proto_forms/`);
+  its entries have the IDs of `bodo-garo.csv`, where a row stands only if Jambu's own form differs or is new.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
@@ -247,9 +253,9 @@ The site is built from the tables in `cldf/`, not from the sources:
 2. Rebuild the tables. "Rebuild the tables" on GitHub (`.github/workflows/rebuild-tables.yml`, the
    button "Run workflow") runs `make all` and offers the result as a pull request that says what
    changed. The other way is `make all` in a checkout, but commit + push `cldf/` and
-   `data/form-identities.csv` **only when the user asks.** Each rebuild that is pushed keeps its three
-   large tables (750 MB with 1.6 million words) for good in the 10 GB of Git LFS storage that GitHub's
-   free plan includes.
+   `data/form-identities.csv.gz` **only when the user asks.** Each rebuild that is pushed keeps its
+   large tables (0.3 GB for the two packed ones, with 2.4 million words) for good in the 10 GB of Git
+   LFS storage that GitHub's free plan includes.
 3. In the `jambu` repo, name the commit with the new tables in `data-version.json`. The site then
    builds its database from it; see "Which data is live" in that repo's README.
 

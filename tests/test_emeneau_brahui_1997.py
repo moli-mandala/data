@@ -1,6 +1,7 @@
 import csv
 import json
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
 
@@ -14,8 +15,14 @@ def rows(path: Path):
         return list(csv.DictReader(handle))
 
 
+@cache
 def identities():
-    return rows(ROOT / "data/form-identities.csv")
+    """Of the registry, which has millions of rows, those of this article and the few others that are named here."""
+    with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
+        return [
+            row for row in csv.DictReader(handle)
+            if row["Source_Key"].startswith((SOURCE, "ali-kobayashi2024:")) or row["Legacy_ID"] in ("d500-2", "d2621-8")
+        ]
 
 
 def source_id(source_key: str) -> str:

@@ -1,5 +1,11 @@
 # Sheth Sanskrit counterpart review — 14 September 2026
 
+> **Later changes (1 January 2027).** The Sanskrit equivalents were compared with the printed book, and 1,009 of them have
+> another spelling now; see [that review](20270101-sheth-comparison-review.md). The file has 26,276 rows and 27,588
+> comparisons. `sheth_rows.py` writes it together with the Prakrit rows. `sheth_etyma.py` still reads the brackets, but
+> has no command of its own any more, and the `etymology-…` files named below are gone: `plain-audit.jsonl.gz` has what
+> was left out and why. What is said below describes the import of September.
+
 The dictionary, website-snapshot and comparative-source ingestion checklist is active.
 This follows the user's request to parse Sheth's Sanskrit etyma after the quoted-work
 tag integration. The scholarly distinction matters: DDSA calls the bracketed items

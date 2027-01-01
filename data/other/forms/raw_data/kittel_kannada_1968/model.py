@@ -492,7 +492,7 @@ class Dictionary:
                 others = [taken] + [self._taken(word, named, asked) for named in pointers(word)]
                 if word.participle_of:                           # "= ಕಡಿದು. P. p. of ಕಡಿ": what the verb means
                     others = [others[1], taken, *others[2:]]
-                out = self._explained(word, [senses for senses in others if senses], asked) or self._taken(word, synonym(word), asked)
+                out = self._explained(word, [senses for senses in others if senses], asked) or self._taken(word, synonym(word), asked, only_explains=True)
                 out = out or [""]
             elif len(taken) == 1:
                 out[at] = taken[0]
@@ -505,6 +505,17 @@ class Dictionary:
         if len(asked) == 1:
             self._meanings[word.key] = out
         return out
+
+    def meaning_of_family(self, word: Word) -> list[str]:
+        """The meaning of an entry or, if it has none, of the word that it is another spelling of. A plural, a participle and
+        the like stay without one: their note says what they are."""
+        senses = self.meaning(word)
+        while not any(senses) and word.link and word.link[0] == "variant" and not word.participle_of and not forms_of(word):
+            word = self.by_id.get(word.link[1][0])
+            if not word:
+                break
+            senses = self.meaning(word)
+        return senses
 
     def printed_under(self, word: Word) -> Word | None:
         """ "ಅಱಗುಲಿ. see s. ಅಱ 2": the word is explained among the compounds of that entry."""
@@ -526,7 +537,7 @@ class Dictionary:
                 return list(senses)
         return list(word.senses)
 
-    def _taken(self, word: Word, named: list, asked: frozenset) -> list[str]:
+    def _taken(self, word: Word, named: list, asked: frozenset, only_explains: bool = False) -> list[str]:
         for reference in sorted(named, key=lambda ref: not (len(ref) > 2 and ref[2])):      # "= X, etc." first
             other = self.resolve(word, *reference[:2])
             if not other or other.key in asked or named == see_only(word) and not self.alike(word, other):
@@ -534,7 +545,7 @@ class Dictionary:
             senses = self.meaning(other, asked)
             if len(reference) > 3:                               # "= X No. 2": only that meaning
                 senses = [senses[number - 1] for number in reference[3] if number <= len(senses)]
-            if any(senses) and (len(senses) == 1 or named != synonym(word)):
+            if any(senses) and not (only_explains and len(senses) > 1):
                 return senses                                    # a synonym that means several things explains nothing
         return self._taken_from_variant(word, named, asked) if word.head else []
 

@@ -4,9 +4,10 @@ name: Rebuild the tables
 # request that says what changed. Run it by hand after merging new dictionaries, with the button
 # "Run workflow" on https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml
 #
-# It is not started by every merge, because of Git LFS: each version of the three large tables (750 MB
-# with 1.6 million words) stays in the repository's storage for good, also when its pull request is
-# closed, and GitHub's free plan includes 10 GB. Merge what belongs together first, then rebuild once.
+# It is not started by every merge, because of Git LFS: each version of the large tables (0.3 GB for the
+# two packed ones, with 2.4 million words) stays in the repository's storage for good, also when its
+# pull request is closed, and GitHub's free plan includes 10 GB. Merge what belongs together first, then
+# rebuild once.
 on:
   workflow_dispatch:
   # A change to this workflow is tried out by its own pull request, which offers and keeps nothing.
@@ -55,6 +56,7 @@ jobs:
         run: |
           git lfs install --local
           git lfs pull
+          python3 large_tables.py unpack
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -89,6 +91,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch --quiet --create "$BRANCH"
+          # Until January 2027 these two tables were stored plain. Packed ones replace them (large_tables.py).
+          git rm --quiet --cached --ignore-unmatch cldf/forms.csv data/form-identities.csv
           git add --all
           if git diff --cached --quiet; then
             echo "The tables were already up to date." >> "$GITHUB_STEP_SUMMARY"

@@ -3,9 +3,9 @@
 - Installed input: `data/other/forms/20261231-sheth-complex.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
-- Installed rows: 42210
+- Installed rows: 42207
 - Compiled rows carrying this unit's citation keys: 123444
-- Input rows with checked grammatical evidence: 40993
+- Input rows with checked grammatical evidence: 40990
 - Compiled rows with canonical grammatical tags: 76064
 - Source keys: sheth1923
 
@@ -13,24 +13,24 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: sheth1923; 42210 installed records
-- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/sheth_complex.py, data/other/forms/raw_data/sheth_segment.py, data/other/forms/raw_data/sheth_references.py, sheth_sources.py, sheth_sources.tsv, curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py
-- [x] 3. Plan the installed files and identifiers — 42210 unique immutable Entry_Key values
+- [x] 1. Establish the source and scope — source keys: sheth1923; 42207 installed records
+- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/sheth_rows.py, data/other/forms/raw_data/sheth_segment.py, data/other/forms/raw_data/sheth_references.py, data/other/forms/raw_data/sheth_etyma.py, sheth_sources.py, sheth_sources.tsv, curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py
+- [x] 3. Plan the installed files and identifiers — 42207 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 3 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 42210}; blank forms 0
-- [x] 6. Parse structured linguistic information — 40993 input rows carry checked grammatical evidence; 76064 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 42207}; blank forms 0
+- [x] 6. Parse structured linguistic information — 40990 input rows carry checked grammatical evidence; 76064 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/sheth-ddsa.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
-- [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/sheth_2026/audit.jsonl.gz, data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz, data/other/forms/raw_data/sheth_2026/complex-report.json, data/other/forms/raw_data/sheth_2026/complex-sample.json, data/other/forms/raw_data/sheth_2026/print-review.tsv, curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_sheth_complex.py, tests/test_sheth_links.py, tests/test_sheth_source_tags.py
+- [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/sheth_2026/audit.jsonl.gz, data/other/forms/raw_data/sheth_2026/headwords.tsv, data/other/forms/raw_data/sheth_2026/definition-words.tsv, data/other/forms/raw_data/sheth_2026/quotation-words.tsv, data/other/forms/raw_data/sheth_2026/sanskrit-words.tsv, data/other/forms/raw_data/sheth_2026/cited-works.tsv, data/other/forms/raw_data/sheth_2026/cases.tsv, data/other/forms/raw_data/sheth_2026/print-review.tsv, data/other/forms/raw_data/sheth_2026/joint-vowels.tsv, data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz, data/other/forms/raw_data/sheth_2026/complex-report.json, data/other/forms/raw_data/sheth_2026/complex-sample.json, curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv, source_checklists/installed-record-audit.csv.gz
+- [x] 11. Add focused regression tests — tests: tests/test_sheth_rows.py, tests/test_sheth_source_tags.py, tests/test_sheth_etyma.py, tests/test_sheth_links.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 42210 installed records; 123444 compiled citation attestations.
+- Counts: 42207 installed records; 123444 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/sheth-ddsa.txt`.

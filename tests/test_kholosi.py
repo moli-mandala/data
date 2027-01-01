@@ -78,6 +78,8 @@ def test_one_row_for_each_word(tables):
     assert f"{by_book} are linked to Turner's entry" in text and f"and {len(linked) - by_book} as Claude" in text
     assert f"{sum(bool(w['Borrowed_From'] or w['Linked_To']) for w in main)} are loans" in text
     assert f"{sum(not w['Origin_By'] for w in main)} are open" in text
+    doubtful = sum(bool(w["Origin_By"]) and "uncertain" in w["Tags"].split() for w in main)
+    assert f"{doubtful} origins are marked `uncertain`" in text
 
 
 def test_the_build_reads_every_word(tables):
@@ -97,7 +99,18 @@ def test_the_build_reads_every_word(tables):
     ("vāt", "path, road", {"Parameter_ID": "11366"}),
     ("dem", "tongue", {"Parameter_ID": "5228"}),
     ("sānda", "with", {"Parameter_ID": "13127", "Key": "legacy:20220913-kholosi:row:148"}),
-    ("engelen", "to go out", {"Parameter_ID": "", "Origin_By": ""}),
+    ("kelak", "son", {"Parameter_ID": "", "Origin_By": ""}),
+    # Sindhi ʄ is d in Kholosi, so a word with j for an old j is a loan.
+    ("dānen", "to know", {"Parameter_ID": "5193", "Borrowed_From": ""}),
+    ("jolo", "spider", {"Parameter_ID": "", "Borrowed_From": "kholosi:donor:pers:julah"}),
+    ("jiro", "food", {"Parameter_ID": "", "Borrowed_From": "kholosi:donor:pers:jira"}),
+    # An old gh is x at the beginning of a word, as in xāz 'grass'.
+    ("xāz", "grass", {"Parameter_ID": "4471"}),
+    ("xān", "smell", {"Parameter_ID": "4531"}),
+    # 'the great time', as the dictionary's comparison with Sindhi vaḍo velo suggests
+    ("vazil", "morning", {"Derived_From": "legacy:20220913-kholosi:row:183|id:12115"}),
+    ("rimiz", "termite", {"Borrowed_From": "kholosi:donor:pers:rasmez"}),
+    ("vanen", "to go", {"Parameter_ID": "12225-2"}),
 ])
 def test_some_words(tables, form, gloss, expected):
     row = word(tables, form, gloss)
@@ -157,11 +170,14 @@ def test_settings_and_references():
 
 
 def test_the_tables_hold_the_list(tables):
-    new = [w["Key"] for w in tables["words"] if w["Key"].startswith("living-kholosi2026:")]
-    if compiled.awaits_rebuild("Kholosi", new):
-        return
-    rows = compiled.by_entry_key(w["Key"] for w in tables["words"])
-    assert {row["Language_ID"] for row in rows.values()} == {w["Language_ID"] for w in tables["words"]}
-    for w in tables["words"]:
+    words = tables["words"]
+    # These source words, and the words borrowed from them, were added after the list had come into the tables.
+    later = {"kholosi:donor:pers:jira", "kholosi:donor:pers:julah", "kholosi:donor:pers:rasmez",
+             "kholosi:donor:pers:xarak", "kholosi:donor:lar:capalox"}
+    if compiled.awaits_rebuild("Kholosi", later):
+        words = [w for w in words if not later & {w["Key"], w["Borrowed_From"]}]
+    rows = compiled.by_entry_key(w["Key"] for w in words)
+    assert {row["Language_ID"] for row in rows.values()} == {w["Language_ID"] for w in words}
+    for w in words:
         assert rows[w["Key"]]["Original"] == w["Form"], w["Key"]
         assert set(w["Tags"].split()) - {"uncertain"} <= set(re.split(r"[ ;]+", rows[w["Key"]]["Tags"])), w["Key"]
