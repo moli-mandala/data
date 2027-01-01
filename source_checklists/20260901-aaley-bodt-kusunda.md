@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Website/API or external CLDF
 - Installed rows: 451
-- Compiled rows carrying this unit's citation keys: 662
+- Compiled rows carrying this unit's citation keys: 654
 - Input rows with checked grammatical evidence: 347
-- Compiled rows with canonical grammatical tags: 517
+- Compiled rows with canonical grammatical tags: 348
 - Source keys: aaley-bodt2020kusunda
 - Full-source state: all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed: 451 words of the two speakers as Kusunda, and the 211 ground forms as 203 entries of Proto-Kusunda, to which 397 of the words lead
 
@@ -19,7 +19,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 451 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 451}; blank forms 0
-- [x] 6. Parse structured linguistic information — 347 input rows carry checked grammatical evidence; 517 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 347 input rows carry checked grammatical evidence; 348 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/kusunda-aaley-bodt.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -31,7 +31,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 451 installed records; 662 compiled citation attestations.
+- Counts: 451 installed records; 654 compiled citation attestations.
 - Exclusions: eighty-eight source-empty cells remain in the audit only; Watters 2006 and Aaley 2021 are installed as separate rights/review sources rather than silently merged into this release.
 - Unresolved cases: 4 installed words retain an explicit uncertainty tag; no source reading is guessed. The authors call their ground forms tentative; further origins are Jambu's (raw_data/kusunda_links_2026).
 - Transcription: Original and Phonemic preserve the pinned Lexibank IPA; the source-specific display profile normalizes only documented notation; the ground forms are written with the same profile and an asterisk, and the entry cites the released spelling.
