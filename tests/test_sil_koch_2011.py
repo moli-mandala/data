@@ -75,7 +75,7 @@ def test_vertically_centred_labels_resolve_to_the_right_site():
     # 'body' prints B. RR's two forms above and below its label; both must land on Rabha
     body = [r for r in INSTALLED_ROWS if r["Gloss"] == "body"]
     rabha = [r["Form"] for r in body if r["Language_ID"] == "Rabha"]
-    assert "kɑń" in rabha and "kɑnɡɑnd͡ʒi" in rabha
+    assert "kɑ́n" in rabha and "kɑnɡɑnd͡ʒi" in rabha
 
 
 def test_languages_and_sites_are_registered():

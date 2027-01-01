@@ -149,6 +149,10 @@ whole cell for all of them, and a later answer with the same meaning is a varian
 can be spellings of one word (`alternates.py`), so that a synonym does not get the origin of its neighbour.
 `slash_alternates: whole` is for the principal parts of a verb, which belong together however different they are.
 
+Some surveys bracket the parts of a word that they left out when they compared the villages. With `forms:
+bracketed_parts: affixes` a hyphen joins such an ending or prefix to its word (Kokborok "kha (mɔ)" 'to tie' is
+*kʰa-mɔ*); with `words` a bracket that stands apart holds a word of its own (Koch "piʃa (tiri)" 'daughter').
+
 The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
 takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose
 the whole meaning as well as commas and semicolons that nothing follows ("before,", "; moat"), and

@@ -293,6 +293,22 @@ def answers_in_cell(cell, gloss, *, commas=False, slashes=False, parallel=False)
     return found
 
 
+def without_brackets(form, parts):
+    """A word with the parts that its source brackets, for sources whose YAML sets `forms.bracketed_parts`.
+
+    Some surveys bracket what they left out when they compared the villages. In the Kokborok survey these are
+    endings and prefixes (`affixes`), which a hyphen joins to the word: ``kha (mɔ)`` 'to tie' is ``kha-mɔ`` and
+    ``(kai̯) ʂa`` 'one' ``kai̯-ʂa``, also where a bracket was never closed (``ʂuŋ (gogɨ``). With `words` a part that
+    stands apart is a word of its own: Garo ``piʃa (tiɾi)`` 'daughter' is ``piʃa tiɾi``, but ``(ɡo)bɾi`` 'four'
+    ``ɡo-bɾi``."""
+    if parts == "words":
+        form = re.sub(r"(?<=\S)[()](?=\S)", "-", form)
+        form = re.sub(r"[()]", "", form)
+    else:
+        form = re.sub(r"\s*[()]\s*", "-", form)
+    return re.sub(r"-+", "-", form).strip("- ")
+
+
 def _append_distinct(primary, secondary, separator="; "):
     """Keep the preferred value first and append genuinely new fallback metadata."""
     values = []
@@ -603,10 +619,11 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         if "." in row.param:
             row.param = row.param.split(".")[0]
 
-        slash_alternates, comma_alternates, parallel_meanings = (
+        slash_alternates, comma_alternates, parallel_meanings, bracketed_parts = (
             meta.flag(source_key, section, name, meta.file_flag(settings_file, section, name, False))
             for section, name in (
                 ("forms", "slash_alternates"), ("forms", "comma_alternates"), ("gloss", "parallel"),
+                ("forms", "bracketed_parts"),
             )
         )
 
@@ -673,6 +690,8 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         piece_id = None
         base_notes = row.notes
         for fj, piece, form, meaning, group, alt_k in pieces:
+            if bracketed_parts:
+                form = without_brackets(form, bracketed_parts)
             reformed = form
             if not is_merriam_reconstruction:
                 if uses_dedr_transcription:

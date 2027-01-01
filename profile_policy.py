@@ -103,7 +103,7 @@ ASPIRATE_H = {
     "drasi", "schmidt-kashmiri", "lsi", "gondi-beine", "tagin-puroik", "chhulung",
     # Tibeto-Burman and Khasian surveys with the h in every aspirate and no Cʰ at all: Kokborok khɔr 'word', Meitei khut
     # 'hand', Karbi phurui 'snake', Kuki-Chin thei̯ŋ 'tree', War khle smen 'star'
-    "sil-tripura", "sil-meitei", "sil-amri-karbi", "sil-adi", "sil-bangladesh",
+    "sil-meitei", "sil-amri-karbi", "sil-adi", "sil-bangladesh",
     # Munda: the aspirates of Pinnow's and the surveys' Kherwarian, Juang, Bonda, Gutob and Gtaʔ stand in Indo-Aryan words
     # (bhãĩsa 'buffalo') and in native ones (Santali uṭhav 'lift')
     "pinnow-munda", "pinnow-juang", "sil-korwa-kodaku", "sil-korwa-additions", "santali-cluster", "sil-bhumij", "sil-bonda-didayi",
@@ -154,7 +154,7 @@ AFFRICATE_TS = {
     # surveys of SIL, the censuses and LinSuN, where they are the local value of c and j or stand beside them
     "sil-meitei", "sil-korwa-kodaku", "sil-korwa-additions", "ssnp", "more-ipa", "more-himachal", "more-himachal-ch", "selected-majhi", "sil-northern-dhule-bhils",
     "sil-bareli-pauri", "sil-kullu", "sil-kurumba-2012", "sil-survey", "gondi-beine", "dewas-rai", "sil-bagheli", "sil-lahul",
-    "sil-malvi", "sil-nimadi", "sil-noira", "sil-amri-karbi", "sil-bhumij", "sil-jaunsari", "sil-desia", "sil-koch", "sil-tripura",
+    "sil-malvi", "sil-nimadi", "sil-noira", "sil-amri-karbi", "sil-bhumij", "sil-jaunsari", "sil-desia", "sil-koch",
     "sil-bangladesh", "sil-korku", "census-dravidian", "rajasthani", "hajong-survey", "mewahang", "northern", "torwali-student",
     "liljegren", "liljegren-hindukush", "schmidt-kashmiri", "magar-2024", "pahari", "kochila-tharu", "dotyali", "markodi",
     "north-gorkha", "cfel-koda-api", "cfel-koda-print", "pinnow-munda", "selected-orissa", "mla-remo", "boretzky-romani",
@@ -322,7 +322,7 @@ SCHWA = {
     "dewas-rai", "eastern-magar", "gurung", "humla", "magar-2024", "maikoti-kham", "majhi-bote",
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
     "thakali", "western-tamang", "yamphu", "chhulung", "sil-adi", "sil-amri-karbi",
-    "sil-bangladesh", "sil-meitei", "sil-lahul", "tagin-puroik", "kusunda-aaley-bodt",
+    "sil-bangladesh", "sil-koch", "sil-meitei", "sil-lahul", "tagin-puroik", "kusunda-aaley-bodt",
     "kusunda-gipan", "kusunda-watters", "sil-kullu",
     "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers

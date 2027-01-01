@@ -41,6 +41,16 @@ def test_a_space_in_front_of_a_mark_goes_only_where_the_list_says_so():
     assert slipped.restore("kut ̪ ə") == "kut̪ ə"
 
 
+def test_an_accent_goes_back_to_its_vowel_and_a_tie_to_its_stop_in_the_koch_survey():
+    check({
+        "kɑń": "kɑ́n", "kʰəṕ ək̚": "kʰə́pək̚", "bɑḱ ʰɑn": "bɑ́kʰɑn", "t͡ʃɪk̆ ɑ": "t͡ʃɪ̆kɑ", "mɑj sɑĺɑŋ": "mɑj sɑ́lɑŋ",
+        "met́͡ʃɑkɑj": "mét͡ʃɑkɑj", "hɑdʒ͡ ɑn": "hɑd͡ʒɑn", "nuŋ dujdʒ͡ on": "nuŋ dujd͡ʒon",
+    }, accents=True)
+    # elsewhere ś and ḱ are letters
+    for form in ("aśū", "ḱar", "hɑdʒ͡ ɑn"):
+        assert slipped.restore(form) == form
+
+
 def test_what_is_printed_so_stays():
     check({form: form for form in (
         "pɑ̃ ni", "t̪s̪i", "n̪d̪i", "l̪ʌmbi", "s̪uni", "ɾ̪iʈʌ", "ei̯ ɖo", "t̪ʃʰo", "aɪ̯", "bʰu̯a", "kɔ̃ː", "r̩ʃi", "ŋ̩ga", "k̚", "e̞", "d̤a",

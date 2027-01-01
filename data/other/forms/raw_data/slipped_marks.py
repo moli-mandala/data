@@ -13,6 +13,8 @@ wide letter the reader also puts a space, because the mark ends where that lette
 * a tilde over a consonant belongs to the vowel before it (``cɑd̃ i`` is cɑ̃di);
 * the arch of a non-syllabic vowel belongs to a vowel, not to the consonant behind it (``kait̯ʃi`` is kai̯tʃi);
 * the arch that the Rabha list draws over the ʃ of an affricate belongs to that ʃ (``tʃɑ̑ku`` is tʃ̑ɑku);
+* with ``accents``, for a list that has no letters such as ś or ḱ: an acute accent or a breve over a consonant belongs to
+  the vowel before it (``hɑŋ́ t͡ʃeŋ`` is hɑ́ŋt͡ʃeŋ), and the tie over ʃ or ʒ to the stop (``hɑdʒ͡ ɑn`` is hɑd͡ʒɑn);
 * two other signs that some census tables use for the tilde stand before their vowel (``p͂a:c`` is pã:c).
 
 The gap behind a mark that moved goes with it, except before the words named in ``words``, where the book has two words.
@@ -38,6 +40,7 @@ from typing import NamedTuple
 FORMS = Path(__file__).resolve().parents[1]
 
 DENTAL, TILDE, ARCH, TIE = "\u032a", "\u0303", "\u032f", "\u0311"
+ACCENTS, LIGATURE = frozenset("\u0301\u0306"), "\u0361"
 CORONALS = set("tdnlszɾrɹʦʣθðʃʒ")
 VOWELS = set("aeiouyæøœɐɑɒɔəɘɛɜɞɤɨɪɯɵʉʊʌʏıɩ" "ⁱᶦᵘᶸᵊ" "AEIOUƏǝͻ")   # the last row: how some surveys type them
 BETWEEN = set("ʰʱhɦːˑᵊʔ")   # may stand between a letter and the sign that belongs to it
@@ -59,7 +62,7 @@ def _before(cells: list, index: int, wanted, skip=frozenset()) -> int | None:
     return None
 
 
-def _host(cells: list, index: int, mark: str) -> int | None:
+def _host(cells: list, index: int, mark: str, accents: bool = False) -> int | None:
     """Where the mark at ``index`` belongs, or None where it can stay."""
     char = cells[index][0]
     if not _is_letter(char):
@@ -85,11 +88,15 @@ def _host(cells: list, index: int, mark: str) -> int | None:
         return _before(cells, index, lambda c: c in VOWELS)
     if mark == TIE and char not in "ʃʒ":
         return _before(cells, index, lambda c: c in "ʃʒ", VOWELS)
+    if accents and mark in ACCENTS and char not in VOWELS:
+        return _before(cells, index, lambda c: c in VOWELS, BETWEEN)
+    if accents and mark == LIGATURE and char in "ʃʒ":
+        return _before(cells, index, lambda c: c in "td")
     return None
 
 
 def restore(form: str, *, words: frozenset = frozenset(), letters: frozenset = frozenset(),
-            gap_before_mark: bool = False) -> str:
+            gap_before_mark: bool = False, accents: bool = False) -> str:
     """The form with its marks on their own letters and without the gaps that they left."""
     cells: list = []
     form = EARLY_TILDE.sub(rf"\1{TILDE}", unicodedata.normalize("NFC", form))
@@ -105,7 +112,7 @@ def restore(form: str, *, words: frozenset = frozenset(), letters: frozenset = f
     for index in range(len(cells) - 1, -1, -1):
         for mark in list(cells[index][1]):
             source = index
-            while (target := _host(cells, source, mark)) is not None:
+            while (target := _host(cells, source, mark, accents)) is not None:
                 cells[source][1].remove(mark)
                 (left if _is_letter(cells[source][0]) else gaps).add(source)
                 # A letter that has the sign already passes its own on to the letter before: tt̪i̪ is t̪t̪i.
@@ -140,6 +147,7 @@ class Rules(NamedTuple):
     readings: dict = {}
     spaced: tuple = ()
     gap_at_length: bool = False
+    accents: bool = False
 
 
 # Words of the Tamil Nadu volume that are printed letter by letter, or with a gap before their last letters.
@@ -166,7 +174,7 @@ LISTS = {
     "20260813-pyangaun-newar": Rules(),
     "20260813-rabha": Rules(gap_before_mark=True),
     "20260826-sil-idukki": Rules(),
-    "20260826-sil-koch": Rules(),
+    "20260826-sil-koch": Rules(accents=True, readings={"t͡͡ʃotoŋ": "t͡ʃotoŋ", "d͡ʰʒoɾɑ": "d͡ʒʰoɾɑ"}),
     "20260826-sil-palakkad": Rules(words=frozenset({"oppʌ", "ʌʋɑ", "maʈi"})),
     "20260826-sil-tripura": Rules(words=frozenset({"bakləi̯ŋ"}), readings={"khana (dou̯ŋ0": "khana (dou̯ŋ)"}),
     "20260828-sil-bareli-pauri": Rules(words=frozenset({"gobi", "gobɦi", "t̪ho", "t̪hɛ"})),
@@ -218,7 +226,8 @@ def restore_form(name: str, form: str) -> str:
     readings = {closed(wrong): right for wrong, right in rules.readings.items()}
     spaced = {"".join(word.split()): word for word in rules.spaced}
     new = (readings.get(closed(new)) or spaced.get("".join(new.split()))
-           or restore(closed(new), words=rules.words, letters=rules.letters, gap_before_mark=rules.gap_before_mark))
+           or restore(closed(new), words=rules.words, letters=rules.letters, gap_before_mark=rules.gap_before_mark,
+                      accents=rules.accents))
     return form if new == plain else new
 
 

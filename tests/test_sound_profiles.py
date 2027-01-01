@@ -295,11 +295,11 @@ def test_every_installed_source_has_an_explicit_sound_profile():
         elif source_key == "kondakov2011koch":
             # Tibeto-Burman survey IPA: same house conventions plus tone marks and ̚
             profile = "sil-koch"
-        elif source_key == "kim-kim-sangma-ahmad2011tripura":
-            profile = "sil-tripura"
         elif source_key == "kim-ahmad-kim-sangma2011kurux":
             profile = "sil-kurux"
-        elif source_key in {"kim-ahmad-kim-sangma2011kochbd", "kim-kim-sangma2012garo"}:
+        elif source_key in {
+            "kim-ahmad-kim-sangma2011kochbd", "kim-kim-sangma2012garo", "kim-kim-sangma-ahmad2011tripura",
+        }:
             profile = "sil-bangladesh"
         elif source_key == "abraham-sako-kinny-zeliang2018":
             # Same Western Arunachal survey-IPA convention as Abraham & Sako's
@@ -395,9 +395,10 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("kullui", "rɔng") == "rɔŋg"
     assert convert("toda", "aḏïyi ïḏ") == "aḏɨyi ɨḏ"
     assert convert("toda", "teːsts̱") == "tēsts̱"
-    assert convert("rabha", "kɑ́n") == "kā́n"
-    assert convert("rabha", "kɑnɡɑnd͡ʒi") == "kāngānji"
-    assert convert("rabha", "tʃɑ̑skɑm") == "cā̑skām"
+    # Kondakov writes ɑ for the only a-vowel of Koch and Rabha
+    assert convert("rabha", "kɑ́n") == convert("sil-koch", "kɑ́n") == "kán"
+    assert convert("rabha", "kɑnɡɑnd͡ʒi") == convert("sil-koch", "kɑnɡɑnd͡ʒi") == "kanganji"
+    assert convert("rabha", "tʃ̑ɑskɑm") == convert("sil-koch", "t͡ʃɑskɑm") == "caskam"
     assert convert("yamphu", "dʒʌɾa") == "jarā"
     assert convert("yamphu", "tsʌŋak̚") == "ʦaŋāk̚"
     assert convert("sampang", "tˢʰʌ̃wara") == "ʦʰãvārā"

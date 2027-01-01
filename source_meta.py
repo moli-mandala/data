@@ -31,6 +31,8 @@ Schema::
                                         #   `whole`: every slash stands between two full forms
           comma_alternates: true        # so does "A, B", and B can be another word than A
           stems_in_notes: true          # "tin- (tint-)": the bracketed stem goes to the notes
+          bracketed_parts: affixes      # "kha (mɔ)" 'to tie' is kha-mɔ; with `words` a bracket that
+                                        #   stands apart holds a word: "(kha) mɔ" is kha mɔ
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
           dedupe_by_meaning: true       # ... on (lang, param, form, meaning, word class)
@@ -82,7 +84,9 @@ DICTIONARY_DIRS = ("cdial", "dedr", "munda", "dbia")
 TOP_LEVEL_KEYS = {"file", "defaults", "sources"}
 SECTIONS = {
     "transcription": None,  # rules; validated separately
-    "forms": {"split_alternates", "slash_alternates", "comma_alternates", "stems_in_notes", "exclude_languages"},
+    "forms": {
+        "split_alternates", "slash_alternates", "comma_alternates", "stems_in_notes", "bracketed_parts", "exclude_languages",
+    },
     "gloss": {"grammar_tags", "source_defined_tags", "parallel"},
     "identity": {
         "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "one_word_except",
@@ -166,6 +170,8 @@ def _validate_block(block: Any, where: str) -> dict:
             raise SourceMetaError(f"{where}.{section}: unknown keys {sorted(unknown)}")
     if block.get("forms", {}).get("slash_alternates", False) not in (True, False, "whole"):
         raise SourceMetaError(f"{where}.forms: slash_alternates must be a boolean or `whole`")
+    if block.get("forms", {}).get("bracketed_parts", False) not in (False, "affixes", "words"):
+        raise SourceMetaError(f"{where}.forms: bracketed_parts must be `affixes` or `words`")
     homonyms = block.get("identity", {}).get("one_word_except", [])
     if not isinstance(homonyms, list) or not all(
         isinstance(line, list) and len(line) > 1 and all(isinstance(meaning, str) for meaning in line)

@@ -179,10 +179,6 @@ def test_tulpule_every_digraph_is_a_devanagari_aspirate_or_murmured_sonorant():
 def test_no_ascii_stop_digraph_survives_conversion(stem, key):
     checked = 0
     for row, profile in routed_rows(stem, key):
-        if key.startswith("kim-kim") and row[0] != "B":
-            # Tibeto-Burman rows: C+h is not yet reviewed (Kuki-Chin əthɔu̯ is a sequence)
-            assert profile != "sil-bangladesh-bengali"
-            continue
         out = convert(profile, unicodedata.normalize("NFC", row[2]))
         assert "�" not in out, (row[2], out)
         assert not STOP_H.search(out), (row[2], out)
