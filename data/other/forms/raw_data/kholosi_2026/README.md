@@ -53,14 +53,19 @@ new words their IDs. The build refuses a link to a word that has no origin itsel
 
 ## Origins
 
-Of the 657 words, 183 are linked to Turner's entry as the dictionary says and 58 as Claude proposes. 204 are loans,
-most of them from Persian, 115 are made of other words, and 97 are open. 59 links are marked `uncertain`. The
+Of the 657 words, 183 are linked to Turner's entry as the dictionary says and 59 as Claude proposes. 204 are loans,
+most of them from Persian, 115 are made of other words, and 96 are open. 59 links are marked `uncertain`. The
 donor of a loan is a row of its own, unless Jambu has the word already with an origin (7 loans, `Linked_To`).
 
 These are the least certain: *engelen* 'to go out' and *āngālen* 'to take off' (Sindhi *nikiraṇu*, *nikāraṇu* would
 not explain *ng*; left open), *kām* 'thing, work' (2892), *mek-* (10157), *pʰan-* (9363), *ben* 'other' (6680), *keđa*
 (11225), *len* (11004), *pʰeč* 'tail' (the dictionary's 8151 *píccha-* or 8249 *púccha-*), and *sejen* 'to swell', where
 Sindhi has an implosive that Kholosi otherwise turns into *d*.
+
+Notes that cite "Baloch 1990" give words of Jatki, the speech of the Jats in Sindh, which shares more with Kholosi than
+the other languages that were compared: Nabi Bakhsh Khan Baloch, *Sindhī bolī ʾain adab jī tārīx* (History of the Sindhi
+language and literature), 3rd ed., Jamshoro: Pakistan Study Centre, University of Sindh, 1990,
+[pp. 39–46](https://archive.org/details/san2020-95/page/n75/mode/1up).
 
 ## Not in
 

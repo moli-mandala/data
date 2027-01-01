@@ -98,13 +98,17 @@ No usable copy of these was found online (checked December 2026).
     Diversity in Iran: New Texts and Perspectives from Non-Iranian Languages*, 119–162. Berlin: De Gruyter Mouton.
     **Needed:** the chapter.
 
-**Jadgali**, for the comparison with Kholosi
+**Jadgali and Jatki**, for the comparison with Kholosi
 
 20. Barjasteh Delforooz, Behrooz. 2008. A sociolinguistic survey among the Jagdal in Iranian Balochistan. In Carina
     Jahani, Agnes Korn and Paul Titus (eds.), *The Baloch and Others: Linguistic, Historical and Socio-Political
     Perspectives on Pluralism in Balochistan*, 23–44. Wiesbaden: Reichert. **Needed:** the chapter. Jadgali is the other
     Indo-Aryan language of southern Iran, and Jambu has only 65 words of it, from Oman (Zadjali). Recordings are in the
     Endangered Languages Archive ([deposit dk0730](https://www.elararchive.org/dk0730/)).
+21. Baloch, Nabi Bakhsh Khan. A survey of Jatki, the speech of the Jats in Sindh, which he announces in his history of the
+    Sindhi language (3rd ed. 1990, [p. 45](https://archive.org/details/san2020-95/page/n79/mode/1up)). **Needed:** to find
+    out whether it was printed. The eight pages there are the only description of Jatki at hand, and it is the language
+    that shares most with Kholosi.
 
 ## Requested by title
 
