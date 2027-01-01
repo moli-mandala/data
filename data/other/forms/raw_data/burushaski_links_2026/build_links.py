@@ -4,7 +4,7 @@
 Two reviewed tables, one line for each word; README.md says how they were made:
 
 ``words.tsv``   words of the other Burushaski sources that Berger's dictionary has too (``variant``), what is
-                formed from one of his words (``derived``) and compounds and phrases of several, in order
+                formed from one of its words (``derived``) and compounds and phrases of several, in order
                 (``component``).  ``Berger`` has keys of ``../berger_reading_2026/reading.csv``.  ``Word`` is
                 the word's own key, or its address where its source gives none (the survey of 1992).
 ``loans.tsv``   loanwords of Berger's and Sunny's dictionaries and the foreign words they come from: a word that
@@ -115,7 +115,7 @@ def links() -> dict[str, list[dict]]:
             raise ValueError(f"words.tsv: {line['Berger']} is {[target[1] for target in targets]} in Berger")
         if (line["Kind"] == "component") != (len(targets) > 1) or (line["Status"] == "uncertain") != bool(line["Note"]):
             raise ValueError(f"words.tsv: {line['Word']}: only a compound has parts, only a doubt has a reason")
-        # What a word of Berger's own is formed from, he says himself.
+        # What a word of Berger's own is formed from, the dictionary says itself.
         source = f"{SOURCE};{berger()[line['Word']][4]}" if line["Source"] in BERGER else SOURCE
         result.setdefault(line["Source"], []).extend(
             assignment(known[line["Word"]][0], target[0], line["Kind"], line, source,

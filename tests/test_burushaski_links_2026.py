@@ -40,9 +40,15 @@ def links():
 
 
 def test_etymology_files_hold_the_tables(links):
+    def comparable(lines):
+        # A rebuild writes the permanent address of a foreign word in place of the name of its record.
+        address = compiled.form_ids()
+        return sorted(sorted({**line, "Etymon_ID": address.get(line["Etymon_ID"], line["Etymon_ID"])}.items())
+                      for line in lines)
+
     for stem, own in links.items():
         installed = [line for line in source.read(SIDECARS / f"{stem}.csv") if line["Source"].startswith(source.SOURCE)]
-        assert sorted(map(str, installed)) == sorted(str({key: line[key] for key in installed[0]}) for line in own), stem
+        assert comparable(installed) == comparable(own), stem
 
 
 def test_foreign_words_are_installed_and_used(loans):

@@ -1,7 +1,7 @@
 """Build and apply conservative, form-less Proto-Burushaski comparative sets.
 
 A shared meaning is not enough for a set.  The only evidence accepted here is a correspondence that
-Berger's dictionary itself prints: the Yasin form that he cites with a Hunza or Nager word.  The words
+Berger's dictionary itself prints: the Yasin form that stands there with a Hunza or Nager word.  The words
 of the other Burushaski sources hang on Berger's words (data/other/forms/raw_data/burushaski_links_2026/).
 
 The checked-in ``data/burushaski_cognates.csv`` is the auditable boundary.
