@@ -46,91 +46,6 @@ DEFAULT_FORMS = ROOT / "cldf/forms.csv"
 DEFAULT_ALIASES = ROOT / "cldf/form-id-aliases.csv"
 
 
-# Turner enters some words that are spelled alike under several numbers, and the index below knows
-# only the first headwords of his articles, so a unique match can be the homonym. All matches with a
-# homonym were read one by one (2027-01-01): page and entry -> its number, or "" where Turner has no
-# such word.
-HOMONYMS = {
-    "p8:e1": "7067",       # aḍināṁva 'name': not 7064 nā́ma 'indeed' but nā́man 'name'
-    "p8:e25": "1182",      # anta 'intestines': not 380 *antra¹ 'inner' but āntrá, antrá² 'entrail'
-    "p25:e9": "546",       # abhyāsa 'practice': not 547 abhyāśa 'near' but abhyàsyati 'practises', abhyāsa 'repetition'
-    "p53:e13": "7067",     # āḍanāma 'nickname': not 7064 nā́ma 'indeed' but nā́man 'name'
-    "p53:e14": "7067",     # āḍanāṁva 'meaningless name': not 7064 nā́ma 'indeed' but nā́man 'name'
-    "p56:e4": "1182",      # ānta 'intestines': not 380 *antra¹ 'inner' but āntrá, antrá² 'entrail'
-    "p59:e15": "",         # ādhava 'intense desire': not 1167 ādhí 'deposit'
-    "p60:e5": "",          # ādhī 'impatience': not 1167 ādhí 'deposit'
-    "p73:e12": "",         # āśana 'bow': not 1484 ā́sana¹ 'sitting, seat'
-    "p122:e12": "",        # kaṅgula 'armour': not 2596 kaṅkaṭa¹ 'name of a people'
-    "p122:e22": "2619",    # kacha 'tortoise': not 2618 kaccha 'bank, marshy ground' but kacchapa 'tortoise'
-    "p152:e21": "3303",    # kārī 'girl': not 3304 kumārī 'Aloe perfoliata' but kumārá 'boy', kumārī 'girl'
-    "p154:e6": "2592",     # kāśa 'folds of a garment, tucked in at the waist': not 2618 kaccha 'bank, marshy ground' but kakṣyā̀ 'girdle', kaccha 'loincloth, hem'
-    "p154:e16": "2592",    # kāsa 'waist': not 2618 kaccha 'bank, marshy ground' but kakṣyā̀ 'girdle', kaccha 'loincloth, hem'
-    "p154:e21": "2590",    # kāsavaṭā 'folds of a garment, tucked in at the waist': not 2618 kaccha 'bank, marshy ground' but *kakṣapaṭṭa 'loincloth'
-    "p155:e1": "2590",     # kāsavaṭī 'folds of a garment, tucked in at the waist': not 2618 kaccha 'bank, marshy ground' but *kakṣapaṭṭa 'loincloth'
-    "p155:e2": "2590",     # kāsavaḍā 'folds of a garment, tucked in at the waist': not 2618 kaccha 'bank, marshy ground' but *kakṣapaṭṭa 'loincloth'
-    "p155:e11": "2590",    # kāsōṭā 'loincloth': not 2618 kaccha 'bank, marshy ground' but *kakṣapaṭṭa 'loincloth'
-    "p155:e12": "2590",    # kāsōṭī 'loincloth': not 2618 kaccha 'bank, marshy ground' but *kakṣapaṭṭa 'loincloth'
-    "p155:e14": "2590",    # kāsōḍā 'loincloth': not 2618 kaccha 'bank, marshy ground' but *kakṣapaṭṭa 'loincloth'
-    "p157:e19": "3102",    # kāḷikā 'goddess Kālikā': not 3098 kālikā 'name of a river' but kālī, kālikā 'the goddess'
-    "p164:e18": "3303",    # kumarī 'unmarried girl or daughter': not 3304 kumārī 'Aloe perfoliata' but kumārá 'boy', kumārī 'girl'
-    "p164:e20": "3303",    # kumārī 'unmarried daughter': not 3304 kumārī 'Aloe perfoliata' but kumārá 'boy', kumārī 'girl'
-    "p166:e7": "3303",     # kuvārī 'daughter': not 3304 kumārī 'Aloe perfoliata' but kumārá 'boy', kumārī 'girl'
-    "p185:e27": "2592",    # khāsa 'rope': not 2618 kaccha 'bank, marshy ground' but kakṣyā̀ 'girdle', kaccha 'loincloth, hem'
-    "p190:e13": "3927",    # khōkhā 'empty box (the human body)': not 3661 kṣayá 'loss' but *khōkkha 'hollow'
-    "p199:e4": "3984",     # gāḍu 'round water pot': not 3977 gaḍu¹ 'goitre' but gaḍḍuka 'waterpot'
-    "p236:e23": "3792",    # cimakhaḍā 'pebble': not 3793 *khaṇḍaka³ 'sword' but khaṇḍá¹, khaṇḍaka¹ 'fragment'
-    "p281:e12": "",        # ṭhīṭikāra 'arrogance': not 3062 kārā 'prison'
-    "p294:e18": "5696",    # tarī 'boat': not 5710 *tarī 'floating layer' but tará², tarī 'boat'
-    "p297:e9": "5750",     # tāḍa 'palm tree': not 5801 tāla¹ 'cymbal' but *tāḍa³, tāla² 'fan-palm'
-    "p297:e15": "5750",    # tāḍī 'alcoholic drink made of the sap of a palm tr': not 5801 tāla¹ 'cymbal' but *tāḍa³, tāla² 'fan-palm'
-    "p300:e21": "5748",    # tāḷa 'rhythm': not 5801 tāla¹ 'cymbal' but tā́ḍa¹, tāla 'clap, rhythm'
-    "p300:e22": "5750",    # tāḷa 'unit of measure of height': not 5801 tāla¹ 'cymbal' but *tāḍa³, tāla² 'fan-palm'
-    "p300:e23": "5748",    # tāḷa 'flapping (of the ears of an elephant)': not 5801 tāla¹ 'cymbal' but tā́ḍa¹, tāla 'clap, rhythm'
-    "p305:e6": "5748",     # tutāḷa 'un- rhythmic': not 5801 tāla¹ 'cymbal' but tā́ḍa¹, tāla 'clap, rhythm'
-    "p318:e22": "6128",    # daṇḍā 'garland of flowers': not 6129 daṇḍaka 'name of a forest in the Deccan' but daṇḍá 'stick'
-    "p337:e1": "6502",     # dusa 'piece of cloth': not 6506 dūṣya¹ 'corruptible, wicked' but dūrśá, dūṣya 'cloth'
-    "p337:e4": "6502",     # dusarā 'piece of cloth': not 6506 dūṣya¹ 'corruptible, wicked' but dūrśá, dūṣya 'cloth'
-    "p337:e6": "6502",     # dusī 'wandering cloth merchant': not 6506 dūṣya¹ 'corruptible, wicked' but dūrśá, dūṣya 'cloth'
-    "p337:e23": "6502",    # dūsī 'wandering cloth merchant': not 6506 dūṣya¹ 'corruptible, wicked' but dūrśá, dūṣya 'cloth'
-    "p354:e15": "6788",    # dhāra 'stream': not 6793 dhā́rā² 'sharp edge, rim, blade' but dhā́ra², dhārā¹ 'stream'
-    "p355:e1": "6788",     # dhārā 'stream': not 6793 dhā́rā² 'sharp edge, rim, blade' but dhā́ra², dhārā¹ 'stream'
-    "p355:e5": "6788",     # dhārāsārīṁ 'torrentially': not 6793 dhā́rā² 'sharp edge, rim, blade' but dhā́ra², dhārā¹ 'stream'
-    "p363:e2": "7031",     # natha 'nose ring': not 7051 nāthá 'refuge, help' but nasta 'nose', nastā 'hole through the septum'
-    "p415:e8": "8794",     # pavaḷa 'coral': not 8800 pravāla¹ 'young shoot' but pravāḍa, pravāla² 'coral'
-    "p415:e10": "8794",    # pavaḷā 'coral': not 8800 pravāla¹ 'young shoot' but pravāḍa, pravāla² 'coral'
-    "p425:e13": "8030",    # pāṭa 'stream': not 8031 pāṭaka 'quarter of a town or village' but pāṭa, pāṭaka 'expanse, long span'
-    "p426:e4": "8034",     # pāṭala 'type of fragrant tree': not 8033 pāṭala 'pale red, pink' but pāṭali, pāṭala 'Bignonia'
-    "p428:e15": "8034",    # pāḍaḷa 'type of fragrant tree': not 8033 pāṭala 'pale red, pink' but pāṭali, pāṭala 'Bignonia'
-    "p438:e8": "7966",     # pālāṇaṇē 'to saddle': not 7940 paryāṇa¹ 'circuit' but palyāṇa, paryāṇa² 'saddle'
-    "p438:e10": "7966",    # pālāna 'cover': not 7940 paryāṇa¹ 'circuit' but palyāṇa, paryāṇa² 'saddle'
-    "p442:e13": "8041",    # pāḷī 'embankment': not 8131 pāli² 'food for a student' but *pāḍi, pāli¹ 'boundary, dam'
-    "p460:e7": "8794",     # pōvaḷa 'coral': not 8800 pravāla¹ 'young shoot' but pravāḍa, pravāla² 'coral'
-    "p461:e3": "8794",     # pauḷēṁ 'coral': not 8800 pravāla¹ 'young shoot' but pravāḍa, pravāla² 'coral'
-    "p548:e5": "10055",    # māmā 'maternal uncle': not 10056 māmaká 'mine' but māma, māmaka 'uncle'
-    "p550:e14": "3800",    # mālakhaṇḍa 'rock candy': not 3792 khaṇḍá¹, khaṇḍaka¹ 'fragment' but khaṇḍu¹, khaṇḍa² 'sugar'
-    "p550:e17": "3800",    # mālakhata 'rock candy': not 3792 khaṇḍá¹, khaṇḍaka¹ 'fragment' but khaṇḍu¹, khaṇḍa² 'sugar'
-    "p551:e4": "3800",     # mālaṣaṇḍakā 'rock candy': not 3792 khaṇḍá¹, khaṇḍaka¹ 'fragment' but khaṇḍu¹, khaṇḍa² 'sugar'
-    "p556:e16": "10299",   # mīṭha 'salt': not 10139 *miṣṭa² 'mixed' but mr̥ṣṭá¹ 'prepared, sweet', Marathi mīṭh 'salt'
-    "p572:e9": "9964",     # mhaisī 'female water buffalo': not 9972 máhiṣī 'king's chief wife' but mahiṣá, máhiṣī 'buffalo cow'
-    "p622:e22": "",        # varataka 'living': not 11349 vartaka¹ 'something round'
-    "p639:e7": "11359",    # vāti 'wick': not 11361 vártikā 'quail' but várti¹, vartikā 'wick'
-    "p639:e9": "11359",    # vātī 'lamp': not 11361 vártikā 'quail' but várti¹, vartikā 'wick'
-    "p653:e11": "11715",   # viḍiṅga 'seed of the viḍaṅga plant, a medicinal herb': not 11714 viḍaṅga 'clever' but viḍaṅgā 'Embelia ribes'
-    "p698:e14": "3792",    # ṣaḍā 'precious stone': not 3793 *khaṇḍaka³ 'sword' but khaṇḍá¹, khaṇḍaka¹ 'fragment'
-    "p738:e24": "",        # sāma 'Sāma Veda': not 13345 sāma² 'undigested'
-    "p746:e5": "12388",    # sāhāṇa 'whetstone': not 12384 śāṇá¹ 'hempen' but śāna, śāṇa² 'whetstone'
-    "p746:e11": "12388",   # sāhāna 'stone used to grind sandalwood or medicinal ': not 12384 śāṇá¹ 'hempen' but śāna, śāṇa² 'whetstone'
-    "p763:e20": "13506",   # suraṅgī 'underground passage': not 13500 suraṅga 'orange tree' but suruṅgā 'subterranean passage'
-    "p793:e4": "",         # hāḍapēṅkarī 'servant who provides pān': not 2803 karin 'elephant'
-}
-
-# Phrases, which the site prints like a word with its variants: "cāṅga, bōlā" is the call cāṅga bōlā.
-PHRASES = {
-    "p11:e4", "p230:e6", "p230:e7", "p230:e13", "p399:e7", "p465:e3",
-    "p528:e1", "p568:e18", "p605:e7", "p607:e12", "p632:e13", "p693:e14",
-}
-
-
 @dataclass(frozen=True)
 class Entry:
     page: int
@@ -140,17 +55,6 @@ class Entry:
     tags: str
     etymology: str
     gloss: str
-
-
-def headwords(entry: Entry) -> list[tuple[int, str, str]]:
-    """The printed forms of an entry, each with its place; the two halves of a phrase are one form."""
-    forms = [(place, native, roman) for place, (native, roman) in enumerate(entry.forms, 1)]
-    if f"p{entry.page}:e{entry.ordinal}" not in PHRASES:
-        return forms
-    return [
-        (place, f"{native} {second_native}", f"{roman} {second_roman}")
-        for (place, native, roman), (_, second_native, second_roman) in zip(forms[::2], forms[1::2])
-    ]
 
 
 def plain(value: str | Tag | None) -> str:
@@ -436,7 +340,6 @@ def build(entries: list[Entry], output: Path, audit: Path, index=None):
     counts: dict[str, int] = {}
     for entry in entries:
         etymon_id, candidates, status = match_etymon(entry, index)
-        etymon_id = HOMONYMS.get(f"p{entry.page}:e{entry.ordinal}", etymon_id)
         if status == "matched" and not entry.gloss:
             status = "missing-definition"
         elif status == "matched" and not entry.tags:
@@ -444,16 +347,13 @@ def build(entries: list[Entry], output: Path, audit: Path, index=None):
         counts[status] = counts.get(status, 0) + 1
         if status == "matched":
             primary_key = f"tulpule:p{entry.page}:e{entry.ordinal}:v1"
-            tags = entry.tags
-            if f"p{entry.page}:e{entry.ordinal}" in PHRASES:
-                tags += " multiword-expression"
-            for variant, native, roman in headwords(entry):
+            for variant, (native, roman) in enumerate(entry.forms, 1):
                 key = f"tulpule:p{entry.page}:e{entry.ordinal}:v{variant}"
                 rows.append([
                     "OM", etymon_id, roman, entry.gloss, native, "", "",
                     f"{SOURCE_ID}[p. {entry.page}, entry {entry.ordinal}]", "",
                     entry.etymology, key, primary_key if variant > 1 else "", "", "",
-                    tags,
+                    entry.tags,
                 ])
         audit_rows.append([
             entry.page, entry.ordinal, " | ".join(x[0] for x in entry.forms),

@@ -96,6 +96,9 @@ HOMONYMS = {
     "2407": "2814",       # karedi 'does': not 3060 *kārayati² 'calls' but karṓti 'does'
     "3044": "2814",       # kidaga 'done; accomplished(?)': not 3423 *kr̥taka 'knife' but karṓti 'does'
     "3168": "7778",       # paja 'path': not 7776 pádya 'relating to a foot' but pádyā 'footsteps'
+    "3421": "",           # subha 'water': not 12532 śubha 'bright, auspicious'
+    "3525": "",           # Purana '(name of a heretic)': not 8332 pū́raṇa 'act of filling'
+    "3813": "",           # daha '(name of a plant?)': not 6321 dāha 'burning', an origin that the dictionary doubts
     "4201": "12375",      # Śakavhiraya 'chief king of the Śākya': not 12253 śákya 'possible' but śākya
     "4292": "12375",      # Śakaraya 'Śākya king': not 12253 śákya 'possible' but śākya
     "4832": "6983",       # navaga 'newly ordained; new': not 6985 navaka² 'consisting of 9' but náva¹ 'new, young'
