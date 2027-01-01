@@ -11,6 +11,7 @@ RAW=Path(__file__).with_name('census_nepal_2026')
 sys.path.insert(0,str(ROOT))
 from dialects import dialect_tag
 sys.path.append(str(RAW.parent))
+from census_prompts import meaning
 from slipped_marks import LISTS as SLIPPED,restore_form
 SOURCES={'tamil-nadu':'census2023tamilnadu','uttar-pradesh':'census2023uttarpradesh','bihar':'census2020bihar','sikkim2':'census2012sikkim2','danuwar':'regmi-thakur2016danuwar','tharu':'mitchell-eichentopf2013tharu'}
 PROFILES={k:('census-ascii' if k in ('bihar','sikkim2') else 'census-danuwar' if k=='danuwar' else 'census-ipa') for k in SOURCES}
@@ -148,7 +149,7 @@ def build(out):
      review.append('gloss/transcription: published comparative table contains editorial inconsistencies; attested source pairing preserved')
     tt=[tags[m['id']]]+part.get('tags',[])+(['uncertain'] if review else [])
     if k=='danuwar' and r['item'] in (203,204,207,208):tt.append({203:'informal',204:'formal',207:'inclusive',208:'exclusive'}[r['item']])
-    row=[m['base'],'',form,gloss,'','',part.get('notes',''),citation,('tharu-group:'+str(r['item'])+':'+str(r['grouping']) if k=='tharu' and r.get('grouping') else ''),'',pk,'','','',' '.join(tt)]
+    row=[m['base'],'',form,meaning(gloss),'','',part.get('notes',''),citation,('tharu-group:'+str(r['item'])+':'+str(r['grouping']) if k=='tharu' and r.get('grouping') else ''),'',pk,'','','',' '.join(tt)]
     rows[k].append(row);a['readings'].append(dict(entry_key=pk,status='unlinked',installed=row,review=review))
    if parts:a['status']='reused' if all(x['status']=='reused' for x in a['readings']) else 'unlinked'
    audits[k].append(a)

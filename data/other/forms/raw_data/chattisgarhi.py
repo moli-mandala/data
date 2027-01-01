@@ -38,8 +38,8 @@ for line in joined_lines:
         if line.isdigit():
             continue
         elif re.match(match_str, line):
-            lines.append(re.sub(match_str, '', line))
-            print(line)
+            # Item 103 has the answers of the first village on the line of its heading.
+            lines.extend(re.split(rf' (?=(?:{"|".join(labels)}) )', re.sub(match_str, '', line)))
         elif len(line) < 3 or line[:3] not in labels:
             lines[-1] = lines[-1] + line
         else:

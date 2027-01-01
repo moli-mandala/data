@@ -10,6 +10,7 @@ RAW=Path(__file__).with_name('more_surveys_2026')
 sys.path.insert(0,str(ROOT))
 from dialects import dialect_tag
 sys.path.append(str(RAW.parent))
+from census_prompts import meaning
 from slipped_marks import LISTS as SLIPPED,restore_form
 SOURCES={'jharkhand':'census2023jharkhand','himachal':'census2023himachal','rajasthan':'census2011rajasthan','west-bengal':'census2016westbengal','kisan':'mahato2014kisan'}
 EXPECTED={'jharkhand':4000,'himachal':7042,'rajasthan':3500,'west-bengal':1500,'kisan':1050}
@@ -91,7 +92,7 @@ def build(out):
     tags=[dt[m['id']]]+p.get('tags',[])
     if p.get('review') or k!='kisan':tags.append('uncertain')
     citation=f"{source}[p. {r['printed_page']}, item {r['item']}, {m['source_label']}]"
-    row=[m['base'],'',form,p.get('gloss',space(r['gloss'])),'','','; '.join(p.get('notes',[])),citation,'','',key+f':v{j}','','','',' '.join(dict.fromkeys(tags))]
+    row=[m['base'],'',form,meaning(p.get('gloss',r['gloss'])),'','','; '.join(p.get('notes',[])),citation,'','',key+f':v{j}','','','',' '.join(dict.fromkeys(tags))]
     rows.append(row);a['readings'].append({'row':row,'review':p.get('review',[])})
    audit.append(a)
   assert len(set(r[10] for r in rows))==len(rows),k

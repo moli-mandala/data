@@ -11,7 +11,7 @@ SURVEYS = {
     # name: (source file, source references, raw rows, raw Parameter_IDs,
     #        compiled source-bearing forms, compiled accepted links)
     "chhattisgarhi": (
-        "20230517-chattisgarhi.csv", {"chattisgarhi"}, 2_733, 2_120, 2_692, 2_079,
+        "20230517-chattisgarhi.csv", {"chattisgarhi"}, 2_735, 2_120, 2_692, 2_079,
     ),
     "kannauji": (
         "20230526-kannauji.csv", {"kannauji"}, 3_033, 0, 3_033, 1_991,
