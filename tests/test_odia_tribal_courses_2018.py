@@ -206,16 +206,19 @@ def test_links_have_the_right_kind():
     kinds = Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
-        source = re.match(r"(CDIAL|dedr|dbia)\[", link["Source"])
+        # the work that supports the link, then the version of Claude that made it
+        work, version = link["Source"].rsplit(";", 1)
+        assert version == "claude-opus-5-6", link
+        source = re.match(r"(CDIAL|dedr|dbia)\[", work)
         kinds["Indo-Aryan" if language in INDO_ARYAN else "Dravidian", kind, source[1] if source else "word"] += 1
         assert language not in MUNDA  # linked together with the other Munda sources
         assert link["Rank"] == "1" and link["Status"] in {"accepted", "uncertain"} and BY_KEY[key][2] in link["Notes"]
-        if link["Source"].startswith("CDIAL["):
-            number = link["Source"].removeprefix("CDIAL[").removesuffix("]")
+        if work.startswith("CDIAL["):
+            number = work.removeprefix("CDIAL[").removesuffix("]")
             assert etymon == number or etymon.startswith("f_"), link  # f_…: a word that Turner prints inside the entry
             assert kind == "borrowed" or language in INDO_ARYAN, link
         elif re.fullmatch(r"d\d+[a-z]?", etymon):
-            assert link["Source"] == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
+            assert work == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
     assert kinds == {
         ("Indo-Aryan", "reflex", "CDIAL"): 1207, ("Indo-Aryan", "borrowed", "CDIAL"): 121,
         ("Indo-Aryan", "borrowed", "dedr"): 15, ("Indo-Aryan", "borrowed", "word"): 22,

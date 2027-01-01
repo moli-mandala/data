@@ -113,8 +113,9 @@ The prefaces name the same areas as those of the dictionaries, so the courses sh
 ## Links
 
 The books say nothing about origins. The links of the eleven Indo-Aryan and Dravidian books are Jambu's own and stand in
-`data/other/forms/etymologies/20270101-odia-tribal-courses.csv`; each note names the words that were compared. The ten books of Munda
-languages have no links yet. Their origins follow with those of the other Munda sources.
+`data/other/forms/etymologies/20270101-odia-tribal-courses.csv`; each note names the words that were compared, and the source of a link
+names the entry of Turner or DEDR that supports it and then the version of Claude that made it, `claude-opus-5-6`. The ten books of
+Munda languages have no links yet. Their origins follow with those of the other Munda sources.
 
 | | five Indo-Aryan courses | six Dravidian courses |
 |---|---:|---:|
@@ -134,7 +135,7 @@ uncertain (`Status`), and the note says so.
 
 ## Reviews
 
-Claude read the PDFs, worded the meanings, chose the links and did these reviews. No speaker of Odia or of the languages
+Claude Opus 5.6 read the PDFs, worded the meanings, chose the links and did these reviews. No speaker of Odia or of the languages
 has checked them.
 
 | what was compared | what it changed |
