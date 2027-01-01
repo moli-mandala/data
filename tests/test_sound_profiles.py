@@ -164,6 +164,12 @@ CHECKED_PROFILE_FILES = {
 }
 # The second part of Sheth's dictionary: its compounds, verb forms and articles of many senses.
 CHECKED_PROFILE_FILES["sheth-ddsa"] += ["20261231-sheth-complex.csv", "20261231-sheth-complex-sanskrit.csv"]
+# VanBik 2009 keeps the spelling of each language, so one file goes through nine profiles.
+CHECKED_PROFILE_FILES.update({profile: [("20270101-vanbik-kuki-chin.csv", languages)] for profile, languages in {
+    "vanbik-lai": {"HakhaChin", "FalamChin", "ThadoChin"}, "vanbik-mizo": {"Mizo", "PaiteChin"},
+    "vanbik-tedim": {"TedimChin"}, "vanbik-mara": {"MaraChin"}, "vanbik-sizang": {"SizangChin"},
+    "vanbik-mindat-cho": {"MindatCho"}, "vanbik-asho": {"AshoChin"}, "vanbik-khumi": {"KhumiChin"},
+    "vanbik-ipa": {"DaaiChin", "KaangChin", "MatuChin", "Pangkhua"}}.items()})
 
 
 def convert(profile: str, value: str) -> str:

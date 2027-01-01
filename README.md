@@ -2387,6 +2387,21 @@ form comes from the Thaana spelling, because the official Latin spelling is ambi
 [source package](data/other/forms/raw_data/maniku_dhivehi_2000/README.md) and
 [review](source_checklists/20261231-maniku-dhivehi-review.md).
 
+## VanBik's Proto-Kuki-Chin (1 January 2027)
+
+`data/other/forms/20270101-vanbik-kuki-chin.csv` has the 1,358 numbered cognate sets of Kenneth VanBik's *Proto-Kuki-Chin:
+A Reconstructed Ancestor of the Kuki-Chin Languages* (STEDT Monograph 8, 2009), read from the text layer of the PDF: 1,768
+reconstructed forms, and 6,837 words of fifteen languages with their second verb stems and variants (8,401 forms). Each set is
+an entry, `pkc-1` to `pkc-1355`, under the proto-language of its level. That is Proto-Kuki-Chin for 1,166 sets and
+Proto-Central-Chin, Proto-Northern-Chin, Proto-Peripheral-Chin or Proto-Southern-Plains-Chin for the others. Eleven of the
+modern languages are new: Hakha Lai, Falam Lai, Mara, Tedim, Thado Kuki, Paite, Sizang, Mindat Cho, Daai, Kaang and Matu.
+
+The links are VanBik's, and his reconstructions keep their spelling. The tones of 497 sets stand as remarks on the entry,
+because he writes them in another chapter. Comparisons with Burmese and other languages outside Kuki-Chin are not taken in.
+Regenerate with `make ingest SOURCE=20270101-vanbik-kuki-chin`. See the
+[package notes](data/other/forms/raw_data/vanbik_2009/README.md) and the
+[review](source_checklists/20270101-vanbik-kuki-chin-review.md).
+
 ## Dialect site coordinates de-duplicated (17 September 2026)
 
 191 registered dialects that had been pinned to one shared display point — every survey site

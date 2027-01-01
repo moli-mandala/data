@@ -184,6 +184,7 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   `munda.csv` also holds the forms of three pairs of languages (`PSG`, `PGR`, `PKJ`), for words that only
   these two share. Burling's Proto-Bodo-Garo forms are a published source (`raw_data/stedt_proto_forms/`);
   its entries have the IDs of `bodo-garo.csv`, where a row stands only if Jambu's own form differs or is new.
+  VanBik's Proto-Kuki-Chin (`raw_data/vanbik_2009/`) is a published source too, with the entries `pkc-1` to `pkc-1355`.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.

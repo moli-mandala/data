@@ -40,7 +40,7 @@ FORMS = "cldf/forms.csv"
 # Proto/reconstruction languages whose parameter Name is a true ancestor of the reflexes.
 PROTO_LANGS = {
     "Indo-Aryan", "PDr", "PSTDr", "PSD1", "PSD2", "PCDr", "PKMDr", "PNDr",
-    "PMu", "PSG", "PGR", "PKJ", "PBG", "PNur", "PA", "PIA", "OIA",
+    "PMu", "PSG", "PGR", "PKJ", "PBG", "PKC", "PCC", "PNC", "PPC", "PSPC", "PNur", "PA", "PIA", "OIA",
 }
 
 
