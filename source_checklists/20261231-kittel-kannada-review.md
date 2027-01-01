@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | F. Kittel, *Kannada-English Dictionary*, revised and enlarged by M. Mariappa Bhat, 4 volumes, Madras 1968–1971; the digital edition of the Digital South Asia Library (DSAL), 1,781 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `kittel1968` |
-| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,230 rows) and `.yaml`, `append_order` 126 |
+| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,232 rows) and `.yaml`, `append_order` 126 |
 | Package | `data/other/forms/raw_data/kittel_kannada_1968/` |
 | Profile | `conversion/kittel-kannada.txt`, new |
 | Tests | `tests/test_kittel_1968.py` |
@@ -23,13 +23,13 @@ word of Jambu had.
 | rows | |
 |---|---:|
 | entries | 63,419 |
-| compounds printed under an entry | 23,749 |
+| compounds printed under an entry | 23,751 |
 | other spellings that have no entry | 1,858 |
 | participles, plurals and cases that the book prints as whole words | 945 |
 | forms with a meaning of their own | 259 |
 
 Twenty entries give no row: three are signs without a sound of their own, and 17 only say where words with a certain syllable
-are to be sought. 3,444 compounds are in the audit only, because they have no meaning in the book, are sentences, or have an
+are to be sought. 3,442 compounds are in the audit only, because they have no meaning in the book, are sentences, or have an
 entry of their own.
 
 | links | rows |
@@ -38,9 +38,9 @@ entry of their own.
 | under a loan set of DBIA or of DEDR's appendix | 301 |
 | borrowed from a headword of CDIAL | 9,868 |
 | borrowed from a word that CDIAL lacks | 149 |
-| other spelling or form of another row | 16,555 |
-| formed from other rows | 25,075 |
-| none | 31,726 |
+| other spelling or form of another row | 16,558 |
+| formed from other rows | 25,077 |
+| none | 31,723 |
 
 ## Decisions to review
 
@@ -53,7 +53,7 @@ entry of their own.
 - **One link in each row.** A word's own origin goes first. Otherwise it hangs on the word that it is a spelling or form of, or
   on the words that it is made from. So 76% of the native entries reach an older word, and 29% of the others.
 - **"=" does not always mean the same word.** Between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one if their sounds agree; 477 pairs were decided by hand.
+  joins are taken as one if their sounds agree; 478 pairs were decided by hand.
 - **Loans go to Turner's headword,** whichever language passed them on, as in data PR 49. Verbs in `-isu` go to the Sanskrit
   verb where he has it. Agent nouns, abstract nouns, participles, gerundives and derivatives with vr̥ddhi are not linked to the
   simpler word that he has instead.
@@ -72,14 +72,15 @@ entry of their own.
 - **Compounds are rows,** and hang on both of their members. The book gives them in Kannada script only, so their roman spelling
   is made from the script by Kittel's rules.
 - **Meanings from another entry.** An entry that only says "= X" or "Tadbhava of X" takes the meaning of X. One that only repeats
-  a part of what stands among the compounds of X ("anxiety, etc. see s. X") takes that in full.
+  a part of what stands among the compounds of X ("anxiety, etc. see s. X") takes that in full. One that names nothing with a
+  meaning takes that of the word that it is a spelling of.
 - **Regions.** "My." (Mysore) and the like become a dialect tag only if the word is limited to the region. Where it holds for
   one of several meanings, it is in `Notes`.
 - **Quotations are left out,** with proverbs and sentences. Which text is cited for a word, and where, is in `citations.csv.gz`:
-  89,623 references to 70 texts and glossaries, all of them in `data/texts/`.
+  89,625 references to 70 texts and glossaries, all of them in `data/texts/`.
 - **Transcription.** Kittel's `r̤` is the letter ಱ and becomes ṟ, his `l̤` is ೞ and becomes ṛ̆. DEDR's `r̤` is the letter ೞ. The vowel
   `ṛi` becomes r̩, as in CDIAL's Sanskrit.
-- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,752
+- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,944
   entries and compounds read by eye, and lost signs that the parser puts back. Where DSAL's text was in doubt, the page image
   decided.
 
@@ -104,6 +105,10 @@ were there already from KEED.
   entries got the full meaning that stands elsewhere in the book, and some 330 rows a small lost part, such as "R. Br." or "(one)".
 - Some 1,900 words whose meaning differs from the first meaning of the word that they hang on were read. About 110 hung on the
   wrong one of two words that are spelled alike (`kēru` 'wall' on `kēr` 'marking-nut tree') and were moved.
+- The book often names a language once for several words ("Te. ಅಲುಗು, to be angry; ಅಲಕೆ, anger"). The words after the first were
+  missing in some 700 rows and have been added. All of these rows were read.
+- Of the entries that only name another word of the book, 70 had no meaning and have one now (`mana` 'mind'), and six had taken
+  the wrong part of the other word's meanings (`accari` 'wonder' had 'a man who wonders').
 - Lists of meanings that consist of function words, end in the middle or begin with a mark showed some 30 that held only a remark
   of the book ('common' from "common Tadbhava of X") or had lost a word. They were repaired.
 - The importer refuses a decision or a correction whose word or text it does not find.
@@ -146,6 +151,6 @@ book that the repository does not have. The corrected version passes its own tes
 - The compiled tables in `cldf/`, the generated checklist, `source_checklists/manifest.json` and `cldf/references.csv` are left to
   the next rebuild. Only the hand-edited `dialects.csv` and `sources.bib` are changed.
 - The browser database was not refreshed (gate 13); that belongs to the rebuild too.
-- Some 1,660 words beside which Kittel puts a word of Marathi, Hindustani or another living language have a loan tag and no link,
-  because no word was found for them in Turner or among the records of Jambu's other loan sources. The same holds for the many
+- Some 1,850 loans beside which Kittel puts a word of Marathi, Hindustani or another living language lead to no older word,
+  because none was found for them in Turner or among the records of Jambu's other loan sources. The same holds for the many
   Sanskrit compounds and derivatives that Turner does not list.

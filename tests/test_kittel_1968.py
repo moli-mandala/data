@@ -142,9 +142,23 @@ def test_references_take_their_numbers():
      "cf. Telugu kaḍi, to grow thick; Tamil kāṇ, to see; Tulu nollu, a kind of water-snake"),
     # regions, texts and notes of the revised edition are no comparisons
     ("ಮಸೆ | *mase.* to rub. (Śmd. 358; My.; Mhr.; Tu.; [Cv. 1171]).", "cf. Marathi; Tulu"),
+    # a word without a language is of the language before it, unless it is the Kannada explanation of a text
+    ("ಚಪಟೆ | *capaṭe.* flatness. (Mhr. ಚಪಟಾ; ಚಾಪಟೀ, any thing beaten flat; Te. ಚಪ್ಪಟೆ).",
+     "cf. Marathi capaṭā; cāpaṭī, any thing beaten flat; Telugu cappaṭe"),
+    ("~ಜಾಜಮ | *jājama.* a carpet. (Mhr., H. ಜಾಜಮ; ಆಸನ Cb.).", "cf. Marathi, Hindustani jājama"),
+    # Kannada words and those of other languages in one list
+    ("ಸವಿ | *savi. 2.* to taste. (C.; cf. ಚಪ್ಪರಿಸು 1, T. ಚುವೈ, M. ಚುವೆ).", "cf. capparisu 1, Tamil cuvai, Malayalam cuve"),
 ])
 def test_words_of_other_languages(article, expected):
     assert build(article)[0]["Etymology"] == expected
+
+
+def test_words_of_other_languages_behind_a_compound():
+    found = by_key("ಅಱಿ | *ar̤i. 2.* knowledge. — ಅಱಿಮರುಳ್. a person bewildered by knowledge. (Tu. ಅರಿಮರ್ಲೆ; cf. ಮರುಳ್).",
+                   "ಕಳ | *kaḷa. 3.* confusion. — ಕಳವಳ. confusion of mind. (T. ಕಳವು).", "ಕಳವಳ | *kaḷavaḷa.* see s. ಕಳ 3.")
+    assert found["e1:sub:1"]["Etymology"] == "cf. Tulu arimarle; cf. maruḷ"
+    # a compound that is also an entry gives no row, and the entry has its comparison
+    assert "e2:sub:1" not in found and found["e3"]["Etymology"] == "cf. Tamil kaḷavu"
 
 
 def test_compounds():
@@ -207,6 +221,17 @@ def test_a_meaning_is_taken_from_the_word_that_is_named():
     assert found["e1"]["Etymology"] == "Tadbhava of śṛiṅgāra" and found["e1"]["Tags"] == "loanword loan:Sanskrit"
     assert found["e3"]["Gloss"] == "to press" and found["e5"]["Gloss"] == "(1) a part; (2) a share; (3) a coparcener"
     assert found["e7"]["Gloss"] == "(1) price; a respectful offering; (2) cheap"
+    # a synonym in brackets explains a word only if it means one thing; the word that is named does so in any case
+    found = by_key("~ಮನ | *mana.* Tbh. of ಮನಸ್ (ಮನಸ್ Hlā.).", "~ಮನಸ್ | *manas.* the mind. 2, the will.", "ಕಡ | *kaḍa.* (ಮನಸ್ Hlā.).")
+    assert found["e1"]["Gloss"] == "(1) the mind; (2) the will" and "Gloss" not in found["e3"]
+
+
+def test_a_spelling_without_a_meaning_takes_that_of_its_word():
+    found = by_key("ಅದಿರಿಸು | *adirisu.* (My.).", "ಅದರಿಸು | *adarisu.* = ಅದಿರಿಸು. to make tremble.",
+                   "ಕುದುರೆ | *kudure.* a horse.", "ಕುದುರೆಗಳು | *kuduregaḷu.* plural of ಕುದುರೆ.")
+    assert (found["e1"]["Variant_Of_Key"], found["e1"]["Gloss"]) == ("e2", "to make tremble")
+    # a plural is no spelling, and its note says what it is
+    assert (found["e4"]["Variant_Of_Key"], found["e4"]["Notes"]) == ("e3", "plural of kudure") and "Gloss" not in found["e4"]
 
 
 def test_an_entry_that_only_refers_takes_the_full_meaning():
@@ -273,13 +298,15 @@ def test_a_spelling_with_an_entry_of_its_own_gets_no_second_row():
     # of homonyms, the one that shares a meaning with the compound, and a verb if something is done
     ("ಕಿಱುಗುಣಿ. a small hole.", "ಕುಣಿ | *kuṇi. 2.* a hole.", ("ಕುಣಿ | *kuṇi. 1.* to dance.",)),
     ("ಅಚ್ಚರಿ ಪುಟ್ಟು. surprise to arise.", "ಪುಟ್ಟು | *puṭṭu. 1.* to be born.", ("ಪುಟ್ಟು | *puṭṭu. 2.* birth.",)),
+    # a verb and its participle can be spelled alike and are one word
+    ("ತಲೆಗೊಯ್. -ಕೊಯ್. to decapitate.", "ಕೊಯ್ | *koy. 1.* to cut.", ("ಕೊಯ್ | *koy. 2.* P. p. of ಕೊಯ್ 1.",)),
     # a word that only echoes the first has nothing to do with its homonym
     ("ಕೂಲಿನಾಲಿ. dupl. wages, etc.", None, ("ನಾಲಿ | *nāli.* a tube.",)),
     # and the nasal between two members is none
     ("ಮಂಗಲಂಬಾಡು. -ಂ-ಪಾಡು. to sing auspicious songs.", "ಪಾಡು | *pāḍu. 1.* to sing.", ("-ಂ | *-ṃ.* a sign of the accusative.",)),
 ])
 def test_the_second_member_of_a_compound(compound, member, others):
-    first = {"ಅಡಗ": "ಅಡ", "ಅಗಸ": "ಅಗಸೆ", "ಕಿಱು": "ಕಿಱು", "ಅಚ್": "ಅಚ್ಚರಿ", "ಕೂಲ": "ಕೂಲಿ", "ಮಂಗ": "ಮಂಗಲ"}
+    first = {"ಅಡಗ": "ಅಡ", "ಅಗಸ": "ಅಗಸೆ", "ಕಿಱು": "ಕಿಱು", "ಅಚ್": "ಅಚ್ಚರಿ", "ತಲ": "ತಲೆ", "ಕೂಲ": "ಕೂಲಿ", "ಮಂಗ": "ಮಂಗಲ"}
     head = next(word for start, word in first.items() if compound.startswith(start))
     found = by_key(f"{head} | *x.* something. — {compound}", *filter(None, [member]), *others)
     assert found["e1:sub:1"]["Derivation_Parent_Keys"] == ("e1|e2" if member else "e1")
@@ -347,10 +374,10 @@ def test_the_installed_files_are_what_the_importer_builds(built):
 
 def test_counts():
     counts = MANIFEST["counts"]
-    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90230, 90230, 90230)
+    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90232, 90232, 90232)
     assert counts["entries_by_type"] == {"loan": 44939, "native": 18500} and counts["entries_added_in_the_revised_edition"] == 1262
     assert counts["rows_by_kind"] == {
-        "entry": 63419, "compound": 23749, "other spelling": 1858, "inflected form": 945, "form with a meaning of its own": 259}
+        "entry": 63419, "compound": 23751, "other spelling": 1858, "inflected form": 945, "form with a meaning of its own": 259}
     # no entry of the book is lost: the twenty without a row are letters, and remarks on how syllables are spelled
     entries = [line for line in AUDIT if line["Kind"] == "entry"]
     assert len({line["Entry"] for line in entries}) == 63439
@@ -371,7 +398,7 @@ def test_every_compound_is_a_row_or_has_a_reason():
         if line["Kind"] == "compound":
             assert (line["Outcome"] == "row") == (line["Entry"] in BY_KEY), line
             out[line["Rule"] if line["Outcome"] == "no row" else "row"] += 1
-    assert out.pop("row") == 23749 and dict(out) == MANIFEST["counts"]["compounds_without_a_row"]
+    assert out.pop("row") == 23751 and dict(out) == MANIFEST["counts"]["compounds_without_a_row"]
     assert set(out) == {"no meaning", "a sentence", "an entry of its own", "corrected by hand"}
 
 
@@ -429,7 +456,7 @@ def test_the_new_dialects():
 def test_texts_that_are_cited():
     signs = {line["Siglum"] for line in read(ROOT / "data/texts/sigla.csv") if line["Source"] == "kittel1968"}
     cited = read(PKG / "citations.csv.gz")
-    assert list(cited[0]) == ["Entry_Key", "Siglum", "Locator"] and len(cited) == MANIFEST["counts"]["citations"] == 89623
+    assert list(cited[0]) == ["Entry_Key", "Siglum", "Locator"] and len(cited) == MANIFEST["counts"]["citations"] == 89625
     assert {line["Siglum"] for line in cited} <= signs and len({line["Siglum"] for line in cited}) == 70
     assert {line["Entry_Key"].removeprefix("kittel1968:") for line in cited} <= set(BY_KEY)
     assert len({(line["Entry_Key"], line["Siglum"]) for line in cited}) == len(cited)
@@ -485,10 +512,21 @@ def test_links_come_from_the_table():
     for name, line in LINKS.items():
         assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
     assert MANIFEST["counts"]["rows_by_link"] == {
-        "none": 31726, "formed from other rows": 25075, "other spelling or form of another row": 16555,
+        "none": 31723, "formed from other rows": 25077, "other spelling or form of another row": 16558,
         "borrowed from a headword of CDIAL": 9868, "under an entry of DEDR": 6556,
         "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 301,
         "borrowed from a word that CDIAL lacks": 149}
+
+
+@pytest.mark.parametrize("name, form, gloss", [
+    ("p23:e4", "accari", "(1) curious, marvellous, astonishing; (2) a wonder, a marvel; (3) wonder, surprise, astonishment"),
+    ("p179:e1", "āse", "(1) wish, desire; lust; expectation, hope; (2) a region, a quarter of the compass"),
+    ("p96:e26", "ayvattu", "fifty"),
+    ("p1388:e28", "mōm", "bees' wax"),
+])
+def test_meanings_of_known_words(name, form, gloss):
+    """Entries that only name another word, and once had a wrong part of its meanings or none."""
+    assert (BY_KEY[name]["Form"], BY_KEY[name]["Gloss"]) == (form, gloss)
 
 
 @pytest.mark.parametrize("name, form, field, target", [
@@ -544,7 +582,7 @@ def test_every_line_of_the_tables_is_used(built):
     for line in read(PKG / "slips.tsv", delimiter="\t"):
         assert line["Typed"] in (by_entry[line["Entry"].split(":sub:")[0]] if line["Entry"] else whole) and line["Typed"] != line["Read"], line
     readings = json.loads((PKG / "readings.json").read_text(encoding="utf-8"))
-    assert len(readings) == 1752 and {name.split("/")[0] for name in readings} <= set(by_entry)
+    assert len(readings) == 1944 and {name.split("/")[0] for name in readings} <= set(by_entry)
 
 
 def test_the_samples():

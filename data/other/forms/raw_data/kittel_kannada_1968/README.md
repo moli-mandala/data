@@ -32,7 +32,7 @@ pages for a rebuild.
 - **Page and column.** `layout.tsv.gz` has the printed page and the column on which an entry begins. DSAL files an entry on
   the page on which it ends, so its page is higher for 646 entries.
 - **"="** lists the forms of one word, but between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one only if their sounds agree (`is_same_word` in `model.py`; `same.tsv` and `apart.tsv` hold 477
+  joins are taken as one only if their sounds agree (`is_same_word` in `model.py`; `same.tsv` and `apart.tsv` hold 478
   pairs decided by hand). "= X, etc." points to the entry that has the full list, "= X No. 2" to a meaning of X.
 - **Homonyms** are numbered separately in large and in small type, and the revised edition renumbered some of them without
   changing the references. A reference is resolved by number, type, meaning and by what the other entry points back to.
@@ -53,12 +53,12 @@ pages for a rebuild.
 | `rows.py` | the rows, the audit and the citations |
 | `records.jsonl.gz` | the content of all entries as `extract.py` read it |
 | `layout.tsv.gz` | printed page, column and type size of each entry, from the page images |
-| `readings.json` | by hand: 1,752 entries and compounds that were read by eye; these fields replace the parser's |
+| `readings.json` | by hand: 1,944 entries and compounds that were read by eye; these fields replace the parser's |
 | `headwords.tsv` | by hand: 146 headwords that DSAL typed, or the book printed, wrongly |
 | `compounds.tsv` | by hand: 626 compounds with a wrong spelling or meaning, or that are no compounds |
 | `slips.tsv` | by hand: 308 typing errors in the English ("absencc") |
-| `same.tsv`, `apart.tsv`, `anchors.tsv` | by hand: words that are the same (219) or not (258), though "=" or their spelling joins or parts them, and words that hang on one entry of several (203) |
-| `members.tsv` | by hand: the entry behind the second member of a compound, 275 lines |
+| `same.tsv`, `apart.tsv`, `anchors.tsv` | by hand: words that are the same (220) or not (258), though "=" or their spelling joins or parts them, and words that hang on one entry of several (203) |
+| `members.tsv` | by hand: the entry behind the second member of a compound, 277 lines |
 | `links.tsv` | the link of 16,874 words to another work with the rule that gave it, and 117 refused by hand |
 | `abbreviations.tsv` | the book's abbreviations: texts, glossaries, languages, regions |
 | `audit.csv.gz` | a line for each entry, compound, spelling, form and reference, with what became of it |
@@ -70,15 +70,15 @@ pages for a rebuild.
 | row | `Entry_Key` ends in | rows |
 |---|---|---:|
 | entry | `:e<n>` | 63,419 |
-| compound printed under an entry | `:sub:<n>` | 23,749 |
+| compound printed under an entry | `:sub:<n>` | 23,751 |
 | another spelling that has no entry | `:variant:<n>` | 1,858 |
 | participle, plural or case that the book prints as a whole word | `:inflection:<n>` | 945 |
 | form with a meaning of its own (`śīghraṁ` 'quickly' under `śīghra` 'quick') | `:form:<n>` | 259 |
-| | | **90,230** |
+| | | **90,232** |
 
 Twenty entries give no row. Three are signs without a sound of their own (ೱ, ೲ and "ಙ್. ಂ"), and 17 only say where words with
-a certain syllable are to be sought ("ಯಿ. for Kannaḍa words with this initial see ಇ"). 3,444 compounds are in the audit only:
-2,671 have no meaning in the book, 503 are sentences, 170 have an entry of their own, and 100 were struck out by hand because
+a certain syllable are to be sought ("ಯಿ. for Kannaḍa words with this initial see ಇ"). 3,442 compounds are in the audit only:
+2,669 have no meaning in the book, 503 are sentences, 170 have an entry of their own, and 100 were struck out by hand because
 they are remarks or proverbs.
 
 ## Modelling
@@ -88,11 +88,14 @@ they are remarks or proverbs.
 - `Form` is Kittel's roman spelling. Compounds have none in the book, and theirs comes from the script. `r̤` (ಱ) and `r`
   look alike before a consonant in the script, and there the roman headword decides.
 - `Gloss` has the book's numbers, `(1) …; (2) …`. An entry that only says "= X" or "Tadbhava of X" takes the meaning of X,
-  and one that repeats a part of what stands among the compounds of X ("anxiety, etc. see s. X") takes that in full. Kannada
-  words inside a meaning are written in roman letters. 699 rows have no meaning, because the book gives none.
+  and one that repeats a part of what stands among the compounds of X ("anxiety, etc. see s. X") takes that in full. An entry
+  that names nothing with a meaning takes that of the word that it is a spelling of (`adirisu`, which `adarisu` 'to make
+  tremble' names). Kannada words inside a meaning are written in roman letters. 629 rows have no meaning, because the book
+  gives none.
 - `Etymology` has what the book says, in one order: the parts of a divided word, "Tadbhava of", "from", words after "=" that
   are not linked, the related words of other languages, and "cf.". A language without a word ("cf. Telugu") means that the
-  same word is found there. The book's languages are written out. Words after "=" that follow the meaning (in 608 entries and
+  same word is found there, and a word without a language ("cf. Telugu alugu, to be angry; alake, anger") is of the language
+  before it. The book's languages are written out. Words after "=" that follow the meaning (in 608 entries and
   55 compounds) are mostly synonyms of its last sense, so they stay in `records.jsonl.gz` and are in no row.
 - `Notes` says what a form is ("past participle of ī 1"), regions that hold for some meanings only, and the additions of the
   revised edition.
@@ -120,11 +123,11 @@ worked out word by word against Jambu's tables of 31 December 2026 and is instal
 | under an article of *Dravidian Borrowings from Indo-Aryan* or DEDR's appendix of loans (`dbia<n>`, `da<n>`) | 301 |
 | borrowed from a headword of CDIAL (`Borrowed_From_Key` `id:<n>`) | 9,868 |
 | borrowed from a word that CDIAL lacks (`id:loan-munda-<name>`, `id:loan-dbia-<n>`, `id:loan-dedr-<n>`) | 149 |
-| other spelling or form of another row | 16,555 |
-| formed from other rows | 25,075 |
-| none | 31,726 |
+| other spelling or form of another row | 16,558 |
+| formed from other rows | 25,077 |
+| none | 31,723 |
 
-Through other rows, 14,053 of the 18,500 native entries (76%) and 13,084 of the 44,939 others (29%) reach an entry of DEDR,
+Through other rows, 14,054 of the 18,500 native entries (76%) and 13,088 of the 44,939 others (29%) reach an entry of DEDR,
 DBIA or CDIAL or the record of another loan source. The build turns the words under `dbia` and `da` into loans of the
 Indo-Aryan word behind the set.
 
@@ -169,15 +172,15 @@ language passed it on.
   that Kannada took over: `aṭhara` '18' has "Marathi aṭharā, from aṣṭā́daśa". These rows have no `loan:Sanskrit`. A Marathi or
   Hindi word that is only derived from one of Turner's was accepted if he lists the derived form too, or if KEED has the link.
   Persian, Arabic, Portuguese and English words lead to the record that Jambu has of them in another loan source (`sipāyi`
-  'soldier' to Hindi *sipāhī*). Kittel puts a word of a living language beside 2,993 loans, and 1,331 of them have a link.
-  The rest are mostly Persian and Arabic words without such a record, and Marathi words that Turner does not list.
+  'soldier' to Hindi *sipāhī*). Kittel puts a word of a living language beside 2,932 loans, and 1,081 of them lead to an
+  older word. The rest are mostly Persian and Arabic words without such a record, and Marathi words that Turner does not list.
 - 117 words that look like an entry of another work and are none were refused by hand. They have a line without a target.
 - The meanings of a homonym decide. Where a word has the meanings of two homonyms, it goes to the one of its first meaning. If
   KEED links the same word to another one whose meaning Kittel gives too, that link stays (`kuṣṭha` 'the plant Costus; leprosy'
   under 3371 'leprosy', `vara` under 11308).
 - A Tadbhava does not take over a homonym that only its source word has: `karaga` 'water-jar' is under 2781 'water vessel',
   although its source `karaka` stands under 2782 'hail'.
-- 155 rows are tagged `uncertain`, 72 of them with a link to another work: Kittel himself doubts the link ("perhaps", a
+- 156 rows are tagged `uncertain`, 72 of them with a link to another work: Kittel himself doubts the link ("perhaps", a
   question mark), or the link of the same word in KEED is unsure.
 
 The many Sanskrit compounds and derivatives that Turner does not list have no link either. A missing link is not a statement
@@ -185,7 +188,7 @@ that a word has no origin.
 
 ## Texts
 
-`citations.csv.gz` (`Entry_Key`, `Siglum`, `Locator`) has 89,623 lines for 52,017 rows: which of 70 texts and glossaries the
+`citations.csv.gz` (`Entry_Key`, `Siglum`, `Locator`) has 89,625 lines for 52,019 rows: which of 70 texts and glossaries the
 book cites for a word, spelled as in its list of abbreviations, and where. `attestations.py` reads it and dates the words by
 the texts in `data/texts/`. A reference behind a compound without a row counts for its headword. "My.", "Te." and other
 labels of regions and languages are no texts. 13,008 lines have no place, because the book gives none.
@@ -203,8 +206,8 @@ entries in `readings.json` needed no image: there the parser had misread the ord
   in 109 words; "of." is typed for "cf."; the tag for Kannada is left open over the English of some entries. The parser
   repairs these.
 - **Typing errors** in the English (`slips.tsv`, 308).
-- **Entries read by eye** (`readings.json`, 1,752): where the order of the pieces is unusual, where the numbers of the meanings
-  are skipped or repeated, and where a remark stands in a meaning.
+- **Entries read by eye** (`readings.json`, 1,944): where the order of the pieces is unusual, where the numbers of the meanings
+  are skipped or repeated, where a remark stands in a meaning, and where a list of related words is out of order.
 
 ## Transcription
 
@@ -238,20 +241,27 @@ entries whose full meaning stands among another entry's compounds; they have it 
 and signs, and one of the 16,523 numbered meanings, gave some 330 rows a lost part back: a botanist's name ("R. Br.", "D. C."),
 small words in brackets ("(one)"), Kittel's "(?)", and to two entries (`aṇṇa`, `uṇ`) their second meaning.
 
-Two more kinds of error showed only in lists of all rows of one shape:
+Four more kinds of error showed only in lists of all rows of one shape:
 
 - **Homonyms.** Some 1,900 words were read whose meaning differs from the first meaning of the word that they hang on. About 110
   hung on the wrong one of two words that are spelled alike: because Turner has several entries for the Sanskrit word that Kittel
   names (`karaga`, above), or because a reference in the book has an outdated number (`kēru` 'wall' on `kēr` 'marking-nut tree').
 - **Remarks as meanings.** In lists of the meanings that consist of function words, end in the middle, begin with a mark or speak
   of the word itself, some 30 held only a remark ("common Tadbhava of X" had given 'common') or had lost a word.
+- **Comparisons cut short.** A related word whose language is not repeated was missing in some 700 rows, and so were the "cf."
+  behind a compound and the related words of 30 compounds that are also entries. All the rows that changed were read. Of the
+  11,432 places where the book names a language and a word of it, 113 are still in no row: they belong to compounds without a
+  meaning, or to remarks.
+- **Entries that only name another.** 70 of them had no meaning, among them `mana` 'mind' and `miga` 'wild beast'. Those that had
+  taken only a part of the other word's meanings were read, and six had the wrong part (`accari` 'wonder' had 'a man who
+  wonders', `āse` 'desire' only 'a region').
 
 ## Limits
 
 - The links are Claude's work, and no person has checked them.
 - The type size is read by program. A wrong one makes a native word look like a loan, or the reverse; the check of the least
   certain lines found 18 in 63,439.
-- 699 rows have no meaning. Many are names of plants that the book explains only in Kannada.
+- 629 rows have no meaning. Many are names of plants that the book explains only in Kannada.
 - The Kannada quotations were not read, so what they show about a word is lost.
 - The spellings that KEED and Kittel share are not merged. A word that both books have is in Jambu twice, as with other
   dictionaries of one language.

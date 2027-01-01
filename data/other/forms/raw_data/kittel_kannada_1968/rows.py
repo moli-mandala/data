@@ -23,6 +23,7 @@ from model import (
     LANGUAGES, SOURCE, Dictionary, Word, comparison, definition, forms_of, is_same_word, means_to_do, second_reading, shares,
     tight, words_of,
 )
+from references import REFERENCE
 
 LANGUAGE = "Kannada"
 COLUMNS = (
@@ -55,6 +56,7 @@ FORM_TAGS = (                                                    # words of a la
     ("imperfect", "pret"), ("negative", "neg"), ("relative", "relative"), ("past participle", "pp"), ("present", "pres"),
     ("participle", "participle"), ("honorific", "honorific"),
 )  # fmt: skip
+NAMES_A_LANGUAGE = re.compile("|".join(sorted(set(LANGUAGES.values()))))
 DOUBTED = {                                                      # rule of a link → the relation that the parser marks
     "Tbh. of": "tadbhava of", "fr.": "from", "P. p. of": "participle of", '"="': "equals", '"=" a compound': "equals",
 }  # fmt: skip
@@ -107,6 +109,7 @@ class Rows:
         self.audit: list[list[str]] = []
         self.spelled: dict[str, dict[str, str]] = defaultdict(dict)      # {root: {spelling: the entry that has it}}
         self.explained: dict[str, Word] = {}                     # {compound: the entry that says "see s." its headword}
+        self.repeated: dict[str, Word] = {}                      # {entry: the compound without a row that it stands for}
         for word in words.words:
             self.spelled[words.root(word)].setdefault(spelling(word.native), word.key)
             if under := words.printed_under(word):
@@ -129,6 +132,8 @@ class Rows:
         members of the compound."""
         why = self._no_row(compound, self.words.meaning(compound))
         entry = why and (self.words.by_id.get(why[1]) or self.explained.get(compound.key))
+        if entry:
+            self.repeated[entry.key] = compound
         if not entry or entry.link and entry.link[1] != [compound.key]:
             return
         members = [member for member in self._members(compound)[0] if member is not entry]
@@ -184,7 +189,7 @@ class Rows:
             why = "a letter of the alphabet" if word.key in LETTERS else "a remark on the spelling of other words"
             self._report(word, "entry", word.native, "no row", why)
             return
-        gloss = definition(self.words.meaning(word))
+        gloss = definition(self.words.meaning_of_family(word))
         notes, tags = self._notes(word), self._tags(word)
         self._add(word, word.key, word.form, word.native, gloss, tags, link=word.link, notes=notes, etymology=self._etymology(word))
         refused = self.words.links.get(word.key, {"Rule": "", "Evidence": ""})
@@ -326,11 +331,22 @@ class Rows:
         if any(re.search("one of the tatsamas", relation[0], re.I) for relation in word.relations):
             out.append("one of the Tatsamas")
         out += self._equations(word)
-        compared = [text for text in map(comparison, word.cognates) if re.search("|".join(set(LANGUAGES.values())), text)]
-        if compared:
-            out.append("cf. " + "; ".join(dict.fromkeys(compared)))
-        out += self._pointers(word)
-        return out
+        return [*out, *self._comparisons(word), *self._pointers(word)]
+
+    def _comparisons(self, word: Word) -> list[str]:
+        """The words of other languages. In "Te. ಅಲುಗು, to be angry; ಅಲಕೆ, anger" the second word is Telugu as well, but in
+        "Mhr., H. ಜಾಜಮ; ಆಸನ Cb." it is the Kannada explanation of a source."""
+        out = []
+        for each in filter(None, (word, self.repeated.get(word.key))):
+            follows = False
+            for printed in each.cognates:
+                text = comparison(printed)
+                if NAMES_A_LANGUAGE.search(text):
+                    follows = bool(re.search(KANNADA, printed))
+                elif not follows or not re.match(KANNADA, printed) or REFERENCE.search(printed):
+                    continue
+                out.append(text)
+        return ["cf. " + "; ".join(dict.fromkeys(out))] if out else []
 
     def _equations(self, word: Word) -> list[str]:
         """The words after "=" that are not linked, because they are other words of the same meaning or not found."""
@@ -353,10 +369,11 @@ class Rows:
     def _pointers(self, word: Word) -> list[str]:
         out = []
         for text in map(str.strip, word.see):
+            if text.startswith("cf. ") and NAMES_A_LANGUAGE.search(comparison(text)):      # "cf. ಚಪ್ಪರಿಸು 1, T. ಚುವೈ"
+                out.append(comparison(text))
+                continue
             named = re.match(rf"(see|cf\.|=)\s+(?:also\s+)?((?:-?{KANNADA}+-?(?:\s*\d+)?(?:,\s*|\s*&\s*|\s*\?$|$))+)", text)
             if not named:
-                if text.startswith("cf. ") and re.search("|".join(set(LANGUAGES.values())), comparison(text)):
-                    out.append(comparison(text))
                 continue
             names = re.sub(r"\s+\?", "?", roman(re.sub(r"\s+", " ", named[2])).strip(" ,&"))
             if named[1] == "cf.":
@@ -522,10 +539,8 @@ class Rows:
         if word.tadbhava_of:
             etymology.append("Tadbhava of " + _listed([_named(ref) for ref in word.tadbhava_of], "or"))
         etymology += self._compound_equations(word)
-        compared = [text for text in map(comparison, word.cognates) if re.search("|".join(set(LANGUAGES.values())), text)]
-        if compared:
-            etymology.append("cf. " + "; ".join(dict.fromkeys(compared)))
-        notes = self._regions(word)[1] + [f"revised edition: {remark}" for remark in word.remarks]
+        etymology += [*self._comparisons(word), *self._pointers(word)]
+        notes = [*word.note, *self._regions(word)[1], *(f"revised edition: {remark}" for remark in word.remarks)]
         self._add(word, word.key, word.form, word.native, gloss, tags, link=("compound", keys), notes=notes, etymology=etymology)
         self._report(word, "compound", word.native, "row", kind, "|".join(keys[1:]))
         self._children(word, word.key, gloss, [])
@@ -617,7 +632,10 @@ class Rows:
         usual = ("", native, "verb" if is_verb else "noun")
         if usual in self.usual and (not number and not fitting or len(found) > 1 and self.usual[usual] in {other.key for other in found}):
             return self._by_hand(*usual)
-        return found[0] if len(found) == 1 else None
+        roots = {self.words.root(other) for other in found}
+        if len(roots) == 1:                                      # one word, or several entries of one word
+            return next((other for other in found if other.key in roots), found[0])
+        return None
 
     def _by_hand(self, *line: str) -> Word | None:
         self.used.add(line)
