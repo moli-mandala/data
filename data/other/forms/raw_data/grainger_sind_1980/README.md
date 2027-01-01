@@ -59,7 +59,7 @@ The survey remarks on some questions (pp. 18–19): “hair” was asked by poin
 
 Sections B to H (phrases and sentences) are not installed.
 
-`links.csv` holds the origins: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan.
+`links.csv` holds the origins: for an inherited word the entry of Turner's *Comparative Dictionary*, in Brahui that of the *Dravidian Etymological Dictionary* (`d…`) and in Balochi that of Cheung's *Etymological Dictionary of the Iranian Verb*; for a loan the lender.
 
 ```sh
 make ingest SOURCE=20261231-grainger-sind
