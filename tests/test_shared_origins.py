@@ -10,6 +10,7 @@ from functools import cache
 from pathlib import Path
 
 import compiled
+from etymology_assignments import MUNDA_SIDECAR, SidecarResolver
 
 ROOT = Path(__file__).resolve().parents[1]
 LINKS = ROOT / "data/other/forms/etymologies"
@@ -113,12 +114,16 @@ def test_examples():
 
 def test_words_that_rau_puts_in_parentheses_are_uncertain():
     links = table("data/munda/etymologies.csv")
-    original = {row["Form_ID"]: row["Original"] for row in compiled._read("data/form-identities.csv")
-                if row["Form_ID"] in {link["Form_ID"] for link in links}}
+    linked = {link["Form_ID"] for link in links}
+    registered = [row for row in compiled._read("data/form-identities.csv") if row["Form_ID"] in linked]
+    original = {row["Form_ID"]: row["Original"] for row in registered}
     assert len(links) == len(original) == 42
     for link in links:
         assert re.fullmatch(r"\(.+\)", original[link["Form_ID"]])
         assert link["Notes"].startswith("Rau puts the word in parentheses")
+    # These links stand beside his table and not with another list that cites the same dictionary.
+    found = SidecarResolver(registered)
+    assert {found.path_for(word) for word in linked} <= {MUNDA_SIDECAR, None}
     assert Counter((link["Kind"], link["Status"]) for link in links) == {
         ("reflex", "uncertain"): 39, ("borrowed", "accepted"): 3}
     # sa nãwã, mu nawã and ho nama 'new' < náva
