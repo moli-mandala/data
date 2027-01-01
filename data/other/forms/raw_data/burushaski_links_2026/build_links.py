@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Lead Burushaski words to the words they belong to or come from.
 
-Two reviewed tables, one line for each word; README.md says how they were made:
+Three reviewed tables, one line for each word; README.md says how they were made:
 
 ``words.tsv``   words of the other Burushaski sources that Berger's dictionary has too (``variant``), what is
                 formed from one of its words (``derived``) and compounds and phrases of several, in order
-                (``component``).  ``Berger`` has keys of ``../berger_reading_2026/reading.csv``.  ``Word`` is
-                the word's own key, or its address where its source gives none (the survey of 1992).
-``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's and Biddulph's books and the foreign words they come
-                from: a word that Jambu has (``f_…``), a record that came with another source
-                (``loan-munda-…``) or one of its own (``loan-bur-…``), which cites ``Donor_Source`` or else the
-                page of the loanword.  A line without a foreign word says in ``Note`` why.
+                (``component``).  ``Berger`` has keys of ``../berger_reading_2026/reading.csv``, or of
+                another source where Berger lacks the word.  ``Word`` is the word's own key, or its address
+                where its source gives none (the survey of 1992).
+``second-look.tsv``  the same for words of the older sources that had no link until Lorimer's Yasin vocabulary
+                was there to compare.
+``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's, Biddulph's and Lorimer's books and of the survey of
+                1992, and the foreign words they come from: a word that Jambu has (``f_…``), a record that came
+                with another source (``loan-munda-…``) or one of its own (``loan-bur-…``), which cites
+                ``Donor_Source`` or else the page of the loanword.  A line without a foreign word says in
+                ``Note`` why.
 
     python3 data/other/forms/raw_data/burushaski_links_2026/build_links.py [--install]
 
@@ -39,9 +43,14 @@ from source_files import legacy_prefix_files  # noqa: E402
 FORMS = ROOT / "data/other/forms"
 BERGER = ("20260726-berger-auto", "20220930-berger")
 # Sources that no release has yet, so that the registry does not know their words.
-NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager")
+NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin")
+# The survey of 1992, whose words have no keys.
+SURVEY = ("20230416-northern", "backstrom1992")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"
 SOURCE = "jambu2026burushaski-words"
+# The version of Claude that worked the links out (data/cognate-sets/README.md).  Those of the first round,
+# between the older sources and Berger, were made before versions were named.
+CLAUDE = "claude-opus-5-6"
 
 
 def read(path: Path, **options) -> list[dict[str, str]]:
@@ -101,28 +110,35 @@ def check(table: str, line: dict[str, str], seen: set[str]) -> None:
     seen.add(line["Word"])
 
 
+def credit(page: str, named: bool) -> str:
+    """Who stands behind a link: this package, the page of the book behind it, and the version of Claude."""
+    return ";".join(filter(None, (SOURCE, page, CLAUDE if named else "")))
+
+
 def assignment(address: str, target: str, kind: str, line: dict[str, str], source: str, place: str = "") -> dict:
     return {"Form_ID": address, "Etymon_ID": target, "Kind": kind, "Rank": "1", "Status": line["Status"],
             "Source": source, "Notes": line["Note"], "Pos": place}
 
 
 def links() -> dict[str, list[dict]]:
-    """The links of words.tsv, by source file."""
+    """The links of words.tsv and second-look.tsv, by source file."""
     known, result, seen = words(), {}, set()
-    for line in read(HERE / "words.tsv", delimiter="\t"):
-        check("words.tsv", line, seen)
-        targets = [known[key] for key in line["Berger"].split(" + ")]
-        if " + ".join(target[1] for target in targets) != line["Berger_Form"]:
-            raise ValueError(f"words.tsv: {line['Berger']} is {[target[1] for target in targets]} in Berger")
-        if (line["Kind"] == "component") != (len(targets) > 1) or (line["Status"] == "uncertain") != bool(line["Note"]):
-            raise ValueError(f"words.tsv: {line['Word']}: only a compound has parts, only a doubt has a reason")
-        # What a word of Berger's own is formed from, the dictionary says itself.
-        source = f"{SOURCE};{berger()[line['Word']][4]}" if line["Source"] in BERGER else SOURCE
-        result.setdefault(line["Source"], []).extend(
-            assignment(known[line["Word"]][0], target[0], line["Kind"], line, source,
-                       str(place) if line["Kind"] == "component" else "")
-            for place, target in enumerate(targets, 1)
-        )
+    for table in ("words.tsv", "second-look.tsv"):
+        for line in read(HERE / table, delimiter="\t"):
+            check(table, line, seen)
+            targets = [known[key] for key in line["Berger"].split(" + ")]
+            if " + ".join(target[1] for target in targets) != line["Berger_Form"]:
+                raise ValueError(f"{table}: {line['Berger']} is {[target[1] for target in targets]}")
+            if (line["Kind"] == "component") != (len(targets) > 1) or (line["Status"] == "uncertain") != bool(line["Note"]):
+                raise ValueError(f"{table}: {line['Word']}: only a compound has parts, only a doubt has a reason")
+            # What a word of Berger's own is formed from, the dictionary says itself.
+            page = berger()[line["Word"]][4] if line["Source"] in BERGER else ""
+            source = credit(page, named=table == "second-look.tsv" or line["Source"] in NEW)
+            result.setdefault(line["Source"], []).extend(
+                assignment(known[line["Word"]][0], target[0], line["Kind"], line, source,
+                           str(place) if line["Kind"] == "component" else "")
+                for place, target in enumerate(targets, 1)
+            )
     return result
 
 
@@ -130,6 +146,8 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
     """The links of loans.tsv, by source file, and the records of the foreign words that Jambu lacks."""
     result, donors, seen = {}, {}, set()
     borrowers = {key: word for stem in (*BERGER, *NEW) for key, word in rows(stem).items()}
+    borrowers |= {line["Form_ID"]: (line["Form_ID"], line["Original"], line["Gloss"], SURVEY[0], "")
+                  for line in registry().values() if line["Language_ID"] == "Bur" and line["Source"] == SURVEY[1]}
     for line in read(HERE / "loans.tsv", delimiter="\t"):
         check("loans.tsv", line, seen)
         address, _, _, stem, page = borrowers[line["Word"]]
@@ -149,7 +167,8 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
                 raise ValueError(f"loans.tsv: {donor} is {known}")
         if line["Status"] == "uncertain" and not line["Note"]:
             raise ValueError(f"loans.tsv: {line['Word']}: a doubt needs its reason")
-        result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line, f"{SOURCE};{page}"))
+        result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line,
+                                                         credit(page, named=stem not in BERGER)))
     return result, sorted(donors.values())
 
 

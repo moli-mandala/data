@@ -56,16 +56,16 @@ The pronunciation stands beside each word. In four entries the book contradicts 
 Sunny names a foreign source for some 20 words, such as “BUR ← ENG”, and takes some words of Kurdish and Balti
 to come from Burushaski, which the notes give as the author's opinion.
 
-542 of the 683 rows have a link:
+569 of the 683 rows have a link:
 
-- 219 lead to the word of Berger's dictionary that they are, or are made of, by preference to the Yasin form
-  that it cites. The table is [`../burushaski_links_2026/words.tsv`](../burushaski_links_2026/README.md).
+- 221 lead to the word of Berger's dictionary that they are, or are made of, by preference to the Yasin form
+  that it cites, and 25 to a word of Lorimer's Yasin vocabulary (1962) that Berger lacks. The table is [`../burushaski_links_2026/words.tsv`](../burushaski_links_2026/README.md).
 - 258 lead to another word of this dictionary, as `Kind` and `Of` say.
 - 65 are loans (`../burushaski_links_2026/loans.tsv`), 52 of them from Khowar, the language of the neighbours to
   the west: *brán* ‘ram’ from *bran*, *beex* ‘root’ from *bex*. Bashir's Khowar words (2023) show most of them;
   Berger's dictionary, which is mainly about Hunza and Nager, lacks them. Where the Khowar word has no
   origin of its own, it can be the other way round, and the link is `uncertain` (33).
 
-17 more are loans from Urdu, such as *bathaar* ‘worse’ from *badtar*, and wait until Platts's dictionary is in
-Jambu. The rest, some 125 words, have no origin yet; most of them name sounds, gestures, plants and
+15 more are loans from Urdu, such as *bathaar* ‘worse’ from *badtar*, and wait until Platts's dictionary is in
+Jambu. The rest, 99 words, have no origin yet; most of them name sounds, gestures, plants and
 things of the house.

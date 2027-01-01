@@ -291,12 +291,11 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 
 ## Language isolates
 
-In are Berger's and Yoshioka's dictionaries of Burushaski, the published part of Sunny's (Yasin, the letter B), the words of
-Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+In are Berger's and Yoshioka's dictionaries of Burushaski, Lorimer's vocabulary of Yasin (1962), the published part of Sunny's
+(Yasin, the letter B), the words of Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |

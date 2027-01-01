@@ -11,7 +11,7 @@
 | Citation key | `sunny2023burushaski` |
 | Installed | `20270101-sunny-yasin.csv` (683 rows), `append_order` 200 |
 | Left out | 13 of 697 lines: three names, nine sentences, one bare cross-reference. One word is printed twice |
-| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 219 words of Berger's, 65 loans |
+| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 221 words of Berger's, 25 of Lorimer's, 65 loans |
 | Profile | `conversion/sunny-yasin.txt`, new |
 | Tests | `tests/test_sunny_yasin_2023.py` |
 

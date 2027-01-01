@@ -10,7 +10,7 @@
 | Licence | all rights reserved by Brill and by the author; only facts about the words are taken, with meanings in our own wording and without sentences or texts |
 | Citation keys | `munshi2019burushaski` (794 rows), `munshi2006burushaski` (75) |
 | Installed | `20270101-munshi-srinagar.csv` (869 rows), `append_order` 201 |
-| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 592 words of Berger's, 44 loans |
+| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 592 words of Berger's, 4 of Lorimer's, 44 loans |
 | Profile | `conversion/munshi-srinagar.txt`, new |
 | Tests | `tests/test_munshi_srinagar_2019.py` |
 

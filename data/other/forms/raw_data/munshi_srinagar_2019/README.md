@@ -62,16 +62,17 @@ book, with the printed one in `Printed`. Stress is not marked in either.
 
 ## Origins
 
-747 of the 869 words have a link:
+751 of the 869 words have a link:
 
 - 592 lead to the same word in Berger's dictionary, by preference to the Nager form
   ([`../burushaski_links_2026/words.tsv`](../burushaski_links_2026/README.md)); 14 of them are uncertain, such as
   *ṣaqal* ‘bee’, which is ‘wasp’ there. Loans that Berger has too lead to Berger's word and through it to the source.
+- 4 lead to a word of Lorimer's Yasin vocabulary (1962) that Berger lacks.
 - 111 lead to another word of this table, as `Kind` and `Of` say.
 - 44 are loans that Berger lacks (`../burushaski_links_2026/loans.tsv`): 20 from English, 19 from Kashmiri, such as
   *bat* ‘cooked rice’ from *bata* and *tele* ‘then’ from *teli*, and 5 from Shina.
 
-83 more are loans from Urdu, such as *kitaap* ‘book’, and wait until Platts's dictionary is in Jambu. 39 words have
+81 more are loans from Urdu, such as *kitaap* ‘book’, and wait until Platts's dictionary is in Jambu. 37 words have
 no origin yet.
 
 What Munshi says about the origin of a word stands in its `Etymology` field.

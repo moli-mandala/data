@@ -249,10 +249,11 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey, Biddulph, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
-and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
-`words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
-were made, and `build_links.py --install` there writes the links.
+lists, the Linguistic Survey, Biddulph, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
+and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
+mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`, `second-look.tsv` and `loans.tsv` in
+`data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
+writes the links.
 
 Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
 available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
@@ -1640,19 +1641,27 @@ Biddulph's *Tribes of the Hindoo Koosh*, one of the oldest lists of the language
 another word of the list and 15 to Shina or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
 explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
+## Lorimer's Burushaski of Yasin (1962)
+
+`data/other/forms/raw_data/lorimer_yasin_1962/import_source.py` installs D. L. R. Lorimer's *Werchikwar–English Vocabulary*,
+the largest source for the dialect of Yasin: 3,224 words and 441 further forms, typed from the page images and read a second
+time against the book's English index. 1,895 are the same word as one of Berger's, 273 are formed from one, and 580 lead to a
+Khowar, Persian or other foreign word. The [package notes](data/other/forms/raw_data/lorimer_yasin_1962/README.md) explain the
+letters, the speakers and what “Cp. Kho.” means for a loan.
+
 ## Munshi's Burushaski of Srinagar (2019, 2006)
 
 `data/other/forms/raw_data/munshi_srinagar_2019/import_source.py` installs 869 words of the Burushaski that some 300
 people speak in Srinagar, from the examples, tables and texts of Sadaf Munshi's grammar (2019) and the loanwords in the
-dissertation of 2006. 592 lead to a word of Berger's, 111 to another word of the list, and 44 are loans from English, Kashmiri
+dissertation of 2006. 592 lead to a word of Berger's, 4 to one of Lorimer's, 111 to another word of the list, and 44 are loans from English, Kashmiri
 and Shina. Both works reserve all rights, so only facts about the words are in, without sentences; the
 [package notes](data/other/forms/raw_data/munshi_srinagar_2019/README.md) say what is left out.
 
 ## Sunny's Burushaski of Yasin (2023)
 
 `data/other/forms/raw_data/sunny_yasin_2023/import_source.py` installs the published part of Quwat K. Sunny's
-lexicon, the letter B: 683 words of Yasin, typed from the page images. 219 lead to a word of Berger's, 258 to
-another word of the book, and 65 are loans, mostly from Khowar. The book reserves all rights, so only facts about the
+lexicon, the letter B: 683 words of Yasin, typed from the page images. 221 lead to a word of Berger's, 25 to one of
+Lorimer's, 258 to another word of the book, and 65 are loans, mostly from Khowar. The book reserves all rights, so only facts about the
 words are in, without examples; the
 [package notes](data/other/forms/raw_data/sunny_yasin_2023/README.md) say how it was read.
 
