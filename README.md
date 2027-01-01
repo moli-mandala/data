@@ -223,7 +223,7 @@ entry and has no link of its own, because `assign_form_ids.py` refuses a link to
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node, whose `Form` and `Original`
-are blank. So are those of the Berger/HKAT/Yoshioka groups, except where Aryaman has accepted one of
+are blank. So are those of the groups of Berger's words, except where Aryaman has accepted one of
 Jambu's own forms (`data/reconstructions/burushaski.csv`). `burushaski_cognates.py` puts such a form at
 the head of its entry during the build, and also makes an entry for a word that Berger derives from
 another one if its form was accepted. That entry is `derived` from the entry of its base. A word that
@@ -242,14 +242,20 @@ sample is `data/burushaski-indo-aryan-comparisons-sample.csv`.
 These are historical build counts, from before the new reading of Berger's dictionary.
 
 Berger's Burushaski--German dictionary (1998, printed pp. 9--486) was read again in December 2026.
-The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,518
-headwords and expressions, 1,819 second forms, 1,955 Yasin forms and 163 irregular plurals, with
+The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,524
+headwords and expressions, 1,824 second forms, 1,957 Yasin forms and 163 irregular plurals, with
 English meanings, dialect labels, plurals and Berger's remarks on origin. To correct a word, change
 it there and run `import_source.py --install` in the same folder. That also writes the redirects of
-2,810 former entries and the 1,194 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
+2,810 former entries and the 1,198 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
 word stands beside its Yasin form. The rows of August and September 2026, which were made by program
 and had German words, halves of divided words and machine translations among them, stay on record in
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
+
+The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
+lists, the Linguistic Survey and Bashir) lead to the word of Berger's that they are, or are formed from,
+and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
+`words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
+were made, and `build_links.py --install` there writes the links.
 
 Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
 available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
@@ -1509,8 +1515,9 @@ suite failures. Browser refresh is separate and user-triggered.
 
 ### Shina and Brokskat donor-head supplement (2026-09-10)
 
-`data/other/params/raw_data/sh_bro_donors.py` reproducibly emits 94 selected donor
-heads and audits 29 reuses of the existing Shinaic supplement. The checked audit
+`data/other/params/raw_data/sh_bro_donors.py` reproducibly emits 87 selected donor
+heads and audits 29 reuses of the existing Shinaic supplement and seven words of
+Berger's Burushaski dictionary, to which the Shina words lead directly. The checked audit
 preserves Degener's exact comparisons, CDIAL's Domaaki weaving donor, selected
 Platts/Rekhta senses and two pinned OPED entries. These curated donor heads do
 not by themselves decide unresolved borrowing routes. The 838 approved numbered

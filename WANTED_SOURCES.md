@@ -74,7 +74,7 @@ No usable copy of these was found online (checked December 2026).
 19. Berger, Hermann. 1974. *Das Yasin-Burushaski (Werchikwar)*. (Neuindische Studien 3.) Wiesbaden: Harrassowitz.
     **Needed:** the vocabulary. [archive.org](https://archive.org/details/rosettaproject_bsk_vertxt-1) has seven pages.
 20. Berger, Hermann. 2008. *Beiträge zur historischen Laut- und Formenlehre des Burushaski*. (Neuindische Studien 15.)
-    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against his sound laws.
+    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against the sound laws there.
 21. Morin, Yves-Charles, and Étienne Tiffou. 1989. *Dictionnaire complémentaire du bourouchaski du Yasin*. Paris:
     Peeters / SELAF. **Needed:** all.
 22. Lorimer, David L. R. 1938. *The Burushaski Language*, volume III: *Vocabularies and Index*. Oslo: Instituttet for
