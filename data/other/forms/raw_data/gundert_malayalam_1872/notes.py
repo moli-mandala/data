@@ -6,6 +6,7 @@ import re
 from urllib.parse import quote
 
 from book import Book, Form, Word
+from etymology import BARE, CODE
 from gloss import Glosses
 from labels import GRAMMAR, REGIONS, SUBJECTS, USAGE
 from malayalam import LETTER
@@ -29,7 +30,7 @@ CLASSES = [(re.compile(pattern), tags) for pattern, tags in (              # as 
     (r"[Dd]en\.? ?V", "verb denom"), (r"[Ff]req(?:\.? ?V)?", "verb"), (r"auxV|aux\. ?v", "verb auxiliary"), (r"def\.? ?V", "verb"),
     (r"Neg\. ?part", "neg participle"), (r"(?:2n?d\.? |double )?(?:CV|cv|C\. ?V)\b|[Cc]aus\b", "verb caus"),
     (r"part\. ?[Pp]ass|pass\. ?part|p\. ?p\b", "ppp"), (r"a\. ?v\b|v\. ?a\b|act\. ?V|v\. ?t\b", "verb tr"), (r"n\. ?[vV]\b|v\. ?[ni]\b", "verb intr"),
-    (r"[Pp]ast part|[Aa]dj\. ?part\. ?past|part\. ?past", "pp"), (r"[Aa]dj\. ?[Pp]art", "participle"), (r"[Aa]dv\. ?[Pp]art|V\. ?P\b", "conjunctive-participle"),
+    (r"n\. ?V\. ?P\b", "neg conjunctive-participle"), (r"[Pp]ast part|[Aa]dj\. ?part\. ?past|part\. ?past", "pp"), (r"[Aa]dj\. ?[Pp]art", "participle"), (r"[Aa]dv\. ?[Pp]art|V\. ?P\b", "conjunctive-participle"),
     (r"[Pp]art\b", "participle"), (r"[Aa]bstr\.? ?N|VN", "noun"), (r"Inf\b", "inf"), (r"[Nn]eg\b", "neg"), (r"Cond\b", "conditional"), (r"Opt\b", "opt"),
     (r"Imp(?:er)?\b", "impv"), (r"[Ff]ut\b", "fut"), (r"Dat\b", "dat"), (r"Loc\b", "loc"), (r"Acc\b", "acc"), (r"Gen\b", "gen"), (r"Instr\b", "instr"),
     (r"Voc\b", "voc"), (r"[Aa]dj\b", "adj"), (r"[Aa]dv\b", "adv"), (r"[Pp]l(?:ur)?\b", "pl"), (r"f(?:em)?\b", "f"), (r"m\b", "m"),
@@ -80,7 +81,7 @@ def class_tags(text: str) -> list[str]:
 def label_tags(name: str) -> list[str]:
     """The tags of one label, said of the whole word."""
     region = dialect(REGIONS.get(name, ""))
-    return [region] if region else (USAGE.get(name) or GRAMMAR.get(name) or "").split()
+    return [region] if region else ["archaic"] if name == "aM" else (USAGE.get(name) or GRAMMAR.get(name) or "").split()
 
 
 class Notes:
@@ -157,7 +158,9 @@ class Notes:
         tags, meaning = [], self.glosses.meaning(word)
         for text in sorted(self.book._classes(word)) if not word.run else ():
             tags += class_tags(text)
-        whole = list(dict.fromkeys([*word.par.labels, *word.par.first, *(word.forms[0].labels if word.forms else [])]))
+        elsewhere = (self.book.decision(word, "without") or "").split("|")             # labels that belong to another word of the paragraph
+        whole = [name for name in dict.fromkeys([*word.par.labels, *word.par.first, *(word.forms[0].labels if word.forms else []),
+                                                *(name for name in word.par.languages if name == "aM")]) if name not in elsewhere]
         decided = self.book.decision(word, "where")
         numbers = [str(n) for n, _ in enumerate(meaning.senses, 1)] if len(meaning.senses) > 1 else [""]
         said: dict[str, list[str]] = {}                                   # label → the senses to which it belongs as a whole
@@ -168,6 +171,8 @@ class Notes:
             if number is None:
                 continue
             for name, kind, text in sense.places:
+                if name in elsewhere:
+                    continue
                 example = re.search(rf"(?<![\w.]){re.escape(name)}\.[\s,;:(—=]*⟨", sense.text) or re.search(rf"⟩[\s,;:(]*{re.escape(name)}\.", sense.text)
                 if name == "prov" or USAGE.get(name) == "figurative" and kind != "start" and example:
                     continue                                               # the word stands in a proverb; only the quotation is figurative
@@ -183,17 +188,21 @@ class Notes:
                     text = self._other(word, name, kind, text)
                     if text:
                         beside.setdefault(text, []).append(number)
+            if "aM" not in elsewhere and any("aM" in re.findall(CODE, bare.group(1)) for remark in sense.remarks for bare in [BARE.fullmatch(" ".join(remark.split()))] if bare):
+                said.setdefault("aM", []).append(number)                   # ``2. aM. an army``
             for name in sense.labels:
-                if name in GRAMMAR and self._describes(name, sense.text, word):
+                if name in GRAMMAR and name not in elsewhere and self._describes(name, sense.text, word):
                     said.setdefault(name, []).append(number)
         notes = []
         for name, where in said.items():
             if set(where) >= set(numbers):
                 whole.append(name)
-            elif GRAMMAR.get(name, "").startswith("verb") and all(set(GRAMMAR.get(other, "").split()) & {"tr", "intr"} for other in said):
+            elif GRAMMAR.get(name, "").startswith("verb") and all(set(GRAMMAR.get(other, "").split()) & {"tr", "intr"} for other in said if other != "aM"):
                 whole.append(name)                                          # 1. to drive in 2. v. n. to be fixed
                 if not self.book.decision(word, "labels"):
                     whole.append("v. a" if "intr" in GRAMMAR[name].split() else "v. n")
+            elif name == "aM":
+                notes += [(number, "old Malayalam") for number in where if decided is None]
             elif name not in REGIONS and name not in USAGE:
                 notes += [(number, self._grammar(name)) for number in where]
             elif decided is None and REGIONS.get(name) != "Malabar":

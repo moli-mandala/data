@@ -214,7 +214,7 @@ class Book:
         return self.decisions.get(where)
 
     def _classes(self, word: Word) -> set[str]:
-        return {c for c in re.split(r"\s+(?=I)|(?<=[.\w])\s*(?:&|and|or)\s*|:\s*|(?<=V)\.\s*(?:I|1)|[.,:]\s*$", word.par.prefix) if c}
+        return {c for c in re.split(r"\s+(?=I)|(?<=[.\w])\s*(?:&|\band\b|\bor\b)\s*|:\s*|(?<=V)\.\s*(?:I|1)|[.,:]\s*$", word.par.prefix) if c}
 
     def _forms(self, word: Word) -> None:
         if (word.page, word.entry, word.paragraph) in self.kinds:
