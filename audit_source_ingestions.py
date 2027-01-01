@@ -1173,6 +1173,15 @@ CORE_REVIEW_FILES["20270101-kusunda-lists"] = {
     "profiles": ["conversion/kusunda-hodgson.txt", "conversion/kusunda-rosetta.txt"],
     "addenda": ["Survey wordlists or comparative tables"],
 }
+CORE_REVIEW_FILES["20270101-parker-ceylon"] = {
+    "importers": ["data/other/forms/raw_data/parker_ceylon_1909/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/parker_ceylon_1909/parker-ceylon-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-parker-ceylon-review.md"],
+    "tests": ["tests/test_parker_1909.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/parker-ceylon.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],

@@ -1614,8 +1614,8 @@ label (the abbreviation key says Tamil, while locality lists also use `Tk.` for
 Tamankaduwa); these are not silently remapped. One source-questioned spelling and
 one disputed bee identification also carry typed uncertainty in the audit. The
 comparative etymological commentary is preserved in the raw evidence, and the
-importer makes no ancestry or borrowing assertions; 243 words lead to the Sinhala
-words that they come from through the etymology file. Comparative-language
+importer makes no ancestry or borrowing assertions; 406 words lead to a Sinhala word, or
+to the same Vedda word in another list, through the etymology file. Comparative-language
 forms, narrative chapters, songs and the following Kaele-base appendix are outside
 scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation.
 
@@ -1623,8 +1623,15 @@ scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation
 
 `data/other/forms/raw_data/isolates_2026/import_source.py` installs two lists from tables that were checked
 against the page images: Mohan's *Nihali Dictionary* (2018, 897 words of Jamod) and the lexicon of de Silva's
-*Vedda Language of Ceylon* (1972, 514 words, 280 of them with their Sinhala origin). The
+*Vedda Language of Ceylon* (1972, 514 words). The
 [package notes](data/other/forms/raw_data/isolates_2026/README.md) say what is in and how it was read.
+
+## Parker's words of the Vedda and of Sinhalese hunters (1909)
+
+`data/other/forms/raw_data/parker_ceylon_1909/import_source.py` installs the word table of Henry Parker's *Ancient
+Ceylon*: 236 Vedda words, and 159 of the Kǣlē-bāsa or ‘jungle language’, in which Sinhalese hunters avoid the usual names
+of animals (Sinhala, dialect `Kaele-basa`). 328 lead to a Sinhala word or to a Vedda word of another list. The
+[package notes](data/other/forms/raw_data/parker_ceylon_1909/README.md) say how it was read and linked.
 
 ## Munshi's Burushaski of Srinagar (2019, 2006)
 

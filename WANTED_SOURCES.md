@@ -292,7 +292,7 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 ## Language isolates
 
 In are Berger's and Yoshioka's dictionaries of Burushaski, the published part of Sunny's (Yasin, the letter B), the words of
-Munshi's two works on Srinagar, all of the larger Nihali word lists, five Kusunda sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+Munshi's two works on Srinagar, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@ Munshi's two works on Srinagar, all of the larger Nihali word lists, five Kusund
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
 | 3 | Burushaski | Biddulph, John. 1880. Tribes of the Hindoo Koosh. (vocabularies) | [scan](https://archive.org/details/dli.pahar.0973) | wanted; also has Shina, Khowar and others |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
-| 3 | Vedda | Parker, Henry. 1909. Ancient Ceylon. (vocabulary) | [scan](https://archive.org/details/ancientceylonacc00park) | wanted |
+| 3 | Vedda, hunters’ Sinhala | Seligmann, C. G. and Brenda Z. Seligmann. 1911. The Veddas. (appendix on the Kaele-base, after p. 450) | [scan](https://archive.org/details/veddas__00seliuoft) | wanted; the Vedda vocabulary of the book is in |
 
 **Only with permission:** StarLing's *Burushaski etymology* and the list of the *Global Lexicostatistical Database*
 ([starlingdb.org](https://starlingdb.org/)), the [Hunza Burushaski dictionary on Webonary](https://www.webonary.org/burushaski-hunza/)
