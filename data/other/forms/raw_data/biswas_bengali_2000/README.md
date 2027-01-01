@@ -33,8 +33,8 @@ Bhattacharya with Ramen Bhattacharya (Calcutta: Sahitya Samsad, 2000). Citation 
 | `letters.py`, `romanise.py` | the roman spelling, made from the Bengali script |
 | `book.py`, `words.py`, `relations.py`, `likeness.py` | which words belong together, and what a word takes over from the one that it refers to |
 | `rows.py`, `link.py`, `outputs.py` | rows and entry texts, origins, audit and manifest |
-| `corrections.csv` | by hand: 2,307 corrections of the text (`find` → `replace`, with the reason) |
-| `editorial.csv` | by hand: 1,213 decisions on single words, each with its reason |
+| `corrections.csv` | by hand: 2,363 corrections of the text (`find` → `replace`, with the reason) |
+| `editorial.csv` | by hand: 1,228 decisions on single words, each with its reason |
 | `spelling.csv` | by hand: 1,022 decisions on the roman spelling |
 | `sanskrit.txt`, `recorded.csv` | 5,737 words that keep their vowels as Sanskrit words; 81 spellings from a recorded pronunciation |
 | `links.csv` | 7,644 words with their origin, the word that they were compared with, and the reason |
@@ -55,13 +55,13 @@ Bhattacharya with Ramen Bhattacharya (Calcutta: Sahitya Samsad, 2000). Citation 
 | row | `Entry_Key` ends in | rows |
 |---|---|---:|
 | the word that an article is about | `:e<n>` | 24,221 |
-| a word that is explained inside the article | `:sub:<n>` | 20,621 |
-| another word with the same meaning in one heading | `:synonym:<n>` | 3,320 |
+| a word that is explained inside the article | `:sub:<n>` | 20,622 |
+| another word with the same meaning in one heading | `:synonym:<n>` | 3,322 |
 | another spelling beside one of these words | `:variant:<n>` | 1,454 |
 | a feminine, plural, participle or other form that the book names | `:inflection:<n>` | 1,496 |
 | a word that refers to several homonyms: the second and later ones | `:homonym:<n>` | 107 |
 | a word in "(also X)" | `:also:<n>` | 96 |
-| | | **51,315** |
+| | | **51,318** |
 
 ## Modelling
 
@@ -184,7 +184,7 @@ Hindi or Punjabi word that Turner or Sen names.
 | borrowed from a source word that Sen names (`Borrowed_From_Key`) | 427 |
 | in the etymology sidecar (679 links) | 628 |
 | other form of a word (`Variant_Of_Key`) | 6,226 |
-| formed from another word (`Derivation_Parent_Keys`) | 22,426 |
+| formed from another word (`Derivation_Parent_Keys`) | 22,429 |
 | none | 15,019 |
 
 The sidecar has what the forms table cannot hold: links that Sen or Jambu gave, with their citation; words under two or
@@ -202,19 +202,19 @@ number differs from Sen's, or Turner has two entries for the word.
 
 ## Corrections
 
-2,307 places are corrected in `corrections.csv`, and some groups of letters by rule in `repair.py`. In about 670 cases the
+2,363 places are corrected in `corrections.csv`, and some groups of letters by rule in `repair.py`. In about 700 cases the
 reason says that the printing of 1995 has the corrected reading.
 
 | what was wrong | places |
 |---|---:|
-| Bengali letters: a wrong, missing or exchanged sign, another word, lost beginnings of words (pp. 289–291, 435–436, 696–699) | 888 |
-| English words ("enchatment", "Goddes") | 455 |
-| commas, semicolons, full stops, brackets | 486 |
-| hyphens and blanks | 252 |
+| Bengali letters: a wrong, missing or exchanged sign, another word, lost beginnings of words (pp. 289–291, 435–436, 696–699) | 890 |
+| English words ("enchatment", "Goddes", "of" for "or") | 495 |
+| commas, semicolons, full stops, brackets | 489 |
+| hyphens and blanks | 254 |
 | a dropped ~, the sign for the headword | 100 |
 | bold, italic or raised type | 47 |
 | the digit 0, which DSAL's text has lost everywhere ("a maund = 4 seers" for 40) | 31 |
-| word class or label | 30 |
+| word class or label | 39 |
 | several of these | 18 |
 
 By rule: DSAL types স্হ, ন্হ, ন্ক, ক্ক for স্থ, ন্থ, ঙ্ক, ক্ব, and ন্ড, ন্ঠ, ন্ট also where a Sanskrit word has ণ্ড, ণ্ঠ, ণ্ট.

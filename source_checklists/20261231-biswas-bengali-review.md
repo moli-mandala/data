@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | Sailendra Biswas, *Samsad Bengali-English Dictionary*, 3rd edition, revised and enlarged by Subhas Bhattacharya with Ramen Bhattacharya, Calcutta 2000; the digital edition of Digital Dictionaries of South Asia (DSAL), 1,064 pages copied on 2026-12-31 |
 | Permission | DSAL states that all rights are reserved; used with permission via the SARVA project. The page copies are not redistributed, and the audit has checksums in place of the text |
 | Citation key | `biswas2000` |
-| Installed | `data/other/forms/20261231-biswas-bengali.csv` (51,315 rows) and `.yaml`, `append_order` 172; its etymology sidecar (679 links) and entry texts (7,423) |
+| Installed | `data/other/forms/20261231-biswas-bengali.csv` (51,318 rows) and `.yaml`, `append_order` 172; its etymology sidecar (679 links) and entry texts (7,423) |
 | Package | `data/other/forms/raw_data/biswas_bengali_2000/` |
 | Profile | `conversion/cdial.txt`, because the importer writes Bengali in Turner's letters |
 | Tests | `tests/test_biswas_2000.py` |
@@ -17,7 +17,7 @@ etymological sources. Details are in the
 ## From articles to rows
 
 All 24,250 articles are in. 24,221 have a row for the word that they are about; the other 29 are about a
-word that already has a row in another article. 20,621 rows are words that the book explains inside an article, 3,320
+word that already has a row in another article. 20,622 rows are words that the book explains inside an article, 3,322
 other words with the same meaning in one heading, 1,550 other spellings, 1,496 feminines and other forms, and
 107 further meanings of words that refer to several homonyms. The audit has a line for every article, with its corrections, rows
 and links, and the words considered for a link.
@@ -29,7 +29,7 @@ and links, and the words considered for a link.
 | borrowed from Persian (259), Arabic (148), Hindi (20), Portuguese (13) and other languages (10) | 450 |
 | formed from a word that Turner lists | 103 |
 | other spellings and forms of another row | 6,226 |
-| formed from another word of the book | 22,426 |
+| formed from another word of the book | 22,429 |
 | without a link | 15,019 |
 
 ## Decisions to review
@@ -56,7 +56,7 @@ and links, and the words considered for a link.
 - **Feminines** take over the meaning of the masculine in the same word class. 125 of these meanings were shortened by hand, because
   some senses fit only a man.
 - **Register.** "High Bengali" and "formal" have the tag `formal`, "indecent" `vulgar`, "derogatory" `pejorative`.
-- **2,307 corrections.** Most are DSAL's typing errors. Clear misprints of the book in English words and word classes are
+- **2,363 corrections.** Most are DSAL's typing errors. Clear misprints of the book in English words and word classes are
   corrected as well, but its Bengali spelling is not. `corrections.csv` lists them all.
 - **No page images.** DSAL has none of this book. A scan of the 2nd edition (printing of 1995) stood in, so a correction that
   the reason does not call "so in the printing of 1995" rests on the text itself.
@@ -72,6 +72,9 @@ No new language and no new dialect. "dial." names no place in this book and is t
 - Systematic lists found more than the samples: every label, every word in bold type, every reference to a homonym, all
   compounds with ~, all feminines whose meaning is taken over, all words with two base words, all rare signs and spellings,
   and every English word that is not in a word list.
+- Four later lists found 56 more places to correct: every label with the words beside it ("lit." is "literally" or "literary"), meanings
+  whose form does not fit the word class, feminines that the book prints after the abstract noun instead of their adjective, and small words
+  that fit their neighbours badly ("rate of price", "any on of"); these were compared with the scan of 1995.
 - The whole text was aligned with a machine reading of the scan of 1995, and every difference that could be a typing error was
   looked at.
 - Of 230 links drawn at random three were wrong. A sample of articles then showed a fourth kind of error, a loan
@@ -86,7 +89,9 @@ No new language and no new dialect. "dial." names no place in this book and is t
 
 ## Build and tests
 
-All stages of `make all` were run on main at `f467ae3c` with and without this source, and the tables compared row by row.
+All stages of `make all` were run on main at `f467ae3c` with and without this source, and the tables compared row by row. The
+figures are those of the first version of pull request 93 (`c89283ac`). The corrections made after it change the meaning, tags or
+base word of about 80 rows and add three rows, each derived from another word of the book.
 
 - **Words and links.** `forms.csv` grows from 1,797,006 to 1,848,321 rows and `edges.csv` from 983,122 to 1,019,575. All
   51,315 new words, 36,453 new links and 7,423 new texts are this source's; no word, link, text, address or permanent ID of

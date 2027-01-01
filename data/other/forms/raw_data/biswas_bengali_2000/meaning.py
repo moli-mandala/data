@@ -197,8 +197,8 @@ def aside(gloss: str) -> tuple[str, list[str]]:
 def write_labels(text: str) -> str:
     """Write out the labels in brackets: "(poet. & obs.)"."""
     def bracket(match: re.Match) -> str:
-        inner = re.sub(r"^([A-Za-z][a-z., &]*?)\s*[—–]\s*(?=[a-z])", r"\1, ", match[1].strip())         # "(gr.—of words)"
-        inner = re.sub(r"^(gr|math)\.\s*-?\s*(?=of\b)", r"\1., ", inner)                               # "(gr. of a verb)"
+        inner = re.sub(r"^([A-Za-z][a-z., &]*?)\s*(?:[—–]|(?<=\.)-)\s*(?=[a-z])", r"\1, ", match[1].strip())      # "(gr.—of words)"
+        inner = re.sub(r"^(gr|math|mus|rhet)\.\s*(?=of\b)", r"\1., ", inner)                            # "(gr. of a verb)"
         return f"({labels.expand_group(inner) if labels.is_group(inner) else inner})"
 
     return re.sub(r"\((?:compare)\)\s*", "compare ", labels.expand_text(re.sub(r"\(([^()]*)\)", bracket, text)))

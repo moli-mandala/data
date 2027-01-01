@@ -18,7 +18,7 @@ from letters import compose
 
 HERE = Path(__file__).parent
 CORRECTIONS = HERE / "corrections.csv"
-NUMBER = 2307
+NUMBER = 2363
 
 # Words that are not Sanskrit and have ন্ড, ন্ঠ or ন্ট in the book. DSAL types these letters for ণ্ড, ণ্ঠ, ণ্ট too.
 DENTAL = set(compose("""

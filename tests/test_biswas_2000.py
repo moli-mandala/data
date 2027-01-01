@@ -128,7 +128,7 @@ def meaning_of(text, headword="মন"):
 def test_counts_of_the_audit_the_rows_and_the_manifest_agree():
     counts = MANIFEST["counts"]
     assert Counter(a["status"] for a in AUDIT) == counts["articles"] == {"entry": 21026, "variant": 2409, "reference": 786, "merged": 29}
-    assert len(ROWS) == len(BY_KEY) == counts["rows"] == sum(counts["row_kinds"].values()) == sum(counts["row_relations"].values()) == 51315
+    assert len(ROWS) == len(BY_KEY) == counts["rows"] == sum(counts["row_kinds"].values()) == sum(counts["row_relations"].values()) == 51318
     assert len(TEXTS) == counts["entry_texts"] == 7423 and counts["linked_words"] == len(LINKS) == sum(counts["links"].values())
     assert counts["row_relations"] == Counter(
         "variant" if line["Variant_Of_Key"] else "derived" if line["Derivation_Parent_Keys"] else "none" for line in ROWS)
@@ -405,7 +405,7 @@ def test_a_linked_word_is_not_among_those_left_out():
 
 def test_corrections_apply_exactly_once():
     fixes, audit = read(PKG / "corrections.csv"), {a["entry"]: a for a in AUDIT}
-    assert len(fixes) == repair.NUMBER == MANIFEST["counts"]["corrections"] == sum(len(a.get("corrections", [])) for a in AUDIT) == 2307
+    assert len(fixes) == repair.NUMBER == MANIFEST["counts"]["corrections"] == sum(len(a.get("corrections", [])) for a in AUDIT) == 2363
     for fix in fixes:
         assert f"p{fix['page']}:e{fix['entry']}" in audit and int(fix["times"]) > 0 and fix["find"] != fix["replace"] and fix["reason"], fix
 
@@ -433,7 +433,7 @@ def test_the_digit_zero_is_back():
 
 def test_decisions_are_recorded():
     made = read(PKG / "editorial.csv")
-    assert len(made) == 1213 and all(line["reason"] for line in made)
+    assert len(made) == 1228 and all(line["reason"] for line in made)
     assert {line["field"] for line in made} == {"gloss", "tags", "link", "stand", "base", "from", "note", "form"}
     # a feminine loses the meanings that fit only a man, and the word class that goes with them
     assert (row("6.20", "sub:4")["Gloss"], row("6.20", "sub:4")["Tags"]) == ("incestuous; an incestuous man", "adj m noun")
@@ -475,6 +475,16 @@ def test_a_decision_without_effect_stops_the_import():
     ("380.11:sub:3", "chidrānusandhān ‘act of looking for others' fault’ (noun) from p380:e11"),
     ("900.1:sub:95", "raktātisār ‘blood-dysentery; bacillary dysentery; the bloody flux’ (noun) from p900:e1"),
     ("189.33:sub:3", "oyākiphhāl ‘conversant with the situation; well-informed of the situation’ (adj) from p189:e33:sub:2"),
+    # a word that DSAL's text has lost, and feminines that the book prints after the abstract noun instead of their adjective
+    ("53.13:sub:2", "abaguṇṭhita ‘veiled; concealed’ (adj) from p53:e13"),
+    ("53.13:sub:2:inflection:1", "abaguṇṭhitā ‘veiled; concealed’ (adj f) [feminine of <i>abaguṇṭhita</i>] variant of p53:e13:sub:2"),
+    ("828.33:sub:1:inflection:1", ("magnā ‘drowned; sunken; submerged; engrossed, absorbed; overwhelmed; latent, dormant’ (adj f) "
+                                   "[feminine of <i>magna</i>] variant of p828:e33")),
+    ("1005.21:sub:2:inflection:2", "sāntvanādātrī ‘one who consoles’ (adj noun f) [feminine of <i>sāntvanādātā</i>] variant of p1005:e21:sub:2:synonym:1"),
+    # "or", "of" and "form" typed for one another, and two words in one
+    ("582.7", "nirikh ‘rate or price’ (noun)"),
+    ("466.8:sub:3", "tr̥ptikar ‘gratifying, satisfactory, satiating; highly pleasing or agreeable’ (adj) from p466:e8"),
+    ("674.19:sub:1:synonym:1", ("pratāpānvita ‘mighty, powerful; domineeringly influential; (of the sun etc.) strongly burning or shining’ (adj) from p674:e19")),
 ])
 def test_words_that_were_once_wrong(place, expected):
     assert in_a_line(row(*place.split(":", 1))) == expected
@@ -669,6 +679,10 @@ def test_word_classes_and_labels(text, tags):
     ("_n_. an era beginning from 78 A.D.. , used in India.", "an era beginning from 78 A.D., used in India"),
     ("_n_. a king; a ruler. ☐ _a_. ruling; a king.", "a king; a ruler; ruling"),
     ("_n_. the letter ⟨ক⟩; used like ⟨খাট⟩.", "the letter ka; used like khāṭ"),
+    # the same abbreviation for two words, and a label with what it applies to
+    ("_n_. (of lit. composition) a style.", "(of literary composition) a style"),
+    ("_n_. (pol. parties) a union.", "(political parties) a union"),
+    ("_a_. (gr.—of a sentence) having no verb.", "(grammar, of a sentence) having no verb"),
 ])
 def test_meanings(text, expected):
     assert meaning_of(text) == expected

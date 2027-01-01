@@ -401,19 +401,24 @@ class Rows:
                 label = re.sub(r"[{}]", "", label)
                 for form in forms:
                     text = self.words.full(word, form)
-                    of = max(self.words.texts(word), key=lambda t: likeness(self.book.text(t), self.book.text(text)))
-                    link = self.root(word, of)
+                    if decided := self.words.decide_form(word, text, "base"):                         # printed after another word
+                        target = self.words.by_hand(word, decided)
+                        base, of, place = target.word, self.words.full(target.word, target.form), target.word.sections[-1]
+                    else:
+                        base, place = word, section
+                        of = max(self.words.texts(word), key=lambda t: likeness(self.book.text(t), self.book.text(text)))
+                    link = self.root(base, of)
                     if text == of or (link, text) in self.has_inflection:
                         continue
                     self.has_inflection.add((link, text))
                     if self.words.decide(word, "stand", text) == "word":
                         self.words.remarks[word.article].append(f"{text}: a word of its own")
                         continue
-                    if own := self.with_own_row(word, text, link):
+                    if own := self.with_own_row(base, text, link):
                         self.words.remarks[word.article].append(f"{text}: row of {own.place}")
                         continue
                     n += 1
-                    sense, (form_tags, notes) = self.sense_of_inflection(word, of, text, section, label), self.form_label(form.label)
+                    sense, (form_tags, notes) = self.sense_of_inflection(base, of, text, place, label), self.form_label(form.label)
                     if re.search("coll|obs|poet|dial|pop|form", label) and not re.search(r"fem|masc|per\b", label):
                         tags = [*sense.classes, *labels.group_tags(re.sub(r"\bform\b", "", label))[0], *form_tags, "alternate"]
                     else:

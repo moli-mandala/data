@@ -66,6 +66,9 @@ IN_TEXT = {name: WRITTEN[name] for name in """
 """)
 # whole phrases, before the single abbreviations
 PHRASES = [(re.compile(pattern), text) for pattern, text in (
+    (r"\blit\. (?=crit|composition)", "literary "), (r"\bcrit\.", "criticism"), (r"\bin comp\. verbs\b", "in compound verbs"),
+    (r"\bpol\. parties\b", "political parties"), (r"\bori\. sense\b", "original sense"), (r"\brel\.\)", "religion)"),
+    (r"\(distr\.\)", "(distributive)"), (r"\bmath\., print\. etc\.", "mathematics, printing etc."),
     (r"\(mod\. use\)", "(in modern use)"), (r"\bas a sfx\b(?!\.)", "as a suffix"), (r"\bas a pfx\b(?!\.)", "as a prefix"),
     (r"\ban imperat\. v\.", "an imperative"), (r"\b(1st|2nd|3rd)\.? per\.", r"\1 person"), (r"\(pr\. & (?=\d)", "(present, "),
     (r"\b(used) as n\.", r"\1 as a noun"), (r"\b(used) as adv\.", r"\1 as an adverb"), (r"\b(an imperative|the) v\.", r"\1 verb"),

@@ -1869,16 +1869,16 @@ the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) a
 ## Biswas's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-biswas-bengali.csv` has the whole of the *Samsad Bengali-English Dictionary* (Sailendra Biswas, 3rd
-edition, Calcutta 2000): 51,315 rows from 24,250 articles, with the Bengali script. Words that the book explains inside
+edition, Calcutta 2000): 51,318 rows from 24,250 articles, with the Bengali script. Words that the book explains inside
 an article have rows of their own and name the word that they are formed from; phrases and examples are in the entry texts. The
-text is the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. 2,307 typing
+text is the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. 2,363 typing
 errors are corrected and listed in the package, many of them after a scan of the 2nd edition. Bengali script does not show
 which vowels are silent; the roman spelling writes only those that are spoken (*pāglā*, not *pāgalā*).
 
 The book has no etymologies, so the links are Jambu's own. 7,644 words have an origin: 2,838 are inherited, 4,253 are loans
 from Sanskrit and 450 from Persian, Arabic and other languages, and 103 are formed from a word that Turner lists. They rest
 on the Bengali words in CDIAL, on the etymologies in Sen's dictionary, and on a comparison with the Sanskrit words of CDIAL. A
-word that only this comparison links is a loan if it has a sound that inherited words lose. 22,426 more rows are formed from
+word that only this comparison links is a loan if it has a sound that inherited words lose. 22,429 more rows are formed from
 another word of the book.
 
 Rebuild with `make ingest SOURCE=20261231-biswas-bengali` (needs DSAL's saved pages). See the
