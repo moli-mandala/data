@@ -15,7 +15,7 @@ import refer
 import relate
 import spelling
 from articles import Record, Spelling, groups
-from describe import Case, class_tags, class_words, finished, read_senses, repeated, senses, short_gloss, short_meaning, with_later_classes
+from describe import Case, class_tags, class_words, finished, literal_meaning, read_senses, repeated, senses, short_gloss, short_meaning, tidy_literal, with_later_classes
 from exceptions import SH_INDIC, SH_PERSO
 from lookup import Index, alike, bare, complete, contained, fold, kin, likeness, loose, same_letters, script_key, skeletons
 from match import converter, shares
@@ -66,6 +66,11 @@ class Entry:
     def pointer(self) -> bool:
         """No meaning of its own."""
         return not self.gloss
+
+    @property
+    def meaning(self) -> str:
+        """The short meaning and the literal one, to compare two words by."""
+        return "; ".join(filter(None, [self.gloss, *(note[5:] for note in self.notes if note.startswith("lit. '"))]))
 
     def __repr__(self) -> str:
         return f"<{self.key} {self.form}>"
@@ -123,6 +128,13 @@ def fits(arab: str, form: str) -> bool:
     return one == other or one[:-1] == other and one.endswith("h")
 
 
+def with_literal(notes: list[str], text: str, case: Case) -> list[str]:
+    """``notes`` and what the word means part by part: "lit. 'lord of the earth'" from "'Lord of the earth,' a king"."""
+    notes = [f"lit. {case(tidy_literal(note[5:]))}" if note.startswith("lit. '") else note for note in notes]
+    literal = literal_meaning(text, case) if text and not any(note.startswith("lit.") for note in notes) else ""
+    return [f"lit. {literal}", *notes] if literal else notes
+
+
 def head_entry(record: Record, case: Case) -> Entry:
     article = record.article
     words = [Spelling(w.form, list(w.deva), list(w.arab), w.remark) for w in record.spellings]
@@ -139,7 +151,7 @@ def head_entry(record: Record, case: Case) -> Entry:
     if entry.gloss.startswith("to ") and first.form.endswith("nā") and article.word_class in {"", "n."} and record.key != "platts1884:p1235:e043":
         entry.tags = ["verb", *(["intr"] if article.word_class else []), *(t for t in entry.tags if t != "noun")]
     entry.etymology = "; ".join(said.etymology)
-    entry.notes = said.notes
+    entry.notes = with_literal(said.notes, article.text, case)
     return entry
 
 
@@ -207,7 +219,7 @@ def compound_entries(entry: Entry, heads: list[Entry], case: Case) -> list[Entry
         new.gloss = gloss
         said = origins.read(sub.marks, [w.form for w in forms], entry.form, compound=True)
         new.etymology = "; ".join(said.etymology)
-        new.notes = said.notes
+        new.notes = with_literal(said.notes, text, case)
         for word in forms:
             word.origin = said.others.get(word.form, "") if word is not forms[0] else ""
             word.joint = joint(word.form, word.origin or new.etymology, heads)
@@ -451,6 +463,10 @@ def kinds_of_word(tags: list[str]) -> set[str]:
     return KINDS_OF_WORD & set(tags)
 
 
+# what Platts says of two words that he equates, unlike "plur. of X" and a decision by hand
+EQUATED = {"same", "see", "equal", "contraction", "corruption"}
+
+
 class Dictionary:
     def __init__(self, records: list[Record]):
         self.records = records
@@ -474,6 +490,7 @@ class Dictionary:
         for entry, row in decisions("meanings_by_hand.csv", self.keyed):
             self.by_hand.add(entry.key)
             entry.gloss = row["Gloss"] or entry.gloss
+            entry.notes = [note for note in entry.notes if not (note.startswith("lit. '") and note[6:-1] in entry.gloss)]
             if row["Tags"]:
                 entry.tags, entry.later = row["Tags"].split(), []
         self.meant = {(entry, spelling.roman(row["Word"])): [self.keyed[f"{KEY}:{key}"] for key in row["Meant"].split("|")]
@@ -552,7 +569,7 @@ class Dictionary:
 
     def sense(self, entry: Entry) -> str:
         """The meaning of an entry, also while the references are being read."""
-        return entry.gloss or self.known.get(entry, "")
+        return entry.meaning or self.known.get(entry, "")
 
     def main_words(self, found: list[Entry]) -> list[Entry]:
         """Homonyms without those that are only another form of one of them: lambā "see s.v. lamb" hangs on lambā 'long'."""
@@ -846,7 +863,7 @@ class Dictionary:
             return False
         if "H" not in letters | theirs and max(likeness(entry.form, w.form) for w in target.spellings) < 0.5:
             return False
-        if not shares(entry.gloss, f"{target.gloss}; {plain(target.record.article.text)}"):
+        if not shares(entry.meaning, f"{target.gloss}; {plain(target.record.article.text)}"):
             return False
         mine = {bones for w in entry.spellings for bones in skeletons(house(w.form, w.profile))}
         return any(mine & set(skeletons(house(w.form, w.profile))) for w in target.spellings)
@@ -862,11 +879,19 @@ class Dictionary:
                     todo.append(up)
         return out
 
+    @staticmethod
+    def formed_from_verb(entry: Entry, target: Entry) -> bool:
+        """ "rokan, s.f. Hindrance (i.q. roknā)": a noun that the book equates with a verb is no second form of it."""
+        kinds, others = (kinds_of_word(with_later_classes(e.tags, e.later)) for e in (entry, target))
+        return others == {"verb"} and bool(kinds) and "verb" not in kinds
+
     def attach(self, entry: Entry, kind: str, target: Entry, how: str) -> bool:
         """Hang ``entry`` on ``target`` as a variant or a derived word, unless that makes a circle."""
         target = target.merged_into or target
         if target is entry or entry in self.above(target) or entry.variant_of or (kind == "variant" and entry.derived_from):
             return False
+        if kind == "variant" and how in EQUATED and self.formed_from_verb(entry, target):
+            kind = "derived"
         if kind == "variant":
             entry.variant_of = target
         elif target not in entry.derived_from:
@@ -938,7 +963,7 @@ class Dictionary:
         letters, own = set(entry.record.letters.split()), self.group(entry)
         roman = spelling.roman(word.roman)
         quoted = re.sub(r"[^\w\s-]", "", word.quoted).strip().lower()
-        meaning = f"{entry.gloss}; {relation.quoted}"
+        meaning = f"{entry.meaning}; {relation.quoted}"
         wanted = kinds_of_word(class_tags("v.n." if word.verb else SOURCE_CLASS.get(relation.kind, "")))
         names = {fold(w.form) for w in entry.spellings}
 
@@ -956,7 +981,7 @@ class Dictionary:
                 return False
             if roman.endswith("nā") and wanted == {"verb"} and "verb" not in e.tags:
                 return False
-            if quoted and not word.seen and not says(e) and quoted not in e.gloss.lower():
+            if quoted and not word.seen and not says(e) and quoted not in e.meaning.lower():
                 return False
             # a short word without "q.v." is often no headword but a root or an ending
             return word.seen or len(roman) > 3 or any(w.form in (roman, roman[:-1] if roman.endswith("a") else roman) for w in e.spellings)
@@ -976,11 +1001,11 @@ class Dictionary:
             found = [e for e in self.heads.nearest(roman, own) if possible(e)]
         tests = [
             lambda e: bool(e.gloss),
-            lambda e: quoted and re.search(rf"\b{re.escape(quoted)}\b", e.gloss.lower()),
-            lambda e: quoted and shares(quoted, e.gloss),
+            lambda e: quoted and re.search(rf"\b{re.escape(quoted)}\b", e.meaning.lower()),
+            lambda e: quoted and shares(quoted, e.meaning),
             lambda e: word.letter and word.letter in e.record.letters,
             lambda e: relation.kind == "sum" and first and len(roman) <= 3 and "prefix" in e.tags,
-            lambda e: shares(meaning, e.gloss),
+            lambda e: shares(meaning, e.meaning),
             lambda e: wanted & kinds_of_word(e.tags),
             lambda e: names & self.words_in(e),
             lambda e: not letters or letters & set(e.record.letters.split()),
@@ -990,7 +1015,7 @@ class Dictionary:
                 found = [e for e in found if test(e)] or found
         if len(found) > 1 and len({id(e.lead) if e.lead else id(e) for e in found}) == 1:
             found = found[:1]
-        if near and not (len(found) == 1 and shares(meaning, found[0].gloss)):
+        if near and not (len(found) == 1 and shares(meaning, found[0].meaning)):
             return []
         return found
 
@@ -1098,7 +1123,7 @@ class Dictionary:
     def name_neighbours(self) -> None:
         """ "caus. of next" and "of the same verb" say nothing away from the page: put the word there."""
         for entry in self.everything():
-            if not NEAR.search(entry.etymology + "; ".join(entry.notes)):
+            if not NEAR.search("; ".join([entry.etymology, *entry.notes])):
                 continue
 
             def name(match: re.Match) -> str:

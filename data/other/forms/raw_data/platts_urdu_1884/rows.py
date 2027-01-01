@@ -13,7 +13,7 @@ from describe import class_tags, markdown, remark_tags
 from entries import Dictionary, Entry, brackets, house, native
 from link import Link
 from lookup import kin
-from origins import evenly, in_roman, loan_tags
+from origins import evenly, in_roman, loan_tags, paired
 from parse import plain
 from spelling import INDIC, PERSO
 
@@ -205,7 +205,7 @@ class Rows:
     def add(self, key: str, entry: Entry, word, **values: str) -> Row:
         row = Row(key, entry, word.profile, {name: "" for name in FIELDS})
         row.values |= {"Language_ID": LANGUAGE, "Form": word.form, "Source": locator(entry), "Entry_Key": key, **values}
-        row.values["Etymology"] = evenly(row.values["Etymology"])
+        row.values["Etymology"] = paired(evenly(row.values["Etymology"]))
         notes = in_roman(evenly(row.values["Notes"])).split("; ")
         row.values["Notes"] = "; ".join(note for note in notes if note not in NOTE_TAGS)
         row.values["Tags"] = " ".join([row.values["Tags"], *(NOTE_TAGS[note] for note in notes if note in NOTE_TAGS)]).strip()

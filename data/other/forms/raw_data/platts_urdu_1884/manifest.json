@@ -26,8 +26,8 @@
     ]
   },
   "links_made_with": {
-    "forms.csv": "4b7de4ce5fd6e1a7bfb5ac8f1df758dff4a131ee17b947d5be5bb46f9719c764",
-    "edges.csv": "5330d7d0f87d74a02e9207b1d88cfe7da03f2a3b420885481f3b047941f59400"
+    "forms.csv": "69e436a8192df854319be9b733979a929e4945e529fa2aa998b639e5d0889025",
+    "edges.csv": "d1fe20cd05a74a0082bbafc277d0c2956d0ef632be794cda3ccd5f9fd74d4fab"
   },
   "outputs": {
     "forms: 20261231-platts-urdu": "data/other/forms/20261231-platts-urdu.csv",
@@ -41,65 +41,65 @@
   "counts": {
     "articles": 56285,
     "article_status": {
-      "no link": 18233,
-      "variant of another word": 13552,
-      "formed from another word": 12304,
-      "under a CDIAL entry": 5696,
-      "borrowed from a CDIAL headword": 4483,
-      "linked in the etymology sidecar": 1906,
-      "compound of other words": 111
+      "no link": 17764,
+      "variant of another word": 13471,
+      "formed from another word": 12631,
+      "under a CDIAL entry": 5679,
+      "borrowed from a CDIAL headword": 4522,
+      "linked in the etymology sidecar": 2098,
+      "compound of other words": 120
     },
     "compounds": {
-      "with a row": 27851,
-      "without a word class: in the article only": 9078,
-      "printed twice, one row": 1664
+      "with a row": 27850,
+      "without a word class: in the article only": 9072,
+      "printed twice, one row": 1667
     },
-    "rows": 98218,
+    "rows": 98212,
     "rows_by_file": {
-      "20261231-platts-urdu": 70308,
-      "20261231-platts-urdu-persoarabic": 27910
+      "20261231-platts-urdu": 70247,
+      "20261231-platts-urdu-persoarabic": 27965
     },
     "rows_by_kind": {
       "headword": 56285,
-      "compound": 27851,
+      "compound": 27850,
       "other spelling of a headword": 9634,
-      "other spelling of a compound": 4448
+      "other spelling of a compound": 4443
     },
     "row_links": {
-      "formed from another word": 41491,
-      "variant of another word": 25937,
-      "no link": 18331,
-      "under a CDIAL entry": 5725,
-      "borrowed from a CDIAL headword": 4483,
-      "linked in the etymology sidecar": 1910,
-      "compound of other words": 341
+      "formed from another word": 41792,
+      "variant of another word": 25873,
+      "no link": 17861,
+      "under a CDIAL entry": 5709,
+      "borrowed from a CDIAL headword": 4522,
+      "linked in the etymology sidecar": 2102,
+      "compound of other words": 353
     },
     "sidecar_links": {
-      "20261231-platts-urdu": 1737,
-      "20261231-platts-urdu-persoarabic": 305
+      "20261231-platts-urdu": 1772,
+      "20261231-platts-urdu-persoarabic": 457
     },
     "entry_texts": {
-      "definition": 33789,
+      "definition": 33902,
       "usage": 10925
     },
     "without_gloss": 42,
     "repairs": {
-      "passages": 1874,
-      "typing errors in the English": 731,
+      "passages": 2279,
+      "typing errors in the English": 732,
       "headwords": {
-        "roman": 698,
-        "devanagari": 637,
-        "arabic": 317
+        "roman": 802,
+        "devanagari": 663,
+        "arabic": 301
       },
-      "language letters": 122
+      "language letters": 145
     },
     "decided_by_reading": {
-      "links": 2216,
-      "meanings": 216,
-      "which of several words of one spelling is meant": 298,
-      "one word or two synonyms": 427,
-      "which word a word is formed from": 1469,
-      "which word a word is formed from, by its form alone": 3397
+      "links": 2396,
+      "meanings": 280,
+      "which of several words of one spelling is meant": 304,
+      "one word or two synonyms": 436,
+      "which word a word is formed from": 1487,
+      "which word a word is formed from, by its form alone": 3704
     }
   },
   "seeded_sample_history": [
@@ -121,54 +121,76 @@
       "classes": [
         "short meanings of articles that begin with a reference to another word: they give the first meanings of that word (164)"
       ]
+    },
+    {
+      "seed": "platts-urdu-r3",
+      "size": 40,
+      "compared_with": "the digital text and the page images",
+      "material_errors": 1,
+      "classes": [
+        "Persian and Arabic headwords with a short -i- where the Arabic script has the long vowel (8)",
+        "typing errors of the digital text that are English words themselves, such as 'pat a lock' for 'put' (about 190 errors in all)",
+        "Hindi words that Turner names in his text only, not in the project's table of his words (106 links by hand)",
+        "words that Platts explains through another headword without an origin in brackets: hung on that word (370)"
+      ]
+    },
+    {
+      "seed": "platts-urdu-r4",
+      "size": 40,
+      "compared_with": "the digital text and the page images",
+      "material_errors": 0,
+      "classes": [
+        "Hindi words whose entry in Turner has the meaning in other words, so that the test of the meaning refused it (7 links by hand)",
+        "English words torn in two at a line end of the book: 'With out helpers' (19)"
+      ]
     }
   ],
   "seeded_sample": {
-    "seed": "platts-urdu-r2",
+    "seed": "platts-urdu-r4",
     "size": 40,
     "unit_ids": [
-      "199/5",
-      "956/3",
-      "984/9",
-      "1217/31",
-      "545/41",
-      "1120/7",
-      "686/20",
-      "442/14",
-      "1246/28",
-      "1229/52",
-      "10/43",
-      "118/32",
-      "287/51",
-      "499/19",
-      "1253/55",
-      "909/10",
-      "1031/15",
-      "1018/19",
-      "778/37",
-      "292/41",
-      "1004/7",
-      "206/30",
-      "218/22",
-      "553/30",
-      "812/12",
-      "660/25",
-      "339/10",
-      "392/1",
-      "784/30",
-      "945/13",
-      "302/1",
-      "995/16",
-      "277/19",
-      "166/58",
-      "976/37",
-      "1249/19",
-      "995/1",
-      "322/50",
-      "74/48",
-      "618/8"
+      "698/31",
+      "175/37",
+      "1235/52",
+      "580/10",
+      "1138/41",
+      "561/17",
+      "884/53",
+      "611/29",
+      "183/47",
+      "851/37",
+      "37/40",
+      "97/4",
+      "492/16",
+      "763/22",
+      "158/4",
+      "971/40",
+      "1071/31",
+      "341/26",
+      "1253/44",
+      "1135/12",
+      "872/24",
+      "937/60",
+      "59/3",
+      "484/15",
+      "1108/25",
+      "1015/34",
+      "1003/21",
+      "1058/7",
+      "882/17",
+      "1115/12",
+      "1140/23",
+      "743/17",
+      "572/26",
+      "424/28",
+      "1152/41",
+      "929/33",
+      "283/47",
+      "2/26",
+      "536/22",
+      "955/43"
     ],
     "material_errors": 0,
-    "unreviewed": 40
+    "unreviewed": 0
   }
 }

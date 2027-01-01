@@ -303,7 +303,7 @@ def repeated(senses: list[str]) -> set[int]:
     of "the liver; the liver, lungs, and heart collectively")."""
     said, kept = set(), []
     for i, words in enumerate(senses):
-        synonyms = {s.strip() for s in re.split(r",\s(?![^()]*\))", words.casefold()) if s.strip()}
+        synonyms = {re.sub(r"^(?:an?|the)\s", "", s.strip()) for s in re.split(r",\s(?![^()]*\))", words.casefold()) if s.strip()}
         if not synonyms <= said:
             kept.append(i)
         said |= synonyms
@@ -334,7 +334,7 @@ def read_senses(marked: str) -> list[Sense]:
             word_class = label["label"]
         part = without_label(part)
         part = re.sub(r"^(?:met\.|fig\.|\{i:(?:met|fig|Met|Fig)\.?\}|also,?|hence,?|esp\.|and|or),?\s+(?=\S)", "", part)
-        part = re.sub(r"^\([^()]*\)\s(?==)", "", part)                              # "also (prov.) = {i:baćnā}"
+        part = re.sub(r"^\([^()]*\)\s(?==)|^\([Hh]ence\),?\s+(?=\S)", "", part)        # "also (prov.) = {i:baćnā}"
         part = re.sub(r"(?<!inf\. )(?<!v\. )\bn\. of (?=\{i:[A-Z]|[A-Z])", "name of ", part)
         part = re.sub(r"(?<=[a-z]{3})\. \(([A-Z])([^()]*?)\.?\)$", lambda m: f" ({m.group(1).lower()}{m.group(2)})", part)
         part = OWN_MEANING.sub("", part)
@@ -368,8 +368,6 @@ def read_senses(marked: str) -> list[Sense]:
 
 
 LITERAL = re.compile(r"^(?:lit|Lit)\b\.?,?\s*")
-
-
 # names that the dictionary writes only at the beginning of a meaning
 PROPER = set("""
     aaron abelmoschus alī amr armenia arundhati baladeva beelzebub bulgaria bān cacalia charles christmas
@@ -389,7 +387,9 @@ class Case:
                 (self.upper if word[:1].isupper() else self.lower)[word.casefold()] += 1
 
     def __call__(self, meaning: str) -> str:
-        meaning = re.sub(r"^\((?!I\b)[A-Z](?=[^()]*\)\s[a-z])", lambda m: m.group().lower(), meaning)            # "(A woman) who has …"
+        aside = re.match(r"\(([A-Z]\w*)(?=[^()]*\)\s[a-z])", meaning)                         # "(A woman) who has …", not "(Persian) a kind of …"
+        if aside and aside.group(1) != "I" and self.upper[key := aside.group(1).casefold()] <= self.lower[key]:
+            meaning = meaning[:2].lower() + meaning[2:]
         match = re.match(r"((?:\([^()]*\),?\s|orig\.\s)?[‘'\"(]*)([^\W\d_]+)", meaning)
         if not match or not match.group(2)[:1].isupper():
             return meaning
@@ -397,7 +397,7 @@ class Case:
         key = word.casefold()
         if key in PROPER or re.search("[^a-zæœëéèêâ]", key) and not self.lower[key]:      # Lār and Kapūr
             return meaning
-        if re.match(r"(?:Mount|Sir|Lord)\s[A-Z]", meaning[match.start(2):]):
+        if re.match(r"(?:Mount|Sir|Lord)\s[A-Z]|(?!Non-)[A-Z][a-z]+-[A-Z]", meaning[match.start(2):]):            # Governor-General
             return meaning
         if word == "I" or len(word) == 1 and meaning[match.end():match.end() + 1] == "." or self.upper[key] > self.lower[key] or len(word) > 1 and word.isupper() or re.match(r"\.\s?[A-Z]\b", meaning[match.end():]):
             return meaning
@@ -448,13 +448,76 @@ def shortened(gloss: str, limit: int) -> str:
     return gloss[:end] if end > fitting[-1] else re.sub(r",?\sviz\.,?\s.*$", "", gloss[:end])
 
 
+# "'lord of the earth,' a king", "'the imparting life' (to an idol), the ceremony of …"; not "'heads' or 'tails' in a game"
+QUOTED = r"'(?:[^']|(?<=\w)'(?=[\w-])|(?<=s)'(?=\s[a-z]))+"
+ASIDE = r"(?:\s\([^()]*\))?[,\s]*(?:(?:or|and)\s(?='))?"
+WORD_FOR_WORD = re.compile(rf"{QUOTED}(?:[,.!?]'|'(?=,|$|\s\([^()]*\)(?:,|$)|\s(?:or|and)\s')){ASIDE}")
+AFTER_LIT = re.compile(rf"{QUOTED}'(?=\W|$){ASIDE}")          # "lit. 'to cause to ring' to beat severely"
+WHICH = re.compile(r"(?:(?:in|of|to|on|at|by|with|from)\s)?(?:which|who|whose|whom|when|where)\b")
+THAT_IS = re.compile(r"^(?:&c\.,?\s+)?(?:(?:i\.\s?e\.,?|or|\(?hence\)?,?)\s+)?(?=.*[^\W\d_]{2})")
+
+
+def word_for_word(words: str) -> tuple[str, str]:
+    """A translation of the word part by part, in quotation marks or after "lit.", and the meaning that follows it, or "":
+    ("'lord of the earth,'", "a king") for "'lord of the earth,' a king"."""
+    said = LITERAL.sub("", words)
+    text, end = pair_quotes(said), 0
+    while quoted := (WORD_FOR_WORD if said == words else AFTER_LIT).match(text, end):
+        end = quoted.end()
+    if not end and said == words or WHICH.match(text, end):
+        return "", words
+    if not end:
+        return text, ""
+    literal, rest = text[:end], THAT_IS.sub("", text[end:])
+    if re.search(r" (?:or|and) $", literal):                    # "'heads' or 'tails' in a game"
+        return "", words
+    if said != words and not re.search(r"[,.!?]'|',", literal) and re.search(r"(?<!\w)'\w", rest):       # "lit. 'there is no escape' from it, or 'no avoiding' it"
+        return text, ""
+    if literal.count("(") > literal.count(")"):                 # "'The judge of the necessities (of mankind,' i.e. God)"
+        literal, rest = re.sub(r"[,.]?'[,\s]*$", ")'", literal), rest.replace(")", "", 1)
+    return literal, rest if re.search(r"\w", rest) else ""
+
+
+def unquoted(words: str) -> str:
+    """``words`` without the quotation marks, if there is nothing beside them: "'dog-trot'", "'destroying spleen,' or 'enemy to spleen'"."""
+    literal, meaning = word_for_word(words)
+    if not literal or meaning or not literal.startswith("'"):
+        return LITERAL.sub("", words)
+    parts = [m.group() for m in AFTER_LIT.finditer(literal)]
+    if "".join(parts) != literal:
+        return literal
+    out = "".join(re.sub(r"'(?=[,\s]*(?:\([^()]*\))?[,\s]*(?:(?:or|and)\s)?$)", "", part[1:]) for part in parts).strip(" ,")
+    return re.sub(r"(?<=[A-Za-z]{3})\.$", "", out)
+
+
+def tidy_literal(words: str) -> str:
+    """"'sacrifice, oblation', 'the place of sacrifice'" for "'Sacrifice, oblation,' 'the place of sacrifice,'"."""
+    words = re.sub(r"(?<=\w)\s+'(?=[,\s]|$)|(?<!&c)[,.]'", "'", pair_quotes(re.sub(r"(?<=\w) - (?=\w)", "-", words))).strip(" ,")
+    return re.sub(r"',? (or|and),? '", r"' \1 '", re.sub(r"(?<=\w)' '(?=\w)", "', '", words))
+
+
+def literal_meaning(marked: str, case: Case) -> str:
+    """What the word means part by part, where the dictionary says so before the real meaning: "'lord of the earth'"."""
+    parted = [word_for_word(sense.words) for sense in read_senses(marked) if sense.words]
+    first = next((i for i, (_, meaning) in enumerate(parted) if meaning), None)
+    if first is None:
+        return ""
+    return ", ".join(case(tidy_literal(whole(said))) for said, _ in parted[:first + 1] if said)
+
+
 def short_meaning(marked: str, case: Case, limit: int = 80, wanted=None) -> tuple[str, list[str]]:
     """The first meanings that fit in ``limit`` characters, never less than one, and the word classes printed before them;
     ``wanted`` says of a word class whether its meanings count."""
     found = [Sense(case(sense.words), sense.word_class) for sense in read_senses(marked)
              if sense.words and (wanted is None or wanted(sense.word_class))]
-    plainly = [sense for sense in found if not LITERAL.match(sense.words)]
-    found = plainly or [Sense(case(LITERAL.sub("", sense.words)), sense.word_class) for sense in found]
+    proper: list[Sense] = []
+    for sense in found:
+        meaning = word_for_word(sense.words)[1]
+        if not meaning and proper and not LITERAL.match(sense.words):                # "affectionate and kind friend; 'dear Sir'"
+            meaning = unquoted(sense.words)
+        if meaning:
+            proper.append(Sense(case(meaning), sense.word_class))
+    found = proper or [Sense(case(unquoted(sense.words)), sense.word_class) for sense in found]
     words = [without_asides(sense.words) for sense in found]
     again = repeated(words)
     out, classes = [], []                                # the senses first, then as many of their asides as there is room for
@@ -471,7 +534,8 @@ def short_meaning(marked: str, case: Case, limit: int = 80, wanted=None) -> tupl
     gloss = "; ".join(words[i] for i in out)
     if len(out) == 1 and len(gloss) > limit:
         gloss = shortened(gloss, limit)
-    return re.sub(r",'$", "'", pair_quotes(re.sub(r"\(\s+", "(", gloss))), classes
+    gloss = pair_quotes(re.sub(r"\(\s+", "(", gloss))
+    return re.sub(r"(?<!&c)[.,](['\"]\)?)(?=;|$)", r"\1", gloss), classes              # "a 'maund.'"
 
 
 def short_gloss(marked: str, case: Case, limit: int = 80) -> str:

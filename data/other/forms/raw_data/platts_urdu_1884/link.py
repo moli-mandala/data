@@ -111,15 +111,14 @@ class Linker:
             elif row["Language_ID"] in {"P", "L", "S", "G", "M", "B", "N"} and row["Source"].startswith("CDIAL"):
                 self.tongue[row["ID"]] = names[row["Language_ID"]]
             elif row["Language_ID"] in self.donors and row["Gloss"] and not row["Redirect"] and not re.search(r"dialect:|loan-source", row["Tags"]):
-                if row["Status"] != "unlinked":         # the build takes only an entry or a linked word as a parent
-                    donors.append(row)
+                donors.append(row)
         rooted = {e["Child_ID"]: e["Parent_ID"] for e in match.Cdial._read(repository / "cldf/edges.csv") if e["Rank"] == "1"}
         for ident, row in beside.items():
             if rooted.get(ident) in self.cdial.head:
                 head = match.Head(rooted[ident], row["Original"] or row["Form"], row["Gloss"])
                 self.named[loose_head(head.form)].append(head)
                 self.named_form[head.ident, head.form] = row["Form"]
-        for row in sorted(donors, key=lambda r: (r["ID"] not in rooted, r["Source"].startswith("zoller"), r["ID"])):
+        for row in sorted(donors, key=lambda r: (r["Status"] == "unlinked", r["ID"] not in rooted, r["Source"].startswith("zoller"), r["ID"])):
             for part in re.sub(r"\([^()]*\)", "", row["Form"]).split("/"):
                 if part.strip(" -"):
                     self.donors[row["Language_ID"]][persian_key(part)].append(row)
@@ -252,16 +251,23 @@ class Linker:
     # --------------------------------------------------------------------------- rule 3
 
     def foreign(self, entry: Entry, meaning: str, letters: list[str]) -> Link:
+        """A Persian or Arabic word of Jambu that a word marked as such continues.
+
+        One that has neither an origin nor a page of its own counts only for a word that hangs on no other word of this
+        book: otherwise the link would take the place of a relation that says more (bāzārī from bāzār).
+        """
         rejected = []
+        hangs = bool(entry.derived_from or entry.variant_of)
         for letter in letters:
             language = {"P": "Pers", "A": "Ar"}.get(letter)
             if not language:
                 continue
             found = self.donors[language].get(persian_key(house(entry.form, entry.profile)), [])
             good = [row for row in found if match.shares(meaning, row["Gloss"])]
-            if good:
-                return Link(good[0]["ID"], "borrowed", f"a {'Persian' if letter == 'P' else 'Arabic'} word that Jambu has")
-            rejected += [f"{row['ID']} {row['Form']} '{row['Gloss']}'" for row in found]
+            sure = [row for row in good if row["Status"] != "unlinked" or not hangs]
+            if sure:
+                return Link(sure[0]["ID"], "borrowed", f"{'a Persian' if letter == 'P' else 'an Arabic'} word that Jambu has")
+            rejected += [f"{row['ID']} {row['Form']} '{row['Gloss']}'" for row in found if row not in good]
         return Link(rule="Jambu's word of this spelling has another meaning" if rejected else "", rejected=rejected)
 
     # ---------------------------------------------------------------------- everything

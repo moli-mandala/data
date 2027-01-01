@@ -18,7 +18,7 @@ NOT_ORIGIN = re.compile(
 )
 QUALITY = re.compile(r"\((?:(?:or|and|but|also|prob|chiefly|in)\b\.?|dialec|Braj|Brij|prov|Prov|rustic|local|colloq|poet|vulg|Dakh\w*|Dakkh\w*|"
                      r"[Oo]ld H|obs|corr|[&,.;\s]|[Oo]ld)+\.?\)")
-SEEN = re.compile(r",?\s*\(?q\.?\s?(?:q\.?\s?)?v\.?\)?(?:\s?s\.\s?v\.)?(?=$|[\s,;:+=)—])")
+SEEN = re.compile(r",?\s*(?:\(q\.?\s?(?:q\.?\s?)?v\.?(?:\s?s\.\s?v\.[^()]*)?\)|q\.?\s?(?:q\.?\s?)?v\.?(?:\s?s\.\s?v\.)?)(?=$|[\s,;:+=)—])")
 
 # ------------------------------------------------------------------------------------- remarks
 
@@ -126,7 +126,7 @@ def loan_tags(letters: str, found: list[str]) -> list[str]:
 VOWELS = "aāiīuūeo"
 LIKE = {**{c: "[nṅṇṉṃm]" for c in "nṅṇṉ"}, **{c: "(?:ś|sh|s)" for c in "śs"}, "ṭ": "[tṭ]", "t": "[tṭ]", "ḍ": "[dḍṛ]", "ṛ": "[dḍṛ]", "d": "[dḍ]",
         "v": "[vw]", "w": "[vw]", "j": "(?:j|g)", "k": "(?:k|kh)"}
-JOINT = re.compile(r"^(?:i\.e\. )?(S\. )?(˚|-)?([^\s+=;,˚]+?)(˚)?\s*[+=]\s*(˚|-)?([^\s+=;,˚]+?)(˚)?(?=$|[;,])")
+JOINT = re.compile(r"^(?:i\.e\. )?(S\. )?(˚|-)?([^\s+=;,˚]+?)(˚)?\s*[+=]\s*(˚|-)?([^\s+=;,˚]+?)(˚)?(?=$|[;,]| or )")
 
 
 def _like(letters: str) -> str:
@@ -152,6 +152,8 @@ def joint(form: str, note: str, head: str = "") -> str:
     if not found:
         return ""
     best = min(found, key=lambda m: abs(m.start(1) - size) if m.start(1) >= size - 1 else 50 - m.start(1))
+    if best.start(1) < 2:                                       # "˚ras+ar˚" does not belong to śiro-rog, but to the next spelling
+        return ""
     first = (language or "") + left if whole else form[:best.start(1)] + vowel
     rest = form[best.end(1):]
     second = right if re.fullmatch(rf"{_like(start)}[{VOWELS}]?", rest) and len(right) > 2 and not _more else onset + rest
@@ -178,11 +180,37 @@ def inside(bracket: str) -> str:
 
 def evenly(text: str) -> str:
     """Blanks as the book has them: "S.अर्ध" → "S. अर्ध", "a+ b" → "a+b", "rt. फल्;+nā" → "rt. फल्; +nā", "( = X" → "(= X"."""
-    text = re.sub(r"\b(S|P|A|H|T|Prk|Ap|Zend|Pehl)\.(?=[\u0900-\u097f\u0600-\u06ff])", r"\1. ", text.translate(URDU))
+    text = re.sub(r"\b(S|P|A|H|T|Prk|Ap|Zend|Pehl)\.(?=[\u0900-\u097f\u0600-\u06ff]|[a-zāīū]{2})", r"\1. ", text.translate(URDU))
     text = re.sub(r"(?<=[^\s,;])\s*\+\s*(?=\S)", "+", text)
     text = re.sub(r"(?<=[,;])(?:\s*\+\s*)", " +", text)
     text = re.sub(r"([\w)])\(\s*=\s", r"\1 (= ", text)
     return re.sub(r"\(\s+=", "(=", re.sub(r"(?<=,)(?=from\b)", " ", text))
+
+
+OPEN = re.compile(r"\((?:nā|इ|ति|तृ|(?:rt\.|=|fr\.|fem\. of|as in) ?[^()+=;,]*?)(?=\+| or |,? = |,(?! pass\.))")           # what a parenthesis holds
+
+
+def paired(text: str) -> str:
+    """Parentheses in pairs where the book or DSAL lost one: "(rt. लभ्+आलः" → "(rt. लभ्)+आलः", "(Vedic त्वनं" → "(Vedic त्वनं)"."""
+    if text.count("[") != text.count("]"):
+        text = re.sub(r"\[(?=caus)", "(", text)
+        text = re.sub(r"[\[\]]", "", text).strip()
+    text = re.sub(r"(?<=[\u0900-\u097f]) ?(?<!\()इ\)", "(इ)", text) if text.count(")") > text.count("(") else text
+    text = re.sub(r"(?<=य)ति\)", "(ति)", text) if text.count(")") > text.count("(") else text
+    text = re.sub(r"(?<=\s)(?=इ\)|(?:caus\. aug\w*\.?|Vedic [\u0900-\u097f]+)\))", "(", text, count=1) if text.count(")") > text.count("(") else text
+    open_at: list[int] = []
+    for at, sign in enumerate(text):
+        if sign == "(":
+            open_at.append(at)
+        elif sign == ")" and open_at:
+            open_at.pop()
+    for at in reversed(open_at):
+        inner = OPEN.match(text, at)
+        end = inner.end() if inner else len(text)
+        text = f"{text[:end]}){text[end:]}"
+    while text.count(")") > text.count("("):
+        text = text[::-1].replace(")", "", 1)[::-1]
+    return text
 
 
 def in_roman(note: str) -> str:
@@ -240,7 +268,7 @@ BREAK = re.compile(r";\s*(?:—\s*)?|,\s—\s|,\s(?=i\.\s?e\.|Prk|S\.|fr\.|from|
 
 def read(found: list[str], forms: list[str], head: str = "", compound: bool = False) -> Said:
     """Sort the brackets after a word; ``head`` is the headword that a compound stands under."""
-    said = Said()
+    said, joined = Said(), set()
     for bracket in found:
         printed = plain(bracket).strip()
         if QUALITY.fullmatch(printed):
@@ -251,9 +279,15 @@ def read(found: list[str], forms: list[str], head: str = "", compound: bool = Fa
             text = re.sub(r"^˚(?=\w\S* (?:euphon|= )|\w\S*\w \S)", "-", SAME.sub("", text)).strip(" ,;")
         if not text or text == "P. fr":
             continue
-        if compound and re.search(r"˚\w*\s*[+=]\s*\w|\w\s*[+=]\s*\w+˚", text):
+        cut = JOINT.match(text) if compound else None               # the book leaves out some of the signs: "dhanāśā (na+āśā)"
+        if compound and (re.search(r"˚\w*\s*[+=]\s*\w|\w\s*[+=]\s*\w+˚", text) or cut and not cut[1] and len(cut[3].strip(":")) <= 3
+                         and all(f[:2] != cut[3][:2] for f in forms)):
             for form in forms:
+                if form in joined:                                  # a second bracket belongs to the second spelling
+                    continue
                 written = next((w for part in text.split(";") if (w := joint(form, part.strip(), head))), "")
+                if written:
+                    joined.add(form)
                 if written and form == forms[0]:
                     said.etymology.append(written)
                     break
