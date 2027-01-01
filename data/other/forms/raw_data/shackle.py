@@ -704,8 +704,8 @@ def restore_retroflex(form: str, native: str) -> str:
     if form.startswith("t") and native[:1] in independent_vowels:
         form = form[1:]
     elif form.startswith("t") and len(native_units) >= 1:
-        latin_after_t = [char for char in normalize_key(form[1:]) if char not in "aeiou"]
-        if latin_after_t and latin_after_t[0] == normalize_key(native_units[0])[:1]:
+        # "tkarma" is †karma, but "tattā" has a t of its own.
+        if normalize_key(form[1:2]) == normalize_key(native_units[0])[:1]:
             form = form[1:]
     native_base = [normalize_key(unit) for unit in native_units]
     # Treat aspirates as one consonant unit.  Comparing individual characters
@@ -827,7 +827,12 @@ def notes_for_entry(entry: Entry) -> str:
     return "; ".join(notes)
 
 
-def import_rows(entries: Sequence[Entry]) -> Iterable[list[str]]:
+def import_rows(entries: Sequence[Entry]) -> list[list[str]]:
+    """The words of the glossary that the hand-made list does not have, read and then corrected."""
+    return corrected_rows(read_rows(entries))
+
+
+def read_rows(entries: Sequence[Entry]) -> Iterable[list[str]]:
     for entry in entries:
         # Keep every recognised printed entry in shackle_entries.csv, but do not
         # put a continuation line that merely *resembles* a headword into CLDF.
@@ -859,6 +864,7 @@ LETTERS = "u a i s h k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh 
 WITHOUT_DOT = str.maketrans("ṭḍ", "td")
 # Rows read wrongly in a way that no rule can see: see the function ``corrected_rows``.
 CORRECTIONS = Path(__file__).with_name("shackle_corrections.csv")
+CDIAL_PARAMS = Path(__file__).resolve().parents[4] / "data/cdial/params.csv"
 
 
 def repair_word(word: str, native: str) -> str:
@@ -876,8 +882,9 @@ def repair_word(word: str, native: str) -> str:
     word = re.sub("i?ī[iī]+|iī|īi", "ī", word)
     word = re.sub("āā+", "ā", word)
     word = re.sub("ūü|üū|ūū|(?<!a)ü", "ū", word)
-    word = re.sub("ñ(?=[kg])", "ṅ", word)
-    word = re.sub("ṅṅ+(?=[kg])", "ṅ", word)
+    # before k and g the nasal is ṅ and before ṭ and ḍ it is ṇ: a plain n there has lost its dot
+    word = re.sub(r"[nñṅ]+([kg])\1?", r"ṅ\1", word)
+    word = re.sub("n(?=[ṭḍ])", "ṇ", word)
     word = re.sub("hhh+", "hh", word)
     if native.endswith("ਣ"):
         word = re.sub("m$", "ṇ", word)
@@ -894,7 +901,7 @@ def repair_word(word: str, native: str) -> str:
 def repair_form(form: str, native: str = "") -> str:
     """The alternates of a headword, each repaired, without the words between them ("sācā, or sāmcā")."""
     native = unicodedata.normalize("NFC", native)
-    form = re.sub(r",\s*etc$", "", form)
+    form = re.sub(r",\s*(?:etc|(?:in|as)\s.*)$", "", form)  # "ghacolā, in rolā ghacolā"
     alternates = re.split(r",\s*(?:or\s+|also\s+)?", form)
     return ", ".join(" ".join(repair_word(word, native) for word in part.split(" ")) for part in alternates)
 
@@ -953,6 +960,35 @@ def repair_first_letter(form: str, section: str) -> str:
     return form
 
 
+def load_small_numbers(path: Path = CDIAL_PARAMS) -> set[str]:
+    """Turner's numbers with a word that has a small ², ³ or ⁴, such as vāsá² (11591)."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        return {row[0] for row in csv.reader(stream) if re.search("(?:</b>|-)[²³⁴]", row[3].partition("[")[0])}
+
+
+def hedge(number: str, notes: str, small_numbers: set[str]) -> str:
+    """Whether an article is sure of a Turner number that it names: "", "uncertain" or "rejected".
+
+    The question mark after a word is a doubt ("6515 dṛśya-?"), but where Turner's word has a small
+    ² or ³ it is mostly this number misread: "11591 vāsa-?" is vāsá².
+    """
+    origin = notes.partition("; etym. [")[2].partition("]; auto-review:")[0]
+    found = re.search(rf"(?<!\d){re.escape(number)}(?!\d)", origin)
+    if not number or found is None:
+        return ""
+    before, after = origin[:found.start()].rstrip(" (<"), origin[found.end():]
+    if re.search(r"(?i)\b(?:rather than|hardly|not)$", before):
+        return "rejected"
+    if re.search(r"(?i)\b(?:[ce]f|unless|(?:perh|prob|poss)\b[^;\]\[]{0,22}|or\b[^;\]\[\d]{0,18})\.?$", before):
+        return "uncertain"
+    if re.match(r"(?i)[^;\]\[+=:\d]{0,40}\bor\s+(?:cf\.\s*)?\d", after):
+        return "uncertain"
+    question = re.match(r"([^;,()\[\]:=+?]{0,40})(\?+)", after)
+    if question and (number not in small_numbers or len(question[2]) > 1 or "!" in question[1]):
+        return "uncertain"
+    return ""
+
+
 def corrected_rows(rows: Iterable[Sequence[str]]) -> list[list[str]]:
     """The rows of the import with the errors of the recognition set right.
 
@@ -960,38 +996,49 @@ def corrected_rows(rows: Iterable[Sequence[str]]) -> list[list[str]]:
     they were read, and says what the headword, the number and the meaning are. "=" leaves a field
     as it is, an empty number removes a link that belongs to another article or that the article
     itself rejects, "-" drops a row that is no word, and "+" joins the row to the word before it.
-    All other headwords go through ``repair_form`` and ``repair_first_letter``.
+    All other headwords go through ``repair_form`` and ``repair_first_letter``, and an origin that
+    the article doubts is labelled ``uncertain`` in the last of 15 columns.
     """
     with CORRECTIONS.open(encoding="utf-8", newline="") as stream:
         table = {(row["Page"], row["Form"], row["Parameter_ID"]): row for row in csv.DictReader(stream)}
+    named = {(row["Page"], row["New_Parameter_ID"]) for row in table.values()}
     page = lambda row: re.search(r"Shackle PDF p\. (\d+)", row[6])[1]
-    result, settled = [], []
+    result, changes = [], []
     for row in rows:
-        row = list(row)
-        change = table.get((page(row), row[2], row[1]))
-        if change is None:
-            row[2] = repair_form(row[2], row[4])
-        elif change["New_Form"] == "-":
+        row = [*row, *[""] * (15 - len(row))]
+        change = table.get((page(row), row[2], row[1]), {"New_Form": "=", "New_Parameter_ID": "=", "New_Gloss": "="})
+        number, gloss = change["New_Parameter_ID"], change["New_Gloss"]
+        if change["New_Form"] == "-":
             continue
-        else:
-            number, gloss = change["New_Parameter_ID"], change["New_Gloss"]
-            if change["New_Form"] == "+":
-                word = result[-1]
-                word[1] = word[1] or (row[1] if number == "=" else number)
-                word[3] = word[3] if gloss == "=" else gloss
-                word[6] = merged_notes(word[6], row[6])
-                continue
-            row[1] = row[1] if number == "=" else number
-            row[2] = repair_form(row[2], row[4]) if change["New_Form"] == "=" else change["New_Form"]
-            row[3] = row[3] if gloss == "=" else gloss
+        if change["New_Form"] == "+":
+            word = result[-1]
+            word[1] = word[1] or (row[1] if number == "=" else number)
+            word[3] = word[3] if gloss == "=" else gloss
+            word[6] = merged_notes(word[6], row[6])
+            continue
+        row[1] = row[1] if number == "=" else number
+        row[2] = repair_form(row[2], row[4]) if change["New_Form"] == "=" else change["New_Form"]
+        row[3] = row[3] if gloss == "=" else gloss
         result.append(row)
-        settled.append(change is not None and change["New_Form"] != "=")
+        changes.append(change)
     for part in (MAIN_PAGES, SUPPLEMENT_PAGES):
         numbers = [index for index, row in enumerate(result) if int(page(row)) in part]
         for index, section in zip(numbers, section_letters([result[index][2] for index in numbers])):
-            if not settled[index]:
+            if changes[index]["New_Form"] == "=":
                 result[index][2] = repair_first_letter(result[index][2], section)
-    return result
+
+    small_numbers = load_small_numbers()
+    origins = Counter((row[2], row[3], row[6]) for row in result)
+    settled = []
+    for row in result:
+        judgement = hedge(row[1], row[6], small_numbers)
+        if judgement == "rejected" and (page(row), row[1]) not in named:
+            if origins[row[2], row[3], row[6]] > 1:
+                continue  # the number that the article prefers has its own row
+            row[1] = judgement = ""
+        row[14] = "uncertain" if judgement else ""
+        settled.append(row)
+    return settled
 
 
 def merged_notes(notes: str, more: str) -> str:
@@ -1050,7 +1097,7 @@ def write_outputs(
 - Numeric candidates rejected for IA-etymon mismatch: {link_counts['rejected']:,}
 - Gold rows aligned: {len(matches):,} / {len(gold):,}
 - Distinct printed entries represented by gold: {len(matched_entries):,}
-- New import rows: {sum(1 for _ in import_rows(entries)):,}
+- New import rows: {len(import_rows(entries)):,}
 - Review queue: {sum(entry.confidence < 0.72 for entry in entries):,}
 - OCR continuation candidates held out of CLDF: {review_only:,}
 
