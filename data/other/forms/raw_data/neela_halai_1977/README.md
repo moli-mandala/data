@@ -1,6 +1,6 @@
 # Neela 1977: the Halai Bhatia dialect of Kachchhi
 
-Neela J., *Descriptive analysis of Halai Bhatia (a sub-dialect of Kacchi)*, PhD thesis, University of Bombay, 1977 (supervisor S. N. Rajendragadkar). Scan: <https://archive.org/details/20240512_20240512_1426> (also Shodhganga 10603/532178). PDF page = printed page + 1. The dialect is that of the Halai Bhatia community of Jamnagar in Gujarat.
+Neela J., *Descriptive analysis of Halai Bhatia (a sub-dialect of Kacchi)*, PhD thesis, University of Bombay, 1977 (supervisor S. N. Gajendragadkar). Scan: <https://archive.org/details/20240512_20240512_1426> (also Shodhganga 10603/532178). PDF page = printed page + 1. The dialect is that of the Halai Bhatia community of Jamnagar in Gujarat.
 
 `words.tsv` has the word list, pp. 312–434, typed from the page images: 3,118 entries. The columns up to `Remark` are as printed, except that misprints are corrected and named in `Remark` (the typescript has “feather” for *father*). The columns after it say how an entry is read. `grammar.tsv` has pronouns, postpositions and forms of “to be” from the chapters on grammar, pp. 261–300.
 

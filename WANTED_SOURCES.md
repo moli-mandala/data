@@ -15,6 +15,7 @@ that starts or installs it, and delete its row once all of it is in. Ingestion i
 "Order" is a suggestion: 1 adds the most, 3 the least.
 
 Contents: [scans to request](#scans-to-request) · [requested by title](#requested-by-title) ·
+[Sindhi and its neighbours](#sindhi-and-its-neighbours) ·
 [Prakrit suggestions](#prakrit-suggested-titles) · [DSAL](#digital-dictionaries-of-south-asia-dsal) ·
 [Munda](#munda) · [other suggestions](#other-suggestions)
 
@@ -98,17 +99,23 @@ No usable copy of these was found online (checked December 2026).
     Diversity in Iran: New Texts and Perspectives from Non-Iranian Languages*, 119–162. Berlin: De Gruyter Mouton.
     **Needed:** the chapter.
 
-**Jadgali and Jatki**, for the comparison with Kholosi
+**Jadgali and the languages of Sindh**, for the comparison with Kholosi
 
 20. Barjasteh Delforooz, Behrooz. 2008. A sociolinguistic survey among the Jagdal in Iranian Balochistan. In Carina
     Jahani, Agnes Korn and Paul Titus (eds.), *The Baloch and Others: Linguistic, Historical and Socio-Political
     Perspectives on Pluralism in Balochistan*, 23–44. Wiesbaden: Reichert. **Needed:** the chapter. Jadgali is the other
-    Indo-Aryan language of southern Iran, and Jambu has only 65 words of it, from Oman (Zadjali). Recordings are in the
+    Indo-Aryan language of southern Iran, and Jambu has only 99 words of it, from Oman (Zadjali). Recordings are in the
     Endangered Languages Archive ([deposit dk0730](https://www.elararchive.org/dk0730/)).
-21. Baloch, Nabi Bakhsh Khan. A survey of Jatki, the speech of the Jats in Sindh, which he announces in his history of the
-    Sindhi language (3rd ed. 1990, [p. 45](https://archive.org/details/san2020-95/page/n79/mode/1up)). **Needed:** to find
-    out whether it was printed. The eight pages there are the only description of Jatki at hand, and it is the language
-    that shares most with Kholosi.
+21. Woodland, Andrew. 1998. *A Grammatical Description of the Kachi Gujerati Language of Sindh, Pakistan*. MA thesis,
+    Canadian Institute of Linguistics and Trinity Western Seminary. xi + 169 pp. **Needed:** all of it. It is the only
+    grammar of Kachi Koli that Glottolog lists, and Jambu has only some 130 words of the language.
+22. Mukherjee, Sibasis. 1992. *Phonology and Morphology of Jadeja Dialect of Sindhi*. PhD thesis, Deccan College, Poona.
+    vii + 176 pp. **Needed:** the word list, if there is one, and the tables of forms.
+23. Birmani, Ali H., and Fasih Ahmed. 2017. Language of the Khetrans of Barkhan of Pakistani Balochistan: A preliminary
+    description. *Lingua* 191–192: 3–21. **Needed:** the article, which is not free.
+24. Sharma, Jagdish Chander. 1988. *A Descriptive Study of Dialect of Gade-Lohar, an Itinerant Tribe*. Calcutta:
+    Anthropological Survey of India. xi + 164 pp. **Needed:** the word list, if there is one, and the tables of forms. Jambu
+    has no words of this language of travelling smiths.
 
 ## Requested by title
 
@@ -117,6 +124,45 @@ No usable copy of these was found online (checked December 2026).
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
 | *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volume 1 (farming). The six volumes on the left are being read; for the others a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
+
+## Sindhi and its neighbours
+
+For the comparison with Kholosi. Nine sources are in since 31 December 2026 (see [README.md](README.md)), and these
+are left. SLA is the Sindhi Language Authority, which has its books as free PDFs in its
+[library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
+programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first.
+Five texts that need a scan are [above](#scans-to-request).
+
+| Order | Language | Source | Copy | Status and note |
+|---|---|---|---|---|
+| 1 | Wadiyara Koli | Zubair, Saeed. 2016. *A Phonological Description of Wadiyari, a Language Spoken in Pakistan*. MA thesis, Payap University, Chiang Mai. 187 pp. | [PDF](https://www.ialtrust.org/resources/A-Phonological-Description-of-Wadiyari.pdf) | in progress: 1,650 meanings, each from three speakers |
+| 1 | Aer, Parkari, Tharadari Koli, Kachi Koli, Dhatki, two kinds of Marwari, Od, Sindhi, Saraiki, Balochi and others | IAL Trust, Karachi. *Swadesh Word List*. 207 meanings | [site](https://www.ialtrust.org/swadeshlanguagelist/) | in progress |
+| 1 | Jatki | Baloch, Nabi Bakhsh Khan, with Muneer Ahmed Mirjat. 2003. *Jatkī Bolī*. Hyderabad: SLA. | [no. 38](https://sindhilanguagelibrary.com/books/info/38) | in progress: the 1,262 words are typed |
+| 1 | The speech of Sibi (Jaghdali, Firaki) and 15 other varieties | Brohi, Dad Muhammad. 1992. *Sibī jī Bolī*. SLA. | [no. 203](https://sindhilanguagelibrary.com/books/info/203) | in progress: 1,492 words are typed, Lasi and the Jadgali of Makran among them |
+| 1 | Lari, Lasi, Thari, Kachchhi | Junejo, Abdul Jabbar. 2008. *Lāṛī aĩ Kachchhī*. SLA. | [no. 78](https://sindhilanguagelibrary.com/books/info/78) | in progress: the Lasi, Thari and Kachchhi words are typed; the Lari dictionary, pp. 32–61, some 700 words, is not |
+| 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | wanted |
+| 1 | Lari | Thalho, Mansoor. 2019. *Lāṛī Lafẓan jī Motyan Mālhā*, a dictionary. Hyderabad: Sambara. | [no. 220](https://sindhilanguagelibrary.com/books/info/220) | wanted |
+| 1 | Thari | Junejo, Abdul Jabbar, and Hidayat Prem. 1995. *Thar jī Bolī*. SLA. | [scan](https://archive.org/details/san_0346), [no. 35](https://sindhilanguagelibrary.com/books/info/35) | wanted |
+| 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
+| 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
+| 1 | Northern Sindhi | Prem, Hidayat. 1995. *Utrādī Bolī*. SLA. | [no. 18](https://sindhilanguagelibrary.com/books/info/18) | wanted |
+| 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |
+| 2 | Thari | Otho, Zahid. 2014. *Thar jī Lisānī Jāgrāfī aĩ Lahjā*. SLA. | [no. 127](https://sindhilanguagelibrary.com/books/info/127) | wanted |
+| 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
+| 2 | Northern Sindhi | Shaikh, Muhammad Fazil. 1992. *Māthele Ubāuṛe jī Bolī*. SLA. | [no. 115](https://sindhilanguagelibrary.com/books/info/115) | wanted |
+| 2 | Northern Sindhi | Sindhi, Memon Abdul Majid. *Shikārpur jī Bolī*. SLA. | [no. 74](https://sindhilanguagelibrary.com/books/info/74) | wanted |
+| 2 | Sindhi of the river | Raknai, Allahnawaz. 2007. *Sindhī Bolīa jo Daryāhī Lahjo*. SLA. | [no. 61](https://sindhilanguagelibrary.com/books/info/61) | wanted |
+| 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
+| 2 | Dhatki | Meghwar. Comparative study of Sindhi, Dhatki, and other native and neighbouring languages. *Boli*, 130–162. | [PDF](https://journal.sindhila.org/index.php/boli-journal/article/download/42/34/82) | wanted; 207 basic meanings, in Sindhi letters without the short vowels |
+| 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |
+| 2 | Kachchhi | Karani, Dulerai. *Kachchhī–Gujarātī Shabdakosh*. | [scan](https://archive.org/details/20240324_20240324_1419) | wanted |
+| 3 | Sindhi | Tolani. 1973. Thesis on Sindhi. | [Shodhganga](http://hdl.handle.net/10603/172384) | wanted; to be downloaded by hand |
+| 3 | Sindhi | Shirt, George, and others. 1879. *A Sindhi–English Dictionary*. | [scan](https://archive.org/details/shirt-a-sindhi-english-dictionary) | wanted; Mewaram’s of 1910 ([below](#digital-dictionaries-of-south-asia-dsal)) comes first |
+| 3 | Sindhi | Stack, George. 1849. *A Dictionary, English and Sindhi*; 1855. *A Dictionary, Sindhi and English*. | [1849](https://archive.org/details/dictionaryenglis00stac), [1855](https://archive.org/details/dictionarysindh00stacgoog) | wanted |
+
+**Looked at and left out:** the lists of the ASJP database; volume IX.2 of the *Linguistic Survey of India* (1908),
+which has only two songs in Dhatki; the Sindhi column (Muscat) of Al Jahdhami 2017; and Muhammad Umar Chand's book on
+the geography of Sindhi (2019, the library's no. 54), which has no word lists.
 
 ## Prakrit: suggested titles
 
