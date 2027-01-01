@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
+from formation import Formation
 from kannada import roman, sounds, spelling
 from markup import KANNADA
 from model import (
@@ -61,8 +62,10 @@ DOUBTED = {                                                      # rule of a lin
     "Tbh. of": "tadbhava of", "fr.": "from", "P. p. of": "participle of", '"="': "equals", '"=" a compound': "equals",
 }  # fmt: skip
 PARTICIPLES = {"relative": ("relative participle", "relative participle"), "": ("past participle", "pp")}
-# Evidence of a link that leads to no Sanskrit word: Turner's reconstructions, and words that came through a language of today
-NOT_SANSKRIT = re.compile(r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Portuguese|English)\b")
+# Evidence of a link that leads to no Sanskrit word: Turner's reconstructions, and words of a language of today
+NOT_SANSKRIT = re.compile(
+    r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Turkish|Portuguese|English|Latin)\b"
+)
 
 # How the second member of a compound can differ from the word alone: ಗಲ್ಲು stands for ಕಲ್ಲು, ಯೆಣ್ಣೆ for ಎಣ್ಣೆ.
 SANDHI = {"ಗ": "ಕ", "ಜ": "ಚಸ", "ಡ": "ಟ", "ದ": "ತ", "ಬ": "ಪ", "ವ": "ಪಬಮ"}
@@ -102,8 +105,9 @@ def bare_label(label: str) -> str:
 
 
 class Rows:
-    def __init__(self, words: Dictionary, members: list[dict]):
+    def __init__(self, words: Dictionary, members: list[dict], formation: Formation):
         self.words = words
+        self.formation = formation
         self.usual = {(row["Compound"], row["Member"], row["Class"]): row["Entry"] for row in members}
         self.rows: list[dict] = []
         self.audit: list[list[str]] = []
@@ -121,6 +125,10 @@ class Rows:
         for word in self.words.words:
             for compound in self.words.compounds[word.key]:
                 self._link_repeated(compound)
+        for word in self.words.words:
+            if not word.link and word.key not in LETTERS | SYLLABLES:
+                self.formation.link(word)
+        self.formation.check()
         for word in self.words.words:
             self._entry(word)
         unused = [key for key in self.usual if key not in self.used]
@@ -171,7 +179,7 @@ class Rows:
             kind, targets = link
             column = {"dedr": "Parameter_ID", "borrowed": "Borrowed_From_Key", "derived": "Derivation_Parent_Keys"}
             if kind == "borrowed":
-                targets = [f"id:{target}" for target in targets]
+                targets = [target if ":" in target else f"id:{target}" for target in targets]      # or a row of another source
             elif kind != "dedr":
                 targets = [f"{SOURCE}:{target}" for target in targets]
             row[column.get(kind, "Derivation_Parent_Keys" if kind == "compound" else "Variant_Of_Key")] = "|".join(targets)
