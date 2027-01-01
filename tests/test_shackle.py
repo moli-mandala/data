@@ -93,6 +93,35 @@ def test_repaired_letters():
         assert shackle.repair_form(word, "ਤੁਮ੍ਹਾਰਾ" if "mh" in word else "") == word
 
 
+def test_repaired_meanings():
+    for read, printed in {
+        "be successful, succeeď": "be successful, succeed",
+        "servanť": "servant",
+        "love °.": "love",
+        "trust ° (+ kari)": "trust (+ kari)",
+        "imperishable, undecaying (of GodY": "imperishable, undecaying (of God)",
+        "rising (of the sun": "rising (of the sun)",
+        "blood (of a goat]: of two kinds": "blood (of a goat): of two kinds",
+        "set, studded [with jewels)": "set, studded (with jewels)",
+        "aim, purpose ; selfish end": "aim, purpose; selfish end",
+    }.items():
+        assert shackle.repair_meaning(read) == printed
+    # a word that ends in y keeps it, and a closed bracket is left alone
+    for meaning in ("perish (esp. of the body)", "god, goddess (of a village)", "self-existent (of God), if not ‘benevolent"):
+        assert shackle.repair_meaning(meaning) == meaning
+
+
+def test_one_of_two_homonyms_on_a_page_is_named_by_its_meaning():
+    notes = "m; Shackle PDF p. 271 (printed p. 236); etym. [Ar. malik]"
+    angel, prince = (
+        ["OP", "", "malaku", meaning, "", "", notes, "shackle-auto"]
+        for meaning in ("the angel (of death), Azrael", "prince, chief, in mīra malaka salāra SaV 5.1")
+    )
+    assert [row[3] for row in shackle.corrected_rows([angel, prince])] == [
+        "the angel (of death), Azrael", "prince, chief",
+    ]
+
+
 def test_first_letter_follows_the_alphabetical_order_of_the_glossary():
     assert shackle.repair_first_letter("intā", "c") == "cintā"
     assert shackle.repair_first_letter("daru", "ḍ") == "ḍaru"
@@ -136,6 +165,9 @@ def test_installed_glossary_agrees_with_the_table_of_corrections():
             assert (row["Page"], row["New_Form"]) in words, row
             if row["New_Parameter_ID"] not in ("", "="):
                 assert (row["Page"], row["New_Form"], row["New_Parameter_ID"]) in linked, row
+    meanings = {(page(row), row[3]) for row in rows}
+    assert not [row for row in table if row["New_Gloss"] not in ("", "=") and (row["Page"], row["New_Gloss"]) not in meanings]
+    assert not [row[3] for row in rows if shackle.re.search(r"[ďť°*`]|\([^)]*$|\[[^\]]*$", row[3])]
     assert not [row[2] for row in rows if shackle.re.search("n[kgṭḍ]|[^\\W\\d_a-zāīūüïṭḍṇṛṅñṃ]", row[2])]
     assert ("315", "ucāri", "1641") in linked
     assert ("316", "aṭaka") in words

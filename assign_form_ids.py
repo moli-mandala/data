@@ -156,9 +156,16 @@ def has_dictionary_entry_id(row: dict[str, str]) -> bool:
 
 
 def legacy_position(legacy_id: str) -> tuple[str, int] | None:
-    """Split a positional legacy ID such as ``0-137060`` into its layer and row index."""
+    """Split a positional legacy ID such as ``0-137060`` into its layer and row index.
+
+    The second answers of survey cells (``44-8314.2``) are a layer of their own (``44.2``), so that the answers of
+    one cell, which share its spelling and can share its meaning, are never taken for each other.
+    """
     layer, sep, index = (legacy_id or "").rpartition("-")
-    return (layer, int(index)) if sep and index.isdigit() else None
+    index, dot, answer = index.partition(".")
+    if not sep or not index.isdigit() or (dot and not answer.isdigit()):
+        return None
+    return layer + dot + answer, int(index)
 
 
 def nearest_legacy_position(
@@ -304,9 +311,13 @@ def settle_respelled_records(
             rows[(*word, "meaning", normalized(row.get("Gloss", "")))].append(row["ID"])
             rows[(*word, "entry", (legacy_position(row["ID"]) or ("",))[0])].append(row["ID"])
     file_order = lambda legacy_id: legacy_position(legacy_id) or ("", 0)
+    answer_number = lambda legacy_id: legacy_id.rpartition("-")[2].partition(".")[2]
     for key, identities in pending.items():
         found = sorted(rows[key], key=file_order)
         old_places = {identity["Legacy_ID"] for identity in identities}
+        # A cell with two answers has both of them under its spelling, and each keeps its own identity.
+        answers = {answer_number(place) for place in old_places}
+        found = [row_id for row_id in found if answer_number(row_id) in answers]
         if len(found) > len(identities) and old_places <= set(found):
             # Other villages of the language had this spelling before. The words still stand at their old positions.
             found = [row_id for row_id in found if row_id in old_places]

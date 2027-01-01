@@ -989,36 +989,68 @@ def hedge(number: str, notes: str, small_numbers: set[str]) -> str:
     return ""
 
 
+def repair_meaning(text: str) -> str:
+    """Set right what the recognition made of the signs that close a meaning.
+
+    A closing quotation mark was read as a ring or an asterisk, or it melted into the letter before it
+    (``deceiveď``), a closing bracket became ``]``, ``]y`` or ``y``, and the one at the end of a meaning is lost.
+    """
+    text = re.sub(r"d*ďd*", "d", text)
+    text = re.sub(r"t*ťt*", "t", text).replace("ė", "e")
+    text = re.sub(r" ?[°*]+(?:\.$|(?=[\s.,:;]|$))", "", text)
+    text = re.sub(r"(\([^()\[\]]*)\][yY]?(?=[\s.,:;]|$)", r"\1)", text)
+    text = re.sub(r"(?<!\()\[([^()\[\]]*\))(?=[\s.,:;]|$)", r"(\1", text)
+    text = re.sub(r"(\([^()\[\]]*(?:\bGod|[.?]))[yY]\b", r"\1)", text)
+    text = re.sub(r"\(4 (?=\w+\))", "(+ ", text)
+    text = re.sub(r"\s+(?=[;,])|(?<=‘) ", "", text)
+    text = re.sub(r"[`“”\" ]+$|(?<=\))\.$", "", text.strip())
+    opened = text.rfind("(")
+    if text.count("(") == text.count(")") + 1 and not set(")[]") & set(text[opened:]):
+        text += ")"
+    return text
+
+
 def corrected_rows(rows: Iterable[Sequence[str]]) -> list[list[str]]:
     """The rows of the import with the errors of the recognition set right.
 
     ``shackle_corrections.csv`` comes first. It names a row by page, headword and Turner number as
     they were read, and says what the headword, the number and the meaning are. "=" leaves a field
     as it is, an empty number removes a link that belongs to another article or that the article
-    itself rejects, "-" drops a row that is no word, and "+" joins the row to the word before it.
-    All other headwords go through ``repair_form`` and ``repair_first_letter``, and an origin that
-    the article doubts is labelled ``uncertain`` in the last of 15 columns.
+    itself rejects, "-" drops a row that is no word, and "+" joins the row to the word before it. Where
+    a page has two words that are spelled alike, the headword is followed by the beginning of the
+    meaning as it was read ("malaku ‘prince").
+    All other headwords go through ``repair_form`` and ``repair_first_letter``, every meaning goes
+    through ``repair_meaning``, and an origin that the article doubts is labelled ``uncertain`` in the
+    last of 15 columns.
     """
     with CORRECTIONS.open(encoding="utf-8", newline="") as stream:
         table = {(row["Page"], row["Form"], row["Parameter_ID"]): row for row in csv.DictReader(stream)}
     named = {(row["Page"], row["New_Parameter_ID"]) for row in table.values()}
     page = lambda row: re.search(r"Shackle PDF p\. (\d+)", row[6])[1]
+    homonyms = [(*form.split(" ‘"), number, form) for _, form, number in table if " ‘" in form]
     result, changes = [], []
     for row in rows:
         row = [*row, *[""] * (15 - len(row))]
-        change = table.get((page(row), row[2], row[1]), {"New_Form": "=", "New_Parameter_ID": "=", "New_Gloss": "="})
+        name = next(
+            (
+                name for form, meaning, number, name in homonyms
+                if (form, number) == (row[2], row[1]) and row[3].startswith(meaning) and (page(row), name, number) in table
+            ),
+            row[2],
+        )
+        change = table.get((page(row), name, row[1]), {"New_Form": "=", "New_Parameter_ID": "=", "New_Gloss": "="})
         number, gloss = change["New_Parameter_ID"], change["New_Gloss"]
         if change["New_Form"] == "-":
             continue
         if change["New_Form"] == "+":
             word = result[-1]
             word[1] = word[1] or (row[1] if number == "=" else number)
-            word[3] = word[3] if gloss == "=" else gloss
+            word[3] = word[3] if gloss == "=" else repair_meaning(gloss)
             word[6] = merged_notes(word[6], row[6])
             continue
         row[1] = row[1] if number == "=" else number
         row[2] = repair_form(row[2], row[4]) if change["New_Form"] == "=" else change["New_Form"]
-        row[3] = row[3] if gloss == "=" else gloss
+        row[3] = repair_meaning(row[3] if gloss == "=" else gloss)
         result.append(row)
         changes.append(change)
     for part in (MAIN_PAGES, SUPPLEMENT_PAGES):
@@ -1028,12 +1060,12 @@ def corrected_rows(rows: Iterable[Sequence[str]]) -> list[list[str]]:
                 result[index][2] = repair_first_letter(result[index][2], section)
 
     small_numbers = load_small_numbers()
-    origins = Counter((row[2], row[3], row[6]) for row in result)
+    origins = Counter((row[2], row[6]) for row in result)
     settled = []
     for row in result:
         judgement = hedge(row[1], row[6], small_numbers)
         if judgement == "rejected" and (page(row), row[1]) not in named:
-            if origins[row[2], row[3], row[6]] > 1:
+            if origins[row[2], row[6]] > 1:
                 continue  # the number that the article prefers has its own row
             row[1] = judgement = ""
         row[14] = "uncertain" if judgement else ""

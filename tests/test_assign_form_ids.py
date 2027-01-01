@@ -772,6 +772,34 @@ def test_old_positions_tell_a_respelled_word_from_equal_ones():
         assign_ids(moved, registry, None, respellings)
 
 
+def test_the_answers_of_one_cell_keep_their_ids_when_the_rows_move():
+    """"bəɾət̪ / bərəo" 'it burns': both words have the spelling of the cell, and here its meaning too (Bundeli)."""
+    def cell(row, second=True):
+        return [form(f"30-{row}{answer}", "bəɾət̪ / bərəo", gloss="it burns", rendered=shown)
+                for answer, shown in (("", "barat"), (".2", "barao"))[:1 + second]]
+
+    village = [form("30-2500", "dʒəɾət̪", gloss="it burns"), *cell(2501), *cell(2502)]
+    mapping, registry = assign_ids(village, [])
+    moved = [*cell(2500), *cell(2501)]
+    remapped, _ = assign_ids(moved, registry)
+    for now, then in (("2500", "2501"), ("2500.2", "2501.2"), ("2501", "2502"), ("2501.2", "2502.2")):
+        assert remapped[f"30-{now}"] == mapping[f"30-{then}"]
+
+    # The list of respelled words names the cell by its first answer, also while the cell still was one word.
+    before = [form("30-2500", "x"), *(
+        {**cell(row, second=False)[0], "Original": "bəɾət ̪ / bərəo", "Gloss": "it burns/it burned"}
+        for row in (2501, 2502)
+    )]
+    mapping, registry = assign_ids(before, [])
+    respellings = [
+        {"Form_ID": mapping[f"30-{row}"], "Original": "bəɾət̪ / bərəo", "Gloss": "it burns", "Reason": "mark put back"}
+        for row in (2501, 2502)
+    ]
+    remapped, _ = assign_ids(moved, registry, None, respellings)
+    assert (remapped["30-2500"], remapped["30-2501"]) == (mapping["30-2501"], mapping["30-2502"])
+    assert {remapped["30-2500.2"], remapped["30-2501.2"]}.isdisjoint(mapping.values())
+
+
 def test_a_folded_word_leads_to_the_row_with_its_meaning():
     before = [
         record("7-1", "gal=gi", "eight", "DSGO[entry 1]"), record("7-2", "gal=gi", "seven", "DSGO[entry 2]"),
