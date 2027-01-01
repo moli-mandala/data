@@ -20,6 +20,10 @@ has a word in common with that of the headword or of the word in "through", and 
 in one (*akṣam* 'axle' and 'dice'). Words under a set of Burrow and Emeneau's (``link.py``) are not listed here: their donor
 is Jambu's record of the set.
 
+"note" says what else speaks for a pair, mostly the meaning of the source or the dictionary that names it. "basis" is "note"
+where the two words are spelled so differently that ``close`` would take the pair for a slip: *battāyi*, a kind of orange
+'originally introduced from Batavia', Tamil vattāvi.
+
 ``donors.csv`` has the words whose source Turner does not have: words from Persian, Arabic, English and Portuguese, those of
 Marathi and Hindi that he leaves out, and Sanskrit words that no later language of his has. "source" is that word in Jambu:
 the ID of a record in ``data/other/params/``, or the address (f_…) of a word that another dictionary brought in. "word" is
@@ -118,17 +122,17 @@ def bones(form: str) -> str:
 
 
 def close(telugu: str, other: str) -> bool:
-    """Whether the two words have the same consonants, give or take one in each, or one of them goes on where the other ends.
+    """Whether the two words have the same consonants, give or take one in each, or those of one stand within the other.
 
-    That catches slips in the lists and proves nothing. A phrase counts by its first word as well (*kuṣāmattu cēyu* 'to
+    That catches slips in the lists and proves nothing. A phrase counts by each of its words as well (*kuṣāmattu cēyu* 'to
     flatter'), and a nasal vowel can stand for a nasal (Marathi gũʣāīs, *gunjāyiṣī*).
     """
     def gaps(word: str) -> set[str]:
         return {word} | {word[:n] + word[n + 1:] for n in range(len(word))}
 
     nasal = unicodedata.normalize("NFC", unicodedata.normalize("NFD", other).replace("\u0303", "n"))
-    return any(gaps(one) & gaps(two) or one.startswith(two) or two.startswith(one)
-               for one in map(bones, (telugu, *telugu.split()[:1], *stems(telugu))) for two in map(bones, (other, nasal)))
+    return any(gaps(one) & gaps(two) or one.startswith(two) or two.startswith(one) or len(two) > 1 and two in one or len(one) > 1 and one in two
+               for one in map(bones, (telugu, *telugu.split(), *stems(telugu))) for two in map(bones, (other, nasal)))
 
 
 @dataclass(frozen=True)
@@ -147,9 +151,9 @@ class Loan:
 
     @property
     def plain(self) -> bool:
-        """The source file can name a whole entry or a record. A numbered section (13574-2), a word of another dictionary (f_…)
-        and the parts of an article need the sidecar."""
-        return not re.fullmatch(r"\d+[a-z]?-\d+|f_\w+", self.sources[0]) and not self.senses[0]
+        """The source file can name a whole entry or a record. A numbered section (13574-2), a word of another dictionary (f_…),
+        the parts of an article and a second source need the sidecar."""
+        return len(self.sources) == 1 and not re.fullmatch(r"\d+[a-z]?-\d+|f_\w+", self.sources[0]) and not self.senses[0]
 
 
 def read(folder: Path = HERE) -> dict[tuple[int, int], list[Loan]]:
@@ -163,9 +167,15 @@ def read(folder: Path = HERE) -> dict[tuple[int, int], list[Loan]]:
                     source, word, cited, near = row["cdial"], row["sanskrit"], f"CDIAL[{row['cdial']}]", through or [row["sanskrit"]]
                 else:
                     source, word, cited, near = row["source"], row["word"], row["cited"], [row["word"].partition(" ")[2], *through]
-                if not agree(form, word) and not any(close(form, other) for other in near):
+                if row["basis"] == "note":
+                    if not row["note"]:
+                        raise SystemExit(f"{name}: {form} needs a note")
+                elif not agree(form, word) and not any(close(form, other) for other in near):
                     raise SystemExit(f"{name}: {form} is not {row['through'] or word}")
-                found[int(row["page"]), int(row["entry"]), form].append((source, word, cited, row["basis"], row["sense"], row["through"]))
+                lines = found[int(row["page"]), int(row["entry"]), form]
+                if source in (line[0] for line in lines):
+                    raise SystemExit(f"{name}: {form} has {word} twice")
+                lines.append((source, word, cited, row["basis"], row["sense"], row["through"]))
     out = defaultdict(list)
     for (page, entry, form), lines in found.items():
         sources, words, cited, basis, senses, through = zip(*lines)

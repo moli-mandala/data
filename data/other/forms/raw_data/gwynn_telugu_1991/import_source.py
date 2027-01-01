@@ -10,8 +10,8 @@ checkout, after ``form_source_keys.py``, which writes the table of older IDs:
     python data/other/forms/raw_data/gwynn_telugu_1991/import_source.py --pages pages.tar.xz --install  # write
 
 ``corrections.csv`` repairs DSAL's text from the page images, ``editorial.csv`` holds the decisions made by
-hand, ``loans.csv`` and ``donors.csv`` the words from other languages, and ``compounds.csv`` those made of two others. See
-README.md for the policy.
+hand, ``loans.csv`` and ``donors.csv`` the words from other languages, and ``compounds.csv`` those made of two or more others.
+See README.md for the policy.
 """
 
 from __future__ import annotations
@@ -98,10 +98,10 @@ def load(archive: Path) -> list[Word]:
 
 
 def compounds() -> dict[tuple[int, float], dict[str, list[tuple]]]:
-    """The two words that a word is made of, each with its article: {"aŋkagaṇitam": [("aŋkam", (1, 1)), ("gaṇitam", (155, 43))]}."""
+    """The words that a word is made of, each with its article: {"aŋkagaṇitam": [("aŋkam", (1, 1)), ("gaṇitam", (155, 43))]}."""
     found = defaultdict(dict)
     for row in table("compounds.csv"):
-        parts = [row[name].partition("=") for name in ("first", "second")]
+        parts = [part.partition("=") for part in row["parts"].split("|")]
         found[place(row)][row["form"]] = [(form, place(dict(zip(("page", "entry"), at.split(".", 1))))) for form, _, at in parts]
     return found
 

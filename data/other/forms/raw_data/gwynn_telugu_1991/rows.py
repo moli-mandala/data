@@ -9,12 +9,12 @@ from collections import defaultdict
 import labels
 import render
 import spelling
-from book import KEY, Book, Node, Word, alike, clean, plain_form, relations
+from book import CLAUDE, KEY, Book, Node, Word, alike, clean, plain_form, relations
 from parse import B0, B1, BOLD, I0, I1, unshow
 
 FORM_FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-    "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags",
+    "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source",
 ]
 TEXT_FIELDS = ["Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source"]
 USAGE = 20                                                          # position of usage texts on an entry page
@@ -329,14 +329,16 @@ class Rows:
                 if self.book.decision(word, "from"):
                     raise SystemExit(f"editorial.csv: {row['Form']} on {word.place} has an origin of its own")
                 row["Derivation_Parent_Keys"] = ""
+                cited = loan.cited[0] if row["Borrowed_From_Key"] else self.linker.cited(word.link.parents[0]) if row["Parameter_ID"] else ""
+                row["Link_Source"] = cited and f"{cited};{CLAUDE}"
             if parts := self._parts(word):
                 if word.link.parents or loan or row["Derivation_Parent_Keys"]:
                     raise SystemExit(f"compounds.csv: {row['Form']} on {word.place} has an origin of its own")
                 word.parts = parts
-                row["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(part.key for part in parts))
+                row["Derivation_Parent_Keys"], row["Link_Source"] = "|".join(dict.fromkeys(part.key for part in parts)), CLAUDE
 
     def _parts(self, word: Word) -> list[Word]:
-        """The two words that compounds.csv names for an entry: {cintapaNDu} 'tamarind' is made of {cinta} and {paNDu}."""
+        """The words that compounds.csv names for an entry: {cintapaNDu} 'tamarind' is made of {cinta} and {paNDu}."""
         named, found = self.compounds.get(word.place, {}), []
         form = next((form for form in named if form in self.spelled[word.key]), None)
         for spelled, place in named.pop(form) if form else []:
@@ -369,7 +371,9 @@ class Rows:
                 Tags=tags if main else [*tags, "alternate"])
             self.taken.setdefault((word.key, plain_form(form)), row)
         word.status = "entry"
-        self.forms[-len(word.forms)]["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(target.key for target in self.parents(word)))
+        row = self.forms[-len(word.forms)]
+        row["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(target.key for target in self.parents(word)))
+        row["Link_Source"] = CLAUDE if self.book.decision(word, "from") else ""            # empty where Gwynn names the word himself
         if not word.first:                                          # the others of a heading have no examples
             self._usage(word)
 
@@ -409,6 +413,7 @@ class Rows:
             row = self.add(
                 word, word.key if not count else f"{word.key}:variant:{count}", form, native, Gloss=meaning, Notes="; ".join(notes) if not count else "",
                 Etymology=self.etymology(word) if not count else "", Variant_Of_Key=main.key,
+                Link_Source=CLAUDE if self.book.decision(word, "variant_of") else "",
                 Tags=[*named, *extra] if kind == "inflection" else [*named, "alternate"])
             self.taken.setdefault((main.key, plain_form(form)), row)
         word.status = kind
