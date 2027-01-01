@@ -3,7 +3,8 @@
 
 ``data/reconstructions/<family>.csv`` has one row for each proto-form that Jambu proposes, with the languages or dialects
 that support it, and ``<family>-words.csv`` has the words that would hang on it.  A row of the kind ``chosen`` proposes no
-form of its own: it says which of several published forms heads the entry.  The README there explains the columns.
+form of its own: it says which of several published forms heads the entry.  The forms of single branches of Munda stand in
+``munda.csv``, with the language of the branch.  The README there explains the columns.
 A proposal has no effect until Aryaman Arora has accepted it (``accepted`` in the column ``Decision``).
 
     uv run python reconstructions.py check      # the lists are sound, and the files below are up to date
@@ -24,6 +25,9 @@ An accepted form heads its entry.  ``select_own_headwords`` puts it there during
 The published form that stood there stays below it as a variant, with its own source.  A cited word, which is no
 reconstruction, gives way.
 
+Most entries are there anyway, from a dictionary or a published list of old forms.  Those of Proto-Bodo-Garo that Burling has
+a form for come from ``data/other/params/<published>.csv``, and the others are new.
+
 The entries of Proto-Burushaski come from ``burushaski_cognates.py`` and ``burushaski_comparisons.py`` and have no
 published form.  ``load_burushaski_catalog`` gives them the accepted ones during the build, so ``install`` writes nothing
 for them but the texts.
@@ -35,6 +39,7 @@ import csv
 import sys
 import unicodedata
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -64,7 +69,7 @@ LANGUAGE_COLUMNS = ("Regular", "Exception", "Irregular", "Other_Word", "Head_Reg
 AUTHORS = {
     "kobayashi2022": "Kobayashi 2022", "krishnamurti": "Krishnamurti 2003", "merriam2026dravidiandb": "Merriam and Fuls 2026",
     "pfeiffer2018": "Pfeiffer 2018", "southworth2005m": "Southworth 2005", "southworth2006proto": "Southworth 2006",
-    "starostin2006dravidian": "Starostin 2006–2013",
+    "starostin2006dravidian": "Starostin 2006–2013", "burling1959protobodo": "Burling 1959",
 }
 
 csv.field_size_limit(2**31 - 1)
@@ -79,6 +84,8 @@ class Family:
     language: str  # the proto-language of its entries
     numbered: bool = False  # its entries go by the numbers of a dictionary (DEDR) and not by permanent IDs
     dialects: tuple[str, ...] = ()  # its sets compare these dialects of one language, see ``load_burushaski_catalog``
+    varieties: tuple[str, ...] = ()  # names in its lists that are no languages in cldf/languages.csv, only dialects
+    published: str = ""  # the source file of the published forms, which also makes their entries
 
     @property
     def mark(self) -> str:
@@ -91,6 +98,9 @@ FAMILIES = (
     Family("dravidian", "jambu2026dravidian", "20261231-jambu-dravidian", 901, "PDr", numbered=True),
     Family("burushaski", "jambu2026burushaski", "20261231-jambu-burushaski", 902, "PBr",
            dialects=("Hunza", "Nager", "Yasin")),
+    Family("bodo-garo", "jambu2026bodogaro", "20270101-jambu-bodo-garo", 903, "PBG",
+           varieties=("A’tong", "Tintekiya", "Harigaya", "Wanang", "Margan", "Chapra", "Koch-Rabha", "Debbarma", "Riang",
+                      "Usoi"), published="20270101-stedt-proto-forms"),
 )
 
 
@@ -133,7 +143,9 @@ def headwords(family: Family) -> dict[str, str]:
     if family.dialects:
         return dict.fromkeys([ENTRY_PREFIX + item["Set_ID"] for item in load_catalog()]
                              + [row["Proto_Burushaski_ID"] for row in read(COMPARISON_AUDIT)], "")
-    return {key: row["Original"] for key, row in entries().items()}
+    with (PARAMS / f"{family.published}.csv").open(encoding="utf-8", newline="") if family.published else nullcontext([]) as rows:
+        waiting = {row[0]: row[2] for row in csv.reader(rows)}  # an entry has no permanent ID before its first build
+    return waiting | {key: row["Original"] for key, row in entries().items()}
 
 
 # ------------------------------------------------------------------------------- the build
@@ -224,8 +236,8 @@ def bare(form: str) -> str:
     return unicodedata.normalize("NFC", form).strip("*- ")
 
 
-def note(row: dict, names: dict[str, str]) -> str:
-    """What the form rests on, in a few sentences.  Its entry shows them."""
+def note(row: dict, names: dict[str, str], alone: bool = True) -> str:
+    """What the form rests on, in a few sentences.  Its entry shows them.  ``alone``: it goes back to no older entry."""
     reason = row["Reason"]
     old = row.get("Head", "").replace("**", "*")
     if row.get("Head_Source") in AUTHORS:
@@ -240,7 +252,8 @@ def note(row: dict, names: dict[str, str]) -> str:
     else:
         parts = [f"{row['Form']} is Jambu’s own form"
                  + (f", in place of {old}" if row["Kind"] == "published" else "")
-                 + (f". It is {names[row['Language_ID']]}, because no other branch has the word" if is_branch(row) else "") + "."]
+                 + (f". It is {names[row['Language_ID']]}" + (", because no other branch has the word" if alone else "")
+                    if is_branch(row) else "") + "."]
         if reason.startswith(OLD_LOAN):
             source, _, reason = reason.removeprefix(OLD_LOAN).partition(". ")
             parts.append(f"It is an old loan: {source}.")
@@ -290,7 +303,9 @@ def entry_rows(family: Family) -> list[list[str]]:
 
 
 def text_rows(family: Family, names: dict[str, str]) -> list[list[str]]:
-    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names), family.source] for row in accepted(family)]
+    older = {word["Form_ID"] for word in words(family)}  # an entry among them is the form of a branch below an older one
+    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names, row["ID"] not in older), family.source]
+            for row in accepted(family)]
     return [["Form_ID", "Position", "Kind", "Format", "Content", "Source"], *rows] if rows else []
 
 
@@ -316,32 +331,47 @@ sources:
 def link_rows(family: Family, names: dict[str, str]) -> list[dict]:
     """The sidecar rows, without the sidecar that they belong to."""
     listed_forms = {row["ID"]: row for row in proposals(family)}
+    waiting = {key for key, row in listed_forms.items() if row["Kind"] == "new" and row["Decision"] != "accepted"}
+
+    def address(key: str) -> str:
+        """An entry goes by its own ID until its first build gives it a permanent one, here and in the sidecar."""
+        return entries()[key]["Form_ID"] if key in entries() else key
+
     rows = []
     for word in words(family):
-        proposal = listed_forms.get(word["ID"])
-        if proposal and proposal["Kind"] == "new" and proposal["Decision"] != "accepted":
+        if waiting & {word["ID"], word["Form_ID"]}:
             continue
-        how = "" if word["Fit"] == "regular" else f", {word['Fit']}"
-        form = (proposal or {}).get("Form") or "the headword"
-        # a new set goes by its own ID until the first build gives its entry a permanent one, here and in the sidecar
-        entry = entries().get(word["ID"]) if proposal and proposal["Kind"] == "new" else entries()[word["ID"]]
+        form = listed_forms.get(word["ID"], {}).get("Form") or "the headword"
+        affix, irregular, difference = word["Fit"].partition("irregular")
+        how = "" if affix in ("", "regular") else f", {affix.rstrip(', ')}"
+        if irregular:
+            how = f"belongs to {form}{how}, but the sound laws give another outcome{difference}"
+        elif affix.startswith("because "):
+            how = f"belongs to {form}{how}"
+        else:
+            how = f"is what the sound laws make of {form}{how}"
+        name = word.get("Variety") or names.get(word["Language_ID"], word["Language_ID"])
         rows.append({
-            "Form_ID": word["Form_ID"],
-            "Etymon_ID": entry["Form_ID"] if entry else word["ID"],
+            "Form_ID": address(word["Form_ID"]), "Etymon_ID": address(word["ID"]),
             "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": family.source,
-            "Notes": f"{family.mark}{names.get(word['Language_ID'], word['Language_ID'])} {word['Form']} is what the "
-                     f"sound laws make of {form}{how}", "Pos": "",
+            "Notes": f"{family.mark}{name} {word['Form']} {how}", "Pos": "",
         })
     return rows
 
 
 def respelling_rows(family: Family) -> list[dict]:
+    """The entries that an earlier build made under another headword.  A new one gets its address under the accepted form."""
     if family.numbered or family.dialects:
         return []
-    return [{"Form_ID": entries()[row["ID"]]["Form_ID"], "Original": row["Form"],
-             "Reason": f"{family.mark}own reconstruction in place of the "
-                      f"{'published form' if row['Kind'] == 'published' else 'cited word'} {row['Head']}"}
-            for row in accepted(family) if row["Kind"] != "new"]
+    respelled, rows = {row["Form_ID"] for row in read(RESPELLINGS)}, []
+    for row in accepted(family):
+        entry = entries().get(row["ID"])
+        if row["Kind"] == "new" or not entry or (entry["Original"] == row["Form"] and entry["Form_ID"] not in respelled):
+            continue
+        rows.append({"Form_ID": entry["Form_ID"], "Original": row["Form"],
+                     "Reason": f"{family.mark}own reconstruction in place of the "
+                               f"{'published form' if row['Kind'] == 'published' else 'cited word'} {row['Head']}"})
+    return rows
 
 
 def csv_text(rows: list[list[str]]) -> str:
@@ -444,9 +474,10 @@ def check(files: bool = True) -> list[str]:
             elif heads[row["ID"]] not in (row.get("Head", ""), row["Form"]):
                 problems.append(f"{where}: the entry is headed by {heads[row['ID']]}, not by {row['Head']}")
             for column in LANGUAGE_COLUMNS:
-                if unknown := set((row.get(column) or "").split()) - set(family.dialects or names):
+                if unknown := set((row.get(column) or "").split()) - set(family.dialects or [*names, *family.varieties]):
                     problems.append(f"{where}: unknown language {' '.join(sorted(unknown))}")
         known = {row["ID"] for row in table} | set(heads)
+        own = {row["ID"]: row for row in table if row["Kind"] == "new"}  # the form of a branch can hang on an older entry
         seen = Counter(word["Form_ID"] for word in words(family))
         for word in words(family):
             where = f"{family.name}: {word['Form_ID']} ({word['Language_ID']} {word['Form']})"
@@ -454,8 +485,10 @@ def check(files: bool = True) -> list[str]:
                 problems.append(f"{where}: under more than one entry")
             if word["ID"] not in known:
                 problems.append(f"{where}: no entry {word['ID']}")
-            if registry().get(word["Form_ID"], {}).get("Language_ID") != word["Language_ID"]:
+            if own.get(word["Form_ID"], registry().get(word["Form_ID"], {})).get("Language_ID") != word["Language_ID"]:
                 problems.append(f"{where}: no such word")
+            if word.get("Variety") and word["Variety"] not in family.varieties:
+                problems.append(f"{where}: unknown variety {word['Variety']}")
         if files and not problems:
             for path, text in source_files(family, names).items():
                 if (path.read_text(encoding="utf-8") if path.exists() else None) != text:
