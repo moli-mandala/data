@@ -59,6 +59,8 @@ DOUBTED = {                                                      # rule of a lin
     "Tbh. of": "tadbhava of", "fr.": "from", "P. p. of": "participle of", '"="': "equals", '"=" a compound': "equals",
 }  # fmt: skip
 PARTICIPLES = {"relative": ("relative participle", "relative participle"), "": ("past participle", "pp")}
+# Evidence of a link that leads to no Sanskrit word: Turner's reconstructions, and words that came through a language of today
+NOT_SANSKRIT = re.compile(r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Portuguese|English)\b")
 
 # How the second member of a compound can differ from the word alone: ಗಲ್ಲು stands for ಕಲ್ಲು, ಯೆಣ್ಣೆ for ಎಣ್ಣೆ.
 SANDHI = {"ಗ": "ಕ", "ಜ": "ಚಸ", "ಡ": "ಟ", "ದ": "ತ", "ಬ": "ಪ", "ವ": "ಪಬಮ"}
@@ -229,9 +231,10 @@ class Rows:
 
     @staticmethod
     def _names_sanskrit(word: Word) -> bool:
-        """A Tadbhava, or a loan from a word that Turner found in a text: his headwords with an asterisk are not Sanskrit."""
+        """A Tadbhava, or a loan from a word that Turner found in a text: his headwords with an asterisk are not Sanskrit, and
+        a word whose evidence begins with a language of today came through that language."""
         linked = bool(word.link and word.link[0] in ("borrowed", "dedr"))
-        return bool(word.tadbhava_of or word.is_tadbhava or linked and not word.reasons[-1][1].startswith("*"))
+        return bool(word.tadbhava_of or word.is_tadbhava or linked and not NOT_SANSKRIT.match(word.reasons[-1][1]))
 
     def _is_doubtful(self, word: Word) -> bool:
         """Whether the book puts a question mark or "probably" to the relation that became the word's link, or links.tsv

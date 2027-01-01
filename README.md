@@ -2126,11 +2126,12 @@ page images. About 2,700 repairs are listed in the package. The quotations from 
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,552 words stand under an entry of DEDR and 302 under a loan
-set of DBIA or DEDR's appendix. 9,492 are linked as loans to an Indo-Aryan headword, nearly always of CDIAL; a Tadbhava takes
-the link of the Sanskrit word that Kittel names. Compounds are linked to their members, and other spellings to the word that
-has the origin. 76% of the native entries reach an older word in this way, and 27% of the others, most of which are learned
-Sanskrit words that Turner does not have. Two dialects are new, Mangalore and the Bēḍas of Dharwar.
+and Turner, so the links to their dictionaries are Jambu's own. 6,556 words stand under an entry of DEDR and 301 under a loan
+set of DBIA or DEDR's appendix. 10,017 are linked as loans to an Indo-Aryan headword, nearly always of CDIAL; a Tadbhava takes
+the link of the Sanskrit word that Kittel names, and a word that came through Marathi or Hindustani goes to the source of that
+word. Compounds are linked to their members, and other spellings to the word that has the origin. 76% of the native entries
+reach an older word in this way, and 29% of the others, most of which are learned Sanskrit words that Turner does not have.
+Two dialects are new, Mangalore and the Bēḍas of Dharwar.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
 [package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the

@@ -32,7 +32,7 @@ pages for a rebuild.
 - **Page and column.** `layout.tsv.gz` has the printed page and the column on which an entry begins. DSAL files an entry on
   the page on which it ends, so its page is higher for 646 entries.
 - **"="** lists the forms of one word, but between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one only if their sounds agree (`is_same_word` in `model.py`; `same.tsv` and `apart.tsv` hold 476
+  joins are taken as one only if their sounds agree (`is_same_word` in `model.py`; `same.tsv` and `apart.tsv` hold 477
   pairs decided by hand). "= X, etc." points to the entry that has the full list, "= X No. 2" to a meaning of X.
 - **Homonyms** are numbered separately in large and in small type, and the revised edition renumbered some of them without
   changing the references. A reference is resolved by number, type, meaning and by what the other entry points back to.
@@ -57,9 +57,9 @@ pages for a rebuild.
 | `headwords.tsv` | by hand: 146 headwords that DSAL typed, or the book printed, wrongly |
 | `compounds.tsv` | by hand: 626 compounds with a wrong spelling or meaning, or that are no compounds |
 | `slips.tsv` | by hand: 308 typing errors in the English ("absencc") |
-| `same.tsv`, `apart.tsv`, `anchors.tsv` | by hand: words that are the same (218) or not (258), though "=" or their spelling joins or parts them, and words that hang on one entry of several (199) |
+| `same.tsv`, `apart.tsv`, `anchors.tsv` | by hand: words that are the same (219) or not (258), though "=" or their spelling joins or parts them, and words that hang on one entry of several (203) |
 | `members.tsv` | by hand: the entry behind the second member of a compound, 275 lines |
-| `links.tsv` | the link of 16,346 words to another work with the rule that gave it, and 117 refused by hand |
+| `links.tsv` | the link of 16,874 words to another work with the rule that gave it, and 117 refused by hand |
 | `abbreviations.tsv` | the book's abbreviations: texts, glossaries, languages, regions |
 | `audit.csv.gz` | a line for each entry, compound, spelling, form and reference, with what became of it |
 | `citations.csv.gz` | which text the book cites for each row |
@@ -96,10 +96,10 @@ they are remarks or proverbs.
   55 compounds) are mostly synonyms of its last sense, so they stay in `records.jsonl.gz` and are in no row.
 - `Notes` says what a form is ("past participle of ī 1"), regions that hold for some meanings only, and the additions of the
   revised edition.
-- `Tags`: `loanword` for small type, `loan:Sanskrit` for Tadbhavas and for words linked to a Sanskrit headword,
-  `alternate`, `derived`, `compound`, `pp` and the other forms, affixes, `tr` and `intr`, `colloquial`, `proper-noun`,
-  `reduplicated`. A word in small type that DEDR lists as Dravidian has no `loanword`; Kittel's own opinion stays in
-  `Etymology` (`jōḷa` 'millet', "Tadbhava of yavanāla", stands under DEDR 2896).
+- `Tags`: `loanword` for small type, `loan:Sanskrit` for Tadbhavas and for words linked to a Sanskrit headword, unless they
+  came through Marathi, Hindustani or another living language, `alternate`, `derived`, `compound`, `pp` and the other forms,
+  affixes, `tr` and `intr`, `colloquial`, `proper-noun`, `reduplicated`. A word in small type that DEDR lists as Dravidian has
+  no `loanword`; Kittel's own opinion stays in `Etymology` (`jōḷa` 'millet', "Tadbhava of yavanāla", stands under DEDR 2896).
 - **Links inside the book.** A row has at most one link. Its own origin goes first. Otherwise it hangs on the word that it is
   a spelling, participle or form of (`Variant_Of_Key`), or on the words that it is made from (`Derivation_Parent_Keys`).
   Of the words that "=" joins, the one with an origin is the base.
@@ -116,25 +116,26 @@ worked out word by word against Jambu's tables of 31 December 2026 and is instal
 
 | | rows |
 |---|---:|
-| under an entry of DEDR (`Parameter_ID` `d<n>`) | 6,552 |
-| under an article of *Dravidian Borrowings from Indo-Aryan* or DEDR's appendix of loans (`dbia<n>`, `da<n>`) | 302 |
-| borrowed from a headword of CDIAL (`Borrowed_From_Key` `id:<n>`) | 9,470 |
-| borrowed from a word that CDIAL lacks (`id:loan-dbia-<n>`, `id:loan-dedr-236`) | 22 |
-| other spelling or form of another row | 16,554 |
+| under an entry of DEDR (`Parameter_ID` `d<n>`) | 6,556 |
+| under an article of *Dravidian Borrowings from Indo-Aryan* or DEDR's appendix of loans (`dbia<n>`, `da<n>`) | 301 |
+| borrowed from a headword of CDIAL (`Borrowed_From_Key` `id:<n>`) | 9,868 |
+| borrowed from a word that CDIAL lacks (`id:loan-munda-<name>`, `id:loan-dbia-<n>`, `id:loan-dedr-<n>`) | 149 |
+| other spelling or form of another row | 16,555 |
 | formed from other rows | 25,075 |
-| none | 32,255 |
+| none | 31,726 |
 
-Through other rows, 14,032 of the 18,500 native entries (76%) and 12,289 of the 44,939 others (27%) reach an entry of DEDR,
-DBIA or CDIAL. The build turns the words under `dbia` and `da` into loans of the Indo-Aryan word behind the set.
+Through other rows, 14,053 of the 18,500 native entries (76%) and 13,084 of the 44,939 others (29%) reach an entry of DEDR,
+DBIA or CDIAL or the record of another loan source. The build turns the words under `dbia` and `da` into loans of the
+Indo-Aryan word behind the set.
 
-**Dravidian (6,552 words).**
+**Dravidian (6,556 words).**
 
 | rule | words |
 |---|---:|
 | DEDR lists the word with this spelling and meaning, and KEED prints the same number | 4,332 |
 | DEDR lists it, and KEED has no number or another one | 1,692 |
 | only KEED gives the number | 299 |
-| by hand | 229 |
+| by hand | 233 |
 
 - What DEDR lists goes before Kittel's opinion and before a division into parts.
 - DEDR writes `r` where Kittel has `r̤` before a consonant (`ārpu`, Kittel `ār̤pu`), so words were also compared without that
@@ -143,19 +144,20 @@ DBIA or CDIAL. The build turns the words under `dbia` and `da` into loans of the
 - KEED prints a wrong number in some 30 places (782 `iṭṭi` as 780, 5320 `battu` 'to dry up' as 5520). A word that DEDR lists
   went by DEDR.
 
-**Loans from Indo-Aryan (9,492 words).** A loan is linked to the headword of CDIAL from which it ultimately comes, whichever
+**Loans from Indo-Aryan (10,017 words).** A loan is linked to the headword of CDIAL from which it ultimately comes, whichever
 language passed it on.
 
 | rule | words |
 |---|---:|
 | the Sanskrit source that KEED prints for the word, and CDIAL has it with this meaning | 1,872 |
 | the link of the same word in KEED ([its sidecar](../../etymologies/20260912-keed.csv)) | 1,169 |
-| the same spelling and meaning as a headword of CDIAL | 2,450 |
+| the same spelling and meaning as a headword of CDIAL | 2,451 |
 | the same as a second headword that Turner names inside an article | 582 |
 | the spelling of a headword that has no meaning in the table; its descendants have the meaning | 327 |
 | a Tadbhava takes the link of the Sanskrit word that Kittel names | 1,533 |
-| by hand | 1,537 |
-| a source that CDIAL lacks (the records of `dravidian-loan-donors`) | 22 |
+| the Marathi or Hindustani word that Kittel names, and CDIAL has it | 304 |
+| by hand | 1,630 |
+| a source that CDIAL lacks (the records of `munda-loan-donors` and `dravidian-loan-donors`) | 149 |
 
 - Endings differ in a regular way: Sanskrit *-ā* is Kannada `-e`, *-ī* is `-i`, and *-in*, *-r̥*, *-an* have their stem or their
   nominative. The meaning has to agree too.
@@ -163,6 +165,12 @@ language passed it on.
 - By hand: another stem or gender of the same word, an added *-ka* that does not change the meaning, homonyms, and words
   whose meaning the two books put differently. Agent nouns, abstract nouns, participles, gerundives and derivatives with
   vr̥ddhi are **not** linked to the simpler word that Turner has.
+- **Words that came through a living language** (579, with those under DBIA). `Evidence` begins with that language and the word
+  that Kannada took over: `aṭhara` '18' has "Marathi aṭharā, from aṣṭā́daśa". These rows have no `loan:Sanskrit`. A Marathi or
+  Hindi word that is only derived from one of Turner's was accepted if he lists the derived form too, or if KEED has the link.
+  Persian, Arabic, Portuguese and English words lead to the record that Jambu has of them in another loan source (`sipāyi`
+  'soldier' to Hindi *sipāhī*). Kittel puts a word of a living language beside 2,993 loans, and 1,331 of them have a link.
+  The rest are mostly Persian and Arabic words without such a record, and Marathi words that Turner does not list.
 - 117 words that look like an entry of another work and are none were refused by hand. They have a line without a target.
 - The meanings of a homonym decide. Where a word has the meanings of two homonyms, it goes to the one of its first meaning. If
   KEED links the same word to another one whose meaning Kittel gives too, that link stays (`kuṣṭha` 'the plant Costus; leprosy'
@@ -172,8 +180,8 @@ language passed it on.
 - 155 rows are tagged `uncertain`, 72 of them with a link to another work: Kittel himself doubts the link ("perhaps", a
   question mark), or the link of the same word in KEED is unsure.
 
-Words from Marathi, Hindustani, Persian, Arabic, Portuguese and English have no link, and neither do the many Sanskrit
-compounds and derivatives that Turner does not list. A missing link is not a statement that a word has no origin.
+The many Sanskrit compounds and derivatives that Turner does not list have no link either. A missing link is not a statement
+that a word has no origin.
 
 ## Texts
 

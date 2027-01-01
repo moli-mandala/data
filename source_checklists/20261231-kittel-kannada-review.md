@@ -34,13 +34,13 @@ entry of their own.
 
 | links | rows |
 |---|---:|
-| under an entry of DEDR | 6,552 |
-| under a loan set of DBIA or of DEDR's appendix | 302 |
-| borrowed from a headword of CDIAL | 9,470 |
-| borrowed from an Indo-Aryan word that CDIAL lacks | 22 |
-| other spelling or form of another row | 16,554 |
+| under an entry of DEDR | 6,556 |
+| under a loan set of DBIA or of DEDR's appendix | 301 |
+| borrowed from a headword of CDIAL | 9,868 |
+| borrowed from a word that CDIAL lacks | 149 |
+| other spelling or form of another row | 16,555 |
 | formed from other rows | 25,075 |
-| none | 32,255 |
+| none | 31,726 |
 
 ## Decisions to review
 
@@ -51,12 +51,17 @@ entry of their own.
   before his opinion: `jōḷa` 'millet' stands under DEDR 2896 although he calls it a Tadbhava of *yavanāla*. His opinion stays in
   `Etymology`, and such words have no `loanword`.
 - **One link in each row.** A word's own origin goes first. Otherwise it hangs on the word that it is a spelling or form of, or
-  on the words that it is made from. So 76% of the native entries reach an older word, and 27% of the others.
+  on the words that it is made from. So 76% of the native entries reach an older word, and 29% of the others.
 - **"=" does not always mean the same word.** Between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one if their sounds agree; 476 pairs were decided by hand.
+  joins are taken as one if their sounds agree; 477 pairs were decided by hand.
 - **Loans go to Turner's headword,** whichever language passed them on, as in data PR 49. Verbs in `-isu` go to the Sanskrit
   verb where he has it. Agent nouns, abstract nouns, participles, gerundives and derivatives with vr̥ddhi are not linked to the
   simpler word that he has instead.
+- **Words that came through Marathi or Hindustani** go to Turner's headword too, if he has the word that Kittel names:
+  `aṭhara` '18', from Marathi *aṭharā*, is under 946 *aṣṭā́daśa*. Persian, Arabic and English words lead to the record that Jambu
+  has of them in another loan source, such as Hindi *sipāhī* for `sipāyi` 'soldier'. Such rows have no `loan:Sanskrit`, and the
+  column `Evidence` of `links.tsv` begins with the word that Kannada took over. 528 links were added on 2027-01-01 in this way
+  and by reading once more the words that had none.
 - **Homonyms go by their meaning.** Turner has several entries for many Sanskrit words, so a Tadbhava does not always take the
   link of the word that Kittel names: `karaga` 'water-jar' is under 2781 'water vessel', its source `karaka` under 2782 'hail'.
   A word with the meanings of two homonyms goes to the one of its first meaning, unless KEED's link to the other one fits too.
@@ -141,5 +146,6 @@ book that the repository does not have. The corrected version passes its own tes
 - The compiled tables in `cldf/`, the generated checklist, `source_checklists/manifest.json` and `cldf/references.csv` are left to
   the next rebuild. Only the hand-edited `dialects.csv` and `sources.bib` are changed.
 - The browser database was not refreshed (gate 13); that belongs to the rebuild too.
-- Words from Marathi, Hindustani, Persian, Arabic, Portuguese and English have a loan tag and no link, and so do the many Sanskrit
-  compounds and derivatives that Turner does not list.
+- Some 1,660 words beside which Kittel puts a word of Marathi, Hindustani or another living language have a loan tag and no link,
+  because no word was found for them in Turner or among the records of Jambu's other loan sources. The same holds for the many
+  Sanskrit compounds and derivatives that Turner does not list.
