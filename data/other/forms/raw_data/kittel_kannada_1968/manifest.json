@@ -1,0 +1,132 @@
+{
+  "source_id": "kittel1968",
+  "bibliography": "Kittel, Ferdinand. 1968-1971. Kittel's Kannada-English Dictionary, revised and enlarged by M. Mariappa Bhat. 4 volumes. Madras: University of Madras.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/kittel/",
+    "pages": 1781,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/kittel_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "463120173a917bbc4b2e798a8f208363d4de19f8bf5984ae948364a0d7588575",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "DSAL's images of the printed pages"
+  },
+  "scope": {
+    "included": "the whole dictionary (63,439 headwords on DSAL)",
+    "excluded": [
+      "the prefaces, the table of transliteration and the list of abbreviations",
+      "the quotations from literature; which text is quoted for a word is in citations.csv.gz",
+      "proverbs, sentences and compounds without a meaning: audit only"
+    ]
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-kittel-kannada.csv",
+    "audit": "data/other/forms/raw_data/kittel_kannada_1968/audit.csv.gz",
+    "citations": "data/other/forms/raw_data/kittel_kannada_1968/citations.csv.gz",
+    "sample": "data/other/forms/raw_data/kittel_kannada_1968/sample.csv"
+  },
+  "counts": {
+    "entries": 63439,
+    "entries_by_type": {
+      "loan": 44939,
+      "native": 18500
+    },
+    "entries_added_in_the_revised_edition": 1262,
+    "rows": 90230,
+    "rows_by_kind": {
+      "entry": 63419,
+      "compound": 23749,
+      "other spelling": 1858,
+      "inflected form": 945,
+      "form with a meaning of its own": 259
+    },
+    "rows_by_link": {
+      "none": 32255,
+      "formed from other rows": 25075,
+      "other spelling or form of another row": 16554,
+      "borrowed from a headword of CDIAL": 9470,
+      "under an entry of DEDR": 6552,
+      "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 302,
+      "borrowed from a word that CDIAL lacks": 22
+    },
+    "links_to_other_works": 16346,
+    "links_refused_by_hand": 117,
+    "rows_without_a_meaning": 699,
+    "compounds_without_a_row": {
+      "no meaning": 2671,
+      "a sentence": 503,
+      "an entry of its own": 170,
+      "corrected by hand": 100
+    },
+    "audit_lines": 126150,
+    "citations": 89623
+  },
+  "seeded_samples": [
+    {
+      "seed": "kittel-kannada-r1",
+      "size": 20,
+      "material_errors": 1,
+      "errors": [
+        "a hyphen printed apart from the ending of a compound"
+      ]
+    },
+    {
+      "seed": "kittel-kannada-r2",
+      "size": 20,
+      "material_errors": 1,
+      "errors": [
+        "a synonym taken for another spelling of the word"
+      ]
+    },
+    {
+      "seed": "kittel-kannada-r3",
+      "size": 20,
+      "material_errors": 2,
+      "errors": [
+        "the wrong second member of a compound",
+        "a reference to two homonyms (\"= X 1 & 2\") left without a link"
+      ]
+    },
+    {
+      "seed": "kittel-kannada-r4",
+      "size": 20,
+      "material_errors": 2,
+      "errors": [
+        "an explanation lost behind a grammatical label",
+        "the object of a verb left out of its meaning"
+      ]
+    },
+    {
+      "seed": "kittel-kannada-r5",
+      "size": 20,
+      "material_errors": 0,
+      "errors": []
+    },
+    {
+      "seed": "kittel-kannada-r6",
+      "size": 40,
+      "material_errors": 1,
+      "errors": [
+        "the ending of a compound taken for its second member"
+      ]
+    },
+    {
+      "seed": "kittel-kannada-r7",
+      "size": 20,
+      "material_errors": 1,
+      "errors": [
+        "a word listed in DEDR under another spelling of its r left without a link"
+      ]
+    },
+    {
+      "seed": "kittel-kannada-r8",
+      "size": 20,
+      "material_errors": 0,
+      "errors": []
+    }
+  ]
+}

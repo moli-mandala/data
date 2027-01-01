@@ -2,6 +2,8 @@ import csv
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 from burushaski_comparisons import (
     COMPARISON_FIELDS,
     append_comparisons,
@@ -88,6 +90,34 @@ def test_projection_traces_indirect_cdial_path_without_retaining_cross_family_si
     assert (bur[11], bur[13], bur[15], bur[16]) == (proto[0][0], "reflex", "", "")
 
 
+def test_an_accepted_form_heads_the_entry_of_a_comparison():
+    def rows():
+        return [
+            unified_row("3138", "Indo-Aryan", "kā́sā", "cough"),
+            unified_row("hunza", "Bur", "qʰus", "cough", "3138", "berger", "reflex"),
+            unified_row("yasin", "Bur", "xos", "cough", "", "berger", "variant", "hunza"),
+        ]
+
+    clades = {"Bur": "Burushaski", "PBr": "Burushaski", "Indo-Aryan": "OIA"}
+    keys = {"berger-1": "hunza", "berger-1:yasin": "yasin"}
+    plain, _, _, _ = project_claims(rows(), clades, keys, {"OIA"})
+    accepted = {
+        "Set_ID": plain[0][0].removeprefix("pbsk-"), "Proto_Form": "*qʰús", "Evidence_Keys": "berger-1|berger-1:yasin",
+        "Tags": "jambu-reconstruction loanword", "Source": "jambu2026burushaski",
+    }
+    other = {"Set_ID": "berger-2", "Proto_Form": "*áḍa", "Evidence_Keys": "berger-2|berger-2:yasin"}
+    words = rows()
+    proto, _, comparisons, _ = project_claims(words, clades, keys, {"OIA"}, catalog=[accepted, other])
+    assert [row[0] for row in proto] == [plain[0][0]] and len(comparisons) == 1
+    form, original, tags, source, note = (proto[0][index] for index in (2, 6, 9, 10, 12))
+    assert (form, original, tags, source) == ("*qʰús", "*qʰús", accepted["Tags"], accepted["Source"])
+    assert "No reconstruction is proposed" in plain[0][12] and "No reconstruction is proposed" not in note
+    # both words hang on the entry, as in any other set with a form, and the Yasin one no longer on that of Hunza
+    assert [(row[11], row[13], row[15]) for row in words[1:]] == [(proto[0][0], "reflex", "")] * 2
+    with pytest.raises(ValueError, match="without an entry for their comparison: .*ia-1-gone"):
+        project_claims(rows(), clades, keys, {"OIA"}, catalog=[accepted | {"Set_ID": "ia-1-gone"}])
+
+
 def test_append_comparisons_replaces_only_prior_burushaski_projection(tmp_path):
     path = tmp_path / "comparisons.csv"
     retained = {
@@ -130,10 +160,12 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
     projected = {
         form_id for form_id, row in forms.items()
         if row["Language_ID"] == "PBr"
-        and "No reconstruction is proposed" in row["Etymology"]
+        and "The CDIAL link is retained as a cross-family comparison" in row["Etymology"]
     }
     assert len(projected) == len({row["Proto_Burushaski_ID"] for row in audit})
-    assert all(not forms[form_id]["Form"] and not forms[form_id]["Original"] for form_id in projected)
+    assert all("jambu-reconstruction" in forms[form_id]["Tags"].split()
+               if forms[form_id]["Form"] or forms[form_id]["Original"]
+               else "No reconstruction is proposed" in forms[form_id]["Etymology"] for form_id in projected)
     rank1 = {
         edge["Child_ID"]: edge["Parent_ID"]
         for edge in edges
@@ -155,9 +187,11 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
     )
     # Each claim's word hangs on its placeholder. Dialect variants nested beneath such a word
     # inherit the grouping edge but do not independently assert the cross-family comparison.
+    # An entry with an accepted form also has the other words that the form rests on.
     direct = {child for child, parent in rank1.items() if parent in projected}
     assert all(forms[child]["Language_ID"] == "Bur" for child in direct)
-    assert len(direct) <= len(audit) <= compiled_descendants
+    claimed = {child for child in direct if not forms[rank1[child]]["Form"]}
+    assert len(claimed) <= len(audit) <= compiled_descendants
     assert {item for row in audit for item in row["Comparison_IDs"].split("|")} == {
         row["ID"] for row in comparisons
     }
@@ -182,7 +216,8 @@ def test_relationship_audit_and_review_sample_are_complete():
 
     # The build writes this audit. It grows with every Burushaski word that CDIAL or Berger gains.
     # The new reading of Berger took 61 rows out, words that stood there twice, and added 44 sets.
-    assert len(audit) >= 611
+    # The new reading of CDIAL takes one more out: yom 'pair', which Turner names at 10493 only to reject it.
+    assert len(audit) >= 610
     assert len({row["Proto_Burushaski_ID"] for row in audit}) >= 414
     assert len({item for row in audit for item in row["Comparison_IDs"].split("|")}) >= 424
     assert sum(row["Claim_Source_Entry_ID"] != row["CDIAL_ID"] for row in audit) >= 13

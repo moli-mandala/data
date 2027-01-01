@@ -66,7 +66,35 @@ URL: [https://hdl\.handle\.net/10852/43094](https://hdl.handle.net/10852/43094)\
 kholosi,A2021,"Aryaman Arora and Ahmed Etebari\.
 *Kholosi Dictionary*\.
 Zenodo, 2021\.
-URL: [https://zenodo\.org/records/7901554](https://zenodo.org/records/7901554), [doi:10\.5281/zenodo\.7901554](https://doi.org/10.5281/zenodo.7901554)\.","Yes; complete printed dictionary pp. 1–10 and preface, plus separately attributed lexical CSV, translated examples, explicit morphology and an untranslated text from the author repository at commit 18b43f982efad92f35e4054561f2e0fc519f4eb7. 1135 source-stage rows preserve all 198 historical keys, with five independently reviewed erroneous ancestry assignments corrected. Source claims, printed-number conflicts and historical editorial alternatives are distinguished in the source audit",data/other/forms/20220913-kholosi.csv,Aryaman Arora,No,mixed
+URL: [https://zenodo\.org/records/7901554](https://zenodo.org/records/7901554), [doi:10\.5281/zenodo\.7901554](https://doi.org/10.5281/zenodo.7901554)\.","Yes: the printed dictionary, pp. 1–10, cited by page, and the fieldwork files of 2020 behind it, cited as lexicon.csv and sentences.csv with the row (author's repository at commit 18b43f982efad92f35e4054561f2e0fc519f4eb7). Each word is one row that also cites the other Kholosi sources; the sentences stand as examples under their words. Left out: a text of 17 lines without a translation",data/other/forms/raw_data/kholosi_2026/; data/other/forms/raw_data/kholosi_2021/upstream/; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,mixed
+living-kholosi2026,A2026,"Aryaman Arora\.
+Kholosi living dictionary\.
+2026\.
+Entries of 2023–2025 from one speaker from Kholos; labels name the entries that come from Anonby's and Nourzaei's work\. Public snapshot SHA\-256 45ac0518cd70ac0089bd84a5dadff1360b8a3594756f010b56b61ae3e6262847, last modified 2026\-10\-23\.
+URL: [https://livingdictionaries\.app/kholosi](https://livingdictionaries.app/kholosi) \(visited on 2026\-12\-31\)\.",All 564 entries and their 4 sentences,data/other/forms/raw_data/kholosi_2026/; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,mixed
+anonby2016kholosi,A2016,"Erik Anonby and Hassan Mohebbi Bahmani\.
+Shipwrecked and landlocked: Kholosi, an Indo\-Aryan language in south\-west Iran\.
+In Jila Ghomeshi, Carina Jahani, and Agnès Lenepveu\-Hotz, editors, *Further Topics in Iranian Linguistics: Proceedings of the 5th International Conference on Iranian Linguistics, Held in Bamberg on 24–26 August 2013*, number 58 in Cahiers de Studia Iranica, pages 13–36\.
+Association pour l'avancement des études iraniennes, Paris, 2016\.","Only the 77 words that later works quote from it, chiefly the tables in Wikipedia's article on Kholosi as read on 2026-12-31, so they have no page numbers. The article itself was not at hand",data/other/forms/raw_data/kholosi_2026/anonby-2016.csv; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,jambu
+nourzaei2020iranica,N2020,"Maryam Nourzaei, Hassan Mohebbi Bahmani, Mortaza Taheri\-Ardali, and Erik J\. Anonby\.
+KHOLOSI\.
+In *Encyclopædia Iranica*, volume XVI/5, pages 561–562\.
+Encyclopædia Iranica Foundation, 2020\.",The six words that are new against Anonby and Mohebbi Bahmani 2016,data/other/forms/raw_data/kholosi_2026/records.csv; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,jambu
+arora2021numerals,A2021a,"Aryaman Arora\.
+Kholosi\.
+Numeral Systems of the World's Languages, edited by Eugene S\. L\. Chan, Max Planck Institute for Evolutionary Anthropology, Leipzig, 2021\.
+Sent in on 7 and 11 January 2021\.
+URL: [https://lingweb\.eva\.mpg\.de/channumerals/Kholosi\.htm](https://lingweb.eva.mpg.de/channumerals/Kholosi.htm) \(visited on 2026\-12\-31\)\.",All 30 numerals: 1 to 29 and 100,data/other/forms/raw_data/kholosi_2026/numerals-2021.csv; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,jambu
+nourzaei2022kholosi,N2022,"Maryam Nourzaei\.
+Kholosi \(Kholos\)\.
+In Geoffrey Haig, Donald Stilo, Mahîr C\. Doğan, and Nils N\. Schiborr, editors, *WOWA: Word Order in Western Asia\. A spoken\-language\-based corpus for investigating areal effects in word order variation*\.
+University of Bamberg, Bamberg, 2022\.
+URL: [https://fd\-repo\.uni\-bamberg\.de/records/gyws0\-g4218](https://fd-repo.uni-bamberg.de/records/gyws0-g4218), [doi:10\.48564/unibafd\-gyws0\-g4218](https://doi.org/10.48564/unibafd-gyws0-g4218)\.","The words and forms that the other sources lack and one example sentence for each word that a sentence of up to 30 words shows. Left out: the Persian words of the stories, names, endings and words of unclear meaning",data/other/forms/raw_data/kholosi_2026/nourzaei-2022.csv; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,jambu
+nourzaei2024kholosi,N2024,"Maryam Nourzaei\.
+Kholosi\.
+In Geoffrey Haig, Mohammad Rasekh\-Mahand, Donald Stilo, Laurentia Schreiber, and Nils N\. Schiborr, editors, *Post\-predicate elements in the Western Asian Transition Zone: A corpus\-based approach to areal typology*, pages 175–195\.
+Language Science Press, Berlin, 2024\.
+[doi:10\.5281/zenodo\.14266341](https://doi.org/10.5281/zenodo.14266341)\.",The words and forms in its text and examples that are not from the two stories of 2022,data/other/forms/raw_data/kholosi_2026/records.csv; data/other/forms/20220913-kholosi.csv,Aryaman Arora and Anthropic Claude,No,jambu
 liljegren,L2019,"Henrik Liljegren\.
 Palula dictionary\.
 *Dictionaria*, pages 1&ndash;2700, 2019\.
@@ -121,7 +149,7 @@ Digital edition by Digital Dictionaries of South Asia \(University of Chicago\)\
 URL: [https://dsal\.uchicago\.edu/dictionaries/maniku/](https://dsal.uchicago.edu/dictionaries/maniku/)\.","The whole vocabulary, pp. 1--261: all 2,231 entries, with the dialect and spelling variants, other words, forms of 1194 and donor words that the entries name","261 DSAL pages fetched on 2026-12-31 (page addresses and SHA-256 checksums in manifest.json); importer, hand-kept decisions and audit: data/other/forms/raw_data/maniku_dhivehi_2000/; installed data/other/forms/20261231-maniku-dhivehi.csv. Links to CDIAL are Jambu's; their basis is recorded word by word in links.csv",Aryaman Arora and Anthropic Claude,No,mixed
 IndoLanguages,B2021,"Shashank Shenoy Basty\.
 Personal communication, 2021\.",Yes,data/other/forms/20220913-konkani.csv,Aryaman Arora,No,
-arora,A2021a,"Aryaman Arora\.
+arora,A2021b,"Aryaman Arora\.
 Personal communication, 2021\.",Yes,data/other/forms/20220913-thari.csv; data/other/forms/20230403-arora.csv,Aryaman Arora,No,
 strand,S1997—2021,"Richard F\. Strand\.
 Nuristân: hidden land of the hindu\-kush\.
@@ -657,7 +685,7 @@ A sociolinguistic profile of the bhils of northern dhule district\.
 SIL Electronic Survey Report 2013\-004, SIL International, Dallas, Texas, 2013\.
 The source's numeric lexical\-similarity labels are retained only in the audit and do not assert historical cognacy\. The later ESR 2015\-012 and ESR 2018\-011 republications were reconciled only after the 2013 manual package was frozen; differing publication transcriptions remain distinct evidence rather than overwriting the primary reading\. The report provides list labels and localities but no point coordinates, so new language and dialect rows intentionally leave latitude and longitude blank\.
 URL: [https://www\.sil\.org/resources/archives/52641](https://www.sil.org/resources/archives/52641)\.","Appendix C, printed pages 83--125: 2,497 manually verified lexical attestations from twelve target lists. Excludes the Toranmal Nahali comparison-control list (210 conceptual cells), twenty-one target cells printed blank, two ambiguous target cells, and all non-lexical report sections","Official SIL PDF acquired from the publisher archive; the PDF is not redistributed. Canonical 133-page PDF SHA-256 edeeeda98cb76624df1a0d70c765cc816ea463d75bc79ec20883c62e6fc1c482. Every one of the 2,730 Appendix C cells was transcribed or dispositioned manually from rendered page images; frozen manual chunks, the exhaustive staged audit, unresolved ledger, render manifest, profile inventory and post-freeze Noira/Bareli reconciliation are under data/other/forms/raw_data/sil_northern_dhule_bhils_2013; installed target rows are in data/other/forms/20260829-sil-northern-dhule-bhils.csv",Aryaman Arora and OpenAI Codex,No,none
-abraham-sako2021,A2021b,"Binny Abraham and Kara Sako\.
+abraham-sako2021,A2021c,"Binny Abraham and Kara Sako\.
 Tagin and puroik tribes of arunachal pradesh: a sociolinguistic survey\.
 *Journal of Language Survey Reports*, pages 1–83, 2021\.
 URL: [https://www\.sil\.org/system/files/reapdata/32/86/21/32862163327139405050656221738030995011/JLSR2021\\\_063\.pdf](https://www.sil.org/system/files/reapdata/32/86/21/32862163327139405050656221738030995011/JLSR2021\_063.pdf)\.",Yes,data/other/forms/20260813-tagin-puroik.csv,OpenAI Codex,No,
@@ -1039,12 +1067,12 @@ Munda lexical archive: sora lexical file \(source siglum dsso\)\.
 Electronic lexical archive, 2004\.
 Read from the reprint of the archive's ASCII files in IndianLexicon\.pdf \(5,111 pages, SHA\-256 b78a33a4c42f88852c299cabd3807c71a2014d6efd8051ff8c9ccedea99304f0\), because the archive's own site is offline\.
 URL: [https://lakshminarayanlenasia\.com/articles/IndianLexicon\.pdf](https://lakshminarayanlenasia.com/articles/IndianLexicon.pdf)\.","The whole file: 7,955 records, of which 5,233 give 6,000 rows, 2,353 are copies or repeats of a lexeme that stands elsewhere in it, and 369 have no usable gloss or are example sentences",data/other/forms/raw_data/munda_lexical_archive_2004/; data/other/forms/20261231-donegan-stampe-sora.csv,Aryaman Arora and Anthropic Claude,No,source
-living-gutob2026,A2026,"Gregory D\. S\. Anderson, Opino Gomango, and Bikram Jora\.
+living-gutob2026,A2026a,"Gregory D\. S\. Anderson, Opino Gomango, and Bikram Jora\.
 Gutob living dictionary\.
 2026\.
 Collected with the speakers Bondu Kirsani, Tankadhar Sisa, Kamla Sisa and Radha Kirsani of Koraput district; archived at PARADISEC as GA2\. Supported by National Science Foundation award 1500092\. Public snapshot SHA\-256 2f4618de5778ce86333f6fbff0f269e2c64cc1ffaad0aba1d99aff16b32f5e03, last modified 2026\-11\-03\.
 URL: [https://livingdictionaries\.app/gutob](https://livingdictionaries.app/gutob) \(visited on 2026\-12\-31\)\.","All words and phrases: 7,175 of 13,338 entries, 7,518 rows; 2,738 entries that repeat an earlier form and gloss are merged into it. Left out: 3,425 sentences and other whole clauses",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-gutob-living.csv,Aryaman Arora and Anthropic Claude,No,none
-living-gta2026,A2026a,"Gregory D\. S\. Anderson and Opino Gomango\.
+living-gta2026,A2026b,"Gregory D\. S\. Anderson and Opino Gomango\.
 Gtaʔ living dictionary\.
 2026\.
 Main consultant Budra Raspeda; archived at PARADISEC as GA1\. Supported by National Endowment for the Humanities grant PD 50025\-13\. Public snapshot SHA\-256 207e18efde3738967d6b5390f282e1c0482737c9afaf2f1e0fda52487a7858cf, last modified 2026\-10\-23\.
@@ -1054,7 +1082,7 @@ Remo living dictionary\.
 2026\.
 The dictionary page names no compiler\. Transcribers named in the entries: Andrew Cheng, Cameron French and JBP\. Public snapshot SHA\-256 7702654fedc73bbd2862e558e2c79b5437b8855bc8072a03dbfa946e337db2d8, last modified 2026\-10\-23\.
 URL: [https://livingdictionaries\.app/remo](https://livingdictionaries.app/remo) \(visited on 2026\-12\-31\)\.","All words and phrases: 946 of 5,138 entries, 950 rows; 7 entries that repeat an earlier form and gloss are merged into it. Left out: 1,381 sentences and other whole clauses, 6 entries without a gloss and 2,798 entries copied from Bhattacharya 1968, which Jambu has from its own source",data/other/forms/raw_data/munda_living_2026/; data/other/forms/20261231-remo-living.csv,Aryaman Arora and Anthropic Claude,No,source
-living-ho2026,A2026b,"Gregory D\. S\. Anderson, K\. David Harrison, and Anna Pucilowski\.
+living-ho2026,A2026c,"Gregory D\. S\. Anderson, K\. David Harrison, and Anna Pucilowski\.
 Ho living dictionary\.
 2026\.
 Begun in 2003, online since 2010\. Ganesh Birua put the headwords into Warang Chiti in 2023\. Public snapshot SHA\-256 f5939af784b8856749088af02c11638b57acb297bd8185ef8c20c211a58e04f1, last modified 2026\-10\-23\.
@@ -1630,7 +1658,7 @@ A sociolinguistic profile of Korwa and Kodaku tribes in Chhattisgarh and Jharkha
 Technical Report 2022\-014, SIL International, 2022\.
 Fieldwork 2004–2005\. Source\-specific language and locality identities remain separate from speakers and test audiences\. The Standard Sadri Brave Hunter text is reported from Abraham 1995 Appendix C\-11, not independently collated\. Birjia remains distinct from Birhor/Asuri/Korwa\. Literal additions preserve field\-transcription distinctions without inferred phonemic analysis; the legacy profile remains separate\. New literal evidence uses the embedded text layer and original\-page review; older OCR was a comparison aid, not installed transcription\. Qualified introductory word\-origin claims remain attributed commentary, not historical edges\. Source conflicts and uncertain alignments are explicitly recorded\.
 URL: [https://www\.sil\.org/resources/publications/entry/94564](https://www.sil.org/resources/publications/entry/94564)\.","Whole-report coverage: 6,864 rows comprising 4,459 repaired legacy Korwa/Kodaku rows and 2,405 additions from six language bases. All 25 Appendix B.5 lists, four Appendix C texts and outside lexical evidence are accounted for. Tanmai identity conflicts, 66 internal text-alignment spans, 20 outside language-attribution holds, documentary material, blank responses and two undefined site codes remain explicitly audited; their evidence is not silently discarded","Pinned SIL PDF SHA-256 a8efbe88405e27024a7a6ec786cd6fde3e382f0eaf0d0081197d3880ed97eb0c; 115 physical pages, recovered from the archived publisher PDF. The original PDF is not redistributed. Source evidence, reviewed transcriptions, per-record decisions and reproducible preparation scripts are under data/other/forms/raw\_data/sil\_korwa\_kodaku\_2022/whole-recovery. Source CSVs: data/other/forms/20260828-sil-korwa-kodaku.csv and data/other/forms/20260927-behera-whole-additions.csv. Whole-source audit: data/other/forms/raw\_data/sil\_korwa\_kodaku\_2022/whole-source-audit.jsonl",OpenAI Codex,No,source
-abraham-daimary2021amrikarbi,A2021c,"Binny Abraham and Pronay Daimary\.
+abraham-daimary2021amrikarbi,A2021d,"Binny Abraham and Pronay Daimary\.
 A sociolinguistic study of amri karbi \[ajz\] in northeast india\.
 Technical Report 2021\-050, SIL International, 2021\.
 Amri Karbi and Karbi are registered as separate base languages following the report's classification and low inter\-list lexical\-similarity results\. Similarity\-group numbers remain notes and are not treated as historical cognacy\. One excluded Assamese control response faithfully retains two source\-printed question marks; no transcription is unresolved or illegible\. The report names localities but supplies no defensible collection coordinates\.
@@ -1675,7 +1703,7 @@ Notes on kusunda grammar: a language isolate of nepal\.
 *Himalayan Linguistics Archive*, 3:1–182, 2006\.
 Slash\-separated pronunciations are linked as sound variants\. Listed finite and imperative forms are separate attestations linked within the printed headword group\. Nepali loans are source\-marked; no speaker forms are assigned to dialects because the appendix does not consistently identify speakers per entry\.
 URL: [https://escholarship\.org/uc/item/83v8d1wv](https://escholarship.org/uc/item/83v8d1wv)\.","Appendix A, printed and physical PDF pages 139--152: all 877 printed vocabulary entries, expanded to 1,387 separately addressable comma-, semicolon-, and slash-delimited attestations","Source PDF SHA-256 3fd0942e1ed860e3c6b27b3d4543ab9f83800aabd4199318173fe4e129198bb2; the PDF is not redistributed. Source-local importer, pinned Wiktionary revision 84645357 used only as a Unicode repair control for the broken STEDT font, complete audit and manifest are in data/other/forms/raw_data/watters_kusunda_2006; installed rows are data/other/forms/20260901-watters-kusunda.csv; profile conversion/kusunda-watters.txt",OpenAI Codex,No,none
-aaley2021kusundagipan,A2021d,"Uday Raj Aaley\.
+aaley2021kusundagipan,A2021e,"Uday Raj Aaley\.
 *Kusunda Gipan*\.
 Language Commission, Nepal, Kathmandu, 1 edition, 2021\.
 Printed Devanagari is preserved as Native\. Form is a deterministic graphemic romanization using the book's six\-vowel chart, with Devanagari अ interpreted as central schwa and आ as low a; it is not narrow IPA\. English glosses translate the retained Nepali source glosses\.","The complete final Kusunda--Nepali glossary on printed pages 48--50 / physical PDF pages 54--56: 160 table rows, yielding 161 distinct installed attestations after two slash groups are expanded and one exact duplicated five entry is retained in the audit only","Source PDF SHA-256 0b78336d6d7173c2ac18ab153fcda221fa0351cb708b42ad66c784c947b9bcd2; the PDF is not redistributed. Ruled-table extraction, frozen Preeti glyph and Unicode Devanagari ledger, source-local importer, complete audit and manifest are in data/other/forms/raw_data/aaley_kusunda_gipan_2021; installed rows are data/other/forms/20260901-aaley-kusunda-gipan.csv; profile conversion/kusunda-gipan.txt",OpenAI Codex,No,none
@@ -2714,7 +2742,7 @@ fawcett1888saora,F1888,"Frederick Fawcett\.
 On the saoras \(or savaras\), an aboriginal hill people of the eastern ghats of the madras presidency\.
 *Journal of the Anthropological Society of Bombay*, 1\(4\):206–272, 1888\.
 URL: [https://books\.google\.com/books?id=\-Y84AAAAMAAJ\\&amp;pg=PA206](https://books.google.com/books?id=-Y84AAAAMAAJ\&pg=PA206)\.","Complete article lexical evidence: weekday and personal-name table, kinship expressions, numerals, and explicitly named or glossed prose terms. Documentary labels and foreign controls remain in the source audit.","Primary page-image transcription, with independent source review. OCR was used only to locate passages, not as installed transcription input. Kinship tables were first written by an unnamed Uriya speaker knowing Saora and checked by Fawcett with an unnamed Saora speaker. Installed source: data/other/forms/20260927-fawcett-saora.csv. Source audit: data/other/forms/raw_data/fawcett_saora_1888/audit.jsonl",OpenAI Codex,No,none
-living-birhor2026,A2026c,"Gregory D\. S\. Anderson, Bikram Jora, and Sashi Kant Lakra\.
+living-birhor2026,A2026d,"Gregory D\. S\. Anderson, Bikram Jora, and Sashi Kant Lakra\.
 Birhor living dictionary\.
 2026\.
 Lexical fieldwork 2018–2021\. Snapshot includes subsequent ethnobotanical additions\. Not identical to the 2021 printed dictionary\. No media copied\. Reuse authorized by the user on 2026\-09\-27: living dictionary is allowed per sarva\. Conventional explanatory prose labels without secure target attribution remain documentary evidence\.
@@ -2756,7 +2784,7 @@ dewan_chakma2003chakma_first_lesson,ব2003,"বঙ্কিম চন্দ্�
 চাক্মা ভাষা শিক্ষার প্রথম পাঠ\.
 *সদরক*, 2003\.
 Article\-level identification from the adaptation credit in Niranjan Chakma \(2010\), printed p\. 5 \(PDF p\. 7\)\. That source jointly credits the two named authors and describes the magazine as published by SCERT Tripura Language Cell in 2003\. Original article not independently consulted; issue, volume and article pagination unspecified\. Niranjan describes adaptation and incorporation of principal portions, not a certified verbatim reprint\.",Auxiliary adaptation reference only; no independent lexical ingestion or original-article collation,data/other/forms/raw_data/niranjan_chakma_2010/grammar-bibliography-review/grammar-adaptation-reference-mapping-20260927.json,OpenAI Codex,No,none
-living-kera-mundari2026,A2026d,"Gregory D\. S\. Anderson\.
+living-kera-mundari2026,A2026e,"Gregory D\. S\. Anderson\.
 Keraɂ mundari living dictionary\.
 2026\.
 Public snapshot last modified 2026\-07\-23; 446 entries and 446 senses\. Compiler credited on the about page; speakers Kamlesh Tirkey and Magan Tirkey; technical assistance Anna Luisa Daigneault, Jacob Bowdoin and Diego Córdova Nieto\. About\-page description by Alex Mussomeli attributes its background to Kobayashi and Murmu \(2008\)\.

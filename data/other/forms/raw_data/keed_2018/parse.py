@@ -1,4 +1,5 @@
 import json,re,collections,csv,unicodedata
+from difflib import SequenceMatcher
 from pathlib import Path
 R=Path(__file__).parent
 ROOT=R.parents[4]
@@ -39,11 +40,60 @@ def settled_loan(e):
  own=re.sub(r'cf\..*|‰\s*Dr\..*','',e)
  if '?' in e or re.search(r'\bDr\.|/\s*Ka\.|\bD\d',own):return False
  return loan(e) or bool(re.search(r'(?<![A-Za-z\d])(?:D?A|T|C)\d|\bApp\.',own))
+# Slips of the font or the printer in remarks on loans, each with what is meant.
+MISPRINTS={
+ '‰H. bamboo haṃḍā?':'‰H. haṃḍā “bamboo”?','Eg. ‰Fr. crochet/Pt. croché':'Eg. crochet ‰Fr. crochet','Fr. Morocco':'Eg. Morocco',
+ 'H. bāpă “father” rē! intrj. = “good heavens”':'H. bāpă rē','H. lēnădēṉa':'H. lēnădēnă','H. nāśtā ‰nāšitā':'H. nāśtā ‰Pe. nāšitā',
+ 'M. kakară <?':'M. nikară <?','M. nō- ̃daṇī *T7223':'M. nō̃daṇī *T7223','M. rolling pin lāṭăṇī *T10916.3':'M. lāṭăṇī “rolling pin” *T10916.3',
+ 'Pe. ande:ša':'Pe. andēša','Sk. -in- Ar. -ī Pe. -ī':'Sk. -in-','Sk. dŔti-':'Sk. dr̥ti-','Sk. drum set dʰakkā-':'Sk. dʰakkā- “drum set”',
+ 'Sk. kasāī ‰Ar. qaṣṣāb':'H. kasāī ‰Ar. qaṣṣāb','Sk. kristānă < Pt. cristAo × musalămānă':'H. kristānă < Pt. cristão','‰Sk. kristān':'‰H. kristānă',
+ 'Sk. palmyra leaf box saṃpuṭaka-':'Sk. saṃpuṭaka- “palmyra leaf box”',
+ # The word itself is lost: only its meaning or a printing code is left.
+ 'Pe. bow':'Pe.','Sk. bfraiseout':'Sk.','Sk. shallow boiler <? M141':'Sk. <? M141','Sk. word created on the analogy to Dʰarmasiṃdʰu':'Sk.',
+}
+_LABEL=re.compile(r'\s*('+LANGUAGE+r'(?:\s*[.-]+\s*'+LANGUAGE+r')*)(?![^\W\d_])[.,]*\s*')
+_STEP=re.compile(r'\s*(?:‰|←(?!\{)|<)\s*')
+_NUMBER=r'\*?(?:App\.? ?|D?A|[DCTṭ]-?|M\.?) ?\d'
+# A number or "cf." that is printed without a blank after the word: "gāmāraT4371", "dukūlacf. Ka. dugula".
+_JOINED=re.compile(r'(?:(?<=[^\W\d_])|(?<=-)|(?<=[\u0300-\u036f]))(?=App\. ?\d|[DACTM]\d|cf\.)')
+_END=re.compile(r'\s*(?:[(;×}\[]|←|\bcf\.|\b(?:onom|mim|intrj)\.|\bpl\. of\b|\b(?:Ka|Dr|Ta|Te|Ma|Tu)\.|'+_NUMBER+r'|\b\d)')
+_NEXT=re.compile(r'\s*[,/]\s*(?![^“]*”)|\s+(?='+LANGUAGE+r'\.(?:\s|$))')
+def _sounds(word):
+ """A word without length, aspiration and voice, to find the form that is most like the Kannada word."""
+ word=''.join(c for c in unicodedata.normalize('NFD',word) if c.isalpha() and c not in 'ʰʿʾ')
+ return word.translate(str.maketrans('gjdbvz','kctpps'))
+def loan_steps(e,like=''):
+ """The words that a remark on a loan names, each with its languages, its meaning and whether a question mark doubts it:
+ first the one that Kannada borrowed, then those it comes from in turn ("M. kʰātărī ‰Ar. ḫāṭir"). A step without a form
+ ("H. ‰Pe. xāṣdār") has ''. Where a step gives several forms, it is the one most like the Kannada word."""
+ e=MISPRINTS.get(e,e).replace('_z','z̠').replace('r̥’','r̥ʰ').replace('’','ʾ').replace('‘','ʿ')
+ steps=[];texts=_STEP.split(_JOINED.sub(' ',e))
+ for text in texts if texts[0].strip() else texts[1:]:
+  if not _LABEL.match(text):break
+  end=_END.search(re.sub(r'“[^”]*”',lambda m:'“'+'_'*(len(m[0])-2)+'”',text));own=text[:end.start()] if end else text
+  languages=[];choices=[];named=True
+  for part in _NEXT.split(own):
+   label=_LABEL.match(part)
+   if label:languages=([] if named else languages)+[label[1]];named=False;part=part[label.end():]
+   word,meaning=re.fullmatch(r'\s*([^“?]*)\??\s*(?:“([^”]*)”)?.*',part).groups()
+   word=re.sub(r'\s+',' ',word).strip()
+   if word.count('.')==1:word=word.strip('.')              # but "T.V."
+   # After the first form only single words count, not "or", "etc." and the like.
+   if word and (label or not choices or ' ' not in word and word!='etc'):choices.append((languages,word,meaning or ''));named=True
+  languages,word,meaning=max(choices,key=lambda c:SequenceMatcher(None,_sounds(like),_sounds(c[1])).ratio()) if choices else (languages,'','')
+  steps.append((re.findall(LANGUAGE,' '.join(languages)),word,meaning,'?' in (own if word else text) or bool(re.search(r'/\s*(?:Ka|Dr|Eg)\.',text))))
+ return steps
+def doubted(e):
+ """Whether a remark leaves open where the word comes from. For a loan that is only a doubt about the loan itself: "M. kʰaṇă <?"
+ and "H. ārtī < Sk. ārātrika-?" ask about the history of the Marathi and the Hindi word, "Sk. dʰūli-/Ka. D3283" and
+ "Sk. utsava- × Ka. ukku?" do not."""
+ steps=loan_steps(e) if loan(e) else []
+ return steps[0][3] or bool(re.search(r'/\s*(?:Ka|Dr)\.|×[^<‰]*\?',e)) if steps else '?' in e
 def split_records():
  out=[]
  import gzip
  for l in gzip.open(R/'trace-records.jsonl.gz','rt'):
-  r=json.loads(l);t=r['layout'].replace('್್','್')
+  r=json.loads(l);t=r['layout'].replace('್್','್').replace('ಋಉ','ಱು')          # ಕುಋಉಕ್ಕಿ, p. 247, is a misprint for ಕುಱುಕ್ಕಿ
   if r['key']=='keed2018:p698:c1:e22':t=out[-1]['raw']+'\n'+t
   for old,new in {'\ue895':'ē̃','\ue8ac':'ō̃','\ue84f':'ī̃','\ue859':'ū̃'}.items():t=t.replace(old,new)
   pieces=re.split(r'(\{SM\}.*?\{/SM\})',t,flags=re.S);depth=0;fixed=[]

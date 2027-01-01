@@ -14,6 +14,7 @@ import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import extract_tags
 from form_grammar import extract_gloss_tags
+from second_stems import split_second_stems
 from tamil_morphology import append_note, extract_tamil_verb_morphology
 from entry_text_sources import read_entry_text_sources
 from dravidian_loans import drop_replaced_comparisons, is_loan, move_texts, read_loan_sets
@@ -157,6 +158,7 @@ class Row:
         )
         self.source = row[7]
         self.variant_of = ""  # for a comma-listed alternate: the id of the first (main) form
+        self.drops_hyphens = False  # whether the conversion shows words without their final hyphen
         self.cognateset = '' if len(row) < 9 else row[8]
         # Optional tenth manual-import column: source-specific etymological analysis.
         self.etymology = '' if len(row) < 10 else row[9]
@@ -291,9 +293,6 @@ SCHMIDT_PROFILE_LANGUAGES = {"K", "kash", "pog", "sir"}
 SAUJI_SOURCE_KEY = "knobloch2020sauji"
 PERDER_SOURCE_KEY = "perder2013dameli"
 DOMARI_ALEPPO_SOURCE_KEY = "herin2012domari"
-KUSUNDA_SOURCE_KEY = "aaley-bodt2020kusunda"
-KUSUNDA_WATTERS_SOURCE_KEY = "watters2006kusunda"
-KUSUNDA_GIPAN_SOURCE_KEY = "aaley2021kusundagipan"
 
 # These profiles operate on source forms whose boundary marks, homonym numbers, and internal
 # punctuation are meaningful source data.  The legacy generic converter strips such characters
@@ -302,7 +301,7 @@ PRESERVE_SOURCE_PROFILE_INPUT = {
     "sheth-ddsa",
     "sil-ho", "sil-bhumij", "sil-dhurwa-2021",
     "zoller-2023",
-    "keed", "muduga",
+    "keed", "keed-hindi", "muduga",
     "kharia-living", "sdml", "bajjika", "ia-dravidian-ipa", "census-ipa", "census-dravidian", "census-ascii", "census-danuwar", "more-ascii", "more-himachal", "more-ipa", "selected-angika", "selected-majhi", "selected-koraga", "selected-orissa",
     "dadra-varli", "ghatage-western",
     "seligmann-vedda",
@@ -536,15 +535,6 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         is_merriam_reconstruction = row.source.split("[", 1)[0] == "merriam2026dravidiandb"
         if is_merriam_reconstruction and not row.form.startswith("*"):
             row.form = "*" + row.form
-        # Aaley & Bodt's released CLDF stores the two speakers and the authors'
-        # tentative ground form as parallel source lects.  The Jambu importer maps
-        # all three to the canonical Kusunda language, retaining the upstream lect
-        # in Entry_Key.  Add the conventional reconstruction asterisk only to the
-        # display layer; Original and Phonemic remain the exact released IPA.
-        is_kusunda_reconstruction = (
-            source_key == KUSUNDA_SOURCE_KEY
-            and row.entry_key.startswith("ProtoKusunda-")
-        )
         # Transcription profile and conversion flag come from the source's YAML settings
         # (source_meta.py; `<stem>.yaml` beside each source CSV): the citation key's rules are
         # tried first, then the input file's defaults. Conversion mechanics stay below.
@@ -859,6 +849,7 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 boundary_marks = "1234⁴5⁵67⁷,;."
                 if not conversion_rule.get("preserve_hyphens", False):
                     boundary_marks += "-"
+                row.drops_hyphens = "-" in boundary_marks
                 reformed = reformed.strip(boundary_marks)
                 reformed = convertors[row_ipa](reformed, column="IPA")
                 reformed = reformed.replace(" ", "").replace("#", " ")
@@ -869,9 +860,10 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 else:
                     row.form = reformed
                     stats["converted"] += 1
-
-            if is_kusunda_reconstruction and not row.form.startswith("*"):
-                row.form = "*" + row.form
+                if conversion_rule.get("convert_phonemic") and row.ipa:
+                    spoken = convertors[row_ipa](unicodedata.normalize("NFC", row.ipa), column="IPA")
+                    if "�" not in spoken:
+                        row.ipa = spoken.replace(" ", "").replace("#", " ")
 
             # add the result
             # Row holds only scalars; a shallow copy is equivalent and ~20x cheaper
@@ -888,14 +880,58 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
     return result + deferred_alternates, stats
 
 
+WORD_CLASSES = {
+    "noun", "verb", "adj", "adv", "pron", "num", "interj", "conj", "postp", "prep", "name",
+    "prefix", "suffix",
+}
+
+
+def meaning_key(gloss: str) -> str:
+    """A meaning without the punctuation and capitals in which two printings of it can differ."""
+    return re.sub(r"[\W_]+", " ", gloss.casefold()).strip()
+
+
 def source_entry_dedupe_key(row, meta):
-    """Respect source overrides before the owning input file's identity policy."""
+    """What a source's settings add to the key on which rows are folded into one word.
+
+    ``dedupe_by_entry_key`` keeps every record of the source apart.  ``dedupe_by_meaning`` folds
+    the records that repeat a word with the same meaning and word class, as a dictionary does
+    that prints a compound under each of its parts; records without a meaning stay apart.
+    The owning input file's identity policy applies where the citation has none of its own.
+    """
     citation = row.source.split(";", 1)[0].split("[", 1)[0]
-    keyed = meta.flag(
-        citation, "identity", "dedupe_by_entry_key",
-        meta.file_flag(getattr(row, "input_file", ""), "identity", "dedupe_by_entry_key", False),
-    )
-    return row.entry_key if keyed else ""
+
+    def policy(name):
+        return meta.flag(
+            citation, "identity", name,
+            meta.file_flag(getattr(row, "input_file", ""), "identity", name, False),
+        )
+
+    if policy("dedupe_by_meaning"):
+        meaning = meaning_key(row.gloss)
+        word_class = " ".join(sorted(WORD_CLASSES.intersection(row.tags.split())))
+        return f"meaning:{word_class}:{meaning}" if meaning else f"record:{row.entry_key or row.id}"
+    return row.entry_key if policy("dedupe_by_entry_key") else ""
+
+
+def redirect_folded_records(rows, folded):
+    """Point the graph columns of the remaining rows at the row that a folded record went into."""
+    by_key = {gone.entry_key: kept.entry_key for gone, kept in folded if gone.entry_key and kept.entry_key}
+    by_id = {gone.id: kept.id for gone, kept in folded}
+    for row in rows:
+        if row is None:
+            continue
+        row.variant_of_key = by_key.get(row.variant_of_key, row.variant_of_key)
+        row.borrowed_from_key = by_key.get(row.borrowed_from_key, row.borrowed_from_key)
+        row.variant_of = by_id.get(row.variant_of, row.variant_of)
+        if row.variant_of_key and row.variant_of_key == row.entry_key:
+            row.variant_of_key = ""
+        if row.variant_of == row.id:
+            row.variant_of = ""
+        parents = [by_key.get(key, key) for key in row.derivation_parent_keys.split("|")]
+        row.derivation_parent_keys = "|".join(
+            dict.fromkeys(key for key in parents if key and key != row.entry_key)
+        )
 
 
 def merge_attestation_tags(retained, duplicate):
@@ -943,6 +979,7 @@ def main():
 
     # clean up duplicates in results
     cleaned = {}
+    folded = []  # (record, the row that it went into) for sources that fold by meaning
     for i, row in enumerate(tqdm(results)):
         # SSNP survey lists are intentionally unetymologised. The same short
         # form can answer several different prompts, so collapsing blank-param
@@ -984,7 +1021,10 @@ def main():
                 # here silently re-minted ~650 f_ ids on every rebuild
                 def _merge(*values, sep='; '):
                     return sep.join(dict.fromkeys(x for x in values if x))
-                orig_row.gloss = _merge(orig_row.gloss, row.gloss)
+                if key[3].startswith("meaning:"):
+                    folded.append((row, orig_row))
+                else:
+                    orig_row.gloss = _merge(orig_row.gloss, row.gloss)
                 orig_row.native = _merge(orig_row.native, row.native)
                 orig_row.notes = _merge(orig_row.notes, row.notes)
                 orig_row.source = _merge(orig_row.source, row.source, sep=';')
@@ -999,6 +1039,7 @@ def main():
                 cleaned[key] = (orig_row, cleaned[key][1])
                 results[cleaned[key][1]] = orig_row
                 results[i] = None
+    redirect_folded_records(results, folded)
 
     tamil_morphology_review = []
 
@@ -1089,6 +1130,12 @@ def main():
                                 morphology.review_reason,
                             ]
                         )
+            if meta.flag(source_key, "forms", "stems_in_notes", False):
+                row.form, stems, row.tags = split_second_stems(
+                    row.form, row.old_form, row.tags, drop_hyphen=row.drops_hyphens
+                )
+                if stems:
+                    row.notes = append_note(row.notes, stems)
 
             key = tuple(row.formatted[1:])
             if key not in done:

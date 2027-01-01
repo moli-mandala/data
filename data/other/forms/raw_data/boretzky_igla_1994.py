@@ -28,6 +28,12 @@ What the source claims, and what is installed:
   are matched to CDIAL by conservatively normalised headword. A match is
   accepted only when it is unique and the bracket is not a rejection; every
   accepted, ambiguous and unmatched candidate is written to the audit.
+* Where the cited form fits several headwords of CDIAL, only one with another
+  meaning (``lavana-`` 'salt' beside ``lávana`` 'reaping') or none letter for
+  letter (``bhrātā`` for ``bhrā́tr̥``), and where the book names the origin in two
+  spellings or only by a Prakrit or Hindi word (``pk. nakka-`` 'nose'), the entry
+  was chosen by reading: ``20260825-boretzky-igla-etymologies-entries.csv``, with
+  the Romani word that CDIAL itself has in that entry beside nearly all of them.
 * The Iranian, Armenian and Greek lists assert borrowing from donors that Jambu
   does not carry as nodes, so no graph edge can be built for them. Those claims
   stay in ``Etymology`` and the rows are installed unlinked.
@@ -70,7 +76,9 @@ FORM_OUTPUT = ROOT / "data/other/forms/20260825-boretzky-igla-etymologies.csv"
 AUDIT_OUTPUT = RAW_DIR / "20260825-boretzky-igla-etymologies-audit.csv"
 SAMPLE_OUTPUT = RAW_DIR / "20260825-boretzky-igla-etymologies-sample.csv"
 MANIFEST_OUTPUT = RAW_DIR / "20260825-boretzky-igla-etymologies-manifest.json"
+ENTRIES = RAW_DIR / "20260825-boretzky-igla-etymologies-entries.csv"
 CDIAL_PARAMS = ROOT / "data/cdial/params.csv"
+CDIAL_MERGES = ROOT / "cldf/merges.csv"
 
 FORM_FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes",
@@ -429,15 +437,31 @@ def normalise_etymon(text: str) -> str:
 
 
 def load_cdial_index(path: Path = CDIAL_PARAMS) -> dict[str, list[str]]:
+    """Map each headword spelling to the entries that have it.
+
+    CDIAL's Addenda repeat the headword of the entry that they add to (14363 ``kárṇa-``
+    for 2830). Jambu joins the two, so they count as one entry, under the main number.
+    """
     index: dict[str, list[str]] = defaultdict(list)
     if not path.exists():
         return index
+    with CDIAL_MERGES.open(encoding="utf-8", newline="") as stream:
+        main_number = {row["Addendum_ID"]: row["Main_ID"] for row in csv.DictReader(stream)}
     with path.open(encoding="utf-8", newline="") as stream:
         for row in csv.reader(stream):
             if len(row) < 2 or not row[0].strip():
                 continue
-            index[normalise_etymon(row[1])].append(row[0])
+            entries = index[normalise_etymon(row[1])]
+            number = main_number.get(row[0], row[0])
+            if number not in entries:
+                entries.append(number)
     return index
+
+
+def read_entries() -> dict[str, str]:
+    """Return the CDIAL entries chosen by reading, by printed page, column and item."""
+    with ENTRIES.open(encoding="utf-8", newline="") as stream:
+        return {row["Item"]: row["CDIAL_ID"] for row in csv.DictReader(stream)}
 
 
 def clause_start(etymology: str, position: int) -> int:
@@ -601,6 +625,7 @@ def read_extract(path: Path = EXTRACT) -> list[dict]:
 
 def build(records: list[dict]):
     cdial = load_cdial_index()
+    chosen = read_entries()
     forms: list[dict] = []
     audit: list[dict] = []
     unknown_grammar: Counter = Counter()
@@ -664,6 +689,12 @@ def build(records: list[dict]):
             parameter_id, match_status = "", "ambiguous"
         else:
             parameter_id, match_status = "", "unmatched"
+        if record["List"] == "ind" and f"{page}:{column}:{item}" in chosen:
+            entry = chosen.pop(f"{page}:{column}:{item}")
+            if entry == parameter_id:
+                raise SystemExit(f"{page}:{column}:{item} needs no chosen entry: {match_status}")
+            parameter_id = entry
+            match_status = "chosen-by-reading"
 
         head_key = ""
         for unit_index, (form, grammar, gloss_de, gloss_en, relation, marks) in enumerate(
@@ -744,6 +775,8 @@ def build(records: list[dict]):
             forms.append(row)
             audit.append(unit_audit)
 
+    if chosen:
+        raise SystemExit(f"chosen entries without a printed item: {sorted(chosen)}")
     return forms, audit, unknown_grammar
 
 

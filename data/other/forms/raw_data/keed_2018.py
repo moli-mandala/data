@@ -14,14 +14,69 @@ spec=importlib.util.spec_from_file_location('keed_parse',PACKAGE/'parse.py');par
 # What can follow a language label without being a word of that language: "Sk. cf. D1302", "Sk. onom.", the English
 # gloss "Pe. bow", and typesetting residue on p. 513.
 NOT_DONORS={'cf','onom','bow','bfraiseout'}
+# KEED's labels for languages, as Jambu names them. "Chin.", "MIA" and "IA" name no language that Jambu has.
+LANGUAGES={'Sk':'Sk','Pk':'Pk','Pl':'Pa','H':'H','U':'H','M':'M','Mr':'M','OM':'OM','G':'G','Eg':'Eng','Ar':'Ar','Pe':'Pers','Pt':'Port','Tk':'Tr','Lat':'Lat','Fr':'Fr'}
 
 def norm(s):return unicodedata.normalize('NFC',s)
+def spelling(word):
+    """One spelling for a source word that KEED prints in several: "khala-" and "kʰala-", "ḫākī" and "xākī", "ḍabărī" and "ḍabrī", "kūpa-" and "kūpa"."""
+    return re.sub(r'(?<=[kgcjṭḍtdpb])h','ʰ',re.sub('[ăŭ]','',norm(word)).rstrip('-').translate(str.maketrans('ḫǧč','xjc')))
 def native_form(s):return re.sub(r'[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]','',s).strip()
 def units():
     records=parser.split_records();result=[]
     for r in records:
         for u in r['units']:result.append(dict(parser.parse(u),page=r['page'],column=r['column'],ordinal=r['ordinal']))
     return result,records
+
+def plain_donor(e):
+    """The language and the word of a remark that gives one source word and at most numbers after it: "Sk. nīca- T7540"."""
+    m=re.fullmatch(r'(Sk|H|M|Eg|Ar|Pe)\.?\s+([^ ,;/?<>‰]+?)(?:[ .]+(?:\*?[DACTM]\d+(?:\.\d+)*(?:\([a-z]\))?[, .]*)+)?',re.sub(r'(?<=[a-zāīūēō])([DAT]\d)',r' \1',e))
+    word=m[2].rstrip('.') if m else ''
+    if word in NOT_DONORS or not re.fullmatch(r'[a-záāīūēōñśṣṭḍṇṃḥʰ\u0300-\u036f-]+',word):return None
+    return LANGUAGES[m[1]],norm(word)
+
+def named_words(e,form):
+    """The words that a longer remark on a loan names, each with its language, its meaning and whether KEED doubts it: first
+    the one that Kannada borrowed, then those that this one comes from. "Ar.-Pe." is Arabic that came through Persian."""
+    steps=[('Pers' if set(labels)=={'Ar','Pe'} else LANGUAGES.get(labels[0],''),norm(word),meaning,doubt)
+        for labels,word,meaning,doubt in parser.loan_steps(e,form)]
+    return [step for step in steps if step[0] and step[1]]
+
+def source_rows(rows,sources):
+    """One row for each source word that only longer remarks name, shared by all loans from it. Where Turner has no entry for
+    the word, the one that KEED derives it from gets a row as well ("M. kʰātărī ‰Ar. ḫāṭir"). `sources` holds the loans from
+    each word, as (key, citations, remark, words, entry). Returns the new rows and the key of the row of each word."""
+    plain={};new=[];keys={}
+    for r in rows:
+        if ':donor:' in r[10]:plain.setdefault((r[0],spelling(r[2])),r[10])
+    def add(language,etymon,form,meaning,loans,notes,key,tags):
+        citations=dict.fromkeys(c for _,cited,_,_,_ in loans for c in cited)
+        new.append([language,etymon,form,meaning,'','','',';'.join(citations),'',' '.join(notes),key,'','','',tags])
+        return new[-1]
+    origins=[]
+    for word,loans in sources.items():
+        language,spelled,etymon=word;key,_,_,((_,form,_,_),*_),entry=loans[0]
+        if (language,spelled) in plain:keys[word]=plain[language,spelled];continue
+        remarks=list(dict.fromkeys(e for _,_,e,_,_ in loans));number=etymon.split('-')[0]
+        notes=[f'Explicit {language} donor cited by KEED.',*(f'It prints “{e}”.' for e in remarks if e in parser.MISPRINTS)]
+        if number[:1].isdigit() and not any(re.search(rf'(?<!\d){number}(?![\da-z])',e) for e in remarks):
+            notes.append('Its entry in Turner was found by comparison.')
+        if entry.get('Note'):notes.append(entry['Note'])
+        borrowed=entry.get('Relation')=='borrowed'
+        tags=['loanword']*borrowed+['uncertain']*(entry.get('Status')=='uncertain')
+        meaning=next((words[0][2] for _,_,_,words,_ in loans if words[0][2]),'')
+        row=add(language,'' if borrowed else etymon,form,meaning,loans,notes,key+':donor:1',' '.join(tags))
+        if borrowed:row[12]='id:'+etymon
+        keys[word]=row[10]
+        origin=next((w for _,_,_,words,_ in loans for w in words[1:] if w[0]!=language and not w[3]),None)
+        if origin and not etymon:origins.append((row,origin,loans))
+    place={**{(r[0],spelling(r[2])):r[10] for r in reversed(new)},**plain}
+    for row,(language,form,meaning,_),loans in origins:
+        if (language,spelling(form)) not in place:
+            notes=[f'Explicit {language} donor cited by KEED, as the origin of {row[0]} {row[2]}.']
+            place[language,spelling(form)]=add(language,'',form,meaning,loans,notes,row[10][:-1]+'2','')[10]
+        row[12]=place[language,spelling(form)];row[14]='loanword'
+    return new,keys
 
 def build():
     uu,records=units();valid={r[0] for r in csv.reader((ROOT/'data/dedr/params.csv').open())}
@@ -30,6 +85,10 @@ def build():
     for u in uu:names[u['form']].append(u['key'])
     dialects=json.loads((PACKAGE/'dialect-map.json').read_text())
     biblios=json.loads((PACKAGE/'reference-map.json').read_text())
+    # The entry of each source word that a longer remark names. `Loans` are the loans it holds for where one spelling is two words.
+    with (PACKAGE/'source-words.csv').open() as f:
+        entries={(r['Language'],spelling(r['Word']),loan):r for r in csv.DictReader(f) for loan in r['Loans'].split() or ['']}
+    sources=collections.defaultdict(list)
     rows=[];audit=[]
     for u in uu:
         key=u['key'];form=u['form'];tags=u['tags'][:];issues=[]
@@ -58,16 +117,18 @@ def build():
                 if len(tt)==1:
                     if param and param!=tt[0]['target']:issues.append('etymology: multiple direct etyma');param=''
                     else:param=tt[0]['target']
-            if '?' in e:issues.append('etymology: source question mark: '+e)
-            # Explicit immediate donor only; exclude comparative chains and reverse loans.
-            donor_text=re.sub(r'(?<=[a-zāīūēō])([DAT]\d)',r' \1',e)
-            dm=re.fullmatch(r'(Sk|H|M|Eg|Ar|Pe)\.?\s+([^ ,;/?<>‰]+?)(?:[ .]+(?:\*?[DACTM]\d+(?:\.\d+)*(?:\([a-z]\))?[, .]*)+)?',donor_text)
-            if dm and not dm[2].startswith('*') and dm[2].rstrip('.') not in NOT_DONORS:
-                donor=dm[2].rstrip('.');donor_lang={'Sk':'Sk','H':'H','M':'M','Eg':'Eng','Ar':'Ar','Pe':'Pers'}[dm[1]];dk=key+':donor:'+str(len(donors)+1)
-                if donor and re.fullmatch(r'[a-záāīūēōñśṣṭḍṇṃḥʰ\u0300-\u036f-]+',donor):
-                    ts=[t['target'] for t in ref_targets if t['printed'].startswith(('T','C')) and t['exists']]
-                    donors.append([donor_lang,ts[0] if len(set(ts))==1 else '',donor,'','','','',';'.join(dict.fromkeys(citations)),'','Explicit '+donor_lang+' donor cited by KEED.',dk,'','','',''])
-                    borrow=dk;tags.append('loanword');param=''
+            if parser.doubted(e):issues.append(('etymology: source question mark: ' if '?' in e else 'etymology: Kannada or Dravidian beside the loan: ')+e)
+            # The source word of a loan: a row beside it where the remark gives nothing else, one row for all loans otherwise.
+            if plain:=plain_donor(e):
+                donor_lang,donor=plain;dk=key+':donor:'+str(len(donors)+1)
+                ts=[t['target'] for t in ref_targets if t['printed'].startswith(('T','C')) and t['exists']]
+                donors.append([donor_lang,ts[0] if len(set(ts))==1 else '',donor,'','','','',';'.join(dict.fromkeys(citations)),'','Explicit '+donor_lang+' donor cited by KEED.',dk,'','','',''])
+                borrow=dk;tags.append('loanword');param=''
+            elif parser.loan(e) and (words:=named_words(e,form)):
+                language,word=words[0][0],spelling(words[0][1]);entry=entries.get((language,word,key)) or entries.get((language,word,'')) or {}
+                if entry.get('Status')!='rejected':
+                    borrow=(language,word,entry.get('Etymon',''));param=''
+                    sources[borrow].append((key,citations.copy(),e,words,entry))
             # Resolve explicitly printed compounds/derivations only by unique source headwords.
             if '+' in e and '?' not in e:
                 if e.startswith('+') and u['parent']:parents.append(u['parent'])
@@ -91,6 +152,7 @@ def build():
         # Preserve source prose and unresolved relationships in their etymological field.
         commentary='; '.join(ety)
         if u['crossrefs']:commentary+=('; ' if commentary else '')+'Cross-references: '+ '; '.join(n+' ('+r+')'+h for n,r,h in u['crossrefs'])
+        if isinstance(borrow,tuple):borrow=' '.join(borrow)          # its row is made at the end
         row=['Kannada',param,form,u['gloss'],u['native'],u['ipa'],'',';'.join(dict.fromkeys(citations)),'',commentary,key,'',borrow,'|'.join(dict.fromkeys(parents)),' '.join(dict.fromkeys(tags))]
         emitted=[row]+donors
         abbreviated=re.fullmatch(r'(.+)([rlṟ])/\2u',form)
@@ -120,7 +182,11 @@ def build():
                 emitted.append(child)
         emitted=[[norm(v) for v in r] for r in emitted];rows.extend(emitted)
         audit.append(dict(**u,status='linked' if param else 'borrowed' if borrow else 'unlinked',rows=emitted,printed_references=ref_targets,unresolved_citations=unresolved,issues=issues))
-    return rows,audit,records
+    # Behind all other rows, so that none of these changes its number.
+    new,keys=source_rows(rows,sources);keys={' '.join(word):key for word,key in keys.items()};unit={a['key']:a for a in audit}
+    for r in rows:r[12]=keys.get(r[12],r[12])
+    for r in new:unit[r[10].split(':donor:')[0]]['rows'].append(r)
+    return rows+new,audit,records
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--install',action='store_true');p.add_argument('--extract',action='store_true');p.add_argument('--pdf',type=Path);p.add_argument('--cache',type=Path);args=p.parse_args()

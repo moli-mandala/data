@@ -80,17 +80,19 @@ def put_at_head(entry: dict, form: dict, decision: dict, names: dict[str, str]) 
     """Change the row of the entry and the decision on its headword.  The form keeps its own row."""
     printed = "*" + nfc(form["Original"]).lstrip("*") if form["Original"] else ""
     tags = [tag for tag in entry["Tags"].split() if tag != "not-reconstructed"]
+    # a published form that its own source doubts ("*aṭ- (?)") is no surer at the head of the entry
+    of_form = [OWN_TAG] if is_own(form) else [tag for tag in form["Tags"].split() if tag == "uncertain"]
     # the entry has cited the source of the word at its head beside its own number in DEDR
     sources = [source for source in entry["Source"].split(";") if source not in decision["Source"].split(";")]
     entry.update(
         Language_ID=form["Language_ID"], Form=form["Form"], Original=printed if printed != nfc(form["Form"]) else "",
-        Tags=" ".join(dict.fromkeys([*tags, *([OWN_TAG] if is_own(form) else [])])),
+        Tags=" ".join(dict.fromkeys([*tags, *of_form])),
         Source=";".join(dict.fromkeys([*sources, *form["Source"].split(";")])),
     )
     whose = "Jambu's own form" if is_own(form) else "The published form"
     decision.update(
         Headword=form["Form"], Strategy="jambu-branch" if is_own(form) else "merriam-branch", Source_Form_ID=form["ID"],
-        Source_Language_ID=form["Language_ID"], Source=form["Source"], Tags=OWN_TAG if is_own(form) else "",
+        Source_Language_ID=form["Language_ID"], Source=form["Source"], Tags=" ".join(of_form),
         Note=f"{whose} for {names[form['Language_ID']]}; no PDr reconstruction is available.",
     )
 

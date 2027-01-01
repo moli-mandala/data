@@ -36,8 +36,11 @@ def test_laws_can_be_told_apart_and_belong_to_known_languages(path):
     ids = [law[0] for law in laws + irregular]
     assert laws and len(ids) == len(set(ids))
     known = set(groups).union(*groups.values())
-    with (ROOT / "cldf/languages.csv").open(encoding="utf-8", newline="") as stream:
-        assert set(groups) <= {row["ID"] for row in csv.DictReader(stream)}
+    in_the_data = set()
+    for table in ("languages", "dialects"):
+        with (ROOT / f"cldf/{table}.csv").open(encoding="utf-8", newline="") as stream:
+            in_the_data.update(row["ID"] for row in csv.DictReader(stream))
+    assert set(groups) <= in_the_data
     for id_, name, languages, *_ in laws + irregular:
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", id_) and name, id_
         assert {word.lstrip("-") for word in languages.split()} <= known, id_
@@ -63,7 +66,8 @@ def test_every_reference_names_a_book_and_every_page_is_one_that_is_cited(path):
         if line.startswith("%book "):
             name, title, scan, pages = re.fullmatch(r"%book (.+?) = ([^|]+?)(?: \| (\S+)(?: \| (.+))?)?", line).groups()
             books[name] = pages = dict(page.split("=") for page in (pages or "").split())
-            assert title and (scan is None or "{}" in scan) and pages.keys() <= cited[name] | {"1"}, name
+            # an address without a place for the page, such as a DOI, leads to the whole work
+            assert title and (not pages or "{}" in scan) and pages.keys() <= cited[name] | {"1"}, name
     assert books.keys() == cited.keys()
 
 

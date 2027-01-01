@@ -72,11 +72,12 @@ each of them.
 | *Candrakānta Abhidhāna*, Assamese | those that it quotes from a text, some 2,200 | `candrakanta_assamese_1987/citations.csv` |
 | Gandhari.org | all | `20260805-gandhari-org-audit.csv` |
 | Sircar, inscriptions | those with a reference to a dated corpus | `sircar_ieg_1966/audit.csv` |
+| Kittel, *Kannada–English Dictionary* | all | `kittel_kannada_1968/citations.csv.gz` |
 | Uchida and Rajapurohit, *Kannada–English Etymological Dictionary* | those that it quotes from a text, some 1,200 | the `Source` cell of the word: `keed-pb[Pb.10.76]` after the dictionary's own key. Each such key has a line with `*` |
 | Shackle, *A Guru Nanak Glossary*; Paranavitana, *Sigiri Graffiti*; Andersen on Asoka; the *Old Avestan Dictionary*; CDIAL's Asokan, Niya, Kharoṣṭhī and Khotan Dharmapada words; DEDR's words of the Pampa-Bhārata, the *Bhāṣākauṭalīyam* and the Old Telugu inscriptions; Maniku's Old Dhivehi; Cheung's Old Persian | all | one text for all words of the source, or of one language in it |
 
-`sigla.csv` also has the signs of dictionaries whose import is not finished: Kittel's Kannada dictionary
-(`kittel1968`), Grierson's Kashmiri dictionary (`grierson1932kashmiri`), the *Tamil Lexicon*
+`sigla.csv` also has the signs of dictionaries whose import is not finished: Grierson's Kashmiri dictionary
+(`grierson1932kashmiri`), the *Tamil Lexicon*
 (`madras-tamil-lexicon`), Gundert's Malayalam dictionary (`gundert1872`), Praharaj's Odia dictionary
 (`praharaj1931`) and Mewaram's Sindhi dictionary (`mewaram1910`). Texts that only these cite have no words yet.
 
