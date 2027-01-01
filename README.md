@@ -249,7 +249,7 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey, Sunny and Bashir) lead to the word of Berger's that they are, or are formed from,
+lists, the Linguistic Survey, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
 and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
 `words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
 were made, and `build_links.py --install` there writes the links.
@@ -1625,6 +1625,14 @@ scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation
 against the page images: Mohan's *Nihali Dictionary* (2018, 897 words of Jamod) and the lexicon of de Silva's
 *Vedda Language of Ceylon* (1972, 514 words, 280 of them with their Sinhala origin). The
 [package notes](data/other/forms/raw_data/isolates_2026/README.md) say what is in and how it was read.
+
+## Munshi's Burushaski of Srinagar (2019, 2006)
+
+`data/other/forms/raw_data/munshi_srinagar_2019/import_source.py` installs 869 words of the Burushaski that some 300
+people speak in Srinagar, from the examples, tables and texts of Sadaf Munshi's grammar (2019) and the loanwords in the
+dissertation of 2006. 592 lead to a word of Berger's, 111 to another word of the list, and 44 are loans from English, Kashmiri
+and Shina. Both works reserve all rights, so only facts about the words are in, without sentences; the
+[package notes](data/other/forms/raw_data/munshi_srinagar_2019/README.md) say what is left out.
 
 ## Sunny's Burushaski of Yasin (2023)
 

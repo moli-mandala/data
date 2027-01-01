@@ -37,6 +37,7 @@ CHECKED_PROFILE_FILES = {
     "mohan-nihali": ["20261231-mohan-nihali.csv"],
     "desilva-vedda": ["20261231-desilva-vedda.csv"],
     "sunny-yasin": ["20270101-sunny-yasin.csv"],
+    "munshi-srinagar": ["20270101-munshi-srinagar.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],

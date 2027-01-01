@@ -1152,6 +1152,17 @@ CORE_REVIEW_FILES["20270101-sunny-yasin"] = {
     "profiles": ["conversion/sunny-yasin.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270101-munshi-srinagar"] = {
+    "importers": ["data/other/forms/raw_data/munshi_srinagar_2019/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/munshi_srinagar_2019/munshi-srinagar-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-munshi-srinagar-review.md"],
+    "tests": ["tests/test_munshi_srinagar_2019.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/munshi-srinagar.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],

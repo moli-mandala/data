@@ -7,9 +7,9 @@ Two reviewed tables, one line for each word; README.md says how they were made:
                 formed from one of its words (``derived``) and compounds and phrases of several, in order
                 (``component``).  ``Berger`` has keys of ``../berger_reading_2026/reading.csv``.  ``Word`` is
                 the word's own key, or its address where its source gives none (the survey of 1992).
-``loans.tsv``   loanwords of Berger's and Sunny's dictionaries and the foreign words they come from: a word that
-                Jambu has (``f_…``), a record that came with another source (``loan-munda-…``) or one of its
-                own (``loan-bur-…``).  A line without one says in ``Note`` why.
+``loans.tsv``   loanwords of Berger's, Sunny's and Munshi's books and the foreign words they come from: a word
+                that Jambu has (``f_…``), a record that came with another source (``loan-munda-…``) or one of
+                its own (``loan-bur-…``).  A line without one says in ``Note`` why.
 
     python3 data/other/forms/raw_data/burushaski_links_2026/build_links.py [--install]
 
@@ -38,7 +38,7 @@ from source_files import legacy_prefix_files  # noqa: E402
 FORMS = ROOT / "data/other/forms"
 BERGER = ("20260726-berger-auto", "20220930-berger")
 # Sources that no release has yet, so that the registry does not know their words.
-NEW = ("20270101-sunny-yasin",)
+NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"
 SOURCE = "jambu2026burushaski-words"
 
@@ -128,9 +128,10 @@ def links() -> dict[str, list[dict]]:
 def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
     """The links of loans.tsv, by source file, and the records of the foreign words that Jambu lacks."""
     result, donors, seen = {}, {}, set()
+    borrowers = {key: word for stem in (*BERGER, *NEW) for key, word in rows(stem).items()}
     for line in read(HERE / "loans.tsv", delimiter="\t"):
         check("loans.tsv", line, seen)
-        address, _, _, stem, page = (berger() | rows(NEW[0]))[line["Word"]]
+        address, _, _, stem, page = borrowers[line["Word"]]
         donor = line["Donor"]
         record = (line["Donor_Language"], line["Donor_Form"], line["Donor_Gloss"])
         if not donor:
