@@ -457,4 +457,4 @@ def test_keri_mango_may_come_from_munda():
     # The Munda words of the same sound and meaning that Rau does not name are linked to his set.
     munda = [link for path in (FORMS / "etymologies").glob("*.csv") for link in table(path.relative_to(ROOT))
              if link["Etymon_ID"] == UNRIPE_MANGO and link["Notes"].startswith("Same sound and meaning")]
-    assert len(munda) == 5 and {(link["Kind"], link["Source"]) for link in munda} == {("reflex", "jambu2026munda")}
+    assert len(munda) == 4 and {(link["Kind"], link["Source"]) for link in munda} == {("reflex", "jambu2026munda")}

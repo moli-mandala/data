@@ -10,6 +10,7 @@ During ``unify_cldf.py`` each accepted set becomes a Proto-Burushaski grouping
 entry and each cited source form becomes a reflex of it. The catalog proposes no
 form. An entry has one only where Aryaman accepted one of Jambu's own, from
 ``data/reconstructions/burushaski.csv`` (``reconstructions.load_burushaski_catalog``).
+That list also adds sets, among them those of Proto-Hunza-Nager, for words that Yasin does not have.
 
 The importer of Berger's dictionary writes the catalog, because it also keeps the names of the sets:
 ``data/other/forms/raw_data/berger_reading_2026/import_source.py --install``.
@@ -39,7 +40,11 @@ ACCEPTED = {"accepted", "yes", "active"}
 ENTRY_PREFIX = "pbsk-"  # with the ID of the set, what the build calls the entry until it has a permanent ID
 BERGER_METHOD = "source-explicit-dialect-correspondence"
 BERGER_NOTE = "Berger explicitly supplies the Hunza/Yasin correspondence."
+LOAN_NOTE = " He also compares {}, so the word may be a loan."
 BLANK_NOTE = "Form intentionally blank; "
+HUNZA_NAGER = "PHN"  # the ancestor of these two dialects alone, where Yasin does not have the word
+HUNZA_NAGER_NOTE = "Berger gives the word for Hunza and Nager only."
+COMPARISON_PREFIX = "ia-"  # begins the ID of a set that ``burushaski_comparisons.py`` makes, for words that a source compares
 
 
 @dataclass(frozen=True)
@@ -121,7 +126,7 @@ def discover_berger_sets(
         note = BLANK_NOTE + BERGER_NOTE
         compared = (comparisons or {}).get(parent.key, "")
         if re.match(r"(?:Shina|Khowar|Wakhi|Balti|Tibetan|Turkic|Urdu|Persian|Arabic|Kashmiri)\b", compared):
-            note += f" He also compares {compared}, so the word may be a loan."
+            note += LOAN_NOTE.format(compared)
         out.append({
             "Set_ID": _safe_set_id("berger", parent.key),
             "Proto_Form": "",
@@ -170,13 +175,18 @@ def load_catalog(path: Path = CATALOG) -> list[dict[str, str]]:
 def apply_catalog(
     rows: list[list[str]], source_id_by_key: dict[str, str], catalog: Sequence[dict[str, str]]
 ) -> tuple[list[list[str]], list[tuple[str, str]]]:
-    """Create proto nodes and re-home evidence rows as their reflexes."""
+    """Create proto nodes and re-home evidence rows as their reflexes.
+
+    A set with an accepted form whose entry ``burushaski_comparisons.project_claims`` makes is left to that function.
+    """
     by_id = {row[0]: row for row in rows}
     claimed: dict[str, str] = {}
     proto_rows: list[list[str]] = []
     proto_source_keys: list[tuple[str, str]] = []
     for item in catalog:
         set_id, own_form = item["Set_ID"], item.get("Proto_Form", "")
+        if set_id.startswith(COMPARISON_PREFIX):
+            continue
         if own_form and not item.get("Source"):
             raise ValueError(
                 f"Proto-Burushaski {set_id}: Proto_Form must be blank here; an accepted form "
@@ -188,7 +198,10 @@ def apply_catalog(
         missing = [key for key, form_id in zip(keys, evidence_ids) if not form_id]
         if missing:
             raise ValueError(f"Proto-Burushaski {set_id}: unknown evidence keys {missing}")
-        if len(set(evidence_ids)) < 2:
+        language = item.get("Language_ID") or "PBr"
+        # Where Hunza and Nager say the same, Berger has one word for both, and it is evidence enough for their ancestor.
+        dialects = {tag for form_id in evidence_ids for tag in by_id[form_id][9].split() if tag.startswith("dialect:")}
+        if len(set(evidence_ids)) < 2 and not (language == HUNZA_NAGER and len(dialects) > 1):
             raise ValueError(f"Proto-Burushaski {set_id}: fewer than two distinct evidence forms")
         for key, form_id in zip(keys, evidence_ids):
             previous = claimed.setdefault(form_id, set_id)
@@ -202,7 +215,7 @@ def apply_catalog(
             child[11], child[13], child[15], child[16] = proto_id, "reflex", "", ""
 
         proto = [
-            proto_id, "PBr", own_form, item["Gloss"], "", "", own_form,
+            proto_id, language, own_form, item["Gloss"], "", "", own_form,
             "", "", item.get("Tags") or "uncertain", item.get("Source", ""), "", item["Notes"],
             "", "", "", "",
         ]

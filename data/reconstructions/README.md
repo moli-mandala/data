@@ -8,7 +8,7 @@ So far there are three families. Aryaman reads and decides on the proposals on a
 |---|---|---|
 | Munda | 366 forms | 189: all 63 that differ from Rau's form, the 93 sets of grade A to C that had no reconstruction, and the 33 new sets of grade A and B. The others are not decided yet |
 | Dravidian | 140 forms, and for 110 entries another published form than the one that heads them now | all 250 |
-| Burushaski | 877 forms | 865. The other twelve changed by a letter after Aryaman had accepted them, and wait for a second look |
+| Burushaski | 1,212 forms: 877 of words that Yasin has too, 20 of old loans, and 315 of words that only Hunza and Nager have | 1,200. The other twelve changed by a letter after Aryaman had accepted them, and wait for a second look |
 
 | File | Content |
 |---|---|
@@ -28,7 +28,7 @@ After a decision, fill in `Decision` and run `install`. It writes the accepted f
 
 ## How the forms were found
 
-A set of 75 sound laws leads from Proto-Munda to each of twelve languages. A computer applies them to a proposed form, in order and without exception, and compares the result with the words. The form of a set is the one that explains the words of most branches; the languages in which it fails are listed. The laws are not part of this repository yet.
+95 sound laws (`sound_laws/munda.laws`) lead from Proto-Munda to twelve languages. A computer applies them to a proposed form, in order and without exception, and compares the result with the words. The form of a set is the one that explains the words of most branches; the languages in which it fails are listed.
 
 The notation is that of Rau 2019, with two more vowels, *ɨ* and *ɤ* (see the questions below).
 
@@ -63,7 +63,7 @@ Rau's other 63 forms agree with the laws as they are, and have no row.
 
 A word is listed when the laws derive it from the form of the set, its meaning is the same, and it has no origin in Jambu yet. `Fit` says whether it is regular as it stands, or after taking off a known prefix or ending, or doubled. Every line was read once, and 66 were taken out: compounds, words of another meaning and grammatical endings that only look alike.
 
-The 669 words of existing entries are linked whether or not the proposed form is accepted. Those of a new set wait until the set is accepted: 235 are linked, 336 wait.
+The 636 words of existing entries are linked whether or not the proposed form is accepted. Those of a new set wait until the set is accepted: 231 are linked, 330 wait.
 
 ## Open questions
 
@@ -75,7 +75,7 @@ These choices run through many sets. The list is built on the first answer of ea
 4. **‘Rain’: \*gɨma or \*gəma?** Juang gima, Gutob gum and Sora gum speak for a high vowel, North Munda gama for \*ə. Neither form explains more than two branches, and Sidwell and Rau 2015 have \*gəma. *Taken here:* \*gɨma. *Instead:* \*gəma; leave it open.
 5. **‘Stand’: \*təŋən or \*tənəŋ?** North Munda, Kharia and Juang have the two nasals in the order ŋ, n (Santali teŋgon, Kharia toŋgon). Sora tənəŋ, Gorum tinaŋ, Gutob tunon and Remo tinaŋ have n first. One of the two halves has swapped them. *Taken here:* \*təŋən. *Instead:* \*tənəŋ; give both, as Rau does.
 6. **‘Fly’ (the insect): \*əroj or \*əroˀc?** Sora, Gorum and Gutob have forms with -j and with -ˀc, Kharia has -j. The same change of final j to ˀc is seen in Sora moˀc ‘one’ and boˀc ‘girl’, so -j is the older ending. *Taken here:* \*əroj. *Instead:* \*əroˀc.
-7. **Why do Sora and Gorum keep s- in four words?** An s- at the beginning is lost in 15 sets (\*siˀ ‘louse’, \*sim ‘fowl’, \*səŋəl ‘fuel’) and stays in four: \*saŋsaŋ ‘turmeric’, \*sən ‘go’, \*siˀt ‘be lost’, \*sajel ‘wild buffalo’. A second sibilant would explain them, but nothing else in Munda speaks for one, and four words are few. *Taken here:* four exceptions without an explanation. *Instead:* a second sibilant, written \*š.
+7. **Why do Sora and Gorum keep s- in four words?** An s- at the beginning is lost in 15 sets (\*siˀ ‘louse’, \*sim ‘fowl’, \*səŋəl ‘fuel’) and stays in four: \*saŋsaŋ ‘turmeric’, \*sən ‘go’, \*siˀt ‘be lost’, \*sajel ‘wild buffalo’. A second sibilant would explain them, but nothing else in Munda speaks for one, and four words are few. The lists on the page that wait for a decision have more such words: with them the s- is lost in 17 sets and stays in 14, and in 23 more words that only Sora and Gorum have. *Taken here:* exceptions without an explanation. *Instead:* a second sibilant, written \*š.
 8. **Santali o where the laws give u.** Of 45 Santali words that should have u, 11 have o in at least one source, and four only o: boj ‘girl’, tojo ‘jackal’, osoˀk ‘thin’, abo ‘we’. No neighbouring sound separates them from the others. *Taken here:* exceptions, listed as an irregular change. *Instead:* a separate vowel in Proto-Munda.
 9. **Final ˀt that shows up as r or ɽ.** ‘Goat’ is merom in North Munda and Kharia, but Sora has -meˀt. The same is seen in Kharia ɟoŋgor ‘red’, Mundari tuɽ ‘squirrel’ and Gutob biɽ ‘sow’. In ‘goat’ the r stands before an ending and may be the voiced form of the t. *Taken here:* \*ˀt, with r as an irregular change. *Instead:* a final \*r in these words, which became ˀt elsewhere.
 10. **What about sets that only North Munda has?** 20 sets have regular words in North Munda alone. A form for them is Proto-North-Munda, and nothing shows that it was in Proto-Munda. *Taken here:* label them Proto-North-Munda. *Instead:* give them a Proto-Munda form with a question mark; leave them without a form.
@@ -134,13 +134,18 @@ Aryaman has not decided these yet. The list takes the first answer of each.
 
 Burushaski has no known relative, so only its own dialects can be compared: Hunza and Nager, which are close to each other, on one side, and Yasin on the other. The words are those of Berger's dictionary (1998). Of its headwords from Hunza or Nager, 987 have a Yasin form beside them and are not borrowed according to Berger.
 
-34 sound laws lead from Proto-Burushaski to the three dialects. A computer applies them, in order and without exception, to every form that could be behind the words of a set, and takes the one that gives most of them exactly. In 52 sets Claude chose another form by hand. Each word that does not follow has a reason, which a program derived from the difference or Claude wrote. The laws are not part of this repository yet.
+34 sound laws lead from Proto-Burushaski to the three dialects. A computer applies them, in order and without exception, to every form that could be behind the words of a set, and takes the one that gives most of them exactly. In 52 sets Claude chose another form by hand. Each word that does not follow has a reason, which a program derived from the difference or Claude wrote.
 
 - **`none`, 706 forms:** the entry was there and had no headword.
 - **`new`, 171 forms:** Berger derives the word from another one, and so it only hung on that one so far. With its own form it gets an entry. This entry is derived from that of the other word, if there is one, and the word itself stays derived from its base.
 - 110 sets have no form and no row here. In 63 of them the neighbours have the word too, or it is formed from a borrowed one. In 35 the two words are too unlike each other for one form, eight imitate a sound, and in four each dialect formed the word anew.
 
-How far this carries:
+After Aryaman's answers to questions 4 and 5 below, two more groups were added:
+
+- **Old loans, 20 forms**, those whose `Reason` begins with “Old loan:”. Yasin and one of the others have 734 words that Berger calls borrowed, and 465 of these follow the laws. A form is only given where the dialects differ by a change that newer loans do not have, so that the word must have been there before Yasin went its own way. In 335 others the word is the same everywhere, which says nothing about its age. The entries have the tag `loanword`. 19 of them were there without a headword, and one is new.
+- **Proto-Hunza-Nager, 315 forms**, with the language `PHN` and the kind `new`. Berger gives no Yasin word for them, so a form goes back no further than the ancestor of Hunza and Nager. He has 590 such sets that he does not call borrowed. The other 275 get none: in 199 no law explains how the two words differ, 64 are formed from a loan or are found in a neighbouring language, too, and twelve are calls, imitate a sound, or belong to the nursery. In 309 of the 315 both dialects have the same word, so the form is just that word.
+
+How far this carries, counted on the first 877 forms:
 
 - 762 of 860 Hunza words are exactly as the laws predict (89%), 393 of 475 from Nager (83%) and 729 of 877 from Yasin (83%). But the laws were found on these same words, and with only two sides to compare this says little. In 370 sets all dialects have the same word, so the form is just that word.
 - The fair test: from the Hunza or Nager word alone, the laws allow about four Yasin words on average, and in half of the sets one or two. The real one is among them in 67% of 916 sets. In 46% the two words are equal anyway. A word from a random other set fits in 0.02%.
@@ -154,16 +159,17 @@ The forms have the letters in which the tables write Berger's words: *c*, *ʦ* a
 
 | Column | Content |
 |---|---|
-| `ID` | the entry: `pbsk-` and the ID of its set in `data/burushaski_cognates.csv`, or `pbsk-berger-derived-…` for a new one |
+| `ID` | the entry: `pbsk-` and the ID of its set in `data/burushaski_cognates.csv`, `pbsk-ia-…` if `burushaski_comparisons.py` makes it, because Berger compares the word with one of Turner's, and `pbsk-berger-derived-…` or `pbsk-hunza-nager-…` for a new one |
 | `Kind` | `none` or `new`, as above |
+| `Language_ID` | `PBr`, or `PHN` for Proto-Hunza-Nager |
 | `Form` | the proposed form |
-| `Grade` | A: every dialect that has the word is regular. B: Yasin and one of Hunza and Nager are. C: one difference is left. D: more |
+| `Grade` | A: every dialect that has the word is regular. B: Yasin and one of Hunza and Nager are. C: one difference is left. D: more. Of an old loan, B means that one side may have borrowed the word by itself |
 | `Words` | the word of each dialect. If Berger gives several, it is the one that fits best |
 | `Expected` | what the laws give there, without hyphens |
 | `Regular`, `Irregular` | the dialects whose word is just that, or not |
 | `Alternatives` | other forms that explain as much |
-| `Reason` | what does not fit, and a similar word of a neighbouring language where there is one |
-| `Evidence_Keys` | of a new set: the keys of its words in Berger's files, the word of Hunza or Nager first |
+| `Reason` | what does not fit, and a similar word of a neighbouring language where there is one. Of an old loan, first what shows that it is borrowed, then what shows that it is old |
+| `Evidence_Keys` | of a new set, and of an entry `pbsk-ia-…`: the keys of its words in Berger's files, the word of Hunza or Nager first |
 | `Decision`, `Comment` | as for Munda |
 
 ## Open questions
@@ -173,5 +179,5 @@ Aryaman has answered the last two. The list takes the first answer of the others
 1. **A vowel \*ẹ between \*i and \*e?** Where Hunza and Nager have i, Yasin has i in some words and e in others: *garí* ‘lamp’ is the same everywhere, but ‘water’ is *ʦʰil* and *ʦel*. No sound beside the vowel tells the two groups apart, and all dialects also have words with e. So one vowel became two, or three became two. *Taken here:* a third vowel \*ẹ, which became i in Hunza and Nager and e in Yasin. *Instead:* \*e, raised to i in Hunza and Nager for no visible reason; \*i, lowered to e in Yasin for no visible reason.
 2. **\*ny in six words?** Hunza and Nager y stands beside Yasin ny at the beginning (*uyám* and *nyam* ‘sweet’), and n beside in at the end of a stem (*ɣán-* and *ɣaín-* ‘count’). *Taken here:* \*ny, two consonants, of which Hunza and Nager lost one. *Instead:* \*ñ, a sound of its own; no form for these words.
 3. **What about Hunza u beside Yasin e or i?** Twelve sets have it, such as *gármun* and *gármen* ‘eagle’, and no sound beside the vowel explains it. *Taken here:* \*u, and the Yasin vowel is an exception. *Instead:* a further vowel, such as \*ü.
-4. **Should borrowed words get a form too?** *Decided by Aryaman on 2026-12-31:* yes, where both dialects follow the laws, marked as an old loan. These forms are not in the list yet.
-5. **Forms for words that only Hunza and Nager have?** *Decided by Aryaman on 2026-12-31:* yes, a form for these two together, marked as such. These forms are not in the list yet either.
+4. **Should borrowed words get a form too?** *Decided by Aryaman on 2026-12-31:* yes, where both dialects follow the laws, marked as an old loan. These are the 20 forms marked “Old loan:”.
+5. **Forms for words that only Hunza and Nager have?** *Decided by Aryaman on 2026-12-31:* yes, a form for these two together, marked as such. These are the 315 forms of Proto-Hunza-Nager.
