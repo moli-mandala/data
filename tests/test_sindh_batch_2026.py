@@ -25,7 +25,7 @@ RAW = FORMS / "raw_data"
 
 # Package -> (file, records in the source, installed rows, inherited words, loans).
 PACKAGES = {
-    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1832, 227),
+    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1835, 227),
     "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 809, 86),
     "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 163, 8),
     "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 66, 14),

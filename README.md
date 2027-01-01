@@ -1696,8 +1696,8 @@ All but the Memoni dictionary were typed from page images. The importers share
 | `jahdhami_oman_2017` | Al Jahdhami 2017, the words that `20220913-zadjali.csv` lacks | Zadjali | 34 |
 
 The sources give no origins. `links.csv` in each package holds those assigned here, each with the word of
-Turner's *Comparative Dictionary* that shows it: 5,803 words are inherited and 1,664 are loans, mostly from
-Sanskrit, Persian, Arabic and Gujarati. 1,218 words have no origin yet. The importers write the links into the rows, so a
+Turner's *Comparative Dictionary* that shows it: 5,806 words are inherited and 1,664 are loans, mostly from
+Sanskrit, Persian, Arabic and Gujarati. 1,215 words have no origin yet. The importers write the links into the rows, so a
 correction belongs in `links.csv`, not in a sidecar. See the
 [review](source_checklists/20261231-sindh-batch.md) for the method, the checks and what is open.
 

@@ -157,7 +157,6 @@ Five texts that need a scan are [above](#scans-to-request).
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Wadiyara Koli | Zubair, Saeed. 2016. *A Phonological Description of Wadiyari, a Language Spoken in Pakistan*. MA thesis, Payap University, Chiang Mai. 187 pp. | [PDF](https://www.ialtrust.org/resources/A-Phonological-Description-of-Wadiyari.pdf) | in progress: 1,650 meanings, each from three speakers |
 | 1 | Aer, Parkari, Tharadari Koli, Kachi Koli, Dhatki, two kinds of Marwari, Od, Sindhi, Saraiki, Balochi and others | IAL Trust, Karachi. *Swadesh Word List*. 207 meanings | [site](https://www.ialtrust.org/swadeshlanguagelist/) | in progress |
 | 1 | Jatki | Baloch, Nabi Bakhsh Khan, with Muneer Ahmed Mirjat. 2003. *Jatkī Bolī*. Hyderabad: SLA. | [no. 38](https://sindhilanguagelibrary.com/books/info/38) | in progress: the 1,262 words are typed |
 | 1 | The speech of Sibi (Jaghdali, Firaki) and 15 other varieties | Brohi, Dad Muhammad. 1992. *Sibī jī Bolī*. SLA. | [no. 203](https://sindhilanguagelibrary.com/books/info/203) | in progress: 1,492 words are typed, Lasi and the Jadgali of Makran among them |
