@@ -2,6 +2,7 @@
 
 links.csv holds the decisions, one line for every origin; the origin of the first meaning comes first. README.md says
 how they were found. A word that is not listed keeps what the book says: its loan label and the word that it is made from.
+The entries of other books are not Gundert's: they stand in the sidecar, which names the entry and who found it.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from typing import Iterator, NamedTuple
 
 FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
 KEY = "gundert1872:"
+FOUND_BY = "claude-opus-5-6"                                            # the key in cldf/sources.bib
 SET = re.compile(r"(?:dbia|da)\d")                                      # words that DBIA and DEDR's appendix collect as loans
 DRAVIDIAN = re.compile(r"d\d")
 UNDECIDED = {"dbia80", "dbia141", "dbia181", "dbia196", "dbia332", "dbia336", "da32", "da33"}      # … where data/dravidian-loan-sets.csv leaves open who borrowed
@@ -73,41 +75,45 @@ class Links:
         return said or ["loanword", *dict.fromkeys(donors)] * bool(donors)
 
     def attach(self, forms: list[dict[str, str]]) -> None:
-        """Write the links into the rows. A row with several origins or an uncertain one gets them in the sidecar."""
+        """Write into the rows which words of this dictionary they are made from."""
         rows = {row["Entry_Key"]: row for row in forms}
         for key, lines in self.lines.items():
             row = rows.get(key)
             if not row or row["Variant_Of_Key"] or any(line.form != row["Form"] for line in lines):
                 raise ValueError(f"links.csv: {key} is {row and (row['Form'], row['Variant_Of_Key'])}, not {lines[0].form}")
             made = [KEY + line.origin for line in lines if line.origin.startswith("p")]
-            entries = [line for line in lines if line.entry]
-            if made and entries:
+            if made and self.entries(key):
                 raise ValueError(f"links.csv: {key} has an entry and is made from another word")
-            if made or entries:
+            if made or self.entries(key):
                 row["Derivation_Parent_Keys"] = "|".join(made)
-            if entries and not self.in_sidecar(lines):
-                column, value = ("Parameter_ID", "{}") if lines[0].entry.startswith("d") else ("Borrowed_From_Key", "id:{}")
-                row[column] = value.format(lines[0].entry)
 
-    @staticmethod
-    def in_sidecar(lines: list[Line]) -> bool:
-        return any(line.entry for line in lines) and (len(lines) > 1 or bool(lines[0].status))
+    def entries(self, key: str) -> list[Line]:
+        """The entries of other books to which a row belongs."""
+        return [line for line in self.lines.get(key, ()) if line.entry]
+
+    def divided(self, key: str) -> bool:
+        """Whether a row has several origins, or an uncertain one."""
+        return len(self.lines[key]) > 1 or bool(self.lines[key][0].status)
 
     def sidecar(self, forms: list[dict[str, str]], stem: str, repository: Path) -> list[dict[str, str]]:
-        """The links that the table of words cannot express."""
-        chosen = {key: [line for line in lines if line.entry] for key, lines in self.lines.items() if self.in_sidecar(lines)}
+        """The links to entries of other books. A row with several origins or an uncertain one also says what was compared."""
+        chosen = {key: found for key in self.lines if (found := self.entries(key))}
         ids = permanent_ids(forms, set(chosen), stem, repository)
-        sets = {row["Legacy_ID"]: row["Form_ID"] for row in read(repository / "cldf/form-id-aliases.csv") if SET.match(row["Legacy_ID"])}
-        pages = {row[1]: row[7] for row in csv.reader((repository / "data/dbia/forms.csv").open(encoding="utf-8", newline=""))}
+        addresses = {row["Legacy_ID"]: row["Form_ID"] for row in read(repository / "cldf/form-id-aliases.csv")
+                     if SET.match(row["Legacy_ID"]) or row["Legacy_ID"].startswith("loan-")}
+        pages = {}                                                      # of DBIA's sets, and of the lending words that only DBIA and DEDR name
+        for name, number, page in (("data/dbia/forms.csv", 1, 7), ("data/other/params/20261231-dravidian-loan-donors.csv", 0, 4)):
+            with (repository / name).open(encoding="utf-8", newline="") as handle:
+                pages |= {row[number]: row[page] for row in csv.reader(handle)}
         out = []
         for key, lines in chosen.items():
             for rank, line in enumerate(lines, 1):
                 dravidian = line.entry.startswith("d")
-                printed = pages[line.entry] if line.entry.startswith("dbia") else (
-                    f"dedr[{'appendix ' * line.entry.startswith('da')}entry {line.entry.lstrip('da')}]" if dravidian else f"CDIAL[{line.entry}]")
+                printed = pages.get(line.entry) or (f"dedr[{'appendix ' * line.entry.startswith('da')}entry {line.entry.lstrip('da')}]" if dravidian
+                                                    else f"CDIAL[{line.entry.partition('-')[0]}]")
                 out.append(dict(zip(FIELDS, (
-                    ids[key], sets[line.entry] if SET.match(line.entry) else line.entry, "reflex" if dravidian else "borrowed", str(rank),
-                    line.status or "accepted", printed, line.compared(), ""))))
+                    ids[key], addresses.get(line.entry, line.entry), "reflex" if dravidian else "borrowed", str(rank),
+                    line.status or "accepted", f"{printed};{FOUND_BY}", line.compared() if self.divided(key) else "", ""))))
         return out
 
 

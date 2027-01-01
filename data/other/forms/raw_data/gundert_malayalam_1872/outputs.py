@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from book import Word
-from links import SET
+from links import DRAVIDIAN, SET
 from rows import Rows
 
 SAMPLE_FIELDS = ["Unit_ID", "Printed_Page", "Text", "Rows", "Material_Error", "Review_Note"]
@@ -68,7 +68,8 @@ def sample(rows: Rows, verdicts: dict[str, dict[str, str]], seed: str, size: int
     paragraph = {(word.page, word.entry, word.paragraph): word.par.text for word in rows.book.words if not word.run}
     out = []
     for word in drawn[:size]:
-        shown = [{name: value for name, value in made[key].items() if value and name != "Language_ID"} for key in rows.made[word]]
+        shown = [{**{name: value for name, value in made[key].items() if value and name != "Language_ID"},
+                  **({"Entries": [line.origin for line in found]} if (found := rows.links.entries(key)) else {})} for key in rows.made[word]]
         out.append({"Unit_ID": word.key, "Printed_Page": word.printed, "Text": paragraph[word.page, word.entry, word.paragraph],
                     "Rows": json.dumps(shown, ensure_ascii=False),
                     **{name: verdicts.get(word.key, {}).get(name, "") for name in ("Material_Error", "Review_Note")}})
@@ -91,12 +92,11 @@ def statistics(rows: Rows, audit: list[dict], citations: list[dict]) -> dict:
     def relation(row: dict) -> str:
         if row["Variant_Of_Key"]:
             return "variant of another row"
-        if row["Borrowed_From_Key"]:
-            return "borrowed from an Indo-Aryan entry"
-        if row["Parameter_ID"]:
-            return "in a set of Indo-Aryan loans" if SET.match(row["Parameter_ID"]) else "under a DEDR entry"
-        if rows.links.in_sidecar(rows.links.lines.get(row["Entry_Key"], [])):
-            return "several or uncertain origins"
+        if entries := rows.links.entries(row["Entry_Key"]):
+            if rows.links.divided(row["Entry_Key"]):
+                return "several or uncertain origins"
+            return ("in a set of Indo-Aryan loans" if SET.match(entries[0].origin) else "under a DEDR entry" if DRAVIDIAN.match(entries[0].origin)
+                    else "borrowed from an Indo-Aryan entry")
         if row["Derivation_Parent_Keys"]:
             return "compound of other words" if "|" in row["Derivation_Parent_Keys"] else "made from another word"
         return "loan from a word without an entry" if "loanword" in row["Tags"].split() else "no link"
