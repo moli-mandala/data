@@ -58,7 +58,7 @@ CORE_REVIEW_FILES = {
         "addenda": ["Dictionary or glossary", "Etymological/comparative source"],
     },
     "20260913-zoller-linguistic-data": {'importers': ['data/other/forms/raw_data/zoller_2023.py'], 'audits': ['data/other/forms/raw_data/zoller_2023/audit.jsonl.gz', 'data/other/forms/raw_data/zoller_2023/record-audit.jsonl.gz', 'source_checklists/20260913-zoller-review.md'], 'tests': ['tests/test_zoller_2023.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/zoller-2023.txt'], 'addenda': ['Dictionary or glossary', 'Survey wordlists or comparative tables', 'Etymological/comparative source']},
-    "20260912-keed": {'importers': ['data/other/forms/raw_data/keed_2018.py'], 'audits': ['data/other/forms/raw_data/keed_2018/audit.jsonl.gz', 'source_checklists/20260912-keed-muduga-review.md'], 'tests': ['tests/test_keed_2018.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/keed.txt'], 'addenda': ['Dictionary or glossary', 'Etymological/comparative source']},
+    "20260912-keed": {'importers': ['data/other/forms/raw_data/keed_2018.py'], 'audits': ['data/other/forms/raw_data/keed_2018/audit.jsonl.gz', 'data/other/forms/raw_data/keed_2018/source-words.csv', 'source_checklists/20260912-keed-muduga-review.md'], 'tests': ['tests/test_keed_2018.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/keed.txt', 'conversion/keed-hindi.txt'], 'addenda': ['Dictionary or glossary', 'Etymological/comparative source']},
     "20260912-muduga": {'importers': ['data/other/forms/raw_data/muduga_2022.py'], 'audits': ['data/other/forms/raw_data/muduga_2022/audit.jsonl', 'source_checklists/20260912-keed-muduga-review.md'], 'tests': ['tests/test_muduga_2022.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/muduga.txt'], 'addenda': ['Survey wordlists or comparative tables', 'Etymological/comparative source']},
 
     '20260911-selected-angika': {'importers': ['data/other/forms/raw_data/selected_surveys.py', 'data/other/forms/raw_data/selected_surveys_2026/extract_tables.py'], 'audits': ['data/other/forms/raw_data/selected_surveys_2026/angika-audit.jsonl', 'data/other/forms/raw_data/selected_surveys_2026/snapshot.json', 'source_checklists/20260911-selected-surveys-review.md'], 'tests': ['tests/test_selected_surveys.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/selected-angika.txt'], 'addenda': ['Survey wordlists or comparative tables']},
@@ -138,6 +138,7 @@ CORE_REVIEW_FILES = {
         ],
         "tests": [
             "tests/test_watters_kusunda.py",
+            "tests/test_kusunda_links_2026.py",
             "tests/test_sound_profiles.py",
             "tests/test_source_checklists.py",
         ],
@@ -155,6 +156,7 @@ CORE_REVIEW_FILES = {
         ],
         "tests": [
             "tests/test_aaley_kusunda_gipan.py",
+            "tests/test_kusunda_links_2026.py",
             "tests/test_sound_profiles.py",
             "tests/test_source_checklists.py",
         ],
@@ -172,6 +174,7 @@ CORE_REVIEW_FILES = {
         ],
         "tests": [
             "tests/test_aaley_bodt_kusunda.py",
+            "tests/test_kusunda_links_2026.py",
             "tests/test_sound_profiles.py",
             "tests/test_source_checklists.py",
         ],
@@ -1127,6 +1130,17 @@ CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/ra
                          'profiles': ['conversion/sil-dhurwa-2021.txt'],
                          'addenda': ['Survey wordlists or comparative tables', 'OCR-heavy source']}})
 
+for _name in ("mohan-nihali", "desilva-vedda"):
+    CORE_REVIEW_FILES[f"20261231-{_name}"] = {
+        "importers": ["data/other/forms/raw_data/isolates_2026/import_source.py"],
+        "audits": [f"data/other/forms/raw_data/isolates_2026/{_name}-audit.jsonl",
+                   f"data/other/forms/raw_data/isolates_2026/{_name}-manifest.json",
+                   f"data/other/forms/raw_data/isolates_2026/{_name}-sample.json",
+                   "source_checklists/20261231-isolates-review.md"],
+        "tests": ["tests/test_isolates_2026.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+        "profiles": [f"conversion/{_name}.txt"],
+        "addenda": ["Dictionary or glossary"],
+    }
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
@@ -1136,6 +1150,17 @@ CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
                "data/other/forms/raw_data/singh_panjabi_1895/sample-review.csv"],
     "tests": ["tests/test_singh_panjabi_1895.py"],
     "profiles": ["conversion/singh.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
+    "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
+                  for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],
+    "audits": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}"
+               for name in ("audit.csv.gz", "links.tsv", "readings.json", "manifest.json", "sample-review.csv")],
+    "tests": ["tests/test_kittel_1968.py"],
+    "profiles": ["conversion/kittel-kannada.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
@@ -1198,6 +1223,18 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "tests": ["tests/test_jukes_jatki.py", "tests/test_sound_profiles.py"],
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+CORE_REVIEW_FILES["20261231-biswas-bengali"] = {
+    "importers": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}.py" for name in (
+        "import_source", "extract", "repair", "parse", "labels", "meaning", "letters", "romanise", "book",
+        "words", "relations", "likeness", "rows", "link", "outputs")],
+    "audits": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "editorial.csv", "spelling.csv", "recorded.csv",
+        "sanskrit.txt", "links.csv", "candidates.csv", "sample-review.csv")],
+    "tests": ["tests/test_biswas_2000.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
 }
 CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
     "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
@@ -1281,6 +1318,17 @@ CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
         "homonyms.csv", "dedr.csv", "loans.csv", "editorial.csv", "sample.csv", "sample-review.csv")],
     "tests": ["tests/test_tamil_lexicon_1936.py"],
     "profiles": ["conversion/dedr.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20220913-kholosi"] = {
+    "importers": ["data/other/forms/raw_data/kholosi_2026/import_source.py",
+                  "data/other/forms/raw_data/kholosi_2026/export_snapshot.py"],
+    "audits": [f"data/other/forms/raw_data/kholosi_2026/{name}.csv" for name in (
+        "records", "words", "sentences")],
+    "tests": ["tests/test_kholosi.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/kholosi-source.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
@@ -1383,7 +1431,6 @@ UNIT_PRIMARY_SOURCES = {
 PINNED_LEGACY_UNITS = {
     "20220913-dhivehi",
     "20220913-khetrani",
-    "20220913-kholosi",
     "20220913-konkani",
     "20220913-kundalshahi",
     "20220913-kvari",
@@ -1393,6 +1440,14 @@ PINNED_LEGACY_UNITS = {
 }
 
 UNIT_REVIEW_NOTES = {
+    "20220913-kholosi": {
+        "state": "657 words with 183 other forms, and 229 sentences, from seven sources that are in reach; three printed texts of Kholosi are still to be found (WANTED_SOURCES.md)",
+        "exclusions": "610 of the 2,603 records are left out, each with its reason in kholosi_2026/records.csv: the Persian words, names, endings, inflected and unclear forms of Nourzaei's two stories, and a text without a translation",
+        "unresolved": "97 words have no origin, and 59 links carry the tag uncertain",
+        "transcription": "conversion/kholosi-source.txt for the letters č š ž j x ɣ q đ ʰ; the spelling is that of the Living Dictionary, what each source writes stands beside it",
+        "validation": "every word and link of the merged table was read once more after the merging; tests/test_kholosi.py compares the installed files with the tables of the folder",
+        "representative": "peter 'boy' (8265), mangal 'fire' (9706), dem 'tongue' (5228), hokko 'one' (2462); browser refresh not requested",
+    },
     "20260726-berger-auto": {
         "exclusions": "2,250 pieces of text that are no entry (cross-references and fragments) are listed in berger_reading_2026/skipped.csv; example sentences, the appendix of proper names and the German index are left out",
         "unresolved": "25 words whose accent or dots stay uncertain carry the tag uncertain; no page image was at hand, so the letters rest on the two text layers of the scan and on Yoshioka's citations; see berger_reading_2026/README.md",
@@ -1418,7 +1473,7 @@ UNIT_REVIEW_NOTES = {
         "state": "502 lexical forms compiled; full repository validation remains blocked by unrelated failures",
         "exclusions": "comparative etymological words, narrative chapters, songs, index and following Kaele-base appendix; all 185 numbered vocabulary articles represented",
         "unresolved": "44 forms with ambiguous T. labels, one source-questioned spelling, one disputed bee identification; typed reasons retained in audit",
-        "transcription": "image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA or ancestry",
+        "transcription": "image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA; the links to Sinhala are Jambu's (etymology file, 2026-12-31)",
         "validation": "23 focused tests passed; all 502 source keys survive, no prior IDs lost; detailed build/full-suite limitations in 20260911-seligmann-vedda-review.md",
         "representative": "compiled IDs f_aw5odjy4i3h32 (areca-nut), f_26m3xiszzhwvu (tears), f_6sjop4tp2fyzg (water); browser refresh not requested",
     },
@@ -1442,7 +1497,8 @@ UNIT_REVIEW_NOTES = {
         ),
         "unresolved": (
             "zero unresolved readings; speaker-level research-team variants remain linked source "
-            "variants rather than being assigned unsupported dialect identities"
+            "variants rather than being assigned unsupported dialect identities. The appendix gives no "
+            "etymologies: the origins are Jambu's (raw_data/kusunda_links_2026)"
         ),
         "transcription": (
             "a pinned CC-BY-SA Unicode control repairs the PDF's broken STEDT mapping; Watters's "
@@ -1474,12 +1530,14 @@ UNIT_REVIEW_NOTES = {
         ),
         "unresolved": (
             "zero unresolved cells; source Nepali spelling errors remain visible in the audit and "
-            "are translated without silently rewriting the source"
+            "are translated without silently rewriting the source. Four Nepali glosses with two senses "
+            "are read by the other Kusunda sources (importer: ENGLISH)"
         ),
         "transcription": (
             "raw Preeti glyphs and checked Unicode Devanagari are both frozen; Native preserves "
             "the print, and Form is explicitly graphemic romanization using the book's six-vowel "
-            "chart (अ = schwa, आ = a), not narrow IPA"
+            "chart (अ = schwa, आ = a), not narrow IPA; ङ stands without a virama before a consonant "
+            "and has no vowel there"
         ),
         "validation": (
             "PDF SHA/page/table census, 160-row/162-variant audit and 161-form install counts, "
@@ -1497,21 +1555,23 @@ UNIT_REVIEW_NOTES = {
     },
     "20260901-aaley-bodt-kusunda": {
         "state": (
-            "all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed; "
-            "the consolidated CLDF build and focused source/profile tests pass"
+            "all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed: 451 "
+            "words of the two speakers as Kusunda, and the 211 ground forms as 203 entries of "
+            "Proto-Kusunda, to which 397 of the words lead"
         ),
         "exclusions": (
             "eighty-eight source-empty cells remain in the audit only; Watters 2006 and Aaley 2021 "
             "are installed as separate rights/review sources rather than silently merged into this release"
         ),
         "unresolved": (
-            "forty-seven installed rows retain an explicit uncertainty tag; no source reading is "
-            "guessed, and the source makes no historical etymology claims"
+            "4 installed words retain an explicit uncertainty tag; no source reading is "
+            "guessed. The authors call their ground forms tentative; further origins are Jambu's "
+            "(raw_data/kusunda_links_2026)"
         ),
         "transcription": (
             "Original and Phonemic preserve the pinned Lexibank IPA; the source-specific display "
-            "profile normalizes only documented notation, while reconstructed ground forms receive "
-            "a display asterisk"
+            "profile normalizes only documented notation; the ground forms are written with the same "
+            "profile and an asterisk, and the entry cites the released spelling"
         ),
         "validation": (
             "the v2.1 snapshot, stable upstream form keys, citation locators, 20-row seeded manual "
@@ -1520,7 +1580,8 @@ UNIT_REVIEW_NOTES = {
         ),
         "representative": (
             "above (speaker and reconstructed forms), explicitly uncertain readings, and Nepali "
-            "loan-marked entries are covered in the seeded audit sample"
+            "loan-marked entries are covered in the seeded audit sample; ‘rain’ and ‘water’, one "
+            "ground form, are one entry"
         ),
         "filled_note": (
             "Checked boxes describe the completed source-specific integration and build stages. "

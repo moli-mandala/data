@@ -86,9 +86,9 @@ TURNER_CORRECTIONS = {
 }
 
 
-# Later replaced by an import of the whole source, which keeps the snapshot's entry keys. The
-# snapshot stays as evidence; installing it again would delete the newer rows.
-SUPERSEDED = {"20220913-kholosi": "data/other/forms/raw_data/kholosi_2021"}
+# Later replaced by an import of the whole source, which keeps the snapshot's entry keys or redirects
+# them. The snapshot stays as evidence; installing it again would delete the newer rows.
+SUPERSEDED = {"20220913-kholosi": "data/other/forms/raw_data/kholosi_2026"}
 
 
 def snapshot_rows(spec: Spec) -> list[list[str]]:
@@ -154,6 +154,15 @@ def atomic_write(path: Path, payload: bytes) -> None:
         raise
 
 
+def redirected_keys() -> set[str]:
+    """Entry keys whose addresses lead to another row since a source was imported anew."""
+    keys = set()
+    for path in sorted((ROOT / "data/other/form_aliases").glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as stream:
+            keys |= {row.get("Retired_Source_Key", "") for row in csv.DictReader(stream)}
+    return keys
+
+
 def process(spec: Spec, *, install: bool, check: bool) -> None:
     installed = csv_bytes(rich_rows(spec))
     audit = audit_bytes(spec)
@@ -167,7 +176,7 @@ def process(spec: Spec, *, install: bool, check: bool) -> None:
         if superseded:
             with spec.installed.open(encoding="utf-8", newline="") as stream:
                 present = {row[10] for row in csv.reader(stream)}
-            if not {row[10] for row in rich_rows(spec)} <= present:
+            if not {row[10] for row in rich_rows(spec)} <= present | redirected_keys():
                 raise ValueError(f"entry keys of the snapshot are missing from {spec.unit_id}")
         elif spec.installed.read_bytes() != installed:
             raise ValueError(f"stale installed file for {spec.unit_id}; rerun with --install")

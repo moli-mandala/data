@@ -1,4 +1,4 @@
-import csv
+import pytest
 
 from assign_form_ids import (
     RESPELLINGS,
@@ -8,6 +8,7 @@ from assign_form_ids import (
     fingerprint,
     has_dictionary_entry_id,
     is_retired_subentry,
+    never_published,
     new_aliases,
 )
 from source_key_aliases import apply_source_key_aliases
@@ -74,7 +75,6 @@ def test_overlay_derivative_can_target_base_assigned_in_same_batch(tmp_path):
 
 
 def test_overlay_derivative_rejects_unestablished_base():
-    import pytest
     from assign_form_ids import validate_assignments
 
     forms = [form("root", "cut", relation=""), form("base", "chhin"),
@@ -88,6 +88,48 @@ def test_overlay_derivative_rejects_unestablished_base():
     ]:
         with pytest.raises(ValueError, match="missing etymon"):
             validate_assignments(forms, [derivative] + base_assignment)
+
+
+def test_a_loan_or_variant_may_lead_to_a_word_without_a_known_origin():
+    """A Korku word of a word list lends to Nihali although nobody has explained it, just as
+    importers link such words with Borrowed_From_Key and Variant_Of_Key."""
+    from assign_form_ids import validate_assignments
+
+    forms = [form("lender", "juna"), form("loan", "juna"), form("spelling", "junā")]
+    loan = dict(Form_ID="loan", Etymon_ID="lender", Kind="borrowed", Rank="1", Status="accepted")
+    spelling = dict(Form_ID="spelling", Etymon_ID="loan", Kind="variant", Rank="1", Status="accepted")
+    validate_assignments(forms, [loan])
+    validate_assignments(forms, [spelling])
+    validate_assignments(forms, [spelling, loan])
+    # descent and derivation still need an ancestor that is settled
+    for kind in ("reflex", "derived"):
+        with pytest.raises(ValueError, match="missing etymon"):
+            validate_assignments(forms, [loan | {"Kind": kind}])
+    # two words that would be loans of each other have no origin at all
+    circle = dict(Form_ID="lender", Etymon_ID="loan", Kind="borrowed", Rank="1", Status="accepted")
+    with pytest.raises(ValueError, match="missing etymon"):
+        validate_assignments(forms, [loan, circle])
+    with pytest.raises(ValueError, match="missing etymon"):
+        validate_assignments(forms, [loan | {"Etymon_ID": "nowhere"}])
+
+
+def test_a_retired_id_can_follow_a_target_without_a_source_key(tmp_path):
+    """Dictionary entries and donor records have an ID or a name, but no key of a source row."""
+    from source_key_aliases import apply_source_key_aliases
+
+    path = tmp_path / "aliases.csv"
+    header = "Retired_Form_ID,Target_Source_Key,Target_ID,Reason\n"
+    path.write_text(header + "f_a,,5490,entry\nf_b,,donor-1,record\nf_c,key-1,,word\n")
+    previous = [{"Source_Key": "", "Form_ID": name} for name in ("f_a", "f_b", "f_c")]
+    current = [{"Source_Key": "key-1", "Form_ID": "f_word", "Status": "active"}]
+    active = {"5490", "f_donor", "f_word"}
+    aliases = {"donor-1": "f_donor"}
+    assert apply_source_key_aliases(aliases, previous, current, active, [path]) == 3
+    assert aliases == {"donor-1": "f_donor", "f_a": "5490", "f_b": "f_donor", "f_c": "f_word"}
+    for line in ("f_a,,5491,no such entry", "f_a,key-1,5490,two targets", "f_a,,,no target"):
+        path.write_text(header + line + "\n")
+        with pytest.raises(ValueError):
+            apply_source_key_aliases({}, previous, current, active, [path])
 
 
 def test_registry_survives_reordering_and_profile_changes():
@@ -264,18 +306,12 @@ def test_only_cdial_and_dedr_entries_keep_source_ids():
     assert mapping["3643-2-reflex"].startswith("f_")
 
 
-def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_resolve(tmp_path, monkeypatch):
+def whole_step(tmp_path, monkeypatch, forms, registry, aliases):
+    """A function that runs assign_form_ids.py on small tables and returns the words' IDs and the old addresses."""
     import csv
     import sys
 
     import assign_form_ids
-
-    entries = [form(form_id, form_id, relation="") for form_id in ("d583A", "d4896(a)")]
-    for row in entries:
-        row.update(Language_ID="PDr", Source="dedr", Status="entry", Redirect="")
-        assert has_dictionary_entry_id(row)
-    addendum = dict(entries[0], ID="da12")
-    assert not has_dictionary_entry_id(addendum)
 
     def write(name, fields, rows):
         path = tmp_path / name
@@ -285,13 +321,14 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
             writer.writerows(rows)
         return path
 
-    # The previous build published d583A under an opaque ID.
-    opaque = "f_sqb2ndl3tvi5u"
-    fields = list(dict.fromkeys([*entries[0], "Status", "Redirect"]))
-    forms = write("forms.csv", fields, entries)
-    registry = write("registry.csv", assign_form_ids.REGISTRY_FIELDS, [
-        {"Form_ID": opaque, "Legacy_ID": "d583A", "Status": "active", "Language_ID": "PDr"}])
-    aliases = write("aliases.csv", ["Legacy_ID", "Form_ID"], [{"Legacy_ID": "d583A", "Form_ID": opaque}])
+    def read(path):
+        with path.open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    forms = write("forms.csv", list(forms[0]), forms)
+    registry = write("registry.csv", assign_form_ids.REGISTRY_FIELDS, registry)
+    aliases = write("aliases.csv", ["Legacy_ID", "Form_ID"],
+                    [{"Legacy_ID": old, "Form_ID": new} for old, new in aliases.items()])
     write("edges.csv", ["Child_ID", "Parent_ID", "Kind", "Rank", "Pos", "Source", "Note"], [])
     monkeypatch.setattr(sys, "argv", [
         "assign_form_ids.py", "--forms", str(forms), "--registry", str(registry),
@@ -302,12 +339,39 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
     monkeypatch.setattr(
         "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
     monkeypatch.setattr("source_key_aliases.apply_source_key_aliases", lambda *args: None)
-    for _ in range(2):  # and it stays that way on the next build
+
+    def run():
         assign_form_ids.main()
-        with forms.open(encoding="utf-8", newline="") as handle:
-            assert [row["ID"] for row in csv.DictReader(handle)] == ["d583A", "d4896(a)"]
-        with aliases.open(encoding="utf-8", newline="") as handle:
-            assert list(csv.DictReader(handle)) == [{"Legacy_ID": opaque, "Form_ID": "d583A"}]
+        return [row["ID"] for row in read(forms)], {row["Legacy_ID"]: row["Form_ID"] for row in read(aliases)}
+
+    return run
+
+
+def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_resolve(tmp_path, monkeypatch):
+    entries = [form(form_id, form_id, relation="") for form_id in ("d583A", "d4896(a)")]
+    for row in entries:
+        row.update(Language_ID="PDr", Source="dedr", Status="entry", Redirect="")
+        assert has_dictionary_entry_id(row)
+    addendum = dict(entries[0], ID="da12")
+    assert not has_dictionary_entry_id(addendum)
+
+    # The previous build published d583A under an opaque ID.
+    opaque = "f_sqb2ndl3tvi5u"
+    run = whole_step(tmp_path, monkeypatch, entries, [
+        {"Form_ID": opaque, "Legacy_ID": "d583A", "Status": "active", "Language_ID": "PDr"}], {"d583A": opaque})
+    for _ in range(2):  # and it stays that way on the next build
+        assert run() == (["d583A", "d4896(a)"], {opaque: "d583A"})
+
+
+def test_a_new_dictionary_file_adds_no_positional_addresses(tmp_path, monkeypatch):
+    words = [form("20260914-sheth-0", "pāṇia"), form("20260914-sheth-1", "jala"), form("20270101-platts-0", "pānī")]
+    run = whole_step(tmp_path, monkeypatch, words, [], {"20260914-sheth-0": "f_gone", "20260914-sheth-7": "f_old"})
+    (pania, jala, pani), addresses = run()
+    assert addresses == {"20260914-sheth-0": pania, "20260914-sheth-1": jala, "20260914-sheth-7": "f_old"}
+    assert pani.startswith("f_")
+
+    for address in ("0-12", "40-7", "10186-2-1", "cheung-ediv-baH-1", "20260914-sheth-9", "f_hope"):
+        assert not never_published(address, {"0", "20260914-sheth"}), address
 
 
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():
@@ -453,6 +517,29 @@ def test_an_uncertain_assignment_links_the_child_and_tags_it(tmp_path):
 
     with pytest.raises(ValueError, match="is not rank 1"):
         validate_assignments(forms, [{**assignments[0], "Rank": "2"}])
+
+
+def test_curated_links_lead_where_the_build_lets_them():
+    """The build stops, after some minutes, at the first link whose target it does not allow.
+
+    Here its rule runs on the committed tables. What they lack waits for a rebuild and counts as an entry.
+    """
+    import csv
+    from pathlib import Path
+    from assign_form_ids import overlay, validate_assignments
+
+    with (Path(__file__).resolve().parents[1] / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
+        forms = [{"ID": row["ID"], "Status": row["Status"]} for row in csv.DictReader(stream)]
+    links = overlay.read_assignments()
+    waiting = {link[end] for link in links for end in ("Form_ID", "Etymon_ID")} - {row["ID"] for row in forms}
+    validate_assignments(forms + [{"ID": name, "Status": "entry"} for name in waiting], links)
+
+
+def test_no_curated_link_names_a_withdrawn_word():
+    """45 Munda loans did, when two pull requests met. Some led back to themselves, and the build stopped."""
+    from etymology_assignments import read_assignments, withdrawn_links
+
+    assert [(link["Form_ID"], link["Etymon_ID"]) for link in withdrawn_links(read_assignments())] == []
 
 
 def test_overlay_components_roundtrip_and_require_all_bases(tmp_path):
@@ -708,6 +795,8 @@ def test_a_folded_word_leads_to_the_row_with_its_meaning():
 
 
 def test_the_lists_of_respelled_words_name_each_id_once():
+    import csv
+
     rows = [row for path in RESPELLINGS for row in csv.DictReader(path.open(encoding="utf-8", newline=""))]
     ids = [row["Form_ID"] for row in rows]
     assert len(ids) == len(set(ids)) > 2_000
@@ -717,7 +806,7 @@ def test_the_lists_of_respelled_words_name_each_id_once():
 def test_a_retired_id_can_lead_to_a_word_without_a_source_key(tmp_path):
     path = tmp_path / "aliases.csv"
     path.write_text(
-        "Retired_Form_ID,Target_Form_ID,Target_Source_Key,Reason\n"
+        "Retired_Form_ID,Target_ID,Target_Source_Key,Reason\n"
         "f_part,f_word,,part of its article\nf_other,,book:7,cut at a comma\n",
         encoding="utf-8",
     )

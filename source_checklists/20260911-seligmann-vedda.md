@@ -34,7 +34,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - Counts: 502 installed records; 502 compiled citation attestations.
 - Exclusions: comparative etymological words, narrative chapters, songs, index and following Kaele-base appendix; all 185 numbered vocabulary articles represented.
 - Unresolved cases: 44 forms with ambiguous T. labels, one source-questioned spelling, one disputed bee identification; typed reasons retained in audit.
-- Transcription: image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA or ancestry.
+- Transcription: image-checked historical field spelling preserved by conversion/seligmann-vedda.txt; no inferred IPA; the links to Sinhala are Jambu's (etymology file, 2026-12-31).
 - Validation: 23 focused tests passed; all 502 source keys survive, no prior IDs lost; detailed build/full-suite limitations in 20260911-seligmann-vedda-review.md.
 - Representative app entries: compiled IDs f_aw5odjy4i3h32 (areca-nut), f_26m3xiszzhwvu (tears), f_6sjop4tp2fyzg (water); browser refresh not requested.
 

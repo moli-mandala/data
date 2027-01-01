@@ -16,11 +16,14 @@ Evidence is applied in this order:
    threshold.
 
 The last two layers are editorial hypotheses, not claims made by the lexical source.  Every row
-and every proxy says so in its evidence/note.  Run from the data repository root:
+and every proxy says so in its evidence/note.
 
-    uv run python nihali_provisional_etymologies.py --install
+The study's results of September 2026 are in ``data/other/analysis/nihali-provisional/``.  Its links
+and donor records were in the database until 2026-12-31; since then the origins of the Nihali words
+come from the reviewed table in ``data/other/forms/raw_data/nihali_links_2026/``, so this script only
+writes the study's own files, by default below ``tmp/nihali-provisional``:
 
-Without ``--install`` the artifacts are written below ``tmp/nihali-provisional``.
+    uv run python nihali_provisional_etymologies.py [--output-dir DIRECTORY]
 """
 
 from __future__ import annotations
@@ -31,7 +34,6 @@ import hashlib
 import json
 import math
 import re
-import shutil
 import statistics
 import unicodedata
 from collections import Counter, defaultdict
@@ -48,8 +50,6 @@ EDGES = ROOT / "cldf/edges.csv"
 LANGUAGES = ROOT / "cldf/languages.csv"
 CONCEPTS = ROOT / "cldf/concepts.csv"
 FORM_CONCEPTS = ROOT / "cldf/form_concepts.csv"
-# Curated etymology rows live in per-source sidecars; see etymology_assignments.py.
-ETYMOLOGIES = ROOT / "data/etymologies.csv"
 PARAMS_NAME = "20260901-nihali-provisional.csv"
 AUDIT_NAME = "nihali-provisional-etymology-audit.csv"
 CLUSTER_AUDIT_NAME = "nihali-provisional-lexeme-audit.csv"
@@ -809,10 +809,9 @@ def build_candidates(
             continue
         parent_id = effective_parent(row["ID"], rank1)
         parent = by_id.get(parent_id)
-        # Only an entry can be the target of an assignment.  An unlinked donor attestation may be
-        # excellent surface evidence, but Jambu deliberately prevents unattached attestations from
-        # becoming ancestors.  Such a case must remain a donor proxy until that donor is itself
-        # etymologised.
+        # When the study was made, only an entry could be the target of an assignment.  An unlinked
+        # donor attestation may be excellent surface evidence, but could not become an ancestor, so
+        # such a case remained a donor proxy.  (Since 2026-12-31 a loan may lead to any attested word.)
         if not parent or parent["Language_ID"] == "Ni" or parent.get("Status") == "unlinked":
             continue
         fset = frozenset(form_variants(row["Form"] or row["Original"]))
@@ -4780,7 +4779,7 @@ def render_report(
     return "\n".join(lines)
 
 
-def build(output_dir: Path, install: bool) -> dict[str, object]:
+def build(output_dir: Path) -> dict[str, object]:
     forms = read_dicts(FORMS)
     edges = read_dicts(EDGES)
     languages = {row["ID"]: row for row in read_dicts(LANGUAGES)}
@@ -5615,50 +5614,13 @@ def build(output_dir: Path, install: bool) -> dict[str, object]:
         encoding="utf-8",
     )
 
-    if install:
-        # The analysis bundle keeps a reviewable copy; the build consumes params only from this
-        # canonical directory.  Keeping the copy step explicit prevents a successful analysis run
-        # from leaving assignments whose proxy parents are absent from the CLDF input graph.
-        canonical_params = ROOT / "data/other/params" / PARAMS_NAME
-        canonical_params.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(params_path, canonical_params)
-
-        # Replace only this script's earlier rows.  The per-source sidecars remain the build
-        # inputs, so no pipeline special-case or generated side table is required; new rows are
-        # filed under the Nihali source that owns each form.
-        existing_assignments = [
-            row for row in overlay.read_assignments()
-            if not row.get("Notes", "").startswith(ASSIGNMENT_MARKER)
-            and not row.get("Etymon_ID", "").startswith("nihprov-")
-        ]
-        combined = existing_assignments + assignments
-        combined.sort(key=lambda row: (row["Form_ID"], int(row["Rank"] or 1), row["Etymon_ID"]))
-        overlay.write_assignments(combined, overlay.SidecarResolver())
-
-        existing_etyma = []
-        with ETYMOLOGIES.open(encoding="utf-8", newline="") as stream:
-            for row in csv.reader(stream):
-                if row and not row[0].startswith("nihprov-"):
-                    existing_etyma.append(row)
-        with ETYMOLOGIES.open("w", encoding="utf-8", newline="") as stream:
-            writer = csv.writer(stream)
-            writer.writerows(existing_etyma)
-            for proxy in sorted(proxies.values(), key=lambda item: item["ID"]):
-                writer.writerow([proxy["ID"], proxy["Etymology"]])
-
     return summary
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--install", action="store_true")
-    parser.add_argument("--output-dir", type=Path)
-    args = parser.parse_args()
-    if args.install:
-        output_dir = args.output_dir or ROOT / "data/other/analysis/nihali-provisional"
-    else:
-        output_dir = args.output_dir or ROOT / "tmp/nihali-provisional"
-    summary = build(output_dir, args.install)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "tmp/nihali-provisional")
+    summary = build(parser.parse_args().output_dir)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

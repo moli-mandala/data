@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+import compiled
 import tags
 from assign_form_ids import fingerprint, mint_id
 from source_meta import SourceMeta
@@ -50,6 +51,30 @@ PACKAGES = {
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
+# Loans in the 19 lists other than Campbell's: (words with an entry in Turner, words without one).
+LOANS = {
+    "20261231-donegan-stampe-sora": (186, 32),
+    "20261231-donegan-stampe-gutob": (341, 17),
+    "20261231-donegan-stampe-korku": (427, 120),
+    "20261231-donegan-stampe-juang": (506, 44),
+    "20261231-donegan-stampe-remo": (126, 11),
+    "20261231-gutob-living": (718, 69),
+    "20261231-gta-living": (387, 63),
+    "20261231-remo-living": (31, 2),
+    "20261231-ho-living": (245, 118),
+    "20261231-sora-living": (24, 7),
+    "20261231-santali-living": (51, 4),
+    "20261231-korku-living": (13, 2),
+    "20261231-peterson-kharia": (1240, 302),
+    "20261231-kobayashi-kherwarian": (560, 124),
+    "20261231-orissa-munda": (382, 50),
+    "20261231-nagaraja-korku": (436, 95),
+    "20261231-mahapatra-gta": (50, 3),
+    "20261231-minegishi-santali": (200, 46),
+    "20261231-osada-turi": (65, 10),
+}
+UNRIPE_MANGO = "f_onr3m67gqsqgk"  # Proto-Munda *k₂aˀc[e/ə]r, Rau 2019
+
 
 def load(path):
     name = "_".join(path.relative_to(RAW).with_suffix("").parts)
@@ -80,6 +105,13 @@ def table(path, **options):
 def plain_rows(path):
     with (ROOT / path).open(encoding="utf-8", newline="") as stream:
         return list(csv.reader(stream))
+
+
+@cache
+def entries_of_turner():
+    """The numbers of CDIAL, without the entries of the Addenda that stand under another one."""
+    return {row[0] for row in plain_rows("data/cdial/params.csv")} - {
+        row["Addendum_ID"] for row in table("cldf/merges.csv")}
 
 
 @pytest.mark.parametrize("package", PACKAGES)
@@ -348,16 +380,14 @@ def test_campbell_links_lead_to_munda_etyma_and_to_entries_of_turner():
     links = table(f"data/other/forms/etymologies/{stem}.csv")
     etymon = {key_of[link["Form_ID"]]: link["Etymon_ID"] for link in links}
     assert len(etymon) == len(links)
-    assert Counter(link["Kind"] for link in links) == {"reflex": 579, "borrowed": 1783}
+    assert Counter(link["Kind"] for link in links) == {"reflex": 580, "borrowed": 1801}
     assert {(link["Rank"], link["Status"]) for link in links} == {("1", "accepted")}
     # A linked word has no other parent; its variants and derivatives follow it.
     assert not [key for key in etymon if any(installed[key][i] for i in (1, 8, 11, 12, 13))]
 
     loans = [link for link in links if link["Kind"] == "borrowed"]
-    numbers = {row[0] for row in plain_rows("data/cdial/params.csv")}
-    numbers -= {row["Addendum_ID"] for row in table("cldf/merges.csv")}
-    assert {link["Etymon_ID"].split("-")[0] for link in loans} <= numbers
-    assert len({link["Etymon_ID"] for link in loans}) == 1352
+    assert {link["Etymon_ID"].split("-")[0] for link in loans} <= entries_of_turner()
+    assert len({link["Etymon_ID"] for link in loans}) == 1361
     for link in loans:
         form = installed[key_of[link["Form_ID"]]][2]
         assert link["Source"] == f"CDIAL[{link['Etymon_ID']}]"
@@ -367,3 +397,64 @@ def test_campbell_links_lead_to_munda_etyma_and_to_entries_of_turner():
     # kaḍa 'buffalo' and gaḍa 'pit' may as well be native, dhak dhak 'to throb' is a sound imitation, kusum
     # 'Schleichera' is not Turner's safflower, and nandan 'poor' fits two words.
     assert not {"288a04", "170a11", "130a02", "349b15", "435a03"} & set(etymon)
+    # sutạm 'thread' is Sanskrit sūtram with its ending, like datrom, catom, gotom, disom and others.
+    assert etymon["605a06"] == "13561" and sum("the Sanskrit ending -am" in link["Notes"] for link in loans) == 9
+
+
+@pytest.mark.parametrize("stem", LOANS)
+def test_loans_lead_to_turner_or_to_a_word_of_the_lending_language(stem):
+    installed, key_of = {row[10]: row for row in rows(stem)}, {i: key for key, i in compiled.form_ids().items()}
+    donors = {row[0]: row for name in ("20261231-munda-loan-donors", "20260901-nihali-provisional")
+              for row in plain_rows(f"data/other/params/{name}.csv")}
+    links = table(f"data/other/forms/etymologies/{stem}.csv")
+    assert max(Counter(link["Form_ID"] for link in links).values()) == 1  # Munda or borrowed, not both
+    loans = [link for link in links if link["Kind"] == "borrowed"]
+    turner = [link for link in loans if link["Source"].startswith("CDIAL[")]
+    assert (len(turner), len(loans) - len(turner)) == LOANS[stem]
+    for link in loans:
+        row, etymon = installed[key_of[link["Form_ID"]]], link["Etymon_ID"]
+        assert not any(row[i] for i in (1, 8, 11, 12, 13))
+        assert f"; {row[2]} < " in link["Notes"] and link["Rank"] == "1"
+        if link["Source"].startswith("CDIAL["):
+            number = link["Source"].removeprefix("CDIAL[").removesuffix("]")
+            # f_… is a word that Turner prints inside the entry, such as kapāṭa 'door' in 2963.
+            assert number.split("-")[0] in entries_of_turner() and (etymon == number or etymon.startswith("f_"))
+        elif etymon in donors:  # until a rebuild of the tables puts the permanent ID in its place
+            assert link["Source"] == donors[etymon][4] and link["Notes"].endswith(f" < {donors[etymon][2]}")
+        else:
+            assert etymon.startswith("f_")
+
+
+def test_examples_of_loans_in_the_other_lists():
+    note = {}
+    for stem in LOANS:
+        note |= {link["Form_ID"]: (link["Etymon_ID"], link["Notes"])
+                 for link in table(f"data/other/forms/etymologies/{stem}.csv") if link["Kind"] == "borrowed"}
+    ids = compiled.form_ids()
+    # Santali sutəm 'thread' < sūtram, disom 'country' < dēśam, parwa 'pigeon' < pārāvata, Kharia kubi 'cauliflower' < gobhī
+    assert [note[ids[key]][0] for key in (
+        "minegishi-santali-2001:p180.08", "minegishi-santali-2001:p105.06", "minegishi-santali-2001:p117.07",
+        "peterson2009-kharia:p108.33")] == ["13561", "6547", "8109", "4270"]
+    # Kharia sadi 'to marry' < śādī, Gutob silku < English silk
+    assert note[ids["peterson2009-kharia:p172.16"]][1].endswith("another Indo-Aryan language; sadi < śādī")
+    assert note[ids["living-gutob2026:DPeNINTbwIb47hWLoQKu"]][1] == "An English word; silku < silk"
+
+
+def test_keri_mango_may_come_from_munda():
+    """Decided with the maintainer on 2026-12-31: kerī/kairī 'mango' is an uncertain loan from the Munda word for
+    'unripe mango', with the caper bush, from which Platts derives it, second. The lion (3475) is no longer named."""
+    words = {}
+    for stem in ("20230521-rajasthani", "20260828-sil-bareli-pauri", "20260828-sil-nimadi", "20260828-sil-malvi",
+                 "20260829-sil-noira", "20260911-nirmaan-mewari", "20261231-callewaert-bhakti"):
+        links = table(f"data/other/forms/etymologies/{stem}.csv")
+        assert not [link for link in links if "*kehari > kerī" in link["Notes"]]
+        found = {link["Form_ID"] for link in links if link["Etymon_ID"] == UNRIPE_MANGO}
+        words |= {word: [link for link in links if link["Form_ID"] == word] for word in found}
+    assert len(words) == 39
+    for first, second in words.values():
+        assert [first[name] for name in ("Kind", "Rank", "Status", "Source")] == ["borrowed", "1", "uncertain", "rau"]
+        assert [second[name] for name in ("Etymon_ID", "Kind", "Rank", "Status")] == ["2805", "reflex", "2", "accepted"]
+    # The Munda words of the same sound and meaning that Rau does not name are linked to his set.
+    munda = [link for path in (FORMS / "etymologies").glob("*.csv") for link in table(path.relative_to(ROOT))
+             if link["Etymon_ID"] == UNRIPE_MANGO and link["Notes"].startswith("Same sound and meaning")]
+    assert len(munda) == 4 and {(link["Kind"], link["Source"]) for link in munda} == {("reflex", "jambu2026munda")}

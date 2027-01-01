@@ -75,6 +75,27 @@ def test_donors_are_entries_of_turner_or_of_the_donor_file():
             assert own[row["Donor_ID"]][4] == row["Source"], set_id
 
 
+def test_words_of_a_second_source_word_lead_to_it():
+    """An article such as DBIA 102 has words from kīrtí and from kīrtana. The set names only the first."""
+    sets, turner = read_loan_sets(ROOT), {row[0] for row in rows("data/cdial/params.csv")}
+    places = {row["Source"]: set_id for set_id, row in sets.items()}
+    own, words = {}, {row[0]: row for row in rows("cldf/forms.csv")}
+    source, second = words["ID"].index("Source"), read_assignments([ROOT / "data/dbia/etymologies.csv"])
+    for row in second:
+        place, _, entry = row["Source"].partition(";")
+        assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "accepted"), row
+        assert entry == f"CDIAL[{row['Etymon_ID']}]" and row["Etymon_ID"] in turner, row
+        assert place in words[row["Form_ID"]][source].split(";"), row
+        set_id = places[place]
+        assert sets[set_id]["Decision"] == "loan" and sets[set_id]["Donor_ID"] != row["Etymon_ID"], row
+        own.setdefault((set_id, row["Etymon_ID"]), set()).add(row["Notes"].split(" < ")[0])
+    assert (len(second), len(own)) == (59, 12)
+    assert own["dbia102", "3199"] >= {"kīrttaṉam", "kīrttaṉai", "kīrtane"}
+    assert own["dbia285", "9793"] >= {"maturam", "madʰura", "modɨra"}
+    assert (own["dbia219", "6569"], own["dbia219", "6574"]) == (
+        {"taivam", "teyvam", "daiva", "daivamu"}, {"devva", "devvu"})
+
+
 def test_an_uncertain_link_says_who_doubts_it():
     uncertain = [row for row in read_assignments() if row["Status"] == "uncertain"]
     assert uncertain
@@ -166,7 +187,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
-    assert count == 7087
+    assert count == 7085
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā

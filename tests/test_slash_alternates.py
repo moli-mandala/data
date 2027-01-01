@@ -88,6 +88,7 @@ def test_only_declared_sources_split_slashes():
         "kim-kim-sangma2012garo", "kim-ahmad-kim-sangma2011kurux", "brightbill-kim-kim2007warjaintia",
         "kim-ahmad-kim-sangma2011kochbd", "koshy2022bagheli", "varkey-vunnamatla2018bareli",
         "kim-kim2008bishnupriya", "kim-roy-sangma2011kukichin", "webster2022north-gorkha",
+        "bhattacharya1957", "mundlay1996", "nagaraja2014",
     }
     assert meta.flag("cheung2007ediv", "forms", "slash_alternates") == "whole"
 

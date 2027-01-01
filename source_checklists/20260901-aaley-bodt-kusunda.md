@@ -3,40 +3,40 @@
 - Installed input: `data/other/forms/20260901-aaley-bodt-kusunda.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Website/API or external CLDF
-- Installed rows: 662
+- Installed rows: 451
 - Compiled rows carrying this unit's citation keys: 662
-- Input rows with checked grammatical evidence: 517
+- Input rows with checked grammatical evidence: 347
 - Compiled rows with canonical grammatical tags: 517
 - Source keys: aaley-bodt2020kusunda
-- Full-source state: all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed; the consolidated CLDF build and focused source/profile tests pass
+- Full-source state: all 750 prompt-by-layer cells audited and all 662 released CLDF lexemes installed: 451 words of the two speakers as Kusunda, and the 211 ground forms as 203 entries of Proto-Kusunda, to which 397 of the words lead
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: aaley-bodt2020kusunda; 662 installed records
+- [x] 1. Establish the source and scope — source keys: aaley-bodt2020kusunda; 451 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/aaley_bodt_kusunda_2020/import_kusunda.py
-- [x] 3. Plan the installed files and identifiers — 662 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 451 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 662}; blank forms 0
-- [x] 6. Parse structured linguistic information — 517 input rows carry checked grammatical evidence; 517 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 451}; blank forms 0
+- [x] 6. Parse structured linguistic information — 347 input rows carry checked grammatical evidence; 517 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/kusunda-aaley-bodt.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/aaley_bodt_kusunda_2020/20260901-aaley-bodt-kusunda-audit.csv, data/other/forms/raw_data/aaley_bodt_kusunda_2020/manifest.json, data/other/forms/raw_data/aaley_bodt_kusunda_2020/README.md, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_aaley_bodt_kusunda.py, tests/test_sound_profiles.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_aaley_bodt_kusunda.py, tests/test_kusunda_links_2026.py, tests/test_sound_profiles.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 662 installed records; 662 compiled citation attestations.
+- Counts: 451 installed records; 662 compiled citation attestations.
 - Exclusions: eighty-eight source-empty cells remain in the audit only; Watters 2006 and Aaley 2021 are installed as separate rights/review sources rather than silently merged into this release.
-- Unresolved cases: forty-seven installed rows retain an explicit uncertainty tag; no source reading is guessed, and the source makes no historical etymology claims.
-- Transcription: Original and Phonemic preserve the pinned Lexibank IPA; the source-specific display profile normalizes only documented notation, while reconstructed ground forms receive a display asterisk.
+- Unresolved cases: 4 installed words retain an explicit uncertainty tag; no source reading is guessed. The authors call their ground forms tentative; further origins are Jambu's (raw_data/kusunda_links_2026).
+- Transcription: Original and Phonemic preserve the pinned Lexibank IPA; the source-specific display profile normalizes only documented notation; the ground forms are written with the same profile and an asterisk, and the entry cites the released spelling.
 - Validation: the v2.1 snapshot, stable upstream form keys, citation locators, 20-row seeded manual sample, language/reference/profile routing, row counts and compiled survival are guarded by tests/test_aaley_bodt_kusunda.py and tests/test_sound_profiles.py.
-- Representative app entries: above (speaker and reconstructed forms), explicitly uncertain readings, and Nepali loan-marked entries are covered in the seeded audit sample.
+- Representative app entries: above (speaker and reconstructed forms), explicitly uncertain readings, and Nepali loan-marked entries are covered in the seeded audit sample; ‘rain’ and ‘water’, one ground form, are one entry.
 
 ## Filled checklist copy
 

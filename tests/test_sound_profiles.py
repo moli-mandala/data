@@ -34,6 +34,8 @@ EXCLUDED_FILES = {
 CHECKED_PROFILE_FILES = {
     "orissa-munda": ["20261231-orissa-munda.csv"],
     "osada-turi": ["20261231-osada-turi.csv"],
+    "mohan-nihali": ["20261231-mohan-nihali.csv"],
+    "desilva-vedda": ["20261231-desilva-vedda.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
