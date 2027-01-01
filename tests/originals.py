@@ -57,11 +57,19 @@ def accept_recorded(monkeypatch, module, hasher, checksums):
     return absent
 
 
-def without_letter_table(settings):
-    """The settings of a source but for the part that says how its words are converted."""
+def without_letter_table(settings, *others):
+    """The settings of a source but for the part that says how its words are converted.
+
+    ``others`` are more (section, name) pairs of settings that came after the approval.
+    """
     tree = yaml.safe_load(Path(settings).read_text(encoding="utf-8"))
     for block in (tree.get("defaults", {}), *tree.get("sources", {}).values()):
         block.pop("transcription", None)
+        for section, name in others:
+            if name in block.get(section, {}):
+                del block[section][name]
+                if not block[section]:
+                    del block[section]
     return tree
 
 

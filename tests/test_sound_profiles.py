@@ -13,6 +13,7 @@ DATA_DIR = Path(__file__).parents[1]
 sys.path.insert(0, str(DATA_DIR))
 
 from utils import mapping
+import form_corrections
 import make_cldf
 import source_meta
 
@@ -558,6 +559,7 @@ def test_munda_profiles_give_each_source_its_own_letters():
 def test_new_profiles_cover_every_installed_source_form():
     root = Path("data/other/forms")
     settings = source_meta.load()
+    corrections = form_corrections.load()
     for profile, filenames in CHECKED_PROFILE_FILES.items():
         tokenizer = Tokenizer(f"conversion/{profile}.txt")
         for entry in filenames:
@@ -569,6 +571,10 @@ def test_new_profiles_cover_every_installed_source_form():
                     # Convert the column that the build converts.
                     rule = settings.transcription_rule(row[7].split(";")[0].split("[")[0], root / filename, row[0]) or {}
                     column = 5 if rule.get("input") == "phonemic" and row[5] else 2
+                    # A corrected word is converted in its corrected spelling.
+                    correction = corrections.get(row[10]) if len(row) > 10 else None
+                    if correction and correction.new_form and row[column] == correction.form:
+                        row[column] = correction.new_form
                     source = unicodedata.normalize("NFC", row[column])
                     # The build makes a row of each alternant between commas.
                     key = row[7].split(";")[0].split("[")[0]

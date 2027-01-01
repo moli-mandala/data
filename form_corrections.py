@@ -70,6 +70,8 @@ def apply(row, corrections: dict[str, Correction]) -> bool:
     if item.action == "drop":
         return False
     if item.action == "edit":
+        if row.ipa == item.form:  # the source's own transcription, repeated in its Phonemic column
+            row.ipa = item.new_form or row.ipa
         row.form = row.old_form = item.new_form or row.form
         row.gloss = item.new_gloss or row.gloss
         return True

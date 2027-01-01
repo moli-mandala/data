@@ -1,6 +1,7 @@
 """Installed complete Kaikadi source-stage checks, without a database build."""
 import csv,hashlib,io,json
 from pathlib import Path
+from house_letters import keeps_reviewed_rules
 P=Path(__file__).resolve().parents[1]/'data/other/forms/raw_data/grierson_kaikadi_1906'
 DATA=P.parents[4]
 CSV=DATA/'data/other/forms/20260925-grierson-kaikadi.csv'
@@ -8,8 +9,12 @@ CSV=DATA/'data/other/forms/20260925-grierson-kaikadi.csv'
 def test_installed_source_inputs_match_full_independent_approval():
     report=json.loads((P/'independent-full-audit-20260926-pass1.json').read_text())
     assert report['status']=='passed' and report['material_errors']==0
-    targets={'proposal.csv':CSV,'proposal-audit.jsonl':P/'audit.jsonl','proposal-profile.txt':DATA/'conversion/grierson-kaikadi-1906.txt','20260925-grierson-kaikadi.yaml':DATA/'data/other/forms/20260925-grierson-kaikadi.yaml'}
+    targets={'proposal.csv':CSV,'proposal-audit.jsonl':P/'audit.jsonl','proposal-profile.txt':P/'proposal-profile.txt','20260925-grierson-kaikadi.yaml':DATA/'data/other/forms/20260925-grierson-kaikadi.yaml'}
     for name,path in targets.items():assert hashlib.sha256(path.read_bytes()).hexdigest()==report['hashes'][name]
+    # The installed table reads Grierson's ṯs̱ as one sound since then, as his Korvi table did from the start.
+    assert keeps_reviewed_rules(DATA/'conversion/grierson-kaikadi-1906.txt',P/'proposal-profile.txt')
+    import make_cldf
+    assert make_cldf.convertors['grierson-kaikadi-1906']('ṯs̱ār',column='IPA').replace(' ','')=='ʦār'
     rows=list(csv.reader(CSV.open()));assert len(rows)==841
     registry={r['Tag']:r for r in csv.DictReader((DATA/'cldf/dialects.csv').open())}
     for tag in {t for row in rows for t in row[14].split()if t.startswith('dialect:')}:

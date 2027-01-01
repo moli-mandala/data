@@ -29,6 +29,7 @@ Schema::
           split_alternates: false       # commas are source notation, not alternate forms
           slash_alternates: true        # "A / B" (and word-level "x A/B") list alternate forms;
                                         #   `whole`: every slash stands between two full forms
+          comma_alternates: true        # so does "A, B", and B can be another word than A
           stems_in_notes: true          # "tin- (tint-)": the bracketed stem goes to the notes
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
@@ -40,8 +41,8 @@ Schema::
           keyed_duplicates_allowed: true      # a repeated Entry_Key still yields stable keys
         gloss:
           source_defined_tags: true     # verb labels printed in the source table
-          slash_parallel: true          # with slash_alternates: "go / he went" lists the meanings
-                                        #   of the forms in their order
+          parallel: true                # with these two: "go / he went", "eat!, he ate" list the
+                                        #   meanings of the forms in their order
         notes:
           audit_only: true              # Notes are ingestion metadata, kept out of public notes
           sanskrit_attestations: true   # Sanskrit work loci in notes tag the OIA rows (CDIAL)
@@ -81,8 +82,8 @@ DICTIONARY_DIRS = ("cdial", "dedr", "munda", "dbia")
 TOP_LEVEL_KEYS = {"file", "defaults", "sources"}
 SECTIONS = {
     "transcription": None,  # rules; validated separately
-    "forms": {"split_alternates", "slash_alternates", "stems_in_notes", "exclude_languages"},
-    "gloss": {"grammar_tags", "source_defined_tags", "slash_parallel"},
+    "forms": {"split_alternates", "slash_alternates", "comma_alternates", "stems_in_notes", "exclude_languages"},
+    "gloss": {"grammar_tags", "source_defined_tags", "parallel"},
     "identity": {
         "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "one_word_except",
         "key_dialect_prefix", "keyed_duplicates_allowed",

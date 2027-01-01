@@ -30,11 +30,13 @@ def test_exact_eight_asset_installation_and_receipt():
     assert len(receipt['installed_sha256']) == 8
     # The registries that all sources share have grown since; what this source added is still there.
     shared = {'cldf/languages.csv', 'cldf/dialects.csv', 'cldf/sources.bib'}
-    # The additions got a letter table later; the package keeps the settings that were approved.
+    # The additions got a letter table later, and cells with two answers became two words;
+    # the package keeps the settings that were approved.
     settings = 'data/other/forms/20260927-behera-whole-additions.yaml'
     reviewed = HERE / 'routing-proposal/20260927-behera-whole-additions.yaml'
     assert sha(reviewed) == receipt['installed_sha256'][settings]
-    assert without_letter_table(ROOT / settings) == without_letter_table(reviewed)
+    later = ('forms', 'comma_alternates'), ('gloss', 'parallel')
+    assert without_letter_table(ROOT / settings, *later) == without_letter_table(reviewed)
     assert {name for name, expected in receipt['installed_sha256'].items()
             if sha(ROOT / name) != expected} <= shared | {settings}
     for registry, added in (('languages', 'new-language'), ('dialects', 'all-new-dialects')):
@@ -65,11 +67,12 @@ def test_installed_rows_parse_and_keep_source_keys():
         assert len(source_rows) == count
         errors = io.StringIO()
         parsed, _ = make_cldf.parse_file(str(path), errors, name=stem)
-        assert not errors.getvalue() and len(parsed) == count
-        assert [row.entry_key for row in parsed] == [row[10] for row in source_rows]
+        assert not errors.getvalue()
+        first = [row for row in parsed if ':variant:' not in row.entry_key]
+        assert [row.entry_key for row in first] == [row[10] for row in source_rows]
         assert all(row.source.split('[', 1)[0] == KEY for row in parsed)
         rows += parsed
-    assert len({row.entry_key for row in rows}) == 6864
+    assert len({row.entry_key for row in rows}) == len(rows) == 6864 + 22
     meta = source_meta.load()
     assert {make_cldf.source_entry_dedupe_key(row, meta) for row in rows} == {row.entry_key for row in rows}
 

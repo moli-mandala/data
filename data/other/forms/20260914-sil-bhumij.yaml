@@ -10,4 +10,7 @@ sources:
     identity:
       dedupe_by_entry_key: true
     forms:
-      split_alternates: false
+      # "dʒomem, dʒomle" answers the prompt "eat!, he ate": two words with a meaning each
+      comma_alternates: true
+    gloss:
+      parallel: true

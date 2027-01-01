@@ -14,6 +14,7 @@ from pybtex.database import parse_file as parse_bib
 import make_cldf
 import unify_cldf
 import burushaski_comparisons
+import form_corrections
 from assign_form_ids import assign_ids
 from dialects import load_dialect_aliases, normalize_dialect
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
@@ -57,29 +58,56 @@ def test_frozen_records_install_with_canonical_languages_and_stable_keys(name):
     assert all(not row[1] and not row[8] and not row[9] and not row[12] and not row[13] for row in installed)
 
 
+# The words that stand as a second or third answer in a cell of a survey: 'eat!, he ate', 'face' as met? muve, a motʃa.
+LATER_ANSWERS = {"ho": 312, "bhumij": 164, "dhurwa": 0}
+
+
 @pytest.mark.parametrize("name", adapter.SOURCES)
 def test_real_compiler_preserves_all_records_and_transcription_layers(name):
     spec = adapter.SOURCES[name]
     original, _ = adapter.prepare(name)
     by_key = {r["Entry_Key"]: r for r in original}
+    corrections = form_corrections.load()
     errors = io.StringIO()
     parsed, stats = make_cldf.parse_file(str(RAW.parent / spec["output"]), errors, file_num=spec["output"].removesuffix(".csv"))
     assert not errors.getvalue()
-    assert stats == {"converted": spec["count"], "for_conversion": spec["count"]}
-    assert len(parsed) == spec["count"]
-    assert {r.entry_key for r in parsed} == set(by_key)
+    count = spec["count"] + LATER_ANSWERS[name]
+    assert stats == {"converted": count, "for_conversion": count}
+    assert len(parsed) == len({r.entry_key for r in parsed}) == count
+    assert {r.entry_key.split(":variant:")[0] for r in parsed} == set(by_key)
     for row in parsed:
-        raw = by_key[row.entry_key]
+        key, _, number = row.entry_key.partition(":variant:")
+        raw, corrected = by_key[key], corrections.get(key)
+        cell = corrected and corrected.new_form or raw["Form"]
+        assert raw["Phonemic"] == raw["Form"]
+        answer = cell if name == "dhurwa" else make_cldf.expand_comma_alternates(cell)[int(number or 1) - 1]
         assert row.lang == spec["parent"]
-        assert row.old_form == raw["Form"]
-        assert row.ipa == raw["Phonemic"]
+        assert row.old_form == cell
+        assert row.ipa == answer
         assert row.source == raw["Source"]
-        assert row.variant_of_key == raw["Variant_Of_Key"]
+        assert number or row.variant_of_key == raw["Variant_Of_Key"]
         assert row.is_lone and not row.param
         assert "�" not in row.form and row.form.strip()
         if name == "ho":
             # the Ho lists are typed in IPA; the display form is the house transcription
-            assert row.form == make_cldf.convertors["sil-ho"](raw["Form"], column="IPA").replace(" ", "").replace("#", " ")
+            assert row.form == make_cldf.convertors["sil-ho"](answer, column="IPA").replace(" ", "").replace("#", " ")
+
+
+def test_strokes_of_the_ho_list_are_read_as_the_survey_prints_them():
+    """The hand reading typed a stroke for the printed l, for some i and for the line between two answers."""
+    errors = io.StringIO()
+    parsed, _ = make_cldf.parse_file(str(RAW.parent / adapter.SOURCES["ho"]["output"]), errors, file_num="ho")
+    assert not errors.getvalue() and not any("|" in row.old_form or "-" in row.form for row in parsed)
+    words = {}
+    for row in parsed:
+        words.setdefault(row.entry_key.split(":variant:")[0], []).append((row.form, row.gloss))
+    assert words["ho2024-hth-i182"] == [("jomlida", "eat"), ("jomame", "eat")]
+    assert words["ho2024-hsu-i183"] == [("uvelie", "bite"), ("uveime", "bite")]
+    assert words["ho2024-hth-i184"] == [("reŋgelida", "be hungry")]
+    assert words["ho2024-hop-i188"] == [("batibalina", "lie down"), ("batibalenam", "lie down")]
+    # two verbs, which the survey numbers as different words
+    assert words["ho2024-hop-i194"] == [("apirlina", "fly (bird)"), ("odoʔlina", "fly (bird)")]
+    assert words["ho2024-hth-i019"] == [("ũr", "skin")]
 
 
 def test_language_mapping_qualifiers_and_unknown_coordinates():
@@ -136,7 +164,9 @@ def test_references_are_complete_and_authors_match_source_covers():
 def test_display_profiles_preserve_difficult_source_notation():
     def convert(profile, text):
         return make_cldf.convertors[profile](text, column="IPA").replace(" ", "").replace("#", " ")
-    assert convert("sil-ho", "boʔo, bo?o ṯaḏ ɖ ẽ") == "boʔo, boʔo ṯaḏ ḍ ẽ"
+    assert convert("sil-ho", "boʔo, bo?o ṯaḏ ɖ ẽ") == "boʔo, boʔo tad ḍ ẽ"
+    # the survey underlines its dental stops; a plain t is retroflex, but not at the end of a syllable
+    assert convert("sil-ho", "haṯu hato mute met? re?t tʃa?lʌm") == "hatu haṭo muṭe metʔ reʔt caʔlam"
     assert convert("sil-bhumij", "ɖɳʈ tʃ dʒ ʌː") == "ḍṇṭ c j ā"
     assert convert("sil-dhurwa-2021", "ʈɛl dʒ j bom:a") == "ṭɛl j y bommā"
 
@@ -188,13 +218,15 @@ def test_source_only_compilation_retains_homonyms_variants_and_durable_identity(
         monkeypatch.setattr(make_cldf, name, set())
     make_cldf.main()
     rows = dict_rows(tmp_path / "cldf/forms.csv")
-    assert len(rows) == 5809
+    total = 5809 + sum(LATER_ANSWERS.values())
+    assert len(rows) == total
     assert not (tmp_path / "errors.txt").read_text()
-    assert Counter(r["Language_ID"] for r in rows) == Counter(ho=2900, mu=2100, Parji=809)
-    assert len({r["Entry_Key"] for r in rows}) == 5809
+    assert Counter(r["Language_ID"] for r in rows) == Counter(
+        ho=2900 + LATER_ANSWERS["ho"], mu=2100 + LATER_ANSWERS["bhumij"], Parji=809)
+    assert len({r["Entry_Key"] for r in rows}) == total
     by_key = {r["Entry_Key"]: r for r in rows}
     variants = [r for r in rows if r["Variant_Of_Key"]]
-    assert len(variants) == 46
+    assert sum(":variant:" not in r["Entry_Key"] for r in variants) == 46
     assert all(by_key[r["Variant_Of_Key"]]["Language_ID"] == r["Language_ID"] for r in variants)
     (tmp_path / "data/strand_oia_redirects.csv").write_text("Strand_ID,CDIAL_ID\n")
     monkeypatch.setattr(unify_cldf, "load_burushaski_catalog", lambda: [])
@@ -203,8 +235,8 @@ def test_source_only_compilation_retains_homonyms_variants_and_durable_identity(
     unify_cldf.main()
     unified = dict_rows(tmp_path / "cldf/forms.csv")
     edges = dict_rows(tmp_path / "cldf/edges.csv")
-    assert len(unified) == 5809 and len(edges) == 46
-    assert Counter(r["Status"] for r in unified) == Counter(unlinked=5763, **{"": 46})
+    assert len(unified) == total and len(edges) == len(variants)
+    assert Counter(r["Status"] for r in unified) == Counter(unlinked=total - len(variants), **{"": len(variants)})
     assert all(e["Kind"] == "variant" and e["Rank"] == "1" for e in edges)
     expected_edges = {(r["ID"], by_key[r["Variant_Of_Key"]]["ID"]) for r in variants}
     assert {(e["Child_ID"], e["Parent_ID"]) for e in edges} == expected_edges

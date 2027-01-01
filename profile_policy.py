@@ -449,9 +449,9 @@ for _name in ("census-ascii", "more-ascii", "more-himachal", "more-himachal-ch")
     OVERRIDES[_name] = _CENSUS_ASCII
 # Mahato's Kisan lists capitalise the first letter of ordinary words
 OVERRIDES["more-ipa"] = {"ɑ": "ā", **{c: c.lower() for c in "ABDFIKMNPSTU"}}
-# Varenkamp's Ho lists print a vertical bar between the morphemes of an inflected response
-# (``dʒom|ida|dʒomʌme`` under 'eat'); the house morpheme boundary is the hyphen.
-OVERRIDES["sil-ho"] = {"|": "-"}
+# Varenkamp's Ho lists underline the dental stops (ṯi 'hand'). A plain t beside them is the retroflex one (mute
+# 'nose', gota 'whole', hato 'week'; Kobayashi muṭɛ, haṭo), except in a few words and at the end of a syllable.
+OVERRIDES["sil-ho"] = {"ṯ": "t", "ḏ": "d", "t": "ṭ"}
 OVERRIDES["selected-orissa"] = {"R": "ṛ"}   # the 2002 Orissa key: R is the retroflex flap
 OVERRIDES["dadra-varli"] = {"L": "ḷ"}
 # The Santali Living Dictionary writes the glide y and the affricate j (jɔ̃kʰ 'leech', tɑyom 'behind').

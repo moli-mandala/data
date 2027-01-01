@@ -89,7 +89,7 @@ def test_only_declared_sources_split_slashes():
         "kim-kim-sangma2012garo", "kim-ahmad-kim-sangma2011kurux", "brightbill-kim-kim2007warjaintia",
         "kim-ahmad-kim-sangma2011kochbd", "koshy2022bagheli", "varkey-vunnamatla2018bareli",
         "kim-kim2008bishnupriya", "kim-roy-sangma2011kukichin", "webster2022north-gorkha",
-        "bhattacharya1957", "mundlay1996", "nagaraja2014",
+        "bhattacharya1957", "mundlay1996", "nagaraja2014", "vunnamatla-john-samuvel2012nimadi",
     }
     assert meta.flag("cheung2007ediv", "forms", "slash_alternates") == "whole"
 
@@ -129,7 +129,7 @@ def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):
 
 
 def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
-    """The Bundeli prompts name two forms, "he hears / he heard", and so do the answers (`gloss.slash_parallel`)."""
+    """The Bundeli prompts name two forms, "he hears / he heard", and so do the answers (`gloss.parallel`)."""
     with (ROOT / BUNDELI).open(encoding="utf-8", newline="") as stream:
         raw = list(csv.reader(stream))
     rows, _ = make_cldf.parse_file(BUNDELI, errors=io.StringIO(), file_num="F", param_counter={})

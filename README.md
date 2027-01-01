@@ -141,6 +141,14 @@ its records, `dedupe_by_meaning: true` folds a word that it lists several times 
 and `one_word_except:` says that a glossary by English words repeats one word under each of its
 senses, except the homonyms listed there.
 
+A survey cell often holds two answers: two words for one thing ("sin / dɑryɑb" 'river') or the two forms of
+a verb that one prompt asks for ("khɑ, khɑjo" under "eat!, he ate"). With `forms: slash_alternates: true` or
+`comma_alternates: true` each answer is a word of its own, and with `gloss: parallel: true` the meanings in the
+prompt go to the answers in their order. The first answer keeps the address of the cell, `Original` keeps the
+whole cell for all of them, and a later answer with the same meaning is a variant of the first only if the two
+can be spellings of one word (`alternates.py`), so that a synonym does not get the origin of its neighbour.
+`slash_alternates: whole` is for the principal parts of a verb, which belong together however different they are.
+
 The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
 takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose
 the whole meaning as well as commas and semicolons that nothing follows ("before,", "; moat"), and
@@ -1938,6 +1946,12 @@ shared CLDF, with stable keys/IDs and 46 correct source-defined variant edges.
 Current source profiles reproduce every compiled display form; source transcription,
 locators and dialect tags survive unchanged. No database was rebuilt. Full-build,
 repository-wide suite and global retrospective audit gates remain unclaimed. See the [integration review](source_checklists/20260914-manual-surveys-review.md).
+
+Since 1 January 2027 the cells with two answers ("eat!, he ate") are two words each, 312 more in Ho and 164 more
+in Bhumij. In the Ho list the hand reading had typed a stroke for the printed letter l, and for the line between the
+two forms of 20 verbs: "dʒom|ida|dʒomʌme" is *jomlida* and *jomame*. The machine reading of the same cells in
+the package (`ocr_scaffold.tsv`) has the l. `data/other/form-corrections.csv` holds the 268 cells, and 25 others in
+which a nasal vowel was misread (*ũr* 'skin'). The survey underlines its dental stops, so its plain t is ṭ.
 
 ## Jukes's Saraiki dictionary and Grierson's *Bihar Peasant Life* (31 December 2026)
 

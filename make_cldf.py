@@ -16,6 +16,7 @@ import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import extract_tags
 from form_grammar import extract_gloss_tags
+from gloss_policy import spelt_as_meant
 from second_stems import split_second_stems
 from tamil_morphology import append_note, extract_tamil_verb_morphology
 from entry_text_sources import read_entry_text_sources
@@ -255,6 +256,41 @@ def expand_slash_alternates(form, whole=False):
             continue
         out.append(" ".join(words[:n] + [choice] + words[n + 1:]))
     return out or [form]
+
+
+_TOP_LEVEL_COMMA = re.compile(r",(?![^()\[\]]*[)\]])")
+
+
+def expand_comma_alternates(form):
+    """The answers that commas divide in one cell, for sources whose YAML sets `forms.comma_alternates`.
+
+    A survey writes ``khɑ, khɑjo`` for "eat!, he ate" and ``hap, goɖhu`` for 'snake'. A comma within
+    brackets divides nothing, a dangling one adds no answer, and a form that stands twice counts once."""
+    parts = [part for part in dict.fromkeys(map(str.strip, _TOP_LEVEL_COMMA.split(form))) if part]
+    return parts or [form]
+
+
+def answers_in_cell(cell, gloss, *, commas=False, slashes=False, parallel=False):
+    """The answers in one cell of a word list as (form, meaning, group).
+
+    ``commas`` and ``slashes`` are the source's settings `forms.comma_alternates` and
+    `forms.slash_alternates`. With ``parallel`` (`gloss.parallel`) a gloss such as "eat!, he ate" or "go /
+    he went" lists the meanings of the forms in their order, and each form gets its own. Where the numbers
+    differ, and in every other source, the meaning is None: the whole gloss holds for each answer. Only
+    answers of the same group can be spellings of one word, because the groups differ in meaning."""
+    found = []
+    by_comma = expand_comma_alternates(cell) if commas else [cell]
+    meanings = [part.strip() for part in _TOP_LEVEL_COMMA.split(gloss)] if commas and parallel else []
+    for place, part in enumerate(by_comma):
+        meaning = meanings[place] if len(meanings) == len(by_comma) > 1 else None
+        by_slash = expand_slash_alternates(part, slashes == "whole") if slashes else [part]
+        own = (meaning or gloss).split(" / ") if slashes and parallel else []
+        for number, form in enumerate(by_slash):
+            if len(own) == len(by_slash) > 1:
+                found.append((form, own[number].strip(), (place, number)))
+            else:
+                found.append((form, meaning, (0 if meaning is None else place, 0)))
+    return found
 
 
 def _append_distinct(primary, secondary, separator="; "):
@@ -567,6 +603,13 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         if "." in row.param:
             row.param = row.param.split(".")[0]
 
+        slash_alternates, comma_alternates, parallel_meanings = (
+            meta.flag(source_key, section, name, meta.file_flag(settings_file, section, name, False))
+            for section, name in (
+                ("forms", "slash_alternates"), ("forms", "comma_alternates"), ("gloss", "parallel"),
+            )
+        )
+
         # split multiple forms into separate rows; comma-listed alternates share one definition, so
         # the first is the main reflex and the rest are variants of it (same etymon, own alignment).
         source_form = row.form
@@ -592,52 +635,44 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
             [normalize_dedr_marks(variant) for variant in dedr_variants]
             if uses_dedr_transcription
             # Commas and slashes inside a reconstruction are source notation, not the legacy
-            # manual-import convention for expanded attested alternates. Likewise, several SIL
-            # survey prompts elicit paired clauses in one table cell: commas in values such as
-            # "he is, he was hungry" and Korwa/Kodaku item 183 "bite!, he bit" separate the
-            # prompt's source-defined phrase parts, not lexical alternatives. One upstream record
-            # must remain one stable node in both cases.
+            # manual-import convention for expanded attested alternates. In the SIL surveys a comma
+            # divides the answers to a prompt with two parts ("bite!, he bit"), which are no
+            # alternates either: `forms.comma_alternates` treats them like the answers below.
             else [row.form]
             if is_merriam_reconstruction
+            or comma_alternates
             or meta.flag(source_key, "forms", "split_alternates", True) is False
             else list(row.form.split(","))
         )
-        # Slash-listed alternates ("ser / sɪr", nured "vr̆ẽč ku-/bu-") are separate attested forms
-        # when the source's YAML declares `forms.slash_alternates`. Each alternate becomes its
-        # own row, but Original keeps the whole source cell (so the first alternate keeps its
-        # durable identity) and the later alternates take non-consuming ids `<id>.<n>`, which
-        # leave every following row's positional legacy id unchanged.
-        slash_alternates = meta.flag(
-            source_key, "forms", "slash_alternates",
-            meta.file_flag(settings_file, "forms", "slash_alternates", False),
-        )
+        # Answers that a slash or a comma divides in one cell ("ser / sɪr", nured "vr̆ẽč ku-/bu-",
+        # "khɑ, khɑjo") are separate attested forms when the source's YAML declares
+        # `forms.slash_alternates` or `forms.comma_alternates`. Each answer becomes its own row, but
+        # Original keeps the whole source cell (so the first one keeps its durable identity) and the
+        # later ones take non-consuming ids `<id>.<n>`, which leave every following row's positional
+        # legacy id unchanged.
         whole_forms = slash_alternates == "whole"
+        division = {"commas": comma_alternates, "slashes": slash_alternates}
         pieces = [
-            (fj, form, alternate, alt_k)
+            (fj, form, *answer, alt_k)
             for fj, form in enumerate(forms)
-            for alt_k, alternate in enumerate(
-                expand_slash_alternates(form, whole_forms) if slash_alternates else [form]
-            )
+            for alt_k, answer in enumerate(answers_in_cell(
+                # "he is, he was hungry" stands for "he is hungry, he was hungry"
+                form, spelt_as_meant(row.gloss) if parallel_meanings else row.gloss,
+                **division, parallel=parallel_meanings and len(forms) == 1,
+            ))
         ]
-        alternate_count = Counter(fj for fj, _, _, _ in pieces)
+        alternate_count = Counter(piece[0] for piece in pieces)
         # The Phonemic analysis splits in parallel when it lists the same alternates.
         ipa_alternates = (
-            expand_slash_alternates(row.ipa, whole_forms)
-            if slash_alternates and len(forms) == 1 and row.ipa else []
+            [answer[0] for answer in answers_in_cell(row.ipa, "", **division)]
+            if (slash_alternates or comma_alternates) and len(forms) == 1 and row.ipa else []
         )
-        # Meanings listed in the order of the forms, "go / he went" for "dʒɐ / ɡəʋ", are given to them
-        # one by one. Such forms are words of their own, no variants of the first.
-        meanings = row.gloss.split(" / ") if slash_alternates and len(forms) == 1 and meta.flag(
-            source_key, "gloss", "slash_parallel",
-            meta.file_flag(settings_file, "gloss", "slash_parallel", False),
-        ) else []
-        own_meanings = len(meanings) == len(pieces) > 1
-        base_ipa = row.ipa
+        base_ipa, base_tags = row.ipa, row.tags
         base_entry_key, base_variant_of_key = row.entry_key, row.variant_of_key
         main_id = None
         piece_id = None
         base_notes = row.notes
-        for fj, piece, form, alt_k in pieces:
+        for fj, piece, form, meaning, group, alt_k in pieces:
             reformed = form
             if not is_merriam_reconstruction:
                 if uses_dedr_transcription:
@@ -645,13 +680,17 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 else:
                     row.old_form = piece
             row.form = form
-            if slash_alternates:
+            if slash_alternates or comma_alternates:
                 row.ipa = (
-                    ipa_alternates[alt_k]
-                    if len(ipa_alternates) == alternate_count[fj] > 1 else base_ipa
+                    ipa_alternates[alt_k] if len(ipa_alternates) == alternate_count[fj] else base_ipa
                 )
-            if own_meanings:
-                row.gloss = meanings[alt_k].strip()
+                if alternate_count[fj] > 1:
+                    # "khəʟ, u khəlok" holds one expression of several words, not two
+                    row.tags = " ".join(
+                        tag for tag in base_tags.split() if tag != "multiword-expression" or " " in form
+                    )
+            if meaning is not None:
+                row.gloss = meaning
                 row.separated = True
             # Editorial notes inside a cited form -- DEDR's citations and usage notes, Merriam's
             # "(< *…)" derivations -- move to the row's notes before conversion; Original (and
@@ -678,18 +717,24 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 is_manual and meta.flag(source_key, "identity", "legacy_ids") == "file-order"
             )
             if alt_k:
-                # a later slash alternate, with a stable child key when the source has immutable record
-                # keys. It is a variant of the first one of its cell if it can be the same word; a
-                # synonym ("sin / dɑryɑb" 'river') must not take over the origin of the first. Stems
-                # of one verb (`whole`) belong together however different they are.
+                # a later answer, with a stable child key when the source has immutable record keys. It
+                # is a variant of the first one with its meaning if it can be the same word; a synonym
+                # ("sin / dɑryɑb" 'river') must not take over the origin of the first. Stems of one verb
+                # (`whole`) belong together however different they are.
                 row.id = f"{piece_id}.{alt_k + 1}"
-                own_word = own_meanings or not whole_forms and not look_alike(first_alternate, form)
-                row.variant_of = "" if own_word else piece_id
                 if base_entry_key:
                     row.entry_key = f"{base_entry_key}:variant:{alt_k + 1}"
-                    row.variant_of_key = "" if own_word else base_entry_key
+                if group not in heads:
+                    heads[group] = (form, row.id, row.entry_key)
+                    row.variant_of = ""
+                    # the second answer of a cell that repeats another one belongs to the second there
+                    row.variant_of_key = base_variant_of_key and f"{base_variant_of_key}:variant:{alt_k + 1}"
+                else:
+                    head, head_id, head_key = heads[group]
+                    own_word = not whole_forms and not look_alike(head, form)
+                    row.variant_of = "" if own_word else head_id
+                    row.variant_of_key = "" if own_word else head_key
             else:
-                first_alternate = form
                 if is_cdial or stable_manual_id or not epid or re.fullmatch(r"\d+[a-z]?", epid):
                     row.id = f"{file_num}-{i}"
                 else:
@@ -697,6 +742,7 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                     row.id = f"{epid}-{param_counter[epid]}"
                 piece_id = row.id
                 row.entry_key, row.variant_of_key = base_entry_key, base_variant_of_key
+                heads = {group: (form, row.id, row.entry_key)}
                 if fj == 0:
                     main_id = row.id
                     row.variant_of = ""
