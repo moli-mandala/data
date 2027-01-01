@@ -4,17 +4,20 @@ defaults:
     profile: gorum-mla
     input: form
     preserve_hyphens: true
+    convert_phonemic: true
   identity:
     legacy_ids: stem
     append_order: 52
   importer:
     commands:
       - [data/other/forms/raw_data/gorum_mla_2004/import_source.py, --install]
-    note: Source-file installation only; no database build. Complete snapshot; ambiguous ASCII notation remains exact source spelling. Unique full-form bracket transcriptions preserved separately; no unsupported phonetic mapping.
+    note: Source-file installation only; no database build. Complete snapshot; the CSV keeps the ASCII notation, and conversion/gorum-mla.txt turns it into letters in the build. Unique full-form bracket transcriptions preserved separately.
 sources:
   DSGO:
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: true
+    notes:
+      munda_archive: true
     forms:
       split_alternates: false
     reference:

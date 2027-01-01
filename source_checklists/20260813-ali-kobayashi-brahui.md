@@ -3,9 +3,9 @@
 - Installed input: `data/other/forms/20260813-ali-kobayashi-brahui.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
-- Installed rows: 3483
+- Installed rows: 3482
 - Compiled rows carrying this unit's citation keys: 3368
-- Input rows with checked grammatical evidence: 3483
+- Input rows with checked grammatical evidence: 3482
 - Compiled rows with canonical grammatical tags: 3368
 - Source keys: ali-kobayashi2024
 
@@ -13,12 +13,12 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: ali-kobayashi2024; 3483 installed records
+- [x] 1. Establish the source and scope — source keys: ali-kobayashi2024; 3482 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/ali_kobayashi_brahui.py, data/other/forms/raw_data/emeneau_brahui_1997.py
-- [x] 3. Plan the installed files and identifiers — 3483 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 3482 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 3483}; blank forms 0
-- [x] 6. Parse structured linguistic information — 3483 input rows carry checked grammatical evidence; 3368 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 3482}; blank forms 0
+- [x] 6. Parse structured linguistic information — 3482 input rows carry checked grammatical evidence; 3368 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/brahui.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 3483 installed records; 3368 compiled citation attestations.
+- Counts: 3482 installed records; 3368 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/brahui.txt`.

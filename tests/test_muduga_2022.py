@@ -7,6 +7,7 @@ from pathlib import Path
 from make_cldf import parse_file
 from segments import Tokenizer
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
+from compiled import form_ids
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('muduga_import',ROOT/'data/other/forms/raw_data/muduga_2022.py')
@@ -60,8 +61,7 @@ def test_compiled_source():
 
 
 def test_compiled_typed_derivations_and_variants():
-    aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader((ROOT/'cldf/form-id-aliases.csv').open())}
-    keys={r['Source_Key']:aliases[r['Legacy_ID']] for r in csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()) if r['Source_Key'].startswith('muduga2022:')}
+    keys=form_ids()
     edges={(r['Child_ID'],r['Parent_ID'],r['Kind'],r['Rank']) for r in csv.DictReader((ROOT/'cldf/edges.csv').open())}
     for r in source_rows()[0]:
         for col,kind in [(11,'variant'),(13,'derived')]:

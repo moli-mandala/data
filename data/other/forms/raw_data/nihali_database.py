@@ -18,6 +18,10 @@ Then preview and install from the ``data/`` directory with::
       --xlsx /tmp/nihali-database.xlsx
     uv run --with openpyxl python data/other/forms/raw_data/nihali_database.py \
       --xlsx /tmp/nihali-database.xlsx --install
+
+Afterwards run ``python3 data/other/forms/raw_data/nihali_links_2026/build_links.py --install``: the
+origins of the words come from the reviewed table there, and it takes back the labels ``loanword`` and
+``uncertain`` that this importer gives to every word with a remark or a "?".
 """
 
 from __future__ import annotations

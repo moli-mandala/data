@@ -33,7 +33,7 @@ ROOT = HERE.parent
 if str(ROOT) not in sys.path:  # also importable when this file is run as a script
     sys.path.insert(0, str(ROOT))
 
-from data.dedr.abbrevs import website_number_corrections  # noqa: E402
+from data.dedr.abbrevs import repaired_page, website_number_corrections  # noqa: E402
 
 DEDR = HERE / "dedr"
 CDIAL = HERE / "cdial"
@@ -60,7 +60,7 @@ OVERRIDE_FIELDS = [
 
 DEDR_CITATION_RE = re.compile(r"\b(DED(?:S)?)(?:\s*\([^)]*\))?\s+(\d+)")
 DEDR_LOCATOR_RE = re.compile(
-    r"\b(?P<label>DEDS|DED\s*(?:\(\s*[SN](?:\s*[,\.]\s*N)?\s*\))?|DEN)"
+    r"\b(?P<label>DEDS?\s*(?:\(\s*[SN](?:\s*[,\.]\s*N)?\s*\))?|DEN)"
     r"\s+(?P<item>\d+(?:\s*\(\s*[a-z]\s*\))?|DBIA\s+[A-Z]+)",
     re.IGNORECASE,
 )
@@ -145,7 +145,8 @@ def source_entries(dictionary: str) -> list[SourceEntry]:
 
     result: list[SourceEntry] = []
     for page_number, page in enumerate(pages, 1):
-        chunks = str(page).split("<number>")[1:]
+        markup = repaired_page(page_number, str(page)) if dictionary == "dedr" else str(page)
+        chunks = markup.split("<number>")[1:]
         numbers = [
             chunk.split("</number>", 1)[0].strip()
             for chunk in chunks
@@ -332,9 +333,8 @@ def dedr_citation_locators(text: str) -> list[str]:
     for match in DEDR_LOCATOR_RE.finditer(text):
         label = re.sub(r"\s+", "", match.group("label").upper())
         label = label.replace(".", ",")
-        if label.startswith("DED("):
-            inside = label[4:-1].replace(",", ", ")
-            label = f"DED({inside})"
+        if "(" in label:
+            label = label.replace(",", ", ")
         item = re.sub(r"\s+", "", match.group("item"))
         if item.startswith("DBIA"):
             item = re.sub(r"\s+", " ", match.group("item").upper())

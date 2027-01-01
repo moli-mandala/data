@@ -1,0 +1,17 @@
+file: 20261231-mohan-nihali.csv
+defaults:
+  transcription:
+    profile: mohan-nihali
+    input: form
+  identity:
+    legacy_ids: stem
+    append_order: 190
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/isolates_2026/import_source.py, --install, mohan-nihali]
+    note: Offline; the words stand in raw_data/isolates_2026/mohan-nihali.tsv.
+sources:
+  mohan2018nihali:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}
