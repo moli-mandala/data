@@ -182,7 +182,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Kind"] == "borrowed" and row["Rank"] == "1", row
             assert entry in donors or entry.split("-")[0] in headwords, row
             assert entry.split("-")[0] not in merged, row
-            assert entry in donors or row["Source"].endswith(f"CDIAL[{entry}]"), row
+            assert entry in donors or f"CDIAL[{entry}]" in row["Source"].split(";"), row
             # DEDR (4316) calls Kannada būdi 'ashes' only probably a loan.
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]

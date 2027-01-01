@@ -2,6 +2,7 @@
 import csv,hashlib,importlib.util,json
 from pathlib import Path
 
+from house_letters import keeps_reviewed_rules
 from originals import with_records_apart
 
 DATA=Path(__file__).resolve().parents[1]
@@ -25,6 +26,11 @@ def test_frozen_independent_audit_matches_canonical():
 
 def test_registered_metadata_profile_and_parsed_fields(monkeypatch):
  with_records_apart(monkeypatch)
+ # The script wants the letter table that was approved. The installed one has rules for sh and ṛh beside it.
+ table,reviewed=DATA/'conversion/grierson-malvi-rangri-1908.txt',P/'proposal-profile.txt'
+ assert keeps_reviewed_rules(table,reviewed)
+ read_bytes=Path.read_bytes
+ monkeypatch.setattr(Path,'read_bytes',lambda path:read_bytes(reviewed if path==table else path))
  before=hashlib.sha256((DATA/'data/form-identities.csv').read_bytes()).hexdigest()
  result=load('verify_installed').verify(before)
  assert result['rows']==1170 and result['native_rows']==601

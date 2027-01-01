@@ -21,7 +21,7 @@ def bailey_display(literal: str) -> str:
     form = unicodedata.normalize("NFC", literal).replace("s\u0331\u1e96", "ś")  # two lines of another kind
     for written, letter in BAILEY:
         form = form.replace(unicodedata.normalize("NFC", written), letter)
-    return unicodedata.normalize("NFC", re.sub(r"([kgcjtdṭḍpbʦʣ])h", r"\1ʰ", form))
+    return unicodedata.normalize("NFC", re.sub(r"([kgcjtdṭḍṛpbʦʣz])h", r"\1ʰ", form))
 
 
 def rules(table: Path) -> dict[str, str]:

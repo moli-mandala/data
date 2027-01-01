@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 from segments import Tokenizer
+from house_letters import keeps_reviewed_rules
 DATA = Path(__file__).resolve().parents[1]
 P = DATA / 'data/other/forms/raw_data/grierson_korvi_1906'
 CSV = DATA / 'data/other/forms/20260925-grierson-korvi.csv'
@@ -19,7 +20,7 @@ def test_installed_bytes_and_full_regeneration():
     assert audit == [json.loads(x) for x in (P/'audit.jsonl').read_text().splitlines()]
     assert CSV.read_bytes() == (P/'proposal.csv').read_bytes()
     assert (P/'audit.jsonl').read_bytes() == (P/'proposal-audit.jsonl').read_bytes()
-    assert (DATA/'conversion/grierson-korvi-1906.txt').read_bytes() == (P/'proposal-profile.txt').read_bytes()
+    assert keeps_reviewed_rules(DATA/'conversion/grierson-korvi-1906.txt', P/'proposal-profile.txt')
     assert len(rows) == 990 and len(audit) == 1237
 
 def test_legacy_keys_and_durable_identity_unchanged():

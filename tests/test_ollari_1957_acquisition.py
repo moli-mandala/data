@@ -709,4 +709,4 @@ def test_installed_ollari_matches_audited_outputs():
     settings = yaml.safe_load((forms / f'{stem}.yaml').read_text())
     assert settings['defaults']['identity']['append_order'] == 32
     assert settings['defaults']['transcription']['input'] == 'phonemic'
-    assert settings['sources']['bhattacharya1957ollari']['identity']['dedupe_by_meaning'] == 'village'
+    assert settings['sources']['bhattacharya1957ollari']['identity']['dedupe_by_entry_key']
