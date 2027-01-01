@@ -36,7 +36,9 @@ from gloss_policy import public_gloss
 ROOT = Path(__file__).resolve().parent
 FORMS = ROOT / "cldf/forms.csv"
 REGISTRY = ROOT / "data/form-identities.csv"
-ALIASES = ROOT / "cldf/form-id-aliases.csv"
+# Addresses that lead to a word which has another ID today: those of the site before August 2026, IDs
+# that another word has absorbed, and the names of entries in their source files.
+ADDRESSES = ROOT / "cldf/old-addresses.csv"
 # Words whose source spelling was corrected (Form_ID, the new Original, Reason): they keep their ID.
 RESPELLINGS = [ROOT / "data/form-respellings.csv", ROOT / "data/dedr/form-respellings.csv"]
 # Curated etymology decisions live in per-source sidecars (see etymology_assignments.py); a single
@@ -212,17 +214,6 @@ def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[st
         old: new for old, new in mapping.items()
         if old != new and not (legacy_position(old) and old_aliases.get(old) in live)
     }
-
-
-def never_published(legacy_id: str, published_layers: set[str]) -> bool:
-    """Whether an address is a position in a dictionary file that is new in this build.
-
-    The words of a new ``data/other/forms/<date>-<name>.csv`` have permanent IDs from the start, so
-    nobody has a link to their positions. Recording them would add 45 bytes a word to a table that
-    GitHub refuses above 100 MB. Positions in the files that the table already has stay in use.
-    """
-    position = legacy_position(legacy_id)
-    return bool(position and re.match(r"\d{8}-", position[0]) and position[0] not in published_layers)
 
 
 def settle_unchanged_records(
@@ -814,7 +805,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--forms", type=Path, default=FORMS)
     parser.add_argument("--registry", type=Path, default=REGISTRY)
-    parser.add_argument("--aliases", type=Path, default=ALIASES)
+    parser.add_argument("--aliases", type=Path, default=ADDRESSES)
     parser.add_argument(
         "--assignments", type=Path, default=None,
         help="a single overlay CSV instead of the per-source sidecars (tests / one-off tools)",
@@ -854,9 +845,13 @@ def main() -> None:
     _, old_aliases = read_rows(args.aliases)
     if args.fresh:
         old_aliases = []
-    aliases = {row["Legacy_ID"]: row["Form_ID"] for row in old_aliases if row.get("Legacy_ID")}
-    published_layers = {position[0] for position in map(legacy_position, aliases) if position}
-    aliases.update(new_aliases(mapping, aliases))
+    addresses = {row["Legacy_ID"]: row["Form_ID"] for row in old_aliases if row.get("Legacy_ID")}
+    # The position of a word is no address: the site never shows it, and the registry has it.
+    entries = {mapping.get(row["ID"]) for row in forms if row["Status"] == "entry"}
+    addresses.update(
+        (old, new) for old, new in new_aliases(mapping, addresses).items()
+        if not legacy_position(old) or new in entries
+    )
 
     for row in forms:
         row["ID"] = mapping.get(row["ID"], row["ID"])
@@ -867,17 +862,21 @@ def main() -> None:
     # an opaque ID. Prefer the now-active dictionary ID and discard that obsolete redirect.
     restored_ids = {
         form_id: legacy
-        for legacy, form_id in aliases.items()
+        for legacy, form_id in addresses.items()
         if legacy in active_ids and form_id not in active_ids
     }
-    aliases = {legacy: form_id for legacy, form_id in aliases.items() if legacy not in active_ids}
+    addresses = {legacy: form_id for legacy, form_id in addresses.items() if legacy not in active_ids}
     # The opaque ID was public until now, so keep it resolving to the restored entry.
-    aliases.update(
+    addresses.update(
         (form_id, legacy) for form_id, legacy in restored_ids.items() if DEDR_ENTRY_ID.fullmatch(legacy)
     )
 
     from source_key_aliases import apply_source_key_aliases
-    apply_source_key_aliases(aliases, registry, next_registry, active_ids)
+    apply_source_key_aliases(addresses, registry, next_registry, active_ids)
+    # Within this build, a row is also found by its position.
+    aliases = {**addresses, **{
+        old: new for old, new in new_aliases(mapping, addresses).items() if old not in active_ids
+    }}
 
     if args.assignments is not None:
         if not args.assignments.exists():
@@ -939,13 +938,13 @@ def main() -> None:
         ["Legacy_ID", "Form_ID"],
         [
             {"Legacy_ID": legacy, "Form_ID": form_id}
-            for legacy, form_id in sorted(aliases.items())
-            if legacy != form_id and not never_published(legacy, published_layers)
+            for legacy, form_id in sorted(addresses.items())
+            if legacy != form_id
         ],
     )
     print(
         f"assigned {len(mapping):,} durable form IDs; "
-        f"preserved {len(aliases):,} aliases; applied {changed:,} etymology assignments; "
+        f"kept {len(addresses):,} old addresses; applied {changed:,} etymology assignments; "
         f"updated {len(grouped):,} Nuristani/CDIAL grouping records; "
         f"recorded {loans['loan set']:,} words of Dravidian loan sets and "
         f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed"

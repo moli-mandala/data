@@ -180,10 +180,6 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
         assert normalize(original) in {normalize(value.strip()) for value in actual["Original"].split(";")}
         assert actual["Form"] == normalize(tokenizer(original, column="IPA").replace(" ", "").replace("#", " "))
         assert tag in actual["Tags"].split()
-    with (DATA_DIR / "cldf/form-id-aliases.csv").open() as stream:
-        aliases = {row["Legacy_ID"]: row["Form_ID"] for row in csv.DictReader(stream)
-                   if row["Legacy_ID"] in {"0-136041", "0-138319"}}
-    assert aliases == {"0-136041": "f_ceth7b4fie2qq", "0-138319": "f_junqvljh6sslg"}
     assert {"dialect:Kal:bumb:Bumburet", "dialect:Kal:rumb:Rambur",
             "dialect:Kal:bir:Birir", "dialect:Kal:urt:Urtsun"} <= {
         tag for row in rows for tag in row["Tags"].split()
