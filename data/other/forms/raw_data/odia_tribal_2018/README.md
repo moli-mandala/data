@@ -23,15 +23,15 @@ language, and mostly an example sentence in both.
 | [74059](https://archive.org/details/in.gov.tribals.74059) | `majhi2018bonda` | Bonda | Remo | 3,653 | 3,410 |  |
 | [74061](https://archive.org/details/in.gov.tribals.74061) | `bariha2018binjhal` | Binjhal | Binjhwari | 1,727 | 1,697 | 1,100 |
 | [74062](https://archive.org/details/in.gov.tribals.74062) | `naik2018bhuyan` | Bhuyan | Odia | 2,145 | 2,334 | 1,359 |
-| [74063](https://archive.org/details/in.gov.tribals.74063) | `jagat2018bhunjia` | Bhunjia | Bhunjia | 1,751 | 1,744 | 1,148 |
+| [74063](https://archive.org/details/in.gov.tribals.74063) | `jagat2018bhunjia` | Bhunjia | Bhunjia | 1,751 | 1,744 | 1,150 |
 | [74064](https://archive.org/details/in.gov.tribals.74064) | `sardar2018bhumij` | Bhumij | Mundari | 2,189 | 2,670 |  |
 | [74071](https://archive.org/details/in.gov.tribals.74071) | `muduli2018gadaba` | Gadaba | Gutob | 1,446 | 1,282 |  |
 | [74072](https://archive.org/details/in.gov.tribals.74072) | `gamango2018saora` | Saora | Sora | 1,847 | 2,052 |  |
 | [74073](https://archive.org/details/in.gov.tribals.74073) | `panda2019desia` | Desia | Adivasi Oriya | 2,878 | 2,661 | 1,454 |
-| [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,184 |
+| [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,185 |
 | [74075](https://archive.org/details/in.gov.tribals.74075) | `kispatta2018oraon` | Oraon | Kurukh | 1,746 | 1,712 | 1,105 |
 | [74076](https://archive.org/details/in.gov.tribals.74076) | `munda2018munda` | Munda | Mundari | 1,729 | 1,704 |  |
-| | | | **18 languages** | **42,418** | **42,475** | **12,973** |
+| | | | **18 languages** | **42,418** | **42,475** | **12,976** |
 
 "Gadaba" is Gutob in this book, not the Dravidian language of that name. Kisan is the Kurukh of the Kisan, Bhumij and
 Munda are Mundari. Bhunjia had no words in Jambu before. Compilers, councils and dates are in `cldf/sources.bib`.
@@ -137,8 +137,8 @@ The books have no English. The meanings were made for Jambu from the Odia headwo
 different words, and the Odia headword stays in the note.
 
 - One Odia word can have several senses, and the shared lists use some in an unexpected one (*bāhu* is the side of a figure in
-  the arithmetic lessons, not the arm). So the meaning can differ from volume to volume. About 190 such meanings were
-  corrected after reading the sentences and the neighbouring entries.
+  the arithmetic lessons, not the arm). So the meaning can differ from volume to volume. More than 200 such meanings
+  were corrected after reading the sentences and the neighbouring entries.
 - Where the Odia headword is only misspelled, the meaning is that of the word that is meant. Where another word is printed
   by mistake, a remark says so: "printed beside *bāga* 'tiger', a misprint for *dāga* 'stain'" (36 rows).
 - 59 entries give no row because no dictionary and no sentence explains the Odia word.
@@ -157,21 +157,21 @@ volume but Bhunjia, which is a language of its own, at the town of that area.
 
 ## Links
 
-The books say nothing about origins. The 12,973 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
+The books say nothing about origins. The 12,976 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
 stand in `data/other/forms/etymologies/20261231-odia-tribal.csv`; each note names the words that were compared. **The nine Munda
 volumes have no links yet.** Their origins follow with those of the other Munda sources.
 
 | | five Indo-Aryan volumes | six Dravidian volumes |
 |---|---:|---:|
 | words | 10,165 | 12,550 |
-| inherited, an entry of Turner (CDIAL) | 4,282 | |
+| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,285 | |
 | inherited, a Prakrit word that Turner lacks | 3 | |
 | inherited, an entry of DEDR | | 3,143 |
-| borrowed, an entry of Turner | 1,086 | 2,842 |
+| borrowed, an entry of Turner | 1,082 | 2,840 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 |
-| borrowed, an entry of DEDR | 32 | 5 |
-| borrowed, a source word that Turner lacks | 842 | 729 |
-| **with an origin** | **6,245** | **6,728** |
+| borrowed, an entry of DEDR | 30 | 3 |
+| borrowed, a source word that Turner lacks | 848 | 733 |
+| **with an origin** | **6,248** | **6,728** |
 | of these uncertain | 25 | 56 |
 
 - **How they were found.** The words were compared by sound and meaning with the words of Turner and DEDR, with Praharaj's Odia
@@ -193,10 +193,13 @@ volumes have no links yet.** Their origins follow with those of the other Munda 
 
 Claude read the PDFs, translated the headwords, chose the links and did the reviews below.
 
-- **Words.** Each headword was compared with the same word in its example sentence, and the volumes with a shared list with each
-  other. Two seeded samples of 20 rows were compared with the page images: all 40 were right.
-- **Meanings.** Two random samples of meanings, 400 and 242, had 6 and 3 errors. The words that have an origin were compared with the
-  meaning of their entry, and about 1,800 example sentences and all entries of the lessons were read. All errors found were
-  searched for in the other volumes too.
+- **Words.** Each headword was compared with the same word in its own sentence, and the volumes with a shared list with each
+  other.
+- **Meanings.** All 3,330 different pairs of an Odia headword and its meaning that have an example sentence were read beside it,
+  and those without one beside their neighbours in the list. The words that have an origin were compared with the meaning of their
+  entry. An error found in one volume was looked for in the others.
 - **Links.** Each was read at least once. Those whose meaning shares no word with its entry were read again, as were the cases
   where two volumes or two words of a volume disagreed.
+- **Samples.** Four seeded samples of 20 rows were compared with the page images. One showed two wrong meanings, and the reading
+  of all meanings beside their sentences followed from it. The other three have no error, the last of them drawn after all
+  corrections (`sample-review.csv`).
