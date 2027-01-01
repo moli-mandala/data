@@ -6,7 +6,7 @@
 - Installed rows: 6320
 - Compiled rows carrying this unit's citation keys: 6320
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 5
 - Source keys: varkey-vunnamatla2018bareli
 
 ## Retrospective gate assessment
