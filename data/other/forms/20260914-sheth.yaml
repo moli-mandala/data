@@ -3,6 +3,13 @@ defaults:
   identity:
     legacy_ids: stem
     append_order: 28
+  importer:
+    commands:
+    - - data/other/forms/raw_data/sheth_rows.py
+      - --install
+    note: >-
+      Reads the DDSA articles in sheth_2026/audit.jsonl.gz and writes both parts of the dictionary: this
+      file, 20261231-sheth-complex.csv, and the Sanskrit equivalents and comparisons of each.
 sources:
   sheth1923:
     transcription:

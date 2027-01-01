@@ -2019,27 +2019,27 @@ Rebuild with `make ingest SOURCE=20261231-biswas-bengali` (needs DSAL's saved pa
 [source package](data/other/forms/raw_data/biswas_bengali_2000/README.md) and
 [review](source_checklists/20261231-biswas-bengali-review.md).
 
-## Sheth's Prakrit–Hindi dictionary (14 September and 31 December 2026)
+## Sheth's Prakrit–Hindi dictionary (14 September 2026 to 1 January 2027)
 
 The whole of Hargovind Das T. Sheth's *Pāia-sadda-mahaṇṇavo* (Calcutta 1923–1928) is in, read from the digital edition
-of Digital Dictionaries of South Asia: 41,638 articles, 84,328 rows. `data/other/forms/20260914-sheth.csv` has the
-31,501 articles that are one plain definition per sense (42,118 rows). `data/other/forms/20261231-sheth-complex.csv`
-has the other 10,137, those with verb forms, compounds or senses that run on, among them nearly all verbs (42,210 rows, of
-which 11,787 are compounds and 10,414 verb forms and feminines; three articles only continue the one before). Sheth's
-Sanskrit equivalents are rows of their own, 39,116 in two files, compared with the Prakrit words but not given as their
-source.
+of Digital Dictionaries of South Asia: 41,638 articles, 84,812 rows. `data/other/forms/20260914-sheth.csv` has the
+31,501 articles that are one plain definition per sense (42,605 rows). `data/other/forms/20261231-sheth-complex.csv`
+has the other 10,137, those with verb forms, compounds or senses that run on, among them nearly all verbs (42,207 rows). Of
+all rows 11,786 are compounds and 10,870 verb forms and feminines. Sheth's Sanskrit equivalents are rows of their own,
+39,204 in two files, compared with the Prakrit words but not given as their source.
 
-The digital edition was typed by hand and has many errors. The articles of the second file were compared with scans of
-the printed book, and some 6,600 misread places were corrected; the package lists each. The first file was not
-compared with the book. Rows of both name the texts that Sheth cites, 71,425 in all.
+The digital edition was typed by hand and has many errors: about one in thirty headwords, Hindi and Sanskrit words, and
+more in the quotations. Both files were compared with scans of the printed book, the second before it came in and the
+first on 1 January 2027; the package lists each of the 13,500 corrections. 71,554 rows name the texts that Sheth cites.
 
-16,127 of these Prakrit rows and 12,353 Sanskrit ones have a link of their own to CDIAL. A word is linked where
+16,110 of these Prakrit rows and 12,339 Sanskrit ones have a link of their own to CDIAL. A word is linked where
 Turner cites it, or where Sheth's Sanskrit equivalent is Turner's headword; compounds and verb forms follow their headword.
 
-Rebuild the second file with `make ingest SOURCE=20261231-sheth-complex`. See the
+Rebuild both files with `make ingest SOURCE=20260914-sheth`. See the
 [source package](data/other/forms/raw_data/sheth_2026/README.md), the reviews of
-[September](source_checklists/20260914-sheth-review.md) and
-[December](source_checklists/20261231-sheth-complex-review.md), and the
+[September](source_checklists/20260914-sheth-review.md),
+[December](source_checklists/20261231-sheth-complex-review.md) and
+[January](source_checklists/20270101-sheth-comparison-review.md), and the
 [review of the links](curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md).
 
 ## Callewaert's *Dictionary of Bhakti* (31 December 2026)

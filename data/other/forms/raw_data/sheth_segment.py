@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Segment the Sheth articles that the 14 September import held back.
-
-``sheth_integrate.py`` installs an article only when its whole body is one plain
-definition per sense.  It therefore holds every article that also prints verb forms,
-compounds, run-on senses or loosely punctuated quotations: 10,137 of 41,638, among
-them nearly all verbs.  Those articles are legible.  They need a parser that follows
-the dictionary's own running order instead of DDSA's ``<definition>`` tags, which only
-mark where a numeral stands.
+"""Read the articles of Sheth's Prakrit dictionary.
 
 An article reads::
 
     headword POS [Sanskrit] 1 gloss (works). 2 POS. gloss; 'quotation' (works).
     finite forms (works). वकृ. participle (works). ... °compound POS [°Sanskrit] ...
 
-This module turns the frozen markup into one token stream and walks it once.  Every
-token receives a role, so text that fits no rule is reported in ``unresolved`` and
-never dropped in silence.
+DDSA's ``<definition>`` tags only mark where a numeral stands, so the parser follows the
+dictionary's own running order.  This module turns the frozen markup into one token stream
+and walks it once.  Every token receives a role, so text that fits no rule is reported in
+``unresolved`` and never dropped in silence.
+
+The module also holds what was corrected after the printed book: ``REPAIRS`` for single
+places in the markup, and the word lists in ``sheth_2026/``.  ``sheth_rows.py`` makes the
+rows from it.
 """
 from __future__ import annotations
 
@@ -226,13 +224,16 @@ LECT = re.compile(r"\((?:%s)\)" % "|".join(sorted(LECTS, key=len, reverse=True))
 LABELLED = re.compile(rf"<b>([^<]+)</b> <b>[^<]+</b> (?={LECT.pattern})\(([^)]+)\)")  # "य्चिश (मा), य्चिश्त (पै)"
 
 
+PREVERBS = "आ|प्र|प्रति|अभि|समभि"  # "[समभि = द्रु]" is a slip for "+", "देखो भू = भुव = भू" is none
+
+
 def equivalent_text(text):
     """A Sanskrit equivalent as printed, without the breaks and misreadings of DDSA's copy."""
     text = re.sub(rf"(?<=[{DEV}])- (?=[{DEV}])", "", nfc(text).strip())
     text = re.sub(r"(?<=[्ः]) (?=[क-ह])", "", text)
     text = re.sub(r"° (?=[क-ह])", "°", text)
     if "+" not in text:
-        text = re.sub(r"(?<=[^,]) = (?=[क-हअ-औ])", " + ", text)
+        text = re.sub(rf"(?<![{DEV}])({PREVERBS}) = (?=[क-हअ-औ])", r"\1 + ", text)
     text = re.sub(r"^दो\. ", "दे. ", text)
     text = unicodedata.normalize("NFD", text).replace("\u093c", "")  # the nukta belongs to Hindi
     for pattern, right in MISREAD_SANSKRIT:
@@ -242,11 +243,11 @@ def equivalent_text(text):
 
 # Letters that DDSA confuses in Sanskrit words, where only one reading is possible.
 MISREAD_SANSKRIT = [
-    (r"ं(?=[नणमञङ]्)|(?<=्)ं", ""),
+    (r"(?<!^स)ं(?=[नणमञङ]्)|(?<=्)ं", ""),  # but संन्यास is right
     (r"(?<!ृ)द्द(?=[शष])", "दृ"),
     (r"म्व", "म्ब"),
     (r"(?<=°)ध्न", "घ्न"),
-    (r"(?<![क-ह])(वि(?=शति)|त्रि(?=श(?:त्)?(?![\u0900-\u0963]))|चत्वारि(?=श)|सि(?=ह))", r"\1ं"),
+    (r"(?<![क-ह])(वि(?=शति)|त्रि(?=श(?:त्)?(?![\u0900-\u0963]))|चत्वारि(?=श)|सि(?=ह(?!्)))", r"\1ं"),
     (r"विशंति|विंसति", "विंशति"),
     (r"र्([क-ह])ँ", r"र्\1"),
     (r"(ङ्[कग])ं", r"\1"),
@@ -254,8 +255,8 @@ MISREAD_SANSKRIT = [
     (r"(^|[ ,+])((?:[क-हअ-औ]\S*)?(?:[उु][तद]|निर|दुर|सम|प्रोत))(?= ?\+)", r"\1\2्"),  # preverbs
 ]
 # The repha of धर्म is printed so far to the right that DDSA often reads an anusvara beside it: धर्मं.
-FALSE_ANUSVARA = re.compile(rf"(र्(?:[क-ह]्)*[क-ह](?:[ािीुूृ]?(?=ं)|[ेैोौ]?(?=ं[{DEV}])))ं")
-TRUE_ANUSVARA = re.compile(r"तीर्थंकर|तिर्यंच|पर्यंक|पर्यंत|निर्वंश|निर्बंध|दुर्गंध|दुर्लं[घध]|मार्तंड|निर्यंत्र")
+FALSE_ANUSVARA = re.compile(rf"(?<!्)(र्(?:[क-ह]्)*[क-ह](?:[ािीुूृ]?(?=ं)|[ेैोौ]?(?=ं[{DEV}])))ं")
+TRUE_ANUSVARA = re.compile(r"तीर्थंकर|तिर्यंच|पर्यंक|पर्यंत|निर्वंश|निर्बंध|दुर्गंध|दुर्लं[घध]|मार्तंड|निर्यंत्र|निर्मांस")
 
 
 def without_false_anusvara(text):
@@ -336,6 +337,7 @@ class Citations:
 # Rare words in brackets that explain a definition or complete a quotation, and name no work.
 BRACKETED = set("""
 उत्सवादि अन्वीयमान गृध्रादि रयणागरसागरं कामभोगा सर्पादि आयुष्य लोच मुणीहिं उत्तराधिकारी करिणो सूबा न्ना
+इअ लज्जं चोरधाडी कं न्न ए
 """.split())
 POSTPOSITIONS = {"का", "की", "के", "को", "से", "में", "ने", "पर", "जो", "हो"}
 
@@ -416,6 +418,8 @@ def tokenize(markup, works=frozenset(), hindi=None, citations=None):
             add("CAT", " ".join(labels))
         elif text in PARADIGM:
             add("CAT", text)
+        elif text.rstrip(".") in PARADIGM and all(t.kind == "HW" or t.text == "}" for t in tokens):
+            add("CAT", text.rstrip("."))  # "अविहिंत वकृ. [अविघ्नत्]": the headword itself is the participle
         elif text in LECTS:
             add("LECT", text)
         elif text:
@@ -451,6 +455,8 @@ def tokenize(markup, works=frozenset(), hindi=None, citations=None):
             elif child.name == "remark":  # only in REPAIRS: a word of the definition that also names a work
                 add("PAR", text)
                 tokens[-1].remark = True
+            elif child.name == "work":  # only in REPAIRS: a cited work whose title begins with a Hindi word
+                add("REF", text)
             elif child.name == "reference":
                 following = re.findall(r"\S+", child.next_sibling) if isinstance(
                     child.next_sibling, NavigableString) else ()
@@ -557,6 +563,11 @@ REPAIRS = {
     "p58:e21": [("२ न मन", "२ न. मन")],
     "p68:e29": [("३ न कुण्णटक", "३ न. कुण्णटक")],
     "p88:e46": [("५ न सांख्य", "५ न. सांख्य")],
+    "p233:e22": [("२ न कृष्णाण्ड", "२ न. कृष्णाण्ड")],
+    "p297:e32": [("२ न एकान्त", "२ न. एकान्त")],
+    "p327:e17": [("३ न विलम्ब", "३ न. विलम्ब")],
+    "p501:e11": [("३ न मेरु", "३ न. मेरु")],
+    "p722:e41": [("३ न वल्ली", "३ न. वल्ली")],
     "p91:e12": [("स्त्री द्धी", "स्त्री. °द्धी")],
     "p309:e33": [("७ न देव", "७ न. देव")],
     "p556:e32": [("भाव. परि- णिव्वाहिंति", "भवि. परिणिव्वाहिंति")],
@@ -572,6 +583,7 @@ REPAIRS = {
     "p885:e15": [("दत्नवाला/?/ कमल", "दलवाला कमल")],
     "p196:e1": [("समविसमणि-ृ क्खुडाणि", "समविसमणिक्खुडाणि")],
     "p45:e7": [("अ नुभव", "अनुभव")],
+    "p45:e50": [("(आटा)", "(आचा)")],
     "p54:e44": [("छठ.वाँ", "छठवाँ")],
     "p122:e38": [("वि कथा-विशेष", "विकथा-विशेष")],
     "p306:e33": [("अरणिकट्ठं' अग्गी", "अरणिकट्ठं अग्गी")],
@@ -585,7 +597,7 @@ REPAIRS = {
     "p51:e18": [("शिव, १ महादेव", "शिव, महादेव")],
     "p143:e8": [("उनहत्तर, ६६", "उनहत्तर, ६९")],
     "p319:e5": [("१८७ घोड़े", "२१८७ घोड़े")],
-    "p499:e1": [("पंचानबे, ६५", "पंचानबे, ९५")],
+    "p499:e1": [("पंचानबे, ६५", "पंचानबे, ९५"), ("गाय के पाँच", "गाय के ये पाँच")],
     "p319:e6": [("थैला २ एक", "थैला। २ एक")],
     "p431:e17": [("चतुर २ पुं.", "चतुर। २ पुं.")],
     "p787:e2": [("धीर ३ नागर", "धीर। ३ नागर")],
@@ -675,7 +687,10 @@ REPAIRS = {
     "p81:e23": [("'फु'कारपव", "'फुंकारपव")],
     "p132:e11": [("'सुचिरं' पि", "'सुचिरं पि")],
     "p161:e24": [("वकृ. पइनगरं", "वकृ. 'पइनगरं"), ("उद्धरिंतो[", "उद्धरंतो'")],
-    "p156:e17": [("मच्छरुत्तिणणों", "मच्छरुत्तिण्णो'")],
+    "p156:e17": [("मच्छरुत्तिणणों", "मच्छरुत्तिण्णो'"), ("अतिक्रान्त'", "अतिक्रान्त")],
+    "p282:e4": [("वंश के थे'", "वंश के थे")],
+    "p425:e13": [("ज्जइ'", "ज्जइ")],
+    "p470:e20": [("दो पक्ष'", "दो पक्ष")],
     "p165:e26": [("उप्फि-<reference>(ण्फे)</reference>- डइ", "उप्फि-(प्फे)-डइ")],
     "p173:e12": [("उवक्कमिज्जंति' से", "उवक्कमिज्जंति से"), ("करना। प्रारम्भ", "करना, प्रारम्भ")],
     "p198:e49": [("ओउट्टिमउक्किन्नं ओणणे' <reference>(? णे)</reference> ज्जं", "आउट्टिमउक्किन्नं ओण्णे (? णे)ज्जं")],
@@ -702,7 +717,7 @@ REPAIRS = {
                 "अणोहंतर</b> <b>aṇōhantara</b></hw> <category>वि</category>")],
     "p44:e21": [("अनुशिीक्षित्तृ", "अनुशिक्षितृ")],
     "p46:e39": [("अ्णाणि", "अण्णाणि")],
-    "p47:e16": [("°अण्हा स्त्री <etymology>तृष्णा</etymology> ,", "<hw>°अण्हा</hw> स्त्री <etymology>तृष्णा</etymology>")],  # °अण्हा [तृष्णा] is a headword
+    "p47:e16": [("°अण्हा स्त्री <etymology>तृष्णा</etymology> ,", "<hw>°अण्हा</hw> स्त्री <etymology>तृष्णा</etymology> तृषा,")],  # °अण्हा [तृष्णा] is a headword
     "p53:e31": [("अनिीरुद्ध", "अनिरुद्ध")],
     "p58:e16": [("अप्पिडि्</b>", "अप्पिड्ढिय</b>"), ("विढय", "वि")],
     "p75:e39": [("अवउज्भ+", "अवउज्झ°")],
@@ -835,7 +850,7 @@ REPAIRS = {
     "p603:e1": [("°संवठ्टद", "°संवट्टग")],
     "p828:e1": [("°व्ख देखो", "°वक्ख देखो")],
     "p832:e1": [("°वणँ", "°वण")],
-    "p945:e1": [("°वरभद्र", "°वरभद्द")],
+    "p945:e1": [("°वरभद्र", "°वरभद्द"), ("समुद्र का अधिष्ठाता", "समुद्र का एक अधिष्ठाता")],
     # the same in inflected forms
     "p13:e26": [("अक्वमंत", "अक्कमंत")],
     "p39:e45": [("अणुबंधीअमाणः", "अणुबंधीअमाण")],
@@ -857,7 +872,7 @@ REPAIRS = {
     "p624:e16": [("<reference>(अ)</reference>", "<reference>(अप)</reference>")],
     "p671:e1": [("मणिणञ्जइ", "मण्णिज्जइ")],
     "p713:e9": [("रोज्छं", "रोच्छं")],
-    "p741:e35": [("वडि्इत्था", "वड्ढित्था"), ("वाडे्ढउं", "वड्ढेउं")],
+    "p741:e35": [("वडि्इत्था", "वड्ढित्था"), ("वाडे्ढउं", "वड्ढिउं")],
     "p762:e43": [("। कृ. वासिउं", "। हेकृ. वासिउं"), ("वार्सिंपु", "वासिंसु")],
     "p816:e4": [("विञेप्पि", "वुञेप्पि")],
     "p801:e22": [("विवड़ढमाण", "विवड्ढमाण")],
@@ -990,6 +1005,7 @@ REPAIRS = {
     "p639:e18": [("बुड्डतं बोलए अन्नं", "'बुड्डंतं बोलए अन्नं'")],
     "p713:e31": [("वकृय रुंचत", "वकृ. रुंचंत")],
     "p750:e48": [("अन्ने अकालमरणस्सभावओ", "'अन्ने अकालमरणस्सभावओ")],
+    "p456:e33": [("</hw> ° <var>", "</hw> <var>")],
     "p779:e12": [("दिखो विज्जु", "देखो विज्जु")],
     "p786:e2": [("वित्तीसंखेवणं रसच्चाओ", "'वित्तीसंखेवणं रसच्चाओ'")],
     "p803:e23": [("चिंतामणिप्पभावा", "'चिंतामणिप्पभावा")],
@@ -1021,7 +1037,6 @@ REPAIRS = {
     "p521:e43": [("पडिबुज्झंत, पडिबुज्झइ", "पडिबुज्झंत")],
     "p494:e37": [("पइरिंसु पइरिंति", "पइरिंसु")],
     "p530:e14": [("स्त्री. °णी", "स्त्री. पणच्चमाणी")],
-    "p118:e6": [("भोजन करना, आरोगना।", "भोजन करना।")],
     "p817:e8": [("देखो वेअ = <reference>(वेद्य)</reference>, वेअणिज्ज, वेअणिय", "देखो वेअ = वेद्य, वेअणिज्ज, वेअणिय")],
     "p586:e51": [("पाढावणिज्ज.,", "पाढावणिज्ज,")],
     "p643:e27": [("स्त्री. — भत्ती", "स्त्री. भत्ती")],
@@ -1094,7 +1109,7 @@ REPAIRS = {
     "p926:e23": [("<b>suhāa</b></hw>", "<b>suhāa</b>, <b>सुहाव</b> <b>suhāva</b></hw>")],
     "p624:e45": [("शस्त्र-विशेष; फुरफलगावरण- गाहिय", "शस्त्र-विशेष; 'फुरफलगावरण- गहिय")],
     "p646:e1": [("निकर; जइव्वं", "निकर; 'जइव्वं")],
-    # part-of-speech labels: all 19,900 were compared with the six OCR texts, and these read on the page
+    # part-of-speech labels: all were compared with the machine readings of the book, and these read on the page
     "p31:e48": [("<category>ति</category>", "<category>वि</category>")],
     "p79:e18": [("°व व <etymology>°वत्", "°व वि <etymology>°वत्")],
     "p81:e48": [("<category>तक</category>", "<category>सक</category>")],
@@ -1106,17 +1121,12 @@ REPAIRS = {
     "p209:e21": [("<category>व</category>", "<category>वि</category>")],
     "p258:e16": [("°सक्खि न <etymology>°साक्षिन्", "°सक्खि वि <etymology>°साक्षिन्")],
     "p335:e37": [("<category>अख</category>", "<category>अक</category>")],
-    "p364:e28": [("<category>पुं</category>", "<category>सक</category>")],
     "p403:e11": [("<category>नि</category>", "<category>न</category>")],
     "p413:e3": [("<category>व</category>", "<category>न</category>")],
     "p413:e46": [("°अर वि <etymology>°कर", "°अर पुं <etymology>°कर")],
     "p420:e19": [("<category>नि</category>", "<category>वि</category>")],
     "p463:e25": [("<category>सक</category>", "<category>अक</category>")],
     "p464:e2": [("<category>व</category>", "<category>न</category>")],
-    "p487:e23": [
-        ("<b>धवक्किय</b> <b>dhavakkiya</b>", "<b>धवक्क</b> <b>dhavakka</b>"),
-        ("<category>वि</category>", "<category>अक</category>"),
-    ],
     "p552:e40": [("<category>सक</category>", "<category>अक</category>")],
     "p553:e37": [("<category>सक</category>", "<category>अक</category>")],
     "p553:e40": [("<category>सक</category>", "<category>अक</category>")],
@@ -1139,11 +1149,34 @@ REPAIRS = {
     "p879:e12": [("<category>अक</category>", "<category>सक</category>")],
     "p887:e18": [("६ पुं. ", "६ पुंन. ")],
     "p891:e14": [("<category>अक</category>", "<category>सक</category>")],
+    "p97:e9": [("<category>न</category>", "<category>वि</category>")],
+    "p243:e7": [("<category>न</category>", "<category>वि</category>")],
+    "p337:e39": [("<category>न</category>", "<category>पुं</category>")],
+    "p379:e1": [("<category>न</category>", "<category>वि</category>")],
+    "p567:e16": [("<category>स्त्री</category>", "<category>वि</category>")],
+    "p686:e46": [("<category>स्त्री</category>", "<category>पुंस्त्री</category>")],
+    "p750:e35": [("<category>पुं</category>", "<category>न</category>")],
+    "p799:e13": [("<category>वि</category>", "<category>न</category>")],
+    "p137:e41": [("उवसम=उव+शम्", "उवसम = उप + शम्")],
+    # words and letters that only DDSA has
+    "p228:e14": [("जात का एक पेड़", "जात का पेड़")],
+    "p777:e26": [("विच्छोलिअं'ल", "विच्छोलिअं'")],
+    # a word that DDSA has twice, and three that the book has twice
+    "p446:e1": [("एक एक प्रसिद्ध", "एक प्रसिद्ध")],
+    "p749:e27": [("आदि के के बाँक", "आदि के बाँक")],
+    "p752:e27": [("हो हो वह", "हो वह")],
+    "p793:e20": [("निषेध का का विधान", "निषेध का विधान")],
+    # two articles for which DDSA repeats the text of the article before them
+    "p422:e47": [
+        ("<category>सक</category> <etymology>स्नपय्</etymology> नहलाना, स्नान कराना, नहलाना",
+         "<category>न</category> <etymology>स्नपन</etymology> स्नान कराना, नहलाना"),
+    ],
+    "p489:e23": [("<category>स्त्री</category>", "<category>न</category>")],
     # labels of compounds that DDSA leaves out (36 others have none in the book either)
     "p31:e13": [("°णिहण, निहण <etymology>", "°णिहण, °निहण वि <etymology>")],
     "p400:e30": [("°पसिणवागरण <etymology>", "°पसिणवागरण वि <etymology>")],
     "p537:e1": [("°र, °रस. ब. <etymology>", "°र, °रस त्रि. ब. <etymology>")],
-    # cross-references: each was looked up among all headwords and compounds, and compared with the OCR texts
+    # cross-references: each was looked up among all headwords and compounds, and compared with the machine readings
     "p4:e28": [("अइसंघाण", "अइसंधाण")],
     "p52:e9": [("पुर्वोक्त", "पूर्वोक्त")],
     "p196:e52": [("देखो आक्खंच", "देखो ओक्खंच")],
@@ -1174,6 +1207,10 @@ REPAIRS = {
     "p202:e36": [("में ऊल'", "में 'ऊल'")],
     "p255:e23": [("बिड़ाल; जहा", "बिड़ाल; 'जहा")],
     "p327:e23": [("'घुंगची", "घुंगची")],
+    "p515:e17": [("'पोटुलुं' 'पोटली'", "'पोटुलुं', 'पोटली'")],
+    "p661:e29": [("; 'कलिका-सहित", "; कलिका-सहित")],
+    "p879:e16": [("; 'आवाज, नाद", "; आवाज, नाद")],
+    "p943:e3": [("त्वरा; 'हड़बड़ी. हलफल, शीघ्रता, हलहलओ", "त्वरा, हड़बड़ी, हलफल, शीघ्रता; 'हलहलओ")],
     "p406:e51": [("'जिसमें", "जिसमें")],
     "p410:e35": [("'क्षत", "क्षत")],
     "p447:e1": [("'खंभात नाम", "'खंभात' नाम")],
@@ -1287,300 +1324,196 @@ REPAIRS = {
     "p187:e20": [("<var>देखो आसा</var>", "<var>देखो ओसा</var>")],
     # a form that is spelled like its headword but for the dot over it
     "p674:e1": [("मर <reference>(हे ३, १४१)", "मरं <reference>(हे ३, १४१)")],
+    # -- the articles of the first import --
+    "p1:e2": [("<var>देखो च</var> <category>अ</category>", "<category>अ</category> <var>देखो च</var>")],
+    "p796:e18": [("ज्योतिष्क।</definition> <definition>देव-विशेष", "ज्योतिष्क देव-विशेष")],
+    "p31:e8": [("<etymology>(प्राप)</etymology>", "<reference>(प्राप)</reference>")],
+    "p178:e13": [("<var>देखो उव्वरिय</var> <etymology>दे</etymology>", "<var>देखो उव्वरिय = दे</var>")],
+    "p466:e2": [("देखो दव = द्रु। कर्मं = दुयए</var>", "देखो दव = द्रु।</var> कर्म. दुयए")],
+    "p863:e46": [("सृप्, ;", "सृप्;")],
+    # The page has a gap after पाअ; the alphabet and the Sanskrit word show that an ओ is lost there.
+    "p585:e1": [("<b>पाअ</b> <b>pāa</b></hw> /?/वगमण", "<b>पाओवगमण</b> <b>pāōvagamaṇa</b></hw>")],
+    # a word of the definition in brackets, marked as a reference
+    "p18:e22": [("<reference>(कोण) सम्बन्धी &gt;(अणु २१५)", "<remark>(कोण)</remark> सम्बन्धी <reference>(अणु २१५)")],
+    "p37:e30": [("<reference>(चिनगारी)</reference>", "<remark>(चिनगारी)</remark>")],
+    "p38:e1": [("<reference>(कर्म)</reference>", "<remark>(कर्म)</remark>")],
+    "p63:e1": [("<reference>(गुरु का्)</reference>", "<remark>(गुरु का)</remark>")],
+    "p3:e16": [("<reference>(अन्त)</reference>", "<reference>(अंत)</reference>")],
+    "p11:e11": [("(पिण्ड)", "(पिंड)")],
+    "p97:e11": [("(कप्पु; सण)", "(कप्पू; सण)")],
+    "p104:e5": [("<reference>जैसे सिक्के में अक्षर</reference>", "<remark>(जैसे सिक्के में अक्षर)</remark>")],
+    "p104:e18": [("<reference>?</reference>", "(?)")],
+    "p105:e25": [("<reference>आच</reference>", "<reference>(आचा)</reference>")],
+    "p108:e31": [("<reference>?</reference>", "(?)")],
+    "p110:e55": [("<reference>जल तैल आदि</reference>", "<remark>(जल तैल आदि)</remark>")],
+    "p113:e31": [("<reference>वस्त्रादि</reference>", "<remark>(वस्त्रादि)</remark>")],
+    "p116:e39": [("<reference>तापस आदि</reference>", "<remark>(तापस आदि)</remark>")],
+    "p138:e45": [("<reference>(अन्त)</reference>", "<reference>(अंत)</reference>")],
+    "p253:e39": [("(कप्पु; पाअ)", "(कप्पू; पाअ)")],
+    "p295:e38": [("(आवा)", "(आचा)")],
+    "p399:e40": [("(पाआ; भवि)", "(पाअ; भवि)")],
+    "p63:e46": [("<reference>(घर वगैरह (वव १, ६)", "<remark>(घर वगैरह)</remark> <reference>(वव १, ६)")],
+    "p65:e4": [("<etymology>मकान</etymology>।", "<remark>(मकान)</remark>")],
+    "p99:e53": [("<reference>(फलादि)</reference>", "<remark>(फलादि)</remark>")],
+    "p143:e1": [("<reference>(घूप)</reference>", "<remark>(धूप)</remark>")],
+    "p158:e39": [("<reference>(कर्म)</reference>", "<remark>(कर्म)</remark>")],
+    "p178:e27": [("<reference>(सिक्कड)</reference>", "<remark>(सिक्कड)</remark>")],
+    "p185:e37": [("<reference>(गुरु)</reference>", "<remark>(गुरु)</remark>")],
+    "p192:e7": [("<reference>(जीव)</reference>", "<remark>(जीव)</remark>")],
+    "p193:e48": [("<reference>(पत्रादि)</reference>", "<remark>(पत्रादि)</remark>")],
+    "p200:e51": [("<reference>(जो दीक्षा दी जाय वह)</reference>", "<remark>(जो दीक्षा दी जाय वह)</remark>")],
+    "p205:e53": [("<reference>मुनि</reference>; <reference>", "<remark>(मुनि)</remark> <reference>")],
+    "p264:e41": [("<reference>(भडौंच)</reference>", "<remark>(भडौंच)</remark>")],
+    "p312:e5": [("<reference>(लड़ी)</reference>", "<remark>(लड़ी)</remark>")],
+    "p326:e20": [("<reference>(बूटीदार)</reference>", "<remark>(बूटीदार)</remark>")],
+    "p326:e38": [("<reference>(नौक)</reference>", "<remark>(नाक)</remark>")],
+    "p336:e39": [("<reference>(वृक्षादि)</reference>", "<remark>(वृक्षादि)</remark>")],
+    "p370:e37": [("<reference>(कोंकण)</reference>", "<remark>(कोंकण)</remark>")],
+    "p473:e46": [("<reference>(उदाहरण (दसनि १)", "<remark>(उदाहरण)</remark> <reference>(दसनि १)")],
+    # cited works whose first word is Hindi, or that stand outside their brackets
+    "p40:e42": [("(आउर, भवि)", "(आउ; भवि)")],
+    "p157:e43": [("<reference>(नल- दव° रास° ऋषिवर्धन)</reference>", "<work>(नलदव° रास° ऋषिवर्धन)</work>")],
+    "p345:e21": [("<reference>(भव)</reference>", "<reference>(भवि)</reference>")],
+    "p427:e50": [("<reference>(दश वै° चू°, वसूदेवहिंडी, धम्मि- लहिंडी)</reference>",
+                  "<work>(दश वै° चू°, वसुदेवहिंडी, धम्मिलहिंडी)</work>")],
+    "p870:e17": [("<reference>(दश वै° वृद्ध° पत्र)</reference>", "<work>(दश वै° वृद्ध° पत्र)</work>")],
+    "p709:e16": [("<category>संकृ.</category> चीरकर <reference>(नंदीटिप्पनक ग्रं थिम पादलिप्तकथा वैनयिकी बुद्धि विषयक)</reference>",
+                  "<category>संकृ</category> चीरकर <work>(नंदीटिप्पनक ग्रंथिम पादलिप्तकथा वैनयिकी बुद्धि विषयक)</work>")],
+    "p77:e20": [("<var>देखो अवक्करिस विसे</var> <reference>(१५८३)", "<var>देखो अवक्करिस</var> <reference>(विसे १५८३)")],
+    # a quotation inside a reference, a full stop or a bracket that is lost
+    "p16:e9": [("(से ९, ४१); 'उच्चागयठाणलट्ठसंठियं' (कप्प)</reference>",
+                "(से ९, ४१)</reference>; 'उच्चागयठाणलट्ठसंठियं' <reference>(कप्प)</reference>")],
+    "p407:e22": [("(कप्प; 'रयणमिव णिरुवलेबा' (पउम १४, ९४)</reference>",
+                  "(कप्प)</reference>; 'रयणमिव णिरुवलेवा' <reference>(पउम १४, ९४)</reference>")],
+    "p289:e5": [("<etymology>'गरुयरगत्ताए खिविऊण'</etymology>", "'गरुयरगत्ताए खिविऊण'")],
+    "p48:e4": [("<reference>(मृच्छ २३६। °केरक वि</reference> <etymology>", "<reference>(मृच्छ २३६)</reference>। °केरक वि <etymology>")],
+    "p319:e26": [("(दंस; आवम ३ दूत, जासूस (पाअ; भवि)</reference>", "(दंस; आवम)</reference>। ३ दूत, जासूस <reference>(पाअ; भवि)</reference>")],
+    # labels of a dialect, or of a participle, that DDSA misreads or that stand in the wrong element
+    "p4:e25": [("<etymology>अप</etymology>", "<reference>(अप)</reference>")],  # the book itself has [अप], [शौ]
+    "p583:e33": [("<etymology>शौ</etymology>", "<reference>(शौ)</reference>")],
+    "p709:e33": [("<etymology>चूपै. पै</etymology>", "<reference>(चूपै)</reference> <reference>(पै)</reference>")],
+    "p460:e5": [("द्वा.स्य", "द्वाःस्थ")],
+    "p106:e12": [("<reference>मा</reference>", "<reference>(मा)</reference>")],
+    "p109:e23": [("<reference>अंशो</reference>", "<reference>(अशो)</reference>")],
+    "p431:e41": [("<reference>(चुपै)</reference> <var>देखा दाटा</var>", "<reference>(चूपै)</reference> <var>देखो दाढा</var>")],
+    "p508:e19": [("(शो)", "(शौ)"), ("निरीक्षित्त", "निरीक्षित")],
+    "p511:e13": [("<reference>(आप)</reference>", "<reference>(अप)</reference>")],
+    "p752:e3": [("<reference>(म)</reference>", "<reference>(मा)</reference>")],
+    "p886:e12": [("<reference>(अप्)</reference>", "<reference>(अप)</reference>")],
+    "p66:e25": [("<etymology>अभि- वुडि्ढत्ता</etymology>", "अभिवुड्ढित्ता")],
+    "p823:e52": [("<etymology>कवकृ.</etymology>", "<category>कवकृ.</category>")],
+    "p489:e6": [("धेखो", "देखो")],
+    # words, labels and full stops that DDSA drops, doubles or puts in the wrong place
+    "p99:e54": [("<var>अहीलास देखो अभिलास</var>", "<var>अहीलास देखो अहिलास</var>")],
+    "p131:e18": [("। इंदियालीअ देखो इंद-जालिअ; '", "। <hw>इंदियालीअ</hw> देखो इंद-जालिअ; '")],
+    "p337:e8": [("<category></category> <etymology>DOदे</etymology>", "<category>पुं</category> <etymology>दे</etymology>")],
+    "p355:e41": [("जपा जासुमिण का वृक्ष, पुष्पप्रघान <reference>(पण्ण १, जासुयण णाया १, १)",
+                  "जपा का वृक्ष, पुष्पप्रधान <reference>(पण्ण १, णाया १, १)")],
+    "p397:e24": [("थूकना निट्ठुहसी", "थूकना। निट्ठुहसी")],
+    "p422:e2": [("वस्त्र क, ा अञ्चल", "वस्त्र का अञ्चल")],
+    "p457:e9": [("दिलाना दलयइ", "दिलाना। दलयइ")],
+    "p604:e17": [("पिण्डीकृत एकत्रित", "पिण्डीकृत, एकत्रित")],
+    "p655:e33": [("<category>अक</category>", "<category>अ</category>")],
+    "p671:e31": [("<reference>(गा)</reference> <var>", "<var>")],
+    "p850:e35": [("करनास मुग्ध होना संमुज्झइ", "करना, मुग्ध होना। संमुज्झइ")],
+    "p929:e37": [("<var>देखो सिंभ</var>", "<var>देखो सिंधव</var> <reference>(विक्र ८९)</reference>। <hw>सेंभ</hw> <var>देखो सिंभ</var>")],
+    # articles and words that DDSA leaves out, each read in the book
+    "p13:e40": [("<reference>(दस ९, २)</reference>", "<reference>(दस ९, २)</reference>। <hw>अक्कूर</hw> पुं <etymology>अक्रूर</etymology> श्रीकृष्ण के चाचा का नाम <reference>(रुक्मि ४६)</reference>।")],
+    "p117:e34": [("<reference>राय १०१</reference>।", "<reference>(राय १०१)</reference>। <hw>आरिय</hw> <var>देखो अज्ज = आर्य</var>। <reference>(भग; षड्; सुपा १२८; पउम १४, ३०; सुर ८, ९३)</reference>।")],
+    "p120:e16": [("<reference>प्राकृ ७४</reference>।", "<reference>(प्राकृ ७४)</reference>। <hw>आलुंप</hw> सक <etymology>आ + लुम्प्</etymology> हरण करना। आलुंपह <reference>(आचा)</reference>।")],
+    "p157:e30": [("<reference>(कुमा; सुपा ५४६)</reference>।", "<reference>(कुमा; सुपा ५४६)</reference>। <hw>उत्थिय</hw> <var>देखो उट्ठिय</var> <reference>(हे ४, १६; पि ३०)</reference>।")],
+    "p520:e41": [("<reference>(आचा १, ८, ५, ४)</reference>।", "<reference>(आचा १, ८, ५, ४)</reference>। <hw>पडिन्नव</hw> सक <etymology>प्रति + ज्ञपय्</etymology> कहना। संकृ. पडिन्नवित्ता <reference>(कप्प)</reference>।")],
+    "p533:e31": [("<reference>(कप्प)</reference>।", "<reference>(कप्प)</reference>। <hw>पत्तइअ</hw> वि <etymology>प्रत्ययित</etymology> विश्वस्त <reference>(भग)</reference>।")],
+    "p534:e25": [("<reference>(ठा ४, ३; ठा ६ — पत्र ३५५)</reference>।", "<reference>(ठा ४, ३; ठा ६ — पत्र ३५५)</reference>। <hw>पत्तिअ</hw> पुंन <etymology>प्रत्यय</etymology> प्रत्यय, विश्वास <reference>(ठा ४, ३ — पत्र २३५; धर्म २)</reference>।")],
+    "p714:e24": [("<reference>(षड्)</reference>।", "<reference>(षड्)</reference>। <hw>रुक्खिम</hw> पुंस्त्री <etymology>वृक्षत्व</etymology> वृक्षपन <reference>(षड्)</reference>।")],
+    "p765:e10": [("<reference>(ठा १ — पत्र १९)</reference>।", "<reference>(ठा १ — पत्र १९)</reference>। <hw>विअइ</hw> <var>देखो विगइ = विकृति</var> <reference>(ठा १ — पत्र १९; राज)</reference>।")],
+    "p858:e15": [("<var>देखो स-जोइ = स-ज्योतिष्।</var>", "<var>देखो संजुत्त</var> <reference>(पिंग)</reference>। <hw>सजोइ</hw> <var>देखो स-जोइ = स-ज्योतिष्।</var>")],
+    "p927:e22": [("समीप की जगह <reference>(राय ८२)</reference>", "समीप की जगह <reference>(राय ८२)</reference>। <hw>सूई</hw> स्त्री <etymology>दे</etymology> मंजरी <reference>(दे ८, ४१)</reference>।")],
+    "p23:e1": [("<reference>(वव १; णाया १, १३)</reference>।", "<reference>(वव १; णाया १, १३)</reference>। <hw>अजीरण</hw> <var>देखो अइन्न = अजीर्ण</var> <reference>(पिंड २७; पव १३१)</reference>।")],
+    "p259:e23": [("पलाश का जमीन", "पलाश का पेड़ <reference>(दे २, ४५)</reference>। <hw>केआरिआ</hw> स्त्री <etymology>केदारिका</etymology> घासवाली जमीन")],
+    "p900:e36": [("<reference>(राज)</reference>।", "<reference>(राज)</reference>। <hw>सिगाल</hw> <var>देखो सिआल</var> <reference>(सण)</reference>।")],
+    "p244:e35": [("आदि बेचने चीजें", "आदि बेचने योग्य चीजें")],
+    "p292:e13": [("</etymology> भू-सर्पण", "</etymology> भूमि में गमन, भू-सर्पण")],
+    "p321:e39": [("साधु-धर्म-अहिंसा, सत्य और अपरि", "साधु-धर्म — अहिंसा, सत्य, अस्तेय और अपरि")],
+    "p338:e30": [("<var>देखो = स्पृश्।</var>", "<var>देखो छिव = स्पृश्।</var>")],
+    "p344:e28": [("का क्षुद्र, '", "का क्षुद्र अन्न; '")],
+    "p378:e17": [("एक स्वनाम सुभट", "एक स्वनाम ख्यात सुभट")],
+    "p388:e46": [("३ घट, कलश", "३ घट, घड़ा, कलश")],
+    "p405:e55": [("आर-वर्जित", "आरम्भ-वर्जित")],
+    "p425:e7": [("<var>देखो त = तर्क</var>", "<var>देखो तक्क = तर्क</var>")],
+    "p446:e4": [("<reference>(अप)</reference> तुहार", "<reference>(अप)</reference> <var>देखो तुहार</var>")],
+    "p601:e23": [("यंत्र से निकालनेवाला", "यंत्र से तेल निकालनेवाला")],
+    "p605:e6": [("'अइ सुप्पइ णीसहेहिं", "'अइ सुप्पइ पंसुलि णीसहेहिं")],
+    "p693:e30": [("४ समुद्र-विशेष।", "४ समुद्र-विशेष <reference>(राज)</reference>।")],
+    "p735:e45": [("कलंक, <reference>", "कलंक, दाग <reference>")],
+    "p825:e24": [("बोसरेज्जा, <reference>", "बोसरेज्जा, वोसिरे <reference>")],
+    "p735:e22": [("वकृ. <reference>(ओघ", "वकृ. वन्दमाण <reference>(ओघ")],
+    "p358:e13": [("देखो जर=ज।", "देखो जर = जॄ।")],
+    "p371:e31": [("<reference>(बिच्छु)</reference> आदि", "<remark>(बिच्छू)</remark> आदि")],
+    "p676:e23": [("वाञ्छना, महइ", "वाञ्छना। महइ")],
+    "p118:e13": [("इकट्ठा करना, आरोलइ", "इकट्ठा करना। आरोलइ")],
+    "p129:e37": [("पिटना आहोडइ", "पिटना। आहोडइ")],
+    "p403:e37": [("रचना णिम्माणइ", "रचना। णिम्माणइ")],
+    "p866:e23": [("मिलानाष समन्नेइ", "मिलानाष। समन्नेइ")],
+    "p930:e33": [("कफ, सेम्हा, गरुई, <reference>", "कफ; 'सेम्हा गरुई' <reference>")],
+    "p736:e29": [("देखो वय = व्।", "देखो वय = वच्।")],
+    "p106:e6": [("दे आउल", "देखो आउल")],
+    "p374:e1": [("देखी डुंब", "देखो डुंब")],
+    "p539:e14": [("देखो पहाव — प्रभाव", "देखो पहाव = प्रभाव")],
+    "p863:e47": [("= स- परिताप", "= स-परिताप")],
+    "p868:e6": [("= स- महर्द्धिक", "= स-महर्द्धिक")],
+    "p950:e23": [("°देखो हुण", "देखो हुण")],
+    "p840:e11": [("जइ संताणो न संताणो", "जइ संताणो न नाम संताणो")],
+    "p884:e28": [("१ क्षेत्र-गत <reference>", "१ क्षेत्र-गत धान्य <reference>")],
+    # a quotation without its second mark in the book
+    "p248:e11": [("'तुप्पाइं' को <reference>(? कु)</reference> उआइं", "'तुप्पाइं को (? कु) उआइं'")],
+    "p787:e28": [("'अग्गिभयविहु' <reference>(? द्द)</reference> या", "'अग्गिभयविहु (? द्द) या'")],
+    # brackets that name no work: an unknown "सक", and one that the book left empty
+    "p340:e23": [(" <reference>(सक)</reference>", "")],
+    "p510:e23": [(" <reference>(... )</reference>", "")],
+    # labels of a form without their full stop, and an article run into the one before it
+    "p137:e54": [("कृ उआलंभणिज्ज", "कृ. उआलंभणिज्ज")],
+    "p374:e27": [("भवि</var>", "भवि.</var>")],
+    "p630:e27": [("। बलमोडिअ देखो बलमोडिअ;", "। <hw>बलमोडिअ</hw> <var>देखो बलामोडिअ</var>;")],
+    # "hasty (Setubandha 4.30)", after the cross-reference, is the rest of an article that the book has lost
+    "p441:e41": [("। त्वरावाला, जल्दबाज <reference>(से ४, ३०)</reference>।", "।")],
+    # words of the line that DDSA leaves out
+    "p32:e29": [("न की गई वह", "न की गई हो वह")],
+    "p236:e5": [("<category></category>", "<category>पुं</category>")],
+    "p284:e24": [("का शिखर <reference>(जं ४)", "का एक शिखर <reference>(जं ४)")],
+    "p316:e28": [("इस नाम का कुलकर", "इस नाम का एक कुलकर")],
+    "p370:e9": [("<etymology>ठः कार</etymology> 'ठ' अक्षर", "<etymology>ठःकार</etymology> 'ठः' अक्षर")],
+    "p374:e16": [("डोलाअंतM", "डोलाअंत")],
+    "p606:e17": [("नगर का उद्यान", "नगर का एक उद्यान")],
+    "p619:e7": [("किया हो, पौषध", "किया हो वह, पौषध")],
+    "p688:e5": [("दिन का मुहुर्त्तं", "दिन का एक मुहुर्त्तं")],
+    "p728:e18": [("<etymology>लेना</etymology> ग्रहण", "<etymology>ला</etymology> लेना, ग्रहण")],
+    "p735:e35": [("किया गया हो", "किया गया हो वह")],
+    "p821:e20": [("४ महा- हिमवंत पर्वंत का शिखर", "४ महा- हिमवंत पर्वंत का एक शिखर")],
+    "p837:e9": [("महावीर के स दीक्षा", "महावीर के पास दीक्षा")],
+    "p862:e29": [("</hw> <etymology>शाद्वलित", "</hw> <category>वि</category> <etymology>शाद्वलित")],
+    "p906:e9": [("</hw> <etymology>शिविर", "</hw> <category>न</category> <etymology>शिविर")],
+    "p376:e34": [("<etymology>अ.</etymology>", "<category>अ</category>")],
+    "p382:e38": [("<etymology>अ.</etymology>", "<category>अ</category>")],
+    # words of the line that DDSA puts in the wrong place, and labels that it misreads
+    "p62:e29": [("अभिकाङि् क्षन्", "अभिकाङ्क्षिन्")],
+    "p141:e10": [("कूड़ा, डालने", "कूड़ा डालने")],
+    "p406:e45": [("पुरी — षोत्सर्गं", "पुरीषोत्सर्ग")],
+    "p467:e48": [("दुjर्ग्रन्धि", "दुर्ग्रन्थि"), ("दुष्टग्रान्थि", "दुष्टग्रन्थि")],
+    "p850:e14": [("प्रत्युपेक्षणा-निरी — क्षण", "प्रत्युपेक्षणा — निरीक्षण")],
+    "p883:e10": [("देखो देखो", "देखो")],
+    "p513:e42": [("<reference>(पै. चूपै)</reference>", "<reference>(पै)</reference> <reference>(चूपै)</reference>")],
+    "p537:e2": [("<reference>(पै. चूपै)</reference>", "<reference>(पै)</reference> <reference>(चूपै)</reference>")],
+    "p333:e10": [("<category>पुं</category>", "<category>पुंन</category>")],
+    "p575:e37": [("<category>पुंन</category>", "<category>पुं</category>")],
+    "p576:e30": [("<category>अक</category>", "<category>सक</category>")],
+    "p609:e22": [("<category>पुंन</category>", "<category>पुं</category>")],
+    "p791:e9": [("<category>पुं</category>", "<category>पुंन</category>")],
+    "p860:e3": [("<category>पुंन</category>", "<category>पुं</category>")],
+    "p923:e41": [("</hw> <etymology>सुविलास", "</hw> <category>वि</category> <etymology>सुविलास")],
+    # The book has the labels of the two articles छुंद in each other's place.
+    "p339:e29": [("<category>सक</category>", "<category>वि</category>")],
 }
-# Headwords that DDSA misread.  Each stands out of alphabetical order as DDSA has it, and the reading
-# given here restores the order and agrees with the Sanskrit equivalent, the printed forms or the
-# quotations of its article, or it lacks a dot that the page shows (कल्लिं, छिन्नालिंगा, समुप्पिंजल).
-HEADWORDS = {}
-for _line in """
-p2:e48 अइपडाम>अइपडाग
-p16:e22 अगन्थि>अगत्थि
-p21:e37 णिमीलिय>°णिमीलिय
-p41:e25 अणुरंध>अणुरुंध
-p43:e30 अणुव्वयव>अणुव्वयय
-p43:e46 आणुसंभर>अणुसंभर
-p44:e31 अणुसूयण>अणुसूयग
-p45:e1 अणुइव>अणुहव
-p45:e23 आणेलिस>अणेलिस
-p47:e5 अण्णो>अण्णे
-p47:e30 अतउट्ट>अतिउट्ट
-p50:e38 अदृ>अद्द
-p59:e31 अबं°>अब्°
-p59:e49 अब्भक्खआ>अब्भक्खा
-p60:e37 अब्भिग>अब्भिंग
-p62:e16 अभिअ>अभि
-p63:e7 अभिगन्ह>अभिगिन्ह
-p64:e42 अभिनिबट्ट>अभिनिवट्ट
-p66:e51 अभिसिच>अभिसिंच
-p67:e1 अभिसेण>अभिसेअ
-p74:e28 अलिजरअ>अलिंजरअ
-p76:e11 अवक्खं>अवकंख
-p80:e29 अबबुज्झ>अवबुज्झ
-p80:e31 अबबोहय>अवबोहय
-p83:e28 अवलेअ>अवलोअ
-p85:e15 अपहत्थ>अवहत्थ
-p85:e31 अवहाउ>अवहाड
-p87:e29 अवयप्प>अवियप्प
-p88:e46 अव्वतय>अव्वत्तय
-p91:e21 असमजस>असमंजस
-p92:e37 असुअ>असूअ
-p97:e37 अहियच्चुअ>अहिपच्चुअ
-p104:e29 आउलीभू़त>आउलीभूअ
-p104:e44 आउड>आऊड
-p120:e28 आलेअ>आलोअ
-p122:e27 आवइया>आवाइया
-p122:e30 आवायण>आवाणय
-p133:e35 इत्तोभ>इत्तोअ
-p134:e21 हल>इल
-p137:e42 उअइ>उअह
-p141:e15 उक्कुव>उक्कूव
-p142:e29 उक्खिग>उक्खिव
-p142:e34 उक्कुड>उक्खुड
-p144:e21 उग्गीय>उग्गीव
-p147:e37 उच्छत>उच्छत्त
-p148:e50 उच्छुर>उच्छूर
-p152:e41 उड्डवाडिय>उड्डुवाडिय
-p156:e44 उत्थँघ>उत्थंघ
-p161:e13 उद्धसणा>उद्धंसणा
-p162:e17 उद्धुमिय>उद्धुसिय
-p167:e2 उब्बिण्ण>उब्भिण्ण
-p168:e42 उम्मुच>उम्मुंच
-p171:e36 उल्लुक>उल्लुक्क
-p172:e19 उल>उव
-p174:e35 उवधाय>उवघाय
-p176:e19 उवाणहिय>उवणिहिय
-p179:e6 उबलह>उवलह
-p179:e7 उबला>उवला
-p180:e6 उववूहाणिय>उववूहणिय
-p180:e32 उवसजज्ज>उवसज्ज
-p184:e10 उव्वत्ति>उव्वत्त
-p186:e44 अस्सक्क>उस्सक्क
-p189:e20 ऊसलव>ऊसल
-p193:e20 एत्तल>एत्तिल
-p196:e26 ओगण>ओंगण
-p197:e35 ओचुब>ओचुंब
-p197:e37 ओचूलण>ओचूलग
-p197:e45 ओच्छन>ओच्छन्न
-p198:e29 ओडि्ढदा>ओड्ढिगा
-p201:e17 ओरिकिय>ओरिंकिय
-p204:e10 ओव्वत>ओव्वत्त
-p205:e1 ही>ओसही
-p215:e13 कज्जलान>कज्जलाव
-p229:e36 कलंव>कलंब
-p231:e3 कलय>कलाय
-p231:e19 कलिञ्ज>कलिंज
-p231:e33 कलेसुअ>कलेसुय
-p232:e12 कल्लि>कल्लिं
-p232:e28 कबंध>कवंध
-p232:e32 कबट्टिअ>कवट्टिअ
-p232:e41 कबरी>कवरी
-p232:e42 कबल>कवल
-p232:e44 कबलण>कवलण
-p232:e46 कबलिया>कवलिआ
-p232:e48 कबल्ली>कवल्ली
-p232:e50 कबाल>कवाल
-p235:e35 काकोणंद>कागोणंद
-p236:e8 कमण>कामण
-p244:e18 किमी>किमि
-p251:e11 कुच्छंभरि>कुच्छिंभरि
-p252:e1 कुंडंगी>कुडंगी
-p254:e15 कुंम्ह>कुम्ह
-p255:e14 कुलप>कुलंप
-p255:e19 कुल्थ>कुलत्थ
-p256:e27 किल्लुरी>कुल्लुरी
-p257:e6 कसुम>कुसुम
-p259:e2 कुव>कूव
-p262:e4 कोंडालिआ>कोंडलिआ
-p262:e57 कोटटुम>कोट्टुम
-p263:e27 कोडि>कोडी
-p269:e45 खंभत्तित्थ>खंभतित्थ
-p275:e44 खंख>खिंख
-p278:e28 खप्प>खुप्प
-p285:e23 गज्जिआ>गज्जिअ
-p289:e8 गरुआआ>गरुआअ
-p290:e38 गब्बिर>गव्विर
-p297:e40 गुभ>गुम
-p298:e35 गुलगुल>गुलुगुल
-p309:e9 घोढग>घोडग
-p311:e29 रउरासीइ>चउरासीइ
-p314:e3 चटं>चंद
-p322:e4 चाउरांगज्ज>चाउरंगिज्ज
-p323:e13 चरित्त>चारित्त
-p327:e43 चिल्ल>चिल्लल
-p328:e7 चीणंसूय>चीणंसुय
-p328:e33 चुँछ>चुंछ
-p332:e29 चोयलीस>चोयालीस
-p333:e15 छट>छंट
-p338:e27 छिन्नालिगा>छिन्नालिंगा
-p343:e23 जंबु>जंबू
-p351:e27 जाविण>जविण
-p353:e37 जाणं>जाण°
-p361:e11 जुझ>जूझ
-p361:e35 टजूह>जूह
-p364:e40 झंक>झंख
-p365:e9 झँझणक्क>झंझणक्क
-p365:e51 जण>झण
-p366:e45 झडावण>झाडावण
-p369:e16 टिट°>टिंट°
-p369:e33 टुटु>टुट्ट
-p372:e41 डल>डव
-p373:e19 डिंडि>डिंडी
-p377:e20 णंदग>णंदण
-p380:e40 णपुसंग>णपुंसग
-p380:e47 णमंसणआ>णमंसणया
-p381:e7 णोक्कार>णमोक्कार
-p388:e41 णिअण>णिअम
-p393:e36 णिग्गच्च>णिग्गच्छ
-p396:e28 णिज्जूहणाया>णिज्जूहणया
-p397:e2 णिठ्टुइअ>णिट्टुइअ
-p397:e3 णिटटुह>णिट्टुह
-p399:e44 णिद्धण>णिद्धुण
-p400:e11 णिन्नाण>णिन्नाम
-p401:e29 णिवंध>णिबंध
-p409:e16 णिबह>णिवह
-p409:e43 णिविट्ठि>णिविट्ठ
-p409:e54 णिवुडढ>णिवुड्ढ
-p413:e11 णीव्वेल्ल>णिव्वेल्ल
-p418:e3 णिण>णीण
-p418:e4 णिण>णीण
-p418:e26 णिरव>णीरव
-p418:e35 णिल>णील
-p418:e43 णीलुँछ>णीलुंछ
-p419:e23 णिसर>णीसर
-p420:e27 णुभ>णुम
-p426:e35 टतणु>तणु
-p440:e12 तुबं>तुंब
-p440:e34 तुपड>तुड
-p444:e23 तेअ>तेण
-p445:e9 तेवण्णसा>तेवण्णासा
-p458:e4 दव्विं°>दव्वि°
-p461:e16 दावव>दावाव
-p462:e21 दिगच्छ>दिगिच्छ
-p468:e19 दुच्चक>दुचक्क
-p470:e20 दुप्ख>दुपक्ख
-p471:e37 दुब्बस>दुब्बल
-p474:e28 दुवारसंग>दुवालसंग
-p474:e38 दुबीस>दुवीस
-p477:e3 दुइज्ज>दूइज्ज
-p486:e11 धम्मल्ल>धम्मेल्ल
-p488:e31 धामइ°>धायइ°
-p490:e23 धूअ>धुअ
-p495:e1 पइसरा>पइसार
-p500:e10 पंतमासिअ>पंचमासिअ
-p500:e22 पंचवन्न>पंचावन्न
-p505:e27 पगटभ>पगब्भ
-p507:e11 मच्चक्ख>पच्चक्ख
-p508:e21 पच्चहिज्जाण>पच्चहिजाण
-p510:e9 पचोसक्क>पच्चोसक्क
-p511:e41 पज्जद>पज्ज
-p518:e39 पचिडोय>पडिचोय
-p520:e33 टपडिनिक्खम>पडिनिक्खम
-p523:e8 पडियासुर>पडियासूर
-p529:e19 पड्डुच्छी>पड्डच्छी
-p532:e11 पणुवीसइस>पणुवीसइम
-p533:e6 पण्णवीसा>पण्णावीसा
-p535:e28 पत्तरिअ>पत्थरिअ
-p542:e6 पम्हट्ठ>पम्हुट्ठ
-p544:e18 पलय>पयल
-p544:e21 पलया>पयला
-p547:e4 पर>परं
-p553:e3 परिखिज्ज>परिखज्ज
-p561:e20 परमुस>परिमुस
-p561:e31 परियंट>परियंच
-p563:e29 परिवडढ>परिवड्ढ
-p575:e44 पविक्थ>पविकत्थ
-p577:e9 पबेज्ज>पवेज्ज
-p578:e13 पव्वाण>पव्वाय
-p581:e1 परस>पस्स
-p584:e5 पाउकास>पाउकाम
-p586:e5 पाडिअष्टा>पाडिअग्ग
-p587:e33 पणीअ>पाणीअ
-p597:e56 पुट्ट>पिट्ट
-p598:e18 पिट्ठी>पिट्ठि
-p601:e6 पीढि>पीढी
-p601:e42 पु°>पुं°
-p602:e34 पुंसइ>पुंसद्द
-p605:e1 पउण>पुण
-p607:e11 पुभ>पुम
-p622:e4 फलइ>फलह
-p622:e27 फब्बीह>फव्वीह
-p625:e4 फुरफुर>फुरुफुर
-p629:e13 बक्कम>बक्कस
-p629:e20 बज्ज>बज्झ
-p635:e29 बिग्गइआ>बिग्गाइआ
-p636:e16 बिह्न>बिह
-p636:e43 बुलाव>बुआव
-p637:e27 बुड्ढं>बुड्ढ
-p638:e11 बहुक्ख>बुहुक्ख
-p640:e8 भइगि°>भइणि°
-p641:e15 भंगागारिअ>भंडागारिअ
-p647:e7 भभण>भवण
-p649:e21 भारदाये>भारदाय
-p657:e22 भूमि>भूमी
-p663:e19 मंडल>मंडव
-p690:e34 मिसिमस>मिसिमिस
-p694:e43 मुरंड>मुरुंड
-p695:e20 मुसुमुर>मुसुमूर
-p702:e21 रओं>रओ°
-p713:e1 रिड>रीड
-p714:e8 रुंदिअ>रुंढिअ
-p717:e21 रेअग>रोअग
-p717:e44 रेट्ट>रोट्ट
-p718:e7 रोमय>रोमस
-p725:e27 लाव>लास
-p726:e34 लहि>लिह
-p727:e42 लुम>लुभ
-p738:e5 वच्च।>वच्चा
-p742:e10 वडी्ढआ>वड्ढिआ
-p745:e16 बद्धार>वद्धार
-p754:e47 वहुडाड़िणी>वहुहाडिणी
-p755:e29 वउब्भाम>वाउब्भाम
-p759:e38 वायम>वायाम
-p762:e21 वावइअ>वावाइअ
-p765:e45 विअढ>विअड
-p768:e9 बिआल>विआल
-p775:e22 विग्गेव>विग्गोव
-p775:e29 विघट्ठ>विघट्ट
-p783:e1 विणिजुंस>विणिजुंज
-p791:e35 विप्पकेख>विप्पेक्ख
-p795:e52 वियट्टच>वियट्ट
-p798:e38 बिलक्खिम>विलक्खिम
-p802:e6 विवरअ>विवरिअ
-p808:e31 विस्साव>विस्साय
-p810:e38 विहाउ>विहाड
-p814:e36 वीसम>वीसस
-p815:e4 बीसाय>वीसाय
-p815:e40 बुग्गबहअ>वुग्गहअ
-p841:e5 संथडि>संथडिय
-p843:e34 संनिजुज>संनिजुंज
-p843:e40 संनिवट्ट>संनियट्ट
-p844:e31 संपजिबूह>संपडिबूह
-p845:e25 संपबुज्ज>संपबुज्झ
-p845:e26 संपुमज्ज>संपमज्ज
-p846:e27 संपाऊण>संपाउण
-p849:e25 संमासि>संभासि
-p858:e32 सज्जीह्रव>सज्जीहव
-p859:e6 सट्ठिक>सट्ठिक्क
-p868:e12 सगाइच्छ>समाइच्छ
-p874:e22 समुपेहं>समुपेह
-p874:e29 समुप्पिजल>समुप्पिंजल
-p875:e17 समुवेइ>समुवेह
-p876:e1 समाअर>समोअर
-p876:e31 सम्स>सम्म
-p882:e3 सल्लेहित>सल्लेहिय
-p882:e4 सब>सव
-p884:e5 संसक>ससंक
-p890:e1 साम>सामा
-p895:e29 साहट्ठ>साहट्ट
-p911:e35 सुंव>सुंघ
-p915:e20 सुणुसउणाय>सुणुसुणाय
-p922:e23 सुलसुल>सुलुसुल
-p922:e23 सुलसुलाय>सुलुसुलाय
-p943:e13 हसिद्द>हलिद्द
-p945:e22 हालहल>हालाहल
-p949:e35 हुडु>हुड्ड
-""".split("\n")[1:-1]:
-    HEADWORDS.setdefault(_line.split()[0], []).append(tuple(_line.split()[1].split(">")))
 # Compound elements, Sanskrit equivalents and cited forms that DDSA misread.  Each was found by
 # comparing a Prakrit word with the Sanskrit equivalent printed beside it, and settled from the
 # definition, the parallel articles or the forms.  {…} stands for an <etymology> element.
@@ -1802,7 +1735,7 @@ p151:e18 [°पवेश] > [°ोपवेश]
 p152:e23 ढायय् > डायय्
 p152:e36 उड्डिअत > उड्डिअंत
 p154:e17 {उत् + तृ} > {उत् + तॄ}
-p154:e18 त > तृ
+p154:e18 त > तॄ
 p157:e40 उदच्चन > उदञ्चन
 p158:e1 ['वस्ति] > [°वस्ति]
 p158:e9 °यिल > °।यल
@@ -1834,7 +1767,7 @@ p174:e39 उवतरामो > उवचरामो
 p174:e39 उवचंरित > उवचरंति
 p175:e28 उवट्ठमेह > उवट्ठवेह
 p175:e28 उवट्ठमेत्तए > उवट्ठवेत्तए
-p175:e42 नक्षर्य् > नर्तय्
+p175:e42 नक्षर्य् > नर्त्तय्
 p175:e42 उवणाच्चिज्जमाण > उवणच्चिज्जमाण
 p176:e33 उवत्थुणति > उवत्थुणंति
 p177:e11 उव- निक्खोवियव्व > उवनिक्खेवियव्व
@@ -1986,7 +1919,7 @@ p244:e38 {कृ} > {कॄ}
 p245:e24 क्लिम् > क्लम्
 p246:e50 कीणिस्सँ > कीणिस्सं
 p248:e1 °प्पवयणिय > °प्पावयणिय
-p248:e24 कौञ्च > क्रौञ्च
+p248:e24 °कौञ्च > क्रौञ्च
 p249:e4 °वरोभीस > °वरोभास
 p251:e11 {कुक्षिम्भारि} > {कुक्षिम्भरि}
 p253:e20 भाप् > भाष्
@@ -2053,7 +1986,7 @@ p293:e2 °मंतं > °मंत
 p293:e22 {ग्राह्} > {ग्राह}
 p293:e47 गिज्जइ > गिज्झइ
 p294:e14 {गृ} > {गॄ}
-p294:e25 ग > गृ
+p294:e25 ग > गॄ
 p294:e27 गलै > ग्लै
 p294:e39 °सम > °।सम
 p295:e29 गुंजाल्लइ > गुंजोल्लइ
@@ -2352,7 +2285,7 @@ p489:e26 °मंतं > °मंत
 p490:e13 धीराअत > धीराअंत
 p492:e9 {°जङ्ग} > {°जङ्घ}
 p492:e9 °कंलब > °कलंब
-p492:e14 वत्ति > वर्ति
+p492:e14 वत्ति > वर्त्ति
 p495:e1 पइसारिइ > पइसारइ
 p495:e46 °वइआ > °वइया
 p496:e1 °गर > °।गर
@@ -2385,7 +2318,7 @@ p509:e27 {प्रत्यव + तृ} > {प्रत्यव + तॄ}
 p510:e5 {प्रत्यव+तृ} > {प्रत्यव+तॄ}
 p511:e34 {प्रझ्वलितृ} > {प्रज्वलितृ}
 p512:e11 °सिट्ठ > °वसिट्ठ
-p512:e11 °विट्ठ > °।वत्त
+p512:e11 °विट्ठ > °।वट्ट
 p513:e11 पज्जुवासिज्जड- माण > पज्जुवासिज्जमाण
 p514:e20 {पृष्ठ} > {पृष्ट}
 p514:e26 प्रस्तापित > प्रस्थापित
@@ -2670,7 +2603,6 @@ p713:e15 °पर > °वर
 p713:e15 °वरारभासमहाभद्र > °वरावभासमहाभद्र
 p713:e29 °सिग > °सिंग
 p713:e30 रुचिरोत्तरावतंक > रुचिरोत्तरावतंसक
-p713:e35 रुञ्चक > रुञ्जक
 p714:e2 रुंटंत्त > रुंटंत
 p714:e2 रुंदइ > रुंटइ
 p714:e2 सेज > रुंज
@@ -2776,7 +2708,6 @@ p783:e42 विणिवारए > विणिवारइ
 p785:e42 °च्छएय > °छेय
 p785:e42 {द} > {°द}
 p786:e27 विद्रिसण > विदरिसण
-p787:e10 यात्य > जात्य
 p787:e23 विद्वास्य् > विद्वस्य्
 p787:e27 °भ पुं {°भ} > °।भ पुं {°।भ}
 p789:e20 {वपरि + स्खल्} > {विपरि + स्खल्}
@@ -3059,6 +2990,12 @@ p951:e30 होअण > होअइ
 # an article that DSAL ends too early.
 FRAGMENTS = {"p63:e30": "p63:e29", "p66:e12": "p66:e11", "p133:e24": "p133:e23", "p281:e20": "p281:e19", "p636:e41": "p636:e40"}
 FRAGMENT_FORMS = {"p63:e30", "p66:e12"}  # their forms belong to the article before; the others repeat it
+# Articles that DDSA has twice and the book once: the copy -> the article that the book has.  The copy
+# on page 464 stands under the headword of the article after it, that on page 73 before its original.
+REPEATED = {
+    "p6:e22": "p6:e21", "p73:e30": "p73:e31", "p177:e39": "p177:e38", "p301:e8": "p301:e7",
+    "p364:e28": "p364:e27", "p464:e19": "p464:e18", "p487:e23": "p487:e22", "p642:e36": "p642:e35",
+}
 # Words whose reading stays open after the repair, or whose damage has no sure repair.
 DOUBTFUL = {("p128:e1", "आह")}
 # Verbs that the book itself labels as adjectives or nouns: article -> printed label.  The definition
@@ -3067,15 +3004,24 @@ MISLABELLED = {
     "p60:e28": "वि", "p179:e37": "पुं", "p180:e40": "पुं", "p187:e48": "वि", "p339:e28": "वि", "p672:e20": "वि",
     "p783:e21": "वि", "p784:e42": "वि", "p803:e42": "पुं", "p816:e32": "वि",
 }
-# "°कोस [°कोश]" printed under अंगुलि is a compound of that headword, although DSAL gives it an article
-# of its own: entry -> (entry of the headword, the headword).
+# Forms that REPAIRS put back in the middle of a list after the rows had been published: they are
+# counted after the other forms of their article, so that no published key passes to another word.
+LATER_FORMS = {"p735:e22": "वन्दमाण", "p825:e24": "वोसिरे"}
+# "°कोस [°कोश]" printed in a paragraph of its own under अंगुलि is a compound of that headword, although
+# DSAL gives it an article: entry -> (entry of the headword, the headword).  The row keeps the key that it
+# would have as a headword, and the two articles can stand in different files.
 CONTINUED = {
     "p7:e24": ("p7:e23", "अंगुलि"), "p14:e13": ("p14:e12", "अक्खय"), "p14:e15": ("p14:e14", "अक्खय"),
-    "p18:e1": ("p17:e35", "अग्गि"), "p29:e14": ("p29:e13", "अणगार"), "p36:e18": ("p36:e17", "अणुच्च"),
-    "p100:e13": ("p100:e12", "अहो"), "p138:e5": ("p138:e4", "उउ"), "p155:e1": ("p154:e18", "उत्तर"),
-    "p282:e23": ("p282:e22", "गंठ"), "p350:e1": ("p349:e37", "जल"), "p365:e8": ("p365:e7", "झंझ"),
+    "p16:e40": ("p16:e39", "अगहिल्ल"), "p18:e1": ("p17:e35", "अग्गि"), "p21:e36": ("p21:e35", "अच्छि"),
+    "p21:e37": ("p21:e35", "अच्छि"), "p22:e43": ("p22:e42", "अजिअ"), "p29:e14": ("p29:e13", "अणगार"),
+    "p36:e18": ("p36:e17", "अणुच्च"), "p49:e26": ("p49:e25", "अत्थि"), "p52:e12": ("p52:e11", "अद्धाण"),
+    "p91:e39": ("p91:e38", "असाय"), "p100:e13": ("p100:e12", "अहो"), "p107:e10": ("p107:e9", "आगास"),
+    "p111:e43": ("p111:e42", "आभंकर"), "p133:e23": ("p133:e22", "इत्तर"), "p138:e5": ("p138:e4", "उउ"),
+    "p155:e1": ("p154:e18", "उत्तर"), "p188:e1": ("p187:e52", "उस्सुय"), "p282:e23": ("p282:e22", "गंठ"),
+    "p339:e58": ("p339:e57", "छुर"), "p347:e33": ("p347:e32", "जप्प"), "p350:e1": ("p349:e37", "जल"),
+    "p364:e24": ("p364:e23", "जोह"), "p365:e8": ("p365:e7", "झंझ"), "p446:e1": ("p445:e58", "तोसलि"),
     "p465:e1": ("p464:e30", "दीव"), "p573:e1": ("p572:e60", "पल्लि"), "p598:e10": ("p598:e9", "पिट्ठ"),
-    "p677:e2": ("p677:e1", "मह"), "p827:e2": ("p827:e1", "स"),
+    "p677:e2": ("p677:e1", "मह"), "p768:e36": ("p768:e35", "विआह"), "p827:e2": ("p827:e1", "स"),
 }
 # Under several headwords, ° stands for the one that the compound is known with, or that the printed
 # Sanskrit equivalent belongs to, where that is not the first.
@@ -3098,8 +3044,10 @@ def repaired(markup, key):
     issues += [f"broken-word-rejoined:{match.group()}" for match in REJOINED.finditer(markup)]
     markup = REJOINED.sub(r"\1\2-\3", markup)
     key = key.partition(":")[2]
-    repairs = [(re.escape(nfc(f"<b>{old}<")), f"<b>{new}<", f"{old}>{new}") for old, new in HEADWORDS.get(key, ())]
-    repairs += [(re.escape(nfc(old)), new, f"{old}>{new}") for old, new in REPAIRS.get(key, ())]
+    for nth, old, new in HEADWORDS.get(key, ()):
+        markup = repair_headword(markup, key, nth, old, new)
+        issues.append(f"repaired-by-hand:{old}>{new}")
+    repairs = [(re.escape(nfc(old)), new, f"{old}>{new}") for old, new in REPAIRS.get(key, ())]
     repairs += [(rf"(?<![{DEV}])" * bool(re.match(rf"[{DEV}]", old)) + re.escape(braces(nfc(old)))
                  + rf"(?![{DEV}])" * bool(re.search(rf"[{DEV}]$", old)), braces(new), f"{old}>{new}")
                 for old, new in WORDS.get(key, ())]
@@ -3113,8 +3061,8 @@ def repaired(markup, key):
         issues.append(f"joint-vowel-restored:{old}>{new}")
     markup = repair_signs(markup)
     words = []
-    for name, table in (("definition", DEFINITIONS), ("quotation", QUOTATIONS)):
-        for old, nth, new in table.get(key, ()):
+    for name, table in (("definition", DEFINITIONS), ("quotation", QUOTATIONS), ("equivalent", EQUIVALENTS)):
+        for nth, old, new in table.get(key, ()):
             found = list(re.finditer(rf"(?<![{DEV}])" + r"(?:-\s+)?".join(map(re.escape, old)) + rf"(?![{DEV}])", markup))
             if len(found) < nth or not nth and len(found) != 1:
                 raise ValueError(f"{key}: {len(found)} times {old}, not one or {nth}")
@@ -3127,6 +3075,40 @@ def repaired(markup, key):
         markup = markup[:start] + new + markup[end:]
         issues.append(f"{name}-corrected:{old}>{new}")
     return markup, issues
+
+
+def corrections(name):
+    """{article: [(number, DDSA's text, printed text)]} from one of the tables of corrections."""
+    table = collections.defaultdict(list)
+    with (Path(__file__).parent / "sheth_2026" / name).open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            table[row["article"]].append((int(row["nth"] or 0), row["ddsa"], row["printed"]))
+    return table
+
+
+# Headwords that DDSA misreads, by their number in the article.  Most of them stand out of alphabetical
+# order as DDSA has them, and the reading given here restores the order and agrees with the Sanskrit
+# equivalent, the printed forms or the quotations of its article; others lack a dot that the page shows
+# (कल्लिं, छिन्नालिंगा, समुप्पिंजल), or have a letter that only the page decides.  Without DDSA's word, the
+# row is a headword that it leaves out.  Where the book itself has a misprint, the remark says so.
+HEADWORDS = corrections("headwords.tsv")
+
+
+def repair_headword(markup, key, nth, old, new):
+    """Correct the nth headword of an article, or add one that DDSA left out.
+
+    Such a word comes after the others, wherever the book has it: the keys of the rows count the
+    headwords, and those of the others must not change.
+    """
+    head, end, rest = markup.partition("</hw>")
+    words = list(re.finditer(r"<b>([^<]*)</b>", head))[::2]  # each has its romanization after it
+    if not old:
+        if nth != len(words) + 1:
+            raise ValueError(f"{key}: {new} would be headword {len(words) + 1}, not {nth}")
+        return f"{head}, <b>{new}</b> <b>{romanize(new)}</b>{end}{rest}"
+    if nth > len(words) or words[nth - 1].group(1).strip() != nfc(old):
+        raise ValueError(f"{key}: headword {nth} is not {old}")
+    return head[:words[nth - 1].start(1)] + nfc(new) + head[words[nth - 1].end(1):] + end + rest
 
 
 # Sheth prints the vowel in which two members of a compound meet directly after the ring
@@ -3142,26 +3124,24 @@ with (Path(__file__).parent / "sheth_2026" / "joint-vowels.tsv").open(encoding="
 
 # Words of the definitions that DDSA misreads, breaks in two, joins or gives with a wrong sign: a space
 # or a long dash for the hyphen of a compound, a hyphen for a long dash.  They were found by comparing
-# every word with six OCR texts of the printed book, and each was then looked at on a clean scan of it
-# (Tyxh_paia-sadda-mahannavo at archive.org).  OCR prefers common words to the rare or misspelt one
-# that the book has, so its majority alone decides nothing; where DDSA has a slip of the book, the
-# word stays.  The column "scans" has the number of OCR texts that read the printed word and, where
+# every word with machine readings of the printed book, and the doubtful ones were looked at on a clean
+# scan of it (Tyxh_paia-sadda-mahannavo at archive.org).  OCR prefers common words to the rare or misspelt
+# one that the book has, so its majority alone decides nothing; where DDSA has a slip of the book, the
+# word stays.  The column "scans" has the number of six OCR texts that read the printed word and, where
 # that is under three, the reading of most of them.  A word that occurs more than once in its article
 # has the number of the occurrence.  A comma after the word is one that DDSA drops, a word without
 # its stop or comma one that DDSA adds.
-DEFINITIONS = collections.defaultdict(list)
-with (Path(__file__).parent / "sheth_2026" / "definition-words.tsv").open(encoding="utf-8") as _table:
-    for _row in csv.DictReader(_table, delimiter="\t"):
-        DEFINITIONS[_row["article"]].append((_row["ddsa"], int(_row["nth"] or 0), _row["printed"]))
+DEFINITIONS = corrections("definition-words.tsv")
 
 
-# Words of the Prakrit quotations that DDSA misreads, found by comparing all 13,230 of them with the
-# six OCR texts and read on the page image.  The commonest fault is the old type of ण्ण and ण्ह, whose
+# Words of the Prakrit quotations that DDSA misreads, found by comparing all of them with the machine
+# readings and read on the page image.  The commonest fault is the old type of ण्ण and ण्ह, whose
 # first letter DDSA takes for a whole ण; a genuine णण (जणणी, गणणाए) or णह (गणहर) stays.
-QUOTATIONS = collections.defaultdict(list)
-with (Path(__file__).parent / "sheth_2026" / "quotation-words.tsv").open(encoding="utf-8") as _table:
-    for _row in csv.DictReader(_table, delimiter="\t"):
-        QUOTATIONS[_row["article"]].append((_row["ddsa"], int(_row["nth"] or 0), _row["printed"]))
+QUOTATIONS = corrections("quotation-words.tsv")
+
+
+# Sanskrit equivalents of the articles of September that DDSA misreads; those of the others are among WORDS.
+EQUIVALENTS = corrections("sanskrit-words.tsv")
 
 
 def repair_joint(markup, key, ring, old, new):
@@ -3189,6 +3169,9 @@ def repair_signs(text):
     text = re.sub(r"ङ(?!्)", "ह", text)
     text = re.sub(r"(?<=[क-हािीुूृेैोौ]):", "ः", text)  # the visarga, typed as a colon (छ:, पुन:)
     text = re.sub(r"ः(?=\s+[‘'])", ";", text)  # the semicolon before an example
+    text = re.sub(r",(?: ,)+", ",", text)
+    text = re.sub(r"\u093c+", "\u093c", text)
+    text = re.sub(r"(?<=[क-हा-ौ]-)[ािीुूृेैोौॉ] ?(?=[अ-ह])", "", text)  # a vowel sign after a hyphen
     return re.sub(r"ज्भ", "ज्झ", text.replace("व्भ", "ब्भ"))
 
 
@@ -3209,8 +3192,9 @@ MISREAD = [
     (r"ृ", "ू"),
     (r"ौ$", "ी"),
 ]
-# Tatsama, Apabhramsha, Magadhi and Shauraseni words keep the letters that they are printed with.
-KEPT = re.compile(r"गृण्ह|गृन्ह|य्चि|मौलिअ|(?:इ|ई)श्शं|°सौ")
+# Tatsama, Apabhramsha, Magadhi, Paishachi and Shauraseni words keep the letters that they are printed
+# with, and so do the spellings of the grammarian Lakshmidhara (अब्हिडइ, षड्).
+KEPT = re.compile(r"गृण्ह|गृन्ह|य्चि|मौलिअ|(?:इ|ई)श्शं|°सौ|^(?:अब्हिड|अब्हुत्त|भस्थ)|^(?:पृथुम|मुणीश|व्युड|बखाण)$")
 
 
 def repair_letters(native, lects=()):
@@ -3385,7 +3369,7 @@ class Parser:
         read = fixed = self.reading(word)
         heads = [native.strip("°") for native in self.entry.natives]
         for wrong, right in ("बव", "वब"):
-            if read[:1] == wrong and all(head[:1] == right for head in heads):
+            if read[:1] == wrong and not KEPT.search(read) and all(head[:1] == right for head in heads):
                 fixed = right + read[1:]
         for head in heads:
             broken = head.replace("्", "")
@@ -3799,6 +3783,8 @@ class Parser:
     def expanded(self, element, entry):
         base = self.base()
         stem = self.stem if self.stem and base is self.entries[0] else base.natives[0]
+        if element.strip("°")[:1] in ("ा", "।", "|") and re.search("[िीुू]$", stem):  # गलि, गलिअ: °ास्स [°ाश्व]
+            stem = next((native for native in base.natives if not re.search("[िीुू]$", native)), stem)
         return expand(stem, element, entry.tags, entry.etyma)
 
     def compound_tail(self, i):
@@ -3988,7 +3974,7 @@ class Parser:
         if "-" in word or word in SEE or word in POS:
             return False
         near = similarity(word, self.entry.natives[0])
-        if near < 0.95 and word.endswith("ना"):
+        if word.endswith("ना") and (near < 0.95 or self.is_verb()):  # a Hindi infinitive
             return False
         if labelled:
             return near >= 0.5 or self.hindi[word] < 2
@@ -3996,7 +3982,9 @@ class Parser:
             return False
         if self.is_verb():
             return near >= 0.45 or (self.hindi[word] == 0 and bool(FINITE.search(word)))
-        return near >= 0.6 and self.hindi[word] < 2
+        # After a cross-reference alone, as in "फुल (अप) देखो फुर = स्फुर्। फुला (पिंग)", Hindi has no say.
+        alone = bool(self.sense.crossreferences) and not self.sense.gloss
+        return near >= 0.6 and (self.hindi[word] < 2 or alone)
 
     def paradigm(self, i):
         start, labels = i, []
@@ -4530,40 +4518,55 @@ def seen(text):
     text = re.sub(rf"(?<=[{DEV}]) [—–] (?=[{DEV}])", "-", text)  # DDSA's long dash for a hyphen
     text = re.sub(r"\s*([=+])\s*", r" \1 ", text).strip(" =+")
     # the first sign is always =, and a preverb is joined to its root with +
-    first, *rest = re.split(r" [=+] ", text)
-    return first + "".join(f" {'+' if i else '='} {word}" for i, word in enumerate(rest))
+    first, *rest = re.split(r" ([=+]) ", text)
+    signs, words = ["=", *rest[2::2]], rest[1::2]
+    for i, before in enumerate(words[:-1], 1):
+        if re.fullmatch(PREVERBS, before):
+            signs[i] = "+"
+    return first + "".join(f" {sign} {word}" for sign, word in zip(signs, words))
 
 
 def root(text):
     """The equivalent of a verb: every root in it that ends in a consonant has its virama."""
-    if "=" in text or text.startswith("दे"):
+    if "=" in text or text.startswith("दे") or text == "अनुधावन":  # a noun in the book, beside अणुधावण सक
         return text
     return re.sub(r"(?<![क-ह])(?:अव|अप|उप|प्र)(?=,)|(?<=[क-ह])(?= ?(?:,|$))",
                   lambda m: m.group() or "्", text)
 
 
 # A hyphen at the end of a printed line either divides a word (सम-|झना) or belongs to a compound, which
-# Sheth always writes with one (निरंश-|अवयव).  Where the other definitions have the word in neither
-# way, these prefixes and suffixes show a divided word and these second members a compound.
+# Sheth mostly writes with one (निरंश-|अवयव).  Where the other definitions have the word in neither
+# way, these prefixes and suffixes show a divided word and these second members a compound.  Of the
+# 2,970 such places all were read where the definitions do not have the chosen spelling twice; the
+# words of ``DIVIDED`` are one word whatever the rule says.
 PREFIXES = set("अ अधि अनु अप अपरि अभि अव उप परि प्रति यथा".split())
 ENDINGS = set("पन कार वाला वाले वाली वालों".split())
-DIVIDED = {"राजगिर", "शिलावट", "बाहुबलि", "तिर्यग्योनि"}
+DIVIDED = set("""
+राजगिर शिलावट बाहुबलि तिर्यग्योनि आज्ञानुसार चूलोपनयन चितकबरी चिल्लाकर खोजवाया जामीनदार टपकाया टपकता
+विनाशाभिमुख महाहिमवंत शिरोभूषण
+""".split())
 MEMBERS = set("""
-अपर्याप्त अवयव कथन कर्ता कला कल्प काय कारक काल किण किल कृत कोटाकोटी कौरव क्रम खण गामिनी गुण गुम ग्रंथ ग्रंथों घुम
-घुर चड जंगम जमाई ज्ञान टाम तल तैसे त्रोटन दर्शी दुःखादि देवियां देवों देश देशीय द्रव्य द्रह द्वीप धर्मी धारी नक्षत्र
-नगर नामक निकाय निर्मित निवासी पक्षी परम्परा परायणा पर्व पर्वत पितामह पीटकर पुत्र पुर पुरी पौत्रादि प्रचुर प्रणीत
-प्रतिज्ञ प्रवेश प्रसिद्ध प्राभृतों प्रियता बोधक भवन मग्न मनोरथ मारण मुख मुनि मूल मूलक यन्त्र योनि रचित रहित राज
-वंश वंशीय वक्रीकरण वर्धकि वाचना विघात विशेष विहारी व्यूह शक्तियों शास्त्र शिखा शील शीलता शुश्रूषा श्रेणीय श्रेष्ठ
-संदोह संबन्धी संस्थान समुद्र सम्बन्धी साधक सुश्रुतादि सूचक स्थान
+अपर्याप्त अवयव इन्द्रियवाला कथन कर्ता कर्त्ता कलश कला कल्प काय कारक काल किण किल कृत कोटाकोटी कौरव क्रम
+क्रियानुष्ठान खण गमन गामिनी गुण गुम ग्रंथ ग्रंथों ग्रहण घुम घुर चड चलनेवाला जंगम जनन जमाई जातीय ज्ञान टाम
+तल तैसे त्रोटन दर्शी दुःखादि देवियां देवों देश देशीय द्रव्य द्रह द्वीप धर्मी धारी नक्षत्र नगर नामक नायक
+निकर निकाय निर्मित निवासी पक्षी परम्परा परायणा परिणाम परिमित पर्व पर्वत पात्र पितामह पीटकर पुंज पुत्र पुर
+पुरी पौत्रादि प्रचुर प्रणीत प्रतिज्ञ प्रधान प्रवेश प्रसिद्ध प्राप्त प्राभृतों प्रियता प्रोक्त फुटे फूटे
+बन्धरहित बहुल बिरंगी बोधक भवन मग्न मत मनोरथ मारण मुख मुनि मूल मूलक मेलक यन्त्र यात्रा युक्त योग्य योनि
+रचना रचित रत्न रहित राज वंश वंशीय वक्रीकरण वर्जित वर्धकि वल्ली वाचना वाहक विघात विशिष्ट विशेष विहारी
+वैक्रियनामक व्यूह व्रत व्रतवाली शक्तियों शाखा शास्त्र शिखा शील शीलता शुश्रूषा शून्य श्रद्धालु श्रेणीय
+श्रेष्ठ संदोह संबन्धवाला संबन्धी संस्थान सप्तशती समुद्र सम्बन्धी सम्मत साधक सुश्रुतादि सूचक स्थान स्थापक
+हानिवाला
 """.split())
 
 
 def join_break(match, hindi):
     left, right = match.group(1), match.group(2)
     joined, hyphened = hindi[left + right], hindi[left + "-" + right]
+    if left + right in DIVIDED:
+        return left + right
     if joined or hyphened:
         return left + right if joined >= hyphened else left + "-" + right
-    if left in PREFIXES or right in ENDINGS or left + right in DIVIDED:
+    if left in PREFIXES or right in ENDINGS:
         return left + right
     if hindi[left] > 2 and hindi[right] > 2 and len(left) > 1 and len(right) > 1 \
             or without_false_anusvara(right) in MEMBERS:

@@ -11303,13 +11303,11 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 76064,
       "compiled_rows": 123444,
-      "entry_key_count": 26191,
+      "entry_key_count": 26276,
       "id": "20260914-sheth-sanskrit",
       "importers": [
-        "data/other/forms/raw_data/sheth.py",
-        "data/other/forms/raw_data/sheth_etyma.py",
-        "data/other/forms/raw_data/sheth_integrate.py",
-        "data/other/forms/raw_data/sheth_parse.py"
+        "data/other/forms/raw_data/sheth_rows.py",
+        "data/other/forms/raw_data/sheth_etyma.py"
       ],
       "installed_file": "data/other/forms/20260914-sheth-sanskrit.csv",
       "languages": [
@@ -11319,25 +11317,22 @@
         "conversion/sheth-ddsa.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 26191,
+      "row_count": 26276,
       "row_widths": {
-        "15": 26191
+        "15": 26276
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
-        "sheth1923": 26191
+        "sheth1923": 26276
       },
       "source_keys": [
         "sheth1923"
       ],
       "tests": [
         "tests/test_sheth_etyma.py",
-        "tests/test_sheth_integration.py",
-        "tests/test_sheth_parser.py",
-        "tests/test_sheth_source_tags.py",
-        "tests/test_source_checklists.py"
+        "tests/test_sheth_rows.py"
       ],
-      "unique_entry_key_count": 26191,
+      "unique_entry_key_count": 26276,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -11350,26 +11345,35 @@
       ],
       "audits": [
         "data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
-        "data/other/forms/raw_data/sheth_2026/integration-manifest.json",
+        "data/other/forms/raw_data/sheth_2026/headwords.tsv",
+        "data/other/forms/raw_data/sheth_2026/definition-words.tsv",
+        "data/other/forms/raw_data/sheth_2026/quotation-words.tsv",
+        "data/other/forms/raw_data/sheth_2026/sanskrit-words.tsv",
+        "data/other/forms/raw_data/sheth_2026/cited-works.tsv",
+        "data/other/forms/raw_data/sheth_2026/cases.tsv",
+        "data/other/forms/raw_data/sheth_2026/print-review.tsv",
+        "data/other/forms/raw_data/sheth_2026/plain-audit.jsonl.gz",
+        "data/other/forms/raw_data/sheth_2026/plain-report.json",
+        "data/other/forms/raw_data/sheth_2026/plain-sample.json",
         "source_checklists/20260911-sheth-acquisition-manifest.json",
         "source_checklists/audits/20260914-sheth-integration-audit.json",
         "source_checklists/audits/20260914-sheth-source-tags.json",
         "source_checklists/audits/20260914-sheth-sanskrit-review.json",
-        "data/other/forms/raw_data/sheth_2026/etymology-audit.jsonl.gz",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 76064,
       "compiled_rows": 123444,
-      "entry_key_count": 42118,
+      "entry_key_count": 42605,
       "id": "20260914-sheth",
       "importers": [
         "data/other/forms/raw_data/sheth.py",
-        "data/other/forms/raw_data/sheth_parse.py",
-        "data/other/forms/raw_data/sheth_integrate.py",
+        "data/other/forms/raw_data/sheth_rows.py",
+        "data/other/forms/raw_data/sheth_segment.py",
+        "data/other/forms/raw_data/sheth_references.py",
+        "data/other/forms/raw_data/sheth_etyma.py",
         "sheth_sources.py",
-        "sheth_sources.tsv",
-        "data/other/forms/raw_data/sheth_etyma.py"
+        "sheth_sources.tsv"
       ],
       "installed_file": "data/other/forms/20260914-sheth.csv",
       "languages": [
@@ -11381,24 +11385,23 @@
         "conversion/sheth-ddsa.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 42118,
+      "row_count": 42605,
       "row_widths": {
-        "15": 42118
+        "15": 42605
       },
-      "source_grammar_evidence_rows": 35071,
+      "source_grammar_evidence_rows": 35585,
       "source_key_counts": {
-        "sheth1923": 42118
+        "sheth1923": 42605
       },
       "source_keys": [
         "sheth1923"
       ],
       "tests": [
-        "tests/test_sheth_parser.py",
-        "tests/test_sheth_integration.py",
+        "tests/test_sheth_rows.py",
         "tests/test_sheth_source_tags.py",
         "tests/test_sheth_etyma.py"
       ],
-      "unique_entry_key_count": 42118,
+      "unique_entry_key_count": 42605,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -20219,15 +20222,13 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 76064,
       "compiled_rows": 123444,
-      "entry_key_count": 12925,
+      "entry_key_count": 12928,
       "id": "20261231-sheth-complex-sanskrit",
       "importers": [
         "data/other/forms/raw_data/sheth.py",
-        "data/other/forms/raw_data/sheth_complex.py",
         "data/other/forms/raw_data/sheth_etyma.py",
-        "data/other/forms/raw_data/sheth_integrate.py",
-        "data/other/forms/raw_data/sheth_parse.py",
         "data/other/forms/raw_data/sheth_references.py",
+        "data/other/forms/raw_data/sheth_rows.py",
         "data/other/forms/raw_data/sheth_segment.py"
       ],
       "installed_file": "data/other/forms/20261231-sheth-complex-sanskrit.csv",
@@ -20238,27 +20239,25 @@
         "conversion/sheth-ddsa.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 12925,
+      "row_count": 12928,
       "row_widths": {
-        "15": 12925
+        "15": 12928
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
-        "sheth1923": 12925
+        "sheth1923": 12928
       },
       "source_keys": [
         "sheth1923"
       ],
       "tests": [
-        "tests/test_sheth_complex.py",
         "tests/test_sheth_etyma.py",
-        "tests/test_sheth_integration.py",
         "tests/test_sheth_links.py",
-        "tests/test_sheth_parser.py",
+        "tests/test_sheth_rows.py",
         "tests/test_sheth_source_tags.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 12925,
+      "unique_entry_key_count": 12928,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -20271,22 +20270,30 @@
       ],
       "audits": [
         "data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
+        "data/other/forms/raw_data/sheth_2026/headwords.tsv",
+        "data/other/forms/raw_data/sheth_2026/definition-words.tsv",
+        "data/other/forms/raw_data/sheth_2026/quotation-words.tsv",
+        "data/other/forms/raw_data/sheth_2026/sanskrit-words.tsv",
+        "data/other/forms/raw_data/sheth_2026/cited-works.tsv",
+        "data/other/forms/raw_data/sheth_2026/cases.tsv",
+        "data/other/forms/raw_data/sheth_2026/print-review.tsv",
+        "data/other/forms/raw_data/sheth_2026/joint-vowels.tsv",
         "data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz",
         "data/other/forms/raw_data/sheth_2026/complex-report.json",
         "data/other/forms/raw_data/sheth_2026/complex-sample.json",
-        "data/other/forms/raw_data/sheth_2026/print-review.tsv",
         "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 76064,
       "compiled_rows": 123444,
-      "entry_key_count": 42210,
+      "entry_key_count": 42207,
       "id": "20261231-sheth-complex",
       "importers": [
-        "data/other/forms/raw_data/sheth_complex.py",
+        "data/other/forms/raw_data/sheth_rows.py",
         "data/other/forms/raw_data/sheth_segment.py",
         "data/other/forms/raw_data/sheth_references.py",
+        "data/other/forms/raw_data/sheth_etyma.py",
         "sheth_sources.py",
         "sheth_sources.tsv",
         "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"
@@ -20301,23 +20308,24 @@
         "conversion/sheth-ddsa.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 42210,
+      "row_count": 42207,
       "row_widths": {
-        "15": 42210
+        "15": 42207
       },
-      "source_grammar_evidence_rows": 40993,
+      "source_grammar_evidence_rows": 40990,
       "source_key_counts": {
-        "sheth1923": 42210
+        "sheth1923": 42207
       },
       "source_keys": [
         "sheth1923"
       ],
       "tests": [
-        "tests/test_sheth_complex.py",
-        "tests/test_sheth_links.py",
-        "tests/test_sheth_source_tags.py"
+        "tests/test_sheth_rows.py",
+        "tests/test_sheth_source_tags.py",
+        "tests/test_sheth_etyma.py",
+        "tests/test_sheth_links.py"
       ],
-      "unique_entry_key_count": 42210,
+      "unique_entry_key_count": 42207,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

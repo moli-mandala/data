@@ -1165,50 +1165,41 @@ CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
                 "Etymological/comparative source"],
 }
 
+_SHETH = "data/other/forms/raw_data/sheth"
+_SHETH_IMPORTER = [f"{_SHETH}_rows.py", f"{_SHETH}_segment.py", f"{_SHETH}_references.py", f"{_SHETH}_etyma.py",
+                   "sheth_sources.py", "sheth_sources.tsv"]
+_SHETH_TABLES = [f"{_SHETH}_2026/{name}" for name in (
+    "audit.jsonl.gz", "headwords.tsv", "definition-words.tsv", "quotation-words.tsv", "sanskrit-words.tsv",
+    "cited-works.tsv", "cases.tsv", "print-review.tsv")]
+_SHETH_TESTS = ["tests/test_sheth_rows.py", "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py"]
+
 CORE_REVIEW_FILES["20260914-sheth"] = {
-    "importers": ["data/other/forms/raw_data/sheth.py",
-                  "data/other/forms/raw_data/sheth_parse.py",
-                  "data/other/forms/raw_data/sheth_integrate.py", "sheth_sources.py", "sheth_sources.tsv",
-                  "data/other/forms/raw_data/sheth_etyma.py"],
-    "audits": ["data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
-               "data/other/forms/raw_data/sheth_2026/integration-manifest.json",
-               "source_checklists/20260911-sheth-acquisition-manifest.json",
-               "source_checklists/audits/20260914-sheth-integration-audit.json",
-               "source_checklists/audits/20260914-sheth-source-tags.json",
-               "source_checklists/audits/20260914-sheth-sanskrit-review.json",
-               "data/other/forms/raw_data/sheth_2026/etymology-audit.jsonl.gz"],
-    "tests": ["tests/test_sheth_parser.py", "tests/test_sheth_integration.py",
-              "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py"],
+    "importers": [f"{_SHETH}.py", *_SHETH_IMPORTER],
+    "audits": [*_SHETH_TABLES, f"{_SHETH}_2026/plain-audit.jsonl.gz", f"{_SHETH}_2026/plain-report.json",
+               f"{_SHETH}_2026/plain-sample.json", "source_checklists/20260911-sheth-acquisition-manifest.json",
+               *(f"source_checklists/audits/20260914-sheth-{name}.json"
+                 for name in ("integration-audit", "source-tags", "sanskrit-review"))],
+    "tests": _SHETH_TESTS,
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
 
-# Named here, because a file name of the second import would otherwise count for this one too.
+# Named here, because a file name of the second part would otherwise count for this one too.
 CORE_REVIEW_FILES["20260914-sheth-sanskrit"] = {
-    "importers": ["data/other/forms/raw_data/sheth.py",
-                  "data/other/forms/raw_data/sheth_etyma.py",
-                  "data/other/forms/raw_data/sheth_integrate.py",
-                  "data/other/forms/raw_data/sheth_parse.py"],
+    "importers": [f"{_SHETH}_rows.py", f"{_SHETH}_etyma.py"],
     "audits": [],
-    "tests": ["tests/test_sheth_etyma.py", "tests/test_sheth_integration.py", "tests/test_sheth_parser.py",
-              "tests/test_sheth_source_tags.py", "tests/test_source_checklists.py"],
+    "tests": ["tests/test_sheth_etyma.py", "tests/test_sheth_rows.py"],
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary"],
 }
 
 CORE_REVIEW_FILES["20261231-sheth-complex"] = {
-    "importers": ["data/other/forms/raw_data/sheth_complex.py",
-                  "data/other/forms/raw_data/sheth_segment.py",
-                  "data/other/forms/raw_data/sheth_references.py", "sheth_sources.py", "sheth_sources.tsv",
-                  "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
-    "audits": ["data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
-               "data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz",
-               "data/other/forms/raw_data/sheth_2026/complex-report.json",
-               "data/other/forms/raw_data/sheth_2026/complex-sample.json",
-               "data/other/forms/raw_data/sheth_2026/print-review.tsv",
+    "importers": [*_SHETH_IMPORTER, "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
+    "audits": [*_SHETH_TABLES, f"{_SHETH}_2026/joint-vowels.tsv", f"{_SHETH}_2026/complex-audit.jsonl.gz",
+               f"{_SHETH}_2026/complex-report.json", f"{_SHETH}_2026/complex-sample.json",
                "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv"],
-    "tests": ["tests/test_sheth_complex.py", "tests/test_sheth_links.py", "tests/test_sheth_source_tags.py"],
+    "tests": [*_SHETH_TESTS, "tests/test_sheth_links.py"],
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
