@@ -2155,7 +2155,7 @@ stop or the final consonants of Munda. Two profiles turn it into Jambu's letters
 headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
 of the Gondi sentences.
 
-The books name no origins. 13,254 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
+The books name no origins. 13,282 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
 to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
 Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
 those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
