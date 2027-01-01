@@ -104,9 +104,16 @@ def without_stop(sense: str) -> str:
     return sense
 
 
+def said_once(sense: str) -> str:
+    """ "to begin (v. t.); to begin (v. i.)" says one thing twice without its remarks. "civil" is the English word itself."""
+    if quoted := re.fullmatch(r'"([^"]+)"', sense):
+        return quoted[1]
+    return "; ".join(dict.fromkeys(re.split(r"; (?![^(]*\))", sense)))
+
+
 def definition(senses: list[str]) -> str:
     """The senses in one line, numbered as in the book: "(1) to join; (2) to touch"."""
-    texts = {number: text for number, sense in enumerate(senses, 1) if (text := without_stop(sense))}
+    texts = {number: said_once(text) for number, sense in enumerate(senses, 1) if (text := without_stop(sense))}
     if len(texts) == 1:
         return next(iter(texts.values()))
     return "; ".join(f"({number}) {text}" for number, text in texts.items())

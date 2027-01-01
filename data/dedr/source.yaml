@@ -3,12 +3,16 @@ defaults:
   - profile: dedr
 sources:
   dedr:
+    forms:
+      stems_in_notes: true
     reference:
       etymology_provenance: source
   kobayashi2022:
     reference:
       etymology_provenance: source
   krishnamurti:
+    forms:
+      stems_in_notes: true
     reference:
       etymology_provenance: source
   pfeiffer2018:

@@ -24,9 +24,9 @@ An accepted form heads its entry.  ``select_own_headwords`` puts it there during
 The published form that stood there stays below it as a variant, with its own source.  A cited word, which is no
 reconstruction, gives way.
 
-The entries of Proto-Burushaski come from ``burushaski_cognates.py`` and have no published form.
-``load_burushaski_catalog`` gives them the accepted ones during the build, so ``install`` writes nothing for them but
-the texts.
+The entries of Proto-Burushaski come from ``burushaski_cognates.py`` and ``burushaski_comparisons.py`` and have no
+published form.  ``load_burushaski_catalog`` gives them the accepted ones during the build, so ``install`` writes nothing
+for them but the texts.
 """
 
 from __future__ import annotations
@@ -39,7 +39,10 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from burushaski_cognates import BERGER_METHOD, BERGER_NOTE, BLANK_NOTE, ENTRY_PREFIX, load_catalog
+from burushaski_cognates import (
+    BERGER_METHOD, BERGER_NOTE, BLANK_NOTE, COMPARISON_PREFIX, ENTRY_PREFIX, HUNZA_NAGER, HUNZA_NAGER_NOTE, LOAN_NOTE,
+    load_catalog,
+)
 
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / "data/reconstructions"
@@ -50,7 +53,10 @@ REGISTRY = ROOT / "data/form-identities.csv"
 RESPELLINGS = ROOT / "data/form-respellings.csv"
 LANGUAGES = ROOT / "cldf/languages.csv"
 PDR_AUDIT = ROOT / "cldf/pdr-headword-audit.csv"
+COMPARISON_AUDIT = ROOT / "data/burushaski-indo-aryan-comparisons-audit.csv"
 OWN_TAG = "jambu-reconstruction"
+LOAN_TAG = "loanword"
+OLD_LOAN = "Old loan: "  # so begins the reason of a borrowed word, and then it says what shows that it is one
 TEXT_POSITION = 1  # below what Rau's entry says itself
 KINDS = {"published", "none", "new", "chosen"}
 DECISIONS = {"", "accepted", "rejected"}
@@ -125,7 +131,8 @@ def headwords(family: Family) -> dict[str, str]:
     if family.numbered:
         return {row["Parameter_ID"]: row["Headword"] for row in read(PDR_AUDIT)}
     if family.dialects:
-        return {ENTRY_PREFIX + item["Set_ID"]: "" for item in load_catalog()}
+        return dict.fromkeys([ENTRY_PREFIX + item["Set_ID"] for item in load_catalog()]
+                             + [row["Proto_Burushaski_ID"] for row in read(COMPARISON_AUDIT)], "")
     return {key: row["Original"] for key, row in entries().items()}
 
 
@@ -166,19 +173,26 @@ def select_own_headwords(params: list[dict], forms_by_param: dict[str, list[dict
 def load_burushaski_catalog() -> list[dict]:
     """The sets of Proto-Burushaski, each with the form that Aryaman accepted for it, if there is one.
 
-    Berger's derived words have no set in the catalog, because they hang on their base.  Where the form of such a word
-    is accepted (the kind ``new``), it gets one here.
+    The catalog has no set for a derived word, because it hangs on its base, nor for a word that only Hunza and Nager have.
+    Where the form of such a word is accepted (the kind ``new``), it gets one here, and the second kind belongs to
+    Proto-Hunza-Nager.  The entry of a word that Berger compares with one of Turner's comes from
+    ``burushaski_comparisons.py``, which finds its accepted form here, too.
     """
     family = next(family for family in FAMILIES if family.dialects)
     own = {row["ID"].removeprefix(ENTRY_PREFIX): row for row in accepted(family)}
     sets = load_catalog() + [
-        {"Set_ID": key, "Gloss": row["Gloss"], "Evidence_Keys": row["Evidence_Keys"], "Method": BERGER_METHOD,
-         "Status": "accepted", "Notes": BERGER_NOTE}
-        for key, row in own.items() if row["Kind"] == "new"]
+        {"Set_ID": key, "Language_ID": row["Language_ID"], "Gloss": row["Gloss"], "Evidence_Keys": row["Evidence_Keys"],
+         "Method": BERGER_METHOD, "Status": "accepted",
+         "Notes": HUNZA_NAGER_NOTE if row["Language_ID"] == HUNZA_NAGER else BERGER_NOTE}
+        for key, row in own.items() if row["Kind"] == "new" or key.startswith(COMPARISON_PREFIX)]
     for item in sets:
         if row := own.pop(item["Set_ID"], None):
-            item.update(Proto_Form=row["Form"], Tags=OWN_TAG, Source=family.source,
-                        Notes=item["Notes"].removeprefix(BLANK_NOTE))
+            notes = item["Notes"].removeprefix(BLANK_NOTE)
+            loan = row["Reason"].startswith(OLD_LOAN)
+            if loan:  # the text on the entry says it better
+                notes = notes.partition(LOAN_NOTE.partition("{}")[0])[0]
+            item.update(Proto_Form=row["Form"], Tags=f"{OWN_TAG} {LOAN_TAG}" if loan else OWN_TAG,
+                        Source=family.source, Notes=notes)
     if own:
         raise ValueError(f"accepted forms without a Proto-Burushaski set: {sorted(own)}")
     return sets
@@ -212,6 +226,7 @@ def bare(form: str) -> str:
 
 def note(row: dict, names: dict[str, str]) -> str:
     """What the form rests on, in a few sentences.  Its entry shows them."""
+    reason = row["Reason"]
     old = row.get("Head", "").replace("**", "*")
     if row.get("Head_Source") in AUTHORS:
         old += f" ({AUTHORS[row['Head_Source']]})"
@@ -226,12 +241,15 @@ def note(row: dict, names: dict[str, str]) -> str:
         parts = [f"{row['Form']} is Jambu’s own form"
                  + (f", in place of {old}" if row["Kind"] == "published" else "")
                  + (f". It is {names[row['Language_ID']]}, because no other branch has the word" if is_branch(row) else "") + "."]
+        if reason.startswith(OLD_LOAN):
+            source, _, reason = reason.removeprefix(OLD_LOAN).partition(". ")
+            parts.append(f"It is an old loan: {source}.")
     if row["Regular"]:
         parts.append(f"Regular in {listed(row['Regular'], names)}" + "".join(
             f", {text} {listed(row[column], names)}"
             for column, text in (("Exception", "with one irregular sound change in"), ("Irregular", "but not in"))
             if row.get(column)) + ".")
-    parts.append(row["Reason"])
+    parts.append(reason)
     if row.get("Alternatives"):
         parts.append(f"Also possible: {row['Alternatives']}.")
     if row["Comment"]:
@@ -377,11 +395,16 @@ def install() -> None:
                 path.write_text(text, encoding="utf-8")
         rows, left = sidecar_rows(family, names)
         write_assignments(rows)
-        kept = [row for row in read(RESPELLINGS) if not row["Reason"].startswith(family.mark)]
-        with RESPELLINGS.open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, ["Form_ID", "Original", "Reason", "Language_ID", "Gloss"], lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(kept + respelling_rows(family))
+        respelled, mine, new = read(RESPELLINGS), [], respelling_rows(family)
+        for row in respelled:
+            if row["Reason"].startswith(family.mark):
+                mine.append({column: row[column] for column in ("Form_ID", "Original", "Reason")})
+        if mine != new:  # else the rows stay where they are
+            kept = [row for row in respelled if not row["Reason"].startswith(family.mark)]
+            with RESPELLINGS.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, ["Form_ID", "Original", "Reason", "Language_ID", "Gloss"], lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(kept + new)
         own = sum(row["Notes"].startswith(family.mark) for row in rows)
         print(f"{family.name}: {len(accepted(family))} accepted forms, {own} words linked, "
               f"{len(left)} left to the link that they got elsewhere")
