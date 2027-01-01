@@ -1170,6 +1170,36 @@ CORE_REVIEW_FILES["20260914-sheth"] = {
                 "Etymological/comparative source"],
 }
 
+# Named here, because a file name of the second import would otherwise count for this one too.
+CORE_REVIEW_FILES["20260914-sheth-sanskrit"] = {
+    "importers": ["data/other/forms/raw_data/sheth.py",
+                  "data/other/forms/raw_data/sheth_etyma.py",
+                  "data/other/forms/raw_data/sheth_integrate.py",
+                  "data/other/forms/raw_data/sheth_parse.py"],
+    "audits": [],
+    "tests": ["tests/test_sheth_etyma.py", "tests/test_sheth_integration.py", "tests/test_sheth_parser.py",
+              "tests/test_sheth_source_tags.py", "tests/test_source_checklists.py"],
+    "profiles": ["conversion/sheth-ddsa.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+
+CORE_REVIEW_FILES["20261231-sheth-complex"] = {
+    "importers": ["data/other/forms/raw_data/sheth_complex.py",
+                  "data/other/forms/raw_data/sheth_segment.py",
+                  "data/other/forms/raw_data/sheth_references.py", "sheth_sources.py", "sheth_sources.tsv",
+                  "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
+    "audits": ["data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
+               "data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz",
+               "data/other/forms/raw_data/sheth_2026/complex-report.json",
+               "data/other/forms/raw_data/sheth_2026/complex-sample.json",
+               "data/other/forms/raw_data/sheth_2026/print-review.tsv",
+               "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv"],
+    "tests": ["tests/test_sheth_complex.py", "tests/test_sheth_links.py", "tests/test_sheth_source_tags.py"],
+    "profiles": ["conversion/sheth-ddsa.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "importers": ["data/other/forms/raw_data/jukes_jatki_1900/import_source.py"],
     "audits": ["data/other/forms/raw_data/jukes_jatki_1900/audit.csv",
@@ -1179,6 +1209,18 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "tests": ["tests/test_jukes_jatki.py", "tests/test_sound_profiles.py"],
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
+    "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
+        "import_source", "script", "text", "parse", "origin", "match", "similar", "link", "citations", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "headwords.csv", "words.csv", "corrections.csv", "english.csv",
+        "translations.csv", "origin-glosses.csv", "titles.csv", "cdial-loans.csv", "editorial.csv", "citations.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_candrakanta_assamese_1987.py"],
+    "profiles": ["conversion/candrakanta.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
 }
 CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "importers": ["data/other/forms/raw_data/grierson_bihar_1885/import_source.py"],
@@ -1224,6 +1266,19 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
                "data/other/forms/raw_data/carter_sinhala_1924/sample.tsv"],
     "tests": ["tests/test_carter_sinhala_1924.py"],
     "profiles": ["conversion/carter-sinhala.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-pts-pali"] = {
+    "importers": [f"data/other/forms/raw_data/pts_pali_1921/{name}.py" for name in (
+        "import_source", "extract", "markup", "heading", "pointers", "body", "gloss", "labels", "model",
+        "origin", "link", "rows", "citations", "outputs")],
+    "audits": [f"data/other/forms/raw_data/pts_pali_1921/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "editorial.csv", "citations.csv.gz",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_pts_pali_1921.py"],
+    "profiles": ["conversion/pts-pali.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
