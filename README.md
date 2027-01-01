@@ -1968,7 +1968,7 @@ were added for other words, and an importer that does the same should use `etymo
 ## Kittel's Kannada dictionary (31 December 2026)
 
 `data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
-edition of M. Mariappa Bhat (1968–1971): 90,229 rows, from 63,439 entries and the compounds printed under them. The text is
+edition of M. Mariappa Bhat (1968–1971): 90,230 rows, from 63,439 entries and the compounds printed under them. The text is
 the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
 words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
 page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but

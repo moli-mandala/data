@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | F. Kittel, *Kannada-English Dictionary*, revised and enlarged by M. Mariappa Bhat, 4 volumes, Madras 1968–1971; the digital edition of the Digital South Asia Library (DSAL), 1,781 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `kittel1968` |
-| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,229 rows) and `.yaml`, `append_order` 126 |
+| Installed | `data/other/forms/20261231-kittel-kannada.csv` (90,230 rows) and `.yaml`, `append_order` 126 |
 | Package | `data/other/forms/raw_data/kittel_kannada_1968/` |
 | Profile | `conversion/kittel-kannada.txt`, new |
 | Tests | `tests/test_kittel_1968.py` |
@@ -24,7 +24,7 @@ word of Jambu had.
 |---|---:|
 | entries | 63,419 |
 | compounds printed under an entry | 23,749 |
-| other spellings that have no entry | 1,857 |
+| other spellings that have no entry | 1,858 |
 | participles, plurals and cases that the book prints as whole words | 945 |
 | forms with a meaning of their own | 259 |
 
@@ -38,8 +38,8 @@ entry of their own.
 | under a loan set of DBIA or of DEDR's appendix | 302 |
 | borrowed from a headword of CDIAL | 9,470 |
 | borrowed from an Indo-Aryan word that CDIAL lacks | 22 |
-| other spelling or form of another row | 16,552 |
-| formed from other rows | 25,076 |
+| other spelling or form of another row | 16,554 |
+| formed from other rows | 25,075 |
 | none | 32,255 |
 
 ## Decisions to review
@@ -53,7 +53,7 @@ entry of their own.
 - **One link in each row.** A word's own origin goes first. Otherwise it hangs on the word that it is a spelling or form of, or
   on the words that it is made from. So 76% of the native entries reach an older word, and 27% of the others.
 - **"=" does not always mean the same word.** Between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one if their sounds agree; 478 pairs were decided by hand.
+  joins are taken as one if their sounds agree; 476 pairs were decided by hand.
 - **Loans go to Turner's headword,** whichever language passed them on, as in data PR 49. Verbs in `-isu` go to the Sanskrit
   verb where he has it. Agent nouns, abstract nouns, participles, gerundives and derivatives with vr̥ddhi are not linked to the
   simpler word that he has instead.
@@ -74,7 +74,7 @@ entry of their own.
   89,623 references to 70 texts and glossaries, all of them in `data/texts/`.
 - **Transcription.** Kittel's `r̤` is the letter ಱ and becomes ṟ, his `l̤` is ೞ and becomes ṛ̆. DEDR's `r̤` is the letter ೞ. The vowel
   `ṛi` becomes r̩, as in CDIAL's Sanskrit.
-- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,739
+- **Repairs.** About 2,700 places were corrected by hand or by rule: 146 headwords, 308 typing errors in the English, 1,752
   entries and compounds read by eye, and lost signs that the parser puts back. Where DSAL's text was in doubt, the page image
   decided.
 
@@ -117,7 +117,8 @@ wind' (Tagin *duri*).
 
 ## Build and tests
 
-All stages of `make all` were run on main at `8731951d` with and without this source, and the tables compared row by row.
+All stages of `make all` were run on main at `8731951d` with and without the first version of this source (90,243 rows), and the
+tables compared row by row.
 
 - **Words and links.** `forms.csv` grows from 1,686,233 to 1,776,476 rows and `edges.csv` from 904,966 to 982,372. All 90,243
   new words and 77,406 new links are this source's, and no word, link or address of another source changes. Each of the
@@ -127,12 +128,13 @@ All stages of `make all` were run on main at `8731951d` with and without this so
 - **Spelling.** `errors.txt` is empty; every letter has a rule.
 - **Sizes.** `form-source-keys.csv` grows from 73.1 to 77.9 MB and `form-id-aliases.csv` from 71.0 to 75.1 MB. They are not in
   Git LFS, and GitHub refuses a file above 100 MB.
-- **With the newest main** (`0b157cf3`, which has the Pali and Assamese imports and the second Prakrit one) a second build, as far
-  as the alignments, also keeps all rows and links. It has 1,888,107 words, and the two files come to 84.5 and 80.4 MB.
+- **With the newest main** (`16e31007`, which has the corrected words of Turner's CDIAL and the loans in the Munda lists) the
+  corrected version was built as far as the alignments. All its rows and links arrive there too. The tables have 1,887,597 words,
+  and the two files come to 84.5 and 80.4 MB.
 
 The whole test suite passes with this source: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
 `8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a
-book that the repository does not have. `make check-sources` passes, and `profile_policy.py check` reports no violation.
+book that the repository does not have. The corrected version passes its own tests on the tables built with main at `16e31007`. `make check-sources` passes, and `profile_policy.py check` reports no violation.
 
 ## Not done here
 

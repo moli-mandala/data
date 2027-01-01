@@ -32,7 +32,7 @@ pages for a rebuild.
 - **Page and column.** `layout.tsv.gz` has the printed page and the column on which an entry begins. DSAL files an entry on
   the page on which it ends, so its page is higher for 646 entries.
 - **"="** lists the forms of one word, but between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one only if their sounds agree (`is_same_word` in `model.py`; `same.tsv` and `apart.tsv` hold 478
+  joins are taken as one only if their sounds agree (`is_same_word` in `model.py`; `same.tsv` and `apart.tsv` hold 476
   pairs decided by hand). "= X, etc." points to the entry that has the full list, "= X No. 2" to a meaning of X.
 - **Homonyms** are numbered separately in large and in small type, and the revised edition renumbered some of them without
   changing the references. A reference is resolved by number, type, meaning and by what the other entry points back to.
@@ -53,11 +53,11 @@ pages for a rebuild.
 | `rows.py` | the rows, the audit and the citations |
 | `records.jsonl.gz` | the content of all entries as `extract.py` read it |
 | `layout.tsv.gz` | printed page, column and type size of each entry, from the page images |
-| `readings.json` | by hand: 1,739 entries and compounds that were read by eye; these fields replace the parser's |
+| `readings.json` | by hand: 1,752 entries and compounds that were read by eye; these fields replace the parser's |
 | `headwords.tsv` | by hand: 146 headwords that DSAL typed, or the book printed, wrongly |
 | `compounds.tsv` | by hand: 626 compounds with a wrong spelling or meaning, or that are no compounds |
 | `slips.tsv` | by hand: 308 typing errors in the English ("absencc") |
-| `same.tsv`, `apart.tsv`, `anchors.tsv` | by hand: words that are the same (220) or not (258), though "=" or their spelling joins or parts them, and words that hang on one entry of several (199) |
+| `same.tsv`, `apart.tsv`, `anchors.tsv` | by hand: words that are the same (218) or not (258), though "=" or their spelling joins or parts them, and words that hang on one entry of several (199) |
 | `members.tsv` | by hand: the entry behind the second member of a compound, 275 lines |
 | `links.tsv` | the link of 16,346 words to another work with the rule that gave it, and 117 refused by hand |
 | `abbreviations.tsv` | the book's abbreviations: texts, glossaries, languages, regions |
@@ -71,10 +71,10 @@ pages for a rebuild.
 |---|---|---:|
 | entry | `:e<n>` | 63,419 |
 | compound printed under an entry | `:sub:<n>` | 23,749 |
-| another spelling that has no entry | `:variant:<n>` | 1,857 |
+| another spelling that has no entry | `:variant:<n>` | 1,858 |
 | participle, plural or case that the book prints as a whole word | `:inflection:<n>` | 945 |
 | form with a meaning of its own (`śīghraṁ` 'quickly' under `śīghra` 'quick') | `:form:<n>` | 259 |
-| | | **90,229** |
+| | | **90,230** |
 
 Twenty entries give no row. Three are signs without a sound of their own (ೱ, ೲ and "ಙ್. ಂ"), and 17 only say where words with
 a certain syllable are to be sought ("ಯಿ. for Kannaḍa words with this initial see ಇ"). 3,444 compounds are in the audit only:
@@ -120,11 +120,11 @@ worked out word by word against Jambu's tables of 31 December 2026 and is instal
 | under an article of *Dravidian Borrowings from Indo-Aryan* or DEDR's appendix of loans (`dbia<n>`, `da<n>`) | 302 |
 | borrowed from a headword of CDIAL (`Borrowed_From_Key` `id:<n>`) | 9,470 |
 | borrowed from a word that CDIAL lacks (`id:loan-dbia-<n>`, `id:loan-dedr-236`) | 22 |
-| other spelling or form of another row | 16,552 |
-| formed from other rows | 25,076 |
+| other spelling or form of another row | 16,554 |
+| formed from other rows | 25,075 |
 | none | 32,255 |
 
-Through other rows, 14,031 of the 18,500 native entries (76%) and 12,289 of the 44,939 others (27%) reach an entry of DEDR,
+Through other rows, 14,032 of the 18,500 native entries (76%) and 12,289 of the 44,939 others (27%) reach an entry of DEDR,
 DBIA or CDIAL. The build turns the words under `dbia` and `da` into loans of the Indo-Aryan word behind the set.
 
 **Dravidian (6,552 words).**
@@ -195,7 +195,7 @@ entries in `readings.json` needed no image: there the parser had misread the ord
   in 109 words; "of." is typed for "cf."; the tag for Kannada is left open over the English of some entries. The parser
   repairs these.
 - **Typing errors** in the English (`slips.tsv`, 308).
-- **Entries read by eye** (`readings.json`, 1,739): where the order of the pieces is unusual, where the numbers of the meanings
+- **Entries read by eye** (`readings.json`, 1,752): where the order of the pieces is unusual, where the numbers of the meanings
   are skipped or repeated, and where a remark stands in a meaning.
 
 ## Transcription

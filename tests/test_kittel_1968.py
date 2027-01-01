@@ -344,10 +344,10 @@ def test_the_installed_files_are_what_the_importer_builds(built):
 
 def test_counts():
     counts = MANIFEST["counts"]
-    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90229, 90229, 90229)
+    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90230, 90230, 90230)
     assert counts["entries_by_type"] == {"loan": 44939, "native": 18500} and counts["entries_added_in_the_revised_edition"] == 1262
     assert counts["rows_by_kind"] == {
-        "entry": 63419, "compound": 23749, "other spelling": 1857, "inflected form": 945, "form with a meaning of its own": 259}
+        "entry": 63419, "compound": 23749, "other spelling": 1858, "inflected form": 945, "form with a meaning of its own": 259}
     # no entry of the book is lost: the twenty without a row are letters, and remarks on how syllables are spelled
     entries = [line for line in AUDIT if line["Kind"] == "entry"]
     assert len({line["Entry"] for line in entries}) == 63439
@@ -479,7 +479,7 @@ def test_links_come_from_the_table():
     for name, line in LINKS.items():
         assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
     assert MANIFEST["counts"]["rows_by_link"] == {
-        "none": 32255, "formed from other rows": 25076, "other spelling or form of another row": 16552,
+        "none": 32255, "formed from other rows": 25075, "other spelling or form of another row": 16554,
         "borrowed from a headword of CDIAL": 9470, "under an entry of DEDR": 6552,
         "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 302,
         "borrowed from a word that CDIAL lacks": 22}
@@ -520,7 +520,7 @@ def test_every_line_of_the_tables_is_used(built):
     for line in read(PKG / "slips.tsv", delimiter="\t"):
         assert line["Typed"] in (by_entry[line["Entry"].split(":sub:")[0]] if line["Entry"] else whole) and line["Typed"] != line["Read"], line
     readings = json.loads((PKG / "readings.json").read_text(encoding="utf-8"))
-    assert len(readings) == 1739 and {name.split("/")[0] for name in readings} <= set(by_entry)
+    assert len(readings) == 1752 and {name.split("/")[0] for name in readings} <= set(by_entry)
 
 
 def test_the_samples():
