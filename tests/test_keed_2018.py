@@ -32,7 +32,9 @@ def test_complete_source_accounting_and_reproducibility():
     for r in rows:
         if r[4]:assert re.fullmatch(r'[\u0c80-\u0cff\s,/-]+',r[4])
     keys={r[10] for r in rows}
-    assert all(key in keys for r in rows for i in (11,12,13) for key in r[i].split('|') if key)
+    # Eight Hindi and Marathi source words are loans themselves, and name the Sanskrit word in Turner.
+    assert sum(r[12].startswith('id:') for r in rows if ':donor:' in r[10])==8
+    assert all(key in keys for r in rows for i in (11,12,13) for key in r[i].split('|') if key and not key.startswith('id:'))
 
 @pytest.mark.parametrize('reference, works', [
     ('Pb.8.82', ['Pb']),
@@ -154,13 +156,14 @@ def test_source_words_behind_longer_remarks():
     row=next(r for r in new if r[:1]+r[2:3]==['M','kʰātărī']);assert row[14]=='loanword' and bykey[row[12]][0]=='Ar'
     # The table: every line is used, names an entry that exists, and explains itself where KEED prints another number.
     with (m.PACKAGE/'source-words.csv').open() as f:table=list(csv.DictReader(f))
-    found={(r[0],m.spelling(r[2]),r[1].lstrip('>')) for r in new}
+    entry=lambda r:r[12][3:] if r[12].startswith('id:') else r[1]
+    found={(r[0],m.spelling(r[2]),entry(r)) for r in new}
     with (ROOT/'data/cdial/params.csv').open() as f:cdial={r[0] for r in csv.reader(f)}
     for r in table:
         assert (r['Status']=='rejected')!=((r['Language'],m.spelling(r['Word']),r['Etymon']) in found),r
         assert not r['Etymon'][:1].isdigit() or r['Etymon'].split('-')[0] in cdial,r
     for r in new:
-        number=r[1].lstrip('>').split('-')[0]
+        number=entry(r).split('-')[0]
         printed={n for loan in loans[r[10]] for n in re.findall(r'(?<![\d.])[TC](\d+)',loan[9])}
         if printed and number.isdigit() and number not in printed:assert re.search(r'KEED (prints|compares) T\d',r[9]),r
     # KEED only guesses at āyattā- and *cakralikā-, and these loans keep their link to another word.

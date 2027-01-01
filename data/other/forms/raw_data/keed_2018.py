@@ -65,7 +65,8 @@ def source_rows(rows,sources):
         borrowed=entry.get('Relation')=='borrowed'
         tags=['loanword']*borrowed+['uncertain']*(entry.get('Status')=='uncertain')
         meaning=next((words[0][2] for _,_,_,words,_ in loans if words[0][2]),'')
-        row=add(language,'>'*borrowed+etymon,form,meaning,loans,notes,key+':donor:1',' '.join(tags))
+        row=add(language,'' if borrowed else etymon,form,meaning,loans,notes,key+':donor:1',' '.join(tags))
+        if borrowed:row[12]='id:'+etymon
         keys[word]=row[10]
         origin=next((w for _,_,_,words,_ in loans for w in words[1:] if w[0]!=language and not w[3]),None)
         if origin and not etymon:origins.append((row,origin,loans))
