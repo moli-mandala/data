@@ -208,7 +208,6 @@ has checked them.
 | 1,100 links with another entry of Turner or DEDR that fits about as well, and 525 links whose meaning shares no word with the word compared | 36 links |
 | links with the numbered sections of their entry, and like words of two volumes with each other | 126 links to another section or made alike |
 | words with the same words in the [language courses](../odia_tribal_courses_2018/README.md) of this series | 28 new links, most of them pronouns, and 6 changed ones |
-| words with the same words in the [language courses](../odia_tribal_courses_2018/README.md) of this series | 28 new links, most of them pronouns, and 6 changed ones |
 | five seeded samples of 20 rows with the page images | 2 meanings, both in an early sample; the other four, among them the last one (`sample-review.csv`), have no error |
 
 The wrong meanings had a few causes. The Odia headword is misprinted as another real word or cut short to one, it has two senses and
