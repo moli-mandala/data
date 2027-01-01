@@ -24,7 +24,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from burushaski_cognates import comparison_form, primary_gloss, similarity
+from burushaski_cognates import COMPARISON_PREFIX, ENTRY_PREFIX, comparison_form, primary_gloss, similarity
 
 
 ROOT = Path(__file__).resolve().parent
@@ -340,14 +340,17 @@ def project_claims(
     source_id_by_key: dict[str, str],
     indo_aryan_clades: set[str],
     source_entry_by_id: dict[str, str] | None = None,
+    catalog: Sequence[dict[str, str]] = (),
 ) -> tuple[list[list[str]], list[tuple[str, str]], list[dict[str, str]], list[dict[str, str]]]:
     """Return proto rows, source keys, comparisons, and per-attestation audit rows.
 
     ``rows`` are mutated in place: selected Burushaski rows cease to point into
     Indo-Aryan and instead become reflexes/variants of the newly returned
-    Proto-Burushaski nodes.
+    Proto-Burushaski nodes.  Some of these have an accepted form in ``catalog``
+    (``reconstructions.load_burushaski_catalog``).  The words that it rests on all become its reflexes.
     """
     by_id = {row[ID]: row for row in rows}
+    heads = {item["Set_ID"]: item for item in catalog if item["Set_ID"].startswith(COMPARISON_PREFIX)}
     source_entry_by_id = source_entry_by_id or {}
     source_key_by_id = {form_id: key for key, form_id in source_id_by_key.items()}
     candidates_by_target: dict[str, list[list[str]]] = defaultdict(list)
@@ -373,21 +376,27 @@ def project_claims(
         target = by_id[target_id]
         for component in _component_rows(target_rows, source_key_by_id):
             anchor = _row_anchor(component[0], source_key_by_id)
-            set_id = f"ia-{target_id}-{_hash(anchor)}"
+            set_id = f"{COMPARISON_PREFIX}{target_id}-{_hash(anchor)}"
             if set_id in used_set_ids:
                 raise ValueError(f"duplicate Proto-Burushaski comparison set ID {set_id}")
             used_set_ids.add(set_id)
-            proto_id = "pbsk-" + set_id
+            proto_id = ENTRY_PREFIX + set_id
             proto_source_key = "proto-burushaski:indo-aryan:" + set_id
             representative = _representative(component)
+            own = heads.pop(set_id, {})
+            own_form = own.get("Proto_Form", "")
             note = (
-                "Form-less Proto-Burushaski grouping node for source-linked Burushaski "
-                "attestations. No reconstruction is proposed. The CDIAL link is retained as a "
+                "The CDIAL link is retained as a "
                 "cross-family comparison, not an accepted borrowing or inheritance edge."
             )
+            if not own:
+                note = (
+                    "Form-less Proto-Burushaski grouping node for source-linked Burushaski "
+                    "attestations. No reconstruction is proposed. " + note
+                )
             proto_rows.append([
-                proto_id, "PBr", "", representative[GLOSS], "", "", "",
-                "", "", "uncertain", "", "", note,
+                proto_id, "PBr", own_form, representative[GLOSS], "", "", own_form,
+                "", "", own.get("Tags") or "uncertain", own.get("Source", ""), "", note,
                 "", "", "", "",
             ])
             proto_source_keys.append((proto_id, proto_source_key))
@@ -427,6 +436,13 @@ def project_claims(
                     "Comparison_IDs": "",  # populated after citation rows are minted
                 })
 
+            for key in filter(None, own.get("Evidence_Keys", "").split("|")):
+                row = by_id[source_id_by_key[key]]
+                if row[ID] not in component_ids:
+                    if row[VARIANT_OF].lstrip(">~") not in component_ids:
+                        raise ValueError(f"{proto_id}: {key} is no variant of a word of this entry")
+                    row[ORIGIN], row[RELATION], row[VARIANT_OF], row[BORROWED_FROM] = proto_id, "reflex", "", ""
+
             comparison_ids_by_form: dict[str, list[str]] = defaultdict(list)
             for citation, evidence_rows in sorted(by_citation.items()):
                 comparison_id = (
@@ -449,6 +465,8 @@ def project_claims(
                     comparison_ids_by_form[audit["Legacy_Form_ID"]]
                 )
 
+    if heads:
+        raise ValueError(f"accepted forms without an entry for their comparison: {sorted(heads)}")
     comparisons.sort(key=lambda row: row["ID"])
     audits.sort(key=lambda row: (row["Proto_Burushaski_ID"], row["Legacy_Form_ID"]))
     return proto_rows, proto_source_keys, comparisons, audits

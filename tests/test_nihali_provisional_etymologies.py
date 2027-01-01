@@ -1,9 +1,12 @@
 import csv
+import importlib.util
 import json
 import re
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
+import compiled
 from etymology_assignments import read_assignments
 
 
@@ -35,29 +38,35 @@ def dicts(path):
 
 def test_audit_covers_every_attested_nihali_record_once():
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
-        targets = [row for row in csv.DictReader(stream) if is_study_attestation(row)]
+        targets = {row["ID"] for row in csv.DictReader(stream) if is_study_attestation(row)}
     audit = dicts(ANALYSIS / "nihali-provisional-etymology-audit.csv")
     summary = json.loads((ANALYSIS / "nihali-provisional-etymology-summary.json").read_text())
-    # The reviewed cohort remains fixed. The later optional-length expansion adds
-    # 22 short readings of those attestations, not new provisional hypotheses.
-    assert len(targets) == 4321
-    assert len(audit) == 4299
     audited_ids = {row["Form_ID"] for row in audit}
-    with (ROOT / "data/other/forms/20260817-nagaraja-nihali-wiktionary.csv").open(
-        encoding="utf-8", newline=""
-    ) as stream:
-        short_keys = {row[10] for row in csv.reader(stream) if row[10].endswith(":short")}
-    assert len(short_keys) == 22
-    paired_keys = short_keys | {key.removesuffix(":short") for key in short_keys}
-    with (ROOT / "cldf/form-source-keys.csv").open(encoding="utf-8", newline="") as stream:
-        legacy_keys = {row["Legacy_ID"]: row["Source_Key"] for row in csv.DictReader(stream)
-                       if row["Source_Key"] in paired_keys}
-    with (ROOT / "cldf/form-id-aliases.csv").open(encoding="utf-8", newline="") as stream:
-        keyed_ids = {legacy_keys[row["Legacy_ID"]]: row["Form_ID"] for row in csv.DictReader(stream)
-                     if row["Legacy_ID"] in legacy_keys}
+    assert len(audit) == len(audited_ids) == 4299
+    # The reviewed cohort remains fixed. Later the sources gained two kinds of words that are no new
+    # provisional hypotheses: short readings of an optional length, and the second word of an entry
+    # with a slash. One audited "word" was half of a remark; its address leads to the real word now.
+    short_keys, second_keys = set(), set()
+    for name in ("mundlay-nihali", "nagaraja-nihali-wiktionary", "nihali-database-bhattacharya"):
+        with (ROOT / f"data/other/forms/20260817-{name}.csv").open(encoding="utf-8", newline="") as stream:
+            for row in csv.reader(stream):
+                short_keys |= {row[10]} if row[10].endswith(":short") else set()
+                second_keys |= {f"{row[10]}:variant:2"} if "/" in row[2] else set()
+    keyed_ids = compiled.form_ids()
+    added, retired = short_keys, set()
+    if not compiled.awaits_rebuild("Nihali entries with a slash", second_keys):
+        second_keys &= keyed_ids.keys()
+        assert len(second_keys) == 22
+        added = short_keys | second_keys
+        retired = audited_ids & {
+            row["Retired_Form_ID"]
+            for row in dicts(ROOT / "data/other/form_aliases/20261231-nihali-provisional.csv")
+        }
+        assert len(retired) == 1
+    assert targets - audited_ids == {keyed_ids[key] for key in added}
+    assert audited_ids - targets == retired
     short_ids = {keyed_ids[key] for key in short_keys}
-    assert len(short_ids) == 22 and not (short_ids & audited_ids)
-    assert {row["ID"] for row in targets} == audited_ids | short_ids
+    assert len(short_ids) == 22
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as stream:
         short_edges = [row for row in csv.DictReader(stream) if row["Child_ID"] in short_ids]
     assert len(short_edges) == 22
@@ -194,7 +203,8 @@ def test_resolved_numbered_source_citations_route_to_the_cited_head():
 
 def test_transparent_cultural_loans_do_not_inflate_the_residue():
     audit = dicts(ANALYSIS / "nihali-provisional-etymology-audit.csv")
-    forms = {row["ID"]: row for row in dicts(ROOT / "cldf/forms.csv")}
+    # The study names its parents itself: many of them were its own records, which are retired now.
+    parent_forms = {row["Parent_ID"]: row["Parent_Form"] for row in audit}
     by_form = {row["Form"]: row for row in audit}
     expected = {
         "gʰedyāl": ("4413", "Indo-Aryan"),
@@ -230,7 +240,7 @@ def test_transparent_cultural_loans_do_not_inflate_the_residue():
         for row in dicts(ANALYSIS / "nihali-provisional-lexeme-audit.csv")
     }
     assert {
-        lexemes[row["Lexeme_ID"]]["Representative_Form"]: forms[row["Parent_ID"]]["Form"]
+        lexemes[row["Lexeme_ID"]]["Representative_Form"]: parent_forms[row["Parent_ID"]]
         for row in transparent
     } == expected_parent_forms
 
@@ -1015,40 +1025,92 @@ def test_residue_score_sensitivity_does_not_bypass_component_gates():
     assert int(by_label["very high score"]["Manual_Deferred"]) == 8
 
 
-def test_generated_overlay_is_complete_and_explicitly_provisional():
-    summary = json.loads((ANALYSIS / "nihali-provisional-etymology-summary.json").read_text())
-    assignments = [
-        row for row in read_assignments()
-        if row["Notes"].startswith(MARKER)
-    ]
-    params = list(csv.reader(
-        (ROOT / "data/other/params/20260901-nihali-provisional.csv").open(
-            encoding="utf-8", newline=""
-        )
-    ))
-    assert summary["records"] == 4299
-    assert summary["existing_rank1"] == 217
-    assert summary["lexeme_clusters"] == summary["cluster_audit_rows"]
-    assert "computational-resolved" not in summary["methods"]
-    assert len(assignments) == summary["generated_assignments"] == 4082
-    assert len(params) == summary["proxy_entries"]
-    assert all(row[2] in {"borrowed", "reflex"} and row[3] == "1" for row in [
-        [item["Form_ID"], item["Etymon_ID"], item["Kind"], item["Rank"]]
-        for item in assignments
-    ])
+# --- the reviewed origins of 2026-12-31, which took the place of the study's links in the database ---
 
 
-def test_built_graph_has_a_rank_one_hypothesis_for_every_target():
-    forms = dicts(ROOT / "cldf/forms.csv")
-    target_ids = {
-        row["ID"] for row in forms
-        if is_study_attestation(row)
+@lru_cache(maxsize=1)
+def origins():
+    """The script that writes the links of the Nihali words from ``nihali_links_2026/words.tsv``."""
+    path = ROOT / "data/other/forms/raw_data/nihali_links_2026/build_links.py"
+    spec = importlib.util.spec_from_file_location("nihali_links_2026", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_studys_own_records_are_out_of_the_database():
+    assert not any(row["Notes"].startswith(MARKER) for row in read_assignments())
+    assert "nihprov-" not in (ROOT / "data/etymologies.csv").read_text(encoding="utf-8")
+    redirects = dicts(ROOT / "data/other/form_aliases/20261231-nihali-provisional.csv")
+    # Each of its 2,743 records leads on to a real word, but for eight that other languages use too and
+    # two whose word and meaning stayed the same: those keep their addresses. One more redirect is for
+    # half a remark, "a)", that stood among the words.
+    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 2734
+    assert len(origins().KEPT) == 8
+    assert all(bool(row["Target_Source_Key"]) != bool(row["Target_ID"]) and row["Reason"] for row in redirects)
+
+
+def test_every_nihali_record_belongs_to_one_word_with_one_origin():
+    words = origins().read_words()
+    assert len(words) == 3222
+    assert Counter(word["Origin"] for word in words) == {
+        "loan": 1429, "unknown": 1295, "uncertain loan": 336, "partly borrowed": 162,
     }
-    edges = dicts(ROOT / "cldf/edges.csv")
-    rank1 = Counter(
-        row["Child_ID"] for row in edges
-        if row["Rank"] == "1" and row["Kind"] in {"reflex", "borrowed", "variant"}
-        and row["Child_ID"] in target_ids
-    )
-    assert set(rank1) == target_ids
-    assert set(rank1.values()) == {1}
+    # ``prepare`` stops if a record of the six sources is missing, unknown or stands twice.
+    links, donors, rows, word_of = origins().prepare()
+    assert len(rows) == len(word_of) == 5218
+    for word in words:
+        assert (word["Origin"] == "unknown") == (not word["Donor"]), word
+        assert word["Basis"] in {"word", "language", "Jambu", ""}, word
+    every = [link for source in links.values() for link in source]
+    assert len({link["Form_ID"] for link in every}) == len(every)
+    assert Counter((link["Kind"], link["Status"]) for link in every) == {
+        ("borrowed", "accepted"): 2447, ("borrowed", "uncertain"): 579, ("variant", "accepted"): 590,
+    }
+    # A donor record is a word of a named dictionary page, or one that no source in Jambu has.
+    used = {link["Etymon_ID"] for link in every}
+    assert {donor for donor in donors if donor not in used} == {"f_n4k6ek3nveppo", "f_j3jiehdg5zrla"} <= set(origins().KEPT)
+    for _, language, form, gloss, source in donors.values():
+        assert form and gloss and language in {"H", "M", "ko", "Eng"}
+        assert re.fullmatch(r"platts1884\[(p\. \d+|s\.v\. \S+)\]|nihali-provisional2026", source), source
+
+
+def test_installed_links_come_from_the_table():
+    # A rebuild writes the permanent ID of a donor record in place of its name.
+    names = {row["Legacy_ID"]: row["Form_ID"] for row in dicts(ROOT / "cldf/form-id-aliases.csv")
+             if row["Legacy_ID"].startswith("nihali-donor-")}
+    for path, lines in origins().outputs().items():
+        installed = origins().read(path)
+        if path.parent.name == "etymologies":
+            lines, installed = ([[line[0], names.get(line[1], line[1]), *line[2:]] for line in table]
+                                for table in (lines, installed))
+        assert installed == lines, path.name
+
+
+def test_examples_of_each_kind_of_origin():
+    links, donors, rows, _ = origins().prepare()
+    of = {link["key"]: link for source in links.values() for link in source}
+    # A loan leads to the word that the source names, here Korku aba, and so do its other records.
+    assert {of[key]["Etymon_ID"] for key in ("mundlay1996:1", "mohan-nihali-2018:1")} == {"f_k36wkkjpcnoy6"}
+    # Molesworth's dictionary is a source of Jambu, so a Marathi loan leads to its own entry.
+    marathi = of["mundlay1996:113"]
+    assert rows["mundlay1996:113"][2][2] == "badlā(y)" and marathi["Etymon_ID"] not in donors
+    # The records of a word without a known origin hang together, and its main record has no link.
+    assert "nagaraja2014-wiktionary:1135" not in of
+    assert of["mundlay1996:1077"]["Kind"] == of["mohan-nihali-2018:479"]["Kind"] == "variant"
+    assert of["mundlay1996:1077"]["Etymon_ID"] == of["mohan-nihali-2018:479"]["Etymon_ID"]
+
+
+def test_built_tables_hold_the_reviewed_links():
+    links, _, rows, word_of = origins().prepare()
+    if compiled.awaits_rebuild("the Nihali origins", [key for key in rows if key.startswith("mohan-nihali-2018:")]):
+        return
+    ids = compiled.form_ids()
+    linked = {link["Form_ID"] for source in links.values() for link in source}
+    for key, (_, _, row) in rows.items():
+        if key not in ids:  # merged with an equal record, or corrected away
+            continue
+        parents = {link["Parent_ID"] for link in compiled.links_of(ids[key])}
+        # Only a word without a known origin has no link at all, unless the source files it under CDIAL.
+        assert parents or (ids[key] not in linked and not row[1] and not row[11]), key
+        assert word_of[key]["Origin"] != "loan" or parents, key

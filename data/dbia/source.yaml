@@ -3,6 +3,8 @@ defaults:
   - profile: dedr
 sources:
   dbia:
+    forms:
+      stems_in_notes: true
     identity:
       # A citation can hold the same word twice with different meanings.
       dedupe_by_entry_key: true

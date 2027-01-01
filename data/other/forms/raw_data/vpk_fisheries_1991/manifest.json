@@ -1,0 +1,41 @@
+{
+ "source": "VPK3-Telugu",
+ "stem": "20270101-donappa-vpk-fisheries",
+ "inputs": {
+  "entries.csv": "f791130de246cd76ce9e39d4cf1bf8277e879da93c40999983eac496056ebc0d",
+  "places.csv": "8abf548e62aaf86e0680994bf985c14ca949d04d06fc762559d77e3ce10448e0",
+  "compounds.csv": "1b02cd3e6efc8ee780be138f2802367771f8e4a52f1964410eb0cd50c0080b63",
+  "links.csv": "2d932f34fbb6d2a7460da8fe7f9713b3e57e439d603b2ff370964403791f735e",
+  "link_candidates.csv": "392ab4b873b0ee516b548e6d48f9134833cfb8679d076b0a446174587faa87b8",
+  "loans.csv": "d878d2d581d9a8c38a5e919b477ec6f717f95e73f9b86bc8930ee82608b7ab64",
+  "not_installed.csv": "6f3524a1b0d2b6c6924904081d910ebd64e1676059026376b31fc7a0b380f7f6"
+ },
+ "entries": 10313,
+ "entries_by_kind": {
+  "head": 9279,
+  "sub": 1034
+ },
+ "listed_variants": 1995,
+ "installed_rows": 12308,
+ "audit_rows_by_status": {
+  "installed": 12308,
+  "not installed": 18
+ },
+ "linked_rows": 889,
+ "borrowed_rows": 261,
+ "rows_with_parent": 4251,
+ "variant_rows": 3168,
+ "village_tags": 18630,
+ "tags": {
+  "alternate": 1572,
+  "compound": 4336,
+  "loan:English": 1,
+  "loan:Tamil": 7,
+  "loan:Urdu": 12,
+  "loanword": 278,
+  "sound-variant": 1596,
+  "uncertain": 28,
+  "verb": 7
+ },
+ "sample_seed": 1991
+}
