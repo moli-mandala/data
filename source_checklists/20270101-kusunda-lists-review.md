@@ -9,7 +9,7 @@
 | Copies | archive.org, [1857](https://archive.org/details/journalofasiatic2689asia) and [2010](https://archive.org/details/rosettaproject_kgg_swadesh-1), SHA-256 in `kusunda-lists-manifest.json` |
 | Licence | public domain; CC BY 3.0 |
 | Citation keys | `hodgson1857kusunda` (250 rows), `rosetta2010kusunda` (324) |
-| Installed | `20270101-kusunda-lists.csv` (574 rows), `append_order` 202 |
+| Installed | `20270101-kusunda-lists.csv` (574 rows), `append_order` 212 |
 | Origins | `raw_data/kusunda_links_2026/`, with the other Kusunda sources: 411 links for 380 words; 38 more words belong to another word of the lists |
 | Profiles | `conversion/kusunda-hodgson.txt`, `conversion/kusunda-rosetta.txt`, both new |
 | Tests | `tests/test_hodgson_1857.py`, `tests/test_kusunda_links_2026.py` |

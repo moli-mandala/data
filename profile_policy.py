@@ -223,6 +223,7 @@ SCHWA = {
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
     "raverty-pashto",
+    "zarubin-yasin",  # Zarubin 1927 § 5: a short vowel of its own beside a and e (mən, Berger men)
 }
 # Scholarly Munda transcriptions where ʌ is a distinct phoneme (Zide's Sora), kept as is.
 KEEP_WEDGE = {"zide-sora-juray", "pinnow-munda"}

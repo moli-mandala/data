@@ -1204,6 +1204,17 @@ CORE_REVIEW_FILES["20270101-lorimer-yasin"] = {
     "profiles": ["conversion/lorimer-yasin.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270101-zarubin-yasin"] = {
+    "importers": ["data/other/forms/raw_data/zarubin_yasin_1927/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/zarubin_yasin_1927/zarubin-yasin-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-zarubin-yasin-review.md"],
+    "tests": ["tests/test_zarubin_1927.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/zarubin-yasin.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],

@@ -10,8 +10,8 @@ Three reviewed tables, one line for each word; README.md says how they were made
                 where its source gives none (the survey of 1992).
 ``second-look.tsv``  the same for words of the older sources that had no link until Lorimer's Yasin vocabulary
                 was there to compare.
-``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's, Biddulph's and Lorimer's books and of the survey of
-                1992, and the foreign words they come from: a word that Jambu has (``f_…``), a record that came
+``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's, Biddulph's, Lorimer's and Zarubin's books and of the
+                survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), a record that came
                 with another source (``loan-munda-…``) or one of its own (``loan-bur-…``), which cites
                 ``Donor_Source`` or else the page of the loanword.  A line without a foreign word says in
                 ``Note`` why.
@@ -43,7 +43,8 @@ from source_files import legacy_prefix_files  # noqa: E402
 FORMS = ROOT / "data/other/forms"
 BERGER = ("20260726-berger-auto", "20220930-berger")
 # Sources that no release has yet, so that the registry does not know their words.
-NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin")
+NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin",
+       "20270101-zarubin-yasin")
 # The survey of 1992, whose words have no keys.
 SURVEY = ("20230416-northern", "backstrom1992")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"

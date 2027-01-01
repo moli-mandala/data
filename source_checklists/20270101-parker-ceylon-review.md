@@ -9,7 +9,7 @@
 | Copy | [archive.org](https://archive.org/details/ancientceylonacc00park), SHA-256 of its machine-read text in `parker-ceylon-manifest.json` |
 | Licence | public domain |
 | Citation key | `parker1909ceylon` |
-| Installed | `20270101-parker-ceylon.csv` (395 rows: 236 Vedda, 159 Sinhala), `append_order` 203 |
+| Installed | `20270101-parker-ceylon.csv` (395 rows: 236 Vedda, 159 Sinhala), `append_order` 213 |
 | Origins | `etymologies/20270101-parker-ceylon.csv`: 301 words, 59 of them uncertain; 27 more words belong to another word of the list |
 | Profile | `conversion/parker-ceylon.txt`, new |
 | Tests | `tests/test_parker_1909.py` |

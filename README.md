@@ -249,7 +249,7 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey, Biddulph, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
+lists, the Linguistic Survey, Biddulph, Zarubin, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
 and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
 mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`, `second-look.tsv` and `loans.tsv` in
 `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
@@ -1645,9 +1645,16 @@ explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
 `data/other/forms/raw_data/lorimer_yasin_1962/import_source.py` installs D. L. R. Lorimer's *Werchikwar–English Vocabulary*,
 the largest source for the dialect of Yasin: 3,224 words and 441 further forms, typed from the page images and read a second
-time against the book's English index. 1,895 are the same word as one of Berger's, 273 are formed from one, and 580 lead to a
+time against the book's English index. 1,898 are the same word as one of Berger's, 273 are formed from one, and 578 lead to a
 Khowar, Persian or other foreign word. The [package notes](data/other/forms/raw_data/lorimer_yasin_1962/README.md) explain the
 letters, the speakers and what “Cp. Kho.” means for a loan.
+
+## Zarubin's Burushaski of Yasin (1927)
+
+`data/other/forms/raw_data/zarubin_yasin_1927/import_source.py` installs the vocabulary of I. I. Zarubin's sketch of this dialect,
+written down in 1915, twenty years before Lorimer's: 615 words and 30 further forms, typed from the page images, with the meanings
+translated from Russian. 559 lead to a word of Berger's or Lorimer's and 24 to a Persian, Khowar or Pashto one. The
+[package notes](data/other/forms/raw_data/zarubin_yasin_1927/README.md) explain the letters.
 
 ## Munshi's Burushaski of Srinagar (2019, 2006)
 

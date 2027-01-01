@@ -70,13 +70,13 @@ Lorimer thinks that the *l* of the numerals with *-alt-* is probably *ḻ* (p. 2
 
 | | words |
 |---|---:|
-| the same word as one of Berger's | 1,895 |
+| the same word as one of Berger's | 1,898 |
 | formed from one or more of Berger's | 273 |
 | related to another word of the vocabulary or of the other Burushaski sources | 101 |
-| borrowed, and the foreign word is known | 580 |
+| borrowed, and the foreign word is known | 578 |
 | borrowed, but the foreign word is not in Jambu or not known | 23 |
 | from Urdu; they wait for Platts's dictionary | 21 |
-| without an origin | 331 |
+| without an origin | 330 |
 
 The links are in [`../burushaski_links_2026/`](../burushaski_links_2026/README.md), and the relations within the list under `Kind` and `Of` in
 `words.tsv`. Yasin words lead to the Yasin form that Berger cites, where there is one.
@@ -85,7 +85,7 @@ Lorimer's remarks on origin stand in the `Etymology` field of 1,063 rows. “(Cp
 that Khowar has the word too, and not that it comes from there; “Prs.” and “Ar. Prs.” name the source. In the entries
 of S.Y. “H.” is often only a translation.
 
-The 331 words without an origin, such as *šolt* ‘roof’ and *be·i* ‘dry’, are mostly those that only Yasin has. Some older
+The 330 words without an origin, such as *šolt* ‘roof’ and *be·i* ‘dry’, are mostly those that only Yasin has. Some older
 lists have them too and lead here now.
 
 On p. 342 Lorimer lists differences between Yasin and Hunza that matter for the history of the sounds: *m-* in Yasin for *b-* in Hunza

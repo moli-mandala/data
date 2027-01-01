@@ -9,7 +9,7 @@
 | Copy | [archive.org](https://archive.org/details/dli.pahar.0973), a scan of the reprint of 1971; SHA-256 of its machine-read text in `biddulph-nager-manifest.json` |
 | Licence | public domain by age; Biddulph died in 1921. The preface of 1971 is not used |
 | Citation key | `biddulph1880`; entry keys begin with `biddulph1880:nager:`, because the book has nine more vocabularies |
-| Installed | `20270101-biddulph-nager.csv` (748 rows), `append_order` 204 |
+| Installed | `20270101-biddulph-nager.csv` (748 rows), `append_order` 214 |
 | Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 661 words of Berger's, 15 loans. 58 more words belong to another word of the list |
 | Profile | `conversion/biddulph-nager.txt`, new |
 | Tests | `tests/test_biddulph_1880.py` |

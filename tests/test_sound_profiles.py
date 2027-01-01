@@ -41,6 +41,7 @@ CHECKED_PROFILE_FILES = {
     "munshi-srinagar": ["20270101-munshi-srinagar.csv"],
     "biddulph-nager": ["20270101-biddulph-nager.csv"],
     "lorimer-yasin": ["20270101-lorimer-yasin.csv"],
+    "zarubin-yasin": ["20270101-zarubin-yasin.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],

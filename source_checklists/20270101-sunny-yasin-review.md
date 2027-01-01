@@ -9,7 +9,7 @@
 | Copy | [archive.org](https://archive.org/details/burushaski-barken-burushaski-dictionary), SHA-256 in `sunny-yasin-manifest.json` |
 | Licence | CC BY-NC-ND 4.0, all rights reserved by the author; only facts about the words are taken, with meanings in our own wording and without examples |
 | Citation key | `sunny2023burushaski` |
-| Installed | `20270101-sunny-yasin.csv` (683 rows), `append_order` 200 |
+| Installed | `20270101-sunny-yasin.csv` (683 rows), `append_order` 210 |
 | Left out | 13 of 697 lines: three names, nine sentences, one bare cross-reference. One word is printed twice |
 | Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 221 words of Berger's, 25 of Lorimer's, 65 loans |
 | Profile | `conversion/sunny-yasin.txt`, new |
