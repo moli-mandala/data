@@ -60,6 +60,8 @@ def test_frozen_records_install_with_canonical_languages_and_stable_keys(name):
 
 # The words that stand as a second or third answer in a cell of a survey: 'eat!, he ate', 'face' as met? muve, a motʃa.
 LATER_ANSWERS = {"ho": 312, "bhumij": 164, "dhurwa": 0}
+# Answers that a village of the Bhumij survey gives twice for one meaning. The build keeps one word.
+REPEATED_ANSWERS = 16
 
 
 @pytest.mark.parametrize("name", adapter.SOURCES)
@@ -168,7 +170,8 @@ def test_display_profiles_preserve_difficult_source_notation():
     # the survey underlines its dental stops; a plain t is retroflex, but not at the end of a syllable
     assert convert("sil-ho", "haṯu hato mute met? re?t tʃa?lʌm") == "hatu haṭo muṭe metʔ reʔt caʔlam"
     assert convert("sil-bhumij", "ɖɳʈ tʃ dʒ ʌː") == "ḍṇṭ c j ā"
-    assert convert("sil-dhurwa-2021", "ʈɛl dʒ j bom:a") == "ṭɛl j y bommā"
+    # three of the four villages write j where the fourth has dʒ: buj:om, jaʈi, jeta beside budʒ:am, dʒaʈi, dʒeʈa
+    assert convert("sil-dhurwa-2021", "ʈɛl dʒ j bom:a") == "ṭɛl j j bommā"
 
 
 def test_new_sources_do_not_shift_old_input_positions():
@@ -218,15 +221,16 @@ def test_source_only_compilation_retains_homonyms_variants_and_durable_identity(
         monkeypatch.setattr(make_cldf, name, set())
     make_cldf.main()
     rows = dict_rows(tmp_path / "cldf/forms.csv")
-    total = 5809 + sum(LATER_ANSWERS.values())
+    total = 5809 + sum(LATER_ANSWERS.values()) - REPEATED_ANSWERS
     assert len(rows) == total
     assert not (tmp_path / "errors.txt").read_text()
     assert Counter(r["Language_ID"] for r in rows) == Counter(
-        ho=2900 + LATER_ANSWERS["ho"], mu=2100 + LATER_ANSWERS["bhumij"], Parji=809)
+        ho=2900 + LATER_ANSWERS["ho"], mu=2100 + LATER_ANSWERS["bhumij"] - REPEATED_ANSWERS, Parji=809)
     assert len({r["Entry_Key"] for r in rows}) == total
     by_key = {r["Entry_Key"]: r for r in rows}
     variants = [r for r in rows if r["Variant_Of_Key"]]
-    assert sum(":variant:" not in r["Entry_Key"] for r in variants) == 46
+    # 14 of the repeated answers were variants
+    assert sum(":variant:" not in r["Entry_Key"] for r in variants) == 46 - 14
     assert all(by_key[r["Variant_Of_Key"]]["Language_ID"] == r["Language_ID"] for r in variants)
     (tmp_path / "data/strand_oia_redirects.csv").write_text("Strand_ID,CDIAL_ID\n")
     monkeypatch.setattr(unify_cldf, "load_burushaski_catalog", lambda: [])

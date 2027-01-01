@@ -456,6 +456,10 @@ OVERRIDES["selected-orissa"] = {"R": "ṛ"}   # the 2002 Orissa key: R is the re
 OVERRIDES["dadra-varli"] = {"L": "ḷ"}
 # The Santali Living Dictionary writes the glide y and the affricate j (jɔ̃kʰ 'leech', tɑyom 'behind').
 OVERRIDES["santali-living"] = {"j": "j"}
+# The Torwali student word book writes them alike: a:j 'today', ji:b 'tongue' beside yun 'moon', yo 'barley'. So do the
+# Northern Pakistan survey (jib 'tongue' beside yun 'moon'; the printed pages have ǰib) and three of the four Dhurwa
+# lists (buj:om 'arm' beside budʒ:am), whose tables have the rule j = j as well.
+OVERRIDES["torwali-student"] = {"j": "j"}
 # Berger's Burushaski ċ is the dental affricate (ċhil 'water', Yoshioka's chil), ć the palatal and c̣
 # the retroflex one (ćhúmo 'fish', c̣ham 'hunger'; Yoshioka čhúmo, c̣ham).
 OVERRIDES["berger"] = {"ċ": "ʦ", "ċh": "ʦʰ"}

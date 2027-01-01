@@ -749,6 +749,27 @@ def test_pahari_pothwari_long_aspirated_affricate():
     assert tokenizer('ʌčʰˑa', column='IPA').replace(' ', '') == 'accʰā'
 
 
+def test_a_front_rounded_vowel_is_no_glide():
+    """These lists write [y] for the vowel of German "über"; the glide is j there."""
+    assert convert("liljegren-hindukush", "syri") == "süri"
+    assert convert("liljegren-hindukush", "dyː") == "dṻ"
+    assert convert("liljegren-hindukush", "jɛk") == "yɛk"
+    assert convert("tagin-puroik", "rygijo") == "rügiyo"
+    assert convert("sil-lahul", "jyl") == "yül"
+    assert convert("north-gorkha", "ʃy") == "śü"
+
+
+def test_a_plain_j_is_the_affricate_where_y_is_the_glide():
+    """The survey prints ǰ in "tongue" and y in "moon" (SSNP 3, pp. 212 and 260); the word lists type j for ǰ."""
+    assert convert("ssnp", "jib") == "jīb"
+    assert convert("ssnp", "yun") == "yūn"
+    assert convert("ssnp", "pʌnj") == "panj"
+    assert convert("torwali-student", "ji:b") == "jīb"
+    assert convert("torwali-student", "yun") == "yun"
+    assert convert("weinreich-domaaki", "jon") == "jon"
+    assert convert("sil-dhurwa-2021", "jaʈi") == convert("sil-dhurwa-2021", "dʒaʈi") == "jāṭī"
+
+
 def test_house_policy_examples():
     import profile_policy as pp
 
