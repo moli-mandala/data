@@ -190,6 +190,8 @@ class Rows:
     def add(self, key: str, entry: Entry, word, **values: str) -> Row:
         row = Row(key, entry, word.profile, {name: "" for name in FIELDS})
         row.values |= {"Language_ID": LANGUAGE, "Form": word.form, "Source": locator(entry), "Entry_Key": key, **values}
+        if row.values["Notes"].lower() == row.values["Gloss"].lower():      # "A form of Durgā" is the meaning of ćāmuṇḍā too
+            row.values["Notes"] = ""
         self.rows.append(row)
         return row
 

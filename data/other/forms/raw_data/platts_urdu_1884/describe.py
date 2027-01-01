@@ -130,13 +130,14 @@ OPERATOR = re.compile(
     r"|(?:pl(?:ur)?|fem|dim|f|m)\.\s*of\s(?:\{|next|the next)|of \{i:[^{}]*\}\s*=|of (?:the )?next\b|of (?:[A-Z]\w*\.\s)?\{[ip]:"
     r"|(?:per met\.\s)?(?:(?:[Aa]n?|[Tt]he|[Oo]ld|colloq\.|rustic|[Pp]oet(?:ical|\.)|incorrect|[Ii]ncorr?\.|[Aa]r(?:ab)?\.|dial(?:ect?)?\.|corr\.|contrac\.|regular|emphat\w*\.?|[Pp]rob\.|Hind[īi]|Urd[ūu]|H\.|Braj|pop\.|vulg\.|or|and|in|\(or|\))[\s)]+)*"
     r"(?:[Cc]orr\.|[Cc]orruptions?|[Cc]ontrac\.|forms?|vars?\.|variant|variety)\s(?:\([^()]*\)\s)?(?:of|for|fr\.)\s(?:\([^()]*\)\s)?(?:\{|the next\b|next\b)"
-    r"|(?:the )?(?:regular |old )?(?:past|perf|pres|imperf)\.\s(?:conj\.\s)?part\.\sof\s(?:\{|next)|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:, (?:or )?\{i:[^{}]*\})*(?:,? qq?\.\s?(?:q\.\s?)?v\.?)?$|[Pp]rop\.\s*(?:\{|=)|[Ss]yn\.|\{i:id(?:em)?|[Ii]dem\b|(?:local,? |rustic |used (?:only )?in comp\. )?for\s*(?:[A-Z]\.\s)?\{|vulg\.\s*\{|or\s*\{[^}]*\}$)"
+    r"|(?:the )?(?:regular |old )?(?:past|perf|pres|imperf)\.\s(?:conj\.\s)?part\.\sof\s(?:\{|next)|of (?:\{p:[^{}]*\}\s)?\{i:[^{}]*\}(?:, (?:or )?\{i:[^{}]*\})*(?:,? qq?\.\s?(?:q\.\s?)?v\.?)?$|[Pp]rop\.\s*(?:\{|=)|[Ss]yn\.|\{i:id(?:em)?|[Ii]dem\b|(?:local,? |rustic |used (?:only )?in comp\. )?for\s*(?:[A-Z]\.\s)?\{|vulg\.\s*\{|or\s*\{[^}]*\}$"
+    r"|(?:[Cc]ommonly|[Pp]roperly)\s\{[^{}]*\}(?:,?\s?q\.\s?v\.?)?$|(?:[Cc]ontinuative|[Ff]requentative)\s(?:of|and)\b|(?:\{i:per met\.\}|perhaps)\sfor\s\{)"
 )
 LATIN = re.compile(r"\{i:([^{}]*)\}")
 # what follows a meaning and is no part of it: "heap, pile, cf. X", "remedy, &c. = X, q.v.", "the spleen; v. X"
 APPENDIX = re.compile(
     r"[\s,;.(]*(?:&c\.?\s*)?(?:\b(?:[Cc]f\.?|i\.\s?q\.|v\.|(?:and |but )?[Ss]ee(?: also)?|(?:Written )?also|syn\.|pop\.|prop\.|vulg\.|corr\.|Lat\.)\s*(?:(?:the|its) (?:form|com\. form)\s*)?(?=\{[ipd]:)"
-    r"|=\s*(?=\{[ipd]:|[A-Z]\.\s?\{|1˚|(?:the\s)?(?:next|preceding|above)\b)|qq?\.\s?(?:q\.\s?)?v\b)"
+    r"|[Ss]ee (?:the )?next\b|(?:\band\s)?=\s*(?=\{[ipd]:|[A-Z]\.\s?\{|1˚|(?:the\s)?(?:next|preceding|above)\b)|qq?\.\s?(?:q\.\s?)?v\b)"
 )
 VIZ = re.compile(r",?\s*\bviz\.,?\s*1˚.*$")
 
@@ -149,7 +150,7 @@ def brief_aside(inside: str) -> str:
     """The first words of a long aside, up to a semicolon or dash; nothing if they do not explain the meaning."""
     brief = re.split(r"[\s,]*(?:;|—)", inside)[0].rstrip(" :,")
     brief = brief if ABBREVIATED.search(brief) else re.sub(r"(?<=[a-z]{4})\.$", "", brief)
-    return "" if re.match(r"\((?:N\.\s?B|viz\b|in [A-Z]\.?$|[A-Z][a-z]+\.$|the etymology)", brief) else brief
+    return "" if re.match(r"\((?:N\.\s?B|viz\b|in [A-Z]\.?(?:$| also\b)|[A-Z][a-z]+\.$|the etymology)", brief) else brief
 
 
 def _parens(text: str) -> str:
@@ -263,7 +264,7 @@ def pair_quotes(gloss: str) -> str:
 
 
 # a stop that belongs to the last word: "57 B.C.", "&c."
-ABBREVIATED = re.compile(r"\b(?:[A-Z]\.\s?[A-Z]|&c|yds?|lbs?|oz|ft|in|No|St|cent|Linn|Roxb|Willd|comp|compn|pl|plur|sing)\.$")
+ABBREVIATED = re.compile(r"\b(?:[A-Z]\.\s?[A-Z]|&c|Jan|Feb|Aug|Sept|Oct|Nov|Dec|yds?|lbs?|oz|ft|in|No|St|cent|Linn|Roxb|Willd|comp|compn|pl|plur|sing)\.$")
 
 
 @dataclass
@@ -307,7 +308,8 @@ def repeated(senses: list[str]) -> set[int]:
 
 def read_senses(marked: str) -> list[Sense]:
     """The meanings in their order, and a sense without words where a reference takes the place of one."""
-    text = _parens(re.sub(r"\b([Ww]hether|[Ee]ither|or) ?(?:—|\.\.\.) ?or\b", r"\1 … or", marked))
+    text = _parens(re.sub(r"\b([Ww]hether|[Ee]ither|[Oo]r) ?(?:—|\.\.\.) ?or\b", r"\1 … or", marked))
+    text = re.sub(r"\s?\.\.\.\s?", " … ", text)
     text = re.sub(r";(['’])(?=\s[a-z])", r"\1;", text)               # "'Going quickly;' a horse"
     level = depths(text)
     parts, start = [], 0
@@ -347,7 +349,7 @@ def read_senses(marked: str) -> list[Sense]:
             continue                                                              # "= besh; and bhes; qq.v."
         pointing = False
         part = VIZ.sub("", part)
-        end = next((m.start() for m in APPENDIX.finditer(part) if depths(part + " ")[m.end()] == 0), None)
+        end = next((m.start() for m in APPENDIX.finditer(part) if depths(whole(part) + " ")[m.end()] == 0), None)
         if end is not None and re.search(r"[A-Za-z]{2}", plain(part[:end])):
             part = part[:end]
         part = re.sub(r",?\s*(?:&c\.?|q\.\s?v\.?)\s*$", "", part).strip(" ,.:")
@@ -366,7 +368,7 @@ PROPER = set("""
     aaron abelmoschus alī amr armenia arundhati baladeva beelzebub bulgaria bān cacalia charles christmas
     clysma coculus colocasia coptic copts curcumæ cæsar dhanvantari dracontium epsom gehenna glauber gog
     har humai ispahan jamaica jonah judaical jude judea judæan juniperus jussiena masulipatam moringa nama
-    nazarenes nazareth og ormuz pentecost plato portugal rahu rajab rosa roumelia sanskritized tartarus
+    nazarenes nazareth nimrod og ormuz pentecost plato portugal rahu rajab rosa roumelia sanskritized tartarus
     ujain æolus""".split())
 
 
@@ -380,6 +382,7 @@ class Case:
                 (self.upper if word[:1].isupper() else self.lower)[word.casefold()] += 1
 
     def __call__(self, meaning: str) -> str:
+        meaning = re.sub(r"^\((?!I\b)[A-Z](?=[^()]*\)\s[a-z])", lambda m: m.group().lower(), meaning)            # "(A woman) who has …"
         match = re.match(r"((?:\([^()]*\),?\s|orig\.\s)?[‘'\"(]*)([^\W\d_]+)", meaning)
         if not match or not match.group(2)[:1].isupper():
             return meaning
@@ -438,9 +441,11 @@ def shortened(gloss: str, limit: int) -> str:
     return gloss[:end] if end > fitting[-1] else re.sub(r",?\sviz\.,?\s.*$", "", gloss[:end])
 
 
-def short_meaning(marked: str, case: Case, limit: int = 80) -> tuple[str, list[str]]:
-    """The first meanings that fit in ``limit`` characters, never less than one, and the word classes printed before them."""
-    found = [Sense(case(sense.words), sense.word_class) for sense in read_senses(marked) if sense.words]
+def short_meaning(marked: str, case: Case, limit: int = 80, wanted=None) -> tuple[str, list[str]]:
+    """The first meanings that fit in ``limit`` characters, never less than one, and the word classes printed before them;
+    ``wanted`` says of a word class whether its meanings count."""
+    found = [Sense(case(sense.words), sense.word_class) for sense in read_senses(marked)
+             if sense.words and (wanted is None or wanted(sense.word_class))]
     plainly = [sense for sense in found if not LITERAL.match(sense.words)]
     found = plainly or [Sense(case(LITERAL.sub("", sense.words)), sense.word_class) for sense in found]
     words = [without_asides(sense.words) for sense in found]

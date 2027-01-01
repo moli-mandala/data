@@ -67,7 +67,8 @@ def main() -> None:
     if args.install:
         for stem, mine in outputs.by_file(rows).items():
             outputs.write_csv(OUTPUTS[f"forms: {stem}"], FIELDS, [row.values for row in mine], header=False)
-            outputs.write_csv(OUTPUTS[f"etymologies: {stem}"], outputs.LINK_FIELDS, sidecars[stem])
+            sidecar = OUTPUTS[f"etymologies: {stem}"]
+            outputs.write_csv(sidecar, outputs.LINK_FIELDS, outputs.with_later_links(sidecars[stem], sidecar, mine, stem, ROOT))
         outputs.write_csv(OUTPUTS["entry_texts"], TEXT_FIELDS, rows.texts)
         outputs.write_audit(OUTPUTS["audit"], rows)
         review = outputs.REVIEWS[-1]

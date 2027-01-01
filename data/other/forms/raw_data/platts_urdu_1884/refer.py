@@ -43,7 +43,8 @@ KINDS = [
     ("plural", re.compile(r"(?:;\s)?(?:A\s|a\s)?(?:format\.\s+|[Ii]rreg\.\s)?(?:Ar\.\s|Braj\.?\s)?[Pp]l(?:ur)?\.\s*of\s+(?:the\s)?")),
     ("same", re.compile(rf"{QUALITY}(?:\{{i:)?i\.\s?q\.\}}?\s*")),
     ("same", re.compile(rf"(?:of,?\s+(?:and|&)\s*)?{QUALITY}(?:(?:forms?|var\.),?\s*)?=\s*(?:the\s+)?")),
-    ("same", re.compile(r"(?:[Pp]rop|more prop|more com|vulg|pop|com|poet|dialec|rustic|local|used for|used (?:only )?in comp\. for|for)\.?,?\s+(?:for\s+)?(?=(?:[A-Z]\.\s)?\{)")),
+    ("same", re.compile(r"(?:[Pp]rop|more prop|more com|vulg|pop|com|poet|dialec|rustic|local|used for|used (?:only )?in comp\. for|for|commonly|properly|perhaps|\{i:per met\.\})\.?,?\s+(?:for\s+)?(?=(?:[A-Z]\.\s)?\{)")),
+    ("same", re.compile(r"(?:[Cc]ontinuative|[Ff]requentative)\s(?:of(?:\s\(?and\)?)?|and)\s*=?\s*")),
     ("form", re.compile(r"[Oo]f\s+")),
 ]
 

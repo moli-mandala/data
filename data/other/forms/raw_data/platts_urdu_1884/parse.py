@@ -318,6 +318,13 @@ def spelled(text: str, start: int, more: re.Match) -> bool:
     return not re.match(r"q\.? ?(?:q\. ?)?v\b", text[run.end():])
 
 
+# a bracket that the meaning begins with: "(A woman) who has lost …", "(One's) fortune to take an adverse turn"
+SUBJECT = re.compile(
+    r"\((?!(?:Old|Orig|Zend|Dakkh\w*|Dakh|Braj)\b)[A-Z][a-z]*(?:'s)?(?:,? [a-z]+| [A-Z][a-z]+)*,?\)\s"
+    r"(?!(?:s|v|adj|adv|part|pron|num|lit|orig|prov|corr|contrac|comb|com|prep|postpn|interj|intj|conj|intens|caus|pl|cf)\.|see\b)(?=[a-z])"
+)
+
+
 def read_front(text: str, start: int = 0, whole: bool = True) -> tuple[Front, Front, list[Equivalent], int, bool]:
     """Brackets, equivalents and the word class before the first meaning."""
     fronts = [Front()]
@@ -352,6 +359,8 @@ def read_front(text: str, start: int = 0, whole: bool = True) -> tuple[Front, Fr
             equivalents.append(read_equivalent(text[i + 1:end]))
             i = end + 1
             continue
+        if SUBJECT.match(text, i):
+            break
         if ch in "([":
             end = closing(text, i)
             if end is None:
@@ -428,6 +437,10 @@ def depths(text: str) -> list[int]:
     return out
 
 
+# what a phrase is construed with, in brackets after or inside it: "{i:pānī ćuʼānā} ({i:meṅ})", "{i:ćoṭī} ({i:kisī-kī}) {i:hāth-meṅ ānā}"
+GOVERNED = re.compile(r"(?:(?:.*[\s\-])?(?:kā|kī|ke|ko|se|par|meṅ|pe|ne|tak|t̤araf)|(?:kisī|ek|apn[āīe])(?:[\s\-].*)?)$")
+
+
 def sub_head(text: str, start: int):
     """Forms, remarks and brackets of a compound that starts at ``{i:`` → (forms, …, end)."""
     first = FORM.match(text, start)
@@ -463,6 +476,10 @@ def sub_head(text: str, start: int):
                     marks.append(text[text.index("(", i):end])      # a remark, not a list of spellings
                     i = end
                     marked = True
+                    continue
+                if not inside.strip("( ") and all(GOVERNED.match(form) for form in more):
+                    marks.append(text[text.index("(", i):end])
+                    i = end
                     continue
                 words = inside.strip("( ") or words
                 since = len(forms) - 1

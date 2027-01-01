@@ -174,6 +174,12 @@ def kin(one: str, other: str, vulgar: bool = False, headword: bool = False) -> b
     return a == b or min(len(a), len(b)) > 4 and abs(len(a) - len(b)) == 1 and distance(a, b) == 1
 
 
+def onset(form: str) -> str:
+    """The consonant that a form begins with, "" for a vowel."""
+    match = re.match(r"kh|gh|[ćc]h|jh|[ṭtḍdpb]h|sh|[^aeiou]", fold(unicodedata.normalize("NFC", form)))
+    return match.group() if match and not re.match("[āīūṛ]", form) else ""
+
+
 def complete(first: str, other: str) -> str:
     """The whole of an alternate that repeats only the end: "āg-lagnā or lag-jānā" → āg-lag-jānā.
 
@@ -187,15 +193,24 @@ def complete(first: str, other: str) -> str:
     begins = fold(re.split(r"[ \-]", first)[0])
     if len(begins) > 1 and fold(other).startswith(begins[:max(2, len(begins) - 1)]):
         return other
+    if len(a) > 1 and len(a) == len(b) and a[-1].endswith("nā") and b[-1].endswith("nā"):
+        if a[-1] != b[-1]:                                  # "pāṅw ukhaṛnā or ukhaṛ jānā", "ḥisāb-par ćaṛhānā or darj karnā"
+            return " ".join(a[:-1] + b) if likeness(a[0], b[0]) < .5 else other
+        one, two = " ".join(a[:-1]), " ".join(b[:-1])       # "āg-bagūla honā or babūlā honā", "hāth-bāṅdhe rahnā or khaṛe rahnā"
+        last = one[max(one.rfind(" "), one.rfind("-")) + 1:]
+        if len(re.split("[ -]", two)) < len(re.split("[ -]", one)):
+            return f"{one[:-len(last)] if onset(last) == onset(two) else one + ' '}{two} {a[-1]}"
+        return other
     if len(b) < len(a):
         return " ".join(a[:-len(b)] + b)
-    if len(a) > 1 or len(b) > 1:
+    if len(a) > 1 or len(b) > 1 or begins in fold(other):   # "pār-wār or wār-pār", "ʻiwaẓ-meṅ or ba-ʻiwaẓ"
         return other
     a, b = first.split("-"), other.split("-")
-    if len(a) > 1 and a[-1].endswith("nā") and b[0] == a[-1][:-2]:
+    if len(a) > 1 and (a[-1].endswith("nā") and b[0] == a[-1][:-2] or other == f"{a[-1]}-ke"):          # "ḵẖāṣ-kar or kar-ke"
         return "-".join(a[:-1] + b)
-    if len(b) < len(a) and likeness("-".join(a[-len(b):]), other) >= likeness(first, other):
-        return "-".join(a[:-len(b)] + b)
+    end = "-".join(a[-len(b):])
+    if len(b) < len(a) and (likeness(end, other) >= likeness(first, other) or onset(first) != onset(other) and likeness(first, other) < .4):
+        return "-".join(a[:-len(b)] + b)                    # "akshay-vaṭ or br̤iksh", but not "gr̤iha-stha, vulg. girhast"
     return other
 
 

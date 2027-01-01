@@ -166,6 +166,17 @@ def joint(form: str, origin: str, heads: list[Entry]) -> str:
     return "compound" if not again and ("-" in own or "+" in origin or len(form) >= min(map(len, known)) + 3) else ""
 
 
+def share_verb(forms: list[Spelling], word_class: str) -> None:
+    """Give the verb that is printed once to each form: "paćhāṛ, or paćhāṛeṅ, khānā, v.n.", "qasamī or qasamīya honā, v.n."."""
+    last = re.split("[ -]", forms[-1].form)[-1]
+    if len(forms) < 2 or not word_class.startswith("v.") or not last.endswith("nā") or any(w.form.endswith("nā") for w in forms[:-1]):
+        return
+    if forms[-1].form == last:
+        forms.pop()
+    for word in forms:
+        word.form = word.form if word.form.endswith("nā") else f"{word.form} {last}"
+
+
 def compound_entries(entry: Entry, heads: list[Entry], case: Case) -> list[Entry]:
     """The compounds and phrases of an article; those without a word class get no row (``word_class`` is empty)."""
     out: list[Entry] = []
@@ -184,11 +195,14 @@ def compound_entries(entry: Entry, heads: list[Entry], case: Case) -> list[Entry
             if len(form) < 2 or re.search(r"[+˚]", form):
                 continue
             if forms:
-                form = complete(forms[0].form, tail + form)
+                whole = complete(forms[0].form, tail + form)
+                before = forms[-1].form                     # "multānī, or multānī maṭṭī or miṭṭī"
+                form = complete(before, tail + form) if whole == form and re.match(rf"{re.escape(forms[0].form)}[ -]", before) else whole
             if all(w.form != form for w in forms):
                 forms.append(Spelling(form, remark=remark, word_class=word_class))
         if not forms:
             continue
+        share_verb(forms, sub.word_class)
         new = Entry(f"{entry.key}:compound:{number}", record, forms, sub=sub, number=number)
         new.gloss = gloss
         said = origins.read(sub.marks, [w.form for w in forms], entry.form, compound=True)
@@ -742,17 +756,19 @@ class Dictionary:
                     self.plans[entry] = [p for j, p in enumerate(plan) if j == i or j not in nearest.values()]
                     self.plans[entry].sort(key=lambda p: p is not plan[i])
 
-    def meaning(self, entry: Entry, seen: tuple = ()) -> tuple[str, list[str]]:
-        """(short meaning, tags of its word class), found by following references."""
+    def meaning(self, entry: Entry, seen: tuple = (), kinds: set[str] | None = None) -> tuple[str, list[str]]:
+        """(short meaning, tags of its word class), found by following references.  ``kinds`` are the kinds of word that
+        the entry is asked for as: the noun sib "= śiva, q.v." is the god's name and not the adjective 'auspicious'."""
         if entry.gloss or entry in seen or len(seen) > 6:
-            return entry.gloss, with_later_classes(entry.tags, entry.later)
+            return self.meaning_as(entry, kinds), with_later_classes(entry.tags, entry.later)
+        kinds = kinds or kinds_of_word(entry.tags)
         entry = entry if entry in self.plans else entry.lead or entry
         glosses, tags = [], []
         plan = self.plans.get(entry, ())
         for reference, found in plan:
             if len(found) != 1:
                 continue
-            gloss, more = self.meaning(found[0], (*seen, entry))
+            gloss, more = self.meaning(found[0], (*seen, entry), kinds)
             if reference is plan[0][0]:
                 gloss = self.quoted_part(reference, gloss)
             fuller = next((i for i, g in enumerate(glosses) if re.match(re.escape(g) + r"(?!\w)", gloss)), None)
@@ -764,13 +780,23 @@ class Dictionary:
         if not glosses:                                      # homonyms that nothing tells apart: the meanings of each
             for reference, found in plan:
                 if reference.kind in {"same", "corruption", "contraction", "see"} and 2 <= len(found) <= 3 and not glosses:
-                    each = [self.meaning(e, (*seen, entry)) for e in found]
+                    each = [self.meaning(e, (*seen, entry), kinds) for e in found]
                     glosses = [first_senses(g, (LIMIT - 4) // len(found)) for g, _tags in each if g]
                     kinds = [kinds_of_word(more) for _g, more in each]
                     tags = each[0][1] if all(k == kinds[0] for k in kinds) else []
         if not glosses:                                      # "incor. for zallat, 'error'", which is no headword
             glosses = [short_gloss(r.quoted, self.case, LIMIT) for r, found in plan if r.quoted and not found][:1]
-        return "; ".join(dict.fromkeys(glosses)), tags
+        parts = [part for gloss in glosses for part in re.split(r"; (?![^()]*\))", gloss)]
+        again = repeated(parts) if len(glosses) > 1 else ()                            # "= X, Y, and Z": what Y says like X
+        return "; ".join(part for i, part in enumerate(parts) if i not in again), tags
+
+    def meaning_as(self, entry: Entry, kinds: set[str] | None) -> str:
+        """The meaning of an entry, or that of the later word class in it that is asked for."""
+        own = kinds_of_word(entry.tags)
+        if not entry.gloss or not kinds or not own or kinds & own or entry.key in self.by_hand or entry in self.plans:
+            return entry.gloss
+        text = (entry.sub or entry.record.article).text
+        return short_meaning(text, self.case, LIMIT, lambda label: bool(kinds & kinds_of_word(class_tags(label))))[0] or entry.gloss
 
     def quoted_part(self, reference: refer.Reference, gloss: str) -> str:
         """ "corr. of ḵẖam 'upper arm'": the word means only this, not the 'curve' and 'crook' that ḵẖam means too."""
@@ -792,7 +818,7 @@ class Dictionary:
                 continue
             first = next(iter(read_senses(entry.record.article.text)), None)
             if first and not first.words:
-                gloss = first_senses(self.quoted_part(plan[0][0], self.meaning(plan[0][1][0], (entry,))[0]), LIMIT // 2)
+                gloss = first_senses(self.quoted_part(plan[0][0], self.meaning(plan[0][1][0], (entry,), kinds_of_word(entry.tags))[0]), LIMIT // 2)
                 parts = [part for text in (gloss, entry.gloss) for part in re.split(r"; (?![^()]*\))", text) if part]
                 parts = [part for i, part in enumerate(parts) if i not in repeated(parts)]
                 own = next((part for part in parts if part not in gloss), "")
@@ -1151,4 +1177,6 @@ def tidy_reference(raw: str) -> str:
     """The printed reference without "q.v." and the like."""
     text = re.sub(r",?\s*q\.\s?v\.\s?s\.\s?v\..*$", "", plain(raw))
     text = re.sub(r",?\s*\(?q\.?\s?(?:q\.?\s?)?v\.?\)?(?:\s?s\.v\.)?", "", text)
-    return re.sub(r"\s+", " ", text).strip(" ,.;—()")
+    text = re.sub(r"\s+", " ", text).strip(" ,.;—()")
+    text = re.sub(r"^[A-Z][a-z]+ (?== )", "", text)         # "Camel = ūṅt"
+    return re.sub(r"^A (?=dialec)", "a ", text)

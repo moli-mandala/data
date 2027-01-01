@@ -62,16 +62,15 @@ def in_sidecar(row: Row) -> bool:
     return bool(row.links) and not (row.values["Parameter_ID"] or row.values["Borrowed_From_Key"])
 
 
-def permanent_ids(rows: list[Row], stem: str, repository: Path) -> dict[str, str]:
-    """Entry_Key → f_… ID of the rows that need one: the registered ID, or for a row that no build has seen yet
-    the one that a build will give it.
+def permanent_ids(rows: list[Row], wanted: set[str], stem: str, repository: Path) -> dict[str, str]:
+    """Entry_Key → f_… ID of the rows whose keys are ``wanted``: the registered ID, or for a row that no build has seen
+    yet the one that a build will give it.
 
     A build derives a new ID from the Entry_Key and the row's place in the file, but only for a row without a
     ``Parameter_ID`` or with a plain number there.
     """
     from assign_form_ids import fingerprint, mint_id
 
-    wanted = {row.key for row in rows if in_sidecar(row)}
     known = {row["Source_Key"]: row["Form_ID"] for row in Cdial._read(repository / "data/form-identities.csv")
              if row["Source_Key"] in wanted and row["Status"] == "active"}
     for index, row in enumerate(rows):
@@ -99,7 +98,7 @@ def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
     decided = {(line["Entry_Key"], line["Etymon_ID"]): line for line in table("link_notes.csv")}
     out = {}
     for stem, mine in by_file(rows).items():
-        ids = permanent_ids(mine, stem, repository)
+        ids = permanent_ids(mine, {row.key for row in mine if in_sidecar(row)}, stem, repository)
         out[stem] = []
         for row in mine:
             if not in_sidecar(row):
@@ -121,6 +120,14 @@ def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
     if decided:
         raise ValueError(f"link_notes.csv: no such links: {sorted(decided)}")
     return out
+
+
+def with_later_links(own: list[dict], sidecar: Path, rows: list[Row], stem: str, repository: Path) -> list[dict]:
+    """A sidecar with the links that somebody has added to it since for words that the import links to nothing."""
+    from etymology_assignments import with_later_rows
+
+    linked = {row.key for row in rows if any(row.values[name] for name in ("Parameter_ID", "Borrowed_From_Key", "Variant_Of_Key"))}
+    return with_later_rows(own, sidecar, permanent_ids(rows, linked, stem, repository).values())
 
 
 # ---------------------------------------------------------------- the record of every article
