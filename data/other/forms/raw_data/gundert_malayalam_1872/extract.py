@@ -68,6 +68,7 @@ TYPED = [(re.compile(pattern), right) for pattern, right in (
     (r"(?<![\w.])l\.(?=\W|[A-Za-z]|$)", "1."), (r"(?<=[A-Z]\.)(?=N\. pr)", " "), (r"\ba\. (?=[TMC]\. ?(?:M|T|C|Te|Tu)\.)", "a"), (r"\bIbs\.", "lbs."), (r"\bden\.? ?V\.|\b[Vv]\. den\.|\bder\.? V\.", "denV."), (r"\bV\. N\.", "VN."),
     (r"\bAdV1\.", "Advl."), (r"(?<=[a-z.)])V([12])\b", r" V\1"), (r"(?<!\w)Tc\.", "Te."), (r"(?<!\w)CM\.", "C. M."),
     (r"\bC\. V\.", "CV."), (r"\bo\. ([ran])\.", r"v. \1."), (r"\bv\.([an])\.", r"v. \1."), (r"\b(a|n)\.v\.", r"\1. v."),
+    (r"\((loc|doc|po|vu|jud|prov)\)", r"(\1.)"),
 )]
 
 

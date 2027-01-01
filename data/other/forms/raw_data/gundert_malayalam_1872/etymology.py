@@ -75,6 +75,8 @@ class Origins:
         plain = QUOTED.sub(lambda m: f"{m.group(1)}{m.group(2)} <i>{foreign_word(m.group(1), m.group(3))}</i>", plain)
         plain = re.sub(r"<i>[^<]*</i>", lambda m: FOREIGN.sub(lambda letter: INDIAN[letter.group(0)], m.group(0)), plain)
         plain = re.sub(r"<i>√ ?", "root <i>", plain)
+        if "S" in languages:                               # the first hundred pages print a Sanskrit root without the sign that it ends in a consonant
+            plain = re.sub(r"(root <i>[^<]+[^<aeiouāēīōūk\s])a</i>", r"\1</i>", plain)
         return re.sub(r",?\?</i>\??", "</i>?", plain).replace(",?", "?")
 
     def remarks(self, word: Word) -> list[str]:

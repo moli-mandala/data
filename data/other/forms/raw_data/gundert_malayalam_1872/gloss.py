@@ -16,6 +16,7 @@ NAME = re.compile(r"[^\W\d_](?:[^\W\d_]|[\u0300-\u036f])+")
 SEPARATOR = re.compile(r"([.;:!?]\s+(?:[\"“(]\s*)?|[—–]\s*|\(\s*)([A-Z][a-z]+)(?![À-ɏḀ-ỿ̀-ͯ])")
 MALAYALAM = re.compile(r"⟨([^⟩]*)⟩")
 ROMAN = re.compile(r"\b(?:I{1,3}|IV)\b")
+LIGATURES = str.maketrans({"æ": "ae", "œ": "oe", "Æ": "Ae", "Œ": "Oe"})
 OPENING = re.compile(r"^((?:(?:perhaps|probably|also|for instance|in compounds):? )?)([A-Z][A-Za-zÀ-ɏḀ-ỿ̀-ͯ'’-]*)")
 LITERAL = re.compile(r"\(((?!(?:in|with|of|as|also|before|bef|often|from|fr|for|rare|old|or|and|done|said|song|loc|mod|vu|fig|abusing)\b)[a-z][A-Za-z '’,?-]{2,60})\)"
                      r"\s*[.,;:]?\s*(?:[—–-]\s*)?(?=[A-Za-z0-9])")           # (drinking twice), an elephant
@@ -60,10 +61,13 @@ class Glosses:
         return word[0].lower() + word[1:] if plain and not name else word
 
     def named(self, text: str) -> str:
-        """One spelling for each name: the book has Kr̥ṣṇa as Cr̥shṇa, Cr̥shna, Kr̥shṇa and five more."""
-        return NAME.sub(lambda m: self.names.get(m.group(0), m.group(0)), text)
+        """One spelling for each name: the book has Kr̥ṣṇa as Cr̥shṇa, Cr̥shna, Kr̥shṇa and five more.
+
+        ``æ`` and ``œ`` become two letters, as the other sources of Jambu write them: Nymphaea, diarrhoea."""
+        return NAME.sub(lambda m: self.names.get(m.group(0), m.group(0)), text.translate(LIGATURES))
 
     def clean(self, text: str) -> str:
+        text = text.translate(LIGATURES)
         text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
         text = MALAYALAM.sub(lambda m: translit(joined(m.group(1))), text)
         text = re.sub(r"(?<=[a-z])- (?!(?:or|and|&|to)\b)(?=[a-z])", "-", expand(text)).strip()            # morning- star, at the end of a line

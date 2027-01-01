@@ -97,7 +97,7 @@ def check(rows: Rows, citations: list[dict], audit: list[dict]) -> None:
             raise ValueError(f"signs of the source or stray blanks: {row}")
         if re.search(r"[^\u0d00-\u0d7f\u200c\u200d ]", row["Native"]):
             raise ValueError(f"{key}: not only Malayalam letters: {row['Native']}")
-        if re.match(r"(?:etc\.|its |their |and |or )(?!also|then)", row["Gloss"]):
+        if re.search(r"(?:^|\(\d\) )(?:etc\.|its |their |and |or |also \w|\?)(?!also|then)", row["Gloss"]):
             raise ValueError(f"{key}: a meaning that leans on the word before: {row['Gloss']}")
         if unknown := [tag for tag in row["Tags"].split() if tag not in known and not tag.startswith("loan:")]:
             raise ValueError(f"{key}: tags that cldf/tags.csv and cldf/dialects.csv do not list: {unknown}")

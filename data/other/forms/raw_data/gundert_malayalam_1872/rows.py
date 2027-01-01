@@ -14,7 +14,7 @@ from links import Links
 from malayalam import LETTER, VIRAMA
 from notes import Notes
 from parents import Parents
-from words import joined, variant, written
+from words import joined, translit, variant, written
 
 FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
@@ -50,6 +50,12 @@ def numbered(gloss: str) -> str:
     if before and not before.endswith(": ") or parts[::2] != [str(number) for number in range(1, len(parts) // 2 + 1)]:
         raise ValueError(f"meanings out of order: {gloss}")
     return before + "; ".join(f"({number}) {meaning.strip()}" for number, meaning in zip(parts[::2], parts[1::2]))
+
+
+def printed(gloss: str) -> str:
+    """A meaning as the row gives it: numbered, without a leading "also", and with a question mark behind the word that it doubts."""
+    gloss = re.sub(r"(^|\(\d\) )also (?=\w)", r"\1", numbered(gloss))
+    return re.sub(r"(^|\(\d\) )\? ([^;]+)", r"\1\2 (?)", gloss)
 
 
 def referred(remark: str) -> str:
@@ -125,7 +131,9 @@ class Rows:
         top = word
         while top.up:
             top = top.up
-        return f"{word.source[:-1]}, s.v. {written(top.native, self.sanskrit(top))}]" if top is not word and top.native else word.source
+        if top.group:                                                      # ``(വി): വിദൂഷകൻ``: the book's reminder of what the following words begin with
+            return f"{word.source[:-1]}, s.v. {translit(top.group.strip(' :'), '')}]"
+        return word.source if top is word or not top.native else f"{word.source[:-1]}, s.v. {written(top.native, self.sanskrit(top))}]"
 
     @staticmethod
     def sanskrit(word: Word) -> bool:
@@ -160,7 +168,8 @@ class Rows:
         line = self.origins.line(word)
         tags, notes = self.notes.read(word, line)
         senses = [text for _, text in self.glosses.meaning(word).senses]
-        if word.native.endswith("ക") and senses and all(re.match(r"(?:\([^()]*\) ?)?to [a-z]", text) for text in senses) and "verb" not in tags:
+        verbal = self.book.decision(word, f"verb {word.run}" if word.run else "verb") or word.native.endswith("ക") and senses and re.match(r"(?:\([^()]*\) ?)?to [a-z]", senses[0])
+        if verbal and "verb" not in tags:                                  # by hand where the verb stands with its subject: ``cattle to snort``
             tags.append("verb")
         return tags, notes, line
 
@@ -174,7 +183,7 @@ class Rows:
         self.add(
             word, word.key, word.forms[0], tags + ["multiword-expression"] * (" " in word.native) + ["alternate"] * bool(main),
             self._loan(word), main.key if main else "",
-            Gloss=numbered(self.glosses.meaning(word).gloss), Notes=referred("; ".join(notes)), Etymology=referred(sentence(line)) if line else "",
+            Gloss=printed(self.glosses.meaning(word).gloss), Notes=referred("; ".join(notes)), Etymology=referred(sentence(line)) if line else "",
             Variant_Of_Key=main.key if main else "", Derivation_Parent_Keys=base.key if base else "")
 
     def _further(self, word: Word, number: int, form: Form) -> None:
@@ -213,4 +222,4 @@ class Rows:
             word, f"{word.key}:{'variant' if form.relation == 'variant' else 'also'}:{number}", form,
             [*general, *tags, *["alternate"] * (form.relation == "variant"), *["multiword-expression"] * (" " in form.native)],
             [] if form.native_word else self._loan(word), "" if form.native_word else main.key,
-            Gloss=numbered(meaning), Notes=referred("; ".join(notes)), **relation)
+            Gloss=printed(meaning), Notes=referred("; ".join(notes)), **relation)

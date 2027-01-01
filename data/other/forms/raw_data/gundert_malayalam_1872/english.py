@@ -43,7 +43,7 @@ SPELT = [(re.compile(pattern), right) for pattern, right in (
     (r"\blit\. ", "literally "), (r"\bopp\. (?=[A-Za-z])", "opposed to "), (r"\bgen\. (?=[a-z(])", "generally "), (r"\bsimpl\. ", ""), (r"\bhonorif\.(?=\W|$)", "honorifically"),
     (r"\b[Ii]nterj\.(?=\W|$)", "interjection:"), (r"\bfem\.(?=\W|$)", "feminine"), (r"\bneutr?\.(?=\W|$)", "neuter"), (r"\bmasc\.(?=\W|$)", "masculine"), (r"\bpers\. (?=[a-z])", "personal "),
     (r"\((?:[Aa]rch)\.\)", "(architecture)"), (r"\(carp\.\)", "(carpentry)"), (r"\(script\.\)", "(Scripture)"), (r"\(eccl\.\)", "(ecclesiastical)"), (r"\(myth\.\)", "(mythical)"), (r"\((?:hunt|huntg)\.\)", "(hunting)"),
-    (r"\(arith\.\)", "(arithmetic)"), (r"\(math\.\)", "(mathematics)"), (r"\(omin\.\)", "(ominous)"), (r"\((?:gram|gramm)\.\)", "(grammar)"), (r"\(temp\.\)", "(in time)"), (r"\((?:loc|local)\.?\)", "(in place)"), (r"\(obj\.\)", "(objective)"), (r"\(subj\.\)", "(subjective)"),
+    (r"\(arith\.\)", "(arithmetic)"), (r"\(math\.\)", "(mathematics)"), (r"\(omin\.\)", "(ominous)"), (r"\((?:gram|gramm)\.\)", "(grammar)"), (r"\(temp\.\)", "(in time)"), (r"\(obj\.\)", "(objective)"), (r"\(subj\.\)", "(subjective)"),
     (r"\b[Ss]uperl\. of\b", "superlative of"), (r"\bcompr?\. of\b", "comparative of"), (r"\bpurgat\.", "purgative"), (r"\b(?:Rh|Buch|Jerd|Ainsl|Plin|B|D|Rottl|Fra Paol|fra\. paol|Roxb|Linn|L)\.(?=\s*\))", ""),
     (r"\bacc\. to\b", "according to"), (r"\badj\. (?=noun)", "adjectival "), (r"\bemph\.(?=\W|$)", "emphatic"), (r"\bTrav\.(?=\W|$)", "Travancore"), (r"\bCann\.(?=\W|$)", "Cannanore"), (r"\bCochi\b", "Cochin"), (r"\bKaḍatt\b\.?(?=\W|$)", "Kaḍattuvanāḍu"),
     (r"(?<=[\w)]) for instance\b", ", for instance"),
