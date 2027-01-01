@@ -293,10 +293,9 @@ APPROVED = {
     "peterson-turi-historical": {"ɽ", "ʈ"},
     "sil-koya-literal": {"w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ"},
     "sil-koya-narrative": {"w"},
-    # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, Kholosi ġ is
-    # not written ɣ, and the Kurux and Turi grammars keep IPA vowels and consonants.
+    # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, and the Kurux
+    # and Turi grammars keep IPA vowels and consonants.
     "birhor-living": {"ʰ"},
-    "kholosi-source": {"ġ"},
     "kurux-nepal-whole-phonetic": {"ĩ", "i", "ɭ", "ɲ", "ʊ", "ʋ", "ɛ̃ː", "ɑ̃ː", "ɪː"},
     "peterson-turi-grammar": {"ə", "ʌ"},
     # The colon of Deeney's Ho is the checked vowel (a: is aʔ) and no length mark; length is a_.

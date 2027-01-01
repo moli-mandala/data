@@ -118,6 +118,7 @@ wiktionary-piir-refresh:
 	$(MAKE) wiktionary-piir
 
 burushaski-cognates:
+	$(PY) form_source_keys.py
 	$(PY) burushaski_cognates.py
 
 dedr_params:

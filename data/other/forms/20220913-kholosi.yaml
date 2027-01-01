@@ -8,14 +8,34 @@ defaults:
     grammar_tags: true
   importer:
     commands:
-      - [data/other/forms/raw_data/kholosi_2021/install_reviewed_source.py, --install]
-    note: Regenerates only from immutable source snapshots and reviewed graph overlays; verifies accepted audit hashes and historical-key continuity before installation.
+      - [data/other/forms/raw_data/kholosi_2026/import_source.py, --install]
+    note: Writes the list, its example texts and the redirects from the reviewed tables in raw_data/kholosi_2026; run it with --link after a build that gives new words their IDs.
 sources:
   kholosi:
-    identity:
-      dedupe_by_entry_key: true
-    forms:
-      split_alternates: false
-    reference:
-      etymology_provenance: mixed
-      ocr: false
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: mixed}
+  living-kholosi2026:
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: mixed}
+  anonby2016kholosi:
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}
+  nourzaei2020iranica:
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}
+  arora2021numerals:
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}
+  nourzaei2022kholosi:
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}
+  nourzaei2024kholosi:
+    identity: {dedupe_by_entry_key: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

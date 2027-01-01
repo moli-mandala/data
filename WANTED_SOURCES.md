@@ -97,6 +97,8 @@ No usable copy of these was found online (checked December 2026).
 15. *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies). Hyderabad. **Needed:** volumes 5–9, 11, 13 and 14.
     Of volume 1 (Krishnamurti 1962 or 1974), pages 148, 187, 188 and 267 and pages 52 and 54 of the front matter, which
     both scans lack, and pages 8, 78, 94, 110, 138, 161, 173, 178 and 289, which they cut off at an edge.
+    Of volume 3 (Donappa 1991), pages 195–198, 211–214 and 291–294, which the only scan cuts off at an edge, and page
+    206, where a headword has a gap in the print. The preface of volume 3 says that a volume on carpentry was out by 1991.
 
 **To check DSAL's text against**
 
@@ -106,12 +108,36 @@ No usable copy of these was found online (checked December 2026).
     (1962), but its text is that of the 3rd. It types ৱ as ব and ৃ as ৱ throughout, which only the print can put right.
     The 2nd edition (35 + 925 pp.) would help too, but its pages differ.
 
+**Kholosi**
+
+17. Anonby, Erik, and Hassan Mohebbi Bahmani. 2016. Shipwrecked and landlocked: Kholosi, an Indo-Aryan language in
+    south-west Iran. In Jila Ghomeshi, Carina Jahani and Agnès Lenepveu-Hotz (eds.), *Further Topics in Iranian
+    Linguistics*, 13–36. (Cahiers de Studia Iranica 58.) Paris: Association pour l'avancement des études iraniennes.
+    **Needed:** the chapter. Jambu has only the 77 words that others quote from it.
+18. Nourzaei, Maryam. 2023. [On nominal and pronominal morphosyntax in Kholosi](https://doi.org/10.2143/SI.52.2.3294272).
+    *Studia Iranica* 52(2), 193–225. **Needed:** the article.
+19. Nourzaei, Maryam. 2024. [Kholosi](https://doi.org/10.1515/9783110641578-005). In Charles G. Häberl (ed.), *Language
+    Diversity in Iran: New Texts and Perspectives from Non-Iranian Languages*, 119–162. Berlin: De Gruyter Mouton.
+    **Needed:** the chapter.
+
+**Jadgali and Jatki**, for the comparison with Kholosi
+
+20. Barjasteh Delforooz, Behrooz. 2008. A sociolinguistic survey among the Jagdal in Iranian Balochistan. In Carina
+    Jahani, Agnes Korn and Paul Titus (eds.), *The Baloch and Others: Linguistic, Historical and Socio-Political
+    Perspectives on Pluralism in Balochistan*, 23–44. Wiesbaden: Reichert. **Needed:** the chapter. Jadgali is the other
+    Indo-Aryan language of southern Iran, and Jambu has only 65 words of it, from Oman (Zadjali). Recordings are in the
+    Endangered Languages Archive ([deposit dk0730](https://www.elararchive.org/dk0730/)).
+21. Baloch, Nabi Bakhsh Khan. A survey of Jatki, the speech of the Jats in Sindh, which he announces in his history of the
+    Sindhi language (3rd ed. 1990, [p. 45](https://archive.org/details/san2020-95/page/n79/mode/1up)). **Needed:** to find
+    out whether it was printed. The eight pages there are the only description of Jatki at hand, and it is the language
+    that shares most with Kholosi.
+
 ## Requested by title
 
 | Source | Online copy | Status |
 |---|---|---|
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
-| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volume 1 (farming). The six volumes on the left are being read; for the others a scan is needed (no. 15) |
+| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volumes 1 (farming) and 3 (fishing). The other five on the left are being read; for the rest a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Prakrit: suggested titles
@@ -298,6 +324,12 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
+- **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
+  [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
+  (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
+  [Word order typology in Kholosi](https://doi.org/10.22054/ls.2022.64388.1497) (*ʿIlm-i Zabān* 9(16), in Persian), and the
+  same authors on [grammatical gender in Kholosi](https://jlil.shirazu.ac.ir/article_6625.html). Three texts that need a scan are
+  [above](#scans-to-request). Nourzaei's recordings are in the Endangered Languages Archive (deposit dk0659).
 - **Sources that Turner cites**, such as Buddruss: [issue #11](https://github.com/moli-mandala/data/issues/11).
 - **Cited in Jambu but never taken in:** entries in `cldf/sources.bib` whose `included` field begins with "No", such as
   Karunatillake's *Sinhala Etymological Index* (1999), Cain's *Dhivehi* (2000), Lentz's Nuristani studies (1937),

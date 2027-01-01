@@ -216,7 +216,8 @@ def test_relationship_audit_and_review_sample_are_complete():
 
     # The build writes this audit. It grows with every Burushaski word that CDIAL or Berger gains.
     # The new reading of Berger took 61 rows out, words that stood there twice, and added 44 sets.
-    assert len(audit) >= 611
+    # The new reading of CDIAL takes one more out: yom 'pair', which Turner names at 10493 only to reject it.
+    assert len(audit) >= 610
     assert len({row["Proto_Burushaski_ID"] for row in audit}) >= 414
     assert len({item for row in audit for item in row["Comparison_IDs"].split("|")}) >= 424
     assert sum(row["Claim_Source_Entry_ID"] != row["CDIAL_ID"] for row in audit) >= 13

@@ -61,7 +61,10 @@ by `make all`. The stages, for when you need to run one by hand:
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
    build. Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
-   `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`.
+   `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. GitHub refuses files
+   over 100 MB, so that table is not committed (`form_source_keys.py` makes it from the registry for the
+   tests), and a new dictionary file adds no positions to the alias table. Look up a word by its
+   `Entry_Key` in the registry, as `tests/compiled.py` does, not through these two tables.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
    heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
@@ -244,8 +247,9 @@ The site is built from the tables in `cldf/`, not from the sources:
 2. Rebuild the tables. "Rebuild the tables" on GitHub (`.github/workflows/rebuild-tables.yml`, the
    button "Run workflow") runs `make all` and offers the result as a pull request that says what
    changed. The other way is `make all` in a checkout, but commit + push `cldf/` and
-   `data/form-identities.csv` **only when the user asks.** Each rebuild that is pushed keeps about
-   510 MB of the 10 GB of Git LFS storage that GitHub's free plan includes, for good.
+   `data/form-identities.csv` **only when the user asks.** Each rebuild that is pushed keeps its three
+   large tables (750 MB with 1.6 million words) for good in the 10 GB of Git LFS storage that GitHub's
+   free plan includes.
 3. In the `jambu` repo, name the commit with the new tables in `data-version.json`. The site then
    builds its database from it; see "Which data is live" in that repo's README.
 
