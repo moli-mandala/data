@@ -151,6 +151,9 @@ class Dravidian:
             if edge["Child_ID"] in rows and edge["Rank"] == "1":
                 above[edge["Child_ID"]] = edge["Parent_ID"]
         self.entries = {names.get(entry, entry): entry for entry, language in heads.items() if language in PROTO}
+        with (repository / "data/dedr/params.csv").open(encoding="utf-8", newline="") as handle:
+            for entry, *_ in csv.reader(handle):
+                self.entries.setdefault(entry, "")                      # an entry that no build has seen yet
         self.words: dict[str, list[Known]] = defaultdict(list)
         self.under: dict[str, list[Known]] = defaultdict(list)
         for ident, row in rows.items():
