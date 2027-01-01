@@ -59,7 +59,7 @@ to come from Burushaski, which the notes give as the author's opinion.
 542 of the 683 rows have a link:
 
 - 219 lead to the word of Berger's dictionary that they are, or are made of, by preference to the Yasin form
-  that he cites. The table is [`../burushaski_links_2026/words.tsv`](../burushaski_links_2026/README.md).
+  that it cites. The table is [`../burushaski_links_2026/words.tsv`](../burushaski_links_2026/README.md).
 - 258 lead to another word of this dictionary, as `Kind` and `Of` say.
 - 65 are loans (`../burushaski_links_2026/loans.tsv`), 52 of them from Khowar, the language of the neighbours to
   the west: *brán* ‘ram’ from *bran*, *beex* ‘root’ from *bex*. Bashir's Khowar words (2023) show most of them;

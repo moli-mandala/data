@@ -30,7 +30,7 @@ YASIN = dialect_tag("Bur", "sunny2023-yasin", "Yasin")
 BOOK = {"url": "https://archive.org/details/burushaski-barken-burushaski-dictionary",
         "sha256": "4f90ba7f11cf0ba7c0508c807b82ff0ae1bb20ec2fced2dd2a5e0903194dbe93", "retrieved": "2026-12-31"}
 FIELDS = ["ID", "Page", "Form", "Number", "Phonemic", "Plural", "Class", "Gloss", "Kind", "Of", "Etymology", "Note"]
-# Sunny's labels.  He puts NP, VP and IDM before phrases of every kind, so these three say nothing here.
+# Sunny's labels.  NP, VP and IDM stand before phrases of every kind, so these three say nothing here.
 CLASSES = {
     "N": "noun", "ADJ": "adj", "AdjP": "adj", "ADV": "adv", "AdvP": "adv", "INT.ADV": "adv interr", "INT": "interr",
     "V": "verb", "V./GER": "verb ger", "COP": "verb", "IMP": "verb impv", "IMP.PL": "verb impv pl",
