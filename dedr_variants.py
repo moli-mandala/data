@@ -26,8 +26,8 @@ def _dot_to_macron(match):
 # grammatical and transcription notes.  They belong in the row's notes, not the display form
 # (the profile would otherwise transliterate "before vowel" as "before vovel").  A note either
 # opens with one of these words or carries markup or a numeral (``<i>Voc.</i> 84``, ``3 pers.``,
-# ``Su. 1971``).  Stem classes and alternate stems -- ``(-pp-, -tt-)``, ``(a·c-)`` -- are the
-# dictionary's morphological notation and stay in the form.
+# ``Su. 1971``).  Stem classes and alternate stems -- ``(-pp-, -tt-)``, ``(a·c-)`` -- stay here:
+# they are converted together with the form and go to the notes after that (``second_stems.py``).
 _EDITORIAL_NOTE_START = re.compile("|".join((
     r"LSB ", r"MBE ", r"Gai, ", r"Burrow ", r"cf\. ", r"see ", r"for ", r"before consonant",
     r"before vowel", r"same meaning", r"in a song", r"in song", r"in all usages", r"coll\.",

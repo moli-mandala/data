@@ -522,7 +522,7 @@ def accepted_pdr_headword(p, group, choice):
     elif choice:
         row = next((
             row for row in proto
-            if nfc(row["Form"]) == nfc(choice["Printed"]) and choice["Source"] in citation_keys(row["Source"])
+            if nfc(choice["Printed"]).strip("*- ") in spellings(row) and choice["Source"] in citation_keys(row["Source"])
         ), None)
         if row is None:
             raise ValueError(f"{p['ID']}: no Proto-Dravidian form {choice['Printed']} of {choice['Source']}")
@@ -535,6 +535,11 @@ def accepted_pdr_headword(p, group, choice):
     if old and not any(old in spellings(other) for other in proto):
         raise ValueError(f"{p['ID']}: {p['Name']} has no row of its own and would be lost below {head}")
     return head, row, tier, note
+
+
+def doubt_of(row):
+    """The tag of a published form that its own source doubts ("*aṭ- (?)"): the entry it heads has it too."""
+    return "uncertain" if "uncertain" in (row.get("Tags") or "").split() else ""
 
 
 def select_pdr_headwords(params, forms_by_param, choices=None):
@@ -598,6 +603,7 @@ def select_pdr_headwords(params, forms_by_param, choices=None):
             if selected:
                 strategy = "merriam-pdr"
                 p["Name"] = selected["Form"]
+                tags = doubt_of(selected)
                 note = "First source-ordered Merriam database reconstruction classified as PDr."
             else:
                 selected = next(

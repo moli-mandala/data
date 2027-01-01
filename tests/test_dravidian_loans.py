@@ -187,7 +187,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
-    assert count == 7090
+    assert count == 7085
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
@@ -310,6 +310,19 @@ def test_words_of_a_loan_set_are_borrowed_from_its_donor():
     validate_edge_dicts(edges, {row["ID"]: row["Status"] for row in forms})
 
 
+def test_a_compound_leads_to_the_donor_of_its_borrowed_part_without_being_a_loan():
+    forms, edges, sets, aliases = small_build()
+    forms.append(form("ka6", "Ka"))
+    edges += [{**edge("ka6", "d1", kind="component"), "Pos": "1"},
+              {**edge("ka6", "f_set2", kind="component"), "Pos": "2"}]
+    changed = link(forms, edges, sets, aliases)
+    assert changed["part of a compound"] == 1
+    assert [(e["Parent_ID"], e["Kind"], e["Pos"]) for e in edges if e["Child_ID"] == "ka6"] == [
+        ("d1", "component", "1"), ("f_agati", "component", "2")]
+    assert forms[-1]["Tags"] == ""
+    validate_edge_dicts(edges, {row["ID"]: row["Status"] for row in forms})
+
+
 def test_no_dravidian_word_is_inherited_from_indo_aryan():
     forms, edges, sets, aliases = small_build()
     link(forms, edges, sets, aliases)
@@ -330,7 +343,7 @@ def test_no_dravidian_word_is_inherited_from_indo_aryan():
     (lambda f, e, s, a: s["dbia1"].update(Donor_ID="d1"), "is Dravidian"),
     (lambda f, e, s, a: f[0].update(Redirect="992"), "is a redirect"),
     (lambda f, e, s, a: e.append(edge("hi4", "f_set1")), "Unexpected link"),
-    (lambda f, e, s, a: e.append(edge("ka4", "f_set1", "component")), "Unexpected link"),
+    (lambda f, e, s, a: e.append(edge("ka4", "f_set1", "variant")), "Unexpected link"),
 ])
 def test_a_loan_that_cannot_be_linked_stops_the_build(damage, message):
     build = small_build()

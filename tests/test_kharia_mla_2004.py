@@ -4,6 +4,7 @@ import csv
 import importlib.util
 import io
 import json
+import re
 from pathlib import Path
 from segments import Tokenizer
 
@@ -116,9 +117,9 @@ def test_complete_source_profile_and_scoped_parser():
     rows, _ = module.prepare()
     assert (ROOT/'kharia-mla.txt').read_bytes() == (DATA/'conversion/kharia-mla.txt').read_bytes()
     tokenizer = Tokenizer(str(DATA/'conversion/kharia-mla.txt'))
-    for row in rows:
-        converted = tokenizer(row[2],column='IPA').replace(' ','').replace('#',' ')
-        assert converted == row[2].replace('w','v') and '�' not in converted
+    shown = {row[2]: tokenizer(row[2],column='IPA').replace(' ','').replace('#',' ') for row in rows}
+    assert shown['aguwa'] == 'aguva' and shown["be[b]ro'D"] == 'bebroʔḍ' and shown['ba~iThi'] == 'bãiṭʰi'
+    assert not re.search(r"[A-Z?'~:=.�]", ''.join(shown.values()))
     import make_cldf
     errors=io.StringIO()
     parsed,stats=make_cldf.parse_file(str(module.CSV),errors,name=module.CSV.stem)

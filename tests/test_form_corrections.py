@@ -105,18 +105,32 @@ def test_kota_second_stem_is_completed_from_the_compound(printed, form, variants
     assert _importer("kota_wolf")._head_forms(printed)[:2] == (form, variants)
 
 
-@pytest.mark.parametrize("stem, module, prefix", [
-    ("20260813-bhaskararao-toda", "bhaskararao_toda", "bhaskararao-toda2025"),
-    ("20260813-wolf-kota", "kota_wolf", "wolf-kota"),
+def _toda_forms():
+    toda = _importer("bhaskararao_toda")
+    entries = {entry.key: entry for entry in toda.entries_from_audit()}
+
+    def forms(row):  # some heads are read by hand, so the printed head alone does not do
+        head = toda.read_head(toda.read_entry(entries[row["Entry_Key"]])[0])
+        return head.form, list(dict.fromkeys([*head.stems, *head.others]))
+    return forms
+
+
+def _kota_forms():
+    return lambda row: _importer("kota_wolf")._head_forms(row["Printed_Head"])[:2]
+
+
+@pytest.mark.parametrize("stem, reader", [
+    ("20260813-bhaskararao-toda", _toda_forms),
+    ("20260813-wolf-kota", _kota_forms),
 ])
-def test_installed_variants_match_the_importer(stem, module, prefix):
-    parse = _importer(module)._head_forms
+def test_installed_variants_match_the_importer(stem, reader):
+    read = reader()
     with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as handle:
         installed = {row[10]: row[2] for row in csv.reader(handle)}
     with (FORMS / "raw_data" / f"{stem}-audit.csv").open(encoding="utf-8", newline="") as handle:
         audit = [row for row in csv.DictReader(handle) if row["Status"] == "ingested"]
     for row in audit:
-        form, variants = parse(row["Printed_Head"])[:2]
+        form, variants = read(row)
         assert (row["Form"], row["Variants"]) == (form, "|".join(variants)), row["Entry_Key"]
         for index, variant in enumerate(variants, 1):
             assert installed[f"{row['Entry_Key']}:variant:{index}"] == variant

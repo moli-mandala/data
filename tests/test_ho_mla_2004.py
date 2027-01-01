@@ -4,6 +4,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 from segments import Tokenizer
@@ -98,9 +99,10 @@ def test_literal_full_source_profile():
     rows, _ = importer().prepare()
     assert (ROOT/'ho-mla.txt').read_bytes() == (DATA/'conversion/ho-mla.txt').read_bytes()
     tokenizer = Tokenizer(str(DATA/'conversion/ho-mla.txt'))
-    for row in rows:
-        converted = tokenizer(row[2], column='IPA').replace(' ', '').replace('#', ' ')
-        assert converted == ' '.join(row[2].replace('w','v').split())
+    shown = {row[2]: tokenizer(row[2], column='IPA').replace(' ', '').replace('#', ' ') for row in rows}
+    # ch is c, a colon the checked vowel, an underscore length
+    assert shown['acha'] == 'aca' and shown['alo-na:e'] == 'alo-naʔe' and shown['angu_r nai'] == 'angūr nai'
+    assert not re.search(r"[A-Z_~:=?�]", ''.join(shown.values()))
 
 
 def test_source_notice_and_uncertainty():

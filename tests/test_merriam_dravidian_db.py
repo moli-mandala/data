@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "data/other/forms/raw_data/merriam_dravidian_db.py"
 SPEC = importlib.util.spec_from_file_location("merriam_dravidian_db_importer", SCRIPT)
@@ -28,12 +30,12 @@ def test_exact_counts_and_complete_audit():
     installed = installed_rows()
     audit = audit_rows()
     assert len(audit) == 6697
-    assert len(installed) == 6676
+    assert len(installed) == 6679
     assert {len(row) for row in installed} == {15}
     statuses = {}
     for row in audit:
         statuses[row["status"]] = statuses.get(row["status"], 0) + 1
-    assert statuses == {"ingested": 6670, "ambiguous": 17, "unresolved": 4, "unlinked": 6}
+    assert statuses == {"ingested": 6673, "ambiguous": 17, "unresolved": 1, "unlinked": 6}
 
 
 def test_levels_ids_sources_and_transcription_are_preserved():
@@ -60,9 +62,39 @@ def test_ambiguous_and_invalid_dedr_targets_are_not_installed():
     assert audit["612"]["status"] == "ambiguous"
     assert audit["612"]["parameter_id"] == "d583"
     assert "merriam2026dravidiandb:pdr:612" not in installed_keys
-    assert audit["4681"]["status"] == "unresolved"
-    assert audit["4681"]["parameter_id"] == "d4453"
-    assert "merriam2026dravidiandb:pdr:4681" not in installed_keys
+    unresolved = [row for row in audit.values() if row["status"] == "unresolved"]
+    assert [(row["id_pdr"], row["parameter_id"]) for row in unresolved] == [("5128", "d4896")]
+    assert "merriam2026dravidiandb:pdr:5128" not in installed_keys
+    # DEDR 4453, which the website lacks, is back from the 2013 text.
+    assert audit["4681"]["status"] == "ingested"
+
+
+@pytest.mark.parametrize("meaning, expected", [
+    ("n. ‘fear’ SD I, Te.", ("fear", "noun", "reconstructed for South Dravidian I, Telugu")),
+    ("v.i. ‘to flee’", ("to flee", "verb intr", "")),
+    ("‘that’ (distal)", ("that (distal)", "", "")),
+    ("n. 'falsehood' (Pre-Telugu)", ("falsehood", "noun", "reconstructed for Pre-Telugu")),
+    ("v.t. ‘to search’; ‘to marry’ ND", ("to search; to marry", "verb tr", "‘to marry’ in North Dravidian")),
+    ("'cowdung' (lit. bullock's excrement)", ("cowdung (lit. bullock's excrement)", "", "")),
+    ("‘palace, temple’ (King’s/God’s abode) PSD",
+     ("palace, temple (King’s/God’s abode)", "", "reconstructed for Proto-South Dravidian")),
+    ("3f sg SD I", ("3f sg", "", "reconstructed for South Dravidian I")),
+])
+def test_krishnamurtis_notation_is_read(meaning, expected):
+    assert source.read_meaning(meaning) == expected
+
+
+def test_only_krishnamurtis_records_are_read_that_way():
+    rows = {row[10]: row for row in installed_rows()}
+    # “R. Br.” is a botanist here, not Brahui.
+    assert rows["merriam2026dravidiandb:pdr:1597"][3].endswith("Br.")
+    assert not [row[3] for row in rows.values() if row[3].startswith(("'", "‘", "n. ‘", "v.t. "))]
+
+
+def test_the_installed_table_is_what_the_audit_gives():
+    installed, audit = source.transform(source.load_audit(), source.parameter_ids())
+    assert installed == installed_rows()
+    assert audit == audit_rows()
 
 
 def test_corrected_numbers_keep_the_upstream_number_in_the_citation():
@@ -81,7 +113,7 @@ def test_manifest_and_compiled_rows():
     manifest = json.loads(source.MANIFEST.read_text(encoding="utf-8"))
     assert manifest["source_sha256"] == source.SOURCE_SHA256
     assert manifest["license"] == "CC BY 4.0"
-    assert manifest["installed_rows"] == 6676
+    assert manifest["installed_rows"] == 6679
 
     compiled_path = ROOT / "cldf/forms.csv"
     if not compiled_path.exists():
@@ -96,7 +128,8 @@ def test_manifest_and_compiled_rows():
     # The focused source tests may run before the full CLDF rebuild.
     if not source_rows:
         return
-    assert len(source_rows) == 6676
+    # The three records whose entries came back into DEDR show after the next rebuild.
+    assert len(source_rows) in (6676, 6679)
     assert {row["Language_ID"] for row in source_rows} == set(source.CLASSIFICATION_LANGUAGE.values())
     assert all(row["Form"].startswith("*") for row in source_rows)
     record_one = next(row for row in source_rows if "record 1," in row["Source"])
@@ -108,8 +141,8 @@ def test_manifest_and_compiled_rows():
             row for row in csv.DictReader(handle)
             if row["Source_Key"].startswith("merriam2026dravidiandb:pdr:")
         ]
-    assert len(keys) == 6676
-    assert len({row["Source_Key"] for row in keys}) == 6676
+    assert len(keys) == len(source_rows)
+    assert len({row["Source_Key"] for row in keys}) == len(source_rows)
 
 
 def test_seeded_review_sample():

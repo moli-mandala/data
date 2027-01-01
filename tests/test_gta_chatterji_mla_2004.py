@@ -1,5 +1,5 @@
 """Full archived Gta scope and malformed-boundary regressions."""
-import csv,importlib.util,json,unicodedata
+import csv,importlib.util,json,re,unicodedata
 from pathlib import Path
 from segments.tokenizer import Tokenizer
 from make_cldf import parse_file
@@ -54,9 +54,9 @@ def test_multisense_and_recovered_malformed_lines():
 
 def test_profile_and_scoped_pipeline():
  rows,_,_=data();tokenizer=Tokenizer(str(ROOT/'conversion/gta-chatterji-mla.txt'))
- for r in rows:
-  result=tokenizer(r[2],column='IPA').replace(' ','').replace('#',' ')
-  assert result==r[2].replace('w','v') and '�' not in result
+ shown={r[2]:tokenizer(r[2],column='IPA').replace(' ','').replace('#',' ') for r in rows}
+ assert shown['aGkoRi']=='aŋkoṛi' and shown['b[n]ok-DaiG']=='bnok-ḍaiŋ' and shown['a-n@G']=='a-nəŋ'
+ assert not re.search(r"[A-Z@?~:=.�]",''.join(shown.values()))
  errors=[];parsed,stats=parse_file(str(INSTALLED),errors=errors)
  assert not errors and len(parsed)==2259
  assert len({x.entry_key for x in parsed})==2259
