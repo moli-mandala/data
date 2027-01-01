@@ -1925,7 +1925,7 @@ the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) a
 `data/other/forms/20261231-biswas-bengali.csv` has the whole of the *Samsad Bengali-English Dictionary* (Sailendra Biswas, 3rd
 edition, Calcutta 2000): 51,318 rows from 24,250 articles, with the Bengali script. Words that the book explains inside
 an article have rows of their own and name the word that they are formed from; phrases and examples are in the entry texts. The
-text is the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. 2,363 typing
+text is the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. 2,396 typing
 errors are corrected and listed in the package, many of them after a scan of the 2nd edition. Bengali script does not show
 which vowels are silent; the roman spelling writes only those that are spoken (*pāglā*, not *pāgalā*).
 

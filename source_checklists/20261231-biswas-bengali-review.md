@@ -56,7 +56,7 @@ and links, and the words considered for a link.
 - **Feminines** take over the meaning of the masculine in the same word class. 125 of these meanings were shortened by hand, because
   some senses fit only a man.
 - **Register.** "High Bengali" and "formal" have the tag `formal`, "indecent" `vulgar`, "derogatory" `pejorative`.
-- **2,363 corrections.** Most are DSAL's typing errors. Clear misprints of the book in English words and word classes are
+- **2,396 corrections.** Most are DSAL's typing errors. Clear misprints of the book in English words and word classes are
   corrected as well, but its Bengali spelling is not. `corrections.csv` lists them all.
 - **No page images.** DSAL has none of this book. A scan of the 2nd edition (printing of 1995) stood in, so a correction that
   the reason does not call "so in the printing of 1995" rests on the text itself.
