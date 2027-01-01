@@ -29,8 +29,8 @@ University Press, 1991; xxiii + 574 pp.). Citation key `gwynn1991`.
 | `link.py`, `loans.py` | the Dravidian entry or the Sanskrit word that a word belongs to |
 | `outputs.py` | sidecar, audit, sample and manifest |
 | `corrections.csv` | by hand: 923 repairs of DSAL's text (`find` → `replace`, with their kind) |
-| `editorial.csv` | by hand: 4,603 decisions on single articles, each with its reason |
-| `loans.csv` | by hand: 4,159 words of Indo-Aryan origin with their CDIAL entry, every pair read |
+| `editorial.csv` | by hand: 4,608 decisions on single articles, each with its reason |
+| `loans.csv` | by hand: 4,166 words of Indo-Aryan origin with their CDIAL entry, every pair read |
 | `audit.jsonl.gz` | every article: DSAL's text, its repairs and decisions, status, rows, link, and the words considered and left out |
 | `sample.csv`, `sample-review.csv`, `manifest.json` | the last seeded sample and the verdicts on it, counts and checksums |
 
@@ -94,20 +94,20 @@ A form that is listed beside a headword and also has its own article gets one ro
 Gwynn gives no etymologies apart from a few remarks. **All links are Jambu's own**, and the citation says
 so (`etymology_provenance`).
 
-**Dravidian (5,695 words).** Burrow and Emeneau print Telugu words in DEDR and in *Dravidian Borrowings
+**Dravidian (5,687 words).** Burrow and Emeneau print Telugu words in DEDR and in *Dravidian Borrowings
 from Indo-Aryan* (DBIA). A word of Gwynn's goes under the entry that has the same word:
 
 1. The spelling agrees once the differences between the books are levelled out (DEDR's `ṟ`, nasal
    vowels, final `-mu` and `-mugā`), the meanings share a word, and only one entry has such a word
-   (2,902 words). The 1,630 links that rest on the fewest shared words were read again.
+   (2,897 words). The 1,630 links that rest on the fewest shared words were read again.
 2. The same, for another spelling of the word (121 words).
-3. Decided by hand in `editorial.csv`, each with its reason (2,672 words):
+3. Decided by hand in `editorial.csv`, each with its reason (2,669 words):
    - 321 where the two books word the same meaning differently, and 13 where several entries have the
      word and only one of them fits.
-   - 726 where the entry has the word in another spelling or form. The words without a link were compared
+   - 724 where the entry has the word in another spelling or form. The words without a link were compared
      with DEDR's words of all languages, with the words that its definitions mention (`ewaru` 'who' under
      d5151), and with forms that have an `r` which Telugu has lost since (`tippu` 'to turn', trippu).
-   - 1,390 formed from another word of this dictionary that has the entry, with an ending or a helping
+   - 1,389 formed from another word of this dictionary that has the entry, with an ending or a helping
      verb (`gaTTipaDu` 'to become hard' from `gaTTi`, `kaDigincu` 'to get washed' from `kaDugu`,
      `piDikeDu` 'fistful' from `piDikili`, `koNDanta` 'as big as a mountain' from `koNDa`). The meaning has
      to be that of the base word. Compounds with another full word (`koTTakosa`) and words in `-maalina` or
@@ -124,17 +124,17 @@ Indo-Aryan word behind the set (`dravidian_loans.py`), and marks them `uncertain
 (`kamatam` 'holding of land'). Therefore the importer reads DBIA's Telugu words from
 `data/dbia/forms.csv` and not from the compiled tables.
 
-**Indo-Aryan (4,159 words).** Gwynn does not mark loans. A word is linked as a loan to the CDIAL headword
-from which it ultimately comes, whichever language passed it on. `loans.csv` has 4,172 pairs, because
-thirteen words have two sources, and all were read. In 2,546 the meanings have a word in common; in 1,626
+**Indo-Aryan (4,166 words).** Gwynn does not mark loans. A word is linked as a loan to the CDIAL headword
+from which it ultimately comes, whichever language passed it on. `loans.csv` has 4,179 pairs, because
+thirteen words have two sources, and all were read. In 2,550 the meanings have a word in common; in 1,629
 it is the same word with a meaning that is worded differently or has moved (`aŋkam` 'digit, act of a play',
 aṅká 'hook').
 
-- In 3,720 pairs it is the Sanskrit word with a regular Telugu ending (`loans.py`: `pʰalam` phála, `manassu`
+- In 3,726 pairs it is the Sanskrit word with a regular Telugu ending (`loans.py`: `pʰalam` phála, `manassu`
   mánas, `rāju` rā́jan). Any spelling of the word counts (`kuŋkam`, also `kuŋkuma`: kuṅkuma). Turner names
   some 4,000 attested words only inside the entry of another one (parśukā 'rib' beside párśu), and these
   were searched as well.
-- In 452 the word has changed its shape on the way into Telugu (`rakkasi` 'demon', rākṣasī; `ḍabbā` 'box',
+- In 453 the word has changed its shape on the way into Telugu (`rakkasi` 'demon', rākṣasī; `ḍabbā` 'box',
   Hindi ḍabbā). The column `through` names a word of another language that has the same shape and that
   Jambu already has under that entry; `python loans.py` checks that it is still there.
 - 442 of the words are verbs in `-incu` and `-illu`. They go to the Sanskrit verb, or to the noun where
@@ -146,9 +146,10 @@ aṅká 'hook').
 402 spellings that only look like a Sanskrit word were left out (`gōdā` 'boxing ring', gōdhā́ 'lizard';
 `python loans.py` lists them). Words of Persian, Arabic or English origin, and Sanskrit compounds and
 derivatives that Turner does not have, get no link. DEDR and DBIA go first: a word that they list keeps
-their entry.
+their entry, but for seven that continue the second Sanskrit word of an article of DBIA (`kīrtanam`, which
+DBIA has in the article of kīrtí beside kīrtana).
 
-**Words formed from a loan (598 words).** A word that Telugu itself has formed from a loan, with an ending or
+**Words formed from a loan (599 words).** A word that Telugu itself has formed from a loan, with an ending or
 a helping verb, is derived from that word and reaches the Sanskrit one through it: `kaṣṭapaḍu` 'to toil'
 from `kaṣṭam` 'difficulty', `kōpam teccukonu` 'to get angry' from `kōpam`, `mantragāḍu` 'sorcerer' from
 `mantram`. These are the decisions `from` in `editorial.csv`, which name the base word and its article. Words
@@ -168,13 +169,13 @@ different words that are spelled alike (`tāḷam` 'palmyra' and 'beating time')
 | link of the row | rows |
 |---|---:|
 | under an entry of DEDR (`Parameter_ID`) | 5,019 |
-| under an entry of DBIA, or of DEDR's appendix of loans (`Parameter_ID`) | 454 |
+| under an entry of DBIA, or of DEDR's appendix of loans (`Parameter_ID`) | 446 |
 | under several of them (sidecar) | 222 |
-| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 3,980 |
+| borrowed from a CDIAL headword (`Borrowed_From_Key`) | 3,987 |
 | borrowed from a source that CDIAL lacks (`Borrowed_From_Key`) | 14 |
 | borrowed from a numbered section of a CDIAL entry, or from two words (sidecar) | 165 |
 | other form of a word (`Variant_Of_Key`) | 3,299 |
-| derived from another word (`Derivation_Parent_Keys`) | 618 |
+| derived from another word (`Derivation_Parent_Keys`) | 619 |
 | none | 16,898 |
 
 38 rows have the tag `loanword`, because Gwynn himself names the lending language. Words that are
@@ -212,7 +213,7 @@ proverbs stay as they are.
 | `w` | v | |
 | `n` before `k` or `g` | ŋ | |
 | `ay`, `aw` before a consonant or at the end | ai, au | `ayy` stays ayy |
-| `ṛ` | r̩ | as in CDIAL's Sanskrit; the profiles of DEDR and KEED write ṛ, which is a flap elsewhere |
+| `ṛ` | r̩ | as in CDIAL's Sanskrit; the profile of DEDR writes ṛ, which is a flap elsewhere |
 | `ḥ` | ḣ | as in CDIAL's Sanskrit |
 | `TL`, `DL` | ṭḷ, ḍḷ | as printed; the script has l |
 

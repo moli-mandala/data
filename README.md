@@ -166,7 +166,10 @@ An `open` set, whose source leaves the donor or the direction unsettled, stays a
 Proto-Dravidian entry with at most a comparison. `dravidian_loans.py` applies the table at the end
 of `assign_form_ids.py`: it links the words to the donor as `borrowed`, redirects the set there, and
 moves the article's text to the donor's page. The same step turns any other link that would make a
-Dravidian word inherited from Indo-Aryan into a loan. A single loanword in an otherwise Dravidian
+Dravidian word inherited from Indo-Aryan into a loan. Some articles name two related donors, such as
+Sanskrit *kīrti-* 'fame' and *kīrtana-* 'telling': the set has the first, and the words that continue
+the other (Tamil *kīrttaṉam*) have `borrowed` rows of their own in `data/dbia/etymologies.csv`, which
+come before the set. A single loanword in an otherwise Dravidian
 DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDIAL lacks the word
 that DEDR names as its donor, that donor is in the same donor file. If DEDR only calls the loan
 probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
@@ -1717,10 +1720,10 @@ from 27,673 articles, with the printed Telugu script. Examples, phrases and prov
 texts. 923 repairs of the digital text, each read from the images of the printed pages, are listed in
 the package.
 
-The book has hardly any etymologies, so the links are Jambu's own. 5,695 words stand under the entries
-of DEDR and DBIA that have the word or the word from which it is formed, and 4,159 are linked as loans to
+The book has hardly any etymologies, so the links are Jambu's own. 5,687 words stand under the entries
+of DEDR and DBIA that have the word or the word from which it is formed, and 4,166 are linked as loans to
 an Indo-Aryan headword, nearly always of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has
-only the noun, to the noun. 598 more words, such as *kaṣṭapaḍu* 'to toil', are derived from one of these
+only the noun, to the noun. 599 more words, such as *kaṣṭapaḍu* 'to toil', are derived from one of these
 loans. Where a heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its
 own row and origin. The audit names the entries that were considered and left out.
 
