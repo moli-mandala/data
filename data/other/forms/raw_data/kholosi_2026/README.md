@@ -22,7 +22,7 @@ were read.
 
 | File | |
 |---|---|
-| `words.csv` | the reviewed list: every word, its variants and the 218 Persian, Larestani, Arabic, English, Balochi and Turkish words that it was borrowed from. **Correct a word here.** |
+| `words.csv` | the reviewed list: every word, its variants and the 221 Persian, Larestani, Arabic, English, Balochi and Turkish words that it was borrowed from. **Correct a word here.** |
 | `sentences.csv` | the example sentences and the words under which they stand |
 | `records.csv` | every record of every source and what became of it |
 | `living-dictionary.csv` | the entries of the Living Dictionary; `export_snapshot.py` makes it from the public snapshot |
@@ -53,19 +53,25 @@ new words their IDs. The build refuses a link to a word that has no origin itsel
 
 ## Origins
 
-Of the 657 words, 180 are linked to Turner's entry as the dictionary says and 70 as Claude proposes. 205 are loans,
-most of them from Persian, 115 are made of other words, and 87 are open. 69 links are marked `uncertain`. The
+Of the 657 words, 180 are linked to Turner's entry as the dictionary says and 73 as Claude proposes. 208 are loans,
+most of them from Persian, 121 are made of other words, and 75 are open. 75 origins are marked `uncertain`. The
 donor of a loan is a row of its own, unless Jambu has the word already with an origin (7 loans, `Linked_To`).
 
 These are the least certain: *engelen* 'to go out' and *āngālen* 'to take off' (7478, 7484: the *ni-k* of Sindhi
 *nikiraṇu*, *nikāraṇu* must have been turned round to *in-k*), *vezāren* 'to cultivate' (11383), *too* 'above' (1765),
-*kām* 'thing, work' (2892), *mek-* (10157), *pʰan-* (9363), *ben* 'other' (6680), *keđa* (11225), *len* (11004), and
-*pʰeč* 'tail' (the dictionary's 8151 *píccha-* or 8249 *púccha-*).
+*kām* 'thing, work' (2892), *mek-* (10157), *pʰan-* (9363), *ben* 'other' (6680), *keđa* (11225), *len* (11004),
+*por-* 'to look for' (9078, whose *ph* has lost its breath), *sokkom* 'everything' and *sekmē* 'every' (made with *kām*), and
+*pʰeč* 'tail' (the dictionary's 8151 *píccha-* or 8249 *púccha-*). *vazil* 'morning' follows the dictionary's own
+comparison with Sindhi *vaḍo velo* 'early morning', literally 'the great time'.
 
 Sindhi *ʄ*, which comes from an old *j* or *dy*, is *d* in Kholosi (a law proposed by Aryaman Arora): *dem* 'tongue',
 *ad* 'today', *dātro* 'groom', *dānen* 'to know', *daroto* 'old'. Where Sindhi has a plain *j*, Kholosi has it too (*jo*
 'who'). *sejen* 'to swell' is the one exception. So *jolo* 'spider' and *jiro* 'food', which the dictionary compares with
 Sanskrit *jālá-* and *\*jīrayati*, are taken as loans from Persian *jūlāh* 'spider' and *jīra* 'daily allowance'.
+
+An old *gh* became *x* at the beginning of a word: *xāz* 'grass' (4471), *xān* 'smell' (4531) and probably *xaten* 'to hit;
+to emit' (4457). Like *bh* and *dh* (*pʰav* 'younger brother', *tʰiv* 'girl') it lost its voice, and *kh* is *x* in Kholosi.
+It is *g* only in *gohro* 'horse' (4516), where the breath moved on to the *r*.
 
 The notes and reasons cite these works:
 
@@ -76,6 +82,9 @@ The notes and reasons cite these works:
   the Mir Jats in Sindh, which shares more with Kholosi than the other languages that were compared.
 - Brohi 1992: Dad Muhammad Brohi, *Sibi ji boli*, Sindhi Language Authority
   ([scan](https://sindhilanguagelibrary.com/books/info/203?lang=sd)).
+- Grierson 1919: George A. Grierson, *Linguistic Survey of India* VIII, 1, on Khetrani. Jukes 1900: Andrew Jukes,
+  *Dictionary of the Jatki or Western Panjábi Language*. Singh 1895: Maya Singh, *The Panjabi Dictionary*.
+- Kamioka and Yamada 1979: *Lārestāni Studies 1: Lari Basic Vocabulary* (Tokyo), in Jambu as `kamioka-yamada1979lari`.
 - Mewaram 1910: Parmanand Mewaram, *A Sindhi–English Dictionary*
   ([DSAL](https://dsal.uchicago.edu/dictionaries/mewaram/)).
 - Steingass 1892: Francis Steingass, *A Comprehensive Persian–English Dictionary*
