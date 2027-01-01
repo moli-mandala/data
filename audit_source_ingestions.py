@@ -1224,6 +1224,18 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
+CORE_REVIEW_FILES["20261231-biswas-bengali"] = {
+    "importers": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}.py" for name in (
+        "import_source", "extract", "repair", "parse", "labels", "meaning", "letters", "romanise", "book",
+        "words", "relations", "likeness", "rows", "link", "outputs")],
+    "audits": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "editorial.csv", "spelling.csv", "recorded.csv",
+        "sanskrit.txt", "links.csv", "candidates.csv", "sample-review.csv")],
+    "tests": ["tests/test_biswas_2000.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
     "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
         "import_source", "script", "text", "parse", "origin", "match", "similar", "link", "citations", "rows", "outputs")],
