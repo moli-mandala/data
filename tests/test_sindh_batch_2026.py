@@ -25,15 +25,15 @@ RAW = FORMS / "raw_data"
 
 # Package -> (file, records in the source, installed rows, inherited words, loans).
 PACKAGES = {
-    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1863, 196),
-    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 783, 85),
-    "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 156, 8),
-    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 67, 11),
-    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 248, 167),
-    "neela_halai_1977": ("20261231-neela-halai", 3152, 2801, 1688, 756),
-    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 994, 253),
+    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1856, 203),
+    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 810, 84),
+    "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 163, 8),
+    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 68, 11),
+    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 259, 166),
+    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1714, 748),
+    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 999, 253),
     "jahdhami_oman_2017": ("20261231-jahdhami-oman", 100, 34, 10, 13),
-    "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 95, 2),
+    "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 98, 2),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
 NEW_LANGUAGES = {"lasi", "memoni", "kachi_koli", "parkari_koli", "vaghri", "od", "jatki_sindh"}
@@ -270,6 +270,26 @@ def test_the_linguistic_survey_adds_what_jambu_did_not_have():
         ["2462", "ēk"], ["6481", "dhū"], ["6766", "dhōṛ"]]
 
 
+def test_khetrani_words_stand_where_turner_put_them():
+    """Turner took his Khetrani words from the list in the Survey, so their entries are known."""
+    def bare(word):
+        return re.sub("[^a-z]", "", unicodedata.normalize("NFD", word.lower()))
+
+    def words(meaning):
+        return set(re.findall("[a-z]+", meaning.lower())) - {"to", "a", "the", "of", "be", "or", "in", "is"}
+
+    with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as stream:
+        turner = [(bare(row[2]), words(row[3]), row[1]) for row in csv.reader(stream) if row[0] == "khet"]
+    compared = 0
+    for key, row in installed().items():
+        if key.startswith("grierson1919lsi8:khetrani:") and not row[11]:
+            same = {number for form, meaning, number in turner if form == bare(row[2]) and meaning & words(row[3])}
+            if same:
+                compared += 1
+                assert row[1].split("-")[0] in same, (row, same)
+    assert compared == 60
+
+
 def test_the_theses_on_kachchhi():
     audit = sys.modules["sindh_sources"].read_jsonl
     halai = Counter(item["status"] for item in audit(RAW / "neela_halai_1977/neela-halai-audit.jsonl"))
@@ -312,3 +332,17 @@ def test_new_languages_are_placed():
     assert {languages[name]["Clade"] for name in ("lasi", "memoni", "jatki_sindh", "S", "kcch")} == {"Sindhic"}
     # Glottolog has no entry for the Jatki of Sindh.
     assert [name for name in sorted(NEW_LANGUAGES) if not languages[name]["Glottocode"]] == ["jatki_sindh"]
+
+
+def test_inherited_words_can_stay_inherited():
+    """The build turns every link from outside the Indo-Aryan clades to an Indo-Aryan entry into a loan."""
+    import ast
+
+    tree = ast.parse((ROOT / "unify_cldf.py").read_text(encoding="utf-8"))
+    clades = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                  and getattr(node.targets[0], "id", "") == "INDO_ARYAN_CLADES")
+    languages = {item["ID"]: item["Clade"] for item in table("cldf/languages.csv")}
+    inherited = {row[0] for row in installed().values() if row[1][:1].isdigit() and "loanword" not in row[14].split()}
+    assert {languages[name] for name in inherited} <= set(clades)
+    assert languages["Sansi"] == "Punjabic"
+    assert {item["Clade"] for item in table("cldf/dialects.csv") if item["Language_ID"] == "Sansi"} == {"Punjabic"}
