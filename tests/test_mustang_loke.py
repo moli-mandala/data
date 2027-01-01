@@ -47,6 +47,9 @@ def test_mustang_loke_profile_converts_ipa_and_covers_every_form():
         "ɲæ̤l-": "ñæ̤l-",
         "ɦo̤ː-": "hō̤-",
         "(tsʰa)pø̤tɕa": "(ʦʰa)pö̤ʦ̣a",
+        # Loke has a palatal stop beside the affricate, so the two keep different letters.
+        "cæ̤": "cæ̤",                 # 'hundred'
+        "tɕæ̤": "ʦ̣æ̤",                # 'bird'
     }
     for source, expected in cases.items():
         converted = profile(unicodedata.normalize("NFC", source), column="IPA")

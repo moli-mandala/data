@@ -101,6 +101,15 @@ def test_hindukush_ipa_profile_converts_display_forms_and_retains_phonemic_ipa()
     )
     assert (by_original["t͡ʃam"].form, by_original["t͡ʃam"].ipa) == ("cam", "t͡ʃam")
     assert (by_original["ɫuj"].form, by_original["ɫuj"].ipa) == ("ḷuy", "ɫuj")
+    # tɕ and dʑ are the palatal c and j; the dotted letters are left to the retroflex ʈʂ and ɖʐ.
+    for original, form in {
+        "ʁɛtɕ": "ɣɛc",                # Khowar 'eye'
+        "ʈʂʰan": "ʦ̣ʰan",              # Khowar 'leaf'
+        "dʑɔɕ_ʈʂʰɔj": "jɔś ʦ̣ʰɔy",     # Khowar 'sixteen'
+        "tɕuɳu_ɖʐaː": "cuṇu ʣ̣ā",      # Shina 'younger brother'
+        "mətɕʰːiː": "məccʰī",         # Gujari 'fish'
+    }.items():
+        assert by_original[original].form == form
 
 
 def dialects_quality(rows):
