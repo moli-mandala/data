@@ -1,0 +1,78 @@
+file: 20270101-hale-1973.csv
+defaults:
+  transcription:
+  # Each list has its own letters (see the package's README.md); hyphens stand before endings and
+  # inside compounds.
+  - profile: hale-nepali
+    languages:
+    - N
+    preserve_hyphens: true
+  - profile: hale-gurung
+    languages:
+    - Gurung
+    preserve_hyphens: true
+  - profile: hale-tamang
+    languages:
+    - WesternTamang
+    preserve_hyphens: true
+  - profile: hale-thakali
+    languages:
+    - Ths
+    preserve_hyphens: true
+  - profile: hale-magar
+    languages:
+    - EasternMagar
+    preserve_hyphens: true
+  - profile: hale-kham
+    languages:
+    - Kjl
+    preserve_hyphens: true
+  - profile: hale-kaike
+    languages:
+    - Kaike
+    preserve_hyphens: true
+  - profile: hale-jirel
+    languages:
+    - Jirel
+    preserve_hyphens: true
+  - profile: hale-sherpa
+    languages:
+    - SoluKhumbuSherpa
+    preserve_hyphens: true
+  - profile: hale-sunwar
+    languages:
+    - Sunwar
+    preserve_hyphens: true
+  - profile: hale-khaling
+    languages:
+    - Khaling
+    preserve_hyphens: true
+  - profile: hale-newari
+    languages:
+    - New
+    preserve_hyphens: true
+  - profile: hale-chepang
+    languages:
+    - Chepang
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 203
+  importer:
+    commands:
+    - - data/other/forms/raw_data/hale_1973/import_source.py
+      - --install
+    note: >-
+      cells.csv is a transcription of the printed lists; README.md beside it says how it was made
+      and how words.csv came from it.
+sources:
+  hale1973nepal:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: jambu

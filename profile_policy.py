@@ -283,7 +283,14 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # into the house ɣ until the sources' inventories are checked.
         ("tagin-puroik", "ʁ"),
         # Ghatage's ċ occurs only in two OCR-garbled cells (Konkani pərvu:ċč); left for source review.
-        ("ghatage-western", "ċ")}
+        ("ghatage-western", "ċ"),
+        # Hale 1973 (Part IV: 12-32): in all thirteen lists a is a mid central and ā a low vowel, and
+        # length is marked apart from that, so the macron of ā cannot stand for it.
+        *((f"hale-{language}", vowel + ":") for vowel in ("a", "ā", "a̩", "ā̩") for language in (
+            "nepali", "gurung", "tamang", "thakali", "kham", "jirel", "sherpa", "sunwar", "khaling",
+            "newari", "chepang")),
+        # The same after an h, which these two profiles read together with the vowel before it
+        *(("hale-gurung", vowels) for vowels in ("aha:", "āhā:", "ahā̩:")), ("hale-kham", "aha:")}
 
 # Rules that break the policy in profiles that were approved with their source package. The package
 # pins the profile by checksum, so a change needs a new approval there.
@@ -345,6 +352,9 @@ OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e"
 # Pali e/o are long except before two consonants, and Turner writes them so (Pa. ē, ettha); the
 # profile has a rule for each group of consonants.
 OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
+
+# Hale 1973 (Part IV: 27): Khaling ū and ō are front rounded vowels; ō: stands in two words only.
+OVERRIDES["hale-khaling"] = {"ū": "ü", "ō": "ö", "ō:": "ȫ"}
 
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
