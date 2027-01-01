@@ -140,3 +140,23 @@ def test_generated_khowar_source_has_linked_and_unlinked_entries():
         assert sum(
             ":attestation:dialect:Kho:Kho-Bashir-place-" in key for key in keys
         ) > 10000
+
+
+def test_numbers_of_compounds_and_misprinted_numbers_do_not_reach_the_headword():
+    def numbers(form, text):
+        entry = khowar.Entry(form, 23, 10)
+        entry.lines = [text]
+        return khowar.turner_numbers(entry)
+
+    assert numbers("brik", "brik (vi) ‘to die’ [< Skt. (T10383)] bríu ‘dead’ [< Skt. (T10278)]") == ["10383"]
+    assert numbers("phyu", "phyu (n) ‘shoulder blade’ [< Skt. (T12839)]") == ["13839"]
+    assert numbers("huy", "huy (n) ‘a call to someone’ [< Skt. (T2468)]") == []
+    assert numbers("gal", "gal (n) ‘x’ [< Skt. (T12839)]") == ["12839"]
+
+    source = Path(__file__).parents[1] / "data/other/forms/20260725-bashir-khowar.csv"
+    with source.open(encoding="utf-8", newline="") as stream:
+        installed = {(row[2], row[1]) for row in csv.reader(stream)}
+    headwords = {form for form, _ in installed}
+    for (form, number), right in khowar.TURNER_CORRECTIONS.items():
+        assert form in headwords and (form, number) not in installed
+        assert not right or (form, right) in installed
