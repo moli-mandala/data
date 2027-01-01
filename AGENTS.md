@@ -59,7 +59,9 @@ by `make all`. The stages, for when you need to run one by hand:
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
    per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
-   build. Its committed `data/form-identities.csv` registry is
+   build. `cldf/etymology-files.csv` records the sidecars as this build read them: a link that one of them
+   has gained since may be missing in the tables until the next rebuild, and the tests allow for it
+   (`awaiting_rebuild` in `tests/compiled.py`). Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. After it,
    `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
