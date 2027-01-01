@@ -114,3 +114,10 @@ the 131 villages were visited for volume 1 too and keep the dialect of that volu
 - The browser database was not refreshed (gate 13).
 - Five more volumes of the series have a scan (2, 4, 10, 12 and 15). They follow as sources of their own. No scan was
   found of volumes 5–9, 11, 13 and 14.
+
+## Later changes
+
+With volume 15, later on the same day, three words got another origin: *udayam* 'morning' (030-1-34) is a loan of Sanskrit *udaya*
+'rising', CDIAL 1931, and no longer of *udāra*, 1944. *ṭēki* 'ray' is a loan of Tamil *tirukkai* (DEDR 3249), and *candava*
+'pomfret' one of *candraka* 'moon-shaped circle' (CDIAL 4662); both were left open at first. So 264 rows are loans, 226 of them from
+Turner's entries.
