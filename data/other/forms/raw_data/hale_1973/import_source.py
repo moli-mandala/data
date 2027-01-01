@@ -11,11 +11,18 @@ words.csv     a line for each word of the lists: the page, the word as printed, 
               tags and remarks; whether it is the stem of another word, or was given already elsewhere
               in the book with the same meaning
 left_out.csv  words of the book that are not taken over, with the reason
-links.csv     the words' origins: an entry of CDIAL with a word that shows it; for a loan the source
-              word and the language; or the words that a word is made of
+links.csv     the words' origins.  Kind: inherited (Target is an entry of CDIAL), borrowed (Target is
+              the source word, Lender the language, or the chain of languages) or made of (Target
+              names the words that it is made of).  Word is the word of a dictionary that shows the
+              origin, Source who says so: a dictionary's page, and the version of Claude that found
+              the link
 
 A word's key is ``section:number:language:place in the cell``, such as ``XII.B:6:Kham:1``.  A place
 with an n is a word that only a footnote has, one with an s the stem of a Newari word.
+
+The Target of a link is such a key, the key of another source (turner1931:…, platts1884:…), id: with
+an entry of CDIAL or a record of data/other/params, or the address (f_…) of a word that CDIAL cites.
+Those last ones have no place in the source file, so they stand in the etymology sidecar.
 """
 
 from __future__ import annotations
@@ -35,6 +42,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(ROOT)]
 
+from assign_form_ids import fingerprint, mint_id  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 STEM = "20270101-hale-1973"
@@ -44,8 +52,10 @@ INPUTS = ("cells.csv", "notes.csv", "words.csv", "left_out.csv", "links.csv")
 FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source",
     "Cognateset", "Etymology", "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key",
-    "Derivation_Parent_Keys", "Tags",
+    "Derivation_Parent_Keys", "Tags", "Link_Source",
 ]
+SIDECAR = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
+ELSEWHERE = ("id:", "f_", "turner1931:", "platts1884:")  # targets that are no words of this book
 AUDIT = ["Entry_Key", "Page", "Printed", "Status", "Link"]
 # The book's name of each language: Jambu's language, and the village of the list (pp. 12-32).  The
 # book does not say whose Nepali it gives, nor which village of Dolpa the Kaike list comes from.
@@ -86,27 +96,21 @@ def cite(item: dict) -> str:
 
 def describe(link: dict) -> str:
     """The audit's line for a link."""
-    doubt = "perhaps " * bool(link["Uncertain"])
-    if link["Derived_From"]:
-        return f"{doubt}made of {link['Derived_From'].replace(' ', ' and ')}"
-    if link["Lender"]:
-        source = f": {link['Borrowed_From']}, {link['Same_Word']}" if link["Borrowed_From"] else ""
-        return f"{doubt}borrowed from {link['Lender']}{source}"
-    return f"{doubt}{link['Parameter_ID']}: {link['Same_Word']}"
+    text = {"inherited": "", "borrowed": f"borrowed from {link['Lender'].replace(' ', ' from ')}: ", "made of": "made of "}[link["Kind"]]
+    return "perhaps " * bool(link["Uncertain"]) + text + link["Target"] + f" ({link['Word']})" * bool(link["Word"])
 
 
-def parents(link: dict) -> str:
-    """The words that a word is made of: keys of this book, or addresses such as id:13917."""
-    return "|".join(part if part.startswith("id:") else address(part) for part in link["Derived_From"].split())
+def target(name: str) -> str:
+    return name if name.startswith(ELSEWHERE) else address(name)
 
 
-def build() -> tuple[list[list[str]], list[dict]]:
+def build() -> tuple[list[list[str]], list[dict], list[dict]]:
     words, links = read("words.csv"), {item["Key"]: item for item in read("links.csv")}
     again: dict[str, list[dict]] = {}  # the further places of a word
     for item in words:
         if item["Same_As"]:
             again.setdefault(item["Same_As"], []).append(item)
-    rows, audit = [], []
+    rows, audit, sidecar = [], [], []
     for item in words:
         link = links.get(item["Key"])
         audit.append({
@@ -117,30 +121,50 @@ def build() -> tuple[list[list[str]], list[dict]]:
             continue
         language, village = LANGUAGES[item["Key"].split(":")[2]]
         tags = item["Tags"].split()
-        etymon = donor = made_of = ""
+        etymon = donor = made_of = source = ""
         if link:
-            etymon, donor, made_of = link["Parameter_ID"], link["Borrowed_From"], parents(link)
-            tags += ["loanword", f"loan:{link['Lender']}"] * bool(link["Lender"]) + ["uncertain"] * bool(link["Uncertain"])
+            source = link["Source"]
+            if link["Target"].startswith("f_"):
+                place = f"{STEM}-{len(rows)}"  # the address that a build gives to a new word in this line
+                sidecar.append({
+                    "Form_ID": mint_id(fingerprint({}, address(item["Key"])), place, set()), "Etymon_ID": link["Target"],
+                    "Kind": "borrowed", "Rank": "1", "Status": "uncertain" if link["Uncertain"] else "accepted",
+                    "Source": source, "Notes": f"the same word as {link['Word']}" if link["Word"] else "", "Pos": ""})
+                source = ""
+            elif link["Kind"] == "inherited":
+                etymon = link["Target"]
+            elif link["Kind"] == "borrowed":
+                donor = target(link["Target"]) if link["Target"] else ""
+            else:
+                made_of = "|".join(map(target, link["Target"].split()))
+            tags += ["loanword", *(f"loan:{name}" for name in link["Lender"].split())] * bool(link["Lender"])
+            tags += ["uncertain"] * bool(link["Uncertain"])
         if village:
             tags.append(dialect_tag(language, *village))
         rows.append([
             language, etymon, item["Form"], item["Meaning"], "", "", item["Remarks"],
             ";".join(cite(place) for place in [item, *again.get(item["Key"], [])]), "", "", address(item["Key"]),
-            address(item["Stem_Of"]) if item["Stem_Of"] else "", donor, made_of, " ".join(tags)])
+            address(item["Stem_Of"]) if item["Stem_Of"] else "", donor, made_of, " ".join(tags), source])
     audit += [{"Entry_Key": address(item["Key"]), "Page": item["Page"], "Printed": item["Printed"],
                "Status": f"left out: {item['Reason']}", "Link": ""} for item in read("left_out.csv")]
     if unknown := set(links) - {item["Key"] for item in words if not item["Same_As"]}:
-        raise ValueError(f"links to missing rows: {sorted(unknown)}")
-    return rows, audit
+        raise ValueError(f"links of missing rows: {sorted(unknown)}")
+    return rows, audit, sidecar
 
 
-def check(rows: list[list[str]], audit: list[dict]) -> None:
+def check(rows: list[list[str]], audit: list[dict], sidecar: list[dict]) -> None:
     keys = [row[10] for row in rows]
     if len(set(keys)) != len(keys) or len({item["Entry_Key"] for item in audit}) != len(audit):
         raise ValueError(f"repeated Entry_Key {[key for key, n in Counter(keys).items() if n > 1]}")
+    aside = {row[10] for line, row in enumerate(rows)
+             if mint_id(fingerprint({}, row[10]), f"{STEM}-{line}", set()) in {link["Form_ID"] for link in sidecar}}
+    if len(aside) != len(sidecar):
+        raise ValueError("a line of the sidecar names no row")
     for row in rows:
         if len(row) != len(FIELDS) or not all(row[i] for i in (0, 2, 3, 7, 10)):
             raise ValueError(f"incomplete row {row}")
+        if bool(row[15]) != any((row[1], row[12], row[13], "loanword" in row[14].split() and row[10] not in aside)):
+            raise ValueError(f"a link without its source, or a source without a link: {row}")
         if sum(map(bool, (row[1], row[11], row[12], row[13]))) > 1:
             raise ValueError(f"a word is inherited, borrowed, made of others or a stem (which takes the link of its main form): {row}")
         others = [other for other in [row[11], *row[13].split("|")] if other.startswith(SOURCE)]
@@ -166,8 +190,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Import Hale 1973, Part IV")
     parser.add_argument("--install", action="store_true", help="write the source file, the audit, the manifest and the sample")
     arguments = parser.parse_args()
-    rows, audit = build()
-    check(rows, audit)
+    rows, audit, sidecar = build()
+    check(rows, audit, sidecar)
     summary = {
         "source": SOURCE, "stem": STEM,
         "inputs": {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in INPUTS},
@@ -176,11 +200,13 @@ def main() -> None:
         "installed_rows": len(rows), "rows_by_language": dict(Counter(row[0] for row in rows)),
         "stem_rows": sum(bool(row[11]) for row in rows), "inherited_rows": sum(bool(row[1]) for row in rows),
         "made_of_others": sum(bool(row[13]) for row in rows),
-        "loans": sum("loanword" in row[14].split() for row in rows), "linked_loans": sum(bool(row[12]) for row in rows),
+        "loans": sum("loanword" in row[14].split() for row in rows),
+        "linked_loans": sum(bool(row[12]) for row in rows) + len(sidecar), "links_in_the_sidecar": len(sidecar),
         "uncertain_rows": sum("uncertain" in row[14].split() for row in rows), "sample_seed": SEED,
     }
     if arguments.install:
         write(ROOT / f"data/other/forms/{STEM}.csv", None, rows)
+        write(ROOT / f"data/other/forms/etymologies/{STEM}.csv", SIDECAR, ([item[name] for name in SIDECAR] for item in sidecar))
         write(HERE / "audit.csv", AUDIT, ([item[name] for name in AUDIT] for item in audit))
         chance, picked = random.Random(SEED), []
         for language, _ in LANGUAGES.values():  # five words of every language
