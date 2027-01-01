@@ -1751,6 +1751,27 @@ now words of their own. In both files the origins are read from a table by the i
 not in a sidecar; only the 57 older links of the Wadiyari sidecar stay where they were. See the
 [review](source_checklists/20270101-sindh-second-batch.md).
 
+### Five books in Sindhi on the speech of Sindh and Balochistan (1 January 2027)
+
+These books describe Jatki, the Sindhi of Sibi and ten neighbouring varieties, and the words of Sindh's coast, in
+Sindhi. They were added for the same comparison with Kholosi, 6,307 rows in all. Four were typed from page images and
+read twice; the thesis of 2012 is typed text. Words and meanings only, because the books are in copyright. The importers
+share `sindhi_books_2027/sindhi_books.py`.
+
+| Package | Source | Languages | Rows |
+|---|---|---|---:|
+| `thalho_coast_2014` | Thalho 2014, *Akhar Paṭī* | Sindhi of the coast, Jatki, Kachchhi | 2,417 |
+| `brohi_sibi_1992` | Brohi 1992, *Sibī jī Bolī* | Sindhi (Firaki, Jaghdali and others), Dhatki, Lasi, Kachchhi, Khetrani, Zadjali (the Jadgali of Makran) | 1,477 |
+| `baloch_jatki_2003` | Baloch and Mirjat 2003, *Jatkī Bolī* | Jatki of Sindh | 1,391 |
+| `brohi_balochistan_2012` | Brohi 2012, *Study of Sindhi Language and Literature in Balochistan* | the same six languages as the book of 1992, in twelve varieties side by side | 708 |
+| `junejo_lari_2008` | Junejo 2008, *Lāṛī aĩ Kachchhī* | Kachchhi, Sindhi (Lari, Utradi, Vicholi), Lasi, Dhatki | 314 |
+
+The books give no origins. `links.csv` in each package holds those assigned here, each with the word of Turner's
+*Comparative Dictionary* that shows it: 3,386 words are inherited, 757 are loans, mostly from Arabic, Persian and Balochi,
+and 1,784 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it.
+A correction belongs in `links.csv`, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
+forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on
