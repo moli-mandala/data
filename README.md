@@ -1562,6 +1562,18 @@ remain marked native-script attestations. Printed phonetic alternatives produce
 68 variant links; no ancestry is inferred. See the source checklist review for
 coverage, exclusions, audit decisions and validation status.
 
+### Kholosi from seven sources (31 December 2026)
+
+`data/other/forms/20220913-kholosi.csv` has one row for each word of Kholosi, the Indo-Aryan language of two villages in
+southern Iran: 657 words with 183 variants, and 217 Persian, Larestani, Arabic, English, Balochi and Turkish words
+that they were borrowed from. It replaces 1,135 rows that held each line of the *Kholosi Dictionary* and its fieldwork
+files as a word, and adds the *Kholosi Living Dictionary*, Nourzaei's glossed stories and her chapter of 2024, the words quoted from
+Anonby and Mohebbi Bahmani's first description, Arora's numerals in Chan's collection and the article in the
+*Encyclopædia Iranica*. Sentences are examples under the words they show, and the old addresses redirect. 560 of the
+words have an origin; `Origin_By` in `words.csv` says whether the dictionary names it or Claude proposes it.
+Regenerate with `make ingest SOURCE=20220913-kholosi`. See the
+[package notes](data/other/forms/raw_data/kholosi_2026/README.md).
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on
