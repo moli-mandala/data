@@ -1078,6 +1078,27 @@ CORE_REVIEW_FILES = {
     },
 }
 
+CORE_REVIEW_FILES["20270101-gandhari-by-meaning"] = {
+    "importers": ["data/other/forms/raw_data/gandhari_by_meaning.py"],
+    "audits": ["data/other/forms/raw_data/20260805-gandhari-org-audit.csv",
+               "data/other/forms/raw_data/20270101-gandhari-by-meaning-choices.csv",
+               "data/other/forms/raw_data/20270101-gandhari-by-meaning-sample.csv"],
+    "tests": ["tests/test_gandhari_by_meaning.py", "tests/test_source_checklists.py"],
+    "profiles": ["conversion/gandhari.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+# Named here, because a file name of the second list would otherwise count for this one too.
+CORE_REVIEW_FILES["20260805-gandhari-org"] = {
+    "importers": ["data/other/forms/raw_data/gandhari_org.py"],
+    "audits": ["data/other/forms/raw_data/20260805-gandhari-org-audit.csv"],
+    "tests": ["tests/test_gandhari_org.py", "tests/test_source_checklists.py"],
+    "profiles": ["conversion/gandhari.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
     "importers": ["data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py",
                   "data/other/forms/raw_data/grierson_kashmiri_1932/parse.py",
@@ -2321,6 +2342,19 @@ UNIT_REVIEW_NOTES = {
             "(relative pronoun yavaṁta), `/languages/Dhp`, `/references/gandhari`, and "
             "`/concepts/2960`"
         ),
+    },
+    "20270101-gandhari-by-meaning": {
+        "exclusions": (
+            "of the 1,210 articles without a single exact match that have their word or verb in the CDIAL, 153 "
+            "stay out, each with its reason in the table of choices: compounds, names, prefixed words, "
+            "doubtful meanings, and words that Turner lacks"
+        ),
+        "unresolved": (
+            "3,085 other articles of the snapshot have no word of their own in the CDIAL, mostly compounds, names and prefixed verbs; "
+            "source-site reuse terms were not stated"
+        ),
+        "transcription": "`conversion/gandhari.txt`, as for 20260805-gandhari-org",
+        "representative": "CDIAL 5228 (jivha 'tongue'), 6523 (deva 'god') and 5766 (tanu 'own')",
     },
     "20230521-rajasthani": {
         "exclusions": (

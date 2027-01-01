@@ -413,6 +413,15 @@ for these records. Declined/conjugated forms and corpus attestations are retaine
 intentionally excluded from Jambu's Notes/reference display. Reuse terms were not stated on the
 source site when the snapshot was taken.
 
+The importer compares spellings only, so it leaves out homonyms, every word with Sanskrit *e* or *o*
+(Turner writes ē and ō), and words that he has under another form, such as *gauḥ* under *gṓ*.
+`data/other/forms/raw_data/gandhari_by_meaning.py` adds 1,057 of them from the same snapshot in
+`data/other/forms/20270101-gandhari-by-meaning.csv`. The table
+`data/other/forms/raw_data/20270101-gandhari-by-meaning-choices.csv` names the CDIAL entry of each,
+chosen by meaning, and the Pali or Gandhari word that Turner cites there himself (665 words);
+153 more articles stay out, each with the reason. Participles, gerundives, passives and causatives
+stand under their verb, as in Turner.
+
 #### Kullui dictionary
 
 `data/other/forms/raw_data/kullui_org.py` snapshots the public JSON API used by

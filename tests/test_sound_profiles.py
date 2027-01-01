@@ -73,7 +73,7 @@ CHECKED_PROFILE_FILES = {
                 ("20260825-hultman-kalkoti.csv", {"Kalk"})],
     "drasi": ["20260725-drasi.csv"],
     "yoshioka": ["20260726-yoshioka-eastern-burushaski.csv"],
-    "gandhari": ["20260805-gandhari-org.csv"],
+    "gandhari": ["20260805-gandhari-org.csv", "20270101-gandhari-by-meaning.csv"],
     "kullui": ["20260813-kullui-org.csv"],
     "toda": ["20260813-bhaskararao-toda.csv"],
     "rabha": ["20260813-rabha.csv"],
