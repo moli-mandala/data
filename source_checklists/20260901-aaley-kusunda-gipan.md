@@ -24,7 +24,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/aaley_kusunda_gipan_2021/20260901-aaley-kusunda-gipan-audit.csv, data/other/forms/raw_data/aaley_kusunda_gipan_2021/manifest.json, data/other/forms/raw_data/aaley_kusunda_gipan_2021/README.md, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_aaley_kusunda_gipan.py, tests/test_sound_profiles.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_aaley_kusunda_gipan.py, tests/test_kusunda_links_2026.py, tests/test_sound_profiles.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
@@ -33,8 +33,8 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 - Counts: 161 installed records; 161 compiled citation attestations.
 - Exclusions: one exact repeated five row is audit-only; lesson sentences, exercises and repeated pedagogical vocabulary are not additional glossary entries.
-- Unresolved cases: zero unresolved cells; source Nepali spelling errors remain visible in the audit and are translated without silently rewriting the source.
-- Transcription: raw Preeti glyphs and checked Unicode Devanagari are both frozen; Native preserves the print, and Form is explicitly graphemic romanization using the book's six-vowel chart (अ = schwa, आ = a), not narrow IPA.
+- Unresolved cases: zero unresolved cells; source Nepali spelling errors remain visible in the audit and are translated without silently rewriting the source. Four Nepali glosses with two senses are read by the other Kusunda sources (importer: ENGLISH).
+- Transcription: raw Preeti glyphs and checked Unicode Devanagari are both frozen; Native preserves the print, and Form is explicitly graphemic romanization using the book's six-vowel chart (अ = schwa, आ = a), not narrow IPA; ङ stands without a virama before a consonant and has no vowel there.
 - Validation: PDF SHA/page/table census, 160-row/162-variant audit and 161-form install counts, 20 rendered-page samples, translations, duplicate policy, profile, citations and compiled survival are guarded by tests/test_aaley_kusunda_gipan.py.
 - Representative app entries: mango with Native Devanagari, the wound and king slash variants, the repeated five row, and sampled entries from all three glossary pages.
 

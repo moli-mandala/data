@@ -404,7 +404,8 @@ def test_campbell_links_lead_to_munda_etyma_and_to_entries_of_turner():
 @pytest.mark.parametrize("stem", LOANS)
 def test_loans_lead_to_turner_or_to_a_word_of_the_lending_language(stem):
     installed, key_of = {row[10]: row for row in rows(stem)}, {i: key for key, i in compiled.form_ids().items()}
-    donors = {row[0]: row for row in plain_rows("data/other/params/20261231-munda-loan-donors.csv")}
+    donors = {row[0]: row for name in ("20261231-munda-loan-donors", "20260901-nihali-provisional")
+              for row in plain_rows(f"data/other/params/{name}.csv")}
     links = table(f"data/other/forms/etymologies/{stem}.csv")
     assert max(Counter(link["Form_ID"] for link in links).values()) == 1  # Munda or borrowed, not both
     loans = [link for link in links if link["Kind"] == "borrowed"]

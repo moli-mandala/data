@@ -70,6 +70,28 @@ def test_native_spelling_romanization_and_translation_are_preserved():
     assert all(unicodedata.normalize("NFC", value) == value for row in by_key.values() for value in row)
 
 
+def test_nasal_letter_before_a_consonant_has_no_vowel():
+    # The book writes ङ without a virama: इङगाउ is iṅgau ‘night’, not *iṅəgau.
+    by_key = {row[10]: row for row in rows(INSTALLED)}
+    for place, form in [("p48:c1:r12", "iṅgau"), ("p49:c1:r36", "paṅjaṅ"), ("p49:c2:r01", "peṅgyu")]:
+        assert by_key[f"{SOURCE_KEY}:{place}:v01"][2] == form
+    # A word of one consonant keeps its vowel: ज ‘fire’.
+    assert by_key[f"{SOURCE_KEY}:p49:c1:r05:v01"][2:5] == ["jə", "fire", "ज"]
+
+
+def test_ambiguous_nepali_glosses_are_read_by_the_other_kusunda_sources():
+    # Each of these Nepali words has two senses, and Watters or Aaley & Bodt show which one is meant.
+    by_key = {row[10]: row for row in rows(INSTALLED)}
+    for place, nepali, gloss in [
+        ("p48:c1:r20", "क्पाल", "hair (of the head)"),  # not ‘forehead’
+        ("p48:c2:r12", "साज", "sāj tree (Terminalia tomentosa)"),  # not ‘instrument’
+        ("p49:c1:r01", "कक्कड", "tobacco"),  # not ‘cucumber’
+        ("p49:c1:r23", "को", "who"),  # not ‘of’
+    ]:
+        row = by_key[f"{SOURCE_KEY}:{place}:v01"]
+        assert row[3] == gloss and f"Nepali gloss: {nepali};" in row[6]
+
+
 def test_profile_covers_every_romanized_form():
     tokenizer = Tokenizer(str(ROOT / "conversion/kusunda-gipan.txt"))
     converted = []

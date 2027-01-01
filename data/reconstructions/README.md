@@ -142,7 +142,7 @@ Burushaski has no known relative, so only its own dialects can be compared: Hunz
 
 How far this carries:
 
-- 762 of 860 Hunza words are exactly as the laws predict (89%), 393 of 475 from Nager (83%) and 728 of 877 from Yasin (83%). But the laws were found on these same words, and with only two sides to compare this says little. In 370 sets all dialects have the same word, so the form is just that word.
+- 762 of 860 Hunza words are exactly as the laws predict (89%), 393 of 475 from Nager (83%) and 729 of 877 from Yasin (83%). But the laws were found on these same words, and with only two sides to compare this says little. In 370 sets all dialects have the same word, so the form is just that word.
 - The fair test: from the Hunza or Nager word alone, the laws allow about four Yasin words on average, and in half of the sets one or two. The real one is among them in 67% of 916 sets. In 46% the two words are equal anyway. A word from a random other set fits in 0.02%.
 - Berger worked out the older sounds himself (*Beiträge zur historischen Laut- und Formenlehre des Burushaski*, 2008). That book is not online and was not available, so some of these laws and forms may be there already, or may differ.
 

@@ -5618,7 +5618,7 @@
       "row_widths": {
         "15": 1707
       },
-      "source_grammar_evidence_rows": 793,
+      "source_grammar_evidence_rows": 729,
       "source_key_counts": {
         "mundlay1996": 1707,
         "nihali-database2026": 1707
@@ -5670,7 +5670,7 @@
       "row_widths": {
         "15": 1783
       },
-      "source_grammar_evidence_rows": 1405,
+      "source_grammar_evidence_rows": 1266,
       "source_key_counts": {
         "nagaraja2014": 1783,
         "nihali-database2026": 1783
@@ -5725,7 +5725,7 @@
       "row_widths": {
         "15": 407
       },
-      "source_grammar_evidence_rows": 173,
+      "source_grammar_evidence_rows": 156,
       "source_key_counts": {
         "bhattacharya1957": 407,
         "nihali-database2026": 407
@@ -5778,7 +5778,7 @@
       "row_widths": {
         "15": 190
       },
-      "source_grammar_evidence_rows": 23,
+      "source_grammar_evidence_rows": 20,
       "source_key_counts": {
         "konow1906": 190,
         "nihali-database2026": 190
@@ -9083,7 +9083,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 517,
       "compiled_rows": 662,
-      "entry_key_count": 662,
+      "entry_key_count": 451,
       "id": "20260901-aaley-bodt-kusunda",
       "importers": [
         "data/other/forms/raw_data/aaley_bodt_kusunda_2020/import_kusunda.py"
@@ -9096,23 +9096,24 @@
         "conversion/kusunda-aaley-bodt.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 662,
+      "row_count": 451,
       "row_widths": {
-        "15": 662
+        "15": 451
       },
-      "source_grammar_evidence_rows": 517,
+      "source_grammar_evidence_rows": 347,
       "source_key_counts": {
-        "aaley-bodt2020kusunda": 662
+        "aaley-bodt2020kusunda": 451
       },
       "source_keys": [
         "aaley-bodt2020kusunda"
       ],
       "tests": [
         "tests/test_aaley_bodt_kusunda.py",
+        "tests/test_kusunda_links_2026.py",
         "tests/test_sound_profiles.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 662,
+      "unique_entry_key_count": 451,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -9157,6 +9158,7 @@
       ],
       "tests": [
         "tests/test_aaley_kusunda_gipan.py",
+        "tests/test_kusunda_links_2026.py",
         "tests/test_sound_profiles.py",
         "tests/test_source_checklists.py"
       ],
@@ -9205,6 +9207,7 @@
       ],
       "tests": [
         "tests/test_watters_kusunda.py",
+        "tests/test_kusunda_links_2026.py",
         "tests/test_sound_profiles.py",
         "tests/test_source_checklists.py"
       ],

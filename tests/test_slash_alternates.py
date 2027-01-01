@@ -54,7 +54,7 @@ def test_only_declared_sources_split_slashes():
                 if block.get("forms", {}).get("slash_alternates")}
     declared |= {key for key, block in meta.sources.items()
                  if block.get("forms", {}).get("slash_alternates")}
-    assert declared == {"20260725-ssnp", "nured"}
+    assert declared == {"20260725-ssnp", "nured", "bhattacharya1957", "mundlay1996", "nagaraja2014"}
 
 
 def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):

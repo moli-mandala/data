@@ -36,6 +36,7 @@ def test_only_geographically_undefined_languages_lack_coordinates():
         "Kassite",  # Zoller comparison; no defensible point in the pinned registry.
         "PBr", "TurkicUnspec", "PSTDr", "PSD1", "PSD2", "PCDr", "PKMDr", "PNDr",
         "PKher", "PreMu",  # reconstructed Munda stages.
+        "PKus",  # Aaley and Bodt's ground forms of Kusunda.
         "Paniya", "Saurashtra", "Kurmali",  # Census source lacks precise site coordinates.
         "Sadri", "MalPaharia", "Sanori", "Bilaspuri", "Wagdi",  # Survey localities recorded; exact coordinates not asserted.
         "Pattapu",  # Lindgren supplies no defensible Pattapu locality point.
