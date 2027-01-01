@@ -1,4 +1,4 @@
-"""The Munda sources installed on 2026-12-31: rebuilds, registration, links and regressions.
+"""The Munda sources installed on 2026-12-31 and 2027-01-01: rebuilds, registration, links and regressions.
 
 One file for the batch, because its importers share ``raw_data/munda_batch_2026/common.py``.
 """
@@ -50,11 +50,12 @@ PACKAGES = {
     "campbell_santali_1899": {"20261231-campbell-santali": (19497, 24198)},
     "bhaduri_mundari_1931": {"20261231-bhaduri-mundari": (6140, 6691)},
     "burrows_ho_1915": {"20261231-burrows-ho": (1860, 1904)},
+    "ramamurti_sora_1938": {"20270101-ramamurti-sora": (10686, 12809)},  # test_ramamurti_sora_1938.py has more
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
-# Loans in the 19 lists other than the books of Campbell, Bhaduri and Burrows: (words with an entry in Turner,
-# words without one).
+# Loans in the 19 lists other than the books of Campbell, Bhaduri, Burrows and Ramamurti: (words with an entry in
+# Turner, words without one).
 LOANS = {
     "20261231-donegan-stampe-sora": (186, 32),
     "20261231-donegan-stampe-gutob": (341, 17),
@@ -206,7 +207,7 @@ def test_a_repeated_word_cites_both_places():
 
 def test_links_rest_on_what_the_sources_say():
     links = table(BATCH / "links.tsv", delimiter="\t")
-    assert Counter(item["Route"] for item in links) == {"rau": 245, "munda1968": 89, "pinnow": 37}
+    assert Counter(item["Route"] for item in links) == {"rau": 354, "munda1968": 89, "pinnow": 37}
     installed = {row[10]: row for stem in STEMS for row in rows(stem)}
     linked = {item["Entry_Key"]: item["Parameter_ID"] for item in links}
     assert len(linked) == len(links)
@@ -216,7 +217,7 @@ def test_links_rest_on_what_the_sources_say():
 
     # Rau's table: one line for each etymon, in the order of data/munda/params.csv.
     sigla = {"kh": "PKED", "gu": "DSGU", "ko": "DSKO", "ju": "DSJU", "re": "DSRE", "sa": ("CSED", "CDSE"),
-             "mu": "BMED"}
+             "mu": "BMED", "so": "RSED"}
     rau = {f"m{int(item['ID'][2:])}": item for item in table("data/munda/rau_2019.csv")}
     pinnow = {(item["Pinnow_Set"].replace(" ", ""), item["Parameter_ID"])
               for item in table("data/other/forms/raw_data/20260828-pinnow-munda-audit.csv")}
@@ -240,14 +241,16 @@ def test_links_rest_on_what_the_sources_say():
 
 def test_a_linked_word_replaces_the_excerpt_that_jambu_had():
     excerpts = {(row[0], row[1]) for row in plain_rows("data/munda/forms.csv")
-                if row[7].split("[")[0] in {"PKED", "DSGU", "DSKO", "DSJU", "DSRE", "CSED", "CDSE", "BMED"}}
+                if row[7].split("[")[0] in {"PKED", "DSGU", "DSKO", "DSJU", "DSRE", "CSED", "CDSE", "BMED"}
+                or row[0] == "so" and row[7].startswith("RSED[")}
     linked = {(row[0], row[1]) for stem in STEMS for row in rows(stem) if row[1] and row[0] != "Turi"}
     assert not excerpts & linked
-    # 14 citations have no entry of their own in the full sources, could be either of two, or are loans there.
-    # Mundari rimil 'cloud' is cited for two etyma, and its entry has the other one.
+    # 15 citations have no entry of their own in the full sources, could be either of two, or are loans there.
+    # Mundari rimil 'cloud' and Sora bəru: 'hill, forest' are cited for two etyma, and the entry of each has the
+    # other one.
     assert excerpts == {("kh", "m10"), ("kh", "m13"), ("kh", "m76"), ("kh", "m93"), ("kh", "m115"),
                         ("gu", "m115"), ("ko", "m66"), ("ju", "m91"), ("sa", "m85"), ("sa", "m97"),
-                        ("mu", "m34"), ("mu", "m53"), ("mu", "m68"), ("mu", "m85")}
+                        ("mu", "m34"), ("mu", "m53"), ("mu", "m68"), ("mu", "m85"), ("so", "m115")}
 
 
 def test_a_replaced_excerpt_sends_its_old_address_to_the_full_entry():
@@ -256,13 +259,13 @@ def test_a_replaced_excerpt_sends_its_old_address_to_the_full_entry():
     path = ROOT / "data/other/form_aliases/20261231-munda.csv"
     with path.open(encoding="utf-8", newline="") as handle:
         redirects = list(csv.DictReader(handle))
-    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 211
+    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 320
     previous = [{"Form_ID": row["Retired_Form_ID"], "Source_Key": ""} for row in redirects]
     # ``entry`` finds every target among the installed rows.
     current = [{"Form_ID": f"new {key}", "Source_Key": entry(key)[10], "Status": "active"}
                for key in {row["Target_Source_Key"] for row in redirects}]
     aliases = {"m1-6": "f_nl2t3fdcwfkls"}
-    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 211
+    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 320
     assert aliases["f_nl2t3fdcwfkls"] == aliases["m1-6"] == "new peterson2009-kharia:p041.05"
     # The broken pieces of "jhelo(g, b, m)" all lead to the one entry.
     assert Counter(aliases.values())["new peterson2009-kharia:p092.16"] == 3

@@ -117,7 +117,7 @@ def test_words_that_rau_puts_in_parentheses_are_uncertain():
     linked = {link["Form_ID"] for link in links}
     registered = [row for row in compiled._read("data/form-identities.csv") if row["Form_ID"] in linked]
     original = {row["Form_ID"]: row["Original"] for row in registered}
-    assert len(links) == len(original) == 42
+    assert len(links) == len(original) == 36
     for link in links:
         assert re.fullmatch(r"\(.+\)", original[link["Form_ID"]])
         assert link["Notes"].startswith("Rau puts the word in parentheses")
@@ -125,6 +125,6 @@ def test_words_that_rau_puts_in_parentheses_are_uncertain():
     found = SidecarResolver(registered)
     assert {found.path_for(word) for word in linked} <= {MUNDA_SIDECAR, None}
     assert Counter((link["Kind"], link["Status"]) for link in links) == {
-        ("reflex", "uncertain"): 39, ("borrowed", "accepted"): 3}
+        ("reflex", "uncertain"): 33, ("borrowed", "accepted"): 3}
     # sa nãwã, mu nawã and ho nama 'new' < náva
     assert {link["Etymon_ID"] for link in links if link["Kind"] == "borrowed"} == {"6983"}
