@@ -6,7 +6,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 
 | file | what |
 |---|---|
-| `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
+| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Punjabi, Lahnda, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese and Odia: the laws in their order, then the recurring exceptions |
 | `indo-iranian.laws` | Proto-Indo-Iranian to Old Indo-Aryan and to Proto-Iranian. A noun is compared in the nominative, and a root in the form that the books have chosen |
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
@@ -15,6 +15,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 | `bodo-garo.laws` | Proto-Bodo-Garo to Garo, A'tong, Koch, Rabha and Kokborok, by the word lists of 53 villages |
 | `burushaski.laws` | Proto-Burushaski to the dialects of Hunza, Nager and Yasin, tested on the words of Berger's dictionary (1998) |
 | `exceptions.csv` | reasons for single words |
+| `old-forms.csv` | the old form that a single word continues, where the headword is another one |
 
 The old words are the headwords of the entries. All Proto-Burushaski ones, many of the Proto-Munda ones and some of the
 Proto-Dravidian ones are Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so
@@ -56,6 +57,9 @@ is a remark.
 - Properties: `V[long]`, `C[-asp]`, `T[voiced]`, `V[nasal]`, `V[acc]`, also after the arrow: `T1 > T1[voiced]`.
 - `{t d} > {ṭ ḍ}` pairs the members in order. A number names a sound: `C1 C1 > C1` makes a double consonant single.
 - `rtl:` before a line runs it from the end of the word to its beginning, `repeat:` until nothing changes.
+
+The line `? never` in place of a reason says that no word can fail to follow the law, because it only changes the
+notation, such as the one that stops writing the stress. The page then never gives it as the reason for an exception.
 
 After `%irregular` come changes that some words show and others do not. They never apply by themselves. The page
 tries them only on a word that does not come out right. Their fields are name, languages, kind, reference and
@@ -126,6 +130,21 @@ page looks for the smallest account by itself: one or two laws that it breaks, o
 | `By`, `Date` | who gave it, and when. `Claude` marks a suggestion that nobody has judged yet |
 
 A word that turns out to be a loan is better marked as one in the dictionary itself: loans are not tested.
+
+## Old forms of single words
+
+A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. What descends from another form is
+tested from that one. Mostly the site finds it by itself from the ending of the later word: Hindi *calnā* from *calanaka-*,
+Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle *naṣṭa-* beside
+*náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word is tested from this
+form and no other.
+
+| column | what |
+|---|---|
+| `Form_ID` | the later word, as in `cldf/forms.csv` |
+| `Old_Form` | the old form that it continues, spelled like the headwords of the tables. A modern word with an old *-ka-* gets its form with it: *naṣṭaka* for Lahnda *naṭṭʰā* |
+| `Name` | what it is: `past participle`, `gerund`, `passive`, `verbal noun of the causative` |
+| `By`, `Date` | as in `exceptions.csv` |
 
 ## Trying a change
 
