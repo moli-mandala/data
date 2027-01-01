@@ -164,11 +164,11 @@ The third one, with 10,425 more origins:
   5000 lose theirs, which is made for Tamil, Malayalam and Kannada, because *gollam* 'deep pit' and *molalu*
   'piles' now stand below them too. Malayalam *cēra* 'close, over against' goes from the concept SHUT to NEAR.
   The texts, the addresses and the words of all other sources are the same.
-- **Test suite** on the tables of a build: 4,766 tests pass, 30 are skipped and one fails. That one counts the
-  Burushaski words that Turner compares (`tests/test_burushaski_comparisons.py`). It failed on main's own build
-  as well, and data PR 89, merged since, repairs it. After this run eight words changed, to agree with data
-  PRs 87 and 95, and the importer learned the heads of the branches. The 38 test files that can notice that ran
-  again on the final build: 710 tests pass, and only the one of Burushaski fails.
+- **Test suite** on the tables of the first of these builds: 4,766 tests pass, 30 are skipped and one fails.
+  That one counts the Burushaski words that Turner compares (`tests/test_burushaski_comparisons.py`). It
+  failed on main's own build as well, and data PR 89, merged since, repairs it. After this run 18 words
+  changed, most of them to agree with data PRs 87, 95 and 98, and the importer learned the heads of the
+  branches. The 40 test files that can notice that ran again on the last build: all 781 tests pass.
 - **On the committed tables**, which lack the new links until the next rebuild, 410 tests in 24 files pass.
 - **Together with other pull requests.** A trial build with data PRs 84, 87, 90 and 94 has every row and link
   too, and this source's tests pass on it.
