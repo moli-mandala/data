@@ -64,13 +64,13 @@ LOANS = {
     "20261231-gutob-living": (718, 69),
     "20261231-gta-living": (387, 63),
     "20261231-remo-living": (31, 2),
-    "20261231-ho-living": (245, 118),
+    "20261231-ho-living": (245, 117),
     "20261231-sora-living": (24, 7),
     "20261231-santali-living": (51, 4),
     "20261231-korku-living": (13, 2),
-    "20261231-peterson-kharia": (1240, 302),
+    "20261231-peterson-kharia": (1239, 302),
     "20261231-kobayashi-kherwarian": (560, 124),
-    "20261231-orissa-munda": (382, 50),
+    "20261231-orissa-munda": (381, 49),
     "20261231-nagaraja-korku": (436, 95),
     "20261231-mahapatra-gta": (50, 3),
     "20261231-minegishi-santali": (200, 46),
@@ -108,6 +108,17 @@ def table(path, **options):
 def plain_rows(path):
     with (ROOT / path).open(encoding="utf-8", newline="") as stream:
         return list(csv.reader(stream))
+
+
+@cache
+def linked_later():
+    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py."""
+    return {row["Form_ID"] for row in table("data/other/forms/raw_data/shared_origins_2027/words.csv")}
+
+
+def links_of(stem):
+    """A source's link file, without the words that were linked later."""
+    return [link for link in table(f"data/other/forms/etymologies/{stem}.csv") if link["Form_ID"] not in linked_later()]
 
 
 @cache
@@ -383,10 +394,10 @@ def test_campbell_links_lead_to_munda_etyma_and_to_entries_of_turner():
     installed = {row[10].removeprefix(book): row for row in rows(stem)}
     # The ID of a new word follows from its Entry_Key and its place in the file.
     key_of = {mint_id(fingerprint({}, book + key), f"{stem}-{i}", set()): key for i, key in enumerate(installed)}
-    links = table(f"data/other/forms/etymologies/{stem}.csv")
+    links = links_of(stem)
     etymon = {key_of[link["Form_ID"]]: link["Etymon_ID"] for link in links}
     assert len(etymon) == len(links)
-    assert Counter(link["Kind"] for link in links) == {"reflex": 580, "borrowed": 1801}
+    assert Counter(link["Kind"] for link in links) == {"reflex": 579, "borrowed": 1801}
     assert {(link["Rank"], link["Status"]) for link in links} == {("1", "accepted")}
     # A linked word has no other parent; its variants and derivatives follow it.
     assert not [key for key in etymon if any(installed[key][i] for i in (1, 8, 11, 12, 13))]
@@ -445,7 +456,7 @@ def test_bhaduri_links_lead_to_munda_etyma_to_turner_and_to_source_words():
     stem, book = "20261231-bhaduri-mundari", "bhaduri1931mundari:"
     installed = {row[10].removeprefix(book): row for row in rows(stem)}
     key_of = {mint_id(fingerprint({}, book + key), f"{stem}-{i}", set()): key for i, key in enumerate(installed)}
-    links = table(f"data/other/forms/etymologies/{stem}.csv")
+    links = links_of(stem)
     etymon = {key_of[link["Form_ID"]]: link for link in links if link["Rank"] == "1"}
     # A linked word has no other parent; its variants and derivatives follow it.
     assert not [key for key in etymon if any(installed[key][i] for i in (1, 8, 11, 12, 13))]
@@ -581,7 +592,7 @@ def test_loans_lead_to_turner_or_to_a_word_of_the_lending_language(stem):
     installed, key_of = {row[10]: row for row in rows(stem)}, {i: key for key, i in compiled.form_ids().items()}
     donors = {row[0]: row for name in ("20261231-munda-loan-donors", "20260901-nihali-provisional")
               for row in plain_rows(f"data/other/params/{name}.csv")}
-    links = table(f"data/other/forms/etymologies/{stem}.csv")
+    links = links_of(stem)
     assert max(Counter(link["Form_ID"] for link in links).values()) == 1  # Munda or borrowed, not both
     loans = [link for link in links if link["Kind"] == "borrowed"]
     turner = [link for link in loans if link["Source"].startswith("CDIAL[")]
