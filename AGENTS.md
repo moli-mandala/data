@@ -55,16 +55,16 @@ by `make all`. The stages, for when you need to run one by hand:
    `cldf/forms.csv`, then **delete `parameters.csv`**. Applies the section-restructure, borrowed
    forms, and merges.
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
-   rewrite graph references, preserve old IDs in `cldf/form-id-aliases.csv`, and apply the curated
+   rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
    per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
    build. Its committed `data/form-identities.csv` registry is
    identity state: do not regenerate or discard it during a re-ingestion. Rich importers' immutable
-   `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. GitHub refuses files
-   over 100 MB, so that table is not committed (`form_source_keys.py` makes it from the registry for the
-   tests), and a new dictionary file adds no positions to the alias table. Look up a word by its
-   `Entry_Key` in the registry, as `tests/compiled.py` does, not through these two tables.
+   `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. After it,
+   `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
+   permanent ID) from the registry. GitHub refuses files over
+   100 MB, so neither is committed; `conftest.py` makes them for the tests.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
    heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.

@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 1896
-- Compiled rows carrying this unit's citation keys: 1897
+- Compiled rows carrying this unit's citation keys: 1903
 - Input rows with checked grammatical evidence: 1887
 - Compiled rows with canonical grammatical tags: 1888
 - Source keys: DSJU
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1896 installed records; 1897 compiled citation attestations.
+- Counts: 1896 installed records; 1903 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/mla-juang.txt`.
