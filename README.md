@@ -1930,8 +1930,8 @@ meaning, and the complete articles are entry texts. The letters S, P, A, T, E an
 tags.
 
 12,333 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
-borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,265 rows name the word of
-this dictionary that they are formed from, and 25,941 are other forms of another word. 17,673 have no link, among
+borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,316 rows name the word of
+this dictionary that they are formed from, and 25,959 are other forms of another word. 17,604 have no link, among
 them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks.
 
 Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the

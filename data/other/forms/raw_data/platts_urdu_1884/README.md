@@ -60,8 +60,8 @@ compound in it. The importer stops if a table names a word or a text that it doe
 | `letter_corrections.csv` | 145 | language letters: 83 that the book leaves out, and 62 that are wrong |
 | `meanings_by_hand.csv` | 281 | short meanings written by hand |
 | `homonyms_by_hand.csv` | 304 | which of several words of one spelling a reference means |
-| `same_word_by_hand.csv` | 465 | whether two words that the book calls equal are one word (`yes`) or two synonyms (`no`) |
-| `sources_by_hand.csv` | 1,611 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
+| `same_word_by_hand.csv` | 464 | whether two words that the book calls equal are one word (`yes`) or two synonyms (`no`) |
+| `sources_by_hand.csv` | 1,680 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
 | `sources_by_form.csv` | 3,745 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
 | `links_by_hand.csv` | 2,398 | links to CDIAL and to Persian and Arabic words; 91 lines name only the language that a loan comes from, and 113 say that a word has no link |
 | `link_notes.csv` | 2 | status, source and note of single links in the sidecar |
@@ -85,8 +85,9 @@ DSAL lists 56,282 entries. Two of them hold further headwords in their text, thr
   with the note "= X". A spelling that Jambu writes like the first one has no row. A noun or adjective that the book
   equates with a verb (*rokan* "(i.q. *roknā*)") is formed from the verb and no second form of it.
 - **Braces.** Where the book joins headwords with a brace, DSAL repeats the article for each of them. Each has its
-  row, and the first one the article text. Compounds hang on the headword that they contain. Where the article refers
-  to several words, each headword takes the one that it resembles most.
+  row, and the first one the article text. The others are variants of the first if they are forms of one word; an
+  arabicized word is a variant of its Persian form (*zīj* of *zīć*). Compounds hang on the headword that they
+  contain. Where the article refers to several words, each headword takes the one that it resembles most.
 - **Compounds.** A compound printed in two articles, or that is a headword too, has one row (1,667 cases). The book
   shortens second forms (*pāṅw ukhaṛnā*, "or *ukhaṛ jānā*"); they are written out. A case word in brackets, as in
   "*pānī ćuʼānā* (*meṅ*)", is a remark and not a second form. A pair of words that belong together, printed
@@ -131,7 +132,7 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
 - **H says little about loans.** The preface calls "innumerable" Hindi words recent corruptions of Sanskrit ones.
   For a word marked H the bracket gives the Sanskrit equivalent, whether the word is inherited or learned.
 - **A word is a loan if either book calls it one.** A word that CDIAL has as a loan is tagged even if Platts has no
-  letter for it; a word marked S is a loan even where CDIAL lists it without a remark. 34,239 rows are loans.
+  letter for it; a word marked S is a loan even where CDIAL lists it without a remark. 34,249 rows are loans.
 - **Foreign words beside inherited ones.** A word that the book marks as Sanskrit, Persian, Arabic, Turkish or English
   alone, and explains by an inherited Hindi word, stands apart from it with the note "= X", so that it keeps its own
   mark.
@@ -174,13 +175,13 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
   from a word of another modern language. Rows that are added there later for other words stay when the importer runs
   again.
 
-17,576 headwords have no link of any kind: 5,677 Hindi words, 3,995 Sanskrit words, most of them learned words that
-CDIAL does not list, and 7,904 others, nearly all Persian or Arabic.
+17,507 headwords have no link of any kind: 5,650 Hindi words, 3,990 Sanskrit words, most of them learned words that
+CDIAL does not list, and 7,867 others, nearly all Persian or Arabic.
 
 ## Links between words of this dictionary
 
-42,265 rows name the word or words that they are formed from (`Derivation_Parent_Keys`). Most are compounds and
-phrases, which hang on their headword. The 12,871 headwords among them come from the brackets ("[*ćoṭ*, q.v.+…]",
+42,316 rows name the word or words that they are formed from (`Derivation_Parent_Keys`). Most are compounds and
+phrases, which hang on their headword. The 12,922 headwords among them come from the brackets ("[*ćoṭ*, q.v.+…]",
 "(caus. of X)", "fem. of X"), from Platts's explanation ("the wife of a *baqqāl*"), or from the two tables above. Where a bracket names the base
 of an Arabic plural or comparative in Urdu script only (*aḵẖbār* "pl. of خبر"), it was found by reading.
 A row has only one kind of relation: an older origin before a main word, and a main word before the words that it is

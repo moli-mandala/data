@@ -753,6 +753,12 @@ WORDS = """
 1030/11           masālā       variant 1041/26  Arabic
 937/62            ghaneś       variant 937/61
 846/24            kam          variant 847/2    Arabic
+916/12            gumbaẕ       variant 916/11   Persian
+620/10            zīj          variant 620/11   Persian
+735/3             śanai        variant 735/4    Sanskrit
+1224/21           harbom       variant 1224/20
+40/44             arist̤ū      variant 40/43    Arabic Greek
+527/31            dantelā      variant 527/30
 # one spelling, several words
 424/3    ćitrā      borrowed 4812   Sanskrit
 424/4    ćitrā      borrowed 4803   Sanskrit
@@ -828,6 +834,10 @@ WORDS = """
 547/16   dhannā           variant 543/9
 814/45   kaṭkhanā         from 814/42
 966/24   lo               variant 976/3
+29/44    aḵẖbār           from 486/23        Arabic
+29/24    aḥqar            from 479/14        Arabic
+1157/14  nawāḥī           from 1112/34       Arabic
+846/12   kulīnatā         from 846/9         Sanskrit
 # inherited
 176/10   bolnā        reflex 9321
 220/10   pāṅć         reflex 7655
@@ -983,7 +993,8 @@ WORDS = """
 399/35   jauhar      from 928/1                Arabic Persian
 395/9    jawāhir     from 399/35               Arabic
 66/15    ik-sar      -                         Persian
-790/30   qarnā       -                         Arabic Persian
+790/30   qarnā       from 790/29 1120/8        Arabic Persian
+620/11   zīć         from 619/13               Persian
 626/27   sāgū        -                         Malay
 974/29   līćī        -                         Chinese
 980/14   mārtol      -                         Portuguese
@@ -1021,9 +1032,9 @@ WORDS = """
 795/24   qinnauj  -                         Persian
 1111/4   nāb      -                         Persian
 1163/40  ne       -                         Persian
-1173/21  wār      -                         Persian
 267/25   palān    variant 219/12            Persian
 668/47   salāk    variant 668/41            Persian
+1173/21  wār      variant 120/5             Persian
 # without an origin
 34/19    adhipa      -               Sanskrit
 965/20   laṅg        -               Sanskrit
