@@ -51,6 +51,14 @@ def test_only_headwords_and_their_equivalents_have_links_of_their_own():
     assert sanskrit <= {row.id for row in B.source_rows(B.SANSKRIT).values()}
 
 
+def test_septembers_links_belong_to_rows_that_hang_on_no_other():
+    for stem in (C.PRAKRIT, C.SANSKRIT):
+        rows = {row.id: row for row in B.source_rows(stem).values()}
+        linked = {row["Form_ID"] for row in B.installed(stem)}
+        assert linked <= set(rows)
+        assert not [rows[form].key for form in linked if rows[form].variant_of or rows[form].parents]
+
+
 def test_links_lead_to_entries_of_turner(etyma):
     for stem in (B.PRAKRIT, B.SANSKRIT, C.PRAKRIT, C.SANSKRIT):
         wrong = {row["Etymon_ID"] for row in B.installed(stem)} - {entry for entry, other in etyma.items() if not other}
@@ -65,6 +73,7 @@ def test_links_lead_to_entries_of_turner(etyma):
     ("p227:e1", 1, "2779", "2779"),         # कर 'hand'
     ("p227:e1", 2, "2780", "2780"),         # कर 'tax'
     ("p227:e1", 5, "2782", "-"),            # कर 'hail'
+    ("p248:e24", 1, "3597", "3597-2"),      # कुंच [क्रौञ्च]: the word krúñca, the equivalent krauñcá
     ("p461:e22", 1, "6316", "6316"),        # दास 'slave'
     ("p461:e22", 2, "6314", "6314"),        # दास 'fisherman'
     ("p667:e26", 1, "-", "-"),              # मज्जण 'bathing', not mārjana 'cleaning'
@@ -73,6 +82,7 @@ def test_links_lead_to_entries_of_turner(etyma):
     ("p712:e20", 3, "-", "-"),              # रिट्ठि 'hole'
     ("p841:e12", 1, "-", "-"),              # संथव 'praise': saṁstava is not saṁstāva
     ("p907:e8", 1, "-", "-"),               # सीअ [सद्]: sīdati is not śīyatē
+    ("p943:e23", 1, "14017", ""),           # हल्लप्फल "confusion": Turner cites it there
     ("p594:e27", 1, "8955?", ""),           # पाह [प्र + अर्थय्]: the h is irregular
 ])
 def test_decision_that_needed_care(table, entry, sense, prakrit, sanskrit):

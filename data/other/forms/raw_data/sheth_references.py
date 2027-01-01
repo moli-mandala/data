@@ -45,7 +45,7 @@ LOCATOR = re.compile(rf"\s*(?:$|[{NUMERALS}.,(—–-]|(?:टी|टि|भा|�
 APART = re.compile(rf"\s*;\s*(?=(?:[—–-]\s*)?(?:टी|टि|भा|पत्र)(?![{LETTERS}]))")
 NUMBER = re.compile(f"[{NUMERALS}]")
 # "(उप पु ३०)", "(उप १३९ ठी)": misread for "उप पृ" (the pages of the printed Upadeśapada) and "टी"
-PLACES = ((re.compile(rf"(?<![{LETTERS}])उप (?:पृपृ|पृ़|पु|पू|पं|प)-? ?(?=[{NUMERALS}])"), "उप पृ "),
+PLACES = ((re.compile(rf"(?<![{LETTERS}])उप (?:पृपृ|पृ़|पु|पू|प)-? ?(?=[{NUMERALS}])"), "उप पृ "),
           (re.compile(rf"(?<=[{NUMERALS}] )(?:ठी|टो|टीं|ट)(?![{LETTERS}])"), "टी"),
           (re.compile(rf"(?<![{LETTERS}])धर्मं?-? (वि|सं)(?= ?[{NUMERALS}])"), r"धर्मं\1"))
 # words of a place that are also abbreviations of works

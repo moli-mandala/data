@@ -7,8 +7,12 @@
 > - The list of cited texts is complete. Its pages 10 and 11, which DDSA's front matter lacks, are in a scan of the
 >   second edition. 37,846 of the 42,118 rows name the texts they cite now, instead of 30,147.
 > - DDSA's page numbers are those of a printed edition, the second one of 1963.
-> - The rows of this first part are still not compared with the printed book. The mistakes in them that came up on the
->   way are in the [package README](../data/other/forms/raw_data/sheth_2026/README.md) under "Not done".
+>
+> **Later changes (1 January 2027).** The rows of this first part were compared with the printed book and corrected;
+> see [that review](20270101-sheth-comparison-review.md). The file has 42,605 rows now. One importer,
+> `sheth_rows.py`, makes both parts, so `sheth_parse.py`, `sheth_integrate.py`, their tests, and the manifest, report
+> and sample that are named below are gone. `audit.jsonl.gz`, which they wrote, stays as the frozen text of the
+> dictionary that the new importer reads. What is said below describes the import of September.
 
 **A resolved subset is installed in shared inputs; the dictionary ingestion is
 not complete.** The full shared CLDF build/full test suite, unresolved article

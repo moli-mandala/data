@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""Install the Sheth articles that ``sheth_integrate.py`` held back on 14 September 2026.
+"""Turn the articles of Sheth's Prakrit dictionary into source rows.
 
-That import accepted an article only when its whole body is one plain definition per sense.  The
-10,137 others print verb forms, compounds or run-on senses, and among them are nearly all verbs.
-``sheth_segment.py`` parses them; this module turns its entries into source rows:
+``sheth_segment.py`` parses an article; this module makes of its entries
 
-* a row for every sense of every headword (``…:s1:v1``), as in the first import;
+* a row for every sense of every headword (``…:s1:v1``);
 * a row for every sense of every compound (``…:sub:1:s1:v1``), written out in full and derived
   from its headword;
 * a row for every cited verb form or feminine (``…:paradigm:1``), derived from the sense it stands
   under, with a blank gloss;
 * for a headword with one clear Sanskrit equivalent, the Sanskrit word and a ``related``
-  comparison, under the same rules as ``sheth_etyma.py``.
+  comparison, under the rules of ``sheth_etyma.py``.
 
-The audit has one record for each of the 10,137 articles: the rows it gave, every repair made to
-the digital text, what was left out and why, and the resolution of each cited work.  The raw markup
-stays in ``sheth_2026/audit.jsonl.gz``, which is the only text that this module reads.
+The dictionary came to Jambu in two parts, and each keeps its own files (``PARTS``).  The audits have
+one record for each article: the rows it gave, every repair made to the digital text, what was left
+out and why, and the resolution of each cited work.  The raw markup stays in
+``sheth_2026/audit.jsonl.gz``, which is the only text that this module reads.
 """
 from __future__ import annotations
 
@@ -31,15 +30,28 @@ import random
 import re
 import shutil
 import sys
+import typing
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 PACKAGE = HERE / "sheth_2026"
-STEM = "20261231-sheth-complex"
-SANSKRIT = STEM + "-sanskrit"
-COMPARISONS = ROOT / "data/other/comparisons" / (SANSKRIT + ".csv")
 SOURCE = "sheth1923"
+
+
+class Part(typing.NamedTuple):
+    status: str  # of its articles in audit.jsonl.gz, which the import of September divided
+    stem: str  # of its source files; the Sanskrit words and the comparisons have "-sanskrit" after it
+    name: str  # of its audit, report and sample
+    scope: str
+
+
+PARTS = (
+    Part("installed-input", "20260914-sheth", "plain",
+         "The 31,501 DDSA articles with one plain definition for each sense, in Jambu since 14 September 2026"),
+    Part("audit-only", "20261231-sheth-complex", "complex",
+         "The 10,137 DDSA articles with verb forms, compounds or run-on senses, in Jambu since 31 December 2026"),
+)
 
 
 def load(name, path):
@@ -93,9 +105,10 @@ def snapshot():
 
 def make_parser(articles):
     """The parser with its two word lists, both taken from the frozen snapshot."""
-    installed = (row for article in articles for row in article["rows"])
+    # a meaning stands once in an article, in however many spellings of the headword it came in
+    meanings = (text for article in articles for text in unique(row[3] for row in article["rows"]))
     references = (text for article in articles for text in article["printed_references"])
-    return segment.Parser(segment.vocabulary(row[3] for row in installed),
+    return segment.Parser(segment.vocabulary(meanings),
                           segment.cited_works(references, catalogue.WORKS))
 
 
@@ -130,12 +143,12 @@ def ringed(text):
 class Builder:
     """Rows and audit of one article after another."""
 
-    def __init__(self, parser, installed, around):
+    def __init__(self, parser, around):
         self.parser = parser
         self.works = references_of.CitedWorks()
         # article key -> [(row key, native)] of first senses, for compounds printed in an article
         # of their own
-        self.first = dict(installed)
+        self.first = {}
         # article key -> headwords of the articles before and after it, for "ऊपर देखो", "नीचे देखो"
         self.around = around
 
@@ -147,9 +160,15 @@ class Builder:
         self.sanskrit = []
         self.meanings = {}
         short = self.key.partition(":")[2]
-        merged = segment.FRAGMENTS.get(short)
-        head = None
-        for entry in self.entries:
+        merged, repeated = segment.FRAGMENTS.get(short), segment.REPEATED.get(short)
+        if repeated:  # the book has the article once
+            self.skipped.append(f"not-an-article:repeats {SOURCE}:{repeated}")
+        head, continued = None, ""
+        if short in segment.CONTINUED:  # the key of the headword in the article before
+            owner, headword = segment.CONTINUED[short]
+            rows = self.first[f"{SOURCE}:{owner}"]
+            continued = next((key for key, native in rows if native == headword), rows[0][0])
+        for entry in [] if repeated else entries:
             if merged and entry is self.entries[0]:
                 # DSAL cut this text off the article before it, as if it were a new headword
                 self.skipped.append(f"not-an-article:continues {SOURCE}:{merged}")
@@ -159,16 +178,12 @@ class Builder:
             if entry.kind == "compound" and head is not None:
                 self.compounds += 1
                 base = f"{self.key}:sub:{self.compounds}"
-                parent = self.parent(head)
+                parent = continued if continued and head[0] is entries[0] else self.parent(head)
             elif entry.kind == "article":
                 self.articles += 1
                 base, parent = f"{self.key}:article:{self.articles}", ""
             else:
-                base, parent = self.key, ""
-                owner = segment.CONTINUED.get(short)
-                if owner:
-                    rows = self.first[f"{SOURCE}:{owner[0]}"]
-                    parent = next((key for key, native in rows if native == owner[1]), rows[0][0])
+                base, parent = self.key, continued
             keys = self.senses(entry, base, parent, head)
             if entry.kind != "compound" or head is None:
                 head = (entry, keys)
@@ -401,7 +416,8 @@ class Builder:
                 same.quotes += form.quotes
                 same.gloss += form.gloss
                 self.skipped.append("repeated-form:" + form.native)
-        for index, form in enumerate(merged.values(), 1):
+        later = segment.LATER_FORMS.get(base.removeprefix(SOURCE + ":"))
+        for index, form in enumerate(sorted(merged.values(), key=lambda form: form.native == later), 1):
             key = f"{base}:paradigm:{index}"
             # "य्चिश्तदि (पै)" belongs to the spelling with the same label, any other form to the first one
             at = next((i for i, native in enumerate(natives) if entry.labels.get(native) == form.lects), 0)
@@ -444,28 +460,22 @@ def parse(article):
 
 
 def build(articles, workers=4):
+    """[(article, audit, rows, Sanskrit equivalents)] of all articles, in the order of the dictionary."""
     global PARSER
     PARSER = parser = make_parser(articles)
-    installed = {}
-    for article in articles:
-        rows = [(row[10], row[4]) for row in article["rows"] if ":s1:" in row[10]]
-        if rows:
-            installed[article["entry_key"]] = rows
-    held = [article for article in articles if article["status"] == "audit-only"]
     with multiprocessing.get_context("fork").Pool(workers) as pool:
-        parsed = dict(zip((article["entry_key"] for article in held), pool.map(parse, held, chunksize=100)))
-    heads = [article["rows"][0][4] if article["rows"] else parsed[article["entry_key"]][0][0].natives[0]
-             for article in articles]
+        parsed = dict(zip((article["entry_key"] for article in articles), pool.map(parse, articles, chunksize=100)))
+    heads = [parsed[article["entry_key"]][0][0].natives[0] for article in articles]
     around = {article["entry_key"]: near for article, near in zip(articles, zip(["", *heads], [*heads[1:], ""]))}
-    builder = Builder(parser, installed, around)
+    builder = Builder(parser, around)
     # an article that continues another one needs the keys of that one
     later = {f"{SOURCE}:{key}" for key in (*segment.CONTINUED, *segment.FRAGMENTS)}
     results = {}
-    for article in sorted(held, key=lambda article: article["entry_key"] in later):
+    for article in sorted(articles, key=lambda article: article["entry_key"] in later):
         audit = builder.article(article, *parsed[article["entry_key"]])
         results[article["entry_key"]] = (audit, builder.rows, builder.sanskrit)
     builder.works.check(results)
-    return [(article, *results[article["entry_key"]]) for article in held]
+    return [(article, *results[article["entry_key"]]) for article in articles]
 
 
 def write_csv(path, rows, header=None):
@@ -486,24 +496,18 @@ def sample(results, seed, size=20):
             "stratum": kind, "raw_markup": article["raw_markup"], **audit, "rows": rows,
             "sanskrit_rows": [out for _, out, _ in counterparts if out]})
     chosen = random.Random(seed)
-    return [record for records in strata.values() for record in chosen.sample(records, size)]
+    return [record for records in strata.values() for record in chosen.sample(records, min(size, len(records)))]
 
 
-def run(output, seed):
-    output.mkdir(parents=True, exist_ok=True)
-    articles = list(snapshot())
-    results = build(articles)
+def write(part, results, output, seed):
+    """Files of one part; returns its report."""
     counts, issues, statuses, works = (collections.Counter() for _ in range(4))
-    keys = {row[10] for article in articles for row in article["rows"]}
-    parents = set(keys)
     forms, sanskrit, comparisons, audits = [], [], [], []
     for article, audit, rows, counterparts in results:
         counts["articles"] += 1
         counts["articles:" + audit["status"]] += 1
         issues.update(issue.partition(":")[0] for issue in audit["issues"] + audit["skipped"])
         for row in rows:
-            assert len(row) == 15 and row[2] and row[4] and row[10] not in keys, row
-            keys.add(row[10])
             kind = re.sub(r"[\d]+", "", row[10].split(":", 3)[3])
             counts["rows"] += 1
             counts["rows:" + ("form" if "paradigm" in kind else "compound" if "sub" in kind else
@@ -519,49 +523,62 @@ def run(output, seed):
             works.update(claim["status"] for claim in detail["claims"])
         forms += rows
         audits.append(audit)
-    parents = keys
-    for row in forms:
-        for key in filter(None, [row[11], *row[13].split("|")]):
-            assert key in parents, (row[10], key)
     counts["sanskrit rows"], counts["comparisons"] = len(sanskrit), len(comparisons)
-    write_csv(output / f"{STEM}.csv", forms)
-    write_csv(output / f"{SANSKRIT}.csv", sanskrit)
-    write_csv(output / "comparisons.csv", comparisons, etyma.COLUMNS)
-    with gzip.GzipFile(output / "complex-audit.jsonl.gz", "wb", mtime=0) as stream:
+    write_csv(output / f"{part.stem}.csv", forms)
+    write_csv(output / f"{part.stem}-sanskrit.csv", sanskrit)
+    write_csv(output / f"{part.name}-comparisons.csv", comparisons, etyma.COLUMNS)
+    with gzip.GzipFile(output / f"{part.name}-audit.jsonl.gz", "wb", mtime=0) as stream:
         for audit in audits:
             stream.write((json.dumps(audit, ensure_ascii=False) + "\n").encode())
     report = {
-        "source": SOURCE,
-        "scope": "The 10,137 DDSA articles that 20260914-sheth.csv does not have",
+        "source": SOURCE, "scope": part.scope,
         "snapshot_sha256": hashlib.sha256((PACKAGE / "audit.jsonl.gz").read_bytes()).hexdigest(),
         "counts": dict(sorted(counts.items())), "issues": dict(issues.most_common()),
         "sanskrit_equivalents": dict(statuses.most_common()), "reference_claims": dict(works),
         "seed": seed,
     }
-    (output / "complex-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    (output / "complex-sample.json").write_text(
+    (output / f"{part.name}-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (output / f"{part.name}-sample.json").write_text(
         json.dumps(sample(results, seed), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return report, results
+    return report
+
+
+def run(output, seed):
+    output.mkdir(parents=True, exist_ok=True)
+    results = build(list(snapshot()))
+    keys = set()
+    for _, _, rows, _ in results:
+        for row in rows:
+            assert len(row) == 15 and row[2] and row[4] and row[10] not in keys, row
+            keys.add(row[10])
+    for _, _, rows, _ in results:
+        for row in rows:
+            for key in filter(None, [row[11], *row[13].split("|")]):
+                assert key in keys, (row[10], key)
+    return {part.stem: write(part, [result for result in results if result[0]["status"] == part.status], output, seed)
+            for part in PARTS}, results
 
 
 def install(output):
-    for stem in (STEM, SANSKRIT):
-        shutil.copyfile(output / f"{stem}.csv", HERE.parent / f"{stem}.csv")
-    shutil.copyfile(output / "comparisons.csv", COMPARISONS)
-    for name in ("complex-audit.jsonl.gz", "complex-report.json", "complex-sample.json"):
-        shutil.copyfile(output / name, PACKAGE / name)
+    for part in PARTS:
+        for stem in (part.stem, part.stem + "-sanskrit"):
+            shutil.copyfile(output / f"{stem}.csv", HERE.parent / f"{stem}.csv")
+        shutil.copyfile(output / f"{part.name}-comparisons.csv",
+                        ROOT / "data/other/comparisons" / f"{part.stem}-sanskrit.csv")
+        for name in ("audit.jsonl.gz", "report.json", "sample.json"):
+            shutil.copyfile(output / f"{part.name}-{name}", PACKAGE / f"{part.name}-{name}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--output", type=Path, default=ROOT / "tmp/sheth-complex")
+    parser.add_argument("--output", type=Path, default=ROOT / "tmp/sheth")
     parser.add_argument("--seed", type=int, default=20261231)
     parser.add_argument("--install", action="store_true")
     args = parser.parse_args()
-    report, _ = run(args.output, args.seed)
+    reports, _ = run(args.output, args.seed)
     if args.install:
         install(args.output)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps(reports, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
