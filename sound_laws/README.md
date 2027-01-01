@@ -7,6 +7,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 | file | what |
 |---|---|
 | `indo-aryan.laws` | Old Indo-Aryan to Pali, Prakrit, Hindi, Punjabi, Sindhi, Gujarati, Marathi, Nepali, Bengali and Odia: the laws in their order, then the recurring exceptions |
+| `indo-iranian.laws` | Proto-Indo-Iranian to Old Indo-Aryan and to Proto-Iranian. A noun is compared in the nominative, and a root in the form that the books have chosen |
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
 | `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
@@ -15,8 +16,9 @@ lists each word that does not come out right, with its reason or as unexplained.
 
 The old words are the headwords of the entries. All Proto-Burushaski ones, many of the Proto-Munda ones and some of the
 Proto-Dravidian ones are Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so
-that a good fit proves less there than for Old Indo-Aryan. Most words of Santali, Mundari, Ho and Korwa stand under a
-Proto-Kherwarian entry, and are tested on the Proto-Munda one above it.
+that a good fit proves less there than for Old Indo-Aryan. The Proto-Indo-Iranian ones are published, but scholars worked
+them out from the same words, too. Most words of Santali, Mundari, Ho and Korwa stand under a Proto-Kherwarian entry, and
+are tested on the Proto-Munda one above it.
 
 `sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
 is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
@@ -45,6 +47,7 @@ is a remark.
 - `∅` is nothing and `#` the edge of the word. `{a b}` is one of these, `{C - m}` any consonant but m, `(C)` a
   consonant that may be missing, `C*` any number of them, `!V` anything but a vowel.
 - Classes: V vowel, C consonant, T stop, N nasal, S sibilant, R sonorant, L liquid, G glide, Long, Short.
+- `H` is no class but a sound, a laryngeal, and `-` is the end of a root, as in `H > ∅ / C _ -`.
 - Properties: `V[long]`, `C[-asp]`, `T[voiced]`, `V[nasal]`, `V[acc]`, also after the arrow: `T1 > T1[voiced]`.
 - `{t d} > {ṭ ḍ}` pairs the members in order. A number names a sound: `C1 C1 > C1` makes a double consonant single.
 - `rtl:` before a line runs it from the end of the word to its beginning, `repeat:` until nothing changes.
@@ -67,9 +70,10 @@ place of the law among the others, can still be different from what the book say
 
 A `%book` line gives the full title of each name. If there is a free scan of the book, its address follows, with `{}` where
 the page goes, and then the page of the scan on which each paragraph begins: `199=n148`, `p13=n84` for page 13 of the
-book, and only the first number of a range. The page of laws makes these numbers links; one that is not listed is shown
-as plain text. The title itself opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what
-stands after `/page/` in the address of the reader. The references so far were looked up by Claude.
+book, and only the first number of a range. An address without `{}`, such as a DOI, has no pages after it and leads to the
+whole work. The page of laws makes these numbers links; one that is not listed is shown as plain text. The title itself
+opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what stands after `/page/` in the
+address of the reader. The references so far were looked up by Claude.
 
 ## Roots of Dravidian words
 
@@ -93,8 +97,8 @@ laws give a word of the most languages. If that is the wrong one, a row here cor
 cited word at its head, or a form without a vowel of its own (*\*mVk-*).
 
 The laws of a stage called `cut`, the last one, only leave out what is not compared: in `dravidian.laws` all that comes after
-the root, in `burushaski.laws` the hyphen that stands for a prefix or an ending. They are no sound changes, so the pages of
-words do not name them among the laws that changed a word.
+the root, in `burushaski.laws` the hyphen that stands for a prefix or an ending, and in `indo-iranian.laws` the one after a
+root. They are no sound changes, so the pages of words do not name them among the laws that changed a word.
 
 ## Another language
 

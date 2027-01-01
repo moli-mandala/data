@@ -66,7 +66,8 @@ def test_every_reference_names_a_book_and_every_page_is_one_that_is_cited(path):
         if line.startswith("%book "):
             name, title, scan, pages = re.fullmatch(r"%book (.+?) = ([^|]+?)(?: \| (\S+)(?: \| (.+))?)?", line).groups()
             books[name] = pages = dict(page.split("=") for page in (pages or "").split())
-            assert title and (scan is None or "{}" in scan) and pages.keys() <= cited[name] | {"1"}, name
+            # an address without a place for the page, such as a DOI, leads to the whole work
+            assert title and (not pages or "{}" in scan) and pages.keys() <= cited[name] | {"1"}, name
     assert books.keys() == cited.keys()
 
 
