@@ -1,6 +1,7 @@
 import pytest
 
 from assign_form_ids import (
+    RESPELLINGS,
     apply_assignments,
     assign_ids,
     drop_stale_subentry_assignments,
@@ -10,6 +11,7 @@ from assign_form_ids import (
     never_published,
     new_aliases,
 )
+from source_key_aliases import apply_source_key_aliases
 
 
 def form(legacy_id, original, *, rendered=None, gloss="water", relation="local"):
@@ -676,6 +678,26 @@ def test_a_new_row_does_not_take_the_id_of_the_same_word_at_its_old_place():
     assert after["d493-6"] not in {"", mapping["d2625-46"]}
 
 
+def test_a_corrected_gloss_does_not_move_an_id_to_another_entry():
+    words = [
+        record("d410-1", "iyoṇḍ", "this year (cf. 5153 Ta. yāṇṭu)", language="Konda"),
+        record("d5153-1", "iyoṇḍ", "this year", language="Konda"),
+    ]
+    mapping, registry = assign_ids(words, [])
+    # A word before them has gone, or a new one has come, so that the positions do not help.
+    after = [{**row, "ID": row["ID"][:-1] + "2", "Gloss": "this year"} for row in words]
+    remapped, _ = assign_ids(after, registry)
+    assert [remapped["d410-2"], remapped["d5153-2"]] == [mapping["d410-1"], mapping["d5153-1"]]
+
+
+def test_a_new_word_does_not_take_the_id_of_a_keyed_record_that_stood_there():
+    keyed = record("d343-1", "āca", "sal tree", "keed[p. 74];dedr[343]", "Kannada")
+    mapping, registry = assign_ids([keyed], [], {"d343-1": "keed:p74:e5"})
+    new = record("d343-1", "āca", "the sal tree", "dedr", "Kannada")
+    remapped, _ = assign_ids([new, {**keyed, "ID": "d343-2"}], registry, {"d343-2": "keed:p74:e5"})
+    assert remapped["d343-2"] == mapping["d343-1"] != remapped["d343-1"]
+
+
 def test_a_published_positional_address_keeps_naming_its_word():
     published = {"0-10": "f_scent", "0-11": "f_place", "0-12": "f_gone"}
     mapping = {"0-10": "f_today", "0-11": "f_scent", "0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
@@ -699,6 +721,87 @@ def test_a_respelled_word_keeps_its_id():
     # A list entry that names no generated word stops the build.
     with pytest.raises(ValueError, match="matches 0 generated rows"):
         assign_ids(after, registry, None, [{"Form_ID": mapping["0-10"], "Original": "accu", "Reason": ""}])
+
+
+def record(legacy_id, original, gloss, source="dedr", language="Kolami"):
+    return {**form(legacy_id, original, gloss=gloss), "Source": source, "Language_ID": language}
+
+
+def test_a_respelled_dictionary_word_keeps_its_id_within_its_entry():
+    import pytest
+
+    before = [
+        record("d7-1", "kan ( kanḍl)", "id.]"), record("d7-2", "kan ( kanḍl)", "id.]"),
+        record("d9-1", "kan ( kanḍl)", "id.]"), record("d9-2", "araka", "plough", language="Tamil"),
+    ]
+    mapping, registry = assign_ids(before, [])
+    respellings = [
+        {"Form_ID": mapping[key], "Original": "kan (pl. kanḍl)", "Reason": "label"} for key in ("d7-2", "d7-1", "d9-1")
+    ] + [{"Form_ID": mapping["d9-2"], "Original": "araka", "Language_ID": "Telugu", "Reason": "index of the book"}]
+    after = [
+        # the meaning was corrected too, and the entry has the word of a third dialect again
+        record("d7-1", "kaṇ", "eye"), *(record(f"d7-{n}", "kan (pl. kanḍl)", "eye") for n in (2, 3, 4)),
+        record("d9-1", "kan (pl. kanḍl)", "stone"), record("d9-2", "araka", "plough", language="Telugu"),
+    ]
+    remapped, registry = assign_ids(after, registry, None, respellings)
+    for now, then in (("d7-2", "d7-1"), ("d7-3", "d7-2"), ("d9-1", "d9-1"), ("d9-2", "d9-2")):
+        assert remapped[now] == mapping[then]
+    assert {remapped["d7-1"], remapped["d7-4"]}.isdisjoint(mapping.values())
+    # The next build finds the new spelling in the registry and needs no help.
+    assert assign_ids(after, registry, None, respellings)[0] == remapped
+    # Two old words cannot share the one word that the entry has now.
+    mapping, registry = assign_ids(before, [])
+    with pytest.raises(ValueError, match="matches 1 generated rows"):
+        assign_ids(after[:2], registry, None, respellings[:2])
+
+
+def test_a_folded_word_leads_to_the_row_with_its_meaning():
+    before = [
+        record("7-1", "gal=gi", "eight", "DSGO[entry 1]"), record("7-2", "gal=gi", "seven", "DSGO[entry 2]"),
+        record("7-3", "gal=gi", "eight", "DSGO[entry 3]"), record("7-4", "gal=gi", "seven", "DSGO[entry 4]"),
+        record("7-5", "Da?a", "water", "DSGO[entry 5]"), record("7-6", "Da?a", "water", "DSGO[entry 5]"),
+        record("d3-1", "māḍu", "to chide"), record("d4-1", "māḍu", "to do", "keed[p. 1];dedr"),
+    ]
+    mapping, registry = assign_ids(before, [])
+    after = [
+        record("7-1", "gal=gi", "eight", "DSGO[entry 1];DSGO[entry 3]"),
+        record("7-2", "gal=gi", "seven", "DSGO[entry 2];DSGO[entry 4]"),
+        record("7-3", "Da?a", "water", "DSGO[entry 5]"), record("d4-1", "māḍu", "to do", "keed[p. 1];dedr"),
+    ]
+    remapped, _ = assign_ids(after, registry)
+    leads_to = {key: remapped.get(form_id, form_id) for key, form_id in mapping.items()}
+    assert leads_to["7-3"] == remapped["7-1"] == mapping["7-1"]
+    assert leads_to["7-4"] == remapped["7-2"] == mapping["7-2"]
+    # Both records cite the same place, so the citation of the row that stays does not show that it holds two.
+    assert leads_to["7-5"] == leads_to["7-6"] == remapped["7-3"]
+    # The word of another entry in another dictionary is another word.
+    assert leads_to["d3-1"] == mapping["d3-1"] != remapped["d4-1"]
+
+
+def test_the_lists_of_respelled_words_name_each_id_once():
+    import csv
+
+    rows = [row for path in RESPELLINGS for row in csv.DictReader(path.open(encoding="utf-8", newline=""))]
+    ids = [row["Form_ID"] for row in rows]
+    assert len(ids) == len(set(ids)) > 2_000
+    assert all(row["Original"].strip() and row["Reason"].strip() for row in rows)
+
+
+def test_a_retired_id_can_lead_to_a_word_without_a_source_key(tmp_path):
+    path = tmp_path / "aliases.csv"
+    path.write_text(
+        "Retired_Form_ID,Target_ID,Target_Source_Key,Reason\n"
+        "f_part,f_word,,part of its article\nf_other,,book:7,cut at a comma\n",
+        encoding="utf-8",
+    )
+    before = [{"Form_ID": form_id, "Source_Key": ""} for form_id in ("f_part", "f_other", "f_word", "f_seven")]
+    after = [
+        {"Form_ID": "f_word", "Source_Key": "", "Status": "active"},
+        {"Form_ID": "f_seven", "Source_Key": "book:7", "Status": "active"},
+    ]
+    aliases = {"d1-9": "f_part"}
+    apply_source_key_aliases(aliases, before, after, {"f_word", "f_seven"}, paths=[path])
+    assert aliases == {"d1-9": "f_word", "f_part": "f_word", "f_other": "f_seven"}
 
 
 def test_a_respelled_word_can_also_change_its_language_and_meaning():

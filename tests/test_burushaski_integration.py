@@ -8,6 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import form_corrections  # noqa: E402
 from compiled import awaits_rebuild  # noqa: E402
+from gloss_policy import public_gloss  # noqa: E402
 from tags import extract_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,11 @@ def compiled():
     wanted = set(identities.values())
     with (ROOT / "cldf/forms.csv").open(newline="") as stream:
         forms = {r["ID"]: r for r in csv.DictReader(stream) if r["ID"] in wanted}
+    # Quotation marks around a whole meaning and the like do not reach the tables.
+    for row in raw.values():
+        row[3] = public_gloss(row[3], row[7])
+    for form in forms.values():
+        form["Gloss"] = public_gloss(form["Gloss"], form["Source"])
     return raw, identities, forms
 
 

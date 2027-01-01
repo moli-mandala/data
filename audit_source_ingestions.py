@@ -2441,18 +2441,21 @@ UNIT_REVIEW_NOTES = {
     "20260818-hockings-badaga": {
         "exclusions": (
             "front matter, blank leaves, the English-Badaga reverse glossary, appendices, "
-            "references, and publisher advertisement are outside the 9,993-article "
-            "Badaga-English scope; no lexical article was structurally corrupt"
+            "references, and publisher advertisement are outside the 10,099-article "
+            "Badaga-English scope, as are its example sentences and proverbs; six articles are "
+            "remarks on a sound and no words; no lexical article was structurally corrupt"
         ),
         "unresolved": (
-            "93 articles retain unresolved printed DEDR citations without conjectural links; "
-            "20 articles are image-reviewed and the remaining 9,973 retain a typed "
+            "names of places and persons keep their DEDR numbers in the etymology and are not "
+            "linked; 20 articles are image-reviewed and all others retain a typed "
             "transcription-review marker"
         ),
         "transcription": (
             "`conversion/badaga-hockings.txt` converts source vowel-length colons to display "
-            "macrons while preserving Original; durable scan-backed decisions live in "
-            "`20260818-hockings-badaga-corrections.csv`"
+            "macrons while preserving Original; the importer restores the underdots that the OCR "
+            "garbles; durable scan-backed decisions live in "
+            "`20260818-hockings-badaga-corrections.csv`, readings of single words, passages and "
+            "DEDR numbers in `20260818-hockings-badaga-readings.csv`"
         ),
         "representative": (
             "`/references/hockings-pilotraichoor1992`, "
