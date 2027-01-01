@@ -175,12 +175,16 @@ The third one, with 10,432 more origins:
   That one counts the Burushaski words that Turner compares (`tests/test_burushaski_comparisons.py`). It
   failed on main's own build as well, and data PR 89, merged since, repairs it. After this run 18 words
   changed, most of them to agree with data PRs 87, 95 and 98, and the importer learned the heads of the
-  branches. The 40 test files that can notice that ran again on the last build: all 781 tests pass.
-- **On the committed tables**, which lack the new links until the next rebuild, 410 tests in 24 files pass.
-- **Together with other pull requests.** A trial build with data PRs 84, 87, 90 and 94 has every row and link
-  too, and this source's tests pass on it.
-- A second run of the importer on the rebuilt tables gives the same files. Before the repair of `link.py` it
-  stopped there.
+  branches. The 40 test files that can notice that ran again on the build of 52e70949: all 781 tests pass.
+- **Final version**, after the merge of main up to data PR 108: a full build has all 30,669 rows and all 31,767
+  links, 17,735 more than before. Among the pull requests that came in with it is data PR 94, which repairs the
+  words of DEDR and adds a rule for the meanings of all sources (`gloss_policy.py`). No link of this source
+  leads to an address that it retires, the rule changes none of these meanings, and the four entries named above
+  keep the heads that they have here. 59 test files with 1,570 tests pass on these tables.
+- **On the committed tables**, which lack the new links until the next rebuild, this source's own 54 tests pass.
+  The whole suite runs there in the check of the pull request.
+- A second run of the importer on the rebuilt tables gives the same words, links and audit file. Before the repair
+  of `link.py` it stopped there.
 
 The generated checklist, `source_checklists/manifest.json` and `cldf/references.csv` are left to the rebuild.
 
