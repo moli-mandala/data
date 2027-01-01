@@ -87,14 +87,8 @@ BASIS = {"turner": "CDIAL derives the word from {}", "named": "the dictionary de
 def sidecar(rows: Rows, stem: str, repository: Path) -> list[list[str]]:
     """The etymology sidecar: the forms table can name an entry of Turner's, but not a word inside one."""
     ids = permanent_ids(rows.rows, {key for key, link in rows.linked.items() if link.inside}, stem, repository)
-    source = {row.key: row.source for row in rows.rows if row.key in ids}
-    out = []
-    for key, link in rows.linked.items():
-        if link.inside:
-            by = [f"CDIAL[{link.number}]"] if link.number else []
-            by += [source[key]] if link.how != "turner" else []
-            out.append([ids[key], link.etymon, link.kind, "1", "accepted", ";".join(by), BASIS[link.how].format(f"{link.lender} {link.form}".strip()), ""])
-    return out
+    return [[ids[key], link.etymon, link.kind, "1", "accepted", rows.behind[key], BASIS[link.how].format(f"{link.lender} {link.form}".strip()), ""]
+            for key, link in rows.linked.items() if link.inside]
 
 
 def with_later_links(own: list[list[str]], rows: Rows, path: Path, stem: str, repository: Path) -> list[list[str]]:

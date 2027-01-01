@@ -14,11 +14,12 @@ import refs
 from book import Article, Book
 from likeness import limit, unlike
 from odia import romanise
-from origins import SAME, described
+from origins import SAME, described, roman
 from words import Word
 
 HERE = Path(__file__).parent
 BIBKEY = "praharaj1931"
+CLAUDE = "claude-opus-5-6"                                         # the version that settled the links "sound" and "read"
 
 
 @dataclass(slots=True)
@@ -38,9 +39,11 @@ class Row:
     borrowed_from: str = ""
     parents: str = ""
     tags: str = ""
+    link_source: str = ""
 
     def cells(self) -> list[str]:
-        return list(astuple(self))
+        cells = list(astuple(self))
+        return cells if self.link_source else cells[:-1]           # the last column is optional
 
 
 @dataclass(slots=True)
@@ -64,6 +67,23 @@ class Link:
 def decided() -> dict[str, Link]:
     with (HERE / "links.csv").open(encoding="utf-8") as lines:
         return {row["entry"]: Link(**row) for row in csv.DictReader(lines)}
+
+
+def letters(form: str) -> str:
+    """A form without accents, length and dots, in which Turner and the book differ."""
+    return "".join(c for c in unicodedata.normalize("NFD", form.lower().replace("ʰ", "h").replace("ŋ", "n")) if c.isalpha())
+
+
+def behind(link: Link, word: Word, source: str) -> str:
+    """Who stands behind a link: Turner, the book where it names the same source word, and Claude for what neither of them says."""
+    number = link.number if link.inside else link.etymon if link.kind != "derived" else ""
+    works = [f"CDIAL[{number}]"] if number else []
+    named = {letters(roman(w)) for c in word.found.claims if c.relation == "from" for w in c.words if w.form != SAME}
+    if link.how == "named" or link.how != "turner" and (letters(link.form) in named or link.lender == word.origin.title() == "Sanskrit"):
+        works.append(source)
+    if link.how in ("sound", "read"):
+        works.append(CLAUDE)
+    return ";".join(works)
 
 
 # ---------------------------------------------------------------- one form
@@ -208,6 +228,7 @@ class Rows:
                         self.main[id(word)] = other
         self.links = decided()
         self.linked: dict[str, Link] = {}                          # key of the row → its link
+        self.behind: dict[str, str] = {}                           # key of the row → who stands behind that link
         self.words: list[tuple[str, Word]] = []                    # key of the row, and a word that the book prints
         self.made: dict[int, list[str]] = defaultdict(list)        # number of the entry → keys of its rows
         self.rows: list[Row] = []
@@ -306,7 +327,7 @@ class Rows:
             row.etymology = described(word.found, form)
             notes += [f"{label} <i>{self.form(base.article)}</i>" if isinstance(base, Word) else f"{label} {base}" for label, base in word.form_of]
             if link is not None:
-                self.link(row, link)
+                self.link(row, link, word)
             if word.edited.startswith("translated"):
                 notes.append("meaning translated from the Odia definition")
             if beside is not None:
@@ -326,8 +347,11 @@ class Rows:
         if article.main is None:
             self.words.append((row.key, word))
 
-    def link(self, row: Row, link: Link) -> None:
+    def link(self, row: Row, link: Link, word: Word) -> None:
         self.linked[row.key] = link
+        self.behind[row.key] = behind(link, word, row.source)
+        if not link.inside and link.how != "named":
+            row.link_source = self.behind[row.key]
         if link.kind == "derived":
             row.parents = f"{BIBKEY}:{link.etymon}"
         elif link.kind == "reflex":
