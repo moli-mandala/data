@@ -931,6 +931,7 @@ def main() -> None:
         # (data/other/forms/etymologies/_pending.csv) are filed under the source that owns their
         # child, resolved against the registry this build has just produced.
         overlay.write_assignments(assignments, overlay.SidecarResolver(next_registry))
+        overlay.record_built_files()
     write_rows(
         args.aliases,
         ["Legacy_ID", "Form_ID"],
