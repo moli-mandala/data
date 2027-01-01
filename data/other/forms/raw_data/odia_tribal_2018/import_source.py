@@ -24,7 +24,7 @@ from common import arguments, finish, row, sha256  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 STEM = "20261231-odia-tribal"
-SEED = 20180901
+SEED = 20180902
 RECORD = ["page", "item", "odia", "word", "forms", "gloss", "left_out", "remark"]
 
 # citation key: (archive.org item in.gov.tribals.<number>, SHA-256 of its PDF, language, dialect ID, dialect name).
