@@ -1927,6 +1927,26 @@ them are borrowed, because one of the two books says so. Regenerate with `make i
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
 
+## McGregor's *Oxford Hindi-English Dictionary* (31 December 2026)
+
+`data/other/forms/20261231-mcgregor-hindi.csv` has the whole of R. S. McGregor's *Oxford Hindi-English Dictionary* (1993):
+63,724 rows from 34,975 articles. The text is the digital edition of Digital Dictionaries of South Asia, used with
+permission via the SARVA project. 34,972 rows are the headwords, 26,618 the phrases, compounds and derived words inside the
+articles, and 2,134 other wordings of these or the same word in a second language: what the book marks as Braj, Awadhi or
+early Hindi literature stands under Braj (2,188 rows), Old Awadhi (1,216) and Old Hindi (285). 782 examples of use are in
+the entry texts. There are no page images at DSAL, so its text was compared with itself (Devanagari and transliteration,
+letter by letter), with Platts's dictionary, with Turner's Sanskrit and with the English of all other sources. The package
+lists the 2,258 repairs.
+
+The links follow the book's own etymologies, most of which come from Turner. 5,658 rows stand under the entry of CDIAL that
+the book names, 4,008 are linked to one as loans from Sanskrit, and 32,487 are formed from another word of the book. 4,836
+loans from Persian, Arabic, English and twelve other languages are tagged and have no link, and a Sanskrit word that Turner
+lacks has its etymology only. Seven regional varieties are new.
+
+Rebuild with `make ingest SOURCE=20261231-mcgregor-hindi` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/mcgregor_hindi_1993/README.md) and the
+[review](source_checklists/20261231-mcgregor-hindi-review.md).
+
 ## The Pali Text Society's Pali–English Dictionary (31 December 2026)
 
 `data/other/forms/20261231-pts-pali.csv` has the whole of T. W. Rhys Davids and William Stede's *Pali Text Society's

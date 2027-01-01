@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "articles": 34975,
+    "words_inside_articles": 28066,
+    "what_became_of_them": {
+      "a row": 26618,
+      "an example of use": 782,
+      "one row with its own article": 329,
+      "one row with the same phrase under its other word": 242,
+      "joined to the headword": 84,
+      "treated in another article": 10,
+      "no Hindi word": 1
+    },
+    "rows": 63724,
+    "rows_by_language": {
+      "H": 60035,
+      "Brj": 2188,
+      "OAw": 1216,
+      "OH": 285
+    },
+    "rows_by_link": {
+      "derived": 32487,
+      "unlinked": 16955,
+      "reflex": 5658,
+      "variant": 4616,
+      "borrowed": 4008
+    },
+    "rows_without_gloss": 526,
+    "loans": {
+      "loan:Sanskrit": 11273,
+      "loan:Persian": 2323,
+      "loan:Arabic": 2140,
+      "loan:English": 218,
+      "loan:Panjabi": 64,
+      "loan:Portuguese": 35,
+      "loan:Turkish": 30,
+      "loan:Bengali": 10,
+      "loan:Rajasthani": 4,
+      "loan:Indonesian": 4,
+      "loan:Marathi": 3,
+      "loan:French": 1,
+      "loan:Kannada": 1,
+      "loan:Latin": 1,
+      "loan:Tamil": 1,
+      "loan:Chinese": 1
+    },
+    "articles_with_an_etymology": 28468,
+    "etymologies_by_result": {
+      "Sanskrit": {
+        "no such headword": 6852,
+        "linked": 3539,
+        "the headword only sounds alike": 120
+      },
+      "derived": {
+        "linked": 5663,
+        "no single headword": 47,
+        "McGregor doubts it": 5
+      },
+      "compared": {
+        "Turner lacks the Hindi word there": 1014,
+        "linked": 666,
+        "no such headword": 146,
+        "McGregor doubts it": 10
+      },
+      "reflex": {
+        "linked": 4992,
+        "no such headword": 207,
+        "the headword only sounds alike": 5,
+        "McGregor doubts it": 4,
+        "several headwords": 4
+      },
+      "adapted": {
+        "linked": 469,
+        "no such headword": 267,
+        "the headword only sounds alike": 13,
+        "several headwords": 4,
+        "McGregor doubts it": 3
+      },
+      "loop": {
+        "the two entries name each other": 4
+      }
+    },
+    "examples_of_use": 782
+  },
+  "made by hand": {
+    "data/other/forms/raw_data/mcgregor_hindi_1993/corrections.csv": "fe901d385e41e48617b42a3cec2824a86993038bbfec9286adfc2e5e79e0962f",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/slips.csv": "d32ee2ba87998a77f24b788ae1d3d2d9f9697f56eb2dbd7814f0a4f1d04f92d7",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/headwords.csv": "ac0179a0583ca310f0788d80787f28ae2b5e936f0dac2aa5181ed24f713e07ce",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/phrases.csv": "a3d38d0743a10366cbe10030b42bfe0f261626ceb5823da3147447d275453b75",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/bases.csv": "49934d345e9beef704f632e4d51aea3bdba3e556b0186ec840b9cf4f01a631ae",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/etyma.csv": "eb117e9dc945d5901b925d793e4e87730ebc3af3a84c0c3f933e250d95772bc5"
+  },
+  "made by the importer": {
+    "data/other/forms/20261231-mcgregor-hindi.csv": "6faefbfa01a7d54fe3ea33358ce4a326c5a5e91439c10683c5cc954f732bdfc4",
+    "data/other/entry_texts/20261231-mcgregor-hindi.csv": "c3ec3fa7bff9cef96ec66b0ed22bf6a79a6a8cc3ff20affa0eccf2aa2069246e",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/audit.jsonl.gz": "042016be7179667308a167fe9a0052bde485fd8d3aff78dfb7e2155e672ab7c0",
+    "data/other/forms/raw_data/mcgregor_hindi_1993/sample.csv": "1cc7886f1daaad4d3a2c5712a017ff1ec4a3ad2adee776a81219eef30783ae24"
+  }
+}
