@@ -51,7 +51,7 @@ CDIAL_PARSER := $(addprefix data/cdial/,parse.py abbrevs.py corrections.py loan_
 $(CDIAL_CSV): $(CDIAL_PARSER) data/dedr/parser_utils.py data/cdial/cdial.pickle
 	cd data/cdial && $(PY) parse.py
 
-$(DEDR_CSV): data/dedr/parse.py data/dedr/parser_utils.py data/dedr/cleanup.py data/dedr/abbrevs.py data/dedr/dedr.pickle
+$(DEDR_CSV): data/dedr/parse.py data/dedr/parser_utils.py data/dedr/remarks.py data/dedr/cleanup.py data/dedr/abbrevs.py data/dedr/markup-repairs.csv data/dedr/dedr.pickle
 	cd data/dedr && $(PY) parse.py
 
 # Shape-inferred extended reflexes (-kk-, -ḍ-, -l-, -r-) that Turner left on the bare etymon;
@@ -118,6 +118,7 @@ wiktionary-piir-refresh:
 	$(MAKE) wiktionary-piir
 
 burushaski-cognates:
+	$(PY) form_source_keys.py
 	$(PY) burushaski_cognates.py
 
 dedr_params:

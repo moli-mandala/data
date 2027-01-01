@@ -16,7 +16,7 @@ that starts or installs it, and delete its row once all of it is in. Ingestion i
 
 Contents: [scans to request](#scans-to-request) · [requested by title](#requested-by-title) ·
 [Prakrit suggestions](#prakrit-suggested-titles) · [DSAL](#digital-dictionaries-of-south-asia-dsal) ·
-[Munda](#munda) · [other suggestions](#other-suggestions)
+[Munda](#munda) · [language isolates](#language-isolates) · [other suggestions](#other-suggestions)
 
 ## Scans to request
 
@@ -64,6 +64,26 @@ No usable copy of these was found online (checked December 2026).
 13. Osada, Toshiki. 1993. *Field Notes on Birhor*. Tokyo: Institute for the Study of Languages and Cultures of Asia
     and Africa. **Needed:** the word list.
 
+**Language isolates**
+
+18. Berger, Hermann. 1998. *Die Burushaski-Sprache von Hunza und Nager*, part III: *Wörterbuch*. (Neuindische
+    Studien 13.) Wiesbaden: Harrassowitz. **Needed:** page images of the Burushaski–German part. The 11,455 words in
+    Jambu were read from the text layers of a scan, which lose dots and accents, and nobody has compared them with
+    the print.
+19. Berger, Hermann. 1974. *Das Yasin-Burushaski (Werchikwar)*. (Neuindische Studien 3.) Wiesbaden: Harrassowitz.
+    **Needed:** the vocabulary. [archive.org](https://archive.org/details/rosettaproject_bsk_vertxt-1) has seven pages.
+20. Berger, Hermann. 2008. *Beiträge zur historischen Laut- und Formenlehre des Burushaski*. (Neuindische Studien 15.)
+    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against his sound laws.
+21. Morin, Yves-Charles, and Étienne Tiffou. 1989. *Dictionnaire complémentaire du bourouchaski du Yasin*. Paris:
+    Peeters / SELAF. **Needed:** all.
+22. Lorimer, David L. R. 1938. *The Burushaski Language*, volume III: *Vocabularies and Index*. Oslo: Instituttet for
+    Sammenlignende Kulturforskning. **Needed:** all. Volume I is
+    [online](https://archive.org/details/burushaski-language-v.-1-intro).
+23. Willson, Stephen R. 1999. *Basic Burushaski Vocabulary*. (Studies in Languages of Northern Pakistan 6.)
+    Islamabad: National Institute of Pakistan Studies and SIL. **Needed:** all.
+24. Reinhard, Johan, and Sueyoshi Toba. 1970. *A Preliminary Linguistic Analysis and Vocabulary of the Kusunda
+    Language*. Kirtipur: Summer Institute of Linguistics and Tribhuvan University. **Needed:** the vocabulary.
+
 **Suggested for Prakrit**
 
 14. Ghatage, A. M. (general editor), with R. P. Poddar and Nalini Joshi. 1996–. *A Comprehensive and Critical
@@ -77,6 +97,8 @@ No usable copy of these was found online (checked December 2026).
 15. *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies). Hyderabad. **Needed:** volumes 5–9, 11, 13 and 14.
     Of volume 1 (Krishnamurti 1962 or 1974), pages 148, 187, 188 and 267 and pages 52 and 54 of the front matter, which
     both scans lack, and pages 8, 78, 94, 110, 138, 161, 173, 178 and 289, which they cut off at an edge.
+    Of volume 3 (Donappa 1991), pages 195–198, 211–214 and 291–294, which the only scan cuts off at an edge, and page
+    206, where a headword has a gap in the print. The preface of volume 3 says that a volume on carpentry was out by 1991.
 
 **To check DSAL's text against**
 
@@ -86,12 +108,36 @@ No usable copy of these was found online (checked December 2026).
     (1962), but its text is that of the 3rd. It types ৱ as ব and ৃ as ৱ throughout, which only the print can put right.
     The 2nd edition (35 + 925 pp.) would help too, but its pages differ.
 
+**Kholosi**
+
+17. Anonby, Erik, and Hassan Mohebbi Bahmani. 2016. Shipwrecked and landlocked: Kholosi, an Indo-Aryan language in
+    south-west Iran. In Jila Ghomeshi, Carina Jahani and Agnès Lenepveu-Hotz (eds.), *Further Topics in Iranian
+    Linguistics*, 13–36. (Cahiers de Studia Iranica 58.) Paris: Association pour l'avancement des études iraniennes.
+    **Needed:** the chapter. Jambu has only the 77 words that others quote from it.
+18. Nourzaei, Maryam. 2023. [On nominal and pronominal morphosyntax in Kholosi](https://doi.org/10.2143/SI.52.2.3294272).
+    *Studia Iranica* 52(2), 193–225. **Needed:** the article.
+19. Nourzaei, Maryam. 2024. [Kholosi](https://doi.org/10.1515/9783110641578-005). In Charles G. Häberl (ed.), *Language
+    Diversity in Iran: New Texts and Perspectives from Non-Iranian Languages*, 119–162. Berlin: De Gruyter Mouton.
+    **Needed:** the chapter.
+
+**Jadgali and Jatki**, for the comparison with Kholosi
+
+20. Barjasteh Delforooz, Behrooz. 2008. A sociolinguistic survey among the Jagdal in Iranian Balochistan. In Carina
+    Jahani, Agnes Korn and Paul Titus (eds.), *The Baloch and Others: Linguistic, Historical and Socio-Political
+    Perspectives on Pluralism in Balochistan*, 23–44. Wiesbaden: Reichert. **Needed:** the chapter. Jadgali is the other
+    Indo-Aryan language of southern Iran, and Jambu has only 65 words of it, from Oman (Zadjali). Recordings are in the
+    Endangered Languages Archive ([deposit dk0730](https://www.elararchive.org/dk0730/)).
+21. Baloch, Nabi Bakhsh Khan. A survey of Jatki, the speech of the Jats in Sindh, which he announces in his history of the
+    Sindhi language (3rd ed. 1990, [p. 45](https://archive.org/details/san2020-95/page/n79/mode/1up)). **Needed:** to find
+    out whether it was printed. The eight pages there are the only description of Jatki at hand, and it is the language
+    that shares most with Kholosi.
+
 ## Requested by title
 
 | Source | Online copy | Status |
 |---|---|---|
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
-| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volume 1 (farming). The six volumes on the left are being read; for the others a scan is needed (no. 15) |
+| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volumes 1 (farming) and 3 (fishing). The other five on the left are being read; for the rest a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Prakrit: suggested titles
@@ -240,6 +286,31 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 2 | Sanskrit loans from Munda | Kuiper, F. B. J. 1948. Proto-Munda Words in Sanskrit. Amsterdam: Noord-Hollandsche Uitgevers Maatschappij. | see note | One scan is said to lack pages; compare [2](https://archive.org/details/in.ernet.dli.2015.103222), [3](https://archive.org/details/in.ernet.dli.2015.529061) and [4](https://archive.org/details/in.gov.ignca.10055) with [1](https://archive.org/details/srwe-proto-munda-words-in-sanskrit-by-f-b-j-kuiper-ling) before asking for a scan. |
 | 2 | Languages of Jharkhand | Office of the Registrar General, India. Linguistic Survey of India: Jharkhand. | [copy](https://beta.ruralindiaonline.org/v1/uploads/Linguistic_Survey_of_India_Jharkhand_f3c8b7fe82.pdf) | Found by search; the download failed, so its contents are unchecked. |
 
+## Language isolates
+
+In are Berger's and Yoshioka's dictionaries of Burushaski, all of the larger Nihali word lists, three Kusunda
+sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+
+| Order | Language | Source | Copy | Status and note |
+|---|---|---|---|---|
+| 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
+| 1 | Burushaski (Yasin) | Sunny, Quwat K. 2023. Burushaski Barken. | [PDF](https://archive.org/details/burushaski-barken-burushaski-dictionary) | wanted; 39 pages |
+| 1 | Burushaski (Srinagar) | Munshi, Sadaf. 2019. Srinagar Burushaski: A Descriptive and Comparative Account. Leiden: Brill; and her dissertation of 2006. | [2019](https://archive.org/details/srinagar-burushaski-a-descriptive-and-comparative-account-by-sadaf-munshi), [2006](https://archive.org/details/jammu-and-kashmir-burushaski-language-language-contact-and-change-by-munshi-sadaf) | wanted; word lists of a dialect that Jambu lacks |
+| 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
+| 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
+| 3 | Burushaski | Biddulph, John. 1880. Tribes of the Hindoo Koosh. (vocabularies) | [scan](https://archive.org/details/dli.pahar.0973) | wanted; also has Shina, Khowar and others |
+| 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
+| 3 | Vedda | Parker, Henry. 1909. Ancient Ceylon. (vocabulary) | [scan](https://archive.org/details/ancientceylonacc00park) | wanted |
+| 3 | Kusunda | Hodgson, Brian H. 1857. Comparative vocabulary of the languages of the broken tribes of Népál. *Journal of the Asiatic Society of Bengal* 26. | [scan](https://archive.org/details/journalofasiatic2689asia) | wanted; the oldest Kusunda words |
+
+**Only with permission:** StarLing's *Burushaski etymology* and the list of the *Global Lexicostatistical Database*
+([starlingdb.org](https://starlingdb.org/)), the [Hunza Burushaski dictionary on Webonary](https://www.webonary.org/burushaski-hunza/)
+and the *Burushaski Language Documentation Project* of the University of North Texas. The first two shut out
+programs, so they can only be copied with the owners' help.
+
+**Andamanese** languages are no isolates but have no relatives either, and Jambu has none of them: Portman's *Manual of
+the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152)) would be the first source.
+
 ## Other suggestions
 
 - **The rest of the Odisha government dictionaries** (see Munda), all wanted:
@@ -250,6 +321,12 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
+- **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
+  [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
+  (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
+  [Word order typology in Kholosi](https://doi.org/10.22054/ls.2022.64388.1497) (*ʿIlm-i Zabān* 9(16), in Persian), and the
+  same authors on [grammatical gender in Kholosi](https://jlil.shirazu.ac.ir/article_6625.html). Three texts that need a scan are
+  [above](#scans-to-request). Nourzaei's recordings are in the Endangered Languages Archive (deposit dk0659).
 - **Sources that Turner cites**, such as Buddruss: [issue #11](https://github.com/moli-mandala/data/issues/11).
 - **Cited in Jambu but never taken in:** entries in `cldf/sources.bib` whose `included` field begins with "No", such as
   Karunatillake's *Sinhala Etymological Index* (1999), Cain's *Dhivehi* (2000), Lentz's Nuristani studies (1937),

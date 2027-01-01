@@ -30,6 +30,22 @@ def dialect_id(label):
 def dialect_tag(label):
     return f'dialect:Vedda:{dialect_id(label)}:{LECTS[label].replace(" ", "_")}'
 
+# The book's word for the macaque says nothing to most readers, and the genus is Hystrix.
+MEANINGS = {
+    'Rilawa (Macacus sp.)': 'rilawa monkey (Macacus sp.)',
+    'Porcupine (Mystrix leucurus)': 'porcupine (Hystrix leucurus)',
+    'Give': 'to give',
+}
+
+def meaning(heading):
+    """The English heading of an article as a meaning: 'Be, exist (v.)' is 'to be, to exist'."""
+    if heading in MEANINGS:
+        return MEANINGS[heading]
+    words = heading[0].lower() + heading[1:]
+    if not words.endswith(' (v.)'):
+        return words
+    return ', '.join(f'to {word}' for word in words.removesuffix(' (v.)').split(', '))
+
 def load():
     manifest = json.loads((PACKAGE / 'manifest.json').read_text())
     for name, expected in manifest['input_hashes'].items():
@@ -45,7 +61,7 @@ def emit(records=None):
     for page, item, gloss, groups in records:
         assert len([page, item, gloss, groups]) == 4
         tags = ['verb'] if '(v.)' in gloss else []
-        gloss = gloss.replace(' (v.)', '')
+        gloss = meaning(gloss)
         if item == '116.m': tags = ['m']
         if item == '116.f': tags = ['f']
         for gi, group in enumerate(groups.split(';'), 1):

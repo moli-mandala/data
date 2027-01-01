@@ -6,5 +6,7 @@ defaults:
     grammar_tags: true
 sources:
   wolf-kota:
+    forms:
+      stems_in_notes: true
     identity:
       dedupe_by_entry_key: true

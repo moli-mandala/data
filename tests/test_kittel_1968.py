@@ -1,0 +1,600 @@
+"""Kittel, Kannada-English Dictionary (revised edition, 1968-71): source package tests.
+
+DSAL's pages are not in the repository, so the parser is tested on short articles in the book's style. The installed files
+are checked against what the importer builds from the records, against the tables of decisions made by hand, and against the
+entries of the other works that they are linked to.
+"""
+
+import csv
+import gzip
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+import _package_modules
+from tags import GENDER_TAGS, GRAMMATICAL_TAGS
+from unify_cldf import section_entry
+
+ROOT = Path(__file__).parents[1]
+PKG = ROOT / "data/other/forms/raw_data/kittel_kannada_1968"
+STEM = "20261231-kittel-kannada"
+_PACKAGE, (extract, import_source, kannada, model, parse, rows) = _package_modules.load(
+    PKG, "extract", "import_source", "kannada", "model", "parse", "rows")
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _package_modules_active():
+    with _PACKAGE.active():
+        yield
+
+
+def read(path, fields=None, delimiter=","):
+    opened = gzip.open(path, "rt", encoding="utf-8", newline="") if str(path).endswith(".gz") else open(path, encoding="utf-8", newline="")
+    with opened as handle:
+        return list(csv.DictReader(handle, fields, delimiter=delimiter))
+
+
+ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", rows.COLUMNS)
+BY_KEY = {row["Entry_Key"].removeprefix("kittel1968:"): row for row in ROWS}
+AUDIT = read(PKG / "audit.csv.gz")
+LINKS = {line["Entry"]: line for line in read(PKG / "links.tsv", delimiter="\t")}
+MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
+LINK_FIELDS = import_source.LINK_FIELDS
+
+
+@pytest.fixture(scope="module")
+def built():
+    """What the importer makes of the records and the tables beside them."""
+    return import_source.build()
+
+
+# ------------------------------------------------------------------ short articles
+
+_KANNADA = "[\u0c80-\u0cff]"
+
+
+def as_on_dsal(text):
+    """DSAL's tags: <b> for the roman headword, one <kn> for a run of Kannada words with the signs between them."""
+    text = re.sub(r"\*([^*]+)\*", r"<b>\1</b>", text)
+    return re.sub(rf"-?{_KANNADA}+-?(?:[ .,-]+{_KANNADA}+-?)*", r"<kn>\g<0></kn>", text) + "</span>"
+
+
+def record(article, ident="p1000:e1"):
+    head, _, body = article.partition(" | ")
+    out = parse.parse(ident, f"<b>{head.strip('~*')}</b>", as_on_dsal(body))
+    return {"id": ident} | extract._compact(out | {"added": head.startswith("*")})
+
+
+def build(*articles, members=(), **tables):
+    """The rows of short articles, "headword | *roman.* text", without the empty fields and with the keys e1, e2 …
+
+    "~" before the headword stands for small type and "*" for the star of the revised edition. ``tables`` are lines of the
+    tables made by hand.
+    """
+    records = [record(article, f"p1000:e{number}") for number, article in enumerate(articles, 1)]
+    layout = {each["id"]: (1000, 1, "loan" if article.startswith("~") else "native") for each, article in zip(records, articles)}
+    named = ("headwords", "compounds", "same", "apart", "anchors", "links")
+    words = model.Dictionary(records, layout, *(tables.get(name, []) for name in named))
+    words.connect()
+    out = rows.Rows(words, list(members))
+    out.build()
+    keys = ("Entry_Key", "Variant_Of_Key", "Derivation_Parent_Keys")
+    return [{
+        field: value.replace("kittel1968:p1000:", "") if field in keys else value
+        for field, value in row.items() if value and field not in ("Language_ID", "Source")
+    } for row in out.rows]
+
+
+def by_key(*articles, **tables):
+    return {row["Entry_Key"]: row for row in build(*articles, **tables)}
+
+
+# ------------------------------------------------------------------ reading an entry
+
+
+@pytest.mark.parametrize("article, gloss", [
+    # the first meaning has no number, the others have one with a comma; citations and regions are left out
+    ("ಅಡಿ | *aḍi. 2.* the foot (Śmd. 215). 2, a foot (measure; My.).", "(1) the foot; (2) a foot (measure)"),
+    # the number of the homonym can stand outside the bold type
+    ("ಕಿಱು | *kir̤u.* 1. small. (Śmd. 215).", "small"),
+    # the object of a verb and an explanation in brackets belong to the meaning
+    ("ಕಲಿಸು | *kalisu. 1.* to cause to be mixed; to mix (as rice with curds, etc.).", "to cause to be mixed; to mix (as rice with curds, etc.)"),
+    ("ಅಡಿಸು | *aḍisu.* (v. i., as the skin of animals, My.; as Indian rubber, My.) to stretch.", "(as the skin of animals; as Indian rubber) to stretch"),
+    # a Kannada word inside a meaning is written in roman letters
+    ("ಒಗ್ಗು | *oggu.* emitting (or appearing with) ಛಮ.", "emitting (or appearing with) chama"),
+    # quotations are left out, and the meaning goes on after them
+    ("ಅಗಲ್ | *agal. 1.* to be spacious. 2, to separate from. ಮನೆಯಿನ್ದ ಅಗಲದೆ ಇರು! (Bp. 14, 2).", "(1) to be spacious; (2) to separate from"),
+    ("~ಖಾನ | *khāna.* H. a place. 2, a chest. (Mhr. ಖಾನಾ; H.).", "(1) a place; (2) a chest"),
+    # a botanist's initials are not the labels of a language or a region: "C." means common, "Br." Brown's Telugu dictionary
+    ("ಎಕ್ಕೆ | *ekke.* the plant Calotropis gigantea R. Br. 2, the plant Mucuna pruriens D. C. (C.; My.).",
+     "(1) the plant Calotropis gigantea R. Br.; (2) the plant Mucuna pruriens D. C."),
+    # small words in brackets and Kittel's mark of doubt belong to the meaning, the place of a word in a text does not
+    ("ಒಡರ್ | *oḍar.* to put to (or in). 2, hiding (?); calling (?). (ಅವುತೆ Ct. I, 48). 3, sideways (My. in compounds)."
+     " 4, to lie (one Ch. MS. in its v. 27).",
+     "(1) to put to (or in); (2) hiding (?); calling (?); (3) sideways (in compounds); (4) to lie"),
+    # a sense that is repeated word for word is given once, and quotation marks around the whole of it go
+    ("ಆರಮ್ಭಿಸು | *ārambhisu.* to begin (v. t., My.); to begin (v. i., My.).", "to begin"),
+    ("ಸಿವಿಲ್ | *sivil.* \"civil\" (My.; Si. 55). [E.].", "civil"),
+])
+def test_meanings(article, gloss):
+    assert build(article)[0]["Gloss"] == gloss
+
+
+def test_a_blank_before_a_letter_of_its_own_is_an_error_of_the_digital_text():
+    assert record("ಕಿ ಱು | *kir̤u. 1.* small.")["native"] == "ಕಿಱು"
+
+
+def test_references_take_their_numbers():
+    assert record("ಆಟ | *āṭa.* = ಆಡು 1 & 2.")["equals"] == [["ಆಡು", "1"], ["ಆಡು", "2"]]
+    assert record("ಇಱುಕು | *ir̤uku.* = ಇಱು 1 No. 2.")["equals"] == [["ಇಱು", "1", False, [2]]]
+    assert record("ಪುಲಿ | *puli.* = ಹುಲಿ, etc. a tiger.")["equals"] == [["ಹುಲಿ", "", True]]
+
+
+@pytest.mark.parametrize("article, expected", [
+    ("ಮನೆ | *mane.* a house. (T., M. ಮನೈ; Te. ಮನಿಕಿ dwelling).", "cf. Tamil, Malayalam manai; Telugu maniki, dwelling"),
+    # the digital text has lost the semicolon before a language and the comma before an English word in some 350 places
+    ("ಅಕ್ಕಿ | *akki.* rice. (T., M. ಅರಿ Te. ವರಿ; Mhr. ತಾಂದುಳ rice).", "cf. Tamil, Malayalam ari; Telugu vari; Marathi tānduḷa, rice"),
+    # a stop between a word and its meaning, or at the end, is a slip of the digital text
+    ("ಕಲಿ | *kali.* to turn sour. (Te. ಕಡಿ. to grow thick; T. ಕಾಣ್, to see; Tu. ನೊಲ್ಲು, a kind of water-snake.).",
+     "cf. Telugu kaḍi, to grow thick; Tamil kāṇ, to see; Tulu nollu, a kind of water-snake"),
+    # regions, texts and notes of the revised edition are no comparisons
+    ("ಮಸೆ | *mase.* to rub. (Śmd. 358; My.; Mhr.; Tu.; [Cv. 1171]).", "cf. Marathi; Tulu"),
+])
+def test_words_of_other_languages(article, expected):
+    assert build(article)[0]["Etymology"] == expected
+
+
+def test_compounds():
+    found = by_key(
+        "ಮನೆ | *mane.* a house. see Prvs. s. ಕಟ್ಟು 1. — ಮನೆಗಳ್ಳ. -ಕಳ್ಳ. a house-thief (Bp. 3, 4). — ಮನೆಯಯ್ಯ. -ಅಯ್ಯ. N. (Bp. 61, 19)."
+        " — ಮನೆಗೆ ಬಂದ ಅತಿಥಿಗೆ ಅನ್ನ ಇಕ್ಕು. to feed a guest. — ಮನೆಗೆಲಸ. ಆ ಮನೆಗೆಲಸ ಮಾಡು! (Prv.). — ಮನೆತನ. household (My.).",
+        "ಕಳ್ಳ | *kaḷḷa.* a thief.", "-ತನ | *-tana.* an affix to form abstract nouns.")
+    # the second member is another entry; a sentence and a compound without a meaning give no row
+    assert list(found) == ["e1", "e1:sub:1", "e1:sub:2", "e1:sub:5", "e2", "e3"]
+    assert found["e1:sub:1"] == {
+        "Form": "manegaḷḷa", "Gloss": "a house-thief", "Native": "ಮನೆಗಳ್ಳ", "Etymology": "+ kaḷḷa", "Entry_Key": "e1:sub:1",
+        "Derivation_Parent_Keys": "e1|e2", "Tags": "compound"}
+    assert found["e1:sub:2"]["Gloss"] == "a proper name" and found["e1:sub:2"]["Tags"] == "compound proper-noun"
+    # a word with an affix is a derivative
+    assert found["e1:sub:5"]["Tags"] == "derived dialect:Kannada:keed_my:Mysore" and found["e1:sub:5"]["Derivation_Parent_Keys"] == "e1|e3"
+
+
+@pytest.mark.parametrize("compound, forms", [
+    # after a hyphen stands the second member, in brackets too, or only another ending
+    ("ನಾಗದಾಳಿ. (-ತಾಳಿ). the prickly pear.", ["nāgadāḷi"]),
+    ("ಮೀಮ್ಬುಲಿಗ. (-ಬ್-ಉಲಿಗ). a kingfisher.", ["mīmbuliga"]),
+    ("ಕೆನ್ದೂಳ್. -ಳು. red dust.", ["kendūḷ", "kendūḷu"]),
+    ("ಕೆನ್ದೂಳ್. - ಳು. red dust.", ["kendūḷ", "kendūḷu"]),
+])
+def test_what_a_hyphen_after_a_compound_means(compound, forms):
+    head = compound.split(".")[0][:2]
+    assert [row["Form"] for row in build(f"{head} | *x.* something. — {compound}")[1:]] == forms
+
+
+def test_forms():
+    found = by_key(
+        "ಕರೆ | *kare. 1.* = ಕರಿ 4. P. ps. ಕರೆದು, ಕರದು. to call (Śmd. 215).", "ಕರೆದ | *kareda.* P. p. rel. of ಕರೆ 1.",
+        "ಅವನು | *avanu.* he; that man. The plural is ಅವರು (My.). ಅವನಿಗೆ, to him.")
+    assert (found["e1:inflection:1"]["Form"], found["e1:inflection:1"]["Notes"], found["e1:inflection:1"]["Tags"]) == ("karedu", "past participle of kare", "pp")
+    assert found["e1:inflection:1"]["Variant_Of_Key"] == "e1" and found["e1:inflection:2"]["Form"] == "karadu"
+    assert found["e3:inflection:1"]["Form"] == "avaru" and found["e3:inflection:1"]["Tags"].split() == ["pl"]
+
+
+def test_regions_and_notes():
+    found = by_key(
+        "*ಅಂಕಣ | *aṅkaṇa.* the space between two beams (My.; S. Mhr.).", "ಅಚ್ಚು | *accu. 1.* a mould. 2, a type (My., C.). 3, an axle (Mg.).",
+        "ಹಕ್ಕಿ | *hakki.* a bird.", "ಪಕ್ಕಿ | *pakki.* o. r. of ಹಕ್ಕಿ.")
+    # a region is a tag only if the whole word is limited to it; "C." is all Kannada people
+    assert found["e1"]["Tags"].split() == ["dialect:Kannada:keed_my:Mysore", "dialect:Kannada:keed_smhr:Southern%20Maratha%20country"]
+    assert found["e1"]["Notes"] == "added in the revised edition"
+    assert found["e2"]["Notes"] == "Mangalore in sense 3" and "Tags" not in found["e2"]
+    assert (found["e4"]["Notes"], found["e4"]["Gloss"], found["e4"]["Variant_Of_Key"]) == ("other reading of hakki", "a bird", "e3")
+
+
+# ------------------------------------------------------------------ the entries among each other
+
+
+def test_a_meaning_is_taken_from_the_word_that_is_named():
+    found = by_key(
+        "~ಸಿಂಗಾರ | *siṃgāra.* Tbh. of ಶೃಂಗಾರ. 2, a flower of the areca palm.", "~ಶೃಂಗಾರ | *śṛṃgāra.* ornament.",
+        "ಇಱುಕು | *ir̤uku.* = ಇಱು 1 No. 2.", "ಇಱು | *ir̤u. 1.* to throw. 2, to press.",
+        "~ಅಂಶಕ | *aṃśaka.* a part. 2, = ಅಂಶ. 3, a coparcener.", "~ಅಂಶ | *aṃśa.* a share.",
+        "~ಅಗ್ಗ | *agga. 1.* = ಅರ್ಘ, ದರ. 2, cheap.", "~ಅರ್ಘ | *argha.* price. 2, a respectful offering.")
+    assert found["e1"]["Gloss"] == "(1) ornament; (2) a flower of the areca palm"
+    assert found["e1"]["Etymology"] == "Tadbhava of śṛiṅgāra" and found["e1"]["Tags"] == "loanword loan:Sanskrit"
+    assert found["e3"]["Gloss"] == "to press" and found["e5"]["Gloss"] == "(1) a part; (2) a share; (3) a coparcener"
+    assert found["e7"]["Gloss"] == "(1) price; a respectful offering; (2) cheap"
+
+
+def test_an_entry_that_only_refers_takes_the_full_meaning():
+    # "anxiety, etc. see s. ಕಳ 3" repeats a part of what stands among the compounds of ಕಳ
+    explained = "ಕಳ | *kaḷa. 3.* confusion. — ಕಳವಳ. confusion of mind, anxiety, grief."
+    found = by_key(explained, "ಕಳವಳ | *kaḷavaḷa.* anxiety, etc. see s. ಕಳ 3.")
+    assert list(found) == ["e1", "e2"] and found["e2"]["Gloss"] == "confusion of mind, anxiety, grief"
+    assert found["e2"]["Derivation_Parent_Keys"] == "e1"
+    # what says something else is another word, and what refers to nothing stays as it is
+    found = by_key(explained, "ಕಳವಳ | *kaḷavaḷa.* a kind of tree. see s. ಕಳ 3.")
+    assert found["e2"]["Gloss"] == "a kind of tree" and found["e1:sub:1"]["Gloss"] == "confusion of mind, anxiety, grief"
+    assert by_key(explained, "ಕಳವಳ | *kaḷavaḷa.* anxiety, etc.")["e2"]["Gloss"] == "anxiety, etc."
+
+
+def test_the_spellings_of_one_word_hang_together():
+    # "= X, etc." points to the entry that has the full list
+    found = by_key("ಪುಲಿ | *puli.* = ಹುಲಿ, etc. a tiger.", "ಹುಲಿ | *huli.* = ಪುಲಿ, ಹುಲು. a tiger.", "~ವ್ಯಾಘ್ರ | *vyāghra.* = ಹುಲಿ. a tiger.")
+    assert found["e1"]["Variant_Of_Key"] == "e2" and "Variant_Of_Key" not in found["e2"]
+    # one without an entry gets a row, a synonym does not
+    assert found["e2:variant:1"]["Form"] == "hulu" and found["e3"]["Etymology"] == "= huli" and "Variant_Of_Key" not in found["e3"]
+    # among loans, the spelling with the sounds of Sanskrit is the main one
+    found = by_key("~ಪುಱ್ಪವತಿ | *pur̤pavati.* = ಪುಷ್ಪವತಿ. a woman in her courses.", "~ಪುಷ್ಪವತಿ | *puṣpa-vati.* = ಪುಱ್ಪವತಿ. a woman in her courses.")
+    assert found["e1"]["Variant_Of_Key"] == "e2" and found["e2"]["Etymology"] == "puṣpa + vati"
+    # the word that has an origin is the main one
+    link = {"Entry": "p1000:e1", "Word": "ಪುಲಿ", "Target": "d4307", "Evidence": "", "Rule": "DEDR"}
+    found = by_key("ಪುಲಿ | *puli.* = ಹುಲಿ, etc. a tiger.", "ಹುಲಿ | *huli.* = ಪುಲಿ. a tiger.", links=[link])
+    assert found["e1"]["Parameter_ID"] == "d4307" and found["e2"]["Variant_Of_Key"] == "e1"
+
+
+def test_what_looks_alike_and_is_not_the_same_word():
+    assert model.is_same_word("cavuka", "cauka", False) and model.is_same_word("piṇil", "hiṇilu", True)
+    assert not model.is_same_word("dēvatva", "dēvate", False) and not model.is_same_word("gaja", "āne", False)
+    # Sanskrit compounds with a synonym in one place
+    found = by_key("~ಮಣ್ಡಪವನ | *maṇḍa-pavana.* = ಮಣ್ಡಾನಿಲ. a slow wind.", "~ಮಣ್ಡಾನಿಲ | *maṇḍa-anila.* a slow wind.")
+    assert "Variant_Of_Key" not in found["e1"] and found["e1"]["Etymology"] == "maṇḍa + pavana; = maṇḍānila"
+    articles = ("ಅಡಕ | *aḍaka.* = ಅಡಗು. the state of being contained.", "ಅಡಗು | *aḍagu.* to be contained.")
+    assert by_key(*articles)["e1"]["Variant_Of_Key"] == "e2"
+    pair = {"Entry": "p1000:e1", "Word": "ಅಡಕ", "Other": "p1000:e2", "Other_Word": "ಅಡಗು"}
+    assert "Variant_Of_Key" not in by_key(*articles, apart=[pair])["e1"]                                       # decided by hand
+    # a verb and a noun may be spelled alike, and both have a second spelling of one shape: two words, two rows
+    found = build("ಅರಚು | *aracu. 1.* = ಅರಚ್ಚು. to cry aloud.", "ಅರಚು | *aracu. 2.* = ಅರಚ್ಚು. a cry.")
+    assert [(row["Entry_Key"], row["Gloss"]) for row in found if ":" in row["Entry_Key"]] == [("e1:variant:1", "to cry aloud"), ("e2:variant:1", "a cry")]
+    # a compound that has an entry of its own gets no row, unless apart.tsv says that the entry is another word
+    articles = ("ಗೋಣು | *gōṇu.* the neck. — ಗೋಣ. -ಅ 3. a man with a neck.", "ಗೋಣ | *gōṇa.* a man, a male.")
+    assert list(by_key(*articles)) == ["e1", "e2"]
+    pair = {"Entry": "p1000:e1:sub:1", "Word": "ಗೋಣ", "Other": "p1000:e2", "Other_Word": "ಗೋಣ"}
+    assert list(by_key(*articles, apart=[pair])) == ["e1", "e1:sub:1", "e2"]
+
+
+def test_a_spelling_with_an_entry_of_its_own_gets_no_second_row():
+    # the entry says of itself that it is the same word, though it hangs elsewhere
+    found = by_key("~ಗೋಧಿ | *gōdhi.* = ಗೋದಿ 1. wheat.", "~ಗೋಧೂಮ | *gōdhūma.* wheat.", "~ಗೋದಿ | *gōdi. 1.* Tbh. of ಗೋಧೂಮ. wheat.",
+                   "~ಗೋದಿ | *gōdi. 2.* a loom.")
+    assert list(found) == ["e1", "e2", "e3", "e4"]
+    # neither does a participle
+    found = by_key("ಉಡು | *uḍu. 1.* to put on. P. ps. ಉಟ್ಟು 1, ಉಡಿದು.", "ಉಟ್ಟು | *uṭṭu. 1.* P. p. of ಉಡು 1.")
+    assert [row["Form"] for row in found.values()] == ["uḍu", "uḍidu", "uṭṭu"] and found["e2"]["Variant_Of_Key"] == "e1"
+
+
+@pytest.mark.parametrize("compound, member, others", [
+    # the first letter of a second member is voiced after a vowel, or a glide comes in
+    ("ಅಡಗಲ್ಲು. a stone lying in the way.", "ಕಲ್ಲು | *kallu.* a stone.", ()),
+    ("ಅಗಸೆಯೆಣ್ಣೆ. linseed-oil.", "ಎಣ್ಣೆ | *eṇṇe.* oil.", ()),
+    # of homonyms, the one that shares a meaning with the compound, and a verb if something is done
+    ("ಕಿಱುಗುಣಿ. a small hole.", "ಕುಣಿ | *kuṇi. 2.* a hole.", ("ಕುಣಿ | *kuṇi. 1.* to dance.",)),
+    ("ಅಚ್ಚರಿ ಪುಟ್ಟು. surprise to arise.", "ಪುಟ್ಟು | *puṭṭu. 1.* to be born.", ("ಪುಟ್ಟು | *puṭṭu. 2.* birth.",)),
+    # a word that only echoes the first has nothing to do with its homonym
+    ("ಕೂಲಿನಾಲಿ. dupl. wages, etc.", None, ("ನಾಲಿ | *nāli.* a tube.",)),
+    # and the nasal between two members is none
+    ("ಮಂಗಲಂಬಾಡು. -ಂ-ಪಾಡು. to sing auspicious songs.", "ಪಾಡು | *pāḍu. 1.* to sing.", ("-ಂ | *-ṃ.* a sign of the accusative.",)),
+])
+def test_the_second_member_of_a_compound(compound, member, others):
+    first = {"ಅಡಗ": "ಅಡ", "ಅಗಸ": "ಅಗಸೆ", "ಕಿಱು": "ಕಿಱು", "ಅಚ್": "ಅಚ್ಚರಿ", "ಕೂಲ": "ಕೂಲಿ", "ಮಂಗ": "ಮಂಗಲ"}
+    head = next(word for start, word in first.items() if compound.startswith(start))
+    found = by_key(f"{head} | *x.* something. — {compound}", *filter(None, [member]), *others)
+    assert found["e1:sub:1"]["Derivation_Parent_Keys"] == ("e1|e2" if member else "e1")
+
+
+def test_the_division_of_a_headword():
+    found = by_key("ಅಂಗಾಲು | *aṅgālu (aṃ-kālu).* the sole of the foot.", "ಕಾಲು | *kālu.* the foot.", "ಳಳ | *ḷaḷa.* to move about.", "-ಳ | *-ḷa.* a termination.")
+    assert "Derivation_Parent_Keys" not in found["e3"]                                                        # not made of two letters ಳ
+    # a loan was divided in Sanskrit, unless its last part is a Kannada suffix
+    found = by_key("~ಧರ್ಮಾತ್ಮ | *dharma-ātma.* a virtuous man.", "~ಧರ್ಮ | *dharma.* virtue.", "~ಆತ್ಮ | *ātma.* the soul.")
+    assert found["e1"]["Etymology"] == "dharma + ātma" and "Derivation_Parent_Keys" not in found["e1"]
+
+
+# ------------------------------------------------------------------ script and spelling
+
+
+def test_roman_spelling():
+    for native, form in {"ಕೃಷ್ಣ": "kṛiṣṇa", "ಸಿಂಹ": "siṁha", "ಅಂಗ": "aṅga", "ದುಃಖ": "duḥkha", "ಕಿಱು": "kir̤u", "ಬಾೞ್": "bāl̤", "ಬಳಿ": "baḷi",
+                         "ಕಣ್ಣಂ": "kaṇṇaṁ", "ಐದು": "aidu", "ಔಷಧ": "auṣadha", "ಜ್ಞಾನ": "jñāna"}.items():
+        assert kannada.roman(native) == form
+    # the sign for r before a consonant stands for r and r̤ alike, and only the roman headword tells them apart
+    assert model.printed_form("ಆಟಗಾರ್ತಿ", "āṭa-gār̤ti") == "āṭagār̤ti" and model.printed_form("ಕರ್ತ", "karta") == "karta"
+    assert [row["Form"] for row in build("ಉರ್ಬಸ | *urbasa (ur̤basa).* a swelling.")] == ["urbasa", "ur̤basa"]
+
+
+def profile():
+    with (ROOT / "conversion/kittel-kannada.txt").open(encoding="utf-8", newline="") as handle:
+        return {line["Grapheme"]: line["IPA"] for line in csv.DictReader(handle, delimiter="\t")}
+
+
+def convert(form, rules=None):
+    rules, out = rules or profile(), []
+    signs = sorted(rules, key=len, reverse=True)
+    for word in form.split(" "):
+        made = ""
+        while word:
+            sign = next((sign for sign in signs if word.startswith(sign)), None)
+            made, word = (made + rules[sign], word[len(sign):]) if sign else (made + "�", word[1:])
+        out.append(made)
+    return " ".join(out)
+
+
+def test_the_sound_profile():
+    for form, house in {"kṛiṣṇa": "kr̩ṣṇa", "aṅga": "aŋga", "duḥkha": "duḣkʰa", "kir̤u": "kiṟu", "bāl̤": "bāṛ̆", "dharma": "dʰarma", "chala": "cʰala",
+                        "siṁha": "siṁha", "-tana": "-tana", "kaḍu keḍu": "kaḍu keḍu"}.items():
+        assert convert(form) == house
+
+
+def test_every_form_has_only_known_signs():
+    rules = profile()
+    assert not [row["Form"] for row in ROWS if "�" in convert(row["Form"], rules)]
+    used = Counter(sign for row in ROWS for sign in rules if sign in row["Form"])
+    assert set(used) == set(rules), "a rule that no word needs"
+
+
+# ------------------------------------------------------------------ installed files
+
+
+def test_the_installed_files_are_what_the_importer_builds(built):
+    assert (ROOT / f"data/other/forms/{STEM}.csv").read_text(encoding="utf-8") == import_source.as_csv(rows.COLUMNS, built.rows, header=False)
+    assert AUDIT == [dict(zip(rows.AUDIT_COLUMNS, line)) for line in built.audit]
+    assert [tuple(line.values()) for line in read(PKG / "citations.csv.gz")] == built.citations()
+    assert MANIFEST == json.loads(json.dumps(import_source.manifest(import_source.statistics(built))))
+
+
+def test_counts():
+    counts = MANIFEST["counts"]
+    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90230, 90230, 90230)
+    assert counts["entries_by_type"] == {"loan": 44939, "native": 18500} and counts["entries_added_in_the_revised_edition"] == 1262
+    assert counts["rows_by_kind"] == {
+        "entry": 63419, "compound": 23749, "other spelling": 1858, "inflected form": 945, "form with a meaning of its own": 259}
+    # no entry of the book is lost: the twenty without a row are letters, and remarks on how syllables are spelled
+    entries = [line for line in AUDIT if line["Kind"] == "entry"]
+    assert len({line["Entry"] for line in entries}) == 63439
+    assert {line["Entry"] for line in entries if line["Entry"] not in BY_KEY} == rows.LETTERS | rows.SYLLABLES
+    # they are numbered on each page of the digital edition without a gap
+    numbers = Counter()
+    for line in entries:
+        page, number = map(int, re.fullmatch(r"p(\d+):e(\d+)", line["Entry"]).groups())
+        numbers[page] += 1
+        assert number == numbers[page]
+    empty = set(range(1, extract.PAGES + 1)) - set(numbers)                           # pages inside one long entry, such as key "hand"
+    assert set(numbers) | empty == set(range(1, extract.PAGES + 1)) and len(empty) == 7
+
+
+def test_every_compound_is_a_row_or_has_a_reason():
+    out = Counter()
+    for line in AUDIT:
+        if line["Kind"] == "compound":
+            assert (line["Outcome"] == "row") == (line["Entry"] in BY_KEY), line
+            out[line["Rule"] if line["Outcome"] == "no row" else "row"] += 1
+    assert out.pop("row") == 23749 and dict(out) == MANIFEST["counts"]["compounds_without_a_row"]
+    assert set(out) == {"no meaning", "a sentence", "an entry of its own", "corrected by hand"}
+
+
+def test_place_and_language_of_every_row():
+    places = {line["Entry"]: (int(line["Page"]), int(line["Column"])) for line in AUDIT if line["Kind"] == "entry"}
+    for name, row in BY_KEY.items():
+        assert row["Language_ID"] == "Kannada" and row["Entry_Key"] == f"kittel1968:{name}"
+        page, column = places[re.match(r"p\d+:e\d+", name)[0]]
+        assert row["Source"] == f"kittel1968[p. {page}, col. {column}]" and column in (1, 2)
+    # DSAL files an entry on the page on which it ends, so its page is that of the print or a later one
+    later = Counter(int(re.match(r"p(\d+)", name)[1]) - page for name, (page, _) in places.items())
+    assert min(later) == 0 and sum(count for pages, count in later.items() if pages) == 646
+    assert [page for page, _ in places.values()] == sorted(page for page, _ in places.values()) and places["p1781:e1"][0] == 1781
+
+
+def test_fields_are_clean():
+    for name, row in BY_KEY.items():
+        assert row["Form"] and row["Native"] and row["Form"] == row["Form"].strip(), name
+        assert not any(row[field] for field in ("Phonemic", "Cognateset")), name
+        # the native spelling is in Kannada script only, the other fields have none of it
+        assert re.fullmatch(r"-?[\u0c80-\u0cff\u200c\u200d]+(?:[ -][\u0c80-\u0cff\u200c\u200d]+)*-?", row["Native"]), (name, row["Native"])
+        written = "\n".join(row[field] for field in ("Form", "Gloss", "Etymology", "Notes"))
+        assert not re.search("[\u0c80-\u0cff�<>\x00-\x09\x0b-\x1f]|&(?:amp|lt|gt);|  |^ | $", written, re.M), (name, written)
+        gloss = row["Gloss"]
+        assert not re.match(r"[,;:.)=]", gloss) and not gloss.endswith((",", ";", ":", "=")), (name, gloss)
+        for meaning in re.split(r"(?:^|; )\(\d+\) ", gloss):
+            assert not re.match(r"'s\b|&", meaning) and not re.search(r"\b[Cc]f$", meaning), (name, gloss)
+            parts = re.split(r"; (?![^(]*\))", meaning)
+            assert len(parts) == len(set(parts)) and not re.fullmatch(r'"[^"]+"', meaning), (name, gloss)
+        # the marks of the book's texts and regions, and its cross-references, are no part of a meaning
+        assert not re.search(r"\((?:My|C|Śmd|Bp|Te|Tu|Mhr)\.|\bq\. v\.|\bTbh\. of\b|\bP\. p\. of\b|^of No\.", gloss), (name, gloss)
+        assert not re.search(r"^(?:common|used)$|\b(?:with this initial|beginning thus)\b", gloss), (name, gloss)
+        if gloss.startswith("(1)"):
+            numbers = [int(number) for number in re.findall(r"(?:^|; )\((\d+)\) ", gloss)]
+            assert numbers[0] == 1 and numbers == sorted(numbers), (name, gloss)
+
+
+def test_tags_and_dialects_are_registered():
+    registered = {line["Tag"] for line in read(ROOT / "cldf/tags.csv")} if (ROOT / "cldf/tags.csv").exists() else set()
+    dialects = {f"dialect:{line['Language_ID']}:{line['ID']}:" for line in read(ROOT / "cldf/dialects.csv") if line["Language_ID"] == "Kannada"}
+    used = Counter(tag for row in ROWS for tag in row["Tags"].split())
+    for tag in used:
+        assert (tag in GRAMMATICAL_TAGS | GENDER_TAGS | registered or tag == "loan:Sanskrit" or any(map(tag.startswith, dialects))), tag
+    assert {tag.split(":")[2]: count for tag, count in used.items() if tag.startswith("dialect:")} == {
+        "keed_my": 14146, "keed_smhr": 1235, "kittel_bd": 66, "kittel_mg": 33}
+
+
+def test_the_new_dialects():
+    found = {line["ID"]: line for line in read(ROOT / "cldf/dialects.csv")}
+    for name, latitude, longitude in (("kittel_mg", 12.9, 74.9), ("kittel_bd", 15.5, 75.0)):
+        assert found[name]["Language_ID"] == "Kannada"
+        assert abs(float(found[name]["Latitude"]) - latitude) < 0.1 and abs(float(found[name]["Longitude"]) - longitude) < 0.1
+
+
+def test_texts_that_are_cited():
+    signs = {line["Siglum"] for line in read(ROOT / "data/texts/sigla.csv") if line["Source"] == "kittel1968"}
+    cited = read(PKG / "citations.csv.gz")
+    assert list(cited[0]) == ["Entry_Key", "Siglum", "Locator"] and len(cited) == MANIFEST["counts"]["citations"] == 89623
+    assert {line["Siglum"] for line in cited} <= signs and len({line["Siglum"] for line in cited}) == 70
+    assert {line["Entry_Key"].removeprefix("kittel1968:") for line in cited} <= set(BY_KEY)
+    assert len({(line["Entry_Key"], line["Siglum"]) for line in cited}) == len(cited)
+
+
+# ------------------------------------------------------------------ links
+
+
+def test_every_row_has_at_most_one_link():
+    for name, row in BY_KEY.items():
+        assert sum(bool(row[field]) for field in LINK_FIELDS) <= 1, name
+        for field in ("Variant_Of_Key", "Derivation_Parent_Keys"):
+            for parent in filter(None, row[field].split("|")):
+                assert parent.removeprefix("kittel1968:") in BY_KEY and parent != row["Entry_Key"], name
+    # no circle: each word leads to one that has no parent in the book
+    done = set()
+    for name in BY_KEY:
+        path = []
+        while name and name not in done:
+            assert name not in path, path
+            path.append(name)
+            row = BY_KEY[name]
+            name = (row["Variant_Of_Key"] or row["Derivation_Parent_Keys"]).split("|")[0].removeprefix("kittel1968:")
+        done.update(path)
+
+
+def test_targets_exist():
+    sets = {line["ID"] for work in ("dedr", "dbia") for line in read(ROOT / f"data/{work}/params.csv", ["ID"])}
+    numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
+    addenda = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
+    donors = {line["ID"] for line in read(ROOT / "data/other/params/20261231-dravidian-loan-donors.csv", ["ID"])}
+    under = {row["Parameter_ID"] for row in ROWS if row["Parameter_ID"]}
+    assert under <= sets, sorted(under - sets)[:5]
+    borrowed = {row["Borrowed_From_Key"].removeprefix("id:") for row in ROWS if row["Borrowed_From_Key"]}
+    # not a word of Turner's addenda, which only leads to its main entry
+    unknown = {number for number in borrowed if not number.startswith("loan-") and re.match(r"\d+[a-z]?", number)[0] not in numbers - addenda}
+    assert not unknown and {number for number in borrowed if number.startswith("loan-")} <= donors
+
+
+def test_a_numbered_section_of_a_lettered_entry_can_be_linked():
+    """The build once dropped "id:7799q-2", the second word of Turner's entry 7799q, without an error."""
+    assert BY_KEY["p1001:e6"]["Borrowed_From_Key"] == "id:7799q-2" and BY_KEY["p1591:e17"]["Borrowed_From_Key"] == "id:12958a-2"
+    assert [section_entry(name) for name in ("7799q-2", "13574-2", "13574", "d13-2", "7799q")] == ["7799q", "13574", "", "", ""]
+
+
+def test_links_come_from_the_table():
+    """links.tsv holds every link to another work, and no link that it refuses came in by another way."""
+    made = {name: row["Parameter_ID"] or row["Borrowed_From_Key"].removeprefix("id:") for name, row in BY_KEY.items()
+            if row["Parameter_ID"] or row["Borrowed_From_Key"]}
+    assert made == {name: line["Target"] for name, line in LINKS.items() if line["Target"]}
+    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (16346, 117)
+    for name, line in LINKS.items():
+        assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
+    assert MANIFEST["counts"]["rows_by_link"] == {
+        "none": 32255, "formed from other rows": 25075, "other spelling or form of another row": 16554,
+        "borrowed from a headword of CDIAL": 9470, "under an entry of DEDR": 6552,
+        "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 302,
+        "borrowed from a word that CDIAL lacks": 22}
+
+
+@pytest.mark.parametrize("name, form, field, target", [
+    ("p171:e16", "ār̤pu", "Parameter_ID", "d407"),                                     # DEDR writes r here, Kittel r̤
+    ("p869:e12", "dharaṇi", "Borrowed_From_Key", "id:6744"),
+    ("p1070:e2", "peṇal", "Variant_Of_Key", "kittel1968:p1040:e4"),
+    ("p391:e25", "karaga", "Borrowed_From_Key", "id:2781"),                           # a water-jar: karaka 'water vessel', not 2782 'hail'
+    ("p509:e6", "kēru", "Variant_Of_Key", "kittel1968:p508:e37"),                     # a wall: kēr 1, not kēr 2, the marking-nut tree
+])
+def test_links_of_known_words(name, form, field, target):
+    assert BY_KEY[name]["Form"] == form and BY_KEY[name][field] == target
+
+
+def test_loans_are_marked_as_loans():
+    size = {line["Entry"]: line["Type"] for line in AUDIT if line["Kind"] == "entry"}
+    for name, row in BY_KEY.items():
+        tags = row["Tags"].split()
+        if row["Borrowed_From_Key"]:
+            assert "loanword" in tags or size[name] == "native", name
+        if re.match(r"d\d", row["Parameter_ID"]):
+            assert "loanword" not in tags, name                                       # DEDR counts it as Dravidian
+        if "loan:Sanskrit" in tags:
+            assert "loanword" in tags, name
+
+
+# ------------------------------------------------------------------ decisions made by hand
+
+
+def test_every_line_of_the_tables_is_used(built):
+    """A line that decides nothing any more is an error in the table; the importer stops for some kinds of them."""
+    assert not built.words.idle_pairs() and set(built.usual) == built.used
+    with gzip.open(PKG / "records.jsonl.gz", "rt", encoding="utf-8") as handle:
+        by_entry = {json.loads(line)["id"]: line for line in handle}
+    whole = "\n".join(by_entry.values())
+    for line in read(PKG / "slips.tsv", delimiter="\t"):
+        assert line["Typed"] in (by_entry[line["Entry"].split(":sub:")[0]] if line["Entry"] else whole) and line["Typed"] != line["Read"], line
+    readings = json.loads((PKG / "readings.json").read_text(encoding="utf-8"))
+    assert len(readings) == 1752 and {name.split("/")[0] for name in readings} <= set(by_entry)
+
+
+def test_the_samples():
+    rounds = MANIFEST["seeded_samples"]
+    assert [each["size"] for each in rounds] == [20, 20, 20, 20, 20, 40, 20, 20]
+    assert all(each["material_errors"] == len(each["errors"]) for each in rounds) and rounds[-1]["material_errors"] == 0
+    drawn, verdicts = read(PKG / "sample.csv"), read(PKG / "sample-review.csv")
+    assert [line["Entry_Key"] for line in drawn] == [line["Entry_Key"] for line in verdicts] and len(drawn) == rounds[-1]["size"]
+    assert {line["Material_Error"] for line in verdicts} == {"no"} and all(line["Review_Note"] for line in verdicts)
+    for line in drawn:                                                                # the verdict is on the rows as installed
+        row = BY_KEY[line["Entry_Key"].removeprefix("kittel1968:")]
+        assert all(row[field] == line[field] for field in ("Form", "Native", "Gloss", "Etymology", "Notes", "Tags"))
+
+
+# ------------------------------------------------------------------ compiled tables
+
+
+@pytest.fixture(scope="module")
+def compiled():
+    """What a build made of this source: the forms by Entry_Key, the links that start there, and the IDs of all entries."""
+    with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as handle:
+        if handle.readline().startswith("version https://git-lfs"):
+            pytest.skip("cldf/forms.csv is not downloaded")
+        handle.seek(0)
+        forms = {line["ID"]: line for line in csv.DictReader(handle) if "kittel1968[" in line["Source"]}
+    if not forms:
+        pytest.skip("cldf/ was built before this source was added")
+    keys = {line["Form_ID"]: line["Source_Key"].removeprefix("kittel1968:") for line in read(ROOT / "data/form-identities.csv") if line["Form_ID"] in forms}
+    links = {}
+    with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:
+        for edge in csv.DictReader(handle):
+            if edge["Child_ID"] in forms:
+                links.setdefault(keys[edge["Child_ID"]], set()).add((edge["Kind"], edge["Parent_ID"]))
+    ids = {line["Legacy_ID"]: line["Form_ID"] for line in read(ROOT / "cldf/form-id-aliases.csv")}
+    return {keys[ident]: form for ident, form in forms.items()}, links, ids
+
+
+# Rows whose meaning lost a repeated sense or its quotation marks after the tables were built. The next build brings them in.
+AWAITING_REBUILD = {
+    "p53:e23", "p167:e35", "p510:e14", "p510:e14:inflection:1", "p760:e33", "p1086:e5", "p1196:e10", "p1317:e14", "p1436:e56",
+    "p1464:e32", "p1634:e44", "p1635:e24", "p1641:e29", "p1642:e1"}
+
+
+def test_every_row_survives_the_build(compiled):
+    forms, _, _ = compiled
+    assert set(forms) == set(BY_KEY)
+    rules = profile()
+    for name, form in forms.items():
+        row = BY_KEY[name]
+        assert all(form[field] == row[field] for field in ("Language_ID", "Native", "Etymology", "Source")), name
+        assert form["Gloss"] == row["Gloss"] or name in AWAITING_REBUILD, name
+        assert form["Description"] == row["Notes"] and (form["Original"], form["Form"]) == (row["Form"], convert(row["Form"], rules)), name
+        assert set(form["Tags"].split()) - set(row["Tags"].split()) <= {"uncertain"} and set(row["Tags"].split()) <= set(form["Tags"].split()), name
+
+
+def test_every_link_survives_the_build(compiled):
+    forms, links, ids = compiled
+    donors = {ids.get(line["Set_ID"], line["Set_ID"]): line["Donor_ID"]
+              for line in read(ROOT / "data/dravidian-loan-sets.csv") if line["Decision"] == "loan"}
+    for name, row in BY_KEY.items():
+        if entry := row["Parameter_ID"]:
+            entry = ids.get(entry, entry)
+            # a build turns a word under a set of loans into a loan of the word behind the set
+            expected = {("borrowed", ids.get(donors[entry], donors[entry])) if entry in donors else ("reflex", entry)}
+        elif lender := row["Borrowed_From_Key"].removeprefix("id:"):
+            expected = {("borrowed", ids.get(lender, lender) if lender.startswith("loan-") else lender)}
+        elif parent := row["Variant_Of_Key"].removeprefix("kittel1968:"):
+            expected = {("variant", forms[parent]["ID"])}
+        else:
+            parents = [parent.removeprefix("kittel1968:") for parent in row["Derivation_Parent_Keys"].split("|") if parent]
+            expected = {("derived" if len(parents) == 1 else "component", forms[parent]["ID"]) for parent in parents}
+        assert links.get(name, set()) == expected, name
