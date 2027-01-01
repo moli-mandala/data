@@ -83,9 +83,13 @@ compared row by row:
   and no word has two first links. No word or link of another source changes.
 - **Meanings.** Two concepts are new, CANNON OR GUN and ORION'S CONSTELLATION. Words of other sources gain three
   links to concepts and lose eight, because the meaning of an ambiguous English word is settled by all sources together.
-- **Tests.** On the committed tables the whole suite has one failure, which main has too: `test_keed_2018.py` waits for
-  the next rebuild. On the new tables all 5,266 tests pass, and 30 are skipped. `tests/test_cldf.py` lists the sources that were read by OCR and now
-  allows for this one.
+- **Tests.** On the new tables all 5,266 tests pass, and 30 are skipped. On the committed tables the whole suite had one
+  failure, which main had too and has repaired since (`test_keed_2018.py`). `tests/test_cldf.py` lists the sources that
+  were read by OCR and now allows for this one.
+
+Then main came in once more at `48197683`, with nine pull requests. Ten loans now lead to source words that came with
+them or that stood in the lists of Shina and Palula, in place of doubles in this source's own file. The 312 tests that
+read the files of this source pass on top of that main.
 
 `source_meta.py` and `etymology_assignments.py check` pass, and `profile_policy.py check` reports no violation.
 
