@@ -1,8 +1,11 @@
 """Regressions for distinctions used in prosodic correspondence analysis."""
+import sys
 from pathlib import Path
 
-import align
-from align import Seg, describe, score, segment_identity
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "sound_changes"))
+import align  # noqa: E402
+from align import Seg, describe, score, segment_identity  # noqa: E402
 
 
 def test_accent_is_not_a_segmental_vowel_change():
@@ -26,7 +29,7 @@ def test_nuclei_and_quantity():
 def test_a_cited_munda_head_is_not_aligned(tmp_path, monkeypatch):
     """Words under a Munda entry without a reconstruction have no proto-form to be aligned to."""
     (tmp_path / 'cldf').mkdir()
-    (tmp_path / 'conversion').symlink_to(Path(align.__file__).parent / 'conversion')
+    (tmp_path / 'conversion').symlink_to(ROOT / 'conversion')
     (tmp_path / 'cldf/forms.csv').write_text(
         'ID,Language_ID,Form,Tags,Status\n'
         'm1,PMu,*ab,,entry\n'
