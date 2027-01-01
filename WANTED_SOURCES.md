@@ -289,13 +289,12 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 
 ## Language isolates
 
-In are Berger's and Yoshioka's dictionaries of Burushaski, all of the larger Nihali word lists, three Kusunda
-sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+In are Berger's and Yoshioka's dictionaries of Burushaski and the published part of Sunny's (Yasin, the letter B),
+all of the larger Nihali word lists, three Kusunda sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
 | 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
-| 1 | Burushaski (Yasin) | Sunny, Quwat K. 2023. Burushaski Barken. | [PDF](https://archive.org/details/burushaski-barken-burushaski-dictionary) | wanted; 39 pages |
 | 1 | Burushaski (Srinagar) | Munshi, Sadaf. 2019. Srinagar Burushaski: A Descriptive and Comparative Account. Leiden: Brill; and her dissertation of 2006. | [2019](https://archive.org/details/srinagar-burushaski-a-descriptive-and-comparative-account-by-sadaf-munshi), [2006](https://archive.org/details/jammu-and-kashmir-burushaski-language-language-contact-and-change-by-munshi-sadaf) | wanted; word lists of a dialect that Jambu lacks |
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |

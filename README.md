@@ -228,7 +228,7 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey and Bashir) lead to the word of Berger's that they are, or are formed from,
+lists, the Linguistic Survey, Sunny and Bashir) lead to the word of Berger's that they are, or are formed from,
 and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
 `words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
 were made, and `build_links.py --install` there writes the links.
@@ -1547,6 +1547,14 @@ scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation
 against the page images: Mohan's *Nihali Dictionary* (2018, 897 words of Jamod) and the lexicon of de Silva's
 *Vedda Language of Ceylon* (1972, 514 words, 280 of them with their Sinhala origin). The
 [package notes](data/other/forms/raw_data/isolates_2026/README.md) say what is in and how it was read.
+
+## Sunny's Burushaski of Yasin (2023)
+
+`data/other/forms/raw_data/sunny_yasin_2023/import_source.py` installs the published part of Quwat K. Sunny's
+lexicon, the letter B: 683 words of Yasin, typed from the page images. 219 lead to a word of Berger's, 258 to
+another word of the book, and 65 are loans, mostly from Khowar. The book reserves all rights, so only facts about the
+words are in, without examples; the
+[package notes](data/other/forms/raw_data/sunny_yasin_2023/README.md) say how it was read.
 
 ## Kusunda
 

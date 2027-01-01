@@ -2,7 +2,7 @@
 
 Two reviewed tables say to which word of Berger's dictionary (1998) a word of the other Burushaski sources
 belongs, what the compounds and derived words of that dictionary are made of, and where its loanwords come from.
-`build_links.py` writes them into the etymology files of the seven sources
+`build_links.py` writes them into the etymology files of the eight sources
 (`data/other/forms/etymologies/`) and stops when a word no longer has the form or meaning that the table
 gives.
 
@@ -12,7 +12,7 @@ Berger's dictionary comes first because it has the most words, marks the dialect
 on origin. Until the end of 2026 a word such as *buá* ‘cow’ stood in Jambu once for each source, without a link
 between the five.
 
-## `words.tsv`: 5,416 words
+## `words.tsv`: 5,635 words
 
 | Source | the same word | formed from one | compound or phrase |
 |---|---:|---:|---:|
@@ -20,6 +20,7 @@ between the five.
 | survey of northern Pakistan (Backstrom 1992) | 1,524 | 22 | 45 |
 | Zoller 2023, words compared with Indo-Aryan | 531 | 14 | 3 |
 | Hindu Kush lists (Liljegren) | 203 | 28 | 155 |
+| Sunny 2023, Yasin | 199 | 15 | 5 |
 | Linguistic Survey of India (Grierson) | 122 | 6 | 53 |
 | Bashir 2023, sources of Khowar words | 5 | – | – |
 | Berger's own words | – | 305 | 139 |
@@ -48,9 +49,9 @@ line. “Probably = X” and a question mark make a link uncertain; a bare “cf
 Number phrases of the Hindu Kush lists and the Linguistic Survey (*wálti-áltar-tha* ‘400’) are phrases in this sense too.
 Before, each of them had been a “Proto-Burushaski” entry of its own.
 
-## `loans.tsv`: 205 words
+## `loans.tsv`: 270 words
 
-Berger names a foreign source for 1,115 words. The table has those that are not from Urdu or Hindi, and those
+**Berger, 205 words.** The dictionary names a foreign source for 1,115 words. The table has those that are not from Urdu or Hindi, and those
 whose Urdu word Platts's dictionary lacks. 186 lead to a source word, 35 of them to a word
 that Jambu had; the others have a record in `data/other/params/20270101-burushaski-loan-donors.csv`, with a
 meaning only where Berger gives one. 19 have none, and `Note` says why. 57 loans have no line because they
@@ -61,7 +62,17 @@ are formed in Burushaski from another loan and lead to that (*laṅgaríkuṣ* �
 - Where the dictionary gives a chain, the word leads to the last language in it, such as Turkic for *śuqá*
   ‘choga’ and not Shina, Khowar or Urdu, which stand before it.
 
-The Urdu loans, 853 words, are decided too and wait until Platts's dictionary is in Jambu.
+**Sunny, 65 words.** Sunny names a source for few words, so these links are ours unless the page says otherwise.
+52 lead to a Khowar word, nearly always one of Bashir's (2023), because it has the same form and meaning and
+Berger lacks it. The link is `uncertain` (33 words) when
+
+- the Khowar word has no origin of its own, so that the loan can have gone the other way,
+- or a sound or the meaning differs without a known reason, and `Note` says which.
+
+Where the Khowar word is Persian or Indo-Aryan, or Kalasha has it too, the direction is clear.
+
+The loans from Urdu, 853 of Berger's words and 17 of Sunny's, are decided too and wait until Platts's dictionary
+is in Jambu.
 
 Loans never lead to an entry of Turner's. Jambu keeps the relation between Burushaski and Indo-Aryan words
 as a comparison without direction (`burushaski_comparisons.py`).
