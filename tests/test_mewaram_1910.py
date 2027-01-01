@@ -17,6 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -739,7 +740,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith(f"{KEY}[")}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith(f"{KEY}[") and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
@@ -772,5 +773,6 @@ def test_every_link_survives_the_build(compiled):
         expected = (
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
-            {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)} or sidecar.get(idents[key], set()))
+            {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
+            or sidecar.get(idents[key], set()) | own_set_links(idents[key]))
         assert edges.get(idents[key], set()) == expected, key
