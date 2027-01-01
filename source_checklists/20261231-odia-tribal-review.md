@@ -128,7 +128,7 @@ the plainest cases. The Gondi words may have kept an ending.
 - **Wordings.** Reading what each English meaning of this source was matched with showed 36 that led to another word
   ("fell" to the felling of trees, "pulse" to lentils). 242 rows got a clearer wording after the build; no word, link or
   address changed with them.
-- **Tests.** The source's own 26 tests pass on main's committed tables and on the built ones.
+- **Tests.** The source's own 26 tests pass on main's committed tables and on the built ones. The whole suite (5,725 tests) ran on the built tables: one test failed, which wants a point on the map for every language that has a dialect with one. Koya and Sadri had none, so they now have that of their dialect of 2018, marked as approximate (`Quality` C); all others passed or were skipped because a scan is not at hand.
 
 ## Not done here
 

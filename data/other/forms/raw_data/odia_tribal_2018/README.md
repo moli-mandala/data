@@ -154,6 +154,7 @@ volume *turpām* stands beside 'west' and *pūwām* beside 'east', although Telu
 
 Each preface names the blocks or the area whose speech the book gives. `cldf/dialects.csv` has a dialect for each
 volume but Bhunjia, which is a language of its own, at the town of that area.
+Koya and Sadri had no point on the map and get that of their dialect, marked as approximate (`Quality` C).
 
 ## Links
 
