@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from compiled import by_entry_key
 
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "data/other/forms/raw_data/southworth_marathi.py"
@@ -109,21 +110,14 @@ def test_compiled_rows_edges_keys_and_blocks_survive_full_build():
         pytest.skip("run make all")
     keys = read_rows(key_path)
     source_keys = {
-        row["Source_Key"]: row["Legacy_ID"]
-        for row in keys
+        row["Source_Key"] for row in keys
         if row["Source_Key"].startswith("southworth2005m:p9:t1:")
     }
     if not source_keys:
         pytest.skip("run make all after installing the Southworth source")
     assert len(source_keys) == 30
 
-    aliases = {
-        row["Legacy_ID"]: row["Form_ID"]
-        for row in read_rows(ROOT / "cldf/form-id-aliases.csv")
-    }
-    forms = read_rows(ROOT / "cldf/forms.csv")
-    by_id = {row["ID"]: row for row in forms}
-    compiled = [by_id[aliases[legacy_id]] for legacy_id in source_keys.values()]
+    compiled = list(by_entry_key(source_keys).values())
     assert len(compiled) == 30
     assert {row["Language_ID"] for row in compiled} == {"M", "OM"}
     assert all("southworth2005m[p. 9" in row["Source"] for row in compiled)

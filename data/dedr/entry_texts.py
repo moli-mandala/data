@@ -205,6 +205,10 @@ def extract_entry(
         if not _overlaps(start, end, claimed):
             fragments.append(Fragment(start, "source-note", content))
 
+    # "4054. [see App. 46]": an article without a word of its own, which only says where its words stand.
+    if pointer := re.fullmatch(r"\s*\d+\s*(\[see App\. \d+\])\.?\s*", full_text):
+        fragments.append(Fragment(pointer.start(1), "source-note", pointer[1]))
+
     occupied.extend((fragment.start, fragment.start + len(fragment.content)) for fragment in fragments)
     terminal = _terminal_source_note(full_text, occupied)
     if terminal:

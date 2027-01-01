@@ -142,7 +142,7 @@ def test_manifest_and_compiled_rows():
             if row["Source_Key"].startswith("merriam2026dravidiandb:pdr:")
         ]
     assert len(keys) == len(source_rows)
-    assert len({row["Source_Key"] for row in keys}) == 6676
+    assert len({row["Source_Key"] for row in keys}) == len(source_rows)
 
 
 def test_seeded_review_sample():

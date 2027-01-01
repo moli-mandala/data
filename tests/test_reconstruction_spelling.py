@@ -80,6 +80,7 @@ def test_remarks_inside_a_form_stay():
     ("Indo-ir", "", None, "*mr̥tás", "*mr̩tás"),
     ("Indo-Aryan", "CDIAL", None, "√ghr̥", "√gʰr̩"),
     ("Indo-Aryan", "CDIAL", None, "√laṅgh", "√laŋgʰ"),
+    ("Indo-Aryan", "CDIAL", None, "*bhanna", "*bʰanna"),
     ("PIr", "novak2013esija", None, "*u̯ai̯-", "*way-"),
     ("PIr", "cheung2007ediv[p. 1]", "*ćak-", "*sak", "*śak-"),
     ("PIr", "cheung2007ediv[p. 1]", "*sad-", "*sad", "*sad-"),

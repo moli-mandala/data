@@ -8,6 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import form_corrections  # noqa: E402
 from compiled import awaits_rebuild  # noqa: E402
+from gloss_policy import public_gloss  # noqa: E402
 from tags import extract_tags  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,7 +59,8 @@ def test_compiled_source_text_and_all_grammatical_labels_are_preserved(compiled)
     for key, source in raw.items():
         form = forms[identities[key]]
         assert form["Original"] == source[2], key
-        assert form["Gloss"] == source[3], key
+        # Quotation marks around a whole meaning and the like do not reach the tables.
+        assert public_gloss(form["Gloss"], source[7]) == public_gloss(source[3], source[7]), key
         assert form["Language_ID"] == source[0], key
         assert set(source[14].split()) <= set(form["Tags"].split()), key
         assert form["Source"] == source[7], key

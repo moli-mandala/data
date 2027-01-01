@@ -24,7 +24,7 @@ import base64
 import csv
 import hashlib
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import etymology_assignments as overlay
@@ -240,18 +240,24 @@ def settle_unchanged_records(
 
     settled: dict[str, dict[str, str]] = {}
     for fp, old_ids in rows_by_fp.items():
-        identities = identities_by_fp.get(fp, [])
-        if len(old_ids) != len(identities):
+        rows = [(legacy_position(old_id), old_id) for old_id in old_ids]
+        identities = [
+            (legacy_position(identity.get("Legacy_ID", "")), identity)
+            for identity in identities_by_fp.get(fp, [])
+        ]
+        if not identities or None in dict(rows) or any(position is None for position, _ in identities):
             continue
-        positions = [legacy_position(old_id) for old_id in old_ids]
-        old_positions = [legacy_position(row.get("Legacy_ID", "")) for row in identities]
-        if None in positions or None in old_positions:
-            continue
-        if sorted(layer for layer, _ in positions) != sorted(layer for layer, _ in old_positions):
-            continue
+        layers = Counter(layer for (layer, _), _ in rows)
+        old_layers = Counter(layer for (layer, _), _ in identities)
+        # A word can stand in two numbered entries. When the gloss of the one is corrected and then
+        # equals that of the other (Konda iyoṇḍ in DEDR 410 and 5153), the other keeps its identity.
+        unchanged = layers if layers == old_layers else {
+            layer for layer, count in layers.items()
+            if ENTRY_LAYER.fullmatch(layer) and old_layers[layer] == count
+        }
         for (_, old_id), (_, identity) in zip(
-            sorted(zip(positions, old_ids), key=lambda item: item[0]),
-            sorted(zip(old_positions, identities), key=lambda item: item[0]),
+            sorted((item for item in rows if item[0][0] in unchanged), key=lambda item: item[0]),
+            sorted((item for item in identities if item[0][0] in unchanged), key=lambda item: item[0]),
         ):
             settled[old_id] = identity
     return fingerprints, settled
@@ -263,9 +269,10 @@ def settle_respelled_records(
 ) -> None:
     """Give each word on the reviewed respelling list its old identity under its new spelling.
 
-    ``Language_ID`` of the list names the language of a word that stood under a wrong one. The word of a numbered
-    entry is looked for in that entry, where its meaning may have been corrected as well; every other word must have
-    kept its meaning. Equal words, such as one form in several dialects, pair in file order.
+    A word that was stored under the wrong language, or with the wrong meaning as well, has the right one in the
+    column ``Language_ID`` or ``Gloss``; a blank there means that it stays. The word of a numbered entry is looked
+    for in that entry, whatever its meaning is now. Equal words, such as one form in several dialects or entries,
+    pair in file order.
     """
     by_form_id = {row["Form_ID"]: row for row in registry}
     pending: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
@@ -273,13 +280,14 @@ def settle_respelled_records(
         identity = by_form_id.get(respelling["Form_ID"])
         if not identity or identity.get("Status") != "active":
             continue
-        language = normalized(respelling.get("Language_ID") or identity["Language_ID"])
-        spelling = normalized(respelling["Original"])
-        # Nothing is left to do once the registry holds the new spelling.
+        language, spelling, gloss = (
+            normalized(respelling.get(column) or identity[column]) for column in ("Language_ID", "Original", "Gloss")
+        )
+        # Nothing is left to do once the registry holds the new spelling and language.
         if (language, spelling) == (normalized(identity["Language_ID"]), normalized(identity["Original"])):
             continue
         entry = (legacy_position(identity.get("Legacy_ID", "")) or ("",))[0]
-        place = ("entry", entry) if ENTRY_LAYER.fullmatch(entry) else ("meaning", normalized(identity["Gloss"]))
+        place = ("entry", entry) if ENTRY_LAYER.fullmatch(entry) else ("meaning", gloss)
         pending[(primary_source(identity["Source"]), language, spelling, *place)].append(identity)
     if not pending:
         return
@@ -358,6 +366,7 @@ def assign_ids(
         and by_legacy[old_id].get("Fingerprint") == fp
     }
     kept = reserved | in_place
+    keys_in_use = set(source_keys.values())
 
     for row in forms:
         old_id = row["ID"]
@@ -368,6 +377,11 @@ def assign_ids(
         match = by_form_id.get(old_id) or settled.get(old_id)
         legacy_match = by_legacy.get(old_id)
         if legacy_match and not match and legacy_match["Form_ID"] in reserved:
+            legacy_match = None
+        if legacy_match and not source_key and legacy_match.get("Source_Key") in keys_in_use:
+            # The record that this position named has a key and is still in the build. A new word
+            # of an entry can come to stand there and cite one of the same books (DEDR's Kannada
+            # āca in entry 343, above the same word of KEED, whose article cites the entry).
             legacy_match = None
         if legacy_match and legacy_match["Form_ID"] in claimed:
             # An identity an earlier row already took cannot identify this one. When a row above

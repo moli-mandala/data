@@ -12,6 +12,7 @@ import csv
 import gzip
 import hashlib
 import importlib.util
+import io
 import json
 import random
 import re
@@ -25,9 +26,10 @@ SOURCE = 'sheth1923'
 SPEC = importlib.util.spec_from_file_location('sheth_parser', HERE / 'sheth_parse.py')
 parser = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(parser)
-SOURCE_SPEC = importlib.util.spec_from_file_location('sheth_source_catalog', ROOT / 'sheth_sources.py')
-source_catalog = importlib.util.module_from_spec(SOURCE_SPEC)
-SOURCE_SPEC.loader.exec_module(source_catalog)
+WORKS_SPEC = importlib.util.spec_from_file_location('sheth_references', HERE / 'sheth_references.py')
+works = importlib.util.module_from_spec(WORKS_SPEC)
+WORKS_SPEC.loader.exec_module(works)
+WORKS = works.CitedWorks()
 DIALECTS = {
     'शौ': 'dialect:Pk:s:Shauraseni',
     'मा': 'dialect:Pk:mg:Magadhi',
@@ -36,6 +38,16 @@ DIALECTS = {
 # Source romanization is preserved. Keep the bound-form marker and combining
 # candrabindu, but reject digit, question-mark and other damaged headwords.
 HEAD = re.compile(r"[a-zāīūēōṛṟḷṅñṇṭḍśṣḥṃẏ\u0310°'\-]+\Z")
+
+
+def cited(proposed):
+    """The references of a row that name works.
+
+    "(दे)" without a number is Hemacandra's Deśīnāmamālā where it stands after a meaning.  In "देखो X (दे)"
+    and directly after the headword it is the label of a deśya word.
+    """
+    label = not proposed['row'][3] and proposed['crossreferences'] != ['ऊपर देखो']
+    return [text for text in proposed['references'] if not (label and text.strip('() ') == 'दे')]
 
 
 def prepare(markup, page, ordinal):
@@ -70,7 +82,7 @@ def prepare(markup, page, ordinal):
         row = proposed['row'].copy()
         tags = row[14].split()
         tags.extend(DIALECTS[label] for label in proposed['lect_labels'] if label in DIALECTS)
-        source_tags, claims = source_catalog.reference_tags(proposed['references'])
+        source_tags, claims = WORKS.tags(record['entry_key'], cited(proposed))
         tags.extend(source_tags)
         record['source_tag_audit'].append({'entry_key': row[10], 'claims': claims})
         row[14] = ' '.join(dict.fromkeys(tags))
@@ -112,15 +124,17 @@ def run(cache, output, seed):
     source_tag_counts = collections.Counter()
     source_claim_status = collections.Counter()
     keys = set()
+    statuses = {}
     sample = []
     rng = random.Random(seed)
     eligible = 0
-    with (output / FILENAME).open('w', newline='', encoding='utf-8') as forms, gzip.open(output / 'audit.jsonl.gz', 'wt', encoding='utf-8', compresslevel=1) as audit:
+    with (output / FILENAME).open('w', newline='', encoding='utf-8') as forms, io.TextIOWrapper(gzip.GzipFile(output / 'audit.jsonl.gz', 'wb', mtime=0), encoding='utf-8') as audit:
         writer = csv.writer(forms)
         for markup, page, ordinal in source_records(cache):
             record = prepare(markup, page, ordinal)
             counts['articles'] += 1
             counts[record['status']] += 1
+            statuses[record['entry_key']] = record['status']
             counts['candidate_rows'] += len(record['candidate_rows'])
             exclusions.update(record['selection_reasons'])
             if record['rows']:
@@ -148,6 +162,7 @@ def run(cache, output, seed):
                     if index < 20:
                         sample[index] = record
     assert counts['articles'] == 41638
+    WORKS.check({key for key, status in statuses.items() if status == 'installed-input'})
     report = {'source': SOURCE, 'scope': 'Structurally resolved articles from the complete DDSA digital snapshot; unresolved articles/subentries audit-only', 'counts': dict(counts), 'languages': dict(languages), 'exclusion_reasons': dict(exclusions), 'symbols': dict(symbols), 'seed': seed, 'full_ingestion_complete': False, 'deferred': ['unresolved article segmentation and damaged heads', 'printed-edition/supplement reconciliation', 'auxiliary reference catalogue resolution', 'full CLDF build and full suite']}
     report['source_tag_counts'] = dict(source_tag_counts)
     report['source_reference_claim_status'] = dict(source_claim_status)
