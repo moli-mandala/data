@@ -79,14 +79,29 @@ UNRESOLVED = {"ċ"}
 # Sources that write aspiration as a plain h after the stop (``kh``, ``t̪h``, ``tʃh``): the
 # digraph is the house aspirate ``Cʰ``.  ``fix`` adds a ``Ch`` rule beside every stop rule.
 # Only sources where stop + h is aspiration are listed: Indo-Aryan transcriptions, the Indo-Aryan
-# SIL surveys, and Berger's Burushaski.  Not listed until reviewed per source: Munda (Pinnow,
-# proto-Kherwarian, Kharia) and the SIL Bangladesh TB/Khasian lists, which also write Cʰ, so a
-# plain C+h there may be a genuine sequence (Kuki-Chin əthɔu̯).
+# SIL surveys, and Berger's Burushaski.  Not listed: lists in which stop and h also meet across a
+# boundary, Koch nuk-ha 'he saw', Bundeli barat-hɛ 'it burns', Bagheli uḍet-he 'it flies', Malvi
+# ek-hariko 'same', Koda raj-hãs 'goose'.  Where such a table has aspirates too, its rules name them one by one.
 ASPIRATE_H = {
     "house",  # Tulpule's Old Marathi, Paranavitana's Sigiri and the other IAST-style sources
     "berger",  # Burushaski aspirates kh qh th ṭh ph ċh ćh c̣h
     "zoller-2023", "strand", "kannauji", "sil-bareli-pauri", "sil-jaunsari",
     "sil-eastern-gujari", "dadra-varli", "census-danuwar",
+    # Bailey's lists (kh gh th dh … beside k̲h̲ x and g̲h̲ ɣ) and Ghatage's Konkani and Kudali
+    "bailey-rampur-1920", "bailey-baghi-1920", "bailey-north-jubbal-1920", "bailey-rohru-1920", "bailey-surkhuli-1920",
+    "bailey-bilaspuri-1920", "bailey-kagani-1920", "bailey-bhadrawahi-1908", "bailey-bhalesi-1908", "bailey-padari-1908",
+    "bailey-poguli-1908", "bailey-rambani-1908", "bailey-inner-siraji-1908", "bailey-outer-siraji-1908", "bailey-sainji-1908",
+    "bailey-kotguru-1908", "bailey-kiunthali-1908", "bailey-kotkhai-1908", "ghatage-western",
+    # Surveys and grammars whose words with stop + h were all read on 2027-01-01. Some write Cʰ as well.
+    "sil-lahul", "selected-orissa", "selected-angika", "bajjika", "more-ipa", "census-ipa", "kochila-tharu", "dhakal-darai",
+    "drasi", "schmidt-kashmiri", "lsi", "gondi-beine", "tagin-puroik", "chhulung",
+    # Tibeto-Burman and Khasian surveys with the h in every aspirate and no Cʰ at all: Kokborok khɔr 'word', Meitei khut
+    # 'hand', Karbi phurui 'snake', Kuki-Chin thei̯ŋ 'tree', War khle smen 'star'
+    "sil-tripura", "sil-meitei", "sil-amri-karbi", "sil-adi", "sil-bangladesh",
+    # Munda: the aspirates of Pinnow's and the surveys' Kherwarian, Juang, Bonda, Gutob and Gtaʔ stand in Indo-Aryan words
+    # (bhãĩsa 'buffalo') and in native ones (Santali uṭhav 'lift')
+    "pinnow-munda", "pinnow-juang", "sil-korwa-kodaku", "santali-cluster", "sil-bhumij", "sil-bonda-didayi",
+    "sil-gutob-gorum", "bhattacharya-bonda", "mahapatra-gta",
     # Tulpule's Old Marathi (every C+h checked against the Devanagari column), Weinreich's
     # Domaaki (kh ph ċh), and the Bengali rows of the SIL Bangladesh lists (bhat, dhula).
     "tulpule-old-marathi", "weinreich-domaaki", "sil-bangladesh-bengali",
@@ -113,9 +128,8 @@ HUNTERIAN = {
     "grierson-sikalgari-1922", "grierson-sodochi-1916", "grierson-shoracholi-1916",
     "grierson-handuri-1916", "grierson-suketi-1916", "grierson-simla-siraji-1916",
     "grierson-kaikadi-1906", "grierson-holiya-1906", "grierson-haijong-1903",
-    "grierson-korvi-1906",
-    # Deferred with the other Munda sources: Grierson's Koda and Turi, Roy's Birhor and
-    # Hislop's Kuri/Muasi keep their literal spelling until Munda C+h is decided.
+    "grierson-korvi-1906", "grierson-naiki-1906", "grierson-kolami-basim-1906", "grierson-kui-1906",
+    "grierson-koda-birbhum-1906", "grierson-turi-1906", "roy-birhor", "hislop-kuri-muasi-1866", "prendergast-savara-1880",
 }
 
 
@@ -127,6 +141,99 @@ def hunterian_display(form: str) -> str:
     return re.sub(r"([kgjtdṭḍpb])h(?!\u0332)", r"\1ʰ", form)
 _STOP_OUT = re.compile(r"^[kgcjtdṭḍpbʦʣ][\u0300-\u036f]*$")
 
+# Affricates written with two letters.  Without a rule for both together a table takes them apart (ʈʃ gives ṭ + ś).  ʈʃ ɖʒ
+# tɕ dʑ ʈʂ ɖʐ are one sound wherever a phonetic alphabet writes them.  ts and dz are one sound in the sources of these
+# tables, as Turner's ċ and j̈ are:
+AFFRICATE_TS = {
+    # surveys of SIL, the censuses and LinSuN, where they are the local value of c and j or stand beside them
+    "sil-meitei", "sil-korwa-kodaku", "ssnp", "more-ipa", "more-himachal", "more-himachal-ch", "selected-majhi", "sil-northern-dhule-bhils",
+    "sil-bareli-pauri", "sil-kullu", "sil-kurumba-2012", "sil-survey", "gondi-beine", "dewas-rai", "sil-bagheli", "sil-lahul",
+    "sil-malvi", "sil-nimadi", "sil-noira", "sil-amri-karbi", "sil-bhumij", "sil-jaunsari", "sil-desia", "sil-koch", "sil-tripura",
+    "sil-bangladesh", "sil-korku", "census-dravidian", "rajasthani", "hajong-survey", "mewahang", "northern", "torwali-student",
+    "liljegren", "liljegren-hindukush", "schmidt-kashmiri", "magar-2024", "pahari", "kochila-tharu", "dotyali", "markodi",
+    "north-gorkha", "cfel-koda-api", "cfel-koda-print", "pinnow-munda", "selected-orissa", "mla-remo", "boretzky-romani",
+    "john-pottangi-ollar-gadaba-2013",
+    # Zoller quotes them from Kullui, Burushaski, Romani and Tibeto-Burman
+    "zoller-2023",
+    # Bailey's lists: tsōr 'thief', tshāī 'buttermilk', dzībh 'tongue' beside c and j
+    "bailey-rampur-1920", "bailey-baghi-1920", "bailey-north-jubbal-1920", "bailey-rohru-1920", "bailey-surkhuli-1920",
+    "bailey-bilaspuri-1920", "bailey-kagani-1920", "bailey-bhadrawahi-1908", "bailey-bhalesi-1908", "bailey-padari-1908",
+    "bailey-poguli-1908", "bailey-rambani-1908", "bailey-inner-siraji-1908", "bailey-outer-siraji-1908", "bailey-sainji-1908",
+    "bailey-kotguru-1908", "bailey-kiunthali-1908", "bailey-kotkhai-1908",
+    # Telugu and Kolami in Grierson, Norton's Korku: tsākarī 'servant', tsūrī 'knife'
+    "grierson-kolami-basim-1906", "cust-norton-korku-1884",
+}
+# In the phonetic lists of these tables t and s only meet in Sanskrit loans and where two words join: Telugu samatsaram
+# 'year', Hindi utsav 'festival', bahut sāre 'many'.
+TWO_SOUNDS = {
+    "sil-gadaba", "census-ipa", "census-ascii", "more-ascii", "chattisgarhi", "sil-western-tharu", "halbi-woods", "sil-adi",
+    "ghatage", "ghatage-western", "toulmin", "ia-dravidian-ipa", "sdml", "mla-sora", "mla-gutob", "drasi", "weinreich-domaaki",
+    "nirmaan-mewari", "kurux-nepal", "kurux-nepal-whole-phonetic", "dhakal-darai",
+    # the isolates are reviewed with their own sources
+    "kusunda-watters",
+}
+_AFFRICATE = re.compile(r"([tdʈɖ])([\u0300-\u036f]*)([szʃʒɕʑʂʐ])([\u0300-\u036f]*)")
+# marks that only say where the tongue touches, and the ties: an affricate's letter does not repeat them
+_PLACE_MARKS = {"\u032a", "\u033a", "\u033b", "\u0320", "\u031f", "\u0361", "\u035c", "\u0311"}
+
+
+def affricate(sequence: str) -> str | None:
+    """The house letter of a stop + fricative that a source writes for one sound (``d̪z̪`` → ``ʣ``)."""
+    m = _AFFRICATE.fullmatch(nfc(sequence))
+    if not m or "\u031a" in m[2] or "\u0303" in m[2] or "\u0332" in m[4]:
+        return None  # t̚ʃ ends a syllable with t, a tilde belongs to the vowel before, and Bailey's ts̲h̲ is t + ś
+    voiceless, fricative = m[1] in "tʈ", m[3]
+    if voiceless != (fricative in "sʃɕʂ"):
+        return None  # ds, tʒ: two sounds or a slip of the source
+    if fricative in "sz":
+        return {"t": "ʦ", "d": "ʣ"}.get(m[1])
+    if fricative in "ʂʐ":
+        return "ʦ̣" if voiceless else "ʣ̣"
+    return "c" if voiceless else "j"
+
+
+def in_pieces(sequence: str, outputs: dict[str, str]) -> str:
+    """What a table makes of a sequence, longest rule first, as its tokenizer does."""
+    out, i, sequence = "", 0, nfc(sequence)
+    while i < len(sequence):
+        for end in range(len(sequence), i, -1):
+            if sequence[i:end] in outputs:
+                out, i = out + outputs[sequence[i:end]], end
+                break
+        else:
+            out, i = out + "\ufffd", i + 1
+    return nfc(out)
+
+
+def seen_affricates(profile: str, inv: dict) -> set[str]:
+    """The two-letter affricates in the sources of a table.  A table without any phonetic letter transliterates a script,
+    and ts is two sounds there (Sanskrit *utsava*), unless it is listed."""
+    d = inv.get(profile, {})
+    seen = d.get("affricates", set())
+    if profile in AFFRICATE_TS or d.get("phonetic", 0) > d.get("forms", 0) / 20:
+        return seen
+    return {s for s in seen if (affricate(s) or "")[:1] not in "ʦʣ"}
+
+
+def affricate_rules(profile: str, outputs: dict[str, str], seen=()) -> dict[str, str]:
+    """The rules that a table lacks for the two-letter affricates in its sources."""
+    missing = {}
+    for sequence in sorted(seen):
+        key = nfc(sequence)
+        letter = OVERRIDES.get(profile, {}).get(key, affricate(key))
+        if letter is None or (profile, key) in KEEP:
+            continue
+        marks = [c for c in key if ud.combining(c) and c not in _PLACE_MARKS]
+        if in_pieces("".join(c for c in key if c not in marks), outputs) == nfc(letter):
+            continue  # the table has the letter, and other marks are its own business
+        out = nfc(letter + "".join(dict.fromkeys(outputs.get(c, c) for c in marks)))
+        if letter in ("ʦ", "ʣ"):
+            if profile in TWO_SOUNDS:
+                continue
+            if profile not in AFFRICATE_TS:
+                out = "(undecided: list the table in AFFRICATE_TS or TWO_SOUNDS)"
+        missing[key] = out
+    return missing
 
 def aspirate_rules(profile: str, outputs: dict[str, str], seen=()) -> dict[str, str]:
     """The ``Ch`` → ``Cʰ`` rules an ASPIRATE_H profile still lacks: one beside every stop rule,
@@ -291,11 +398,13 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         ("ghatage-western", "ċ"),
         # The dotted c of the Northern Pakistan survey is a retroflex affricate, though ssnp.py
         # writes it t͡ɕ: Khowar t͡ɕhɑɳ 'leaf' (c̣han), t͡ɕhoi 'six' (c̣hoi), but xɛch 'eye'.
-        ("ssnp", "t͡ɕ"),
+        ("ssnp", "t͡ɕ"), ("ssnp", "t͡ɕh"),
         # Loke and Naaba have a palatal stop, written c, beside the affricate tɕ (Loke cæ̤ 'hundred',
         # tɕæ̤ 'bird') and no retroflex affricate, so the affricate takes the letter that is free.
         *((profile, affricate) for profile in ("mustang-loke", "naaba")
-          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ"))}
+          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ")),
+        # Koda ut̪sɔb 'festival' and ʧikit̪sa 'treatment' are Bengali words with t and s, উৎসব and চিকিৎসা
+        ("cfel-koda-api", "t̪s"), ("cfel-koda-print", "t̪s")}
 
 # Rules that break the policy in profiles that were approved with their source package. The package
 # pins the profile by checksum, so a change needs a new approval there.
@@ -303,7 +412,7 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
 APPROVED = {
     "kera-mundari-living-literal": {"w", "ɖ", "ɲ", "ɳ", "ɽ", "ʈ"},
     "peterson-turi-historical": {"ɽ", "ʈ"},
-    "sil-koya-literal": {"w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ"},
+    "sil-koya-literal": {"w", "ɖ", "ə", "ɦ", "ɽ", "ɾ", "ʃ", "ʈ", "ʌ", "ʒ", "tʃ", "dʒ", "ts", "t̪s", "dz", "d̪z̪"},
     "sil-koya-narrative": {"w"},
     # Not settled: here no review asks for the difference. Birhor kʰ is shown as kh, Kholosi ġ is
     # not written ɣ, and the Kurux and Turi grammars keep IPA vowels and consonants.
@@ -331,7 +440,7 @@ OVERRIDES["more-ipa"] = {"ɑ": "ā"}
 _CENSUS_ASCII = {"A": "a", "E": "ɛ", "O": "ɔ", "I": "i", "U": "u", "T": "ṭ", "D": "ḍ",
                  "N": "ṇ", "L": "ḷ", "R": "ṛ", "M": "ŋ", "M'": "ñ", "M’": "ñ", "S'": "ś",
                  "S’": "ś", "S": "s", "J": "j", "K": "k", "Th": "ṭʰ", "Dh": "ḍʰ"}
-for _name in ("census-ascii", "more-ascii", "more-himachal"):
+for _name in ("census-ascii", "more-ascii", "more-himachal", "more-himachal-ch"):
     OVERRIDES[_name] = _CENSUS_ASCII
 # Mahato's Kisan lists capitalise the first letter of ordinary words
 OVERRIDES["more-ipa"] = {"ɑ": "ā", **{c: c.lower() for c in "ABDFIKMNPSTU"}}
@@ -348,6 +457,8 @@ OVERRIDES["berger"] = {"ċ": "ʦ", "ċh": "ʦʰ"}
 # Zoller's ċ is the dental affricate and c̣ the retroflex one, as in his 2005 Indus Kohistani
 # profile (and CDIAL for ċ).
 OVERRIDES["zoller-2023"] = {"ċ": "ʦ", "ċh": "ʦʰ", "c̣": "ʦ̣"}
+# The Ushojo and Bateri lists write ʈʃ for the retroflex affricate: buʈʃo 'hungry' is Zoller's Indus Kohistani buc̣hàh.
+OVERRIDES["ssnp"] = {"ʈʃ": "ʦ̣"}
 # Kullui's homonym indices (¹ ²) stay in Original, not in the display form. Bashir's Khowar keeps
 # them in Form: its importer gives homonyms one entry key (baṣ¹ 'share', baṣ³ 'river fork'), so the
 # printed number is all that keeps them from merging (test_cldf.py).
@@ -499,7 +610,7 @@ def source_inventory() -> dict[str, dict]:
     import source_meta
 
     meta = source_meta.load()
-    inv: dict[str, dict] = defaultdict(lambda: {"long": Counter(), "marks": set(), "before_h": set(), "affricate": 0, "j": 0, "y": 0, "forms": 0})
+    inv: dict[str, dict] = defaultdict(lambda: {"long": Counter(), "marks": set(), "before_h": set(), "affricates": set(), "phonetic": 0, "affricate": 0, "j": 0, "y": 0, "forms": 0})
     patterns: dict[str, re.Pattern] = {}
     for path in sorted(glob.glob(str(ROOT / "data/other/forms/*.csv"))):
         rel = str(Path(path).relative_to(ROOT))
@@ -524,6 +635,9 @@ def source_inventory() -> dict[str, dict]:
                     d["marks"].add(m.group(2))
                 for m in re.finditer(r"(.[\u0300-\u036f]+)h", ud.normalize("NFD", form)):
                     d["before_h"].add(nfc(m.group(1)))
+                for m in _AFFRICATE.finditer(form):
+                    d["affricates"].add(m[0])
+                d["phonetic"] += any(c in form for c in "ʃʒɕʂɖʈɾɳɽɭ")
                 if "dʒ" in form or "ʤ" in form or "tʃ" in form:
                     d["affricate"] += 1
                 d["j"] += "j" in form
@@ -542,10 +656,10 @@ def read_profile(path: Path) -> tuple[list[str], list[list[str]]]:
 
 
 def write_profile(path: Path, header: list[str], body: list[list[str]]) -> None:
+    newline = "\r\n" if b"\r\n" in path.read_bytes() else "\n"
     with path.open("w", encoding="utf-8", newline="") as handle:
-        handle.write("\t".join(header) + "\n")
-        for row in body:
-            handle.write("\t".join(row) + "\n")
+        for row in [header, *body]:
+            handle.write("\t".join(row) + newline)
 
 
 def profile_paths() -> list[Path]:
@@ -581,6 +695,8 @@ def audit(inv: dict) -> dict[str, list[tuple[str, str, str]]]:
             elif (path.stem, nfc(g)) not in KEEP and any(u in want for u in UNRESOLVED):
                 out.append((g, o, "(unresolved: decide in OVERRIDES)"))
         for g, want in aspirate_rules(path.stem, rules, inv.get(path.stem, {}).get("before_h", ())).items():
+            out.append((g, "(missing)", want))
+        for g, want in affricate_rules(path.stem, rules, seen_affricates(path.stem, inv)).items():
             out.append((g, "(missing)", want))
         # length bigrams present in the sources but not covered by an explicit rule
         have = {nfc(r[0]) for r in body}
@@ -626,6 +742,18 @@ def fix(inv: dict) -> dict[str, int]:
                 body.append(new)
                 rules[nfc(g_)] = new
                 n += 1
+        # two-letter affricates, before the aspirates so that ts + h gets its rule too
+        outputs = {nfc(r[0]): (r[col] if len(r) > col else "") for r in body}
+        for g_, out_ in affricate_rules(path.stem, outputs, seen_affricates(path.stem, inv)).items():
+            if out_.startswith("("):
+                continue
+            if g_ in rules:
+                rules[g_][col] = out_
+            else:
+                body.append([g_] + [""] * (len(header) - 1))
+                body[-1][col] = out_
+                rules[g_] = body[-1]
+            n += 1
         # plain-h aspirates: a Ch rule beside every stop rule
         outputs = {nfc(r[0]): (r[col] if len(r) > col else "") for r in body}
         for g_, out_ in aspirate_rules(path.stem, outputs, inv.get(path.stem, {}).get("before_h", ())).items():

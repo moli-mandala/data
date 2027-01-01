@@ -13,6 +13,11 @@ sources:
       - sirm
       - pan
       - dog
+    # The lists of Mandi and Kullu write c and ch for c and cʰ. The other nine write ch for both.
     - profile: more-himachal
+      languages:
+      - mand
+      - kul
+    - profile: more-himachal-ch
     identity:
       dedupe_by_entry_key: true
