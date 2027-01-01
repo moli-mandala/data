@@ -3,7 +3,7 @@
 - Installed input: `data/other/forms/20260914-sheth-sanskrit.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
-- Installed rows: 26191
+- Installed rows: 26276
 - Compiled rows carrying this unit's citation keys: 123444
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 76064
@@ -13,24 +13,24 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: sheth1923; 26191 installed records
-- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/sheth.py, data/other/forms/raw_data/sheth_etyma.py, data/other/forms/raw_data/sheth_integrate.py, data/other/forms/raw_data/sheth_parse.py
-- [x] 3. Plan the installed files and identifiers — 26191 unique immutable Entry_Key values
+- [x] 1. Establish the source and scope — source keys: sheth1923; 26276 installed records
+- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/sheth_rows.py, data/other/forms/raw_data/sheth_etyma.py
+- [x] 3. Plan the installed files and identifiers — 26276 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 26191}; blank forms 0
+- [x] 5. Emit the rich import schema — row widths {'15': 26276}; blank forms 0
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
 - [x] 7. Build and verify the sound profile — profile route: conversion/sheth-ddsa.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_sheth_etyma.py, tests/test_sheth_integration.py, tests/test_sheth_parser.py, tests/test_sheth_source_tags.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_sheth_etyma.py, tests/test_sheth_rows.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 26191 installed records; 123444 compiled citation attestations.
+- Counts: 26276 installed records; 123444 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/sheth-ddsa.txt`.

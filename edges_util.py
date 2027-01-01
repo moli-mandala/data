@@ -25,7 +25,7 @@ DRAVIDIAN_BRANCHES = {
     "PKMDr": {"N. Dravidian"},
 }
 # Languages whose head-forms are alignable reconstructions (mirrors align.py's PROTO_LANGS).
-PROTO_LANGS = {"Indo-Aryan", "PDr", *DRAVIDIAN_BRANCHES, "PMu", "PNur", "PA", "PIA", "OIA"}
+PROTO_LANGS = {"Indo-Aryan", "PDr", *DRAVIDIAN_BRANCHES, "PMu", "PSG", "PGR", "PKJ", "PBG", "PNur", "PA", "PIA", "OIA"}
 
 
 def load_edges(path: str = EDGES):

@@ -66,6 +66,11 @@ CONSONANTS = {
 }
 _SUBST = sorted(CONSONANTS.items(), key=lambda kv: -len(kv[0]))
 
+# IPA tɕ and dʑ are the palatal affricates c and j. The dotted letters stand for the retroflex ones
+# (ʈʂ, ɖʐ), so a profile that used them for both would make Khowar ɣec 'eye' and c̣han 'leaf' alike.
+PALATAL_AFFRICATE = re.compile("t͡?ɕ|d͡?ʑ")
+RETROFLEX_AFFRICATES = {"ʦ̣": "c", "ʣ̣": "j"}
+
 # Source letters with no single house value: ``ċ`` is the dental affricate ʦ of Turner, Zoller and
 # Berger, but Nured and Ghatage's cells leave it open, so every profile that outputs it must decide
 # in OVERRIDES (or KEEP it).
@@ -109,6 +114,8 @@ HUNTERIAN = {
     "grierson-handuri-1916", "grierson-suketi-1916", "grierson-simla-siraji-1916",
     "grierson-kaikadi-1906", "grierson-holiya-1906", "grierson-haijong-1903",
     "grierson-korvi-1906",
+    # Bhaduri's Mundari: chānḍu 'moon', chhir 'udder'; kh gh th ... in Indo-Aryan loans.
+    "bhaduri-mundari",
     # Deferred with the other Munda sources: Grierson's Koda and Turi, Roy's Birhor and
     # Hislop's Kuri/Muasi keep their literal spelling until Munda C+h is decided.
 }
@@ -174,6 +181,12 @@ LONG_A = {
     # Nepal surveys in the LinSuN convention (ʌ = अ, a = आ)
     "dewas-rai", "eastern-magar", "magar-2024", "maikoti-kham", "mewahang", "sampang",
     "thakali", "western-tamang", "yamphu", "majhi-bote", "north-gorkha",
+    # Grainger 1980: ʌ ɪ ʊ short, a i u long; in his Balochi and Brahui lists only a is
+    "grainger-sind", "grainger-sind-length",
+    # Theses on Kachchhi: ə short, a long; Rohra also has ɪ ʊ short, i u long
+    "neela-halai", "rohra-kachi",
+    # The lists of the IAL Trust: ə ɪ ʊ short, ɑ i u long
+    "ial-swadesh",
 }
 LONG_I = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
@@ -182,13 +195,14 @@ LONG_I = {
     "sil-bonda-further", "sil-gadaba", "sil-kurumba-2012", "sil-irula", "sil-dhurwa-2021",
     "pahari", "northern", "ssnp", "kurux-nepal", "census-ascii", "more-ascii",
     # Woods' Halbi: the Devanagari column shows his plain i/u/a are ī/ū/ā throughout
-    "halbi-woods",
+    "halbi-woods", "grainger-sind", "rohra-kachi", "jahdhami-oman", "ial-swadesh",
 }
 LONG_U = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
     "sil-western-tharu", "sil-noira", "sil-bareli-pauri", "sil-eastern-gujari", "sil-malvi",
     "sil-nimadi", "sil-desia", "sil-korwa-kodaku", "sil-bonda-didayi",
     "sil-bonda-further", "northern", "ssnp", "halbi-woods", "census-ascii", "more-ascii",
+    "grainger-sind", "rohra-kachi", "jahdhami-oman", "ial-swadesh",
 }
 # ə is a distinct vowel: Turner writes it for Dardic, Nuristani, Kashmiri, Burushaski and
 # Romani; it is a phoneme in the Tibeto-Burman, Munda, Kusunda and Nihali sources.
@@ -290,7 +304,14 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
             "nepali", "gurung", "tamang", "thakali", "kham", "jirel", "sherpa", "sunwar", "khaling",
             "newari", "chepang")),
         # The same after an h, which these two profiles read together with the vowel before it
-        *(("hale-gurung", vowels) for vowels in ("aha:", "āhā:", "ahā̩:")), ("hale-kham", "aha:")}
+        *(("hale-gurung", vowels) for vowels in ("aha:", "āhā:", "ahā̩:")), ("hale-kham", "aha:"),
+        # The dotted c of the Northern Pakistan survey is a retroflex affricate, though ssnp.py
+        # writes it t͡ɕ: Khowar t͡ɕhɑɳ 'leaf' (c̣han), t͡ɕhoi 'six' (c̣hoi), but xɛch 'eye'.
+        ("ssnp", "t͡ɕ"),
+        # Loke and Naaba have a palatal stop, written c, beside the affricate tɕ (Loke cæ̤ 'hundred',
+        # tɕæ̤ 'bird') and no retroflex affricate, so the affricate takes the letter that is free.
+        *((profile, affricate) for profile in ("mustang-loke", "naaba")
+          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ"))}
 
 # Rules that break the policy in profiles that were approved with their source package. The package
 # pins the profile by checksum, so a change needs a new approval there.
@@ -366,6 +387,11 @@ OVERRIDES["raverty-pashto"] = {"æ": "ə"}
 # Maya Singh marks the long vowels with an acute; the Gurmukhi beside each headword confirms it
 # (á ਆ, í ਈ, ú ਊ against a ਅ, i ਇ, u ਉ).
 OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
+
+# The Odisha government's word lists of 2018 write their languages in Odia script. In the Munda and most
+# of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
+# Odia itself (figures in raw_data/odia_tribal_2018/README.md).
+OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
@@ -454,6 +480,9 @@ def house_output(grapheme: str, out: str, rules: dict[str, str] | None = None,
     # consonant spelling
     for k, v in _SUBST:
         if k in o and k != v:
+            o = o.replace(k, v)
+    if PALATAL_AFFRICATE.match(g):
+        for k, v in RETROFLEX_AFFRICATES.items():
             o = o.replace(k, v)
     m = _ASPIRATE_OUT.match(o)
     if m and ("ʰ" in g or "ʱ" in g or g.endswith("h")):

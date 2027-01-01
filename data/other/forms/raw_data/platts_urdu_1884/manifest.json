@@ -1,0 +1,205 @@
+{
+  "source_id": "platts1884",
+  "bibliography": "Platts, John T. 1884. A Dictionary of Urdū, Classical Hindī, and English. London: W. H. Allen & Co.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/platts/",
+    "pages": 1254,
+    "articles": 56282,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "page_checksums": "pages.csv",
+    "articles_as_copied": "articles.jsonl.xz",
+    "articles_sha256": "3880d277b16f7eda2fc4682d5d11228a0536247951b1b07c9b1a33ecd22baa24",
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "the edition of 1884",
+    "scan": "https://archive.org/details/platts-a-dictionary-of-urdu-classical-hindi-and-english-1884"
+  },
+  "scope": {
+    "included": "all 1,254 pages of the dictionary: every headword with its other spellings, and every compound or phrase that the book gives a word class",
+    "excluded": [
+      "preface and lists of abbreviations",
+      "phrases without a word class: they stay in the text of their article",
+      "a compound printed under two headwords, or that is a headword too, has one row"
+    ]
+  },
+  "links_made_with": {
+    "forms.csv": "69e436a8192df854319be9b733979a929e4945e529fa2aa998b639e5d0889025",
+    "edges.csv": "d1fe20cd05a74a0082bbafc277d0c2956d0ef632be794cda3ccd5f9fd74d4fab"
+  },
+  "outputs": {
+    "forms: 20261231-platts-urdu": "data/other/forms/20261231-platts-urdu.csv",
+    "forms: 20261231-platts-urdu-persoarabic": "data/other/forms/20261231-platts-urdu-persoarabic.csv",
+    "etymologies: 20261231-platts-urdu": "data/other/forms/etymologies/20261231-platts-urdu.csv",
+    "etymologies: 20261231-platts-urdu-persoarabic": "data/other/forms/etymologies/20261231-platts-urdu-persoarabic.csv",
+    "entry_texts": "data/other/entry_texts/20261231-platts-urdu.csv",
+    "audit": "data/other/forms/raw_data/platts_urdu_1884/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/platts_urdu_1884/sample.csv"
+  },
+  "counts": {
+    "articles": 56285,
+    "article_status": {
+      "no link": 17507,
+      "variant of another word": 13557,
+      "formed from another word": 12794,
+      "under a CDIAL entry": 5679,
+      "borrowed from a CDIAL headword": 4523,
+      "linked in the etymology sidecar": 2097,
+      "compound of other words": 128
+    },
+    "compounds": {
+      "with a row": 27850,
+      "without a word class: in the article only": 9072,
+      "printed twice, one row": 1667
+    },
+    "rows": 98212,
+    "rows_by_file": {
+      "20261231-platts-urdu": 70247,
+      "20261231-platts-urdu-persoarabic": 27965
+    },
+    "rows_by_kind": {
+      "headword": 56285,
+      "compound": 27850,
+      "other spelling of a headword": 9634,
+      "other spelling of a compound": 4443
+    },
+    "row_links": {
+      "formed from another word": 41955,
+      "variant of another word": 25959,
+      "no link": 17604,
+      "under a CDIAL entry": 5709,
+      "borrowed from a CDIAL headword": 4523,
+      "linked in the etymology sidecar": 2101,
+      "compound of other words": 361
+    },
+    "sidecar_links": {
+      "20261231-platts-urdu": 1771,
+      "20261231-platts-urdu-persoarabic": 457
+    },
+    "entry_texts": {
+      "definition": 33902,
+      "usage": 10925
+    },
+    "without_gloss": 42,
+    "repairs": {
+      "passages": 2279,
+      "typing errors in the English": 732,
+      "headwords": {
+        "roman": 802,
+        "devanagari": 663,
+        "arabic": 301
+      },
+      "language letters": 145
+    },
+    "decided_by_reading": {
+      "links": 2398,
+      "meanings": 281,
+      "which of several words of one spelling is meant": 304,
+      "one word or two synonyms": 464,
+      "which word a word is formed from": 1680,
+      "which word a word is formed from, by its form alone": 3745
+    }
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "platts-urdu-r1",
+      "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 2,
+      "classes": [
+        "compounds in an article of several braced headwords hung on the first of them: hung on the one they contain (about 375)",
+        "forms of the headword itself had the tag of a compound (406)"
+      ]
+    },
+    {
+      "seed": "platts-urdu-r2",
+      "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 2,
+      "classes": [
+        "short meanings of articles that begin with a reference to another word: they give the first meanings of that word (164)"
+      ]
+    },
+    {
+      "seed": "platts-urdu-r3",
+      "size": 40,
+      "compared_with": "the digital text and the page images",
+      "material_errors": 1,
+      "classes": [
+        "Persian and Arabic headwords with a short -i- where the Arabic script has the long vowel (8)",
+        "typing errors of the digital text that are English words themselves, such as 'pat a lock' for 'put' (about 190 errors in all)",
+        "Hindi words that Turner names in his text only, not in the project's table of his words (106 links by hand)",
+        "words that Platts explains through another headword without an origin in brackets: hung on that word (370)"
+      ]
+    },
+    {
+      "seed": "platts-urdu-r4",
+      "size": 40,
+      "compared_with": "the digital text and the page images",
+      "material_errors": 0,
+      "classes": [
+        "Hindi words whose entry in Turner has the meaning in other words, so that the test of the meaning refused it (7 links by hand)",
+        "English words torn in two at a line end of the book: 'With out helpers' (19)"
+      ]
+    },
+    {
+      "seed": "platts-urdu-r5",
+      "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 0,
+      "classes": [
+        "Arabic plurals, comparatives and other forms whose base stands in Urdu script only: hung on that word (72)"
+      ]
+    }
+  ],
+  "seeded_sample": {
+    "seed": "platts-urdu-r5",
+    "size": 40,
+    "unit_ids": [
+      "282/32",
+      "586/39",
+      "321/3",
+      "366/28",
+      "940/43",
+      "31/7",
+      "1021/41",
+      "540/12",
+      "1189/29",
+      "1192/9",
+      "987/10",
+      "448/3",
+      "1213/3",
+      "698/42",
+      "552/4",
+      "1047/11",
+      "372/34",
+      "107/15",
+      "564/31",
+      "59/5",
+      "609/38",
+      "631/41",
+      "878/24",
+      "402/21",
+      "442/19",
+      "1121/13",
+      "29/24",
+      "183/4",
+      "546/30",
+      "822/23",
+      "47/34",
+      "561/6",
+      "1239/4",
+      "44/27",
+      "1152/14",
+      "738/8",
+      "912/25",
+      "947/15",
+      "602/12",
+      "278/43"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

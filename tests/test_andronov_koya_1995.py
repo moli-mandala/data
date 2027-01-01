@@ -57,7 +57,8 @@ def test_compact_slash_and_loan_scopes():
 def test_canonical_and_reference_registration():
     languages = {r[0]: r for r in csv.reader((DATA / "cldf/languages.csv").open())}
     assert languages["Koya"][2] == "koya1251"
-    assert languages["Koya"][3:5] == ["", ""]
+    # The page names no place; the point is that of the dictionary of 2018 (Podia, Malkangiri).
+    assert languages["Koya"][3:5] == ["18.1742", "81.54"]
     assert languages["Koya"][5] == "S. Dravidian II"
     dialects = {r[0]: r for r in csv.reader((DATA / "cldf/dialects.csv").open())}
     assert dialects["koya"][2] == "Gondi" and dialects["gommu"][2] == "Gondi"

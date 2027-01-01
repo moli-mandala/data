@@ -11,6 +11,8 @@ lists each word that does not come out right, with its reason or as unexplained.
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
 | `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
+| `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` | the last stretch of `munda.laws` for three pairs of languages, each from its own old form: Proto-Sora-Gorum, Proto-Gutob-Remo and Proto-Kharia-Juang |
+| `bodo-garo.laws` | Proto-Bodo-Garo to Garo, A'tong, Koch, Rabha and Kokborok, by the word lists of 53 villages |
 | `burushaski.laws` | Proto-Burushaski to the dialects of Hunza, Nager and Yasin, tested on the words of Berger's dictionary (1998) |
 | `exceptions.csv` | reasons for single words |
 | `old-forms.csv` | the old form that a single word continues, where the headword is another one |
@@ -20,6 +22,9 @@ Proto-Dravidian ones are Jambu's own (`data/reconstructions/`), worked out with 
 that a good fit proves less there than for Old Indo-Aryan. The Proto-Indo-Iranian ones are published, but scholars worked
 them out from the same words, too. Most words of Santali, Mundari, Ho and Korwa stand under a Proto-Kherwarian entry, and
 are tested on the Proto-Munda one above it.
+
+Nearly all old forms of `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` and `bodo-garo.laws` are Jambu's own,
+too. The site runs a law file only when its `src/lib/laws/source.ts` has a line for the family.
 
 `sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
 is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
@@ -128,11 +133,14 @@ A word that turns out to be a loan is better marked as one in the dictionary its
 
 ## Old forms of single words
 
-A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. What descends from another form is
-tested from that one. Mostly the site finds it by itself from the ending of the later word: Hindi *calnā* from *calanaka-*,
-Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle *naṣṭa-* beside
-*náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word is tested from this
-form and no other.
+A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. A modern verb stands there in the
+infinitive, which goes back to a noun made from the old verb. The site runs the laws on both, *cálati* > Hindi *cale* and
+*calanaka-* > *calnā*. The verb is regular if one of them comes out, because either may have taken its stem from the other.
+
+What descends from another form is tested from that one. Mostly the site finds it by itself from the ending of the later
+word, as Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle
+*naṣṭa-* beside *náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word
+is tested from this form and no other.
 
 | column | what |
 |---|---|
