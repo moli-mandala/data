@@ -105,7 +105,9 @@ Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The commit
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
 `cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
-`data/form-respellings.csv` lists the ID with the new spelling. Manual etymology links are stored next to the source they annotate,
+`data/form-respellings.csv` lists the ID with the new spelling. If the correction also gives the word
+another language or meaning, the columns `Language_ID` and `Gloss` name the new one; empty, they say that it
+stays. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
@@ -173,6 +175,10 @@ and Kobayashi's Brahui vocabulary and several tables of numerals. Where Turner h
 a `borrowed` row in the list's etymology sidecar links the word to it, and the note says how the
 list marks the word. The other marked words keep the tag `loanword` and no link. Most of them came
 through Persian, Arabic, Balochi or English, or are compounds.
+
+The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
+list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
+entries in `data/other/params/20261231-munda-loan-donors.csv` unless Jambu had them already.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -342,6 +348,24 @@ Jambu's own for a branch, no published one is considered. Aryaman Arora accepted
 
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
 The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
+It also types his ʊ as `v` (Ḍ. *svt* 'seven' is *sʊt* in the book) and has "n/a" for ε with a macron and an accent;
+`parse.py` restores both.
+
+Turner prints a meaning once for a run of words, and he names many words only to explain others. `parse.py` has
+four helpers for this:
+
+- `mentions.py` finds the words that are only named ("with *ṭ* after *kuṭṭáti*", "cf. Pers. *angišt*"). They stay
+  in the note of the word they explain and get no row.
+- `meanings.py` decides which words a printed meaning covers. Where only reading tells, `meaning-scopes.csv` lists
+  the meaning and its words: at 4516 'foal' belongs to WPah. *ghoṛu* alone and not to the words for 'horse' around it.
+  `*` stands for all words of that language, and `Passed_On` says whether the languages after it take the meaning too.
+- `shortened.py` writes out the forms that Turner shortens with `°`.
+- `corrections.py` reads `text-corrections.csv`, the places that no rule reads rightly, each with its reason: slips of
+  the digital text, such as a lost quotation mark, and what Turner corrects in his Addenda. A printed text that does
+  not occur exactly once in its entry stops the parse.
+
+Many entries have several numbered headwords, and the paragraphs of their words begin with the same numbers. A group
+behind a dash in such a paragraph hangs on the numbered headword too, unless its own heading names another stem.
 
 Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
@@ -1185,7 +1209,7 @@ and the corrections are in tables beside the importer. The Devanagari is transcr
 the short *a* only where it is said and च and ज in the two sounds that Molesworth describes. The complete articles
 are entry texts, and `Gloss` has a short meaning. His letters C, R, W and N. D. are the dialects
 `molesworth-konkan`, `-rajapur`, `-wari` and `-north-desh`; S, (S), P, A, T and Port. give the loan tags, but H
-(Hindustani) does not. 9,260 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
+(Hindustani) does not. 9,258 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
 the Sanskrit headword; 3,398 of them are borrowed, because one of the two books says so. 10,909 name the Marathi words
 that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth-marathi`. See the
 [package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the
@@ -1797,6 +1821,25 @@ the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) a
 [Grierson](data/other/forms/raw_data/grierson_bihar_1885/README.md) and the
 [review](source_checklists/20261231-jukes-bihar-review.md).
 
+## *Candrakānta Abhidhāna*, the Assamese dictionary (31 December 2026)
+
+`data/other/forms/20261231-candrakanta-assamese.csv` has the whole of the *Candrakānta Abhidhāna*
+(3rd edition, 1987), read from the digital edition of Digital Dictionaries of South Asia: 36,873 rows
+from 26,659 articles, with the printed Assamese script. The dictionary explains its words in Assamese
+and only some of them in English too. 6,632 meanings were translated by Claude, the note on the word
+says so, and the Assamese stands in the entry text. DSAL's text types ব for ৱ and has many slips; the
+repairs are listed in the package. No scan of the book is online, so they rest on the text itself and
+on other Assamese dictionaries.
+
+5,933 words stand under or are borrowed from a headword of CDIAL, either because CDIAL prints the same
+word or because the dictionary names its Sanskrit source. Sanskrit words that were adapted in speech
+(*yantra* > *yatan*) are loans. 2,196 words are tied to the old texts that the book quotes for them, and
+through these to a date.
+
+Rebuild with `make ingest SOURCE=20261231-candrakanta-assamese` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/candrakanta_assamese_1987/README.md) and
+[review](source_checklists/20261231-candrakanta-assamese-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the
@@ -1823,25 +1866,28 @@ the packages for [Sircar](data/other/forms/raw_data/sircar_ieg_1966/README.md) a
 [Sen](data/other/forms/raw_data/sen_bengali_1971/README.md) and the
 [review](source_checklists/20261231-sircar-sen-review.md).
 
-## Sheth's Prakrit–Hindi dictionary (14 September 2026)
+## Sheth's Prakrit–Hindi dictionary (14 September and 31 December 2026)
 
-`data/other/forms/20260914-sheth.csv` installs 42,118 structurally resolved
-headword/sense/alternate records from the pinned DDSA transcription of Sheth's
-*Paia-sadda-mahannavo* (1923–1928). All 41,638 digital articles are audited;
-31,501 articles are represented and 10,137 unresolved articles remain audit-only.
-The import preserves native Devanagari and source romanization, scoped grammar,
-See references and etymological prose, and explicit alternate-head relationships.
-It reuses Prakrit, Apabhramsha and Ashokan Prakrit plus existing literary dialects.
-The Sanskrit follow-up adds 26,191 source-local counterpart records and 27,484
-source-attributed lexical comparison links; no automatic ancestry is asserted.
-Verified quoted-source tags now cover 30,147 records, with full work names registered
-for frontend filters and pills. Unknown codes and exact locators remain audited.
+The whole of Hargovind Das T. Sheth's *Pāia-sadda-mahaṇṇavo* (Calcutta 1923–1928) is in, read from the digital edition
+of Digital Dictionaries of South Asia: 41,638 articles, 84,328 rows. `data/other/forms/20260914-sheth.csv` has the
+31,501 articles that are one plain definition per sense (42,118 rows). `data/other/forms/20261231-sheth-complex.csv`
+has the other 10,137, those with verb forms, compounds or senses that run on, among them nearly all verbs (42,210 rows, of
+which 11,787 are compounds and 10,414 verb forms and feminines; three articles only continue the one before). Sheth's
+Sanskrit equivalents are rows of their own, 39,116 in two files, compared with the Prakrit words but not given as their
+source.
 
-This is a partial dictionary integration. Embedded compounds/paradigms, damaged
-heads, remaining auxiliary reference identities and printed-supplement reconciliation remain
-open. The full CLDF build and full suite are deferred under the workspace resource
-policy; no browser refresh is included. See the [source package](data/other/forms/raw_data/sheth_2026/README.md)
-and [integration review](source_checklists/20260914-sheth-review.md).
+The digital edition was typed by hand and has many errors. The articles of the second file were compared with scans of
+the printed book, and some 6,600 misread places were corrected; the package lists each. The first file was not
+compared with the book. Rows of both name the texts that Sheth cites, 71,425 in all.
+
+16,127 of these Prakrit rows and 12,353 Sanskrit ones have a link of their own to CDIAL. A word is linked where
+Turner cites it, or where Sheth's Sanskrit equivalent is Turner's headword; compounds and verb forms follow their headword.
+
+Rebuild the second file with `make ingest SOURCE=20261231-sheth-complex`. See the
+[source package](data/other/forms/raw_data/sheth_2026/README.md), the reviews of
+[September](source_checklists/20260914-sheth-review.md) and
+[December](source_checklists/20261231-sheth-complex-review.md), and the
+[review of the links](curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md).
 
 ## Callewaert's *Dictionary of Bhakti* (31 December 2026)
 
@@ -1880,6 +1926,24 @@ are linked to CDIAL, where Turner quotes the same Sinhala word with the same mea
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
+
+## The Pali Text Society's Pali–English Dictionary (31 December 2026)
+
+`data/other/forms/20261231-pts-pali.csv` has the whole of T. W. Rhys Davids and William Stede's *Pali Text Society's
+Pali–English Dictionary* (1921–25): 19,623 rows from 16,280 articles. The text is the digital edition of the Digital South
+Asia Library, used with permission via the SARVA project; the Society has put the book under CC BY-NC 3.0. Verb forms,
+feminines and other derived words that the book explains inside an article have rows of their own, compounds and phrases
+stand in the entry texts, and 511 articles (rejected readings, mere references, affixes) are in the audit only. 507 slips of
+the digital text and of the book are corrected from a scan of the first edition and listed in the package.
+
+5,553 rows are linked to CDIAL, where it has the same Pali word with a like meaning or the headword that the book names. 8,842
+are formed from other Pali words. For about 1,930 of these the book gives only a root, the Sanskrit word or no origin at all,
+and Claude chose the word; `Etymology` always has the book's own words. 1,291 rows have no link. The 118,792 passages that the
+book cites are in `citations.csv.gz`, from which `attestations.py` dates the words.
+
+Rebuild with `make ingest SOURCE=20261231-pts-pali` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/pts_pali_1921/README.md) and the
+[review](source_checklists/20261231-pts-pali-review.md).
 
 ## Origins for the dictionaries added on 31 December 2026
 

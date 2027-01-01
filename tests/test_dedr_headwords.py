@@ -105,6 +105,27 @@ def test_an_accepted_form_comes_before_every_other_tier():
     assert decisions["d3"]["Source"].endswith("starostin2006dravidian")
 
 
+def test_an_entry_names_the_author_of_its_form_even_where_the_row_of_that_form_is_spelled_otherwise():
+    params = [{"ID": f"d{n}", "Language_ID": "PDr", "Name": name} for n, name in enumerate(["**ankVl-", "*kam(p)a-", "*mon-"])]
+    decisions = select_pdr_headwords(params, {
+        "d0": [
+            form("k0", "d0", "PDr", "*aṅku", "krishnamurti"),
+            form("p0", "d0", "PDr", "**ankVl", "pfeiffer2018"),
+            form("m0", "d0", "PDr", "*ankVl-", "merriam2026dravidiandb[record 1]"),
+        ],
+        "d1": [
+            form(reading, "d1", "PDr", reading, "southworth2006proto") | {"Original": "*kam(p)a-"}
+            for reading in ("*kama", "*kampa")
+        ],
+        "d2": [
+            form("p2", "d2", "PDr", "**mon", "pfeiffer2018"),
+            form("k2", "d2", "PDr", "*mon-", "krishnamurti"),
+        ],
+    })
+    assert [row["Name"] for row in params] == ["**ankVl-", "*kam(p)a-", "*mon-"]
+    assert [decisions[row["ID"]]["Source"] for row in params] == ["pfeiffer2018", "southworth2006proto", "krishnamurti"]
+
+
 def test_no_published_form_is_lost_below_an_accepted_one():
     entry = {"ID": "d1", "Language_ID": "PDr", "Name": "*legacy"}
     with pytest.raises(ValueError, match="would be lost"):
@@ -152,3 +173,6 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
             assert "not-reconstructed" not in entry["Tags"].split()
         if decision["Source_Form_ID"]:
             assert decision["Source_Form_ID"] in compiled
+        # tables with the step for the branches are new enough to name the author of every reconstruction
+        if counts["merriam-branch"] and entry["Form"].startswith("*"):
+            assert not entry["Source"].split(";")[-1].startswith("dedr["), entry["ID"]

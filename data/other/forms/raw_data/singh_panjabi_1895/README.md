@@ -114,14 +114,14 @@ entries.
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 5,810 |
+| under a CDIAL entry (`Parameter_ID`) | 5,811 |
 | borrowed from a CDIAL headword (`Borrowed_From_Key`) | 235 |
-| in the etymology sidecar | 328 |
-| variant of another row (`Variant_Of_Key`) | 7,796 |
+| in the etymology sidecar | 325 |
+| variant of another row (`Variant_Of_Key`) | 7,798 |
 | formed from another row (`Derivation_Parent_Keys`) | 5,575 |
 | none | 16,340 |
 
-The sidecar `data/other/forms/etymologies/20261231-singh-panjabi.csv` has 516 links that the source file
+The sidecar `data/other/forms/etymologies/20261231-singh-panjabi.csv` has 509 links that the source file
 cannot express: a word that CDIAL lists under several entries, a loan from a word of a modern language,
 and a loan from a numbered section of an entry. Its IDs follow from the order of the rows, so run the
 importer again after any change to the rows.

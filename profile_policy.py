@@ -346,6 +346,9 @@ OVERRIDES["kullui"] = {d: "" for d in "¹²³⁴"}
 # Sircar's Sanskrit and Prakrit e/o are the long vowels Turner writes ē/ō; he marks the short
 # ones (ě/ŏ) himself. His vernacular words go through sircar-ieg-vernacular, which keeps e/o.
 OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e", "ŏ": "o"}
+# Pali e/o are long except before two consonants, and Turner writes them so (Pa. ē, ettha); the
+# profile has a rule for each group of consonants.
+OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
