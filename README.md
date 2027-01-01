@@ -1652,6 +1652,20 @@ their donor in Turner's dictionary. Four pages are missing from both scans. Rege
 and the links, and the [review record](source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) has
 the build and the checks.
 
+### Telugu dialect dictionary of fishing (*Māṇḍalika Vṛttipadakōśam* 3, 1991)
+
+`data/other/forms/20270101-donappa-vpk-fisheries.csv` has 12,308 rows from the 10,313 entries of Thoomati
+Donappa's dialect dictionary of Telugu fishing words, the third volume of the same series: fishes, nets, traps,
+boats, wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new
+dialects. The text was read twice from the only scan on archive.org and checked against the page images. Twelve
+columns of the scan are cut off at an edge, and six headwords are lost. 3,302 compounds lead to the words they are
+made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 224 loans to their donor in
+Turner's dictionary. 37 more rows are Tamil words of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
+repository. Regenerate with `make ingest SOURCE=20270101-donappa-vpk-fisheries`. The
+[package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md) describe the reading, the compounds and the
+links, and the [review record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the
+checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
