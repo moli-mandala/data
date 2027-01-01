@@ -1,0 +1,185 @@
+{
+  "source_id": "biswas2000",
+  "bibliography": "Biswas, Sailendra. 2000. Samsad Bengali-English Dictionary. 3rd edition, revised and enlarged by Subhas Bhattacharya with Ramen Bhattacharya. Calcutta: Sahitya Samsad.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/biswas-bengali/",
+    "pages": 1064,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/biswas-bengali_query.py?page=<n>",
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "c648fbc85f641d6ed47cf1e8e21f5fc3a9bd1e675173601560e9d913dd7ca901",
+    "redistributed": false,
+    "rights": "Copyright 2000 by Shishu Sahitya Samsad, all rights reserved (DSAL's start page)",
+    "permission": "used by permission via the SARVA project"
+  },
+  "compared_with": {
+    "edition": "2nd edition (1982), printing of 1995; DSAL has no page images of the 3rd",
+    "scan": "https://archive.org/details/dli.scoerat.13403samsadbangali-englishdictionary"
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-biswas-bengali.csv",
+    "entry_texts": "data/other/entry_texts/20261231-biswas-bengali.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-biswas-bengali.csv",
+    "audit": "data/other/forms/raw_data/biswas_bengali_2000/audit.jsonl.gz"
+  },
+  "counts": {
+    "articles": {
+      "entry": 21026,
+      "variant": 2409,
+      "reference": 786,
+      "merged": 29
+    },
+    "corrections": 2307,
+    "rows": 51315,
+    "row_kinds": {
+      "headword": 24221,
+      "word inside an article": 20621,
+      "synonym": 3320,
+      "inflection": 1496,
+      "variant": 1454,
+      "homonym": 107,
+      "also": 96
+    },
+    "row_relations": {
+      "none": 22663,
+      "derived": 22426,
+      "variant": 6226
+    },
+    "without_gloss": 63,
+    "entry_texts": 7423,
+    "linked_words": 7644,
+    "links": {
+      "borrowed from Sanskrit, sanskrit": 3929,
+      "inherited, turner": 2515,
+      "inherited, sen": 270,
+      "borrowed from Persian, sen": 259,
+      "borrowed from Sanskrit, turner": 196,
+      "borrowed from Arabic, sen": 148,
+      "borrowed from Sanskrit, sen": 123,
+      "derived, turner": 101,
+      "inherited, jambu": 53,
+      "borrowed from Hindi, turner": 17,
+      "borrowed from Portuguese, sen": 13,
+      "borrowed from Sanskrit, jambu": 5,
+      "borrowed from Punjabi, turner": 4,
+      "borrowed from Turkish, sen": 4,
+      "borrowed from Hindi, sen": 3,
+      "derived, jambu": 2,
+      "borrowed from French, sen": 1,
+      "borrowed from English, sen": 1
+    },
+    "sidecar_links": 679,
+    "words_compared_and_not_linked": {
+      "rejected": 3803,
+      "doubtful": 105
+    }
+  },
+  "review_samples": [
+    {
+      "seed": "s1",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "s2",
+      "size": 20,
+      "material_errors": 0
+    },
+    {
+      "seed": "s3",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "s4",
+      "size": 20,
+      "material_errors": 2
+    },
+    {
+      "seed": "s5",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "s6",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "s7",
+      "size": 20,
+      "material_errors": 0
+    },
+    {
+      "seed": "s8",
+      "size": 20,
+      "material_errors": 3
+    },
+    {
+      "seed": "s9",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "1010",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "1111",
+      "size": 6,
+      "material_errors": 1
+    },
+    {
+      "seed": "1212",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "1313",
+      "size": 20,
+      "material_errors": 0
+    },
+    {
+      "seed": "1414",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "1515",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "1616",
+      "size": 20,
+      "material_errors": 0
+    },
+    {
+      "seed": "1717",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "1818",
+      "size": 20,
+      "material_errors": 0
+    },
+    {
+      "seed": "1919",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "2020",
+      "size": 20,
+      "material_errors": 1
+    },
+    {
+      "seed": "2121",
+      "size": 20,
+      "material_errors": 0
+    }
+  ]
+}
