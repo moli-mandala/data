@@ -1644,11 +1644,12 @@ words are in, without examples; the
 
 ## Kusunda
 
-Three sources give 1,999 Kusunda words: Watters's *Notes on Kusunda Grammar* (2006, 1,387 forms), Aaley's *Kusunda
-Gipan* (2021, 161) and the 250 meanings that Aaley and Bodt (2020) asked of two speakers (451). The common forms
+Five sources give 2,573 Kusunda words: Watters's *Notes on Kusunda Grammar* (2006, 1,387 forms), Aaley's *Kusunda
+Gipan* (2021, 161), the 250 meanings that Aaley and Bodt (2020) asked of two speakers (451), and two older lists,
+Hodgson's table of 1857 (250), the first record of the language, and a list of the Rosetta Project (324). The common forms
 that Aaley and Bodt reconstruct from the two speakers are 203 entries of Proto-Kusunda. The reviewed table
 [`kusunda_links_2026/links.csv`](data/other/forms/raw_data/kusunda_links_2026/README.md) leads the words of the
-other two books to these entries, to the parts of compounds, or to the Nepali words that Kusunda has borrowed.
+other sources to these entries, to the parts of compounds, or to the Nepali words that Kusunda has borrowed.
 
 
 ### Western dialect survey vocabularies (2026-09-11)

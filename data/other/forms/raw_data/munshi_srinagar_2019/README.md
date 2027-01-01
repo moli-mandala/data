@@ -47,7 +47,8 @@ Both PDFs carry a clean text. In the texts and examples the meaning of a word st
 place on the line; all pairs, and the words in the running text and tables, were then read and chosen by eye.
 At the end a script looked up every word with its meaning on each page that the table cites.
 
-The book is not always at one with itself. The table follows the meaning that most places have, and `Note` names the other:
+The book is not always at one with itself. The table follows the meaning that most places have, and `Note` names the other
+(*khuulto* has both in its meaning):
 
 - *sabuur* is ‘yesterday’ on pp. 57, 85, 125 and 138 and ‘tomorrow’ on pp. 33, 35 and 46,
 - *doɹ̣* ‘right’ and *ɣaɹ̣* ‘left’ change places on pp. 30 and 32,

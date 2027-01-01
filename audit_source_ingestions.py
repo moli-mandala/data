@@ -1163,6 +1163,16 @@ CORE_REVIEW_FILES["20270101-munshi-srinagar"] = {
     "profiles": ["conversion/munshi-srinagar.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270101-kusunda-lists"] = {
+    "importers": ["data/other/forms/raw_data/kusunda_lists_2027/import_source.py",
+                  "data/other/forms/raw_data/kusunda_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/kusunda_lists_2027/kusunda-lists-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-kusunda-lists-review.md"],
+    "tests": ["tests/test_hodgson_1857.py", "tests/test_kusunda_links_2026.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/kusunda-hodgson.txt", "conversion/kusunda-rosetta.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
