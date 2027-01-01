@@ -90,6 +90,8 @@ rare, and two variants of words that have no entry. The other 64 variants lead t
 and a few Persian and Arabic words with their page in Platts) are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
 
+The origins were worked out by Claude Opus 5.6.
+
 ## Running it
 
 ```

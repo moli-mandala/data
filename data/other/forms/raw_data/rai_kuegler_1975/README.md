@@ -74,6 +74,8 @@ at the end of a word (*cā̃ri* 'silver', N. *cā̃di*; *mor* 'beer', Sk. *mada-
 (*morbā* 'to die'), l for n at the beginning (*lal* 'straw', *lali* 'tube', *laram* 'soft') and n for
 l (*naŋauṭi* 'loincloth', *nipbā* 'to plaster').
 
+The origins were worked out by Claude Opus 5.6.
+
 ## Running it
 
 ```
