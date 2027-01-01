@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
 - Installed rows: 8181
-- Compiled rows carrying this unit's citation keys: 8881
+- Compiled rows carrying this unit's citation keys: 8185
 - Input rows with checked grammatical evidence: 8181
-- Compiled rows with canonical grammatical tags: 8878
+- Compiled rows with canonical grammatical tags: 8183
 - Source keys: Sak-Toda, bhaskararao-toda-notes, bhaskararao-toda2025, emeneau-toda1984
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 8181 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 8181}; blank forms 0
-- [x] 6. Parse structured linguistic information — 8181 input rows carry checked grammatical evidence; 8878 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 8181 input rows carry checked grammatical evidence; 8183 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/toda.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 8181 installed records; 8881 compiled citation attestations.
+- Counts: 8181 installed records; 8185 compiled citation attestations.
 - Exclusions: 2 of 7,560 dictionary records have replacement-glyph-only heads and remain audit-only; 7,558 readable records emit 8,859 installed rows after variant expansion.
 - Unresolved cases: the 2 corrupt heads are preserved without conjectural reconstruction.
 - Transcription: `conversion/toda.txt`.

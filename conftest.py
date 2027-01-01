@@ -43,7 +43,8 @@ collect_ignore = [
 
 
 def pytest_configure():
-    form_source_keys.refresh()
+    """Write the two tables of the latest build that are not in the repository, if they are missing."""
+    form_source_keys.write_if_outdated()
 
 
 def sha256(path):

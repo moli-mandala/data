@@ -157,9 +157,6 @@ def test_kewa_contributes_prose_only_and_all_blocks_survive_the_full_build():
     )
     # KEWA itself remains prose-only. KEED 2018 legitimately cites Mayrhofer
     # on lexical attestations owned by KEED; those are secondary references.
-    # The identity registry says which word a source key belongs to. Going from
-    # form-source-keys.csv through form-id-aliases.csv does not: legacy IDs are
-    # positions in this build, and an alias keeps the word that first had one.
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
         keed_ids = {
             row["Form_ID"]
