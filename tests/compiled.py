@@ -27,11 +27,10 @@ def form_ids():
 
 
 def unsettled_links(source):
-    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
+    """IDs of a source's words whose link is called uncertain. The build tags them so."""
     path = Path("data/other/forms/etymologies") / f"{source}.csv"
-    if not (DATA / path).exists():
-        return set()
-    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"}
+    rows = _read(path) if (DATA / path).exists() else ()
+    return {row["Form_ID"] for row in rows if row["Status"] == "uncertain"} | _unsettled_in_own_sets()[source]
 
 
 @lru_cache(maxsize=1)
@@ -48,12 +47,38 @@ def links_of(form_id):
 
 
 @lru_cache(maxsize=1)
+def _in_own_sets():
+    """Words of the cognate sets that Jambu made itself: data/cognate-sets. A file that the tables do not know yet is left out."""
+    words = []
+    for path in sorted((DATA / "data/cognate-sets").glob("*-words.csv")):
+        batch = list(_read(path))
+        if any(row["Etymon_ID"] == link["Parent_ID"] for row in batch for link in links_of(row["Form_ID"])):
+            words += batch
+    return words
+
+
+@lru_cache(maxsize=1)
+def _unsettled_in_own_sets():
+    """Source file -> its words in these sets whose link is uncertain."""
+    from etymology_assignments import SidecarResolver
+
+    words, by_source = {row["Form_ID"] for row in _in_own_sets() if row["Status"] == "uncertain"}, defaultdict(set)
+    if words:
+        origin = SidecarResolver(row for row in _read("data/form-identities.csv") if row["Form_ID"] in words)
+        for word in words:
+            by_source[origin.path_for(word).stem].add(word)
+    return by_source
+
+
+@lru_cache(maxsize=1)
 def _curated():
-    """Links that a person or another work added to a source: data/other/forms/etymologies."""
+    """Links that a person or another work added to a source: data/other/forms/etymologies and data/cognate-sets."""
     curated = defaultdict(set)
     for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
         for row in _read(path.relative_to(DATA)):
             curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
+    for row in _in_own_sets():
+        curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
     return curated
 
 

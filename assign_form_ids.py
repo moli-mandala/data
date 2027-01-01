@@ -911,8 +911,9 @@ def main() -> None:
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
+    doubted = {row["Form_ID"] for row in assignments if row.get("Status", "").strip().lower() == "uncertain"}
     for row in forms:
-        withdrawn_tags = unfounded_tags(
+        withdrawn_tags = set() if row["ID"] in doubted else unfounded_tags(
             row.get("Gloss", ""), row.get("Description", ""), row.get("Source", ""), row.get("Etymology", "")
         )
         notes, source, etymology, promoted_tags = apply_form_note_policy(
