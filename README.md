@@ -105,10 +105,9 @@ Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The commit
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
 `cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
-`data/form-respellings.csv` lists the ID with the new spelling, or `data/dedr/form-respellings.csv` for the words of
-DEDR. If the correction also gives the word another language or meaning, the columns `Language_ID` and `Gloss` name
-the new one; empty, they say that it stays. The ID of a row that was no word of its own leads on to the word
-that `data/other/form_aliases/` names. Manual etymology links are stored next to the source they annotate,
+`data/form-respellings.csv` lists the ID with the new spelling. If the correction also gives the word
+another language or meaning, the columns `Language_ID` and `Gloss` name the new one; empty, they say that it
+stays. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
@@ -119,6 +118,10 @@ their importers write them. Most rows undo a link between two synonyms that a so
 side, such as Kalasha *deh* 'village' beside *grom*: only *grom* comes from *grā́ma-*. The
 build stops if a corrected entry has another form by now, and `make check-sources` also reports
 entries that no longer exist.
+
+`data/dedr/form-respellings.csv` is the list of respelled words for DEDR, whose words have no keys of their own. The
+ID of a row that was no word of its own, such as a repeated record or a piece of a meaning, leads on to the word that
+a file in `data/other/form_aliases/` names, by its source key or, in the column `Target_ID`, by its ID.
 
 Some sources print a second stem or an inflected form behind the word: DEDR's Tamil *tin (tiṉp-,
 tiṉṟ-)* 'to eat'. With `forms: stems_in_notes: true` in its settings, such a bracket moves from the
