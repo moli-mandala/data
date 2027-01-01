@@ -17,6 +17,7 @@ import zlib
 from pathlib import Path
 
 import form_source_keys
+import large_tables
 import pytest
 
 ROOT = Path(__file__).resolve().parent
@@ -43,7 +44,8 @@ collect_ignore = [
 
 
 def pytest_configure():
-    """Write the two tables of the latest build that are not in the repository, if they are missing."""
+    """Write the tables that the repository holds packed or not at all, if they are missing."""
+    large_tables.unpack()
     form_source_keys.write_if_outdated()
 
 
