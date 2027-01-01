@@ -203,7 +203,8 @@ through Persian, Arabic, Balochi or English, or are compounds.
 
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
-entries in `data/other/params/20261231-munda-loan-donors.csv` unless Jambu had them already.
+entries in `data/other/params/20261231-munda-loan-donors.csv`, and for Bhaduri's Mundari dictionary in
+`data/other/params/20261231-bhaduri-loan-donors.csv`, unless Jambu had them already.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -1463,9 +1464,14 @@ OCR from two scans, and its package has the whole reading as a table beside the 
 1,783 of its words are linked as borrowed to an entry of Turner's CDIAL. Campbell says nothing of their
 origin: these links are Jambu's own, each was read by eye, and the note of each says so.
 
+Bhaduri's *Mundari-English Dictionary* of 1931 (`bhaduri_mundari_1931`) followed, also with the same
+code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude read from the page images.
+2,162 of its words are linked as borrowed, 1,523 of them to a word of Turner's. Bhaduri compares many
+words with Hindi, Bengali or Sanskrit without calling them loans, and again the links are Jambu's own.
+
 Apart from these loans, a word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 151 records are the very
-words that Rau 2019 cites from Peterson, the archive and Campbell; they replace the excerpts that
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 245 records are the very
+words that Rau 2019 cites from Peterson, the archive, Campbell and Bhaduri; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
@@ -1476,8 +1482,10 @@ Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry
 `data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
 a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
 common. A word of a Kherwarian language may also match the word that a set cites from another one.
-Similar sound alone never links a word. 14,414 words have their etymon from this, and 232
-Proto-Kherwarian entries an older one above them.
+Similar sound alone never links a word. 14,912 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary that the program
+passed over were linked by hand to the same etyma, because the set's word differs more in spelling or
+meaning; the note of each names that word.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
 entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
