@@ -6,7 +6,7 @@
 - Installed rows: 2826
 - Compiled rows carrying this unit's citation keys: 2826
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 10
 - Source keys: vunnamatla-john-samuvel2012nimadi
 
 ## Retrospective gate assessment
