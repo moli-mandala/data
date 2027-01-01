@@ -204,8 +204,7 @@ FAMILIES = {
     ],
     "Old Indo-Aryan": [
         Rule("r̥", "r̩", language("Indo-Aryan"), syllabic, "the roots had r̥, the words r̩"),
-        Rule("kh dh", "kʰ dʰ", lambda row: row["Language_ID"] == "Indo-Aryan" and row["Form"].startswith("√"),
-             replace(aspirated, "ʰ"), "aspirates have a raised h in all words"),
+        Rule("kh dh", "kʰ dʰ", language("Indo-Aryan"), replace(aspirated, "ʰ"), "aspirates have a raised h in all words"),
         Rule("ṅ", "ŋ", language("Indo-Aryan"), replace("ṅ", "ŋ"), "the words have ŋ"),
     ],
     "Proto-Iranian": [

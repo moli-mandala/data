@@ -71,8 +71,9 @@ def test_restored_assignments_survive_in_the_compiled_edge_graph():
     # plus an attested row beneath it — and the edge model collapses both onto one node, so the
     # importer resolved that pair into a link from the node to itself.  Installing those made
     # 14,506 CDIAL headwords their own etymon and dropped them from the entry list.
-    # Reviewed corrections had replaced eighteen more by October 2026.
-    assert len(restored) == 4_562
+    # Reviewed corrections had replaced eighteen more by October 2026.  Five were links from a second
+    # record of a CDIAL headword (2575-2 kaḥ punar) to its first; the table has each only once now.
+    assert len(restored) == 4_557
 
     # A review of the learned loans in survey lists found that 22 Kannauji words for 'river' and
     # 'sun' are borrowed from Sanskrit.  Their note goes on with the reason.

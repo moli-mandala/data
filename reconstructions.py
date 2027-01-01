@@ -379,7 +379,7 @@ def install() -> None:
         write_assignments(rows)
         kept = [row for row in read(RESPELLINGS) if not row["Reason"].startswith(family.mark)]
         with RESPELLINGS.open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, ["Form_ID", "Original", "Reason"], lineterminator="\n")
+            writer = csv.DictWriter(handle, ["Form_ID", "Original", "Reason", "Language_ID", "Gloss"], lineterminator="\n")
             writer.writeheader()
             writer.writerows(kept + respelling_rows(family))
         own = sum(row["Notes"].startswith(family.mark) for row in rows)

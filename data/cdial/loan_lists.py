@@ -9,14 +9,10 @@ printed, and the word whose note keeps the character is the lender.
 ``loan-lists.csv`` gives the reading of the places that no rule can read.
 """
 
-import csv
 import re
-from pathlib import Path
 from typing import NamedTuple
 
 from abbrevs import abbrevs
-
-READINGS = Path(__file__).with_name("loan-lists.csv")
 
 _LABEL = r"(?<!\w)[OM]?(?:" + "|".join(sorted(map(re.escape, abbrevs), key=len, reverse=True)) + r")\."
 # ``→ Par.``, ``→ Dard.: Dm.`` and ``→ or poss. ← Par.``
@@ -43,23 +39,6 @@ class LoanList(NamedTuple):
     words: str
     doubtful: bool  # ``(prob. → …)``
     language: str  # of the reconstruction that lends the words; empty if the word before them does
-
-
-def readings():
-    table = {}
-    with READINGS.open(encoding="utf-8", newline="") as handle:
-        for row in csv.DictReader(handle):
-            table.setdefault(row["Entry_ID"], []).append((row["Printed"], row["Read_As"]))
-    return table
-
-
-def corrected(entry, corrections):
-    """The entry with its readings; ``↛`` in a reading stands for an arrow that names no loan."""
-    for printed, read_as in corrections:
-        if entry.count(printed) != 1:
-            raise ValueError(f"loan-lists.csv: {printed!r} stands {entry.count(printed)} times in its entry")
-        entry = entry.replace(printed, read_as)
-    return entry
 
 
 def _pairs(text):

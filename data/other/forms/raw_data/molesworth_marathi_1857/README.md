@@ -52,7 +52,7 @@ The importer stops if a table names a word or a text that it does not find.
 |---|---:|---|
 | `letters.csv` | 106 | letters that DSAL mistypes alike in many words: `Typed` (a regular expression) → `Printed` |
 | `spelling.csv` | 488 | single headwords that DSAL mistypes, or whose sign is broken or wrong in the book |
-| `corrections.csv` | 855 | single places of the text. `Field` is `text` (the first `Old` becomes `New`), `heads` (the list of headwords), `end` (the end of the article, typed into entry `New` of the page) or `join` (the entry is a line of the article before it) |
+| `corrections.csv` | 856 | single places of the text. `Field` is `text` (the first `Old` becomes `New`), `heads` (the list of headwords), `end` (the end of the article, typed into entry `New` of the page) or `join` (the entry is a line of the article before it) |
 | `heads.csv` | 281 | the headwords of an article, `\|` between them, where the rules read the list wrongly; one with a grammar of its own has it in brackets: `कोल्हांटीण [noun f]` |
 | `inner.csv` | 958 | words explained inside the article of another word: where they begin (`Printed`), where the article goes on (`End`), and `Reading` `S` if the word is Sanskrit like its article though it begins otherwise |
 | `glosses.csv` | 1,152 | short meanings written by hand, for the article or for one `Head`. An empty `Gloss` means that the article has none of its own and takes the one of its reference |
@@ -145,8 +145,8 @@ same spelling, nasal vowels aside, so Turner's own placing of the word decides.
 
 | | words |
 |---|---:|
-| inherited: CDIAL has the same Marathi word with the same meaning | 4,949 |
-| inherited: the same, found by reading | 913 |
+| inherited: CDIAL has the same Marathi word with the same meaning | 4,948 |
+| inherited: the same, found by reading | 912 |
 | borrowed: marked S or (S), and CDIAL has the word as a headword with the same meaning | 2,680 |
 | borrowed: the same, or a loan that Turner names, found by reading | 691 |
 | borrowed: Turner has the word as a loan, or as inherited without a remark, though it is marked S | 27 |
