@@ -38,29 +38,35 @@ def dicts(path):
 
 def test_audit_covers_every_attested_nihali_record_once():
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
-        targets = [row for row in csv.DictReader(stream) if is_study_attestation(row)]
+        targets = {row["ID"] for row in csv.DictReader(stream) if is_study_attestation(row)}
     audit = dicts(ANALYSIS / "nihali-provisional-etymology-audit.csv")
     summary = json.loads((ANALYSIS / "nihali-provisional-etymology-summary.json").read_text())
-    # The reviewed cohort remains fixed. The later optional-length expansion adds
-    # 22 short readings of those attestations, not new provisional hypotheses.
-    assert len(targets) == 4321
-    assert len(audit) == 4299
     audited_ids = {row["Form_ID"] for row in audit}
-    with (ROOT / "data/other/forms/20260817-nagaraja-nihali-wiktionary.csv").open(
-        encoding="utf-8", newline=""
-    ) as stream:
-        short_keys = {row[10] for row in csv.reader(stream) if row[10].endswith(":short")}
-    assert len(short_keys) == 22
-    paired_keys = short_keys | {key.removesuffix(":short") for key in short_keys}
-    with (ROOT / "cldf/form-source-keys.csv").open(encoding="utf-8", newline="") as stream:
-        legacy_keys = {row["Legacy_ID"]: row["Source_Key"] for row in csv.DictReader(stream)
-                       if row["Source_Key"] in paired_keys}
-    with (ROOT / "cldf/form-id-aliases.csv").open(encoding="utf-8", newline="") as stream:
-        keyed_ids = {legacy_keys[row["Legacy_ID"]]: row["Form_ID"] for row in csv.DictReader(stream)
-                     if row["Legacy_ID"] in legacy_keys}
+    assert len(audit) == len(audited_ids) == 4299
+    # The reviewed cohort remains fixed. Later the sources gained two kinds of words that are no new
+    # provisional hypotheses: short readings of an optional length, and the second word of an entry
+    # with a slash. One audited "word" was half of a remark; its address leads to the real word now.
+    short_keys, second_keys = set(), set()
+    for name in ("mundlay-nihali", "nagaraja-nihali-wiktionary", "nihali-database-bhattacharya"):
+        with (ROOT / f"data/other/forms/20260817-{name}.csv").open(encoding="utf-8", newline="") as stream:
+            for row in csv.reader(stream):
+                short_keys |= {row[10]} if row[10].endswith(":short") else set()
+                second_keys |= {f"{row[10]}:variant:2"} if "/" in row[2] else set()
+    keyed_ids = compiled.form_ids()
+    added, retired = short_keys, set()
+    if not compiled.awaits_rebuild("Nihali entries with a slash", second_keys):
+        second_keys &= keyed_ids.keys()
+        assert len(second_keys) == 22
+        added = short_keys | second_keys
+        retired = audited_ids & {
+            row["Retired_Form_ID"]
+            for row in dicts(ROOT / "data/other/form_aliases/20261231-nihali-provisional.csv")
+        }
+        assert len(retired) == 1
+    assert targets - audited_ids == {keyed_ids[key] for key in added}
+    assert audited_ids - targets == retired
     short_ids = {keyed_ids[key] for key in short_keys}
-    assert len(short_ids) == 22 and not (short_ids & audited_ids)
-    assert {row["ID"] for row in targets} == audited_ids | short_ids
+    assert len(short_ids) == 22
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as stream:
         short_edges = [row for row in csv.DictReader(stream) if row["Child_ID"] in short_ids]
     assert len(short_edges) == 22
