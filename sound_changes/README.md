@@ -7,6 +7,7 @@ stdlib, except plotting and the report builder, which use the `plots` dependency
 | file | what |
 |---|---|
 | `sca.py` | rule parser + applier; the rule syntax is documented at the top |
+| `align.py` | segments words, aligns a word with its ancestor sound by sound and names the changes; the other scripts use its functions |
 | `extract.py` | builds `pairs/OIA-<stem>.tsv` from `cldf/` (inherited `reflex` edges only; 80/20 train/test split by a hash of the etymon) |
 | `evaluate.py` | `score`, `apply` (derivation trace), `suggest` (best next rule on train), `probe` (vowel outcomes by syllable position, Vedic accent, next vowel and weight), `frontier` (rule ablation; retired from the pipeline), `induce` (greedy baseline) |
 | `synth.py` | cross-lect synthesis: `table`, `tags`, `orders`, `orderagg` |
@@ -202,25 +203,24 @@ affected segments and/or the environment (`int-stop-loss.kg`, `s-h.intervocalic`
 a last resort (`rename_changes.py`). `equivalence.py` finds rules that behave identically on the
 real inputs and so are candidates for one central change.
 
-## Derivations for the Jambu app (`derive.py`)
+## Derivations (`derive.py`)
 
-`make all` runs `sound_changes/derive.py` after `align.py`. It replaces the naive Indo-Aryan
-alignment: every form whose rank-1 chain reaches a CDIAL headword through a `reflex` edge (loans are
-skipped) is derived with its lect's chain, or, for a dialect without one, a sister chain named in
-`chain_borrow.tsv` (a hand table; old stages borrow the modern chain and are approximate). The
-variant is the one the extension-aware score picks: bare headword, a noun extension (full rules), or
-a verb formation (every `@morph` rule and `@morph` source tail off).
+Until January 2027 `make all` ran `align.py` and `derive.py`, and the site showed the aligned sounds and the
+derivations. Now it runs the laws of [`sound_laws/`](../sound_laws/README.md) instead, and both scripts are
+run by hand, on finished tables.
+
+`derive.py` replaces the naive Indo-Aryan alignment of `align.py`: every form whose rank-1 chain reaches a
+CDIAL headword through a `reflex` edge (loans are skipped) is derived with its lect's chain, or, for a
+dialect without one, a sister chain named in `chain_borrow.tsv` (a hand table; old stages borrow the modern
+chain and are approximate). The variant is the one the extension-aware score picks: bare headword, a noun
+extension (full rules), or a verb formation (every `@morph` rule and `@morph` source tail off).
 
 Per form it records the trace (each rule that changed the form, and the form after it) and composes
 the per-step diffs into segment columns, so each alignment column names the rules that rewrote it;
 the prediction is then aligned to the attested form (NW) and remaining differences are marked `?`.
-Outputs in `cldf/`: `alignments.csv` (IA rows replaced), `derivations.csv` (trace as one edit per
-step: `ref pos ndel seg…`), `sound_rules.csv` (per chain rule: order, text, central name, change
-identity, tags, note, firing counts), `sound_chains.csv` (per lect: chain used, scores). The static
-DB loads them as `sound_rule`, `sound_chain` and `sound_deriv` (see
-`jambu-static/scripts/build_static_db.py`); entry pages show the trace, language pages the chain,
-the correspondence explorer can group outcomes by rule, and the isogloss view compares lects by
-shared changes.
+Outputs in `../tmp/sound_changes/`: `alignments.csv` (IA rows replaced), `derivations.csv` (trace as one
+edit per step: `ref pos ndel seg…`), `sound_rules.csv` (per chain rule: order, text, central name, change
+identity, tags, note, firing counts), `sound_chains.csv` (per lect: chain used, scores).
 
 ## Scoring conventions (from 2026-09-29)
 

@@ -27,9 +27,9 @@ are tested on the Proto-Munda one above it.
 Nearly all old forms of `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` and `bodo-garo.laws` are Jambu's own,
 too. The site runs a law file only when its `src/lib/laws/source.ts` has a line for the family.
 
-`sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
-is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
-whatever is irregular is listed as such. For the laws of another language those chains are a good beginning.
+`sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words. Here
+only an exact outcome counts, a rule may look at nothing but sounds, and whatever is irregular is listed as such. For
+the laws of another language those chains are a good beginning.
 
 ## How a law is written
 
