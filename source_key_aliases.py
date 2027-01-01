@@ -22,23 +22,30 @@ def apply_source_key_aliases(aliases, previous_registry, next_registry, active_i
             for row in csv.DictReader(stream):
                 # A row that never had a source key is retired by its public ID instead.
                 retired_id = row.get('Retired_Form_ID') or ''
-                old, target = retired_id or row['Retired_Source_Key'], row['Target_Source_Key']
-                if old == target or not row['Reason'].strip():
+                old, target = retired_id or row['Retired_Source_Key'], row.get('Target_Source_Key') or ''
+                # So is a target without one: a dictionary entry (CDIAL 5490) or a donor record.
+                target_id = row.get('Target_ID') or ''
+                if old in (target, target_id) or bool(target) == bool(target_id) or not row['Reason'].strip():
                     raise ValueError(f'{path}: invalid source alias {old}')
-                if target not in active_keys:
+                if target_id:
+                    new_id = target_id if target_id in active_ids else aliases.get(target_id)
+                    if new_id not in active_ids:
+                        raise ValueError(f'{path}: missing active target {target_id}')
+                elif target not in active_keys:
                     raise ValueError(f'{path}: missing active source alias target {target}')
+                else:
+                    new_id = active_keys[target]
                 if old in active_keys:
                     raise ValueError(f'{path}: cannot alias still-active source key {old}')
                 if retired_id and known_ids and retired_id not in known_ids:
                     raise ValueError(f'{path}: unknown retired ID {retired_id}')
                 for old_id in [retired_id] if retired_id else previous[old]:
-                    if old_id == active_keys[target]:
+                    if old_id == new_id:
                         continue
-                    if old_id in active_ids and old_id != active_keys[target]:
+                    if old_id in active_ids:
                         raise ValueError(f'{path}: source alias would replace active ID {old_id}')
-                    if old_id in replacements and replacements[old_id] != active_keys[target]:
+                    if replacements.setdefault(old_id, new_id) != new_id:
                         raise ValueError(f'{path}: conflicting source alias for {old_id}')
-                    replacements[old_id] = active_keys[target]
     # Existing legacy URLs that ended at a retired opaque ID must follow it too.
     for alias, target in list(aliases.items()):
         if target in replacements:

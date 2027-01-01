@@ -35,6 +35,9 @@ preserved; the source profile converts `χ` to Jambu `x`, length to macrons, and
 removes syllable dots. No speaker-specific dialect is inferred from research-
 team variation that the appendix does not attribute consistently.
 
+The origins of the words, which the appendix does not give, are in
+`../kusunda_links_2026/`.
+
 ## Reproduction
 
 From `data/`:

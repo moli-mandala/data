@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 from segments import Tokenizer
 
+from compiled import assert_linked_only_by_curation
 
 ROOT = Path(__file__).parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/watters_kusunda_2006"
@@ -117,8 +118,7 @@ def test_compiled_rows_and_reference_metadata():
     for row in rows(INSTALLED):
         if row[11]:
             assert (identities[row[10]], identities[row[11]]) in variant_edges
-    from reviewed_graph_policy import assert_reviewed_source_graph
-    source_edges = {(identities[r[10]],identities[r[11]],'variant','1','') for r in rows(INSTALLED) if r[11]}
-    assert_reviewed_source_graph(compiled, source_edges)
+    # The appendix gives no etymologies: every other link is a reviewed one of the etymology file.
+    assert_linked_only_by_curation(compiled)
     assert refs[SOURCE_KEY]["OCR"] == "No"
     assert "20260901-watters-kusunda.csv" in refs[SOURCE_KEY]["Provenance"]

@@ -663,28 +663,29 @@ with the Old Punjabi OCR pipeline are in
 
 #### Nihali lexicons
 
-`data/other/forms/raw_data/nihali_database.py` installs the reviewed spreadsheet *The Nihali
-database* as the canonical Nihali import. The snapshot is pinned by Drive modification time and
-SHA-256, and contributes 4,087 form variants from 3,976 lexical records: Mundlay (1,707 variants),
-Nagaraja (1,783), Bhattacharya (407), and Konow (190). Nagaraja's optional vowel length (`ga(ː)ra`)
-is installed as two forms, the long reading first and the short one as its `:short` variant, as
-CDIAL's `ā̆` is. The Contact, Roots, and Dravidian tabs are
-analysis sidecars rather than independent attestations; all 59 excluded rows remain in the audit,
-and twelve Dravidian analyses are merged into their matching Nagaraja records.
+Six sources give the Nihali words. Four of them, Mundlay, Nagaraja, Bhattacharya and Konow, come from the
+reviewed spreadsheet *The Nihali database*, which `data/other/forms/raw_data/nihali_database.py` installs from a
+snapshot pinned by Drive modification time and SHA-256: 4,087 form variants from 3,976 lexical records (Mundlay
+1,707, Nagaraja 1,783, Bhattacharya 407, Konow 190). Varghese Kumar's survey list (2015) and Mohan's *Nihali
+Dictionary* (2018, `raw_data/isolates_2026/`) have importers of their own.
 
-The browser database exposes 4,085 Nihali rows: its standard exact-attestation compactor merges
-the two duplicate Nagaraja spellings `gegeliya` and `gengeliya` from source IDs 615 and 621 while
-retaining both source locators and durable aliases. The CLDF and ingestion audit retain all 4,087
-source variants.
+- **Forms.** Nagaraja's optional vowel length (`ga(ː)ra`) is installed as two forms, the long reading first and
+  the short one as its `:short` variant, as CDIAL's `ā̆` is. Where a source lists two words with a slash, the build
+  makes two variants of them. Sixteen forms that the spreadsheet or its source garbled are corrected in
+  `data/other/form-corrections.csv`, each with its reason. Mundlay, Nagaraja and Bhattacharya share the `nihali`
+  sound profile; Konow follows the Linguistic Survey's romanisation (`ch` = c, `chh` = cʰ) and has its own
+  `nihali-konow` profile.
+- **Origins.** [`nihali_links_2026/words.tsv`](data/other/forms/raw_data/nihali_links_2026/README.md) has one line
+  for each of the 3,222 words of all six sources with their 5,196 records: 1,429 loans from Korku, Marathi, Hindi
+  and other languages, 336 uncertain ones, 162 phrases of which one part is borrowed, and 1,295 words of unknown
+  origin. `build_links.py` beside it writes the links and the few donor words that no source in Jambu has.
+- **What is left out.** The Contact, Roots, and Dravidian tabs are analysis sidecars rather than independent
+  attestations; all 59 excluded rows remain in the audit, and twelve Dravidian analyses are merged into their
+  matching Nagaraja records.
 
-The replacement preserves 3,104 prior immutable keys after exact or conservative reconciliation.
-The older Mundlay OCR and Wiktionary snapshot audits remain for provenance, but
-`raw_data/nihali.py` is a superseded reconstruction tool and no longer writes canonical outputs by
-default. Source and editor etymologies remain labeled; only unambiguous printed CDIAL/DEDR IDs are
-turned into borrowing hypotheses. A private-use glyph in one Nagaraja form is preserved and marked
-uncertain rather than silently guessed. Mundlay, Nagaraja and Bhattacharya share the `nihali`
-sound profile; Konow follows the Linguistic Survey's romanisation (`ch` = c, `chh` = cʰ) and has
-its own `nihali-konow` profile. The canonical audit and key map are
+The import of the spreadsheet preserves 3,104 older immutable keys. The older Mundlay OCR and Wiktionary snapshot
+audits remain for provenance, but `raw_data/nihali.py` is a superseded reconstruction tool and no longer writes
+canonical outputs by default. The canonical audit and key map are
 `data/other/forms/raw_data/20260817-nihali-database-audit.csv` and
 `data/other/forms/raw_data/20260817-nihali-database-key-map.csv`.
 
@@ -1527,10 +1528,26 @@ Wannaku of Uniche remains provenance. Forty-four forms carry an unresolved `T.`
 label (the abbreviation key says Tamil, while locality lists also use `Tk.` for
 Tamankaduwa); these are not silently remapped. One source-questioned spelling and
 one disputed bee identification also carry typed uncertainty in the audit. The
-comparative etymological commentary is preserved in the raw evidence, but this
-lexical ingest makes no ancestry or borrowing assertions. Comparative-language
+comparative etymological commentary is preserved in the raw evidence, and the
+importer makes no ancestry or borrowing assertions; 243 words lead to the Sinhala
+words that they come from through the etymology file. Comparative-language
 forms, narrative chapters, songs and the following Kaele-base appendix are outside
 scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation.
+
+## Two more word lists of isolates (Nihali and Vedda)
+
+`data/other/forms/raw_data/isolates_2026/import_source.py` installs two lists from tables that were checked
+against the page images: Mohan's *Nihali Dictionary* (2018, 897 words of Jamod) and the lexicon of de Silva's
+*Vedda Language of Ceylon* (1972, 514 words, 280 of them with their Sinhala origin). The
+[package notes](data/other/forms/raw_data/isolates_2026/README.md) say what is in and how it was read.
+
+## Kusunda
+
+Three sources give 1,999 Kusunda words: Watters's *Notes on Kusunda Grammar* (2006, 1,387 forms), Aaley's *Kusunda
+Gipan* (2021, 161) and the 250 meanings that Aaley and Bodt (2020) asked of two speakers (451). The common forms
+that Aaley and Bodt reconstruct from the two speakers are 203 entries of Proto-Kusunda. The reviewed table
+[`kusunda_links_2026/links.csv`](data/other/forms/raw_data/kusunda_links_2026/README.md) leads the words of the
+other two books to these entries, to the parts of compounds, or to the Nepali words that Kusunda has borrowed.
 
 
 ### Western dialect survey vocabularies (2026-09-11)
