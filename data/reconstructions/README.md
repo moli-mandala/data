@@ -63,7 +63,7 @@ Rau's other 63 forms agree with the laws as they are, and have no row.
 
 A word is listed when the laws derive it from the form of the set, its meaning is the same, and it has no origin in Jambu yet. `Fit` says whether it is regular as it stands, or after taking off a known prefix or ending, or doubled. Every line was read once, and 66 were taken out: compounds, words of another meaning and grammatical endings that only look alike.
 
-The 669 words of existing entries are linked whether or not the proposed form is accepted. Those of a new set wait until the set is accepted: 235 are linked, 336 wait.
+The 636 words of existing entries are linked whether or not the proposed form is accepted. Those of a new set wait until the set is accepted: 231 are linked, 330 wait.
 
 ## Open questions
 

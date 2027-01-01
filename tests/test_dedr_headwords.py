@@ -146,9 +146,10 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
     with forms_path.open(encoding="utf-8", newline="") as handle:
         compiled = {row["ID"]: row for row in csv.DictReader(handle)}
 
-    assert len(audit) == 5566
+    # Until the next rebuild the tables lack 1119, 3993, 4055 and 4453, which the digital text had lost.
+    assert len(audit) in (5566, 5570)
     counts = Counter(row["Strategy"] for row in audit)
-    before = {"krishnamurti-pfeiffer": 821, "merriam-pdr": 1153, "dedr-reflex": 3591, "unresolved": 1}
+    before = {"krishnamurti-pfeiffer": 821, "merriam-pdr": 1153, "dedr-reflex": 3591 + len(audit) - 5566, "unresolved": 1}
     assert all(counts[tier] <= number for tier, number in before.items())
     # What Aryaman accepted has taken over from the other tiers, and the published form of a branch from the cited words
     # (tests/test_branch_headwords.py).  Nothing else has changed them.
@@ -160,8 +161,9 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
         assert row["Headword"] == decision["Form"]
         own = "jambu-own" if decision["Language_ID"] == "PDr" else "jambu-branch"
         assert row["Strategy"] == ("jambu-choice" if decision["Kind"] == "chosen" else own)
-    # DEDR has no word under this number any more, but Starostin has a form for the branch
-    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} <= {"d92"}
+    # DEDR has no word under these numbers any more.  Starostin has a form for the branch for the first, and the article
+    # of the second only says "see App. 46".
+    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} <= {"d92", "d4054"}
 
     for decision in audit:
         entry = compiled[decision["Parameter_ID"]]
