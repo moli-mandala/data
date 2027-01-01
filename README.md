@@ -203,7 +203,8 @@ CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node, whose 
 are blank. So are those of the Berger/HKAT/Yoshioka groups, except where Aryaman has accepted one of
 Jambu's own forms (`data/reconstructions/burushaski.csv`). `burushaski_cognates.py` puts such a form at
 the head of its entry during the build, and also makes an entry for a word that Berger derives from
-another one if its form was accepted. That entry is `derived` from the entry of its base.
+another one if its form was accepted. That entry is `derived` from the entry of its base. A word that
+only Hunza and Nager have gets an entry of Proto-Hunza-Nager (`PHN`) in the same way.
 The PBr--CDIAL link is emitted only in `cldf/comparisons.csv` as `related`
 with undetermined direction. Exact Berger page locators and etymology snippets are retained;
 CDIAL cross-reference chains cite both the article that prints the Burushaski item and the terminal

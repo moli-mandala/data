@@ -1278,6 +1278,7 @@ def main():
         source_id_by_key,
         INDO_ARYAN_CLADES,
         source_entry_by_id,
+        burushaski_catalog,
     )
     ext_entry_rows.extend(burushaski_comparison_rows)
     source_keys.extend(burushaski_comparison_source_keys)
