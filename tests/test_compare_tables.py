@@ -11,7 +11,7 @@ def write(folder, forms, edges="", aliases=""):
     folder.mkdir()
     (folder / "forms.csv").write_text(FORMS + forms, encoding="utf-8")
     (folder / "edges.csv").write_text(EDGES + edges, encoding="utf-8")
-    (folder / "form-id-aliases.csv").write_text(ALIASES + aliases, encoding="utf-8")
+    (folder / "old-addresses.csv").write_text(ALIASES + aliases, encoding="utf-8")
     (folder / "languages.csv").write_text("ID,Name\nH,Hindi\n", encoding="utf-8")
     return folder
 

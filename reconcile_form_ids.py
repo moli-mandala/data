@@ -25,7 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from assign_form_ids import (
-    ALIASES,
+    ADDRESSES,
     FORMS,
     REGISTRY,
     REGISTRY_FIELDS,
@@ -111,7 +111,7 @@ def main() -> None:
     n += rewrite_csv(ROOT / "cldf/forms-legacy.csv",
                      ("ID", "Origin_ID", "Redirect", "Variant_Of", "Borrowed_From"), mapping)
     n += rewrite_csv(ROOT / "cldf/derivation.csv", ("Child_ID", "Parent_ID"), mapping)
-    n += rewrite_csv(ALIASES, ("Legacy_ID", "Form_ID"), mapping)
+    n += rewrite_csv(ADDRESSES, ("Legacy_ID", "Form_ID"), mapping)
     for sidecar in overlay.assignment_files():
         n += rewrite_csv(sidecar, ("Form_ID", "Etymon_ID"), mapping)
 
@@ -137,9 +137,9 @@ def main() -> None:
 
     # aliases that pointed a legacy id at a now-retired minted id were rewritten above; drop
     # self-aliases that may result (Legacy == Form after restoration)
-    afields, aliases = read_rows(ALIASES)
+    afields, aliases = read_rows(ADDRESSES)
     aliases = [a for a in aliases if a.get("Legacy_ID") != a.get("Form_ID")]
-    write_rows(ALIASES, afields or ["Legacy_ID", "Form_ID"], aliases)
+    write_rows(ADDRESSES, afields or ["Legacy_ID", "Form_ID"], aliases)
 
     print(f"reconcile: rewrote {n} references across cldf/, registry updated", file=sys.stderr)
 
