@@ -2068,6 +2068,25 @@ Rebuild with `make ingest SOURCE=20261231-candrakanta-assamese` (needs DSAL's sa
 [source package](data/other/forms/raw_data/candrakanta_assamese_1987/README.md) and
 [review](source_checklists/20261231-candrakanta-assamese-review.md).
 
+## Praharaj's Odia dictionary (1 January 2027)
+
+`data/other/forms/20261231-praharaj-odia.csv` has the whole of Gopal Chandra Praharaj's *Purnnachandra Ordia
+Bhashakosha* (seven volumes, 1931–1940), from the digital edition of Digital Dictionaries of South Asia, used with
+permission via the SARVA project: 164,393 rows from 148,261 entries, all but 242 of them Odia. 32,149 are other
+spellings and forms of another row. The meanings are the book's own English; 599 that it has only in Odia are
+translated, and the note on the word says so. Its synonyms from Bengali, Hindi and other languages are left out.
+DSAL's text was compared with a scan of the book, and the package lists every repair. 14,212 words are tied to the
+texts that the book quotes for them, and 33 places of Orissa and its neighbours are new.
+
+Turner took most of his Odia words from this dictionary, so his placing decides where he has the word. 5,901 rows are
+inherited from an entry of CDIAL, 9,791 borrowed from one or from a word inside it, and 1,017 derived from another word
+of the book. What Praharaj marks as Sanskrit or foreign has a loan tag in any case. For 52,122 of the other 115,535 rows
+he names a source word or the parts of the word; they are in the package (`origins.csv.gz`), for later work.
+
+Rebuild with `make ingest SOURCE=20261231-praharaj-odia` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/praharaj_odia_1931/README.md) and the
+[review](source_checklists/20261231-praharaj-odia-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the

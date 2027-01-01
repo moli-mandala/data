@@ -1318,6 +1318,19 @@ CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20261231-praharaj-odia"] = {
+    "importers": [f"data/other/forms/raw_data/praharaj_odia_1931/{name}.py" for name in (
+        "import_source", "extract", "parse", "odia", "headwords", "labels", "origins", "sanskrit", "refs", "words",
+        "english", "book", "likeness", "formed", "meanings", "rows", "signs", "outputs")],
+    "audits": [f"data/other/forms/raw_data/praharaj_odia_1931/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "roots.csv", "references.csv", "apart.csv",
+        "editorial.csv", "links.csv", "origins.csv.gz", "citations.csv.gz", "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_praharaj_odia_1931.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-molesworth-marathi"] = {
     "importers": ["data/other/forms/raw_data/molesworth_marathi_1857/import_molesworth.py",
                   "data/other/forms/raw_data/molesworth_marathi_1857/extract.py",
