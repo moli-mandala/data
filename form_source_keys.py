@@ -58,6 +58,8 @@ def write(root: Path = ROOT) -> None:
 def write_if_outdated(root: Path = ROOT) -> bool:
     """Write the tables unless they are there already and newer than what they are made from."""
     sources, tables = [root / REGISTRY, root / OLD_ADDRESSES], [root / SOURCE_KEYS, root / ALIASES]
+    if not sources[0].exists():  # git lfs pull has not run yet, so large_tables.py had nothing to unpack
+        return False
     with sources[0].open("rb") as stream:
         if stream.read(7) != b"Form_ID":  # only the pointer of Git LFS
             return False

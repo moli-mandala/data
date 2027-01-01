@@ -98,9 +98,13 @@ exceptions, which the site runs on every old word, with the reasons for the word
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild keeps its three large tables (750 MB with
-1.6 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan includes, so merge all sources
-that belong together first.
+rebuilt tables as a pull request that says what changed. Each rebuild keeps its large tables (0.3 GB for the
+two packed ones, with 2.4 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan
+includes, so merge all sources that belong together first.
+
+The two largest, `cldf/forms.csv` and `data/form-identities.csv`, are 0.9 GB long, and the repository holds them
+packed, as `cldf/forms.csv.gz` and `data/form-identities.csv.gz`. After a clone or a pull, `uv run python
+large_tables.py unpack` writes the plain tables, which everything here reads; builds and tests do it by themselves.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
