@@ -78,8 +78,8 @@ def report(before: Path, after: Path) -> str:
     lines += changes("Words by source", old_sources, new_sources, {})
     lines += changes("Words by language", old_languages, new_languages, names)
 
-    # A link to a word of the site keeps working if its ID still exists or is an alias of another.
-    lost = old_words.keys() - new_words.keys() - {row["Legacy_ID"] for row in rows(after / "form-id-aliases.csv")}
+    # A link to a word of the site keeps working if its ID still exists or leads to another.
+    lost = old_words.keys() - new_words.keys() - {row["Legacy_ID"] for row in rows(after / "old-addresses.csv")}
     if lost:
         lines += ["", f"**Words whose ID is gone, so that links to them break ({len(lost):,}):** "
                   + listed(lost, old_words, names)]

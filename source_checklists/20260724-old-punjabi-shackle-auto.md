@@ -6,7 +6,7 @@
 - Installed rows: 5778
 - Compiled rows carrying this unit's citation keys: 5730
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 5608
+- Compiled rows with canonical grammatical tags: 5609
 - Source keys: shackle-auto
 
 ## Retrospective gate assessment

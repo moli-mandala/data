@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 7290
-- Compiled rows carrying this unit's citation keys: 7295
+- Compiled rows carrying this unit's citation keys: 7328
 - Input rows with checked grammatical evidence: 4483
 - Compiled rows with canonical grammatical tags: 4486
 - Source keys: PKED
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 7290 installed records; 7295 compiled citation attestations.
+- Counts: 7290 installed records; 7328 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/peterson-kharia.txt`.

@@ -39,7 +39,7 @@ full compiled integration remains pending. See the
 
 Before doing things, install the locked environment with `uv sync --dev` (Python 3.12, see `pyproject.toml`).
 
-To recreate the CLDF database from raw data, just run `make parse` in root. To verify the output is valid CLDF, run `uv run pytest` in root folder.
+To recreate the CLDF database from raw data, just run `make parse` in root. To verify the output is valid CLDF, run `uv run pytest` in root folder. GitHub runs the tests of a pull request in four parts side by side; `uv run pytest --part 2/4` runs the second of them alone.
 
 ### CLDF structure
 
@@ -104,8 +104,11 @@ that belong together first.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
-reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
-`cldf/form-id-aliases.csv`. The words of a new dictionary file never had such an ID and are not in it.
+reassignment, and transcription-profile changes. `cldf/old-addresses.csv` leads from the addresses that the
+site had before August 2026, and from IDs that another word has absorbed, to the words of today. Two more
+tables, `cldf/form-source-keys.csv` and `cldf/form-id-aliases.csv`, lead from each row of the latest build to
+its key in the source and to its ID. They are not in the repository, because the registry has the same and
+GitHub refuses files above 100 MB: every build and every run of the tests writes them (`form_source_keys.py`).
 A word whose source spelling is corrected keeps its ID if
 `data/form-respellings.csv` lists the ID with the new spelling. If the correction also gives the word
 another language or meaning, the columns `Language_ID` and `Gloss` name the new one; empty, they say that it

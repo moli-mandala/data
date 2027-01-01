@@ -8,7 +8,6 @@ from assign_form_ids import (
     fingerprint,
     has_dictionary_entry_id,
     is_retired_subentry,
-    never_published,
     new_aliases,
 )
 from source_key_aliases import apply_source_key_aliases
@@ -363,15 +362,17 @@ def test_lettered_dedr_entries_get_their_dictionary_id_back_and_old_links_still_
         assert run() == (["d583A", "d4896(a)"], {opaque: "d583A"})
 
 
-def test_a_new_dictionary_file_adds_no_positional_addresses(tmp_path, monkeypatch):
-    words = [form("20260914-sheth-0", "pāṇia"), form("20260914-sheth-1", "jala"), form("20270101-platts-0", "pānī")]
-    run = whole_step(tmp_path, monkeypatch, words, [], {"20260914-sheth-0": "f_gone", "20260914-sheth-7": "f_old"})
-    (pania, jala, pani), addresses = run()
-    assert addresses == {"20260914-sheth-0": pania, "20260914-sheth-1": jala, "20260914-sheth-7": "f_old"}
-    assert pani.startswith("f_")
-
-    for address in ("0-12", "40-7", "10186-2-1", "cheung-ediv-baH-1", "20260914-sheth-9", "f_hope"):
-        assert not never_published(address, {"0", "20260914-sheth"}), address
+def test_only_addresses_that_somebody_can_know_are_kept(tmp_path, monkeypatch):
+    """Two million positions of single builds had gathered in the table by the end of 2026."""
+    words = [form("0-1", "āj"), form("0-2", "kal"), form("20270101-platts-0", "pānī"),
+             form("loan-7", "haftā", relation=""), form("loan-dameli-18-1", "dard", relation="")]
+    # 0-1 was public as the address of another word, which still exists, and 0-9 as that of a lost one.
+    public = {"0-1": "f_other", "0-9": "f_lost", "f_absorbed": "f_other"}
+    run, within = whole_step(tmp_path, monkeypatch, words, [], public), {}
+    monkeypatch.setattr("nuristani_grouping.apply_to_build", lambda forms, edges, table: within.update(table) or [])
+    (today, tomorrow, water, week, pain), addresses = run()
+    assert addresses == {**public, "loan-7": week, "loan-dameli-18-1": pain}
+    assert (within["0-2"], within["20270101-platts-0"], within["loan-7"]) == (tomorrow, water, week)
 
 
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():
