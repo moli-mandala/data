@@ -180,14 +180,14 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
   The forms in `burushaski.csv` go to the entries that `burushaski_cognates.py` and
   `burushaski_comparisons.py` make; `Proto_Form` in `data/burushaski_cognates.csv` stays blank.
+- Source-attributed article comparisons that do not assert an accepted ancestry relation live in
+  `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
+  describe the printed claim and may remain explicitly undetermined/low.
 - Words that no entry of CDIAL or the DEDR covers get a set of Jambu's own, `j1`, `j2` …, in `data/cognate-sets/`.
   Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
   One of the words heads the set, tagged `not-reconstructed`, until Aryaman has accepted an old form.
 - What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
   published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
-- Source-attributed article comparisons that do not assert an accepted ancestry relation live in
-  `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
-  describe the printed claim and may remain explicitly undetermined/low.
 - `unify_cldf.py` still synthesizes the legacy columns internally; `edges_build.py` is the
   serialization boundary (classification rules + invariants live there, cross-checked by
   `tests/test_edges.py` via `unify_cldf.py --legacy-cols`). Read edges with `edges_util.py`

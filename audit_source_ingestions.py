@@ -3248,7 +3248,7 @@ def section_evidence(unit: Unit) -> dict[str, tuple[bool, str]]:
             f"{unit.unregistered_languages + unit.unregistered_dialect_tags or 'none'}",
         ),
         "5. Emit the rich import schema": (
-            set(unit.row_widths) <= {"8", "9", "10", "11", "12", "13", "14", "15"}
+            set(unit.row_widths) <= {"8", "9", "10", "11", "12", "13", "14", "15", "16"}
             and unit.blank_form_count == 0,
             f"row widths {unit.row_widths}; blank forms {unit.blank_form_count}",
         ),

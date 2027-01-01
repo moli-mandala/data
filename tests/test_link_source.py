@@ -1,12 +1,14 @@
 """Who made a link: the optional sixteenth column of a source CSV, ``Link_Source``, goes into ``Source`` of cldf/edges.csv."""
 
 import csv
+import dataclasses
 import io
 import re
 from pathlib import Path
 
 import pytest
 
+import audit_source_ingestions
 import form_corrections
 import make_cldf
 from assign_form_ids import EDGES_FIELDS, apply_assignments
@@ -119,6 +121,15 @@ def test_a_word_that_loses_its_links_loses_their_source():
         entry_key="k:a", form="a", action="separate", new_form="", new_gloss="", reason="another word")
     assert form_corrections.apply(row, {"k:a": correction})
     assert (row.param, row.link_source) == ("", "")
+
+
+def test_the_checklist_of_a_source_accepts_the_column():
+    numbers = {name: 0 for name in ("blank_form_count", "compiled_rows", "source_grammar_evidence_rows", "compiled_grammar_tagged_rows")}
+    empty = {field.name: [] for field in dataclasses.fields(audit_source_ingestions.Unit)}
+    unit = audit_source_ingestions.Unit(**{
+        **empty, **numbers, "id": "example", "row_count": 1, "entry_key_count": 1, "unique_entry_key_count": 1, "row_widths": {"16": 1}})
+    passed, note = audit_source_ingestions.section_evidence(unit)["5. Emit the rich import schema"]
+    assert passed, note
 
 
 def test_every_link_source_names_known_works_and_has_a_link():
