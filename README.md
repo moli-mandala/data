@@ -166,7 +166,10 @@ An `open` set, whose source leaves the donor or the direction unsettled, stays a
 Proto-Dravidian entry with at most a comparison. `dravidian_loans.py` applies the table at the end
 of `assign_form_ids.py`: it links the words to the donor as `borrowed`, redirects the set there, and
 moves the article's text to the donor's page. The same step turns any other link that would make a
-Dravidian word inherited from Indo-Aryan into a loan. A single loanword in an otherwise Dravidian
+Dravidian word inherited from Indo-Aryan into a loan. Some articles name two related donors, such as
+Sanskrit *kīrti-* 'fame' and *kīrtana-* 'telling': the set has the first, and the words that continue
+the other (Tamil *kīrttaṉam*) have `borrowed` rows of their own in `data/dbia/etymologies.csv`, which
+come before the set. A single loanword in an otherwise Dravidian
 DEDR entry is a `borrowed` row in the etymology sidecar of its source; where CDIAL lacks the word
 that DEDR names as its donor, that donor is in the same donor file. If DEDR only calls the loan
 probable ("prob. < IA"), the row's `Status` is `uncertain` instead of `accepted`: the word is linked
