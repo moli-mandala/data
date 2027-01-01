@@ -1262,48 +1262,67 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
         "Etymological/comparative source"
       ],
       "audits": [
-        "source_checklists/audits/20220913-kholosi-snapshot-audit.csv",
+        "data/other/forms/raw_data/kholosi_2026/records.csv",
+        "data/other/forms/raw_data/kholosi_2026/words.csv",
+        "data/other/forms/raw_data/kholosi_2026/sentences.csv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 1110,
       "compiled_rows": 1135,
-      "entry_key_count": 1135,
+      "entry_key_count": 1057,
       "id": "20220913-kholosi",
       "importers": [
-        "data/other/forms/raw_data/legacy_snapshots.py"
+        "data/other/forms/raw_data/kholosi_2026/import_source.py",
+        "data/other/forms/raw_data/kholosi_2026/export_snapshot.py"
       ],
       "installed_file": "data/other/forms/20220913-kholosi.csv",
       "languages": [
-        "Khol"
+        "Ar",
+        "Bal",
+        "Eng",
+        "Khol",
+        "Lar",
+        "Pers",
+        "Tr"
       ],
       "profiles": [
         "conversion/kholosi-source.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1135,
+      "row_count": 1057,
       "row_widths": {
-        "15": 1135
+        "15": 1057
       },
-      "source_grammar_evidence_rows": 1110,
+      "source_grammar_evidence_rows": 840,
       "source_key_counts": {
-        "kholosi": 1138
+        "anonby2016kholosi": 75,
+        "arora2021numerals": 30,
+        "kholosi": 763,
+        "living-kholosi2026": 605,
+        "nourzaei2020iranica": 6,
+        "nourzaei2022kholosi": 192,
+        "nourzaei2024kholosi": 11
       },
       "source_keys": [
-        "kholosi"
+        "anonby2016kholosi",
+        "arora2021numerals",
+        "kholosi",
+        "living-kholosi2026",
+        "nourzaei2020iranica",
+        "nourzaei2022kholosi",
+        "nourzaei2024kholosi"
       ],
       "tests": [
-        "tests/test_kholosi_borrowing_revision.py",
-        "tests/test_kholosi_graph_reconciliation.py",
-        "tests/test_kholosi_installed.py",
-        "tests/test_kholosi_parent_delimiters.py",
-        "tests/test_kholosi_whole_recovery.py",
-        "tests/test_source_checklists.py"
+        "tests/test_kholosi.py",
+        "tests/test_sound_profiles.py"
       ],
-      "unique_entry_key_count": 1135,
+      "unique_entry_key_count": 1057,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -10632,13 +10651,14 @@
       ],
       "audits": [
         "data/other/forms/raw_data/keed_2018/audit.jsonl.gz",
+        "data/other/forms/raw_data/keed_2018/source-words.csv",
         "source_checklists/20260912-keed-muduga-review.md",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 120264,
       "compiled_rows": 297892,
-      "entry_key_count": 43109,
+      "entry_key_count": 44066,
       "id": "20260912-keed",
       "importers": [
         "data/other/forms/raw_data/keed_2018.py"
@@ -10647,24 +10667,33 @@
       "languages": [
         "Ar",
         "Eng",
+        "Fr",
+        "G",
         "H",
         "Kannada",
+        "Lat",
         "M",
+        "OM",
+        "Pa",
         "Pers",
-        "Sk"
+        "Pk",
+        "Port",
+        "Sk",
+        "Tr"
       ],
       "profiles": [
-        "conversion/keed.txt"
+        "conversion/keed.txt",
+        "conversion/keed-hindi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 43109,
+      "row_count": 44066,
       "row_widths": {
-        "15": 43109
+        "15": 44066
       },
-      "source_grammar_evidence_rows": 41508,
+      "source_grammar_evidence_rows": 41566,
       "source_key_counts": {
         "Bark-Kannada": 29,
-        "CDIAL": 889,
+        "CDIAL": 1072,
         "Gowda-Kannada": 52,
         "Hal-Kannada": 30,
         "Hav-Kannada": 184,
@@ -10675,7 +10704,7 @@
         "Tipt-Kannada": 14,
         "UNR-Kannada": 7,
         "UPU-Kannada": 16,
-        "dedr": 20214,
+        "dedr": 20244,
         "keed-abh-p": 19,
         "keed-abha": 3,
         "keed-adp": 2,
@@ -10738,8 +10767,8 @@
         "keed-te": 26,
         "keed-v": 5,
         "keed-vr": 3,
-        "mayrhofer-kewa": 124,
-        "uchida-rajapurohit2018": 43109
+        "mayrhofer-kewa": 150,
+        "uchida-rajapurohit2018": 44310
       },
       "source_keys": [
         "Bark-Kannada",
@@ -10825,7 +10854,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 43109,
+      "unique_entry_key_count": 44066,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

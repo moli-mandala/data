@@ -1,7 +1,12 @@
 file: 20260912-keed.csv
 defaults:
+  # KEED prints r̥ both for the Sanskrit vowel and for the Hindi flap ṛ. English, French, Latin and Portuguese
+  # source words keep their own spelling.
   transcription:
+  - profile: keed-hindi
+    languages: [H]
   - profile: keed
+    exclude_languages: [Eng, Fr, Lat, Port]
   identity:
     legacy_ids: stem
     append_order: 22

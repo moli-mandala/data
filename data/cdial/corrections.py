@@ -6,6 +6,7 @@ and words that a list only names.
 """
 
 import csv
+import re
 from pathlib import Path
 
 TABLES = [Path(__file__).with_name(name) for name in ("loan-lists.csv", "text-corrections.csv")]
@@ -19,6 +20,11 @@ def corrections():
             for row in csv.DictReader(handle):
                 table.setdefault(row["Entry_ID"], []).append((path.name, row["Printed"], row["Read_As"]))
     return table
+
+
+def of_headwords(readings):
+    """The readings that respell a headword and nothing else."""
+    return [reading for reading in readings if re.fullmatch("<b>[^<]*</b>[¹²³⁴⁵]?", reading[1])]
 
 
 def corrected(entry, readings):
