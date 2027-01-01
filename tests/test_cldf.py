@@ -474,6 +474,7 @@ def test_ocr_provenance_is_explicit_on_references():
     with open("cldf/references.csv", encoding="utf-8") as f:
         references = {row["ID"]: row for row in csv.DictReader(f)}
     references.pop("BMED")  # Bhaduri's Mundari dictionary: the next rebuild turns its OCR field to "Yes"
+    references.pop("burrows1915ho", None)  # Burrows's Ho vocabulary has a row from the next rebuild on
 
     # Until 2026 only DEDR cited VPK-Telugu, and only Rau cited CSED (Campbell's Santali dictionary). Their
     # rows say "Yes" from the first rebuild with the books themselves, and VPK3-Telugu and VPK15-Telugu have a row from then on.

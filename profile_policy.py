@@ -386,6 +386,10 @@ OVERRIDES["biddulph-nager"] = {"u": "a"}
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
 
+# In Burrows's Ho vocabulary á is the vowel of "father" and a that of "rural"; "this is the only
+# vowel that need be inflected" (1915: 6).
+OVERRIDES["burrows-ho"] = {"á": "ā"}
+
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
 OVERRIDES["raverty-pashto"] = {"æ": "ə"}

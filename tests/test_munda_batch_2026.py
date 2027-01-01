@@ -49,10 +49,12 @@ PACKAGES = {
     "peterson_kharia_2009": {"20261231-peterson-kharia": (6755, 7290)},
     "campbell_santali_1899": {"20261231-campbell-santali": (19497, 24198)},
     "bhaduri_mundari_1931": {"20261231-bhaduri-mundari": (6140, 6691)},
+    "burrows_ho_1915": {"20261231-burrows-ho": (1860, 1904)},
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
-# Loans in the 19 lists other than Campbell's and Bhaduri's: (words with an entry in Turner, words without one).
+# Loans in the 19 lists other than the books of Campbell, Bhaduri and Burrows: (words with an entry in Turner,
+# words without one).
 LOANS = {
     "20261231-donegan-stampe-sora": (186, 32),
     "20261231-donegan-stampe-gutob": (341, 17),
@@ -496,6 +498,81 @@ def test_source_words_of_bhaduris_loans_are_listed_once_and_used():
               for row in plain_rows(f"data/other/params/{path}.csv")}
     assert not before & {(row[1], row[2]) for row in words}
     assert all(row[0].startswith("loan-munda-") and re.fullmatch(r"(platts1884|mcgregor|BMED)\[p\. \d+, s\.v\. .+\]", row[4])
+               for row in words)
+
+
+def test_burrows_keeps_the_words_and_their_remarks():
+    def word(key):
+        return entry(f"burrows1915ho:{key}")
+
+    whole = rows("20261231-burrows-ho")
+    assert (whole[0][2], whole[0][7]) == ("abárum", "burrows1915ho[p. 149]")
+    assert (whole[-1][2], whole[-1][7]) == ("uuchi", "burrows1915ho[p. 183]")
+    # Further spellings of a word stand after a comma or under a brace.
+    assert [word("160-14" + suffix)[2] for suffix in ("", ":v2", ":v3")] == ["haigore", "hainá", "hainágore"]
+    # Remarks and examples are notes and not part of the meaning.
+    assert word("149-02")[3] == "to wash the hands, feet or face"
+    assert word("149-02")[6] == "Sometimes used also for the whole body."
+    assert word("151-24")[2:4] == ["bamal", "lost"] and word("151-24")[6] == "Bamal sádom ‘the lost horse’."
+    # One entry may give two words that are only spelt alike.
+    assert word("153-24")[2:4] == ["bu", "to bark"] and word("153-24:b")[3].startswith("to bore, make a hole")
+    assert word("153-24:b")[6] == "In the book one entry with bu ‘to bark’."
+    # He spells a checked vowel twice where two words would look the same, and hears animate from inanimate nouns.
+    assert [(word(key)[2], word(key)[3]) for key in ("182-44", "182-47")] == [
+        ("uru", "a beetle"), ("uruu", "to remember, be careful")]
+    assert word("154-05")[2:4] == ["chánḍu", "the moon, a month"] and word("154-05")[14] == "noun animate"
+    # ir-sengel 'matches' is formed from ir 'to rub' and sengel 'fire'.
+    matches, = [row for row in whole if row[2] == "ir-sengel"]
+    assert [entry(key)[2] for key in matches[13].split("|")] == ["ir", "sengel"]
+
+
+def test_burrows_links_lead_to_munda_etyma_to_turner_and_to_source_words():
+    stem, book = "20261231-burrows-ho", "burrows1915ho:"
+    installed = {row[10].removeprefix(book): row for row in rows(stem)}
+    key_of = {mint_id(fingerprint({}, book + key), f"{stem}-{i}", set()): key for i, key in enumerate(installed)}
+    links = table(f"data/other/forms/etymologies/{stem}.csv")
+    etymon = {key_of[link["Form_ID"]]: link for link in links}
+    assert len(etymon) == len(links) and {link["Rank"] for link in links} == {"1"}
+    # A linked word has no other parent; its variants and the words formed from it follow it.
+    assert not [key for key in etymon if any(installed[key][i] for i in (1, 8, 11, 12, 13))]
+    assert Counter((link["Kind"], link["Status"]) for link in links) == {
+        ("reflex", "accepted"): 535, ("reflex", "uncertain"): 9,
+        ("borrowed", "accepted"): 316, ("borrowed", "uncertain"): 8}
+    by_hand = [link for link in links if link["Kind"] == "reflex" and not link["Notes"].startswith("munda_etyma_1985: ")]
+    claude = ";claude-opus-5-6"  # the version that judged, after the work that the link rests on
+    assert len(by_hand) == 174 and all(link["Notes"] and link["Source"].endswith(claude) for link in by_hand)
+
+    donors = {row[0]: row for name in ("20261231-munda-loan-donors", "20261231-bhaduri-loan-donors",
+                                       "20261231-burrows-loan-donors", "20260901-nihali-provisional")
+              for row in plain_rows(f"data/other/params/{name}.csv")}
+    loans = {key: link for key, link in etymon.items() if link["Kind"] == "borrowed"}
+    assert sum(link["Source"].startswith("CDIAL[") for link in loans.values()) == 255
+    for key, link in loans.items():
+        if link["Source"].startswith("CDIAL["):
+            number = link["Source"].removeprefix("CDIAL[").removesuffix("]" + claude)
+            assert number.split("-")[0] in entries_of_turner() and link["Etymon_ID"] == number
+            assert link["Notes"].startswith("The source gives no origin; sound and meaning match Turner's entry; ")
+        elif link["Etymon_ID"] in donors:  # until a rebuild of the tables puts the permanent ID in its place
+            donor = donors[link["Etymon_ID"]]
+            # A note may go on with ", here with āgu ‘to bring’".
+            assert link["Source"] == donor[4] + claude
+            assert link["Notes"].split(", here with ")[0].endswith(f" < {donor[2]}")
+        else:
+            assert link["Etymon_ID"].startswith("f_") and link["Source"].endswith(claude)
+    # chánḍu 'moon' < candrá; káni 'tale' < kathānaka; saitibá 'to keep' < Odia sāitibā; kitáb 'book', from Arabic
+    assert [etymon[key]["Etymon_ID"] for key in ("154-05", "165-55")] == ["4661", "2705"]
+    assert etymon["176-11"]["Notes"] == "An Indo-Aryan word without an entry in Turner; saitibā < sāitibā"
+    assert etymon["166-38"]["Notes"].startswith("A word of foreign origin")
+
+
+def test_source_words_of_burrowss_loans_are_listed_once_and_used():
+    words = plain_rows("data/other/params/20261231-burrows-loan-donors.csv")
+    assert len(words) == len({row[0] for row in words}) == 3 and {len(row) for row in words} == {5}
+    before = {(row[1], row[2]) for name in ("20261231-munda-loan-donors", "20261231-bhaduri-loan-donors",
+                                            "20260901-nihali-provisional")
+              for row in plain_rows(f"data/other/params/{name}.csv")}
+    assert not before & {(row[1], row[2]) for row in words}
+    assert all(row[0].startswith("loan-munda-") and re.fullmatch(r"platts1884\[p\. \d+, s\.v\. .+\]", row[4])
                for row in words)
 
 
