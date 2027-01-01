@@ -115,7 +115,7 @@ def build() -> tuple[list[list[str]], list[dict], list[dict]]:
         link = links.get(item["Key"])
         audit.append({
             "Entry_Key": address(item["Key"]), "Page": item["Page"], "Printed": item["Printed"],
-            "Status": f"installed with {address(item['Same_As'])}" if item["Same_As"] else "installed",
+            "Status": f"given already: {address(item['Same_As'])}" if item["Same_As"] else "installed",
             "Link": describe(link) if link else ""})
         if item["Same_As"]:
             continue
@@ -167,7 +167,7 @@ def check(rows: list[list[str]], audit: list[dict], sidecar: list[dict]) -> None
             raise ValueError(f"a link without its source, or a source without a link: {row}")
         if sum(map(bool, (row[1], row[11], row[12], row[13]))) > 1:
             raise ValueError(f"a word is inherited, borrowed, made of others or a stem (which takes the link of its main form): {row}")
-        others = [other for other in [row[11], *row[13].split("|")] if other.startswith(SOURCE)]
+        others = [other for other in [row[11], row[12], *row[13].split("|")] if other.startswith(SOURCE)]
         if row[10] in others or set(others) - set(keys):
             raise ValueError(f"leads to itself or to a missing word: {row}")
         if not LETTERS.fullmatch(row[2]):
@@ -196,7 +196,7 @@ def main() -> None:
         "source": SOURCE, "stem": STEM,
         "inputs": {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in INPUTS},
         "headings": len(read("cells.csv")), "footnotes": len(read("notes.csv")),
-        "words_by_status": dict(Counter(re.sub(r" with .*|: .*", "", item["Status"]) for item in audit)),
+        "words_by_status": dict(Counter(item["Status"].split(":")[0] for item in audit)),
         "installed_rows": len(rows), "rows_by_language": dict(Counter(row[0] for row in rows)),
         "stem_rows": sum(bool(row[11]) for row in rows), "inherited_rows": sum(bool(row[1]) for row in rows),
         "made_of_others": sum(bool(row[13]) for row in rows),
