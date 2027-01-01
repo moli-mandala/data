@@ -1141,6 +1141,17 @@ for _name in ("mohan-nihali", "desilva-vedda"):
         "profiles": [f"conversion/{_name}.txt"],
         "addenda": ["Dictionary or glossary"],
     }
+CORE_REVIEW_FILES["20270101-sunny-yasin"] = {
+    "importers": ["data/other/forms/raw_data/sunny_yasin_2023/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/sunny_yasin_2023/sunny-yasin-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-sunny-yasin-review.md"],
+    "tests": ["tests/test_sunny_yasin_2023.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/sunny-yasin.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],

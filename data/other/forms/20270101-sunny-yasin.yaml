@@ -1,0 +1,18 @@
+file: 20270101-sunny-yasin.csv
+defaults:
+  transcription:
+    profile: sunny-yasin
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 200
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/sunny_yasin_2023/import_source.py, --install]
+    note: Offline; the words stand in raw_data/sunny_yasin_2023/words.tsv.
+sources:
+  sunny2023burushaski:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: mixed}
