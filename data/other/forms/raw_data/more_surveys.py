@@ -10,6 +10,7 @@ RAW=Path(__file__).with_name('more_surveys_2026')
 sys.path.insert(0,str(ROOT))
 from dialects import dialect_tag
 sys.path.append(str(RAW.parent))
+from census_displaced import place
 from census_prompts import meaning
 from slipped_marks import LISTS as SLIPPED,restore_form
 SOURCES={'jharkhand':'census2023jharkhand','himachal':'census2023himachal','rajasthan':'census2011rajasthan','west-bengal':'census2016westbengal','kisan':'mahato2014kisan'}
@@ -85,14 +86,16 @@ def build(out):
   for r in raw:
    key=cellkey(k,r);m=meta['lects'][k][r['column']];parts=parse(k,r)
    a={'entry_key':key,'raw':r,'mapping':m,'status':'unlinked' if parts else 'excluded','reason':'' if parts else 'Source blank/placeholder or damaged source glyph (see raw images/text)','readings':[]}
+   placed=place(key,r['text'],meaning(r['gloss']),len(parts)) # a word on the line of another meaning
    for j,p in enumerate(parts,1):
     form=space(p['form'])
+    gloss,note=placed[j-1] if placed else (meaning(p.get('gloss',r['gloss'])),'')
     if f'20260911-more-{k}' in SLIPPED:form=restore_form(f'20260911-more-{k}',form)
     assert form and not any(x in form for x in ['§','�','(cid:']),key
     tags=[dt[m['id']]]+p.get('tags',[])
     if p.get('review') or k!='kisan':tags.append('uncertain')
     citation=f"{source}[p. {r['printed_page']}, item {r['item']}, {m['source_label']}]"
-    row=[m['base'],'',form,meaning(p.get('gloss',r['gloss'])),'','','; '.join(p.get('notes',[])),citation,'','',key+f':v{j}','','','',' '.join(dict.fromkeys(tags))]
+    row=[m['base'],'',form,gloss,'','','; '.join(p.get('notes',[])+([note] if note else [])),citation,'','',key+f':v{j}','','','',' '.join(dict.fromkeys(tags))]
     rows.append(row);a['readings'].append({'row':row,'review':p.get('review',[])})
    audit.append(a)
   assert len(set(r[10] for r in rows))==len(rows),k

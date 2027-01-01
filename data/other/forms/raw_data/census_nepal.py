@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT))
 from dialects import dialect_tag
 sys.path.append(str(RAW.parent))
 from census_prompts import meaning
+from census_displaced import place
 from slipped_marks import LISTS as SLIPPED,restore_form
 SOURCES={'tamil-nadu':'census2023tamilnadu','uttar-pradesh':'census2023uttarpradesh','bihar':'census2020bihar','sikkim2':'census2012sikkim2','danuwar':'regmi-thakur2016danuwar','tharu':'mitchell-eichentopf2013tharu'}
 PROFILES={k:('census-ascii' if k in ('bihar','sikkim2') else 'census-danuwar' if k=='danuwar' else 'census-ipa') for k in SOURCES}
@@ -131,6 +132,7 @@ def build(out):
    m=meta['lects'][k][col];parts=lexical_parts(k,r)
    key=f'{k}:i{r["item"]}:c{col}'
    a=dict(entry_key=key,upstream=r,mapping=m,readings=[],status='skipped',reason='Blank, source omission, unresolved corrupt glyph, or nonlexical placeholder' if not parts else '')
+   placed=place(key,r.get('text') or '',meaning(r['gloss']),len(parts)) # a word on the line of another meaning
    for vi,part in enumerate(parts,1):
     form=part['form'];gloss=part['gloss'];pk=key+f':v{vi}'
     if f'20260911-census-{k}' in SLIPPED:form=restore_form(f'20260911-census-{k}',form)
@@ -149,7 +151,8 @@ def build(out):
      review.append('gloss/transcription: published comparative table contains editorial inconsistencies; attested source pairing preserved')
     tt=[tags[m['id']]]+part.get('tags',[])+(['uncertain'] if review else [])
     if k=='danuwar' and r['item'] in (203,204,207,208):tt.append({203:'informal',204:'formal',207:'inclusive',208:'exclusive'}[r['item']])
-    row=[m['base'],'',form,meaning(gloss),'','',part.get('notes',''),citation,('tharu-group:'+str(r['item'])+':'+str(r['grouping']) if k=='tharu' and r.get('grouping') else ''),'',pk,'','','',' '.join(tt)]
+    meant,note=placed[vi-1] if placed else (meaning(gloss),'')
+    row=[m['base'],'',form,meant,'','','; '.join(x for x in (part.get('notes',''),note) if x),citation,('tharu-group:'+str(r['item'])+':'+str(r['grouping']) if k=='tharu' and r.get('grouping') else ''),'',pk,'','','',' '.join(tt)]
     rows[k].append(row);a['readings'].append(dict(entry_key=pk,status='unlinked',installed=row,review=review))
    if parts:a['status']='reused' if all(x['status']=='reused' for x in a['readings']) else 'unlinked'
    audits[k].append(a)
