@@ -171,7 +171,7 @@ class Book:
                 here.update(form.native for form in forms)
                 passing = Word(*where, "", parse.Paragraph(""), word.printed, word.step + 1, self._above(word, forms[0].native),
                                forms=forms, run=number, meaning=meaning)
-                passing.par.languages = (self.decision(passing, f"languages {number}") or "").split()
+                passing.par.languages = (self.decision(passing, f"languages {number}") or "").split() or [label for label in forms[0].labels if label in LANGUAGES]
                 self._spellings(passing)
                 self.words.append(passing)
         if missing:

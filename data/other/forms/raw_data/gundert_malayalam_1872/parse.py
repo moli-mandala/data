@@ -754,7 +754,7 @@ LOOSE = re.compile(r"[\s,;:.&—=(*-]+$|(?:^|[\s,;.(])(?i:(?:distinct|different)
                    r"|(?:often |also )?with (?:the )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen|Inf)\.?(?:,? ?(?:&|or|and) ?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.?)*|(?:Voc|Loc|Acc|Dat|Abl|Instr|Gen|Imp|Cond|Neg|VN|CV|denV|pl|part|fem|m|f|n)\.?)$")
 
 
-KINDS = re.compile(r"[,;]?\s*(?:chiefly |especially |esp\. )?(?<!consisting )(?<!one )of (?:\d|two|three|four|five|several|many|different|various)(?: kinds)?$")
+KINDS = re.compile(r"[,;]?\s*(?:chiefly |especially |esp\. )?(?<!consisting )(?<!one )(?<!rule )of (?:\d|two|three|four|five|several|many|different|various)(?: kinds)?$")
 
 
 def tidy(text: str) -> str:
