@@ -249,16 +249,11 @@ and three Urdu dictionaries (Mujtahidi 2007, *Nūrullughāt* 1924–1931, *Urdū
 
 ## Munda
 
-**Odisha government dictionaries, 2018.** Odia to one tribal language each, with example sentences, by the Special
-Development Council of the Government of Odisha, [released under CC BY 4.0](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/).
-Order 1, wanted. Most files need an old Odia font converted rather than OCR:
-[Remo (Bonda)](https://archive.org/details/in.gov.tribals.74059), [Mundari](https://archive.org/details/in.gov.tribals.74076), [Gtaʔ (Didayi)](https://archive.org/details/in.gov.tribals.74056), [Ho](https://archive.org/details/in.gov.tribals.74057), [Sora](https://archive.org/details/in.gov.tribals.74072), [Juang](https://archive.org/details/in.gov.tribals.74054), [Kharia](https://archive.org/details/in.gov.tribals.74055), [Bhumij](https://archive.org/details/in.gov.tribals.74064), [Gadaba (Gutob or Ollari, to be checked)](https://archive.org/details/in.gov.tribals.74071).
-
-**Other wanted Munda sources** (those that need a scan are listed [above](#scans-to-request))
+These are wanted (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Note |
 |---|---|---|---|---|
-| 2 | Santali | Government of Odisha. 2018. Santali Odia Abhidhan. | [copy](https://archive.org/details/in.gov.tribals.74230) | Contents not checked yet. |
+| 2 | Santali | Government of Odisha. 2018. Santali Odia Abhidhan. | [copy](https://archive.org/details/in.gov.tribals.74230) | A scan of 419 pages without text: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series. |
 | 1 | Sora | Ramamurti, G. V. 1938. Sora–English Dictionary. Madras: Government Press. | [copy](https://archive.org/details/in.ernet.dli.2015.98075) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
@@ -316,11 +311,6 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 
 ## Other suggestions
 
-- **The rest of the Odisha government dictionaries** (see Munda), all wanted:
-  [Kui](https://archive.org/details/in.gov.tribals.74051), [Kuvi](https://archive.org/details/in.gov.tribals.74050), [Koya](https://archive.org/details/in.gov.tribals.74052),
-  [Gondi](https://archive.org/details/in.gov.tribals.74058), [Kisan](https://archive.org/details/in.gov.tribals.74053), [Oraon (Kurukh)](https://archive.org/details/in.gov.tribals.74075),
-  [Sadri](https://archive.org/details/in.gov.tribals.74074), [Desia](https://archive.org/details/in.gov.tribals.74073), [Bhunjia](https://archive.org/details/in.gov.tribals.74063),
-  [Bhuyan](https://archive.org/details/in.gov.tribals.74062), [Binjhal](https://archive.org/details/in.gov.tribals.74061).
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).

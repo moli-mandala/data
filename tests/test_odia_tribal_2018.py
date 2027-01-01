@@ -87,9 +87,9 @@ def test_the_importer_gives_the_installed_files(monkeypatch):
 
 def test_every_printed_entry_is_accounted_for():
     audit = [json.loads(line) for line in (PKG / "odia-tribal-audit.jsonl").read_text(encoding="utf-8").splitlines()]
-    assert Counter(item["status"] for item in audit) == {"ingested": 39094, "merged": 2745, "excluded": 579}
+    assert Counter(item["status"] for item in audit) == {"ingested": 39109, "merged": 2751, "excluded": 558}
     assert Counter(item["reason"] for item in audit if item["status"] == "excluded") == {
-        "a sentence, a heading or a remark, not a word": 356,
+        "a sentence, a heading or a remark, not a word": 335,
         "no word of the Gondi sentence answers to the Odia word": 121,
         "the meaning of the Odia word is not known": 59,
         "the word printed beside it does not belong to this Odia word": 25,
@@ -101,7 +101,7 @@ def test_every_printed_entry_is_accounted_for():
 def test_rows_use_registered_languages_and_dialects():
     dialects = {row["Tag"]: row["Language_ID"] for row in table("cldf/dialects.csv")}
     assert {row[0] for row in ROWS} == INDO_ARYAN | DRAVIDIAN | MUNDA <= {row["ID"] for row in table("cldf/languages.csv")}
-    assert len(BY_KEY) == len(ROWS) == 42475 and {len(row) for row in ROWS} == {15}
+    assert len(BY_KEY) == len(ROWS) == 42484 and {len(row) for row in ROWS} == {15}
     used = {}
     for row in ROWS:
         assert all(row[i] for i in (0, 2, 3, 4, 7, 10)) and not any(row[i] for i in (1, 5, 8, 9, 11, 12, 13)), row
@@ -155,7 +155,7 @@ def test_corrected_misprints_keep_the_printed_word():
     # printed ହଡ଼ିନ, in its own sentence ହୁଡ଼ିନ
     assert word("hikaka2018kuvi:p78:14")[2] == "ହୁଡ଼ିନ"
     assert "misprinted ହଡ଼ିନ; the example sentence has ହୁଡ଼ିନ" in BY_KEY["hikaka2018kuvi:p78:14"][6]
-    assert sum("misprinted" in row[6] for row in ROWS) == 57
+    assert sum("misprinted" in row[6] for row in ROWS) == 61
 
 
 def test_the_gondi_words_are_picked_from_the_sentences():
@@ -186,7 +186,7 @@ def test_sentences_belong_to_an_entry():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 12976
+    assert len(links()) == len(SIDECAR) == 13254
     kinds = Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
@@ -203,15 +203,15 @@ def test_links_have_the_right_kind():
         elif re.fullmatch(r"d\d+[a-z]?", etymon):
             assert link["Source"] == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
     assert kinds == {
-        ("Indo-Aryan", "reflex", "CDIAL"): 4282, ("Indo-Aryan", "borrowed", "CDIAL"): 1082,
+        ("Indo-Aryan", "reflex", "CDIAL"): 4392, ("Indo-Aryan", "borrowed", "CDIAL"): 1092,
         ("Indo-Aryan", "derived", "CDIAL"): 3,
         ("Indo-Aryan", "reflex", "dedr"): 3,  # combs, from a Prakrit word in DEDR's appendix
-        ("Indo-Aryan", "borrowed", "dedr"): 32, ("Indo-Aryan", "borrowed", "dbia"): 1, ("Indo-Aryan", "borrowed", "word"): 845,
-        ("Dravidian", "reflex", "dedr"): 3148, ("Dravidian", "borrowed", "dedr"): 7,
+        ("Indo-Aryan", "borrowed", "dedr"): 41, ("Indo-Aryan", "borrowed", "dbia"): 1, ("Indo-Aryan", "borrowed", "word"): 859,
+        ("Dravidian", "reflex", "dedr"): 3210, ("Dravidian", "borrowed", "dedr"): 7,
         # Words of the article on vēlā 'time, sun'. The build makes them loans of the word behind it.
         ("Dravidian", "reflex", "dbia"): 4, ("Dravidian", "borrowed", "dbia"): 8,
-        ("Dravidian", "borrowed", "CDIAL"): 2840, ("Dravidian", "borrowed", "word"): 721}
-    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 81
+        ("Dravidian", "borrowed", "CDIAL"): 2910, ("Dravidian", "borrowed", "word"): 724}
+    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 138
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 
 
@@ -221,7 +221,7 @@ def test_source_words_are_used_and_cite_a_page():
         assert set(cited) == set(DONORS)
         for name, link in cited.items():
             assert link["Source"] == DONORS[name][4] and link["Notes"].endswith(f" < {DONORS[name][2]}")
-    assert len(DONORS) == 150 and Counter(row[1] for row in DONORS.values()) == {"Eng": 89, "H": 56, "Or": 3, "Port": 2}
+    assert len(DONORS) == 155 and Counter(row[1] for row in DONORS.values()) == {"Eng": 90, "H": 60, "Or": 3, "Port": 2}
     for _, language, form, gloss, source in DONORS.values():
         assert form and gloss
         if language == "Eng":
@@ -267,7 +267,7 @@ def test_the_readme_has_the_present_numbers():
         line = next(line for line in readme.splitlines() if f"| `{volume}` |" in line)
         numbers = [f"{value:,}" if value else "" for value in (entries, rows[volume], linked[volume])]
         assert f"in.gov.tribals.{number})" in line and [cell.strip() for cell in line.split("|")[5:8]] == numbers
-    assert "**42,418** | **42,475** | **12,976**" in readme
+    assert "**42,418** | **42,484** | **13,254**" in readme
 
 
 def test_the_sample_was_compared_with_the_pages():

@@ -11,27 +11,27 @@ language, and mostly an example sentence in both.
 
 | archive.org | citation key | book | in Jambu | entries | rows | with an origin |
 |---|---|---|---|---:|---:|---:|
-| [74050](https://archive.org/details/in.gov.tribals.74050) | `hikaka2018kuvi` | Kuvi | Kuvi | 1,963 | 2,466 | 1,299 |
-| [74051](https://archive.org/details/in.gov.tribals.74051) | `naik2018kui` | Kui | Kui | 1,745 | 1,679 | 857 |
-| [74052](https://archive.org/details/in.gov.tribals.74052) | `madkami2018koya` | Koya | Koya | 3,092 | 3,084 | 1,272 |
-| [74053](https://archive.org/details/in.gov.tribals.74053) | `tappo2018kisan` | Kisan | Kurukh | 1,747 | 1,691 | 1,076 |
+| [74050](https://archive.org/details/in.gov.tribals.74050) | `hikaka2018kuvi` | Kuvi | Kuvi | 1,963 | 2,466 | 1,326 |
+| [74051](https://archive.org/details/in.gov.tribals.74051) | `naik2018kui` | Kui | Kui | 1,745 | 1,679 | 878 |
+| [74052](https://archive.org/details/in.gov.tribals.74052) | `madkami2018koya` | Koya | Koya | 3,092 | 3,088 | 1,294 |
+| [74053](https://archive.org/details/in.gov.tribals.74053) | `tappo2018kisan` | Kisan | Kurukh | 1,747 | 1,691 | 1,100 |
 | [74054](https://archive.org/details/in.gov.tribals.74054) | `juanga2018juang` | Juang | Juang | 1,620 | 1,633 |  |
 | [74055](https://archive.org/details/in.gov.tribals.74055) | `naik2018khadia` | Kharia | Kharia | 1,763 | 1,791 |  |
-| [74056](https://archive.org/details/in.gov.tribals.74056) | `muduli2018didayi` | Didayi | Gtaʔ | 3,208 | 2,905 |  |
-| [74057](https://archive.org/details/in.gov.tribals.74057) | `bandia2018ho` | Ho | Ho | 2,245 | 2,313 |  |
-| [74058](https://archive.org/details/in.gov.tribals.74058) | `gond2018gondi` | Gondi | Gondi | 2,182 | 1,918 | 1,119 |
-| [74059](https://archive.org/details/in.gov.tribals.74059) | `majhi2018bonda` | Bonda | Remo | 3,653 | 3,410 |  |
-| [74061](https://archive.org/details/in.gov.tribals.74061) | `bariha2018binjhal` | Binjhal | Binjhwari | 1,727 | 1,697 | 1,100 |
-| [74062](https://archive.org/details/in.gov.tribals.74062) | `naik2018bhuyan` | Bhuyan | Odia | 2,145 | 2,334 | 1,359 |
-| [74063](https://archive.org/details/in.gov.tribals.74063) | `jagat2018bhunjia` | Bhunjia | Bhunjia | 1,751 | 1,744 | 1,150 |
-| [74064](https://archive.org/details/in.gov.tribals.74064) | `sardar2018bhumij` | Bhumij | Mundari | 2,189 | 2,670 |  |
-| [74071](https://archive.org/details/in.gov.tribals.74071) | `muduli2018gadaba` | Gadaba | Gutob | 1,446 | 1,282 |  |
-| [74072](https://archive.org/details/in.gov.tribals.74072) | `gamango2018saora` | Saora | Sora | 1,847 | 2,052 |  |
-| [74073](https://archive.org/details/in.gov.tribals.74073) | `panda2019desia` | Desia | Adivasi Oriya | 2,878 | 2,661 | 1,454 |
-| [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,185 |
-| [74075](https://archive.org/details/in.gov.tribals.74075) | `kispatta2018oraon` | Oraon | Kurukh | 1,746 | 1,712 | 1,105 |
+| [74056](https://archive.org/details/in.gov.tribals.74056) | `muduli2018didayi` | Didayi | Gtaʔ | 3,208 | 2,906 |  |
+| [74057](https://archive.org/details/in.gov.tribals.74057) | `bandia2018ho` | Ho | Ho | 2,245 | 2,316 |  |
+| [74058](https://archive.org/details/in.gov.tribals.74058) | `gond2018gondi` | Gondi | Gondi | 2,182 | 1,918 | 1,137 |
+| [74059](https://archive.org/details/in.gov.tribals.74059) | `majhi2018bonda` | Bonda | Remo | 3,653 | 3,414 |  |
+| [74061](https://archive.org/details/in.gov.tribals.74061) | `bariha2018binjhal` | Binjhal | Binjhwari | 1,727 | 1,697 | 1,128 |
+| [74062](https://archive.org/details/in.gov.tribals.74062) | `naik2018bhuyan` | Bhuyan | Odia | 2,145 | 2,331 | 1,386 |
+| [74063](https://archive.org/details/in.gov.tribals.74063) | `jagat2018bhunjia` | Bhunjia | Bhunjia | 1,751 | 1,744 | 1,187 |
+| [74064](https://archive.org/details/in.gov.tribals.74064) | `sardar2018bhumij` | Bhumij | Mundari | 2,189 | 2,666 |  |
+| [74071](https://archive.org/details/in.gov.tribals.74071) | `muduli2018gadaba` | Gadaba | Gutob | 1,446 | 1,284 |  |
+| [74072](https://archive.org/details/in.gov.tribals.74072) | `gamango2018saora` | Saora | Sora | 1,847 | 2,053 |  |
+| [74073](https://archive.org/details/in.gov.tribals.74073) | `panda2019desia` | Desia | Adivasi Oriya | 2,878 | 2,662 | 1,482 |
+| [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,208 |
+| [74075](https://archive.org/details/in.gov.tribals.74075) | `kispatta2018oraon` | Oraon | Kurukh | 1,746 | 1,712 | 1,128 |
 | [74076](https://archive.org/details/in.gov.tribals.74076) | `munda2018munda` | Munda | Mundari | 1,729 | 1,704 |  |
-| | | | **18 languages** | **42,418** | **42,475** | **12,976** |
+| | | | **18 languages** | **42,418** | **42,484** | **13,254** |
 
 "Gadaba" is Gutob in this book, not the Dravidian language of that name. Kisan is the Kurukh of the Kisan, Bhumij and
 Munda are Mundari. Bhunjia had no words in Jambu before. Compilers, councils and dates are in `cldf/sources.bib`.
@@ -51,12 +51,12 @@ Munda are Mundari. Bhunjia had no words in Jambu before. Compilers, councils and
   headword is a whole sentence. The headings of the lessons give no rows either, although some 80 name a word in both
   languages (Bonda *suluṅg* 'distance', Ho *uḷi* 'time', Bhumij *diśā* 'direction').
 
-42,418 entries were read. 39,094 give at least one row, 2,745 repeat a word of the same volume with the same
-meaning, and 579 give none:
+42,418 entries were read. 39,109 give at least one row, 2,751 repeat a word of the same volume with the same
+meaning, and 558 give none:
 
 | reason | entries |
 |---|---:|
-| a sentence, a heading or a remark, not a word | 356 |
+| a sentence, a heading or a remark, not a word | 335 |
 | Gondi: no word of the sentence answers to the Odia word | 121 |
 | the meaning of the Odia word is not known | 59 |
 | the word beside it belongs to another Odia word | 25 |
@@ -133,22 +133,22 @@ In detail:
 
 ## English meanings
 
-The books have no English. The meanings were made for Jambu from the Odia headwords and the example sentences, about 9,000
-different words, and the Odia headword stays in the note.
+The books have no English. The meanings were made for Jambu from the Odia headwords and the example sentences, some 10,000
+different headwords, and the Odia headword stays in the note.
 
 - One Odia word can have several senses, and the shared lists use some in an unexpected one (*bāhu* is the side of a figure in
-  the arithmetic lessons, not the arm). So the meaning can differ from volume to volume. More than 200 such meanings
-  were corrected after reading the sentences and the neighbouring entries.
+  the arithmetic lessons, not the arm). So the meaning can differ from volume to volume.
 - Where the Odia headword is only misspelled, the meaning is that of the word that is meant. Where another word is printed
-  by mistake, a remark says so: "printed beside *bāga* 'tiger', a misprint for *dāga* 'stain'" (36 rows).
+  by mistake, or the word beside it answers to another word of the sentence, a remark says so: "printed beside *bāga*
+  'tiger', a misprint for *dāga* 'stain'" (59 rows).
 - 59 entries give no row because no dictionary and no sentence explains the Odia word.
 
 ## Misprints
 
-57 words of the languages that are misprinted beside the headword and right in the entry's own sentence have the spelling
+61 words of the languages that are misprinted beside the headword and right in the entry's own sentence have the spelling
 of the sentence, with the printed one in the note. Other odd words are kept as printed, because only the book attests them:
-Kui *jana* 'animal', *ḍīmu* 'termite', Bhuyan *mandi* 'finger ring', *sajā* 'needle', Desia *paṭā* 'belly', Sadri *detā* 'leader',
-Saora *kātu* 'blind'. In the Koya volume *turpām* stands beside 'west' and *pūwām* beside 'east', although Telugu *tūrpu* is 'east'.
+Kui *jana* 'animal', Bhuyan *sajā* 'needle', Desia *paṭā* 'belly', Sadri *detā* 'leader', Saora *kātu* 'blind'. In the Koya
+volume *turpām* stands beside 'west' and *pūwām* beside 'east', although Telugu *tūrpu* is 'east'.
 
 ## Places
 
@@ -157,22 +157,22 @@ volume but Bhunjia, which is a language of its own, at the town of that area.
 
 ## Links
 
-The books say nothing about origins. The 12,976 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
+The books say nothing about origins. The 13,254 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
 stand in `data/other/forms/etymologies/20261231-odia-tribal.csv`; each note names the words that were compared. **The nine Munda
 volumes have no links yet.** Their origins follow with those of the other Munda sources.
 
 | | five Indo-Aryan volumes | six Dravidian volumes |
 |---|---:|---:|
-| words | 10,165 | 12,550 |
-| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,285 | |
+| words | 10,163 | 12,554 |
+| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,395 | |
 | inherited, a Prakrit word that Turner lacks | 3 | |
-| inherited, an entry of DEDR | | 3,143 |
-| borrowed, an entry of Turner | 1,082 | 2,840 |
+| inherited, an entry of DEDR | | 3,205 |
+| borrowed, an entry of Turner | 1,092 | 2,910 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 |
-| borrowed, an entry of DEDR | 30 | 3 |
-| borrowed, a source word that Turner lacks | 848 | 733 |
-| **with an origin** | **6,248** | **6,728** |
-| of these uncertain | 25 | 56 |
+| borrowed, an entry of DEDR | 38 | 3 |
+| borrowed, a source word that Turner lacks | 863 | 736 |
+| **with an origin** | **6,391** | **6,863** |
+| of these uncertain | 42 | 96 |
 
 - **How they were found.** The words were compared by sound and meaning with the words of Turner and DEDR, with Praharaj's Odia
   dictionary, with the words that Jambu has already linked and with each other. Claude read every proposal and then the
@@ -182,24 +182,32 @@ volumes have no links yet.** Their origins follow with those of the other Munda 
 - **Inherited or borrowed.** In the Indo-Aryan volumes a word of learned shape (*nadī* 'river') is borrowed and one with the
   regular changes inherited. In the Dravidian volumes every Indo-Aryan word is a loan. A Dravidian word in an Indo-Aryan
   volume is a loan too.
-- **Persian, Arabic, English and Portuguese words** lead to the source word. 150 that Jambu did not have are in
+- **Persian, Arabic, English and Portuguese words** lead to the source word. 155 that Jambu did not have are in
   `data/other/params/20261231-odia-tribal-loan-donors.csv`, with their page in Platts or Praharaj; English words cite the volumes
   that have them.
-- **81 links are uncertain** (`Status`). The sound or the meaning leaves a doubt, and the note says so.
+- **138 links are uncertain** (`Status`). The sound or the meaning leaves a doubt, and the note says so.
 - **Words without an entry** in Turner or DEDR stay open, among them common Odia words (*pacār-* 'to ask', *noni* 'girl', *kāndula*
   'pigeon pea', *sāru* 'taro') and many Kurukh, Koya and Kui words that DEDR lacks (Kurukh *iñjo* 'fish', *cepa* 'rain').
 
 ## Reviews
 
-Claude read the PDFs, translated the headwords, chose the links and did the reviews below.
+Claude read the PDFs, translated the headwords, chose the links and did these reviews. No speaker of Odia or of the languages
+has checked them.
 
-- **Words.** Each headword was compared with the same word in its own sentence, and the volumes with a shared list with each
-  other.
-- **Meanings.** All 3,330 different pairs of an Odia headword and its meaning that have an example sentence were read beside it,
-  and those without one beside their neighbours in the list. The words that have an origin were compared with the meaning of their
-  entry. An error found in one volume was looked for in the others.
-- **Links.** Each was read at least once. Those whose meaning shares no word with its entry were read again, as were the cases
-  where two volumes or two words of a volume disagreed.
-- **Samples.** Four seeded samples of 20 rows were compared with the page images. One showed two wrong meanings, and the reading
-  of all meanings beside their sentences followed from it. The other three have no error, the last of them drawn after all
-  corrections (`sample-review.csv`).
+| what was compared | what it changed |
+|---|---|
+| each headword with the same word in its own sentence, and volumes that share a list with each other | errors of the parsers, misprints, wrong homonyms |
+| each different pair of a headword and its meaning with the sentence of the entry (3,330 pairs), and those without a sentence with their neighbours in the list | about 200 meanings |
+| 300 rows at random | 1 meaning |
+| 1,550 entries whose headword differs from the word in their sentence | 21 meanings |
+| the words with those of Jambu's other sources for the same 17 languages | 17 meanings |
+| 1,340 words that are spelled like an Odia headword with another meaning | 4 meanings |
+| 163 words that might stand for another word of their sentence, 478 cells with words and phrases side by side, 156 headwords of two words | about 50 meanings and forms; 21 verb forms that had been taken for sentences came back |
+| 5,400 pairs of a word without an origin and a linked word of like sound and meaning | 274 new links |
+| 1,100 links with another entry of Turner or DEDR that fits about as well, and 525 links whose meaning shares no word with the word compared | 36 links |
+| links with the numbered sections of their entry, and like words of two volumes with each other | 126 links to another section or made alike |
+| five seeded samples of 20 rows with the page images | 2 meanings, both in an early sample; the other four, among them the last one (`sample-review.csv`), have no error |
+
+The wrong meanings had a few causes. The Odia headword is misprinted as another real word or cut short to one, it has two senses and
+no sentence, the word beside it is another word of the sentence, or the cell holds an explanation or half a phrase beside the
+word. Such errors may be left, above all in the lists of the school lessons, which have no sentences.
