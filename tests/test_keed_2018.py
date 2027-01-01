@@ -171,16 +171,21 @@ def test_source_words_behind_longer_remarks():
     for key in ('keed2018:p48:c1:e6','keed2018:p345:c1:e16','keed2018:p896:c2:e9'):
         assert not bykey[key][12] and {'loanword','uncertain'}<=set(bykey[key][14].split())
 
-def test_loans_are_linked_to_their_sources():
-    """The etymology sidecar names the source of a loan once: on KEED's own source word where it has a row, else on the loan."""
-    rows,_,_=built();bykey={r[10]:r for r in rows}
+@lru_cache(None)
+def sidecar():
+    """The curated links of KEED's words, and the key of each word by its ID."""
     with (ROOT/'data/form-identities.csv').open() as f:
         keys={r['Form_ID']:r['Source_Key'] for r in csv.DictReader(f) if r['Source_Key'].startswith('keed2018:')}
+    with (ROOT/'data/other/forms/etymologies/20260912-keed.csv').open() as f:return list(csv.DictReader(f)),keys
+
+def test_loans_are_linked_to_their_sources():
+    """The etymology sidecar names the source of a loan once: on KEED's own source word where it has a row, else on the loan."""
+    rows,_,_=built();bykey={r[10]:r for r in rows};links,keys=sidecar()
     with (ROOT/'data/other/params/20261231-dravidian-loan-donors.csv').open() as f:donors={r[0] for r in csv.reader(f)}
     with (ROOT/'data/cdial/params.csv').open() as f:cdial={r[0] for r in csv.reader(f)}
     with (ROOT/'cldf/merges.csv').open() as f:addenda={r['Addendum_ID'] for r in csv.DictReader(f)}
-    with (ROOT/'data/other/forms/etymologies/20260912-keed.csv').open() as f:links=list(csv.DictReader(f))
-    assert len({r['Form_ID'] for r in links})==len(links)>3800
+    links=[r for r in links if r['Kind']=='borrowed' or ':donor:' in keys[r['Form_ID']]]
+    assert len({r['Form_ID'] for r in links})==len(links)>4050
     for r in links:
         word=bykey[keys[r['Form_ID']]];source=r['Etymon_ID']
         # Marathi cʰāvṇī is from Hindi by KEED, the other source words are at home in their language.
@@ -197,6 +202,42 @@ def test_loans_are_linked_to_their_sources():
     assert link['keed2018:p650:c1:e12:donor:1']['Etymon_ID']==link['keed2018:p650:c2:e6:donor:1']['Etymon_ID']=='11381'
     # kōpisu, "Sk. kōpa + -isu": the source of the word beside the link to the suffix.
     assert bykey['keed2018:p276:c1:e11'][13]=='keed2018:p104:c1:e14' and link['keed2018:p276:c1:e11']['Etymon_ID']=='3516'
+
+def test_native_words_are_linked_to_the_entry_of_dedr_that_keed_names():
+    """Where KEED prints numbers of DEDR beside a word, its link leads to one of them, or a note names the misprint."""
+    rows,_,_=built();bykey={r[10]:r for r in rows};links,keys=sidecar()
+    number=lambda text:re.match(r'\d+',text).group()
+    checked=0
+    for r in links:
+        word=bykey[keys[r['Form_ID']]];printed={number(n) for n in re.findall(r'dedr\[(\d[^]]*)\]',word[7])}
+        if r['Kind']=='reflex' and ':donor:' not in word[10] and printed and not r['Notes']:
+            assert r['Etymon_ID'][0]=='d' and number(r['Etymon_ID'][1:]) in printed,(r,word);checked+=1
+    assert checked>1300
+    link={keys[r['Form_ID']]:r for r in links}
+    # "Ka. D5974" beside miṟugu 'to glitter', which stands under 5074.
+    assert link['keed2018:p735:c1:e3']['Etymon_ID']=='d5074' and 'misprint' in link['keed2018:p735:c1:e3']['Notes']
+
+def test_compounds_are_linked_to_the_parts_that_keed_names():
+    """KEED explains a compound by its parts, "cuccu + mātu". A sub-entry, "+ mātu" below savi, leaves out the first one."""
+    rows,_,_=built();bykey={r[10]:r for r in rows};links,keys=sidecar()
+    with (m.PACKAGE/'compound-parts.csv').open() as f:table=list(csv.DictReader(f))
+    for r in table:
+        assert bykey[r['Entry_Key']][13]==r['Part_Keys'] and bykey[r['Entry_Key']][2]==r['Form'],r
+        assert r['Parts']==' + '.join(bykey[key][2] for key in r['Part_Keys'].split('|') if key),r
+    # Parts that stand in the table are not in the sidecar as well; it has those of which DEDR has one.
+    own={r['Entry_Key']:bool(r['Part_Keys']) for r in table}
+    pairs=[(r['Entry_Key'],key) for r in table for key in r['Part_Keys'].split('|') if key]
+    for r in links:
+        if r['Kind'] in ('component','derived') and not r['Notes'] and r['Source'].startswith('uchida-rajapurohit2018'):
+            assert not own.get(keys[r['Form_ID']]),r
+            if r['Etymon_ID'] in keys:pairs.append((keys[r['Form_ID']],keys[r['Etymon_ID']]))
+    bare=lambda text:re.sub(r'[\d()\[\]?*‰<-]','',text).strip()
+    def named(word,part):return bare(part[2]) in {bare(p) for p in re.split(r'[\s+/,;*]+|D\d+',word[9])}
+    other=[(word,part) for word,part in pairs if not named(bykey[word],bykey[part]) and bykey[word][2][:2]!=bykey[part][2][:2]]
+    assert len(pairs)>2250 and len(other)<25,(len(pairs),[(bykey[a][2],bykey[b][2]) for a,b in other])
+    # kaidīvige 'a kind of hand-lamp' stands below kaigaḍa 'temporary loan', and haṇahūḍike 'investment' below haṇabe 'mushroom'.
+    parts={r['Form']:r['Parts'] for r in table}
+    assert parts['kaidīvige']=='kai + dīvige' and parts['haṇahūḍike']=='haṇa'
 
 def test_profiles_registry_and_boundaries():
     assert "data/other/forms/20260912-keed.csv" in WESTERN_SURVEY_FILES
