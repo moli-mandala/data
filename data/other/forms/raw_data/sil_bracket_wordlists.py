@@ -22,8 +22,21 @@ The other reports in this series (2011-023 Koch, 2011-040 Kurux, 2012-007 Garo) 
 layout but their PDFs carry no usable ToUnicode map, so their text layer decodes to ``(cid:NN)``
 sequences; they need a font decoder before they can be added here.
 
+The text layer of 2012-007 (Garo) drops every glottal stop and has no reading for the mark under a
+vowel, so its printed lines are read through a table, ``20260826-sil-garobd-readings.csv``, with one
+line for each printed line: its text in the PDF, its reading, and what the reading rests on. Items
+1-160 were read from the page images (``sil_garobd_2012_manual/``). For seven of the villages the two
+sister reports print the same field lists with these signs: Gajni, Nagar Sontosh, Nalchapra and
+Bangla are ``u``, ``v``, ``w`` and ``0`` of the Tripura survey, and Nokshi, Kholchanda, Bharatpur,
+Nalchapra and Bangla stand in the Koch survey (2011-023). As one printed line lists every village that
+gave the word, one of them settles the line. The other 518 lines of items 161-307 are read by rule: a
+gap after a vowel is a glottal stop, but a space in Megam, Lyngngam and Bangla, and the unread glyph is
+the mark under the vowel before it. A glottal stop at the end of such a word leaves no trace. Garo
+has next to none there (1 of 305 words of items 1-160), Megam and Lyngngam about one in eight.
+
 The reports are not redistributed: this importer requires the publisher PDFs under
-``tmp/pdfs/sil-surveys/`` and verifies each SHA-256 before reading it.
+``tmp/pdfs/sil-surveys/`` and verifies each SHA-256 before reading it. ``--from-audit`` rebuilds the
+printed lines from the audit table of an earlier run instead, for a change that needs no PDF.
 """
 
 from __future__ import annotations
@@ -91,6 +104,8 @@ class Report(NamedTuple):
     languages: dict      # site code -> Jambu language ID
     key_pattern: str = "paren"   # how the site key prints: "paren" or "plain"
     glyphs: dict = {}            # SIL glyph id -> character, for fonts with no ToUnicode
+    readings: str = ""           # table with a reading of every printed line, where the text layer loses signs
+    sites: dict = {}             # the printed key, site code -> (village, clan or dialect), for --from-audit
 
 
 TRIPURA_CODES = {c: "Kokborok" for c in "abcdefghijklmnopqrst"}
@@ -159,6 +174,13 @@ REPORTS = {
                    "l": "Garo", "m": "Garo", "b": "Koch", "c": "Koch",
                    "j": "Megam", "k": "Megam", "p": "Lyngngam", "0": "B"},
         glyphs=BANGLADESH_GLYPHS,
+        readings="20260826-sil-garobd-readings.csv",
+        sites={"a": ("Gajni", "Abeng"), "b": ("Nokshi", "Koch"), "c": ("Kholchanda", "Koch"),
+               "d": ("Namchapara", "Brak"), "e": ("Songra", "Chibok"), "f": ("Nagar Sontosh", "Chibok"),
+               "g": ("Sapmari", "Dual"), "h": ("Digholbag", "Dual"), "i": ("Chunia", "Abeng"),
+               "j": ("Panchgaon", "Megam"), "k": ("Sonyasipara", "Megam"), "l": ("Bharatpur", "A’tong"),
+               "m": ("Nalchapra", "A’tong"), "n": ("Utrail", "Brak"), "o": ("Birisiri", "Abeng"),
+               "p": ("Lyngngam", "Lyngngam"), "0": ("Bangla", "Bangla")},
     ),
 }
 
@@ -178,6 +200,8 @@ NO_ENTRY = re.compile(r"^no entry$", re.I)
 # 2011-040 marks an item nobody was asked as "[not used]" on its own line, distinct from the
 # per-site "no entry"; both are printed gaps rather than data.
 NOT_USED = re.compile(r"^\[\s*not used\s*\]$", re.I)
+# the Raw_Form in the audit of a village that the page prints and the text layer lacks
+NOT_IN_TEXT_LAYER = "[not in the text layer]"
 
 
 def verify_pdf(path: Path, sha256: str) -> None:
@@ -349,9 +373,81 @@ def parse(report: Report, pdf_path: Path):
     return sites, records, unparsed, notused
 
 
+def unread(form: str) -> bool:
+    """Whether the text layer of a line has a sign without an established reading.
+
+    "!", "%", "*" and "$" are ASCII standing in for diacritics whose glyph names carry no verified
+    reading, and characters left in the private use area belong to a font whose /Differences array is
+    absent. In this layout one printed line is one form, so an embedded comma is a decoding artifact
+    rather than a separator; the compiler would also split on it.
+    """
+    return ("\ufffd" in form or any(c in form for c in "!%*$,")
+            or any("\ue000" <= c <= "\uf8ff" for c in form))
+
+
+def load_readings(report: Report) -> dict:
+    """(item, group, site codes, text layer) -> the readings of these lines, in printed order."""
+    readings = defaultdict(list)
+    if report.readings:
+        with (HERE / report.readings).open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                readings[row["Item"], row["Group"], row["Codes"], row["Text_Layer"]].append(row["Reading"])
+    return readings
+
+
+def records_from_audit(report: Report):
+    """The printed lines, gaps and unread lines as the run that wrote the audit table found them."""
+    records, unparsed, notused = [], [], []
+    with (HERE / report.audit).open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            page, column = int(row["PDF_Page"]), int(row["Column"])
+            if not row["Site_Code"]:
+                if row["Raw_Form"] == "[not used]":
+                    notused.append((page, column, row["Item"], row["Gloss"]))
+                else:
+                    unparsed.append((page, column, row["Raw_Form"], row["Reason"]))
+                continue
+            if row["Raw_Form"] == NOT_IN_TEXT_LAYER:
+                continue                   # such a line comes from the table of readings
+            line = {"page": page, "column": column, "item": row["Item"], "gloss": row["Gloss"],
+                    "group": row["Group"], "form": row["Raw_Form"]}
+            last = records[-1] if records else {}
+            if {**last, "codes": ""} == {**line, "codes": ""} and row["Site_Code"] not in last["codes"]:
+                last["codes"] += row["Site_Code"]
+            else:
+                records.append({**line, "codes": row["Site_Code"]})
+    return report.sites, records, unparsed, notused
+
+
 def build(report: Report, sites, records, unparsed, notused=()):
     rows, audit, seen = [], [], Counter()
-    for rec in records:
+    records = list(records)
+    readings = load_readings(report)
+    if readings:
+        for rec in records:
+            lines = readings.get((rec["item"], rec["group"], rec["codes"], rec["form"]))
+            rec["reading"] = lines.pop(0) if lines else ""
+        for (item, group, codes, text), lines in readings.items():
+            for reading in lines:
+                if text:
+                    raise SystemExit(f"{report.readings}: item {item} has no printed line {text!r} [{codes}]")
+                # a village that the page prints and the text layer lacks
+                place = next(rec for rec in records if (rec["item"], rec["group"]) == (item, group))
+                records.insert(records.index(place) + 1, {
+                    **place, "codes": codes, "form": NOT_IN_TEXT_LAYER, "reading": reading})
+    # The lines that nobody could read at first are numbered after the others of their item and village,
+    # because the keys of those were given before.
+    keys = {}
+    for late in (False, True):
+        for number, rec in enumerate(records):
+            if late != (unread(rec["form"]) or rec["form"] == NOT_IN_TEXT_LAYER) or rec["group"] == "0":
+                continue
+            for code in rec["codes"]:
+                if code in sites and (rec.get("reading") or not unread(rec["form"])):
+                    seen[rec["item"], code] += 1
+                    keys[number, code] = (
+                        f"{report.key_prefix}:i{int(rec['item']):03d}:{code}:{seen[rec['item'], code]}")
+    for number, rec in enumerate(records):
         for code in rec["codes"]:
             site = sites.get(code)
             base = {
@@ -364,14 +460,7 @@ def build(report: Report, sites, records, unparsed, notused=()):
                 audit.append({**base, "Status": "unmapped", "Entry_Key": "",
                               "Reason": f"site code {code!r} is not in the key"})
                 continue
-            # "!", "%", "*" and "$" are ASCII standing in for diacritics whose glyph names carry
-            # no verified reading, so those forms are held back with the undecodable ones
-            # characters left in the private use area belong to a font whose /Differences array
-            # is absent, so their reading is unknown just as an undecodable glyph's is
-            # in this layout one printed line is one form, so an embedded comma is a decoding
-            # artifact rather than a separator; the compiler would also split on it
-            if ("\ufffd" in rec["form"] or any(c in rec["form"] for c in "!%*$,")
-                    or any("\ue000" <= c <= "\uf8ff" for c in rec["form"])):
+            if unread(rec["form"]) and not rec.get("reading"):
                 # a glyph whose reading is not established; installing it would invent a segment
                 audit.append({**base, "Status": "excluded", "Entry_Key": "",
                               "Reason": "contains a glyph with no verified reading"})
@@ -381,10 +470,10 @@ def build(report: Report, sites, records, unparsed, notused=()):
                               "Reason": "printed gap: the item was not elicited at this site"})
                 continue
             stem = Path(report.installed).stem
-            form = restore_form(stem, rec["form"]) if stem in SLIPPED else rec["form"]
+            form = rec.get("reading") or rec["form"]
+            form = restore_form(stem, form) if stem in SLIPPED else form
             sid = site_id(report, code, site[0])
-            seen[(rec["item"], sid)] += 1
-            key = f"{report.key_prefix}:i{int(rec['item']):03d}:{code}:{seen[(rec['item'], sid)]}"
+            key = keys[number, code]
             rows.append({
                 "Language_ID": language, "Parameter_ID": "", "Form": form,
                 "Gloss": rec["gloss"], "Native": "", "Phonemic": form,
@@ -412,11 +501,16 @@ def build(report: Report, sites, records, unparsed, notused=()):
     return rows, audit
 
 
-def run(name: str, install: bool):
+def run(name: str, install: bool, from_audit: bool = False):
     report = REPORTS[name]
-    pdf = PDF_DIR / report.pdf
-    verify_pdf(pdf, report.sha256)
-    sites, records, unparsed, notused = parse(report, pdf)
+    if from_audit:
+        if not report.sites:
+            raise SystemExit(f"{name}: a run on the audit table needs the printed key of the report (sites=)")
+        sites, records, unparsed, notused = records_from_audit(report)
+    else:
+        pdf = PDF_DIR / report.pdf
+        verify_pdf(pdf, report.sha256)
+        sites, records, unparsed, notused = parse(report, pdf)
     rows, audit = build(report, sites, records, unparsed, notused)
 
     status = Counter(a["Status"] for a in audit)
@@ -449,9 +543,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reports", nargs="*", choices=sorted(REPORTS) + [[]], default=[])
     parser.add_argument("--install", action="store_true")
+    parser.add_argument("--from-audit", action="store_true",
+                        help="take the printed lines from the audit table instead of the PDF")
     args = parser.parse_args()
     for name in (args.reports or sorted(REPORTS)):
-        run(name, args.install)
+        run(name, args.install, args.from_audit)
     return 0
 
 

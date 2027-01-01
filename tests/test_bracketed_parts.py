@@ -38,7 +38,9 @@ def test_the_bangladesh_surveys_ask_for_it():
     assert set(meta.keys_where("forms", "bracketed_parts", "affixes")) == {
         "kim-kim-sangma-ahmad2011tripura", "kim-roy-sangma2011kukichin",
     }
-    assert set(meta.keys_where("forms", "bracketed_parts", "words")) == {"kim-ahmad-kim-sangma2011kochbd"}
+    assert set(meta.keys_where("forms", "bracketed_parts", "words")) == {
+        "kim-ahmad-kim-sangma2011kochbd", "kim-kim-sangma2012garo",
+    }
 
 
 @pytest.mark.parametrize("name", ["20260826-sil-tripura", "20260828-sil-kuki-chin-bangladesh"])

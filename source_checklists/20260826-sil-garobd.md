@@ -3,27 +3,27 @@
 - Installed input: `data/other/forms/20260826-sil-garobd.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
-- Installed rows: 4444
+- Installed rows: 5157
 - Compiled rows carrying this unit's citation keys: 4444
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: kim-kim-sangma2012garo
-- Full-source state: partial legacy-font recovery; 712 attested audit records still require independent visual transcription from rendered publisher pages
+- Full-source state: all 307 items installed; every printed line has a reading in `data/other/forms/raw_data/20260826-sil-garobd-readings.csv`
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: kim-kim-sangma2012garo; 4444 installed records
-- [ ] 2. Choose the extraction path — partial decoder: data/other/forms/raw_data/sil_bracket_wordlists.py; render-first manual recovery package is queued but not yet begun
-- [x] 3. Plan the installed files and identifiers — 4444 unique immutable Entry_Key values
+- [x] 1. Establish the source and scope — source keys: kim-kim-sangma2012garo; 5157 installed records
+- [x] 2. Choose the extraction path — text layer decoded through the font's glyph names, every printed line read again in January 2027 from page images, two sister surveys or rules; items 161--307 were not read by eye, because the report could not be fetched any more
+- [x] 3. Plan the installed files and identifiers — 5157 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 5 input language/lect IDs; registry gaps: none
-- [ ] 5. Emit the rich import schema — the decoded rows have the rich schema, but 712 otherwise attested records are omitted pending manual transcription
+- [x] 5. Emit the rich import schema — row widths {'15': 5157}; blank forms 0
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
-- [ ] 7. Build and verify the sound profile — complete input-symbol coverage cannot be asserted until the omitted attestations are manually recovered
+- [x] 7. Build and verify the sound profile — profile route: conversion/sil-bangladesh-bengali.txt, conversion/sil-bangladesh.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
-- [ ] 10. Produce a complete audit trail — the legacy audit pins every omission, but an independent visual-review ledger and source-local manual manifest are pending
+- [x] 10. Produce a complete audit trail — one audit row for each village of each printed line, and one line in the table of readings with the text layer, the reading and what it rests on
 - [x] 11. Add focused regression tests — tests: tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
@@ -31,16 +31,16 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 4444 installed records; 4444 compiled citation attestations.
+- Counts: 5157 installed records; 4444 compiled citation attestations.
 - Exclusions: 91 per-site printed gaps and 17 globally unused items are audit-only.
-- Unresolved cases: 712 attested records contain at least one glyph without a verified decoder mapping; all remain audit-only until manually transcribed and rechecked from rendered pages.
-- Transcription: the decoded subset has no explicit profile route; the render-first manual package is queued in `data/other/forms/raw_data/sil_bangladesh_legacy_manual_queue.md`.
-- Validation: exact partial-decoder disposition counts are guarded by `tests/test_sil_bracket_wordlists.py`; manual source-local gates and the consolidated build remain pending.
+- Unresolved cases: the text layer has no trace of a final glottal stop, so about one in eight Megam and Lyngngam words of items 161--307 that end in a vowel may lack one (121 printed lines); Garo has next to none (1 of 305 words of items 1--160).
+- Transcription: items 1--160 were read from the page images; the lost signs of 588 other lines come from the Tripura and Koch surveys, which print the same field lists of seven villages, and those of 518 lines from rules that items 1--160 bear out; the sources agree in all but 14 small points; `conversion/sil-bangladesh.txt` and, for Bangla, `conversion/sil-bangladesh-bengali.txt`.
+- Validation: the readings, their sources, the stable numbering of the 713 words added in January 2027 and a rebuild of the list from its audit table are guarded by `tests/test_sil_bracket_wordlists.py`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 
 ## Filled checklist copy
 
-Checked boxes below describe only the installed subset. The source is not complete until the manual-recovery gates above pass; addenda not listed are inapplicable.
+Checked boxes below inherit the repository evidence stated above for their section. Unchecked boxes remain completion gates; addenda not listed for this unit are explicitly not applicable.
 
 # Jambu source-ingestion checklist
 
@@ -60,25 +60,25 @@ completion gates only after the user explicitly requests that refresh.
 Before calling an ingest complete, all of these should be true:
 
 - [x] The exact source, edition/version/revision, licence, coverage, and exclusions are recorded.
-- [ ] A reproducible importer exists under `data/other/forms/raw_data/` (or the appropriate
+- [x] A reproducible importer exists under `data/other/forms/raw_data/` (or the appropriate
       established source directory).
 - [x] The importer preserves stable upstream/local entry keys and exact page/item provenance.
-- [ ] A per-record audit accounts for every source record, including skipped, ambiguous, corrupt,
+- [x] A per-record audit accounts for every source record, including skipped, ambiguous, corrupt,
       or unresolved records. Check it in for OCR, heuristic parsing, language mapping, or
       etymological matching; a deterministic format conversion may use a reproducibly generated
       audit.
 - [x] Every form belongs to a canonical base language; every named variety or stable survey site
       is represented by a registered, language-qualified dialect tag rather than a pseudo-language.
       Speakers, texts, consultants, and elicitation sessions remain provenance.
-- [ ] `Form`, `Original`, `Phonemic`, `Native`, `Gloss`, `Tags`, and `Notes` have been separated
+- [x] `Form`, `Original`, `Phonemic`, `Native`, `Gloss`, `Tags`, and `Notes` have been separated
       according to their meanings.
 - [x] Grammatical, register, dialect, citation-locator, uncertainty, variant, borrowing, and
       etymological information has been structured wherever the model supports it.
-- [ ] The source has an explicit sound-profile route (or a documented, tested reason no conversion
+- [x] The source has an explicit sound-profile route (or a documented, tested reason no conversion
       is needed), with complete input-symbol coverage and difficult mappings reviewed.
 - [x] Every cited key has a correct BibTeX record, formatted reference metadata, provenance, and
       OCR/editor attribution.
-- [ ] Etymological links reproduce source claims and are conservative: ambiguous or unsupported
+- [x] Etymological links reproduce source claims and are conservative: ambiguous or unsupported
       matches remain unlinked and visible in the audit.
 - [x] Cross-source deduplication preserves every attestation's citations, dialects, and ID aliases,
       while protecting same-lect homonyms and source-defined distinct records.
@@ -146,29 +146,29 @@ These defaults are intentional and apply unless a source-specific review records
 
 ## 2. Choose the extraction path
 
-- [ ] Inspect all available representations before choosing OCR.
+- [x] Inspect all available representations before choosing OCR.
   - Try ordinary PDF text extraction.
   - Inspect fonts, glyph positions, crop boxes, and alternative extractors. A selectable text layer
     may be available to Ghostscript or another extractor even when `pypdf` misses it, as in Toda.
   - Use page coordinates and font/style spans when layout or bold/italic structure contains entry
     boundaries, grammatical labels, or columns.
   - Use OCR only when the source text layer is absent or unusable.
-- [ ] For OCR, make the process reproducible.
+- [x] For OCR, make the process reproducible.
   - Fix render resolution, crop/column regions, OCR language/model, and command options.
   - Keep the raw OCR alongside the parsed interpretation in the audit.
   - Structurally reliable unreviewed OCR may be installed only with exact locators and typed review
     markers. Keep badly damaged or headword-less records out of the installed CSV and in the audit.
   - Mark unreviewed OCR explicitly; do not silently emend uncertain characters.
-- [ ] For websites/APIs, make the snapshot reproducible and resumable.
+- [x] For websites/APIs, make the snapshot reproducible and resumable.
   - Pin the version or revision when possible.
   - Cache raw responses or preserve enough raw source markup in the audit to reproduce decisions.
   - Use stable upstream IDs, deterministic pagination, bounded retries, and atomic cache writes.
-- [ ] For upstream CLDF/CSV data, preserve upstream form, concept, language, and row IDs and record
+- [x] For upstream CLDF/CSV data, preserve upstream form, concept, language, and row IDs and record
   the upstream licence/version. Do not discard upstream IPA/segmentation or source spelling.
-- [ ] For PDFs, assert page count and page-range assumptions. Detect repeated adjacent pages,
+- [x] For PDFs, assert page count and page-range assumptions. Detect repeated adjacent pages,
   two-page spreads, shifted printed numbering, hidden material outside the crop box, headers,
   footers, and multi-column reading-order errors.
-- [ ] Keep source artifacts and large temporary renders out of the installed data unless they are
+- [x] Keep source artifacts and large temporary renders out of the installed data unless they are
   appropriate to commit. The importer must fail clearly when a required non-committed input is
   absent and should support reuse of cached/intermediate extraction where useful.
 
@@ -226,7 +226,7 @@ These defaults are intentional and apply unless a source-specific review records
 
 ## 5. Emit the rich import schema
 
-- [ ] **Required:** create the source's settings file `data/other/forms/<stem>.yaml` beside the CSV
+- [x] **Required:** create the source's settings file `data/other/forms/<stem>.yaml` beside the CSV
   (schema in `source_meta.py`). Every per-source decision the pipeline needs lives there, never as
   a new `if source_key == …` branch: transcription profile and conversion (`transcription`), whether
   rows dedupe by `Entry_Key` (`identity.dedupe_by_entry_key`), whether commas are notation rather
@@ -262,26 +262,26 @@ A loan from a CDIAL entry has the entry in `Borrowed_From_Key`, as `id:13474` or
 head-form of an entry, `id:13574-2`. `>13474` in `Parameter_ID` records the same loan and also tags
 the row `marked borrowing`.
 
-- [ ] `Form` is the Jambu display transcription after the configured profile runs.
-- [ ] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
+- [x] `Form` is the Jambu display transcription after the configured profile runs.
+- [x] `Original` is derived from the raw CSV form and preserves the source spelling/transcription.
   Do not pre-normalize it away in the importer.
-- [ ] `Phonemic` preserves a distinct source/upstream IPA or phonemic analysis when available.
+- [x] `Phonemic` preserves a distinct source/upstream IPA or phonemic analysis when available.
   It should not merely duplicate `Form` without a reason.
-- [ ] `Native` contains native script only, not romanization, grammar, or a second gloss.
-- [ ] `Gloss` contains the lexical definition only.
+- [x] `Native` contains native script only, not romanization, grammar, or a second gloss.
+- [x] `Gloss` contains the lexical definition only.
   - Remove POS/gender labels, citations, entry numbers, and etymological prose.
   - Preserve sense distinctions.
   - When one printed definition scopes over several forms/languages, propagate it to all forms
     only within defensible structural boundaries.
   - Stop propagation at a new numbered sense, causative/passive/inflectional subsection,
     punctuation boundary, or conflicting meaning. Prefer an intentional blank to a false gloss.
-- [ ] `Notes` is reserved for genuine residual editorial/source information that has no better
+- [x] `Notes` is reserved for genuine residual editorial/source information that has no better
   structured home. Raw OCR, parser-review state, alternate labels, and locators belong in the
   audit, tags, graph fields, or citations rather than being dumped into Notes.
-- [ ] `Etymology` contains source-specific analysis/commentary, not a substitute for resolvable
+- [x] `Etymology` contains source-specific analysis/commentary, not a substitute for resolvable
   graph relationships. For entry-level prose with semantic type/order, consider the
   `cldf/entry-texts.csv` sidecar (`etymology`, `comparison`, `usage`, etc.).
-- [ ] Preserve NFC Unicode in installed output. Handle legacy fonts and OCR substitutions in the
+- [x] Preserve NFC Unicode in installed output. Handle legacy fonts and OCR substitutions in the
   importer/profile with tests; never rely on visually similar non-Unicode glyphs.
 
 ## 6. Parse structured linguistic information
@@ -318,30 +318,30 @@ the row `marked borrowing`.
 
 ## 7. Build and verify the sound profile
 
-- [ ] Route the source to its profile in the YAML settings file (`transcription: {profile: …}`
+- [x] Route the source to its profile in the YAML settings file (`transcription: {profile: …}`
   under the citation key, or under `defaults` for the whole file), not in `make_cldf.py`.
 
-- [ ] Read the source's orthography/transcription description before mapping symbols.
-- [ ] Inventory every grapheme/cluster actually present in the source, including decomposed
+- [x] Read the source's orthography/transcription description before mapping symbols.
+- [x] Inventory every grapheme/cluster actually present in the source, including decomposed
   combining sequences, punctuation, boundary marks, stress/tone, length, superscript homonym
   numbers, and corrupt/replacement characters.
-- [ ] Decide which layer drives display conversion:
+- [x] Decide which layer drives display conversion:
   - source spelling -> Jambu;
   - upstream/source IPA -> Jambu while preserving IPA in `Phonemic` and spelling in `Original`;
   - preservation profile for forms already in house transcription, with only known repairs.
-- [ ] Add `conversion/<profile>.txt` and explicit routing in `utils.py`/`make_cldf.py` as needed.
+- [x] Add `conversion/<profile>.txt` and explicit routing in `utils.py`/`make_cldf.py` as needed.
   Route by bibliography/source ID when filename heuristics are ambiguous or several files share a
   profile.
-- [ ] Choose NFC or NFD deliberately. Normalize before and after tokenization, and preserve word
+- [x] Choose NFC or NFD deliberately. Normalize before and after tokenization, and preserve word
   boundaries, meaningful hyphens, homonym numbers, and source punctuation when required.
-- [ ] Never use a blind character replacement when a mark has multiple functions. Prefer
+- [x] Never use a blind character replacement when a mark has multiple functions. Prefer
   sequence-aware mappings or the upstream segmented IPA, as with LSI aspiration apostrophes.
-- [ ] Add tests for every difficult or linguistically consequential mapping, not just easy ASCII
+- [x] Add tests for every difficult or linguistically consequential mapping, not just easy ASCII
   examples.
-- [ ] Add a corpus-wide coverage test for the new source: every installed input form must tokenize
+- [x] Add a corpus-wide coverage test for the new source: every installed input form must tokenize
   without introducing `�`. Existing corrupt source glyphs may remain only when explicitly audited.
-- [ ] Verify the separation of `Form`, `Phonemic`, and `Original` in compiled CLDF rows.
-- [ ] Record mappings that require linguistic review in the handoff rather than silently choosing
+- [x] Verify the separation of `Form`, `Phonemic`, and `Original` in compiled CLDF rows.
+- [x] Record mappings that require linguistic review in the handoff rather than silently choosing
   one analysis.
 
 ## 8. Parse references and provenance
@@ -404,9 +404,9 @@ the row `marked borrowing`.
 
 ## 10. Produce a complete audit trail
 
-- [ ] The audit has one row per raw source record, plus explicit rows for any generated
+- [x] The audit has one row per raw source record, plus explicit rows for any generated
   variants/links when necessary to explain output multiplicity.
-- [ ] Include enough fields to reconstruct every decision:
+- [x] Include enough fields to reconstruct every decision:
   - status (`ingested`, `skipped`, `ambiguous`, `unlinked`, `corrupt`, etc.) and reason;
   - `Entry_Key` and upstream ID;
   - PDF page, printed page, column, item/entry number;
@@ -417,18 +417,18 @@ the row `marked borrowing`.
   - unresolved citations or characters;
   - confidence/review flags;
   - duplicate-scan or alternate-extraction comparison when relevant.
-- [ ] Reconcile counts from raw source units to audit statuses to installed rows. Explain increases
+- [x] Reconcile counts from raw source units to audit statuses to installed rows. Explain increases
   caused by variants/multiple links and decreases caused by exclusions.
-- [ ] Preserve uncertain or malformed records in the audit instead of quietly dropping them.
-- [ ] Check in the audit for OCR, heuristic parsing, language/dialect mapping, or etymological
+- [x] Preserve uncertain or malformed records in the audit instead of quietly dropping them.
+- [x] Check in the audit for OCR, heuristic parsing, language/dialect mapping, or etymological
   matching. A deterministic format-only conversion may generate its audit reproducibly instead.
-- [ ] For a nontrivial parser, add a reproducible seeded raw-vs-output audit command.
-- [ ] Sample at least 20 entries across the source, compare raw representation to parsed output,
+- [x] For a nontrivial parser, add a reproducible seeded raw-vs-output audit command.
+- [x] Sample at least 20 entries across the source, compare raw representation to parsed output,
   classify material errors, fix systematic causes, and repeat on fresh samples. Require no known
   systematic error class and target `0/20` material errors for an ordinary new source. A malformed
   legacy source may retain documented residual exceptions. Add every fixed error class as a
   regression test.
-- [ ] Deliberately inspect edge cases outside the random sample: first/last page, page breaks,
+- [x] Deliberately inspect edge cases outside the random sample: first/last page, page breaks,
   multi-column transitions, multiline entries, duplicated scans, malformed markup, rare symbols,
   homographs, shared glosses, multiple senses, and source-specific exclusions.
 

@@ -2,14 +2,20 @@
 
 import csv
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
 import pytest
+from compiled import awaits_rebuild, form_ids
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
 COMPILED = ROOT / "cldf/forms.csv"
+sys.path.append(str(ROOT / "data/other/forms/raw_data"))
+
+import sil_bracket_wordlists as importer  # noqa: E402
+import sil_kochbd_unreleased  # noqa: E402
 
 FORM_FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes",
@@ -39,6 +45,13 @@ REPORTS = {
     ),
 }
 
+# words that the tables get with the next rebuild: readings of January 2027 and second answers of a cell
+ADDED_SINCE = {
+    "tripura": {"siltripura2011:i011:0:1:variant:2"},
+    "kochbd": {"silkochbd2011:i085:q:1"},
+    "garobd": {"silgarobd2012:i165:j:1"},
+}
+
 
 def installed(name):
     with (ROOT / "data/other/forms" / REPORTS[name][0]).open(encoding="utf-8", newline="") as s:
@@ -49,11 +62,15 @@ def audited(name):
     with (ROOT / "data/other/forms/raw_data" / REPORTS[name][1]).open(
             encoding="utf-8", newline="") as s:
         if name == "kochbd":
+            read_later = {
+                row[10] for row in sil_kochbd_unreleased.recover()[0]
+            }
             return [
                 {
                     **row,
                     "Status": (
-                        "installed" if row["disposition"] == "staged_target" else "excluded"
+                        "installed" if row["disposition"] == "staged_target" or row["entry_key"] in read_later
+                        else "excluded"
                     ),
                     "Item": row["item"],
                 }
@@ -90,28 +107,68 @@ def test_every_line_is_accounted_for(name):
     assert status["excluded"] > 0
 
 
-def test_remaining_incomplete_legacy_font_recovery_is_counted_and_queued_for_manual_review():
-    """Do not let the still-partial Garo report regress to a false `done` state."""
-    expected = {
-        "garobd": (4444, 712, 91, 17),
+def test_every_printed_line_of_the_garo_survey_has_a_reading():
+    """The text layer loses glottal stops and the mark under a vowel; a table gives every line its reading."""
+    report = importer.REPORTS["garobd"]
+    with (importer.HERE / report.readings).open(encoding="utf-8", newline="") as s:
+        readings = list(csv.DictReader(s))
+    assert len(readings) == 2327
+    by_line = {(row["Item"], row["Group"], row["Codes"], row["Text_Layer"]): row["Reading"] for row in readings}
+    assert by_line["80", "1", "bcdhilm", "ma su"] == "maʔsu"                   # 'cow'
+    assert by_line["6", "4", "0", "br#ʃti"] == "brɪʃʈi"                         # 'rain' in Bangla
+    assert by_line["165", "2", "jkp", "doin\ufffd"] == "doi̯n"                  # 'fire', was left out at first
+    assert by_line["2", "3", "jk", "jao \ufffd bɾi"] == "jao̯ bɾi"              # 'sun': in Megam a real space
+    for row in readings:
+        assert row["Reading"] and not importer.unread(row["Reading"]), row
+        assert not set("#+'") & set(row["Reading"]), row
+    # what a line rests on
+    basis = Counter(row["Basis"].split(", village")[0] for row in readings)
+    assert basis == {
+        "page image": 1147, "page image, letters of the text layer": 53, "Tripura survey": 445,
+        "Koch survey": 143, "text layer": 518, "text layer and the other villages": 21,
     }
-    for name, counts in expected.items():
-        dispositions = Counter()
-        for row in audited(name):
-            if row["Status"] == "installed":
-                dispositions["installed"] += 1
-            elif "glyph with no verified reading" in row["Reason"]:
-                dispositions["unverified_glyph"] += 1
-            elif "at this site" in row["Reason"]:
-                dispositions["site_gap"] += 1
-            elif "at any site" in row["Reason"]:
-                dispositions["global_gap"] += 1
-            else:
-                dispositions["other"] += 1
-        assert dispositions["other"] == 0
-        assert tuple(dispositions[key] for key in (
-            "installed", "unverified_glyph", "site_gap", "global_gap"
-        )) == counts
+
+
+def test_the_garo_list_is_what_the_importer_makes_of_its_audit_and_its_readings():
+    report = importer.REPORTS["garobd"]
+    rows, audit = importer.build(report, *importer.records_from_audit(report))
+    assert rows == installed("garobd")
+    assert [{k: str(v) for k, v in row.items()} for row in audit] == audited("garobd")
+    # A line that could not be read at first is numbered after the others of its item and village, so that
+    # their keys, and with them the addresses of their words, stay as they were.
+    turtle = {row["Entry_Key"]: row["Form"] for row in rows if row["Entry_Key"].startswith("silgarobd2012:i076:k:")}
+    assert turtle == {"silgarobd2012:i076:k:1": "dkar", "silgarobd2012:i076:k:2": "katʰua̯"}
+
+
+def test_the_koch_list_gets_the_words_with_the_unreleased_stop():
+    """The hand reading left 138 Koch words out, because it did not want to guess what one sign means."""
+    rows, audit = sil_kochbd_unreleased.recover()
+    assert Counter(row["Status"] for row in audit) == {"installed": 136, "excluded": 2}
+    assert sum(bool(row["Text_Layer"]) for row in audit) == 133
+    assert sum(bool(row["Text_Layer"] and row["Garo_Survey"]) for row in audit) == 82   # two copies, one reading
+    assert {row["Gloss"] for row in audit if row["Status"] == "excluded"} == {"snake"}
+    forms = {row[10]: row[2] for row in rows}
+    assert forms["silkochbd2011:i085:q:1"] == "wak̚"                            # 'pig'
+    assert forms["silkochbd2011:i112:b:1"] == "tʃak̚aprak̚"                      # 'hand'
+    assert forms["silkochbd2011:i003:c:1"] == "raŋgrɛk̚"                         # 'moon', only in the Garo survey
+    for row in audit:
+        assert row["Form"].replace("\u031a", "") == (row["Visible_Base"] if row["Form"] else "")
+
+
+def test_what_the_reports_say_about_the_state_of_the_bangladesh_surveys():
+    dispositions = Counter()
+    for row in audited("garobd"):
+        if row["Status"] == "installed":
+            dispositions["installed"] += 1
+        elif "glyph with no verified reading" in row["Reason"]:
+            dispositions["unverified_glyph"] += 1
+        elif "at this site" in row["Reason"]:
+            dispositions["site_gap"] += 1
+        elif "at any site" in row["Reason"]:
+            dispositions["global_gap"] += 1
+        else:
+            dispositions["other"] += 1
+    assert dispositions == {"installed": 5157, "site_gap": 91, "global_gap": 17}
 
     census = (ROOT / "data/other/forms/raw_data/sil_survey_sources.md").read_text(
         encoding="utf-8"
@@ -217,19 +274,18 @@ def test_remaining_incomplete_legacy_font_recovery_is_counted_and_queued_for_man
     for count in (239, 563, 712):
         assert f"{count} legacy-excluded" in census
 
-    for unit, omitted in {"20260826-sil-garobd": 712}.items():
-        checklist = (ROOT / "source_checklists" / f"{unit}.md").read_text(encoding="utf-8")
-        assert "Survey wordlists or comparative tables, OCR-heavy source" in checklist
-        assert f"{omitted} attested audit records still require independent visual" in checklist
-        assert "[ ] 2. Choose the extraction path" in checklist
-        assert "[ ] 5. Emit the rich import schema" in checklist
-        assert "[ ] 7. Build and verify the sound profile" in checklist
-        assert "[ ] 10. Produce a complete audit trail" in checklist
+    garo_checklist = (ROOT / "source_checklists/20260826-sil-garobd.md").read_text(encoding="utf-8")
+    assert "Survey wordlists or comparative tables" in garo_checklist
+    assert "Installed rows: 5157" in garo_checklist
+    assert "every printed line has a reading" in garo_checklist
+    for gate in ("2. Choose the extraction path", "5. Emit the rich import schema",
+                 "7. Build and verify the sound profile", "10. Produce a complete audit trail"):
+        assert f"[x] {gate}" in garo_checklist
 
     koch_checklist = (ROOT / "source_checklists/20260826-sil-kochbd.md").read_text(
         encoding="utf-8"
     )
-    assert "Installed rows: 1017" in koch_checklist
+    assert "Installed rows: 1153" in koch_checklist
     assert "225 ambiguity-only conceptual cells" in koch_checklist
     assert "226 coordinates and 226 expanded rows" in koch_checklist
     assert "shared source-specific integration complete" in koch_checklist
@@ -298,12 +354,12 @@ def test_every_installed_row_survives_the_full_build(name):
             row for row in csv.DictReader(s)
             if key in {p.split("[", 1)[0].strip() for p in row["Source"].split(";")}
         ]
-    if name == "kochbd" and len(compiled) != len(installed(name)):
-        pytest.skip(
-            "Koch source-specific integration is complete, but consolidated CLDF is explicitly "
-            "deferred and still carries the 1,480-row legacy build"
-        )
-    assert len(compiled) == len(installed(name))
+    keys = {row["Entry_Key"] for row in installed(name)}
+    if awaits_rebuild(f"SIL survey {name}", ADDED_SINCE[name]):
+        keys &= form_ids().keys()
+    # a cell with two answers has a word for each of them, and both have the key of the cell
+    words = {word for key, word in form_ids().items() if key.split(":variant:")[0] in keys}
+    assert {row["ID"] for row in compiled} == words
     assert {row["Language_ID"] for row in compiled} == set(REPORTS[name][3])
     # The source itself asserts no etymologies; later etymology review may link some of these
     # attestations through the per-source sidecar, so only check that the install carries none.

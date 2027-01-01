@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -198,18 +199,33 @@ def test_preservation_profile_covers_every_staged_form():
     assert decisions["source_local_profile_is_exact_base_snapshot"] is True
 
 
+def frozen_part_of_the_list():
+    """The installed list without the words that raw_data/sil_kochbd_unreleased.py adds after the frozen stage."""
+    return INSTALLED_FORMS.read_bytes()[:len(STAGED_FORMS.read_bytes())]
+
+
 def test_shared_install_is_the_frozen_target_stage_byte_for_byte():
-    assert INSTALLED_FORMS.read_bytes() == STAGED_FORMS.read_bytes()
-    assert sha256(INSTALLED_FORMS) == (
+    assert frozen_part_of_the_list() == STAGED_FORMS.read_bytes()
+    assert hashlib.sha256(frozen_part_of_the_list()).hexdigest() == (
         "75a756be9c5b36d3538a3bd936232f7177623cd9067b2b18d5f3f7f2b83923fc"
     )
     with INSTALLED_FORMS.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.reader(stream))
-    assert len(rows) == 1017
+    assert len(rows) == 1017 + 136
     assert {len(row) for row in rows} == {15}
-    assert len({row[10] for row in rows}) == 1017
+    assert len({row[10] for row in rows}) == 1017 + 136
     assert all(row[0] == "Koch" and row[2] == row[5] for row in rows)
     assert {row[10].split(":")[2] for row in rows} == {"b", "c", "q", "r"}
+
+
+def test_the_words_after_the_frozen_stage_are_those_with_the_unreleased_stop():
+    sys.path.append(str(PACKAGE.parent))
+    import sil_kochbd_unreleased
+
+    assert INSTALLED_FORMS.read_bytes() == sil_kochbd_unreleased.installed_list()
+    ambiguous = {row["entry_key"] for row in read_tsv(STAGING_AUDIT) if row["disposition"] == "excluded_ambiguous"}
+    added = sil_kochbd_unreleased.recover()[0]
+    assert len(added) == 136 and {row[10] for row in added} < ambiguous
 
 
 def test_shared_site_registry_matches_source_metadata_without_invented_points():
@@ -257,11 +273,11 @@ def test_shared_profile_is_exact_and_parser_route_is_explicit():
     rows, stats = parse_file(
         str(INSTALLED_FORMS), errors=errors, file_num=0, param_counter={}
     )
-    # "haʔdilɛka / kadoŋ" 'mud' is two words, at three places
-    assert len(rows) == 1020
-    assert stats == {"converted": 1020, "for_conversion": 1020}
+    # "haʔdilɛka / kadoŋ" 'mud' is two words, at three places, and so is "boka/gip̚pok̚" 'white' at one
+    assert len(rows) == 1153 + 4
+    assert stats == {"converted": 1157, "for_conversion": 1157}
     assert errors.getvalue() == ""
-    assert all(row.ipa in row.old_form.split(" / ") and "�" not in row.form for row in rows)
+    assert all(row.ipa in re.split(" ?/ ?", row.old_form) and "�" not in row.form for row in rows)
 
 
 def test_shared_integration_manifest_freezes_scope_and_deferred_gates():
@@ -270,7 +286,7 @@ def test_shared_integration_manifest_freezes_scope_and_deferred_gates():
     assert manifest["installed"] == {
         "path": "data/other/forms/20260826-sil-kochbd.csv",
         "rows": 1017,
-        "sha256": sha256(INSTALLED_FORMS),
+        "sha256": hashlib.sha256(frozen_part_of_the_list()).hexdigest(),
         "entry_key_policy": (
             "Immutable silkochbd2011:item:site:variant source keys; 1017 unique target "
             "keys. Matching legacy keys remain attached to the same source occurrence."
@@ -295,6 +311,6 @@ def test_shared_integration_manifest_freezes_scope_and_deferred_gates():
     assert manifest["registry"]["audit_only_control_rows"] == 3
     assert len(manifest["deferred_gates"]) == 6
     checklist = SOURCE_CHECKLIST.read_text(encoding="utf-8")
-    assert "Installed rows: 1017" in checklist
+    assert "Installed rows: 1153" in checklist
     assert "global source-audit regeneration" in checklist
     assert "consolidated build" in checklist
