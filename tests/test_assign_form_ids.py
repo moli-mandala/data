@@ -1,5 +1,3 @@
-import csv
-
 from assign_form_ids import (
     RESPELLINGS,
     apply_assignments,
@@ -692,6 +690,8 @@ def test_a_folded_word_leads_to_the_row_with_its_meaning():
 
 
 def test_the_lists_of_respelled_words_name_each_id_once():
+    import csv
+
     rows = [row for path in RESPELLINGS for row in csv.DictReader(path.open(encoding="utf-8", newline=""))]
     ids = [row["Form_ID"] for row in rows]
     assert len(ids) == len(set(ids)) > 2_000
@@ -701,7 +701,7 @@ def test_the_lists_of_respelled_words_name_each_id_once():
 def test_a_retired_id_can_lead_to_a_word_without_a_source_key(tmp_path):
     path = tmp_path / "aliases.csv"
     path.write_text(
-        "Retired_Form_ID,Target_Form_ID,Target_Source_Key,Reason\n"
+        "Retired_Form_ID,Target_ID,Target_Source_Key,Reason\n"
         "f_part,f_word,,part of its article\nf_other,,book:7,cut at a comma\n",
         encoding="utf-8",
     )
