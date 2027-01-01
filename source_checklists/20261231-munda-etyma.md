@@ -23,7 +23,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260828-munda-proto-kherwarian-audit.csv, data/other/forms/raw_data/20260828-pinnow-munda-audit.csv, source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_kera_mundari_living_installation.py, tests/test_kera_mundari_living_source.py, tests/test_munda.py, tests/test_munda_batch_2026.py, tests/test_munda_etyma_1985.py, tests/test_munda_proto_kherwarian_1968.py, tests/test_pinnow_munda_1959.py, tests/test_sheth_etyma.py, tests/test_source_checklists.py
+- [x] 11. Add focused regression tests — tests: tests/test_kera_mundari_living_installation.py, tests/test_kera_mundari_living_source.py, tests/test_munda.py, tests/test_munda_archive_notes.py, tests/test_munda_batch_2026.py, tests/test_munda_etyma_1985.py, tests/test_munda_proto_kherwarian_1968.py, tests/test_pinnow_munda_1959.py, tests/test_sheth_etyma.py, tests/test_source_checklists.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
