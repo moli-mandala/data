@@ -207,9 +207,9 @@ through Persian, Arabic, Balochi or English, or are compounds.
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
 entries in `data/other/params/20261231-munda-loan-donors.csv`, and for the books of Bhaduri (Mundari),
-Burrows (Ho) and Ramamurti (Sora) in `20261231-bhaduri-loan-donors.csv`, `20261231-burrows-loan-donors.csv`
-and `20270101-ramamurti-loan-donors.csv` beside it, unless Jambu had them already. Telugu loans in Sora lead
-to the Telugu word.
+Burrows (Ho), Ramamurti (Sora) and Tickell (Ho) in `20261231-bhaduri-loan-donors.csv`,
+`20261231-burrows-loan-donors.csv`, `20270101-ramamurti-loan-donors.csv` and `20270101-tickell-loan-donors.csv`
+beside it, unless Jambu had them already. Telugu loans in Sora lead to the Telugu word.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -1483,6 +1483,10 @@ Ramamurti's *Sora-English Dictionary* of 1938 (`ramamurti_sora_1938`) is the fou
 4,118 rows name the words that they are made of. 792 of the others stand under a Munda etymon, and 614 are
 linked as borrowed, 353 of them to a word of Turner's and 133 to a Telugu word.
 
+Tickell's *Vocabulary of the Ho language* of 1840 (`tickell_ho_1840`) is the fifth and the oldest: 1,119 rows from
+1,140 entries, in an English spelling that `conversion/tickell-ho.txt` turns into Jambu's. 373 of its words stand
+under a Munda etymon, and 117 are linked as borrowed, 107 of them to a word of Turner's.
+
 Apart from these loans, a word is linked to an etymon only where a source names the connection, and
 `munda_batch_2026/links.tsv` lists every such link with its evidence. 354 records are the very
 words that Rau 2019 cites from Peterson, the archive, Campbell, Bhaduri and Ramamurti; they replace the
@@ -1502,8 +1506,8 @@ common. A word of a Kherwarian language may also match the word that a set cites
 Similar sound alone never links a word. 15,282 words have their etymon from this, and 232
 Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary and 174 of Burrows's
 vocabulary that the program passed over were linked by hand to the same etyma, because the set's word
-differs more in spelling or meaning; the note of each names that word. In Ramamurti's dictionary Claude read
-every match, so all its links name `claude-opus-5-6` as their source, after the set.
+differs more in spelling or meaning; the note of each names that word. In the books of Ramamurti and Tickell
+Claude read every match, so all their links name `claude-opus-5-6` as their source, after the set.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
 entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a

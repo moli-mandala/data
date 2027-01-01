@@ -390,6 +390,9 @@ OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
 # In Burrows's Ho vocabulary á is the vowel of "father" and a that of "rural"; "this is the only
 # vowel that need be inflected" (1915: 6).
 OVERRIDES["burrows-ho"] = {"á": "ā"}
+# Tickell spells Ho by ear in the English way of 1840 (sukám 'leaf' is sakām, booroo 'mountain' būrū):
+# u is the vowel of "sun", and his accents mark long vowels.
+OVERRIDES["tickell-ho"] = {"á": "ā", "à": "ā", "é": "ē", "ó": "ō", "u": "a"}
 
 # Ramamurti's Sora dictionary prints both length marks on one vowel, muttaː-siˑː (1938: 254).
 OVERRIDES["ramamurti-sora"] = {"iˑː": "ī"}

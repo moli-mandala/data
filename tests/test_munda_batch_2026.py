@@ -51,11 +51,12 @@ PACKAGES = {
     "bhaduri_mundari_1931": {"20261231-bhaduri-mundari": (6140, 6691)},
     "burrows_ho_1915": {"20261231-burrows-ho": (1860, 1904)},
     "ramamurti_sora_1938": {"20270101-ramamurti-sora": (10686, 12809)},  # test_ramamurti_sora_1938.py has more
+    "tickell_ho_1840": {"20270101-tickell-ho": (1140, 1119)},  # test_tickell_ho_1840.py has more
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 
-# Loans in the 19 lists other than the books of Campbell, Bhaduri, Burrows and Ramamurti: (words with an entry in
-# Turner, words without one).
+# Loans in the 19 lists other than the books of Campbell, Bhaduri, Burrows, Ramamurti and Tickell: (words with an
+# entry in Turner, words without one).
 LOANS = {
     "20261231-donegan-stampe-sora": (186, 32),
     "20261231-donegan-stampe-gutob": (341, 17),
