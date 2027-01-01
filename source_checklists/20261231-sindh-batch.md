@@ -54,7 +54,7 @@ The number of rows differs from that of the records read, because some entries h
 spellings, and because a word that several places of one language share is one row.
 
 The rows carry notes (710), a dialect tag (7,143), variant links (123), a native spelling (116), a
-separate phonemic form (85), two or more citations (44) and the tag `uncertain` (279).
+separate phonemic form (85), two or more citations (44) and the tag `uncertain` (278).
 
 ## How the rows were checked
 
@@ -97,13 +97,15 @@ The sources give no origins. All links were assigned here:
 
 | | Words |
 |---|---:|
-| Inherited, linked to an entry | 5,806 |
+| Inherited, linked to an entry | 5,805 |
 | Loans | 1,664 |
 | Second forms, which take the origin of their main form | 123 |
-| Open | 1,215 |
+| Open | 1,216 |
 
 - **Evidence.** `links.csv` in each package names the word that shows the link, mostly Turner's own word of the
-  same or a neighbouring language. Where an entry has sections, the link goes to the section of that word. In
+  same or a neighbouring language. Where an entry has sections, the link goes to the section of that word, and a
+  word of one shape stands under the same section in every list. Only a Kachchhi word that Turner has too follows
+  him where he has it elsewhere (*camṛi* 'skin' 4701-3, in the other languages 4701-2). In
   Brahui the entries are those of DEDR, in Balochi those of Cheung's dictionary of Iranian verbs.
 - **Loan or inherited.** Where Turner lists the same word of the language as inherited, it is inherited here
   too, unless its form speaks for a loan: a kept *s*, *d*, *t*, *n* or *m* between vowels, a final long *-ā*.
@@ -119,7 +121,7 @@ The sources give no origins. All links were assigned here:
 - **Source words.** 778 loans hang on the entry of their source word. The others have the tags and the reason,
   because Jambu has no entry of their source word. Persian and Arabic words are not hung on the Hindi words that
   Jambu uses as lenders for Munda, Shina or Dameli, since nothing shows that they came through Hindi.
-- **Uncertain** links have the tag `uncertain`; 279 rows have it, some of them for an uncertain reading.
+- **Uncertain** links have the tag `uncertain`; 278 rows have it, some of them for an uncertain reading.
 
 Choices that somebody else might make differently:
 
@@ -134,7 +136,7 @@ Choices that somebody else might make differently:
 
 ## Not resolved
 
-- **1,215 words without an origin.** Many are words that Turner lacks: *kadā* 'when', *keru* 'who', the genitive
+- **1,216 words without an origin.** Many are words that Turner lacks: *kadā* 'when', *keru* 'who', the genitive
   *jo*, *khe* 'to'. Others are compounds and local words.
 - **The second origin of *keri*.** It needs a row in the etymology sidecar, which can only name a permanent ID,
   so it waits for the next rebuild of the tables.

@@ -30,7 +30,7 @@ PACKAGES = {
     "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 163, 8),
     "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 66, 14),
     "memoni_living_2026": ("20261231-memoni-living", 505, 486, 256, 169),
-    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1590, 872),
+    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1589, 872),
     "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 979, 273),
     "jahdhami_oman_2017": ("20261231-jahdhami-oman", 100, 34, 10, 13),
     "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 98, 2),
@@ -262,6 +262,13 @@ def test_the_survey_of_1980():
     assert entry("grainger1980sind:1:22")[1] == "d1159"  # Brahui xan 'eye'
 
 
+def test_a_word_stands_under_the_same_section_in_every_list():
+    """Turner's entries have sections, one for each form of a word; all modern words for 'star' are in 5798-4."""
+    for meaning, section in (("star", "5798-4"), ("four", "4655-2"), ("one", "2462-2")):
+        entries = {row[1] for row in installed().values() if row[3] == meaning and row[1][:1].isdigit()}
+        assert entries == {section}, meaning
+
+
 def test_keri_mango_may_come_from_munda():
     """As Jambu explains the word in other languages: Munda first, the caper bush (Turner 2805) second."""
     mango = entry("grainger1980sind:79:19")
@@ -274,12 +281,12 @@ def test_the_linguistic_survey_adds_what_jambu_did_not_have():
     had = [item for item in audit if item["status"].startswith("in Jambu from")]
     assert len(had) == 439  # the standard column, which the comparative vocabulary of 1928 repeats
     assert {item["record"].rsplit(":", 1)[1] for item in had} <= {"standard", "lari", "kachchhi"}
-    assert entry("grierson1919lsi8:list:1:lasi")[:4] == ["lasi", "2462", "hēkṛō", "one"]
+    assert entry("grierson1919lsi8:list:1:lasi")[:4] == ["lasi", "2462-2", "hēkṛō", "one"]
     # Lari is a dialect of Sindhi, Lasi a language beside it.
     assert all("dialect:S:la:Lari" in row[14] for key, row in installed().items() if key.startswith("grierson1919lsi8:lari:"))
     # Odki dhū 'daughter' and ēk 'one' stand with Turner's words, and its stop is no implosive.
     assert [entry(f"grierson1922lsi11:list:{item}:odki")[1:3] for item in (1, 56, 85)] == [
-        ["2462", "ēk"], ["6481", "dhū"], ["6766", "dhōṛ"]]
+        ["2462-2", "ēk"], ["6481", "dhū"], ["6766", "dhōṛ"]]
 
 
 def test_khetrani_words_stand_where_turner_put_them():
