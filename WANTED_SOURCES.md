@@ -160,16 +160,16 @@ Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These 
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Seventeen are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
-*Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Macalister's Jaipuri, Maniku's Dhivehi,
-McGregor's Hindi, Molesworth's Marathi, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi
-and the *Tamil Lexicon*, plus part of Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an etymology).
-The other 51 are below.
+Asia library. Eighteen are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+*Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
+Maniku's Dhivehi, McGregor's Hindi, Molesworth's Marathi, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit,
+Singh's Panjabi and the *Tamil Lexicon*, plus part of Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an
+etymology). The other 50 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks only its appendices.
 
-**In progress** (1 January 2027): the text of seven titles is saved and is being turned into entries, although the table
-still calls them wanted: Kittel (Kannada), Gundert (Malayalam), Praharaj (Odia), Mewaram (Sindhi), Platts (Urdu),
-Macdonell (Sanskrit, from Cologne) and Steingass (Persian). Fallon
-(Hindustani), Brown (Telugu) and Fabricius (Tamil) are saved too.
+**In progress** (1 January 2027): the text of six titles is saved and is being turned into entries, although the table
+still calls them wanted: Gundert (Malayalam), Praharaj (Odia), Mewaram (Sindhi), Platts (Urdu), Macdonell (Sanskrit, from
+Cologne) and Steingass (Persian). Saved too are Fallon (Hindustani), Brown (Telugu), Fabricius (Tamil), Collett and Mumtaz
+Ahmad (Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and Sharma (Manipuri).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -197,7 +197,6 @@ title page says:
 | 3 | Hindi | Bahri, Hardev. 1989. *Learners' Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/bahri/) | reserved | none found | wanted |
 | 3 | Hindi | Caturvedi, Mahendra. 1970. *A Practical Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/caturvedi/) | reserved | [scan](https://archive.org/details/DnsU_a-practical-hindi-english-dictionary-by-mahendra-chaturvedi-and-b.-n.-tivari-nat) | wanted |
 | 2 | Hindi | Dasa, Syamasundara. 1965–1975. *Hindi sabdasagara*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/dasa-hindi/) | reserved | [first](https://archive.org/details/in.ernet.dli.2015.348707), [last](https://archive.org/details/in.ernet.dli.2015.348714) | wanted |
-| 1 | Kannada | Kittel, F. 1968–1971. *Kittel's Kannada–English Dictionary*. Rev. M. Mariappa Bhat. [DSAL](https://dsal.uchicago.edu/dictionaries/kittel/) | reserved | [1894 ed.](https://archive.org/details/KittelKannadaEnglishDictionary), [rev. ed.](https://archive.org/details/kannada-dict-vol-1) | wanted |
 | 3 | Kashmiri | Hassan, Sheeba. 2010. *A Pronouncing Dictionary of Kashmiri Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/hassan/) | none | none found | wanted |
 | 3 | Khowar | Bashir, Elena, Maula Nigah and Rahmat Karim Baig. 2005. *A Digital Dictionary of Khowar: 1,000 Words*. 1st ed. [DSAL](https://dsal.uchicago.edu/dictionaries/khowar/) | none | none found | replaced by the 2nd edition |
 | 2 | Khowar | Bashir, Elena, Maula Nigah and Rahmat Karim Baig. 2022. *A Digital Dictionary of Khowar: 1,000 Words*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/khowar-2nd/) | none | none found | wanted; Bashir's 2023 Khowar lexicon is already in |

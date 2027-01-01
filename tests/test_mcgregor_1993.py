@@ -16,6 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 import originals
+from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -697,7 +698,8 @@ def test_every_row_survives_the_build(compiled):
     assert set(idents) == set(BY_KEY) and set(idents.values()) == set(nodes)
     for name, line in BY_KEY.items():
         node = nodes[idents[name]]
-        assert all(node[column] == line[column] for column in ("Language_ID", "Gloss", "Native", "Source")), name
+        assert all(node[column] == line[column] for column in ("Language_ID", "Native", "Source")), name
+        assert node["Gloss"] == public_gloss(line["Gloss"], line["Source"]), name
         assert set(line["Tags"].split()) <= set(node["Tags"].split()), name
 
 
