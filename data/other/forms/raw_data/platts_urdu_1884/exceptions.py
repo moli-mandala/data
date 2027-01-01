@@ -1,4 +1,7 @@
-"""Words in which two letters are two sounds: इकहत्तर ikhattar, अनगिनती angintī (found with find_exceptions.py)"""
+"""Words in which two letters are two sounds: इकहत्तर ikhattar, अनगिनती angintī.
+
+They were found by comparing what the sound profiles make of a roman spelling with the Devanagari beside it.
+"""
 INDIC = {
  "ṭonhāʼī": "ṭonʰāī",
  "kaṛhāyā": "kaṛʰāyā",

@@ -157,12 +157,14 @@ def repairs(entry: Entry) -> list[str]:
 
 
 def link_record(rows: Rows, entry: Entry) -> dict:
-    """What link.py found, whether or not the row uses it: a variant hangs on its main word instead."""
+    """What link.py found, whether or not the row uses it: a variant hangs on its main word instead.
+
+    Without a ``parent``, ``rule`` says why there is none, and ``rejected`` what was found with another meaning.
+    """
     link = rows.links.get(entry)
-    if not link or not link.rule:
+    if link is None or not link.rule:
         return {}
-    out = {"parent": link.parent, "kind": link.kind, "rule": link.rule, "others": [parent for parent, _kind in link.others],
-           "lender": link.lender, "rejected": link.rejected}
+    out = {"parent": link.parent, "kind": link.kind, "rule": link.rule, "others": link.others, "lender": link.lender, "rejected": link.rejected}
     return {name: value for name, value in out.items() if value}
 
 

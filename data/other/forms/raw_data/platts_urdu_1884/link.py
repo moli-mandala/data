@@ -11,7 +11,8 @@ Three questions are asked in this order; ``links_by_hand.csv`` decides the cases
 3. For words marked P or A: does Jambu have this Persian or Arabic word, with a fitting meaning?
 
 A word is a loan if either book calls it one: a word marked S always is, and CDIAL's remarks ("H. {pakkā} (← P.)"),
-which its compiled tables mostly lose, are in ``links_by_hand.csv`` with the lender's name.
+which its compiled tables mostly lose, are in ``links_by_hand.csv`` with the lender's name.  A line there with a
+lender and no etymon marks a loan whose source word Jambu does not have.
 """
 from __future__ import annotations
 
@@ -314,7 +315,7 @@ class Linker:
         answer = loan if sanskrit else self.hindi(entry, meaning, citation)
         if not answer:
             answer.rejected += [r for r in first.rejected if r not in answer.rejected]
-            answer.rule = answer.rule or first.rule
+            answer.rule = "; ".join(dict.fromkeys(rule for rule in (first.rule, answer.rule) if rule))
         return answer
 
 

@@ -24,6 +24,7 @@ FOLD = [("ḥ", "h"), ("t̤", "t"), ("s̤", "s"), ("ṣ", "s"), ("ẓ", "z"), ("
 FOLD = [(nfc(a), b) for a, b in FOLD]
 
 
+@lru_cache(maxsize=None)
 def fold(form: str) -> str:
     """``loose`` without the marks that only tell letters of the Arabic or Indian scripts apart."""
     form = loose(form)

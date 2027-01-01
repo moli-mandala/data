@@ -70,28 +70,54 @@ def gives_origin(text: str) -> bool:
 
 
 LANGUAGES = {"S": "Sanskrit", "P": "Persian", "A": "Arabic", "T": "Turkish", "E": "English", "PORT.": "Portuguese"}
+NAMES = {"p": "Persian", "pers": "Persian", "persian": "Persian", "a": "Arabic", "ar": "Arabic", "arab": "Arabic", "arabic": "Arabic",
+         "t": "Turkish", "turk": "Turkish", "turkish": "Turkish", "e": "English", "eng": "English", "english": "English",
+         "port": "Portuguese", "portug": "Portuguese", "portuguese": "Portuguese", "gr": "Greek", "greek": "Greek",
+         "fr": "French", "malay": "Malay", "chinese": "Chinese"}
+NAME = r"(?:(P(?:ers)?|A(?:r(?:ab)?)?|T(?:urk)?|E(?:ng)?|P(?:ort(?:ug)?|ORT)|Gr|Fr)\.|'?(Persian|Arabic|Turkish|English|Portuguese|Greek|Malay|Chinese)'?)"
 FOREIGN = re.compile(
-    r"[\[(]\s*(?:(?:prob\.|evidently)\s)?(?:(?:for|fr\.|from|contrac\. of|[Cc]orr\.(?: &c\.)? (?:of|for|fr\.|from)|corrup\w*\.? (?:of|fr\.|from))\s)?"
-    r"(?:the )?(P(?:ers(?:ian)?)?|A(?:r(?:ab(?:ic)?)?)?|T(?:urk(?:ish)?)?|E(?:ng(?:lish)?)?|P(?:ort(?:uguese)?|ORT))(?:\.|(?<=ish)|(?<=ian)|(?<=ic)|(?<=ese))(?! also)(?=[\s,;)\]])"
+    r"\s*(?:=\s)?(?:(?:prob\.|evidently)\s)?(?:a )?"
+    r"(?:(?:for|fr\.|from|contrac\. (?:of|fr\.)|dim\. formed from|[Cc]orr(?:\.|up\w*\.?)?(?: &c\.)?(?: forms?,?(?: prob\.)?)? (?:of|for|fr\.|from))\s)?"
+    rf"(?:the )?{NAME}(?! also)(?=[\s,;)]|$)"
 )
+MEANING = re.compile(r",? ?'(?!English')[^']*'|,? qq?\.v\.")      # ", 'a horn'" and ", q.v." between the parts of a sum
+INDIC_PART = re.compile(r"[\u0900-\u097f]|\b(?:S|H|Prk)\.|\bsuff?\.|\baff\.|\+waiyā")
+
+
+def lenders(bracket: str, alone: bool = True) -> list[str]:
+    """The foreign languages from which an origin bracket takes a word; none if an Indian part is joined to the foreign one.
+
+    "[P. yak+sar]" → Persian, "(A. qarn, 'a horn'+P. nāy)" → Arabic and Persian, "[P. bāg̠+H. iyā]" → none.  What
+    stands after a comma or semicolon explains the foreign word.  Not ``alone``: a word that Platts marks as foreign
+    itself, where only the language counts that the bracket names first, whatever is joined to it.
+    """
+    source = MEANING.sub("", plain(bracket)[1:-1])
+    first = FOREIGN.match(source)
+    if not first:
+        return []
+    found = [NAMES[(first[1] or first[2]).lower()]]
+    source = re.split(r"[;,]", source[first.start(first.lastindex):])[0]
+    if not alone:
+        return found
+    if "+" in source and INDIC_PART.search(source):
+        return []
+    for other in re.finditer(rf"\+\s?{NAME}", source):
+        found.append(NAMES[(other[1] or other[2]).lower()])
+    return list(dict.fromkeys(found))
 
 
 def loan_tags(letters: str, found: list[str]) -> list[str]:
-    """``loanword loan:<Language>`` from the letters before a word, or from its origin bracket.
+    """``loanword loan:<Language>`` from the letters before a word, and from its origin bracket.
 
-    A word of two letters is a loan if both are foreign ("A P"); "P H" marks a Hindi formation with
-    Persian matter, which is no loan as a whole.
+    A word of two letters is a loan if both are foreign ("A P").  "P H" belongs to Hindi too and is a loan only if
+    its bracket names a foreign source.
     """
     marks = [x for x in letters.split() if x != "?"]
     languages = [LANGUAGES[m] for m in marks if m in LANGUAGES]
-    if len(languages) < len(marks) and languages:
+    sources = lenders(found[0], alone=not languages or len(languages) < len(marks)) if found else []
+    if len(languages) < len(marks) and not sources:
         return []
-    hit = FOREIGN.match(plain(found[0])) if found else None
-    if hit and (languages or "+" not in found[0]):
-        word = hit.group(1).lower()
-        name = "Portuguese" if word.startswith("port") else LANGUAGES[word[0].upper()]
-        if name not in languages:
-            languages.append(name)
+    languages += [name for name in sources if name not in languages]
     return ["loanword", *(f"loan:{name}" for name in languages)] if languages else []
 
 

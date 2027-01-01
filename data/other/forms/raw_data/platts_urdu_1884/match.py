@@ -1,7 +1,7 @@
 """Find the CDIAL entry that a word from another dictionary belongs to.
 
-Nothing here is particular to Turner's Nepali dictionary: ``Cdial(repository, "N")`` works for any
-language code. It answers three questions from the compiled tables in ``cldf/``.
+Nothing here is particular to Platts: ``Cdial(repository, "H")`` works for any language code. It answers
+three questions from the compiled tables in ``cldf/``.
 
 ``same_word(form, meaning)``
     Does CDIAL already print this word of this language? The form must agree after the repository's

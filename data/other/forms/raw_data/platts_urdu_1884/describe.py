@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 
 from parse import CLASS, FORM, ITEM, REMARK, closing, depths, plain
 
@@ -60,6 +61,11 @@ QUALITY = [
 
 def class_tags(label: str, gender: bool = True) -> list[str]:
     """Tags for a printed word class: "adj. & s.m." → adj noun m."""
+    return list(read_class(label, gender))
+
+
+@lru_cache(maxsize=None)
+def read_class(label: str, gender: bool) -> tuple[str, ...]:
     rest = " " + label.strip().lower() + " "
     tags: list[str] = []
     first: dict[str, int] = {}
@@ -79,11 +85,11 @@ def class_tags(label: str, gender: bool = True) -> list[str]:
     if label.strip() in {"m.", "f.", "n.", "m. pl.", "s.", "s. pl.", "s.t."}:
         tags.insert(0, "noun")
     if re.fullmatch(r"adj\.? m\.(?: &)? f\.", label.strip()):
-        return ["adj"]
+        return ("adj",)
     if {"m", "f"} <= set(tags):
         tags = [t for t in tags if t not in {"m", "f"}]
         tags.insert(tags.index("noun") + 1 if "noun" in tags else 0, "mf")
-    return list(dict.fromkeys(tags))
+    return tuple(dict.fromkeys(tags))
 
 
 WORD_CLASS = {"noun", "verb", "adj", "adv", "pron", "num", "conj", "interj", "prep", "postp", "part", "participle", "tr", "intr", "m", "f", "mf"}

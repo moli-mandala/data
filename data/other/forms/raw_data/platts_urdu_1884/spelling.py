@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
 
 INDIC, PERSO = "indic", "perso"
 STOPS = "کگچجٹڈتدپبڑ"          # letters that an aspirate can follow
@@ -19,6 +20,7 @@ def nfc(text: str) -> str:
     return unicodedata.normalize("NFC", text)
 
 
+@lru_cache(maxsize=None)
 def roman(text: str) -> str:
     """A printed roman form in one spelling: lower case, one sign for ain, ć and the short ě ǒ."""
     text = nfc(text).replace("\u00a0", " ").strip(" .,;:=")

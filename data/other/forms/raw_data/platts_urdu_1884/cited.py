@@ -150,5 +150,5 @@ def cited(etymology: str) -> Citation | None:
         return None
     return Citation(forms, [b for b in dict.fromkeys(bases) if b not in forms and len(b) > 1], parts,
                     bool(re.search(r"\b(?:prob|perhaps|poss|evidently|perh)\b|\?", before + match.group("all"))
-                         or re.match(r"\s?\)?\s?\?", match.group("tail"))),
+                         or re.match(r"\s?[()]?\s?\?", match.group("tail"))),
                     "Prk" in before, verb, before.strip(" =;"))

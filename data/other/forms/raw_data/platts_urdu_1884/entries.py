@@ -1,6 +1,6 @@
 """Headwords and compounds: their tags, short meanings and native spellings, and what references point to.
 
-``build(records)`` returns the ``Entry`` objects from which ``import_platts.py`` makes the rows.
+``Dictionary(records).build()`` makes the ``Entry`` objects from which ``rows.py`` makes the rows.
 """
 from __future__ import annotations
 

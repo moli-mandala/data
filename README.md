@@ -1783,6 +1783,27 @@ Rebuild with `make ingest SOURCE=20261231-grierson-kashmiri`. See the
 [source package](data/other/forms/raw_data/grierson_kashmiri_1932/README.md) and
 [review](source_checklists/20261231-grierson-kashmiri-review.md).
 
+## Platts's Urdu dictionary (31 December 2026)
+
+`data/other/forms/20261231-platts-urdu.csv` and `20261231-platts-urdu-persoarabic.csv` have the whole of John T.
+Platts's *Dictionary of Urdū, Classical Hindī, and English* (1884): 98,210 rows, of which 56,285 are headwords,
+27,851 compounds and phrases to which the book gives a word class, and the rest other spellings. They are two files
+because the book writes *sh* and *th* for two sounds each, which two sound profiles keep apart. The text is the
+digital edition of the Digital South Asia Library, used with permission via the SARVA project. The roman, Devanagari
+and Arabic spelling of every headword were compared with each other, and the doubtful ones with a scan of the book;
+1,753 spellings and some 3,000 places of the text are corrected in tables beside the importer. `Gloss` has a short
+meaning, and the complete articles are entry texts. The letters S, P, A, T, E and PORT. before a word give the loan
+tags.
+
+12,136 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
+borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 41,804 rows name the word of
+this dictionary that they are formed from, and 25,943 are other forms of another word. 18,327 have no link, among
+them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks.
+
+Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the
+[source package](data/other/forms/raw_data/platts_urdu_1884/README.md) and the
+[review](source_checklists/20261231-platts-urdu-review.md).
+
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
 `20260914-sil-ho.csv`, `20260914-sil-bhumij.csv`, and `20260914-sil-dhurwa.csv`

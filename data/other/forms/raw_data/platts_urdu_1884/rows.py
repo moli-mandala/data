@@ -29,6 +29,7 @@ ABROAD = {"P", "A", "T", "E", "PORT."}                      # language letters o
 # remarks before a second spelling that no tag expresses
 REMARKS = ((r"\b[Cc]orr|\bincor|\bimprop", "a corrupt form"), (r"\bprop", "the proper form"), (r"in comp", "in compounds"),
            (r"\brarely", "rare"), (r"in P\.", "in Persian"), (r"in Urdū", "in Urdū"))
+NOTE_TAGS = {"nom.": "nom", "permissive": "permissive", "completive": "completive"}      # notes that Jambu has a tag for
 VULGAR = re.compile(r"vulg|corr|pop|dialec|prov|colloq|rustic|Braj|incor")
 
 
@@ -52,6 +53,12 @@ def locator(entry: Entry) -> str:
     last = record.article.page
     pages = f"p. {last}" if record.page == last else f"pp. {record.page}–{last}"
     return f"{KEY}[{pages}, entry {record.article.number}{record.part}]"
+
+
+def foreign(entry: Entry) -> bool:
+    """Whether the book marks a word as Persian, Arabic, Turkish, English or Sanskrit alone."""
+    letters = set(entry.record.letters.split())
+    return bool(letters) and letters <= ABROAD | {"S"}
 
 
 def installed(entry: Entry) -> bool:
@@ -100,7 +107,9 @@ class Rows:
     def settle(self) -> None:
         """Give each group of variants its link: that of its root, or the one that its variants agree on.
 
-        A variant that keeps a link of its own stands apart, and the variants that hang on it go with it.
+        A variant that keeps a link of its own stands apart, and the variants that hang on it go with it.  So does a
+        word that the book marks as Persian, Arabic, Turkish, English or Sanskrit alone, with or without a link, beside
+        an inherited Hindi word: it did not come down with that word.
         """
         direct: dict[Entry, list[Entry]] = defaultdict(list)
         roots: list[Entry] = []
@@ -126,9 +135,10 @@ class Rows:
             group = [root]
             for word in group:
                 for member in direct[word]:
-                    link = self.links.get(member)
+                    link = self.links.get(member) or Link()
                     same = link and top and link.kind == top.kind and link.parent.split("-")[0] == top.parent.split("-")[0]
-                    if not link or same or top and not self.firm(member, link):
+                    other = top and top.kind == "reflex" and not same and foreign(member)
+                    if not other and (not link or same or top and not self.firm(member, link)):
                         group.append(member)
                         continue
                     if not top and not root.sub:
@@ -136,7 +146,7 @@ class Rows:
                     self.placed[member] = link
                     self.apart[member] = f"= {root.form}"
                     roots.append(member)
-                    self.log["variant with a link of its own"] += 1
+                    self.log["variant with a link of its own" if link else "foreign word beside an inherited one"] += 1
 
     def lent(self, root: Entry, others: list[Entry]) -> Link:
         """The link that a main word without one takes from its variants, if they agree on the parent.
@@ -171,16 +181,21 @@ class Rows:
     # -------------------------------------------------------------------------------- tags
 
     def loans(self, entry: Entry) -> list[str]:
-        """``loanword loan:<Language>`` for a headword."""
+        """``loanword loan:<Language>`` for a headword.
+
+        A lender written down by hand counts before the article's own letters and bracket, also where the source word
+        itself is not in Jambu.  It does not count for a second form that the book marks as foreign by itself.
+        """
         root = entry if entry in self.apart else self.root(entry)
-        link = self.placed.get(root) or Link()
+        link, own = self.placed.get(root) or Link(), self.links.get(root)
         if link.kind == "reflex":
             return []
         if root.sub:
             return loan_tags(entry.record.letters, brackets(entry))
+        lender = link.lender if link else own.lender if own is not None else ""
+        if lender and (root is entry or not foreign(entry)):
+            return ["loanword"] if lender == "?" else ["loanword", f"loan:{lender}"]
         tags = loan_tags(root.record.letters, brackets(root)) or (loan_tags(entry.record.letters, brackets(entry)) if root is not entry else [])
-        if link.kind == "borrowed" and link.lender:
-            return ["loanword"] if link.lender == "?" else ["loanword", f"loan:{link.lender}"]
         if not tags and link.kind == "borrowed" and CDIAL.fullmatch(link.parent):
             tags = ["loanword", "loan:Sanskrit"]
         return tags
@@ -191,7 +206,9 @@ class Rows:
         row = Row(key, entry, word.profile, {name: "" for name in FIELDS})
         row.values |= {"Language_ID": LANGUAGE, "Form": word.form, "Source": locator(entry), "Entry_Key": key, **values}
         row.values["Etymology"] = evenly(row.values["Etymology"])
-        row.values["Notes"] = in_roman(evenly(row.values["Notes"]))
+        notes = in_roman(evenly(row.values["Notes"])).split("; ")
+        row.values["Notes"] = "; ".join(note for note in notes if note not in NOTE_TAGS)
+        row.values["Tags"] = " ".join([row.values["Tags"], *(NOTE_TAGS[note] for note in notes if note in NOTE_TAGS)]).strip()
         if row.values["Notes"].lower() == row.values["Gloss"].lower():      # "A form of Durgā" is the meaning of ćāmuṇḍā too
             row.values["Notes"] = ""
         self.rows.append(row)
@@ -260,9 +277,9 @@ class Rows:
             if not variant:
                 notes.append(f"= {entry.form}")
             kept = [t for t in entry.tags if t not in ("colloquial", "dialectal", "archaic", "poetic")]
-            foreign = [] if own.kind == "reflex" or hindi and not own else loans
+            lent = [] if own.kind == "reflex" or hindi and not own else loans
             row = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss, Native=scripts,
-                           Notes="; ".join(notes), Tags=" ".join(dict.fromkeys([*kept, *tags, *foreign])))
+                           Notes="; ".join(notes), Tags=" ".join(dict.fromkeys([*kept, *tags, *lent])))
             self.relate(row, own, target if variant else "")
             shown[form] = row
             self.log["second spelling, " + ("variant" if variant else "own link" if own else "no form of the same word")] += 1
