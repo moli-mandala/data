@@ -1,0 +1,67 @@
+# Where the Burushaski words belong
+
+Two reviewed tables say to which word of Berger's dictionary (1998) a word of the other Burushaski sources
+belongs, what Berger's own compounds and derived words are made of, and where his loanwords come from.
+`build_links.py` writes them into the etymology files of the seven sources
+(`data/other/forms/etymologies/`) and stops when a word no longer has the form or meaning that the table
+gives.
+
+    python3 data/other/forms/raw_data/burushaski_links_2026/build_links.py --install
+
+Berger comes first because he has the most words, marks the dialects and gives most of the remarks on
+origin. Until the end of 2026 a word such as *buá* ‘cow’ stood in Jambu once for each source, without a link
+between the five.
+
+## `words.tsv`: 5,416 words
+
+| Source | the same word | formed from one | compound or phrase |
+|---|---:|---:|---:|
+| Yoshioka 2012, Eastern Burushaski | 2,093 | 142 | 26 |
+| survey of northern Pakistan (Backstrom 1992) | 1,524 | 22 | 45 |
+| Zoller 2023, words compared with Indo-Aryan | 531 | 14 | 3 |
+| Hindu Kush lists (Liljegren) | 203 | 28 | 155 |
+| Linguistic Survey of India (Grierson) | 122 | 6 | 53 |
+| Bashir 2023, sources of Khowar words | 5 | – | – |
+| Berger himself | – | 305 | 139 |
+
+| Column | Content |
+|---|---|
+| Word | the word's own key, or its address where its source gives none (the survey of 1992) |
+| Dialect | the place or dialect, where the table needs it to tell two records apart |
+| Kind | `variant`: the same word; `derived`: a form or expression made from it; `component`: a compound or phrase, whose parts stand in order |
+| Berger, Berger_Form | keys and forms of `../berger_reading_2026/reading.csv`, joined by ` + ` |
+| Status, Note | `uncertain` has its reason in `Note` |
+
+**How it was made.** A program listed for each word the words of Berger's that are near it in form and
+meaning, and Claude chose among them line by line. Words from Yasin lead to the Yasin form that Berger
+cites, where he cites one. Yoshioka's headwords are bare roots, so they were compared without prefixes.
+A word has no line when Berger lacks it. Those are mostly recent loans from Urdu and English and names of
+places.
+
+**Berger's own words.** He analyses 365 words as *a + b* and derives some 180 more from one other word. A
+part that is a word of its own leads there; where he has homonyms, his small number in the second text
+layer of the scan decides (*haġurċáp* ‘gusset under the armpit’ is *haġúr* ‘horse’ with *sap* ‘hoof’ and not
+*sap* ‘feather grass’). Endings such as *-kuṣ* and parts that he marks with `?` or cannot name have no link:
+*lúgbar* ‘refusing’ leads only to *bar* ‘word’. Words that have a number of Turner's keep that and have no
+line. “Probably = X” and a question mark make a link uncertain; a bare “cf. X” or “belongs with X” makes none.
+
+Number phrases of the Hindu Kush lists and the Linguistic Survey (*wálti-áltar-tha* ‘400’) are phrases in this sense too.
+Before, each of them had been a “Proto-Burushaski” entry of its own.
+
+## `loans.tsv`: 205 words
+
+Berger names a foreign source for 1,115 of his words. The table has those that are not from Urdu or Hindi, and those
+whose Urdu word Platts's dictionary lacks. 186 lead to a source word, 35 of them to a word
+that Jambu had; the others have a record in `data/other/params/20270101-burushaski-loan-donors.csv`, with a
+meaning only where Berger gives one. 19 have none, and `Note` says why. 57 loans have no line because they
+are formed in Burushaski from another loan and lead to that (*laṅgaríkuṣ* ‘work of a cook’ to *laṅgarí* ‘cook’).
+
+- Where Berger writes “<” or “from”, that language is the source. A language that he only
+  compares is not: Shina and Khowar have many of these words too, and who had them first is often open.
+- Where he names a chain, the word leads to the last language that he names, such as Turkic for *śuqá*
+  ‘choga’ and not Shina, Khowar or Urdu, which he cites before it.
+
+The Urdu loans, 853 words, are decided too and wait until Platts's dictionary is in Jambu.
+
+Loans never lead to an entry of Turner's. Jambu keeps the relation between Burushaski and Indo-Aryan words
+as a comparison without direction (`burushaski_comparisons.py`).

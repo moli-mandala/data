@@ -118,7 +118,7 @@ wiktionary-piir-refresh:
 	$(MAKE) wiktionary-piir
 
 burushaski-cognates:
-	$(PY) burushaski_cognates.py
+	$(PY) data/other/forms/raw_data/berger_reading_2026/import_source.py --install
 
 dedr_params:
 	cd data/dedr && $(PY) get_params.py && cd ../..

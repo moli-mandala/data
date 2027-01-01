@@ -1,10 +1,8 @@
 """Build and apply conservative, form-less Proto-Burushaski comparative sets.
 
-The important distinction in this module is between a shared *meaning* and a
-shared lexeme.  A concept prompt is never sufficient on its own.  We accept
-only (a) dialect correspondences explicitly encoded by Berger or (b) forms
-from the same HKAT prompt which are phonologically similar.  Everything else
-belongs in a review file, not in the etymology graph.
+A shared meaning is not enough for a set.  The only evidence accepted here is a correspondence that
+Berger's dictionary itself prints: the Yasin form that he cites with a Hunza or Nager word.  The words
+of the other Burushaski sources hang on Berger's words (data/other/forms/raw_data/burushaski_links_2026/).
 
 The checked-in ``data/burushaski_cognates.csv`` is the auditable boundary.
 Its members are immutable source keys rather than generated Jambu form IDs.
@@ -12,6 +10,9 @@ During ``unify_cldf.py`` each accepted set becomes a Proto-Burushaski grouping
 entry and each cited source form becomes a reflex of it. The catalog proposes no
 form. An entry has one only where Aryaman accepted one of Jambu's own, from
 ``data/reconstructions/burushaski.csv`` (``reconstructions.load_burushaski_catalog``).
+
+The importer of Berger's dictionary writes the catalog, because it also keeps the names of the sets:
+``data/other/forms/raw_data/berger_reading_2026/import_source.py --install``.
 """
 
 from __future__ import annotations
@@ -30,9 +31,6 @@ ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / "data/burushaski_cognates.csv"
 BERGER = ROOT / "data/other/forms/20260726-berger-auto.csv"
 BERGER_HAND = ROOT / "data/other/forms/20220930-berger.csv"
-HKAT = ROOT / "data/other/forms/20260810-liljegren-hindukush.csv"
-YOSHIOKA = ROOT / "data/other/forms/20260726-yoshioka-eastern-burushaski.csv"
-SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
 
 FIELDS = [
     "Set_ID", "Proto_Form", "Gloss", "Evidence_Keys", "Method", "Status", "Notes"
@@ -149,120 +147,11 @@ def berger_sets(paths: Sequence[Path] = (BERGER, BERGER_HAND)) -> list[dict[str,
     return discover_berger_sets([row for row in rows if row.key in comparisons], comparisons)
 
 
-def _hkat_concept(row: SourceForm) -> str:
-    match = re.search(r"concept ([^\]]+)\]", row.source)
-    return match.group(1) if match else ""
-
-
 def primary_gloss(value: str) -> str:
     """A strict English first-sense key for cross-source dictionary matching."""
     value = re.sub(r"\([^)]*\)", "", value.casefold())
     value = re.split(r"[,;/]", value, maxsplit=1)[0]
     return re.sub(r"[^a-z]+", " ", value).strip()
-
-
-def discover_hkat_sets(rows: Sequence[SourceForm], threshold: float = 0.72) -> list[dict[str, str]]:
-    """Find cognates, not co-synonyms, in paired Hunza/Nagar elicitation data."""
-    by_concept: dict[str, dict[str, list[SourceForm]]] = defaultdict(lambda: defaultdict(list))
-    for row in rows:
-        if row.language in {"HKAT-bsk_h", "HKAT-bsk_n"}:
-            by_concept[_hkat_concept(row)][row.language].append(row)
-
-    out = []
-    for concept, lects in sorted(by_concept.items()):
-        hunza, nagar = lects["HKAT-bsk_h"], lects["HKAT-bsk_n"]
-        # Connected components of qualifying cross-lect pairs retain genuine
-        # within-prompt alternants without grouping an unrelated co-synonym.
-        links = [(h, n) for h in hunza for n in nagar if similarity(h.form, n.form) >= threshold]
-        seen: set[str] = set()
-        for h, n in sorted(links, key=lambda pair: (pair[0].key, pair[1].key)):
-            if h.key in seen or n.key in seen:
-                continue
-            members = [x for x in hunza + nagar if x.key in {h.key, n.key}]
-            seen.update(x.key for x in members)
-            out.append({
-                "Set_ID": _safe_set_id("hkat", concept + "-" + h.key.rsplit("-", 1)[-1]),
-                "Proto_Form": "",
-                "Gloss": h.gloss,
-                "Evidence_Keys": "|".join(x.key for x in members),
-                "Method": f"same-concept-form-similarity>={threshold:.2f}",
-                "Status": "accepted",
-                "Notes": BLANK_NOTE + "semantic identity plus phonological similarity establishes only set membership.",
-            })
-    return out
-
-
-def attach_yoshioka_evidence(
-    sets: list[dict[str, str]],
-    hkat_rows: Sequence[SourceForm],
-    yoshioka_rows: Sequence[SourceForm],
-    threshold: float = 0.72,
-) -> None:
-    """Attach Eastern Burushaski only when both first sense and form support cognacy.
-
-    Loan-tagged Yoshioka entries are excluded from inherited proto sets. If an
-    entry could fit several HKAT sets, only its best phonological match wins.
-    """
-    hkat_by_key = {row.key: row for row in hkat_rows}
-    candidates: dict[str, list[tuple[float, str]]] = defaultdict(list)
-    by_set = {row["Set_ID"]: row for row in sets}
-    for item in sets:
-        if not item["Method"].startswith("same-concept-form-similarity"):
-            continue
-        members = [hkat_by_key[key] for key in item["Evidence_Keys"].split("|")]
-        gloss = primary_gloss(item["Gloss"])
-        for eastern in yoshioka_rows:
-            if "loanword" in eastern.tags.split() or primary_gloss(eastern.gloss) != gloss:
-                continue
-            score = max(similarity(eastern.form, member.form) for member in members)
-            if score >= threshold:
-                candidates[eastern.key].append((score, item["Set_ID"]))
-
-    yoshioka_by_key = {row.key: row for row in yoshioka_rows}
-    for key, choices in sorted(candidates.items()):
-        _score, set_id = max(choices, key=lambda choice: (choice[0], choice[1]))
-        item = by_set[set_id]
-        item["Evidence_Keys"] += "|" + key
-        suffix = "+english-gloss-and-form-match"
-        if suffix not in item["Method"]:
-            item["Method"] += suffix
-            item["Notes"] += " Eastern Burushaski evidence matched independently by first sense and form."
-
-
-def generate_catalog(
-    berger_paths: Sequence[Path] = (BERGER, BERGER_HAND),
-    hkat_path: Path = HKAT,
-    yoshioka_path: Path = YOSHIOKA,
-    source_keys_path: Path | None = SOURCE_KEYS,
-) -> list[dict[str, str]]:
-    available = None
-    if source_keys_path and source_keys_path.exists():
-        with source_keys_path.open(encoding="utf-8", newline="") as stream:
-            available = {row["Source_Key"] for row in csv.DictReader(stream)}
-    hkat = [
-        row for row in read_rich_rows(hkat_path)
-        if available is None or row.key in available
-    ]
-    yoshioka = [
-        row for row in read_rich_rows(yoshioka_path)
-        if available is None or row.key in available
-    ]
-    hkat_sets = discover_hkat_sets(hkat)
-    attach_yoshioka_evidence(hkat_sets, hkat, yoshioka)
-    # make_cldf's cross-source deduper can subsume an HKAT or Yoshioka record into an older
-    # identical spelling. Such a source key is intentionally absent from the graph sidecar and
-    # therefore cannot be cited as independent evidence. Berger's rows are never subsumed (his
-    # file keeps one row for each entry key), so his new words need not wait for a rebuild.
-    if available is not None:
-        hkat_sets = [
-            row for row in hkat_sets
-            if all(key in available for key in row["Evidence_Keys"].split("|"))
-        ]
-    sets = berger_sets(berger_paths) + hkat_sets
-    ids = [row["Set_ID"] for row in sets]
-    if len(ids) != len(set(ids)):
-        raise ValueError("duplicate Proto-Burushaski set IDs")
-    return sorted(sets, key=lambda row: row["Set_ID"])
 
 
 def write_catalog(rows: Iterable[dict[str, str]], path: Path = CATALOG) -> None:
@@ -341,9 +230,3 @@ def derivations(
         [(entry_of[word], entry_of[base]) for word, base in derived if base in entry_of],
         {word for word, _ in derived},
     )
-
-
-if __name__ == "__main__":
-    rows = generate_catalog()
-    write_catalog(rows)
-    print(f"wrote {len(rows)} accepted Proto-Burushaski comparative sets to {CATALOG}")

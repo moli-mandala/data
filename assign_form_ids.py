@@ -523,8 +523,9 @@ def rewrite_graph_file(path: Path, columns: tuple[str, ...], mapping: dict[str, 
 
 ACCEPTED = overlay.ACCEPTED
 REJECTED = {"rejected", "no"}
-# Kinds of link that only name another attested word: the word that was lent, or the main word.
-NAMES_A_WORD = {"borrowed", "variant"}
+# Kinds of link that only name another attested word: the word that was lent, the main word of a
+# variant, the base of a derivative, a part of a compound.
+NAMES_A_WORD = {"borrowed", "variant", "derived", "component"}
 
 
 # A dictionary sub-entry is identified as ``<entry>-<n>`` (CDIAL 103-2 under
@@ -581,9 +582,10 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
         and a.get("Rank", "1") == "1"
         and a.get("Kind") in {"reflex", "borrowed", "derived", "component"}
     ]
-    # A loan only names the word that was lent, and a variant only its main word. Neither needs an
-    # origin of its own to stand there, and importers link such words the same way
-    # (Borrowed_From_Key, Variant_Of_Key). One that has a row here must be settled first.
+    # A loan only names the word that was lent, a variant its main word, a derivative its base, a
+    # compound its parts. None of these needs an origin of its own to stand there, and importers link
+    # such words the same way (Borrowed_From_Key, Variant_Of_Key, Derivation_Parent_Keys). One that
+    # has a row here must be settled first. Only a reflex leads to an entry or a word with an origin.
     settled = by_id.keys() - {child for child, _, _ in pending}
     parents = defaultdict(set)
     for child, parent, kind in pending:
