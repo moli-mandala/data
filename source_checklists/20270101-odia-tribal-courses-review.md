@@ -70,7 +70,19 @@ The ten courses in Munda languages (4,324 rows) have no links, as in the diction
 
 ## Build and tests
 
-To be filled in.
+A complete trial build (`make all`, 1 January 2027) of main's tables with the twenty dictionaries and these courses ended without an error
+and with an empty `errors.txt`. Row by row against a build of the same state without the courses:
+
+- `forms.csv` has 8,929 rows more, all of them words of the courses. No older row is gone. 270 older rows changed, and all 270 belong to
+  the twenty dictionaries: 242 have the clearer English wording that was written after the earlier build, and 28 have gained an origin.
+- `edges.csv` has the 3,002 links of this package and the 34 corrected links of the dictionaries, and lost only the six that they replace.
+- 33 older words whose wording is unchanged stand under another concept than before, each of them for the better: 26 words for 'cold'
+  went from the illness back to COLD, five words for the weapon to BOW, and two to FALL and SPRING (OF WATER).
+- The concept of each of the courses' 365 meanings was read. None landed under a wrong one; trees, months and pronouns such as
+  "I myself" have none.
+
+On the built tables the tests of the courses, the dictionaries, the sound profiles, the dialects, the coordinates, the checklists, the
+ambiguous English words and the Dravidian loans pass (118 tests). The whole suite is run on the state that is merged.
 
 ## Not done here
 
