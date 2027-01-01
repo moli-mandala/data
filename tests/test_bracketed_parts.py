@@ -40,7 +40,15 @@ def test_the_bangladesh_surveys_ask_for_it():
     }
     assert set(meta.keys_where("forms", "bracketed_parts", "words")) == {
         "kim-ahmad-kim-sangma2011kochbd", "kim-kim-sangma2012garo",
+        "census2016westbengal",
     }
+
+
+@pytest.mark.parametrize("cell, word", [("kOr(a)", "kOr-a"), ("kha(oa)", "kha-oa"), ("pala(no)", "pala-no")])
+def test_the_bengali_verbal_noun_of_the_census_keeps_its_ending(cell, word):
+    with (FORMS / "20260911-more-west-bengal.csv").open(encoding="utf-8", newline="") as handle:
+        assert cell in {row[2] for row in csv.reader(handle)}
+    assert without_brackets(cell, "words") == word
 
 
 @pytest.mark.parametrize("name", ["20260826-sil-tripura", "20260828-sil-kuki-chin-bangladesh"])

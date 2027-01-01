@@ -1791,10 +1791,13 @@ are retained. The Census tables contain published gloss inconsistencies and some
 unresolved word-wrap boundaries; affected records are explicitly review-flagged.
 See `source_checklists/20260911-census-nepal-review.md` for scope and validation.
 
-Since 1 January 2027 `raw_data/census_displaced.csv` names 806 cells of these two groups whose words stand on the line
-of another meaning, each with the meaning that it belongs to, read beside the other columns: the Himachal Pradesh lists
-of Bhateali, Bilaspuri and Gaddi run one to three lines late or early in their second half, and the Paniya words of Tamil
-Nadu follow the English alphabet where the table does not. These words keep a note of the meaning printed on their line.
+Since 1 January 2027 `raw_data/census_displaced.csv` names 1,109 cells of eight volumes of this group and the next whose
+words stand on the line of another meaning, each with the meaning that it belongs to, read beside the other columns and
+the other words of its own column. The Himachal Pradesh lists of Bhateali, Bilaspuri and Gaddi run one to three lines late
+or early in their second half, and the Paniya words of Tamil Nadu follow the English alphabet where the table does not. The
+questionnaire exists in two versions: Awadhi, Khariboli, Pratapgarhi and Rathodi in Uttar Pradesh and Maliyad in Tamil Nadu
+answer the older one where the table prints the later ("to vomit" under "visit"). And single questions were misheard
+("weep" for "wipe"). These words keep a note of the meaning printed on their line.
 
 ### Additional Census and Nepal surveys (2026-09-11)
 

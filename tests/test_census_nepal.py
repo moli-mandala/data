@@ -70,11 +70,13 @@ def test_compiled_rows_and_graph():
     assert r['Form'] and r['Original'] and '�' not in r['Form'];ids.add(r['ID']);compiled.append(r)
     # Later reviewed etymology sidecars may link any census source.
     # Exact accepted-edge reconciliation below retains the no-unreviewed-link gate.
+ from compiled import joined_words
  from reviewed_graph_policy import assert_reviewed_source_graph
  assert_reviewed_source_graph(compiled)
  # The census surveys assert no etymologies; edges on their forms may only come from the reviewed per-source sidecar (the 2026-09 joint SIL review linked Tharu cells).
  import sys;sys.path.insert(0,str(ROOT));from etymology_assignments import read_assignments
- reviewed={r['Form_ID'] for r in read_assignments()}
+ # "House" and "hand" are asked twice; the tables may still have both answers of a village, which are one word now.
+ reviewed={r['Form_ID'] for r in read_assignments()}|joined_words(compiled)
  with (ROOT/'cldf/edges.csv').open() as f:assert not any(r['Child_ID'] in new_ids and r['Child_ID'] not in reviewed for r in csv.DictReader(f))
 
 @pytest.mark.skipif(not (m.RAW/'TharuWordlistComparison.xlsx').exists(),

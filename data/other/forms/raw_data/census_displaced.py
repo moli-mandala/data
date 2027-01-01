@@ -8,10 +8,16 @@ another order than the printed table, or one line more or less, the words were c
   244 prints "blind" for "bind" in all columns.
 * Tamil Nadu: the Paniya words follow the English alphabet within each group of meanings, and the table does not. "Star" has
   kallu 'stone', and "spine" has paḷḷə 'belly', because "stomach" is no meaning of the table.
+* The questionnaire exists in two versions, and the volumes print the later one. Awadhi, Khariboli, Pratapgarhi, Rathodi, Malham
+  and Urtia in Uttar Pradesh and Maliyad and a few others in Tamil Nadu answer the older one at some 45 places: "to vomit" is printed
+  as "visit", "fly" as "hen", "island" as "pond". In Uttar Pradesh the printed English is wrong for most columns at the items "tall"
+  (the answers mean 'guest'), "hide" ('lie down'), "some" ('empty') and "smooth" ('kind').
+* In all volumes single questions were misheard: "weep" for "wipe", "aunt" for "ant", "hat" for "hot", "house" for "louse", "widow"
+  for "window", "lean" for "clean", "say", "see" and "sew" for "saw".
 
 ``census_displaced.csv`` has a line for each such cell: its key, its text, the meaning printed on its line, and the meaning that it
-belongs to, read beside the other columns; two meanings divided by " | " are those of two words in one cell. The words keep a note of
-the printed meaning.
+belongs to, read beside the other columns of its table and the other words of its own column; meanings divided by " | " are those of
+several words in one cell. A word with another meaning than the printed one keeps a note of that.
 """
 
 from __future__ import annotations
@@ -49,4 +55,4 @@ def place(cell: str, text: str, printed: str, words: int) -> list[tuple[str, str
     meant = row["Meaning"].split(" | ")
     if len(meant) not in (1, words):
         raise ValueError(f"{cell}: {len(meant)} meanings for {words} words")
-    return [(meaning, NOTE.format(printed)) for meaning in (meant * words)[:words]]
+    return [(meaning, NOTE.format(printed) if meaning != printed else "") for meaning in (meant * words)[:words]]

@@ -10,6 +10,10 @@ sys.path.append(str(FORMS / "raw_data"))
 import census_displaced  # noqa: E402
 
 
+LISTS = {"more-himachal", "more-jharkhand", "more-rajasthan", "more-west-bengal",
+         "tamil-nadu", "uttar-pradesh", "bihar", "sikkim2"}
+
+
 def rows(name):
     with (FORMS / f"{name}.csv").open(encoding="utf-8", newline="") as handle:
         return list(csv.reader(handle))
@@ -17,16 +21,20 @@ def rows(name):
 
 def test_every_displaced_cell_has_its_own_meaning_in_the_lists():
     found, noted = {}, set()
-    for row in rows("20260911-more-himachal") + rows("20260911-census-tamil-nadu"):
-        cell = row[10].rsplit(":v", 1)[0]
-        found.setdefault(cell, []).append(row)
-        if "Printed under the meaning “" in row[6]:
-            noted.add(cell)
+    for name in LISTS:
+        for row in rows(f"20260911-{name if name.startswith('more') else 'census-' + name}"):
+            cell = row[10].rsplit(":v", 1)[0]
+            found.setdefault(cell, []).append(row)
+            if "Printed under the meaning “" in row[6]:
+                noted.add(cell)
+    assert {cell.split(":")[0] for cell in census_displaced.DISPLACED} == LISTS
     assert noted == census_displaced.DISPLACED.keys()
     for cell, line in census_displaced.DISPLACED.items():
         meant = line["Meaning"].split(" | ")
         assert [row[3] for row in found[cell]] in (meant, meant * len(found[cell])), cell
-        assert all(row[6].endswith(census_displaced.NOTE.format(line["Printed"])) for row in found[cell])
+        # of two words in a cell one can have the meaning that is printed on the line
+        note = census_displaced.NOTE.format(line["Printed"])
+        assert all(row[6].endswith(note) == (row[3] != line["Printed"]) for row in found[cell]), cell
 
 
 def test_the_moved_columns_count_like_their_neighbours():
@@ -43,8 +51,17 @@ def test_the_moved_columns_count_like_their_neighbours():
         "kombu", "kutire", "ʃiŋɡa:m", "be:n", "kura:ŋɡu", "bakki ku:ɖu", "majilu", "kallu", "paɭɭə"]
 
 
+def test_columns_that_answer_the_older_questionnaire():
+    words = {}
+    for row in rows("20260911-census-uttar-pradesh"):
+        words.setdefault(row[10].split(":", 1)[1].rsplit(":c", 1)[0], {}).setdefault(row[3], set()).add(row[2])
+    assert words["i13"]["island"] == {"di:p", "dwip", "tapu"} and "pokʰəɾ" in words["i13"]["pond"]
+    assert words["i75"]["fly"] == {"macʰi", "mɑcʰi", "məkkʰi"} and "mʊɾɡi" in words["i75"]["hen"]
+    assert words["i306"]["vomit"] == {"ulʈi", "ulʈi:", "uliʈi hona"} and "mɪlnɑ" in words["i306"]["visit"]
+
+
 def test_a_changed_cell_stops_the_import():
-    cell, line = next(iter(census_displaced.DISPLACED.items()))
+    cell, line = next((cell, line) for cell, line in census_displaced.DISPLACED.items() if " | " not in line["Meaning"])
     assert census_displaced.place("more-himachal:p1:i1:c1:y1.00", "x", "air", 1) is None
     assert census_displaced.place(cell, line["Text"], line["Printed"], 1) == [
         (line["Meaning"], census_displaced.NOTE.format(line["Printed"]))]
