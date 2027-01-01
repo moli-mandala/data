@@ -1,0 +1,389 @@
+"""The sources on the languages of Sindh and Kutch installed since 2026-12-31: rebuilds, registration, origins, readings.
+
+One file for the batch, because its importers share ``raw_data/sindh_batch_2026/sindh_sources.py``.
+Nothing here needs rebuilt tables.
+"""
+import csv
+import importlib.util
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter
+from functools import cache
+from pathlib import Path
+
+import pytest
+from segments.tokenizer import Tokenizer
+
+import tags
+from source_meta import SourceMeta
+
+ROOT = Path(__file__).resolve().parents[1]
+FORMS = ROOT / "data/other/forms"
+RAW = FORMS / "raw_data"
+
+# Package -> (file, records in the source, installed rows, inherited words, loans).
+PACKAGES = {
+    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1835, 227),
+    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 809, 86),
+    "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 163, 8),
+    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 66, 14),
+    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 256, 169),
+    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1589, 872),
+    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 979, 273),
+    "jahdhami_oman_2017": ("20261231-jahdhami-oman", 100, 34, 10, 13),
+    "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 98, 2),
+    "ial_swadesh_2026": ("20270101-ial-swadesh", 2484, 2820, 2045, 399),
+}
+STEMS = [stem for stem, *_ in PACKAGES.values()]
+NEW_LANGUAGES = {"lasi", "memoni", "kachi_koli", "parkari_koli", "vaghri", "od", "jatki_sindh", "aer"}
+
+
+def load(path):
+    name = "_".join(path.relative_to(RAW).with_suffix("").parts)
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@cache
+def rows(stem):
+    with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
+        return list(csv.reader(stream))
+
+
+@cache
+def installed():
+    return {row[10]: row for stem in STEMS for row in rows(stem)}
+
+
+def entry(key):
+    return installed()[key]
+
+
+def table(path):
+    with (ROOT / path).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def links(package):
+    return table(RAW / package / "links.csv")
+
+
+@cache
+def entries_of_turner():
+    """Number in the Comparative Dictionary -> headword."""
+    with (ROOT / "data/cdial/params.csv").open(encoding="utf-8", newline="") as stream:
+        return {row[0]: row[1] for row in csv.reader(stream)}
+
+
+@cache
+def settings(stem):
+    return SourceMeta([FORMS / f"{stem}.yaml"])
+
+
+@cache
+def profile(name):
+    return Tokenizer(str(ROOT / f"conversion/{name}.txt"))
+
+
+def house(row, stem):
+    """The form in Jambu's letters, as make_cldf.py writes it."""
+    rule = settings(stem).transcription_rule(row[7].split("[")[0], f"{stem}.csv", row[0])
+    printed = row[5] if rule.get("input") == "phonemic" and row[5] else row[2]
+    if not rule.get("preserve_hyphens"):
+        printed = printed.strip("-")
+    form = profile(rule["profile"])(unicodedata.normalize("NFC", printed), column="IPA")
+    return unicodedata.normalize("NFC", form.replace(" ", "").replace("#", " "))
+
+
+@pytest.mark.parametrize("package", PACKAGES)
+def test_importer_rebuilds_the_installed_files(package, monkeypatch):
+    importer = load(RAW / package / "import_source.py")
+    shared = sys.modules["sindh_sources"]
+    built = []
+
+    def compare(stem, here, name, new, audit, *, install, **options):
+        summary = shared.finish(stem, here, name, new, audit, install=False, **options)
+        assert new == rows(stem)
+        assert [{k: v for k, v in item.items() if k[0] != "_"} for item in audit] == shared.read_jsonl(
+            here / f"{name}-audit.jsonl")
+        assert summary == json.loads((here / f"{name}-manifest.json").read_text(encoding="utf-8"))
+        assert shared.sample(new, audit, options["seed"]) == json.loads(
+            (here / f"{name}-sample.json").read_text(encoding="utf-8"))
+        built.append((stem, *(summary[name] for name in ("source_records", "installed_rows", "inherited", "borrowed"))))
+        return summary
+
+    monkeypatch.setattr(importer, "finish", compare)
+    monkeypatch.setattr(sys, "argv", ["import_source.py"])
+    importer.main()
+    assert built == [PACKAGES[package]]
+
+
+@pytest.mark.parametrize("stem", STEMS)
+def test_rows_use_registered_languages_dialects_tags_and_references(stem):
+    languages = {item["ID"] for item in table("cldf/languages.csv")}
+    dialects = {item["Tag"]: item["Language_ID"] for item in table("cldf/dialects.csv")}
+    bibliography = (ROOT / "cldf/sources.bib").read_text(encoding="utf-8")
+    allowed = tags.GRAMMATICAL_TAGS | tags.GENDER_TAGS | {"loanword", "uncertain"}
+    keys = {row[10] for row in rows(stem)}
+    cited = {citation.split("[")[0] for row in rows(stem) for citation in row[7].split(";")}
+    assert len(keys) == len(rows(stem)) and {len(row) for row in rows(stem)} == {15}
+    # Two citation keys belong to older files of Jambu, which have their settings.
+    assert cited == set(settings(stem).sources) or cited in ({"grierson1922lsi11"}, {"zadjali"})
+    assert all(re.search(rf"^@\w+\{{{re.escape(key)},$", bibliography, re.M) for key in cited)
+    for row in rows(stem):
+        assert row[0] in languages and row[2] and row[3]
+        assert all(re.fullmatch(r"[\w-]+\[[^\[\]]+\]", citation) for citation in row[7].split(";")), row[7]
+        assert {parent for parent in [row[11], *row[13].split("|")] if parent} <= keys
+        for tag in row[14].split():
+            if tag.startswith("dialect:"):
+                assert dialects[tag] == row[0]
+            else:
+                assert tag in allowed or tag.startswith("loan:"), tag
+
+
+@pytest.mark.parametrize("stem", STEMS)
+def test_text_has_no_open_brackets_or_editors_marks(stem):
+    for row in rows(stem):
+        for text in (row[3], row[6], row[9]):
+            for opening, closing in ("()", "[]", "“”"):
+                assert text.count(opening) == text.count(closing), (row[10], text)
+            assert not re.search(r"\?\?|``|''|\\|_|[<>^{}|]|^[,;.) ]|[,;(]$", text), (row[10], text)
+
+
+@pytest.mark.parametrize("stem", STEMS)
+def test_a_word_that_a_source_lists_twice_is_one_row(stem):
+    seen = Counter((row[0], *row[2:6], frozenset(tag for tag in row[14].split() if tag.startswith("dialect:")))
+                   for row in rows(stem))
+    assert not [word for word, times in seen.items() if times > 1]
+
+
+@pytest.mark.parametrize("stem", STEMS)
+def test_the_profiles_know_every_letter(stem):
+    for row in rows(stem):
+        form = house(row, stem)
+        assert form and "\ufffd" not in form, (row[10], row[2], form)
+        assert not re.search("[ʌɪʊəʈɖɳɽɭʃʒɗ]h|[ʌɪʊəʈɖɳɽɭʃʒ:]", form), (row[10], row[2], form)
+
+
+def test_readings_in_jambus_letters():
+    def read(package, key):
+        return house(entry(key), PACKAGES[package][0])
+
+    # Survey: ʌ ɪ ʊ are short and a i u long. The short vowels at the end of Sindhi words stay raised.
+    assert read("grainger_sind_1980", "grainger1980sind:1:2") == "akʰⁱ"
+    assert read("grainger_sind_1980", "grainger1980sind:79:19") == "kerī"
+    # Linguistic Survey: gg is an implosive in Sindhi, and tt an ordinary double consonant in Khetrani.
+    assert read("grierson_sindhi_1919", "grierson1919lsi8:lari:46") == "ɠīṭī"
+    assert read("grierson_sindhi_1919", "grierson1919lsi8:khetrani:15") == "puttā"
+    assert read("grierson_odki_1922", "grierson1922lsi11:list:85:odki") == "dʰōṛ"
+    # The theses on Kachchhi write ə for short and a for long a.
+    assert read("neela_halai_1977", "neela1977halai:312:1") == "akasmāt"
+    assert read("rohra_kachi_1966", "rohra1966kachi:337:2") == "aīyā̃"
+    # Jatki: š is ś, δ is ð, and ɗ is the retroflex implosive that Sindhi writes ڏ.
+    assert read("baloch_jatki_1990", "baloch1990sindhi:15") == "śāṛō"
+
+
+def test_origins_are_entries_or_lenders():
+    turner, known = entries_of_turner(), sys.modules["sindh_sources"].addresses()
+    lenders = Counter()
+    for package, (stem, _, _, inherited, borrowed) in PACKAGES.items():
+        listed = links(package)
+        assert len({link["Entry_Key"] for link in listed}) == len(listed) == inherited + borrowed
+        origin = {link["Entry_Key"]: link for link in listed}
+        # Nothing else has an origin. A second form takes that of its main form and has no line.
+        assert {row[10] for row in rows(stem) if row[1] or "loanword" in row[14].split()} == set(origin)
+        for key, link in origin.items():
+            row, lender = entry(key), link["Borrowed_From"]
+            named = row[14].split()
+            assert not row[11] and ("uncertain" in named or not (lender or link["Parameter_ID"]).endswith("?"))
+            if lender:
+                assert not row[1] and link["Why_Borrowed"] and row[9].endswith(link["Why_Borrowed"])
+                assert {"loanword", f"loan:{lender.removesuffix('?')}"} <= set(named)
+                assert row[12] in ("", f"id:{link['Parameter_ID']}")
+                lenders[lender.removesuffix("?")] += 1
+            else:
+                number = link["Parameter_ID"].removesuffix("?")
+                assert row[1] == number and not row[12] and "loanword" not in named and link["Same_Word"]
+                if row[0] == "Brahui":  # a Dravidian language
+                    assert re.fullmatch(r"d\d+", number)
+                elif row[0] == "Bal":  # an Iranian one
+                    assert number.startswith("cheung-ediv-")
+                else:  # e54 and the like are Indo-Aryan words that Turner lacks and Jambu has as entries
+                    assert number.split("-")[0] in turner or re.fullmatch(r"e\d+", number) and number in known
+    assert set(lenders) == {"Arabic", "Balochi", "English", "Gujarati", "Hindi", "Indo-Aryan", "Marathi", "Marwari",
+                            "Munda", "Persian", "Portuguese", "Sanskrit", "Sindhi"}
+
+
+def test_learned_sanskrit_words_name_their_source_word():
+    """A word learned from Sanskrit hangs on the entry of its source word: sūryōdaya on sūra, paradēśa on paradēśa."""
+    def bare(word):  # without the accents, which make ś an s as well
+        return re.sub("[\u0300\u0301]", "", unicodedata.normalize("NFD", word)).strip("*-, ").lower()
+
+    heads = {number: bare(word) for number, word in entries_of_turner().items()}
+    learned = {key: row for key, row in installed().items() if "loan:Sanskrit" in row[14].split() and row[12]}
+    assert len(learned) > 350
+    # dānapuṇya 'charity' is the one compound that hangs on its second member.
+    assert learned.pop("neela1977halai:371:7")[2] == "danpun"
+    for row in learned.values():
+        source = bare(re.search(r"learned word from Sanskrit ([^ :;]+)", row[9])[1])
+        assert source[:2] == heads[row[12].removeprefix("id:")][:2], row
+
+
+def test_gujarati_words_in_kachchhi_are_loans():
+    """Kachchhi and Sindhi have r or ṛ for an old l between vowels, so ḷ shows a word from Gujarati."""
+    halai = [row for row in rows("20261231-neela-halai") if "ḷ" in row[2]]
+    inherited = {row[10].split(":", 1)[1] for row in halai if row[1]}
+    # 'half', 'small' and, marked uncertain, 'trunk' have it for ḍ or ṛ.
+    assert len(halai) > 90 and inherited == {"315:7", "375:6", "369:21"}
+    hair = entry("neela1977halai:418:24:2")
+    assert hair[2:4] == ["waḷ", "hair"] and {"loanword", "loan:Gujarati"} <= set(hair[14].split())
+    assert hair[9].endswith("Gujarati vāḷ: has ḷ, where Kachchhi has r or ṛ in inherited words")
+    assert entry("rohra1966kachi:405:22")[1] == "11572"  # var 'hair', the Kachchhi word
+
+
+def test_the_survey_of_1980():
+    survey = [row for row in rows("20261231-grainger-sind")]
+    assert {row[0] for row in survey} == {
+        "S", "srk", "thar", "Marw", "G", "kachi_koli", "parkari_koli", "WK", "od", "bagri_fatehabad", "vaghri", "Sansi",
+        "Bal", "Brahui"}
+    # A word that several places share is one row with all their dialects.
+    eye = entry("grainger1980sind:1:2")
+    assert eye[1:4] == ["43", "ʌkhᶦ", "eye"] and eye[14].count("dialect:S:") == 2
+    # Item 56 is headed "sand" like item 55, but every answer is a word for stone.
+    stones = [row for row in survey if row[10].split(":")[1] == "56"]
+    assert len(stones) > 15 and {row[3] for row in stones} == {"stone"}
+    assert {row[3] for row in survey if row[10].split(":")[1] == "55"} == {"sand"}
+    # Verbs were asked as "he takes"; the row has the verb alone, its note the whole answer.
+    take = entry("grainger1980sind:107:16")
+    assert take[1:4] == ["4236-3", "gehe", "to take"] and take[6] == "Asked as “he takes”: “o gehe pɪla” (Shikarpur)."
+    assert entry("grainger1980sind:1:22")[1] == "d1159"  # Brahui xan 'eye'
+
+
+def test_a_word_stands_under_the_same_section_in_every_list():
+    """Turner's entries have sections, one for each form of a word; all modern words for 'star' are in 5798-4."""
+    for meaning, section in (("star", "5798-4"), ("four", "4655-2"), ("one", "2462-2")):
+        entries = {row[1] for row in installed().values() if row[3] == meaning and row[1][:1].isdigit()}
+        assert entries == {section}, meaning
+
+
+def test_keri_mango_may_come_from_munda():
+    """As Jambu explains the word in other languages: Munda first, the caper bush (Turner 2805) second."""
+    mango = entry("grainger1980sind:79:19")
+    assert mango[0:4] == ["vaghri", "", "keri", "mango"]
+    assert mango[14].split()[-3:] == ["loanword", "loan:Munda", "uncertain"] and "Turner 2805 karīra" in mango[9]
+
+
+def test_the_linguistic_survey_adds_what_jambu_did_not_have():
+    audit = sys.modules["sindh_sources"].read_jsonl(RAW / "grierson_sindhi_1919/grierson-sindhi-audit.jsonl")
+    had = [item for item in audit if item["status"].startswith("in Jambu from")]
+    assert len(had) == 439  # the standard column, which the comparative vocabulary of 1928 repeats
+    assert {item["record"].rsplit(":", 1)[1] for item in had} <= {"standard", "lari", "kachchhi"}
+    assert entry("grierson1919lsi8:list:1:lasi")[:4] == ["lasi", "2462-2", "hēkṛō", "one"]
+    # Lari is a dialect of Sindhi, Lasi a language beside it.
+    assert all("dialect:S:la:Lari" in row[14] for key, row in installed().items() if key.startswith("grierson1919lsi8:lari:"))
+    # Odki dhū 'daughter' and ēk 'one' stand with Turner's words, and its stop is no implosive.
+    assert [entry(f"grierson1922lsi11:list:{item}:odki")[1:3] for item in (1, 56, 85)] == [
+        ["2462-2", "ēk"], ["6481", "dhū"], ["6766", "dhōṛ"]]
+
+
+def test_khetrani_words_stand_where_turner_put_them():
+    """Turner took his Khetrani words from the list in the Survey, so their entries are known."""
+    def bare(word):
+        return re.sub("[^a-z]", "", unicodedata.normalize("NFD", word.lower()))
+
+    def words(meaning):
+        return set(re.findall("[a-z]+", meaning.lower())) - {"to", "a", "the", "of", "be", "or", "in", "is"}
+
+    with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as stream:
+        turner = [(bare(row[2]), words(row[3]), row[1]) for row in csv.reader(stream) if row[0] == "khet"]
+    compared = 0
+    for key, row in installed().items():
+        if key.startswith("grierson1919lsi8:khetrani:") and not row[11]:
+            same = {number for form, meaning, number in turner if form == bare(row[2]) and meaning & words(row[3])}
+            if same:
+                compared += 1
+                assert row[1].split("-")[0] in same, (row, same)
+    assert compared == 60
+
+
+def test_the_theses_on_kachchhi():
+    audit = sys.modules["sindh_sources"].read_jsonl
+    halai = Counter(item["status"] for item in audit(RAW / "neela_halai_1977/neela-halai-audit.jsonl"))
+    assert halai == {"ingested": 2756, "not installed: the stem of an infinitive in the list": 388,
+                     "not installed: a proper name": 8}
+    # One printed entry with two words: poṛo 'lump of clay' and poṛo 'broad'.
+    clay, broad = entry("neela1977halai:387:3"), entry("neela1977halai:387:3:2")
+    assert (clay[2], clay[3], broad[2], broad[3], broad[1]) == ("poṛo", "lump of clay", "poṛo", "broad, wide", "8361")
+    # Turner has gharḍo 'old' only in his Addenda.
+    assert entry("neela1977halai:342:9")[1:4] == ["4347a", "ghəḍpəṇ", "old age"]
+    assert {row[0] for stem in ("20261231-neela-halai", "20261231-rohra-kachi") for row in rows(stem)} == {"kcch"}
+
+
+def test_zadjali_is_complete_now():
+    """The article has a list of 100 words; Jambu's old file has 65 rows from it and stays as it is."""
+    typed = sys.modules["sindh_sources"].tabbed(RAW / "jahdhami_oman_2017/words.tsv")
+    assert [item["Number"] for item in typed] == [str(number) for number in range(1, 101)]
+    added = {row[10].split(":")[1] for row in rows("20261231-jahdhami-oman")}
+    assert added == {item["Number"] for item in typed if not item["Older_Row"]} and len(added) == 34
+    # The word that links Zadjali with Kholosi: old j is d in 'tongue'.
+    assert entry("zadjali:44")[:4] == ["Zadj", "5228", "dim", "tongue"]
+
+
+def test_jatki_of_sindh():
+    jatki = rows("20261231-baloch-jatki")
+    assert Counter(row[0] for row in jatki) == {"jatki_sindh": 122, "S": 8, "thar": 1}
+    # An old s between vowels is z or δ, where Sindhi has h.
+    meat = entry("baloch1990sindhi:30")
+    assert (meat[1], meat[2], meat[3], meat[4]) == ("9982", "māz", "meat", "ماز")
+    assert [row[1] for row in jatki if row[2] == "ɗaz"] == ["6227"]
+    assert [row[1] for row in jatki if row[2] == "vīz"] == ["11616"]
+    # ک is kh and ڪ is k, as in Sindhi.
+    assert [(row[2], row[3]) for row in jatki if row[4] in ("کاڙو", "ڪِيني")] == [("kʰāṛō", "what?"), ("kīnē", "whither?")]
+
+
+def test_the_word_list_of_the_ial_trust():
+    words = rows("20270101-ial-swadesh")
+    assert Counter(row[10].split(":")[1] for row in words) == {
+        "balochi": 219, "punjabi": 252, "saraiki": 234, "marwari-n": 270, "sindhi": 232, "dhatki": 288,
+        "kachi-koli": 247, "marwari-s": 256, "odki": 245, "parkari-koli": 251, "tharadari-koli": 233, "aer": 93}
+
+    def read(key):
+        return house(entry(f"ial2026swadesh:{key}"), "20270101-ial-swadesh")
+
+    # ə ɪ ʊ are the short vowels and ɑ i u the long ones. In letters an unwritten short vowel is read a.
+    assert [read(f"{name}:154") for name in ("marwari-n", "kachi-koli")] == ["samundar", "samū̃ɗar"]
+    # Verbs of Aer stand in sentences like "he is eating"; the row has the participle.
+    eat = entry("ial2026swadesh:aer:093")
+    assert eat[1:4] == ["3865", "kʰɑto", "to eat"] and eat[6] == "The list has a sentence, “u kʰɑt̪o hoɛ”."
+    # Two answers of Parkari stand in the column of Dhatki.
+    assert entry("ial2026swadesh:parkari-koli:123")[3] == "to tell a lie"
+    assert not {"ial2026swadesh:dhatki:123", "ial2026swadesh:dhatki:130"} & set(installed())
+    # The letters and the phonetic spelling of one cell can hold two words.
+    assert [entry(f"ial2026swadesh:balochi:057{rest}")[2] for rest in ("", ":2")] == ["ɾutəɡ", "ʤəɽ"]
+
+
+def test_new_languages_are_placed():
+    languages = {item["ID"]: item for item in table("cldf/languages.csv")}
+    for name in NEW_LANGUAGES:
+        assert languages[name]["Latitude"] and languages[name]["Longitude"] and languages[name]["Clade"]
+    assert {languages[name]["Clade"] for name in ("lasi", "memoni", "jatki_sindh", "S", "kcch")} == {"Sindhic"}
+    # Glottolog has no entry for the Jatki of Sindh.
+    assert [name for name in sorted(NEW_LANGUAGES) if not languages[name]["Glottocode"]] == ["jatki_sindh"]
+
+
+def test_inherited_words_can_stay_inherited():
+    """The build turns every link from outside the Indo-Aryan clades to an Indo-Aryan entry into a loan."""
+    import ast
+
+    tree = ast.parse((ROOT / "unify_cldf.py").read_text(encoding="utf-8"))
+    clades = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                  and getattr(node.targets[0], "id", "") == "INDO_ARYAN_CLADES")
+    languages = {item["ID"]: item["Clade"] for item in table("cldf/languages.csv")}
+    inherited = {row[0] for row in installed().values() if row[1][:1].isdigit() and "loanword" not in row[14].split()}
+    assert {languages[name] for name in inherited} <= set(clades)
+    assert languages["Sansi"] == "Punjabic"
+    assert {item["Clade"] for item in table("cldf/dialects.csv") if item["Language_ID"] == "Sansi"} == {"Punjabic"}

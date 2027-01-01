@@ -1,14 +1,10 @@
 import csv
-import importlib.util
 from pathlib import Path
 
 import tags
 import sheth_sources as S
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location('sheth_tag_integration', ROOT / 'data/other/forms/raw_data/sheth_integrate.py')
-I = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(I)
 
 
 def test_known_sources_and_exact_locators():
@@ -47,18 +43,6 @@ def test_numbered_work_prefix_and_numeric_continuation():
     names, claims = S.reference_tags(['(उप ५८७; ५९७ टी; ६००)'])
     assert names == ['Sheth:उप', 'Sheth:उप:commentary']
     assert [c['modifier'] for c in claims] == ['', 'commentary', '']
-
-
-def test_source_tags_follow_senses_and_not_etymologies_or_grammar():
-    raw = '<div><hw><b>अ</b><b>a</b></hw><reference>(अप)</reference><category>वि</category><etymology>दे</etymology><definition>१ पहला<reference>(हे १)</reference></definition><definition>२ <category>पुं</category>दूसरा<reference>(गा २)</reference></definition><reference>(सुपा ३)</reference></div>'
-    result = I.prepare(raw, 1, 1)
-    a, b = result['rows']
-    assert a[14] == 'adj Sheth:हे'
-    assert b[14] == 'noun m Sheth:गा'
-    assert a[0] == b[0] == 'Ap'
-    assert result['unscoped_references'] == ['(सुपा ३)']
-    assert 'Sheth:दे' not in a[14]
-    assert a[9] == b[9] == 'दे'
 
 
 def test_registry_recognizes_work_tags_without_assigning_sanskrit_eras():

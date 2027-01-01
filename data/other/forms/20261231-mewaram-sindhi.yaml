@@ -1,0 +1,26 @@
+file: 20261231-mewaram-sindhi.csv
+defaults:
+  transcription:
+    profile: mewaram-sindhi
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 119
+  importer:
+    commands:
+      - [data/other/forms/raw_data/mewaram_sindhi_1910/import_source.py, --install]
+    note: >-
+      Reads the text of the articles that audit.jsonl.gz repeats, so DSAL's 688 pages (pages.tar.xz,
+      not redistributed; --pages) are only needed to start over from them. turner-words.csv and
+      turner-entries.csv are copies of Turner's Sindhi words and their entries; --turner takes them anew.
+sources:
+  mewaram1910:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: source-mapped

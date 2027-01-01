@@ -207,7 +207,8 @@ through Persian, Arabic, Balochi or English, or are compounds.
 
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
-entries in `data/other/params/20261231-munda-loan-donors.csv` unless Jambu had them already.
+entries in `data/other/params/20261231-munda-loan-donors.csv`, and for Bhaduri's Mundari dictionary in
+`data/other/params/20261231-bhaduri-loan-donors.csv`, unless Jambu had them already.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -227,7 +228,7 @@ entry and has no link of its own, because `assign_form_ids.py` refuses a link to
 Burushaski--Indo-Aryan links are migrated under that stricter policy by
 `burushaski_comparisons.py`. A Burushaski attestation whose legacy ancestry path reaches a numeric
 CDIAL article is rehomed beneath a stable Proto-Burushaski grouping node, whose `Form` and `Original`
-are blank. So are those of the Berger/HKAT/Yoshioka groups, except where Aryaman has accepted one of
+are blank. So are those of the groups of Berger's words, except where Aryaman has accepted one of
 Jambu's own forms (`data/reconstructions/burushaski.csv`). `burushaski_cognates.py` puts such a form at
 the head of its entry during the build, and also makes an entry for a word that Berger derives from
 another one if its form was accepted. That entry is `derived` from the entry of its base. A word that
@@ -246,14 +247,20 @@ sample is `data/burushaski-indo-aryan-comparisons-sample.csv`.
 These are historical build counts, from before the new reading of Berger's dictionary.
 
 Berger's Burushaski--German dictionary (1998, printed pp. 9--486) was read again in December 2026.
-The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,518
-headwords and expressions, 1,819 second forms, 1,955 Yasin forms and 163 irregular plurals, with
+The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,524
+headwords and expressions, 1,824 second forms, 1,957 Yasin forms and 163 irregular plurals, with
 English meanings, dialect labels, plurals and Berger's remarks on origin. To correct a word, change
 it there and run `import_source.py --install` in the same folder. That also writes the redirects of
-2,810 former entries and the 1,194 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
+2,810 former entries and the 1,198 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
 word stands beside its Yasin form. The rows of August and September 2026, which were made by program
 and had German words, halves of divided words and machine translations among them, stay on record in
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
+
+The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
+lists, the Linguistic Survey and Bashir) lead to the word of Berger's that they are, or are formed from,
+and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
+`words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
+were made, and `build_links.py --install` there writes the links.
 
 Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
 available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
@@ -468,6 +475,15 @@ homograph number when present, and lemma. Gandhari.org supplies no printed page/
 for these records. Declined/conjugated forms and corpus attestations are retained in the audit but
 intentionally excluded from Jambu's Notes/reference display. Reuse terms were not stated on the
 source site when the snapshot was taken.
+
+The importer compares spellings only, so it leaves out homonyms, every word with Sanskrit *e* or *o*
+(Turner writes ē and ō), and words that he has under another form, such as *gauḥ* under *gṓ*.
+`data/other/forms/raw_data/gandhari_by_meaning.py` adds 1,057 of them from the same snapshot in
+`data/other/forms/20270101-gandhari-by-meaning.csv`. The table
+`data/other/forms/raw_data/20270101-gandhari-by-meaning-choices.csv` names the CDIAL entry of each,
+chosen by meaning, and the Pali or Gandhari word that Turner cites there himself (665 words);
+153 more articles stay out, each with the reason. Participles, gerundives, passives and causatives
+stand under their verb, as in Turner.
 
 #### Kullui dictionary
 
@@ -1452,11 +1468,19 @@ OCR from two scans, and its package has the whole reading as a table beside the 
 1,783 of its words are linked as borrowed to an entry of Turner's CDIAL. Campbell says nothing of their
 origin: these links are Jambu's own, each was read by eye, and the note of each says so.
 
+Bhaduri's *Mundari-English Dictionary* of 1931 (`bhaduri_mundari_1931`) followed, also with the same
+code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude read from the page images.
+2,162 of its words are linked as borrowed, 1,523 of them to a word of Turner's. Bhaduri compares many
+words with Hindi, Bengali or Sanskrit without calling them loans, and again the links are Jambu's own.
+
 Apart from these loans, a word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 151 records are the very
-words that Rau 2019 cites from Peterson, the archive and Campbell; they replace the excerpts that
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 245 records are the very
+words that Rau 2019 cites from Peterson, the archive, Campbell and Bhaduri; they replace the excerpts that
 `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
+
+The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
+[a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026).
 
 `data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
 from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
@@ -1465,8 +1489,10 @@ Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry
 `data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
 a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
 common. A word of a Kherwarian language may also match the word that a set cites from another one.
-Similar sound alone never links a word. 14,414 words have their etymon from this, and 232
-Proto-Kherwarian entries an older one above them.
+Similar sound alone never links a word. 14,912 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary that the program
+passed over were linked by hand to the same etyma, because the set's word differs more in spelling or
+meaning; the note of each names that word.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
 entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
@@ -1476,12 +1502,13 @@ source has been built, `link.py` finds its links too; the package README says ho
 
 `data/reconstructions/` holds proto-forms that Jambu proposes itself, for sets that have none and where
 Rau's form does not explain the words. `munda.csv` has one row for each, with the languages that follow
-the sound laws and those that do not, and `munda-words.csv` the words that would hang on them. Only a
-form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
+the sound laws and those that do not, and `munda-words.csv` the words that would hang on them. A word that
+only Sora and Gorum, Gutob and Remo, or Kharia and Juang have gets an entry of that branch (`PSG`, `PGR`,
+`PKJ`) in the same two files. Only a form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there, also for the Dravidian and Burushaski
-forms.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian, Burushaski
+and Bodo-Garo forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`
@@ -1504,8 +1531,9 @@ suite failures. Browser refresh is separate and user-triggered.
 
 ### Shina and Brokskat donor-head supplement (2026-09-10)
 
-`data/other/params/raw_data/sh_bro_donors.py` reproducibly emits 94 selected donor
-heads and audits 29 reuses of the existing Shinaic supplement. The checked audit
+`data/other/params/raw_data/sh_bro_donors.py` reproducibly emits 87 selected donor
+heads and audits 29 reuses of the existing Shinaic supplement and seven words of
+Berger's Burushaski dictionary, to which the Shina words lead directly. The checked audit
 preserves Degener's exact comparisons, CDIAL's Domaaki weaving donor, selected
 Platts/Rekhta senses and two pinned OPED entries. These curated donor heads do
 not by themselves decide unresolved borrowing routes. The 838 approved numbered
@@ -1682,6 +1710,47 @@ words have an origin; `Origin_By` in `words.csv` says whether the dictionary nam
 Regenerate with `make ingest SOURCE=20220913-kholosi`. See the
 [package notes](data/other/forms/raw_data/kholosi_2026/README.md).
 
+### Nine sources on the languages of Sindh and Kutch (31 December 2026)
+
+These lists were added to compare Kholosi with its possible relatives, 8,808 rows in all. Each package in
+`data/other/forms/raw_data/` has a README with the edition, the licence, what was left out and the rebuild
+command, an audit with one line for every source record, and a 20-row sample that was compared with the print.
+All but the Memoni dictionary were typed from page images. The importers share
+`sindh_batch_2026/sindh_sources.py`.
+
+| Package | Source | Languages | Rows |
+|---|---|---|---:|
+| `neela_halai_1977` | Neela 1977, thesis on the speech of the Halai Bhatia | Kachchhi of Jamnagar | 2,807 |
+| `grainger_sind_1980` | Grainger and Grainger 1980, survey of the languages of Sindh | Sindhi, Siraiki, Dhatki, Marwari, Gujarati, Kachi, Parkari and Wadiyara Koli, Odki, Bagri, Vaghri, Sansi, Balochi, Brahui | 2,350 |
+| `rohra_kachi_1966` | Rohra 1966, *Descriptive analysis of Kachi* | Kachchhi of Mandvi | 1,414 |
+| `grierson_sindhi_1919` | *Linguistic Survey of India* VIII.1 | Lasi, Sindhi (with Lari), Kachchhi, Khetrani | 1,243 |
+| `memoni_living_2026` | *Memoni Living Dictionary*, snapshot of 2026-12-31 | Memoni | 486 |
+| `grierson_odki_1922` | *Linguistic Survey of India* XI | Odki of Kutch | 236 |
+| `baloch_jatki_1990` | Baloch 1990, *History of the Sindhi language and literature* | Jatki of Sindh | 131 |
+| `amin_lasi_2021` | Amin and Ali 2021 | Lasi | 107 |
+| `jahdhami_oman_2017` | Al Jahdhami 2017, the words that `20220913-zadjali.csv` lacks | Zadjali | 34 |
+
+The sources give no origins. `links.csv` in each package holds those assigned here, each with the word of
+Turner's *Comparative Dictionary* that shows it: 5,805 words are inherited and 1,664 are loans, mostly from
+Sanskrit, Persian, Arabic and Gujarati. 1,216 words have no origin yet. The importers write the links into the rows, so a
+correction belongs in `links.csv`, not in a sidecar. See the
+[review](source_checklists/20261231-sindh-batch.md) for the method, the checks and what is open.
+
+### The IAL Trust's word lists, and origins for the Wadiyari list (1 January 2027)
+
+`ial_swadesh_2026` holds the *Swadesh Word List* of the IAL Trust in Karachi: 207 everyday meanings in Aer, Dhatki, Odki,
+Sindhi, Siraiki, Punjabi, Southern Balochi, Kachi, Parkari and Tharadari Koli and two kinds of Marwari, 2,820 rows. Aer is
+new in Jambu. The page gives each word in its own script and in phonetic letters, by two hands, so each checks the other;
+`readings.tsv` lists the 413 cells that are not read straight from it. 2,045 words are inherited, 399 are loans and 338 have
+no origin yet.
+
+Zubair's list of Wadiyara Koli (2016; 1,650 meanings, three speakers) has been in Jambu since 2023, and 146 of its rows had an
+origin. `raw_data/wadiyara_origins.csv` now holds the word class and the origin of each word: of 2,639 rows 1,280 are
+inherited and 387 are loans. Words of one spelling but different origin, such as *ɓīz* 'seed' and *ɓīz* 'new moon', are
+now words of their own. In both files the origins are read from a table by the importer, so a correction belongs there and
+not in a sidecar; only the 57 older links of the Wadiyari sidecar stay where they were. See the
+[review](source_checklists/20270101-sindh-second-batch.md).
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on
@@ -1743,12 +1812,26 @@ Donappa's dialect dictionary of Telugu fishing words, the third volume of the sa
 boats, wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new
 dialects. The text was read twice from the only scan on archive.org and checked against the page images. Twelve
 columns of the scan are cut off at an edge, and six headwords are lost. 3,302 compounds lead to the words they are
-made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 224 loans to their donor in
-Turner's dictionary. 37 more rows are Tamil words of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
+made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 226 loans to their donor in
+Turner's dictionary. 38 more rows are Tamil words, most of them of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
 repository. Regenerate with `make ingest SOURCE=20270101-donappa-vpk-fisheries`. The
 [package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md) describe the reading, the compounds and the
 links, and the [review record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the
 checks.
+
+### Telugu dialect dictionary of the arts and handicrafts (*Māṇḍalika Vṛttipadakōśam* 15, 1997)
+
+`data/other/forms/20270101-radhakrishna-vpk-arts.csv` has 6,599 rows from the 6,334 entries of Budaraju
+Radhakrishna's dialect dictionary of arts and handicrafts, volume 15 of the same series: sculpture, painting, music,
+drama, leather puppets, lace, and toys of wood, metal and clay. Each word is tagged with the places where it was
+heard from 1982 to 1984; 47 of the 70 are new dialects. The text was read twice from the only scan on archive.org and
+checked against the page images. Pages 61 and 71 are missing from the scan, and 16 headwords of page 33 are cut off.
+2,920 compounds lead to the words they are made of, 1,173 words are linked to DEDR and DBIA entries that were chosen
+by hand, and 577 loans to their donor, mostly in Turner's dictionary. 1,114 rows name the English, Hindustani or
+Sanskrit word that they come from or contain. The Telugu definitions and the page images are not in this repository.
+Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
+[package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
+and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
@@ -1853,15 +1936,20 @@ Where KEED names the source word, the word has a row in its own language and the
 `data/other/forms/20261231-gwynn-telugu.csv` has the whole of J. P. L. Gwynn's *A Telugu-English
 Dictionary* (1991), read from the digital edition of Digital Dictionaries of South Asia: 30,669 rows
 from 27,673 articles, with the printed Telugu script. Examples, phrases and proverbs are in the entry
-texts. 923 repairs of the digital text, each read from the images of the printed pages, are listed in
+texts. 925 repairs of the digital text, each read from the images of the printed pages, are listed in
 the package.
 
-The book has hardly any etymologies, so the links are Jambu's own. 5,695 words stand under the entries
-of DEDR and DBIA that have the word or the word from which it is formed, and 4,159 are linked as loans to
-an Indo-Aryan headword, nearly always of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has
-only the noun, to the noun. 598 more words, such as *kaṣṭapaḍu* 'to toil', are derived from one of these
-loans. Where a heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its
-own row and origin. The audit names the entries that were considered and left out.
+The book has hardly any etymologies, so the links are Jambu's own. 6,217 words stand under the entries of DEDR
+and DBIA that have the word or the word from which it is formed, and 4,418 are linked as loans to an
+Indo-Aryan headword of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has only the noun, to
+the noun. 697 more are loans whose source Turner lacks, such as *kurcī* 'chair' (Arabic *kursī*) and *sipāyi*
+'soldier' (Hindi-Urdu *sipāhī*). They go to the place where Jambu has the source word, most often a word that
+KEED names for the same Kannada loan. `donors.csv` in the package lists them, and the 42 source words that
+Jambu did not have are entries in `data/other/params/20270101-telugu-loan-donors.csv`. 3,029 words, such as
+*kaṣṭapaḍu* 'to toil', are derived from another word of the dictionary, and 7,311 compounds, such as
+*cintapaṇḍu* 'ripe tamarind', have their two words as parts. 5,685 rows are left without a link. Where a
+heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its own row and
+origin. The audit names the entries that were considered and left out.
 
 Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
@@ -1904,6 +1992,27 @@ Rebuild with `make ingest SOURCE=20261231-turner-nepali` (needs DSAL's saved pag
 [source package](data/other/forms/raw_data/turner_nepali_1931/README.md) and
 [review](source_checklists/20261231-turner-nepali-review.md).
 
+## Platts's Urdu dictionary (31 December 2026)
+
+`data/other/forms/20261231-platts-urdu.csv` and `20261231-platts-urdu-persoarabic.csv` have the whole of John T.
+Platts's *Dictionary of Urdū, Classical Hindī, and English* (1884): 98,212 rows, of which 56,285 are headwords,
+27,850 compounds and phrases to which the book gives a word class, and the rest other spellings. They are two files
+because the book writes *sh* and *th* for two sounds each, which two sound profiles keep apart. The text is the
+digital edition of the Digital South Asia Library, used with permission via the SARVA project. The roman, Devanagari
+and Arabic spelling of every headword were compared with each other, and the doubtful ones with a scan of the book;
+1,766 spellings and some 3,100 places of the text are corrected in tables beside the importer. `Gloss` has a short
+meaning, and the complete articles are entry texts. The letters S, P, A, T, E and PORT. before a word give the loan
+tags.
+
+12,333 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
+borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,316 rows name the word of
+this dictionary that they are formed from, and 25,959 are other forms of another word. 17,604 have no link, among
+them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks.
+
+Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the
+[source package](data/other/forms/raw_data/platts_urdu_1884/README.md) and the
+[review](source_checklists/20261231-platts-urdu-review.md).
+
 ## Singh's *Panjabi Dictionary* (31 December 2026)
 
 `data/other/forms/20261231-singh-panjabi.csv` has the whole of Bhai Maya Singh's *The Panjabi
@@ -1921,6 +2030,28 @@ rows have no link yet.
 Rebuild with `make ingest SOURCE=20261231-singh-panjabi`. See the
 [source package](data/other/forms/raw_data/singh_panjabi_1895/README.md) and
 [review](source_checklists/20261231-singh-panjabi-review.md).
+
+## Mewaram's *Sindhi–English Dictionary* (31 December 2026)
+
+`data/other/forms/20261231-mewaram-sindhi.csv` has the whole of Parmanand Mewaram's *Sindhi–English Dictionary*
+(Hyderabad, Sind 1910) with its Addenda: 30,796 rows from 17,139 articles. The text is the digital edition of Digital
+Dictionaries of South Asia, used with permission via the SARVA project. It was compared with a scan of the book word by
+word, and the package lists 5,446 corrections. The rows are the headwords, the words that an article explains inside it,
+which are derived from the headword, and other spellings and forms. Phrases are in the entry texts. Where the book explains
+two words of one spelling together, such as *piu* 'father' and *piu* 'sweetheart', each has a row of its own if CDIAL has one of
+them or both.
+
+The book leaves out many short vowels, mostly in the words inside an article. They are supplied from the headword, from
+other articles, from Turner or by a small letter model, and 2,822 words where that is a guess are tagged `uncertain`. The short
+*i* that the book writes into groups of consonants is kept (*iqirāru*, *bijulī*).
+
+4,747 words are linked to CDIAL, where Turner has the same Sindhi word; 142 of them are loans, nearly all because he says
+so. The book itself says little about origins, so Persian and Arabic words have no loan tag, and 12,672 rows have no link.
+Upper Sind is a new dialect.
+
+Regenerate with `make ingest SOURCE=20261231-mewaram-sindhi`. See the
+[package notes](data/other/forms/raw_data/mewaram_sindhi_1910/README.md) and the
+[review](source_checklists/20261231-mewaram-sindhi-review.md).
 
 ## Grierson's Kashmiri dictionary (31 December 2026)
 
@@ -1943,6 +2074,29 @@ one, so that the two sources write the same word alike; 66 of his words changed 
 Rebuild with `make ingest SOURCE=20261231-grierson-kashmiri`. See the
 [source package](data/other/forms/raw_data/grierson_kashmiri_1932/README.md) and
 [review](source_checklists/20261231-grierson-kashmiri-review.md).
+
+## The Odisha government's dictionaries of its tribal languages (31 December 2026)
+
+`data/other/forms/20261231-odia-tribal.csv` has twenty small dictionaries that the Government of Odisha printed in 2018 and
+2019 for the first classes of primary school: 42,484 rows from 42,418 entries, 19,767 in Munda, 12,554 in Dravidian and
+10,163 in Indo-Aryan languages. An entry has an Odia headword, the word of the language in Odia letters, and mostly a sentence
+in both. Bhunjia is a new language in Jambu, and Koya had only 58 words before. "Gadaba" is Gutob here. The state has released
+the books under CC BY 4.0.
+
+The form is the book's spelling letter by letter and not a transcription of the sounds: Odia has no letters for the glottal
+stop or the final consonants of Munda. Two profiles turn it into Jambu's letters, one for the Indo-Aryan volumes and Gondi, where
+ଅ and ଆ are *a* and *ā*, and one for the others, where they stand for *ɔ* and *a*. The English meanings were made from the Odia
+headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
+of the Gondi sentences.
+
+The books name no origins. 13,254 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
+to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
+Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
+those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
+
+Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
+[source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
+[review](source_checklists/20261231-odia-tribal-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
@@ -2001,6 +2155,25 @@ Rebuild with `make ingest SOURCE=20261231-candrakanta-assamese` (needs DSAL's sa
 [source package](data/other/forms/raw_data/candrakanta_assamese_1987/README.md) and
 [review](source_checklists/20261231-candrakanta-assamese-review.md).
 
+## Praharaj's Odia dictionary (1 January 2027)
+
+`data/other/forms/20261231-praharaj-odia.csv` has the whole of Gopal Chandra Praharaj's *Purnnachandra Ordia
+Bhashakosha* (seven volumes, 1931–1940), from the digital edition of Digital Dictionaries of South Asia, used with
+permission via the SARVA project: 164,393 rows from 148,261 entries, all but 242 of them Odia. 32,149 are other
+spellings and forms of another row. The meanings are the book's own English; 599 that it has only in Odia are
+translated, and the note on the word says so. Its synonyms from Bengali, Hindi and other languages are left out.
+DSAL's text was compared with a scan of the book, and the package lists every repair. 14,212 words are tied to the
+texts that the book quotes for them, and 33 places of Orissa and its neighbours are new.
+
+Turner took most of his Odia words from this dictionary, so his placing decides where he has the word. 5,901 rows are
+inherited from an entry of CDIAL, 9,791 borrowed from one or from a word inside it, and 1,017 derived from another word
+of the book. What Praharaj marks as Sanskrit or foreign has a loan tag in any case. For 52,122 of the other 115,535 rows
+he names a source word or the parts of the word; they are in the package (`origins.csv.gz`), for later work.
+
+Rebuild with `make ingest SOURCE=20261231-praharaj-odia` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/praharaj_odia_1931/README.md) and the
+[review](source_checklists/20261231-praharaj-odia-review.md).
+
 ## Sircar's *Indian Epigraphical Glossary* and Sen's Bengali dictionary (31 December 2026)
 
 `data/other/forms/20261231-sircar-ieg.csv` has D. C. Sircar's *Indian Epigraphical Glossary* (1966): the
@@ -2046,27 +2219,27 @@ Rebuild with `make ingest SOURCE=20261231-biswas-bengali` (needs DSAL's saved pa
 [source package](data/other/forms/raw_data/biswas_bengali_2000/README.md) and
 [review](source_checklists/20261231-biswas-bengali-review.md).
 
-## Sheth's Prakrit–Hindi dictionary (14 September and 31 December 2026)
+## Sheth's Prakrit–Hindi dictionary (14 September 2026 to 1 January 2027)
 
 The whole of Hargovind Das T. Sheth's *Pāia-sadda-mahaṇṇavo* (Calcutta 1923–1928) is in, read from the digital edition
-of Digital Dictionaries of South Asia: 41,638 articles, 84,328 rows. `data/other/forms/20260914-sheth.csv` has the
-31,501 articles that are one plain definition per sense (42,118 rows). `data/other/forms/20261231-sheth-complex.csv`
-has the other 10,137, those with verb forms, compounds or senses that run on, among them nearly all verbs (42,210 rows, of
-which 11,787 are compounds and 10,414 verb forms and feminines; three articles only continue the one before). Sheth's
-Sanskrit equivalents are rows of their own, 39,116 in two files, compared with the Prakrit words but not given as their
-source.
+of Digital Dictionaries of South Asia: 41,638 articles, 84,812 rows. `data/other/forms/20260914-sheth.csv` has the
+31,501 articles that are one plain definition per sense (42,605 rows). `data/other/forms/20261231-sheth-complex.csv`
+has the other 10,137, those with verb forms, compounds or senses that run on, among them nearly all verbs (42,207 rows). Of
+all rows 11,786 are compounds and 10,870 verb forms and feminines. Sheth's Sanskrit equivalents are rows of their own,
+39,204 in two files, compared with the Prakrit words but not given as their source.
 
-The digital edition was typed by hand and has many errors. The articles of the second file were compared with scans of
-the printed book, and some 6,600 misread places were corrected; the package lists each. The first file was not
-compared with the book. Rows of both name the texts that Sheth cites, 71,425 in all.
+The digital edition was typed by hand and has many errors: about one in thirty headwords, Hindi and Sanskrit words, and
+more in the quotations. Both files were compared with scans of the printed book, the second before it came in and the
+first on 1 January 2027; the package lists each of the 13,500 corrections. 71,554 rows name the texts that Sheth cites.
 
-16,127 of these Prakrit rows and 12,353 Sanskrit ones have a link of their own to CDIAL. A word is linked where
+16,110 of these Prakrit rows and 12,339 Sanskrit ones have a link of their own to CDIAL. A word is linked where
 Turner cites it, or where Sheth's Sanskrit equivalent is Turner's headword; compounds and verb forms follow their headword.
 
-Rebuild the second file with `make ingest SOURCE=20261231-sheth-complex`. See the
+Rebuild both files with `make ingest SOURCE=20260914-sheth`. See the
 [source package](data/other/forms/raw_data/sheth_2026/README.md), the reviews of
-[September](source_checklists/20260914-sheth-review.md) and
-[December](source_checklists/20261231-sheth-complex-review.md), and the
+[September](source_checklists/20260914-sheth-review.md),
+[December](source_checklists/20261231-sheth-complex-review.md) and
+[January](source_checklists/20270101-sheth-comparison-review.md), and the
 [review of the links](curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md).
 
 ## Callewaert's *Dictionary of Bhakti* (31 December 2026)
@@ -2106,6 +2279,26 @@ are linked to CDIAL, where Turner quotes the same Sinhala word with the same mea
 them are borrowed, because one of the two books says so. Regenerate with `make ingest SOURCE=20261231-carter-sinhala`. See the
 [package notes](data/other/forms/raw_data/carter_sinhala_1924/README.md) and the
 [review](source_checklists/20261231-carter-sinhala-review.md).
+
+## McGregor's *Oxford Hindi-English Dictionary* (31 December 2026)
+
+`data/other/forms/20261231-mcgregor-hindi.csv` has the whole of R. S. McGregor's *Oxford Hindi-English Dictionary* (1993):
+63,724 rows from 34,975 articles. The text is the digital edition of Digital Dictionaries of South Asia, used with
+permission via the SARVA project. 34,972 rows are the headwords, 26,618 the phrases, compounds and derived words inside the
+articles, and 2,134 other wordings of these or the same word in a second language: what the book marks as Braj, Awadhi or
+early Hindi literature stands under Braj (2,188 rows), Old Awadhi (1,216) and Old Hindi (285). 782 examples of use are in
+the entry texts. There are no page images at DSAL, so its text was compared with itself (Devanagari and transliteration,
+letter by letter), with Platts's dictionary, with Turner's Sanskrit and with the English of all other sources. The package
+lists the 2,258 repairs.
+
+The links follow the book's own etymologies, most of which come from Turner. 5,658 rows stand under the entry of CDIAL that
+the book names, 4,008 are linked to one as loans from Sanskrit, and 32,487 are formed from another word of the book. 4,836
+loans from Persian, Arabic, English and twelve other languages are tagged and have no link, and a Sanskrit word that Turner
+lacks has its etymology only. Seven regional varieties are new.
+
+Rebuild with `make ingest SOURCE=20261231-mcgregor-hindi` (needs DSAL's saved pages). See the
+[source package](data/other/forms/raw_data/mcgregor_hindi_1993/README.md) and the
+[review](source_checklists/20261231-mcgregor-hindi-review.md).
 
 ## The Pali Text Society's Pali–English Dictionary (31 December 2026)
 
@@ -2149,18 +2342,19 @@ keep the rows that were added for other words, and an importer that does the sam
 ## Kittel's Kannada dictionary (31 December 2026)
 
 `data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
-edition of M. Mariappa Bhat (1968–1971): 90,230 rows, from 63,439 entries and the compounds printed under them. The text is
+edition of M. Mariappa Bhat (1968–1971): 90,231 rows, from 63,439 entries and the compounds printed under them. The text is
 the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
 words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
 page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,552 words stand under an entry of DEDR and 302 under a loan
-set of DBIA or DEDR's appendix. 9,492 are linked as loans to an Indo-Aryan headword, nearly always of CDIAL; a Tadbhava takes
-the link of the Sanskrit word that Kittel names. Compounds are linked to their members, and other spellings to the word that
-has the origin. 76% of the native entries reach an older word in this way, and 27% of the others, most of which are learned
-Sanskrit words that Turner does not have. Two dialects are new, Mangalore and the Bēḍas of Dharwar.
+and Turner, so the links to their dictionaries are Jambu's own. 6,641 words stand under an entry of DEDR and 307 under a loan
+set of DBIA or DEDR's appendix. 10,645 are linked as loans: 9,872 to a headword of CDIAL, and 773 to a source word that CDIAL
+lacks, mostly a Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that came
+through Marathi or Hindustani goes to the source of that word. Compounds are linked to their members, learned words to the words
+that they are made of, and other spellings to the word that has the origin. 80% of the native entries and 82% of the others reach
+an older word in this way, and 7,435 rows have no link. Two dialects are new, Mangalore and the Bēḍas of Dharwar.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
 [package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the

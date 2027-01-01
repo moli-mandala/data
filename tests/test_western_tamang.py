@@ -48,9 +48,9 @@ def test_western_tamang_lects_are_registered_under_current_languages():
 def test_western_tamang_ipa_profile_and_source_annotations():
     profile = Tokenizer("conversion/western-tamang.txt")
     cases = {
-        "dʑiu": "ʣ̣iu",
-        "tɕⁱam": "ʦ̣ⁱām",
-        "ʔa:tɕabel": "ʔāʦ̣ābel",
+        "dʑiu": "jiu",
+        "tɕⁱam": "cⁱām",
+        "ʔa:tɕabel": "ʔācābel",
         "kʰalːa": "kʰāllā",
         "mṳla": "mṳlā",
         "ɕego": "śego",

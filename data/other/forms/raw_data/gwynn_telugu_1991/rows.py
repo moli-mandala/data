@@ -41,8 +41,8 @@ def unnumbered(text: str) -> str:
 
 
 class Rows:
-    def __init__(self, book: Book, linker=None, loans: dict | None = None):
-        self.book, self.linker, self.loans = book, linker, loans or {}
+    def __init__(self, book: Book, linker=None, loans: dict | None = None, compounds: dict | None = None):
+        self.book, self.linker, self.loans, self.compounds = book, linker, loans or {}, compounds or {}
         self.forms: list[dict] = []
         self.texts: list[dict] = []
         self.taken: dict[tuple[str, str], dict] = {}               # (main key, plain form) → row
@@ -284,8 +284,9 @@ class Rows:
             self._inside(word)
         if self.linker:
             self._links()
-            if left := {place: found for place, found in self.loans.items() if found}:
-                raise SystemExit(f"loans.csv names words that are not entries: {left}")
+            for name, listed in (("loans.csv or donors.csv", self.loans), ("compounds.csv", self.compounds)):
+                if left := {place: found for place, found in listed.items() if found}:
+                    raise SystemExit(f"{name} names words that are not entries: {left}")
         self._once()
 
     def _once(self) -> None:
@@ -316,23 +317,44 @@ class Rows:
             row, fixed = rows[word.key], self.book.decision(word, "parent")
             forms = [spelling.house(rows[key]["Form"]) for key in word.keys if ":inflection:" not in key]
             word.link = self.linker.link(forms, row["Gloss"]) if fixed is None else self.linker.decided(fixed, forms, row["Gloss"])
-            if len(word.link.parents) == 1:                         # the build gives rows with more than one parent their ID
+            if lender := self.book.decision(word, "lender"):        # the entry has the word, but Telugu did not inherit it
+                word.link.lender = self.linker.lender(lender)
+            elif len(word.link.parents) == 1:                       # the build gives rows with more than one parent their ID
                 row["Parameter_ID"] = word.link.parents[0]
             if loan := self._loan(word, row):
-                word.loan = loan
+                word.loan, row["Parameter_ID"] = loan, ""
                 if loan.plain:                                      # everything else goes to the sidecar
-                    row["Borrowed_From_Key"] = f"id:{loan.numbers[0]}"
+                    row["Borrowed_From_Key"] = f"id:{loan.sources[0]}"
             if word.link.parents or loan:
                 if self.book.decision(word, "from"):
                     raise SystemExit(f"editorial.csv: {row['Form']} on {word.place} has an origin of its own")
                 row["Derivation_Parent_Keys"] = ""
+            if parts := self._parts(word):
+                if word.link.parents or loan or row["Derivation_Parent_Keys"]:
+                    raise SystemExit(f"compounds.csv: {row['Form']} on {word.place} has an origin of its own")
+                word.parts = parts
+                row["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(part.key for part in parts))
+
+    def _parts(self, word: Word) -> list[Word]:
+        """The two words that compounds.csv names for an entry: {cintapaNDu} 'tamarind' is made of {cinta} and {paNDu}."""
+        named, found = self.compounds.get(word.place, {}), []
+        form = next((form for form in named if form in self.spelled[word.key]), None)
+        for spelled, place in named.pop(form) if form else []:
+            part = next((one for one in self.book.by_place[place].family if spelled in self.spelled[one.key]), word)
+            if part is word:
+                raise SystemExit(f"compounds.csv: {form} on {word.place} is not made of {spelled} on {place}")
+            found.append(part)
+        return found
 
     def _loan(self, word: Word, row: dict):
-        """The Sanskrit word that loans.csv names for an entry without a Dravidian one, by one of its spellings."""
+        """The foreign word that loans.csv or donors.csv names for an entry, by one of its spellings.
+
+        An entry with a Dravidian origin can have it for another of its meanings only: vāsam 'house' and 'rafter'.
+        """
         named = self.loans.get(word.place, [])
         loan = next((loan for loan in named if loan.form in self.spelled[word.key]), None)
-        if loan and word.link.parents:
-            raise SystemExit(f"loans.csv: {loan.form} on {word.place} is {row['Form']} {word.link.parents}")
+        if loan and word.link.parents and not all(loan.senses):
+            raise SystemExit(f"{loan.form} on {word.place} is a loan and {row['Form']} {word.link.parents}")
         if loan:
             named.remove(loan)
         return loan

@@ -1,0 +1,17 @@
+file: 20270101-ial-swadesh.csv
+defaults:
+  # The list writes ə ɪ ʊ for the short vowels and ɑ i u for the long ones.
+  transcription: {profile: ial-swadesh, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 201
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/ial_swadesh_2026/import_source.py, --install]
+    note: Read from the table of the web page; offline, no download needed.
+sources:
+  ial2026swadesh:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

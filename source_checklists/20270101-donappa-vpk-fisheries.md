@@ -5,7 +5,7 @@
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 12308
 - Compiled rows carrying this unit's citation keys: 12308
-- Input rows with checked grammatical evidence: 7708
+- Input rows with checked grammatical evidence: 7711
 - Compiled rows with canonical grammatical tags: 7708
 - Source keys: VPK3-Telugu
 
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 12308 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 12308}; blank forms 0
-- [x] 6. Parse structured linguistic information — 7708 input rows carry checked grammatical evidence; 7708 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 7711 input rows carry checked grammatical evidence; 7708 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/house.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants

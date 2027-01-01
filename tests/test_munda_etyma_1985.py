@@ -121,7 +121,7 @@ def test_refused_words_stay_without_a_link():
     cited, pinnow = link.gather(sets())
     with (FOLDER / "not_linked.tsv").open(encoding="utf-8") as handle:
         refused = [word(r["Form"], r["Gloss"], r["Language"]) for r in csv.DictReader(handle, delimiter="\t")]
-    assert len(refused) == 15
+    assert len(refused) == 20
     assert link.match(refused, cited, pinnow, link.parents(sets())) == {}
 
 

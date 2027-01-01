@@ -125,7 +125,7 @@ def test_sets_join_a_hunza_or_nager_word_with_its_yasin_form():
     words = installed()
     loans = {line["key"] for line in READING if line["loan"]}
     berger = [row for row in SETS if row["Set_ID"].startswith("berger-")]
-    assert len(berger) == 1194
+    assert len(berger) == 1198
     for row in berger:
         members = [BY_KEY[key] for key in row["Evidence_Keys"].split("|")]
         yasin = [member for member in members if "YS" in member["dialects"].split()]
@@ -133,6 +133,19 @@ def test_sets_join_a_hunza_or_nager_word_with_its_yasin_form():
         head = {member["of"] or member["key"] for member in members}
         assert len(head) == 1 and not head & loans, row["Set_ID"]
         assert not any(words[member["key"]][1] or member["base"] for member in members), row["Set_ID"]
+
+
+def test_an_accent_on_a_hyphen_is_cut_off_with_it():
+    """Berger's -\u0307spal- and man-\u0301 show where the accent falls in the inflected word. The table of forms has the bare root."""
+    from make_cldf import cut_boundary_marks
+
+    cut = {row[2]: cut_boundary_marks(row[2], "1234,;.-") for row in installed().values()}
+    assert [cut[form] for form in ("-\u0307spal-", "-\u0308balt-", "ajól-ajól man-\u0301")] == ["spal", "balt", "ajól-ajól man"]
+    signs = "-\u0301\u0307\u0308"
+    assert not [form for form, root in cut.items() if root[0] in signs or root[-2:] in {f"-{sign}" for sign in signs}]
+    # Where the source asks for its hyphens, nothing is cut, and a real first letter with an accent stays.
+    assert cut_boundary_marks("-\u0301kin", "1234,;.") == "-\u0301kin"
+    assert cut_boundary_marks("-áljai", "1234,;.-") == "áljai"
 
 
 def test_the_last_sample_is_on_record_and_the_september_importer_refuses_to_install():

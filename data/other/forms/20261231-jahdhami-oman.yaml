@@ -1,0 +1,12 @@
+file: 20261231-jahdhami-oman.csv
+defaults:
+  # The settings of the source key `zadjali` are in 20220913-zadjali.yaml.
+  transcription: {profile: jahdhami-oman}
+  identity:
+    legacy_ids: stem
+    append_order: 187
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/jahdhami_oman_2017/import_source.py, --install]
+    note: Typed from the page images of the article; offline, no download needed.
