@@ -222,6 +222,14 @@ from source_files import (  # noqa: E402  (re-exported: tests import these names
 _SPACED_SLASH = re.compile(r"\s/|/\s")
 
 
+def cut_boundary_marks(form, marks):
+    """Cut numbers, signs and hyphens off both ends of a form, and with a hyphen the accent or dots that
+    stand on it: Berger's -\u0307spal- is spal, without a dot before it, and man-\u0301 is man."""
+    if "-" in marks:
+        form = re.sub("^-[\u0301\u0307\u0308]|-[\u0301\u0307\u0308]$", "-", form)
+    return form.strip(marks)
+
+
 def expand_slash_alternates(form, whole=False):
     """The full forms listed by a slash, for sources whose YAML sets `forms.slash_alternates`.
 
@@ -938,8 +946,7 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 if not conversion_rule.get("preserve_hyphens", False):
                     boundary_marks += "-"
                 row.drops_hyphens = "-" in boundary_marks
-                reformed = reformed.strip(boundary_marks)
-                reformed = convertors[row_ipa](reformed, column="IPA")
+                reformed = convertors[row_ipa](cut_boundary_marks(reformed, boundary_marks), column="IPA")
                 reformed = reformed.replace(" ", "").replace("#", " ")
 
                 # if conversion error then log it

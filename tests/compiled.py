@@ -10,6 +10,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+from etymology_assignments import changed_since_build, read_assignments
 from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
@@ -65,21 +66,13 @@ def curated_links(form_id):
 
 @lru_cache(maxsize=1)
 def awaiting_rebuild():
-    """(word, parent, kind) of the curated links that were added after the tables were built last.
+    """(word, parent, kind) of the curated links that the tables lack because they were added after the last build.
 
-    The tables are rebuilt only now and then. A work whose curated links are all missing there was added
-    since; once a rebuild has brought in the first of them, the others may no longer be missing, unless
-    the word itself is new and not in the tables either.
+    The build writes down which files of curated links it has read. One that is new or has changed since
+    may hold links that come into the tables only with the next rebuild; those of all others have to be there.
     """
     built = {(child, link["Parent_ID"], link["Kind"]) for child, links in _links().items() for link in links}
-    known = set(form_ids().values())
-    batches = defaultdict(set)
-    for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
-        for row in _read(path.relative_to(DATA)):
-            batches[row["Source"].split("[")[0]].add((row["Form_ID"], row["Etymon_ID"], row["Kind"]))
-    unbuilt = (batch for batch in batches.values() if not batch & built)
-    new_words = {link for batch in batches.values() for link in batch if link[0] not in known}
-    return new_words.union(*unbuilt)
+    return {(row["Form_ID"], row["Etymon_ID"], row["Kind"]) for row in read_assignments(changed_since_build())} - built
 
 
 @lru_cache(maxsize=1)
@@ -191,8 +184,8 @@ def assert_linked_only_by_curation(forms, own=None):
         curated = curated_links(row["ID"])
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
-        for parent, kind in kinds - curated:
-            assert kind == "variant" and parent in own, (row["ID"], parent, kind)
+        for parent, kind in kinds - curated:                            # a corrected link stays there as long
+            assert missing or kind == "variant" and parent in own, (row["ID"], parent, kind)
         assert (row["Status"] == "unlinked") == (not links), (row["ID"], row["Status"], links)
         if curated & kinds:
             linked.add(row["ID"])

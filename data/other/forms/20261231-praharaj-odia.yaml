@@ -1,0 +1,26 @@
+file: 20261231-praharaj-odia.csv
+defaults:
+  transcription:
+    profile: cdial
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 173
+  importer:
+    commands:
+      - [data/other/forms/raw_data/praharaj_odia_1931/import_source.py, --install]
+    note: >-
+      Needs DSAL's 9,272 pages (pages.tar.xz, not redistributed; $PRAHARAJ_PAGES or --pages), 6 GB of
+      memory and two minutes. The links to CDIAL come from links.csv beside the script, so the compiled
+      tables are not needed.
+sources:
+  praharaj1931:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Anthropic Claude
+      ocr: false
+      etymology_provenance: mixed

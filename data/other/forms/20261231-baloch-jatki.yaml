@@ -1,0 +1,16 @@
+file: 20261231-baloch-jatki.csv
+defaults:
+  transcription: {profile: baloch-jatki, input: form, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 188
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/baloch_jatki_1990/import_source.py, --install]
+    note: Typed from the page images of the book; offline, no download needed.
+sources:
+  baloch1990sindhi:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

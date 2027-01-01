@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import extract  # noqa: E402
+from formation import Formation  # noqa: E402
 from model import SOURCE, Dictionary  # noqa: E402
 from rows import AUDIT_COLUMNS, COLUMNS, Rows  # noqa: E402
 
@@ -70,7 +71,7 @@ def build(records: list[dict] | None = None) -> Rows:
     names = ("headwords", "compounds", "same", "apart", "anchors", "links")
     words = Dictionary(records or extract.load(), extract.layout(), *(extract.table(f"{name}.tsv") for name in names))
     words.connect()
-    rows = Rows(words, extract.table("members.tsv"))
+    rows = Rows(words, extract.table("members.tsv"), Formation(words, extract.table("formed.tsv"), extract.table("parts.tsv")))
     rows.build()
     check(rows)
     return rows
@@ -130,6 +131,8 @@ def kind_of_link(row: dict) -> str:
         of_loans = "an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR"
         return "under an entry of DEDR" if re.match(r"d\d", target) else f"under {of_loans}"
     if target := row["Borrowed_From_Key"]:
+        if not target.startswith("id:"):
+            return "borrowed from a source word of another dictionary"
         return "borrowed from a headword of CDIAL" if target[3].isdigit() else "borrowed from a word that CDIAL lacks"
     if row["Variant_Of_Key"]:
         return "other spelling or form of another row"

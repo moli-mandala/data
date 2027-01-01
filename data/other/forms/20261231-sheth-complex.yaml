@@ -5,9 +5,8 @@ defaults:
     append_order: 170
   importer:
     commands:
-    - - data/other/forms/raw_data/sheth_complex.py
+    - - data/other/forms/raw_data/sheth_rows.py
       - --install
     note: >-
-      Reads the DDSA articles in sheth_2026/audit.jsonl.gz that 20260914-sheth.csv does not have.
-      Also writes the Sanskrit equivalents (20261231-sheth-complex-sanskrit.csv and its comparisons).
-      The settings of the citation key sheth1923 stand in 20260914-sheth.yaml.
+      Writes both parts of the dictionary; see 20260914-sheth.yaml, where the settings of the citation
+      key sheth1923 stand too.

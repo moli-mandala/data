@@ -6,6 +6,11 @@ files and how an article is read, and the
 [review of the links](../curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md) how each word got its
 origin; this is the review of the import. With it the whole dictionary is in Jambu.
 
+> **Later changes (1 January 2027).** The first part was compared with the book too, and the importer of this part now
+> makes both; see [that review](20270101-sheth-comparison-review.md). `sheth_complex.py` is called `sheth_rows.py`,
+> `tests/test_sheth_complex.py` is `tests/test_sheth_rows.py`, and `complex-cases.tsv` is `cases.tsv`. That work also
+> changed 547 rows of this part, which has 42,207 now. The numbers below are those of 31 December.
+
 | | |
 |---|---|
 | Source | Hargovind Das T. Sheth, *Pāia-sadda-mahaṇṇavo*, Calcutta 1923–1928; the digital edition of Digital Dictionaries of South Asia (DSAL), copied on 2026-09-11. Its pages are those of the second edition, Varanasi 1963 |

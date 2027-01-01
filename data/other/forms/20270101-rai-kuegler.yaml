@@ -1,0 +1,27 @@
+file: 20270101-rai-kuegler.csv
+defaults:
+  transcription:
+    profile: rai-kuegler
+    # The book's verb endings and postpositions are written with a hyphen.
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 200
+  importer:
+    commands:
+    - - data/other/forms/raw_data/rai_kuegler_1975/import_source.py
+      - --install
+    note: >-
+      index.tsv is a transcription of the book's English index; README.md beside it says how it
+      was made and how the files that were written by hand were checked.
+sources:
+  rai-kuegler1975danuwar:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: jambu

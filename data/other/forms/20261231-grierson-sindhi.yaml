@@ -1,0 +1,20 @@
+file: 20261231-grierson-sindhi.csv
+defaults:
+  # Grierson writes the implosives of Sindhi as bb, jj, ḍḍ and gg ("really the only double letters in Sindhi", p. 22);
+  # in Khetrani and Kachchhi these are ordinary double consonants.
+  transcription:
+    - {profile: grierson-sindhi-1919, languages: [S, lasi], preserve_hyphens: true}
+    - {profile: grierson-lsi, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 181
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/grierson_sindhi_1919/import_source.py, --install]
+    note: Typed from the page images of the scan; offline, no download needed.
+sources:
+  grierson1919lsi8:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}

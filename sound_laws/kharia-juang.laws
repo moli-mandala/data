@@ -1,0 +1,74 @@
+# Proto-Kharia-Juang to Kharia and Juang.
+# Order is chronology: every law works on what the laws above it have left.
+# Most of these laws are those of munda.laws that come after the changes common to Kharia and Juang; the others show only in words of
+# this branch. They were worked out by Claude on the words in Jambu and have not been checked by anyone.
+# The letters are those of munda.laws. The old forms are Jambu's own (data/reconstructions/munda.csv, IDs pkj-);
+# a form that is not there, such as *bərɨ, is what the Proto-Munda one gives at this level.
+
+%sound j = glide palatal voiced
+
+# kh Kharia, ju Juang
+%lang kh = kj
+%lang ju = kj
+
+%stage kj | Kharia and Juang
+
+## kh-schwa | ə becomes i before a high vowel, e before ɤ, otherwise o | kh
+; *bərəl > Kharia borol 'raw', *əɖɨˀp > Kharia iɖiˀp 'night', *səbɤl > Kharia sebol 'sweet'
+ə > e / _ C ɤ
+ə > i / _ C* {i ɨ u}
+ə > o
+
+## kh-gamma | ɤ becomes o, but u before ŋ, t and c in words of one syllable | kh
+; *kɤˀc > Kharia kuˀc 'to dance', *səbɤl > Kharia sebol 'sweet'
+ɤ > u / # C* _ {ŋ ˀt ˀc}
+ɤ > o
+
+## ju-schwa | ə takes the colour of the next vowel, otherwise it is o | ju
+; *bəlaˀk > Juang belaˀk 'to vomit', *bəluŋ > Juang buluŋ 'salt', *bərəl > Juang boron 'raw'
+ə > u / _ C u
+ə > i / _ C* {i ɨ ɤ}
+ə > o / _ C* ə | _ C* #
+ə > e
+
+## ju-gamma | ɤ becomes i | ju
+; *kɤˀc > Juang kiˀc 'to dance'
+ɤ > i
+
+## kh-barred-i-final | Final ɨ becomes u | kh
+; *bərɨ > Kharia biru 'hill', *ɟelɨ > Kharia ɟelu 'meat'
+ɨ > u / _ #
+
+## kj-barred-i | ɨ becomes u before ŋ, ɲ, c and i elsewhere | kj
+; *bɨɲ > buɲ 'snake' in both, *tɨl > Kharia til 'to bury'
+ɨ > u / _ {ŋ ɲ ˀc}
+ɨ > i
+
+## s-cluster-copy | A vowel comes between s and a nasal, r or l, the same as the next one | kj
+; *sruˀp > suruˀp 'to sip' in both
+s {n ŋ r l} V > s $3 $2 $3 / # _
+
+## ng | ŋ between vowels becomes ŋg | kj
+; *səŋəl > Kharia soŋgol, Juang soŋgon 'fuel'
+ŋ > ŋ g / V _ V
+
+## ju-t-r | Final ˀt becomes r | ju
+; *ɟiloˀt > Juang ɟilor 'long'. Some sources write ˀt for the same words, and *riˀt 'to grind' keeps it after its own r
+ˀt > r / _ # // r V _
+
+## ju-l | Final l becomes n, or r in words with t | ju
+; *bərəl > Juang boron 'raw', *tɨl > Juang tir 'to bury'
+l > r / # t V _ #
+l > n / _ #
+
+## k-glottal | Final ˀk becomes a glottal stop | kh
+; *eboˀk > Kharia eboʔ 'to play', *uaˀk > Kharia uaʔ 'to bathe'
+ˀk > ʔ
+
+## glottal-loss | The final glottal stop is lost | ju
+; *tiˀ > Juang ti 'hand'
+ˀ > ∅
+
+## glottal-stay | The final glottal stop stays | kh
+; *tiˀ > Kharia tiʔ 'hand'
+ˀ > ʔ

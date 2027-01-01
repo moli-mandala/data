@@ -148,6 +148,8 @@ HUNTERIAN = {
     "grierson-kaikadi-1906", "grierson-holiya-1906", "grierson-haijong-1903",
     "grierson-korvi-1906", "grierson-naiki-1906", "grierson-kolami-basim-1906", "grierson-kui-1906",
     "grierson-koda-birbhum-1906", "grierson-turi-1906", "roy-birhor", "hislop-kuri-muasi-1866", "prendergast-savara-1880",
+    # Bhaduri's Mundari: chānḍu 'moon', chhir 'udder'; kh gh th ... in Indo-Aryan loans.
+    "bhaduri-mundari",
 }
 
 
@@ -309,6 +311,12 @@ LONG_A = {
     # Nepal surveys in the LinSuN convention (ʌ = अ, a = आ)
     "dewas-rai", "eastern-magar", "magar-2024", "maikoti-kham", "mewahang", "sampang",
     "thakali", "western-tamang", "yamphu", "majhi-bote", "north-gorkha",
+    # Grainger 1980: ʌ ɪ ʊ short, a i u long; in his Balochi and Brahui lists only a is
+    "grainger-sind", "grainger-sind-length",
+    # Theses on Kachchhi: ə short, a long; Rohra also has ɪ ʊ short, i u long
+    "neela-halai", "rohra-kachi",
+    # The lists of the IAL Trust: ə ɪ ʊ short, ɑ i u long
+    "ial-swadesh",
 }
 LONG_I = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
@@ -317,13 +325,14 @@ LONG_I = {
     "sil-bonda-further", "sil-gadaba", "sil-kurumba-2012", "sil-irula", "sil-dhurwa-2021",
     "pahari", "northern", "ssnp", "kurux-nepal", "census-ascii", "more-ascii",
     # Woods' Halbi: the Devanagari column shows his plain i/u/a are ī/ū/ā throughout
-    "halbi-woods",
+    "halbi-woods", "grainger-sind", "rohra-kachi", "jahdhami-oman", "ial-swadesh",
 }
 LONG_U = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
     "sil-western-tharu", "sil-noira", "sil-bareli-pauri", "sil-eastern-gujari", "sil-malvi",
     "sil-nimadi", "sil-desia", "sil-korwa-kodaku", "sil-bonda-didayi",
     "sil-bonda-further", "northern", "ssnp", "halbi-woods", "census-ascii", "more-ascii",
+    "grainger-sind", "rohra-kachi", "jahdhami-oman", "ial-swadesh",
 }
 # ə is a distinct vowel: Turner writes it for Dardic, Nuristani, Kashmiri, Burushaski and
 # Romani; it is a phoneme in the Tibeto-Burman, Munda, Kusunda and Nihali sources.
@@ -477,6 +486,9 @@ OVERRIDES["santali-living"] = {"j": "j"}
 # Northern Pakistan survey (jib 'tongue' beside yun 'moon'; the printed pages have ǰib) and three of the four Dhurwa
 # lists (buj:om 'arm' beside budʒ:am), whose tables have the rule j = j as well.
 OVERRIDES["torwali-student"] = {"j": "j"}
+# The phonetic column of Amin's Lasi has j for the glide only behind a consonant, which has rules of its own (rj, tʰj). The
+# words of his table 16 are given in spelling alone, where j is the affricate (anjoon 'tears').
+OVERRIDES["amin-lasi"] = {"j": "j"}
 # Berger's Burushaski ċ is the dental affricate (ċhil 'water', Yoshioka's chil), ć the palatal and c̣
 # the retroflex one (ćhúmo 'fish', c̣ham 'hunger'; Yoshioka čhúmo, c̣ham).
 OVERRIDES["berger"] = {"ċ": "ʦ", "ċh": "ʦʰ"}
@@ -506,6 +518,11 @@ OVERRIDES["raverty-pashto"] = {"æ": "ə"}
 # Maya Singh marks the long vowels with an acute; the Gurmukhi beside each headword confirms it
 # (á ਆ, í ਈ, ú ਊ against a ਅ, i ਇ, u ਉ).
 OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
+
+# The Odisha government's word lists of 2018 write their languages in Odia script. In the Munda and most
+# of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
+# Odia itself (figures in raw_data/odia_tribal_2018/README.md).
+OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
