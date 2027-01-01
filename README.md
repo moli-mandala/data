@@ -1739,12 +1739,26 @@ Donappa's dialect dictionary of Telugu fishing words, the third volume of the sa
 boats, wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new
 dialects. The text was read twice from the only scan on archive.org and checked against the page images. Twelve
 columns of the scan are cut off at an edge, and six headwords are lost. 3,302 compounds lead to the words they are
-made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 224 loans to their donor in
-Turner's dictionary. 37 more rows are Tamil words of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
+made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 226 loans to their donor in
+Turner's dictionary. 38 more rows are Tamil words, most of them of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
 repository. Regenerate with `make ingest SOURCE=20270101-donappa-vpk-fisheries`. The
 [package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md) describe the reading, the compounds and the
 links, and the [review record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the
 checks.
+
+### Telugu dialect dictionary of the arts and handicrafts (*Māṇḍalika Vṛttipadakōśam* 15, 1997)
+
+`data/other/forms/20270101-radhakrishna-vpk-arts.csv` has 6,599 rows from the 6,334 entries of Budaraju
+Radhakrishna's dialect dictionary of arts and handicrafts, volume 15 of the same series: sculpture, painting, music,
+drama, leather puppets, lace, and toys of wood, metal and clay. Each word is tagged with the places where it was
+heard from 1982 to 1984; 47 of the 70 are new dialects. The text was read twice from the only scan on archive.org and
+checked against the page images. Pages 61 and 71 are missing from the scan, and 16 headwords of page 33 are cut off.
+2,920 compounds lead to the words they are made of, 1,173 words are linked to DEDR and DBIA entries that were chosen
+by hand, and 577 loans to their donor, mostly in Turner's dictionary. 1,114 rows name the English, Hindustani or
+Sanskrit word that they come from or contain. The Telugu definitions and the page images are not in this repository.
+Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
+[package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
+and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 

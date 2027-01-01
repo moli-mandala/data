@@ -4,11 +4,13 @@ Volume 1 (``vpk_agriculture_1974/import_source.py``) turns its tables into rows;
 of the same form and uses the same code.  This module loads that importer for another package and adds
 what volume 1 does not have:
 
-compounds.csv      main entries that end in another entry of the volume, with their parts: the key of an
-                   entry, or ``id:`` and the number of an etymon for a first part without an entry.  The
-                   parts go into Derivation_Parent_Keys; a compound has no etymon of its own.
+compounds.csv      main entries that are compounds, with their parts: the key of an entry of the volume, or
+                   ``id:`` and the number of an etymon for a part without an entry.  The parts go into
+                   Derivation_Parent_Keys; a compound has no etymon of its own.
 not_installed.csv  entries without a meaning in the source, and words that the scan or the print has lost
 guess              a flag: the source refers the word to itself, so the word that it means is a guess
+with …             a statement in loans.csv that names only a part of the word, as "with Engl. lace" for a
+                   Telugu compound of lace: such a word is a compound and no loan
 """
 
 from __future__ import annotations
@@ -61,12 +63,15 @@ def volume(package: Path, *, stem: str, source: str, seed: int) -> ModuleType:
             raise ValueError(f"compounds.csv: no such entries: {sorted(unknown)}")
         for row, _ in by_key.values():  # one scan, where volume 1 has two
             row[6] = row[6].replace("is cut off in the scans", "is cut off in the scan")
+        for row, _ in by_key.values():
+            if row[9].startswith("with "):
+                row[TAGS] = " ".join("compound" if tag == "loanword" else tag for tag in row[TAGS].split())
         for key, named in compounds.items():
             row, item = by_key[key]
             if any(row[column] for column in (1, 11, 12, PARENTS)):
                 raise ValueError(f"{key}: a compound with another link")
             row[PARENTS] = "|".join(part if part.startswith("id:") else f"{source}:{part}" for part in named)
-            tags = row[TAGS].split()
+            tags = [tag for tag in row[TAGS].split() if tag != "compound"]
             place = next((n for n, tag in enumerate(tags) if tag.startswith("dialect:")), len(tags))
             row[TAGS] = " ".join([*tags[:place], "compound", *tags[place:]])
             item["Relation"] = "compound of " + " + ".join(named)

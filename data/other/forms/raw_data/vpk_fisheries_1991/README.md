@@ -21,7 +21,7 @@ The words come from 131 fishing villages and towns: 54 on the coast, 41 in Telan
 | `places.csv` | the 131 villages with the printed numbers and names, coordinates and where these come from |
 | `compounds.csv` | the 3,302 main entries that end in another entry of the volume, with their parts |
 | `links.csv`, `link_candidates.csv` | the links to DEDR and DBIA with the word that supports each, and all that were considered |
-| `loans.csv` | 261 borrowed words: 224 with their donor in Turner's dictionary, and 37 Tamil words with their entry in DEDR |
+| `loans.csv` | 264 borrowed words: 226 with their donor in Turner's dictionary, and 38 from Tamil with their entry in DEDR |
 | `not_installed.csv` | the 18 words that are not installed, and why |
 | `import_source.py` | sets volume 1's importer to this volume, through [`vpk_series.py`](../vpk_series.py), and writes the installed file and the three below |
 | `audit.csv` | one line for each row: scan page, reading, meaning and its origin, relation, villages, link, other candidates, remarks |
@@ -70,24 +70,26 @@ Nearly half of the book's words are compounds of a word that is an entry itself:
 
 ## Links
 
-The book has almost no etymologies (43 origins and languages are printed, and they stand in `Etymology`), so the links are Jambu's own. A search listed the entries of DEDR, DBIA and Turner with a word of the same shape and a related meaning in Telugu, in another Dravidian language, in Sanskrit, Hindi, Marathi or Oriya. The candidates were read one by one. 889 links to DEDR and DBIA and 224 loans from Turner's entries were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. Of the 4,889 main rows that are neither a compound nor another spelling, 1,150 lead to an etymon; through their parts and headwords, 6,090 of all 12,308 rows do.
+The book has almost no etymologies (43 origins and languages are printed, and they stand in `Etymology`), so the links are Jambu's own. A search listed the entries of DEDR, DBIA and Turner with a word of the same shape and a related meaning in Telugu, in another Dravidian language, in Sanskrit, Hindi, Marathi or Oriya. The candidates were read one by one. 889 links to DEDR and DBIA and 226 loans from Turner's entries were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. Of the 4,889 main rows that are neither a compound nor another spelling, 1,153 lead to an etymon; through their parts and headwords, 6,324 of all 12,308 rows do.
 
 **Tamil words.** Tada and Pulinjeri Kuppam lie at the Tamil border, and the source marks some words of Ramachandrapuram as Tamil. Many words that were heard only there are Tamil in form: *kāt* 'wind' (Tamil *kāṟṟu*, spoken *kāttu*), *kavuru* 'rope' (*kayiṟu*), *viḍiñjiveḷḷi* 'morning star' (*veḷḷi*), *naṇḍu* 'crab' (*naṇṭu*). 36 such rows, and the sailors' *kacʰcām* 'south wind' (*kaccāṉ*), are recorded as borrowed from the DEDR entry of the Tamil word and not as inherited words of that entry.
 
-Some common words of the book are left open, because no etymon fits well enough: *ṭēki* 'ray' with its 120 compounds, *candava* 'pomfret', *kasa* 'bark dye' and *pīta* 'crab' among them. These links were kept in spite of a doubt:
+Some common words of the book are left open, because no etymon fits well enough, *kasa* 'bark dye' and *pīta* 'crab' among them. These links were kept in spite of a doubt:
 
 | | | |
 |---|---|---|
 | *ōṭu* 'current' | d1041 | |
 | *ūpu* 'wave' | d731 | |
 | *kommu* 'pole' | d2115 | |
-| *avaram* 'stern' | d163 | Gwynn's *avaram* is linked to CDIAL 805 |
+| *avaram* 'stern' | d163 | CDIAL 805 *ávara* 'hinder' is the other possibility |
 | *bocce* 'turtle shell' | d4332 | |
 | *pulasa* 'hilsa' | CDIAL 1594 | its *p-* is unexplained |
 | *raŋgu*, a fish | CDIAL 10560 | |
 | *aŋke*, *aŋkara* 'hook' | CDIAL 100 | |
 | *lākuḍu* 'post' | CDIAL 10875 | through Marathi *lākūḍ* |
 | *oḍḍīlu*, people who fish | CDIAL 2549 | |
+| *ṭēki* 'ray', with its 120 compounds | d3249 | as a loan of Tamil *tirukkai* 'ray'; the book pairs Tamil *candratiriki* with Telugu *candraṭēki* |
+| *candava* 'pomfret' | CDIAL 4662 | *candraka* 'moon-shaped circle'; Sen derives Bengali *cāndā*, a fish, from the same word |
 
 ## Gaps
 
