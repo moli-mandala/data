@@ -176,11 +176,12 @@ The third one, with 10,432 more origins:
   failed on main's own build as well, and data PR 89, merged since, repairs it. After this run 18 words
   changed, most of them to agree with data PRs 87, 95 and 98, and the importer learned the heads of the
   branches. The 40 test files that can notice that ran again on the build of 52e70949: all 781 tests pass.
-- **Final version**, after the merge of main up to data PR 108: a full build has all 30,669 rows and all 31,767
+- **Final version**, on main with everything up to data PR 103: a full build has all 30,669 rows and all 31,767
   links, 17,735 more than before. Among the pull requests that came in with it is data PR 94, which repairs the
   words of DEDR and adds a rule for the meanings of all sources (`gloss_policy.py`). No link of this source
   leads to an address that it retires, the rule changes none of these meanings, and the four entries named above
-  keep the heads that they have here. 59 test files with 1,570 tests pass on these tables.
+  keep the heads that they have here. 59 test files with 1,570 tests pass on these tables. Data PRs 108 and 112,
+  merged since, touch neither words nor links.
 - **On the committed tables**, which lack the new links until the next rebuild, this source's own 54 tests pass.
   The whole suite runs there in the check of the pull request.
 - A second run of the importer on the rebuilt tables gives the same words, links and audit file. Before the repair
