@@ -12,6 +12,10 @@ Borrowed_From   the lender of a loan, with "?" where it is only probable
 Why_Borrowed    the reason
 
 A variant takes the origin of its main form and has no line of its own.
+
+The three books installed last have a 16th column, Link_Source: it says who stands behind the link of a
+row, as data/cognate-sets/README.md asks for.  ``later-links.csv`` lists the links of the older sources
+that were added or corrected after that, with what stood there before; their rows have the column too.
 """
 
 from __future__ import annotations
@@ -30,6 +34,9 @@ from common import (  # noqa: E402, F401
 )
 
 LINK_FIELDS = ["Entry_Key", "Parameter_ID", "Same_Word", "Borrowed_From", "Why_Borrowed"]
+# How the reasons in links.csv name a work before its page, and its key in cldf/sources.bib.
+WORKS = {"Platts": "platts1884", "McGregor": "mcgregor", "Jukes 1900,": "jukes1900jatki",
+         "Grierson 1928,": "grierson-lsi1928", "DBIA": "dbia"}
 
 
 def table(path: Path, **options) -> list[dict]:
@@ -91,12 +98,58 @@ def origins(rows: list[list[str]], links: list[dict]) -> Counter:
     return count
 
 
+def link_source(entry: str, reason: str, version: str) -> str:
+    """The works that support a link, with the page, then the version of Claude that made it."""
+    number = re.fullmatch(r"(\d+[a-z]?)(?:-\d+[a-z]?)?", entry)
+    works = [f"CDIAL[{number[1]}]"] if number else []
+    if re.fullmatch(r"d\d+", entry):
+        works = [f"dedr[entry {entry[1:]}]"]
+    works += [f"{key}[p. {page}]" for name, key in WORKS.items() for page in re.findall(rf"{name} p\. (\d+)", reason)]
+    return ";".join([*works, version])
+
+
+def later_links() -> dict[str, str]:
+    """The Claude that made each link of later-links.csv, by the key of its word.
+
+    The first ten sources came in before links named their maker, and their
+    rows have 15 columns. A link that was added or corrected after that names
+    it, so its row has the 16th column too.
+    """
+    return {line["Entry_Key"]: line["Version"] for line in table(Path(__file__).with_name("later-links.csv"))}
+
+
+def cite_links(rows: list[list[str]], links: list[dict], version: str = "") -> None:
+    """Add the 16th column. That two forms are variants of one word is what the source itself says."""
+    by_key = {link["Entry_Key"]: link for link in links}
+    later = {} if version else later_links()
+    def why(link: dict) -> str:
+        return f"{link['Same_Word']}; {link['Why_Borrowed']}"
+
+    for item in rows:
+        link = by_key.get(item[10])
+        if not version:
+            if item[10] in later:
+                item.append(link_source(link["Parameter_ID"].removesuffix("?"), why(link), later[item[10]]))
+            continue
+        if item[11]:
+            item.append(item[7])
+        elif link:
+            item.append(link_source(link["Parameter_ID"].removesuffix("?"), why(link), version))
+        else:
+            item.append("")
+
+
 def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[dict], *,
-           seed: int, inputs: dict, install: bool) -> dict:
-    """Validate, then write ``<stem>.csv`` plus ``<name>-{audit.jsonl,manifest.json,sample.json}``."""
+           seed: int, inputs: dict, install: bool, version: str = "") -> dict:
+    """Validate, then write ``<stem>.csv`` plus ``<name>-{audit.jsonl,manifest.json,sample.json}``.
+
+    ``version`` is the key, in cldf/sources.bib, of the Claude that made the links of links.csv.
+    """
     repeats = fold(rows, audit)
     check_rows(rows, audit)
-    origin = origins(rows, table(here / "links.csv") if (here / "links.csv").exists() else [])
+    links = table(here / "links.csv") if (here / "links.csv").exists() else []
+    origin = origins(rows, links)
+    cite_links(rows, links, version)
     summary = {
         "stem": stem,
         "inputs": inputs,

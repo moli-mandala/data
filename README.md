@@ -1731,8 +1731,8 @@ All but the Memoni dictionary were typed from page images. The importers share
 | `jahdhami_oman_2017` | Al Jahdhami 2017, the words that `20220913-zadjali.csv` lacks | Zadjali | 34 |
 
 The sources give no origins. `links.csv` in each package holds those assigned here, each with the word of
-Turner's *Comparative Dictionary* that shows it: 5,805 words are inherited and 1,664 are loans, mostly from
-Sanskrit, Persian, Arabic and Gujarati. 1,216 words have no origin yet. The importers write the links into the rows, so a
+Turner's *Comparative Dictionary* that shows it: 5,839 words are inherited and 1,678 are loans, mostly from
+Sanskrit, Persian, Arabic and Gujarati. 1,168 words have no origin yet. The importers write the links into the rows, so a
 correction belongs in `links.csv`, not in a sidecar. See the
 [review](source_checklists/20261231-sindh-batch.md) for the method, the checks and what is open.
 
@@ -1741,15 +1741,35 @@ correction belongs in `links.csv`, not in a sidecar. See the
 `ial_swadesh_2026` holds the *Swadesh Word List* of the IAL Trust in Karachi: 207 everyday meanings in Aer, Dhatki, Odki,
 Sindhi, Siraiki, Punjabi, Southern Balochi, Kachi, Parkari and Tharadari Koli and two kinds of Marwari, 2,820 rows. Aer is
 new in Jambu. The page gives each word in its own script and in phonetic letters, by two hands, so each checks the other;
-`readings.tsv` lists the 413 cells that are not read straight from it. 2,045 words are inherited, 399 are loans and 338 have
+`readings.tsv` lists the 413 cells that are not read straight from it. 2,056 words are inherited, 400 are loans and 326 have
 no origin yet.
 
 Zubair's list of Wadiyara Koli (2016; 1,650 meanings, three speakers) has been in Jambu since 2023, and 146 of its rows had an
-origin. `raw_data/wadiyara_origins.csv` now holds the word class and the origin of each word: of 2,639 rows 1,280 are
+origin. `raw_data/wadiyara_origins.csv` now holds the word class and the origin of each word: of 2,639 rows 1,296 are
 inherited and 387 are loans. Words of one spelling but different origin, such as *ɓīz* 'seed' and *ɓīz* 'new moon', are
 now words of their own. In both files the origins are read from a table by the importer, so a correction belongs there and
 not in a sidecar; only the 57 older links of the Wadiyari sidecar stay where they were. See the
 [review](source_checklists/20270101-sindh-second-batch.md).
+
+### Three books on the dialects of Sindhi (1 January 2027)
+
+All three are by the Sindhi Language Authority, and explain in Sindhi what people of one part of Sindh say.
+
+| Package | Source | Records | Rows | Inherited | Loans |
+|---|---|---:|---:|---:|---:|
+| `junejo_prem_thar_1994` | Junejo and Prem 1994, *Thar jī Bolī*, the speech of Thar: Dhatki, with Thari, Sodhki, Parkari, Marwari, Gujarati and Sindhi beside it | 1,425 | 1,404 | 979 | 142 |
+| `raknai_river_2007` | Raknai 2007, the words of the boatmen and fishermen of the Indus: boats and their parts, nets, winds, crops, cattle, fish | 818 | 849 | 300 | 55 |
+| `junejo_lari_dictionary_2008` | the dictionary of Lari, the speech of the south, in Junejo's *Lāṛī aĩ Kachchhī* (2008) | 647 | 653 | 155 | 26 |
+
+The words of Raknai and of Lari come from the Authority's typed edition (library.sindhila.org), those of Lari and of Thar
+from page images. `words.tsv` in each package has the spelling, a reading in Latin letters and a short English meaning; the
+Sindhi explanations stay out. Short vowels that neither the book nor a dictionary shows are a guess, and the note of the
+word says so. `left-out.tsv` lists the words that are not in, with the reason.
+
+The 16th column of these files, `Link_Source`, names the works that support an origin and the version of Claude that worked
+it out. The sources of the two sections above came in without that column. 89 of their origins were added or corrected
+later; these rows have it, and `raw_data/sindh_batch_2026/later-links.csv` lists them with what stood there before. See the
+[review](source_checklists/20270101-sindhi-dialect-books.md).
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
