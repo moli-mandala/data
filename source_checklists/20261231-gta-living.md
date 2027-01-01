@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 6279
-- Compiled rows carrying this unit's citation keys: 6279
+- Compiled rows carrying this unit's citation keys: 6298
 - Input rows with checked grammatical evidence: 3110
 - Compiled rows with canonical grammatical tags: 3110
 - Source keys: living-gta2026
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 6279 installed records; 6279 compiled citation attestations.
+- Counts: 6279 installed records; 6298 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/munda-living.txt`.

@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 5440
-- Compiled rows carrying this unit's citation keys: 5444
+- Compiled rows carrying this unit's citation keys: 3951
 - Input rows with checked grammatical evidence: 5440
-- Compiled rows with canonical grammatical tags: 5442
+- Compiled rows with canonical grammatical tags: 3741
 - Source keys: DSKH
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 5440 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 5440}; blank forms 0
-- [x] 6. Parse structured linguistic information — 5440 input rows carry checked grammatical evidence; 5442 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 5440 input rows carry checked grammatical evidence; 3741 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/kharia-mla.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 5440 installed records; 5444 compiled citation attestations.
+- Counts: 5440 installed records; 3951 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/kharia-mla.txt`.
