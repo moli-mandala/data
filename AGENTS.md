@@ -89,7 +89,7 @@ by `make all`. The stages, for when you need to run one by hand:
    or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
    the finished `edges.csv`.
 6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
-   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips entries tagged
+   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda and Dravidian entries tagged
    `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
    `Origin_ID` relationships, so it **must run last** (before `make_refs.py`).
 7. `sound_changes/derive.py` — Indo-Aryan: rule-based derivations. Runs each form's lect chain
@@ -97,7 +97,7 @@ by `make all`. The stages, for when you need to run one by hand:
    `sound_changes/chain_borrow.tsv`) on its CDIAL headword and appends the composed alignment rows
    (change = the rules that rewrote each column, `?` where the prediction and the attested form
    still differ) to `cldf/alignments.csv`, plus `derivations.csv`, `sound_rules.csv`,
-   `sound_chains.csv`. Loans and the words of entries tagged `not-reconstructed` are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
+   `sound_chains.csv`. Loans are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
 
 Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly.
 
