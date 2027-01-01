@@ -5,7 +5,8 @@ of the words.  ``links.csv`` beside each importer names the entry of Turner's Co
 (CDIAL) that holds a word, with the word that shows it; for a loan it names the lender and the reason:
 
 Entry_Key       the word
-Parameter_ID    number of the entry; empty for a loan that Turner does not list (Persian, English, …)
+Parameter_ID    address of the entry, with "?" where the link is uncertain; for a loan the entry of
+                the source word, or nothing where Jambu has none
 Same_Word       the word there, or in another dictionary, that shows it
 Borrowed_From   the lender of a loan, with "?" where it is only probable
 Why_Borrowed    the reason
@@ -45,24 +46,47 @@ def tabbed(path: Path) -> list[dict]:
     return table(path, delimiter="\t", quoting=csv.QUOTE_NONE)
 
 
+def addresses() -> set[str]:
+    """Every entry that a link may name: Turner's, those of DEDR, and those that other sources gave Jambu."""
+    found: set[str] = set()
+    for path in [ROOT / "data/cdial/params.csv", ROOT / "data/dedr/params.csv",
+                 *sorted((ROOT / "data/other/params").glob("*.csv"))]:
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            found |= {line[0] for line in csv.reader(handle) if line}
+    return found
+
+
 def origins(rows: list[list[str]], links: list[dict]) -> Counter:
-    """Give each word its entry of Turner's dictionary, or its lender."""
+    """Give each word its entry of Turner's dictionary, or its lender.
+
+    An inherited word takes Turner's number, with the section where he has
+    several forms (4147-3), or an entry of another work (d1159 is number 1159
+    of the Dravidian Etymological Dictionary). A loan has its lender in
+    Borrowed_From, with "?" if that is only probable, and takes the main number
+    of an entry, the address of a source word (e50, n311) or nothing.
+    """
     by_key = {item[10]: item for item in rows}
+    known = addresses()
     count: Counter = Counter()
     for link in links:
         item, entry, lender = by_key.get(link["Entry_Key"]), link["Parameter_ID"], link["Borrowed_From"]
         if item is None or item[11] or item[1] or item[12]:
             raise ValueError(f"links.csv: no such word, a variant, or a second origin: {link}")
-        if not re.fullmatch(r"\d+[a-z]?(-\d+[a-z]?)?" if not lender else r"(\d+[a-z]?)?", entry):
+        doubt = (lender or entry).endswith("?")
+        entry, lender = entry.removesuffix("?"), lender.removesuffix("?")
+        number = re.fullmatch(r"(\d+[a-z]?)(-\d+[a-z]?)?", entry)
+        if lender and number and number[2]:
             raise ValueError(f"links.csv: a loan takes the main number of an entry, not a section: {link}")
+        if (number[1] if number else entry) not in known and (entry or not lender):
+            raise ValueError(f"links.csv: no such entry: {link}")
         tags = item[14].split()
         if lender:
             item[12] = f"id:{entry}" if entry else ""
-            tags += ["loanword", f"loan:{lender.rstrip('?')}"] + ["uncertain"] * lender.endswith("?")
+            tags += ["loanword", f"loan:{lender}"]
             item[9] = link["Why_Borrowed"] if not item[9] else f"{item[9]}; {link['Why_Borrowed']}"
         else:
             item[1] = entry
-        item[14] = " ".join(dict.fromkeys(tags))
+        item[14] = " ".join(dict.fromkeys(tags + ["uncertain"] * doubt))
         count["borrowed" if lender else "inherited"] += 1
     return count
 
