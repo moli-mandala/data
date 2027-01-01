@@ -767,7 +767,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith(f"{KEY}[")}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith(f"{KEY}[") and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
