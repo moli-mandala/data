@@ -1,5 +1,7 @@
 """A word that its source lists several times with one meaning (identity.dedupe_by_meaning)."""
 
+import pytest
+
 import make_cldf
 import source_meta
 
@@ -38,3 +40,57 @@ def test_links_follow_a_folded_record():
     assert child.variant_of_key == "a" and child.derivation_parent_keys == "a|x"
     # a record never points at itself
     assert own.variant_of_key == "" and own.variant_of == "1"
+
+
+@pytest.fixture
+def survey(monkeypatch):
+    meta = source_meta.load()
+    monkeypatch.setitem(meta.sources, "survey2000", {"identity": {"dedupe_by_meaning": "village"}})
+    return meta
+
+
+def test_a_survey_prints_an_answer_for_every_group_of_similar_words(survey):
+    here, there = "dialect:trp:kalyanpur:Kalyanpur", "dialect:trp:longai:Longai"
+    first = key(row("1", "kʰa", "to tie", "survey2000[item 7]", "a", here))
+    assert first == key(row("2", "kʰa", "To tie", "survey2000[item 7]", "b", here))
+    for other in (
+        row("3", "kʰa", "to tie", "survey2000[item 7]", "c", there),  # another village
+        row("4", "kʰa", "liver", "survey2000[item 80]", "d", here),  # another meaning
+        row("5", "kʰa", "", "survey2000[item 81]", "e", here),
+    ):
+        assert first != key(other)
+
+
+def test_two_word_lists_of_one_village_keep_their_words(survey, monkeypatch):
+    monkeypatch.setitem(survey.sources, "census2001", survey.sources["survey2000"])
+    assert key(row("1", "kʰa", "to tie", "survey2000[7]")) != key(row("2", "kʰa", "to tie", "census2001[7]"))
+
+
+@pytest.mark.parametrize("tags, words", [
+    (["noun m", "noun m"], [[0, 1]]),
+    # a table gives the gender, the sentences do not
+    (["", "adj m", "adj"], [[0, 1, 2]]),
+    # one form for two persons is two cells of a paradigm
+    (["verb pret 3sg", "verb pret 3pl", "", "verb pret 3pl"], [[0, 2], [1, 3]]),
+    (["uncertain", "dialect:trp:kalyanpur:Kalyanpur"], [[0, 1]]),
+])
+def test_cells_of_a_paradigm_stay_apart(tags, words, survey):
+    assert make_cldf.words_by_grammar([tag.split() for tag in tags]) == words
+    answers = [row(str(place), "gia", "went", "survey2000[1]", str(place), tag) for place, tag in enumerate(tags)]
+    assert make_cldf.words_spelled_alike(answers, survey) == words
+
+
+def test_a_word_is_uncertain_if_its_list_doubts_it_each_time():
+    def merged(first, second, **village):
+        kept = row("1", "gia", "went", "survey2000[1]", tags=first)
+        make_cldf.merge_attestation_tags(kept, row("2", "gia", "went", "survey2000[2]", tags=second), **village)
+        return kept.tags
+
+    assert merged("verb uncertain", "verb pret", one_village=True) == "verb pret"
+    assert merged("verb uncertain", "verb uncertain", one_village=True) == "verb uncertain"
+    assert merged("verb uncertain", "verb pret") == "verb uncertain pret"
+
+
+def test_the_setting_has_three_values():
+    with pytest.raises(source_meta.SourceMetaError, match="dedupe_by_meaning"):
+        source_meta._validate_block({"identity": {"dedupe_by_meaning": "town"}}, "here")

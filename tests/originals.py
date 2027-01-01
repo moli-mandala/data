@@ -57,12 +57,26 @@ def accept_recorded(monkeypatch, module, hasher, checksums):
     return absent
 
 
+def records_apart(tree):
+    """Settings as they were approved, when a list kept each of its records as a word.
+
+    Since then a word that one village gives several times with one meaning is one entry in most word lists
+    (``identity: dedupe_by_meaning: village``).
+    """
+    for block in (tree.get("defaults", {}), *tree.get("sources", {}).values()):
+        identity = block.get("identity", {})
+        if identity.get("dedupe_by_meaning") == "village":
+            del identity["dedupe_by_meaning"]
+            identity["dedupe_by_entry_key"] = True
+    return tree
+
+
 def without_letter_table(settings, *others):
-    """The settings of a source but for the part that says how its words are converted.
+    """The approved settings of a source but for the part that says how its words are converted.
 
     ``others`` are more (section, name) pairs of settings that came after the approval.
     """
-    tree = yaml.safe_load(Path(settings).read_text(encoding="utf-8"))
+    tree = records_apart(yaml.safe_load(Path(settings).read_text(encoding="utf-8")))
     for block in (tree.get("defaults", {}), *tree.get("sources", {}).values()):
         block.pop("transcription", None)
         for section, name in others:
@@ -92,6 +106,13 @@ def as_reviewed(monkeypatch, stem, reviewed, *hashers):
     monkeypatch.setattr(form_corrections, "load", lambda *args: {})
     for module, name in hashers:
         monkeypatch.setattr(module, name, instead(getattr(module, name)))
+
+
+def with_records_apart(monkeypatch):
+    """Read every source with the identity that it had at its approval (see ``records_apart``)."""
+    load_yaml = source_meta._load_yaml
+    monkeypatch.setattr(source_meta, "_load_yaml", lambda path: records_apart(load_yaml(path)))
+    monkeypatch.setattr(source_meta, "load", functools.lru_cache(maxsize=1)(source_meta.SourceMeta))
 
 
 # The settings that were approved for each of Nair's lists of the tribal languages of Kerala.

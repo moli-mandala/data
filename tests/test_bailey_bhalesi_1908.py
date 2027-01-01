@@ -24,7 +24,7 @@ def test_registered_metadata_and_profile():
     import source_meta,profile_policy
     meta=source_meta.SourceMeta()
     assert meta.transcription('bailey1908bhalesi',CSV,'bhal')[0]=='bailey-bhalesi-1908'
-    assert meta.flag('bailey1908bhalesi','identity','dedupe_by_entry_key') is True
+    assert meta.flag('bailey1908bhalesi','identity','dedupe_by_meaning') == 'village'
     assert meta.flag('bailey1908bhalesi','forms','split_alternates') is False
     assert 'bailey-bhalesi-1908' not in profile_policy.audit({})
     import pybtex.database

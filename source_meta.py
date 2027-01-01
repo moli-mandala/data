@@ -36,6 +36,8 @@ Schema::
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
           dedupe_by_meaning: true       # ... on (lang, param, form, meaning, word class)
+                                        #   `village`, for word lists: ... on (lang, village, param,
+                                        #   form, meaning), but cells of a paradigm stay apart
           one_word_except:              # a glossary by English words: words that are spelled alike
           - [Cloud, Wet]                #   are one, but for these homonyms (see one_word.py)
           legacy_ids: file-order        # keep <file>-<row> ids even under a non-numeric etymon
@@ -172,6 +174,8 @@ def _validate_block(block: Any, where: str) -> dict:
         raise SourceMetaError(f"{where}.forms: slash_alternates must be a boolean or `whole`")
     if block.get("forms", {}).get("bracketed_parts", False) not in (False, "affixes", "words"):
         raise SourceMetaError(f"{where}.forms: bracketed_parts must be `affixes` or `words`")
+    if block.get("identity", {}).get("dedupe_by_meaning", False) not in (True, False, "village"):
+        raise SourceMetaError(f"{where}.identity: dedupe_by_meaning must be a boolean or `village`")
     homonyms = block.get("identity", {}).get("one_word_except", [])
     if not isinstance(homonyms, list) or not all(
         isinstance(line, list) and len(line) > 1 and all(isinstance(meaning, str) for meaning in line)

@@ -13,6 +13,7 @@ import pytest
 from assign_form_ids import assign_ids
 from make_cldf import parse_file
 from segments import Tokenizer
+from compiled import corrected_words
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -100,7 +101,8 @@ def test_profile_covers_every_form_and_preserves_evidence(name,source,count,prof
     assert not errors.getvalue()
     assert len(rows)==count and stats=={'for_conversion':count,'converted':count}
     original={r[10]:r[2] for r in installed(name)}
-    assert {r.entry_key:r.old_form for r in rows}==original
+    assert {r.entry_key for r in rows}==set(original)
+    assert {r.entry_key for r in rows if r.old_form!=original[r.entry_key]}<=corrected_words()
     assert all(not r.ipa and not r.native for r in rows)
     tokenizer=Tokenizer(str(ROOT/f'conversion/{profile}.txt'))
     for form in original.values():

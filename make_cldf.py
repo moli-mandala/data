@@ -979,11 +979,15 @@ def meaning_key(gloss: str) -> str:
     return re.sub(r"[\W_]+", " ", gloss.casefold()).strip()
 
 
+def citation_key(row) -> str:
+    """The first source that a row cites, without the page."""
+    return row.source.split(";", 1)[0].split("[", 1)[0]
+
+
 def identity_policy(row, meta, name, default=False):
     """A setting of the row's source, or else of its file, on what counts as one word."""
-    citation = row.source.split(";", 1)[0].split("[", 1)[0]
     return meta.flag(
-        citation, "identity", name,
+        citation_key(row), "identity", name,
         meta.file_flag(getattr(row, "input_file", ""), "identity", name, default),
     )
 
@@ -994,13 +998,37 @@ def source_entry_dedupe_key(row, meta):
     ``dedupe_by_entry_key`` keeps every record of the source apart.  ``dedupe_by_meaning`` folds
     the records that repeat a word with the same meaning and word class, as a dictionary does
     that prints a compound under each of its parts; records without a meaning stay apart.
+    ``dedupe_by_meaning: village`` is for word lists: each source and each place that the tags name keeps
+    its words, and ``words_by_grammar`` looks at all labels, not only the word class.
     The owning input file's identity policy applies where the citation has none of its own.
     """
-    if identity_policy(row, meta, "dedupe_by_meaning"):
-        meaning = meaning_key(row.gloss)
-        word_class = " ".join(sorted(WORD_CLASSES.intersection(row.tags.split())))
-        return f"meaning:{word_class}:{meaning}" if meaning else f"record:{row.entry_key or row.id}"
+    policy = identity_policy(row, meta, "dedupe_by_meaning")
+    if policy:
+        meaning, tags = meaning_key(row.gloss), row.tags.split()
+        if not meaning:
+            return f"record:{row.entry_key or row.id}"
+        if policy == "village":
+            part = [citation_key(row), *sorted(tag for tag in tags if tag.startswith("dialect:"))]
+        else:
+            part = sorted(WORD_CLASSES.intersection(tags))
+        return f"meaning:{' '.join(part)}:{meaning}"
     return row.entry_key if identity_policy(row, meta, "dedupe_by_entry_key") else ""
+
+
+def words_by_grammar(tags):
+    """Sort the answers of one village with one spelling and one meaning into words by their labels.
+
+    Two cells of a paradigm, such as "he went" and "they went" of a verb with one form for both, are words of
+    their own. An answer with fewer labels, or with none as in a story, goes to the first word that has them all.
+    ``tags`` has the tags of each answer; the result is a list of places in it for each word.
+    """
+    labels = [
+        frozenset(tag for tag in answer if tag != "uncertain" and not tag.startswith("dialect:")) for answer in tags
+    ]
+    words = {mark: [] for mark in labels if not any(mark < other for other in labels)}
+    for place, mark in enumerate(labels):
+        next(places for word, places in words.items() if mark <= word).append(place)
+    return list(words.values())
 
 
 def words_spelled_alike(rows, meta):
@@ -1010,6 +1038,8 @@ def words_spelled_alike(rows, meta):
     repeats a word. Without them a word list has only the English to tell one word with two senses
     from two words that sound alike, see ``one_word``.
     """
+    if len(rows) > 1 and identity_policy(rows[0], meta, "dedupe_by_meaning") == "village":
+        return words_by_grammar([row.tags.split() for row in rows])
     if len(rows) == 1 or rows[0].param or source_entry_dedupe_key(rows[0], meta):
         return [list(range(len(rows)))]
     return one_word.words(
@@ -1037,9 +1067,16 @@ def redirect_folded_records(rows, folded):
         )
 
 
-def merge_attestation_tags(retained, duplicate):
-    """Keep every site's grammatical and dialect evidence when attestations merge."""
-    retained.tags = " ".join(dict.fromkeys(retained.tags.split() + duplicate.tags.split()))
+def merge_attestation_tags(retained, duplicate, one_village=False):
+    """Keep every site's grammatical and dialect evidence when attestations merge.
+
+    Where a list of ``one_village`` repeats a word, it is uncertain only if the list doubts it each time.
+    """
+    both = retained.tags.split(), duplicate.tags.split()
+    tags = dict.fromkeys([*both[0], *both[1]])
+    if one_village and "uncertain" in tags and not all("uncertain" in side for side in both):
+        del tags["uncertain"]
+    retained.tags = " ".join(tags)
 
 
 def main():
@@ -1134,7 +1171,9 @@ def main():
                 orig_row.native = _merge(orig_row.native, row.native)
                 orig_row.notes = _merge(orig_row.notes, row.notes)
                 orig_row.source = _merge(orig_row.source, row.source, sep=';')
-                merge_attestation_tags(orig_row, row)
+                merge_attestation_tags(
+                    orig_row, row, identity_policy(row, meta, "dedupe_by_meaning") == "village"
+                )
                 orig_row.ipa = _merge(orig_row.ipa, row.ipa)
                 orig_row.old_form = _merge(orig_row.old_form, row.old_form)
                 # Long source analyses are already deduplicated by their

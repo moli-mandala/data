@@ -60,7 +60,7 @@ def test_actual_canonical_parser_and_metadata(name,count):
     meta = yaml.safe_load(path.with_suffix('.yaml').read_text())
     assert meta['defaults']['transcription']['input'] == 'form'
     assert meta['defaults']['transcription']['preserve_hyphens'] is True
-    assert meta['sources'][f'bailey1920{name}']['identity']['dedupe_by_entry_key'] is True
+    assert meta['sources'][f'bailey1920{name}']['identity']['dedupe_by_meaning'] == 'village'
     assert meta['sources'][f'bailey1920{name}']['forms']['split_alternates'] is False
     assert meta['defaults']['importer']['commands'][0][0].endswith('install_reviewed_whole.py')
     reference = parse_file(str(D/'cldf/sources.bib'),'bibtex').entries[f'bailey1920{name}']

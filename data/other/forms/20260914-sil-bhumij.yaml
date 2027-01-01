@@ -8,7 +8,7 @@ sources:
     transcription:
     - profile: sil-bhumij
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
     forms:
       # "dʒomem, dʒomle" answers the prompt "eat!, he ate": two words with a meaning each
       comma_alternates: true

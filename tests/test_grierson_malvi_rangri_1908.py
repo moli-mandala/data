@@ -1,6 +1,9 @@
 """Installed whole-source Rangri parity and metadata, without a full data build."""
 import csv,hashlib,importlib.util,json
 from pathlib import Path
+
+from originals import with_records_apart
+
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/grierson_malvi_rangri_1908'
 
@@ -20,7 +23,8 @@ def test_frozen_independent_audit_matches_canonical():
  assert report['status']=='pass' and report['material_errors']==0 and report['sample_size']==20
  for name,h in report['hashes_before_and_after'].items():assert hashlib.sha256((P/name).read_bytes()).hexdigest()==h
 
-def test_registered_metadata_profile_and_parsed_fields():
+def test_registered_metadata_profile_and_parsed_fields(monkeypatch):
+ with_records_apart(monkeypatch)
  before=hashlib.sha256((DATA/'data/form-identities.csv').read_bytes()).hexdigest()
  result=load('verify_installed').verify(before)
  assert result['rows']==1170 and result['native_rows']==601

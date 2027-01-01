@@ -142,7 +142,10 @@ stand in `one_word_senses.txt`, one group a line, and all other answers are word
 source can settle the matter in its settings: `identity: dedupe_by_entry_key: true` keeps each of
 its records, `dedupe_by_meaning: true` folds a word that it lists several times with one meaning,
 and `one_word_except:` says that a glossary by English words repeats one word under each of its
-senses, except the homonyms listed there.
+senses, except the homonyms listed there. Word lists say `dedupe_by_meaning: village`: a word that
+one place gives several times with one meaning, as in the stories of a grammar or in a survey that
+prints it with each group of similar words, is one entry with all its references, while the cells of
+a paradigm ("he went", "they went") stay apart.
 
 A survey cell often holds two answers: two words for one thing ("sin / dɑryɑb" 'river') or the two forms of
 a verb that one prompt asks for ("khɑ, khɑjo" under "eat!, he ate"). With `forms: slash_alternates: true` or

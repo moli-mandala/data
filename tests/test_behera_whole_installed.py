@@ -30,15 +30,16 @@ def test_exact_eight_asset_installation_and_receipt():
     assert len(receipt['installed_sha256']) == 8
     # The registries that all sources share have grown since; what this source added is still there.
     shared = {'cldf/languages.csv', 'cldf/dialects.csv', 'cldf/sources.bib'}
-    # The additions got a letter table later, and cells with two answers became two words;
+    # The additions got a letter table later, cells with two answers became two words, and repeated answers one;
     # the package keeps the settings that were approved.
-    settings = 'data/other/forms/20260927-behera-whole-additions.yaml'
-    reviewed = HERE / 'routing-proposal/20260927-behera-whole-additions.yaml'
-    assert sha(reviewed) == receipt['installed_sha256'][settings]
+    settings = {f'data/other/forms/{stem}.yaml' for stem in ('20260828-sil-korwa-kodaku', '20260927-behera-whole-additions')}
     later = ('forms', 'comma_alternates'), ('gloss', 'parallel')
-    assert without_letter_table(ROOT / settings, *later) == without_letter_table(reviewed)
+    for name in settings:
+        reviewed = HERE / 'routing-proposal' / Path(name).name
+        assert sha(reviewed) == receipt['installed_sha256'][name]
+        assert without_letter_table(ROOT / name, *later) == without_letter_table(reviewed)
     assert {name for name, expected in receipt['installed_sha256'].items()
-            if sha(ROOT / name) != expected} <= shared | {settings}
+            if sha(ROOT / name) != expected} <= shared | settings
     for registry, added in (('languages', 'new-language'), ('dialects', 'all-new-dialects')):
         with (ROOT / f'cldf/{registry}.csv').open() as stream:
             current = {row['ID']: row for row in csv.DictReader(stream)}
@@ -73,8 +74,12 @@ def test_installed_rows_parse_and_keep_source_keys():
         assert all(row.source.split('[', 1)[0] == KEY for row in parsed)
         rows += parsed
     assert len({row.entry_key for row in rows}) == len(rows) == 6864 + 22
+    # A village's word is one entry, also where both files give it: 'father' stands in the word list and in a text.
     meta = source_meta.load()
-    assert {make_cldf.source_entry_dedupe_key(row, meta) for row in rows} == {row.entry_key for row in rows}
+    village = 'dialect:kw:sil-korwa-2004-rakkaya:Rakkaya%20Korwa'
+    father = [row for row in rows if (row.form, row.gloss) == ('appaŋg', 'father') and village in row.tags]
+    assert len(father) == 3 and {make_cldf.source_entry_dedupe_key(row, meta) for row in father} == {
+        f'meaning:{KEY} {village}:father'}
 
 
 def test_registered_dialects_and_references():

@@ -77,7 +77,7 @@ def test_metadata_dialects_and_preservation_contract():
     assert metadata['defaults']['transcription']['preserve_hyphens'] is True
     assert metadata['sources'][SOURCE]['reference']['ocr'] is True
     assert metadata['sources'][SOURCE]['forms']['split_alternates'] is False
-    assert metadata['sources'][SOURCE]['identity']['dedupe_by_entry_key'] is True
+    assert metadata['sources'][SOURCE]['identity']['dedupe_by_meaning'] == 'village'
     assert source_meta.SourceMeta().transcription(SOURCE,CSV,'Hajong')[0] == 'grierson-haijong-1903'
     with (DATA/'cldf/dialects.csv').open() as handle:
         registry = {r['Tag']:r for r in csv.DictReader(handle)}

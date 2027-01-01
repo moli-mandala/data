@@ -237,7 +237,7 @@ def test_registered_profile_references_dialects_and_settings(installed):
     assert {r[0] for r in rows} <= languages
     assert keeps_reviewed_rules(ROOT / 'conversion/grierson-kui-1906.txt', INTEGRATION / 'literal-preservation.txt')
     settings = yaml.safe_load(CANONICAL.with_suffix('.yaml').read_text())
-    assert settings['defaults']['identity']['dedupe_by_entry_key'] is True
+    assert settings['defaults']['identity']['dedupe_by_meaning'] == 'village'
     assert settings['defaults']['transcription']['profile'] == 'grierson-kui-1906'
     assert settings['defaults']['forms']['split_alternates'] is False
     assert settings['sources'][SOURCE]['reference']['etymology_provenance'] == 'source'
