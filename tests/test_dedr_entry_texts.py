@@ -48,7 +48,7 @@ def test_cached_dedr_commentary_extraction_is_reproducible_and_complete():
     assert len({row.Form_ID for row in blocks}) == 1504
     assert Counter(row.Kind for row in blocks) == {
         "comparison": 1529,
-        "source-note": 83,
+        "source-note": 84,
     }
     assert Counter(row.Status for row in audits) == {
         "installed": 1504,
