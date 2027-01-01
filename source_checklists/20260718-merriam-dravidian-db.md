@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 6679
-- Compiled rows carrying this unit's citation keys: 7898
+- Compiled rows carrying this unit's citation keys: 11255
 - Input rows with checked grammatical evidence: 43
-- Compiled rows with canonical grammatical tags: 2
+- Compiled rows with canonical grammatical tags: 421
 - Source keys: krishnamurti, merriam2026dravidiandb, starostin2006dravidian
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 6679 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 7 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 6679}; blank forms 0
-- [x] 6. Parse structured linguistic information — 43 input rows carry checked grammatical evidence; 2 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 43 input rows carry checked grammatical evidence; 421 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/merriam-reconstruction.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 6679 installed records; 7898 compiled citation attestations.
+- Counts: 6679 installed records; 11255 compiled citation attestations.
 - Exclusions: 17 records under 13 integer DEDR numbers are excluded because those numbers conflate the distinct DEDR N and N-A entries; eight records whose numeric DEDR slots do not exist are also retained only in the audit.
 - Unresolved cases: six source records numbered 0 are installed as explicitly unlinked reconstructions; no target is inferred for the eight absent DEDR slots or the letter-suffix collisions.
 - Transcription: `conversion/merriam-reconstruction.txt` identity-preserves the source's mixed Starostin, Krishnamurti, and Merriam notation; Original remains diplomatic and display Form receives only the reconstruction marker.

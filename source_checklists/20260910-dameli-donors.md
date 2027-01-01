@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 33
-- Compiled rows carrying this unit's citation keys: 44936
+- Compiled rows carrying this unit's citation keys: 45425
 - Input rows with checked grammatical evidence: 27
 - Compiled rows with canonical grammatical tags: 13832
 - Source keys: grierson-lsi1928, hallberg1992pashto, liljegren-hindukush, oped2026, perder2013dameli, platts1884
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 33 installed records; 44936 compiled citation attestations.
+- Counts: 33 installed records; 45425 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dameli-donors.txt`, `conversion/liljegren-hindukush.txt`, `conversion/perder-dameli.txt`, `conversion/ssnp.txt`.
