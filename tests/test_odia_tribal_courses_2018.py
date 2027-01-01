@@ -245,9 +245,13 @@ def test_equal_words_of_the_dictionaries_have_the_same_origin():
     stem, known = "20261231-odia-tribal", compiled.form_ids()
     word_of = {known.get(row[10]) or mint_id(fingerprint({}, row[10]), f"{stem}-{i}", set()): (row[0], row[2], row[3])
                for i, row in enumerate(table(f"data/other/forms/{stem}.csv", header=False))}
-    theirs = {word_of[link["Form_ID"]]: (link["Etymon_ID"], link["Kind"])
-              for link in table(f"data/other/forms/etymologies/{stem}.csv")}
-    ours = {(BY_KEY[key][0], BY_KEY[key][2], BY_KEY[key][3]): (link["Etymon_ID"], link["Kind"]) for key, link in links().items()}
+
+    def origin(link):
+        # a rebuild writes the permanent ID of a new source word in place of its name (loan-odisha-…)
+        return known.get(link["Etymon_ID"], link["Etymon_ID"]), link["Kind"]
+
+    theirs = {word_of[link["Form_ID"]]: origin(link) for link in table(f"data/other/forms/etymologies/{stem}.csv")}
+    ours = {(BY_KEY[key][0], BY_KEY[key][2], BY_KEY[key][3]): origin(link) for key, link in links().items()}
     shared = ours.keys() & theirs.keys()
     assert len(shared) > 300
     assert {word: (ours[word], theirs[word]) for word in shared if ours[word] != theirs[word]} == {}
