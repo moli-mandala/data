@@ -19090,7 +19090,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 189,
       "compiled_rows": 189,
-      "entry_key_count": 189,
+      "entry_key_count": 467,
       "id": "20261231-jambu-munda",
       "importers": [
         "data/other/forms/raw_data/munda_proto_kherwarian_1968.py",
@@ -19098,19 +19098,22 @@
       ],
       "installed_file": "data/other/forms/20261231-jambu-munda.csv",
       "languages": [
-        "PMu"
+        "PGR",
+        "PKJ",
+        "PMu",
+        "PSG"
       ],
       "profiles": [
         "data/other/forms/20261231-jambu-munda.yaml"
       ],
       "replacement_character_count": 0,
-      "row_count": 189,
+      "row_count": 467,
       "row_widths": {
-        "15": 189
+        "15": 467
       },
-      "source_grammar_evidence_rows": 189,
+      "source_grammar_evidence_rows": 467,
       "source_key_counts": {
-        "jambu2026munda": 189
+        "jambu2026munda": 467
       },
       "source_keys": [
         "jambu2026munda"
@@ -19127,7 +19130,7 @@
         "tests/test_pinnow_munda_1959.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 189,
+      "unique_entry_key_count": 467,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

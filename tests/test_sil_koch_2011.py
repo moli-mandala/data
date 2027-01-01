@@ -4,6 +4,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
+import compiled as tables
 import pytest
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
@@ -100,4 +101,5 @@ def test_every_installed_row_survives_the_full_build():
         ]
     assert len(compiled) == len(INSTALLED_ROWS)
     assert {row["Language_ID"] for row in compiled} == set(SITES_PER_LANGUAGE)
-    assert all(row["Status"] == "unlinked" for row in compiled)
+    # The survey gives no origins. Those to Proto-Bodo-Garo come from Jambu's own list of its words.
+    tables.assert_linked_only_by_curation(compiled)

@@ -1,0 +1,149 @@
+# Proto-Sora-Gorum to Sora and Gorum.
+# Order is chronology: every law works on what the laws above it have left.
+# Most of these laws are those of munda.laws that come after the changes common to Sora and Gorum; the others show only in words of
+# this branch. They were worked out by Claude on the words in Jambu and have not been checked by anyone.
+# The letters are those of munda.laws. The old forms are Jambu's own (data/reconstructions/munda.csv, IDs psg-);
+# a form that is not there, such as *sŋaj, is what the Proto-Munda one gives at this level.
+
+%sound j = glide palatal voiced
+
+# so Sora, go Gorum
+%lang so = sg
+%lang go = sg
+
+%stage sg | Sora and Gorum
+
+## d-retroflex | d becomes ɖ | go
+; *aduˀp > Gorum aɖuˀp 'milk', *tadar > Gorum taɖar 'cock'
+? spelling | The source does not mark the retroflex
+d > ɖ
+
+## go-ny | ɲ between vowels becomes j after i and ɨ, otherwise ŋ | go
+; *pəɲiˀt > Gorum poŋiˀt 'to extinguish', *miɲɨmtɤ > Gorum mijumtu 'next year'
+ɲ > j / {i ɨ} _ V
+ɲ > ŋ / V _ V
+
+## go-jj-j | ɟ becomes j before m and g | go
+; *maɟmaˀc > Gorum majmaˀc 'to taste', *suɟməˀt > Gorum sujmaˀt 'to fill with tears'
+ɟ > j / _ {m g}
+
+## jj-z | ɟ becomes z | go
+; *ɟiɟi > Gorum zizi 'to wear', *ɟotoˀt > Gorum zotoˀt 'wart'
+ɟ > z
+
+## so-g | g becomes ɟ before i inside a word | so
+; *tɨngi > Sora tɨnɟi 'nine', and Sora -ɟi beside Gorum -gi in the plural
+g > ɟ / {V n l} _ i
+
+## so-e-palatal | e becomes ə before final c | so
+; *seˀc > Sora səˀc 'chisel'
+e > ə / _ ˀc #
+
+## so-rr | ɽ becomes r | so
+; *əɽəŋ > Sora ərəŋ 'sour', *pəɽiˀt > Sora pəriˀt 'a small bird'
+ɽ > r
+
+## go-ng | g is lost between ŋ and a | go
+; *aŋgaɟta > Gorum aŋazta 'moon'
+g > ∅ / ŋ _ a
+
+## go-o-u | o becomes u after k | go
+; *koŋ > Gorum kuŋ 'razor', *kodeˀp > Gorum kuɖeˀp 'ladle'
+o > u / k _
+
+## so-schwa | ə stays, but becomes i before a final ɲ and o after m | so
+; *dəɲ > Sora diɲ 'to cook', *məˀt > Sora moˀt 'eye', but *əŋəl > Sora əŋəl 'fuel'
+ə > i / _ ɲ #
+ə > o / # m _
+
+## so-gamma | ɤ becomes e, and o before m | so
+; *ɤdba > Sora edba 'thorn', *tərɤŋ > Sora təreŋ 'to brew'
+ɤ > o / _ m
+ɤ > e
+
+## so-barred-i | ɨ stays, but becomes u between t or l and ŋ, and i before c and ɲ in words of one syllable | so
+; *gɨˀc > Sora giˀc 'to wash', *kitɨŋ > Sora kituŋ 'god', but *ləkɨˀc > Sora ləkɨˀc 'sand'
+ɨ > u / {t l} _ ŋ
+ɨ > i / # C* _ {ɲ ˀc}
+
+## go-gamma-ng | ɤ becomes i before ŋ | go
+; *tərɤŋ > Gorum tariŋ 'to brew', *a-ɟɤŋ > Gorum aziŋ 'to wash the feet'
+ɤ > i / _ ŋ
+
+## go-e-final | e becomes i at the end | go
+; *gomte > Gorum gomti 'to dream'
+e > i / _ #
+
+## go-mid-high | e and o become i and u before a syllable with ɨ | go
+; *ertɨˀp > Gorum irtuˀp 'plough'
+{e o} > {i u} / _ C* ɨ
+
+## go-schwa-labial | ə becomes o between a consonant and a final labial, and after p and b before a final nasal | go
+; *tabəŋ > Gorum taboŋ 'bamboo shoot', *təˀp > Gorum toˀp 'to put'
+ə > o / C _ {m ˀp} # | {p b} _ {ŋ ɲ} #
+
+## go-schwa-high | ə of an open first syllable becomes i before a syllable with a low or middle vowel, but u after p and b and before a syllable with o | go
+; *bənol > Gorum bunol 'unripe', *təleˀc > Gorum tileˀc 'old man'
+ə > u / # {p b} _ C {a e o ə} | # C _ {p b t d k g m n ŋ r ɽ l s z ʈ ɖ} o
+ə > i / # C _ C {a e o ə}
+
+## go-schwa | ə becomes a otherwise, but e before ɲ, u before p, and o after p and b before a syllable with i | go
+; *bəti > Gorum boti 'mushroom', *əsoŋ > Gorum asoŋ 'excrement'
+? dialect | ə is kept, as in Sora
+ə > e / _ ɲ #
+ə > u / _ ˀp #
+ə > o / # {p b} _ C i | _ {b ŋ} {u ɨ}
+ə > a
+
+## go-gamma | ɤ becomes u, and i before ŋ | go
+; *tagɤ > Gorum tagu 'to be hot', *kɤn > Gorum kun 'to sing'
+ɤ > i / _ ŋ
+ɤ > u
+
+## go-barred-i | ɨ becomes u, and i before ɲ, c and z, also with a consonant between | go
+; *urɨŋ > Gorum uruŋ 'bamboo', *minɨm > Gorum minum 'year'
+{ɨ u} > {i i} / _ ɲ
+ɨ > i / _ ˀc | _ (C) {z ɲ}
+ɨ > u
+
+## go-e | e becomes i at the end and before final l and n | go
+; *bel > Gorum bil 'to spread'
+? dialect | e is kept
+e > i / {b r l t} _ {l n} # | _ #
+
+## go-stop-cluster | d is lost before another stop and r, ɟ before ɟ, and after i before other stops | go
+; *oɟɟer > Gorum ozer 'winnowing basket', *godtuŋ > Gorum gotuŋ 'cloth'
+ɖ > ∅ / _ {b z r p t}
+z > ∅ / i _ {ɖ t} | _ z
+
+## go-rr | ɽ becomes ɖ | go
+; *aɽka > Gorum aɖka 'loom', *uɽaŋ > Gorum uɖaŋ 'eagle'
+ɽ > ɖ
+
+## s-cluster-so | ə comes between s and a nasal, r or l | so
+; *sŋaj > Sora səŋaj 'far', *sro > Sora səro 'paddy'
+∅ > ə / # s _ {n ŋ r l}
+
+## s-cluster-go | a comes between s and a nasal, r or l | go
+; *sŋaj > Gorum saŋaj 'far'
+∅ > a / # s _ {n ŋ r l}
+
+## k-glottal | Final ˀk becomes a glottal stop | sg
+; *tulbaˀk > Gorum tulbaʔ 'post', *əlaˀk > Sora əla 'tail'
+ˀk > ʔ
+
+## so-glottal | The glottal stop from ˀk is lost | so
+; *əlaˀk > Sora əla 'tail', *gurdaˀk > Sora gurda 'pus'
+ʔ > ∅ / _ #
+
+## glottal-loss | The final glottal stop is lost | so
+; *perdamuˀ > Sora perdamu 'dried nasal mucus', *lamboˀ > Sora lambo 'to crawl'
+ˀ > ∅
+
+## glottal-stay | The final glottal stop stays | go
+; *gaˀ > Gorum gaʔ 'to eat', *perdamuˀ > Gorum perɖamuʔ 'dried nasal mucus'
+ˀ > ʔ
+
+## i-ny | Final ɲ becomes ŋ after i | go
+; *bɨɲ > Gorum biŋ 'snake'
+ɲ > ŋ / i _ #

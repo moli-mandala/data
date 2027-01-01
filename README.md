@@ -1487,12 +1487,13 @@ source has been built, `link.py` finds its links too; the package README says ho
 
 `data/reconstructions/` holds proto-forms that Jambu proposes itself, for sets that have none and where
 Rau's form does not explain the words. `munda.csv` has one row for each, with the languages that follow
-the sound laws and those that do not, and `munda-words.csv` the words that would hang on them. Only a
-form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
+the sound laws and those that do not, and `munda-words.csv` the words that would hang on them. A word that
+only Sora and Gorum, Gutob and Remo, or Kharia and Juang have gets an entry of that branch (`PSG`, `PGR`,
+`PKJ`) in the same two files. Only a form that Aryaman has accepted (column `Decision`) reaches the tables, with the tag
 `jambu-reconstruction` and the source `jambu2026munda`. It heads its entry, which shows what the form rests
 on, and a published form stays below it as a variant. After a decision, run
-`uv run python reconstructions.py install`. See the README there, also for the Dravidian and Burushaski
-forms.
+`uv run python reconstructions.py install`. See the README there, also for the Dravidian, Burushaski
+and Bodo-Garo forms.
 
 - `data/munda/forms.csv`
 - `data/munda/params.csv`

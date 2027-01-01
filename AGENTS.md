@@ -181,6 +181,9 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   the kind `chosen` puts another published form at the head of a DEDR entry, without a form of our own.
   The forms in `burushaski.csv` go to the entries that `burushaski_cognates.py` and
   `burushaski_comparisons.py` make; `Proto_Form` in `data/burushaski_cognates.csv` stays blank.
+  `munda.csv` also holds the forms of three pairs of languages (`PSG`, `PGR`, `PKJ`), for words that only
+  these two share. Burling's Proto-Bodo-Garo forms are a published source (`raw_data/stedt_proto_forms/`);
+  its entries have the IDs of `bodo-garo.csv`, where a row stands only if Jambu's own form differs or is new.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
