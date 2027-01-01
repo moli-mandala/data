@@ -246,7 +246,7 @@ def test_sidecar_ids_are_those_of_a_build():
     for line in SIDECAR:
         assert line["Kind"] in ("reflex", "borrowed") and line["Status"] == "accepted" and line["Source"]
         ranks.setdefault(line["Form_ID"], []).append(int(line["Rank"]))
-    assert (len(SIDECAR), len(ranks)) == (688, 415) and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
+    assert (len(SIDECAR), len(ranks)) == (689, 416) and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
     assert set(sidecar_ids().values()) == set(ranks)
     assert not [name for name in sidecar_ids() if BY_KEY[name]["Parameter_ID"] or BY_KEY[name]["Borrowed_From_Key"] or BY_KEY[name]["Variant_Of_Key"]]
 
@@ -265,7 +265,7 @@ def test_links_follow_the_audit():
         counts["several Dravidian entries"] += len(dravidian) > 1
         counts["Sanskrit"] += bool(sanskrit)
         counts["compound"] += bool(parts)
-    assert counts == {"one Dravidian entry": 5993, "several Dravidian entries": 231, "Sanskrit": 4332, "compound": 7308}
+    assert counts == {"one Dravidian entry": 5984, "several Dravidian entries": 231, "Sanskrit": 4341, "compound": 7308}
     # each meaning of these three has an origin of its own: bandu 'bond' and 'vulture', rautu 'rider' and 'stone', vāsam 'house' and 'rafter'
     assert both == [key("374.7"), key("459.4"), key("481.2")]
     assert all([kind for _, kind in origins(place)] == ["borrowed", "reflex"] for place in ("374.7", "459.4", "481.2"))
@@ -308,7 +308,7 @@ def test_a_derived_word_has_an_origin_of_its_base_word():
         for name in word.get("rows", []):
             origin[spelling.house(BY_KEY[name]["Form"])].update(word.get("dravidian", {}).get("parents", []))
     formed = [(line, base[1]) for line in read(PKG / "editorial.csv") if (base := re.fullmatch(r"formed from (.+), which has this origin", line["reason"]))]
-    assert len(formed) == 1603
+    assert len(formed) == 1602
     for line, base in formed:                                                                       # gaṭṭipaḍu 'to become hard', gaṭṭi 'hard'
         assert set(line["value"].split("|")) <= origin[base], (line["page"], line["entry"], base)
 
@@ -325,7 +325,7 @@ def strengthened(word):
 def test_a_word_formed_from_another_one_leads_to_it():
     words = dict(WORDS)
     made = [line for line in read(PKG / "editorial.csv") if line["field"].startswith("from")]
-    assert len(made) == 3017
+    assert len(made) == 3018
     for line in made:                                                                               # kaṣṭapaḍu 'to toil', kaṣṭam 'difficulty'
         number = line["field"].partition(" ")[2]
         name = nth(f"{line['page']}.{line['entry']}", number)
@@ -412,7 +412,7 @@ def test_a_correction_that_does_not_fit_stops_the_import():
 
 def test_decisions_are_recorded():
     made = read(PKG / "editorial.csv")
-    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 7562
+    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 7567
     assert {re.sub(r" \d$", "", line["field"]) for line in made} == {
         "forms", "words", "kind", "key", "variant_of", "target", "gloss", "notes", "tags", "usage", "parent", "lender", "from"}
     assert all(line["reason"] for line in made)
@@ -583,9 +583,9 @@ def test_words_of_turner_and_gwynn_compare():
 def test_loans_were_read():
     pairs = read(PKG / "loans.csv")
     named = {(f"{line['page']}.{line['entry']}", line["form"]) for line in pairs}
-    assert (len(pairs), len(named)) == (4345, 4332) and Counter(line["basis"] for line in pairs) == {"meaning": 2646, "read": 1699}
+    assert (len(pairs), len(named)) == (4354, 4341) and Counter(line["basis"] for line in pairs) == {"meaning": 2650, "read": 1704}
     # a word that does not agree with its Sanskrit source is close to it, or to the word of another language that is named
-    assert sum(bool(line["through"]) for line in pairs) == 563 and len(loans.read(PKG / "loans.csv")) == len({(line["page"], line["entry"]) for line in pairs})
+    assert sum(bool(line["through"]) for line in pairs) == 564 and len(loans.read(PKG / "loans.csv")) == len({(line["page"], line["entry"]) for line in pairs})
     # each has found its word, under the main spelling or another one
     made = {(a["entry"], word["sanskrit"].get("as") or spelling.house(BY_KEY[name]["Form"]))
             for a in AUDIT for number, word in enumerate([a, *a.get("others", [])]) if "sanskrit" in word
@@ -606,8 +606,10 @@ def test_the_last_sample_has_no_material_error():
 
 
 # rows that changed together with the links of compounds.csv: adō 'one', which is no form of oka, the misprint madaṭa vippu,
-# avaram 'stern', which is no loan, and the loans from Tamil, Kannada and Tulu, some of which stood under their entry of DEDR
-CHANGED = {key("16.12"), key("16.12", "variant:1"), key("38.1"), key("406.9", "synonym:1")} | {
+# avaram 'stern', which is no loan, nine words of DBIA that come from the second Sanskrit word of their article, and the loans
+# from Tamil, Kannada and Tulu, some of which stood under their entry of DEDR
+CHANGED = {key("16.12"), key("16.12", "variant:1"), key("38.1"), key("406.9", "synonym:1"), key("424.24", "synonym:1")} | {
+    key(place) for place in ("69.55", "69.57", "129.24", "129.25", "141.13", "151.8", "272.37", "272.42")} | {
     key(f"{line['page']}.{line['entry']}") for line in read(PKG / "editorial.csv") if line["field"] == "lender"}
 
 

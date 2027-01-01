@@ -46,6 +46,7 @@ ENDINGS = [
     ("agincu", ("a", "ā")),                                         # iccagincu (iccʰā́)
     ("agillu", ("a", "ā")),                                         # kōpagillu (kōpa)
     ("am", ("a", "an", "as")),                                      # phalam, nāmam (nāman), manam (manas)
+    ("aŋgā", ("a",)),                                               # the adverb of such a word: kʰaṇḍitaŋgā
     ("amulu", ("a",)),                                              # plurals: ṣaḍaŋgamulu,
     ("ālu", ("a",)),                                                # taṇḍulālu,
     ("alu", ("a", "ā")),                                            # tilalu,

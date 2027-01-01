@@ -9,7 +9,7 @@ etymological sources. Details are in the
 | Source | J. P. L. Gwynn, assisted by J. Venkateswara Sastry, *A Telugu-English Dictionary*, Delhi 1991; the digital edition of Digital Dictionaries of South Asia (DSAL), 574 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `gwynn1991` |
-| Installed | `data/other/forms/20261231-gwynn-telugu.csv` (30,669 rows) and `.yaml`, `append_order` 169; its etymology sidecar (688 links) and entry texts (5,162) |
+| Installed | `data/other/forms/20261231-gwynn-telugu.csv` (30,669 rows) and `.yaml`, `append_order` 169; its etymology sidecar (689 links) and entry texts (5,162) |
 | Package | `data/other/forms/raw_data/gwynn_telugu_1991/` |
 | Profile | `conversion/gwynn-telugu.txt` |
 | Tests | `tests/test_gwynn_telugu_1991.py` |
@@ -25,14 +25,14 @@ considered for a link.
 | rows | |
 |---|---:|
 | under an entry of DEDR | 5,526 |
-| under an entry of DBIA, or of DEDR's appendix of loans | 456 |
+| under an entry of DBIA, or of DEDR's appendix of loans | 447 |
 | under several of these entries (sidecar) | 231 |
 | borrowed from a Tamil, Kannada or Tulu word of a DEDR entry (sidecar) | 8 |
-| borrowed from an Indo-Aryan headword (176 of them in the sidecar) | 4,332 |
+| borrowed from an Indo-Aryan headword (177 of them in the sidecar) | 4,341 |
 | other spellings and forms of another row | 3,297 |
-| derived from another word | 3,058 |
+| derived from another word | 3,059 |
 | compounds of two words of the dictionary | 7,287 |
-| without a link | 6,474 |
+| without a link | 6,473 |
 
 ## Decisions to review
 
@@ -40,9 +40,9 @@ considered for a link.
   language of 38 rows and says of 21 words what they are made from. Everything else comes from comparing his
   words with those of DEDR, DBIA and CDIAL.
 - **Dravidian entries.** A word goes under the entry where Burrow and Emeneau print the same Telugu word
-  with a meaning in common (3,023 words). 3,201 more were placed by hand, each with its reason in
-  `editorial.csv`: 321 where the two books word the same meaning differently, 13 where only one of several
-  entries fits, 1,021 where the entry has the word in another spelling or form, 1,615 formed from another
+  with a meaning in common (3,018 words). 3,197 more were placed by hand, each with its reason in
+  `editorial.csv`: 320 where the two books word the same meaning differently, 13 where only one of several
+  entries fits, 1,019 where the entry has the word in another spelling or form, 1,614 formed from another
   word of the dictionary that has the entry (`gaTTipaDu` 'to become hard' from `gaTTi`), and 231 that belong
   under several entries. 297 words with the same form and another meaning are not linked.
 - **Words that DEDR has only from other languages.** 114 of these stand under an entry that has no such Telugu
@@ -52,7 +52,7 @@ considered for a link.
 - **Derived words.** Words formed from a Dravidian one have a link of their own to the entry of their base
   word, as in DEDR, which lists such derivatives as words of the entry. Where the base word has several
   entries, the derived word gets the one whose sense it continues. Words formed from a loan, or from a word
-  whose origin is not known (3,017, such as `kaSTapaDu` 'to toil' from `kaSTam` 'difficulty'), are derived
+  whose origin is not known (3,018, such as `kaSTapaDu` 'to toil' from `kaSTam` 'difficulty'), are derived
   from that word itself. This includes Sanskrit derivatives that Turner lacks (`paaNDityam` 'scholarship' from
   `paNDita`). Many of those, and of the Sanskrit compounds, were probably borrowed ready-made. The link says
   from which words they are made, not in which language.
@@ -66,20 +66,24 @@ considered for a link.
   893 of them have a row and an origin of their own. Spellings of one word stay variants.
 - **DEDR before DBIA.** Where both have the word, DEDR counts, because it is the later book (`gavva`
   'cowrie', d1342).
-- **Loans from Indo-Aryan.** 4,345 pairs were read. In 1,699 the two definitions have no word in common, and
-  the link rests on the form and on knowing the word (`aŋkam` 'digit, act of a play', aṅká 'hook'). 344
+- **Two Sanskrit words in one article of DBIA.** Its set leads to one of them. Nine words of Gwynn's that come
+  from the other one are linked to that one: `udayam`, `udayincu` (udayá), `kiirtana`, `kiirtanam` (kīrtana),
+  `koTaaru` (kōṣṭhāgāra), `khaNDitangaa` (khaṇḍitá), `daywam` and from it `daywatwam` (daíva), `muNDanam`
+  (muṇḍana). Data PR 98 does the same with DBIA's own words.
+- **Loans from Indo-Aryan.** 4,354 pairs were read. In 1,704 the two definitions have no word in common, and
+  the link rests on the form and on knowing the word (`aŋkam` 'digit, act of a play', aṅká 'hook'). 346
   lookalikes were left out. A link names the word from which the loan ultimately comes, not the language
-  that passed it on. In 563 pairs the word has changed its shape (`rakkasi` 'demon', rākṣasī), and
+  that passed it on. In 564 pairs the word has changed its shape (`rakkasi` 'demon', rākṣasī), and
   `loans.csv` then names a word of another language under the same entry that has this shape.
 - **Verbs in `-incu`.** 446 go to the Sanskrit verb or, where Turner has only the noun, to the noun
   (`preemincu` 'to love', prēmán). This is the rule of the Kannada verbs in *-isu* in KEED.
 - **Not linked:** words of Persian, Arabic or English origin, and Sanskrit words that Turner lacks and that
-  are not made from a word of the dictionary. So 6,474 rows without a link do not mean 6,474 words without an
+  are not made from a word of the dictionary. So 6,473 rows without a link do not mean 6,473 words without an
   origin.
 - **`same as Y`.** The word takes the meaning of `Y`, with a note that says so. It is a variant of `Y`
   only if it is the same word in another spelling.
-- **Transcription.** Vocalic r is `r̩`, as in CDIAL's Sanskrit, while the profiles of DEDR and KEED write
-  `ṛ`. Gwynn's `EE`, an open vowel that Telugu script does not show, is `ǣ`.
+- **Transcription.** Vocalic r is `r̩`, as in CDIAL's Sanskrit, while the profile of DEDR writes `ṛ`. Gwynn's
+  `EE`, an open vowel that Telugu script does not show, is `ǣ`.
 - **Register.** "class." and "literary" have the tag `formal`, the nearest that Jambu has, and the exact word
   stands in the notes.
 - **925 repairs.** Each was decided on the image of the printed page. 332 of them correct the book
@@ -107,12 +111,12 @@ rows).
   DSAL's text was looked at on the page.
 - The Telugu script was compared with the roman spelling of every form. The alphabetical order was
   checked, and every cross-reference leads to an article or is decided by hand.
-- All 4,345 pairs with Indo-Aryan words were read, and so were the 1,630 links to DEDR and DBIA that rest on
+- All 4,354 pairs with Indo-Aryan words were read, and so were the 1,630 links to DEDR and DBIA that rest on
   the fewest shared words (six were wrong), and the words that agree with them in form but not in meaning.
-- The links were compared with those of five other sources, and every difference was read. 2,589 loans go to
-  the same headword as in the Kannada dictionary KEED, 3,596 as in Kittel's Kannada dictionary, 478 as in the
+- The links were compared with those of five other sources, and every difference was read. 2,595 loans go to
+  the same headword as in the Kannada dictionary KEED, 3,603 as in Kittel's Kannada dictionary, 480 as in the
   Dravidian lists of data PR 49. 630 words go to the same entry as in Krishnamurti's Telugu words of farming, and
-  331 as in Donappa's of fishing (data PR 95). In the first two
+  330 as in Donappa's of fishing (data PR 95). In the first two
   pull requests the comparisons also showed 71 loans and 26 other links that had been missed or were wrong. What still differs are words
   that are only spelled alike, and a few where DEDR goes before DBIA or CDIAL.
 - The importer refuses a repair whose text it cannot find exactly once, two repairs that overlap, a key
@@ -146,11 +150,15 @@ The second one, with 1,452 more origins:
 - A second run of the importer on rebuilt tables gives the same files. Only the checksums of the tables that
   the package's `manifest.json` records differ.
 
-The third one, with 10,424 more origins:
+The third one, with 10,425 more origins:
 
 - **Full build** of main at 16e31007 with this change, compared with the build of main itself: no word is added
-  or lost, and every word keeps its permanent ID. All 31,755 links of this source are in the tables, 17,723
-  more than before.
+  or lost, and every word keeps its permanent ID. All 31,755 links that this source then had are in the tables,
+  17,723 more than before.
+- **Newest main**, at 52e70949, where data PRs 83, 84 and 86 to 90 are merged: a full build with the final
+  version has all 30,669 rows and all 31,756 links. Since the build before, nine words have gone to the second
+  Sanskrit word of their article in DBIA, to agree with data PR 98, and `aawṛttangaa` 'periodically' has its
+  origin.
 - **Outside this source**, the heads of four entries of DEDR change. 397 'ollock' (*\*āẓāk-*) and 3363 'Tulu'
   (*\*tuḷ-*) get a reconstruction, because the Telugu word below them is now a loan from Tamil or Tulu. 2157 and
   5000 lose theirs, which is made for Tamil, Malayalam and Kannada, because *gollam* 'deep pit' and *molalu*
@@ -163,8 +171,7 @@ The third one, with 10,424 more origins:
   again on the final build: 710 tests pass, and only the one of Burushaski fails.
 - **On the committed tables**, which lack the new links until the next rebuild, 410 tests in 24 files pass.
 - **Together with other pull requests.** A trial build with data PRs 84, 87, 90 and 94 has every row and link
-  too, and this source's tests pass on it. On main at 52e70949, where data PRs 83, 84 and 86 to 90 are merged,
-  the importer writes the same files and the tests pass.
+  too, and this source's tests pass on it.
 - A second run of the importer on the rebuilt tables gives the same files. Before the repair of `link.py` it
   stopped there.
 
