@@ -284,9 +284,9 @@ class Rows:
             self._inside(word)
         if self.linker:
             self._links()
-            for name, listed in (("loans", self.loans), ("compounds", self.compounds)):
+            for name, listed in (("loans.csv or donors.csv", self.loans), ("compounds.csv", self.compounds)):
                 if left := {place: found for place, found in listed.items() if found}:
-                    raise SystemExit(f"{name}.csv names words that are not entries: {left}")
+                    raise SystemExit(f"{name} names words that are not entries: {left}")
         self._once()
 
     def _once(self) -> None:
@@ -324,7 +324,7 @@ class Rows:
             if loan := self._loan(word, row):
                 word.loan, row["Parameter_ID"] = loan, ""
                 if loan.plain:                                      # everything else goes to the sidecar
-                    row["Borrowed_From_Key"] = f"id:{loan.numbers[0]}"
+                    row["Borrowed_From_Key"] = f"id:{loan.sources[0]}"
             if word.link.parents or loan:
                 if self.book.decision(word, "from"):
                     raise SystemExit(f"editorial.csv: {row['Form']} on {word.place} has an origin of its own")
@@ -347,14 +347,14 @@ class Rows:
         return found
 
     def _loan(self, word: Word, row: dict):
-        """The Sanskrit word that loans.csv names for an entry, by one of its spellings.
+        """The foreign word that loans.csv or donors.csv names for an entry, by one of its spellings.
 
         An entry with a Dravidian origin can have it for another of its meanings only: vāsam 'house' and 'rafter'.
         """
         named = self.loans.get(word.place, [])
         loan = next((loan for loan in named if loan.form in self.spelled[word.key]), None)
         if loan and word.link.parents and not all(loan.senses):
-            raise SystemExit(f"loans.csv: {loan.form} on {word.place} is {row['Form']} {word.link.parents}")
+            raise SystemExit(f"{loan.form} on {word.place} is a loan and {row['Form']} {word.link.parents}")
         if loan:
             named.remove(loan)
         return loan

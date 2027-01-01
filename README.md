@@ -1829,14 +1829,17 @@ from 27,673 articles, with the printed Telugu script. Examples, phrases and prov
 texts. 925 repairs of the digital text, each read from the images of the printed pages, are listed in
 the package.
 
-The book has hardly any etymologies, so the links are Jambu's own. 6,220 words stand under the entries
-of DEDR and DBIA that have the word or the word from which it is formed, and 4,344 are linked as loans to
-an Indo-Aryan headword, nearly always of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has
-only the noun, to the noun. 3,018 more words, such as *kaṣṭapaḍu* 'to toil', are derived from another word of
-the dictionary, and 7,307 compounds, such as *cintapaṇḍu* 'ripe tamarind', have their two words as parts.
-6,466 rows are left without a link. Where a heading has two words with one meaning (*garbʰavati, garbʰiṇi*
-'pregnant woman'), each has its own row and origin. The audit names the entries that were considered and left
-out.
+The book has hardly any etymologies, so the links are Jambu's own. 6,217 words stand under the entries of DEDR
+and DBIA that have the word or the word from which it is formed, and 4,418 are linked as loans to an
+Indo-Aryan headword of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has only the noun, to
+the noun. 697 more are loans whose source Turner lacks, such as *kurcī* 'chair' (Arabic *kursī*) and *sipāyi*
+'soldier' (Hindi-Urdu *sipāhī*). They go to the place where Jambu has the source word, most often a word that
+KEED names for the same Kannada loan. `donors.csv` in the package lists them, and the 42 source words that
+Jambu did not have are entries in `data/other/params/20270101-telugu-loan-donors.csv`. 3,029 words, such as
+*kaṣṭapaḍu* 'to toil', are derived from another word of the dictionary, and 7,311 compounds, such as
+*cintapaṇḍu* 'ripe tamarind', have their two words as parts. 5,685 rows are left without a link. Where a
+heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its own row and
+origin. The audit names the entries that were considered and left out.
 
 Rebuild with `make ingest SOURCE=20261231-gwynn-telugu` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/gwynn_telugu_1991/README.md) and
