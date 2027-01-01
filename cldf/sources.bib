@@ -1324,6 +1324,22 @@
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
+@book{VPK3-Telugu,
+  title     = {Māṇḍalika Vṛttipadakōśam (A Telugu Dialect Dictionary of Occupational Vocabularies), Vol. III. Fisheries},
+  author    = {Donappa, Thoomati},
+  year      = {1991},
+  publisher = {Telugu University},
+  address   = {Hyderabad},
+  url       = {https://archive.org/details/mandalika-vritti-padakosam-fisheries},
+  note      = {Editor Thoomati Donappa. Telugu University publication 115. The third volume of the series whose first volume DEDR quotes as VPK.},
+  included  = {Yes: all entries of the dictionary, pp. 1--398 (10,313 entries, 12,308 rows). In the only known scan twelve columns are cut off at one edge, and six headwords are lost},
+  license   = {In copyright (Telugu University, no licence stated). Only words, places, cross-references and origins are taken over, with English glosses made for Jambu; the Telugu definitions and the page images are not redistributed},
+  provenance = {data/other/forms/20270101-donappa-vpk-fisheries.csv; data/other/forms/raw_data/vpk_fisheries_1991/README.md; data/other/forms/raw_data/vpk_fisheries_1991/entries.csv; data/other/forms/raw_data/vpk_fisheries_1991/audit.csv; source_checklists/20270101-donappa-vpk-fisheries-review.md},
+  ocr       = {Yes},
+  etymology_provenance = {mixed},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
 @book{Kitt-Kannada,
   title     = {A Kannaḍa-English Dictionary},
   author    = {Kittel, F.},
@@ -2494,9 +2510,23 @@
   year         = {2026},
   shorthand    = {Jambu 2026},
   howpublished = {Part of the database},
-  note         = {Not a publication. Forms that Anthropic Claude worked out by means of sound laws that a computer applies, from the words that Berger's dictionary (1998) gives for Hunza or Nager and for Yasin. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. Berger's own study of the older sounds (2008) was not available},
+  note         = {Not a publication. Forms that Anthropic Claude worked out by means of sound laws that a computer applies, from the words that Berger's dictionary (1998) gives for Hunza or Nager and for Yasin. Where Yasin has no word, the form is that of the ancestor of Hunza and Nager, and a word that was borrowed before the dialects separated is marked as a loan. A form is part of the database only after Aryaman Arora has accepted it, and then carries the tag jambu-reconstruction. Berger's own study of the older sounds (2008) was not available},
   included     = {The accepted forms, and a text on each of their entries. data/reconstructions/README.md says how they were found and how far they can be trusted},
   provenance   = {data/reconstructions/burushaski.csv; reconstructions.py},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{jambu2026kusunda,
+  author       = {{Jambu}},
+  title        = {Origins of the {Kusunda} words in {Jambu}},
+  year         = {2026},
+  shorthand    = {Jambu 2026},
+  howpublished = {Part of the database},
+  note         = {Not a publication. Anthropic Claude compared the words of Watters (2006) and Aaley (2021) with the ground forms of Aaley and Bodt (2020) and with Turner's Nepali dictionary. A link is marked uncertain where form or sense fits only loosely},
+  included     = {404 links: 304 to Proto-Kusunda entries, 59 for the parts of compounds and phrases, 40 to Indo-Aryan words that Kusunda has borrowed, and one between two Kusunda words},
+  provenance   = {data/other/forms/raw_data/kusunda_links_2026/links.csv},
   ocr          = {No},
   etymology_provenance = {jambu},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
@@ -2969,6 +2999,38 @@
   provenance   = {Keyed from the scan and compared cell by cell with SEAlang's copy, which merges the printed y and j. Importer, keyed cells and audit: data/other/forms/raw_data/orissa_munda_2002/; installed data/other/forms/20261231-orissa-munda.csv},
   ocr          = {No},
   etymology_provenance = {none},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@misc{mohan2018nihali,
+  author       = {Mohan, Shailendra},
+  title        = {Nihali Dictionary},
+  year         = {2018},
+  howpublished = {Endangered Languages Archive (ELAR), copy in the Internet Archive},
+  url          = {https://archive.org/details/20240404_20240404_1326},
+  note         = {Words that Mohan recorded at Jamod, Buldana district, Maharashtra, in December 2012, with English definitions, Hindi equivalents and semantic fields. PDF SHA-256 8ec6bb1c8fe59d093e758f4abba5fdc22354e3ac641cd9314f7fdae36063d0cd},
+  license      = {No licence stated; free to read in the Internet Archive. The PDF is not redistributed and only extracted linguistic facts are installed},
+  included     = {The whole dictionary: 897 forms, 45 of them variants of another. The meanings are short wordings of Mohan's definitions, which stand in the audit},
+  provenance   = {Importer, keyed table and audit: data/other/forms/raw_data/isolates_2026/; installed data/other/forms/20261231-mohan-nihali.csv},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@book{desilva1972vedda,
+  author       = {de Silva, M. W. Sugathapala},
+  title        = {Vedda Language of Ceylon (Texts and Lexicon)},
+  series       = {M{\"u}nchener Studien zur Sprachwissenschaft, Beiheft 7},
+  year         = {1972},
+  publisher    = {R. Kitzinger},
+  address      = {M{\"u}nchen},
+  url          = {https://archive.org/details/m-w-sugathapala-de-silva-1972-vedda-language-of-ceylon-texts-and-lexicon},
+  note         = {PDF SHA-256 de47318644a83665fff4a1834cf2aaa192774d70fd7a5bd527e3f2de4887b8f3},
+  license      = {In copyright. The scan is not redistributed and only extracted linguistic facts are installed},
+  included     = {The lexicon, pp. 68--96: 550 records, 514 rows. 34 names of persons, clans and places are left out, and the texts are not included},
+  provenance   = {Keyed from the page images. Importer, keyed table and audit: data/other/forms/raw_data/isolates_2026/; installed data/other/forms/20261231-desilva-vedda.csv},
+  ocr          = {No},
+  etymology_provenance = {jambu},
   jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
@@ -3755,12 +3817,13 @@
 
 @misc{nihali-provisional2026,
   author       = {Jambu editors},
-  title        = {Provisional etymology of the Jambu Nihali lexicon},
+  title        = {Origins of the Nihali words in Jambu},
   year         = {2026},
-  note         = {Record-complete editorial hypothesis overlay; source-attributed comparisons, conservative database-wide matching, and explicit no-match residue are kept as separate evidence levels},
-  included     = {All 4,299 attested Nihali records present in Jambu on 2026-09-01},
-  provenance   = {nihali_provisional_etymologies.py; data/other/analysis/nihali-provisional/nihali-provisional-etymology-audit.csv; data/other/analysis/nihali-provisional/REPORT.md},
-  jambu_editor = {OpenAI Codex}
+  note         = {Review of all 2,047 printed remarks on the origin of Nihali words, and of the words without one, on 2026-12-31. It replaced an automatic overlay of 2026-09-01 whose donor records had been made from the remarks by a program. An origin is marked uncertain where form or sense fits only loosely, and the table says whether the source or Jambu proposes it},
+  included     = {5,196 records of 3,222 words from six Nihali sources: 1,429 loans, 336 uncertain ones, 162 phrases of which one word is borrowed, and 1,295 words of unknown origin},
+  provenance   = {data/other/forms/raw_data/nihali_links_2026/words.tsv; the analysis of 2026-09-01 is kept in data/other/analysis/nihali-provisional/},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
 }
 
 @misc{nured,
@@ -5157,10 +5220,10 @@
   doi          = {10.5281/zenodo.13149034},
   note         = {Lexibank aaleykusunda release v2.1, commit 09b1e8d0c19e4f9c69352e4abee500212830f396; source elicitation audio and PDFs deposited as doi:10.5281/zenodo.3377537},
   license      = {CC BY 4.0 for the released Lexibank dataset; source audio/PDF deposit CC BY-NC-SA 4.0},
-  included     = {All 662 released CLDF lexemes from 250 prompts: 224 Gyani Maiya Sen Kusunda attestations, 227 Kamala Khatri (Sen Kusunda) attestations, and 211 tentative reconstructed ground forms. Eighty-eight blank or source-marked-empty cells are retained in the audit only},
-  provenance   = {Pinned upstream snapshots and reproducible importer in data/other/forms/raw_data/aaley_bodt_kusunda_2020; 750-cell audit data/other/forms/raw_data/aaley_bodt_kusunda_2020/20260901-aaley-bodt-kusunda-audit.csv; installed rows data/other/forms/20260901-aaley-bodt-kusunda.csv; transcription profile conversion/kusunda-aaley-bodt.txt},
+  included     = {All 662 released CLDF lexemes from 250 prompts: 224 words of Gyani Maiya Sen Kusunda, 227 of Kamala Khatri (Sen Kusunda), and the 211 tentative ground forms as 203 entries of Proto-Kusunda, to which the words of the two speakers lead. Eighty-eight blank or source-marked-empty cells are retained in the audit only},
+  provenance   = {Pinned upstream snapshots and reproducible importer in data/other/forms/raw_data/aaley_bodt_kusunda_2020; 750-cell audit data/other/forms/raw_data/aaley_bodt_kusunda_2020/20260901-aaley-bodt-kusunda-audit.csv; installed rows data/other/forms/20260901-aaley-bodt-kusunda.csv; ground forms data/other/params/20260901-aaley-bodt-kusunda.csv; transcription profile conversion/kusunda-aaley-bodt.txt},
   ocr          = {No; the released CLDF and source TSV are Unicode, and the source PDF has a selectable Unicode text layer},
-  etymology_provenance = {none},
+  etymology_provenance = {source},
   jambu_editor = {OpenAI Codex}
 }
 
@@ -6446,6 +6509,23 @@
   license      = {All rights reserved, as DSAL states; digital text used with permission via the SARVA project, and the saved pages are not redistributed},
   included     = {The whole dictionary, pp. 1--574: 27,673 articles (30,669 rows) and 5,162 texts with its examples},
   provenance   = {data/other/forms/20261231-gwynn-telugu.csv; data/other/entry_texts/20261231-gwynn-telugu.csv; data/other/forms/etymologies/20261231-gwynn-telugu.csv; data/other/forms/raw_data/gwynn_telugu_1991/README.md; data/other/forms/raw_data/gwynn_telugu_1991/audit.jsonl.gz; data/other/forms/raw_data/gwynn_telugu_1991/corrections.csv},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Anthropic Claude}
+}
+
+@book{biswas2000,
+  author       = {Biswas, Sailendra},
+  title        = {Samsad {B}engali-{E}nglish Dictionary},
+  edition      = {3rd},
+  year         = {2000},
+  address      = {Calcutta},
+  publisher    = {Sahitya Samsad},
+  note         = {First published in 1968; third edition revised and enlarged by Subhas Bhattacharya with Ramen Bhattacharya. Read in the digital edition of Digital Dictionaries of South Asia (University of Chicago), which has no page images; its typing errors were corrected from the sense, the alphabetical order and a scan of the 1995 printing of the second edition},
+  url          = {https://dsal.uchicago.edu/dictionaries/biswas-bengali/},
+  license      = {All rights reserved, as DSAL states (Copyright 2000 by Shishu Sahitya Samsad); digital text used with permission via the SARVA project, and the saved pages are not redistributed},
+  included     = {The whole dictionary, pp. 1--1064: 24,250 articles (51,315 rows) and 7,423 texts with its phrases and examples. The appendices, pp. 1065--1093, are not in the digital edition},
+  provenance   = {data/other/forms/20261231-biswas-bengali.csv; data/other/entry_texts/20261231-biswas-bengali.csv; data/other/forms/etymologies/20261231-biswas-bengali.csv; data/other/forms/raw_data/biswas_bengali_2000/README.md; data/other/forms/raw_data/biswas_bengali_2000/audit.jsonl.gz; data/other/forms/raw_data/biswas_bengali_2000/corrections.csv},
   ocr          = {No},
   etymology_provenance = {jambu},
   jambu_editor = {Aryaman Arora and Anthropic Claude}

@@ -155,13 +155,14 @@ def test_an_accepted_burushaski_form_heads_the_entry_of_its_set():
     sets = {item["Set_ID"]: item for item in R.load_burushaski_catalog()}
     assert {key: item["Proto_Form"] for key, item in sets.items() if item.get("Proto_Form")} == {
         key: row["Form"] for key, row in decided.items()}
-    assert all((sets[key]["Tags"], sets[key]["Source"]) == (R.OWN_TAG, BURUSHASKI.source)
-               and "blank" not in sets[key]["Notes"] for key in decided)
+    assert all((sets[key]["Tags"], sets[key]["Source"]) == (
+        f"{R.OWN_TAG} loanword" if row["Reason"].startswith("Old loan:") else R.OWN_TAG, BURUSHASKI.source)
+        and "blank" not in sets[key]["Notes"] for key, row in decided.items())
     # the other sets stay as they are, and only an accepted form makes a new one
     assert [item for key, item in sets.items() if key not in decided] == [
         item for item in catalog if item["Set_ID"] not in decided]
     assert sets.keys() - {item["Set_ID"] for item in catalog} == {
-        key for key, row in decided.items() if row["Kind"] == "new"}
+        key for key, row in decided.items() if row["Kind"] == "new" or key.startswith(B.COMPARISON_PREFIX)}
     assert any(row["Kind"] == "new" for key, row in proposed.items() if key not in decided)
     # the forms need no source file of their own, only a text on each entry
     files = R.source_files(BURUSHASKI, R.language_names())
@@ -169,18 +170,64 @@ def test_an_accepted_burushaski_form_heads_the_entry_of_its_set():
     assert {row[0] for row in R.text_rows(BURUSHASKI, R.language_names())[1:]} == {B.ENTRY_PREFIX + key for key in decided}
 
 
-def test_a_new_burushaski_set_holds_a_derived_word_and_its_yasin_forms():
+@pytest.fixture(scope="module")
+def berger():
+    """Berger's words, and the word that each of them is derived from."""
     rows = {row.key: row for path in (B.BERGER, B.BERGER_HAND) for row in B.read_rich_rows(path)}
     base = {row[10]: row[13] for path in (B.BERGER, B.BERGER_HAND) for row in csv.reader(path.open(encoding="utf-8"))}
+    return rows, base
+
+
+def dialects(row):
+    return set(re.findall(r"dialect:Bur:Berger-(\w+)", row.tags))
+
+
+def test_a_new_burushaski_set_holds_a_derived_word_and_its_yasin_forms(berger):
+    rows, base = berger
     in_catalog = {key for item in B.load_catalog() for key in item["Evidence_Keys"].split("|")}
-    new = [row for row in R.proposals(BURUSHASKI) if row["Kind"] == "new"]
+    new = [row for row in R.proposals(BURUSHASKI) if row["Kind"] == "new" and row["Language_ID"] == "PBr"]
     assert len(new) > 150
     for row in new:
         head, *yasin = row["Evidence_Keys"].split("|")
         assert base[head] and "loanword" not in rows[head].tags.split() and not in_catalog & {head, *yasin}
         assert yasin and all(B.is_yasin(rows[key]) and rows[key].parent_key == head for key in yasin)
         assert not B.is_yasin(rows[head]) and row["Gloss"] == rows[head].gloss
-    assert not any(row["Evidence_Keys"] for row in R.proposals(BURUSHASKI) if row["Kind"] == "none")
+    assert not any(row["Evidence_Keys"] for row in R.proposals(BURUSHASKI)
+                   if row["Kind"] == "none" and not row["ID"].startswith(B.ENTRY_PREFIX + B.COMPARISON_PREFIX))
+
+
+def test_a_form_of_proto_hunza_nager_has_words_of_these_two_and_none_of_yasin(berger):
+    rows, _ = berger
+    yasin = {row.parent_key for row in rows.values() if B.is_yasin(row)}
+    branch = [row for row in R.proposals(BURUSHASKI) if row["Language_ID"] == B.HUNZA_NAGER]
+    assert len(branch) == 315 and {row["Kind"] for row in branch} == {"new"}
+    claimed = Counter(key for row in R.proposals(BURUSHASKI) for key in row["Evidence_Keys"].split("|") if key)
+    for row in branch:
+        head, *others = row["Evidence_Keys"].split("|")
+        assert head not in yasin and "loanword" not in rows[head].tags.split() and row["Gloss"] == rows[head].gloss
+        assert all(rows[key].parent_key == head and not dialects(rows[key]) & dialects(rows[head]) for key in others)
+        # NH is one informant from Hunza
+        assert {"HZ", "NG"} <= set().union(*(dialects(rows[key]) for key in (head, *others))) <= {"HZ", "NG", "NH"}
+        assert {claimed[key] for key in (head, *others)} == {1}
+        text = R.note(row, R.language_names())
+        assert "It is Proto-Hunza-Nager, because no other branch has the word. Regular in Hunza and Nager." in text
+    names = R.language_names()
+    assert names[B.HUNZA_NAGER] == "Proto-Hunza-Nager"
+
+
+def test_an_old_loan_is_marked_as_one(berger):
+    loans = [row for row in R.proposals(BURUSHASKI) if row["Reason"].startswith("Old loan:")]
+    sets = {item["Set_ID"]: item for item in R.load_burushaski_catalog()}
+    assert len(loans) == 20 and {row["Language_ID"] for row in loans} == {"PBr"}
+    for row in loans:
+        item = sets[row["ID"].removeprefix(B.ENTRY_PREFIX)]
+        assert item["Tags"].split() == [R.OWN_TAG, "loanword"] and "may be a loan" not in item["Notes"]
+        text = R.note(row, R.language_names())
+        assert "It is an old loan: " in text and "Old loan:" not in text
+        assert text.endswith(row["Reason"].partition(". ")[2]) or row["Alternatives"]
+        assert "Yasin" in row["Regular"].split() and {"Hunza", "Nager"} & set(row["Regular"].split())
+    assert not any("loanword" in item.get("Tags", "") for key, item in sets.items()
+                   if B.ENTRY_PREFIX + key not in {row["ID"] for row in loans})
 
 
 def test_an_accepted_burushaski_form_needs_its_set(monkeypatch):

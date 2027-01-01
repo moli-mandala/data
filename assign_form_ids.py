@@ -534,6 +534,8 @@ def rewrite_graph_file(path: Path, columns: tuple[str, ...], mapping: dict[str, 
 
 ACCEPTED = overlay.ACCEPTED
 REJECTED = {"rejected", "no"}
+# Kinds of link that only name another attested word: the word that was lent, or the main word.
+NAMES_A_WORD = {"borrowed", "variant"}
 
 
 # A dictionary sub-entry is identified as ``<entry>-<n>`` (CDIAL 103-2 under
@@ -584,18 +586,26 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
     # Resolve chains to existing linkable nodes without depending on CSV order;
     # an unassigned base or a cycle of unlinked nodes is still not a valid target.
     pending = [
-        (a.get("Form_ID", "").strip(), a.get("Etymon_ID", "").strip())
+        (a.get("Form_ID", "").strip(), a.get("Etymon_ID", "").strip(), a.get("Kind"))
         for a in assignments
         if a.get("Status", "accepted").strip().lower() in ACCEPTED
         and a.get("Rank", "1") == "1"
         and a.get("Kind") in {"reflex", "borrowed", "derived", "component"}
     ]
+    # A loan only names the word that was lent, and a variant only its main word. Neither needs an
+    # origin of its own to stand there, and importers link such words the same way
+    # (Borrowed_From_Key, Variant_Of_Key). One that has a row here must be settled first.
+    settled = by_id.keys() - {child for child, _, _ in pending}
     parents = defaultdict(set)
-    for child, parent in pending:
-        parents[child].add(parent)
+    for child, parent, kind in pending:
+        parents[child].add((parent, kind))
+
+    def may_lead_to(target: str, kind: str) -> bool:
+        return target in linkable or (kind in NAMES_A_WORD and target in settled)
+
     while True:
         additions = {child for child, targets in parents.items()
-                     if child in by_id and targets <= linkable} - linkable
+                     if child in by_id and all(may_lead_to(*target) for target in targets)} - linkable
         if not additions:
             break
         linkable.update(additions)
@@ -609,7 +619,7 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
             raise ValueError(f"etymology assignment references missing form {form_id}")
         if status in REJECTED:
             continue
-        if etymon_id not in linkable:
+        if not may_lead_to(etymon_id, assignment.get("Kind")):
             raise ValueError(f"etymology assignment for {form_id} references missing etymon {etymon_id}")
         if assignment.get("Kind") not in {"reflex", "borrowed", "variant", "derived", "component"}:
             raise ValueError(f"unsupported assignment kind {assignment.get('Kind')!r} for {form_id}")

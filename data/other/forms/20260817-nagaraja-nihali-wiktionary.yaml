@@ -4,5 +4,6 @@ defaults:
   - profile: nihali
 sources:
   nagaraja2014:
+    forms: {slash_alternates: true}
     identity:
       dedupe_by_entry_key: true
