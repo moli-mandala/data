@@ -98,13 +98,15 @@ exceptions, which the site runs on every old word, with the reasons for the word
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild keeps about 510 MB of the 10 GB of Git LFS
-storage that GitHub's free plan includes, for good, so merge all sources that belong together first.
+rebuilt tables as a pull request that says what changed. Each rebuild keeps its three large tables (750 MB with
+1.6 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan includes, so merge all sources
+that belong together first.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
 reassignment, and transcription-profile changes; legacy generated IDs remain resolvable through
-`cldf/form-id-aliases.csv`. A word whose source spelling is corrected keeps its ID if
+`cldf/form-id-aliases.csv`. The words of a new dictionary file never had such an ID and are not in it.
+A word whose source spelling is corrected keeps its ID if
 `data/form-respellings.csv` lists the ID with the new spelling. If the correction also gives the word
 another language or meaning, the columns `Language_ID` and `Gloss` name the new one; empty, they say that it
 stays. Manual etymology links are stored next to the source they annotate,
