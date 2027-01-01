@@ -16,6 +16,22 @@ YOSHIOKA = "20260726-yoshioka-eastern-burushaski.csv"
 YASIN = "dialect:Bur:Berger-YS:Yasin"
 # Words that the tables show as they stood before a correction, until the next rebuild.
 CORRECTED = {"berger-entry-9580:yasin:c47ce3eaf756": "-thógo"}
+# Berger's rows of 1 January 2027: new ones, and those whose text was corrected with them.
+ADDED = {
+    "berger-entry-2639:variant:336b75a1b3f1", "berger-entry-2639:variant:dd0b87385b34",
+    "berger-entry-2639:variant:f91be276ca7f", "berger-entry-3489:variant:854ba224d7c9",
+    "berger-entry-3489:variant:fd6ec272991a", "berger:p041:c2:y1697", "berger:p055:c2:y1407",
+    "berger:p055:c2:y1441", "berger:p055:c2:y1568", "berger:p068:c2:y0629", "berger:p199:c2:y1467",
+    "berger:p199:c2:y1467:yasin:dde819bc6fbc", "berger:pdf076:x1750:y784:variant:c5d9843875fc",
+}
+REVISED = {
+    "berger-entry-10140", "berger-entry-10140-dialect-1", "berger-entry-10140:dialect:2",
+    "berger-entry-10178-dialect-1", "berger-entry-10353", "berger-entry-10401", "berger-entry-1301",
+    "berger-entry-2189", "berger-entry-2639:variant:e470452ac2f9", "berger-entry-3097", "berger-entry-3368",
+    "berger-entry-3458", "berger-entry-3488", "berger-entry-3489", "berger-entry-3966",
+    "berger-entry-3966-dialect-1", "berger-entry-3966:yasin:ccc7fe97d486", "berger-entry-3988",
+    "berger-entry-4584", "berger-entry-754-attached-1407-1", "berger-entry-9297", "berger:pdf076:x1750:y784",
+}
 
 
 def rows(filename):
@@ -30,6 +46,8 @@ def compiled():
     dictionary = rows(BERGER[0])
     if not awaits_rebuild("Berger 1998", (key for key in dictionary if ":yasin:" in key)):
         raw |= dictionary | rows(BERGER[1])
+        if awaits_rebuild("Berger 1998, rows of January 2027", ADDED):
+            raw = {key: row for key, row in raw.items() if key not in ADDED | REVISED}
     # The only departures from the source files are the listed corrections.
     for key, item in form_corrections.load().items():
         if key in raw and item.action == "drop":
