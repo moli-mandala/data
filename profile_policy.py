@@ -66,6 +66,11 @@ CONSONANTS = {
 }
 _SUBST = sorted(CONSONANTS.items(), key=lambda kv: -len(kv[0]))
 
+# IPA tɕ and dʑ are the palatal affricates c and j. The dotted letters stand for the retroflex ones
+# (ʈʂ, ɖʐ), so a profile that used them for both would make Khowar ɣec 'eye' and c̣han 'leaf' alike.
+PALATAL_AFFRICATE = re.compile("t͡?ɕ|d͡?ʑ")
+RETROFLEX_AFFRICATES = {"ʦ̣": "c", "ʣ̣": "j"}
+
 # Source letters with no single house value: ``ċ`` is the dental affricate ʦ of Turner, Zoller and
 # Berger, but Nured and Ghatage's cells leave it open, so every profile that outputs it must decide
 # in OVERRIDES (or KEEP it).
@@ -283,7 +288,14 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # into the house ɣ until the sources' inventories are checked.
         ("tagin-puroik", "ʁ"),
         # Ghatage's ċ occurs only in two OCR-garbled cells (Konkani pərvu:ċč); left for source review.
-        ("ghatage-western", "ċ")}
+        ("ghatage-western", "ċ"),
+        # The dotted c of the Northern Pakistan survey is a retroflex affricate, though ssnp.py
+        # writes it t͡ɕ: Khowar t͡ɕhɑɳ 'leaf' (c̣han), t͡ɕhoi 'six' (c̣hoi), but xɛch 'eye'.
+        ("ssnp", "t͡ɕ"),
+        # Loke and Naaba have a palatal stop, written c, beside the affricate tɕ (Loke cæ̤ 'hundred',
+        # tɕæ̤ 'bird') and no retroflex affricate, so the affricate takes the letter that is free.
+        *((profile, affricate) for profile in ("mustang-loke", "naaba")
+          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ"))}
 
 # Rules that break the policy in profiles that were approved with their source package. The package
 # pins the profile by checksum, so a change needs a new approval there.
@@ -443,6 +455,9 @@ def house_output(grapheme: str, out: str, rules: dict[str, str] | None = None,
     # consonant spelling
     for k, v in _SUBST:
         if k in o and k != v:
+            o = o.replace(k, v)
+    if PALATAL_AFFRICATE.match(g):
+        for k, v in RETROFLEX_AFFRICATES.items():
             o = o.replace(k, v)
     m = _ASPIRATE_OUT.match(o)
     if m and ("ʰ" in g or "ʱ" in g or g.endswith("h")):
