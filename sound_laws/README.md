@@ -23,8 +23,8 @@ that a good fit proves less there than for Old Indo-Aryan. The Proto-Indo-Irania
 them out from the same words, too. Most words of Santali, Mundari, Ho and Korwa stand under a Proto-Kherwarian entry, and
 are tested on the Proto-Munda one above it.
 
-The site does not run `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` and `bodo-garo.laws` yet, because its
-`src/lib/laws/source.ts` has no line for these families. Nearly all their old forms are Jambu's own, too.
+Nearly all old forms of `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` and `bodo-garo.laws` are Jambu's own,
+too. The site runs a law file only when its `src/lib/laws/source.ts` has a line for the family.
 
 `sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
 is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
