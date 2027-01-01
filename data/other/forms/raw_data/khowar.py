@@ -754,6 +754,15 @@ def turner_numbers(entry: Entry) -> list[str]:
     return list(dict.fromkeys(filter(None, numbers)))
 
 
+def other_origins(numbers: list[str]) -> list[str]:
+    """The entries of Turner after the first, as parents.
+
+    "aɫók 'pumpkin' [< Skt. (T711) also (T1388)]" is one word with two possible origins: the first
+    is its Parameter_ID, and the build gives the others the ranks that follow.
+    """
+    return [f"id:{number}" for number in numbers[1:]]
+
+
 def _finish(entry: Entry | None, rows: list[list[str]], valid_cdial: set[str]) -> None:
     """Legacy single-entry helper retained for focused parser tests."""
     if entry is None:
@@ -771,13 +780,14 @@ def _finish(entry: Entry | None, rows: list[list[str]], valid_cdial: set[str]) -
             _rich_row(
                 LANGUAGE_ID, parameter_id, entry.form, gloss, note,
                 etymology=_bracket_etymology(text), entry_key=_entry_key(entry),
+                derivation_parent_keys=other_origins(valid),
                 tags=[pos] if pos else [], source=source,
             )
         )
 
-    for number in valid:
-        append_row(number, "")
-    if not valid:
+    if valid:
+        append_row(valid[0], "")
+    else:
         unresolved = ""
         if invalid:
             unresolved = "unresolved Turner citation(s) " + ", ".join(
@@ -902,7 +912,7 @@ def build_rows(
         cited = turner_numbers(entry)
         valid = [number for number in cited if number in valid_cdial]
         invalid = [number for number in cited if number not in valid_cdial]
-        parameters = valid or [""]
+        parameter = valid[0] if valid else ""
         pos = _part_of_speech(text, entry.form)
         gloss = _gloss(text, entry.form)
         source_ref = f"{SOURCE_ID}[p. {entry.pdf_page} (printed p. {entry.printed_page})]"
@@ -932,19 +942,18 @@ def build_rows(
         if morph_parents:
             tags.append("compound" if any("+" in value for value in morph) else "derived")
 
-        for parameter in parameters:
-            parents = list(morph_parents)
-            if borrowed_from and parameter:
-                parents.append(f"id:{parameter}")
-            for language in languages:
-                rows.append(
-                    _rich_row(
-                        language, parameter, entry.form, gloss, "; ".join(notes),
-                        etymology=etymology, entry_key=key,
-                        borrowed_from_key=borrowed_from,
-                        derivation_parent_keys=parents, tags=tags, source=source_ref,
-                    )
+        parents = other_origins(valid) + morph_parents
+        if borrowed_from and parameter:
+            parents.append(f"id:{parameter}")
+        for language in languages:
+            rows.append(
+                _rich_row(
+                    language, parameter, entry.form, gloss, "; ".join(notes),
+                    etymology=etymology, entry_key=key,
+                    borrowed_from_key=borrowed_from,
+                    derivation_parent_keys=parents, tags=tags, source=source_ref,
                 )
+            )
         audit.append({
             "Role": "head", "Entry_Key": key, "Parent_Key": borrowed_from,
             "Form": entry.form, "Language_IDs": "|".join(languages), "POS": pos,

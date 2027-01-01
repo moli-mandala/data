@@ -76,6 +76,32 @@ def test_finish_keeps_linked_unlinked_and_uncertain_entries():
     assert not rows[-1][6].startswith("uncertain;")
 
 
+def test_a_word_with_several_numbers_is_one_word():
+    def finish(form, text, **metadata):
+        entry, rows = kalasha.Entry(form, "N", 46, 16, gloss=["x"]), []
+        entry.text = [text]
+        kalasha._finish(entry, rows, {"997", "1351", "6970", "3208", "4857", "3717", "4008", "7914"}, metadata)
+        return [(row[1], row[13], row[14]) for row in rows]
+
+    assert finish("áya", "Etym: *aī- T-997; āryikā- T-1351.", parents=["e1"]) == [("997", "id:1351|e1", "")]
+    # The parts of a compound.
+    assert finish("narkụ̃́ku", "Etym: nára- T-6970; kukkuṭá- T- 3208.") == [("", "id:6970|id:3208", "compound")]
+    # Only the second origin is doubtful, so the word is not.
+    assert finish("cúnḍik", "Etym: cúṇṭati T-4857.3; *kṣundati T-3717?.") == [("4857", "id:3717", "")]
+    # gatá- 'gone' is the origin of the past gáḷa, which has an article of its own.
+    assert finish("parík", "Etym: gatá- T- 4008; páraiti T-7914.") == [("7914", "", "")]
+
+    with (DATA_DIR / "data/other/forms/20260725-kalasha-trail-cooper.csv").open(encoding="utf-8") as stream:
+        rows = list(csv.reader(stream))
+    assert len({row[10] for row in rows}) == len(rows) == 6050
+    installed = {(row[2], row[1]) for row in rows}
+    for (form, number), right in kalasha.TURNER_CORRECTIONS.items():
+        assert (form, number) not in installed and (not right or (form, right) in installed)
+    compounds = {row[2]: row for row in rows if row[2] in kalasha.COMPOUNDS}
+    assert set(compounds) == kalasha.COMPOUNDS
+    assert all(not row[1] and row[13].count("id:") == 2 for row in compounds.values())
+
+
 def test_structured_morphology_causative_loan_and_etymology():
     base = kalasha.Entry("dik", "V", 100, 70, key="e1")
     base.text = [
