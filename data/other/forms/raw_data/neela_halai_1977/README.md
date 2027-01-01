@@ -21,7 +21,7 @@ The profile is `neela-halai`. `ə` is short a and `a` is long ā. `i` and `u` st
 
 The thesis hears the implosives ɓ and ᶑ “sometimes” and does not write them. `ṛ r ḷ` become `y` before a nasal and `ṛ` (*kər-* “do”, *kəyṇũ* “to do”).
 
-This dialect has taken in many Gujarati words, and through them many learned Sanskrit and English ones. A word that it shares with Gujarati says little about Kachchhi.
+This dialect has taken in many Gujarati words, and through them many learned Sanskrit and English ones. A word that it shares with Gujarati says little about Kachchhi. Where the sounds show it (*ḷ* for the *r* or *ṛ* of Kachchhi, a voiceless stop after a nasal), the word is marked as a loan from Gujarati.
 
 `links.csv` holds the origins: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan.
 

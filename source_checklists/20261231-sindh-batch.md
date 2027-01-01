@@ -69,6 +69,9 @@ separate phonemic form (85), two or more citations (44) and the tag `uncertain` 
 - **Words beside words.** The links were compared across the nine sources (the same form and meaning under
   two origins) and with the words that Turner himself lists for the same language or its neighbours, among
   them his 140 Khetrani and 939 Kachchhi words. 195 links changed. Samples had shown none of these errors.
+- **Sounds that show a loan.** Lists of all words with a sound that their language has lost in inherited words
+  (see below) changed 184 more links, 118 of them to Gujarati. The entries stay nearly always the same; what
+  changed is that the word is now a loan. This was done after the builds described below.
 - **Screens of all rows.** The tests look for open brackets, letters outside each sound profile, languages,
   dialects and tags that are not registered, and words that one source has twice.
 
@@ -94,10 +97,10 @@ The sources give no origins. All links were assigned here:
 
 | | Words |
 |---|---:|
-| Inherited, linked to an entry | 5,977 |
-| Loans | 1,488 |
+| Inherited, linked to an entry | 5,803 |
+| Loans | 1,664 |
 | Second forms, which take the origin of their main form | 123 |
-| Open | 1,220 |
+| Open | 1,218 |
 
 - **Evidence.** `links.csv` in each package names the word that shows the link, mostly Turner's own word of the
   same or a neighbouring language. Where an entry has sections, the link goes to the section of that word. In
@@ -105,10 +108,15 @@ The sources give no origins. All links were assigned here:
 - **Loan or inherited.** Where Turner lists the same word of the language as inherited, it is inherited here
   too, unless its form speaks for a loan: a kept *s*, *d*, *t*, *n* or *m* between vowels, a final long *-ā*.
   `tr` is kept in Kachchhi, Khetrani and Siraiki and does not show a loan there.
-- **Lenders.** Sanskrit 515, Persian 444, Arabic 319, English 99, Hindi 41, Balochi 22, a neighbouring
-  Indo-Aryan language that cannot be named 22, Portuguese 18, Sindhi 5, Marathi 2, Munda 1. Arabic words that
+- **Gujarati words in Kachchhi.** Kachchhi has *r* or *ṛ* for an old *l* between vowels and a voiced stop after a
+  nasal, as Sindhi has. So *ḷ*, a kept *l* (*pʰal* 'fruit') and a kept voiceless stop (*kā̃ṭo* 'balance') show
+  words that came from Gujarati or Hindi. 118 words are marked as Gujarati by these signs. Others that have no such
+  sign still stand as inherited.
+- **Marwari and the Koli languages** have *h* or *x* for old *s*, so *s* shows a loan there.
+- **Lenders.** Sanskrit 525, Persian 445, Arabic 321, Gujarati 118, English 99, Hindi 79, a neighbouring
+  Indo-Aryan language that cannot be named 25, Balochi 22, Portuguese 18, Sindhi 6, Marwari 3, Marathi 2, Munda 1. Arabic words that
   came through Persian are labelled Arabic.
-- **Source words.** 597 loans hang on the entry of their source word. The others have the tags and the reason,
+- **Source words.** 771 loans hang on the entry of their source word. The others have the tags and the reason,
   because Jambu has no entry of their source word. Persian and Arabic words are not hung on the Hindi words that
   Jambu uses as lenders for Munda, Shina or Dameli, since nothing shows that they came through Hindi.
 - **Uncertain** links have the tag `uncertain`; 279 rows have it, some of them for an uncertain reading.
@@ -126,7 +134,7 @@ Choices that somebody else might make differently:
 
 ## Not resolved
 
-- **1,220 words without an origin.** Many are words that Turner lacks: *kadā* 'when', *keru* 'who', the genitive
+- **1,218 words without an origin.** Many are words that Turner lacks: *kadā* 'when', *keru* 'who', the genitive
   *jo*, *khe* 'to'. Others are compounds and local words.
 - **The second origin of *keri*.** It needs a row in the etymology sidecar, which can only name a permanent ID,
   so it waits for the next rebuild of the tables.
@@ -174,7 +182,7 @@ failed. Of the three,
 - `test_every_installed_ingestion_unit_has_a_fresh_checklist_copy` waits for `audit_source_ingestions.py`, the last
   step of `make all` (see below).
 
-After the merge with `main` at 41133c10 the 57 tests of this batch, those of the dialects, the coordinates, the sound
+After the merge with `main` at 41133c10 and the last corrections of origins the 58 tests of this batch, those of the dialects, the coordinates, the sound
 profiles, the source checklists and the meanings, and the two on references pass with the committed tables.
 `source_meta.py` and `profile_policy.py check` find nothing. The new rules for shown meanings (`gloss_policy.py`)
 leave all 8,808 meanings as they are.

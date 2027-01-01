@@ -26,7 +26,7 @@ The profile is `rohra-kachi`. `ə ɪ ʊ` are the short vowels, `a i u` the long 
 
 This dialect has only two implosives and no voiced aspirates: *gər* “house”, *goṛo* “horse”, *di* “daughter”. The thesis says that the northern dialect of Bani has four implosives, as in Sindhi.
 
-`links.csv` holds the origins: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan.
+`links.csv` holds the origins: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. Eleven words are marked as Gujarati because of their sounds: a voiceless stop after a nasal, where Kachchhi has a voiced one (*kaṇḍo* “thorn”), or *l* for the *r* or *ṛ* of inherited words.
 
 ```sh
 make ingest SOURCE=20261231-rohra-kachi

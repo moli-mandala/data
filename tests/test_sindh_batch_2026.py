@@ -25,13 +25,13 @@ RAW = FORMS / "raw_data"
 
 # Package -> (file, records in the source, installed rows, inherited words, loans).
 PACKAGES = {
-    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1856, 203),
-    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 810, 84),
+    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1832, 227),
+    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 809, 86),
     "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 163, 8),
-    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 68, 11),
-    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 259, 166),
-    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1714, 748),
-    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 999, 253),
+    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 66, 14),
+    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 256, 169),
+    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1590, 872),
+    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 979, 273),
     "jahdhami_oman_2017": ("20261231-jahdhami-oman", 100, 34, 10, 13),
     "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 98, 2),
 }
@@ -213,8 +213,8 @@ def test_origins_are_entries_or_lenders():
                     assert number.startswith("cheung-ediv-")
                 else:  # e54 and the like are Indo-Aryan words that Turner lacks and Jambu has as entries
                     assert number.split("-")[0] in turner or re.fullmatch(r"e\d+", number) and number in known
-    assert set(lenders) == {"Arabic", "Balochi", "English", "Hindi", "Indo-Aryan", "Marathi", "Munda", "Persian",
-                            "Portuguese", "Sanskrit", "Sindhi"}
+    assert set(lenders) == {"Arabic", "Balochi", "English", "Gujarati", "Hindi", "Indo-Aryan", "Marathi", "Marwari",
+                            "Munda", "Persian", "Portuguese", "Sanskrit", "Sindhi"}
 
 
 def test_learned_sanskrit_words_name_their_source_word():
@@ -230,6 +230,18 @@ def test_learned_sanskrit_words_name_their_source_word():
     for row in learned.values():
         source = bare(re.search(r"learned word from Sanskrit ([^ :;]+)", row[9])[1])
         assert source[:2] == heads[row[12].removeprefix("id:")][:2], row
+
+
+def test_gujarati_words_in_kachchhi_are_loans():
+    """Kachchhi and Sindhi have r or ṛ for an old l between vowels, so ḷ shows a word from Gujarati."""
+    halai = [row for row in rows("20261231-neela-halai") if "ḷ" in row[2]]
+    inherited = {row[10].split(":", 1)[1] for row in halai if row[1]}
+    # 'half', 'small' and, marked uncertain, 'trunk' have it for ḍ or ṛ.
+    assert len(halai) > 90 and inherited == {"315:7", "375:6", "369:21"}
+    hair = entry("neela1977halai:418:24:2")
+    assert hair[2:4] == ["waḷ", "hair"] and {"loanword", "loan:Gujarati"} <= set(hair[14].split())
+    assert hair[9].endswith("Gujarati vāḷ: has ḷ, where Kachchhi has r or ṛ in inherited words")
+    assert entry("rohra1966kachi:405:22")[1] == "11572"  # var 'hair', the Kachchhi word
 
 
 def test_the_survey_of_1980():
