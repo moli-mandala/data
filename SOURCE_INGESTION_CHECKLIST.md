@@ -442,7 +442,6 @@ comparison text must not become ancestry.
 - [ ] Review generated diffs and count changes in at least:
   - `cldf/forms.csv`
   - `cldf/edges.csv`
-  - `cldf/form-source-keys.csv`
   - `cldf/form-id-aliases.csv`
   - `data/form-identities.csv`
   - `cldf/concepts.csv` and `cldf/form_concepts.csv`
