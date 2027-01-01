@@ -326,6 +326,8 @@ def test_preservation_profile_repairs_only_known_legacy_notation():
     assert convert("house", "ic̣ī") == "iʦ̣ī"
     # plain h after a stop is aspiration in the house-routed IAST sources (ASPIRATE_H)
     assert convert("house", "nat̪he") == "natʰe"
+    # Paranavitana's Sigiri glossary: a comma read for the dot below, and the letter read twice
+    assert convert("house", "abaranņa") == "abaraṇa" and convert("house", "kakuļayu") == "kakuḷayu"
     assert convert("house", "-abi (obl.)") == "-abi (obl.)"
 
 

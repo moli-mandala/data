@@ -119,6 +119,8 @@ def test_distinct_affricates_and_undefined_codes_are_not_conflated():
     assert convert('ghatage-western','čə cə ǰə jə')=='ca ʦa ja ʣa'  # palatal/dental affricates stay distinct as c/ʦ, j/ʣ
     assert convert('ghatage-western','aK aC laK')=='āK āC lāK'
     assert convert('ghatage-western','ka:ḷmi:ri')=='kāḷmīri'
+    # the reader of the scans put a comma for the dot below a letter, and often the letter twice
+    assert convert('ghatage-western','do:nņi gəvļlən ekəțthəy thəțtta')=='dōṇi gavḷan ekaṭʰay tʰaṭṭā'
     # Ch is the aspirate in the Dadra transcription (DhOg, daRhi 'beard'); phul|har 'garland'
     # keeps its compound boundary
     assert convert('dadra-varli','DhOg')=='ḍʰɔg'

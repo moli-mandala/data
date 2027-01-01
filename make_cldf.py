@@ -1047,8 +1047,37 @@ def words_spelled_alike(rows, meta):
     )
 
 
+def take_over_relations(rows, folded):
+    """A word that its source gives by itself and also as a form of another word stays a form of that word.
+
+    The two have to look alike: ētthī and īde 'here' do, and mātthe and dī 'upon' are two words for one thing.
+    """
+    relations = ("variant_of_key", "derivation_parent_keys", "borrowed_from_key")
+    kept_as = {gone.entry_key: kept for gone, kept in folded if gone.entry_key}
+    by_key = {row.entry_key: row for row in rows if row is not None and row.entry_key} | kept_as
+
+    def is_form_of(key, word):
+        """Whether the word under ``key`` looks like ``word`` and is not itself ``word`` or a variant of it."""
+        head, seen = by_key.get(key), set()
+        alike = head is not None and look_alike(head.form, word.form)
+        while head is not None and head.entry_key not in seen:
+            if head is word:
+                return False
+            seen.add(head.entry_key)
+            head = by_key.get(head.variant_of_key)
+        return alike
+
+    for gone, kept in folded:
+        if kept.param or kept.variant_of or any(getattr(kept, name) for name in relations):
+            continue
+        if not gone.variant_of_key or is_form_of(gone.variant_of_key, kept):
+            for name in relations:
+                setattr(kept, name, getattr(gone, name))
+
+
 def redirect_folded_records(rows, folded):
     """Point the graph columns of the remaining rows at the row that a folded record went into."""
+    take_over_relations(rows, folded)
     by_key = {gone.entry_key: kept.entry_key for gone, kept in folded if gone.entry_key and kept.entry_key}
     by_id = {gone.id: kept.id for gone, kept in folded}
     for row in rows:
@@ -1171,15 +1200,17 @@ def main():
                 orig_row.native = _merge(orig_row.native, row.native)
                 orig_row.notes = _merge(orig_row.notes, row.notes)
                 orig_row.source = _merge(orig_row.source, row.source, sep=';')
-                merge_attestation_tags(
-                    orig_row, row, identity_policy(row, meta, "dedupe_by_meaning") == "village"
-                )
+                one_village = identity_policy(row, meta, "dedupe_by_meaning") == "village"
+                merge_attestation_tags(orig_row, row, one_village)
                 orig_row.ipa = _merge(orig_row.ipa, row.ipa)
                 orig_row.old_form = _merge(orig_row.old_form, row.old_form)
                 # Long source analyses are already deduplicated by their
                 # extractor; do not recursively concatenate a growing block
-                # when normalised duplicate forms collapse here.
-                orig_row.etymology = orig_row.etymology or row.etymology
+                # when normalised duplicate forms collapse here. What a word list
+                # says of a word is short, and may differ from place to place.
+                orig_row.etymology = (
+                    _merge(orig_row.etymology, row.etymology) if one_village else orig_row.etymology or row.etymology
+                )
                 results[place] = None
     redirect_folded_records(results, [folded[place] for place in sorted(folded)])
 

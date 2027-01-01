@@ -42,6 +42,20 @@ def test_links_follow_a_folded_record():
     assert own.variant_of_key == "" and own.variant_of == "1"
 
 
+def test_a_word_that_stands_by_itself_and_as_a_form_of_another_word():
+    """Bailey has Surkhuli īde 'here' in his vocabulary, and as the second form of ēttʰī in his grammar."""
+    def folded(first="ēttʰī", second="īde", **of_the_first):
+        other = row("1", first, "here", "bailey[1]", "a", **of_the_first)
+        alone, form = row("2", second, "here", "bailey[2]", "b"), row("3", second, "here", "bailey[3]", "c", variant_of_key="a")
+        make_cldf.redirect_folded_records([other, alone, None], [(form, alone)])
+        return alone.variant_of_key
+
+    assert folded() == "a"
+    # not where the other word is a form of this one, nor for two words that only mean the same
+    assert folded(variant_of_key="b") == "" == folded(variant_of_key="c")
+    assert folded("mātʰe", "dī") == ""
+
+
 @pytest.fixture
 def survey(monkeypatch):
     meta = source_meta.load()
