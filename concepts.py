@@ -37,6 +37,9 @@ NEVER_SPLIT = r"(?!x)x"
 
 _NUMBER = re.compile(r"[\d,]+")
 
+# pysem takes "a", "the" and "to" off a word before it looks it up, but not "an".
+_AN = re.compile(r"^an (?=\w)", re.IGNORECASE)
+
 # Markup, and the voice in Kharia glosses: 'active: make watery; middle: become watery'.
 _NO_MEANING = re.compile(r"<[^>]+>|\b(?:active|middle):", re.IGNORECASE)
 
@@ -89,7 +92,7 @@ def sense_candidates(gloss):
 
     candidates = [(text, "")]
     for constituent in _split_top_level(text):
-        item = parse_gloss(constituent, language="en", splitter=NEVER_SPLIT)[0]
+        item = parse_gloss(_AN.sub("a ", constituent), language="en", splitter=NEVER_SPLIT)[0]
         candidates.append((item.gloss.strip(" .?"), item.pos))
     return list(dict.fromkeys(candidate for candidate in candidates if candidate[0]))
 
