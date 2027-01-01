@@ -126,8 +126,20 @@ ASPIRATE_H = {
     # Cɦ). They carry hand-added rules for exactly the sequences their lists attest, because
     # their frozen source packages require every profile rule to occur in the staged forms.
 }
+# Tables whose ṛh is the breathy flap of Indo-Aryan, house ``ṛʰ``: paṛhnā 'to read', būṛhā 'old'.  Not listed: lists of
+# Munda and Dravidian languages and of Bengal, where ṛ and h also meet across a boundary (Santali haṛhaṛ 'to rumble').
+ASPIRATE_FLAP = {
+    "bailey-rampur-1920", "bailey-baghi-1920", "bailey-north-jubbal-1920", "bailey-rohru-1920", "bailey-surkhuli-1920",
+    "bailey-bilaspuri-1920", "bailey-kagani-1920", "bailey-bhadrawahi-1908", "bailey-bhalesi-1908", "bailey-padari-1908",
+    "bailey-poguli-1908", "bailey-rambani-1908", "bailey-inner-siraji-1908", "bailey-outer-siraji-1908", "bailey-sainji-1908",
+    "bailey-kotguru-1908", "bailey-kiunthali-1908", "bailey-kotkhai-1908",
+    "census-ascii", "census-ipa", "more-ascii", "more-himachal", "more-himachal-ch", "more-ipa", "selected-orissa",
+    "bajjika", "magahi-survey", "halbi-woods", "sil-western-tharu", "schmidt-kashmiri", "zoller",
+    # The Korwa survey has it only in baṛhiyā 'good'
+    "sil-korwa-kodaku", "sil-korwa-additions",
+}
 # Hunterian romanizations (Grierson's single-dialect LSI volumes, Roy, Hislop): ``ch`` is the
-# plain palatal c and ``chh`` its aspirate (chār 'four', chhē 'six'); the other stops take a
+# plain palatal c and ``chh`` its aspirate (chār 'four', chhē 'six'), ``sh`` is ś; the other stops and ṛ take a
 # plain h for aspiration.  Mirrors the reviewed grierson-korvi-1906 and cust-norton-korku rules.
 HUNTERIAN = {
     "grierson-sansi-1922", "grierson-kanjari-1922", "grierson-malvi-rangri-1908",
@@ -141,10 +153,10 @@ HUNTERIAN = {
 
 def hunterian_display(form: str) -> str:
     """The Hunterian letters of a lowercased literal form in house spelling (for tests that
-    check a literal display profile): ``chh`` → ``cʰ``, ``ch`` → ``c``, stop + h → ``Cʰ``.
+    check a literal display profile): ``chh`` → ``cʰ``, ``ch`` → ``c``, ``sh`` → ``ś``, stop or ṛ + h → ``Cʰ``.
     Underlined Perso-Arabic digraphs (``k̲h̲``) are untouched."""
-    form = form.replace("chh", "cʰ").replace("ch", "c")
-    return re.sub(r"([kgjtdṭḍpb])h(?!\u0332)", r"\1ʰ", form)
+    form = form.replace("chh", "cʰ").replace("ch", "c").replace("sh", "ś")
+    return re.sub(r"([kgjtdṭḍpbṛ])h(?!\u0332)", r"\1ʰ", form)
 _STOP_OUT = re.compile(r"^[kgcjtdṭḍpbʦʣ][\u0300-\u036f]*$")
 
 # Affricates written with two letters.  Without a rule for both together a table takes them apart (ʈʃ gives ṭ + ś).  ʈʃ ɖʒ
@@ -244,23 +256,28 @@ def affricate_rules(profile: str, outputs: dict[str, str], seen=()) -> dict[str,
 def aspirate_rules(profile: str, outputs: dict[str, str], seen=()) -> dict[str, str]:
     """The ``Ch`` → ``Cʰ`` rules an ASPIRATE_H profile still lacks: one beside every stop rule,
     plus one for each stop + diacritic sequence (``t̪h``, ``t̺h``) the routed sources contain,
-    whose letter and marks the profile otherwise tokenizes separately."""
+    whose letter and marks the profile otherwise tokenizes separately.  ASPIRATE_FLAP asks for
+    the same beside ṛ, and HUNTERIAN for ``sh`` → ``ś`` too."""
     hunterian = profile in HUNTERIAN
-    if profile not in ASPIRATE_H and not hunterian:
-        return {}
+    stops, flap = hunterian or profile in ASPIRATE_H, hunterian or profile in ASPIRATE_FLAP
     missing = {}
     for g, o in outputs.items():
-        # underlined letters (Grierson's k̲h̲ x, g̲h̲ ɣ) are Perso-Arabic sounds, not aspirates
-        if not _STOP_OUT.match(nfc(o)) or g.endswith("h") or "\u0332" in ud.normalize("NFD", g):
+        o = nfc(o)
+        if not (stops and _STOP_OUT.match(o) or flap and o == "ṛ" or hunterian and o == "s"):
             continue
-        if hunterian and nfc(o) == "c":
+        # underlined letters (Grierson's k̲h̲ x, g̲h̲ ɣ) are Perso-Arabic sounds, not aspirates
+        if g.endswith("h") or "\u0332" in ud.normalize("NFD", g):
+            continue
+        if hunterian and o == "c":
             wanted = {nfc(g + "h"): "c", nfc(g + "hh"): "cʰ"}
+        elif o == "s":
+            wanted = {nfc(g + "h"): "ś"}
         else:
             wanted = {nfc(g + "h"): nfc(o + "ʰ")}
         for key, out in wanted.items():
             if key not in outputs:
                 missing[key] = out
-    for seq in seen:
+    for seq in seen if stops else ():
         key = nfc(seq + "h")
         if key in outputs or key in missing or nfc(seq) in outputs:
             continue
