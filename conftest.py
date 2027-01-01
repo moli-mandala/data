@@ -15,6 +15,7 @@ import hashlib
 import sys
 from pathlib import Path
 
+import form_source_keys
 import pytest
 
 ROOT = Path(__file__).resolve().parent
@@ -38,6 +39,10 @@ collect_ignore = [
     "data/other/forms/raw_data/nair_mullu_kurumba_2013/installation/test_installer.py",
     "data/other/forms/raw_data/nair_mullu_kurumba_2013/revision1/test_nair_mullu_kurumba_proposal.py",
 ]
+
+
+def pytest_configure():
+    form_source_keys.refresh()
 
 
 def sha256(path):

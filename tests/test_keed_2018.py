@@ -20,7 +20,7 @@ def built():return m.build()
 
 def test_complete_source_accounting_and_reproducibility():
     rows,audit,records=built()
-    assert len(records)==28797 and len(audit)==31250 and len(rows)==43109
+    assert len(records)==28797 and len(audit)==31250 and len(rows)==44066
     assert sum(r['status']=='alphabet-heading' for r in records)==50
     assert {r['key'] for r in records if r['status']=='parse-review'}=={'keed2018:p698:c1:e21'}
     assert list(csv.reader(m.OUT.open()))==rows
@@ -32,7 +32,9 @@ def test_complete_source_accounting_and_reproducibility():
     for r in rows:
         if r[4]:assert re.fullmatch(r'[\u0c80-\u0cff\s,/-]+',r[4])
     keys={r[10] for r in rows}
-    assert all(key in keys for r in rows for i in (11,12,13) for key in r[i].split('|') if key)
+    # Eight Hindi and Marathi source words are loans themselves, and name the Sanskrit word in Turner.
+    assert sum(r[12].startswith('id:') for r in rows if ':donor:' in r[10])==8
+    assert all(key in keys for r in rows for i in (11,12,13) for key in r[i].split('|') if key and not key.startswith('id:'))
 
 @pytest.mark.parametrize('reference, works', [
     ('Pb.8.82', ['Pb']),
@@ -80,6 +82,7 @@ def test_font_gloss_and_citation_regressions():
     assert bykey['keed2018:p825:c2:e17']['native']=='ಶರ್ಟ್'
     assert bykey['keed2018:p142:c1:e2']['form']=='r̥̄'
     assert 'ō̃' in bykey['keed2018:p332:c1:e15']['ety'][0]
+    assert bykey['keed2018:p247:c1:e16']['alternates']==['ಕುಱುಕಿ','ಕುಱುಕೆ','ಕುಱುಕ್ಕಿ']
 
 def test_source_claims_and_relationships():
     rows,audit,_=built();bykey={r[10]:r for r in rows}
@@ -118,6 +121,54 @@ def test_remarks_name_the_source_of_a_loan():
     for remark in ('M. x? T2615','Dr., T4053','Sk. x-/Ka. D3283','Ka. D9, cf. T629','Ka. D1349, cf. D1356'):
         assert not m.parser.settled_loan(remark),remark
     assert 'uncertain' not in tags('keed2018:p186:c1:e4') and 'uncertain' in tags('keed2018:p521:c1:e13')
+    # Doubt about the older history of the source word is none about the loan.
+    for remark in ('M. x <?','H. x < Sk. y-?','H./M. x < Sk. y-? T1315','Sk. x- cf. D3285'):
+        assert not m.parser.doubted(remark),remark
+    for remark in ('M. x?','Sk. x-? D3285','Sk. x-/Ka. D3283','Sk. x- × Ka. y?','Sk. cf. x-?','Ka. D9?'):
+        assert m.parser.doubted(remark),remark
+
+@pytest.mark.parametrize('remark, words', [
+    ('H. x “y” < Sk. z- T39', [('H', 'x', 'y'), ('Sk', 'z-', '')]),
+    ('M. x ‰Ar.-Pe. y', [('M', 'x', ''), ('Pers', 'y', '')]),
+    ('‰Pk. x', [('Pk', 'x', '')]),
+    ('Pe. xvud', [('Pers', 'xvud', '')]),
+    ('H. ‰Pe. xāṣdār', [('Pers', 'xāṣdār', '')]),       # no form for the Hindi word
+    ('Eg. T.V.', [('Eng', 'T.V.', '')]),
+    ('Sk. kristānă < Pt. cristAo × musalămānă', [('H', 'kristānă', ''), ('Port', 'cristão', '')]),      # misprints
+    ('Sk.', []),
+])
+def test_words_named_in_a_remark(remark, words):
+    assert [w[:3] for w in m.named_words(remark,'x')]==words
+
+def test_source_words_behind_longer_remarks():
+    """All loans from one word share its row, however KEED spells it. source-words.csv holds its entry in Turner."""
+    rows,_,_=built();bykey={r[10]:r for r in rows};source=lambda key:bykey[bykey[key][12]]
+    loans={}
+    for r in rows:
+        if r[12]:loans.setdefault(r[12],[]).append(r)
+    new=rows[43109:];assert len(new)==957 and all(':donor:' in r[10] and r[10] in loans for r in new)
+    # Homonyms: 'bolt' beside 'front', the 'nib' beside the weight, and the pot beside the standing-place.
+    twice={k for k in {(r[0],m.spelling(r[2])) for r in new} if sum((r[0],m.spelling(r[2]))==k for r in rows if ':donor:' in r[10])>1}
+    assert twice=={('Pk','aggala'),('M','ṭā̃k'),('Sk','krōḍa'),('Sk','stʰālī')}
+    assert (source('keed2018:p399:c1:e8')[1],source('keed2018:p399:c1:e10')[1])==('5427','5426')
+    # "Sk. khani-" is the word of "Sk. kʰani-", and "Ar. ḫāṭir" behind the Marathi word has a row as well.
+    assert source('keed2018:p192:c1:e8')[2]=='kʰani-'
+    row=next(r for r in new if r[:1]+r[2:3]==['M','kʰātărī']);assert row[14]=='loanword' and bykey[row[12]][0]=='Ar'
+    # The table: every line is used, names an entry that exists, and explains itself where KEED prints another number.
+    with (m.PACKAGE/'source-words.csv').open() as f:table=list(csv.DictReader(f))
+    entry=lambda r:r[12][3:] if r[12].startswith('id:') else r[1]
+    found={(r[0],m.spelling(r[2]),entry(r)) for r in new}
+    with (ROOT/'data/cdial/params.csv').open() as f:cdial={r[0] for r in csv.reader(f)}
+    for r in table:
+        assert (r['Status']=='rejected')!=((r['Language'],m.spelling(r['Word']),r['Etymon']) in found),r
+        assert not r['Etymon'][:1].isdigit() or r['Etymon'].split('-')[0] in cdial,r
+    for r in new:
+        number=entry(r).split('-')[0]
+        printed={n for loan in loans[r[10]] for n in re.findall(r'(?<![\d.])[TC](\d+)',loan[9])}
+        if printed and number.isdigit() and number not in printed:assert re.search(r'KEED (prints|compares) T\d',r[9]),r
+    # KEED only guesses at āyattā- and *cakralikā-, and these loans keep their link to another word.
+    for key in ('keed2018:p48:c1:e6','keed2018:p345:c1:e16','keed2018:p896:c2:e9'):
+        assert not bykey[key][12] and {'loanword','uncertain'}<=set(bykey[key][14].split())
 
 def test_loans_are_linked_to_their_sources():
     """The etymology sidecar names the source of a loan once: on KEED's own source word where it has a row, else on the loan."""
@@ -128,10 +179,11 @@ def test_loans_are_linked_to_their_sources():
     with (ROOT/'data/cdial/params.csv').open() as f:cdial={r[0] for r in csv.reader(f)}
     with (ROOT/'cldf/merges.csv').open() as f:addenda={r['Addendum_ID'] for r in csv.DictReader(f)}
     with (ROOT/'data/other/forms/etymologies/20260912-keed.csv').open() as f:links=list(csv.DictReader(f))
-    assert len({r['Form_ID'] for r in links})==len(links)>4000
+    assert len({r['Form_ID'] for r in links})==len(links)>3800
     for r in links:
         word=bykey[keys[r['Form_ID']]];source=r['Etymon_ID']
-        assert r['Kind']==('reflex' if ':donor:' in word[10] else 'borrowed')
+        # Marathi cʰāvṇī is from Hindi by KEED, the other source words are at home in their language.
+        assert r['Kind']==('reflex' if ':donor:' in word[10] and word[2]!='cʰāvṇī' else 'borrowed')
         assert not word[11] and not word[12],r            # neither a variant nor a loan whose source word has a row
         assert source in donors or source.startswith('f_') or source.split('-')[0] in cdial-addenda,r
     link={keys[r['Form_ID']]:r for r in links}
@@ -150,7 +202,7 @@ def test_profiles_registry_and_boundaries():
     assert "data/other/forms/20260912-muduga.csv" in WESTERN_SURVEY_FILES
     errors=io.StringIO();parsed,stats=parse_file(str(m.OUT),errors)
     assert not errors.getvalue()
-    assert stats['converted']==stats['for_conversion']==len(built()[0])
+    assert stats['converted']==stats['for_conversion']==sum(r[0] not in ('Eng','Fr','Lat','Port') for r in built()[0])
     assert len(parsed)==len(built()[0])
     bykey={r.entry_key:r for r in parsed}
     assert bykey['keed2018:p325:c2:e15'].form=='-ge'
@@ -158,8 +210,12 @@ def test_profiles_registry_and_boundaries():
     def convert(x):return unicodedata.normalize('NFC',t(x,column='IPA').replace(' ','').replace('#',' '))
     assert convert('ಅಗಲಿಚು')==convert('agalicu')=='agalicu'
     assert convert('ಅಂಕ')==convert('aṃka')
-    assert convert('r̤')=='ṛ̆' and convert('r̥̄')=='ṝ'
+    assert convert('r̤')=='ṛ̆' and convert('r̥̄')=='r̩̄' and convert('ಕೃ')==convert('kr̥')=='kr̩'
     assert convert('ಕಲ್ದ-')=='kalda-'
+    # Each source word in the spelling of its language: r̥ is a flap in Hindi, and English and Portuguese stay as printed.
+    spelled={(r.lang,r.form) for r in parsed if ':donor:' in r.entry_key}
+    for word in [('H','kʰicṛī'),('Sk','aspr̩ṣṭa-'),('Eng','athletic'),('Port','cristão'),('Ar','ʿalāqa'),('Pers','xuśḣāl'),('M','caṭṇī'),('Tr','qala-batɯn')]:
+        assert word in spelled,word
     dialects={r['Tag']:r for r in csv.DictReader((ROOT/'cldf/dialects.csv').open())}
     languages={r['ID'] for r in csv.DictReader((ROOT/'cldf/languages.csv').open())}
     for r in built()[0]:
