@@ -90,7 +90,7 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
             target = row["Borrowed_From_Key"].removeprefix("id:")
             assert target in donors or target.split("-")[0] in turner, row
             assert "loanword" in row["Tags"].split()
-        assert set(filter(None, (row["Variant_Of_Key"], *row["Derivation_Parent_Keys"].split(";")))) <= keys
+        assert set(filter(None, (row["Variant_Of_Key"], *row["Derivation_Parent_Keys"].split("|")))) <= keys
     assert kinds == {"Parameter_ID": 1292, "Derivation_Parent_Keys": 252, "Borrowed_From_Key": 235, "Variant_Of_Key": 62}
 
 
@@ -105,7 +105,7 @@ def test_known_words(rows):
     assert by_form["uttar", "north"]["Borrowed_From_Key"] == "id:1767"
     assert by_form["paNydaa", "road"]["Parameter_ID"] == "7753"
     tonight = next(row for row in rows if row["Gloss"] == "tonight")
-    assert len(tonight["Derivation_Parent_Keys"].split(";")) == 2
+    assert len(tonight["Derivation_Parent_Keys"].split("|")) == 2
     assert next(row for row in rows if row["Entry_Key"] == f"{KEY}:p43:e4:1")["Notes"] == "The Devanagari part has “ThaaNu”."
 
 

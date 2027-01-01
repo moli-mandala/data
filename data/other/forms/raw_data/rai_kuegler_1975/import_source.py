@@ -180,7 +180,7 @@ def build() -> tuple[list[list[str]], list[dict]]:
         if lender := link.get("Borrowed_From", ""):  # a loan is no reflex: the entry moves to another column
             etymon, donor = "", f"id:{etymon}" if etymon else ""
             extra = ["loanword", f"loan:{lender.rstrip('?')}"] + ["uncertain"] * lender.endswith("?")
-        made_of = ";".join(link.get("Derived_From", "").split())
+        made_of = "|".join(link.get("Derived_From", "").split())
         rows.append([LANGUAGE, etymon, form, gloss, "", "", notes, f"{SOURCE}[{locator}]", "", "", key, variant,
                      donor, made_of, " ".join(dict.fromkeys([*tags, *extra, DIALECT]))])
 
@@ -241,7 +241,7 @@ def check(rows: list[list[str]], audit: list[dict]) -> None:
             raise ValueError(f"dangling relation in {row}")
         if sum(map(bool, (row[1], row[11], row[12], row[13]))) > 1:
             raise ValueError(f"a word is inherited, borrowed, made of others or a variant (which takes the link of its main form): {row}")
-        if row[13] and (row[10] in row[13].split(";") or set(row[13].split(";")) - set(keys)):
+        if row[13] and (row[10] in row[13].split("|") or set(row[13].split("|")) - set(keys)):
             raise ValueError(f"made of itself or of a missing word: {row}")
         if not re.fullmatch(r"-?[A-Za-z]+(?:[- .][A-Za-z]+)*", row[2]):
             raise ValueError(f"odd letters in {row}")
