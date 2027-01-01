@@ -848,6 +848,159 @@ def import_rows(entries: Sequence[Entry]) -> Iterable[list[str]]:
             ]
 
 
+VOWEL = "[aeiouāīūēōäëöüï]"
+# What the recognition made of ṃ: "jahārh" is jahāṃ, "samhgarāmu" saṃgarāmu, "hirndavāṇī" hiṃdavāṇī.
+MISREAD_NASAL = re.compile(
+    rf"(?<={VOWEL})(?:rhm|rnh|rmh|mrh|hrh|rh|rm|mh|hm|rn|m(?!ph?|bh?))(?=[kgcjṭḍtdpbsvṅ]|$)"
+    rf"|(?<={VOWEL})(?:rnh|rmh|rh|rm|rn|mh)(?=h{VOWEL})"
+)
+# The words stand in the order of the Gurmukhi letters, first in the main glossary and again in the supplement.
+LETTERS = "u a i s h k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ṛ".split()
+WITHOUT_DOT = str.maketrans("ṭḍ", "td")
+# Rows read wrongly in a way that no rule can see: see the function ``corrected_rows``.
+CORRECTIONS = Path(__file__).with_name("shackle_corrections.csv")
+
+
+def repair_word(word: str, native: str) -> str:
+    """One headword with the letters set right that the recognition misread throughout.
+
+    The Gurmukhi spelling beside the word decides where the Latin letters allow two readings:
+    "rh" between vowels is ṛh, rh or ṃ, and "m" before h or at the end is m, ṇ or ṃ.
+    """
+    word = unicodedata.normalize("NFC", word).strip("'’‘`")
+    # The two dots of ü and ï only mark a hiatus (aü, aï). Elsewhere they are a misread long mark,
+    # and a long vowel was sometimes read twice ("ugāhiī", "ujiāārā").
+    word = re.sub("aiï", "aï", word)
+    word = re.sub("aüü|auü", "aü", word)
+    word = re.sub("(?<!a)ïī|[iī]ï", "ī", word)
+    word = re.sub("i?ī[iī]+|iī|īi", "ī", word)
+    word = re.sub("āā+", "ā", word)
+    word = re.sub("ūü|üū|ūū|(?<!a)ü", "ū", word)
+    word = re.sub("ñ(?=[kg])", "ṅ", word)
+    word = re.sub("ṅṅ+(?=[kg])", "ṅ", word)
+    word = re.sub("hhh+", "hh", word)
+    if native.endswith("ਣ"):
+        word = re.sub("m$", "ṇ", word)
+    word = MISREAD_NASAL.sub("ṃ", word)
+    if "ਮ" not in native:
+        word = re.sub(rf"(?<={VOWEL})m(?=h{VOWEL})", "ṃ", word)
+    if "ੜ" in native:
+        word = re.sub(rf"(?<={VOWEL})rh(?={VOWEL})", "ṛh", word)
+    elif native and "ਰ" not in native:
+        word = re.sub(rf"(?<={VOWEL})rh(?={VOWEL})", "ṃ", word)
+    return word.replace("hh", "h")
+
+
+def repair_form(form: str, native: str = "") -> str:
+    """The alternates of a headword, each repaired, without the words between them ("sācā, or sāmcā")."""
+    native = unicodedata.normalize("NFC", native)
+    form = re.sub(r",\s*etc$", "", form)
+    alternates = re.split(r",\s*(?:or\s+|also\s+)?", form)
+    return ", ".join(" ".join(repair_word(word, native) for word in part.split(" ")) for part in alternates)
+
+
+def first_letter(form: str) -> str:
+    """The letter of the Gurmukhi alphabet under which a word stands: au- and ai- under a, o- under u, e- under i."""
+    form = unicodedata.normalize("NFD", unicodedata.normalize("NFC", form))
+    plain = re.sub("[\u0304\u0308]", "", form)
+    if plain[:1] in tuple("aiueo"):
+        return {"e": "i", "o": "u"}.get(plain[0], plain[0])
+    plain = unicodedata.normalize("NFC", plain)
+    return next((letter for letter in (plain[:2], plain[:1]) if letter in LETTERS), "")
+
+
+def section_letters(forms: Sequence[str]) -> list[str]:
+    """The letter under which each word stands, from the order of all words of a glossary.
+
+    It is the division into sections, in the order of the alphabet, with which the most words agree.
+    """
+    costs, steps = [0.0] * len(LETTERS), []
+    for form in forms:
+        letter, best, origin = first_letter(form), math.inf, 0
+        row, step = [], []
+        for index, section in enumerate(LETTERS):
+            if costs[index] < best:
+                best, origin = costs[index], index
+            step.append(origin)
+            # a dot below is easily lost, any other difference is a graver error
+            same = letter.translate(WITHOUT_DOT) == section.translate(WITHOUT_DOT)
+            row.append(best + (0 if letter == section else 0.3 if same else 1))
+        costs = row
+        steps.append(step)
+    index = min(range(len(LETTERS)), key=costs.__getitem__)
+    sections = []
+    for step in reversed(steps):
+        sections.append(LETTERS[index])
+        index = step[index]
+    return sections[::-1]
+
+
+def repair_first_letter(form: str, section: str) -> str:
+    """A word with the first letter of the section in which it stands.
+
+    The recognition lost the dot below (all of ṭ, ṭh, ḍ and ḍh in the supplement), read the dagger
+    before a headword as f or t, and dropped c, t, ṭ or l at the left edge of the column ("intā").
+    """
+    letter = first_letter(form)
+    if letter == section or not section:
+        return form
+    if letter.translate(WITHOUT_DOT) == section.translate(WITHOUT_DOT):
+        return section + form[len(letter):]
+    if form[:1] in ("f", "t", "T") and first_letter(form[1:]) == section:
+        return form[1:]
+    if letter in ("a", "i", "u") and section in ("c", "t", "ṭ", "l"):
+        return section + form
+    return form
+
+
+def corrected_rows(rows: Iterable[Sequence[str]]) -> list[list[str]]:
+    """The rows of the import with the errors of the recognition set right.
+
+    ``shackle_corrections.csv`` comes first. It names a row by page, headword and Turner number as
+    they were read, and says what the headword, the number and the meaning are. "=" leaves a field
+    as it is, an empty number removes a link that belongs to another article or that the article
+    itself rejects, "-" drops a row that is no word, and "+" joins the row to the word before it.
+    All other headwords go through ``repair_form`` and ``repair_first_letter``.
+    """
+    with CORRECTIONS.open(encoding="utf-8", newline="") as stream:
+        table = {(row["Page"], row["Form"], row["Parameter_ID"]): row for row in csv.DictReader(stream)}
+    page = lambda row: re.search(r"Shackle PDF p\. (\d+)", row[6])[1]
+    result, settled = [], []
+    for row in rows:
+        row = list(row)
+        change = table.get((page(row), row[2], row[1]))
+        if change is None:
+            row[2] = repair_form(row[2], row[4])
+        elif change["New_Form"] == "-":
+            continue
+        else:
+            number, gloss = change["New_Parameter_ID"], change["New_Gloss"]
+            if change["New_Form"] == "+":
+                word = result[-1]
+                word[1] = word[1] or (row[1] if number == "=" else number)
+                word[3] = word[3] if gloss == "=" else gloss
+                word[6] = merged_notes(word[6], row[6])
+                continue
+            row[1] = row[1] if number == "=" else number
+            row[2] = repair_form(row[2], row[4]) if change["New_Form"] == "=" else change["New_Form"]
+            row[3] = row[3] if gloss == "=" else gloss
+        result.append(row)
+        settled.append(change is not None and change["New_Form"] != "=")
+    for part in (MAIN_PAGES, SUPPLEMENT_PAGES):
+        numbers = [index for index, row in enumerate(result) if int(page(row)) in part]
+        for index, section in zip(numbers, section_letters([result[index][2] for index in numbers])):
+            if not settled[index]:
+                result[index][2] = repair_first_letter(result[index][2], section)
+    return result
+
+
+def merged_notes(notes: str, more: str) -> str:
+    """The notes of a word with the origin of the row that is joined to it, if the word has none."""
+    notes = notes.removesuffix("; auto-review: missing_gloss")
+    origin = re.search(r"; etym\. \[.*", re.sub(r"; auto-review: [^;]*$", "", more))
+    return notes if origin is None or "; etym. [" in notes else notes + origin[0]
+
+
 def write_csv(path: Path, rows: Iterable[Sequence[str]], header: Sequence[str] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as stream:
