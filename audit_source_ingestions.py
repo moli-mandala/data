@@ -1368,6 +1368,19 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-mewaram-sindhi"] = {
+    "importers": [f"data/other/forms/raw_data/mewaram_sindhi_1910/{name}.py" for name in (
+        "import_source", "extract", "articles", "parse", "sindhi", "readings", "meaning", "render", "model",
+        "turner", "link", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/mewaram_sindhi_1910/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "decisions.csv", "vowels.csv", "links.csv",
+        "loans.csv", "citations.csv", "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_mewaram_1910.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/mewaram-sindhi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-pts-pali"] = {
     "importers": [f"data/other/forms/raw_data/pts_pali_1921/{name}.py" for name in (
         "import_source", "extract", "markup", "heading", "pointers", "body", "gloss", "labels", "model",

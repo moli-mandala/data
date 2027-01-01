@@ -1989,6 +1989,28 @@ Rebuild with `make ingest SOURCE=20261231-singh-panjabi`. See the
 [source package](data/other/forms/raw_data/singh_panjabi_1895/README.md) and
 [review](source_checklists/20261231-singh-panjabi-review.md).
 
+## Mewaram's *Sindhi–English Dictionary* (31 December 2026)
+
+`data/other/forms/20261231-mewaram-sindhi.csv` has the whole of Parmanand Mewaram's *Sindhi–English Dictionary*
+(Hyderabad, Sind 1910) with its Addenda: 30,796 rows from 17,139 articles. The text is the digital edition of Digital
+Dictionaries of South Asia, used with permission via the SARVA project. It was compared with a scan of the book word by
+word, and the package lists 5,446 corrections. The rows are the headwords, the words that an article explains inside it,
+which are derived from the headword, and other spellings and forms. Phrases are in the entry texts. Where the book explains
+two words of one spelling together, such as *piu* 'father' and *piu* 'sweetheart', each has a row of its own if CDIAL has one of
+them or both.
+
+The book leaves out many short vowels, mostly in the words inside an article. They are supplied from the headword, from
+other articles, from Turner or by a small letter model, and 2,822 words where that is a guess are tagged `uncertain`. The short
+*i* that the book writes into groups of consonants is kept (*iqirāru*, *bijulī*).
+
+4,747 words are linked to CDIAL, where Turner has the same Sindhi word; 142 of them are loans, nearly all because he says
+so. The book itself says little about origins, so Persian and Arabic words have no loan tag, and 12,672 rows have no link.
+Upper Sind is a new dialect.
+
+Regenerate with `make ingest SOURCE=20261231-mewaram-sindhi`. See the
+[package notes](data/other/forms/raw_data/mewaram_sindhi_1910/README.md) and the
+[review](source_checklists/20261231-mewaram-sindhi-review.md).
+
 ## Grierson's Kashmiri dictionary (31 December 2026)
 
 `data/other/forms/20261231-grierson-kashmiri.csv` has the whole of George A. Grierson's *Dictionary of the
