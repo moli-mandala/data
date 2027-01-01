@@ -64,6 +64,26 @@ No usable copy of these was found online (checked December 2026).
 13. Osada, Toshiki. 1993. *Field Notes on Birhor*. Tokyo: Institute for the Study of Languages and Cultures of Asia
     and Africa. **Needed:** the word list.
 
+**Language isolates**
+
+18. Berger, Hermann. 1998. *Die Burushaski-Sprache von Hunza und Nager*, part III: *Wörterbuch*. (Neuindische
+    Studien 13.) Wiesbaden: Harrassowitz. **Needed:** page images of the Burushaski–German part. The 11,455 words in
+    Jambu were read from the text layers of a scan, which lose dots and accents, and nobody has compared them with
+    the print.
+19. Berger, Hermann. 1974. *Das Yasin-Burushaski (Werchikwar)*. (Neuindische Studien 3.) Wiesbaden: Harrassowitz.
+    **Needed:** the vocabulary. [archive.org](https://archive.org/details/rosettaproject_bsk_vertxt-1) has seven pages.
+20. Berger, Hermann. 2008. *Beiträge zur historischen Laut- und Formenlehre des Burushaski*. (Neuindische Studien 15.)
+    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against his sound laws.
+21. Morin, Yves-Charles, and Étienne Tiffou. 1989. *Dictionnaire complémentaire du bourouchaski du Yasin*. Paris:
+    Peeters / SELAF. **Needed:** all.
+22. Lorimer, David L. R. 1938. *The Burushaski Language*, volume III: *Vocabularies and Index*. Oslo: Instituttet for
+    Sammenlignende Kulturforskning. **Needed:** all. Volume I is
+    [online](https://archive.org/details/burushaski-language-v.-1-intro).
+23. Willson, Stephen R. 1999. *Basic Burushaski Vocabulary*. (Studies in Languages of Northern Pakistan 6.)
+    Islamabad: National Institute of Pakistan Studies and SIL. **Needed:** all.
+24. Reinhard, Johan, and Sueyoshi Toba. 1970. *A Preliminary Linguistic Analysis and Vocabulary of the Kusunda
+    Language*. Kirtipur: Summer Institute of Linguistics and Tribhuvan University. **Needed:** the vocabulary.
+
 **Suggested for Prakrit**
 
 14. Ghatage, A. M. (general editor), with R. P. Poddar and Nalini Joshi. 1996–. *A Comprehensive and Critical
@@ -85,26 +105,6 @@ No usable copy of these was found online (checked December 2026).
     **Needed:** pages 1–922 and the list of abbreviations in the front matter. DSAL's start page names the 2nd edition
     (1962), but its text is that of the 3rd. It types ৱ as ব and ৃ as ৱ throughout, which only the print can put right.
     The 2nd edition (35 + 925 pp.) would help too, but its pages differ.
-
-**Language isolates**
-
-17. Berger, Hermann. 1998. *Die Burushaski-Sprache von Hunza und Nager*, part III: *Wörterbuch*. (Neuindische
-    Studien 13.) Wiesbaden: Harrassowitz. **Needed:** page images of the Burushaski–German part. The 11,455 words in
-    Jambu were read from the text layers of a scan, which lose dots and accents, and nobody has compared them with
-    the print.
-18. Berger, Hermann. 1974. *Das Yasin-Burushaski (Werchikwar)*. (Neuindische Studien 3.) Wiesbaden: Harrassowitz.
-    **Needed:** the vocabulary. [archive.org](https://archive.org/details/rosettaproject_bsk_vertxt-1) has seven pages.
-19. Berger, Hermann. 2008. *Beiträge zur historischen Laut- und Formenlehre des Burushaski*. (Neuindische Studien 15.)
-    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against his sound laws.
-20. Morin, Yves-Charles, and Étienne Tiffou. 1989. *Dictionnaire complémentaire du bourouchaski du Yasin*. Paris:
-    Peeters / SELAF. **Needed:** all.
-21. Lorimer, David L. R. 1938. *The Burushaski Language*, volume III: *Vocabularies and Index*. Oslo: Instituttet for
-    Sammenlignende Kulturforskning. **Needed:** all. Volume I is
-    [online](https://archive.org/details/burushaski-language-v.-1-intro).
-22. Willson, Stephen R. 1999. *Basic Burushaski Vocabulary*. (Studies in Languages of Northern Pakistan 6.)
-    Islamabad: National Institute of Pakistan Studies and SIL. **Needed:** all.
-23. Reinhard, Johan, and Sueyoshi Toba. 1970. *A Preliminary Linguistic Analysis and Vocabulary of the Kusunda
-    Language*. Kirtipur: Summer Institute of Linguistics and Tribhuvan University. **Needed:** the vocabulary.
 
 ## Requested by title
 
