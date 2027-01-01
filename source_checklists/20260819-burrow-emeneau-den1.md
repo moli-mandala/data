@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 709
-- Compiled rows carrying this unit's citation keys: 718
+- Compiled rows carrying this unit's citation keys: 713
 - Input rows with checked grammatical evidence: 65
-- Compiled rows with canonical grammatical tags: 327
+- Compiled rows with canonical grammatical tags: 331
 - Source keys: burrow-emeneau1972den1
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 709 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 46 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 709}; blank forms 0
-- [x] 6. Parse structured linguistic information — 65 input rows carry checked grammatical evidence; 327 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 65 input rows carry checked grammatical evidence; 331 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dedr.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 709 installed records; 718 compiled citation attestations.
+- Counts: 709 installed records; 713 compiled citation attestations.
 - Exclusions: of 1,324 nested page-agent form candidates, 709 active/corrected forms are installed after independent DEDR corroboration; 153 comparison-only, 88 queried, 43 deleted, 10 loan, 8 active/corrected non-reflex, 2 duplicate, 304 transcription-unreconciled, 6 split-target-unresolved, and 1 variant-split-pending candidate remain audit-only.
 - Unresolved cases: the 304 non-uniquely corroborated transcriptions, six ambiguous current-DEDR descendants, one combined variant field, and all 1,154 page-agent running-text segments await diplomatic image review; no unreviewed prose is published.
 - Transcription: `conversion/dedr.txt`; source strings are routed through the DED profile only after exact or unique diacritic-insensitive current-DEDR corroboration, with every agent correction retained in the audit; 286 installed forms use an unambiguous registered dialect ID while source sigla and mixed-dialect labels remain at base-language level.

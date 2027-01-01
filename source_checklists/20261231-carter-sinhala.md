@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 63640
-- Compiled rows carrying this unit's citation keys: 63640
+- Compiled rows carrying this unit's citation keys: 63641
 - Input rows with checked grammatical evidence: 63443
 - Compiled rows with canonical grammatical tags: 63443
 - Source keys: carter1924
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 63640 installed records; 63640 compiled citation attestations.
+- Counts: 63640 installed records; 63641 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/carter-sinhala.txt`.
