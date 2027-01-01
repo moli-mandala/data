@@ -176,9 +176,9 @@ def test_shared_profile_routing_and_metadata_registration():
 
     errors = io.StringIO()
     parsed, stats = parse_file(str(INSTALLED), errors)
-    assert stats == {"converted": 5829, "for_conversion": 5829}
+    assert stats == {"converted": 5832, "for_conversion": 5832}
     assert errors.getvalue() == ""
-    assert len(parsed) == 5829
+    assert len(parsed) == 5832
     assert all("�" not in row.form for row in parsed)
     item_173_m = [
         row for row in parsed
@@ -186,7 +186,11 @@ def test_shared_profile_routing_and_metadata_registration():
     ]
     assert [(row.old_form, row.form) for row in item_173_m] == [("je", "ye"), ("e", "e")]
     assert {row.ipa for row in item_173_m} == {"je,e"}
-    assert all(row.ipa == row.old_form for row in parsed if row not in item_173_m)
+    # Three cells with two answers. The pronoun of the last one stands for both words.
+    two = [row for row in parsed if "/" in row.old_form]
+    assert [row.form for row in two if row.gloss == "stone"] == ["peṭʰera", "paṭṭar"]
+    assert [row.form for row in two if row.gloss.startswith("we ")] == ["hem ḍono", "hem jene"]
+    assert all(row.ipa == row.old_form for row in parsed if row not in item_173_m and row not in two)
 
     with (ROOT / "cldf/dialects.csv").open(encoding="utf-8", newline="") as stream:
         dialects = [

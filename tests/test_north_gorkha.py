@@ -82,3 +82,21 @@ def test_north_gorkha_profile_converts_ipa_and_covers_every_form():
         assert converted == expected
     for row in _rows():
         assert "�" not in profile(unicodedata.normalize("NFC", row[2]), column="IPA")
+
+
+def test_two_verb_forms_and_labels_are_read_apart():
+    """The verb prompts of the Tibetan list ask for two forms, and some answers carry a label."""
+    rows = {row[10]: row for row in _rows()}
+    assert not any(";" in row[2] or "(I)" in row[2] or "(P)" in row[2] for row in rows.values())
+    eat = rows["north-gorkha:tibetan:182:nubri_prok:1"]
+    assert eat[2:7] == [
+        "sadziʔ / setʃasaŋ", "eat / (he) ate", "", "sadziʔ / setʃasaŋ",
+        'printed as "sadziʔ (I); setʃasaŋ"',
+    ]
+    assert rows["north-gorkha:tibetan:76:nubri_prok:1"][2:7] == [
+        "besaɾ", "turmeric", "", "besaɾ", "Nepali word",
+    ]
+    # a word in brackets can be the meaning: the answer for 'lightning' means 'thunder'
+    assert rows["north-gorkha:tibetan:49:nubri_namrung:2"][2:4] == ["dɹuk", "thunder"]
+    # an optional part of a word keeps its brackets
+    assert any(row[2] == "tsʰom(go)" for row in rows.values())

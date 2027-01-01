@@ -96,9 +96,11 @@ def test_ssnp_profile_covers_all_new_forms_and_preserves_phonemic():
 
     errors = io.StringIO()
     rows, stats = parse_file(str(INSTALLED), errors)
-    assert stats == {"converted": 7131, "for_conversion": 7131}
+    # 637 cells hold two or three answers, "ɣʌ̃ɳye / ɣʌ̃ɽye": a row for each
+    assert stats == {"converted": 7803, "for_conversion": 7803}
     assert errors.getvalue() == ""
-    assert all(row.ipa == row.old_form for row in rows)
+    assert all(row.ipa in row.old_form.split(" / ") for row in rows if " / " in row.old_form)
+    assert all(row.ipa == row.old_form for row in rows if "/" not in row.old_form)
     assert not any("�" in row.form for row in rows)
 
 

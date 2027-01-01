@@ -9,6 +9,7 @@ from collections import Counter
 from copy import copy
 
 from utils import mapping, superscript, language_code
+from alternates import look_alike
 import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
@@ -231,13 +232,13 @@ def expand_slash_alternates(form, whole=False):
 
     With ``whole`` (`slash_alternates: whole`) every slash stands between two full forms, as in the
     principal parts of Cheung's Iranian verbs: ``dar ḱat-/dar a-ḱ-``, ``bärd-/-bär``, whose second
-    stem takes a prefix. A form printed on both sides (``pez-/pez-``) counts once."""
+    stem takes a prefix. A form printed on both sides (``pez-/pez-``, ``phʌli / phʌli``) counts once."""
     if "/" not in form:
         return [form]
     if whole:
         return [part for part in dict.fromkeys(map(str.strip, form.split("/"))) if part] or [form]
     if _SPACED_SLASH.search(form):
-        parts = [part.strip() for part in re.split(r"\s*/\s*", form)]
+        parts = dict.fromkeys(part.strip() for part in re.split(r"\s*/\s*", form))
         return [part for part in parts if part] or [form]
     words = form.split(" ")
     slashed = [n for n, word in enumerate(words) if "/" in word]
@@ -688,14 +689,18 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 is_manual and meta.flag(source_key, "identity", "legacy_ids") == "file-order"
             )
             if alt_k:
-                # a later slash alternate: a child of the first alternate of its cell, with a
-                # stable child key when the source has immutable record keys
+                # a later slash alternate, with a stable child key when the source has immutable record
+                # keys. It is a variant of the first one of its cell if it can be the same word; a
+                # synonym ("sin / dɑryɑb" 'river') must not take over the origin of the first. Stems
+                # of one verb (`whole`) belong together however different they are.
                 row.id = f"{piece_id}.{alt_k + 1}"
-                row.variant_of = "" if own_meanings else piece_id
+                own_word = own_meanings or not whole_forms and not look_alike(first_alternate, form)
+                row.variant_of = "" if own_word else piece_id
                 if base_entry_key:
                     row.entry_key = f"{base_entry_key}:variant:{alt_k + 1}"
-                    row.variant_of_key = "" if own_meanings else base_entry_key
+                    row.variant_of_key = "" if own_word else base_entry_key
             else:
+                first_alternate = form
                 if is_cdial or stable_manual_id or not epid or re.fullmatch(r"\d+[a-z]?", epid):
                     row.id = f"{file_num}-{i}"
                 else:

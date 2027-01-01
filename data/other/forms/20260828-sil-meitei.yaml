@@ -9,5 +9,7 @@ sources:
     - profile: sil-meitei
     identity:
       dedupe_by_entry_key: true
+    forms:
+      slash_alternates: true
     notes:
       audit_only: true

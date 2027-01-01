@@ -255,10 +255,11 @@ def test_shared_profile_is_exact_and_parser_route_is_explicit():
     rows, stats = parse_file(
         str(INSTALLED_FORMS), errors=errors, file_num=0, param_counter={}
     )
-    assert len(rows) == 1017
-    assert stats == {"converted": 1017, "for_conversion": 1017}
+    # "haʔdilɛka / kadoŋ" 'mud' is two words, at three places
+    assert len(rows) == 1020
+    assert stats == {"converted": 1020, "for_conversion": 1020}
     assert errors.getvalue() == ""
-    assert all(row.old_form == row.ipa and "�" not in row.form for row in rows)
+    assert all(row.ipa in row.old_form.split(" / ") and "�" not in row.form for row in rows)
 
 
 def test_shared_integration_manifest_freezes_scope_and_deferred_gates():

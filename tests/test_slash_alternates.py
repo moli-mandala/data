@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 
+from alternates import look_alike
+
 ROOT = Path(__file__).resolve().parents[1]
 SSNP = "data/other/forms/20260725-ssnp.csv"
 BUNDELI = "data/other/forms/20230522-bundeli.csv"
@@ -32,6 +34,7 @@ def test_expansion_rules(make_cldf):
     assert expand("ser / sɪr") == ["ser", "sɪr"]
     assert expand("ʌŋgui k / ɑŋguɽ") == ["ʌŋgui k", "ɑŋguɽ"]
     assert expand("a / b / c") == ["a", "b", "c"]
+    assert expand("wʌr / dʌrwɑzʌ / wʌr") == ["wʌr", "dʌrwɑzʌ"]
     assert expand("tʌpeo /gʌrʌm") == ["tʌpeo", "gʌrʌm"]
     # an unspaced slash alternates the one word that carries it
     assert expand("jʌɳɑ/gʌriɑlɑ") == ["jʌɳɑ", "gʌriɑlɑ"]
@@ -79,7 +82,13 @@ def test_only_declared_sources_split_slashes():
                 if block.get("forms", {}).get("slash_alternates")}
     declared |= {key for key, block in meta.sources.items()
                  if block.get("forms", {}).get("slash_alternates")}
-    assert declared == {"20260725-ssnp", "nured", "cheung2007ediv", "20230522-bundeli"}
+    assert declared == {
+        "20260725-ssnp", "nured", "cheung2007ediv", "20230522-bundeli", "hallberg1992pashto",
+        "kim-kim-ahmad-sangma2010santali-cluster", "kim-kim-sangma-ahmad2011tripura", "kim-kim2008meitei",
+        "kim-kim-sangma2012garo", "kim-ahmad-kim-sangma2011kurux", "brightbill-kim-kim2007warjaintia",
+        "kim-ahmad-kim-sangma2011kochbd", "koshy2022bagheli", "varkey-vunnamatla2018bareli",
+        "kim-kim2008bishnupriya", "kim-roy-sangma2011kukichin", "webster2022north-gorkha",
+    }
     assert meta.flag("cheung2007ediv", "forms", "slash_alternates") == "whole"
 
 
@@ -89,7 +98,7 @@ def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):
     rows, _ = make_cldf.parse_file(SSNP, errors=io.StringIO(), file_num="F", param_counter={})
     expected_extra = sum(len(make_cldf.expand_slash_alternates(r[2])) - 1 for r in raw)
     assert sum("/" in r[2] for r in raw) == 925
-    assert expected_extra == 961
+    assert expected_extra == 958
     assert len(rows) == len(raw) + expected_extra
     assert len({row.id for row in rows}) == len(rows)
     # every source record keeps the positional id it had before alternates were split
@@ -101,15 +110,20 @@ def test_ssnp_alternates_are_rows_and_keep_positional_ids(make_cldf):
     by_id = {row.id: row for row in rows}
     alternates = rows[len(raw):]
     for row in alternates:
-        main = by_id[row.id.rsplit(".", 1)[0]]
-        assert row.variant_of == main.id
+        main_id, number = row.id.rsplit(".", 1)
+        main = by_id[main_id]
+        answers = make_cldf.expand_slash_alternates(main.old_form)
+        # "kʌpɑl / sor" 'head' are two words, and only a spelling of the first may share its origin
+        assert row.variant_of == (main.id if look_alike(answers[0], answers[int(number) - 1]) else "")
         assert row.old_form == main.old_form and row.source == main.source
         assert row.gloss == main.gloss and row.lang == main.lang
     # the cell from analysis.md: Goj 'ser / sɪr' at TSW, item 2
     cell = [row for row in rows if row.old_form == "ser / sɪr" and "location TSW, item 2]" in row.source]
     assert [(row.form, row.ipa) for row in cell] == [("ser", "ser"), ("sir", "sɪr")]
+    assert cell[1].variant_of == cell[0].id
     kho = [row for row in rows if row.old_form == "kʌpɑl / sor" and "location KTR" in row.source]
-    assert [row.form for row in kho] == ["kapāl", "sor"]
+    assert [(row.form, row.variant_of) for row in kho] == [("kapāl", ""), ("sor", "")]
+    assert sum(bool(row.variant_of) for row in alternates) == 366
 
 
 def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
@@ -118,8 +132,10 @@ def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
         raw = list(csv.reader(stream))
     rows, _ = make_cldf.parse_file(BUNDELI, errors=io.StringIO(), file_num="F", param_counter={})
     pairs = [r for r in raw if "/" in r[2]]
-    assert len(pairs) == 506 and len(rows) == len(raw) + 508
     assert all(len(r[2].split(" / ")) == len(r[3].split(" / ")) for r in pairs)
+    # eight cells print the same form for both meanings, which stays one word, and two cells have three forms
+    assert len(pairs) == 506 and len(rows) == len(raw) + 506 - 8 + 2
+    assert [row.gloss for row in rows if row.old_form == "bʰukʰosɛ / bʰukʰosɛ"] == ["he is hungry / he was hungry"]
     assert not any("/" in row.form for row in rows)
     hear = {row.gloss: row for row in rows if row.lang == "bundeli_kaliputra" and row.gloss in {"he hears", "he heard"}}
     assert (hear["he hears"].form, hear["he heard"].form) == ("sūnrao", "sūnlav")
@@ -131,6 +147,24 @@ def test_meanings_in_the_order_of_the_forms_are_given_out_one_by_one(make_cldf):
     assert burn == [("barat", "it burns"), ("barao", "it burns"), ("bargav", "it burned")]
     # an answer without a second form keeps the whole prompt
     assert any(row.gloss == "evening/afternoon" for row in rows)
+
+
+@pytest.mark.parametrize("stem, cells, more, variants", [
+    ("20260828-ssnp04", 637, 672, 246),
+    ("20260813-santali-cluster", 63, 63, 0),
+    ("20260826-sil-tripura", 38, 38, 13),
+    ("20260826-sil-garobd", 32, 32, 20),
+    ("20260828-sil-meitei", 35, 35, 12),
+    ("20260813-north-gorkha", 45, 45, 6),
+])
+def test_two_answers_in_one_cell_are_two_words(make_cldf, stem, cells, more, variants):
+    path = ROOT / f"data/other/forms/{stem}.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        raw = list(csv.reader(stream))
+    assert sum("/" in r[2] for r in raw) == cells
+    rows, _ = make_cldf.parse_file(str(path.relative_to(ROOT)), errors=io.StringIO(), file_num="F", param_counter={})
+    assert len(rows) == len(raw) + more and not any("/" in row.form for row in rows)
+    assert sum(bool(row.variant_of) for row in rows if "." in row.id) == variants
 
 
 def test_nured_word_alternates_get_stable_child_keys(make_cldf):
