@@ -19,7 +19,7 @@
 
 %book Bahri = Hardev Bahri, Lahndi Phonology, with special reference to Awāṇkārī, Allahabad 1962 | https://archive.org/details/Lahndi_Phonology/page/{}/mode/1up | p9=n44 p10=n45 p17=n52 p35=n70 p36=n71 p38=n73 p39=n74 p47=n82 p57=n92 p140=n175 p142=n177
 %book Beames = John Beames, A Comparative Grammar of the Modern Aryan Languages of India, volume 1, London 1872 | https://archive.org/details/in.ernet.dli.2015.70507/page/{}/mode/1up | 27=n97 40=n164 41=n169 43=n176 45=n187 46=n192 47=n201 52=n215 53=n217 58=n235 59=n236 61=n264 62=n265 63=n267 64=n268 65=n270 66=n274 68=n280 73=n298 78=n312 80=n321 81=n326 82=n330 83=n335 85=n342
-%book Bloch = Jules Bloch, La formation de la langue marathe, Paris 1914 | https://archive.org/details/IA41549913_0018/page/{}/mode/1up | 30=n52 32=n57 36=n60 37=n60 39=n62 40=n64 42=n65 43=n67 47=n70 48=n71 49=n73 50=n74 51=n75 52=n76 53=n78 58=n81 59=n82 60=n82 61=n83 62=n84 63=n85 68=n89 69=n90 71=n92 81=n102 82=n103 87=n107 100=n115 102=n117 104=n118 105=n121 111=n127 113=n128 117=n131 119=n133 129=n140 132=n144 135=n146 137=n147 141=n151 142=n152 144=n154 148=n158 150=n159 151=n161 153=n163 155=n164 156=n164 163=n171 186=n190
+%book Bloch = Jules Bloch, La formation de la langue marathe, Paris 1914 | https://archive.org/details/IA41549913_0018/page/{}/mode/1up | 30=n52 32=n57 36=n60 37=n60 39=n62 40=n64 42=n65 43=n67 47=n70 48=n71 49=n73 50=n74 51=n75 52=n76 53=n78 58=n81 59=n82 60=n82 61=n83 62=n84 63=n85 68=n89 69=n90 71=n92 81=n102 82=n103 87=n107 100=n115 102=n117 104=n118 105=n121 110=n126 111=n127 113=n128 117=n131 119=n133 129=n140 132=n144 135=n146 137=n147 141=n151 142=n152 144=n154 148=n158 150=n159 151=n161 153=n163 155=n164 156=n164 163=n171 186=n190
 %book Chatterji = Suniti Kumar Chatterji, The Origin and Development of the Bengali Language, volume 1, Calcutta 1926 | https://archive.org/details/OriginDevelopmentOfBengali/CHATTERJI_Origin-Development-of-Bengali_Vol-1/page/{}/mode/1up | 142=n370 147=n394 148=n396 156=n409 158=n411 162=n417 167=n425 170=n433 171=n437 173=n448 175=n453 178=n463 180=n466 181=n467 184=n473 188=n483 191=n490 196=n499 203=n509 235=n528 240=n537 259=n564 260=n565 262=n567 266=n578 267=n582 270=n589 277=n603 280=n608 284=n613 286=n618 287=n622 288=n625 289=n628 292=n633 295=n638 302=n647 304=n652
 %book Chatterji 2 = Suniti Kumar Chatterji, The Origin and Development of the Bengali Language, volume 2, Calcutta 1926 | https://archive.org/details/in.ernet.dli.2015.70510/page/{}/mode/1up | 697=n321
 %book Geiger = Wilhelm Geiger, Pāli Literature and Language, second part, translated by Batakrishna Ghosh, Calcutta 1943 | https://archive.org/details/in.ernet.dli.2015.282559/page/{}/mode/1up | 4=n79 5=n80 6=n80 10=n82 12=n83 15=n85 16=n86 19=n87 23=n89 24=n90 26=n91 29=n93 30=n94 31=n95 33=n96 35=n98 37=n99 38=n100 39=n101 40=n102 42=n104 44=n105 45=n106 46=n106 49=n109 51=n110 52=n111 53=n112 55=n115 56=n116 57=n117 58=n118 62=n121 64=n122 66=n124 74=n131
@@ -161,6 +161,11 @@ k s > kʰ / C _
 k s > k kʰ
 {t p c} s > c cʰ
 
+## stha-retro | stʰ becomes ṭʰ, but not where l or r begins the next syllable | Pa M |  | Geiger § 64; Bloch § 110
+; stʰā́na > ṭʰāna 'place' in Pali and ṭʰāṇ in Marathi, but stʰālikā > tʰāḷī 'dish', stʰirá > tʰira 'firm'. The books only say that both sounds stand side by side
+? dialect | stʰ becomes tʰ
+s tʰ > ṭ ṭʰ // _ {V L} {l ḷ r}
+
 ## s-stop | s + stop becomes an aspirate | mia | | Geiger § 52; Pischel § 301–311; Beames § 80, 82; Turner § 88
 ; hásta > hattʰa 'hand', aṣṭá > aṭṭʰa 'eight', púṣpa > puppʰa 'flower'
 ? dialect | s is kept before the stop
@@ -230,9 +235,9 @@ m {r l} > m b / V _
 ? dialect | dv became dd
 d v > v v / u _
 
-## dv-b | dv- at the beginning becomes b | P S G M N Ku L Khol |  | Pischel § 300; Beames § 85; Bloch § 129; Chatterji § 277; Turner § 51
+## dv-b | dv- at the beginning becomes b | H P S G M N Ku L Khol |  | Pischel § 300; Beames § 85; Bloch § 129; Chatterji § 277; Turner § 51
 ; dvā́ra > bār 'door', dvālayati > bāle 'kindles'
-? loan | dv- becomes d, as in Hindi
+? dialect | dv- becomes d, as in Pali and Bengali
 d v > b / # _
 
 ## rt-tt-b | r makes the dental after it retroflex | B | | Pischel § 289–291; Chatterji § 266
@@ -1001,6 +1006,11 @@ s > h
 ; taravāri > tarvār 'sword', pārasika > pārsī 'Persian'. It starts at the end of the word, so of two in a row the last goes
 ? spelling | The a is written but not spoken
 rtl: {a i} > ∅ / V C _ C V
+
+## syncope-u-h | A short u is lost in the same way, but not before h | H
+; kukkuṭaka > kukṛā 'cock', lakkuṭikā > lakṛī 'stick', but anuhāra > anuhār 'resemblance'
+? spelling | The u is written but not spoken
+rtl: u > ∅ / V C _ C V // _ h
 
 ## syncope-h | A short a or i between two single consonants is lost, but not after h | N B Ku Mth | | Chatterji § 167–168
 ; taravāri > tarvār 'sword', but praharikā > pahari 'watchman', labʰanaka > lahanā 'dues' in Nepali
