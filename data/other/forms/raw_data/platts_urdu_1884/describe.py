@@ -184,7 +184,8 @@ def _parens(text: str) -> str:
             continue
         out.append(text[i])
         i += 1
-    return re.sub(r"[;:,]+(?=\))", "", re.sub(r"\s+([,;:.])", r"\1", re.sub(r"\s+", " ", "".join(out))))
+    text = re.sub(r"\s+([,;:.])", r"\1", re.sub(r"\s+", " ", "".join(out)))
+    return re.sub(r",{2,}", ",", re.sub(r"[;:,]+(?=\))", "", text))
 
 
 NAMES = re.compile(r"\{[ipdgh]:[^{}]*\}|\b(?:and|or|also|qq?|v|s|see|&c|H|S|P|A|[fm]|adj|adv|pl)\b\.?")
@@ -473,12 +474,16 @@ def short_gloss(marked: str, case: Case, limit: int = 80) -> str:
 
 # --------------------------------------------------------------------------------- full article
 
+# letters that DSAL types for the Urdu ones that its first font lacked
+URDU = str.maketrans({"ٿ": "ٹ", "ڐ": "ڈ", "ڙ": "ڑ", "ﮩ": "ہ", "ﻧ": "ن"})
+
+
 def markdown(marked: str) -> str:
     """Article text for the entry page: transliterated words in italics, other scripts as they are."""
-    text = re.sub(r"[⟦⟧]", "", marked)
+    text = re.sub(r"[⟦⟧]", "", marked).translate(URDU)
     text = re.sub(r"([\\*_`<>#\[\]])", r"\\\1", text)
     for _ in range(3):
         text = re.sub(r"\{i:([^{}]*)\}", lambda m: f"*{m.group(1).strip()}*" if m.group(1).strip() else "", text)
         text = re.sub(r"\{[pdgh]:([^{}]*)\}", r"\1", text)
     text = re.sub(r"\*\*", "* *", text)
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\(\s+(?==)", "(", re.sub(r"\s+", " ", text)).strip()

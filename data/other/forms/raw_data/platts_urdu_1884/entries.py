@@ -1174,9 +1174,10 @@ WORD_TAGS = KINDS_OF_WORD | {"m", "f", "mf", "n", "tr", "intr", "caus", "pl", "s
 
 
 def tidy_reference(raw: str) -> str:
-    """The printed reference without "q.v." and the like."""
-    text = re.sub(r",?\s*q\.\s?v\.\s?s\.\s?v\..*$", "", plain(raw))
+    """The printed reference without "q.v." and the like, and in roman letters alone where it has them."""
+    text = plain(re.sub(r"\{[pd]:[^{}]*\}[,;]?\s*(?=\{i:)", "", raw))
+    text = re.sub(r",?\s*q\.\s?v\.\s?s\.\s?v\..*$|\.\s\(.*$", "", text)
     text = re.sub(r",?\s*\(?q\.?\s?(?:q\.?\s?)?v\.?\)?(?:\s?s\.v\.)?", "", text)
-    text = re.sub(r"\s+", " ", text).strip(" ,.;—()")
+    text = re.sub(r",' &c$", "'", re.sub(r"\s+", " ", text).strip(" ,.;:—()"))
     text = re.sub(r"^[A-Z][a-z]+ (?== )", "", text)         # "Camel = ūṅt"
     return re.sub(r"^A (?=dialec)", "a ", text)

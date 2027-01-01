@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from describe import remark_tags
+from describe import URDU, remark_tags
 from parse import plain
 
 NOT_ORIGIN = re.compile(
@@ -148,6 +148,20 @@ def inside(bracket: str) -> str:
     text = plain(bracket).strip()
     text = text[1:-1] if text[-1:] in ")]" else text[1:]
     return SEEN.sub("", re.sub(r"^[\s=]*$", "", text)).strip(" ,;")
+
+
+def evenly(text: str) -> str:
+    """Blanks as the book has them: "S.अर्ध" → "S. अर्ध", "a+ b" → "a+b", "rt. फल्;+nā" → "rt. फल्; +nā", "( = X" → "(= X"."""
+    text = re.sub(r"\b(S|P|A|H|T|Prk|Ap|Zend|Pehl)\.(?=[\u0900-\u097f\u0600-\u06ff])", r"\1. ", text.translate(URDU))
+    text = re.sub(r"(?<=[^\s,;])\s*\+\s*(?=\S)", "+", text)
+    text = re.sub(r"(?<=[,;])(?:\s*\+\s*)", " +", text)
+    text = re.sub(r"([\w)])\(\s*=\s", r"\1 (= ", text)
+    return re.sub(r"\(\s+=", "(=", re.sub(r"(?<=,)(?=from\b)", " ", text))
+
+
+def in_roman(note: str) -> str:
+    """A note without the Urdu or Devanagari spelling that stands before the roman one: "also हट haṭ" → "also haṭ"."""
+    return re.sub(r"(?:[\u0600-\u06ff]+\s)+(?=[^\W\d_])|(?:(?<=^= )|(?<=also )|(?<=also H\. ))[\u0900-\u097f]{2,}\s(?=[^\W\d_])", "", note)
 
 
 def other_forms(label: str, value: str, forms: list[str]) -> str:

@@ -9,11 +9,11 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
 
-from describe import markdown, remark_tags
+from describe import class_tags, markdown, remark_tags
 from entries import Dictionary, Entry, brackets, house, native
 from link import Link
 from lookup import kin
-from origins import loan_tags
+from origins import evenly, in_roman, loan_tags
 from parse import plain
 from spelling import INDIC, PERSO
 
@@ -190,6 +190,8 @@ class Rows:
     def add(self, key: str, entry: Entry, word, **values: str) -> Row:
         row = Row(key, entry, word.profile, {name: "" for name in FIELDS})
         row.values |= {"Language_ID": LANGUAGE, "Form": word.form, "Source": locator(entry), "Entry_Key": key, **values}
+        row.values["Etymology"] = evenly(row.values["Etymology"])
+        row.values["Notes"] = in_roman(evenly(row.values["Notes"]))
         if row.values["Notes"].lower() == row.values["Gloss"].lower():      # "A form of Durgā" is the meaning of ćāmuṇḍā too
             row.values["Notes"] = ""
         self.rows.append(row)
@@ -271,7 +273,6 @@ class Rows:
                        Etymology=entry.etymology, Tags=" ".join(dict.fromkeys(entry.tags)))
         self.relate(row, parts=parts)
         shown = {house(first.form, first.profile)}
-        from describe import class_tags
         for number, word in enumerate(entry.spellings[1:], 2):
             form = house(word.form, word.profile)
             if form in shown:
