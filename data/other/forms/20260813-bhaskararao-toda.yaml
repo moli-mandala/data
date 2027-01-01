@@ -4,6 +4,8 @@ defaults:
   - profile: toda
 sources:
   bhaskararao-toda2025:
+    forms:
+      stems_in_notes: true
     identity:
       dedupe_by_entry_key: true
     reference:

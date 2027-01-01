@@ -10,6 +10,13 @@ with open('pdr.csv', 'r') as f:
         pdr[row[1]].append(row[2].strip())
         gloss[row[1]].add(row[3].strip())
 
+
+def meaning(glosses):
+    """The meanings of all forms, without a gap for a form that has none."""
+    parts = (part.strip() for gloss in glosses for part in gloss.split(';'))
+    return '; '.join(dict.fromkeys(filter(None, parts)))
+
+
 existing = {}
 if os.path.exists('params.csv'):
     with open('params.csv', 'r') as f:
@@ -28,13 +35,15 @@ with open('dedr_new.csv') as fin, open('params.csv', 'w') as fout:
 
     for source in sources:
         if source in existing_ids:
-            writer.writerow(existing[source][:5])
+            row = existing[source][:5]
+            row[3] = meaning([row[3]])
+            writer.writerow(row)
             continue
         old = existing[source] + [''] * (5 - len(existing[source]))
         writer.writerow([
             source,
             ', '.join(pdr[source]) if source in pdr else old[1],
             '',
-            '; '.join(sorted(gloss[source])) if source in gloss else old[3],
+            meaning(sorted(gloss[source])) if source in gloss else old[3],
             old[4],
         ])

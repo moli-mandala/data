@@ -62,7 +62,7 @@ EXACT = {
     "dialect:Kamviri": "Barg-i Matal area, Nuristan, Afghanistan",
     "dialect:Katavari%3A%20Ktivi": "Kantiwa/Ktivi, Nuristan, Afghanistan",
     "dialect:Khowar": "Chitral, Khyber Pakhtunkhwa, Pakistan",
-    "dialect:NH": "Nagar and Hunza, Gilgit-Baltistan, Pakistan (source abbreviation NH)",
+    "dialect:NH": "Hunza, Gilgit-Baltistan, Pakistan; NH is Berger's informant Nasiruddin Hunzai",
     "dialect:Nager": "Nagar, Gilgit-Baltistan, Pakistan",
     "dialect:Nuristani%20Kalasha%3A%20Amesdes": "Amesdes, Nuristan, Afghanistan",
     "dialect:Nuristani%20Kalasha%3A%20Nisheigram": "Nisheigram, Nuristan, Afghanistan",

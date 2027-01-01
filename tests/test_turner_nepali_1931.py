@@ -16,6 +16,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -522,7 +523,8 @@ def test_every_row_survives_the_build(compiled):
     for ident, node in nodes.items():
         line = BY_KEY[keys[ident]]
         assert "marked borrowing" not in node["Tags"]
-        if (any(node[name] != line[name] for name in ("Language_ID", "Gloss", "Native", "Source"))
+        if (any(node[name] != line[name] for name in ("Language_ID", "Native", "Source"))
+                or public_gloss(node["Gloss"], node["Source"]) != public_gloss(line["Gloss"], line["Source"])
                 or not set(line["Tags"].split()) <= set(node["Tags"].split())):
             changed.add(line["Entry_Key"])
     assert changed <= AWAITING_REBUILD

@@ -70,6 +70,17 @@ def test_headword_precedence_and_non_reconstruction_tag():
     assert "dbia1" not in decisions
 
 
+def test_the_doubt_of_a_published_form_stands_on_the_entry_it_heads():
+    params = [{"ID": number, "Language_ID": "PDr", "Name": ""} for number in ("d101", "d102", "d103")]
+    doubted = form("m1", "d101", "PDr", "*aṭ-", "merriam2026dravidiandb[record 109, DEDR 101]") | {"Tags": "noun uncertain"}
+    sure = form("m2", "d102", "PDr", "*aṭ-", "merriam2026dravidiandb[record 110, DEDR 102]") | {"Tags": "noun"}
+    # the doubt of a chosen form is settled by the choice
+    chosen = form("m3", "d103", "PDr", "*aṭ-", "merriam2026dravidiandb[record 111, DEDR 103]") | {"Tags": "uncertain"}
+    choice = {"Form": "*aṭ-", "Printed": "*aṭ-", "Source": "merriam2026dravidiandb"}
+    decisions = select_pdr_headwords(params, {"d101": [doubted], "d102": [sure], "d103": [chosen]}, {"d103": choice})
+    assert [decisions[p["ID"]]["Tags"] for p in params] == ["uncertain", "", ""]
+
+
 def own(form_id, parameter_id, language_id, value):
     return form(form_id, parameter_id, language_id, value, "jambu2026dravidian") | {"Tags": reconstructions.OWN_TAG}
 
@@ -135,6 +146,16 @@ def test_no_published_form_is_lost_below_an_accepted_one():
             "d1": {"Form": "*x", "Printed": "*x", "Source": "krishnamurti"}})
 
 
+def test_an_accepted_form_is_found_by_the_spelling_of_its_source():
+    # the second stem of Starostin's *ar_- (*-d_-) stands in the notes, so the shown form is shorter
+    entry = {"ID": "d315", "Language_ID": "PDr", "Name": ""}
+    row = form("m", "d315", "PDr", "*ar_-", "merriam2026dravidiandb[record 335];starostin2006dravidian")
+    row["Original"] = "ar_- (*-d_-)"
+    choice = {"Form": "*aṯ-", "Printed": "*ar_- (*-d_-)", "Source": "starostin2006dravidian"}
+    decisions = select_pdr_headwords([entry], {"d315": [row]}, {"d315": choice})
+    assert entry["Name"] == "*aṯ-" and decisions["d315"]["Source_Form_ID"] == "m"
+
+
 def test_compiled_pdr_headword_audit_and_forms_follow_policy():
     audit_path = ROOT / "cldf/pdr-headword-audit.csv"
     forms_path = ROOT / "cldf/forms.csv"
@@ -146,9 +167,10 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
     with forms_path.open(encoding="utf-8", newline="") as handle:
         compiled = {row["ID"]: row for row in csv.DictReader(handle)}
 
-    assert len(audit) == 5566
+    # Until the next rebuild the tables lack 1119, 3993, 4055 and 4453, which the digital text had lost.
+    assert len(audit) in (5566, 5570)
     counts = Counter(row["Strategy"] for row in audit)
-    before = {"krishnamurti-pfeiffer": 821, "merriam-pdr": 1153, "dedr-reflex": 3591, "unresolved": 1}
+    before = {"krishnamurti-pfeiffer": 821, "merriam-pdr": 1153, "dedr-reflex": 3591 + len(audit) - 5566, "unresolved": 1}
     assert all(counts[tier] <= number for tier, number in before.items())
     # What Aryaman accepted has taken over from the other tiers, and the published form of a branch from the cited words
     # (tests/test_branch_headwords.py).  Nothing else has changed them.
@@ -160,8 +182,9 @@ def test_compiled_pdr_headword_audit_and_forms_follow_policy():
         assert row["Headword"] == decision["Form"]
         own = "jambu-own" if decision["Language_ID"] == "PDr" else "jambu-branch"
         assert row["Strategy"] == ("jambu-choice" if decision["Kind"] == "chosen" else own)
-    # DEDR has no word under this number any more, but Starostin has a form for the branch
-    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} <= {"d92"}
+    # DEDR has no word under these numbers any more.  Starostin has a form for the branch for the first, and the article
+    # of the second only says "see App. 46".
+    assert {row["Parameter_ID"] for row in audit if row["Strategy"] == "unresolved"} <= {"d92", "d4054"}
 
     for decision in audit:
         entry = compiled[decision["Parameter_ID"]]

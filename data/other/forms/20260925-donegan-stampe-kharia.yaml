@@ -10,11 +10,13 @@ defaults:
   importer:
     commands:
       - [data/other/forms/raw_data/kharia_mla_2004/import_source.py, --install]
-    note: Source-file installation only; no database build. Complete pinned snapshot; literal source notation preserved with the existing w-to-v display mapping. All witnesses/senses accounted; source claims audited.
+    note: Source-file installation only; no database build. Complete pinned snapshot; the CSV keeps the ASCII notation, and conversion/kharia-mla.txt turns it into letters in the build. All witnesses/senses accounted; source claims audited.
 sources:
   DSKH:
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: true
+    notes:
+      munda_archive: true
     forms:
       split_alternates: false
     reference:
