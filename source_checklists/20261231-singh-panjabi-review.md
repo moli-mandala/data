@@ -10,7 +10,7 @@ entry is read; this is the review.
 | Source | Bhai Maya Singh, *The Panjabi Dictionary*, Lahore: Munshi Gulab Singh & Sons, 1895, 1,221 pages; the digital edition of Digital Dictionaries of South Asia (DSAL), copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `singh` |
-| Installed | `data/other/forms/20261231-singh-panjabi.csv` (36,084 rows) and `.yaml`, `append_order` 142; its etymology sidecar (516 links) and entry texts (4,238) |
+| Installed | `data/other/forms/20261231-singh-panjabi.csv` (36,084 rows) and `.yaml`, `append_order` 142; its etymology sidecar (509 links) and entry texts (4,238) |
 | Package | `data/other/forms/raw_data/singh_panjabi_1895/` |
 | Profile | `conversion/singh.txt`, new |
 | Tests | `tests/test_singh_panjabi_1895.py` |
@@ -23,10 +23,10 @@ headword. Every one of these is a line of the audit, with what became of it and 
 
 | rows | |
 |---|---:|
-| inherited, under a CDIAL entry | 5,810 |
+| inherited, under a CDIAL entry | 5,811 |
 | borrowed from a CDIAL headword | 235 |
-| linked in the sidecar (174 inherited, 154 borrowed) | 328 |
-| other spellings of another row | 7,796 |
+| linked in the sidecar (171 inherited, 154 borrowed) | 325 |
+| other spellings of another row | 7,798 |
 | formed from another row, nearly all compounds | 5,575 |
 | marked as loanwords, without a link | 1,182 |
 | without a link or a loan mark | 15,158 |
@@ -93,7 +93,7 @@ Its tables were compared row by row with those of main without this source:
 
 - **Words and links.** `forms.csv` grows from 1,234,811 to 1,270,895 rows and `edges.csv` from 567,971 to
   587,903. All new rows are from this source, and no word or link of another source changes. Every link
-  arrives with the relation it should have, the 516 of the sidecar among them.
+  arrives with the relation it should have, the 509 of the sidecar among them.
 - **Languages.** Panjabi grows from 9,051 to 41,532 words, Saraiki from 966 to 3,606, Pothohari from 3,812
   to 4,274 and Kangri from 996 to 1,497.
 - **Meanings.** 14,521 of the new rows are linked to a concept; seven concepts are new. Four words of

@@ -243,6 +243,12 @@ def strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
+def lending_language(info):
+    """The label before the arrow: H in "H →", Kaf in "Pre-IA. <i>*ċvitra</i>- &gt; Kaf. <i>c̣</i>- → Ind. …"."""
+    labels = re.sub(r"<i>.*?</i>-?", " ", info.partition("→")[0]).split()
+    return labels[-1].rstrip(".") if labels else ""
+
+
 def loan_sources(forms, language_ids, dialect_aliases):
     """The form that each borrowed sub-reflex comes from, {form ID: source form ID}.
 
@@ -265,7 +271,7 @@ def loan_sources(forms, language_ids, dialect_aliases):
         if "→" not in info:
             continue
         language, dialect = normalize_dialect(
-            language_code(info.split("→")[0].strip()), "", dialect_aliases, language_ids
+            language_code(lending_language(info)), "", dialect_aliases, language_ids
         )
         candidates = [
             other for other in lists.get(key(row, language), ())
@@ -278,6 +284,7 @@ def loan_sources(forms, language_ids, dialect_aliases):
 
 
 _EXT_MORPH = re.compile(r"<i>([^<]+)</i>")
+_BRACKETS = re.compile(r"\([^()]*\)|\[[^][]*\]")
 # Turner's pleonastic extension morphemes. A section headed "with -X-" / "-X- or -Y-" / "-X- (cf. …)"
 # is only read as an extension when X is one of these; anything else ("with -ima-", "with -u-,
 # -uka-", "-uḍa- (< *kuḍa-", "with -cc-") is a suffix or sound variant, not an extended stem.
@@ -305,8 +312,10 @@ def ext_morpheme(info: str) -> str | None:
     morpheme is a known pleonastic extension — returned as ``-kk-`` (tags stripped), else None. These
     sections mark reflexes descending from a morphologically extended stem of the headword. When a
     header offers alternatives ("-l- or -ll-", "-kk- and -l-") the first morpheme names the node."""
+    info = _BRACKETS.sub("", info)  # "sukumāra- [Perh. ← MIA. … with ext. -la-]" is about the headword
     if _explicit_ext_header(info):
-        m = _EXT_MORPH.search(info)
+        ext = re.search(r"\bext\b", info, re.I)  # "in which -t- > -l-, or ext. -ll-" names -ll-
+        m = ext and _EXT_MORPH.search(info, ext.end()) or _EXT_MORPH.search(info)
         return f"-{m.group(1)}-" if m else None
     m = _EXT_WITH.match(info)
     if m and m.group(1) in _PLEONASTIC and not _EXT_NOT.search(info):
@@ -369,7 +378,11 @@ def contamination(info: str) -> str | None:
 
 _OIA_VOWELS = set("aāiīuūeēoōṛṝḷ")
 
-_UNCERTAIN = re.compile(r"(?i)^(poss|prob|perh|dub|doubtful|maybe|uncertain)\b")  # \b excludes "Possessive"
+# ``poss. < *amaulya-``, ``Conn. with S. chero doubtful``: Turner doubts that the group belongs here.
+# \b excludes "Possessive"
+_UNCERTAIN = re.compile(
+    r"(?i)^(?:(?:or|here also|just) )?(?:poss|prob|perh|dub|maybe|uncertain)\b|doubtful|connexion|\bconn\.|relationship"
+)
 _REDUP = re.compile(r"(?i)^redup")
 # a leading grammatical label on a section header ("Adj. forms", "f. *X", "tr. with e") → tag token.
 # Causatives and explicit-morpheme derivative sections are promoted to their own entries. Generic
@@ -392,7 +405,8 @@ def section_flags(info: str) -> list[str]:
     out = []
     if is_derivation_section(info):
         out.append("derived")
-    if _UNCERTAIN.match(p) or p.endswith("→?"):  # "H →?": probably borrowed from the Hindi word
+    # a doubt in brackets is about something else; "H →?": probably borrowed from the Hindi word
+    if _UNCERTAIN.search(_BRACKETS.sub("", p).strip()) or p.endswith("→?"):
         out.append("uncertain")
     if _REDUP.match(p):
         out.append("reduplicated")
@@ -415,8 +429,9 @@ _WITH_SUB = re.compile(r"(?i)-?<i>([^<]+)</i>-?\s+in place of\s+-?<i>([^<]+)</i>
 _WITH_INIT = re.compile(r"(?i)^with\s+<i>([^<]+)</i>-")
 # a "< <form>" reference (italic or smallcaps) — the source of an alternate/replacement etymology
 _ETYM_REF = re.compile(r"(?:&lt;|<)\s*-?(?:<i>(\*?[^<]+?)</i>|<smallcaps>(\*?[^<]+?)</smallcaps>)")
+# not the ending of "Replaced by MIA. caus. form in -<i>āvēi</i>" nor a reference in brackets
 _REPLACED_BY = re.compile(
-    r"(?i)^replaced\s+by\b[^<]*?(?:<i>(\*?[^<]+?)</i>|<smallcaps>(\*?[^<]+?)</smallcaps>)"
+    r"(?i)^replaced\s+by\b[^<(]*?(?<!-)(?:<i>(\*?[^<]+?)</i>|<smallcaps>(\*?[^<]+?)</smallcaps>)"
 )
 
 
@@ -1039,7 +1054,7 @@ def main():
 
             cog = r["Cognateset"] or ""
             # a borrowed sub-reflex ("<subnum>:<lang> →") → child of the form it was borrowed from
-            arrow_lang = cog.partition(":")[2].split("→")[0].strip() if "→" in cog else ""
+            arrow_lang = lending_language(cog.partition(":")[2]) if "→" in cog else ""
             if source := loan_source.get(r["ID"]):
                 # the head-word and its numbered forms have become entries
                 borrowed_from = (
@@ -1220,7 +1235,7 @@ def main():
             continue
         for i in (G, NA, PH, OR, TG):
             mrow[i] = mrow[i] or nrow[i]
-        mrow[SR_] = ";".join(x for x in (mrow[SR_], nrow[SR_]) if x)
+        mrow[SR_] = ";".join(dict.fromkeys(x for x in f"{mrow[SR_]};{nrow[SR_]}".split(";") if x))
         # keep BOTH etymology snippets as separate blocks — the main entry's own header, then each
         # merged addendum's — joined by ADD_DELIM (the webapp renders one accented block each).
         # Previously the main's snippet was overwritten by the addendum's, silently dropping it for
