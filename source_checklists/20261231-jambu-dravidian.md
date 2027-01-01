@@ -13,14 +13,14 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [ ] 1. Establish the source and scope — source keys: claude-opus-5-6, jambu2026dravidian; 140 installed records
+- [x] 1. Establish the source and scope — source keys: claude-opus-5-6, jambu2026dravidian; 140 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/ia_dravidian.py, data/other/forms/raw_data/merriam_dravidian_db.py
 - [x] 3. Plan the installed files and identifiers — 140 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 3 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 140}; blank forms 0
 - [x] 6. Parse structured linguistic information — 140 input rows carry checked grammatical evidence; 144 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: data/other/forms/20261231-jambu-dravidian.yaml; replacement characters in input forms: 0
-- [ ] 8. Parse references and provenance — unresolved keys: claude-opus-5-6
+- [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
 - [x] 11. Add focused regression tests — tests: tests/test_dravidian_loans.py, tests/test_ia_dravidian.py, tests/test_merriam_dravidian_db.py, tests/test_neojambu_etymology_restoration.py, tests/test_source_checklists.py
@@ -32,7 +32,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 - Counts: 140 installed records; 144 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
-- Unresolved cases: references ['claude-opus-5-6'].
+- Unresolved cases: none detected.
 - Transcription: `data/other/forms/20261231-jambu-dravidian.yaml`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
@@ -58,7 +58,7 @@ completion gates only after the user explicitly requests that refresh.
 
 Before calling an ingest complete, all of these should be true:
 
-- [ ] The exact source, edition/version/revision, licence, coverage, and exclusions are recorded.
+- [x] The exact source, edition/version/revision, licence, coverage, and exclusions are recorded.
 - [x] A reproducible importer exists under `data/other/forms/raw_data/` (or the appropriate
       established source directory).
 - [x] The importer preserves stable upstream/local entry keys and exact page/item provenance.
@@ -75,7 +75,7 @@ Before calling an ingest complete, all of these should be true:
       etymological information has been structured wherever the model supports it.
 - [x] The source has an explicit sound-profile route (or a documented, tested reason no conversion
       is needed), with complete input-symbol coverage and difficult mappings reviewed.
-- [ ] Every cited key has a correct BibTeX record, formatted reference metadata, provenance, and
+- [x] Every cited key has a correct BibTeX record, formatted reference metadata, provenance, and
       OCR/editor attribution.
 - [x] Etymological links reproduce source claims and are conservative: ambiguous or unsupported
       matches remain unlinked and visible in the audit.
@@ -118,23 +118,23 @@ These defaults are intentional and apply unless a source-specific review records
 
 ## 1. Establish the source and scope
 
-- [ ] Identify the bibliographically canonical source.
+- [x] Identify the bibliographically canonical source.
   - Compare a PDF, website, API, repository, and later edition instead of assuming they are
     identical. Prefer the richer/newer authoritative representation when appropriate, as with the
     live Kullui API, and document the choice.
   - For an online dataset, pin a release tag, DOI, commit, snapshot revision, or dated export.
   - Record the source URL/DOI/handle and the date or version represented by the import.
-- [ ] Confirm that the source can be redistributed or that the extracted facts can be included.
+- [x] Confirm that the source can be redistributed or that the extracted facts can be included.
   Record the licence when known.
-- [ ] Define the exact included portion.
+- [x] Define the exact included portion.
   - Pages, chapters, appendices, database version, tables, target lects, and source-record count.
   - Explicit exclusions: control languages, supplements, indexes, bibliography/footer material,
     duplicate scans, illegible blank entries, or source types outside the task.
-- [ ] Decide whether this is a new canonical source or a supplement/replacement for an existing
+- [x] Decide whether this is a new canonical source or a supplement/replacement for an existing
   ingest. Check for overlapping editions, duplicated wordlists, and prior hand-entered rows.
-- [ ] Write down expected source units before parsing: articles, numbered entries, rows, concepts,
+- [x] Write down expected source units before parsing: articles, numbered entries, rows, concepts,
   lects, pages, or columns. These become completeness assertions.
-- [ ] Decide what the source actually claims:
+- [x] Decide what the source actually claims:
   - lexical attestations only;
   - inherited cognacy;
   - borrowing/donor relations;
@@ -345,7 +345,7 @@ the row `marked borrowing`.
 
 ## 8. Parse references and provenance
 
-- [ ] Add a complete entry to `cldf/sources.bib`. Prefer stable DOI/handle/release URLs and include:
+- [x] Add a complete entry to `cldf/sources.bib`. Prefer stable DOI/handle/release URLs and include:
   - author/editor, title, year, and publication metadata;
   - URL/DOI;
   - version/revision and licence when applicable;
@@ -353,20 +353,20 @@ the row `marked borrowing`.
   - `provenance` listing installed CSV and audit paths;
   - `jambu_editor` credit;
   - `ocr = {Yes}` when OCR contributed to the installed transcription.
-- [ ] Give auxiliary works their own bibliography keys when the source cites them (for example a
+- [x] Give auxiliary works their own bibliography keys when the source cites them (for example a
   dictionary, field notes, TGT, PB, CDIAL, or DEDR); do not leave their abbreviations in glosses.
-- [ ] Use CLDF locators in every row when the source provides them:
+- [x] Use CLDF locators in every row when the source provides them:
   - `source-id[p. 42]`
   - `source-id[p. 42, col. 2, entry 17]`
   - `source-id[form X, concept Y]`
   - `source-id[revision N, row X]`
-- [ ] Separate multiple citations with `;`. Preserve the source's printed page as the primary
+- [x] Separate multiple citations with `;`. Preserve the source's printed page as the primary
   locator; include PDF page only in the audit when useful for reproduction.
-- [ ] Resolve citation abbreviations and volume/page/item text into structured locators rather
+- [x] Resolve citation abbreviations and volume/page/item text into structured locators rather
   than leaving the locator in Notes.
-- [ ] Run `make_refs.py` (included in `make all`) and check the source in
+- [x] Run `make_refs.py` (included in `make all`) and check the source in
   `cldf/references.csv`: formatted citation, inclusion status, provenance, editor, and OCR flag.
-- [ ] Verify that every used citation key resolves and that no placeholder reference was created
+- [x] Verify that every used citation key resolves and that no placeholder reference was created
   because of a typo or missing BibTeX record.
 
 ## 9. Model etymology and graph relations conservatively
