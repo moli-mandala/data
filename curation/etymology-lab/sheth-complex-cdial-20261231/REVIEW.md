@@ -12,20 +12,20 @@ was compared with Turner word by word on 31 December 2026, the first (`20260914-
 | | First part | Second part |
 |---|---:|---:|
 | headwords | 31,519 | 10,206 |
-| lines of the table with a link | 12,235 of 31,970 | 5,636 of 10,579 |
+| lines of the table with a link | 12,236 of 31,970 | 5,636 of 10,579 |
 | compounds that have an entry of their own in Turner | | 626 |
-| links of Prakrit rows | 15,617 to 6,529 entries | 11,826 to 4,354 |
+| links of Prakrit rows | 15,618 to 6,529 entries | 11,826 to 4,354 |
 | … of them to the DEDR | 73 | 22 |
-| … uncertain | 418 | 155 |
+| … uncertain | 419 | 155 |
 | links of Sanskrit equivalents | 8,501 to 3,830 entries | 6,827 to 2,065 |
-| Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,880 of 42,605 (before 5,805) | 28,461 of 42,207 (before 26,707) |
+| Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,881 of 42,605 (before 5,805) | 28,461 of 42,207 (before 26,707) |
 
 | Links, Prakrit and Sanskrit together | First part | Second part |
 |---|---:|---:|
 | before | 11,286 | 17,163 |
-| new | 13,430 | 1,506 |
+| new | 13,431 | 1,506 |
 | given up | 598 | 16 |
-| **now** | **24,118** | **18,653** |
+| **now** | **24,119** | **18,653** |
 | … that lead to another entry or section than before | 493 | 92 |
 
 Headwords have links of their own. So have the compounds that Turner treats in an entry, such as *bāvanna* 'fifty-two'
@@ -103,7 +103,7 @@ Sanskrit word, or because it is a mere root.
 
 The column `Source` of a link follows from this. Where Turner himself has the word, it is his alone (`CDIAL[13917]`);
 where Claude worked the link out from him, the version of Claude stands behind it (`CDIAL[13917];claude-opus-5-6`), as
-[data/cognate-sets/README.md](../../../data/cognate-sets/README.md) asks. 5,955 links have it. Links that were there
+[data/cognate-sets/README.md](../../../data/cognate-sets/README.md) asks. 5,956 links have it. Links that were there
 before and stay keep their source.
 
 ## Rules
@@ -163,13 +163,13 @@ in Sheth.
 
 ## Uncertain links
 
-573 links in 488 lines. `Remark` has the reason for each.
+574 links in 489 lines. `Remark` has the reason for each.
 
 | Why | Lines | For example |
 |---|---:|---|
 | Turner himself only compares, names or doubts the word | 154 | *paṅga* 'to seize' (7619): he only compares it, in his note to an entry that he calls obscure |
 | the meaning is not among Turner's | 114 | *cavala* 'cowpea' (4749): Turner has 'rice' |
-| a sound or an ending is not explained | 80 | *apphuṇṇa* 'full' (1213), with *pph* for *pp* |
+| a sound or an ending is not explained | 81 | *apphuṇṇa* 'full' (1213), with *pph* for *pp* |
 | he has another formation of the same root | 73 | *ullua* 'rooted up' (2378) |
 | Sheth refers to several words and does not say which | 31 | *pāyavva* (8209): of *pā* 'to drink' or *pā* 'to protect' |
 | a loan from Dravidian is only one possibility | 25 | *tiṇisa* 'honeycomb' (DEDR 3268): the DEDR puts a question mark |
@@ -217,7 +217,7 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
   led to one of the lists above.
 - **A full build** with these links was compared with one of the same state without them, row by row: 15,350 rows of the
   dictionary change, and none of any other source. The tables were built twice more after later corrections, which
-  brought the links to the DEDR and those of the last four lists above: all 42,771 links arrive.
+  brought the links to the DEDR and those of the last four lists above: all 42,771 links arrive. One more came later (*kundīra*, 3298).
 
 ## September's links
 
@@ -244,8 +244,8 @@ say "see X".
   p439:e19, p450:e60. They follow the first.
 - **Some 80 numbered sections** that are not Turner's own but come from the importer of CDIAL (1589-2, 12430-2,
   5423-17) are the target of about 130 links. If that division changes, these links have to follow.
-- **Words without a link.** 32,008 senses have none. 22,780 of them have a Sanskrit word in their bracket, mostly a
-  learned one that Turner lacks, 5,613 are local words, 3,468 refer to a word without a link, and for 147 the book
+- **Words without a link.** 32,007 senses have none. 22,780 of them have a Sanskrit word in their bracket, mostly a
+  learned one that Turner lacks, 5,612 are local words, 3,468 refer to a word without a link, and for 147 the book
   says nothing. 39 families of these words have partners in other languages and can found sets of Jambu's own.
 - **Words from Iranian.** *bandira* 'port' (p627:e24), *suṅkāṇia* 'helmsman' (p911:e29), *jīṇa* 'saddle-skin' (p358:e11),
   *tīriyā* 'quiver' (p439:e36), *khapusā*, *kavāsa* and *kavisā* 'a kind of shoe' (p271:e33, p232:e51, p233:e16), *sāhi*
