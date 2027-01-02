@@ -33,6 +33,7 @@ import unicodedata
 from collections import defaultdict
 import cognate_sets
 import source_meta
+from section_addresses import SectionAddresses
 from source_files import legacy_prefix_files
 
 from dialects import load_dialect_aliases, normalize_dialect
@@ -952,6 +953,7 @@ def main():
     inferred_ext = load_inferred_extensions()
     section_headwords = load_section_headwords()
     headings = load_headings()
+    addresses = SectionAddresses.read()
     named = {heading for rows in headings.values() for heading in rows if isinstance(heading, str)}
     as_printed = {}  # (entry, heading of that table) -> the heading with its markup
     for row in forms:
@@ -993,22 +995,22 @@ def main():
         section_tag = {}  # suffix of a heading -> the tag of its entry and its words
         variant_tag = {}  # info -> the tag for its generated entry ('sound-variant' | 'replaced')
         if cdial:
-            num = 2
             own_headings = headings.get(pid, {})
             reserved = {row["Section"] for row in own_headings.values() if row["Form"]}
+            if pid_key == pid:  # the group of Turner's own words
+                for row in own_headings.values():
+                    if row["Form"]:
+                        addresses.give(pid, row["Form"], row["Section"])
 
-            def next_address():
-                """The next `<etymon>-<n>` of this entry; those of headings.csv are passed over."""
-                nonlocal num
-                while f"{pid}-{num}" in reserved:
-                    num += 1
-                new_id = f"{pid}-{num}"
-                num += 1
-                while new_id in all_ids:  # rare clash with a make_cldf `<file>-<row>` id
-                    new_id += "x"
+            def address_of(section):
+                """The `<etymon>-<n>` of a form or a suffix (section_addresses.py)."""
+                new_id = addresses.give(pid, section)
+                if new_id in all_ids:
+                    raise ValueError(f"{new_id} is a word as well as the section {section} of {pid}")
                 all_ids.add(new_id)
                 return new_id
 
+            num = 2  # the number that Turner gives to the next form of the first line
             prev_or = False  # the previous head-form ended in "or" → the next is its alternate
             for r in group:
                 if r["Language_ID"] != parent["Language_ID"] or r.get("Variant_Of"):
@@ -1026,8 +1028,10 @@ def main():
                 prev_or = re.search(r"\bor$", (r.get("Description") or "").strip()) is not None
                 if r["ID"] in self_reflex_ids or alternate:
                     continue
-                number = num
-                promoted_id[r["ID"]] = section_by_num[number] = next_address()
+                promoted_id[r["ID"]] = section_by_num[num] = address_of(r["Form"])
+                while f"{pid}-{num}" in reserved:  # headings.csv has the forms that the first line leaves out
+                    num += 1
+                num += 1
                 spelled.add(strip_accent(r["Form"]).strip("*-"))
 
             # Promote derived-form sections with an explicit morpheme (extension "ext. -kk-",
@@ -1050,7 +1054,7 @@ def main():
                 nonlocal n_ext, n_svar, n_ext_inferred_nodes
                 if suffix in ext_by_morph:
                     return
-                ext_by_morph[suffix] = new_id = next_address()
+                ext_by_morph[suffix] = new_id = address_of(suffix)
                 given = section_headwords.get((pid, suffix))
                 morpheme, note = (given["Morpheme"], given["Note"]) if given else (suffix, "")
                 word = given["Headword"] if given else derived_headword(base_form, suffix, parent["Language_ID"])
@@ -1129,7 +1133,6 @@ def main():
                 rep = None if v else _ref_form(_REPLACED_BY.match(info))
                 if not v and not rep:
                     continue
-                variant_by_info[info] = new_id = next_address()
                 variant_tag[info] = "sound-variant" if v else "replaced"
                 if v:
                     word, label = v
@@ -1137,6 +1140,7 @@ def main():
                 else:
                     word = spelled_as_here(rep if rep.startswith("*") else "*" + rep)
                     tag, etym = "replaced", f"replaced {blink}"
+                variant_by_info[info] = new_id = address_of(word)
                 ext_entry_rows.append([
                     new_id, "Indo-Aryan", word, base_row[3] if base_row else "",
                     "", "", "", "", "", tag, "CDIAL", "", etym, "", "", "", "",
@@ -1410,6 +1414,15 @@ def main():
                 origin, r.get("Etymology", ""), relation, "", vof, borrowed_from,
             ])
 
+    # ---- links to a section that is gone follow its words ----------------------------
+    gone = addresses.gone()
+    for row in reflex_rows:
+        for column in (11, 15, 16):  # the origin, the main form and the lender
+            if (target := strip_marker(row[column])) in gone:
+                row[column] = row[column].replace(target, gone[target])
+    section_edges = [(child, gone.get(parent, parent)) for child, parent in section_edges]
+    new_sections, lost_sections = addresses.write()
+
     # ---- fold each addendum's content up onto its main entry, then redirect it -------
     n_merged = 0
     for n, m in merges.items():
@@ -1539,6 +1552,7 @@ def main():
         f"derived entries ({n_ext_inferred_nodes} shape-inferred, homing {n_ext_inferred} reflexes) "
         f"+ {n_deriv_flat} generic-derived reflexes + {n_svar} generated sound-variants "
         f"+ {n_replaced} replacement entries "
+        f"({len(new_sections)} sections are new, {len(lost_sections)} lead to another entry now) "
         f"+ {n_altern} alternate-etymology links + {n_borrowed} borrowed "
         f"+ {n_crossed} contamination-tagged + {n_lone} lone nodes; "
         f"applied {n_curated_borrowings} curated cross-dictionary borrowings; "

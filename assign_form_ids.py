@@ -29,6 +29,7 @@ from pathlib import Path
 
 import cognate_sets
 import etymology_assignments as overlay
+import section_addresses
 from edges_build import validate_edge_dicts
 from form_note_policy import apply_form_note_policy, unfounded_tags
 from gloss_policy import public_gloss
@@ -864,6 +865,7 @@ def main() -> None:
         if not legacy_position(old) or new in entries
     )
     addresses.update(cognate_sets.merged())
+    addresses.update(section_addresses.leads())
 
     for row in forms:
         row["ID"] = mapping.get(row["ID"], row["ID"])
@@ -917,6 +919,9 @@ def main() -> None:
     import dravidian_loans
     loans = dravidian_loans.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
 
+    import turner_sections
+    filed, undecided = turner_sections.apply_to_build(forms, args.forms.parent / "edges.csv")
+
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
@@ -962,7 +967,8 @@ def main() -> None:
         f"found {nuristani['inherited']:,} Nuristani words under Indo-Aryan entries to be inherited "
         f"and {nuristani['borrowed']:,} borrowed; "
         f"recorded {loans['loan set']:,} words of Dravidian loan sets and "
-        f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed"
+        f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed; "
+        f"filed {len(filed):,} words under the section where Turner has them, {len(undecided):,} could go to two"
         + (f"; dropped {len(stale):,} assignments on retired dictionary sub-entries"
            if stale else "")
     )
