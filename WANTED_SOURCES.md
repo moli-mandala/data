@@ -368,20 +368,17 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 
 ## Language isolates
 
-In are Berger's and Yoshioka's dictionaries of Burushaski, all of the larger Nihali word lists, three Kusunda
-sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+In are Berger's and Yoshioka's dictionaries of Burushaski, Lorimer's (1962) and Zarubin's (1927) vocabularies of Yasin, the published part of Sunny's
+(Yasin, the letter B), the words of Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
-| 1 | Burushaski (Yasin) | Sunny, Quwat K. 2023. Burushaski Barken. | [PDF](https://archive.org/details/burushaski-barken-burushaski-dictionary) | wanted; 39 pages |
-| 1 | Burushaski (Srinagar) | Munshi, Sadaf. 2019. Srinagar Burushaski: A Descriptive and Comparative Account. Leiden: Brill; and her dissertation of 2006. | [2019](https://archive.org/details/srinagar-burushaski-a-descriptive-and-comparative-account-by-sadaf-munshi), [2006](https://archive.org/details/jammu-and-kashmir-burushaski-language-language-contact-and-change-by-munshi-sadaf) | wanted; word lists of a dialect that Jambu lacks |
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
-| 3 | Burushaski | Biddulph, John. 1880. Tribes of the Hindoo Koosh. (vocabularies) | [scan](https://archive.org/details/dli.pahar.0973) | wanted; also has Shina, Khowar and others |
+| 3 | Burushaski (Hunza–Nager and Yasin), with Shina, Khowar, Wakhi and Shughni | Hayward, G. W. 1871. Letters on his Explorations in Gilgit and Yassin. *Journal of the Royal Geographical Society* 41: 1–46 (vocabularies on pp. 18–30). | [scan](https://archive.org/details/dli.pahar.0699) | wanted; some 300 words of each of the first four, written down in 1870 |
+| 4 | Burushaski, with Sarikoli and Wakhi | Biddulph, J. 1875. Vocabulary of Sirikol, Wakhan, and Kunjoot Dialects. In T. D. Forsyth, *Report of a Mission to Yarkund in 1873*, from p. 562. Calcutta. | [scan](https://archive.org/details/reportamissiont00forsgoog) | wanted; its Burushaski column is mostly empty |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
-| 3 | Vedda | Parker, Henry. 1909. Ancient Ceylon. (vocabulary) | [scan](https://archive.org/details/ancientceylonacc00park) | wanted |
-| 3 | Kusunda | Hodgson, Brian H. 1857. Comparative vocabulary of the languages of the broken tribes of Népál. *Journal of the Asiatic Society of Bengal* 26. | [scan](https://archive.org/details/journalofasiatic2689asia) | wanted; the oldest Kusunda words |
+| 3 | Vedda, hunters’ Sinhala | Seligmann, C. G. and Brenda Z. Seligmann. 1911. The Veddas. (appendix on the Kaele-base, after p. 450) | [scan](https://archive.org/details/veddas__00seliuoft) | wanted; the Vedda vocabulary of the book is in |
 
 **Only with permission:** StarLing's *Burushaski etymology* and the list of the *Global Lexicostatistical Database*
 ([starlingdb.org](https://starlingdb.org/)), the [Hunza Burushaski dictionary on Webonary](https://www.webonary.org/burushaski-hunza/)
@@ -396,6 +393,12 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
+- **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
+  Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
+  (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
+- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
+  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
+  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,

@@ -256,10 +256,11 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey and Bashir) lead to the word of Berger's that they are, or are formed from,
-and Berger's compounds and loanwords to their parts and foreign sources. Two reviewed tables hold this,
-`words.tsv` and `loans.tsv` in `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they
-were made, and `build_links.py --install` there writes the links.
+lists, the Linguistic Survey, Biddulph, Zarubin, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
+and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
+mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`, `second-look.tsv` and `loans.tsv` in
+`data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
+writes the links.
 
 Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
 available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
@@ -1640,8 +1641,8 @@ label (the abbreviation key says Tamil, while locality lists also use `Tk.` for
 Tamankaduwa); these are not silently remapped. One source-questioned spelling and
 one disputed bee identification also carry typed uncertainty in the audit. The
 comparative etymological commentary is preserved in the raw evidence, and the
-importer makes no ancestry or borrowing assertions; 243 words lead to the Sinhala
-words that they come from through the etymology file. Comparative-language
+importer makes no ancestry or borrowing assertions; 406 words lead to a Sinhala word, or
+to the same Vedda word in another list, through the etymology file. Comparative-language
 forms, narrative chapters, songs and the following Kaele-base appendix are outside
 scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation.
 
@@ -1649,16 +1650,62 @@ scope. See `source_checklists/20260911-seligmann-vedda-review.md` for validation
 
 `data/other/forms/raw_data/isolates_2026/import_source.py` installs two lists from tables that were checked
 against the page images: Mohan's *Nihali Dictionary* (2018, 897 words of Jamod) and the lexicon of de Silva's
-*Vedda Language of Ceylon* (1972, 514 words, 280 of them with their Sinhala origin). The
+*Vedda Language of Ceylon* (1972, 514 words). The
 [package notes](data/other/forms/raw_data/isolates_2026/README.md) say what is in and how it was read.
+
+## Parker's words of the Vedda and of Sinhalese hunters (1909)
+
+`data/other/forms/raw_data/parker_ceylon_1909/import_source.py` installs the word table of Henry Parker's *Ancient
+Ceylon*: 236 Vedda words, and 159 of the Kǣlē-bāsa or ‘jungle language’, in which Sinhalese hunters avoid the usual names
+of animals (Sinhala, dialect `Kaele-basa`). 328 lead to a Sinhala word or to a Vedda word of another list. The
+[package notes](data/other/forms/raw_data/parker_ceylon_1909/README.md) say how it was read and linked.
+
+## Biddulph's Burushaski of Nager (1880)
+
+`data/other/forms/raw_data/biddulph_nager_1880/import_source.py` installs 748 words from the Burushaski appendix of John
+Biddulph's *Tribes of the Hindoo Koosh*, one of the oldest lists of the language. 661 lead to a word of Berger's, 58 to
+another word of the list and 15 to Shina or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
+explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
+
+## Lorimer's Burushaski of Yasin (1962)
+
+`data/other/forms/raw_data/lorimer_yasin_1962/import_source.py` installs D. L. R. Lorimer's *Werchikwar–English Vocabulary*,
+the largest source for the dialect of Yasin: 3,224 words and 441 further forms, typed from the page images and read a second
+time against the book's English index. 1,898 are the same word as one of Berger's, 273 are formed from one, and 578 lead to a
+Khowar, Persian or other foreign word. The [package notes](data/other/forms/raw_data/lorimer_yasin_1962/README.md) explain the
+letters, the speakers and what “Cp. Kho.” means for a loan.
+
+## Zarubin's Burushaski of Yasin (1927)
+
+`data/other/forms/raw_data/zarubin_yasin_1927/import_source.py` installs the vocabulary of I. I. Zarubin's sketch of this dialect,
+written down in 1915, twenty years before Lorimer's: 615 words and 30 further forms, typed from the page images, with the meanings
+translated from Russian. 559 lead to a word of Berger's or Lorimer's and 24 to a Persian, Khowar or Pashto one. The
+[package notes](data/other/forms/raw_data/zarubin_yasin_1927/README.md) explain the letters.
+
+## Munshi's Burushaski of Srinagar (2019, 2006)
+
+`data/other/forms/raw_data/munshi_srinagar_2019/import_source.py` installs 869 words of the Burushaski that some 300
+people speak in Srinagar, from the examples, tables and texts of Sadaf Munshi's grammar (2019) and the loanwords in the
+dissertation of 2006. 592 lead to a word of Berger's, 4 to one of Lorimer's, 111 to another word of the list, and 44 are loans from English, Kashmiri
+and Shina. Both works reserve all rights, so only facts about the words are in, without sentences; the
+[package notes](data/other/forms/raw_data/munshi_srinagar_2019/README.md) say what is left out.
+
+## Sunny's Burushaski of Yasin (2023)
+
+`data/other/forms/raw_data/sunny_yasin_2023/import_source.py` installs the published part of Quwat K. Sunny's
+lexicon, the letter B: 683 words of Yasin, typed from the page images. 221 lead to a word of Berger's, 25 to one of
+Lorimer's, 258 to another word of the book, and 65 are loans, mostly from Khowar. The book reserves all rights, so only facts about the
+words are in, without examples; the
+[package notes](data/other/forms/raw_data/sunny_yasin_2023/README.md) say how it was read.
 
 ## Kusunda
 
-Three sources give 1,999 Kusunda words: Watters's *Notes on Kusunda Grammar* (2006, 1,387 forms), Aaley's *Kusunda
-Gipan* (2021, 161) and the 250 meanings that Aaley and Bodt (2020) asked of two speakers (451). The common forms
+Five sources give 2,573 Kusunda words: Watters's *Notes on Kusunda Grammar* (2006, 1,387 forms), Aaley's *Kusunda
+Gipan* (2021, 161), the 250 meanings that Aaley and Bodt (2020) asked of two speakers (451), and two older lists,
+Hodgson's table of 1857 (250), the first record of the language, and a list of the Rosetta Project (324). The common forms
 that Aaley and Bodt reconstruct from the two speakers are 203 entries of Proto-Kusunda. The reviewed table
 [`kusunda_links_2026/links.csv`](data/other/forms/raw_data/kusunda_links_2026/README.md) leads the words of the
-other two books to these entries, to the parts of compounds, or to the Nepali words that Kusunda has borrowed.
+other sources to these entries, to the parts of compounds, or to the Nepali words that Kusunda has borrowed.
 
 
 ### Western dialect survey vocabularies (2026-09-11)

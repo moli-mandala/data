@@ -1,0 +1,19 @@
+file: 20270101-kusunda-lists.csv
+defaults:
+  identity:
+    legacy_ids: stem
+    append_order: 212
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/kusunda_lists_2027/import_source.py, --install]
+    note: Offline; the words stand in raw_data/kusunda_lists_2027/words.tsv.
+sources:
+  hodgson1857kusunda:
+    transcription: {profile: kusunda-hodgson, input: form, preserve_hyphens: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}
+  rosetta2010kusunda:
+    transcription: {profile: kusunda-rosetta, input: form, preserve_hyphens: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

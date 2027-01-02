@@ -219,7 +219,7 @@ SCHWA = {
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
     "thakali", "western-tamang", "yamphu", "chhulung", "sil-adi", "sil-amri-karbi",
     "sil-bangladesh", "sil-meitei", "sil-lahul", "tagin-puroik", "kusunda-aaley-bodt",
-    "kusunda-gipan", "kusunda-watters", "sil-kullu",
+    "kusunda-gipan", "kusunda-watters", "kusunda-rosetta", "sil-kullu",
     "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
@@ -237,6 +237,7 @@ SCHWA = {
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
     "raverty-pashto",
+    "zarubin-yasin",  # Zarubin 1927 § 5: a short vowel of its own beside a and e (mən, Berger men)
 }
 # Scholarly Munda transcriptions where ʌ is a distinct phoneme (Zide's Sora), kept as is.
 KEEP_WEDGE = {"zide-sora-juray", "pinnow-munda"}
@@ -369,6 +370,16 @@ OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
+
+# So does Hodgson in his vocabularies of 1857: Khas (Nepali) rāmro is his “Rámro”.
+OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
+
+# Biddulph (1880) writes Burushaski "according to simple English pronunciation": u as in "gun", ù as in "full".
+OVERRIDES["biddulph-nager"] = {"u": "a"}
+
+# Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
+# Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
+OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
 
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
