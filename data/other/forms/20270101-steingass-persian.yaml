@@ -1,0 +1,16 @@
+file: 20270101-steingass-persian.csv
+defaults:
+  transcription:
+    profile: steingass-persian
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 220
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/steingass_persian_1892/import_source.py, --install]
+    note: >-
+      Writes the rows and the article texts of Steingass's dictionary from the saved articles and the
+      decision tables beside the importer; it needs no other table of the project. The citation key
+      steingass1892 is declared in no file, because donor rows of other sources use it too.
