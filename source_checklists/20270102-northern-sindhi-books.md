@@ -119,3 +119,22 @@ The sources give few origins, mostly of loans. All links were assigned here, in 
 `sindh_batch_2026/typed_book.py` reads a source that was typed into `words.tsv`, `left-out.tsv` and `links.csv`. Until now the
 importers of four older books each had a copy of it (`junejo_lari_dictionary_2008`, `raknai_river_2007`,
 `junejo_prem_thar_1994`, `thalho_lari_2019`). They use it now, and their files came out the same, byte for byte.
+
+## Build and tests
+
+A complete build of `main` at 75aef947 with Thalho's dictionary of Lari (the batch before this one) and these six sources was
+compared row by row with builds that lack them.
+
+- `cldf/forms.csv` grows by 1,760 rows, those of the six sources, to 2,542,659. No other word is gone or changed.
+- `cldf/edges.csv` grows by 1,261 links, all of these sources: 1,143 inherited words, 109 loans whose source word has an entry,
+  and 9 second forms.
+- No language is new, and two dialects are.
+- 1,206 links between words and meanings are new, for 1,075 of the 1,760 words.
+- The whole test suite passed on the same state: 7,483 tests, 40 skipped, none failed.
+
+## Gates not run
+
+- The compiled tables in `cldf/` are not committed, because that is done on request.
+- The browser database was not refreshed or inspected, for the same reason.
+- `audit_source_ingestions.py` was not run as a whole. Its checklists would name the rebuild, which waits. The files are
+  registered there.

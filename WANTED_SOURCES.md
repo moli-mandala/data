@@ -174,7 +174,7 @@ No usable copy of these was found online (checked December 2026).
 
 For the comparison with Kholosi. Nine sources are in since 31 December 2026, and since January 2027 the word lists of the
 IAL Trust, eight books of the Sindhi Language Authority (SLA), Thalho's words of the coast and dictionary of Lari, and
-three articles with words of Dhatki, Jadgali, Lasi and Jatki (see [README.md](README.md)). These are left. SLA has its books as free PDFs in its
+four articles with words of Dhatki, Marwari, Jadgali, Lasi and Jatki (see [README.md](README.md)). These are left. SLA has its books as free PDFs in its
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
 second library, [library.sindhila.org](https://library.sindhila.org), has fewer books but as typed text, and lets
