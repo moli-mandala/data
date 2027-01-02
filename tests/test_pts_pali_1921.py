@@ -15,7 +15,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import as_built, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -610,6 +610,7 @@ def test_every_link_survives_the_build(compiled):
             {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
-            or sidecar.get(FORM_IDS[name], set()) | own_set_links(idents[name]))
-        found, extra = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}, later.get(FORM_IDS[name])
-        assert found == expected or extra and found in (extra, expected | extra), name        # a later link comes in with the next build
+            or sidecar.get(FORM_IDS[name], set()))
+        found, extra = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}, later.get(FORM_IDS[name], set())
+        # a later link comes in with the next build
+        assert found in [as_built(idents[name], links) for links in (expected, extra or expected, expected | extra)], name

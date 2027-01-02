@@ -251,6 +251,23 @@ def test_a_set_that_takes_a_word_from_its_base_word_says_so(folder):
     assert C.replaced() == ["f_g leaves f_base (variant) for j1"]
 
 
+@pytest.mark.parametrize("moves, problem", [
+    ([dict(Etymon_ID="7749"), dict(Etymon_ID="7748", Rank="2")], None),
+    ([dict(Notes="H lahangā < *laṅgʰaka"), dict(Form_ID="f_new", Notes="H popaṭ")], None),  # one waits for the next rebuild
+    ([dict(Form_ID="f_k", Rank="2", Notes="K pōpaṭu")], None),                 # its first origin is the set
+    ([dict(Notes="G lahaṅgā")], "f_h to 7748: this is H lahaṅgā, and the note says 'G lahaṅgā'"),
+    ([dict(Source="claude-opus-0")], "f_h to 7748: not in cldf/sources.bib: 'claude-opus-0'"),
+    ([dict(Rank="2")], "f_h to 7748: a second origin, and no file here names the first one"),
+    ([dict(Form_ID="f_k", Notes="K pōpaṭu")], "f_k: 2 links of rank 1, and only the last one would count"),
+])
+def test_words_that_move_belong_to_no_set(folder, tmp_path, moves, problem):
+    row = {"Form_ID": "f_h", "Etymon_ID": "7748", "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": "claude-opus-5-6",
+           "Notes": "H lahaṅgā < *laṅgʰaka"}
+    write(tmp_path / C.MOVED, links.FIELDS, [row | move for move in moves])
+    assert C.problems() == [problem] * bool(problem)
+    assert [path.name for path in C.set_files()] == ["birds-words.csv"]
+
+
 def test_a_word_stays_in_the_file_of_its_set(folder, monkeypatch):
     resolver = type("Resolver", (), {"path_for": lambda self, word: links.CDIAL_SIDECAR})()
     rows = links.read_assignments()

@@ -18,7 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import article, own_set_links, unsettled_links, without_version
+from compiled import as_built, unsettled_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -749,11 +749,11 @@ def test_every_link_survives_the_build(compiled):
         if line["Parameter_ID"]:
             expected = {("reflex", line["Parameter_ID"])}
         elif lender:
-            expected = {("borrowed", ids.get(lender, lender) if lender.startswith(("loan-", "sen1971")) else article(lender))}
+            expected = {("borrowed", ids.get(lender, lender) if lender.startswith(("loan-", "sen1971")) else lender)}
         elif line["Variant_Of_Key"]:
             expected = {("variant", nodes[line["Variant_Of_Key"]]["ID"])}
         elif line["Derivation_Parent_Keys"]:
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
-            expected = sidecar[nodes[name]["ID"]] | own_set_links(nodes[name]["ID"])
-        assert links[name] == expected or name in AWAITING_REBUILD, name
+            expected = sidecar[nodes[name]["ID"]]
+        assert links[name] == as_built(nodes[name]["ID"], expected) or name in AWAITING_REBUILD, name

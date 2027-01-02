@@ -227,7 +227,9 @@ def main(forms_path="cldf/forms.csv"):
     rows = []
     with open(forms_path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            rows.append((r["ID"], r.get("Gloss", "")))
+            # an address that leads on to another word is no word of its own
+            if not r.get("Redirect"):
+                rows.append((r["ID"], r.get("Gloss", "")))
     catalogue, links = assign(rows, settled_meanings(Path(forms_path).parent))
     with open("cldf/concepts.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)

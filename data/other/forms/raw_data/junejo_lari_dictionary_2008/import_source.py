@@ -9,7 +9,6 @@ links.csv has their origins. README.md explains the reading of the print.
 
 from __future__ import annotations
 
-import re
 import sys
 from pathlib import Path
 
@@ -17,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[4]), str(HERE.parent / "sindh_batch_2026")]
 
 from sindh_sources import arguments, finish, row, sha256, tabbed  # noqa: E402
+from typed_book import spoken  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 STEM = "20270101-junejo-lari-dictionary"
@@ -30,15 +30,6 @@ CLASSES = {
     "verb": ["verb"], "adv": ["adv"], "pron": ["pron"], "pron interr": ["pron", "interr"],
     "num": ["num"], "postp": ["postp"], "interj": ["interj"], "phrase": [],
 }
-# Sindhi writes every nasal before a stop with the letter n; it is spoken at the place of that stop.
-# An h after l, ṛ, n or m is the breath of that sound, as in the one Sindhi letter for bʰ.
-PLACES = (("k g ɠ", "ŋ"), ("c j ʄ", "ñ"), ("ṭ ḍ ᶑ", "ṇ"), ("p b ɓ", "m"))
-
-
-def spoken(reading: str) -> str:
-    for stops, nasal in PLACES:
-        reading = re.sub(f"n(?=[{stops.replace(' ', '')}])", nasal, reading)
-    return re.sub(r"(?<=[lṛnm])h", "ʰ", reading)
 
 
 def prepare() -> tuple[list[list[str]], list[dict]]:
