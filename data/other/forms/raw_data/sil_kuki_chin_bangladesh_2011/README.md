@@ -21,4 +21,6 @@ printed `no entry` records.
 
 Similarity-group labels are preserved as source notes and do not assert
 historical cognacy. No etymological relationships are asserted by the report,
-so no graph edges are created.
+so the importer creates no graph edges. Which words belong to the sets of
+VanBik's *Proto-Kuki-Chin* (2009) is Jambu's own judgement. It stands in
+`data/other/forms/etymologies/20260828-sil-kuki-chin-bangladesh.csv`.
