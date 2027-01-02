@@ -112,5 +112,6 @@ def test_compiled_words(installed):
 
     assert nfc(built["shùkoorùm"]["Form"]) == "śukūrum" and nfc(built["shùkoorùm"]["Original"]) == nfc("shùkoorùm")
     assert origin("mudull") == [(ids["berger-entry-5626"], "variant")]
-    assert origin("muchâr") == [(ids["loan-bur-shina-muchar"], "borrowed")]
+    # The book's own Shina list has the word too.
+    assert origin("muchâr") == [(ids["biddulph1880:shina:muchâr"], "borrowed")]
     assert origin("imos manâss") == sorted([(built["imos"]["ID"], "component"), (built["manâss"]["ID"], "component")])
