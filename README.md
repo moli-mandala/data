@@ -1937,6 +1937,22 @@ sections above came in without that column. 89 of their origins were added or co
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
+### Four gazetteers of Balochistan (2 January 2027)
+
+The *Baluchistan District Gazetteers* of 1907 list what farmers, herdsmen and revenue officers called their tools, crops, soils
+and dues. `balochistan_gazetteers_1907` holds 2,703 of these words from the volumes on Las Bela, Kachhi, Sibi and Loralai: Lasi
+(421), Jatki (592 of the Siraiki kind and 122 of the Sindhi kind), Khetrani (263), the Pashto of eleven places (1,053), Waneci
+(61), Brahui (180) and Balochi (11). Besides the *Linguistic Survey of India*, hardly any source of that age has words of Lasi,
+Khetrani or Waneci.
+
+The words were typed from page images. The spelling is that of the offices of the time: many marks of long vowels are missing,
+and *ṭ*, *ḍ*, *ṛ* are not told from *t*, *d*, *r*. The package notes say how *kh* and *gh* are read.
+
+The books give no origins. Those assigned here are in `links.csv` and `loans.csv`, each with the word that shows it: 800 words
+are inherited, 699 are loans, 121 are forms of another word or made from one, and 1,083, half of them Pashto, have no origin yet.
+See the [package notes](data/other/forms/raw_data/balochistan_gazetteers_1907/README.md) and the
+[review](source_checklists/20270102-balochistan-gazetteers-review.md).
+
 ### Thalho's dictionary of Gadap near Karachi (2 January 2027)
 
 `thalho_gadap_2018` is *Gaḍāp jā Gul* (2018), a dictionary in Sindhi of what people say in Gadap, the hill country
