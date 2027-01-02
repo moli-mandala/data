@@ -172,9 +172,9 @@ No usable copy of these was found online (checked December 2026).
 
 ## Sindhi and its neighbours
 
-For the comparison with Kholosi. Nine sources are in since 31 December 2026, and since 1 January 2027 the word lists of
-the IAL Trust, eight books of the Sindhi Language Authority (SLA) and Thalho's words of the coast and dictionary of Lari
-(see [README.md](README.md)). These are left. SLA has its books as free PDFs in its
+For the comparison with Kholosi. Nine sources are in since 31 December 2026, and since January 2027 the word lists of the
+IAL Trust, eight books of the Sindhi Language Authority (SLA), Thalho's words of the coast and dictionary of Lari, and
+three articles with words of Dhatki, Jadgali, Lasi and Jatki (see [README.md](README.md)). These are left. SLA has its books as free PDFs in its
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
 second library, [library.sindhila.org](https://library.sindhila.org), has fewer books but as typed text, and lets
@@ -191,13 +191,17 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
 | 2 | Northern Sindhi | Shaikh, Muhammad Fazil. 1992. *Māthele Ubāuṛe jī Bolī*. SLA. | [no. 115](https://sindhilanguagelibrary.com/books/info/115) | wanted |
 | 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
-| 2 | Dhatki | Meghwar. Comparative study of Sindhi, Dhatki, and other native and neighbouring languages. *Boli*, 130–162. | [PDF](https://journal.sindhila.org/index.php/boli-journal/article/download/42/34/82) | wanted; 207 basic meanings, in Sindhi letters without the short vowels. The author's article of 2008 on Dhatki, with a few dozen words, is [typed text](https://library.sindhila.org/book/32/read/1086) |
+| 2 | Dhatki, Marwari, Parkari | Piyasi, Pritam. 1995. Shāh jī Tharī luġāt. *Sindhī Bolī*, annual of January 1995–January 1996, 73–99. | [scan](https://archive.org/details/san_0210) | wanted; some twenty words of Thar that Shah Latif uses, each with sentences of the spoken language and their translation |
 | 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |
 | 2 | Kachchhi | Karani, Dulerai. *Kachchhī–Gujarātī Shabdakosh*. | [scan](https://archive.org/details/20240324_20240324_1419) | wanted |
 | 3 | Dhatki | Harijan, Raichand. 1975. *Tārīkh-e Registān*, part 2. | none found | wanted; the list of Dhatki words that later books print from it is in, with *Thar jī Bolī* |
 | 3 | Sindhi, Balochi | Bianchi, Gabriella. 1985. *Field Guide to the Commercial Marine and Brackish-water Species of Pakistan*. Rome: FAO. | [text](https://www.fao.org/4/r7066e/r7066e00.htm) | wanted; the names that fishermen of Sindh and Makran give to fish |
 | 3 | Sindhi | Tolani. 1973. Thesis on Sindhi. | [Shodhganga](http://hdl.handle.net/10603/172384) | wanted; to be downloaded by hand |
 | 3 | Sindhi | Shirt, George, and others. 1879. *A Sindhi–English Dictionary*. | [scan](https://archive.org/details/shirt-a-sindhi-english-dictionary) | wanted; Mewaram’s of 1910 ([below](#digital-dictionaries-of-south-asia-dsal)) comes first |
+| 3 | Sindhi | Vasnani, Jhamatmal Narumal. 1886. *Vyutpatti Kosh*. Reprint 1978. | [scan](https://archive.org/details/san_0720) | wanted; an etymological dictionary |
+| 3 | Sindhi | Beg, Mirza Qalich. 1923. *Luġāt-e Qadīmī*. | [scan](https://archive.org/details/soorih-sindhi-adab_202507) | wanted; old words of Sindhi |
+| 3 | Sindhi | Sandeelo, Abdul Karim. 1963. *Taḥqīq-e Luġāt-e Sindhī*. | [scan](https://archive.org/details/san_0040) | wanted; on the origins of Sindhi words |
+| 3 | Brahui, Sindhi | Brohi, Dad Muhammad Khadim. 2005. *Sindhī Brāhuī Luġat*. SLA. | [scan](https://archive.org/details/sindhi-brohi-lughat) | wanted; 296 pages |
 | 3 | Sindhi | Stack, George. 1849. *A Dictionary, English and Sindhi*; 1855. *A Dictionary, Sindhi and English*. | [1849](https://archive.org/details/dictionaryenglis00stac), [1855](https://archive.org/details/dictionarysindh00stacgoog) | wanted |
 
 **Not found:** a word list of the Jatki of Kachchh, of which Baloch and Mirjat (2003, p. 104) have six sentences and some
@@ -205,10 +209,14 @@ twenty words, and a published word list of the Jadgali of Iran.
 
 **Looked at and left out:** the lists of the ASJP database; volume IX.2 of the *Linguistic Survey of India* (1908),
 which has only two songs in Dhatki; the Sindhi column (Muscat) of Al Jahdhami 2017; Muhammad Umar Chand's book on the
-geography of Sindhi (2019, the library's no. 54), which has no word lists; the articles of SLA's journal of 2016 and 2017
-on [Kohistani](https://library.sindhila.org/book/22/read/886), [Upper Sindhi](https://library.sindhila.org/book/22/read/890)
-and [Lari](https://library.sindhila.org/book/47/read/1337), which are about Shah Latif's verse and about old loanwords; and
-Aliani and others, [English loanwords in Lasi](https://doaj.org/article/cdbafe2c8a4b442ebd2b5b08a44c0d70) (2022).
+geography of Sindhi (2019, the library's no. 54), which has no word lists; the articles of SLA's journal of 2016 and
+2017 on [Kohistani](https://library.sindhila.org/book/22/read/886), [Upper
+Sindhi](https://library.sindhila.org/book/22/read/890) and [Lari](https://library.sindhila.org/book/47/read/1337), which
+are about Shah Latif's verse and about old loanwords; SLA's essays on Sindhi, [volume
+2](https://archive.org/details/1_20210107) (2007), apart from Allana's nine sentences, which are in, and [volume
+3](https://archive.org/details/san_0414) (essays by Bohyo, 2008); the [journal of
+1994](https://archive.org/details/san_0209), nos. 2–4, whose article on Lari is that of Junejo's book; and Aliani and
+others, [English loanwords in Lasi](https://doaj.org/article/cdbafe2c8a4b442ebd2b5b08a44c0d70) (2022).
 
 ## Prakrit: suggested titles
 

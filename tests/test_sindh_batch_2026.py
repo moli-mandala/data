@@ -40,12 +40,16 @@ PACKAGES = {
     "junejo_prem_thar_1994": ("20270101-junejo-prem-thar", 1425, 1404, 979, 142),
     "prem_utradi_1995": ("20270102-prem-utradi", 610, 616, 290, 118),
     "memon_shikarpur_1993": ("20270102-memon-shikarpur", 406, 409, 263, 69),
+    "meghwar_dhatki_2022": ("20270102-meghwar-dhatki", 262, 262, 217, 14),
+    "meghwar_dhatki_2008": ("20270102-meghwar-dhatki-2008", 77, 77, 66, 6),
+    "allana_gujar_2001": ("20270102-allana-sentences", 115, 115, 107, 4),
     "thalho_lari_2019": ("20270101-thalho-lari", 1047, 1068, 434, 194),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
 # These have a 16th column, Link_Source.
 CITED = {"20270101-junejo-lari-dictionary", "20270101-raknai-river", "20270101-junejo-prem-thar",
-         "20270102-prem-utradi", "20270102-memon-shikarpur", "20270101-thalho-lari"}
+         "20270102-prem-utradi", "20270102-memon-shikarpur", "20270102-meghwar-dhatki", "20270102-meghwar-dhatki-2008",
+         "20270102-allana-sentences", "20270101-thalho-lari"}
 # Some links in these are newer than the source, and only those rows have it.
 LATER = {"20261231-grainger-sind", "20261231-grierson-sindhi", "20261231-grierson-odki", "20261231-amin-lasi",
          "20261231-memoni-living", "20261231-neela-halai", "20261231-rohra-kachi", "20261231-baloch-jatki",
@@ -205,6 +209,9 @@ def test_readings_in_jambus_letters():
     assert read("thalho_lari_2019", "thalho2019:39:9") == "ɓumbʰā"
     assert read("prem_utradi_1995", "prem1995utradi:85:1") == "pañji"
     assert read("memon_shikarpur_1993", "memon1993shikarpur:93:4") == "ḍramb"
+    assert read("meghwar_dhatki_2022", "meghwar2022dhatki:159:24") == "biṛʰaṇ"
+    assert read("meghwar_dhatki_2008", "meghwar2008dhatki:2:4") == "aveḷā"
+    assert read("allana_gujar_2001", "allana2001gujar:552:3") == "mañjʰārā̃"
     # Marwari and Gujarati have an ḷ, for which the Sindhi letters of the book on Thar use l, lh, r or ṛ.
     assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:14:marwari") == "kāḷo"
     assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:88:marwari") == "ṭɔŋg"
@@ -521,8 +528,13 @@ def test_thalhos_dictionary_of_lari():
      {"S": 396, "thar": 8, "kcch": 5},
      {"memon-s-shikarpur": 354, "la": 24, "mewaram1910-upper-sind": 20, "brohi-thar-thari": 8, "brohi-s-machki": 4,
       "brohi-s-jaghdali": 4, "baloch-s-kohistan": 4, "brohi-s-firaki": 4}),
+    ("meghwar_dhatki_2022", "meghwar2022dhatki", 10, 14,
+     {"thar": 221, "kcch": 28, "parkari_koli": 10, "S": 3}, {"brohi-thar-thari": 2, "la": 3}),
+    ("meghwar_dhatki_2008", "meghwar2008dhatki", 2, 13, {"thar": 77}, {}),
+    ("allana_gujar_2001", "allana2001gujar", 0, 7,
+     {"jatki_sindh": 31, "S": 29, "Zadj": 29, "lasi": 26}, {"baloch-s-kohistan": 29, "allana-zadj-jadgali": 29}),
 ])
-def test_the_books_on_northern_sindhi(package, source, guesses, left_out, languages, places):
+def test_books_and_articles_of_several_varieties(package, source, guesses, left_out, languages, places):
     words = rows(PACKAGES[package][0])
     typed = {f"{source}:{item['Number']}": item for item in sys.modules["sindh_sources"].tabbed(RAW / package / "words.tsv")}
     assert [row[10] for row in words] == list(typed)
@@ -548,6 +560,54 @@ def test_what_sets_northern_sindhi_apart():
     others = [row for row in rows("20270102-prem-utradi") if row[0] in ("Bal", "Brahui")]
     assert {row[2]: row[1] for row in others if row[1]} == {"bare": "d5270", "kaniŋg": "d1957", "der": "d5151"}
     assert Counter("loanword" in row[14].split() for row in others if not row[1]) == {True: 46, False: 14}
+
+
+def test_meghwar_corrects_the_list_of_1994():
+    """Each correction names the word that the book of 1994 has at that number, and that word stays as it was."""
+    printed = {}
+    for row in rows("20270101-junejo-prem-thar"):
+        number = re.fullmatch(r"junejoprem1994thar:basic:(\d+):dhatki(?::\d+)?", row[10])
+        if number:
+            printed.setdefault(int(number[1]), set()).add(row[2])
+    words = rows("20270102-meghwar-dhatki")
+    corrected = {}
+    for row in words:
+        note = re.search(r"Corrects no\. (\d+) of the list in Junejo and Prem 1994, (?!whose|which)(.+?)\.(?: |$)", row[6])
+        if note:
+            corrected[row[10]] = int(note[1])
+            assert set(note[2].split(" and ")) == printed[int(note[1])] and row[2] not in printed[int(note[1])], row[10]
+    assert len(corrected) == 77 and sum("1994, which has it too" in row[6] for row in words) == 5
+    # 'Child' is ɓāḷ in Dhatki, not ɓāḷo.
+    assert entry("meghwar2022dhatki:159:1")[1:4] == ["9216", "ɓāḷ", "child"]
+
+
+def test_the_article_of_2008_adds_to_the_one_of_2022():
+    words = rows("20270102-meghwar-dhatki-2008")
+    # A word is in only once: no row repeats the form and the sense of one of 2022.
+    dhatki = {(row[2], row[3]) for row in rows("20270102-meghwar-dhatki") if row[0] == "thar"}
+    assert not {(row[2], row[3]) for row in words} & dhatki
+    # The library's text has no page numbers, so a row cites the part of the article.
+    assert entry("meghwar2008dhatki:4:11")[7] == "meghwar2008dhatki[on Grierson's third sample]"
+    # Dhatki keeps tr and s, which Sindhi has lost in ṭūhu 'colocynth'.
+    assert entry("meghwar2008dhatki:5:10")[1:4] == ["5993", "turūs", "colocynth"]
+
+
+def test_allanas_sentences():
+    words = rows("20270102-allana-sentences")
+    sentences = Counter()
+    for row in words:
+        quoted = re.match(r"In (.+?')(?:\.|$| The| Printed)", row[6])
+        for sentence in quoted[1].split("; ") if quoted else []:
+            said, meaning = re.fullmatch(r"(.+?) '(.+?)'", sentence).groups()
+            assert row[2] in said.rstrip("?").split(), row[10]
+            sentences[row[0], said] += 1
+    # Nine sentences in each of four varieties; every word of them has a row, but for three that are not clear.
+    assert Counter(language for language, _ in sentences) == {"jatki_sindh": 9, "S": 9, "Zadj": 9, "lasi": 9}
+    assert all(count == len([word for word in said.rstrip("?").split() if word != "…"])
+               for (_, said), count in sentences.items())
+    assert sum("…" in said for _, said in sentences) == 3
+    # The sign of the present tense is to in Jatki, Kohistani and Lasi, as tʰo in Sindhi, and so in Jadgali.
+    assert [(row[0], row[1]) for row in words if row[2] == "so"] == [("Zadj", "13768")]
 
 
 def test_new_languages_are_placed():
