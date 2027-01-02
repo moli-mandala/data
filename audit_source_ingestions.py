@@ -1287,6 +1287,18 @@ CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20270101-hale-1973"] = {
+    "importers": ["data/other/forms/raw_data/hale_1973/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/hale_1973/{name}"
+               for name in ("audit.csv", "cells.csv", "notes.csv", "words.csv", "left_out.csv", "links.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_hale_1973.py"],
+    "profiles": [f"conversion/hale-{name}.txt"
+                 for name in ("nepali", "gurung", "tamang", "thakali", "magar", "kham", "kaike", "jirel", "sherpa",
+                              "sunwar", "khaling", "newari", "chepang")],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],
