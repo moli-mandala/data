@@ -1,12 +1,12 @@
 # Origins shared between the Munda dictionaries
 
-`words.csv` says for each of 3,005 Munda words what was decided about its origin in January 2027.
+`words.csv` says for each of 3,008 Munda words what was decided about its origin in January 2027.
 
 - **The first 2,151** come from all lists. 2,120 of them had no origin in Jambu although another dictionary of the
   same language has the same word under one. The other 31 came up beside them. The review counts three words more,
   which a list gave twice for one village and which are one word each now.
-- **The last 854** are open words of Campbell's Santali dictionary of 1899 (`CSED`) beside the same words in the last
-  volume of Bodding's (1936, `BSDV5`). 712 have the origin of Bodding's word now, and 142 stay open.
+- **The last 857** are open words of Campbell's Santali dictionary of 1899 (`CSED`) beside the same words in the last
+  volume of Bodding's (1936, `BSDV5`). 714 have the origin of Bodding's word now, and 143 stay open.
 
 | column | |
 |---|---|

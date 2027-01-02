@@ -47,7 +47,7 @@ Santali has taken many words from Hindi, Bihari, Bengali and Oriya. 1,783 of Cam
 - Without a link are words that may as well be native (*kaḍa* ‘buffalo’, *gaḍa* ‘pit’), sound imitations, compounds, and words that fit two entries equally well.
 - Also without a link are loans that Turner does not have, among them all from Persian, Arabic and English.
 
-712 more words took over the origin that the same word has in the last volume of Bodding's dictionary (1936), 651 of them as loans, some of these from Persian, Arabic and English. Claude compared the 854 pairs (`../shared_origins_2027/words.csv`).
+714 more words took over the origin that the same word has in the last volume of Bodding's dictionary (1936), 651 of them as loans, some of these from Persian, Arabic and English. Claude compared the 854 pairs (`../shared_origins_2027/words.csv`).
 
 ## The text
 

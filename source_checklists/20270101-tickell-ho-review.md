@@ -23,11 +23,11 @@ and its rows.
 | rows | |
 |---|---:|
 | linked to a Munda etymon of Stampe, Pinnow, Rau or `data/reconstructions/` | 373 |
-| borrowed from a CDIAL headword | 108 |
+| borrowed from a CDIAL headword | 107 |
 | borrowed from a source word that CDIAL lacks | 10 |
 | other spellings of another row | 30 |
 | made of other words of the vocabulary | 205 |
-| without a link | 393 |
+| without a link | 394 |
 
 ## Decisions to review
 

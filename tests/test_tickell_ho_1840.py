@@ -92,7 +92,7 @@ def test_relations_between_the_words():
 
 def test_links_lead_to_munda_etyma_to_turner_and_to_source_words():
     assert Counter((link["Kind"], link["Status"]) for link in links().values()) == {
-        ("reflex", "accepted"): 362, ("reflex", "uncertain"): 11, ("borrowed", "accepted"): 108, ("borrowed", "uncertain"): 10}
+        ("reflex", "accepted"): 362, ("reflex", "uncertain"): 11, ("borrowed", "accepted"): 107, ("borrowed", "uncertain"): 10}
     # A word has one parent: a linked word is no variant and names no parts.
     assert not [key for key in links() if any(words()[key][i] for i in (ETYMON, VARIANT, LOAN, PARTS))]
     assert {link["Rank"] for link in links().values()} == {"1"}
@@ -112,7 +112,7 @@ def test_links_lead_to_munda_etyma_to_turner_and_to_source_words():
                                             else "The source gives no origin; "), link
         else:
             assert link["Notes"].startswith(("An Indo-Aryan word without an entry in Turner; ", "A word of foreign origin "))
-    assert sum(link["Source"].startswith("CDIAL[") for link in links().values()) == 108
+    assert sum(link["Source"].startswith("CDIAL[") for link in links().values()) == 107
 
 
 def test_all_words_that_tickell_marks_as_oriya_have_a_source_word():

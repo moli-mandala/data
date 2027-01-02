@@ -156,8 +156,8 @@ def test_parts_that_bodding_does_not_name_cite_the_version_of_claude():
 def test_origins_say_on_what_they_rest():
     first = {key: lines[0] for key, lines in links().items()}
     assert Counter((link["Kind"], link["Status"]) for link in first.values()) == {
-        ("borrowed", "accepted"): 1603, ("borrowed", "uncertain"): 234,
-        ("reflex", "accepted"): 317, ("reflex", "uncertain"): 14}
+        ("borrowed", "accepted"): 1604, ("borrowed", "uncertain"): 234,
+        ("reflex", "accepted"): 319, ("reflex", "uncertain"): 14}
     # A linked word has no other parent; its variants and the phrases that are made of it follow it.
     assert not [key for key in first if any(words()[key][i] for i in (1, 8, 11, 12, 13))]
     # suṅgạ 'sting, awn' may be Munda, but Bodding names Bengali shuṅga.
@@ -175,7 +175,7 @@ def test_origins_say_on_what_they_rest():
     # Bodding names himself.
     himself = Counter(re.match(r"munda_etyma_1985: |Bodding names |Bodding says that it is English; ", link["Notes"])[0]
                       for link in first.values() if not VERSION.search(link["Source"]))
-    assert himself == {"munda_etyma_1985: ": 177, "Bodding names ": 215, "Bodding says that it is English; ": 36}
+    assert himself == {"munda_etyma_1985: ": 177, "Bodding names ": 209, "Bodding says that it is English; ": 36}
 
 
 def test_examples_of_origins():

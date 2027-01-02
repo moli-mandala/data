@@ -50,21 +50,21 @@ The text layer of the scan has good English but no accents in the Santali words.
 
 ## Origins
 
-Bodding says something on the origin of 1,932 words, and for 1,230 of these he names a source word in another language. 2,168 words have a link of their own in `../../etymologies/20270102-bodding-santal-5.csv`, and 753 other forms and 787 phrases follow one of them.
+Bodding says something on the origin of 1,932 words, and for 1,230 of these he names a source word in another language. 2,171 words have a link of their own in `../../etymologies/20270102-bodding-santal-5.csv`, and 754 other forms and 792 phrases follow one of them.
 
 | Words | The link leads to |
 |---:|---|
-| 331 | a Munda etymon of Stampe, Pinnow, Munda 1968 or Rau |
-| 1,302 | 663 entries of Turner's *Comparative Dictionary of the Indo-Aryan Languages*, or sections of one |
-| 485 | a source word that Turner does not have: 322 in Hindi, most of them of Persian or Arabic origin, 75 in Bengali, 36 in Odia, and others |
+| 333 | a Munda etymon of Stampe, Pinnow, Munda 1968 or Rau |
+| 1,303 | 665 entries of Turner's *Comparative Dictionary of the Indo-Aryan Languages*, or sections of one |
+| 474 | a source word that Turner does not have: 316 in Hindi, most of them of Persian or Arabic origin, 74 in Bengali, 34 in Odia, and others |
 | 47 | an English word. Eleven that Jambu did not have are in `../../../params/20270102-bodding-loan-donors.csv` |
-| 3 | one of Jambu's own cognate sets |
+| 14 | one of Jambu's own cognate sets |
 
 - **Bodding's own word comes first.** Where he names a source word, the link leads to it, or to the entry of Turner that has it. The note says whether he names the word or only compares it. In two cases another entry fits better, and the note says so.
-- **Equal words have one origin.** The same word in Jambu's other lists of Santali, Mundari and Ho leads to the same entry. 712 words of Campbell's dictionary that had no origin got that of Bodding's word (`../shared_origins_2027`).
+- **Equal words have one origin.** The same word in Jambu's other lists of Santali, Mundari and Ho leads to the same entry. 714 words of Campbell's dictionary that had no origin got that of Bodding's word (`../shared_origins_2027`).
 - **The source of a link** is the page of this book where Bodding names the source word himself, and the cognate set where that cites the word. Where Claude looked the word up in Turner or another dictionary, that work and `claude-opus-5-6` stand there too.
 - **Uncertain** are 234 loans and 14 Munda words. For *suṅgạ* ‘sting, awn’ Bodding names Bengali *shuṅga*, while Munda 1968 has it as Proto-Kherwarian, so it has both origins.
-- **Without an origin** are 2,849 words. Many imitate a sound or a manner of moving, and some are named after a call, such as the birds *sugi cẹ̃ṛẹ̃* and *toyo họḍgọr potam*. Others look borrowed, but no source word was found.
+- **Without an origin** are 2,846 words. Many imitate a sound or a manner of moving, and some are named after a call, such as the birds *sugi cẹ̃ṛẹ̃* and *toyo họḍgọr potam*. Others look borrowed, but no source word was found.
 
 ## The text
 

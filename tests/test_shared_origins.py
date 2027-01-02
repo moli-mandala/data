@@ -52,9 +52,9 @@ def origins(word, seen=()):
 
 
 def test_each_word_has_one_decision_and_the_link_it_names():
-    assert len(words()) == len({row["Form_ID"] for row in words()}) == 2151 + 854
+    assert len(words()) == len({row["Form_ID"] for row in words()}) == 2151 + 857
     assert Counter(re.sub(r":.*", "", row["Decision"]) for row in words()) == {
-        "taken over": 1586 + 712, "left out": 516 + 142, "linked by hand": 38, "corrected": 11}
+        "taken over": 1586 + 714, "left out": 516 + 143, "linked by hand": 38, "corrected": 11}
     for row in words():
         if row["Decision"].startswith("left out"):
             assert row["Decision"].startswith("left out: ") and not row["Origin"]
@@ -92,11 +92,11 @@ def test_notes_of_loans_name_the_word_and_its_source_word():
 def test_campbells_words_have_the_origin_of_boddings():
     """Campbell's Santali dictionary (1899) and the last volume of Bodding's (1936) were compared after the other lists."""
     pairs = [row for row in words() if (row["Source"], row["Other_Source"]) == ("CSED", "BSDV5")]
-    assert pairs == words()[2151:] and len(pairs) == 854
+    assert pairs == words()[2151:] and len(pairs) == 857
     links = {row["Form_ID"]: first_links()[row["Form_ID"]] for row in pairs}
-    assert Counter(len(found) for found in links.values()) == {1: 712, 0: 142}
+    assert Counter(len(found) for found in links.values()) == {1: 714, 0: 143}
     assert Counter((link["Kind"], link["Status"]) for found in links.values() for link in found) == {
-        ("borrowed", "accepted"): 515, ("borrowed", "uncertain"): 136, ("reflex", "accepted"): 49, ("reflex", "uncertain"): 12}
+        ("borrowed", "accepted"): 515, ("borrowed", "uncertain"): 136, ("reflex", "accepted"): 51, ("reflex", "uncertain"): 12}
     for row in pairs:
         for link in links[row["Form_ID"]]:
             if row["Word"] == "roco":  # Rau cites Bodding's word, so its link stands in the source file
