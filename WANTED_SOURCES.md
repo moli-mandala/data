@@ -404,7 +404,8 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Assamese:** Barua, Hemchandra. 1900. *Hema Kosha, or An Etymological Dictionary of the Assamese Language*. Ed. P. R. T. Gurdon
   and Hemchandra Gosain. Some 22,000 words, with their origins. [Scan](https://archive.org/details/in.ernet.dli.2015.351764), out of
-  copyright; its machine-read text is useless, so the pages have to be read anew. *Candrakanta*, which is in, came later.
+  copyright; its machine-read text has the Assamese well enough to start from, but not the English. *Candrakanta*, which is in, is
+  later.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages

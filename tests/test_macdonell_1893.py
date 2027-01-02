@@ -1029,9 +1029,12 @@ def compiled():
     """The nodes of this source in cldf/ and the edges that start there."""
     if is_pointer(ROOT / "cldf/forms.csv") or is_pointer(REGISTRY):
         pytest.skip("the large tables are not there")
+    # a record of data/other/params that a word leads to has a name there and a permanent ID in the tables
+    records = {line["Parameter_ID"] for line in BY_KEY.values() if line["Parameter_ID"] and not line["Parameter_ID"][0].isdigit()}
     with opened(REGISTRY) as handle:
-        idents = {line["Source_Key"]: line["Form_ID"] for line in csv.DictReader(handle)
-                  if line["Source_Key"].startswith("macdonell:") and line["Status"] == "active"}
+        active = {line["Source_Key"] or line["Legacy_ID"]: line["Form_ID"] for line in csv.DictReader(handle)
+                  if line["Status"] == "active" and (line["Source_Key"].startswith("macdonell:") or not line["Source_Key"] and line["Legacy_ID"] in records)}
+    idents = {key: form_id for key, form_id in active.items() if key not in records}
     if not idents:
         pytest.skip("cldf/ was built before this source was added")
     wanted = set(idents.values())
@@ -1042,11 +1045,11 @@ def compiled():
         for edge in csv.DictReader(handle):
             if edge["Child_ID"] in nodes:
                 edges.setdefault(edge["Child_ID"], set()).add((edge["Kind"], edge["Parent_ID"]))
-    return nodes, idents, edges
+    return nodes, idents, edges, {name: active[name] for name in records}
 
 
 def test_every_row_survives_the_build(compiled):
-    nodes, idents, _ = compiled
+    nodes, idents, _, _ = compiled
     assert set(idents) == set(BY_KEY) and set(idents.values()) == set(nodes)
     for name, line in BY_KEY.items():
         node = nodes[idents[name]]
@@ -1056,13 +1059,13 @@ def test_every_row_survives_the_build(compiled):
 
 
 def test_every_link_survives_the_build(compiled):
-    _, idents, edges = compiled
+    _, idents, edges, records = compiled
     roots = {line["Form_ID"]: line["Etymon_ID"] for line in ROOTS}
     for name, line in BY_KEY.items():
         main = line["Variant_Of_Key"]
         expected = {("variant", main.removeprefix("id:") if main.startswith("id:") else idents[main])} if main else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", part.removeprefix("id:") if part.startswith("id:") else idents[part]) for part in parents(line)}
-        expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
+        expected |= {("reflex", records.get(line["Parameter_ID"], line["Parameter_ID"]))} if line["Parameter_ID"] else set()
         expected |= {("variant", roots[idents[name]])} if idents[name] in roots else set()
         expected |= own_set_links(idents[name])
         assert edges.get(idents[name], set()) == expected, name
