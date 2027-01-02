@@ -125,7 +125,9 @@ def own_set_links(form_id):
 
 @lru_cache(maxsize=1)
 def _with_own_origin():
-    return {row["Form_ID"] for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
+    """Word -> whether the file with its origin has changed since the last build."""
+    later = set(changed_since_build())
+    return {row["Form_ID"]: row.path in later for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
 
 
 @lru_cache(maxsize=1)
@@ -149,10 +151,16 @@ def home(entry):
 def as_built(form_id, links):
     """The (kind, parent) pairs of a word in the tables, where its source gives it ``links``.
 
-    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry."""
+    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry.
+    Where Jambu only drops a second origin of the source, that one is in the tables until the next build."""
+    own = own_set_links(form_id)
     if form_id in _with_own_origin():
-        links = {link for link in links if link[0] not in ORIGIN}
-    return {(kind, home(parent)) for kind, parent in {*links, *own_set_links(form_id)}}
+        dropped = {link for link in links if link[0] in ORIGIN} - own
+        if _with_own_origin()[form_id] and dropped & {(row["Kind"], row["Parent_ID"]) for row in links_of(form_id)}:
+            own = set()
+        else:
+            links = {link for link in links if link[0] not in ORIGIN}
+    return {(kind, home(parent)) for kind, parent in {*links, *own}}
 
 
 @lru_cache(maxsize=1)
