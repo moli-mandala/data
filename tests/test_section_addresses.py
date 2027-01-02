@@ -3,6 +3,7 @@
 import csv
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import pytest
@@ -156,13 +157,20 @@ def test_every_section_that_a_source_names_is_in_the_file():
     assert not unknown
 
 
-def test_the_tables_have_exactly_the_sections_of_the_file():
-    if awaits_rebuild("The sections of Turner's entries", NEW):
-        return
+@lru_cache(maxsize=1)
+def built_sections():
+    """Address -> form of each section that the tables have."""
     with open(ROOT / "cldf/forms.csv", encoding="utf-8", newline="") as handle:
-        found = {row["ID"]: row["Form"] for row in csv.DictReader(handle)
-                 if row["Language_ID"] == "Indo-Aryan" and re.fullmatch(r"\d+[a-z]?-\d+x?", row["ID"]) and not row["Redirect"]}
+        return {row["ID"]: row["Form"] for row in csv.DictReader(handle)
+                if row["Language_ID"] == "Indo-Aryan" and re.fullmatch(r"\d+[a-z]?-\d+x?", row["ID"]) and not row["Redirect"]}
+
+
+def test_the_tables_have_exactly_the_sections_of_the_file():
+    found = built_sections()
+    if awaits_rebuild("The sections of Turner's entries", NEW, found):
+        return
     made = {row["Address"]: row["Section"] for row in read(FILE) if not row["Leads_To"]}
     assert found.keys() == made.keys()
     # The headword of a suffix is formed from the entry: kaṭu with -kk- is *kaṭukk-.
-    assert all(spelling(made[address].split(" #")[0]) == spelling(form) for address, form in found.items() if not made[address].startswith("-"))
+    assert not {address: form for address, form in found.items()
+                if not made[address].startswith("-") and spelling(made[address].split(" #")[0]) != spelling(form)}

@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import turner_sections  # noqa: E402
 from compiled import _with_own_origin, awaits_rebuild  # noqa: E402
-from test_section_addresses import NEW  # noqa: E402
+from test_section_addresses import NEW, built_sections  # noqa: E402
 from turner_sections import FIELDS, TABLE, apply_to_build, moves, read_choices  # noqa: E402
 
 
@@ -139,7 +139,7 @@ def tables():
 
 
 def test_no_word_is_left_under_the_wrong_section():
-    if awaits_rebuild("The words of Turner's sections", NEW):
+    if awaits_rebuild("The words of Turner's sections", NEW, built_sections()):
         return
     forms, edges = tables()
     chosen = read_choices(ROOT)

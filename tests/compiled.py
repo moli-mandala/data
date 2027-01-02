@@ -183,16 +183,17 @@ def retired_words():
     return ids - {None}
 
 
-def awaits_rebuild(name, new_keys):
+def awaits_rebuild(name, new_keys, known=None):
     """Whether the tables are still those from before a source was replaced by a new version.
 
     ``new_keys`` are entry keys, or names of entries, that only the new version has. As long as none of them is registered,
     the tables hold the old version, and a comparison with the new one says nothing; the test reports
     it in pytest's warnings summary and checks the rest. The next rebuild ends this for good.
+    ``known`` is what the tables have, where the registry of words does not tell it: a section of an entry goes by its address.
     """
     new_keys = set(new_keys)
     assert new_keys, name
-    if new_keys & form_ids().keys():
+    if new_keys & (form_ids().keys() if known is None else set(known)):
         return False
     warnings.warn(f"{name}: the tables wait for a rebuild, so its words were not compared with them",
                   NotCheckedHere, stacklevel=2)
