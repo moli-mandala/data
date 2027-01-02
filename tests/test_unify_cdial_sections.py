@@ -129,6 +129,7 @@ def test_compiled_generic_derivatives_are_flattened_and_explicit_morphemes_are_n
         by_id[rank1[row["ID"]]["Parent_ID"]]["Language_ID"]
         for row in generic
         if row["Language_ID"] not in nuristani
+        and not row["Redirect"]  # Jambu joined it with the word's other row, which has the links
     }
     assert parent_languages == {"Indo-Aryan"}
 

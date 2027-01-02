@@ -310,15 +310,15 @@ def assert_linked_only_by_curation(forms, own=None):
     linked = set()
     for row in forms:
         links = _links().get(row["ID"], [])
-        kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
-        curated = curated_links(row["ID"])
+        kinds = {(home(link["Parent_ID"]), link["Kind"]) for link in links}
+        curated = {(home(parent), kind): (row["ID"], parent, kind) for parent, kind in curated_links(row["ID"])}
         if row["ID"] in joined:                                         # its curated link is that of the other word now
             continue
-        missing = {(row["ID"], *link) for link in curated - kinds}
+        missing = {curated[link] for link in curated.keys() - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
-        for parent, kind in kinds - curated:                            # a corrected link stays there as long
+        for parent, kind in kinds - curated.keys():                     # a corrected link stays there as long
             assert missing or kind == "variant" and parent in own, (row["ID"], parent, kind)
         assert (row["Status"] == "unlinked") == (not links), (row["ID"], row["Status"], links)
-        if curated & kinds:
+        if curated.keys() & kinds:
             linked.add(row["ID"])
     return linked

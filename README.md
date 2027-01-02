@@ -538,7 +538,7 @@ The changes are in five places, each with its reason and the version of Claude t
   printed under two entries. Each row leads one address to another one. `editorial_changes.py` moves what hangs on it
   when everything else is linked. The address that goes stays in `cldf/forms.csv` with a `Redirect`. A row without `Into`
   gives an entry another meaning. In the same month Claude read all 2,782 pairs of words that are spelled alike under two
-  entries of Turner: 1,824 more words have one home since then, 48 doubtful ones still stand twice, and the other pairs are
+  entries of Turner: 1,857 more words have one home since then, 14 doubtful ones still stand twice, and the other pairs are
   two words or a compound. `Reason` says why the other entry of a word comes second, and the site shows it there.
 - `data/cognate-sets/moved-words.csv` has the words that move to another entry. It counts before the links that their
   sources give, whose files stay as they are. An origin of the source that stays possible has a second row there.
