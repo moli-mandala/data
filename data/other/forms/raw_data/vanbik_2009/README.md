@@ -49,7 +49,7 @@ Left out are the 136 headings without a number, which only point to another set,
 - `proto-forms.csv`: every form of the headings. `Relation` is the sign before it, `,` between the stems of a verb and `⪤` between allofams. Thirteen headings leave out what two forms share (*ʔaar-θii ⪤ *-sii*); `read_book.py` writes them out, and the entry says so.
 - `words.csv`: one row for each form of a word. `Printed` has the form as the book gives it, with `{…}` around what it prints in bold. `Cognate_Part` is that part, the one that continues the proto-form in a compound. `Completed` marks 26 second stems that the book shortens (*nìŋ-zak-I, -zaʔ-II*).
 - `tones.csv`: the tables of chapter 6. `Number_There` and `Label_There` are what the chapter itself prints. Some of its numbers belong to another set (123 for 125, 416 for 417), and then the label decides.
-- `corrections.csv`: 48 places where the punctuation that separates form, meaning and language is broken.
+- `corrections.csv`: 48 places where the punctuation that separates form, meaning and language is broken, and one where the bold print leaves out a letter.
 - `edits.csv`: 150 words whose meaning, word class or note is not taken over as printed: misprints (“onself”), word classes in the meaning, and remarks, which are put in other words.
 - `other-readings.csv`: 32 sets where § 4.9, chapter 5, chapter 6 or the index has another form than the set itself.
 - `sample-review.csv`: the sample that was compared with the book.
@@ -84,5 +84,6 @@ Tones are ´ high, ^ falling, ` low and ˇ rising. Mara has a mid tone too, whic
 - The headings were compared with § 4.9, chapter 5, chapter 6 and the index, and each difference was looked up on the page. What is left are slips of the book. The STEDT database quotes 1,352 of the 1,358 headings, and 1,342 of them are the same letter by letter; the other ten differ in punctuation or are slips there (*ru(u)y* for *ruuy*, *lian-II* twice).
 - The accents of 1,500 words were compared with the tones that chapter 6 gives for them. 1,445 agree. Most of the rest are effects of spelling, and 17 are real differences between the two chapters.
 - A random sample of 40 sets with 283 rows (`random.Random("vanbik-2027-01-01")`) was compared with pictures of the pages on 1 January 2027, and with it the tone tables of pp. 472, 488, 499 and 512. No form, meaning, tone or language was wrong.
+- The 448 cognate parts were compared with their words. 129 of them begin or end inside a written word, as in Khumi, and one of these was a slip of the book (no. 1112).
 
 Read and checked by Claude Opus 5.6 for Aryaman Arora.
