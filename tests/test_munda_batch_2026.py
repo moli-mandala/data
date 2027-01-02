@@ -120,7 +120,8 @@ def linked_later():
 
 def links_of(stem):
     """A source's link file, without the words that were linked later."""
-    return [link for link in table(f"data/other/forms/etymologies/{stem}.csv") if link["Form_ID"] not in linked_later()]
+    links = compiled.without_version(table(f"data/other/forms/etymologies/{stem}.csv"))
+    return [link for link in links if link["Form_ID"] not in linked_later()]
 
 
 @cache
@@ -619,7 +620,7 @@ def test_examples_of_loans_in_the_other_lists():
     note = {}
     for stem in LOANS:
         note |= {link["Form_ID"]: (link["Etymon_ID"], link["Notes"])
-                 for link in table(f"data/other/forms/etymologies/{stem}.csv") if link["Kind"] == "borrowed"}
+                 for link in compiled.without_version(table(f"data/other/forms/etymologies/{stem}.csv")) if link["Kind"] == "borrowed"}
     ids = compiled.form_ids()
     # Santali sutəm 'thread' < sūtram, disom 'country' < dēśam, parwa 'pigeon' < pārāvata, Kharia kubi 'cauliflower' < gobhī
     assert [note[ids[key]][0] for key in (
@@ -636,7 +637,7 @@ def test_keri_mango_may_come_from_munda():
     words = {}
     for stem in ("20230521-rajasthani", "20260828-sil-bareli-pauri", "20260828-sil-nimadi", "20260828-sil-malvi",
                  "20260829-sil-noira", "20260911-nirmaan-mewari", "20261231-callewaert-bhakti"):
-        links = table(f"data/other/forms/etymologies/{stem}.csv")
+        links = compiled.without_version(table(f"data/other/forms/etymologies/{stem}.csv"))
         assert not [link for link in links if "*kehari > kerī" in link["Notes"]]
         found = {link["Form_ID"] for link in links if link["Etymon_ID"] == UNRIPE_MANGO}
         words |= {word: [link for link in links if link["Form_ID"] == word] for word in found}
@@ -645,7 +646,7 @@ def test_keri_mango_may_come_from_munda():
         assert [first[name] for name in ("Kind", "Rank", "Status", "Source")] == ["borrowed", "1", "uncertain", "rau"]
         assert [second[name] for name in ("Etymon_ID", "Kind", "Rank", "Status")] == ["2805", "reflex", "2", "accepted"]
     # The Munda words of the same sound and meaning that Rau does not name are linked to his set.
-    munda = [link for path in (FORMS / "etymologies").glob("*.csv") for link in table(path.relative_to(ROOT))
+    munda = [link for path in (FORMS / "etymologies").glob("*.csv") for link in compiled.without_version(table(path.relative_to(ROOT)))
              if link["Etymon_ID"] == UNRIPE_MANGO and link["Notes"].startswith("Same sound and meaning")]
     assert len(munda) == 4 and {(link["Kind"], link["Source"]) for link in munda} == {
-        ("reflex", "jambu2026munda;claude-opus-5-6")}
+        ("reflex", "jambu2026munda")}

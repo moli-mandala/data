@@ -132,7 +132,7 @@ def test_links_have_one_parent_and_a_place_in_a_source():
     for stem, row in links():
         assert children[row["Form_ID"]] == 1, (stem, row)
         assert (row["Kind"], row["Rank"], row["Status"]) == ("reflex", "1", "accepted")
-        assert row["Source"].split("[")[0] in keys
+        assert {part.split("[")[0] for part in row["Source"].split(";")} <= keys
         assert row["Etymon_ID"], (stem, row)
     assert len(links()) > 13_000
 

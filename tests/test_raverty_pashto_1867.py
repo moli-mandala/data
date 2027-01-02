@@ -13,7 +13,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links
+from compiled import own_set_links, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -49,7 +49,7 @@ RAW = read(FORMS, header=False)
 ROWS = [dict(zip(import_source.FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEM}.csv")
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 AUDIT = read(PKG / "audit.csv.gz")
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{i}", set()) for i, key in enumerate(BY_KEY)}
