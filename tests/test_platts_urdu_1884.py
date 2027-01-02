@@ -130,14 +130,15 @@ def made():
 ADDED_LATER = re.compile(r"(?:perhaps )?\S.*?(?: < |, derived from )")
 
 
-def own_links(name):
-    """(parent, kind) of the older words that a row hangs on, best first."""
+def own_links(name, later=False):
+    """(parent, kind) of the older words that a row hangs on, best first. Links added after the import count only with ``later``."""
     line = BY_KEY[name]
     if line["Parameter_ID"]:
         return [(line["Parameter_ID"], "reflex")]
     if line["Borrowed_From_Key"]:
         return [(line["Borrowed_From_Key"].removeprefix("id:"), "borrowed")]
-    return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], []) if not ADDED_LATER.match(found["Notes"])]
+    return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], [])
+            if later or not ADDED_LATER.match(found["Notes"])]
 
 
 def at_home(links):
@@ -1324,6 +1325,6 @@ def test_every_link_survives_the_build(compiled):
         parts, found = parents(line), edges[idents[name]]
         relation = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else {
             ("derived" if len(parts) == 1 else "component", idents[part]) for part in parts}
-        older = as_built(idents[name], {(kind, parent) for parent, kind in own_links(name)})
+        older = as_built(idents[name], {(kind, parent) for parent, kind in own_links(name, later=True)})
         # a link that somebody has added to the sidecar since comes into the tables with the next build
         assert found == relation | older or found == relation and name not in linked_here or relation and found == older, name
