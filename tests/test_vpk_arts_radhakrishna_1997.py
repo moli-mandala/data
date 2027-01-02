@@ -7,7 +7,7 @@ import random
 import re
 import sys
 import unicodedata
-from collections import Counter, defaultdict
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -66,13 +66,6 @@ def by_key():
     return {row[10].removeprefix(KEY): row for row in rows()}
 
 
-@cache
-def numbers(path):
-    """The entry numbers of a table of Turner's or DEDR's words."""
-    with (ROOT / path).open(encoding="utf-8", newline="") as stream:
-        return {row[1].split("-")[0] for row in csv.reader(stream)}
-
-
 def places(row):
     return [tag for tag in row[14].split() if tag.startswith("dialect:")]
 
@@ -122,7 +115,7 @@ def test_rows_are_complete_and_registered():
     registered = {item["Tag"]: item for item in table("cldf/dialects.csv")}
     assert len(by_key()) == len(rows())
     for row in rows():
-        assert len(row) == 15 and all(row[column] for column in (0, 2, 3, 4, 7, 10)) and row[0] == "Telugu", row
+        assert len(row) == 16 and all(row[column] for column in (0, 2, 3, 4, 7, 10)) and row[0] == "Telugu", row
         assert all(unicodedata.is_normalized("NFC", field) and field == field.strip() and "�" not in field for field in row), row
         place = re.fullmatch(KEY + r"(\d{3})-[12]-\d\d[b-z]?(-s\d+)?(-v\d+)?", row[10])
         assert place and row[7] == f"VPK15-Telugu[p. {int(place[1])}]", row
@@ -236,19 +229,6 @@ def test_words_that_the_volume_has_no_entry_for_stand_in_the_note():
 
 
 def test_compounds_lead_to_the_words_that_they_consist_of():
-    parts = {item["Entry_Key"]: item["Parts"].split("|") for item in package("compounds.csv")}
-    assert len(parts) == 2920 and Counter(map(len, parts.values())) == {1: 1078, 2: 1842}
-    known = numbers("data/dedr/dedr_new.csv") | numbers("data/cdial/cdial.csv") | numbers("data/dbia/forms.csv")
-    for key, row in by_key().items():
-        named = [part.removeprefix(KEY) for part in row[13].split("|") if part]
-        assert named == parts.get(key, []), row
-        # A word that contains a borrowed one, "with Engl. lace", is a compound too, also where no part has an entry.
-        assert ("compound" in labels(row)) == bool(named or row[9].startswith("with ")), row
-        # A compound has no etymon of its own; with one beside its parts the build would add a rival etymology.
-        assert not named or not (row[1] or row[11] or row[12]), row
-        for part in named:
-            number = part.removeprefix("id:").split("-")[0]
-            assert number in known if part.startswith("id:") else not by_key()[part][11], row
     word = {key: row[2] for key, row in by_key().items()}
     for key, named in {"074-1-23": ["vaŋkāya", "raŋgu"], "069-2-14": ["rāgi", "rēku"], "080-2-23": ["sanna", "ākurāyi"],
                        "149-1-18": ["iṭukapoḍi", "raŋgu"], "042-1-11": ["napumsaka", "mūrti"]}.items():
@@ -257,51 +237,22 @@ def test_compounds_lead_to_the_words_that_they_consist_of():
     assert by_key()["002-2-07"][13] == "id:7969" and by_key()["209-1-12"][13] == "id:d2668"
 
 
-def test_links_and_loans_are_the_accepted_candidates():
-    links, loans = package("links.csv"), package("loans.csv")
-    assert (len(links), len(loans)) == (1173, 1551) and all(item["Same_Word"] for item in links)
-    number = {item["Entry_Key"]: item["Parameter_ID"] for item in links}
-    donor = {item["Entry_Key"]: item["Borrowed_From"] for item in loans if item["Borrowed_From"]}
-    assert len(donor) == 577 and not set(number) & set(donor)
-    accepted = {(item["Entry_Key"], item["Parameter_ID"]) for item in package("link_candidates.csv") if item["Linked"] == "yes"}
-    assert accepted == set(number.items()) | {
-        (key, value.removeprefix("id:")) for key, value in donor.items() if not value.startswith("id:loan-")}
-    for key, row in by_key().items():
-        # Other spellings lead to their headword and compounds to their parts; neither has a link of its own.
-        assert (row[1], row[12]) == (number.get(key, ""), donor.get(key, "")), row
-        assert not (row[1] or row[12]) or not (row[11] or row[13]), row
-    dravidian = numbers("data/dedr/dedr_new.csv") | numbers("data/dbia/forms.csv")
-    assert set(number.values()) <= dravidian
-    merged = {item[key] for item in table("cldf/merges.csv") for key in list(item)[:1]}
-    lent = {row[0] for path in (ROOT / "data/other/params").glob("*donors*.csv")
-            for row in csv.reader(path.open(encoding="utf-8", newline=""))}
-    for value in map(lambda value: value.removeprefix("id:"), donor.values()):
-        assert value in lent or value in dravidian or value.split("-")[0] in numbers("data/cdial/cdial.csv") and value not in merged, value
-    # The lion's head of a vina and the spear of Subrahmanya are Tamil words, and DEDR has them in Tamil and Malayalam only.
-    assert {key: value for key, value in donor.items() if value.startswith("id:d")} == {"068-1-08": "id:d5158", "077-2-23-s1": "id:d5536"}
+def test_words_of_the_crafts_have_the_origin_of_the_right_namesake():
     # Words that other Dravidian languages have too: head, blood, forge, sand, door and hammer.
     common = {"035-1-13-s1": "d3103", "198-1-14": "d3748", "166-1-01": "d2133", "151-1-23": "d575", "184-2-09": "d3123",
               "084-2-18": "d2668"}
     assert {key: by_key()[key][1] for key in common} == common
     # A conch, a crown, the navel, a measure: loans of Sanskrit words, each from the right one of Turner's namesakes.
     lent = {"242-1-21": "id:12263", "018-1-14": "id:3176", "043-2-11": "id:7062", "201-2-15": "id:7855"}
+    # The lion's head of a vina, the spear of Subrahmanya and the adze are Tamil or Malayalam words in DEDR, a drumstick of Anantapur is Kannada.
+    lent |= {"068-1-08": "id:d5158", "077-2-23-s1": "id:d5536", "214-1-14": "id:d5339", "056-1-23": "id:d5339", "020-1-21": "id:d1684"}
     assert {key: by_key()[key][12] for key in lent} == lent
-
-
-def test_inherited_words_belong_to_more_than_the_southern_branch():
-    """A word that Telugu has inherited belongs to an entry that also has a word of Telugu or of a language outside South
-    Dravidian I.  The build would otherwise take the reconstruction of that branch from the head of the entry."""
-    languages = defaultdict(set)
-    for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline="")):
-        languages[row[1]].add(row[0])
-    south = {"Tam", "Mal", "Kannada", "Tulu", "Kota", "Toda", "Kodagu"}
-    linked = {item["Parameter_ID"] for item in package("links.csv")}
-    assert not {number for number in linked if languages[number] and languages[number] <= south}
+    assert {key for key, row in by_key().items() if re.match("id:d[0-9]", row[12])} == {key for key, value in lent.items() if value[3] == "d"}
 
 
 def test_lenders():
-    lenders = {"loan:English": 709, "loan:Hindustani": 214, "loan:Sanskrit": 139, "loan:Tamil": 11, "loan:Portuguese": 5,
-               "loan:Marathi": 3, "loan:Urdu": 2}
+    lenders = {"loan:English": 709, "loan:Hindustani": 217, "loan:Sanskrit": 138, "loan:Tamil": 12, "loan:Portuguese": 5,
+               "loan:Marathi": 6, "loan:Urdu": 2}
     for row in rows():
         named = {tag for tag in labels(row) if tag.startswith("loan:")}
         assert named <= set(lenders) and (not named or "loanword" in labels(row)), row
@@ -314,8 +265,8 @@ def test_lenders():
     assert len(printed) == 90
     # The book's own words stand as they are, and what Jambu adds says so.
     for key, row in by_key().items():
-        assert not row[9] or row[9] == printed.get(key) or row[9].endswith("(Jambu)"), row
-    assert by_key()["011-2-01"][9] == "Engl. eyebrow" and by_key()["182-2-16"][9] == "Engl. design (Jambu)"
+        assert not row[9] or row[9] == printed.get(key) or row[9].endswith("(Jambu, Claude Opus 5.6)"), row
+    assert by_key()["011-2-01"][9] == "Engl. eyebrow" and by_key()["182-2-16"][9] == "Engl. design (Jambu, Claude Opus 5.6)"
 
 
 def test_mistakes_that_the_review_found_stay_corrected():

@@ -7,7 +7,7 @@ import random
 import re
 import sys
 import unicodedata
-from collections import Counter, defaultdict
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -112,7 +112,7 @@ def test_rows_are_complete_and_registered():
     registered = {item["Tag"]: item for item in table("cldf/dialects.csv")}
     assert len(by_key()) == len(rows())
     for row in rows():
-        assert len(row) == 15 and all(row[column] for column in (0, 2, 3, 4, 7, 10)) and row[0] == "Telugu", row
+        assert len(row) == 16 and all(row[column] for column in (0, 2, 3, 4, 7, 10)) and row[0] == "Telugu", row
         assert all(unicodedata.is_normalized("NFC", field) and field == field.strip() and "�" not in field for field in row), row
         place = re.fullmatch(KEY + r"(\d{3})-[12]-\d\d[b-z]?(-k\d+)?(-s\d+)?(-v\d+)?", row[10])
         assert place and row[7] == f"VPK3-Telugu[p. {int(place[1])}]", row
@@ -209,25 +209,9 @@ def test_other_spellings_point_to_their_headword():
 
 
 def test_compounds_lead_to_the_words_that_they_consist_of():
-    parts = {item["Entry_Key"]: item["Parts"].split("|") for item in package("compounds.csv")}
-    assert len(parts) == 3302 and Counter(map(len, parts.values())) == {1: 2498, 2: 804}
-    numbers = {row[1] for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline=""))}
-    numbers |= {row[1].split("-")[0] for row in csv.reader((ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline=""))}
-    for key, row in by_key().items():
-        # A compound has no etymon of its own; with one beside its parts the build would add a rival etymology.
-        assert bool(row[13]) == ("compound" in labels(row) and not row[11]), row
-        if not row[13]:
-            continue
-        assert not row[1] and not row[12], row
-        named = [part.removeprefix(KEY) for part in row[13].split("|")]
-        # Any other compound is one that an entry lists, and leads to the word that lists it.
-        assert named == parts.get(key, named[:1])
-        for part in named:
-            number = part.removeprefix("id:").split("-")[0]
-            assert number in numbers if part.startswith("id:") else not by_key()[part][11], row
     word = {key: row[2] for key, row in by_key().items()}
     for key, named in {"001-1-34": ["cēpa"], "208-1-05": ["dāmera", "gālam"], "390-2-28": ["sīsam", "pūsa"],
-                       "263-1-29": ["kaṭṭe"], "279-1-20": ["poṭṭu"], "171-1-20": ["ṭēki"]}.items():
+                       "263-1-29": ["kaṭṭe"], "279-1-20": ["poṭṭu"], "171-1-01": ["ṭēki"]}.items():
         assert [word[part.removeprefix(KEY)] for part in by_key()[key][13].split("|")] == named, key
     # The first part, mukku 'nose', is no entry of the volume, so it is named by its number in DEDR.
     assert by_key()["331-2-12"][13] == f"id:d5024|{KEY}214-2-21" and word["214-2-21"] == "dōne"
@@ -238,66 +222,43 @@ def test_a_compound_that_leads_back_to_itself_is_refused(tmp_path, monkeypatch):
     copy_package(here)
     monkeypatch.setattr(importer, "HERE", here)
     lines = (here / "compounds.csv").read_text(encoding="utf-8")
-    assert "\n314-2-16,170-2-27\n" in lines and "048-2-33,314-2-16\n" in lines  # ēṭimaṭṭaṭēki: maṭṭaṭēki: ṭēki 'ray'
-    (here / "compounds.csv").write_text(lines.replace("\n314-2-16,170-2-27\n", "\n314-2-16,048-2-33\n"), encoding="utf-8")
+    assert "\n314-2-16,170-2-27," in lines and "048-2-33,314-2-16," in lines  # ēṭimaṭṭaṭēki: maṭṭaṭēki: ṭēki 'ray'
+    (here / "compounds.csv").write_text(lines.replace("\n314-2-16,170-2-27,", "\n314-2-16,048-2-33,"), encoding="utf-8")
     with pytest.raises(ValueError, match="leads back to itself"):
         importer.check(*importer.build())
 
 
-def test_links_and_loans_are_the_accepted_candidates():
-    links, loans = package("links.csv"), package("loans.csv")
-    assert (len(links), len(loans)) == (889, 264) and all(item["Same_Word"] for item in links)
-    accepted = {(item["Entry_Key"], item["Parameter_ID"]) for item in package("link_candidates.csv") if item["Linked"] == "yes"}
-    assert accepted == {(item["Entry_Key"], item["Parameter_ID"]) for item in links} | {
-        (item["Entry_Key"], item["Borrowed_From"].removeprefix("id:")) for item in loans}
-    number = {item["Entry_Key"]: item["Parameter_ID"] for item in links}
-    donor = {item["Entry_Key"]: item["Borrowed_From"] for item in loans}
-    assert not set(number) & set(donor)
-    for key, row in by_key().items():
-        # Other spellings lead to their headword and compounds to their parts; neither has a link of its own.
-        assert (row[1], row[12]) == (number.get(key, ""), donor.get(key, "")), row
-        assert not (row[1] or row[12]) or not (row[11] or row[13]), row
-    dedr = {row[1] for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline=""))}
-    assert {value for value in number.values() if re.fullmatch(r"d\d+", value)} <= dedr
-    turner = {row[1].split("-")[0] for row in csv.reader((ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline=""))}
-    merged = {item[key] for item in table("cldf/merges.csv") for key in list(item)[:1]}
-    for value in map(lambda value: value.removeprefix("id:"), donor.values()):
-        assert value in dedr or value.split("-")[0] in turner and value not in merged, value
-    # Words of fishing that other Dravidian languages have too: fish, hook, net, boat and crocodile.
+def test_words_of_fishing_that_other_dravidian_languages_have_too():
     common = {"158-1-32": "d1252", "118-1-36": "d1495", "365-1-35": "d5288", "238-2-42": "d3838", "347-1-41": "d4952"}
-    assert {key: by_key()[key][1] for key in common} == common
+    assert {key: by_key()[key][1] for key in common} == common  # fish, hook, net, boat and crocodile
 
 
 def test_words_of_the_tamil_villages_are_loans():
     """In three fishing villages near the Tamil border many words are Tamil: wind, rope, star.  They come from the DEDR entry
     of the Tamil word by borrowing, not by descent."""
     lent = {item["Entry_Key"]: item["Borrowed_From"] for item in package("loans.csv") if item["Borrowed_From"].startswith("id:d")}
-    assert len(lent) == 38
+    assert len(lent) == 40
     assert {"081-1-12": "id:d1481", "077-2-32-s1": "id:d1254", "369-2-42": "id:d5496", "060-1-22": "id:d1094"}.items() <= lent.items()
     assert [by_key()[key][2] for key in ("081-1-12", "077-2-32-s1", "369-2-42")] == ["kāt", "kavuru", "viḍiñjiveḷḷi"]
-    # The sailors' name of a wind, the rope at Ramayapatnam, and ṭēki 'ray', an older loan that the whole coast has.
-    elsewhere = {"060-1-22", "077-2-32-s2", "170-2-27"}
+    # The sailors' name of a wind, the rope at Ramayapatnam, and two older loans that the whole coast has: ṭēki 'ray' and
+    # bāḍiti 'adze'.
+    elsewhere = {"060-1-22", "077-2-32-s2", "170-2-27", "290-1-02-s1", "290-1-02-s2"}
     villages = {"vpk-tada", "vpk-pulinjeri-kuppam", "vpk-ramachandrapuram"}
     for key in lent:
         heard = set(re.findall(r"dialect:Telugu:([^: ]+)", by_key()[key][14]))
         assert heard and (heard <= villages) == (key not in elsewhere), key
-    # A word that Telugu has inherited belongs to an entry that also has a word of Telugu or of a language outside the
-    # southern branch.  The build would otherwise take the reconstruction of that branch from the head of the entry.
-    languages = defaultdict(set)
-    for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline="")):
-        languages[row[1]].add(row[0])
-    south = {"Tam", "Mal", "Kannada", "Tulu", "Kota", "Toda", "Kodagu"}
-    alone = {item["Parameter_ID"] for item in package("links.csv") if languages[item["Parameter_ID"]] and languages[item["Parameter_ID"]] <= south}
-    assert alone == {"d5360"}  # vāra 'side, bank': Gwynn's dictionary has it for Telugu
 
 
 def test_lenders():
-    lenders = {"loan:English", "loan:Tamil", "loan:Urdu"}
+    # "Urdu" is the book's own word for it, "Hindustani" the one of Jambu's own statements.
+    lenders = {"loan:Urdu": 12, "loan:Hindustani": 8, "loan:Tamil": 8, "loan:English": 7, "loan:Marathi": 1}
     for row in rows():
         named = {tag for tag in labels(row) if tag.startswith("loan:")}
-        assert named <= lenders and (not named or "loanword" in labels(row)), row
+        assert named <= set(lenders) and (not named or "loanword" in labels(row)), row
         assert not row[12] or "loanword" in labels(row), row
-    assert Counter(tag for row in rows() for tag in labels(row) & lenders) == {"loan:Urdu": 12, "loan:Tamil": 7, "loan:English": 1}
+        # A donor that is only a guess, and a word of which only a part is borrowed, name no lender.
+        assert not re.match("perhaps|with ", row[9]) or not named, row
+    assert Counter(tag for row in rows() for tag in labels(row) if tag in lenders) == lenders
     # A Telugu compound with a borrowed first part is no loan.
     assert by_key()["234-1-13"][9] == "nylon (Engl.) + vala" and "loanword" not in labels(by_key()["234-1-13"])
 

@@ -26,10 +26,10 @@ The book has three parts with an alphabet each, on pp. 1–88, 115–129 and 143
 | headwords (5,697), and numbered senses with places of their own | 6,334 |
 | spellings that an entry only lists | 265 |
 | **installed** | **6,599** |
-| of these: linked to a DEDR or DBIA entry | 1,173 |
-| of these: borrowed from a word that Jambu has (489 in CDIAL, 86 in the donor tables of other sources, 2 in DEDR) | 577 |
+| of these: linked to a DEDR or DBIA entry | 1,187 |
+| of these: borrowed from a word that Jambu has (499 in CDIAL, 199 in the donor tables of other sources, 133 in other dictionaries, 5 in DEDR) | 836 |
 | of these: another spelling of a row | 275 |
-| of these: a compound that leads to its parts | 2,920 |
+| of these: a compound that leads to its parts | 3,133 |
 | of these: the donor word, or the borrowed part of a compound, named in `Etymology` | 1,114 |
 | lost headwords (16) and a word without a meaning in the source, in the audit only | 17 |
 
@@ -38,18 +38,21 @@ The book has three parts with an alphabet each, on pp. 1–88, 115–129 and 143
 - **Copyright.** As with volumes 1 and 3, the package has no Telugu definitions and no text of the pages. The
   reading of each line and the definitions are kept in the project's own folder.
 - **Compounds lead to their parts, and a part can be a number.** Nearly half of the words are compounds. This volume has
-  fewer simple words of its own than the one on fishing, so 1,190 compounds have the DEDR, DBIA or CDIAL number of a
-  part in `Derivation_Parent_Keys`, and 428 have only such numbers.
-- **Compounds with a borrowed part.** 69 words such as *tīgacemkō* 'wire spangle' (Telugu *tīga* 'wire', Hindustani *camkī*)
-  are tagged `compound` and not `loanword`. `Etymology` says “with Hind. camkī (Jambu)”. `vpk_series.py` has the rule.
+  fewer simple words of its own than the one on fishing, so 1,400 compounds have the DEDR, DBIA or CDIAL number of a
+  part, or the address of a borrowed word, in `Derivation_Parent_Keys`, and 528 have nothing else there.
+- **Compounds with a borrowed part.** 70 words such as *tīgacemkō* 'wire spangle' (Telugu *tīga* 'wire', Hindustani
+  *camkī*) are tagged `compound` and not `loanword`. `Etymology` says “with Hind. camkī (Jambu, Claude Opus 5.6)”.
+  `vpk_series.py` has the rule.
 - **Donors that Jambu lacks are named as text.** English and Hindustani words of workshops and the stage
-  (*ṭarpeṇṭayin* 'turpentine', *turra* 'feather in a crown', Hindustani *turrā*) mostly have no entry in Turner's dictionary.
-  Their donor stands in `Etymology`, marked “(Jambu)” because the book does not say it. Where the donor tables of other
-  sources have the word, the row leads to it.
-- **Links are Jambu's own.** The book names a foreign word for 90 entries and has no other etymology. All links were chosen by
-  hand. Six links and 51 donors (“perhaps”) are doubtful; the package README names the links and the least certain donors.
-- **Two Tamil words.** *yāḷi*, the lion's head of a vina, and *vēlu*, the spear of Subrahmanya, lead to their DEDR
-  entries as loans, because these entries have Tamil and Malayalam words only.
+  (*ṭarpeṇṭayin* 'turpentine', *turra* 'feather in a crown', Hindustani *turrā*) mostly have no entry in Turner's
+  dictionary. Their donor stands in `Etymology`, marked “(Jambu, Claude Opus 5.6)” because the book does not say it.
+  Where Platts's dictionary or the donor tables of other sources have the word, the row leads to it.
+- **Links are Jambu's own.** The book names a foreign word for 90 entries and has no other etymology. All links were
+  chosen by hand. Seven links and 51 donors (“perhaps”) are doubtful; the package README names the links and the least
+  certain donors.
+- **Four southern words.** *yāḷi*, the lion's head of a vina, *vēlu*, the spear of Subrahmanya, *koḍupu* 'drumstick'
+  and *bāḍiśa* 'adze' lead to their DEDR entries as loans, because these entries have words of the southern branch
+  only.
 - **Synonyms without an entry** stand in the note of the entry that names them (331 names in 298 entries). They are no
   rows of their own, because the book gives neither a meaning nor places for them.
 - **Gaps of the scan.** Pages 61 and 71 are missing and page 33 is cut, with 16 headwords. Nothing was guessed.
@@ -111,3 +114,9 @@ six are placed at the seat of their mandal or district (C).
   `sources.bib` are changed.
 - The browser database was not refreshed (gate 13).
 - Four more volumes of the series have a scan (2, 4, 6 and 12). They follow as sources of their own.
+
+## Later changes
+
+A second look on 2027-01-02 gave 495 more rows an origin and 112 a further part, and corrected 28. The figures above
+are the new ones, except those of the build. The [review of volume
+1](20261231-krishnamurti-vpk-agriculture-review.md#second-look-2027-01-02) describes it.

@@ -345,6 +345,18 @@ def _strand_gloss(value):
     return re.sub(r"[^a-z]+", " ", value.casefold()).strip()
 
 
+def _further_senses(gloss, older_gloss):
+    """The senses of an older gloss that have a word which the preferred gloss lacks.
+
+    Strand's older lexicon is stored in small letters and punctuates its glosses in another way, so that a
+    comparison of the text alone repeats nearly every sense: ``palm (of hand); palm of hand``.
+    """
+    known = set(_strand_gloss(gloss).split())
+    return "; ".join(
+        sense for sense in older_gloss.split("; ") if set(_strand_gloss(sense).split()) - known
+    )
+
+
 def format_munda_parameter(row):
     """Map Rau's Munda parameter row onto the compiled parameter schema.
 
@@ -474,6 +486,19 @@ def normalize_schmidt_stress(value):
     return re.sub(pattern, rf"\1\2\3́", value)
 
 
+def move_strand_accents(value):
+    """Put each accent of Strand behind the vowel that it belongs to, where the profile makes an acute of it.
+
+    He prints it before the vowel: as ′ in his newer lexicon, as ʹ in the older one and as ` or ´ in Khowar,
+    where the profile keeps the first and drops the second. Between two vowels it belongs to the second one
+    (``i′uz`` 'cold' is *iúz*). Only his Palula words have ʹ behind a long vowel too (``phâʹg`` 'fig'); that
+    one stands before a consonant or at the end and stays, because the profile has rules for it.
+    """
+    value = re.sub(r"[′ʹ](?=[aâäåeêiîïoôöuûüə])", "`", value)
+    # A length sign stays beside its vowel, so that the rules for long vowels (iː -> ī, âː -> ā) still match.
+    return re.sub(r"([`´])(.[ː:]?)", r"\2\1", value)
+
+
 def merge_redundant_strand_rows(results):
     """Fold legacy Strand duplicates into Strand3 while keeping Strand3's etymology.
 
@@ -523,12 +548,15 @@ def merge_redundant_strand_rows(results):
             (candidate for candidate in eligible if gloss and _strand_gloss(candidate.gloss) == gloss),
             eligible[0],
         )
-        target.gloss = _append_distinct(target.gloss, row.gloss)
+        target.gloss = _append_distinct(target.gloss, _further_senses(target.gloss, row.gloss))
         target.native = _append_distinct(target.native, row.native)
         target.notes = _append_distinct(target.notes, row.notes)
         target.source = _append_distinct(target.source, row.source, separator=";")
         target.ipa = _append_distinct(target.ipa, row.ipa)
-        target.old_form = _append_distinct(target.old_form, row.old_form)
+        # The two lexicons print the accent with different signs, and one has a hyphen at an ending
+        # where the other has none; neither makes a second spelling.
+        if re.sub("[ʹ']", "′", row.old_form).strip("-") != target.old_form.strip("-"):
+            target.old_form = _append_distinct(target.old_form, row.old_form)
         removed.add(id(row))
         merged += 1
 
@@ -944,15 +972,8 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                     # Source spelling remains in old_form; the distinct authorial
                     # pronunciation drives display only when explicitly configured.
                     reformed = unicodedata.normalize("NFC", row.ipa)
-                # fix accentuation from Strand
                 if row_ipa == "strand":
-                    reformed = reformed.replace("′", "´")
-                    reformed = re.sub(r"([`´])(.)", r"\2\1", reformed)
-                    # Strand prints stress before the syllable, while this legacy normalization
-                    # moves it after the vowel and deliberately drops it in the profile. Keep a
-                    # following length sign adjacent to that vowel so the existing long-vowel
-                    # graphemes (iː -> ī, âː -> āā, etc.) can still match.
-                    reformed = re.sub(r"([`´])([ː:])", r"\2\1", reformed)
+                    reformed = move_strand_accents(reformed)
                 elif row_ipa == "schmidt-kashmiri":
                     reformed = normalize_schmidt_stress(reformed)
 
