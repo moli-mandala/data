@@ -97,13 +97,19 @@ score them and align words with their ancestors sound by sound.
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild keeps its large tables (0.3 GB for the
-two packed ones, with 2.4 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan
-includes, so merge all sources that belong together first.
+rebuilt tables as a pull request that says what changed. Each rebuild makes the repository 50 to 70 MB larger for
+good, so merge all sources that belong together first.
 
-The two largest, `cldf/forms.csv` and `data/form-identities.csv`, are 0.9 GB long, and the repository holds them
-packed, as `cldf/forms.csv.gz` and `data/form-identities.csv.gz`. After a clone or a pull, `uv run python
-large_tables.py unpack` writes the plain tables, which everything here reads; builds and tests do it by themselves.
+GitHub refuses files above 100 MB. So the repository has its three largest tables, `cldf/forms.csv`, `cldf/edges.csv`
+and `data/form-identities.csv`, cut into pieces in folders with the same names. After a clone or a pull, `uv run python
+large_tables.py unpack` joins them to the tables that everything here reads; builds and tests do it by themselves.
+`make all` cuts the new tables at its end. Or do that with `uv run python large_tables.py pack`, and
+`git diff cldf/forms` then shows which words have changed.
+
+GitHub also keeps every version of every file for good, and asks for less than 5 GB in a repository. Of a new version
+of a text Git stores only the lines that differ, but it stores a compressed file whole. So audits that importers write
+as `.gz` are gzip files without compression (`compresslevel=0`). `tests/test_github_limits.py` checks that, and the size
+of every file.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological

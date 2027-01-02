@@ -119,6 +119,55 @@ def table(name: str, ids: set[str]) -> list[dict]:
         return [dict(zip(fields, next(csv.reader([line])))) for line in handle if line.partition(",")[0] in ids]
 
 
+def label(word: dict) -> str:
+    """A word as the note of its link names it."""
+    return f"{word['Language_ID']} {word['Original'] or word['Form']}"
+
+
+def in_the_sources(ids: set[str]) -> dict[str, dict]:
+    """These words as the files of their sources have them now. The tables lack what came in or was corrected since the last rebuild.
+
+    The registry has the key of every word of the tables. The address of a new word follows from its key and its row, and
+    that of a new source word of a loan from its name and content (``assign_form_ids.py``). A word without a key that was
+    respelled is in the lists of respellings. Jambu's spelling of a word comes from the build, so ``Form`` is empty.
+    """
+    from assign_form_ids import RESPELLINGS, fingerprint, mint_id
+    from source_files import legacy_prefix_files
+
+    with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
+        fields = next(csv.reader(handle))
+        known = [dict(zip(fields, next(csv.reader([line])))) for line in handle if line.partition(",")[0] in ids]
+    address_of = {row["Source_Key"]: row["Form_ID"] for row in known if row["Source_Key"]}
+    found = {}
+
+    def add(address: str, language: str, original: str) -> None:
+        if address in ids:
+            found[address] = {"ID": address, "Language_ID": language, "Form": "", "Original": original, "Status": ""}
+
+    language_of = {row["Form_ID"]: row["Language_ID"] for row in known}
+    for path in RESPELLINGS:
+        with path.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["Original"]:
+                    add(row["Form_ID"], row.get("Language_ID") or language_of.get(row["Form_ID"], ""), row["Original"])
+    for path in sorted((ROOT / "data/other/params").glob("*-donors.csv")):
+        with path.open(encoding="utf-8", newline="") as handle:
+            for name, language, original, gloss, source in (row[:5] for row in csv.reader(handle) if len(row) > 4):
+                content = {"Source": source, "Language_ID": language, "Form": original, "Gloss": gloss}
+                add(mint_id(fingerprint(content), name, set()), language, original)
+    prefix_of = {file: prefix for prefix, file in legacy_prefix_files(ROOT).items()}
+    for path in sorted((ROOT / "data/other/forms").glob("*.csv"), reverse=True):  # the newest first
+        if len(found) == len(ids):
+            break
+        prefix = prefix_of.get(path.relative_to(ROOT).as_posix(), path.stem)
+        with path.open(encoding="utf-8", newline="") as handle:
+            for number, row in enumerate(csv.reader(handle)):
+                key = row[10] if len(row) > 10 else ""
+                if key:
+                    add(address_of.get(key) or mint_id(fingerprint({}, key), f"{prefix}-{number}", set()), row[0], row[2])
+    return found
+
+
 def spellings(words: set[str]) -> dict[str, list[dict]]:
     """The spelling variants of these words. They hang on their word, and not on the set."""
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:
@@ -131,8 +180,8 @@ def spellings(words: set[str]) -> dict[str, list[dict]]:
 
 
 def leads(row: dict, words: list[dict]) -> bool:
-    """Is the word that the row of a set names among these?"""
-    return any((word["Language_ID"], word["Form"]) == (row["Word_Language"], row["Word"]) for word in words)
+    """Is the word that the row of a set names among these? One that no build has seen yet has to have its language alone."""
+    return any(word["Language_ID"] == row["Word_Language"] and word["Form"] in (row["Word"], "") for word in words)
 
 
 def named(text: str) -> str:
@@ -205,22 +254,27 @@ def problems() -> list[str]:
     older = {link["Etymon_ID"] for link in links if link["Etymon_ID"].startswith("f_")}
     words = {row["ID"]: row for row in table("forms.csv", {link["Form_ID"] for link in links} | older)}
     targets |= {address for address in older if words.get(address, {}).get("Status") == "entry"}
+
+    def says(link: dict, word: dict | None) -> bool:
+        return bool(word) and named(link["Notes"]).startswith(named(label(word)))
+
+    doubtful = {link["Form_ID"] for link in links if not says(link, words.get(link["Form_ID"]))}
+    later = in_the_sources(doubtful) if doubtful else {}
     members = defaultdict(list)
     for link in links:
-        word = words.get(link["Form_ID"])
+        versions = [rows[link["Form_ID"]] for rows in (words, later) if link["Form_ID"] in rows]
         name = f"{link['Etymon_ID']}: {link['Form_ID']}"
         if link["Etymon_ID"] not in targets:
             found.append(f"{name} names no set")
-        if not word:
+        if not versions:
             found.append(f"{name} is no word of the tables")
             continue
-        label = f"{word['Language_ID']} {word['Original'] or word['Form']}"
-        if not named(link["Notes"]).startswith(named(label)):
-            found.append(f"{name} is {label}, and the note says {link['Notes']!r}")
+        if not any(says(link, word) for word in versions):
+            found.append(f"{name} is {label(versions[-1])}, and the note says {link['Notes']!r}")
         if unknown(link["Source"]) or not link["Source"]:
             found.append(f"{name}: not in cldf/sources.bib: {link['Source']!r}")
         if link["Rank"] == "1" and link["Status"] in ACCEPTED:
-            members[link["Etymon_ID"]].append(word)
+            members[link["Etymon_ID"]] += versions
 
     found += moved_problems(unknown)
     origins = Counter(link["Form_ID"] for link in read_assignments(word_files())

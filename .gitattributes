@@ -1,6 +1,5 @@
-# The two largest tables, packed (large_tables.py)
-cldf/forms.csv.gz filter=lfs diff=lfs merge=lfs -text
-data/form-identities.csv.gz filter=lfs diff=lfs merge=lfs -text
-# The same as they were stored until the first rebuild that packs them, and the alignments
-cldf/forms.csv filter=lfs diff=lfs merge=lfs -text
-data/form-identities.csv filter=lfs diff=lfs merge=lfs -text
+# The three largest tables, cut into pieces (large_tables.py): the same bytes on every computer, and folded up
+# in pull requests
+cldf/forms/** -text linguist-generated
+cldf/edges/** -text linguist-generated
+data/form-identities/** -text linguist-generated
