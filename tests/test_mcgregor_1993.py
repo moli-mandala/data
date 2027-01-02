@@ -15,7 +15,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import article, own_set_links
+from compiled import as_built
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
@@ -710,8 +710,8 @@ def test_every_link_survives_the_build(compiled):
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
         expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
-        expected |= {("borrowed", article(line["Borrowed_From_Key"].removeprefix("id:")))} if line["Borrowed_From_Key"] else set()
-        expected |= own_set_links(idents[name])
+        expected |= {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))} if line["Borrowed_From_Key"] else set()
+        expected = as_built(idents[name], expected)
         found = edges.get(idents[name], set())
         later = {(kind, parent) for parent, kind in tables.curated_links(idents[name])}     # data/other/forms/etymologies
         assert found == expected or set() < found - expected <= later, name

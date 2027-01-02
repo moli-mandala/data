@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from compiled import home
 
 ROOT = Path(__file__).parents[1]
 RAW = ROOT / "data/other/forms/raw_data"
@@ -151,10 +152,13 @@ def test_kewa_contributes_prose_only_and_all_blocks_survive_the_full_build():
         (row["Form_ID"], row["Position"], row["Source"], row["Content"])
         for row in compiled
     }
-    assert all(
-        (row["Form_ID"], row["Position"], row["Source"], row["Content"]) in compiled_keys
-        for row in raw
-    )
+    # The texts of an entry that was joined with another one stand with that one, behind its own. Those of an addendum
+    # stay where they are: only its words went to the entry of the main part.
+    moved = [row for row in raw if (row["Form_ID"], row["Position"], row["Source"], row["Content"]) not in compiled_keys]
+    assert len(moved) < len(raw) / 100
+    assert {(home(row["Form_ID"]), row["Source"], row["Content"]) for row in moved} <= {
+        (form_id, source, content) for form_id, _, source, content in compiled_keys
+    }
     # KEWA itself remains prose-only. KEED 2018 legitimately cites Mayrhofer
     # on lexical attestations owned by KEED; those are secondary references.
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:

@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 from segments.tokenizer import Tokenizer
 
+import loan_sources
 import tags
 from source_meta import SourceMeta
 
@@ -25,13 +26,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / "data/other/forms"
 RAW = FORMS / "raw_data"
 
-# Package -> (file, citation key, lines of words.tsv, installed rows, inherited words, loans).
+# Package -> (file, citation key, lines of words.tsv, installed rows, inherited words, loans of links.csv, loans of loans.csv).
 PACKAGES = {
-    "baloch_jatki_2003": ("20270101-baloch-jatki-2003", "baloch2003jatki", 1398, 1391, 683, 153),
-    "brohi_sibi_1992": ("20270101-brohi-sibi", "brohi1992sibi", 1479, 1477, 935, 257),
-    "junejo_lari_2008": ("20270101-junejo-lari", "junejo2008", 314, 314, 207, 37),
-    "brohi_balochistan_2012": ("20270101-brohi-balochistan", "brohi2012balochistan", 708, 708, 533, 137),
-    "thalho_coast_2014": ("20270101-thalho-coast", "thalho2014", 2428, 2417, 1064, 180),
+    "baloch_jatki_2003": ("20270101-baloch-jatki-2003", "baloch2003jatki", 1406, 1399, 683, 40, 113),
+    "brohi_sibi_1992": ("20270101-brohi-sibi", "brohi1992sibi", 1815, 1813, 1172, 75, 267),
+    "junejo_lari_2008": ("20270101-junejo-lari", "junejo2008", 314, 314, 207, 9, 28),
+    "brohi_balochistan_2012": ("20270101-brohi-balochistan", "brohi2012balochistan", 708, 708, 533, 60, 77),
+    "thalho_coast_2014": ("20270101-thalho-coast", "thalho2014", 2428, 2417, 1064, 53, 127),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
 
@@ -87,7 +88,6 @@ def test_importer_rebuilds_the_installed_files(package, monkeypatch):
 
     def compare(stem, here, name, new, audit, *, install, **options):
         summary = shared.finish(stem, here, name, new, audit, install=False, **options)
-        assert [[*item, books.link_source(item)] for item in new] == rows(stem)
         assert [{k: v for k, v in item.items() if k[0] != "_"} for item in audit] == shared.read_jsonl(
             here / f"{name}-audit.jsonl")
         assert summary == json.loads((here / f"{name}-manifest.json").read_text(encoding="utf-8"))
@@ -98,9 +98,9 @@ def test_importer_rebuilds_the_installed_files(package, monkeypatch):
 
     monkeypatch.setattr(books, "finish", compare)
     monkeypatch.setattr(sys, "argv", ["import_source.py"])
-    importer.main()
-    stem, _, *counts = PACKAGES[package]
-    assert built == [(stem, *counts)]
+    stem, _, *counts, loans = PACKAGES[package]
+    assert importer.main() == rows(stem)
+    assert built == [(stem, *counts)] and len(table(RAW / package / "loans.csv")) == loans
 
 
 @pytest.mark.parametrize("package", PACKAGES)
@@ -170,9 +170,9 @@ def test_origins_are_entries_or_lenders():
     with (ROOT / "data/cdial/params.csv").open(encoding="utf-8", newline="") as stream:
         turner = {row[0] for row in csv.reader(stream)}
     lenders, beside_turner = Counter(), set()
-    for package, (stem, _, _, _, inherited, borrowed) in PACKAGES.items():
-        origin = {link["Entry_Key"]: link for link in table(RAW / package / "links.csv")}
-        assert len(origin) == inherited + borrowed
+    for package, (stem, _, _, _, inherited, borrowed, loans) in PACKAGES.items():
+        origin = {link["Entry_Key"]: link for name in ("links", "loans") for link in table(RAW / package / f"{name}.csv")}
+        assert len(origin) == inherited + borrowed + loans
         # Nothing else has an origin. A form takes that of its word and has no line.
         assert {row[10] for row in rows(stem) if row[1] or "loanword" in row[14].split()} == set(origin)
         for key, link in origin.items():
@@ -182,7 +182,7 @@ def test_origins_are_entries_or_lenders():
             if lender:
                 assert not row[1] and link["Why_Borrowed"] and row[9].endswith(link["Why_Borrowed"])
                 assert {"loanword", f"loan:{lender.removesuffix('?')}"} <= set(named)
-                assert row[12] in ("", f"id:{link['Parameter_ID']}")
+                assert row[12] in ((link["Source_Word"],) if "Source_Word" in link else ("", f"id:{link['Parameter_ID']}"))
                 lenders[lender.removesuffix("?")] += 1
             else:
                 number = link["Parameter_ID"].removesuffix("?")
@@ -190,8 +190,14 @@ def test_origins_are_entries_or_lenders():
                 if number.split("-")[0] not in turner:
                     beside_turner.add(number)
     assert set(lenders) == {
-        "Arabic", "Balochi", "Brahui", "English", "Gujarati", "Hindi", "Pashto", "Persian", "Portuguese", "Sanskrit", "Siraiki"}
+        "Arabic", "Balochi", "Brahui", "English", "Gujarati", "Hindi", "Pashto", "Persian", "Portuguese", "Sanskrit", "Siraiki",
+        "Urdu"}
     assert beside_turner == {"e41", "e54"}  # Indo-Aryan words that Turner lacks and Jambu has as entries
+
+
+@pytest.mark.parametrize("package", PACKAGES)
+def test_the_source_words_of_loans_are_rows(package):
+    loan_sources.check(table(RAW / package / "loans.csv"))
 
 
 def test_every_link_names_who_stands_behind_it():
@@ -202,6 +208,9 @@ def test_every_link_names_who_stands_behind_it():
     for key, row in installed().items():
         named = row[15]
         assert bool(named) == bool(row[1] or any(row[11:14])), key
+        if key.startswith("brohi1992sibi:") and row[12] and "as Brohi says" in row[9]:  # he names the lender
+            assert named.startswith(f"{row[7]};"), key
+            named = named.removeprefix(f"{row[7]};")
         if row[11]:
             assert named == (row[7] if key.endswith(":2") else f"{row[7]};{claude}"), key
         elif named and (number := re.fullmatch(r"(?:id:)?(\d+[a-z]?)(-\d+[a-z]?)?", row[1] or row[12])):
@@ -260,7 +269,7 @@ def test_jatki_of_the_mir_jats():
     assert installed()[went[11]][2:4] == ["vahaṇ", "to go"]
     # The places beside the base of the book are dialects.
     assert Counter(tag.split(":")[3] for row in jatki for tag in row[14].split() if tag.startswith("dialect:")) == {
-        "Kachchh": 21, "Garhi%20Khairo": 20, "Usta%20Muhammad": 9, "Golo%20Mir%20Jat": 6, "Sukhyo%20Mir%20Jat": 5}
+        "Kachchh": 21, "Garhi%20Khairo": 23, "Usta%20Muhammad": 13, "Golo%20Mir%20Jat": 6, "Sukhyo%20Mir%20Jat": 6}
 
 
 def test_varieties_of_brohis_book():
@@ -272,10 +281,10 @@ def test_varieties_of_brohis_book():
             for name in line["Variety"].split(", "):
                 spoken.setdefault(name, Counter())[row[0]] += 1
     assert {name: dict(count) for name, count in spoken.items()} == {
-        "Firaki": {"S": 801}, "Jaghdali": {"S": 788}, "Lari": {"S": 66}, "Utradi": {"S": 48}, "Machki": {"S": 48},
+        "Firaki": {"S": 1059}, "Jaghdali": {"S": 1031}, "Lari": {"S": 66}, "Utradi": {"S": 48}, "Machki": {"S": 48},
         "Kohistani": {"S": 46}, "Standard Sindhi": {"S": 31}, "Lasi": {"lasi": 87}, "Kachchhi": {"kcch": 66},
         "Khetrani": {"khet": 47}, "Hasniki": {"khet": 14}, "Jadgali of Makran": {"Zadj": 38}, "Dhatki": {"thar": 46},
-        "Thari": {"thar": 43}, "Mahrano": {"thar": 5}, "Parkar": {"thar": 5}, "Samroti": {"thar": 5}}
+        "Thari": {"thar": 43}, "Mahrano": {"thar": 5}, "Parkar": {"thar": 5}, "Samroti": {"thar": 5}, "Memoni": {"memoni": 5}}
 
 
 def test_varieties_of_junejos_book():
@@ -298,7 +307,7 @@ def test_varieties_of_brohis_thesis():
                               for form in line["Printed"].split(", ")}, line
     assert spoken == {
         ("Standard Sindhi", "S"): 77, ("Utradi", "S"): 80, ("Machki", "S"): 82, ("Jaghdali", "S"): 56,
-        ("Firaki", "S"): 54, ("Khetrani", "khet"): 83, ("Kohistani", "S"): 83, ("Lasi", "lasi"): 79,
+        ("Firaki", "S"): 52, ("Khetrani", "khet"): 83, ("Kohistani", "S"): 83, ("Lasi", "lasi"): 79,
         ("Jadgali of Makran", "Zadj"): 78, ("Lari", "S"): 85, ("Kachchhi", "kcch"): 76, ("Thari", "thar"): 77}
     # Lasi and the Jadgali of Makran have a word for 'he' that the other ten lack.
     assert {row[0] for row in find("brohi2012balochistan", "yio") if row[3] == "he, that one"} == {"lasi", "Zadj"}

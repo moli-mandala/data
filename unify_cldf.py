@@ -31,6 +31,7 @@ import sys
 import unicodedata
 from collections import defaultdict
 import cognate_sets
+import editorial_changes
 import source_meta
 from source_files import legacy_prefix_files
 
@@ -59,6 +60,9 @@ INDO_ARYAN_CLADES = {
     "W. Pahari", "C. Pahari", "E. Pahari", "Eastern", "Bihari", "E. Hindi",
     "W. Hindi", "Rajasthanic", "Gujaratic", "Bhil", "Khandeshi",
     "Marathi-Konkani", "Halbic", "Insular", "Migratory",
+}
+IRANIAN_CLADES = {
+    "Old Iranian", "Middle Iranian", "E. Iranian", "NW Iranian", "SW Iranian", "Pamir",
 }
 
 # Internal row layout (positional): the graph columns (Origin_ID/Relation/Variant_Of/
@@ -167,8 +171,9 @@ def mark_cross_family_borrowings(rows, language_clades):
     """Classify structurally impossible inheritance edges as loans.
 
     Dravidian forms only inherit from Proto-Dravidian; forms in all other families cannot inherit
-    from an Indo-Aryan node. Existing curated loans remain unchanged, while newly detected edges
-    receive the same Relation/Borrowed_From representation as every other borrowing.
+    from an Indo-Aryan node. Iranian forms can inherit from Proto-Indo-Iranian, which the list of
+    languages files under Old Indo-Aryan. Existing curated loans remain unchanged, while newly
+    detected edges receive the same Relation/Borrowed_From representation as every other borrowing.
     """
     by_id = {row[0]: row for row in rows}
     newly_marked = 0
@@ -182,8 +187,10 @@ def mark_cross_family_borrowings(rows, language_clades):
         dravidian_from_non_proto = (
             child_clade in DRAVIDIAN_CLADES and origin[1] != "PDr"
         )
+        iranian_from_proto = origin[1] == "Indo-ir" and child_clade in IRANIAN_CLADES
         non_ia_from_ia = (
             origin_clade in INDO_ARYAN_CLADES and child_clade not in INDO_ARYAN_CLADES
+            and not iranian_from_proto
         )
         if not (dravidian_from_non_proto or non_ia_from_ia):
             continue
@@ -705,6 +712,7 @@ def main():
     with open("cldf/parameters.csv", encoding="utf-8") as f:
         params = list(csv.DictReader(f))
     params.extend(cognate_sets.entries())
+    params.extend(editorial_changes.old_numbers(params))
     with open("cldf/forms.csv", encoding="utf-8") as f:
         forms = list(csv.DictReader(f))
     source_entry_by_id = {
