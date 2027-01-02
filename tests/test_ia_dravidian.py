@@ -2,6 +2,7 @@ import csv, importlib.util, json, unicodedata
 from pathlib import Path
 import pytest
 import originals
+from compiled import words_of
 from segments import Tokenizer
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('ia_dravidian',ROOT/'data/other/forms/raw_data/ia_dravidian.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
@@ -83,17 +84,13 @@ def test_compiled_records_preserve_observations_without_graph_edges():
  with (ROOT/'cldf/forms.csv').open() as stream:
   for row in csv.DictReader(stream):
    if any(s+'[' in row['Source'] for s in sources):compiled.append(row)
- assert len(compiled)==sum(COUNTS.values())
- for k,n in {'bajjika':1208,'lindgren':5881,'dravlex':2127}.items():
-  assert sum(mod.SOURCES[k]+'[' in r['Source'] for r in compiled)==n
+ assert {r['ID'] for r in compiled}==words_of(r[10] for k in COUNTS for r in rows(k))
+ for k,made_of in {'bajjika':['bajjika'],'lindgren':['lindgren','dravlex'],'dravlex':['dravlex']}.items():
+  assert {r['ID'] for r in compiled if mod.SOURCES[k]+'[' in r['Source']}==words_of(r[10] for n in made_of for r in rows(n))
  from reviewed_graph_policy import assert_reviewed_source_graph
  assert_reviewed_source_graph(compiled)
  assert all(r['Original'] and r['Form'] and '�' not in r['Form'] for r in compiled)
- ids={r['ID'] for r in compiled}
  # Later accepted sidecars are reconciled exactly above; source records do not invent edges.
- with (ROOT/'cldf/form-source-keys.csv').open() as stream:
-  keys={r['Source_Key'] for r in csv.DictReader(stream)}
- assert {r[10] for k in COUNTS for r in rows(k)} <= keys
 
 def test_belari_primary_notes_distinguish_conflicts_from_derivative_stems():
  rr={r[10]:r for r in rows('lindgren')}

@@ -73,7 +73,10 @@ def test_restored_assignments_survive_in_the_compiled_edge_graph():
     # 14,506 CDIAL headwords their own etymon and dropped them from the entry list.
     # Reviewed corrections had replaced eighteen more by October 2026.  Five were links from a second
     # record of a CDIAL headword (2575-2 kaḥ punar) to its first; the table has each only once now.
-    assert len(restored) == 4_557
+    # Fourteen Kannauji words for 'good' stood under 13519 'gold' and have their own origin, 142, since January 2027.
+    # Two more hung an entry of Turner's on the one before it, whose number it had by a slip: 5065-2
+    # is his 5565 and 12642-2 his 12643 (January 2027).
+    assert len(restored) == 4_541
 
     # A review of the learned loans in survey lists found that 22 Kannauji words for 'river' and
     # 'sun' are borrowed from Sanskrit.  Their note goes on with the reason.

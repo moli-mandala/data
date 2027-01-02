@@ -19,7 +19,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 4. Model languages and dialects before emitting forms — 3 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 8997}; blank forms 0
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
-- [x] 7. Build and verify the sound profile — profile route: conversion/sil-bangladesh-bengali.txt, data/other/forms/20260826-sil-tripura.yaml; replacement characters in input forms: 0
+- [x] 7. Build and verify the sound profile — profile route: conversion/sil-bangladesh-bengali.txt, conversion/sil-bangladesh.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260826-sil-tripura-audit.csv, source_checklists/installed-record-audit.csv.gz
@@ -33,7 +33,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - Counts: 8997 installed records; 8997 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
-- Transcription: `conversion/sil-bangladesh-bengali.txt`, `data/other/forms/20260826-sil-tripura.yaml`.
+- Transcription: `conversion/sil-bangladesh-bengali.txt`, `conversion/sil-bangladesh.txt`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 

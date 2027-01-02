@@ -3,9 +3,9 @@
 - Installed input: `data/other/forms/20260725-kalasha-trail-cooper.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Etymological/comparative source
-- Installed rows: 6102
+- Installed rows: 6050
 - Compiled rows carrying this unit's citation keys: 6089
-- Input rows with checked grammatical evidence: 320
+- Input rows with checked grammatical evidence: 315
 - Compiled rows with canonical grammatical tags: 318
 - Source keys: trail-cooper1999
 
@@ -13,12 +13,12 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: trail-cooper1999; 6102 installed records
+- [x] 1. Establish the source and scope — source keys: trail-cooper1999; 6050 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/kalasha.py
-- [x] 3. Plan the installed files and identifiers — 6102 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 6050 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 13 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 6102}; blank forms 0
-- [x] 6. Parse structured linguistic information — 320 input rows carry checked grammatical evidence; 318 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 6050}; blank forms 0
+- [x] 6. Parse structured linguistic information — 315 input rows carry checked grammatical evidence; 318 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/kalasha.txt, data/other/forms/20260725-kalasha-trail-cooper.yaml; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 6102 installed records; 6089 compiled citation attestations.
+- Counts: 6050 installed records; 6089 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/kalasha.txt`, `data/other/forms/20260725-kalasha-trail-cooper.yaml`.

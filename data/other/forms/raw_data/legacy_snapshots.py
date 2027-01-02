@@ -15,9 +15,14 @@ import csv
 import hashlib
 import io
 import os
+import sys
 import tempfile
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent))
+from slipped_marks import LISTS as MOVED_MARKS, restore_form  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -64,6 +69,27 @@ SPECS = {
 }
 
 
+# Words whose snapshot names the wrong entry of Turner, mostly by a mistyped digit:
+# list -> {(form, number in the snapshot): right number, or "" for none}. The snapshot and its audit
+# keep the number as it was.
+TURNER_CORRECTIONS = {
+    "20220913-patyal": {
+        ("chāṅgā", "12972"): "12792",  # 'having six fingers': ṣaḍaṅga 'six-limbed'
+        ("śyāṅṅā", "12972"): "12792",
+        ("nakās", "7458"): "7485",  # 'exit': niṣkāsa 'egress'
+        ("baúḷd", "9716"): "9176",  # 'bull': balivárda
+        ("báḷd", "9716"): "9176",
+        ("bɔ́ḷd", "9716"): "9176",
+        ("loy", "7266"): "11072",  # 'pashmina shawl', like Hindi loī 'fine blanket'; not niranna 'starving'
+        ("loi", "7266"): "11072",
+        ("loiyā", "7266"): "11072",
+    },
+    "20220913-khetrani": {("jʰoṛ", "5239"): "5329"},  # 'cloud': *jhaḍī 'rainstorm'
+    "20220913-kvari": {("kaʣɔ", "12774"): ""},  # 'which', not śvētá 'white'
+    "20230524-sindhic": {("letetū", "1109"): "11109"},  # 'lie down': lēṭyáti 'sleeps'
+}
+
+
 # Later replaced by an import of the whole source, which keeps the snapshot's entry keys or redirects
 # them. The snapshot stays as evidence; installing it again would delete the newer rows.
 SUPERSEDED = {"20220913-kholosi": "data/other/forms/raw_data/kholosi_2026"}
@@ -89,10 +115,21 @@ def entry_key(spec: Spec, row_number: int) -> str:
     return f"legacy:{spec.unit_id}:row:{row_number}"
 
 
+def marks_in_place(spec: Spec, row: list[str]) -> list[str]:
+    """The row with each tilde on its own vowel. The Kvari snapshot has it one letter too late (rāg̃ for rā̃g)."""
+    if spec.unit_id not in MOVED_MARKS:
+        return row
+    return [restore_form(spec.unit_id, cell) if cell and column in (2, 5) else cell for column, cell in enumerate(row)]
+
+
 def rich_rows(spec: Spec) -> list[list[str]]:
+    corrections = TURNER_CORRECTIONS.get(spec.unit_id, {})
     return [
-        [*row, "", "", entry_key(spec, row_number), "", "", "", ""]
-        for row_number, row in enumerate(snapshot_rows(spec), 1)
+        [
+            row[0], corrections.get((unicodedata.normalize("NFC", row[2]), row[1]), row[1]), *row[2:],
+            "", "", entry_key(spec, row_number), "", "", "", "",
+        ]
+        for row_number, row in enumerate((marks_in_place(spec, row) for row in snapshot_rows(spec)), 1)
     ]
 
 

@@ -33,6 +33,7 @@ def test_actual_canonical_parser_metadata_and_guarded_noop(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     originals.accept_nair_2013(monkeypatch, module.guard, module.guard.APPROVAL, ['focused-tests.log'])
+    originals.nair_as_reviewed(monkeypatch, 'mullu-kurumba', (module, 'sha'))
     report = module.main()
     assert_registered(DATA / module.guard.TARGETS['csv'])
     assert report['parser_monkeypatch'] is False

@@ -9,6 +9,8 @@ from pathlib import Path
 import yaml
 from segments import Tokenizer
 
+from house_letters import keeps_reviewed_rules
+
 DATA = Path(__file__).resolve().parents[1]
 PACKAGE = DATA / 'data/other/forms/raw_data/samuells_juang_1856'
 CSV = DATA / 'data/other/forms/20260925-samuells-juang.csv'
@@ -26,8 +28,9 @@ def test_installed_whole_source_matches_independent_full_audit():
     report = json.loads((PACKAGE / 'independent-full-output-review-20260926.json').read_text())
     assert report['status'] == 'passed' and report['material_errors'] == 0
     assert report['reviewed_units'] == 33 and report['reviewed_forms'] == 35
-    for name, actual in [('proposal.csv', CSV), ('proposal-audit.jsonl', PACKAGE/'audit.jsonl'), ('proposal-profile.txt', PROFILE)]:
+    for name, actual in [('proposal.csv', CSV), ('proposal-audit.jsonl', PACKAGE/'audit.jsonl'), ('proposal-profile.txt', PACKAGE/'proposal-profile.txt')]:
         assert hashlib.sha256(actual.read_bytes()).hexdigest() == report['hashes'][name]
+    assert keeps_reviewed_rules(PROFILE, PACKAGE/'proposal-profile.txt')
     manifest = json.loads((PACKAGE / 'manifest.json').read_text())
     assert (manifest['installed_forms'], manifest['held_prompt_cells'], manifest['selected_prompt_cells']) == (35, 0, 31)
     assert 'public domain' in manifest['rights'].lower()
@@ -52,7 +55,7 @@ def test_registered_source_dialect_reference_and_profile_policy():
     assert '35 forms' in bib.fields['included']
     tok = Tokenizer(str(PROFILE))
     for r in rows:
-        assert tok(r[2], column='IPA').replace(' ', '').replace('#', ' ') == r[2].lower()
+        assert tok(r[2], column='IPA').replace(' ', '').replace('#', ' ') == r[2].lower().replace('ch', 'c')
 
 
 def test_actual_installed_parser_original_keys_aliases_and_legacy_ids():
@@ -65,7 +68,7 @@ def test_actual_installed_parser_original_keys_aliases_and_legacy_ids():
     assert [r.entry_key for r in parsed[:21]] == [r[10] for r in legacy]
     assert len({r.id for r in parsed}) == 35
     for raw, result in zip(rows, parsed):
-        assert result.old_form == raw[2] and result.form == raw[2].lower()
+        assert result.old_form == raw[2] and result.form == raw[2].lower().replace('ch', 'c')
         assert result.notes == raw[6] and result.source == raw[7]
         assert result.entry_key == raw[10] and result.variant_of_key == raw[11]
         assert result.native == '' and result.etymology == '' and result.borrowed_from_key == ''

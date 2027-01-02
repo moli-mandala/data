@@ -3,6 +3,7 @@ import csv,hashlib,importlib.util,io,json,sys,unicodedata
 from collections import Counter
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display, keeps_reviewed_rules
 DATA=Path(__file__).resolve().parents[1]
 PACKAGE=DATA/'data/other/forms/raw_data/bailey_padari_1908'
 CSV=DATA/'data/other/forms/20260925-bailey-padari.csv'
@@ -32,14 +33,14 @@ def test_independent_original_review_frozen_hashes():
  assert report['status']=='passed_independent_source_sample' and len(report['sample'])==20
  for name,h in report['hashes'].items():assert hashlib.sha256((PACKAGE/name).read_bytes()).hexdigest()==h
  assert CSV.read_bytes()==(PACKAGE/'proposal.csv').read_bytes()
- assert PROFILE.read_bytes()==(PACKAGE/'proposal-profile.txt').read_bytes()
+ assert keeps_reviewed_rules(PROFILE,PACKAGE/'proposal-profile.txt')
 def test_profile_metadata_and_parse():
  import make_cldf,profile_policy,source_meta
  tokenizer=Tokenizer(str(PROFILE))
  for row in installed():
   assert len(row)==15
   original=unicodedata.normalize('NFC',row[2])
-  assert tokenizer(original,column='IPA').replace(' ','').replace('#',' ')==original
+  assert tokenizer(original,column='IPA').replace(' ','').replace('#',' ')==bailey_display(original)
  assert source_meta.SourceMeta().transcription('bailey1908padari',CSV,'Padri')[0]=='bailey-padari-1908'
  assert 'bailey-padari-1908' not in profile_policy.audit({})
  assert '@book{bailey1908padari,' in (DATA/'cldf/sources.bib').read_text()

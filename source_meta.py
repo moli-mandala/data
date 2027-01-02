@@ -27,16 +27,26 @@ Schema::
         transcription: <rules>
         forms:
           split_alternates: false       # commas are source notation, not alternate forms
-          slash_alternates: true        # "A / B" (and word-level "x A/B") list alternate forms
+          slash_alternates: true        # "A / B" (and word-level "x A/B") list alternate forms;
+                                        #   `whole`: every slash stands between two full forms
+          comma_alternates: true        # so does "A, B", and B can be another word than A
           stems_in_notes: true          # "tin- (tint-)": the bracketed stem goes to the notes
+          bracketed_parts: affixes      # "kha (mɔ)" 'to tie' is kha-mɔ; with `words` a bracket that
+                                        #   stands apart holds a word: "(kha) mɔ" is kha mɔ
         identity:
           dedupe_by_entry_key: true     # rows dedupe on (lang, param, form, Entry_Key)
           dedupe_by_meaning: true       # ... on (lang, param, form, meaning, word class)
+                                        #   `village`, for word lists: ... on (lang, village, param,
+                                        #   form, meaning), but cells of a paradigm stay apart
+          one_word_except:              # a glossary by English words: words that are spelled alike
+          - [Cloud, Wet]                #   are one, but for these homonyms (see one_word.py)
           legacy_ids: file-order        # keep <file>-<row> ids even under a non-numeric etymon
           key_dialect_prefix: "dialect:Kho:"  # Entry_Key is per dialect attestation
           keyed_duplicates_allowed: true      # a repeated Entry_Key still yields stable keys
         gloss:
           source_defined_tags: true     # verb labels printed in the source table
+          parallel: true                # "go / he went", "eat!, he ate" list the meanings of the
+                                        #   forms in their order
         notes:
           audit_only: true              # Notes are ingestion metadata, kept out of public notes
           sanskrit_attestations: true   # Sanskrit work loci in notes tag the OIA rows (CDIAL)
@@ -76,11 +86,13 @@ DICTIONARY_DIRS = ("cdial", "dedr", "munda", "dbia")
 TOP_LEVEL_KEYS = {"file", "defaults", "sources"}
 SECTIONS = {
     "transcription": None,  # rules; validated separately
-    "forms": {"split_alternates", "slash_alternates", "stems_in_notes", "exclude_languages"},
-    "gloss": {"grammar_tags", "source_defined_tags"},
+    "forms": {
+        "split_alternates", "slash_alternates", "comma_alternates", "stems_in_notes", "bracketed_parts", "exclude_languages",
+    },
+    "gloss": {"grammar_tags", "source_defined_tags", "parallel"},
     "identity": {
-        "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "key_dialect_prefix",
-        "keyed_duplicates_allowed",
+        "legacy_ids", "append_order", "dedupe_by_entry_key", "dedupe_by_meaning", "one_word_except",
+        "key_dialect_prefix", "keyed_duplicates_allowed",
     },
     "notes": {"audit_only", "sanskrit_attestations", "munda_archive"},
     "reference": {"editor", "ocr", "etymology_provenance"},
@@ -158,6 +170,18 @@ def _validate_block(block: Any, where: str) -> dict:
         unknown = set(block[section]) - allowed
         if unknown:
             raise SourceMetaError(f"{where}.{section}: unknown keys {sorted(unknown)}")
+    if block.get("forms", {}).get("slash_alternates", False) not in (True, False, "whole"):
+        raise SourceMetaError(f"{where}.forms: slash_alternates must be a boolean or `whole`")
+    if block.get("forms", {}).get("bracketed_parts", False) not in (False, "affixes", "words"):
+        raise SourceMetaError(f"{where}.forms: bracketed_parts must be `affixes` or `words`")
+    if block.get("identity", {}).get("dedupe_by_meaning", False) not in (True, False, "village"):
+        raise SourceMetaError(f"{where}.identity: dedupe_by_meaning must be a boolean or `village`")
+    homonyms = block.get("identity", {}).get("one_word_except", [])
+    if not isinstance(homonyms, list) or not all(
+        isinstance(line, list) and len(line) > 1 and all(isinstance(meaning, str) for meaning in line)
+        for line in homonyms
+    ):
+        raise SourceMetaError(f"{where}.identity: one_word_except must list groups of meanings")
     unknown = set(block) - set(SECTIONS)
     if unknown:
         raise SourceMetaError(f"{where}: unknown sections {sorted(unknown)}")

@@ -8,6 +8,7 @@ import unicodedata as ud
 from pathlib import Path
 
 import originals
+import pytest
 from identity_registry import assert_registered
 
 from pybtex.database import parse_file
@@ -21,6 +22,12 @@ CSV=DATA/f'data/other/forms/{STEM}.csv'
 FIELDS=('lang','param','old_form','gloss','native','ipa','notes','source','cognateset','etymology','entry_key','variant_of_key','borrowed_from_key','derivation_parent_keys','tags')
 
 def rows():return list(csv.reader(CSV.open(newline='')))
+
+@pytest.fixture(autouse=True)
+def as_approved(monkeypatch):
+    """The words as the book prints them; tests/test_nair_letters.py checks the letters that they have now."""
+    originals.nair_as_reviewed(monkeypatch, 'muduga')
+
 
 def test_registered_canonical_parser_all_fifteen_fields_nfc_nfd_and_keys():
     assert CSV.read_bytes()==(PACKAGE/'proposed.csv').read_bytes()

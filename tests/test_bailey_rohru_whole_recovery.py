@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 
 DATA = Path(__file__).resolve().parents[1]
 PACKAGE = DATA / "data/other/forms/raw_data/bailey_rohru_1920"
@@ -42,7 +43,7 @@ def test_canonical_install_and_actual_parser_preserve_whole_source():
     assert [r.entry_key for r in parsed] == [r[10] for r in raw]
     for row, original in zip(parsed, raw):
         assert (row.old_form, row.notes, row.source, row.tags) == (original[2], original[6], original[7], original[14])
-        assert unicodedata.normalize('NFC', row.form) == unicodedata.normalize('NFC', original[2].lower().replace('w', 'v'))
+        assert unicodedata.normalize('NFC', row.form) == bailey_display(original[2].lower().replace('w', 'v'))
 
 
 def test_source_fidelity_corrections_and_distinct_occurrences():

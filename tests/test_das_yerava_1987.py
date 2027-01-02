@@ -54,7 +54,7 @@ def importer():
     return module
 
 
-def test_installed_rows_audit_and_actual_pipeline_preserve_source_spelling():
+def test_installed_rows_audit_and_actual_pipeline_keep_the_printed_word_beside_the_house_spelling():
     import io
     from collections import Counter
     from make_cldf import parse_file
@@ -68,11 +68,15 @@ def test_installed_rows_audit_and_actual_pipeline_preserve_source_spelling():
     errors = io.StringIO()
     parsed, stats = parse_file(str(path), errors=errors)
     assert not errors.getvalue()
-    assert len(parsed) == 90 and stats == {'converted': 0, 'for_conversion': 0}
+    assert len(parsed) == 90 and stats == {'converted': 90, 'for_conversion': 90}
     original = {r[10]: r for r in expected}
     for row in parsed:
-        assert row.form == row.old_form == original[row.entry_key][2]
+        assert row.old_form == original[row.entry_key][2]
         assert not row.ipa
+    # The list is in popular English spelling, which conversion/das-yerava-1987.txt reads.
+    house = {row.old_form: row.form for row in parsed}
+    assert [house[word] for word in ('Achcha', 'Thee', 'Boomi', 'Betta', 'Ninja', 'Pechazhainju')] == [
+        'acca', 'tī', 'būmi', 'beṭṭa', 'niñja', 'pecaḻaiñju']
     assert all(not r[i] for r in expected for i in [1, 4, 5, 8, 9, 11, 12, 13])
     assert all(len(r) == 15 and '�' not in ''.join(r) for r in expected)
 

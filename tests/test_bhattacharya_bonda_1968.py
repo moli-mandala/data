@@ -184,7 +184,7 @@ def test_compiled_rows_survive_when_current_cldf_is_built():
         rows = [row for row in csv.DictReader(handle) if SOURCE_KEY in row["Source"]]
     if not rows:
         return
-    assert len(rows) == 3330
+    assert {row["ID"] for row in rows} == compiled.words_of(row[10] for row in installed_rows())
     assert {row["Language_ID"] for row in rows} == {"re"}
     compiled.assert_linked_only_by_curation(rows)
     # Form is in the house transcription; what the source prints stays in the other two columns.

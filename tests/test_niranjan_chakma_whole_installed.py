@@ -31,7 +31,7 @@ def test_canonical_metadata_route_and_language_registration():
  assert meta.file_defaults(CSV)['transcription']==[{'convert':False,'preserve_hyphens':True}]
  assert meta.flag('niranjan2010chakma','reference','ocr') is True
  assert meta.flag('niranjan2010chakma','reference','etymology_provenance')=='source'
- assert meta.flag('niranjan2010chakma','identity','dedupe_by_entry_key') is True
+ assert meta.flag('niranjan2010chakma','identity','dedupe_by_meaning')=='village'
  assert meta.flag('niranjan2010chakma','forms','split_alternates') is False
  rows=list(csv.reader(CSV.open()));registry={r['ID']:r for r in csv.DictReader((D/'cldf/languages.csv').open())}
  assert {r[0] for r in rows}<=set(registry)

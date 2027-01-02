@@ -17,8 +17,8 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import form_ids, own_set_links
-from gloss_policy import public_gloss
+from compiled import as_built, form_ids, home
+from gloss_policy import public_gloss, spelt_as_meant
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -136,6 +136,11 @@ def own_links(name):
     return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], [])]
 
 
+def at_home(links):
+    """These links with the entry that has the words of a joined one. Its number may be a permanent ID in the sidecar since a build."""
+    return [(home(parent), kind) for parent, kind in links]
+
+
 def test_the_importer_gives_the_installed_rows_and_texts(made):
     for stem, mine in outputs.by_file(made).items():
         for row, line in zip(mine, FILES[stem], strict=True):
@@ -162,7 +167,7 @@ def test_the_sidecars_have_the_links_that_the_rows_cannot_hold(made):
             assert not any(BY_KEY[name][field] for field in ("Parameter_ID", "Borrowed_From_Key", "Variant_Of_Key")), line
             if name in linked:
                 own[stem].append(line)
-        assert {name: own_links(name) for name in linked} == linked
+        assert {name: at_home(own_links(name)) for name in linked} == {name: at_home(links) for name, links in linked.items()}
     assert outputs.statistics(made, own) == MANIFEST["counts"]
 
 
@@ -234,7 +239,7 @@ def test_meanings_are_clean():
         assert not re.search(r"(?:\bor void of|\bviz\.|\bq\.v\.?|\S the)$|^(?:&c|q\.v|i\.e|= )", gloss), (name, gloss)
         assert gloss.count("(") == gloss.count(")"), (name, gloss)
         senses = [sense.strip().casefold() for sense in gloss.split(";")]
-        assert len(senses) == len(set(senses)) and public_gloss(gloss, line["Source"]) == gloss, (name, gloss)
+        assert len(senses) == len(set(senses)) and public_gloss(gloss, line["Source"]) == spelt_as_meant(gloss), (name, gloss)
 
 
 def test_words_without_a_meaning():
@@ -1315,6 +1320,6 @@ def test_every_link_survives_the_build(compiled):
         parts, found = parents(line), edges[idents[name]]
         relation = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else {
             ("derived" if len(parts) == 1 else "component", idents[part]) for part in parts}
-        older = {(kind, parent) for parent, kind in own_links(name)} | own_set_links(idents[name])
+        older = as_built(idents[name], {(kind, parent) for parent, kind in own_links(name)})
         # a link that somebody has added to the sidecar since comes into the tables with the next build
         assert found == relation | older or found == relation and name not in linked_here or relation and found == older, name
