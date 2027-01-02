@@ -256,6 +256,8 @@ class Dictionary:
         apart = [row for row in apart if row["Other"]]
         self.same = self._read_pairs(same, "same.tsv")
         self.apart = self._read_pairs(apart, "apart.tsv")
+        if both := self.same & self.apart:
+            raise SystemExit(f"same.tsv and apart.tsv both have {sorted(map(sorted, both))}")
         self._decided: set[frozenset] = set()                    # the pairs for which these tables overrule the spelling
         self._read_pairs(anchors, "anchors.tsv")
         self.anchors = {row["Entry"]: row["Other"] for row in anchors}
@@ -684,14 +686,16 @@ class Dictionary:
     def _link_to_origin(self, word: Word) -> None:
         listed = self.links.get(word.key)
         if listed and listed["Target"]:                          # without a target: a match that was looked at and refused
-            kind = "dedr" if listed["Target"].startswith("d") else "borrowed"
+            kind = "dedr" if listed["Target"].startswith(("d", "j")) else "borrowed"       # a loan from a set of Jambu's: id:j15
             word.link = (kind, [listed["Target"]])
             word.reasons.append((listed["Rule"], listed["Evidence"]))
             if word.is_loan and word.tadbhava_of and (source := self.resolve(word, *word.tadbhava_of[0][:2])):
                 self._sources.add(source.key)
             return
         if anchor := self.anchors.get(word.key):
-            self.hang(word, "variant", [anchor], "by hand", self.by_id[anchor].native)
+            other = self.by_id[anchor]
+            rule = '"=", the entry by hand' if self._names(word, other) or self._names(other, word) else "by hand"
+            self.hang(word, "variant", [anchor], rule, other.native)
             return
         for reference in word.participle_of:
             other = self.resolve(word, *reference[:2])
@@ -714,6 +718,12 @@ class Dictionary:
             if found and (word.is_loan or not word.doubts):
                 chosen = found[:1] if word.is_loan else found
                 self.hang(word, kind, [other.key for _, other in chosen], rule, chosen[0][0][0])
+
+    @staticmethod
+    def _names(word: Word, other: Word) -> bool:
+        """Whether the book gives the other word, or one that is spelled like it, as the same as this one."""
+        references = [*word.equals, *see_only(word), *related(word), *word.tadbhava_of, *([native] for native in word.spellings)]
+        return spelling(other.native) in {spelling(reference[0]) for reference in references}
 
     def _members_of_headword(self, word: Word) -> list[Word]:
         """The entries of the parts of a native headword. A loan was divided in Sanskrit, not in Kannada, unless its last

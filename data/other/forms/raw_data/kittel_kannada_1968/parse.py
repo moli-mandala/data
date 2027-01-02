@@ -833,6 +833,8 @@ class Reader:
             return number.end()
         before = text[:here].rstrip()
         after_letter = re.search(LETTER + "$", before or self.meaning.rstrip()) and not re.search("etc$", before)
+        if not before and at and self.tokens[at - 1].kind == "P" and number and number[2] == ",":
+            after_letter = None                                  # "the body (Te.) 2, a bundle": the full stop is missing
         if number and int(number[1]) == self.sense + 1 and between and not after_letter:
             self._new_sense(self.sense + 1)
             return number.end()
