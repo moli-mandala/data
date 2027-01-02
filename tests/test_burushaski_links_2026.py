@@ -122,11 +122,11 @@ def test_representative_words(words, loans):
 
 
 def test_links_name_the_version_of_claude(links):
-    """The links of new sources and of the second look do, those of the first round from before the rule do not."""
+    """Loans, the links of new sources and those of the second look do, those of the first round from before the rule do not."""
     second = {source.words()[line["Word"]][0] for line in source.read(PACKAGE / "second-look.tsv", delimiter="\t")}
     for stem, own in links.items():
         for line in own:
-            named = stem in source.NEW or line["Form_ID"] in second or (stem not in source.BERGER and line["Kind"] == "borrowed")
+            named = stem in source.NEW or line["Form_ID"] in second or line["Kind"] == "borrowed"
             assert line["Source"].endswith(";" + source.CLAUDE) == named, line
     keys = {line.partition("{")[2].strip().rstrip(",") for line in (ROOT / "cldf/sources.bib").open(encoding="utf-8")
             if line.startswith("@")}

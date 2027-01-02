@@ -10,8 +10,8 @@ Three reviewed tables, one line for each word; README.md says how they were made
                 where its source gives none (the survey of 1992).
 ``second-look.tsv``  the same for words of the older sources that had no link until Lorimer's Yasin vocabulary
                 was there to compare.
-``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's, Biddulph's, Lorimer's, Zarubin's and Hayward's books and
-                of the survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), one
+``loans.tsv``   loanwords of Berger's, Yoshioka's, Sunny's, Munshi's, Biddulph's, Lorimer's, Zarubin's and Hayward's
+                books and of the survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), one
                 that no release has yet by its key (``NEIGHBOURS``), a record that came with another source
                 (``loan-munda-…``) or one of its own (``loan-bur-…``), which cites ``Donor_Source`` or else the
                 page of the loanword.  A line without a foreign word says in ``Note`` why.
@@ -42,19 +42,22 @@ from source_files import legacy_prefix_files  # noqa: E402
 
 FORMS = ROOT / "data/other/forms"
 BERGER = ("20260726-berger-auto", "20220930-berger")
+YOSHIOKA = "20260726-yoshioka-eastern-burushaski"
 # Sources that no release has yet, so that the registry does not know their words.
 NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin",
        "20270101-zarubin-yasin", "20270102-hayward-dardistan")
-# Words of other languages that no release has yet and that loans come from: the Shina and Khowar lists of Biddulph and
-# Hayward, which share words with their Burushaski lists that Berger lacks, and Steingass's Persian dictionary.
-NEIGHBOURS = (("20270101-biddulph-hindukush", "Sh"), ("20270101-biddulph-hindukush", "Kho"),
-              ("20270102-hayward-dardistan", "Sh"), ("20270101-steingass-persian", "Pers"))
+# Words of other languages that no release has yet and that loans come from: Platts's Urdu dictionary, Steingass's
+# Persian one, and the Shina and Khowar lists of Biddulph and Hayward, which share words with their Burushaski lists
+# that Berger lacks.
+NEIGHBOURS = (("20261231-platts-urdu", "H"), ("20261231-platts-urdu-persoarabic", "H"), ("20270101-steingass-persian", "Pers"),
+              ("20270101-biddulph-hindukush", "Sh"), ("20270101-biddulph-hindukush", "Kho"),
+              ("20270102-hayward-dardistan", "Sh"))
 # The survey of 1992, whose words have no keys.
 SURVEY = ("20230416-northern", "backstrom1992")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"
 SOURCE = "jambu2026burushaski-words"
 # The version of Claude that worked the links out (data/cognate-sets/README.md).  Those of the first round,
-# between the older sources and Berger, were made before versions were named.
+# which lead the words of the older sources to Berger's, were made before versions were named.
 CLAUDE = "claude-opus-5-6"
 
 
@@ -158,12 +161,13 @@ def links() -> dict[str, list[dict]]:
 def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
     """The links of loans.tsv, by source file, and the records of the foreign words that Jambu lacks."""
     result, donors, seen = {}, {}, set()
-    borrowers = {key: word for stem in (*BERGER, *NEW) for key, word in rows(stem).items()}
+    borrowers = {key: word for stem in (*BERGER, YOSHIOKA, *NEW) for key, word in rows(stem).items()}
     borrowers |= {line["Form_ID"]: (line["Form_ID"], line["Original"], line["Gloss"], SURVEY[0], "")
                   for line in registry().values() if line["Language_ID"] == "Bur" and line["Source"] == SURVEY[1]}
     for line in read(HERE / "loans.tsv", delimiter="\t"):
         check("loans.tsv", line, seen)
         address, _, _, stem, page = borrowers[line["Word"]]
+        page = page.split(";")[0]  # Yoshioka's words also cite the books that Yoshioka compares
         donor = line["Donor"]
         record = (line["Donor_Language"], line["Donor_Form"], line["Donor_Gloss"])
         if not donor:
@@ -182,8 +186,7 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
             donor = neighbours()[donor][0] if donor in neighbours() else donor
         if line["Status"] == "uncertain" and not line["Note"]:
             raise ValueError(f"loans.tsv: {line['Word']}: a doubt needs its reason")
-        result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line,
-                                                         credit(page, named=stem not in BERGER)))
+        result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line, credit(page, named=True)))
     return result, sorted(donors.values())
 
 
