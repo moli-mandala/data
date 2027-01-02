@@ -18,6 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
+from compiled import own_set_links
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -706,7 +707,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "biswas2000[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "biswas2000[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in read(ROOT / "data/form-identities.csv")
@@ -750,5 +751,5 @@ def test_every_link_survives_the_build(compiled):
         elif line["Derivation_Parent_Keys"]:
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
-            expected = sidecar[nodes[name]["ID"]]
+            expected = sidecar[nodes[name]["ID"]] | own_set_links(nodes[name]["ID"])
         assert links[name] == expected or name in AWAITING_REBUILD, name
