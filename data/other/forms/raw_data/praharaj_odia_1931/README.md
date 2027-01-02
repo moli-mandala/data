@@ -60,7 +60,7 @@ something that it does not find.
 | `references.csv` | 293 | which entry "See X" or "feminine of X" means, where the rules choose the wrong one |
 | `apart.csv` | 225 | senses that are a word of their own: `senses` of the `word` |
 | `editorial.csv` | 657 | meanings written by hand, with the reason |
-| `links.csv` | 16,709 | where a word comes from: see below |
+| `links.csv` | 16,708 | where a word comes from: see below |
 | `page-breaks.csv` | 7,035 | how many entries at the head of a page of DSAL begin on the page before it in the print |
 | `names.txt`, `sanskrit-b.txt` | 1,544; 522 | words that keep their capital letter; Sanskrit words that have *b* (Odia script writes *v* alike) |
 
@@ -122,10 +122,10 @@ largely come from this dictionary. `how` says what decided:
 
 | `how` | links | |
 |---|---:|---|
-| `turner` | 3,511 | Turner prints the same Odia word with this meaning; his entry and his "→" (borrowed) stand |
-| `named` | 11,398 | the source word that the book names is a headword of Turner's or a word inside his entry, and sound and meaning fit |
+| `turner` | 3,506 | Turner prints the same Odia word with this meaning; his entry and his "→" (borrowed) stand |
+| `named` | 11,369 | the source word that the book names is a headword of Turner's or a word inside his entry, and sound and meaning fit |
 | `sound` | 424 | another entry of his fits sound and meaning clearly better than the word that the book names |
-| `read` | 1,376 | decided by reading |
+| `read` | 1,409 | decided by reading |
 
 `Link_Source`, the optional last column of the installed table, and `Source` in the sidecar say who stands behind a link:
 Turner alone for `turner` (`CDIAL[7969]`), and for `sound` and `read` also Claude Opus 5.6, which settled them
@@ -133,18 +133,53 @@ Turner alone for `turner` (`CDIAL[7969]`), and for `sound` and `read` also Claud
 `named` and the variants have none, because they are the book's own.
 
 - **Sanskrit words** are borrowed from the Sanskrit word itself, not inherited. Of two or more headwords that are spelled
-  alike, the one whose meaning fits the first sense was taken; all pairs whose meanings lie far apart were read. 77 words
-  that the book marks as Sanskrit are inherited, because Turner lists the same form as an inherited Odia word.
+  alike, the one whose meaning fits the first sense was taken; all pairs whose meanings lie far apart were read. 86 words
+  that the book marks as Sanskrit are inherited, because Turner lists the same form as an inherited Odia word, or because their first
+  sense is that of an inherited word and only a later one that of the Sanskrit word (*kuṭa* 'fort' and 'jug').
 - **Other words** are inherited, unless their sounds show a learned loan (*kṣ*, a single *k* between vowels …). Rustic words are
   mostly mispronounced Sanskrit and so count as borrowed unless their sounds say otherwise.
 - **Derived words.** A feminine, causative or passive that the book calls a form of another headword is derived from it
   (1,017 rows).
 - **Variants** have no link of their own.
-- **Left open:** words for which the book names a source word that Turner lacks, or that does not fit, and compounds.
-  `origins.csv.gz` has all the stated origins for later work.
+- **Left open by the importer:** words for which the book names a source word that Turner lacks, or that does not fit, and compounds.
+  `origins.csv.gz` has all the stated origins. Half of these words got an origin later, as the next section says.
 
-5,901 rows are inherited and 7,622 borrowed through the forms table. 2,169 more are borrowed from words that Turner names
+5,907 rows are inherited and 7,621 borrowed through the forms table. 2,163 more are borrowed from words that Turner names
 inside an entry, or from Hindi, Bengali and Panjabi words that he derives them from; these links need the etymology sidecar.
+Links that were added later to words without one (19) stand at its end, each with its reason.
+
+## Origins added later
+
+On 2 January 2027 Claude gave 58,996 of the 115,536 headwords that the importer leaves without a link an origin. The rows stand
+behind the importer's own in `../../etymologies/20261231-praharaj-odia.csv`, and a new run keeps them; the
+[review](../../../../../source_checklists/20261231-praharaj-odia-review.md#origins-added-on-2-january-2027) says how they were
+found and checked.
+
+| `Kind` | words | |
+|---|---:|---|
+| `component` | 41,516 | expressions and compounds: one line for each word, in order (*ghara bhāṅgibā* 'to dismantle a house' < *ghara* + *bhāṅgibā*) |
+| `derived` | 9,459 | made from another word with an ending or a prefix, or an expression of which only one word is known |
+| `variant` | 4,256 | another form of a word that stands in the book by itself (*tejaṇā* beside *tejana*) |
+| `reflex` | 2,765 | inherited |
+| `borrowed` | 997 | taken from Sanskrit (950), from Hindi, Bengali or Panjabi (28), from Dravidian (16), from English (2) and from Munda (1) |
+
+- **Where a link leads.** To the book's own word, if it has one (54,163 words), and otherwise to the entry of CDIAL. So *ghara
+  bhāṅgibā* leads to *ghara* 'house' and *bhāṅgibā* 'to break', and these to CDIAL.
+- **Words spelled alike.** *Pāṇi* is 'water' and 'hand'. An expression leads to the one that it is made with: *śaṅkha pāṇi*, a name of
+  Vishnu, to 'hand'. A verb before a helping verb leads to its infinitive: *buṛi maribā* 'to drown' to *buṛibā* 'to dive', not to
+  *buṛi* 'twenty cowries'.
+- **`Source`** cites the word that the link leads to, followed by `claude-opus-5-6`, because the link is not in the book.
+- **`Notes`** gives the reason for a single word: "a loan: keeps t between vowels", "inherited: has lost k between vowels". "The same word
+  as X" means that X is another headword with this very origin. 449 words are marked `uncertain`; their notes begin with "perhaps".
+- **Words that Turner lists himself.** 100 words have 108 more lines that begin with "Turner has the same word". They were read off
+  CDIAL's own Odia words, and the table does not count them. Three stand in place of an origin given on that day: *naśibā* 'to be
+  destroyed' (7027), *aṇāibā* 'to cause to incline' (1173) and *chaïḷā* 'clever' (5004).
+- **33 links of the importer were replaced** in `links.csv` (`how` is `read`), because they explained only a later sense of the word:
+  *bāḷa* 'hair' stood under *bālá* 'child', *khura* 'razor' under *khura* 'hoof'. Three more stand in the sidecar as uncertain.
+- **Learned Sanskrit words** that CDIAL has no entry for came later the same day: 34,227 more words lead to Macdonell's Sanskrit
+  dictionary, or are made of words that it has ([review](../../../../../source_checklists/20270102-learned-words-review.md)). The table above does not count them.
+- **22,313 headwords stay open:** 5,683 loans from Sanskrit, 7,132 other loans, mostly from Persian, Arabic and English, and 9,498
+  native words.
 
 ## DSAL's text against the print
 

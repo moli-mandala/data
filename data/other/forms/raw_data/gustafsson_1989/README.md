@@ -75,21 +75,22 @@ rare, and two variants of words that have no entry. The other 64 variants lead t
 
 ## Origins
 
-`links.csv` has 8,008 links:
+`links.csv` has 8,009 links:
 
 - 1,386 inherited words. 1,377 lead to an entry of Turner's *Comparative Dictionary of the
   Indo-Aryan Languages*; `Same_Word` names the form that shows it best, where possible an Oriya one.
   Nine lead to one of Jambu's own cognate sets, such as `ḍeŋga` 'tall' (j20). The source file has no
   place for those, so they stand in `data/other/forms/etymologies/20270101-gustafsson-adiwasi.csv`.
-- 1,632 loans. 669 are Sanskrit words, 633 come from Telugu (by the words of Gwynn's dictionary,
+- 1,633 loans. 669 are Sanskrit words, 633 come from Telugu (by the words of Gwynn's dictionary,
   1991), 180 from English, 87 from Persian, Arabic and Hindi, 48 from a Dravidian language that
-  cannot be named, and 15 from Oriya, Portuguese, Gutob, Tamil and Marathi. Where Turner lacks a
+  cannot be named, and 16 from Oriya, Portuguese, Gutob, Tamil,
+  Marathi and, for `beḍa` 'irrigated field', perhaps a Munda language. Where Turner lacks a
   Sanskrit word, the loan leads to the word of Praharaj's Oriya dictionary (1931–40). Twelve loans
   are phrases made of other loans, and two name the language only.
 - 5,002 words and phrases made of others, mostly of the book itself, such as `ak debar` 'to give a
   shout'. In 206 of them a part has no entry in the book and leads to Turner, Gwynn or Praharaj.
 
-269 links are marked uncertain. 1,243 words are open, 200 of them phrases.
+270 links are marked uncertain. 1,242 words are open, 200 of them phrases.
 
 120 source words that neither Turner nor an older source of Jambu has (`loan-desia-en-…`: English,
 and a few Persian and Arabic words with their page in Platts) are in

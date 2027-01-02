@@ -201,6 +201,11 @@ def with_versions(own: Iterable[dict], present: Iterable[dict]) -> list[dict]:
     return rows
 
 
+# So begins the note of a link that was read off Turner's own list of words: the same language, the same spelling and a
+# shared meaning.
+TURNERS_WORD = "Turner has the same word"
+
+
 def with_later_rows(own: list[dict], sidecar: Path, linked: Iterable[str] = ()) -> list[dict]:
     """The sidecar rows that an importer makes itself, then those that the file holds for other words.
 
@@ -209,10 +214,16 @@ def with_later_rows(own: list[dict], sidecar: Path, linked: Iterable[str] = ()) 
     link, and its next run must not lose it.  ``linked`` names the words that the importer links in its
     CSV.  If it makes a link no longer and has no other for that word, the old row stays: delete it by
     hand.
+
+    One kind of later row stays on a word that the importer links as well: Turner lists the very word
+    (``TURNERS_WORD``) in another entry, which corrects the link, or in a second one for another sense.
     """
     present = read_assignments([sidecar])
     done = {row["Form_ID"] for row in own} | set(linked)
-    return with_versions(own, present) + [row for row in present if row["Form_ID"] not in done]
+    made = {(row["Form_ID"], row["Etymon_ID"]) for row in own}
+    return with_versions(own, present) + [
+        row for row in present if row["Form_ID"] not in done
+        or row["Notes"].startswith(TURNERS_WORD) and (row["Form_ID"], row["Etymon_ID"]) not in made]
 
 
 def _digests() -> dict[str, str]:

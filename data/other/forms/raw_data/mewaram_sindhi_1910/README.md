@@ -218,6 +218,9 @@ words that have none here, follow after these, and the importer keeps them. Unti
 words, their IDs follow from the order of the rows: if rows are added or taken out before that, delete the old links first.
 The importer uses `turner_nepali_1931/match.py`; run it again after a change there.
 
+On 2 January 2027 3,528 of the 12,672 words without a link got one in this way. The
+[review](../../../../../source_checklists/20261231-mewaram-sindhi-review.md#origins-added-on-2-january-2027) says how.
+
 ## Transcription
 
 `conversion/mewaram-sindhi.txt`. `Form` in the source file writes ḇ ḍ̠ j̄ g̠ for the implosives, and s̱ ḥ ẕ ṣ ż t̤ ẓ ġ for the
@@ -238,7 +241,8 @@ two homonyms.
 
 - **Vowels.** See the table above: a word with the tag `uncertain` may well have another short vowel, and a small part of
   the supplied ones without the tag too.
-- **Persian and Arabic loans** are not tagged, because the book does not mark them. 12,672 rows have no origin yet.
+- **Persian and Arabic loans** are not tagged, because the book does not mark them. Some 3,100 of the 9,144 words
+  that have no origin yet are such loans.
 - **The spelling is the book's.** Its light *i*, *-u* and *-a* endings and doubled letters are kept, and where Turner writes the same
   word without the *i* or the *r* of *ṭr*, the two rows under his entry look different.
 - **Errors of DSAL that make another word** may remain where the machine reading failed in the same way. Without

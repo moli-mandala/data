@@ -50,6 +50,8 @@ CHECKED_PROFILE_FILES = {
     "biddulph-khowar": [("20270101-biddulph-hindukush.csv", {"Kho", "Kt", "Yid"})],
     "biddulph-torwali": [("20270101-biddulph-hindukush.csv", {"Tor", "Bshk"})],
     "biddulph-shina": [("20270101-biddulph-hindukush.csv", {"Sh", "Chil", "Gowro", "Gaw"})],
+    "gazetteers-indo-aryan": [("20270102-balochistan-gazetteers.csv", {"khet", "lasi", "S", "srk"})],
+    "gazetteers-pashto": [("20270102-balochistan-gazetteers.csv", {"Bal", "Brahui", "Psht", "wne"})],
     "lorimer-yasin": ["20270101-lorimer-yasin.csv"],
     "zarubin-yasin": ["20270101-zarubin-yasin.csv"],
     "hayward-burushaski": [("20270102-hayward-dardistan.csv", {"Bur"})],
@@ -60,6 +62,7 @@ CHECKED_PROFILE_FILES = {
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
     "minegishi-santali": ["20261231-minegishi-santali.csv"],
     "campbell-santali": ["20261231-campbell-santali.csv"],
+    "majhi-santali": ["20270102-majhi-santali.csv"],
     "bhaduri-mundari": ["20261231-bhaduri-mundari.csv"],
     "burrows-ho": ["20261231-burrows-ho.csv"],
     "ramamurti-sora": ["20270101-ramamurti-sora.csv"],
@@ -396,10 +399,11 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("emeneau-brahui", "taṛifing") == "taṛifing"
     assert convert("ghatage", "tilače te:lɨ") == "tilāce tēlɨ"
     assert convert("vaagri", "iga:ri") == "igāri"
-    assert convert("vaagri", "iJalbiJal") == "iẓalbiẓal"
-    assert convert("vaagri", "uba:Sa") == "ubāśa"
+    assert convert("vaagri", "iJaḷbiJaḷ") == "ijaḷbijaḷ"
+    assert convert("vaagri", "ašna:y") == "aśnāy"
     assert convert("vaagri", "phu:k") == "pʰūk"
-    assert convert("vaagri", "be:Ra:d#") == "bēʀādɨ"
+    assert convert("vaagri", "ũ:ṭɨ") == "ū̃ṭɨ"
+    assert convert("vaagri", "o:Rɨ") == "ōʀɨ"
     assert convert("lsi", "tʃʰiː") == "cʰī"
     assert convert("lsi", "pʰʌn̪tʃʰ") == "pʰancʰ"
     assert convert("lsi", "prʌː¹²") == "prā¹²"
@@ -577,6 +581,10 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("campbell-santali", "ạ̃ṛic̓", "ə̃ṛic'"),
         ("campbell-santali", "ḍhiṅkạ", "ḍʰiŋkə"),
         ("campbell-santali", "ńãwạ̃i", "ñãvə̃i"),
+        ("majhi-santali", "cāpaa", "capɔ"),  # Campbell's capo
+        ("majhi-santali", "nạ̃tu", "nə̃tu"),
+        ("majhi-santali", "kiriñāḥ", "kiriñak'"),
+        ("majhi-santali", "māṇḍiāw", "maṇḍiav"),
         ("bhaduri-mundari", "chhaṭ-paṭāo", "cʰaṭ-paṭāo"),
         ("bhaduri-mundari", "ā̃chal", "ā̃cal"),
         ("bhaduri-mundari", "āingā", "āiŋgā"),

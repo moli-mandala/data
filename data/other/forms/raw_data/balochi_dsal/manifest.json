@@ -1,0 +1,187 @@
+{
+  "text": {
+    "from": "Digital Dictionaries of South Asia, University of Chicago",
+    "permission": "used with permission via the SARVA project; the pages are not redistributed",
+    "titles": {
+      "barker-baluchi": {
+        "work": "barker1969baluchi",
+        "address": "https://dsal.uchicago.edu/dictionaries/barker/",
+        "copied": [
+          "2027-01-01",
+          "2027-01-02"
+        ],
+        "pages": 603,
+        "headwords": 2769,
+        "sha256 of pages.tar.xz": "03eb3a722d7cb73b9a021175e7945db01027aa82ee5f62b4331dcdd472d08e6f"
+      },
+      "mumtaz-baluchi": {
+        "work": "mumtaz1985baluchi",
+        "address": "https://dsal.uchicago.edu/dictionaries/mumtaz/",
+        "copied": [
+          "2027-01-01",
+          "2027-01-01"
+        ],
+        "pages": 151,
+        "headwords": 2085,
+        "sha256 of pages.tar.xz": "0595aab1f780132cffebed0eb29760a8c4bcb5cfb96e33d68f5f639198cd324e"
+      },
+      "collett-baluchi": {
+        "work": "collett1986baluchi",
+        "address": "https://dsal.uchicago.edu/dictionaries/collett/",
+        "copied": [
+          "2027-01-01",
+          "2027-01-01"
+        ],
+        "pages": 120,
+        "headwords": 2452,
+        "sha256 of pages.tar.xz": "e4020765a49d3028f7f5f0b26ddfb20b5576711d7b4b2ae8d16dcc3a36c8a5c2"
+      },
+      "dames-sketch-balochi": {
+        "work": "dames1881balochi",
+        "address": "https://dsal.uchicago.edu/dictionaries/dames-sketch/",
+        "copied": [
+          "2027-01-02",
+          "2027-01-02"
+        ],
+        "pages": 79,
+        "headwords": 2462,
+        "sha256 of pages.tar.xz": "08c6e94e00c600c2342268145bf7cca394363d1648d35f28d5f370fae0e83432"
+      },
+      "dames-textbook-balochi": {
+        "work": "dames1922balochi",
+        "address": "https://dsal.uchicago.edu/dictionaries/dames-textbook/",
+        "copied": [
+          "2027-01-02",
+          "2027-01-02"
+        ],
+        "pages": 109,
+        "headwords": 3238,
+        "sha256 of pages.tar.xz": "f97cf33aea3328d59ad9c8913bbabccec38d635d24dd74f2a3022ddfc9429087"
+      }
+    }
+  },
+  "scans": {
+    "dames1881balochi": {
+      "address": "https://archive.org/details/dli.csl.7738",
+      "file": "7738.pdf",
+      "bytes": 85892300,
+      "sha256": "2c702016459a1dafb8301fba625a59cc80c8036ee8ef752ff2df06ee4b7f3688"
+    },
+    "dames1922balochi": {
+      "address": "https://archive.org/details/textbookofbaloch00damerich",
+      "file": "textbookofbaloch00damerich.pdf",
+      "bytes": 15345154,
+      "sha256": "89f97f46b385f523c1ae9677939bffc61c4838626b72139179f361d00214256d"
+    }
+  },
+  "counts": {
+    "entries": {
+      "barker": 2769,
+      "mumtaz": 2085,
+      "collett": 2452,
+      "dames": 5952
+    },
+    "entries_read_from_the_scans": 256,
+    "words_of_dames_in_both_books": 2531,
+    "rows": {
+      "barker": 4046,
+      "mumtaz": 2128,
+      "collett": 2517,
+      "dames": 3877
+    },
+    "rows_by_link": {
+      "barker": {
+        "component": 1477,
+        "no link": 994,
+        "borrowed": 930,
+        "derived": 525,
+        "variant": 120
+      },
+      "mumtaz": {
+        "borrowed": 1105,
+        "no link": 471,
+        "derived": 293,
+        "component": 194,
+        "variant": 65
+      },
+      "collett": {
+        "no link": 796,
+        "borrowed": 787,
+        "component": 575,
+        "derived": 243,
+        "variant": 116
+      },
+      "dames": {
+        "no link": 1594,
+        "borrowed": 1049,
+        "component": 493,
+        "derived": 479,
+        "variant": 262
+      }
+    },
+    "links_by_source": {
+      "claude-opus-5-6": 2417,
+      "dames1922balochi;claude-opus-5-6": 2216,
+      "barker1969baluchi;claude-opus-5-6": 1948,
+      "collett1986baluchi;claude-opus-5-6": 819,
+      "mumtaz1985baluchi;claude-opus-5-6": 509,
+      "dames1922balochi": 408,
+      "barker1969baluchi": 177,
+      "collett1986baluchi": 115,
+      "dames1881balochi": 49,
+      "mumtaz1985baluchi": 43,
+      "dames1881balochi;claude-opus-5-6": 12
+    },
+    "loans_by_dictionary": {
+      "steingass1892": 2510,
+      "mewaram1910": 832,
+      "mcgregor": 338,
+      "singh": 67,
+      "id": 57,
+      "jukes1900jatki": 49,
+      "raverty1867": 18
+    },
+    "rows_by_dialect": {
+      "RAK": 5897,
+      "EHB": 4126,
+      "KEC": 2513,
+      "MAK": 28,
+      "PAN": 4
+    }
+  },
+  "made by hand": {
+    "data/other/forms/raw_data/balochi_dsal/barker_notes.txt": "d7eaf0a65259ebd0485ba5fcb02b8e131a4eebf920ca8d27eb5854548152f8a5",
+    "data/other/forms/raw_data/balochi_dsal/barker_typos.txt": "ecd64ff6c9abe40efe309dada9ca3ab3c855b9a842798fac5909a0612de14efd",
+    "data/other/forms/raw_data/balochi_dsal/brace_groups.txt": "d0a841cd06cccbbb858d639eb284fa76243c88ec6b5e835fab5ace4b475f6f49",
+    "data/other/forms/raw_data/balochi_dsal/collett_typos.txt": "8afcbba90fdcd58ec56d686add49639321a07acade525c015c4301e2460d97ce",
+    "data/other/forms/raw_data/balochi_dsal/course_formed.txt": "9077b65726e5734cf0f3b56208c791da711844e74aa828874c8c5a45b57e821b",
+    "data/other/forms/raw_data/balochi_dsal/course_loans.txt": "feb2078966d527d7c1daef36d3ee27235d25b084eccffe4df66273821df6c0c7",
+    "data/other/forms/raw_data/balochi_dsal/course_members.txt": "32907203f03ac2c53d27696ab5e25ad7822e93e20294e6fb8205f3568093cb8c",
+    "data/other/forms/raw_data/balochi_dsal/course_parts.txt": "7e513df43801556dbbe35b6d980a50e1edc1fff255832f043fcdd4cfc19c3ba7",
+    "data/other/forms/raw_data/balochi_dsal/dames_additions.txt": "ba6eb08c6a2f97af94215ed73d4ab97a5804b10de2de77f9fa09322d564740d6",
+    "data/other/forms/raw_data/balochi_dsal/dames_derived.txt": "b0f1bc9bef406c68a1095907a976974760e9a9341c87a1a1c1a77677c4e66e0c",
+    "data/other/forms/raw_data/balochi_dsal/dames_forms.txt": "66ca0ee85bd00775bc0e1924b316f93d0c845539452eb79d285d1b1a6b0db704",
+    "data/other/forms/raw_data/balochi_dsal/dames_loans.txt": "1b6b8978027fe88c46f12b58ca943856289f7e23baf9df7bb0f4d2af07110795",
+    "data/other/forms/raw_data/balochi_dsal/dames_meanings.txt": "cd2516bdebb7256fe252b3c93efcfde9551c5315e42f2c4c316e3537c21c99bb",
+    "data/other/forms/raw_data/balochi_dsal/dames_members.txt": "d8af688ddde5ac9a9e0ce65a8f36241dd8391100e2bc615bdbe43fb44cf48ce4",
+    "data/other/forms/raw_data/balochi_dsal/dames_notes.txt": "740ca1e5654262f6e050525503e221836d290237fb156c588fa6c32e23301471",
+    "data/other/forms/raw_data/balochi_dsal/dames_origins.txt": "d6fb2958a9ab062edc365fabbf19902d8fcae1bd5d1006fbeeaa22b04e77d37b",
+    "data/other/forms/raw_data/balochi_dsal/dames_pairs.txt": "a59dcbc11d363f528f027e4490c0b39396eb801b10adc011ade87464459bf1f9",
+    "data/other/forms/raw_data/balochi_dsal/dames_persian.txt": "359090f5f3280a4aff8c578500e33d5177b03692bada8fadb98691ec62f2135a",
+    "data/other/forms/raw_data/balochi_dsal/dames_phrases.txt": "41a784eeced135477553fa208e806b8114712d4f42b2386ab2694a23a1b1cb3a",
+    "data/other/forms/raw_data/balochi_dsal/dames_references.txt": "7156e89f0f215478ca66c015ee6e768dd21855992b4392e97e87f71d4d424669",
+    "data/other/forms/raw_data/balochi_dsal/dames_repairs.txt": "4627e3820ec6a3de30cc7d494cac19a3ffd56a16fd22eca52060d84129a5d1ef",
+    "data/other/forms/raw_data/balochi_dsal/dames_typos.txt": "a59325a6f53dfd8dbd362278974766c63ca65e4d278f923a674aff4d45fed6c4",
+    "data/other/forms/raw_data/balochi_dsal/lost_entries.txt": "196e00ee423981a870a52d6f3d30b0c4192cf40e0ed8b1a0978e89373490188e",
+    "data/other/forms/raw_data/balochi_dsal/lost_groups.txt": "56352446b1087c26088845d612cf1181b2d1100fea004dfe531e4a22be363132",
+    "data/other/forms/raw_data/balochi_dsal/mumtaz_fricatives.txt": "b405a98f1c17266dec97e6906a2f43f5ecc3da08efdba71cc0bf2c6a2b2b3a66",
+    "data/other/forms/raw_data/balochi_dsal/mumtaz_typos.txt": "9dcf2be05d5482a1c309d7c0a81960dc9ae70fa294d99117f72a904177dd11dc",
+    "data/other/forms/raw_data/balochi_dsal/printed_pages.txt": "bf0e5a02f37258ceaada647e722d9b01e8177f92a7439fcbe4f64e4fcf7a8150",
+    "data/other/forms/raw_data/balochi_dsal/same_words.csv": "388e116fffa292f830d3b5044ca0dc78677737a8036a2f5a98ad058cd1a71690"
+  },
+  "made by the importer": {
+    "data/other/forms/20270102-balochi-dsal.csv": "9b98fd5a7052bb0238ab990596618960e48eb9900e0ca394448d9f7b6da51268",
+    "data/other/forms/raw_data/balochi_dsal/audit.jsonl": "54307796b5ce7a2d22f418090f16f89581d6cc6897853a1cbc03f4420cb9d0c8",
+    "data/other/forms/raw_data/balochi_dsal/sample.csv": "5fbe04c5289012b2627acbcff5a37dd9fc67184695428403d38fabcaef883cb2"
+  }
+}

@@ -142,7 +142,7 @@ _WORK_ABBREVS, WORK_ERA = _load_works()
 # Attestation sources keep their case (RV, MBh, ŚBr). The dotted per-language dialect codes
 # (S., F., Mu.) are excluded because _classify strips only a single trailing dot then matches.
 SOURCE_TAGS = _EXTRA_SOURCES | _WORK_ABBREVS | SHETH_SOURCE_TAGS
-ERA_TAGS = set(WORK_ERA.values())
+ERA_TAGS = set(WORK_ERA.values()) | {"Vedic"}  # Macdonell's V. says no more than that
 
 _ENTITY = re.compile(r"&(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);")
 _HOLE = re.compile(r"\x00(\d+)\x00")

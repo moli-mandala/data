@@ -57,6 +57,7 @@ CORE_REVIEW_FILES = {
         "addenda": ["Dictionary or glossary", "Etymological/comparative source"],
     },
     "20260913-zoller-linguistic-data": {'importers': ['data/other/forms/raw_data/zoller_2023.py'], 'audits': ['data/other/forms/raw_data/zoller_2023/audit.jsonl.gz', 'data/other/forms/raw_data/zoller_2023/record-audit.jsonl.gz', 'source_checklists/20260913-zoller-review.md'], 'tests': ['tests/test_zoller_2023.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/zoller-2023.txt'], 'addenda': ['Dictionary or glossary', 'Survey wordlists or comparative tables', 'Etymological/comparative source']},
+    "20220913-vaagri": {'importers': ['data/other/forms/raw_data/vaagri.py'], 'audits': ['data/other/forms/raw_data/vaagri_dictionary.csv', 'data/other/forms/raw_data/vaagri_links.csv', 'source_checklists/20220913-vaagri-review.md'], 'tests': ['tests/test_vaagri.py', 'tests/test_sound_profiles.py'], 'profiles': ['conversion/vaagri.txt'], 'addenda': ['Dictionary or glossary', 'OCR-heavy source', 'Etymological/comparative source']},
     "20260912-keed": {'importers': ['data/other/forms/raw_data/keed_2018.py'], 'audits': ['data/other/forms/raw_data/keed_2018/audit.jsonl.gz', 'data/other/forms/raw_data/keed_2018/source-words.csv', 'source_checklists/20260912-keed-muduga-review.md'], 'tests': ['tests/test_keed_2018.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/keed.txt', 'conversion/keed-hindi.txt'], 'addenda': ['Dictionary or glossary', 'Etymological/comparative source']},
     "20260912-muduga": {'importers': ['data/other/forms/raw_data/muduga_2022.py'], 'audits': ['data/other/forms/raw_data/muduga_2022/audit.jsonl', 'source_checklists/20260912-keed-muduga-review.md'], 'tests': ['tests/test_muduga_2022.py', 'tests/test_sound_profiles.py', 'tests/test_dialects.py'], 'profiles': ['conversion/muduga.txt'], 'addenda': ['Survey wordlists or comparative tables', 'Etymological/comparative source']},
 
@@ -1139,6 +1140,37 @@ CORE_REVIEW_FILES["20261231-mcgregor-hindi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270102-macdonell-sanskrit"] = {
+    "importers": [f"data/other/forms/raw_data/macdonell_sanskrit_1893/{name}.py" for name in (
+        "import_source", "source", "spelling", "words", "meaning", "gloss", "verbs", "verbal", "prefix", "forms",
+        "lexicon", "remarks", "rows", "links", "idioms")],
+    "audits": [f"data/other/forms/raw_data/macdonell_sanskrit_1893/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "additions.csv", "joins.csv", "meanings.csv", "gaps.csv",
+        "forms.csv", "returns.csv", "remarks.csv", "idioms.csv", "links.csv", "roots.csv", "citations.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_macdonell_1893.py"],
+    "profiles": ["conversion/macdonell-sanskrit.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20270102-balochi-dsal"] = {
+    "importers": [f"data/other/forms/raw_data/balochi_dsal/{name}.py" for name in (
+        "import_source", "pages", "entry", "barker", "mumtaz", "collett", "course_rows", "dames", "dames_books",
+        "dames_words", "dames_origin", "dames_rows", "loans", "tables", "rows", "letters", "sounds")],
+    "audits": [f"data/other/forms/raw_data/balochi_dsal/{name}" for name in (
+        "audit.jsonl", "manifest.json", "same_words.csv", "sample.csv", "sample-review.csv",
+        "barker_typos.txt", "mumtaz_typos.txt", "collett_typos.txt", "dames_typos.txt", "dames_repairs.txt",
+        "lost_entries.txt", "lost_groups.txt", "brace_groups.txt", "printed_pages.txt",
+        "dames_pairs.txt", "dames_forms.txt", "dames_additions.txt",
+        "dames_meanings.txt", "dames_phrases.txt", "dames_notes.txt", "barker_notes.txt", "mumtaz_fricatives.txt",
+        "course_members.txt", "course_parts.txt", "dames_members.txt",
+        "course_formed.txt", "dames_derived.txt", "dames_references.txt",
+        "course_loans.txt", "dames_loans.txt", "dames_persian.txt", "dames_origins.txt")],
+    "tests": ["tests/test_balochi_dsal.py"],
+    "profiles": ["conversion/barker-baluchi.txt", "conversion/collett-baluchi.txt", "conversion/dames-baluchi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',
@@ -1331,6 +1363,17 @@ CORE_REVIEW_FILES["20270102-keller-1986"] = {
     "addenda": ["Survey wordlists or comparative tables"],
 }
 
+CORE_REVIEW_FILES["20270102-pike-1970"] = {
+    "importers": ["data/other/forms/raw_data/pike_1970/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/pike_1970/{name}"
+               for name in ("audit.csv", "cells.csv", "words.csv", "left_out.csv", "links.csv", "old-forms.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_pike_1970.py"],
+    "profiles": [f"conversion/pike-{name}.txt"
+                 for name in ("gurung", "tamang", "thakali", "chepang", "newari", "sunwar", "sherpa")],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],
@@ -1470,6 +1513,15 @@ CORE_REVIEW_FILES["20270101-odia-tribal-courses"] = {
     "tests": ["tests/test_odia_tribal_courses_2018.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
     "profiles": ["conversion/odia-tribal.txt", "conversion/odia-tribal-sounds.txt", "conversion/olchiki-santali.txt"],
     "addenda": ["Survey wordlists or comparative tables"],
+}
+CORE_REVIEW_FILES["20270102-majhi-santali"] = {
+    "importers": ["data/other/forms/raw_data/majhi_santali_2018/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/majhi_santali_2018/{name}" for name in (
+        "majhi-santali-audit.jsonl", "majhi-santali-manifest.json", "majhi-santali-sample.json",
+        "sample-review.csv", "entries.csv", "examples.csv")],
+    "tests": ["tests/test_lasa_abhidhan_1995.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/majhi-santali.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
     "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
@@ -1783,6 +1835,19 @@ CORE_REVIEW_FILES["20270102-thalho-gadap"] = {
         "thalho-gadap-sample.json")],
     "tests": ["tests/test_gadap_2018.py"],
     "profiles": ["conversion/sindhi-books.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
+
+# Farmers' words from four volumes of the Baluchistan District Gazetteers, with the importer of the books above.
+CORE_REVIEW_FILES["20270102-balochistan-gazetteers"] = {
+    "importers": ["data/other/forms/raw_data/balochistan_gazetteers_1907/import_source.py",
+                  "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/balochistan_gazetteers_1907/{file}" for file in (
+        "balochistan-gazetteers-audit.jsonl", "words.tsv", "links.csv", "loans.csv", "balochistan-gazetteers-manifest.json",
+        "balochistan-gazetteers-sample.json")],
+    "tests": ["tests/test_gazetteers_1907.py"],
+    "profiles": ["conversion/gazetteers-indo-aryan.txt", "conversion/gazetteers-pashto.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
 }
 

@@ -419,15 +419,15 @@ class Builder:
                     row.variant_of = next((r.key for r in same if r.language == row.language), same[0].key)
                     row.tags.append("alternate")
                 elif b.bases or spot in chosen.bases:
-                    self.derive(a, row, b.bases, [named(key) for key in chosen.bases.get(spot, [])])
+                    self.derive(a, row, b.bases, [named(key) for key in chosen.bases[spot]] if spot in chosen.bases else None)
                 elif spot in chosen.etyma or b.inherited or b.near or b.adapted or b.donors == ["Sanskrit"]:
                     self.descend(a, row, b)
         self.untangle()
 
-    def derive(self, a, row: Row, bases: list[origins.Etymon], chosen: list[list[Row]]) -> None:
+    def derive(self, a, row: Row, bases: list[origins.Etymon], chosen: list[list[Row]] | None) -> None:
         """A word that is formed from other Hindi words."""
         doubted = any(e.doubt > 1 for e in bases)
-        found = chosen or ([] if doubted else [self.base(a, e) for e in bases])
+        found = chosen if chosen is not None else [] if doubted else [self.base(a, e) for e in bases]
         if found and all(found):
             row.parents = tuple(dict.fromkeys(next((r.key for r in rs if r.language == row.language), rs[0].key) for rs in found))
         self.links.append((row.key, "derived", "+".join(e.form for e in bases), "|".join(row.parents), "" if row.parents else DOUBTED if doubted else "no single headword"))

@@ -54,6 +54,14 @@ TURNER_CORRECTIONS = {
     ("šeník", "3476"): "",  # *kaiḍikā 'a small sheep', of kéɫi in an example; the word means 'feel distress'
 }
 
+# Notes on the formation of another word of the article: (headword, word in the note)
+NOT_A_PART = {
+    ("c̣oc̣hík", "kan"),  # 'to gnaw'; kan 'tree' belongs to the tree-gnawer
+    ("muúž", "mas"),  # 'interior'; mas 'month' belongs to the middle month
+    ("-ʋat", "kyáʋat"),  # 'time', which kyáʋat 'when?' contains
+    ("žibík", "árum"),  # 'to eat'; the suffix -árum belongs to the things to be eaten
+}
+
 SUPERSCRIPT_DIGITS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 
 POS_TAGS = {
@@ -859,15 +867,34 @@ def _existing_source_index(path: Path) -> dict[tuple[str, str], str]:
     return {key: values[0] for key, values in candidates.items() if len(set(values)) == 1}
 
 
+def _references(entries: list[Entry]) -> list[str]:
+    """How other rows name each article: by its key, or as ``key#word`` if a homonym before it has the same key.
+
+    Keys are made of the page and the word without its number, so nar¹ 'mouth' and nar² 'male' share one.
+    """
+    seen, out = set(), []
+    for entry in entries:
+        key = _entry_key(entry)
+        out.append(f"{key}#{entry.form}" if key in seen else key)
+        seen.add(key)
+    return out
+
+
 def _resolved_morph_parents(
-    notes: list[str], head_by_form: dict[str, str], own_key: str
+    notes: list[str], head_by_form: dict[str, str], own_key: str, word: str = ""
 ) -> list[str]:
+    """The articles that a note on the formation names as parts, each as a whole word of the note.
+
+    A note that names the headword itself as a part, such as "nan ‘mother’ + tat ‘father’" under nan, is
+    about a compound further down in the article.
+    """
     parents = []
     for note in notes:
-        compact = _key_text(note)
-        for form_key, entry_key in sorted(head_by_form.items(), key=lambda item: -len(item[0])):
-            if len(form_key) >= 3 and form_key in compact and entry_key != own_key:
-                parents.append(entry_key)
+        words = [_key_text(part) for part in re.split(r"[^\w\u0300-\u036f¹²³-]+", unicodedata.normalize("NFC", note))]
+        if word and _key_text(word) in words:
+            continue
+        parents += [head_by_form[part] for part in words if len(part) >= 3 and part in head_by_form
+                    and head_by_form[part] != own_key and (word, part) not in NOT_A_PART]
     return list(dict.fromkeys(parents))
 
 
@@ -906,7 +933,7 @@ def build_rows(
         generated_sources[lookup] = (key, source_row)
         return key
 
-    for entry in entries:
+    for entry, reference in zip(entries, _references(entries)):
         text = entry.text
         key = _entry_key(entry)
         cited = turner_numbers(entry)
@@ -922,7 +949,7 @@ def build_rows(
         etymology = _bracket_etymology(text)
         if morph:
             etymology = "; ".join(filter(None, [etymology, "Morphology: " + "; ".join(morph)]))
-        morph_parents = _resolved_morph_parents(morph, head_by_form, key)
+        morph_parents = _resolved_morph_parents(morph, head_by_form, key, entry.form)
         donor = _direct_donor(text)
         borrowed_from = ""
         if donor:
@@ -982,12 +1009,12 @@ def build_rows(
                         language, "", form, gloss,
                         "",
                         etymology=variant_etymology, entry_key=variant_key,
-                        variant_of_key=key, derivation_parent_keys=[key],
+                        variant_of_key=reference, derivation_parent_keys=[reference],
                         tags=["sound-variant", "variant"], source=source_ref,
                     )
                 )
             audit.append({
-                "Role": "variant", "Entry_Key": variant_key, "Parent_Key": key,
+                "Role": "variant", "Entry_Key": variant_key, "Parent_Key": reference,
                 "Form": form, "Language_IDs": "|".join(variant_languages), "POS": pos,
                 "Gloss": gloss, "Etymology": variant_etymology,
                 "PDF_Page": entry.pdf_page, "Printed_Page": entry.printed_page,
@@ -997,7 +1024,7 @@ def build_rows(
             form = subentry["form"]
             sub_key = f"{key}:subentry:{number}"
             sub_morph = subentry["morphology"]
-            parents = [key] + _resolved_morph_parents(sub_morph, head_by_form, key)
+            parents = [reference] + _resolved_morph_parents(sub_morph, head_by_form, key)
             sub_etymology = f"Subentry of {entry.form}"
             if sub_morph:
                 sub_etymology += "; Morphology: " + "; ".join(sub_morph)

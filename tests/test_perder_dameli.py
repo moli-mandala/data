@@ -19,6 +19,8 @@ RAW=source.records()
 FORMS,AUDIT=source.build()
 BY_KEY={r['Entry_Key']:r for r in FORMS}
 AUDIT_BY_UNIT={r['Unit_ID']:r for r in AUDIT}
+RANKS={(r['Form_ID'],r['Etymon_ID'],r['Kind']):r['Rank']
+       for r in csv.DictReader((ROOT/'data/other/forms/etymologies/20260909-perder-dameli.csv').open(encoding='utf-8'))}
 
 
 def resolve(unit):
@@ -215,7 +217,8 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
         for parent in parents:
             expected.add((keys[parent],kind,'1'))
         # Links that later curation added to a word that the source leaves without an etymon.
-        curated={(parent,kind,'1') for parent,kind in tables.curated_links(keys[key])}
+        # One that gives the origin of another sense of the word has a later rank (daš 'hand; ten').
+        curated={(parent,kind,RANKS.get((keys[key],parent,kind),'1')) for parent,kind in tables.curated_links(keys[key])}
         assert not r['Parameter_ID'] or curated<=expected,(key,curated)
         expected|=curated
         # A curated link that is newer than the tables comes with the next rebuild.

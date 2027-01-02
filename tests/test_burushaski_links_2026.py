@@ -140,6 +140,6 @@ def test_built_tables_hold_the_reviewed_links(links):
         return
     for own in links.values():
         for line in own:
-            target = compiled.form_ids().get(line["Etymon_ID"], line["Etymon_ID"])
+            target = compiled.home(compiled.form_ids().get(line["Etymon_ID"], line["Etymon_ID"]))
             assert any((link["Parent_ID"], link["Kind"]) == (target, line["Kind"])
                        for link in compiled.links_of(line["Form_ID"])), line

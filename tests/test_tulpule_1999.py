@@ -76,6 +76,18 @@ def every_row():
     return {row["Entry_Key"]: row for row in installed(FIRST) + installed(REST)}
 
 
+@lru_cache
+def other_words():
+    """The rows of other dictionaries that links.csv names by their key, such as macdonell:yūpa-1."""
+    wanted = {target for link in links().values() for target in link["Target"].split() if ":" in target}
+    found = {}
+    for stem in importer.OTHERS.values():
+        with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
+            found |= {row[10]: dict(zip(importer.FIELDS, row)) for row in csv.reader(stream) if row[10] in wanted}
+    assert found.keys() == wanted                          # the build would pass over a missing one without a word
+    return found
+
+
 def article_of(key):
     return ".".join(part[1:] for part in key.split(":")[1:3])
 
@@ -209,7 +221,8 @@ def test_links_are_those_of_the_table():
         if link["Kind"] == "misreading":
             continue
         row = every_row()[importer.main_key(article)]
-        targets = [importer.main_key(t) if "." in t else t if link["Kind"] == "reflex" else f"id:{t}" for t in link["Target"].split()]
+        targets = [t if ":" in t or link["Kind"] == "reflex" else importer.main_key(t) if "." in t else f"id:{t}"
+                   for t in link["Target"].split()]
         expected = {columns[link["Kind"]]: "|".join(targets)} if link["Kind"] in columns else {}
         for column in set(columns.values()):
             assert row[column] == expected.get(column, ""), (article, link)
@@ -219,9 +232,11 @@ def test_links_are_those_of_the_table():
 
 
 def test_every_link_names_the_book_or_claude():
-    """The word that the book itself names has the book behind it; the others were worked out by Claude, most of them after Turner."""
+    """The word that the book itself names has the book behind it; the others were worked out by Claude, most of them after Turner
+    or after another dictionary."""
     bibliography = (ROOT / "cldf/sources.bib").read_text(encoding="utf-8")
-    assert all(f"{{{key}," in bibliography for key in ("tulpule1999", "claude-opus-5-6", "CDIAL"))
+    assert all(f"{{{key}," in bibliography for key in
+               ("tulpule1999", "claude-opus-5-6", "CDIAL", *(row["Source"].split("[")[0] for row in other_words().values())))
     assert importer.FIELDS[15:] == ["Link_Source"]         # the 16th column of a source file
     for key, row in every_row().items():
         link, main = links()[article_of(key)], re.fullmatch(r"tulpule:p\d+:e\d+:v1", key)
@@ -230,9 +245,10 @@ def test_every_link_names_the_book_or_claude():
         elif not main or link["Basis"] in ("book", "spelling", "see"):       # other spellings and idioms are the book's, too
             assert row["Link_Source"] == row["Source"], row
         else:
-            *turner, claude = row["Link_Source"].split(";")
             numbers = [t for t in link["Target"].split() if re.fullmatch(r"\d+[a-z]?(-\d+x?)?", t)]
-            assert claude == "claude-opus-5-6" and turner == [f"CDIAL[{', '.join(numbers)}]"] * bool(numbers), (row, link)
+            others = [other_words()[t]["Source"] for t in link["Target"].split() if ":" in t]
+            assert row["Link_Source"] == ";".join(
+                [f"CDIAL[{', '.join(numbers)}]"] * bool(numbers) + others + ["claude-opus-5-6"]), (row, link)
     assert every_row()["tulpule:p3:e3:v1"]["Link_Source"] == "tulpule1999[p. 3, entry 3]"          # agara [Sk. agaru]
     # A link is the book's own only where it prints an origin, "cf." or "See"; of gāḍavāṭa it says that it rhymes with āḍavāṭa.
     silent = {article for article, link in links().items() if link["Basis"] == "book" and not audit()[article]["Origin"]}
@@ -268,7 +284,9 @@ def test_numbers_lead_to_the_entries_that_the_table_names():
         if link["Kind"] not in ("reflex", "loan", "formed", "parts", "own"):
             continue
         for target, name in zip(link["Target"].split(), link["Target_Name"].split(" + "), strict=True):
-            if "." in target:
+            if ":" in target:                              # a Kannada or Persian word has its language behind it
+                assert other_words()[target]["Form"] == name.split(" (")[0], link
+            elif "." in target:
                 assert every_row()[importer.main_key(target)]["Form"] == name, link
             elif target in lacking and not target[0].isdigit():
                 assert lacking[target] == name, link
@@ -285,11 +303,11 @@ def test_numbers_lead_to_the_entries_that_the_table_names():
 
 def test_links_to_other_languages_and_to_jambus_sets_stand_in_the_sidecars():
     wanted = {importer.main_key(article): link for article, link in links().items() if link["Kind"] in importer.IN_SIDECAR}
-    assert len(wanted) == 306
+    assert len(wanted) == 316
     words, sets = {row["Form_ID"] for row in table(ROOT / "data/form-identities.csv")}, {row["ID"] for row in cognate_sets.live()}
     for link in wanted.values():
         assert set(link["Target"].split()) <= (sets if link["Kind"] == "set" else words), link
-    for stem, count in ((FIRST, 3), (REST, 303)):
+    for stem, count in ((FIRST, 3), (REST, 313)):
         lines = table(FORMS / f"etymologies/{stem}.csv")
         made = Counter((line["Form_ID"], line["Etymon_ID"], line["Kind"], line["Status"], line["Pos"]) for line in lines)
         ids = importer.permanent_ids(stem, installed(stem), set(wanted))
@@ -309,6 +327,25 @@ def test_links_to_other_languages_and_to_jambus_sets_stand_in_the_sidecars():
 ])
 def test_inherited_words_lead_to_their_entry(form, gloss, number):
     assert [row["Parameter_ID"] for row in every_row().values() if row["Form"] == form and gloss in row["Gloss"]] == [number]
+
+
+@pytest.mark.parametrize("form, gloss, word, meaning", [
+    ("yūpa", "sacrificial beast", "yū́pa", "post"),                       # Macdonell: learned words that Turner leaves out
+    ("upādāna", "immediate cause", "upādāna", "material cause"),          # … or has under the verb only (dádāti 'gives')
+    ("gurukuḷa", "disciples", "gurukula", "teacher"),                     # … a whole compound
+    ("gvāhī", "witness", "guwāhī", "evidence"), ("tājuā", "balance", "tarāzū", "balance"),       # Steingass: Persian
+])
+def test_learned_words_and_loans_lead_to_the_words_of_other_dictionaries(form, gloss, word, meaning):
+    row, = [row for row in every_row().values() if row["Form"] == form and gloss in row["Gloss"]]
+    other = other_words()[row["Borrowed_From_Key"]]
+    assert other["Form"] == word and meaning in other["Gloss"]
+
+
+def test_a_link_to_another_dictionary_names_its_page():
+    key = next(key for key in other_words() if key.startswith("macdonell:"))
+    link = importer.Link("parts", ["5", key, "683.1"], basis="read")
+    assert [link.key(target) for target in link.targets] == ["id:5", key, "tulpule:p683:e1:v1"]
+    assert link.source("the book") == f"CDIAL[5];{other_words()[key]['Source']};claude-opus-5-6"
 
 
 def test_the_package_is_the_one_that_made_the_rows():
@@ -349,6 +386,7 @@ def test_the_notes_give_the_present_numbers():
     assert told.keys() == kinds.keys()
     forms = Counter(re.sub(r"\d+", "", key.split(":", 3)[3]) + ("" if key.endswith(":v1") else "+") for key in every_row())
     unlinked = Counter(link["Loan"] == "Sanskrit" for link in links().values() if link["Loan"] and not link["Target"])
+    elsewhere = Counter(next(t.split(":")[0] for t in link["Target"].split() if ":" in t) for link in links().values() if ":" in link["Target"])
     review = table(PACKAGE / "sample-review.csv")
     verdicts = Counter((line["Link"], line["Seed"]) for line in review)
     for verdict in ("wrong", "incomplete"):
@@ -358,6 +396,7 @@ def test_the_notes_give_the_present_numbers():
     with gzip.open(PACKAGE / "citations.csv.gz", "rt", encoding="utf-8", newline="") as stream:
         tables["citations"] = sum(1 for _ in csv.DictReader(stream))
     for number in (len(links()), len(every_row()), len(installed(FIRST)), len(installed(REST)), *forms.values(), *unlinked.values(),
+                   *elsewhere.values(),
                    *tables.values(), len(review), len({line["Article"] for line in review}),
                    sum(1 for row in every_row().values() if not row["Gloss"]),
                    json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))["counts"]["rows with a doubtful origin"]):

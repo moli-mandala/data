@@ -9,7 +9,7 @@
 | Copy | [archive.org](https://archive.org/details/dli.pahar.0699) |
 | Licence | public domain by age; Hayward died in 1870 |
 | Citation key | `hayward1871`; entry keys begin with `hayward1871:shina:`, `hayward1871:yasin:` and so on |
-| Installed | `20270102-hayward-dardistan.csv` (1,400 rows), `append_order` 223 |
+| Installed | `20270102-hayward-dardistan.csv` (1,400 rows), `append_order` 224 |
 | Origins | 1,320 words have an origin or belong to another word, 80 stay open. Burushaski: `raw_data/burushaski_links_2026/`; the others: `raw_data/hayward_1871/links.tsv` |
 | Profiles | `conversion/hayward-burushaski.txt`, `hayward-shina.txt` and `hayward-khowar.txt`, new |
 | Tests | `tests/test_hayward_1871.py` |

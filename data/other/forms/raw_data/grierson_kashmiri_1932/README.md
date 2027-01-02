@@ -28,9 +28,9 @@ Asiatic Society of Bengal, 1916–1932), xxiii, 1252 pp. Citation key `grierson1
 | `grammar.py`, `abbreviations.py`, `citations.py` | labels as tags, abbreviations in full, the works quoted |
 | `cdial.py` | finds the words that Turner took from this dictionary |
 | `rows.py`, `import_source.py` | rows, links, audit and counts; the command |
-| `corrections.csv` | by hand: 521 repairs of the text (`DSAL` → `Read_As`, with the reason) |
+| `corrections.csv` | by hand: 522 repairs of the text (`DSAL` → `Read_As`, with the reason) |
 | `meanings.csv` | by hand: 456 meanings that the program cannot cut out of the text (blank: the text gives none) |
-| `cdial-review.csv` | by hand: 260 decisions on Turner's words, each with its reason |
+| `cdial-review.csv` | by hand: 276 decisions on Turner's words, each with its reason |
 | `turner-words.csv` | the 3,438 Kashmiri words of CDIAL, copied from `data/cdial/cdial.csv` |
 | `audit.jsonl.gz` | every article: its words, what became of each, repairs, text not used |
 | `cdial-links.csv` | every one of Turner's words with the entry found for it, or the reason why there is none |
@@ -124,8 +124,9 @@ the two print alike all but one get the same display.
 - Another 78 rows are loans that the book names in words: Sanskrit 62, English 9, Hindi 6, Hindustani 1.
 - **Turner.** The *Comparative Dictionary* (CDIAL) cites 3,438 Kashmiri words, nearly all from this book.
   2,929 were found again here, by spelling and meaning, and 82 more through the word they are formed from.
-  They give 2,488 entries a link: 2,412 are inherited and 76 are loans in Turner's own words. No link was
-  added that Turner does not have. 234 words were not found, 94 are another word here, and 117 stand under
+  They give 2,488 entries a link: 2,412 are inherited and 76 are loans in Turner's own words. The import
+  added no link that Turner does not have. Two came later, *damölⁱ* 'stamping' under 6735 and *gazal* 'chimes' under
+  4046; the sidecar says why. 234 words were not found, 94 are another word here, and 117 stand under
   two numbers, of which the better one was chosen.
 - Grierson's own Sanskrit synonyms are translations, not etymologies, and were not used for links.
 

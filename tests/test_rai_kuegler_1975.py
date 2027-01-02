@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/rai_kuegler_1975"
 KEY = "rai-kuegler1975danuwar"
 CLAUDE = "claude-opus-5-6"
+SIDECAR = ROOT / "data/other/forms/etymologies/20270101-rai-kuegler.csv"
 # Some links lead to a word of another book: Turner's Nepali dictionary of 1931, Platts's Urdu and McGregor's Hindi.
 OTHER_BOOKS = ("20261231-turner-nepali", "20261231-platts-urdu", "20261231-mcgregor-hindi")
 
@@ -44,10 +45,11 @@ def rows(importer):
 
 
 def test_installed_file_is_what_the_importer_writes(importer, rows):
-    built, audit = importer.build()
-    importer.check(built, audit)
+    built, audit, sidecar = importer.build()
+    importer.check(built, audit, sidecar)
     assert [dict(zip(importer.FIELDS, row, strict=True)) for row in built] == rows
     assert read(PACKAGE / "audit.csv") == audit
+    assert read(SIDECAR) == sidecar
 
 
 def test_every_entry_is_accounted_for(rows):
@@ -100,6 +102,19 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         assert not row["Link_Source"] or re.fullmatch(
             rf"(?:(?:CDIAL\[\d+[a-z]?\]|(?:turner1931|platts1884|mcgregor|sen1971bengali)\[p\. \d+\]);)?{CLAUDE}", row["Link_Source"]), row
     assert kinds == {"Parameter_ID": 1369, "Derivation_Parent_Keys": 799, "Borrowed_From_Key": 275, "Variant_Of_Key": 62}
+
+
+def test_links_to_own_sets_stand_in_the_sidecar(importer, rows):
+    """hengaabaa 'to break down the lumps in a field' belongs to hẽgā 'harrow', pharhyaa 'sari' to phariyā 'skirt'."""
+    sets = {number for path in (ROOT / "data/cognate-sets").glob("*.csv") if not path.stem.endswith("-words") for number in column(path)}
+    address = {importer.mint_id(importer.fingerprint({}, row["Entry_Key"]), f"{importer.STEM}-{line}", set()): row
+               for line, row in enumerate(rows)}
+    links = {address[link["Form_ID"]]["Form"]: link for link in read(SIDECAR)}
+    assert {form: link["Etymon_ID"] for form, link in links.items()} == {"hengaabaa": "j167", "pharhyaa": "j233"}
+    for link in links.values():
+        row = address[link["Form_ID"]]
+        assert link["Etymon_ID"] in sets and link["Kind"] == "reflex" and link["Source"] == CLAUDE, link
+        assert not any(row[name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Link_Source")), row
 
 
 def test_known_words(rows):

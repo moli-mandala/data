@@ -11,6 +11,7 @@ saved ones, the folder or ``pages.tar.xz``, with ``--pages`` or ``$TULPULE_PAGES
 The rows that Jambu has had since August 2026 stay in ``20260810-tulpule-old-marathi.csv`` (``first-file.txt`` holds
 their keys); all others are in ``20270101-tulpule-old-marathi-rest.csv``. ``links.csv`` holds the origin of every
 article as it was decided, so that a change of Turner's tables does not change this dictionary. See README.md.
+It also names words of the dictionaries in ``OTHERS``, whose files must be there.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ import re
 import sys
 from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +47,8 @@ LINK_FIELDS = "Form_ID Etymon_ID Kind Rank Status Source Notes Pos".split()
 AUDIT_FIELDS = "Article Headwords Label Origin Senses Idioms Repaired Rows First_File Outcome".split()
 BY_THE_BOOK = ("book", "spelling", "see")       # the word that it names, its "cf. …" and its "See …"
 IN_SIDECAR = ("word", "words", "set")           # a file of words cannot hold these links
+OTHERS = {"kittel1968": "20261231-kittel-kannada", "steingass1892": "20270101-steingass-persian",
+          "macdonell": "20270102-macdonell-sanskrit"}        # the dictionaries whose words links.csv names by Entry_Key → their files
 TABLES = "corrections.csv headwords.csv nasals.csv remarks.csv links.csv first-file.txt citations.csv.gz".split()
 
 Row = dict[str, str]
@@ -55,26 +59,41 @@ class Link:
     """A line of links.csv: what the word comes from, and how it is connected with it."""
 
     kind: str                       # reflex, loan, formed, parts, own, word, words, set, variant, misreading, none or ""
-    targets: list[str]              # Turner's numbers, articles of this book ("683.1"), words of Jambu ("f_…") or its sets ("j17")
+    targets: list[str]              # Turner's numbers, articles of this book ("683.1"), words of another dictionary
+                                    # ("macdonell:yūpa-1"), words of Jambu ("f_…") or its sets ("j17")
     loan: str = ""                  # the language that the word was borrowed from, or "unknown"
     doubt: bool = False
     headword: str = ""
     basis: str = ""                 # who says so: BY_THE_BOOK, or Claude after Turner's Marathi words or its own reading
 
     def key(self, target: str) -> str:
-        return main_key(target) if "." in target else f"id:{target}"
+        return target if ":" in target else main_key(target) if "." in target else f"id:{target}"
 
     def source(self, place: str) -> str:
-        """Who stands behind the link: the book, or Claude after the entries of Turner that it chose."""
+        """Who stands behind the link: the book, or Claude after the entries of Turner and of others that it chose."""
         if self.basis in BY_THE_BOOK:
             return place
         entries = [target for target in self.targets if target[0].isdigit() and "." not in target]
-        return ";".join([f"CDIAL[{', '.join(entries)}]"] * bool(entries) + [CLAUDE])
+        others = [places()[target] for target in self.targets if ":" in target]
+        return ";".join([f"CDIAL[{', '.join(entries)}]"] * bool(entries) + others + [CLAUDE])
 
 
 def read_links() -> dict[str, Link]:
     return {row["Article"]: Link(row["Kind"], row["Target"].split(), row["Loan"], bool(row["Doubt"]), row["Headword"],
                                  row["Basis"]) for row in records.rows("links.csv")}
+
+
+@lru_cache
+def places() -> dict[str, str]:
+    """Entry_Key → Source of the words of other dictionaries that links.csv names. The build passes over a key that is not there."""
+    wanted = {target for link in read_links().values() for target in link.targets if ":" in target}
+    found = {}
+    for stem in {OTHERS[key.split(":")[0]] for key in wanted}:
+        with (ROOT / f"data/other/forms/{stem}.csv").open(encoding="utf-8", newline="") as stream:
+            found |= {row[10]: row[7] for row in csv.reader(stream) if row[10] in wanted}
+    if missing := sorted(wanted - found.keys()):
+        raise SystemExit(f"links.csv names words that the other dictionaries do not have: {missing[:5]}")
+    return found
 
 
 def main_key(article: str) -> str:
@@ -94,6 +113,7 @@ MADE = {"onomatopoeia": re.compile(r"(?:^|; )onom[ao]to\b(?!\.?\?)"), "reduplica
 class Importer:
     def __init__(self, pages: Path) -> None:
         self.links = read_links()
+        places()                    # stops here if one of their words is missing in the other dictionaries
         self.entries: dict[str, book.Entry] = {}
         self.records: dict[str, records.Record] = {}
         reader = records.Reader()

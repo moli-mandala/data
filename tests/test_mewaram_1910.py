@@ -219,7 +219,8 @@ def test_links_lead_to_entries_of_cdial():
         # the build drops "id:113-3x" and "id:f_…" here, and ">13474" would be read as marked by the book itself
         assert not lender or re.fullmatch(r"id:\d+[a-z]?(?:-\d+)?", lender) and lender[3:].split("-")[0] in numbers, line["Entry_Key"]
     for found in SIDECAR:
-        assert found["Etymon_ID"].startswith("f_") or found["Etymon_ID"].split("-")[0] in numbers, found
+        # j83 is one of Jambu's own sets, to which words were added later
+        assert found["Etymon_ID"].startswith("f_") or re.fullmatch(r"j\d+", found["Etymon_ID"]) or found["Etymon_ID"].split("-")[0] in numbers, found
 
 
 def test_every_link_names_who_made_it():
@@ -269,7 +270,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_lenders_words_are_words_of_cdial():
     """The next build stops at an f_… target that it does not find in Turner's table."""
-    wanted = {found["Etymon_ID"] for found in SIDECAR if found["Etymon_ID"].startswith("f_")}
+    wanted = {found["Etymon_ID"] for found in OWN if found["Etymon_ID"].startswith("f_")}       # links added later may lead to other dictionaries
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("data/form-identities.csv is not downloaded")

@@ -152,5 +152,10 @@ def test_compiled_words(installed, table):
                and nfc(row["Form"]) == spelled(installed[name][0], installed[name][2]) for name, row in built.items())
     ids = compiled.form_ids()
     for name, line in table.items():
-        parents = {(link["Parent_ID"], link["Kind"]) for link in compiled.links_of(built[name]["ID"])}
-        assert all((ids.get(target, target), line["Kind"]) in parents for target in line["Target"].split(" + ")), name
+        links_now, targets = compiled.links_of(built[name]["ID"]), line["Target"].split(" + ")
+        if line["Language"] == "Kt":
+            # nuristani_origins.py says afterwards which Kati words are inherited, and leads those to Proto-Indo-Iranian.
+            assert len([link for link in links_now if link["Rank"] == "1"]) >= len(targets), name
+        else:
+            parents = {(link["Parent_ID"], link["Kind"]) for link in links_now}
+            assert all((ids.get(target, target), line["Kind"]) in parents for target in targets), name
