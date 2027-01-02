@@ -5,6 +5,7 @@ import pytest
 from bs4 import BeautifulSoup
 
 from make_cldf import Row, convertors, merge_redundant_strand_rows, move_strand_accents
+from unify_cldf import apply_strand_oia_redirects
 from data.other.forms.raw_data.strand import (
     clean_strand_text,
     parse_legacy_entry,
@@ -188,3 +189,15 @@ def test_strand_locations_become_dialect_tags():
     row = build_strand_row("Kam", "n1", "x", "test", "", "", "strand", "N", "Kmkt.km")
 
     assert row[14].split() == ["noun", "dialect:Kamviri"]
+
+
+def test_strands_indo_aryan_forms_may_lead_to_a_headword_with_a_suffix():
+    def row(key, origin=""):
+        return [key, "Indo-Aryan", *[""] * 9, origin, *[""] * 5]
+
+    entries, words = [row("10896"), row("n2059")], [row("lúka", "n2059")]
+    counts = apply_strand_oia_redirects(entries, words, {"n2059": "10896-5"}, [row("10896-5", "10896")])
+
+    assert counts == (1, 1)
+    assert [entry[0] for entry in entries] == ["10896"]
+    assert words[0][11] == "10896-5"

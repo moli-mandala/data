@@ -7,17 +7,17 @@ inherited word stands under a Proto-Indo-Iranian form, and a loan says so and na
 
 | Words of Katë, Kamviri, Waigali, Tregami, Ashkun and Prasun | Count |
 |---|---|
-| inherited from Proto-Indo-Iranian | 6,364 |
-| borrowed from Indo-Aryan | 6,691 |
-| borrowed from Persian, Pashto and others | 383 |
-| under a Proto-Nuristani form of Strand's that has no older origin | 816 |
-| without an origin | 1,072 |
+| inherited from Proto-Indo-Iranian | 5,523 |
+| borrowed from Indo-Aryan | 5,579 |
+| borrowed from Persian, Pashto and others | 391 |
+| under a Proto-Nuristani form of Strand's that has no older origin | 811 |
+| without an origin | 1,069 |
 
-1,302 of these words are marked `uncertain`. Of the words that are either inherited or borrowed, between 42% and 52% are
+1,175 of these words are marked `uncertain`. Of the words that are either inherited or borrowed, between 42% and 54% are
 inherited in each of the six languages (the Bashgali of the older books counted as Katë). (Counted in a trial build of
 2 January 2027.)
 
-This folder holds the 254 Proto-Indo-Iranian forms that Jambu lacked for this; 395 others were there already.
+This folder holds the 254 Proto-Indo-Iranian forms that Jambu lacked for this; 393 others were there already.
 Which word goes where stands in `data/nuristani_origins.csv`, which is edited by hand and described in the main
 `README.md`. `nuristani_origins.py` applies it in every build.
 
@@ -28,7 +28,9 @@ The first of these that says something about a word decides:
 1. Jakob Halfmann: *The Diversification of Indo-Iranian and the Position of the Nuristani Languages* (2025) and his
    Nuristani Etymological Dictionary (NurED).
 2. Richard Strand's lexicon. It leads each of its words to an old form that is either Proto-Aryan (inherited) or Old
-   Indo-Aryan and later (borrowed). Jambu had kept the forms and lost this difference.
+   Indo-Aryan and later (borrowed). Jambu had kept the forms and lost this difference. Data has two editions of the
+   lexicon: `merge_redundant_strand_rows` in `make_cldf.py` joins a word of the older one with the same word of the newer
+   one, whose origin counts.
 3. English Wiktionary, for words that have a Proto-Nuristani or Proto-Indo-Iranian form there.
 4. For the rest, words of the same entry and sound, read by Claude Opus 5.6. Sources with `claude-opus-5-6` name these
    readings, after the work that they rest on.
@@ -50,7 +52,8 @@ Where none of them decides, the entry is marked `uncertain`: the likelier readin
 one is kept as a second proposal. That is the case in every uncertain row of the table that has no note and cites only
 Turner's entry and Claude; in the others the note or the cited page says who doubts it. Turner lists some words under
 several entries; those were compared, so that one word has one origin everywhere. Strand's own reading is not followed
-in 160 entries, and the note says what it was.
+in some 160 entries, and the note says what it was. Where he writes “following T. 2682”, the number only tells where his
+form would stand in Turner's book, which lacks it, and says nothing on the origin.
 
 The surveys and older word lists (Liljegren, the survey of Northern Pakistan, Zoller, Grierson, Buddruss) had many
 words without any link. 2,305 of them have one now:
@@ -112,7 +115,7 @@ each cited with its page, as in any etymological dictionary.
   only; Strand has all of them as inherited. Jambu follows Halfmann and marks the loans as uncertain.
 * Words with *l*. Halfmann shows that Katë never kept an old *l*, and takes such words for loans. 29 entries that Strand
   has as inherited are uncertain loans here for that reason.
-* 816 words stand under Proto-Nuristani forms for which Strand gives no older form, and so has Jambu.
+* 811 words stand under Proto-Nuristani forms for which Strand gives no older form, and so has Jambu.
 * Seven of Strand's forms were matched in 2026 with an entry that only looks alike (`data/nuristani_cognates.csv`,
   `data/nuristani_borrowings.csv`): ‘egg’ with *ā́riya* ‘Aryan’ (1347-2), ‘spindle whorl’ with ‘turn’ (11547), ‘to lick’ with
   ‘defective’ (11053-3), ‘to chop’ with ‘movement’ (4684), ‘daytime’ with ‘hair of a foetus’ (4058), a causative suffix with
