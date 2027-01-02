@@ -25,7 +25,7 @@ from common import arguments, finish, row, sha256  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 STEM, BOOK = "20270101-biddulph-nager", "biddulph1880"
-KEY = f"{BOOK}:nager"  # the book has nine more vocabularies, of other languages
+KEY = f"{BOOK}:nager"  # the book's nine other vocabularies are in ../biddulph_hindukush_1880/
 NAGER = dialect_tag("Bur", "biddulph1880-nager", "Nager")
 SCAN = {"url": "https://archive.org/details/dli.pahar.0973", "pages": "Appendix A, pp. iii-xxxix (images 197-233)",
         "file": "1880 Tribes Of The Hindoo Koosh By Biddulph S_djvu.txt", "retrieved": "2027-01-01",

@@ -1702,6 +1702,12 @@ Biddulph's *Tribes of the Hindoo Koosh*, one of the oldest lists of the language
 another word of the list and 15 to Shina or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
 explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
+`data/other/forms/raw_data/biddulph_hindukush_1880/` installs the book's nine other vocabularies, 3,944 words of Shina (Gilgit),
+Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,350 have an origin or belong to another word of
+their list: 1,874 lead to Turner's entries, 186 to old Iranian or Nuristani forms and 512 to the Persian, Arabic, Pashto or
+other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
+*kh*, *gh* and *lh* stand for in each language.
+
 ## Lorimer's Burushaski of Yasin (1962)
 
 `data/other/forms/raw_data/lorimer_yasin_1962/import_source.py` installs D. L. R. Lorimer's *Werchikwar–English Vocabulary*,
@@ -2007,6 +2013,16 @@ from the English index. `links.csv` holds the origins: 1,320 inherited words, 1,
 601 from Telugu by the words of Gwynn's dictionary, and 4,976 words and phrases made of other words of
 the book. 113 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
+
+### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
+
+`data/other/forms/raw_data/hale_1973/import_source.py --install` writes the word lists that Austin Hale
+edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
+Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
+Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
+from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
+origins: 2,007 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
