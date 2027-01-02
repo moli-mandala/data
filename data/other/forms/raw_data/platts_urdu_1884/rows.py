@@ -208,6 +208,11 @@ class Rows:
             tags = ["loanword", "loan:Sanskrit"]
         return tags
 
+    @staticmethod
+    def lent_by(link: Link) -> list[str]:
+        """The same for a compound or a second form with a link of its own, which is a loan from Sanskrit if no lender stands there."""
+        return ["loanword", f"loan:{link.lender or 'Sanskrit'}"] if link.kind == "borrowed" else []
+
     # -------------------------------------------------------------------------------- rows
 
     def add(self, key: str, entry: Entry, word, **values: str) -> Row:
@@ -288,21 +293,24 @@ class Rows:
             if own and self.placed.get(entry) and own.parent == self.placed[entry].parent and own.kind == self.placed[entry].kind:
                 own = Link()
             variant = same and not own
-            if not variant:
+            key = f"{entry.key}:{'variant' if variant else 'alternate'}:{number}"
+            chosen = self.linker.chosen(key) if self.linker else Link()
+            own = chosen or own
+            if not variant or chosen:
                 notes.append(f"= {entry.form}")
             kept = [t for t in entry.tags if t not in ("colloquial", "dialectal", "archaic", "poetic")]
-            lent = [] if own.kind == "reflex" or hindi and not own else loans
-            row = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss, Native=scripts,
-                           Notes="; ".join(notes), Tags=" ".join(dict.fromkeys([*kept, *tags, *lent])))
+            lent = self.lent_by(chosen) if chosen else [] if own.kind == "reflex" or hindi and not own else loans
+            row = self.add(key, entry, word, Gloss=entry.gloss, Native=scripts, Notes="; ".join(notes),
+                           Tags=" ".join(dict.fromkeys([*kept, *tags, *lent])))
             self.relate(row, own, target if variant else "")
             shown[form] = row
             self.log["second spelling, " + ("variant" if variant else "own link" if own else "no form of the same word")] += 1
 
     def compound(self, entry: Entry) -> None:
-        first, parts = entry.spellings[0], self.parents(entry)
+        first, parts, link = entry.spellings[0], self.parents(entry), self.links.get(entry) or Link()
         row = self.add(entry.key, entry, first, Gloss=entry.gloss, Notes="; ".join(dict.fromkeys(entry.notes)),
-                       Etymology=entry.etymology, Tags=" ".join(dict.fromkeys(entry.tags)))
-        self.relate(row, parts=parts)
+                       Etymology=entry.etymology, Tags=" ".join(dict.fromkeys([*entry.tags, *self.lent_by(link)])))
+        self.relate(row, link, parts=parts)
         shown = {house(first.form, first.profile)}
         for number, word in enumerate(entry.spellings[1:], 2):
             form = house(word.form, word.profile)
@@ -311,13 +319,16 @@ class Rows:
             shown.add(form)
             tags, notes = self.said(word.remark)
             variant = kin(house(first.form, first.profile), form, bool(VULGAR.search(word.remark)))
-            if not variant:
+            key = f"{entry.key}:{'variant' if variant else 'alternate'}:{number}"
+            chosen = self.linker.chosen(key) if self.linker else Link()
+            if not variant or chosen:
                 notes.append(f"= {first.form}")
             own = class_tags(word.word_class) if word.word_class else [t for t in entry.tags if t not in ("compound", "multiword-expression")]
             own = [*own, word.joint] if word.joint else own
-            new = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss,
-                           Notes="; ".join(notes), Etymology=word.origin, Tags=" ".join(dict.fromkeys([*own, *tags])))
-            self.relate(new, variant_of=entry.key if variant else "", parts=parts)
+            lent = self.lent_by(chosen or (link if variant else Link()))
+            new = self.add(key, entry, word, Gloss=entry.gloss, Notes="; ".join(notes), Etymology=word.origin,
+                           Tags=" ".join(dict.fromkeys([*own, *tags, *lent])))
+            self.relate(new, chosen, entry.key if variant else "", parts)
 
     # ------------------------------------------------------------------------------- texts
 

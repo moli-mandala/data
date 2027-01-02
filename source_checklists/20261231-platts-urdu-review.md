@@ -9,7 +9,7 @@ review.
 | Source | John T. Platts, *A Dictionary of Urdū, Classical Hindī, and English*, London 1884; the digital edition of the Digital South Asia Library (DSAL), 1,254 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `platts1884`, which older files already cite for single source words of loans |
-| Installed | `data/other/forms/20261231-platts-urdu.csv` (70,247 rows) and `20261231-platts-urdu-persoarabic.csv` (27,965) with their `.yaml`, `append_order` 178 and 179; two etymology sidecars (1,869 and 457 links) and entry texts (44,827) |
+| Installed | `data/other/forms/20261231-platts-urdu.csv` (70,247 rows) and `20261231-platts-urdu-persoarabic.csv` (27,965) with their `.yaml`, `append_order` 178 and 179; two etymology sidecars (1,963 and 457 links) and entry texts (44,827) |
 | Package | `data/other/forms/raw_data/platts_urdu_1884/` |
 | Profiles | `conversion/platts-urdu.txt` and `conversion/platts-urdu-persoarabic.txt`, new |
 | Tests | `tests/test_platts_urdu_1884.py` |
@@ -23,14 +23,14 @@ text of their article, and 1,667 compounds that are printed twice, or are headwo
 
 | rows | |
 |---|---:|
-| inherited, under a CDIAL entry | 7,596 |
+| inherited, under a CDIAL entry | 7,648 |
 | inherited, in one of Jambu's older sets of its own | 5 |
-| borrowed, linked to a CDIAL entry | 4,995 |
-| borrowed, linked to another source word, mostly a Persian or Arabic one | 540 |
-| other spellings and forms of another row | 26,059 |
-| formed from other words of the dictionary | 42,923 |
-| without a link, marked as a loan | 12,803 |
-| without a link or a loan mark | 3,291 |
+| borrowed, linked to a CDIAL entry | 5,349 |
+| borrowed, linked to another source word, mostly a Persian or Arabic one | 587 |
+| other spellings and forms of another row | 26,039 |
+| formed from other words of the dictionary | 42,596 |
+| without a link, marked as a loan | 12,703 |
+| without a link or a loan mark | 3,285 |
 
 These are the numbers after the second reading, which is described below.
 
@@ -38,7 +38,7 @@ These are the numbers after the second reading, which is described below.
 
 - **Links are Jambu's.** Platts names a Sanskrit or Persian equivalent and no number. A word stands under a CDIAL
   entry if Turner prints the same Hindi word with the same meaning there, or if the cited Sanskrit word is his
-  headword. The meanings must share a word. 3,796 links, or the lack of one, were decided by reading;
+  headword. The meanings must share a word. 4,261 links, or the lack of one, were decided by reading;
   `links_by_hand.csv` has the reason for each.
 - **H is no sign of an inherited word.** Platts puts it before every word that Hindi has taken in. Whether a word
   came down from Sanskrit or is a learned loan was decided by its sounds, with the repository's own sound changes,
@@ -48,7 +48,7 @@ These are the numbers after the second reading, which is described below.
   for Persian and Arabic ones.
 - **One word or two.** "= X" in Platts can mean a second spelling or a synonym. Spellings that differ by a regular
   change of sound are variants of X; others keep their own entry with the note "= X". 472 pairs were decided by hand.
-- **Words formed from others.** For 4,168 words the book does not name the word they come from: *lambāʼī* 'length'
+- **Words formed from others.** For 4,169 words the book does not name the word they come from: *lambāʼī* 'length'
   hangs on *lambā* 'long' by its form and meaning alone. Each pair was read.
 - **Sources without an origin.** A Persian or Arabic source word that has no origin in Jambu is a parent only for
   words that hang on no other word of the book.
@@ -99,14 +99,21 @@ Urdu words. Platts's remarks "dialec.", "prov." and "Braj" give the tag `dialect
 
 The Hindi words that the first import had left without a link were read again: with Turner's full text, with the origin
 that McGregor names, with the words of the same form and meaning in Jambu's other languages, and with Steingass's Persian
-dictionary. The 2,846 words for which none of these had an answer were then read one by one. Some 2,110 new lines in the
+dictionary. The 2,846 words for which none of these had an answer were then read one by one. Some 2,580 new lines in the
 tables made by hand hold the decisions, each with its reason. Some 200 other ideas were weighed and dropped as too weak,
 such as *pannā* 'emerald' under *parṇá* 'leaf'.
 
-- **Result.** 1,514 headwords have an origin that had none: 622 are inherited from an entry of CDIAL and five from a set
-  that Jambu has beside it, 175 are borrowed, 608 are formed from other words of the book, and 104 are other spellings of
+- **Result.** 1,619 headwords have an origin that had none: 622 are inherited from an entry of CDIAL and five from a set
+  that Jambu has beside it, 274 are borrowed, 612 are formed from other words of the book, and 106 are other spellings of
   a word. 603 more are marked as loans, though Jambu does not have their source word. No row was added or taken out, so
   no word changes its address.
+- **Compounds and second forms.** The first import hung every compound on its parts and every second form on the main
+  one, also where Turner has the word in an entry of its own. A program compared them with his headwords; 306 compounds
+  and 39 second forms were found right on reading and have that link now, such as *ćau-pās* 'on all sides' (4647),
+  *indra-dhanush* 'rainbow' (1577) and *rusnā* 'to take offence' (10794). A compound that Turner only reconstructs got
+  none.
+- **Sanskrit words in another spelling.** The first import had missed *ćhatra* 'umbrella', *ćakshu* 'eye', *panćan* 'five'
+  and some 90 others, because Turner writes *chattra*, *cákṣus* and *páñca*.
 - **Mistakes of the first import.** Setting the words of other languages beside Platts's showed six, mended now: *hūṅ*
   'am' stood under the pronoun *ahám* 'I', *pohnā* 'to make bread' under another *pohnā*, 'to place in or on'
   (8792), *khārwā* 'sailor' under the coarse cloth *khāruʼā*, and *pallā* 'edge of a cloth' under a measure of weight;
@@ -114,7 +121,7 @@ such as *pannā* 'emerald' under *parṇá* 'leaf'.
   plant of the same spelling.
 - **Who made a link** stands in the new column `Link_Source` and in `Source` of the sidecars: Turner where he prints the
   Hindi word, nobody where Platts says it himself, and otherwise `claude-opus-5-6` after the work that supports the
-  link. 11,434 rows name somebody. The links of the first import were sorted in the same way.
+  link. 11,771 rows name somebody. The links of the first import were sorted in the same way.
 - **Words of other dictionaries.** Platts's open words make families with words of other languages, and most of these
   families are sets of Jambu's own now (data PR 149). 22 belong to an older entry of Turner's. Their words in other
   dictionaries got that link in the files of these dictionaries, with nine words *lor* 'tear' (11136): 174 rows in 44

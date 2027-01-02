@@ -44,7 +44,9 @@ def build(repository: Path = ROOT) -> Rows:
     dictionary.build()
     linker = Linker(repository)
     noted = {(line["Entry_Key"], line["Etymon_ID"]) for line in outputs.table("link_notes.csv")}
-    return Rows(dictionary, {entry: linker.link(entry) for entry in dictionary.entries}, linker, noted).build()
+    links = {entry: linker.link(entry) for entry in dictionary.entries}
+    links |= {new: linker.chosen(new.key) for entry in dictionary.entries for new in entry.compounds if new.key in linker.hand}
+    return Rows(dictionary, links, linker, noted).build()
 
 
 def check(rows: Rows) -> None:

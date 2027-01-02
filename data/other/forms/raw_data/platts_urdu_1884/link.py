@@ -90,6 +90,14 @@ def persian_key(form: str) -> str:
     return re.sub("ah$", "a", form)
 
 
+def decided(row: dict[str, str]) -> Link:
+    """A line of ``links_by_hand.csv``; one without an origin says why there is none."""
+    parents, kinds = row["Etymon_ID"].split(), row["Kind"].split()
+    pairs = list(zip(parents, kinds if len(kinds) == len(parents) else kinds * len(parents)))      # best first
+    parent, kind = pairs[0] if pairs else ("", "")
+    return Link(parent, kind, "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""), pairs[1:], lender=row["Lender"], by=row["Source"])
+
+
 class Linker:
     def __init__(self, repository: Path, cdial: match.Cdial | None = None):
         self.cdial = cdial or match.Cdial(repository, "H")
@@ -280,16 +288,15 @@ class Linker:
 
     # ---------------------------------------------------------------------- everything
 
+    def chosen(self, key: str) -> Link:
+        """The link that somebody chose for a row.  Compounds and second forms get one only this way."""
+        return decided(self.hand[key]) if key in self.hand else Link()
+
     def link(self, entry: Entry) -> Link:
         if A_LETTER.match(entry.gloss):
             return Link(rule="the name of a letter")
         if entry.key in self.hand:
-            row = self.hand[entry.key]
-            parents, kinds = row["Etymon_ID"].split(), row["Kind"].split()
-            pairs = list(zip(parents, kinds if len(kinds) == len(parents) else kinds * len(parents)))      # best first
-            parent, kind = pairs[0] if pairs else ("", "")
-            return Link(parent, kind, "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""), pairs[1:], lender=row["Lender"],
-                        by=row["Source"])
+            return self.chosen(entry.key)
         answer = self.find(entry, entry.gloss)
         if not answer and "another meaning" in answer.rule and not entry.sub:
             second = self.find(entry, "; ".join([entry.gloss, *senses(entry.record.article.text)]))

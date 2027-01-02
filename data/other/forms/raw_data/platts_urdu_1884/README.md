@@ -61,9 +61,9 @@ compound in it. The importer stops if a table names a word or a text that it doe
 | `meanings_by_hand.csv` | 282 | short meanings written by hand |
 | `homonyms_by_hand.csv` | 304 | which of several words of one spelling a reference means |
 | `same_word_by_hand.csv` | 472 | whether two words that the book calls equal are one word (`yes`) or two synonyms (`no`) |
-| `sources_by_hand.csv` | 1,959 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
-| `sources_by_form.csv` | 4,168 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
-| `links_by_hand.csv` | 3,796 | links to CDIAL, to DEDR, to Jambu's own sets (*kad* 'when', j40) and to Persian and Arabic words, each with its reason; `Source` names the works behind it. 694 lines name only the language that a loan comes from, and 101 say that a word has no link |
+| `sources_by_hand.csv` | 1,964 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
+| `sources_by_form.csv` | 4,169 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
+| `links_by_hand.csv` | 4,261 | links to CDIAL, to DEDR, to Jambu's own sets (*kad* 'when', j40) and to Persian and Arabic words, each with its reason; `Source` names the works behind it. 694 lines name only the language that a loan comes from, and 99 say that a word has no link. Compounds and second forms get a link only here |
 | `link_notes.csv` | 7 | status, source and note of single links in the sidecar |
 
 ## From articles to rows
@@ -132,7 +132,7 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
 - **H says little about loans.** The preface calls "innumerable" Hindi words recent corruptions of Sanskrit ones.
   For a word marked H the bracket gives the Sanskrit equivalent, whether the word is inherited or learned.
 - **A word is a loan if either book calls it one.** A word that CDIAL has as a loan is tagged even if Platts has no
-  letter for it; a word marked S is a loan even where CDIAL lists it without a remark. 35,428 rows are loans.
+  letter for it; a word marked S is a loan even where CDIAL lists it without a remark. 35,803 rows are loans.
 - **Foreign words beside inherited ones.** A word that the book marks as Sanskrit, Persian, Arabic, Turkish or English
   alone, and explains by an inherited Hindi word, stands apart from it with the note "= X", so that it keeps its own
   mark.
@@ -143,15 +143,16 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
 
 | | rows |
 |---|---:|
-| inherited: CDIAL prints the same Hindi word with the same meaning | 5,092 |
+| inherited: CDIAL prints the same Hindi word with the same meaning | 5,087 |
 | inherited: the Sanskrit word that Platts cites is a headword of CDIAL, and the sounds are those of an inherited word | 329 |
-| inherited: decided by reading | 2,081 |
-| borrowed: a word marked S that CDIAL has as a headword, or beside one | 3,519 |
+| inherited: decided by reading | 2,086 |
+| borrowed: a word marked S that CDIAL has as a headword, or beside one | 3,512 |
 | borrowed: the Sanskrit word that Platts cites is a headword of CDIAL, and the sounds are those of a learned word | 652 |
 | borrowed: CDIAL prints the same word as a loan, or Platts marks it S | 57 |
-| borrowed: decided by reading | 858 |
+| borrowed: decided by reading | 975 |
 | borrowed from a Persian or Arabic word that Jambu has | 398 |
-| a main word that takes the link its variants agree on, or a second spelling with a link of its own | 150 |
+| a main word that takes the link its variants agree on, or a second spelling that CDIAL prints under another entry | 148 |
+| a compound or a second form that CDIAL has in an entry of its own: decided by reading | 345 |
 
 - **Inherited or learned.** For a word marked H `regular.py` runs the repository's sound changes for Hindi on CDIAL's
   headword. The word is inherited if it is nearer to their outcome than to the learned form of the Sanskrit word and
@@ -166,7 +167,9 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
 - **A second reading** in January 2027 went through the Hindi words that had no link yet: with Turner's full text,
   with the origin that McGregor names, with the words of the same form and meaning in Jambu's other languages, and
   with Steingass's Persian dictionary. The 2,846 words for which none of these had an answer were then read one by
-  one. Some 1,510 words have a link since then, some 600 are marked as loans whose source word Jambu does not have,
+  one, and the open Sanskrit words were compared with CDIAL's headwords once more without regard to length, doubled
+  letters and final vowels: Turner writes *chattra* and *cákṣus*, Platts *ćhatra* and *ćakshu*. Some 1,620 words have a
+  link since then, some 600 are marked as loans whose source word Jambu does not have,
   and words that make a family with words of other dictionaries but fit no older entry stand in Jambu's own sets
   (`data/cognate-sets/`).
 - **Who made a link** stands in `Link_Source`, the 16th column of the rows, and in `Source` of the sidecars.
@@ -180,20 +183,23 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
   that has no origin itself counts only for a word that hangs on no other word of the book.
 - **Variants** share the origin of their main word. A variant that CDIAL has under another entry stands apart, with its
   own link and the note "= X".
+- **Compounds and second forms** hang on their headword or main form. Where CDIAL has one in an entry of its own, it has
+  that link instead: *ćau-pās* 'on all sides' (447/2, CDIAL 4647), *indra-dhanush* 'rainbow' (90/18, 1577), *rusnā* 'to
+  take offence' beside *risnā* (592/49, 10794). No rule makes such a link.
 - ***kairī* 'unripe mango'** (888/56) has two origins: first a word of the Munda languages, as a possibility, and
   second Platts's own *karīra* 'caper bush'.
-- **The sidecars** (`data/other/forms/etymologies/20261231-platts-urdu.csv`, 1,869 links, and `…-persoarabic.csv`, 457)
+- **The sidecars** (`data/other/forms/etymologies/20261231-platts-urdu.csv`, 1,963 links, and `…-persoarabic.csv`, 457)
   hold what the forms table cannot: numbered sections of a CDIAL entry, second origins, and words that are borrowed
   from a word of another modern language. Rows that are added there later for other words stay when the importer runs
   again. So a link that is taken out of `links_by_hand.csv` has to be deleted there by hand.
 
-15,997 headwords have no link of any kind: 4,140 Hindi words, 3,990 Sanskrit words, most of them learned words that
+15,891 headwords have no link of any kind: 4,136 Hindi words, 3,888 Sanskrit words, most of them learned words that
 CDIAL does not list, and 7,867 others, nearly all Persian or Arabic.
 
 ## Links between words of this dictionary
 
-42,923 rows name the word or words that they are formed from (`Derivation_Parent_Keys`). Most are compounds and
-phrases, which hang on their headword. The 13,529 headwords among them come from the brackets ("[*ćoṭ*, q.v.+…]",
+42,596 rows name the word or words that they are formed from (`Derivation_Parent_Keys`). Most are compounds and
+phrases, which hang on their headword. The 13,517 headwords among them come from the brackets ("[*ćoṭ*, q.v.+…]",
 "(caus. of X)", "fem. of X"), from Platts's explanation ("the wife of a *baqqāl*"), or from the two tables above. Where a bracket names the base
 of an Arabic plural or comparative in Urdu script only (*aḵẖbār* "pl. of خبر"), it was found by reading.
 A row has only one kind of relation: an older origin before a main word, and a main word before the words that it is

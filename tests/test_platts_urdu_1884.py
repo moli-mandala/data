@@ -123,7 +123,10 @@ def made():
     book = entries.Dictionary(articles.load())
     book.build()
     links = {entry: recorded(line.get("link", {})) for entry, line in zip(book.entries, audit(), strict=True)}
-    linker = SimpleNamespace(printed=lambda form, meaning: second.get((form, meaning), link.Link()))
+    decisions = {line["Entry_Key"]: link.decided(line) for line in read(PKG / "links_by_hand.csv")}
+    links |= {new: decisions[new.key] for entry in book.entries for new in entry.compounds if new.key in decisions}
+    linker = SimpleNamespace(printed=lambda form, meaning: second.get((form, meaning), link.Link()),
+                             chosen=lambda name: decisions.get(name, link.Link()))
     noted = {(line["Entry_Key"], line["Etymon_ID"]) for line in read(PKG / "link_notes.csv")}
     return rows.Rows(book, links, linker, noted).build()
 
@@ -288,7 +291,7 @@ def test_tags_are_registered():
     used = Counter(tag for line in ROWS for tag in line["Tags"].split())
     assert all(tag in GENDER_TAGS | GRAMMATICAL_TAGS or re.fullmatch(r"loan:[A-Z][a-z]+", tag) for tag in used), used
     assert {tag for tag in used if tag.startswith("loan:")} == {f"loan:{name}" for name in (
-        "Sanskrit Persian Arabic Turkish English Portuguese French Greek Malay Chinese Punjabi Lahnda Gujarati Pashto Telugu").split()}
+        "Sanskrit Persian Arabic Turkish English Portuguese French Greek Malay Chinese Punjabi Lahnda Gujarati Sindhi Pashto Telugu").split()}
 
 
 def test_phrases_have_the_form_that_their_word_class_asks_for():
@@ -1045,7 +1048,6 @@ WORDS = """
 1173/21  wār      variant 120/5             Persian
 # without an origin
 34/19    adhipa      -               Sanskrit
-965/20   laṅg        -               Sanskrit
 1205/18  vi-hāyas    -               Sanskrit
 388/35   jamadagni   -               Sanskrit
 333/19   tilā        -               Arabic
@@ -1054,6 +1056,15 @@ WORDS = """
 1244/37  hīḍnā       -
 873/9    khadbadānā  -
 1/1      a           -
+# compounds and second forms that Turner has in an entry of their own
+447/2:compound:15              ćau-pās         reflex 4647
+592/49:variant:2               rusnā           reflex 10794
+914/16:variant:2               gallī           borrowed f_dii2mrelchbzq     Sindhi
+90/18:compound:10              indra-dhanush   borrowed 1577                Sanskrit
+921/1:compound:35:alternate:2  gau-śāl         borrowed 4334                Sanskrit
+515/41:compound:16             dus-sah         borrowed 6388                Sanskrit
+515/41:compound:16:variant:2   duh̥-sah        variant 515/41:compound:16   Sanskrit
+453/5                          ćaugnā          variant 447/2:compound:55
 # compounds and phrases
 20/32:compound:2              aṭhārah-kankarā   from 20/32
 20/32:compound:2:alternate:2  aṭhārah-goṭī      from 20/32
@@ -1101,13 +1112,15 @@ def test_every_relation_leads_to_a_word_of_the_book():
 
 
 def test_loans_are_marked_and_inherited_words_are_not():
-    both = key("888/56")                                          # kairī: borrowed from a Munda word, or inherited
+    kairi, lat = key("888/56"), key("952/2")
     for name, line in BY_KEY.items():
         kinds, marked = {kind for _, kind in own_links(name)}, "loanword" in line["Tags"].split()
-        assert name == both or kinds in (set(), {"reflex"}, {"borrowed"}), name
-        assert name == both or marked or "borrowed" not in kinds, name
-        assert not (marked and "reflex" in kinds) and (marked or not loans(line)), name
-    assert own_links(both) == [("f_onr3m67gqsqgk", "borrowed"), ("2805", "reflex")]
+        assert name in (kairi, lat) or kinds in (set(), {"reflex"}, {"borrowed"}), name
+        assert name == kairi or marked or "borrowed" not in kinds, name
+        assert name == lat or not (marked and "reflex" in kinds), name
+        assert marked or not loans(line), name
+    assert own_links(kairi) == [("f_onr3m67gqsqgk", "borrowed"), ("2805", "reflex")]      # from a Munda word, or inherited
+    assert own_links(lat) == [("10915b", "borrowed"), ("10917", "reflex")]                # 'fool' is Sanskrit, 'fault' inherited
 
 
 def test_words_that_the_book_marks_as_foreign_are_loans():
