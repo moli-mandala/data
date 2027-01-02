@@ -2163,7 +2163,7 @@ Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The 
 headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
 compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
 are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
-from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,632 loans, among them
+from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,633 loans, among them
 633 from Telugu by the words of Gwynn's dictionary, and 5,002 words and phrases made of others, each
 with the version of Claude that found it. 120 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
@@ -2655,7 +2655,7 @@ by word with the independent one of the Digital South Asia Library (used with pe
 corrected in a table beside the importer. `Gloss` has the meanings with abbreviations, dashes and "id." written out, `Native` the
 Nāgarī that the book prints, `Etymology` its division of the word. 459 idioms are entry texts.
 
-58,892 rows have a link. 8,416 are words that Turner has and stand in his entries; 26,716 are formed from another word of the
+58,892 rows have a link. 8,415 are words that Turner has and stand in his entries; 26,717 are formed from another word of the
 book and 22,988 are compounds of two or more, so that one can go from *himālaya* to *himá* and *ālaya*; 591 are other forms of a
 word, and 181 are roots that Turner only names. The column `Link_Source` says whether the book itself, Turner, Monier-Williams or
 only Claude Opus 5.6 stands behind a link. 1,352 words have a date from the Vedic text that the book names.

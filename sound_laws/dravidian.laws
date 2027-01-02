@@ -4,6 +4,9 @@
 # Only the root is compared (first consonant, first vowel, the consonant or cluster after it), because endings differ from word to word.
 
 %book Subrahmanyam = P. S. Subrahmanyam, Dravidian Comparative Phonology, Annamalainagar 1983
+%book Krishnamurti = Bhadriraju Krishnamurti, The Dravidian Languages, Cambridge 2003
+%book Emeneau = M. B. Emeneau, Dravidian Comparative Phonology: a Sketch, Annamalainagar 1970
+%book Emeneau 1967 = M. B. Emeneau, Dravidian Linguistics, Ethnology and Folktales: Collected Papers, Annamalainagar 1967
 
 %sound ł = liquid alveolar voiceless
 %sound ł̣ = liquid retroflex voiceless
@@ -42,141 +45,171 @@ class Sn = m n ṇ ñ ŋ l ḷ r y v ẓ ; sonorants
 
 %stage first | First consonants
 
-## voiceless | Voiced first stops lose their voice | Tamil Malayalam Toda | | Subrahmanyam § 20.1
+## voiceless | Voiced first stops lose their voice | Tamil Malayalam Toda |  | Subrahmanyam § 20.1; Krishnamurti p. 130–131
 ; *guṇṭ- > Tamil kuṇṭu 'pit', against Kannada guṇḍi
 {g ḍ d b j} > {k ṭ t p c} / # _
 
-## s-lost | *ś is lost | sd1 Telugu
-; *śup- > Tamil uppu 'salt', against Parji cup
+## s-lost | *ś is lost | sd1 Telugu |  | Krishnamurti p. 122, 125
+; *śaṯ-u > Tamil aṟu-patu 'sixty', against Kui sajgi 'six'
 ś > ∅ / # _
 
 ## s-c | *ś falls together with c | gk cd nd
 ś > c / # _
 
-## y-e | ā becomes ē after y at the start of a word | sd2 cd nd | | Subrahmanyam § 32.1
-; *yāṇṭu > Telugu ēḍu 'year', against Tamil āṇṭu
+## y-e | ā becomes ē after y at the start of a word | sd2 nd |  | Subrahmanyam § 32.1; Krishnamurti p. 142–143; Emeneau p. 87
+; *yāṇṭ > Telugu ē̃ḍu 'year', against Tamil yāṇṭu
 ā > ē / # y _
 
-## ny-e | ā becomes ē after ñ at the start of a word | -Tamil -Malayalam -Kota -Toda | | Subrahmanyam § 5.4
-; *ñāŋk-al > Kannada nēgal 'plough'
+## ny-e | ā becomes ē after ñ at the start of a word | -Tamil -Malayalam -Kota -Toda |  | Subrahmanyam § 5.4; Krishnamurti p. 139
+; *ñāṇ > Kannada nēṇ 'cord, rope'
 ā > ē / # ñ _
 
-## y-lost | y is lost at the start of a word | -Tamil | | Subrahmanyam § 32.1
+## y-lost | y is lost at the start of a word | -Tamil |  | Subrahmanyam § 32.1; Krishnamurti p. 142–143; Emeneau p. 87
 y > ∅ / # _
 
-## ny-n | ñ becomes n at the start of a word | -Tamil -Malayalam | | Subrahmanyam § 28
+## ny-n | ñ becomes n at the start of a word | -Malayalam |  | Subrahmanyam § 28; Krishnamurti p. 139; Emeneau p. 82
+? older | ñ stays, as in the oldest texts
 ñ > n / # _
 
-## n-lost | n is lost at the start of a word | Naiki | | Subrahmanyam § 30.2
+## n-lost | n is lost at the start of a word | Naiki |  | Subrahmanyam § 30.2; Krishnamurti p. 139; Emeneau p. 83
 ; *nettVr > ettur 'blood'
 n > ∅ / # _
 
-## n-d | n becomes d before front vowels | Brahui | | Subrahmanyam § 30.3
+## n-d | n becomes d before front vowels | Brahui |  | Subrahmanyam § 30.3; Krishnamurti p. 138; Emeneau p. 83
 ; *nīr > dīr 'water'
 n > d / # _ F
 
-## k-c-tm | k becomes c before front vowels, not before a retroflex | tm | | Subrahmanyam § 22.1
+## m-b | m becomes b before front vowels, not before a retroflex | Brahui |  | Krishnamurti p. 137; Emeneau p. 85
+; *mē > bē 'up, over'
+? sporadic | m stays before a front vowel
+m > b / # _ F // _ V Rx
+
+## k-c-tm | k becomes c before front vowels, not before a retroflex | tm |  | Subrahmanyam § 22.1; Krishnamurti p. 128; Emeneau p. 51
 ; *kev-i > Tamil cevi 'ear', but *kiṭ-a > kiṭa 'lie'
 k > c / # _ F // _ V Rx
 
-## k-c-te | k becomes c before front vowels | Telugu | | Subrahmanyam § 22.1
-; *key > cēyu 'do'
+## liquid-moves | The liquid goes before the vowel, which becomes long if a follows | pm |  | Krishnamurti p. 107, 157–160; Emeneau p. 33–36
+; *aḷ-a- > Pengo ṛāk- 'to worship', *al-a- > Kui lānga 'to be fickle', *ar-i > Kuwi rat- 'to cut'
+? older | The liquid stays behind its vowel: the change had not reached every word
+{i e} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ē / # (C) _
+{u o} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ō / # (C) _
+a {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ā / # (C) _
+V1 {r l ṯ ṭ ḷ ẓ} {i u} > {r l r ṛ ḷ ẓ}@2 $1 / # (C) _
+
+## k-c-te | k becomes c before front vowels | Telugu |  | Subrahmanyam § 22.1; Krishnamurti p. 128; Emeneau p. 51
+; *kev-i > cevi 'ear'
 k > c / # _ F
 
-## k-x-ku | k becomes x, not before high vowels | Kurux | | Subrahmanyam § 22.1
+## k-x-ku | k becomes x, not before high vowels | Kurux |  | Subrahmanyam § 22.1; Krishnamurti p. 129; Emeneau p. 51
 k > x / # _ {a ā e ē o ō}
 
-## k-q | k becomes q, not before high vowels | Malto | | Subrahmanyam § 22.1
+## k-q | k becomes q, not before high vowels | Malto |  | Subrahmanyam § 22.1; Krishnamurti p. 129; Emeneau p. 51
 k > q / # _ {a ā e ē o ō}
 
-## k-x-br | k becomes x, not before i | Brahui | | Subrahmanyam § 22.1
+## k-x-br | k becomes x, not before i | Brahui |  | Subrahmanyam § 22.1; Krishnamurti p. 129; Emeneau p. 51
 k > x / # _ {a ā e ē o ō u ū}
 
-## c-k | c becomes k before u and e | nd | | Subrahmanyam § 23.1
+## c-k | c becomes k before u | nd |  | Subrahmanyam § 23.1; Krishnamurti p. 125; Emeneau p. 59
 ; *cuṭ- > Kurux kuṛ- 'be hot'
-c > k / # _ {u ū e ē}
+? sporadic | c stays before u
+c > k / # _ {u ū}
 
-## c-t | c becomes t | Toda | | Subrahmanyam § 23.1
+## c-t | c becomes t | Toda |  | Subrahmanyam § 23.1; Krishnamurti p. 124; Emeneau p. 58; Emeneau 1967 p. 49–53
 c > t / # _
 
-## c-s | c becomes s | Kannada Tulu gk kolp Gadaba | | Subrahmanyam § 23.1
+## c-s | c becomes s | Kannada Tulu gk kolp Gadaba |  | Subrahmanyam § 23.1; Krishnamurti p. 122; Emeneau p. 58
 c > s / # _
 
-## s-h | s becomes h | Pengo Manda Kuwi | | Subrahmanyam § 23.1
+## s-h | s becomes h | Pengo Manda Kuwi |  | Subrahmanyam § 23.1; Krishnamurti p. 122; Emeneau p. 58
 s > h / # _
 
-## v-b | v becomes b | Kannada Kodagu Tulu nd | | Subrahmanyam § 36.1
+## v-b | v becomes b | Kannada Kodagu Tulu nd |  | Subrahmanyam § 36.1; Krishnamurti p. 141; Emeneau p. 89
 ; *vāy > Kannada bāy 'mouth'
 v > b / # _
 
-## v-p | v becomes p | Toda | | Subrahmanyam § 36.1
+## v-p | v becomes p | Toda |  | Subrahmanyam § 36.1; Krishnamurti p. 141; Emeneau p. 89; Emeneau 1967 p. 26
 v > p / # _
+
+## p-h | p becomes h at the start of a word | Kannada |  | Krishnamurti p. 120; Emeneau p. 78
+; *pak-al > hagal 'day'
+? older | p stays, as in Old Kannada
+p > h / # _
 
 %stage vowels | Vowels
 
-## tm-raise | e and o become i and u before a consonant and a | tm | | Subrahmanyam § 15.1
+## tm-raise | e and o become i and u before a consonant and a | tm |  | Subrahmanyam § 15.1; Krishnamurti p. 101, 104–105; Emeneau p. 31–32
 ; *koṭ-ay > Tamil kuṭai 'umbrella'. Spoken Tamil goes the other way
+? dialect | e and o stay, as in the spoken language
 {e o} > {i u} / _ C a
 
-## to-lower | u becomes o before a consonant and a, but ɨ next to a labial; i becomes e before l, r, ṯ, ḷ and ẓ | Toda | | Subrahmanyam § 8.2, 15.1
-; *puṯ-am > pɨṟ- 'outside', *cil- > tes̱-
+## to-lower | u becomes o before a consonant and a, but ɨ next to a labial; i becomes e before l, r, ṯ, ḷ and ẓ | Toda |  | Subrahmanyam § 8.2, 15.1; Krishnamurti p. 109; Emeneau p. 41–43
+; *kuṭ-a > kvɨṛ 'small intestines', *kiṯ-a- > keṟn 'to murmur'
 u > ɨ / # {p m} _ C (C) (C) a | # (C) _ {p m} (p) a
 u > o / # (C) _ C a
 i > e / # (C) _ {l r ṯ ḷ ẓ} a
 
-## lower | i and u become e and o before a consonant and a | Kota Kannada Kodagu Telugu gk | | Subrahmanyam § 15.1, 15.2
+## lower | i and u become e and o before a consonant and a | Kota Kannada Kodagu Telugu gk Tulu |  | Subrahmanyam § 15.1, 15.2; Krishnamurti p. 101; Emeneau p. 31–32
 ; *kuṭ-am > Kannada koḍa 'pot', against Tamil kuṭam
+? analogy | i and u stay, as in forms of the root in which no a follows
 {i u} > {e o} / _ C a
 
-## ka-raise | e and o become i and u before a consonant and i or u | Kannada | | Subrahmanyam § 19
+## ka-raise | e and o become i and u before a consonant and i or u | Kannada |  | Subrahmanyam § 19; Krishnamurti p. 106; Emeneau p. 31–32
 ; *kev-i > kivi 'ear'
+? analogy | e and o stay, as in forms of the root in which no i or u follows
 {e o} > {i u} / _ C {i u}
 
-## ko-front | Back vowels become front vowels before the ending -ay | Kota | | Subrahmanyam § 18
+## ko-front | Back vowels become front vowels before the ending -ay | Kota |  | Subrahmanyam § 18; Krishnamurti p. 114; Emeneau p. 49–50
 ; *kupp-ay > kip 'heap'
 {u ū o ō} > {i ī e ē} / _ C (C) (C) a y
 
-## kd-a | i and e become a before a retroflex and a | Kodagu | | Subrahmanyam § 17.1
+## kd-a | i and e become a before a retroflex and a | Kodagu |  | Subrahmanyam § 17.1; Krishnamurti p. 113; Emeneau p. 46
 {i e} > a / {k c p m} _ Rx a
 
-## kd-round | Front vowels become back and rounded between a labial and a retroflex | Kodagu Tulu | | Subrahmanyam § 17.1, 17.2
+## kd-round | Front vowels become back and rounded between a labial and a retroflex | Kodagu Tulu |  | Subrahmanyam § 17.1, 17.2; Krishnamurti p. 113, 115; Emeneau p. 48–49
 {i ī e ē} > {u ū o ō} / # {p b m} _ Rx
 
-## kd-back | Front vowels become central before a retroflex | Kodagu | | Subrahmanyam § 17.1
-{i ī e ē} > {ɨ ɨ̄ ə ə̄} / _ Rx
+## kd-round-alv | Front vowels become back and rounded between a labial and *ṯ as well | Kodagu |  | Krishnamurti p. 113; Emeneau p. 49
+; *peṯ-u > porɨk 'to pick up'
+? sporadic | The front vowel stays
+{i ī e ē} > {u ū o ō} / # {p b m} _ ṯ
 
-## pa-e | a becomes e before an alveolar | Parji | | Subrahmanyam § 4.3, 5.3
+## kd-back | Front vowels become central before a retroflex, and e and ē also before *ṯ | Kodagu |  | Subrahmanyam § 17.1; Krishnamurti p. 113; Emeneau p. 47, 49
+{i ī e ē} > {ɨ ɨ̄ ə ə̄} / _ Rx
+ē > ə̄ / _ ṯ
+e > ə / _ ṯ a // _ ṯ a y
+
+## pa-e | a becomes e before an alveolar | Parji |  | Subrahmanyam § 4.3, 5.3; Krishnamurti p. 117; Emeneau p. 8, 11
 ; *kal > kel 'stone', but *kaṇ > kan 'eye'
 {a ā} > {e ē} / _ {l r ṯ n}
 
-## mn-u | o becomes u | Manda | | Subrahmanyam § 12.1, 13.1
+## mn-u | o becomes u | Manda |  | Subrahmanyam § 12.1, 13.1
 ; *kōl > kūl 'stick'
 {o ō} > {u ū}
 
-## br-i | Short e and o are given up | Brahui | | Subrahmanyam § 10.4, 12.3
+## br-i | Short e and o are given up | Brahui |  | Subrahmanyam § 10.4, 12.3; Emeneau p. 21, 25
 {e o} > {i ō}
 
-## to-o | o breaks | Toda | | Subrahmanyam § 12.2, 13.2
+## to-o | o breaks | Toda |  | Subrahmanyam § 12.2, 13.2; Krishnamurti p. 110; Emeneau p. 38–41
 ; *kōl > kvɨ̄s̱ 'stick'; before the ending -ay it is vā, and after p and m the v is lost
 ō > ā / # {p m} _ C (C) (C) a y
 ō > ɨ̄ / # {p m} _
 ō > v ā / # (C) _ C (C) (C) a y
 ō > v ɨ̄ / # (C) _
-o > a / # {p m} _ {r l ṯ} | # {p m} _ C (C) (C) a y
+o > a / # {p m} _ C (C) (C) a y
 o > ɨ / # {p m} _
 o > v a / # (C) _ {r l ṯ} | # (C) _ C (C) (C) a y
 o > v ɨ / # (C) _
 
-## to-a | a becomes o | Toda | | Subrahmanyam § 4.2, 5.2
+## to-a | a becomes o | Toda |  | Subrahmanyam § 4.2, 5.2; Krishnamurti p. 108; Emeneau p. 8, 11
 ; *kaṇ > koṇ 'eye'. It stays before r, l and ṯ, before a retroflex with a, and before the ending -ay
 a > o / # (C) _ // _ {r l ṯ} | _ Rx a | _ C (C) (C) a y
 ā > ō / # (C) _ // _ C (C) (C) a y
 
-## to-i | i becomes ɨ | Toda | | Subrahmanyam § 6.2
+## to-i | i becomes ɨ | Toda |  | Subrahmanyam § 6.2; Krishnamurti p. 109; Emeneau p. 44
 ; not before y and c
 i > ɨ / # (C) _ // _ {c y}
 
-## to-e | e becomes ø | Toda | | Subrahmanyam § 10.2, 11.2
+## to-e | e becomes ø | Toda |  | Subrahmanyam § 10.2, 11.2; Krishnamurti p. 109; Emeneau p. 43–46
 ; e stays before r, l and ṯ. It is raised before y, a palatal stop or an i in the next syllable
 e > ɨ / # (C) _ {y c ñ}
 e > i / # (C) _ C i
@@ -185,39 +218,39 @@ e > i / # (C) _ C i
 
 %stage nasals | Nasal and stop
 
-## nas-double | The nasal is lost before a double stop | tm kt Kodagu | | Subrahmanyam § 21.2
-; *moṇṭṭ- > Tamil moṭṭai, against Kannada moṇṭu
+## nas-double | The nasal is lost before a double stop | tm kt Kodagu |  | Subrahmanyam § 21.2; Krishnamurti p. 171–172; Emeneau p. 100
+; *coṇṭṭ > Tamil coṭṭu 'to strike with the knuckles'
 N > ∅ / _ T1 T1
 
-## nas-single | A double stop becomes single after a nasal | -tm -kt -Kodagu | | Subrahmanyam § 21.2
-; *moṇṭṭ- > Kannada moṇṭu 'blunt'. These stops stay voiceless
+## nas-single | A double stop becomes single after a nasal | -tm -kt -Kodagu |  | Subrahmanyam § 21.2; Krishnamurti p. 171–172; Emeneau p. 100
+; *aṇṭṭ > Kannada aṇṭu 'to stick', against Tamil aṭṭu. These stops stay voiceless
 {k c ṭ ṯ t p} > {kʰ cʰ ṭʰ ṯʰ tʰ pʰ} / N _ T
 T > ∅ / N T _
 
-## ma-nas | The stop is assimilated to the nasal | Malayalam | | Subrahmanyam § 22.5
+## ma-nas | The stop is assimilated to the nasal | Malayalam |  | Subrahmanyam § 22.5; Krishnamurti p. 169–170; Emeneau p. 56, 63, 72, 77
 ; *aŋk- > aŋŋ-, *vant- > vann-
 {k c t ṯ} > {ŋ ñ n n} / N _
 
-## te-nt | nṯ becomes ṇḍ | Telugu | | Subrahmanyam § 25.3
-; *mūnṯ > mūḍu 'three', with the nasal lost by the next law but one
+## te-nt | nṯ becomes ṇḍ | Telugu Gadaba |  | Subrahmanyam § 25.3; Krishnamurti p. 169; Emeneau p. 72
+; *mūnṯ > Telugu mūḍu 'three', with the nasal lost by the next law but one
 n ṯ > ṇ ḍ
 
-## mp-m | mp becomes m | Telugu Gondi Konda Pengo Manda Kuwi kolp | | Subrahmanyam § 27.4
+## mp-m | mp becomes m | Telugu Gondi Konda Pengo Manda Kuwi kolp |  | Subrahmanyam § 27.4; Krishnamurti p. 168; Emeneau p. 80
 ; *ampu > Telugu ammu, Kolami am 'arrow'
 p > ∅ / m _
 
-## long-nas | The nasal is lost before a stop after a long vowel | Kannada Telugu | | Subrahmanyam § 22.8, 24.5
+## long-nas | The nasal is lost before a stop after a long vowel | Kannada Telugu Kota |  | Subrahmanyam § 22.8, 24.5
 ; *mūnṯ > Kannada mūṟu, Telugu mūḍu 'three'
 N > ∅ / Vl _ T
 
-## pm-nt | nṯ becomes nj | pm | | Subrahmanyam § 25.3
-; *panṯi > Kui paji, Pengo panji 'pig'
+## pm-nt | nṯ becomes nj | pm |  | Subrahmanyam § 25.3; Krishnamurti p. 169; Emeneau p. 72
+; *panṯ-i > Pengo panji 'pig', *mūnṯ-u > Kui mūnji 'three things'
 n ṯ > ñ j
 
-## nas-voice | Stops are voiced after a nasal | -tm | | Subrahmanyam § 21.1
+## nas-voice | Stops are voiced after a nasal | -tm |  | Subrahmanyam § 21.1
 {k c ṭ ṯ t p} > {g j ḍ ḏ d b} / N _
 
-## kn-ng | g is lost after its nasal | Konda | | Subrahmanyam § 22.4
+## kn-ng | g is lost after its nasal | Konda |  | Subrahmanyam § 22.4
 ; *taŋk-ay > taŋi 'younger sister'
 g > ∅ / ŋ _
 
@@ -225,12 +258,12 @@ g > ∅ / ŋ _
 ; *pañc- > panz-
 ñ j > n z
 
-## mt-ng | g becomes a fricative after its nasal | Malto | | Subrahmanyam § 22.4
+## mt-ng | g becomes a fricative after its nasal | Malto |  | Subrahmanyam § 22.4
 g > ɣ / ŋ _
 
 %stage stops | Stops after vowels
 
-## lenis | A single stop after a vowel becomes voiced or a fricative | Kota Toda Kannada Kodagu Tulu sd2 cd nd | | Subrahmanyam § 20.2
+## lenis | A single stop after a vowel becomes voiced or a fricative | Kota Toda Kannada Kodagu Tulu sd2 cd nd |  | Subrahmanyam § 20.2; Krishnamurti p. 144; Emeneau p. 53
 ; written here as v, ɣ, z, ḍ and δ; each language goes on from there
 p > v / V _ V | V _ #
 k > ɣ / V _ V | V _ #
@@ -238,184 +271,207 @@ c > z / V _ V | V _ #
 ṭ > ḍ / V _ V | V _ #
 t > δ / V _ V | V _ #
 
-## k-g | ɣ becomes g | Kota Kannada Kodagu Tulu Telugu Konda Pengo Manda Kui cd | | Subrahmanyam § 22.2
+## k-g | ɣ becomes g | Kota Kannada Kodagu Tulu Telugu Konda Pengo Manda Kui cd |  | Subrahmanyam § 22.2; Krishnamurti p. 144; Emeneau p. 53
 ɣ > g / V _ V | V _ #
 
-## k-x2 | ɣ becomes x | Toda Kurux Brahui | | Subrahmanyam § 22.2
+## k-x2 | ɣ becomes x | Toda Kurux Brahui |  | Subrahmanyam § 22.2; Krishnamurti p. 149; Emeneau p. 53
 ɣ > x / V _
 
-## g-y | ɣ becomes y | Gondi Kuwi | | Subrahmanyam § 22.2
+## g-y | ɣ becomes y | Gondi Kuwi |  | Subrahmanyam § 22.2; Krishnamurti p. 149; Emeneau p. 53
 ɣ > y / V _ V | V _ #
 
-## g-v | g becomes v | Parji | | Subrahmanyam § 22.2
+## g-v | g becomes v | Parji |  | Subrahmanyam § 22.2; Krishnamurti p. 149; Emeneau p. 53
 ; in the northern dialect; the southern one has y
 g > v / V _ V | V _ #
 
-## kk-ku | Double k becomes x after a long vowel | Kurux | | Subrahmanyam § 22.3
+## kk-ku | Double k becomes x after a long vowel | Kurux |  | Subrahmanyam § 22.3; Emeneau p. 55
 ; *kākk-ay > xāxā 'crow'
+? sporadic | kk does not become x
 k k > x / Vl _
 
-## kk-mt | Double k becomes q after a long vowel | Malto | | Subrahmanyam § 22.3
-; *kākk-ay > qāqe 'crow'
+## kk-mt | Double k becomes q after a long vowel | Malto |  | Subrahmanyam § 22.3; Emeneau p. 55
+; *kākk-ay > qáqe 'crow'
+? sporadic | kk does not become q
 k k > q / Vl _
 
-## t-d | δ becomes d | Kota Kannada Kodagu Tulu Telugu gk cd nd | | Subrahmanyam § 26.2
+## t-d | δ becomes d | Kota Kannada Kodagu Tulu Telugu gk cd nd |  | Subrahmanyam § 26.2; Krishnamurti p. 144
 δ > d
 
-## to-theta | δ becomes θ, v becomes f | Toda | | Subrahmanyam § 26.2, 27.2
+## to-theta | δ becomes θ, v becomes f | Toda |  | Subrahmanyam § 26.2, 27.2; Emeneau p. 75
 {δ v} > {θ f} / V _
 
-## c-inside | c after a vowel becomes s | Toda Kannada Kodagu Tulu Telugu Gondi Konda kolp nd | | Subrahmanyam § 23.2
+## c-inside | c after a vowel becomes s | Toda Kannada Kodagu Tulu Telugu Gondi Konda kolp nd |  | Subrahmanyam § 23.2; Krishnamurti p. 149; Emeneau p. 60
 z > s / V _ V | V _ #
 
-## c-y | c after a vowel becomes y | Parji Gadaba | | Subrahmanyam § 23.2
+## c-y | c after a vowel becomes y | Parji Gadaba |  | Subrahmanyam § 23.2; Krishnamurti p. 149; Emeneau p. 60
 ; *pac- > pay 'green'
 z > y / V _ V | V _ #
 
-## c-ko | c after a vowel stays | Kota | | Subrahmanyam § 23.2
+## c-ko | c after a vowel stays | Kota |  | Subrahmanyam § 23.2; Krishnamurti p. 149; Emeneau p. 60
 z > c / V _ V | V _ #
 
-## c-h | c after a vowel becomes h | pm | | Subrahmanyam § 23.2
+## c-h | c after a vowel becomes h | pm |  | Subrahmanyam § 23.2; Krishnamurti p. 149; Emeneau p. 60
+? sporadic | c after a vowel becomes z
 z > h / V _ V | V _ #
 
-## ma-c | c becomes y after a vowel | Malayalam | | Subrahmanyam § 23.2
+## ma-c | c becomes y after a vowel | Malayalam |  | Subrahmanyam § 23.2; Krishnamurti p. 149
 c > y / V _ V | V _ #
 
-## rt | ḍ becomes ṛ after a vowel | kt Gondi Naikri Naiki Gadaba nd | | Subrahmanyam § 24.1
-; *kaṭ- > Kurux kaṛ-
+## rt | ḍ becomes ṛ after a vowel | kt Gondi Naikri Naiki Gadaba nd -Gadaba |  | Subrahmanyam § 24.1; Krishnamurti p. 148; Emeneau p. 64
+; *guṭ-i > Gondi guṛi 'temple'
+? dialect | ḍ stays
 ḍ > ṛ / V _ V | V _ #
 
-## alv-r | The alveolar stop becomes r | Kota Kodagu Gondi Kuwi kolp Gadaba Brahui | | Subrahmanyam § 25.1
+## rt-gd | ḍ becomes r after a vowel | Gadaba |  | Krishnamurti p. 148; Emeneau p. 64
+; *kōṭ-u > kōr 'horn'
+? dialect | ḍ stays
+ḍ > r / V _ V | V _ #
+
+## alv-r | The alveolar stop becomes r | Kota Kodagu Gondi Kuwi kolp Gadaba Brahui -Gadaba |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
 ; *āṯu > Gondi ār- 'river'
 ṯ > r / V _ V | V _ #
 
-## alv-trill | The alveolar stop becomes a trill | tm Toda Kannada Telugu Konda | | Subrahmanyam § 25.1
+## alv-trill | The alveolar stop becomes a trill | tm Toda Kannada Telugu Konda |  | Subrahmanyam § 25.1; Krishnamurti p. 146–147; Emeneau p. 68
 ṯ > ṟ / V _ V | V _ #
 
-## alv-tu | The alveolar stop becomes d, and j before i | Tulu | | Subrahmanyam § 25.1
+## alv-tu | The alveolar stop becomes d, and j before i | Tulu |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
 ṯ > j / V _ i
 ṯ > d / V _ V | V _ #
 
-## alv-pa | The alveolar stop becomes d | Parji | | Subrahmanyam § 25.1
+## alv-pa | The alveolar stop becomes d | Parji |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
 ṯ > d / V _ V | V _ #
 
-## alv-pe | The alveolar stop becomes z | Pengo | | Subrahmanyam § 25.1
+## alv-pe | The alveolar stop becomes z | Pengo |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
 ṯ > z / V _ V | V _ #
 
-## alv-ki | The alveolar stop becomes j | Kui | | Subrahmanyam § 25.1
-; *āṯu > ēju 'water'
+## alv-ki | The alveolar stop becomes j | Kui |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
+; *piṯ > piju 'rain', *yāṯ > ēju 'water'
 ṯ > j / V _ V | V _ #
 
-## alv-mn | The alveolar stop becomes y | Manda | | Subrahmanyam § 25.1
+## alv-mn | The alveolar stop becomes y | Manda Gadaba |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
 ṯ > y / V _ V | V _ #
 
-## alv-nd | The alveolar stop becomes s | Kurux Malto | | Subrahmanyam § 25.1
+## alv-nd | The alveolar stop becomes s | Kurux Malto |  | Subrahmanyam § 25.1; Krishnamurti p. 146; Emeneau p. 68
 ṯ > s / V _ V | V _ #
 
-## liquid-first | ṯ and ṭ that came to the front | Telugu gk
-; after the metathesis below; nothing else begins with ṯ
-ṯ > r / # (C) _
-ṭ > ṛ / # C _
-
-## zh-te-first | ẓ that came after a consonant becomes r | Telugu | | Subrahmanyam § 37.9
+## zh-te-first | ẓ that came after a consonant becomes r | Telugu |  | Subrahmanyam § 37.9; Krishnamurti p. 153
 ẓ > r / # C _
 
 ## s-first | s, h and v are lost before a liquid that came to the front | Pengo Manda Kuwi
-; *veḷ-a- > Pengo ṛazba 'whiteness'
+; *śar-a > Pengo rāc 'snake'
 {s h v} > ∅ / # _ {r ṛ l ḷ ẓ}
 
 ## n-first | n is lost before a liquid that came to the front | Telugu gk
 ; *nuẓ- > Pengo ṛug-, *nil- > Manda li- 'to stand'
 n > ∅ / # _ {r ṛ l ḷ ẓ ḍ}
 
-## alv2-tm | The other alveolar stops are written ṟ | tm | | Subrahmanyam § 25.2
-; *koṯṯ- > koṟṟ-, *tinṯ- > tinṟ-
+## alv2-tm | The other alveolar stops are written ṟ | tm |  | Subrahmanyam § 25.2; Emeneau p. 70
+; *oṯṯ > Tamil oṟṟu 'to press', *enṯ > Tamil eṉṟu 'sun'
 ṯ > ṟ
 
-## alv2-tt | The double alveolar stop becomes tt | Kannada Kodagu Tulu Gondi cd nd | | Subrahmanyam § 25.2
+## alv2-tt | The double alveolar stop becomes tt | Kannada Kodagu Tulu Gondi cd nd -Gadaba |  | Subrahmanyam § 25.2; Krishnamurti p. 164; Emeneau p. 70
 ṯ ṯ > t t
 
-## alv2-te | The double alveolar stop becomes ṭṭ | Telugu | | Subrahmanyam § 25.2
+## alv2-te | The double alveolar stop becomes ṭṭ | Telugu Gadaba |  | Subrahmanyam § 25.2; Krishnamurti p. 164; Emeneau p. 70
 ṯ ṯ > ṭ ṭ
 
-## alv2-kn | The double alveolar stop becomes a voiceless trill, and nḏ becomes nṟ | Konda | | Subrahmanyam § 25.2, 25.3
+## alv2-kn | The double alveolar stop becomes a voiceless trill, and nḏ becomes nṟ | Konda |  | Subrahmanyam § 25.2, 25.3; Krishnamurti p. 165; Emeneau p. 70
 ṯ ṯ > ṟʰ
 ḏ > ṟ / n _
 
-## alv2-c | The double alveolar stop becomes c | Pengo Manda Kuwi | | Subrahmanyam § 25.2
+## alv2-c | The double alveolar stop becomes c | Pengo Manda Kuwi |  | Subrahmanyam § 25.2; Krishnamurti p. 165; Emeneau p. 70
 ṯ ṯ > c c
 
-## alv2-ki | The double alveolar stop becomes s | Kui | | Subrahmanyam § 25.2
+## alv2-ki | The double alveolar stop becomes s | Kui |  | Subrahmanyam § 25.2; Krishnamurti p. 165; Emeneau p. 70
 ṯ ṯ > s
 
-## alv-n | ḏ becomes d after n | Kannada Kodagu Tulu Gondi cd nd | | Subrahmanyam § 25.3
+## alv-n | ḏ becomes d after n | Kannada Kodagu Tulu Gondi cd nd |  | Subrahmanyam § 25.3; Krishnamurti p. 169
 ḏ > d / n _
 
-## cc-s | Double c becomes s | Konda Kui Brahui | | Subrahmanyam § 23.3
+## cc-s | Double c becomes s | Konda Kui Brahui |  | Subrahmanyam § 23.3; Krishnamurti p. 165; Emeneau p. 62
 ; *mucc- > Konda mus- 'to cover'
 c c > s
 
-## cc-s-long | Double c becomes s after a long vowel | Gondi Gadaba | | Subrahmanyam § 23.3
+## cc-s-long | Double c becomes s after a long vowel | Gondi Gadaba |  | Subrahmanyam § 23.3
 c c > s / Vl _
 
-## to-nas | The nasal is lost before a voiced stop | Toda | | Subrahmanyam § 21.1
-; *kuṇṭ- > kuḍ-
+## to-nas | The nasal is lost before a voiced stop | Toda |  | Subrahmanyam § 21.1; Krishnamurti p. 169; Emeneau 1967 p. 12
+; *amp-u > ob 'arrow'
 ñ j > z
 N > ∅ / _ T
 
-## short-long | A double stop becomes single after a long vowel | Kannada Kodagu Tulu Telugu | | Subrahmanyam § 20.2
+## short-long | A double stop becomes single after a long vowel | Kannada Kodagu Tulu Telugu |  | Subrahmanyam § 20.2; Krishnamurti p. 163
 T1 T1 > T1 / Vl _
 
-## short-all | Double stops become single | Kota Toda gk cd nd | | Subrahmanyam § 20.2
+## short-all | Double stops become single | Kota Toda gk cd nd |  | Subrahmanyam § 20.2; Krishnamurti p. 163
 T1 T1 > T1
 
 %stage sonorants | Nasals, liquids and glides
 
-## zh-tm | ẓ stays | tm Kannada | | Subrahmanyam § 37.1
+## zh-kn | ẓ becomes ḷ | Kannada |  | Krishnamurti p. 152; Emeneau p. 98
+; *iẓ-i > iḷi 'to come down'
+? older | ẓ is still there, as in Old Kannada
+ẓ > ḷ
+
+## zh-tm | ẓ stays | tm Kannada |  | Subrahmanyam § 37.1; Krishnamurti p. 152; Emeneau p. 98
 ẓ > ṛ̆
 
-## zh-ko | ẓ becomes y at the end of a word, ṛ elsewhere | Kota | | Subrahmanyam § 37.4
+## l-j | l becomes j before i | Kota |  | Krishnamurti p. 153; Emeneau p. 92, 94; Emeneau 1967 p. 152, 207
+; *el-i > eyj 'rat'
+? dialect | l stays before i
+l > j / V _ i
+
+## zh-ko | ẓ becomes y at the end of a word, ṛ elsewhere | Kota |  | Subrahmanyam § 37.4; Krishnamurti p. 152; Emeneau p. 98
 ẓ > y / V _ #
 ẓ > ṛ
 
-## zh-kd | ẓ becomes ḷ, and y between a and i | Kodagu | | Subrahmanyam § 37.6
+## zh-kd | ẓ becomes ḷ, and y between a and i | Kodagu |  | Subrahmanyam § 37.6; Krishnamurti p. 152; Emeneau p. 98
 ẓ > y / a _ i
 ẓ > ḷ
 
-## zh-r | ẓ becomes r | Tulu kolp Brahui | | Subrahmanyam § 37.8, 37.11
+## zh-r | ẓ becomes r | Tulu kolp Brahui -Naiki |  | Subrahmanyam § 37.8, 37.11; Krishnamurti p. 152; Emeneau p. 98
 ẓ > r
 
-## zh-te | ẓ becomes ḍ | Telugu | | Subrahmanyam § 37.9
+## zh-nk | ẓ becomes y | Naiki |  | Krishnamurti p. 152; Emeneau p. 98
+; *vīẓ > vīy 'to sell'
+ẓ > y
+
+## zh-te | ẓ becomes ḍ | Telugu |  | Subrahmanyam § 37.9; Krishnamurti p. 152; Emeneau p. 98
 ẓ > ḍ
 
-## zh-rr | ẓ becomes ṛ | Toda gk Parji Gadaba | | Subrahmanyam § 37.1, 37.5
+## zh-rr | ẓ becomes ṛ | Toda gk Parji Gadaba |  | Subrahmanyam § 37.1, 37.5; Krishnamurti p. 152; Emeneau p. 98
 ẓ > ṛ
 
-## zh-nd | ẓ is lost | Kurux Malto | | Subrahmanyam § 37.10
+## zh-nd | ẓ is lost | Kurux Malto |  | Subrahmanyam § 37.10; Krishnamurti p. 152; Emeneau p. 98
 ẓ > ∅
 
-## l-ki | l becomes ḍ after a vowel | Kui | | Subrahmanyam § 34.1
+## l-ki | l becomes ḍ after a vowel | Kui |  | Subrahmanyam § 34.1; Krishnamurti p. 153; Emeneau p. 92, 94
 ; *il > iḍu 'house', *kāl > kāḍu 'leg'. Before another consonant, and in some dialects everywhere, l stays
 l > ḍ / V _ V | V _ #
 
-## ll-to | l becomes a voiceless sibilant | Toda | | Subrahmanyam § 34.3
+## ll-to | l becomes a voiceless sibilant | Toda |  | Subrahmanyam § 34.3; Krishnamurti p. 153; Emeneau p. 92, 94; Emeneau 1967 p. 152
 ; *kāl > kōs̱ 'leg'
 l > s̱ / V _
 
-## lv-to | ḷ becomes voiceless | Toda | | Subrahmanyam § 35.3
+## lv-to | ḷ becomes voiceless | Toda |  | Subrahmanyam § 35.3; Krishnamurti p. 153; Emeneau p. 95, 97
 ḷ > ł̣
 
-## lv-r | Single ḷ becomes ṛ | Gondi Konda Pengo Manda Kuwi | | Subrahmanyam § 35.1
+## lv-r | Single ḷ becomes ṛ | Gondi Konda Pengo Manda Kuwi |  | Subrahmanyam § 35.1; Krishnamurti p. 153; Emeneau p. 95, 97
 ḷ > ṛ // _ ḷ | ḷ _
 
-## lv-l | ḷ becomes l | Telugu gk cd nd -Naikri | | Subrahmanyam § 35.1
+## lv-l | ḷ becomes l | Telugu gk cd nd -Naikri |  | Subrahmanyam § 35.1; Krishnamurti p. 153; Emeneau p. 95, 97
 ḷ > l
 
-## nn-n | ṇ becomes n | Telugu Gondi cd nd | | Subrahmanyam § 29.1
+## lv-l-nk | ḷ becomes l after a front vowel | Naikri |  | Krishnamurti p. 153; Emeneau p. 95, 97
+; *kēḷ-i > kēl 'to be understood', but aḷ with another vowel
+? sporadic | ḷ stays after a front vowel
+ḷ > l / F _
+
+## nn-n | ṇ becomes n | Telugu Gondi cd nd |  | Subrahmanyam § 29.1; Krishnamurti p. 151; Emeneau p. 82
 ; *kaṇ > Telugu kannu, Gondi kan 'eye'
 ṇ > n // _ {ṭ ḍ ṭʰ}
 
-## y-ki | y becomes j | Kui | | Subrahmanyam § 32.2
+## y-ki | y becomes j | Kui |  | Subrahmanyam § 32.2; Emeneau p. 86
 ; *kay > kaju 'hand'
 y > j / # (C) V _
 
@@ -434,40 +490,40 @@ Sn1 Sn1 > Sn1
 
 %irregular
 
-## metathesis | The liquid goes before the vowel, which becomes long if a follows | Telugu gk | sporadic | Subrahmanyam § 16.1 | before k-c-tm
-; *par-a- > Kui prā-, *kuṯ-a- > krō-
-{i e} {r l ṯ ṭ ḷ ẓ} a (y) > $2 ē / # (C) _
-{u o} {r l ṯ ṭ ḷ ẓ} a (y) > $2 ō / # (C) _
-a {r l ṯ ṭ ḷ ẓ} a (y) > $2 ā / # (C) _
-V1 {r l ṯ ṭ ḷ ẓ} > $2 $1 / # (C) _ (V) (y)
+## metathesis | The liquid goes before the vowel, which becomes long if a follows | Telugu gk -pm | sporadic | Subrahmanyam § 16.1; Krishnamurti p. 107, 157–160; Emeneau p. 33–36 | before k-c-tm
+; *ir-a > Telugu rē 'night', *ar-a > Gondi rāy 'to rub'
+{i e} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ē / # (C) _
+{u o} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ō / # (C) _
+a {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ā / # (C) _
+V1 {r l ṯ ṭ ḷ ẓ} > {r l r ṛ ḷ ẓ}@2 $1 / # (C) _ (V) (y)
 
-## metathesis-a | The liquid goes before the vowel, and what comes out is ā | Kui Kuwi | sporadic | Subrahmanyam § 15.2, 16.1 | before k-c-tm
+## metathesis-a | The liquid goes before the vowel, and what comes out is ā | Kui Kuwi | sporadic | Subrahmanyam § 15.2, 16.1; Krishnamurti p. 105, 157–160; Emeneau p. 33–36 | before k-c-tm
 ; *kuṯ-ay > Kui krāpa
-{a i e u o} {r l ṯ ṭ ḷ ẓ} a (y) > $2 ā / # (C) _
+{a i e u o} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 ā / # (C) _
 
-## metathesis-short | The liquid goes before the vowel, which stays short before a | Telugu gk | sporadic | Subrahmanyam § 16.1 | before k-c-tm
+## metathesis-short | The liquid goes before the vowel, which stays short before a | Telugu gk | sporadic | Subrahmanyam § 16.1; Krishnamurti p. 107, 157–160; Emeneau p. 33–36 | before k-c-tm
 ; *ir-aṇṭ- > Telugu reṇḍu 'two'
-{i e} {r l ṯ ṭ ḷ ẓ} a (y) > $2 e / # (C) _
-{u o} {r l ṯ ṭ ḷ ẓ} a (y) > $2 o / # (C) _
-a {r l ṯ ṭ ḷ ẓ} a (y) > $2 a / # (C) _
+{i e} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 e / # (C) _
+{u o} {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 o / # (C) _
+a {r l ṯ ṭ ḷ ẓ} a (y) > {r l r ṛ ḷ ẓ}@2 a / # (C) _
 
-## metathesis-long | The liquid goes before the vowel, which becomes long before another vowel too | Telugu gk | sporadic | Subrahmanyam § 16.1 | before k-c-tm
-V1 {r l ṯ ṭ ḷ ẓ} > $2 $1[long] / # (C) _ (V) (y)
+## metathesis-long | The liquid goes before the vowel, which becomes long before another vowel too | Telugu gk | sporadic | Subrahmanyam § 16.1; Krishnamurti p. 107, 157–160; Emeneau p. 33–36 | before k-c-tm
+V1 {r l ṯ ṭ ḷ ẓ} > {r l r ṛ ḷ ẓ}@2 $1[long] / # (C) _ (V) (y)
 
-## root-long | The root has a long vowel here | | affix | | before k-c-tm
+## root-long | The root has a long vowel here |  | affix | Krishnamurti p. 97; Emeneau p. 28–31 | before k-c-tm
 {a i u e o} > {ā ī ū ē ō} / # (C) _
 
-## root-short | The root has a short vowel here | | affix | | before k-c-tm
+## root-short | The root has a short vowel here |  | affix | Krishnamurti p. 97; Emeneau p. 28–31 | before k-c-tm
 {ā ī ū ē ō} > {a i u e o} / # (C) _
 
-## root-double | The root ends in a double stop here | | affix | Subrahmanyam § 20.2 | before k-c-tm
+## root-double | The root ends in a double stop here |  | affix | Subrahmanyam § 20.2; Emeneau p. 101–103 | before k-c-tm
 {k c ṭ ṯ t} > {k c ṭ ṯ t} $1 / # (C) V _ V | # (C) V _ #
 v > p p / # (C) V _ V | # (C) V _ #
 
-## root-single | The root ends in a single stop here | | affix | Subrahmanyam § 20.2 | before k-c-tm
+## root-single | The root ends in a single stop here |  | affix | Subrahmanyam § 20.2; Emeneau p. 101–103 | before k-c-tm
 T1 T1 > T1 / # (C) V _
 
-## root-nasal | The root has a nasal before its stop here | | affix | | before k-c-tm
+## root-nasal | The root has a nasal before its stop here |  | affix |  | before k-c-tm
 k > ŋ k / # (C) V _
 c > ñ c / # (C) V _
 ṭ > ṇ ṭ / # (C) V _
@@ -475,7 +531,7 @@ c > ñ c / # (C) V _
 t > n t / # (C) V _
 v > m p / # (C) V _
 
-## root-no-nasal | The root has no nasal before its stop here | | affix | | before k-c-tm
+## root-no-nasal | The root has no nasal before its stop here |  | affix |  | before k-c-tm
 N > ∅ / # (C) V _ T
 
 ## root-e | The vowel goes with a suffix that begins with a | Telugu sd1 gk | affix | Subrahmanyam § 15 | before k-c-tm
@@ -484,50 +540,50 @@ N > ∅ / # (C) V _ T
 ## root-i | The vowel goes with a suffix that begins with i or u | Telugu sd1 gk | affix | Subrahmanyam § 15 | before k-c-tm
 {e o} > {i u} / # (C) _
 
-## voiced-here | The first stop is voiced here | -tm -Toda | sporadic | Subrahmanyam § 20.1 | before k-c-tm
+## voiced-here | The first stop is voiced here | -tm -Toda | sporadic | Subrahmanyam § 20.1; Krishnamurti p. 130–131 | before k-c-tm
 {k c ṭ t p} > {g j ḍ d b} / # _
 
-## voiceless-here | The first stop is voiceless here | -tm -Toda | sporadic | Subrahmanyam § 20.1 | before k-c-tm
+## voiceless-here | The first stop is voiceless here | -tm -Toda | sporadic | Subrahmanyam § 20.1; Krishnamurti p. 130–131 | before k-c-tm
 {g j ḍ d b} > {k c ṭ t p} / # _
 
-## c-kept | c stays c at the start of a word | Kannada Tulu gk kolp Gadaba | loan | | instead of c-s
+## c-kept | c stays c at the start of a word | Kannada Tulu gk kolp Gadaba | loan |  | instead of c-s
 
-## c-lost | c is lost at the start of a word, as *ś is | sd1 Telugu | sporadic | Subrahmanyam § 23.1 | before k-c-tm
+## c-lost | c is lost at the start of a word, as *ś is | sd1 Telugu | sporadic | Subrahmanyam § 23.1; Krishnamurti p. 122, 125; Emeneau p. 58 | before k-c-tm
 c > ∅ / # _
 
-## s-kept | *ś is not lost | sd1 Telugu | loan | | before s-lost
+## s-kept | *ś is not lost | sd1 Telugu | loan |  | before s-lost
 ś > c / # _
 
-## go-h-lost | s is lost at the start of a word | Gondi | dialect | Subrahmanyam § 23.1.3 | after c-s
+## go-h-lost | s is lost at the start of a word | Gondi | dialect | Subrahmanyam § 23.1.3; Krishnamurti p. 127 | after c-s
 s > ∅ / # _
 
-## te-s | c becomes s at the start of a word | Telugu | sporadic | | after c-s
+## te-s | c becomes s at the start of a word | Telugu | sporadic |  | after c-s
 c > s / # _
 
-## to-s | c becomes s at the start of a word | Toda | loan | Subrahmanyam § 23.1.2 | before c-t
+## to-s | c becomes s at the start of a word | Toda | loan | Subrahmanyam § 23.1.2; Emeneau 1967 p. 56–57 | before c-t
 c > s / # _
 
-## to-p-lost | p is lost at the start of a word, as in Badaga | Toda | loan | | after v-p
+## to-p-lost | p is lost at the start of a word, as in Badaga | Toda Kota Tulu | loan |  | after v-p
 p > ∅ / # _
 
-## k-kept-te | k stays k before a front vowel | Telugu | loan | Subrahmanyam § 22.1 | instead of k-c-te
+## k-kept-te | k stays k before a front vowel | Telugu | loan | Subrahmanyam § 22.1; Krishnamurti p. 129; Emeneau p. 51 | instead of k-c-te
 
-## k-kept-tm | k stays k before a front vowel | tm | loan | Subrahmanyam § 22.1 | instead of k-c-tm
+## k-kept-tm | k stays k before a front vowel | tm | loan | Subrahmanyam § 22.1; Krishnamurti p. 129; Emeneau p. 51 | instead of k-c-tm
 
 ## k-c-all | k becomes c before a front vowel, as in the neighbouring languages | Kota Toda Kannada Kodagu Tulu kolp Parji Gadaba | loan | Subrahmanyam § 22.1 | before c-s
 k > c / # _ F
 
-## tt-t | ṭ becomes ṯ between vowels | gk | sporadic | Subrahmanyam § 24.3 | before k-c-tm
+## tt-t | ṭ becomes ṯ between vowels | gk | sporadic | Subrahmanyam § 24.3; Krishnamurti p. 147; Emeneau p. 104 | before k-c-tm
 ; *nāṭ- > Gondi nār, Konda nāṟu, Pengo nāz, Kui nāju 'village'
 ṭ > ṯ / # (C) V _ V | # (C) V _ #
 
-## tu-r | The alveolar stop becomes r, as in Kannada | Tulu | loan | Subrahmanyam § 25.1 | before alv-tu
+## tu-r | The alveolar stop becomes r, as in Kannada | Tulu | loan | Subrahmanyam § 25.1; Krishnamurti p. 146 | before alv-tu
 ṯ > r / V _ V | V _ #
 
-## mt-r | The alveolar stop becomes r | Kurux Malto Parji | sporadic | Subrahmanyam § 25.1 | before alv-tu
+## mt-r | The alveolar stop becomes r | Kurux Malto Parji | sporadic | Subrahmanyam § 25.1; Krishnamurti p. 146 | before alv-tu
 ṯ > r / V _ V | V _ #
 
-## r-tr | ṟ is written r | Telugu Kannada tm | dialect | Subrahmanyam § 25.1.3 | after alv-n
+## r-tr | ṟ is written r | Telugu Kannada tm | dialect | Subrahmanyam § 25.1.3; Krishnamurti p. 147 | after alv-n
 ṟ > r
 
 ## to-lv | ḷ stays ḷ | Toda | loan | Subrahmanyam § 35.3 | instead of lv-to
@@ -537,87 +593,87 @@ k > c / # _ F
 ## to-dd | ṭ becomes ḍ | Toda | loan | Subrahmanyam § 24.2 | before to-nas
 ṛ > ḍ / V _
 
-## ko-lv | ẓ becomes ḷ, as in Badaga and spoken Tamil | Kota Toda | loan | Subrahmanyam § 37.4.1 | before zh-ko
+## ko-lv | ẓ becomes ḷ, as in Badaga and spoken Tamil | Kota Toda | loan | Subrahmanyam § 37.4.1; Krishnamurti p. 152 | before zh-ko
 ẓ > ḷ
 
-## ko-j | l becomes j | Kota | dialect | Subrahmanyam § 34.1.2 | before zh-ko
+## ko-j | l becomes j | Kota | dialect | Subrahmanyam § 34.1.2; Krishnamurti p. 153; Emeneau p. 92, 94 | before zh-ko
 l > j / V _
 
-## tu-lv | ẓ becomes ḷ, as in the Brahmin dialect | Tulu | dialect | Subrahmanyam § 37.1.2 | before zh-tm
+## tu-lv | ẓ becomes ḷ, as in the Brahmin dialect | Tulu | dialect | Subrahmanyam § 37.1.2; Krishnamurti p. 152; Emeneau p. 98 | before zh-tm
 ẓ > ḷ
 
-## tu-l-r | l becomes r | Tulu | dialect | Subrahmanyam § 34.1.3 | after length
+## tu-l-r | l becomes r | Tulu | dialect | Subrahmanyam § 34.1.3; Krishnamurti p. 153 | after length
 l > r / V _ #
 
-## ki-l | l stays l | Kui | dialect | Subrahmanyam § 34.1 | instead of l-ki
+## ki-l | l stays l | Kui | dialect | Subrahmanyam § 34.1; Krishnamurti p. 153 | instead of l-ki
 
 ## ki-lv | ḷ becomes ḍ | Kui | dialect | Subrahmanyam § 35.1 | before lv-l
 ḷ > ḍ / V _
 
-## go-lv | ḷ becomes l | Gondi Konda Pengo Manda Kuwi | dialect | Subrahmanyam § 35.1 | before lv-r
+## go-lv | ḷ becomes l | Gondi Konda Pengo Manda Kuwi | dialect | Subrahmanyam § 35.1; Krishnamurti p. 153 | before lv-r
 ḷ > l / V _
 
-## nd-zh | ẓ becomes ṛ | Kurux Malto | sporadic | Subrahmanyam § 37.10 | before zh-nd
+## nd-zh | ẓ becomes ṛ | Kurux Malto | sporadic | Subrahmanyam § 37.10; Krishnamurti p. 152; Emeneau p. 98 | before zh-nd
 ẓ > ṛ
 
-## nn-kept | ṇ stays ṇ | Gadaba Gondi Telugu | dialect | Subrahmanyam § 29.1 | instead of nn-n
+## nn-kept | ṇ stays ṇ | Gadaba Gondi Telugu | dialect | Subrahmanyam § 29.1; Krishnamurti p. 151; Emeneau p. 82 | instead of nn-n
 
-## nn-n-too | ṇ becomes n | Konda Pengo Manda Kui Kuwi Tulu | dialect | Subrahmanyam § 29.1 | before y-ki
+## nn-n-too | ṇ becomes n | Konda Pengo Manda Kui Kuwi Tulu tm Kannada Kodagu | dialect | Subrahmanyam § 29.1 | before y-ki
 ṇ > n / V _ V | V _ #
 
-## mb | mp becomes mb | Telugu Gondi Konda Pengo Manda Kuwi kolp | loan | Subrahmanyam § 27.4 | instead of mp-m
+## mb | mp becomes mb | Telugu Gondi Konda Pengo Manda Kuwi kolp | loan | Subrahmanyam § 27.4; Krishnamurti p. 168; Emeneau p. 80 | instead of mp-m
 
-## br-h | h stands before the first vowel | Brahui | sporadic | | after length
+## br-h | h stands before the first vowel | Brahui Kannada Kurux Gondi | sporadic | Emeneau 1967 p. 101 | after length
 ∅ > h / # _ V
 
 ## ma-nc | The stop stays after its nasal | Malayalam | loan | Subrahmanyam § 22.5 | instead of ma-nas
 
 ## te-lv | ḷ stays ḷ | Telugu | loan | Subrahmanyam § 35.1.2 | instead of lv-l
 
-## n-lost-too | n is lost at the start of a word, as in Naiki | Kolami Naikri Parji Kui Manda Gondi | sporadic | Subrahmanyam § 30.2 | after n-lost
+## n-lost-too | n is lost at the start of a word, as in Naiki | Kolami Naikri Parji Kui Manda Gondi | sporadic | Subrahmanyam § 30.2; Krishnamurti p. 139; Emeneau p. 83 | after n-lost
 n > ∅ / # _
 
 ## pa-a | a stays a before an alveolar | Parji | dialect | Subrahmanyam § 4.3 | instead of pa-e
 
-## k-kept-nd | k stays k | Kurux Malto Brahui | sporadic | Subrahmanyam § 22.1.3 | instead of k-x-ku
+## k-kept-nd | k stays k | Kurux Malto Brahui | sporadic | Subrahmanyam § 22.1.3; Emeneau p. 51 | instead of k-x-ku
 
-## k-kept-mt | k stays k | Malto | sporadic | Subrahmanyam § 22.1.3 | instead of k-q
+## k-kept-mt | k stays k | Malto | sporadic | Subrahmanyam § 22.1.3; Emeneau p. 51 | instead of k-q
 
-## k-kept-br | k stays k | Brahui | sporadic | Subrahmanyam § 22.1.3 | instead of k-x-br
+## k-kept-br | k stays k | Brahui | sporadic | Subrahmanyam § 22.1.3; Emeneau p. 51 | instead of k-x-br
 
 ## nd-lower | i and u became e and o | nd | sporadic | Subrahmanyam § 15 | before k-c-tm
 {i u} > {e o} / # (C) _
 
-## d-first | A dental at the start becomes retroflex before a retroflex, and d also elsewhere | Telugu gk Parji | sporadic | | before k-c-tm
+## d-first | A dental at the start becomes retroflex before a retroflex, and d also elsewhere | Telugu gk Parji | sporadic |  | before k-c-tm
 {t d} > {ṭ ḍ} / # _
 
-## lv-l-tu | ḷ becomes l, as in the common dialect | Tulu Kodagu | dialect | Subrahmanyam § 35.1 | before lv-to
+## lv-l-tu | ḷ becomes l, as in the common dialect | Tulu Kodagu | dialect | Subrahmanyam § 35.1; Krishnamurti p. 153 | before lv-to
 ḷ > l
 
-## c-j | c after a vowel becomes j | Tulu Kodagu Kurux Malto Kota | dialect | Subrahmanyam § 23.2 | after c-ko
+## c-j | c after a vowel becomes j | Tulu Kodagu Kurux Malto Kota Kannada | dialect | Subrahmanyam § 23.2; Krishnamurti p. 149; Emeneau p. 60 | after c-ko
 {s c} > j / V _ V | V _ #
 
-## tu-u-i | u becomes i after a labial | Tulu Kodagu | sporadic | | before kd-round
+## tu-u-i | u becomes i after a labial | Tulu Kodagu | sporadic |  | before kd-round
 u > i / # {p b m} _
 
 ## front-kept | The front vowel is not rounded after a labial | Tulu Kodagu | dialect | Subrahmanyam § 17.2 | instead of kd-round
 
-## kd-a-e | a becomes e before a dental or alveolar | Kodagu Kannada Tulu | sporadic | | before kd-round
+## kd-a-e | a becomes e before a dental or alveolar | Kodagu Kannada Tulu | sporadic |  | before kd-round
 a > e / # (C) _ {n r l ṯ y}
 
 ## ko-nas-lost | The nasal is lost before its stop | Kota | dialect | Subrahmanyam § 22.6 | after nas-voice
 N > ∅ / _ T
 
-## ki-r | The alveolar stop becomes r | Kui | dialect | Subrahmanyam § 25.1 | before alv-ki
+## ki-r | The alveolar stop becomes r | Kui | dialect | Subrahmanyam § 25.1; Krishnamurti p. 146 | before alv-ki
 ṯ > r / V _
 
-## kw-y | The alveolar stop becomes y | Kuwi | dialect | Subrahmanyam § 25.1 | before alv-r
+## kw-y | The alveolar stop becomes y | Kuwi | dialect | Subrahmanyam § 25.1; Krishnamurti p. 146 | before alv-r
 ṯ > y / V _ V | V _ #
 
-## cd-d | The alveolar stop becomes d | Kolami Naikri Naiki | dialect | Subrahmanyam § 25.1 | before alv-r
+## cd-d | The alveolar stop becomes d | Kolami Naikri Naiki | dialect | Subrahmanyam § 25.1; Krishnamurti p. 146 | before alv-r
 ṯ > d / V _ V | V _ #
 
-## kl-rr | ḍ becomes ṛ, as in the Kinwat dialect | Kolami | dialect | Subrahmanyam § 24.1 | after rt
+## kl-rr | ḍ becomes ṛ, as in the Kinwat dialect | Kolami | dialect | Subrahmanyam § 24.1; Krishnamurti p. 148; Emeneau p. 64 | after rt
 ḍ > ṛ / V _ V | V _ #
 
 ## tt-te | The double alveolar stop becomes ṭ, as in Telugu | kolp | loan | Subrahmanyam § 25.2 | before alv2-tt
@@ -628,39 +684,262 @@ N > ∅ / _ T
 ## go-rr | r becomes ṛ | Gondi | dialect | Subrahmanyam § 33.1 | after zh-rr
 r > ṛ / V _
 
-## nd-zh-s | ẓ and the c of a suffix become s | Kurux Malto | affix | | before zh-nd
+## nd-zh-s | ẓ and the c of a suffix become s | Kurux Malto | affix |  | before zh-nd
 ẓ > s / V _
 
-## tr-r | r is written ṟ | Telugu Kannada tm | spelling | | after alv-trill
+## tr-r | r is written ṟ | Telugu Kannada tm | spelling |  | after alv-trill
 r > ṟ / V _
 
 ## to-u-i | ɨ stays i | Toda | loan | Subrahmanyam § 6.2 | instead of to-i
 
-## rt-h | The alveolar stop becomes h before a suffix with a stop | Gondi Kui Kuwi | affix | Subrahmanyam § 25.1 | before alv-r
+## rt-h | The alveolar stop becomes h before a suffix with a stop | Gondi Kui Kuwi | affix | Subrahmanyam § 25.1; Krishnamurti p. 148 | before alv-r
 ; *kaṯ-p- > Kui kahpa 'to learn'
 ṯ > h / V _
 
-## go-a-e | a and e change places | Gondi | dialect | Subrahmanyam § 4, 10 | before lenis
+## go-a-e | a and e change places | Gondi | dialect | Subrahmanyam § 4, 10; Emeneau p. 21 | before lenis
 {a e} > {e a} / # (C) _
 
-## pa-e-pal | a becomes e before a palatal sound too | Parji | dialect | | before lenis
+## pa-e-pal | a becomes e before a palatal sound too | Parji | dialect |  | before lenis
 a > e / # (C) _ {y ñ}
 
-## pa-nj | j is lost after its nasal | Parji | dialect | Subrahmanyam § 23.4 | after nas-voice
+## pa-nj | j is lost after its nasal | Parji | dialect | Subrahmanyam § 23.4; Krishnamurti p. 170 | after nas-voice
 j > ∅ / ñ _
 
 ## to-e-kept | e stays e | Toda | sporadic | Subrahmanyam § 10.2, 11.2 | instead of to-e
 
-## to-zh-v | ẓ becomes v at the end of a word | Toda | affix | Subrahmanyam § 37.5.4 | before zh-rr
+## to-zh-v | ẓ becomes v at the end of a word | Toda | affix | Subrahmanyam § 37.5.4; Emeneau 1967 p. 26–30 | before zh-rr
 ; *maẓ-ay > mav 'rain'. The ending that was lost decides
 ẓ > v
 
-## to-zh-y | ẓ becomes y before i | Toda | affix | Subrahmanyam § 37.5 | before zh-rr
+## to-zh-y | ẓ becomes y before i | Toda | affix | Subrahmanyam § 37.5; Emeneau 1967 p. 26–30 | before zh-rr
 ẓ > y
 
-## to-zh-dd | ẓ becomes ḍ in verbs | Toda | affix | Subrahmanyam § 37.5.2 | before zh-rr
+## to-zh-dd | ẓ becomes ḍ in verbs | Toda | affix | Subrahmanyam § 37.5.2; Emeneau 1967 p. 26–30 | before zh-rr
 ; *kaẓ-i > koḍy- '(time) passes'
 ẓ > ḍ
 
 ## ki-s | The alveolar stop becomes s | Kui | dialect | Subrahmanyam § 25.1 | before alv-ki
 ṯ > s / V _
+
+## first-lost | The first vowel is lost before a liquid | sd1 | dialect | Krishnamurti p. 115–116 | before k-c-tm
+; *ir-aṇṭ- > Malayalam raṇṭu 'two', as in the spoken language
+{a i u e o} {r l ṯ ḷ ẓ} a (y) > {r l r l r}@2 a / # _
+{a i u e o} {r l ṯ ḷ ẓ} V > {r l r l r}@2 $3 / # _
+
+## first-lost-e | The first vowel is lost before a liquid and gives the second one its sound | sd1 | loan | Krishnamurti p. 115–116 | before k-c-tm
+; *eṯ-ay > Kannada reppe 'eyelid', as in Telugu
+{i e} {r l ṯ ḷ ẓ} V (y) > {r l r l r}@2 e / # _
+{u o} {r l ṯ ḷ ẓ} V (y) > {r l r l r}@2 o / # _
+
+## a-e | a becomes e | tm Telugu kolp Gondi Kuwi Pengo Manda nd | sporadic | Krishnamurti p. 99 | after ka-raise, tm-raise, lower
+; *kay > Pengo key 'hand', *an > Kolami en 'to say'
+{a ā} > {e ē} / # (C) _
+
+## e-a | e becomes a | Tamil Kannada Parji Brahui Gondi | sporadic | Krishnamurti p. 117; Emeneau p. 21, 23 | before tm-raise
+; *er-u > Gondi armī 'female buffalo'
+{e ē} > {a ā} / # (C) _
+
+## a-o | a becomes o | Kannada Malto Gondi | sporadic | Krishnamurti p. 99 | after ka-raise, lower, c-k
+; *kakk > Gondi kokk 'to vomit'
+{a ā} > {o ō} / # (C) _
+
+## o-a | o becomes a | Kannada Gondi Malto | dialect |  | before ka-raise
+; *opp-a > Gondi appānā 'to be pleasing'
+{o ō} > {a ā} / # (C) _
+
+## u-i | u becomes i after a labial | tm Kota Kannada Telugu Gondi Konda Kui | sporadic |  | before tm-raise
+; *puṯ-a > Malayalam piṟan 'other', *pul > Telugu pillu 'grass'
+u > i / # {p b m} _
+
+## i-u | i and e become u and o after a labial | tm Kota Kannada Telugu Gondi | sporadic | Krishnamurti p. 99 | before tm-raise
+; *miḷ-ay > Malayalam muḷaku 'pepper', *pīr-i > Telugu pūri 'straw'
+{i ī e ē} > {u ū o ō} / # {p b m v} _
+
+## raised | e and o become i and u | nd Parji Gondi Gadaba | sporadic |  | before lower, to-lower, pa-e, br-i, k-c-tm
+; *eḷ-i > Parji ili 'bear', Gadaba ilij
+{e o} > {i u} / # (C) _
+
+## strong | The nasal and its stop become a double stop: a noun or a causative made from the verb |  | affix | Krishnamurti p. 167 | before k-c-tm
+; *vēṇṭ- 'to want' > Kannada bēṭa 'desire'
+N {k c ṭ ṯ t p} > $2 $2 / # (C) V _
+
+## weak | The double stop is a nasal and its stop here |  | affix | Krishnamurti p. 167 | before k-c-tm
+; *oṭṭ > Tamil oṇṭu 'to join'
+k k > ŋ k / # (C) V _
+c c > ñ c / # (C) V _
+ṭ ṭ > ṇ ṭ / # (C) V _
+ṯ ṯ > n ṯ / # (C) V _
+t t > n t / # (C) V _
+p p > m p / # (C) V _
+
+## k-v | k becomes v between vowels | tm Kannada Telugu | sporadic | Krishnamurti p. 149 | before lenis, ma-c, alv2-tm
+; *ek-a- > Tamil ivar 'to rise'
+k > v / V _ V | V _ #
+
+## k-y | k becomes y between vowels | tm Kannada | sporadic |  | before lenis, ma-c, alv2-tm
+; *ek-i- > Tamil eyiṟu 'gums'
+k > y / V _ V | V _ #
+
+## y-c | The root ended in c, which became y elsewhere | tm Kannada Tulu Gondi Konda kolp Kui Kuwi | older | Krishnamurti p. 149 | before k-c-tm
+; *iy-ay > Tamil icai 'to fit in', *kāy > Gondi kāsānā 'to become hot'
+y > c / # (C) V _ V | # (C) V _ #
+
+## v-m | v becomes m after a vowel | tm Kannada Tulu Telugu | sporadic | Krishnamurti p. 144 | before k-c-tm
+; *av-ar- > Malayalam amara 'country bean'
+{v p} > m / # (C) V _ V | # (C) V _ #
+
+## m-v | m becomes v after a vowel | tm Kannada Tulu Telugu | sporadic | Krishnamurti p. 150 | before k-c-tm
+; *ām > Telugu āvu 'cow'
+m > v / # (C) V _ V | # (C) V _ #
+
+## v-b-in | v becomes b after a vowel | Kannada Tulu Telugu Konda Pengo Manda | sporadic |  | after t-d
+; *av-ar- > Tulu abarɛ 'country bean'
+v > b / V _ V | V _ #
+
+## v-g | v becomes g after a vowel | Kannada Telugu | sporadic |  | after t-d
+; *av-u- > Telugu agulu 'to be loosened'
+v > g / V _ V | V _ #
+
+## v-b-te | v becomes b at the start of a word, as in Kannada | Telugu | loan | Krishnamurti p. 141 | after v-b
+; *vār > bāru 'row'
+v > b / # _
+
+## c-t-too | c becomes t at the start of a word | Kota Kannada Kodagu Tulu Telugu Gondi Konda | sporadic | Krishnamurti p. 124–127 | before c-s, c-t
+; *cor > Gondi torānā 'to pour out', *cīr-i > Tulu tīrɯ 'nit'
+c > t / # _
+
+## t-s-tu | t becomes s at the start of a word, as in the common dialect of the south | Tulu | dialect | Krishnamurti p. 127 | after c-s
+; *tāẓ-ay > sāre 'coconut tree'
+t > s / # _
+
+## p-h-tu | p becomes h at the start of a word, as in Kannada | Tulu | loan | Krishnamurti p. 121 | after v-p, v-b
+; *paḷḷ-i > haḷḷi 'hamlet'
+p > h / # _
+
+## h-lost | h from p is lost again | Kannada | dialect | Krishnamurti p. 121 | after p-h
+; *pāc > āsu 'warp'
+h > ∅ / # _
+
+## go-h | s becomes h at the start of a word, as in the middle dialects | Gondi | dialect | Krishnamurti p. 127 | after c-s
+; *śī > hī 'to give'
+s > h / # _
+
+## k-g-gk | ɣ becomes g | Gondi Kuwi Kurux Malto | dialect | Krishnamurti p. 149 | before g-y, k-x2, t-d
+; *ōk > Kurux ōgnā 'to swim'
+ɣ > g / V _
+
+## c-j-pm | c after a vowel becomes j | pm | dialect |  | before c-h
+; *vīc-a > Manda vīje 'fly'
+z > j / V _ V | V _ #
+
+## c-s-pm | c after a vowel stays s | Pengo Manda Kuwi | dialect |  | before c-h
+; *dāc-u > Pengo dāska 'to seek'
+z > s / V _ V | V _ #
+
+## c-stays | c after a vowel stays c | Kannada Tulu Kodagu | sporadic |  | before c-inside
+; *ec-ay > Kannada ece 'to shoot'
+z > c / V _ V | V _ #
+
+## double-single | The double stop becomes single but stays voiceless | Kannada Tulu Telugu Kodagu | sporadic |  | after short-long
+; *aṭṭ-u > Telugu aṭuka 'loft'
+T1 T1 > T1 / # (C) Vs _
+
+## voiced-double | The voiced stop is doubled | Kannada Tulu Telugu Kodagu | sporadic |  | after alv-n
+; *et-ay > Kannada edde 'chest'
+{g j ḍ d b} > {g j ḍ d b} $1 / # (C) Vs _ V | # (C) Vs _ #
+
+## double-voiced | The double stop is voiced | Kannada Tulu Telugu | sporadic |  | after alv-n
+; *acc-a > Kannada ajja 'grandfather'
+{k c ṭ t p} {k c ṭ t p} > {g j ḍ d b} {g j ḍ d b} / # (C) V _
+
+## go-r | ṛ becomes r | Gondi Kuwi | dialect | Krishnamurti p. 148, 152 | after zh-rr
+; *ēẓ-u > Gondi ērur 'seven'
+ṛ > r / V _ V | V _ #
+
+## gk-rr | ḍ becomes ṛ after a vowel | Konda Pengo Kui Kuwi Parji | dialect | Krishnamurti p. 148 | after rt, alv-r
+; *meṭ > Konda meṛa 'neck'
+ḍ > ṛ / V _ V | V _ #
+
+## zh-dd | ẓ becomes ḍ | Gadaba Gondi Kuwi Kui Kolami Tulu | dialect | Krishnamurti p. 152 | before zh-rr, zh-r
+; *tāẓ > Gondi tāḍi 'toddy palm'
+ẓ > ḍ / V _
+
+## gd-r | The alveolar stop becomes r, as in Telugu | Gadaba | loan | Emeneau p. 68 | before alv-mn
+; *aṯ-a > arg-ēr 'to be digested'
+ṯ > r / V _
+
+## nk-zh-lost | ẓ is lost | Naiki | sporadic | Krishnamurti p. 152 | before zh-nk
+; *kiẓ-i > ki 'to pluck'
+ẓ > ∅ / V _
+
+## zh-l-tm | ẓ becomes ḷ, as in the spoken language | tm | dialect | Krishnamurti p. 152 | before zh-tm
+; *iẓ-i > Malayalam iḷiyuka 'to descend'
+ẓ > ḷ
+
+## tu-zh-l | ẓ becomes l, as in the common dialect of the north | Tulu | dialect | Krishnamurti p. 152 | before zh-r
+; *iẓ-i > iliyuni 'to come down'
+ẓ > l
+
+## zh-nn | ẓ becomes ṇ | Kannada Telugu Kuwi Tamil | sporadic | Emeneau p. 104 | before zh-tm, zh-te, zh-rr
+; *muẓ-u > Telugu munũgu 'to sink'
+ẓ > ṇ / V _
+
+## l-n | l and ḷ become n and ṇ | sd1 Telugu | sporadic | Krishnamurti p. 150–151; Emeneau p. 104 | before k-c-tm
+; *āḷ > Tamil āṇ 'male', *eḷ-ay > Kannada eṇṇe 'oil'
+{l ḷ} > {n ṇ} / # (C) V _
+
+## n-l | n and ṇ become l and ḷ | Kannada Telugu Tulu | sporadic | Krishnamurti p. 150–151 | before k-c-tm
+; *nen-a > Telugu nelavu 'acquaintance'
+{n ṇ} > {l ḷ} / # (C) V _ V | # (C) V _ #
+
+## n-nn | n becomes ṇ | Tulu | sporadic |  | after length
+; *pān-ay > pāṇi 'large pot'
+n > ṇ / V _ V | V _ #
+
+## l-dd | l and the t of a suffix become ḍ | Telugu | affix |  | before lv-l
+; *āḷ-a > ā̃ḍadi 'woman'
+{l ḷ} > ḍ / # (C) V _
+
+## ny-n-ma | ñ becomes n at the start of a word, as in Tamil | Malayalam | sporadic | Krishnamurti p. 139 | after y-lost
+; *ñāṯ-u > nāṟuka 'to stink'
+ñ > n / # _
+
+## n-ny | n becomes ñ at the start of a word | Malayalam | sporadic | Krishnamurti p. 139 | after y-lost
+; *neḷ-i > ñeḷiyuka 'to stretch oneself'
+n > ñ / # _
+
+## y-lost-ta | y is lost at the start of a word, as in later Tamil | Tamil | dialect | Krishnamurti p. 142–143 | after y-lost, ny-n
+; *yāṭ > āṭu 'goat'
+y > ∅ / # _
+
+## to-sh | r and ẓ become ś before the stop of a suffix that had a y | Toda | affix | Krishnamurti p. 152; Emeneau 1967 p. 28, 31–32 | before zh-rr
+; *ar-i > aśky 'rice'
+{r ẓ} > ś / V _
+
+## to-sr | r and ẓ become ṣ before the stop of a suffix | Toda | affix | Krishnamurti p. 152; Emeneau 1967 p. 28, 31–32 | before zh-rr
+; *īr-a > īṣf 'to pull, drag'
+{r ẓ} > ṣ / V _
+
+## to-r-lost | r and ẓ are lost | Toda | affix | Krishnamurti p. 151–152; Emeneau 1967 p. 32–35 | before zh-rr
+; *ir-u- > ɨ foθ 'twenty'
+{r ẓ} > ∅ / V _
+
+## ko-zh-g | ẓ becomes g in verbs | Kota | affix | Emeneau p. 98 | before zh-ko
+; *aẓ-u > ag 'to weep'
+ẓ > g / V _
+
+## no-dot | The source writes the retroflex without its dot | Kuwi Gondi | spelling |  | after length
+; *piṭṭ-a > Gondi pitte 'bird'
+{ṭ ḍ ṇ} > {t d n} / V _ | V _ T | V N _
+
+## pm-r | ṛ at the start becomes r | pm Gondi Konda | sporadic |  | after zh-rr
+; *uẓ-u > Kuwi ruiyali 'to plough'
+ṛ > r / # (C) _
+
+## pm-rr | r at the start becomes ṛ | pm Gondi Konda | sporadic |  | after zh-rr
+; *uṯ-u > Kui ṛunja 'to thunder'
+r > ṛ / # (C) _
+
+## pm-l | r at the start becomes l | pm | sporadic |  | after zh-rr
+; *nuẓ-u > Kuwi lugnai 'to hide oneself'
+{r ṛ} > l / # (C) _

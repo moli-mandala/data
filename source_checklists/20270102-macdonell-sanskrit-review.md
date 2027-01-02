@@ -26,8 +26,8 @@ three times as many words; Macdonell's are those that one meets in literature.
 
 | rows | |
 |---|---:|
-| the same word as in Turner, under his entry | 8,416 |
-| formed from one other word of the book | 26,716 |
+| the same word as in Turner, under his entry | 8,415 |
+| formed from one other word of the book | 26,717 |
 | compounds of two or more words of the book | 22,988 |
 | other forms of another word | 591 |
 | roots that Turner names only as roots, linked in the sidecar | 181 |
@@ -75,7 +75,7 @@ have no meaning in the book and 93 only name an inflected form.
 ## Build and tests
 
 - **Full build.** `make all` ran in two separate clones on main at 75aef947, with and without this dictionary, and the two results were compared
-  row by row. All 60,824 rows arrive with every link: 8,416 to the same word of Turner, 772 variants, 26,716 formed from one word and 46,798 to
+  row by row. All 60,824 rows arrive with every link: 8,415 to the same word of Turner, 772 variants, 26,717 formed from one word and 46,798 to
   the parts of compounds. No older word, meaning or link is changed, added or lost, and `errors.txt` is empty in both.
 - **Dates.** 1,341 words get a date from the five Vedic texts that the book names; the column with the number of words of these texts is the only
   thing that changes in `cldf/texts.csv`.
@@ -90,6 +90,8 @@ have no meaning in the book and 93 only name an inflected form.
   *Vedic* was missing among the tags of time in `tags.py`; it is there now, and the test passes. The other four (`test_kalasha.py`,
   `test_burushaski_comparisons.py`, `test_slash_alternates.py` and the one on the size of large files) fail in the same way on the tables that main
   builds without this source. Data PRs 151 and 154 mend the last three; PR 146, which is open, mends the first.
+- **Second build.** Main has joined some of Turner's entries since then (data PR 157). On a trial build of main at 45f238bd with this source all rows
+  arrive again; four words had to follow the joined entries (*pratud*, *śoṣa*, *upaviṣṭa*, *naṣṭa*), and all 104 tests pass.
 - `source_meta.py` and `profile_policy.py check` report no error. The importer, run a second time, writes the same files; a test repeats this
   where the archive of the text is present.
 
