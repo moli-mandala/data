@@ -18,7 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import own_set_links, unsettled_links, without_version
+from compiled import as_built, unsettled_links, without_version
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -753,5 +753,5 @@ def test_every_link_survives_the_build(compiled):
         elif line["Derivation_Parent_Keys"]:
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
-            expected = sidecar[nodes[name]["ID"]] | own_set_links(nodes[name]["ID"])
-        assert links[name] == expected or name in AWAITING_REBUILD, name
+            expected = sidecar[nodes[name]["ID"]]
+        assert links[name] == as_built(nodes[name]["ID"], expected) or name in AWAITING_REBUILD, name

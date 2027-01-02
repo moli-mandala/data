@@ -200,8 +200,12 @@ def once(word, links, ancestors):
 
 
 def join_sources(*cells):
-    """The citations of all, without a bare key beside one that names a place."""
+    """The citations of all, those of one work together, without a bare key beside one that names a place.
+
+    So the last one of an entry of DEDR is still the author of its reconstruction."""
     parts = list(dict.fromkeys(part for cell in cells for part in cell.split(";") if part))
+    works = [part.split("[")[0] for part in parts]
+    parts.sort(key=lambda part: works.index(part.split("[")[0]))
     return ";".join(part for part in parts if not any(other.startswith(f"{part}[") for other in parts))
 
 
