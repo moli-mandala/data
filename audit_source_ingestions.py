@@ -1673,7 +1673,8 @@ CORE_REVIEW_FILES.update({
                       "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
                       "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
         "audits": [f"data/other/forms/raw_data/{package}/{file}" for file in (
-            f"{name}-audit.jsonl", "links.csv", f"{name}-manifest.json", f"{name}-sample.json")],
+            f"{name}-audit.jsonl", "links.csv", "loans.csv", f"{name}-manifest.json",
+            f"{name}-sample.json")],
         "tests": ["tests/test_sla_books_2027.py"],
         "profiles": ["conversion/sindhi-books.txt"],
         "addenda": [*addenda, "Etymological/comparative source"],
@@ -1687,6 +1688,18 @@ CORE_REVIEW_FILES.update({
         ("thalho-coast", "thalho_coast_2014", ("Dictionary or glossary", "OCR-heavy source")),
     )
 })
+# A sixth one, on Gadap near Karachi, with an importer and tests of its own beside the shared ones.
+CORE_REVIEW_FILES["20270102-thalho-gadap"] = {
+    "importers": ["data/other/forms/raw_data/thalho_gadap_2018/import_source.py",
+                  "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/thalho_gadap_2018/{file}" for file in (
+        "thalho-gadap-audit.jsonl", "words.tsv", "links.csv", "loans.csv", "thalho-gadap-manifest.json",
+        "thalho-gadap-sample.json")],
+    "tests": ["tests/test_gadap_2018.py"],
+    "profiles": ["conversion/sindhi-books.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
 
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
