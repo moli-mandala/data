@@ -61,8 +61,8 @@ compound in it. The importer stops if a table names a word or a text that it doe
 | `meanings_by_hand.csv` | 282 | short meanings written by hand |
 | `homonyms_by_hand.csv` | 304 | which of several words of one spelling a reference means |
 | `same_word_by_hand.csv` | 472 | whether two words that the book calls equal are one word (`yes`) or two synonyms (`no`) |
-| `sources_by_hand.csv` | 1,955 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
-| `sources_by_form.csv` | 4,172 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
+| `sources_by_hand.csv` | 1,959 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
+| `sources_by_form.csv` | 4,168 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
 | `links_by_hand.csv` | 3,796 | links to CDIAL, to DEDR, to Jambu's own sets (*kad* 'when', j40) and to Persian and Arabic words, each with its reason; `Source` names the works behind it. 694 lines name only the language that a loan comes from, and 101 say that a word has no link |
 | `link_notes.csv` | 7 | status, source and note of single links in the sidecar |
 

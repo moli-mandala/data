@@ -48,7 +48,7 @@ These are the numbers after the second reading, which is described below.
   for Persian and Arabic ones.
 - **One word or two.** "= X" in Platts can mean a second spelling or a synonym. Spellings that differ by a regular
   change of sound are variants of X; others keep their own entry with the note "= X". 472 pairs were decided by hand.
-- **Words formed from others.** For 4,172 words the book does not name the word they come from: *lambāʼī* 'length'
+- **Words formed from others.** For 4,168 words the book does not name the word they come from: *lambāʼī* 'length'
   hangs on *lambā* 'long' by its form and meaning alone. Each pair was read.
 - **Sources without an origin.** A Persian or Arabic source word that has no origin in Jambu is a parent only for
   words that hang on no other word of the book.
@@ -114,7 +114,7 @@ such as *pannā* 'emerald' under *parṇá* 'leaf'.
   plant of the same spelling.
 - **Who made a link** stands in the new column `Link_Source` and in `Source` of the sidecars: Turner where he prints the
   Hindi word, nobody where Platts says it himself, and otherwise `claude-opus-5-6` after the work that supports the
-  link. 11,438 rows name somebody. The links of the first import were sorted in the same way.
+  link. 11,434 rows name somebody. The links of the first import were sorted in the same way.
 - **Words of other dictionaries.** Platts's open words make families with words of other languages, and most of these
   families are sets of Jambu's own now (data PR 149). 22 belong to an older entry of Turner's. Their words in other
   dictionaries got that link in the files of these dictionaries, with ten words *lor* 'tear' (11136): 175 rows in 45
