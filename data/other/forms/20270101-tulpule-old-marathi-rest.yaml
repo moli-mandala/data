@@ -1,0 +1,14 @@
+file: 20270101-tulpule-old-marathi-rest.csv
+defaults:
+  transcription:
+  - profile: tulpule-old-marathi
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 193
+  importer:
+    commands:
+    - [data/other/forms/raw_data/tulpule_1999/import_tulpule.py, --install]
+    note: >-
+      The words of the same book that 20260810-tulpule-old-marathi.csv does not have; one importer writes both
+      files. The settings of the citation key tulpule1999 stand in the YAML of the older file.

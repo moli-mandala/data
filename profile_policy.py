@@ -219,24 +219,27 @@ SCHWA = {
     "mewahang", "mustang-loke", "naaba", "north-gorkha", "pyangaun-newar", "rabha", "sampang",
     "thakali", "western-tamang", "yamphu", "chhulung", "sil-adi", "sil-amri-karbi",
     "sil-bangladesh", "sil-meitei", "sil-lahul", "tagin-puroik", "kusunda-aaley-bodt",
-    "kusunda-gipan", "kusunda-watters", "sil-kullu",
+    "kusunda-gipan", "kusunda-watters", "kusunda-rosetta", "sil-kullu",
     "orissa-munda",  # 2002 Orissa survey: Kharia and Savara A is the mid central vowel
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
     "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
+    "ramamurti-sora",  # Ramamurti 1938 writes ə beside a in Sora: əl-, al-
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
     "munda-living", "santali-living",  # Living Dictionaries: Gtaʔ, Hill Remo, Sora and Santali ə beside a
     "cfel-koda-api", "cfel-koda-print",  # Publisher IPA: Munda schwa retained as a distinct quality.
     "pinnow-munda", "pinnow-juang", "munda-proto-kherwarian", "zide-sora-juray",
     "bhattacharya-bonda", "bahl-korwa", "kharia-living", "sil-korku", "sil-ho", "sil-bhumij",
     "santali-cluster", "sil-korwa-kodaku", "sil-bonda-didayi", "sil-bonda-further", "nihali", "nihali-konow",
+    "vanbik-ipa",  # VanBik 2009 no. 189: Matu təm 'drum'
     "zoller-2023", "merriam-reconstruction", "muduga", "keed",
     # scholarly Dravidian transcriptions: Kodagu, Toda, Kota, Badaga ə is a phoneme
     "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
     "raverty-pashto",
+    "zarubin-yasin",  # Zarubin 1927 § 5: a short vowel of its own beside a and e (mən, Berger men)
 }
 # Scholarly Munda transcriptions where ʌ is a distinct phoneme (Zide's Sora), kept as is.
 KEEP_WEDGE = {"zide-sora-juray", "pinnow-munda"}
@@ -304,7 +307,9 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # Loke and Naaba have a palatal stop, written c, beside the affricate tɕ (Loke cæ̤ 'hundred',
         # tɕæ̤ 'bird') and no retroflex affricate, so the affricate takes the letter that is free.
         *((profile, affricate) for profile in ("mustang-loke", "naaba")
-          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ"))}
+          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ")),
+        # Khumi p’háng 'yawn', k’haayng 'thirst for': p and k are a short syllable before a root in h
+        ("vanbik-khumi", "p’h"), ("vanbik-khumi", "k’h")}
 
 # Rules that break the policy in profiles that were approved with their source package. The package
 # pins the profile by checksum, so a change needs a new approval there.
@@ -321,6 +326,8 @@ APPROVED = {
     "peterson-turi-grammar": {"ə", "ʌ"},
     # The colon of Deeney's Ho is the checked vowel (a: is aʔ) and no length mark; length is a_.
     "ho-mla": {"a:", "e:", "i:", "o:", "u:", "r:"},
+    # VanBik (2009: 164) prints one Tedim word with a colon too many: ta:ng:¹ 'line of a forest fire'.
+    "vanbik-tedim": {"g:", "ng:"},
 }
 
 # Marathi sources that write the dental affricates as c/j against palatal č/ǰ (SDML's stated
@@ -370,6 +377,30 @@ OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
 
+# So does Hodgson in his vocabularies of 1857: Khas (Nepali) rāmro is his “Rámro”.
+OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
+
+# Biddulph (1880) writes Burushaski "according to simple English pronunciation": u as in "gun", ù as in "full".
+OVERRIDES["biddulph-nager"] = {"u": "a"}
+
+# Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
+# Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
+OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
+
+# Steingass's e and o are the long "unknown" vowels of older Persian (sher 'lion', roz 'day'), and á stands
+# for the long a that Arabic writes with ى (daʻwá); none of them is a stress.
+OVERRIDES["steingass-persian"] = {"e": "ē", "o": "ō", "á": "ā"}
+
+# In Burrows's Ho vocabulary á is the vowel of "father" and a that of "rural"; "this is the only
+# vowel that need be inflected" (1915: 6).
+OVERRIDES["burrows-ho"] = {"á": "ā"}
+# Tickell spells Ho by ear in the English way of 1840 (sukám 'leaf' is sakām, booroo 'mountain' būrū):
+# u is the vowel of "sun", and his accents mark long vowels.
+OVERRIDES["tickell-ho"] = {"á": "ā", "à": "ā", "é": "ē", "ó": "ō", "u": "a"}
+
+# Ramamurti's Sora dictionary prints both length marks on one vowel, muttaː-siˑː (1938: 254).
+OVERRIDES["ramamurti-sora"] = {"iˑː": "ī"}
+
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
 OVERRIDES["raverty-pashto"] = {"æ": "ə"}
@@ -382,6 +413,13 @@ OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 # of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
 # Odia itself (figures in raw_data/odia_tribal_2018/README.md).
 OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
+
+# The letters of Khumi and Mara after the vowel charts of VanBik 2009: 536 (Khumi e [ɛ]; Mara u [ɯ],
+# ao [u], o [au]). Mara marks a high tone with an acute, a low one with a grave and a mid one with a
+# macron, which is left out because the macron is the length mark here.
+OVERRIDES["vanbik-khumi"] = {"e": "ɛ", "é": "ɛ́"}
+OVERRIDES["vanbik-mara"] = {"ā": "a", "ē": "e", "ī": "i", "ō": "au", "ū": "ɯ", "o": "au", "ó": "áu", "ò": "àu",
+                            "u": "ɯ", "ú": "ɯ́", "ù": "ɯ̀"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"

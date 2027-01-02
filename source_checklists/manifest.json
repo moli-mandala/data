@@ -609,11 +609,11 @@
         "conversion/house.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 981,
+      "row_count": 872,
       "row_widths": {
-        "8": 981
+        "8": 872
       },
-      "source_grammar_evidence_rows": 356,
+      "source_grammar_evidence_rows": 317,
       "source_key_counts": {
         "A": 1,
         "AG": 1,
@@ -659,7 +659,7 @@
         "PKED": 5,
         "PKEP": 1,
         "PKEV": 1,
-        "RSED": 112,
+        "RSED": 3,
         "SAAW": 1,
         "Z1965": 11,
         "Z1975": 1,
@@ -1940,7 +1940,8 @@
       "replacement_character_count": 0,
       "row_count": 2639,
       "row_widths": {
-        "15": 2639
+        "15": 2623,
+        "16": 16
       },
       "source_grammar_evidence_rows": 2639,
       "source_key_counts": {
@@ -3722,19 +3723,34 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
         "Etymological/comparative source"
       ],
       "audits": [
+        "data/other/forms/raw_data/tulpule_1999/audit.csv.gz",
+        "data/other/forms/raw_data/tulpule_1999/manifest.json",
+        "data/other/forms/raw_data/tulpule_1999/corrections.csv",
+        "data/other/forms/raw_data/tulpule_1999/headwords.csv",
+        "data/other/forms/raw_data/tulpule_1999/nasals.csv",
+        "data/other/forms/raw_data/tulpule_1999/remarks.csv",
+        "data/other/forms/raw_data/tulpule_1999/links.csv",
+        "data/other/forms/raw_data/tulpule_1999/citations.csv.gz",
+        "data/other/forms/raw_data/tulpule_1999/sample-review.csv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 4718,
       "compiled_rows": 4718,
-      "entry_key_count": 4718,
+      "entry_key_count": 4704,
       "id": "20260810-tulpule-old-marathi",
       "importers": [
-        "data/other/forms/raw_data/southworth_marathi.py",
-        "data/other/forms/raw_data/tulpule.py",
+        "data/other/forms/raw_data/tulpule_1999/import_tulpule.py",
+        "data/other/forms/raw_data/tulpule_1999/book.py",
+        "data/other/forms/raw_data/tulpule_1999/records.py",
+        "data/other/forms/raw_data/tulpule_1999/wording.py",
+        "data/other/forms/raw_data/tulpule_1999/romanise.py",
+        "data/other/forms/raw_data/tulpule_1999/origin.py",
         "data/other/forms/raw_data/tulpule_citations.py"
       ],
       "installed_file": "data/other/forms/20260810-tulpule-old-marathi.csv",
@@ -3745,23 +3761,21 @@
         "conversion/tulpule-old-marathi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 4718,
+      "row_count": 4704,
       "row_widths": {
-        "15": 4718
+        "16": 4704
       },
-      "source_grammar_evidence_rows": 4718,
+      "source_grammar_evidence_rows": 4703,
       "source_key_counts": {
-        "tulpule1999": 4718
+        "tulpule1999": 4704
       },
       "source_keys": [
         "tulpule1999"
       ],
       "tests": [
-        "tests/test_southworth_marathi.py",
-        "tests/test_tulpule.py",
-        "tests/test_source_checklists.py"
+        "tests/test_tulpule_1999.py"
       ],
-      "unique_entry_key_count": 4718,
+      "unique_entry_key_count": 4704,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -18965,7 +18979,7 @@
       "replacement_character_count": 0,
       "row_count": 30669,
       "row_widths": {
-        "15": 30669
+        "16": 30669
       },
       "source_grammar_evidence_rows": 30636,
       "source_key_counts": {
@@ -19064,9 +19078,11 @@
       },
       "source_grammar_evidence_rows": 140,
       "source_key_counts": {
+        "claude-opus-5-6": 140,
         "jambu2026dravidian": 140
       },
       "source_keys": [
+        "claude-opus-5-6",
         "jambu2026dravidian"
       ],
       "tests": [
@@ -19116,9 +19132,11 @@
       },
       "source_grammar_evidence_rows": 467,
       "source_key_counts": {
+        "claude-opus-5-6": 467,
         "jambu2026munda": 467
       },
       "source_keys": [
+        "claude-opus-5-6",
         "jambu2026munda"
       ],
       "tests": [
@@ -19203,7 +19221,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 80746,
       "compiled_rows": 90230,
-      "entry_key_count": 90231,
+      "entry_key_count": 90227,
       "id": "20261231-kittel-kannada",
       "importers": [
         "data/other/forms/raw_data/kittel_kannada_1968/import_source.py",
@@ -19223,13 +19241,13 @@
         "conversion/kittel-kannada.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 90231,
+      "row_count": 90227,
       "row_widths": {
-        "15": 90231
+        "16": 90227
       },
-      "source_grammar_evidence_rows": 81345,
+      "source_grammar_evidence_rows": 81690,
       "source_key_counts": {
-        "kittel1968": 90231
+        "kittel1968": 90227
       },
       "source_keys": [
         "kittel1968"
@@ -19237,7 +19255,7 @@
       "tests": [
         "tests/test_kittel_1968.py"
       ],
-      "unique_entry_key_count": 90231,
+      "unique_entry_key_count": 90227,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []

@@ -1,6 +1,7 @@
 import pytest
 
 from assign_form_ids import (
+    EDGES_FIELDS,
     RESPELLINGS,
     apply_assignments,
     assign_ids,
@@ -9,6 +10,7 @@ from assign_form_ids import (
     has_dictionary_entry_id,
     is_retired_subentry,
     new_aliases,
+    read_rows,
 )
 from source_key_aliases import apply_source_key_aliases
 
@@ -222,6 +224,19 @@ def test_derived_assignment_survives_reapplication(tmp_path):
     assert local["Status"] == ""
 
 
+def test_only_the_cognate_part_of_an_accepted_links_notes_goes_into_the_tables(tmp_path):
+    forms = [form("pkc-809", "*nii", relation=""), form("f_sky", "kɨnni"), form("f_sun", "ni")]
+    path = tmp_path / "edges.csv"
+    path.write_text(",".join(EDGES_FIELDS) + "\n")
+    notes = {"f_sky": "cognate part: ni", "f_sun": "the same word as in VanBik"}
+    assignments = [dict(Form_ID=word, Etymon_ID="pkc-809", Kind="reflex", Rank="1", Status="accepted",
+                        Source="example", Notes=note) for word, note in notes.items()]
+    assert apply_assignments(path, forms, assignments) == 4
+    assert apply_assignments(path, forms, assignments) == 0
+    _, edges = read_rows(path)
+    assert {edge["Child_ID"]: edge["Note"] for edge in edges} == {"f_sky": "cognate part: ni", "f_sun": ""}
+
+
 def test_rejected_assignment_deletes_generated_alternate(tmp_path):
     import csv
 
@@ -376,6 +391,19 @@ def test_only_addresses_that_somebody_can_know_are_kept(tmp_path, monkeypatch):
     (today, tomorrow, water, week, pain), addresses = run()
     assert addresses == {**public, "loan-7": week, "loan-dameli-18-1": pain}
     assert (within["0-2"], within["20270101-platts-0"], within["loan-7"]) == (tomorrow, water, week)
+
+
+def test_a_doubtful_link_leaves_its_mark_on_a_word_of_the_munda_archive(tmp_path, monkeypatch):
+    """The typing code of those files made the first import call words uncertain, so the build takes that tag off.
+    A link that we ourselves call doubtful keeps it."""
+    from assign_form_ids import ASSIGNMENT_FIELDS, read_rows, write_rows
+
+    words = [dict(form("0-1", "bomli"), Source="DSGO[5830]", Tags=""),
+             dict(form("0-2", "ili"), Source="DSGO[1]", Tags="uncertain"), form("j12", "bombī", relation="")]
+    write_rows(tmp_path / "assignments.csv", ASSIGNMENT_FIELDS, [
+        dict(Form_ID="0-1", Etymon_ID="j12", Kind="borrowed", Rank="1", Status="uncertain")])
+    whole_step(tmp_path, monkeypatch, words, [], {})()
+    assert [row["Tags"] for row in read_rows(tmp_path / "forms.csv")[1]] == ["uncertain", "", ""]
 
 
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():

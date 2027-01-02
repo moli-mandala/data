@@ -28,7 +28,7 @@ installs it, and delete its row once the whole source is in.
 
 ## The pipeline (run order matters)
 
-`make all` runs stages 2–7 below in order (then `make_refs.py` and the manual-survey etymology
+`make all` runs stages 2–5d below in order (then `make_refs.py` and the manual-survey etymology
 test gate). Per-source importers, including `make markodi`, are separate targets and are never run
 by `make all`. The stages, for when you need to run one by hand:
 
@@ -57,7 +57,8 @@ by `make all`. The stages, for when you need to run one by hand:
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
    rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
-   per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
+   per lexical source, `data/<dictionary>/etymologies.csv` for dictionary-entry children, and
+   `data/cognate-sets/<batch>-words.csv` for the words of Jambu's own sets).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
    build. `cldf/etymology-files.csv` records the sidecars as this build read them: a link that one of them
    has gained since may be missing in the tables until the next rebuild, and the tests allow for it
@@ -87,21 +88,13 @@ by `make all`. The stages, for when you need to run one by hand:
    source and similar words. When a meaning on the site holds words that belong to another one, add
    or change a row there; `uv run python gloss_homonyms.py` shows what it does in 20 seconds. Needs
    the finished `edges.csv`.
-6. `align.py` — phonetic final-origin→child alignments → `cldf/alignments.csv` for every family
-   except Indo-Aryan (Dravidian, Munda, Nuristani, …). Skips Munda and Dravidian entries tagged
-   `not-reconstructed`, whose head is a cited word. Approximate/computed layer. Reads unified
-   `Origin_ID` relationships, so it **must run last** (before `make_refs.py`).
-7. `sound_changes/derive.py` — Indo-Aryan: rule-based derivations. Runs each form's lect chain
-   (all lects in one file, `sound_changes/rules/chains.sc`, a lect's lines selected by `[…]` with the families as `%set`s; dialects without one borrow a sister chain via
-   `sound_changes/chain_borrow.tsv`) on its CDIAL headword and appends the composed alignment rows
-   (change = the rules that rewrote each column, `?` where the prediction and the attested form
-   still differ) to `cldf/alignments.csv`, plus `derivations.csv`, `sound_rules.csv`,
-   `sound_chains.csv`. Loans are not derived. Cached per chain in `../tmp/sound_changes/derive_cache/`.
 
 Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly.
 
 `sound_laws/` is not part of the pipeline: the site runs these laws itself, in the reader's browser, on its page
-*Sound laws* and on the pages of words. `sound_laws/README.md` says how they are written.
+*Sound laws* and on the pages of words. `sound_laws/README.md` says how they are written. `sound_changes/` is not
+either: these chains of rules for 151 lects, and the scripts there that align words with their ancestors sound by
+sound, are research and run by hand. Until January 2027 two steps of `make all` wrote their output to `cldf/`.
 
 ## Importers, scratch, and research passes
 
@@ -126,7 +119,7 @@ paths:
 ```bash
 uv run python large_tables.py unpack   # after a clone or a pull: the two largest tables are stored packed
 make all                      # parsers (only if stale) + every stage → cldf/
-make forms                    # parsers + make_cldf → attestations: the content-only build (~3× faster; no alignments/refs)
+make forms                    # parsers + make_cldf → attestations: the content-only build (no meanings, references or checks)
 make cdial | make dedr        # re-parse one dictionary (only when parse.py / helpers / the page snapshot changed)
 make parser-diff P=cdial      # what a parser change did: glosses filled/blanked/edited vs HEAD, in seconds
 cd data/cdial && uv run python parse.py --entry 10132 134   # one entry, rows to stdout, <1 s
@@ -163,7 +156,9 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
 - **All ancestry/derivation relations live in `cldf/edges.csv`**: `(Child_ID, Parent_ID, Kind, Rank, Pos, Source,
   Note)` with Kind ∈ {reflex, borrowed, variant, component, derived}. Rank 1 = the accepted
   etymology (≤1 per node across reflex/borrowed/variant); Rank ≥2 = alternate hypotheses
-  (`Note` carries `review:*` markers for auto-classified ones). `Pos` orders compound members
+  (`Note` carries `review:*` markers for auto-classified ones). What a sidecar says in `Notes` on a rank-1
+  reflex, loan or variant stays there, unless it begins with `cognate part: ` and so names the part of the
+  word that goes back to the entry. `Pos` orders compound members
   on `component` edges. A variant's rank-1 edge points at its **true target** (parent or
   sibling); the etymon is reached transitively — there is no separate Variant_Of pointer.
 - Nuristani/CDIAL editorial groupings use the existing rank-1 `reflex` slot with
@@ -185,9 +180,16 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   `munda.csv` also holds the forms of three pairs of languages (`PSG`, `PGR`, `PKJ`), for words that only
   these two share. Burling's Proto-Bodo-Garo forms are a published source (`raw_data/stedt_proto_forms/`);
   its entries have the IDs of `bodo-garo.csv`, where a row stands only if Jambu's own form differs or is new.
+  VanBik's Proto-Kuki-Chin (`raw_data/vanbik_2009/`) is a published source too, with the entries `pkc-1` to `pkc-1355`.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
+- Words that no entry of CDIAL or the DEDR covers get a set of Jambu's own, `j1`, `j2` …, in `data/cognate-sets/`.
+  Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
+  An Indo-Aryan set gets an ancestor, Old or Middle Indo-Aryan, that the sound laws allow. Only where none fits,
+  one of the words heads the set, tagged `not-reconstructed`.
+- What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
+  published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
 - `unify_cldf.py` still synthesizes the legacy columns internally; `edges_build.py` is the
   serialization boundary (classification rules + invariants live there, cross-checked by
   `tests/test_edges.py` via `unify_cldf.py --legacy-cols`). Read edges with `edges_util.py`
@@ -199,6 +201,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
   generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
   ("prob. < IA") and tags the child `uncertain`.
+- `Source` in `edges.csv` says who made a link. A link in a source CSV takes it from `Link_Source`, the optional 16th
+  column of the row, a sidecar link from its own `Source`. A sidecar row that repeats a link of the CSV only fills an
+  empty one. Empty says nothing about who made the link. In new files, give a `Link_Source` to every link that the
+  source itself does not state (`data/other/forms/README.md`).
 - `make_cldf.py` merge-joins are **order-deterministic** (dict.fromkeys) — set-based joins
   once re-minted ~650 durable f_ ids per rebuild; `reconcile_form_ids.py` repaired the
   historic drift once and is a no-op on current builds.

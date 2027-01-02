@@ -2,7 +2,10 @@
 """derive.py — rule-based derivations for every Indo-Aryan reflex (replaces align.py's naive
 Needleman–Wunsch alignment and change codes for forms whose parent is a CDIAL headword).
 
-    uv run python sound_changes/derive.py [--workers 3] [--only LANG …]     (from data/, after align.py)
+    uv run python sound_changes/derive.py [--workers 3] [--only LANG …]     (from data/)
+
+A research tool, run by hand on finished tables; it takes some 25 minutes. Until January 2027 it was a step
+of `make all`, and the site showed its output.
 
 For each form whose rank-1 chain reaches an Indo-Aryan headword through a `reflex` edge (loans are
 skipped, as in extract.py), the lect's rule chain (rules/OIA-<File>.sc, a lect of a family file rules/<group>.sc; dialects without one borrow
@@ -10,13 +13,14 @@ a sister chain from chain_borrow.tsv) is run on the headword. The variant is the
 extension-aware score picks for that reflex: the bare headword, a noun extension (EXT_MENU, full
 rules) or, for verbs, a verb formation (VERB_MENU, every @morph rule and @morph source tail off).
 
-Outputs (cldf/):
-  alignments.csv    the Indo-Aryan rows are replaced: one column per segment, composed from the
+Outputs (../tmp/sound_changes/, or the folder named by --out):
+  alignments.csv    one column per segment, composed from the
                     derivation (each rule's before → after diff), so every column knows which rules
                     changed it. The etymon's segments keep their Vedic accent, which the rules'
                     scores (and derivations.csv) leave out. Change = "kept", or the rule refs that changed the column
                     ("<Chain>:<line>", "+aka"/"v:anaka" for the variant step), plus "?" when the
                     chain's prediction and the attested form still differ there (unexplained).
+                    Rows of other families that align.py has written there are kept.
   derivations.csv   per form: chain, variant ("d:anakam" = a verb formation on a noun headword,
                     offered only when the reflex is glossed as a verb), etymon, the trace (rule ref → form after it),
                     prediction, attested (scoring tokens) and NED.
@@ -76,8 +80,11 @@ def rules_path(stem):
 def load_inputs(forms_path, edges_path):
     """Forms whose rank-1 chain reaches an Indo-Aryan headword through a reflex edge."""
     info, lang_of = {}, {}
+    cited_heads = set()  # sets without an old form, headed by one of their words
     with open(forms_path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
+            if "not-reconstructed" in row["Tags"].split():
+                cited_heads.add(row["ID"])
             lang_of[row["ID"]] = row["Language_ID"]
             info[row["ID"]] = (row["Form"], row["Gloss"], row["Source"].split(";")[0].split("[")[0])
     rank1 = {}
@@ -107,7 +114,7 @@ def load_inputs(forms_path, edges_path):
         if lang == PARENT or not form.strip() or "°" in form:
             continue
         eid = etymon_of(fid)
-        if eid and info[eid][0].strip():
+        if eid and eid not in cited_heads and info[eid][0].strip():
             out.append((fid, lang, eid, info[eid][0], gloss or info[eid][1], form, src))
     return out, lang_of
 
@@ -424,9 +431,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--forms", default=os.path.join(DATA, "cldf", "forms.csv"))
     ap.add_argument("--edges", default=os.path.join(DATA, "cldf", "edges.csv"))
-    ap.add_argument("--cldf", default=os.path.join(DATA, "cldf"))
+    ap.add_argument("--out", default=os.path.dirname(CACHE), help="folder for the tables")
     ap.add_argument("--workers", type=int, default=1)
-    ap.add_argument("--only", nargs="*", help="derive these chains only (no cldf writes; prints a sample)")
+    ap.add_argument("--only", nargs="*", help="derive these chains only (writes no table; prints a sample)")
     args = ap.parse_args()
 
     items, lang_of = load_inputs(args.forms, args.edges)
@@ -460,18 +467,21 @@ def main():
 
     ia_forms = {d["form"] for _, out, _ in results for d in out}
     # alignments.csv: keep every non-Indo-Aryan row, replace the Indo-Aryan ones
-    ap_path = os.path.join(args.cldf, "alignments.csv")
+    os.makedirs(args.out, exist_ok=True)
+    ap_path = os.path.join(args.out, "alignments.csv")
     tmp = ap_path + ".tmp"
     kept = dropped = 0
-    with open(ap_path, encoding="utf-8") as f, open(tmp, "w", newline="", encoding="utf-8") as g:
+    with open(tmp, "w", newline="", encoding="utf-8") as g:
         w = csv.writer(g)
         w.writerow(ALIGN_HEADER)
-        for row in csv.DictReader(f):
-            if lang_of.get(row["Origin_ID"]) == PARENT:
-                dropped += 1
-                continue
-            w.writerow([row[h] for h in ALIGN_HEADER])
-            kept += 1
+        if os.path.exists(ap_path):
+            with open(ap_path, encoding="utf-8") as f:
+                for row in csv.DictReader(f):
+                    if lang_of.get(row["Origin_ID"]) == PARENT:
+                        dropped += 1
+                        continue
+                    w.writerow([row[h] for h in ALIGN_HEADER])
+                    kept += 1
         n = 0
         for _, out, _ in results:
             for d in out:
@@ -484,7 +494,7 @@ def main():
     os.replace(tmp, ap_path)
     print(f"[derive] alignments.csv: kept {kept} non-IA rows, replaced {dropped} IA rows with {n}", file=sys.stderr)
 
-    with open(os.path.join(args.cldf, "derivations.csv"), "w", newline="", encoding="utf-8") as g:
+    with open(os.path.join(args.out, "derivations.csv"), "w", newline="", encoding="utf-8") as g:
         w = csv.writer(g)
         w.writerow(["Form_ID", "Origin_ID", "Chain", "Variant", "Etymon", "Steps", "Prediction", "Attested", "NED"])
         for chain, out, _ in results:
@@ -492,7 +502,7 @@ def main():
                 w.writerow([d["form"], d["origin"], chain, d["variant"], " ".join(d["etymon"]),
                             encode_steps(d["etymon"], d["steps"]), " ".join(d["pred"]), " ".join(d["gold"]), d["ned"]])
     fields = ["Rule_Ref", "Chain", "Order", "Line", "Source", "Text", "Name", "Change_ID", "Tags", "Note", "Forms", "Forms_Exact"]
-    with open(os.path.join(args.cldf, "sound_rules.csv"), "w", newline="", encoding="utf-8") as g:
+    with open(os.path.join(args.out, "sound_rules.csv"), "w", newline="", encoding="utf-8") as g:
         w = csv.DictWriter(g, fields)
         w.writeheader()
         for _, _, table in sorted(results, key=lambda r: r[0]):
@@ -501,7 +511,7 @@ def main():
     for _, out, _ in results:
         for d in out:
             per_lang[d["lang"]].append(d["ned"])
-    with open(os.path.join(args.cldf, "sound_chains.csv"), "w", newline="", encoding="utf-8") as g:
+    with open(os.path.join(args.out, "sound_chains.csv"), "w", newline="", encoding="utf-8") as g:
         w = csv.writer(g)
         w.writerow(["Language_ID", "Chain", "Borrowed", "Note", "Forms", "Mean_NED", "Exact"])
         for lang in sorted(per_lang):

@@ -211,6 +211,8 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
         curated={(parent,kind,'1') for parent,kind in tables.curated_links(keys[key])}
         assert not r['Parameter_ID'] or curated<=expected,(key,curated)
         expected|=curated
+        # A curated link that is newer than the tables comes with the next rebuild.
+        expected-={link for link in curated if (keys[key],*link[:2]) in tables.awaiting_rebuild()}
         assert actual==expected,(key,actual,expected)
         if not expected:
             assert rows[keys[key]]['Status']=='unlinked'

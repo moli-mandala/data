@@ -2,10 +2,10 @@
 
 - Installed input: `data/other/forms/20260810-tulpule-old-marathi.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
-- Source-type addenda: Etymological/comparative source
-- Installed rows: 4718
+- Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
+- Installed rows: 4704
 - Compiled rows carrying this unit's citation keys: 4718
-- Input rows with checked grammatical evidence: 4718
+- Input rows with checked grammatical evidence: 4703
 - Compiled rows with canonical grammatical tags: 4718
 - Source keys: tulpule1999
 
@@ -13,24 +13,24 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: tulpule1999; 4718 installed records
-- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/southworth_marathi.py, data/other/forms/raw_data/tulpule.py, data/other/forms/raw_data/tulpule_citations.py
-- [x] 3. Plan the installed files and identifiers — 4718 unique immutable Entry_Key values
+- [x] 1. Establish the source and scope — source keys: tulpule1999; 4704 installed records
+- [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/tulpule_1999/import_tulpule.py, data/other/forms/raw_data/tulpule_1999/book.py, data/other/forms/raw_data/tulpule_1999/records.py, data/other/forms/raw_data/tulpule_1999/wording.py, data/other/forms/raw_data/tulpule_1999/romanise.py, data/other/forms/raw_data/tulpule_1999/origin.py, data/other/forms/raw_data/tulpule_citations.py
+- [x] 3. Plan the installed files and identifiers — 4704 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 4718}; blank forms 0
-- [x] 6. Parse structured linguistic information — 4718 input rows carry checked grammatical evidence; 4718 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'16': 4704}; blank forms 0
+- [x] 6. Parse structured linguistic information — 4703 input rows carry checked grammatical evidence; 4718 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/tulpule-old-marathi.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
-- [x] 10. Produce a complete audit trail — audit: source_checklists/installed-record-audit.csv.gz
-- [x] 11. Add focused regression tests — tests: tests/test_southworth_marathi.py, tests/test_tulpule.py, tests/test_source_checklists.py
+- [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/tulpule_1999/audit.csv.gz, data/other/forms/raw_data/tulpule_1999/manifest.json, data/other/forms/raw_data/tulpule_1999/corrections.csv, data/other/forms/raw_data/tulpule_1999/headwords.csv, data/other/forms/raw_data/tulpule_1999/nasals.csv, data/other/forms/raw_data/tulpule_1999/remarks.csv, data/other/forms/raw_data/tulpule_1999/links.csv, data/other/forms/raw_data/tulpule_1999/citations.csv.gz, data/other/forms/raw_data/tulpule_1999/sample-review.csv, source_checklists/installed-record-audit.csv.gz
+- [x] 11. Add focused regression tests — tests: tests/test_tulpule_1999.py
 - [ ] 12. Install and run the full data pipeline — pending final repository-wide make all and full-suite validation for this review
 - [ ] 13. Browser database refresh and inspection (user-triggered) — browser database refresh and QA are not yet recorded for this source; release completion requires current validation evidence
 - [x] 14. Document, review, and ship only when requested — this source-specific checklist is the durable review record; publication status and release evidence are recorded separately
 
 ## Review summary
 
-- Counts: 4718 installed records; 4718 compiled citation attestations.
+- Counts: 4704 installed records; 4718 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/tulpule-old-marathi.txt`.
@@ -553,40 +553,40 @@ comparison text must not become ancestry.
 
 ### Dictionary or glossary
 
-- [x] Separate headword, alternate/S2 stem, sense number, POS/gender, definition, citations,
+- [ ] Separate headword, alternate/S2 stem, sense number, POS/gender, definition, citations,
   native script, etymology, and donor labels.
-- [x] Preserve homographs with distinct `Entry_Key` values.
-- [x] Emit printed alternates as variants only when the source treats them as such.
-- [x] Resolve cited dictionary IDs; retain invalid citations in the audit.
+- [ ] Preserve homographs with distinct `Entry_Key` values.
+- [ ] Emit printed alternates as variants only when the source treats them as such.
+- [ ] Resolve cited dictionary IDs; retain invalid citations in the audit.
 
 ### Survey wordlists or comparative tables
 
-- [x] Identify target lects versus controls and exclude controls deliberately.
-- [x] Model sites as dialects beneath existing base languages.
-- [x] Preserve prompt/concept IDs so identical short forms under different prompts are not
+- [ ] Identify target lects versus controls and exclude controls deliberately.
+- [ ] Model sites as dialects beneath existing base languages.
+- [ ] Preserve prompt/concept IDs so identical short forms under different prompts are not
   collapsed.
-- [x] Keep IPA/source transcription and locations, with appropriate coordinate caveats.
+- [ ] Keep IPA/source transcription and locations, with appropriate coordinate caveats.
 
 ### OCR-heavy source
 
-- [x] Preserve raw OCR and page images/intermediates needed for review.
-- [x] Compare duplicate scans or alternate OCR passes when available.
-- [x] Distinguish mechanical, source-wide OCR repairs from linguistic emendation.
-- [x] Mark every unreviewed/uncertain row and account for illegible blank heads.
+- [ ] Preserve raw OCR and page images/intermediates needed for review.
+- [ ] Compare duplicate scans or alternate OCR passes when available.
+- [ ] Distinguish mechanical, source-wide OCR repairs from linguistic emendation.
+- [ ] Mark every unreviewed/uncertain row and account for illegible blank heads.
 
 ### Website/API or external CLDF
 
-- [x] Pin an immutable release/snapshot and record its licence.
-- [x] Preserve upstream IDs, source spelling, IPA/segments, concepts, languages, and raw labels.
-- [x] Cache or audit enough upstream data to reproduce the import after the live source changes.
-- [x] Map upstream languages to Jambu base languages and dialects explicitly; never bulk-create
+- [ ] Pin an immutable release/snapshot and record its licence.
+- [ ] Preserve upstream IDs, source spelling, IPA/segments, concepts, languages, and raw labels.
+- [ ] Cache or audit enough upstream data to reproduce the import after the live source changes.
+- [ ] Map upstream languages to Jambu base languages and dialects explicitly; never bulk-create
   source-prefixed top-level languages as a shortcut.
 
 ### Etymological/comparative source
 
-- [x] Separate source comparison prose from resolvable typed graph relations.
-- [x] Treat printed Turner/CDIAL/DEDR IDs as claims with their source caveats, not independent
+- [ ] Separate source comparison prose from resolvable typed graph relations.
+- [ ] Treat printed Turner/CDIAL/DEDR IDs as claims with their source caveats, not independent
   confirmation.
-- [x] Keep uncertain alternatives visible and ranked rather than replacing the accepted analysis.
-- [x] Randomly audit raw prose against forms, glosses, citations, tags, and edges after the full
+- [ ] Keep uncertain alternatives visible and ranked rather than replacing the accepted analysis.
+- [ ] Randomly audit raw prose against forms, glosses, citations, tags, and edges after the full
   build, because parser errors often look superficially plausible in the CSV.

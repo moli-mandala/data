@@ -473,7 +473,12 @@ def test_reference_editor_credits_for_assisted_sources():
 def test_ocr_provenance_is_explicit_on_references():
     with open("cldf/references.csv", encoding="utf-8") as f:
         references = {row["ID"]: row for row in csv.DictReader(f)}
-    references.pop("BMED")  # Bhaduri's Mundari dictionary: the next rebuild turns its OCR field to "Yes"
+    # Bhaduri's Mundari and Ramamurti's Sora dictionary: the next rebuild turns their OCR field to "Yes".
+    references.pop("BMED")
+    references.pop("RSED")
+    # The Ho vocabularies of Burrows and Tickell have a row from the next rebuild on.
+    references.pop("burrows1915ho", None)
+    references.pop("tickell1840ho", None)
 
     # Until 2026 only DEDR cited VPK-Telugu, and only Rau cited CSED (Campbell's Santali dictionary). Their
     # rows say "Yes" from the first rebuild with the books themselves, and VPK3-Telugu and VPK15-Telugu have a row from then on.
@@ -608,7 +613,9 @@ def test_duplicate_strand_oia_heads_are_merged_into_cdial():
         assert row["Redirect"] not in redirects
 
 
-def test_nuristani_group_heads_and_attestations_align_to_cdial():
+def test_nuristani_group_heads_and_attestations_stand_under_cdial():
+    from edges_util import aligned_parent, load_edges, rank1_map
+
     with open("data/nuristani_borrowings.csv", encoding="utf-8") as f:
         borrowings = {
             row["Proto_Nuristani_ID"]: row["Indo_Aryan_ID"]
@@ -629,13 +636,11 @@ def test_nuristani_group_heads_and_attestations_align_to_cdial():
         canonical for legacy, canonical in aliases.items()
         if legacy.startswith("n2571-") and canonical in forms
     )
-    aligned_origins = {entry_id: set() for entry_id in wanted}
-    with open("cldf/alignments.csv", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["Form_ID"] in aligned_origins:
-                aligned_origins[row["Form_ID"]].add(row["Origin_ID"])
+    rank1 = rank1_map(load_edges())
+    language = {entry_id: row["Language_ID"] for entry_id, row in forms.items()}
+    origin = {entry_id: aligned_parent(rank1, language, entry_id) for entry_id in wanted}
 
     for nuristani, indo_aryan in borrowings.items():
-        assert aligned_origins[nuristani] == {indo_aryan}
+        assert origin[nuristani] == indo_aryan
     for descendant in wanted - set(borrowings):
-        assert aligned_origins[descendant] == {borrowings[aliases.get("n2571", "n2571")]}
+        assert origin[descendant] == borrowings[aliases.get("n2571", "n2571")]

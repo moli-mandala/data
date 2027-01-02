@@ -1,0 +1,18 @@
+file: 20270101-ramamurti-sora.csv
+defaults:
+  transcription:
+    profile: ramamurti-sora
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 193
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/ramamurti_sora_1938/import_source.py, --install]
+    note: Reads records.csv and the small tables beside it; the scan is not needed.
+sources:
+  RSED:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: true, etymology_provenance: mixed}

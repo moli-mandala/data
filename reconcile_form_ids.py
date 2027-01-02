@@ -11,7 +11,7 @@ row is order-insensitively identical, rewrites the current cldf/ in place, and u
 registry fingerprints to the new deterministic values — after which rebuilds are stable and this
 script has nothing left to do.
 
-Run immediately after assign_form_ids.py (before concepts.py / align.py):
+Run immediately after assign_form_ids.py (before concepts.py):
 
     python reconcile_form_ids.py --baseline /path/to/pre-migration-cldf
 """
@@ -102,7 +102,7 @@ def main() -> None:
     if not mapping:
         return
 
-    # rewrite the current cldf in place (concepts.py / align.py run after this, so their
+    # rewrite the current cldf in place (concepts.py runs after this, so its
     # outputs are born with the restored ids)
     n = 0
     n += rewrite_csv(FORMS, ("ID", "Redirect"), mapping)

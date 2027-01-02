@@ -18,6 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
+from compiled import own_set_links, without_version
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -41,7 +42,7 @@ def read(path, fields=None):
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", rows.FIELDS)
 BY_KEY = {row["Entry_Key"]: row for row in ROWS}
 TEXTS = {text["Entry_Key"]: text for text in read(ROOT / f"data/other/entry_texts/{STEM}.csv")}
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 LINKS = [link.Link(**line) for line in read(PKG / "links.csv")]
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = [json.loads(line) for line in _handle]
@@ -303,7 +304,7 @@ def test_links_follow_their_table():
         assert bool(line["Borrowed_From_Key"]) == (found.in_table and found.relation == "borrowed"), found
         counts[" ".join(filter(None, [found.relation, found.lender, "by", found.basis]))] += 1
     assert counts == {
-        "borrowed Sanskrit by sanskrit": 3929, "borrowed Sanskrit by turner": 196, "borrowed Sanskrit by sen": 123, "borrowed Sanskrit by jambu": 6,
+        "borrowed Sanskrit by sanskrit": 3930, "borrowed Sanskrit by turner": 195, "borrowed Sanskrit by sen": 123, "borrowed Sanskrit by jambu": 6,
         "inherited by turner": 2515, "inherited by sen": 270, "inherited by jambu": 52, "derived by turner": 101, "derived by jambu": 2,
         "borrowed Persian by sen": 259, "borrowed Arabic by sen": 148, "borrowed Portuguese by sen": 13, "borrowed Turkish by sen": 4,
         "borrowed Hindi by sen": 3, "borrowed French by sen": 1, "borrowed English by sen": 1,
@@ -706,7 +707,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "biswas2000[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "biswas2000[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in read(ROOT / "data/form-identities.csv")
@@ -719,8 +720,9 @@ def compiled():
     return {keys[ident]: node for ident, node in nodes.items()}, links, ids | {name: ident for ident, name in keys.items()}
 
 
-# Corrected here after the tables were built last: sastā, also written śastā, is a loan. The next build brings it in.
-AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26"}
+# Corrected here after the tables were built last: sastā, also written śastā, is a loan, and beṇi 'braid, tress' led to
+# the confluence of two rivers. The next build brings it in.
+AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26", "biswas2000:p785:e32"}
 
 
 def test_every_row_survives_the_build(compiled):
@@ -749,5 +751,5 @@ def test_every_link_survives_the_build(compiled):
         elif line["Derivation_Parent_Keys"]:
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
-            expected = sidecar[nodes[name]["ID"]]
+            expected = sidecar[nodes[name]["ID"]] | own_set_links(nodes[name]["ID"])
         assert links[name] == expected or name in AWAITING_REBUILD, name

@@ -15,6 +15,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -47,7 +48,7 @@ RAW = read(ROOT / f"data/other/forms/{STEM}.csv", header=False)
 ROWS = [dict(zip(rows.FORM_FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEM}.csv")
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 with packed("audit.jsonl.gz") as _handle:
     AUDIT = [json.loads(line) for line in _handle]
 with packed("citations.csv.gz") as _handle:
@@ -572,7 +573,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "rhysdavids1921[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "rhysdavids1921[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in match.Cdial.read(ROOT / "data/form-identities.csv")
@@ -608,6 +609,7 @@ def test_every_link_survives_the_build(compiled):
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
             {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
-            {("derived" if len(parts) == 1 else "component", part) for part in parts} or sidecar.get(FORM_IDS[name], set()))
+            {("derived" if len(parts) == 1 else "component", part) for part in parts}
+            or sidecar.get(FORM_IDS[name], set()) | own_set_links(idents[name]))
         found, extra = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}, later.get(FORM_IDS[name])
         assert found == expected or extra and found in (extra, expected | extra), name        # a later link comes in with the next build

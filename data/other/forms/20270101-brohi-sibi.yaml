@@ -1,0 +1,16 @@
+file: 20270101-brohi-sibi.csv
+defaults:
+  transcription: {profile: sindhi-books, input: form, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 193
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/brohi_sibi_1992/import_source.py, --install]
+    note: Typed from the page images of the book; offline, no download needed.
+sources:
+  brohi1992sibi:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

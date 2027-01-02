@@ -442,7 +442,7 @@ def compiled():
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
         nodes = {line["ID"]: line for line in csv.DictReader(handle)
-                 if "maniku2000[" in line["Source"]}
+                 if "maniku2000[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     legacy = {line["Source_Key"]: line["Legacy_ID"]
