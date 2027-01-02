@@ -50,6 +50,8 @@ CHECKED_PROFILE_FILES = {
     "biddulph-khowar": [("20270101-biddulph-hindukush.csv", {"Kho", "Kt", "Yid"})],
     "biddulph-torwali": [("20270101-biddulph-hindukush.csv", {"Tor", "Bshk"})],
     "biddulph-shina": [("20270101-biddulph-hindukush.csv", {"Sh", "Chil", "Gowro", "Gaw"})],
+    "gazetteers-indo-aryan": [("20270102-balochistan-gazetteers.csv", {"khet", "lasi", "S", "srk"})],
+    "gazetteers-pashto": [("20270102-balochistan-gazetteers.csv", {"Bal", "Brahui", "Psht", "wne"})],
     "lorimer-yasin": ["20270101-lorimer-yasin.csv"],
     "zarubin-yasin": ["20270101-zarubin-yasin.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],

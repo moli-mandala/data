@@ -25,7 +25,7 @@
 - **Two words or one.** The lists go by English headwords. A form that stands under several is one row with all its
   meanings when these can belong to one word (*to beat; to strike*), and two rows when they cannot.
 - **Kati.** The words go below the same entries as Strand's Katë words. Whether they are inherited or borrowed is
-  left to `nuristani_grouping.py`, which decides it for all sources together.
+  left to `nuristani_origins.py`, which decides it for all sources together.
 - **Yidgha.** The older Yidgha and Munji lists in Jambu have no origins. Only the verbs of Cheung (2007) led the way, so
   the nouns were compared with the Proto-Indo-Iranian and Proto-Iranian entries directly.
 - **Loans between neighbours.** Shina, Burushaski, Khowar and the languages around them share words of which nobody knows who had them

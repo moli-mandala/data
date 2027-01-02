@@ -8,7 +8,8 @@ Turner's dictionary (CDIAL) and the DEDR have some sets in two entries, and some
     Gloss            the meaning of the word that stays, where it lacks a part of it
     Note             what the dictionary says at the other place and the word that stays lacks
     Source           who joined them
-    Reason           of two entries, why they are one: the page shows it
+    Reason           of two entries, why they are one: the page shows it.  Of a word, why the other entry is not its
+                     home: it stands beside that origin, the second possibility
 
 A row without ``Into`` joins nothing: it gives an entry the meaning in ``Gloss`` and says why.
 
@@ -46,6 +47,8 @@ ORIGIN = ("reflex", "borrowed", "variant")
 FORMATION = ("component", "derived")
 # The tags for gender and word class. A word has them from its copy if it has none.
 WORD_CLASS = {"m", "f", "n", "noun", "verb", "adj", "adv", "num", "pron"}
+# In these languages Turner names the dialect of most words. In any other a word without one belongs to the whole language.
+IN_DIALECTS = {"As", "Kal", "Mai", "Pas", "Phal", "RomWel", "Sh"}
 # The number of an entry of CDIAL, and that of its part: 314a, 8390-2.
 CDIAL_ENTRY = re.compile(r"(\d+[a-z]?)(?:-\d+x?)?")
 # The site makes a block of its own of each text behind this mark (unify_cldf.py).
@@ -159,7 +162,7 @@ def move_links(joined, edges):
             found.append(word)
         return found
 
-    for gone, kept, _ in joined:
+    for gone, kept, change in joined:
         own = links.pop(gone["ID"], [])
         if is_entry(gone):
             continue
@@ -172,7 +175,7 @@ def move_links(joined, edges):
                 edge = accepted.get(edge["Parent_ID"])
             if edge and edge["Kind"] in ORIGIN and edge["Parent_ID"] not in known | {kept["ID"]}:
                 known.add(edge["Parent_ID"])
-                there.append({**edge, "Child_ID": kept["ID"], "Pos": "", "Note": "",
+                there.append({**edge, "Child_ID": kept["ID"], "Pos": "", "Note": change["Reason"],
                               "Source": edge["Source"] or citation(gone, edge["Parent_ID"]),
                               "Rank": str(1 + sum(link["Kind"] in ORIGIN for link in there))})
         if not any(edge["Kind"] in FORMATION for edge in there):
@@ -209,6 +212,16 @@ def join_sources(*cells):
     return ";".join(part for part in parts if not any(other.startswith(f"{part}[") for other in parts))
 
 
+def join_tags(kept, gone):
+    """The tags of a word that stands twice: its own, with the gender or word class and the dialect of its copy."""
+    tags, others = kept["Tags"].split(), gone["Tags"].split()
+    if not WORD_CLASS & set(tags):
+        tags += [tag for tag in others if tag in WORD_CLASS]
+    mine, theirs = ([tag for tag in each if tag.startswith("dialect:")] for each in (tags, others))
+    everywhere = not (mine and theirs) and kept["Language_ID"] not in IN_DIALECTS
+    return " ".join([tag for tag in tags if tag not in mine] + ([] if everywhere else list(dict.fromkeys(mine + theirs))))
+
+
 def join_rows(joined):
     """The row that stays takes over what only the other one has."""
     for gone, kept, merge in joined:
@@ -217,9 +230,8 @@ def join_rows(joined):
         kept["Gloss"] = merge["Gloss"] or kept["Gloss"]
         kept["Description"] = "; ".join(filter(None, (kept["Description"], merge["Note"])))
         kept["Source"] = join_sources(kept["Source"], gone["Source"])
-        tags = kept["Tags"].split()
-        if not is_entry(gone) and not WORD_CLASS & set(tags):
-            kept["Tags"] = " ".join([*tags, *(tag for tag in gone["Tags"].split() if tag in WORD_CLASS)])
+        if not is_entry(gone):
+            kept["Tags"] = join_tags(kept, gone)
         kept["Etymology"] = ADD_DELIM.join(dict.fromkeys(filter(None, (kept["Etymology"], gone["Etymology"]))))
         gone.update(Redirect=kept["ID"], Status="entry")
 
@@ -233,7 +245,7 @@ def move_texts(joined, meanings, texts):
         (moved[text["Form_ID"]] if text["Form_ID"] in into else found).append(text)
     for gone, kept, change in [*joined, *((entry, entry, change) for entry, change in meanings)]:
         reason = [dict(Kind="etymology", Format="markdown", Content=change["Reason"], Source=change["Source"])]
-        for text in [*moved[gone["ID"]], *(reason if change["Reason"] else [])]:
+        for text in [*moved[gone["ID"]], *(reason if change["Reason"] and is_entry(kept) else [])]:
             position += 1
             found.append({**text, "Form_ID": kept["ID"], "Position": str(position)})
     return found

@@ -1333,6 +1333,17 @@ CORE_REVIEW_FILES["20270102-keller-1986"] = {
     "addenda": ["Survey wordlists or comparative tables"],
 }
 
+CORE_REVIEW_FILES["20270102-pike-1970"] = {
+    "importers": ["data/other/forms/raw_data/pike_1970/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/pike_1970/{name}"
+               for name in ("audit.csv", "cells.csv", "words.csv", "left_out.csv", "links.csv", "old-forms.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_pike_1970.py"],
+    "profiles": [f"conversion/pike-{name}.txt"
+                 for name in ("gurung", "tamang", "thakali", "chepang", "newari", "sunwar", "sherpa")],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],
@@ -1785,6 +1796,19 @@ CORE_REVIEW_FILES["20270102-thalho-gadap"] = {
         "thalho-gadap-sample.json")],
     "tests": ["tests/test_gadap_2018.py"],
     "profiles": ["conversion/sindhi-books.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
+
+# Farmers' words from four volumes of the Baluchistan District Gazetteers, with the importer of the books above.
+CORE_REVIEW_FILES["20270102-balochistan-gazetteers"] = {
+    "importers": ["data/other/forms/raw_data/balochistan_gazetteers_1907/import_source.py",
+                  "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/balochistan_gazetteers_1907/{file}" for file in (
+        "balochistan-gazetteers-audit.jsonl", "words.tsv", "links.csv", "loans.csv", "balochistan-gazetteers-manifest.json",
+        "balochistan-gazetteers-sample.json")],
+    "tests": ["tests/test_gazetteers_1907.py"],
+    "profiles": ["conversion/gazetteers-indo-aryan.txt", "conversion/gazetteers-pashto.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
 }
 

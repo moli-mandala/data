@@ -228,7 +228,7 @@ for research that earns no money and forbid publishing the files again, so none 
 |---|---|---|---|
 | [36876](https://www.sil.org/resources/archives/36876) | Rai and Kuegler 1975, Danuwar Rai vocabulary | subject list in Devanagari with an English index, 1,959 entries | **installed** (2,805 rows, `20270101-rai-kuegler.csv`) |
 | [37224](https://www.sil.org/resources/archives/37224) | Gustafsson 1989, Adiwasi Oriya–Telugu–English dictionary | over 9,000 entries, 1,048 pp.; open scan at [archive.org](https://archive.org/details/dli.language.0087) without ten of the pages | **installed** (9,315 rows, `20270101-gustafsson-adiwasi.csv`) |
-| [8633](https://www.sil.org/resources/archives/8633) | Hale 1973, word lists of 13 languages of Nepal (*Clause, sentence, and discourse patterns* IV) | Nepali, Gurung, Tamang, Thakali, Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari, Chepang; open [scan](https://archive.org/details/micro_IA41153137_0731), part of it typed in [Lexibank](https://doi.org/10.5281/zenodo.13143140) from STEDT | **installed** (21,370 rows, `20270101-hale-1973.csv`) |
+| [8633](https://www.sil.org/resources/archives/8633) | Hale 1973, word lists of 13 languages of Nepal (*Clause, sentence, and discourse patterns* IV) | Nepali, Gurung, Tamang, Thakali, Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari, Chepang; open [scan](https://archive.org/details/micro_IA41153137_0731), part of it typed in [Lexibank](https://doi.org/10.5281/zenodo.13143140) from STEDT | **installed** (21,369 rows, `20270101-hale-1973.csv`) |
 | [81509](https://www.sil.org/resources/archives/81509) | McAlpine 2000, *India and Nepal Word Lists* | typed edition of Hale 1973, which Jambu has from a scan, and of Trail 1973, which Jambu lacks (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | file wanted |
 | [36955](https://www.sil.org/resources/archives/36955) | Kotapish and Kotapish 1975, Darai–English, English–Darai glossary | 152 pp. | file wanted |
 | [36872](https://www.sil.org/resources/archives/36872) | Glover, Glover and Gurung 1976, Gurung–Nepali–English glossary | 223 pp. | file wanted |
@@ -252,7 +252,9 @@ for research that earns no money and forbid publishing the files again, so none 
 Two more sources with word lists are not in SIL's archive but on archive.org: Keller's
 [survey of Ladakh](https://archive.org/details/ladakh-survey-report) of 1986 in eight Tibetic varieties,
 **installed** (1,329 rows, `20270102-keller-1986.csv`), and Hale and Pike 1970, [*Tone Systems of
-Tibeto-Burman Languages of Nepal* II](https://archive.org/details/micro_IA41153125_0127).
+Tibeto-Burman Languages of Nepal* II](https://archive.org/details/micro_IA41153125_0127), with shorter and
+earlier lists of seven of the languages of Hale 1973, **installed** (3,588 rows, `20270102-pike-1970.csv`; 2,691 more
+words stand with the same words of 1973).
 
 **Left out on purpose.** The vocabulary booklets of 1971–72 (Khaling 37051, Magar 36932, Kham 37021,
 Sunwar 37006, Newari 36999, Chepang 36902, Gurung 36953, Tamang 37008, Sherpa 36971, Jirel 36847,

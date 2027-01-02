@@ -7,7 +7,6 @@ The tables are those of the five other books in ../sindhi_books_2027/sindhi_book
 also Balochi words of this book and the Persian ones that other dictionaries name.
 """
 
-import csv
 import sys
 from pathlib import Path
 
@@ -15,7 +14,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "sindhi_books_2027"))
 
 import sindhi_books as books  # noqa: E402
-from sindh_sources import ROOT  # noqa: E402
 
 CALLED_BALOCHI = "The book calls it a Balochi word"  # the one kind of origin that the book itself gives
 VARIETIES = {
@@ -32,17 +30,6 @@ VARIETIES = {
 }
 
 
-def works() -> dict[str, str]:
-    """The published works behind the entries that are not Turner's, such as the Proto-Iranian ones."""
-    found = {}
-    for path in sorted((ROOT / "data/other/params").glob("*.csv")):
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            for line in csv.reader(stream):
-                # A row that cites wiktionary-piir[…] would count as a row of the Wiktionary importer.
-                found[line[0]] = ";".join(work for work in line[4].split(";") if "wiktionary-piir[" not in work)
-    return found
-
-
 def link_source(item: list[str], cited: dict[str, str]) -> str:
     """Who stands behind the links of a row, in the form that data/other/forms/README.md describes."""
     if item[9].endswith(CALLED_BALOCHI):
@@ -55,7 +42,7 @@ def link_source(item: list[str], cited: dict[str, str]) -> str:
 
 
 def main() -> list[list[str]]:
-    cited = works()
+    cited = books.works()
     return books.install(__doc__, HERE, stem="20270102-thalho-gadap", source="thalho2018", author="Thalho",
                          varieties=VARIETIES, scan="https://archive.org/details/san_0156", seed=2018,
                          link_source=lambda item: link_source(item, cited))
