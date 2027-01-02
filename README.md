@@ -2676,6 +2676,33 @@ Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
 [package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the
 [review](source_checklists/20261231-kittel-kannada-review.md).
 
+## Srinivasa Varma's Vaagri Boli dictionary, read again (2 January 2027)
+
+G. Srinivasa Varma's *Vaagri boli, an Indo-Aryan language* (Annamalai University, 1970) has a dictionary of the language
+of the Narikkuravar in Tamil Nadu: 2,441 numbered entries on pp. 172–269 (PDF pages 186–283 of the open scan in the
+Tamil Digital Library). Jambu had it since 2022 from an OCR that had read almost no dot below a letter and lost many
+length marks, beside 155 rows typed by hand. Claude Opus 5.6 has now read the image of every page.
+`raw_data/vaagri_dictionary.csv` keeps the reading in the letters of the book, with the comparison that an entry prints,
+and `raw_data/vaagri_links.csv` holds the origins. Corrections go into these two; `make ingest
+SOURCE=20220913-vaagri` makes the source file from them. See the
+[review](source_checklists/20220913-vaagri-review.md).
+
+`conversion/vaagri.txt` follows the sound chapter of the book (pp. 1–13): `:` is length, *R* a uvular trill (*ʀ*), *ɨ* a
+central vowel, and *J* only another shape of the book's *j*. *ʀ* and *h* often stand for an older *s*: *dēʀ* 'country'
+(*dēśá*), *hāp* 'snake' (*sarpá*). In 49 entries two words stand side by side and the second is another form of the
+first (key with `:v2`); entries 836 and 2116 print two different words. A plural is in the notes, and so is every
+misprint that the reading set right.
+
+1,576 entries have an origin. The book prints a number of Turner's in 444 entries and one of Burrow and Emeneau's first
+edition (DED) in 76. 70 of Turner's numbers are missing or lead to another article than the one meant (*ḍar* 'fear' has
+186 for 6186), so such a link names Claude's version as its source. A link that rests on the printed number alone has
+only `CDIAL[…]` or `dedr[entry …]`. 303 words are loans from a word that Jambu has, among them 110 from Persian or
+Arabic (Steingass), 107 from the Dravidian words of DEDR and 40 from Tamil words that only the *Tamil Lexicon* has. 170
+doubtful origins have the tag `uncertain`, and 865 entries have no origin.
+
+The older rows without a key keep their addresses through `data/other/form-respellings.csv`. 14 of them had the number
+of a neighbouring entry and lead to the right one now (`data/other/form_aliases/20270102-vaagri.csv`).
+
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 
 The corrected Yoshioka source has 4,886 rows from 3,233 entries/senses. Native

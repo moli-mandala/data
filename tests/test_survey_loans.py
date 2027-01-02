@@ -18,7 +18,8 @@ def survey_loans(mark=MARK):
 
 def test_survey_loans_are_borrowed_from_one_entry():
     rows = survey_loans()
-    assert len({row["Form_ID"] for row in rows}) == len(rows) >= 914  # two of 916 words stood twice in their list
+    # Two of 916 words stood twice in their list, and Vaagri Boli puja has its origin in the file of its source.
+    assert len({row["Form_ID"] for row in rows}) == len(rows) >= 913
     for row in rows:
         assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "accepted"), row
 
@@ -31,7 +32,7 @@ def test_reviewed_examples():
 
 def test_unsettled_survey_loans_stay_findable():
     rows = survey_loans(UNSETTLED)
-    assert len({row["Form_ID"] for row in rows}) == len(rows) == 51
+    assert len({row["Form_ID"] for row in rows}) == len(rows) == 50  # the 51st, Vaagri Boli patar, stands in its source file
     for row in rows:
         assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "uncertain"), row
     assert not {row["Form_ID"] for row in rows} & {row["Form_ID"] for row in survey_loans()}
