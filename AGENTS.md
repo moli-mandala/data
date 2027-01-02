@@ -112,6 +112,18 @@ sound, are research and run by hand. Until January 2027 two steps of `make all` 
 - `make clean-scratch` at the workspace root shows (and with `FORCE=1` deletes) task scratch under
   `tmp/`, `data/tmp/`, and stale `.dbwork` builds; `make prune-lfs` drops superseded LFS blobs.
 
+## What GitHub allows
+
+GitHub refuses files above 100 MB. It keeps every version of every file for good, also of a closed pull request, and
+asks for less than 5 GB in a repository. This one had 1.6 GB on 2027-01-02, half a GB of it from the last three days.
+- Of a new version of a text Git stores only the lines that differ, but it stores a compressed file whole. So write
+  an audit that is a `.gz` with `compresslevel=0`: its versions then take a sixth of the space, and readers see no
+  difference.
+- `cldf/forms.csv`, `cldf/edges.csv` and `data/form-identities.csv` are stored in pieces (`large_tables.py`). Put the
+  next table of `cldf/` that grows beyond 60 MB into `TABLES` there.
+- `tests/test_github_limits.py` checks both. Don't go back to Git LFS: it keeps every version whole, and the free plan
+  has 10 GB.
+
 ## Run incantations
 
 The repo env (`pyproject.toml`/`uv.lock`) carries everything the pipeline and both dictionary
@@ -119,7 +131,7 @@ parsers need, lxml included, so plain `uv run python …` works; `make` targets 
 paths:
 
 ```bash
-uv run python large_tables.py unpack   # after a clone or a pull: the two largest tables are stored packed
+uv run python large_tables.py unpack   # after a clone or a pull: the three largest tables are stored in pieces
 make all                      # parsers (only if stale) + every stage → cldf/
 make forms                    # parsers + make_cldf → attestations: the content-only build (no meanings, references or checks)
 make cdial | make dedr        # re-parse one dictionary (only when parse.py / helpers / the page snapshot changed)
@@ -163,10 +175,11 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   word that goes back to the entry. `Pos` orders compound members
   on `component` edges. A variant's rank-1 edge points at its **true target** (parent or
   sibling); the etymon is reached transitively — there is no separate Variant_Of pointer.
-- Nuristani/CDIAL editorial groupings use the existing rank-1 `reflex` slot with
-  `grouping:cdial` in the edge Note and `etymology-group` in Tags. They assert neither inheritance
-  nor borrowing. `nuristani_grouping.py`, called after curated assignments, keeps mapped PNur
-  reconstructions and attestations as siblings under CDIAL; obsolete blank PII nodes redirect.
+- A Nuristani word is never a `reflex` of an Indo-Aryan entry (Aryaman's decision, 2027-01-01). `nuristani_origins.py`,
+  called after curated assignments, puts the words that a source files under such an entry under
+  Proto-Indo-Iranian (inherited) or turns their link into `borrowed`. Settle a word in
+  `data/nuristani_origins.csv`, not in a sidecar; README.md describes the columns. Only an entry without a row
+  keeps its words, with `etymology-group` in Tags.
 - A Dravidian word is never a `reflex` of an Indo-Aryan entry. `dravidian_loans.py`, called after
   the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
   to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
@@ -261,9 +274,8 @@ The site is built from the tables in `cldf/`, not from the sources:
 2. Rebuild the tables. "Rebuild the tables" on GitHub (`.github/workflows/rebuild-tables.yml`, the
    button "Run workflow") runs `make all` and offers the result as a pull request that says what
    changed. The other way is `make all` in a checkout, but commit + push `cldf/` and
-   `data/form-identities.csv.gz` **only when the user asks.** Each rebuild that is pushed keeps its
-   large tables (0.3 GB for the two packed ones, with 2.4 million words) for good in the 10 GB of Git
-   LFS storage that GitHub's free plan includes.
+   `data/form-identities/` **only when the user asks.** Each rebuild that is pushed makes the
+   repository 50 to 70 MB larger for good.
 3. In the `jambu` repo, name the commit with the new tables in `data-version.json`. The site then
    builds its database from it; see "Which data is live" in that repo's README.
 
