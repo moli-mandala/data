@@ -2160,6 +2160,28 @@ Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the
 [source package](data/other/forms/raw_data/platts_urdu_1884/README.md) and the
 [review](source_checklists/20261231-platts-urdu-review.md).
 
+## Steingass's Persian dictionary (1 January 2027)
+
+`data/other/forms/20270101-steingass-persian.csv` has the whole of F. Steingass's *Comprehensive Persian-English
+Dictionary* (1892): 91,844 rows from 69,888 articles. It is here as the source of Persian and Arabic loans in the
+languages of South Asia, which mostly came through Persian. The text is the digital edition of the Digital South Asia
+Library, used with permission via the SARVA project. The Persian and the roman spelling of every headword were compared
+with each other, and all words with the machine-read text of four scans; 1,887 spellings and 706 places of the text are
+corrected in tables beside the importer. `Gloss` has a short meaning; the complete articles, with 21,529 phrases, are
+entry texts.
+
+All words are Persian rows (`Pers`), also the 38,021 that the book marks as Arabic; they have the tag `loan:Arabic`.
+24,255 rows name the words of this dictionary that they are formed from, 9,432 are other forms of another word, and 133
+are words that Arabic or Turkish took from Persian. The parts of compounds were looked up by rule and partly by
+reading (`Link_Source` `claude-opus-5-6`); about one compound in 75 may lead to a wrong word that is spelled alike.
+
+To give a loan its source, name the key of the row, `steingass1892:p0949:e012`, in `Borrowed_From_Key`, or its `f_` ID in
+an etymology sidecar.
+
+Rebuild with `make ingest SOURCE=20270101-steingass-persian`. See the
+[source package](data/other/forms/raw_data/steingass_persian_1892/README.md) and the
+[review](source_checklists/20270101-steingass-persian-review.md).
+
 ## Singh's *Panjabi Dictionary* (31 December 2026)
 
 `data/other/forms/20261231-singh-panjabi.csv` has the whole of Bhai Maya Singh's *The Panjabi

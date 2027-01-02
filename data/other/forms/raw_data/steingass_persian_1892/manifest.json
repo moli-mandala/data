@@ -1,0 +1,198 @@
+{
+  "source_id": "steingass1892",
+  "bibliography": "Steingass, Francis Joseph. 1892. A Comprehensive Persian-English Dictionary, Including the Arabic Words and Phrases to Be Met with in Persian Literature. London.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/steingass/",
+    "pages": 1539,
+    "articles": 69888,
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/steingass_query.py?page=<n>",
+    "copied": "2027-01-01",
+    "page_checksums": "pages.csv",
+    "articles_as_copied": "articles.jsonl.xz",
+    "articles_sha256": "b4bd80395da6ca7442acb463ba5ff19ce2983332860d3aa7499abbf49d379c10",
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "later impressions of the edition of 1892, which have the same pages",
+    "scans": [
+      "https://archive.org/details/a-comprehensive-persian-english-dictionary",
+      "https://archive.org/details/francis-joseph-steingass-a-comprehensive-persian-english-dictionary-including-th",
+      "https://archive.org/details/EkdF_persian-english-dictionary-f.-steingass",
+      "https://archive.org/details/vgss_a-comprehensive-persian-english-dictionary-including-arabic-words-by-f-stei"
+    ]
+  },
+  "scope": {
+    "included": "all 1,539 pages of the dictionary: every headword with its other spellings, and every further word inside an article",
+    "excluded": [
+      "preface",
+      "phrases of several words: they stay in the text of their article"
+    ]
+  },
+  "outputs": {
+    "forms": "data/other/forms/20270101-steingass-persian.csv",
+    "entry_texts": "data/other/entry_texts/20270101-steingass-persian.csv",
+    "audit": "data/other/forms/raw_data/steingass_persian_1892/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/steingass_persian_1892/sample.csv"
+  },
+  "counts": {
+    "articles": 69888,
+    "words": {
+      "headword": 69888,
+      "further word in Persian letters or of the same letters": 10344,
+      "word of the same spelling and another origin": 1121,
+      "word formed from the headword": 807
+    },
+    "rows": 91844,
+    "rows_by_kind": {
+      "word": 82160,
+      "other spelling": 7845,
+      "other word of the same article and meaning": 1298,
+      "other form that an article names": 541
+    },
+    "row_links": {
+      "marked as foreign": 30576,
+      "no origin given": 27448,
+      "compound of other words": 16935,
+      "another form of a word": 9432,
+      "formed from another word": 7320,
+      "borrowed from a word of the dictionary": 133
+    },
+    "links_worked_out_by_claude": 18991,
+    "marked_as_foreign": {
+      "Arabic": 38021,
+      "Turkish": 456,
+      "Greek": 298,
+      "Hindi": 166,
+      "French": 93,
+      "English": 42,
+      "Syriac": 39,
+      "Mongolian": 30,
+      "Latin": 14,
+      "Sanskrit": 13,
+      "Russian": 12,
+      "Italian": 5,
+      "German": 3,
+      "Portuguese": 1,
+      "Hebrew": 1,
+      "Spanish": 1
+    },
+    "phrases_in_the_article_texts": 21529,
+    "entry_texts": {
+      "definition": 15270,
+      "usage": 7492
+    },
+    "without_gloss": 7,
+    "repairs": {
+      "headwords": {
+        "Persian": 1001,
+        "roman": 886
+      },
+      "passages": 706,
+      "spellings that the book leaves out": 59
+    },
+    "decided_by_reading": {
+      "words that the book runs together in one article": 84,
+      "meanings": 95,
+      "which word a remark means, or the members of a compound": 1313,
+      "which of several like-spelled words is the usual member of a compound": 427
+    }
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "steingass-r1",
+      "size": 40,
+      "compared_with": "the digital text and the page images",
+      "material_errors": 1,
+      "classes": [
+        "misprints and typing slips that are English words themselves, such as 'month' for 'mouth': every English word was compared with two more machine-read scans, and 706 passages are corrected"
+      ]
+    },
+    {
+      "seed": "steingass-r2",
+      "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 4,
+      "classes": [
+        "compounds that led to a like-spelled word of another meaning, such as zard-chūl 'steel' to zard 'strangling': the 11,200 compounds whose parts have a look-alike were read (520 corrected)",
+        "forms with a double hyphen"
+      ]
+    },
+    {
+      "seed": "steingass-r3",
+      "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 1,
+      "classes": [
+        "compounds whose short or rare part is another spelling of the real word, or a word of its own: all 1,800 of them were read (430 corrected)"
+      ]
+    },
+    {
+      "seed": "steingass-r4",
+      "size": 40,
+      "compared_with": "the digital text",
+      "material_errors": 0,
+      "classes": []
+    }
+  ],
+  "samples_of_compounds": [
+    {
+      "size": 150,
+      "wrong": 5,
+      "then": "the compounds of the rounds above were read"
+    },
+    {
+      "size": 150,
+      "wrong": 2,
+      "then": "only the two were corrected, so about one compound in 75 may still lead to a wrong word"
+    }
+  ],
+  "seeded_sample": {
+    "seed": "steingass-r4",
+    "size": 40,
+    "unit_ids": [
+      "586/10",
+      "122/30",
+      "104/55",
+      "215/51",
+      "1408/9",
+      "947/25",
+      "752/17",
+      "1411/8",
+      "766/31",
+      "134/13",
+      "785/6",
+      "1166/14",
+      "192/48",
+      "944/37",
+      "294/55",
+      "885/18",
+      "766/50",
+      "1069/34",
+      "847/21",
+      "139/16",
+      "923/22",
+      "34/45",
+      "252/3",
+      "299/28",
+      "88/24",
+      "1371/30",
+      "1161/57",
+      "1311/5",
+      "906/28",
+      "755/26",
+      "231/30",
+      "1139/18",
+      "525/29",
+      "790/19",
+      "443/8",
+      "367/25",
+      "307/35",
+      "535/15",
+      "90/28",
+      "283/38"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

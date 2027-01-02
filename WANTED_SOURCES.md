@@ -230,16 +230,17 @@ Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These 
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Eighteen are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+Asia library. Twenty-two are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
 *Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
-Maniku's Dhivehi, McGregor's Hindi, Molesworth's Marathi, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit,
-Singh's Panjabi, the *Tamil Lexicon*, and Tulpule and Feldhaus's Old Marathi. The other 50 are below; one of them, Biswas's
-*Samsad Bengali–English Dictionary*, lacks only its appendices.
+Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's Odia, Raverty's
+Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil Lexicon*, and
+Tulpule and Feldhaus's Old Marathi. The other 46 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks
+only its appendices.
 
-**In progress** (1 January 2027): the text of six titles is saved and is being turned into entries, although the table
-still calls them wanted: Gundert (Malayalam), Praharaj (Odia), Mewaram (Sindhi), Platts (Urdu), Macdonell (Sanskrit, from
-Cologne) and Steingass (Persian). Saved too are Fallon (Hindustani), Brown (Telugu), Fabricius (Tamil), Collett and Mumtaz
-Ahmad (Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and Sharma (Manipuri).
+**In progress** (2 January 2027): the text of two titles is saved and is being turned into entries, although the table
+still calls them wanted: Gundert (Malayalam) and Macdonell (Sanskrit, from Cologne). Saved too are Fallon (Hindustani), Brown
+(Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad (Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and
+Sharma (Manipuri).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -280,17 +281,14 @@ title page says:
 | 2 | Newar | Jørgensen, Hans. 1936. *A Dictionary of the Classical Newārī*. [DSAL](https://dsal.uchicago.edu/dictionaries/jorgensen/) | none | [scan](https://archive.org/details/adictionaryofclassicalnewaribyhansjorgensen) | wanted |
 | 2 | Newar | Malla, Kamal P. 2000. *A Dictionary of Classical Newari*. [DSAL](https://dsal.uchicago.edu/dictionaries/malla/) | reserved | [scan](https://archive.org/details/ADictionaryOfClassicalNewariKamalP.Malla) | wanted |
 | 2 | Newar | Manandhar, Thakur Lal. 1986. *Newari–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/manandhar/) | reserved | none found | wanted |
-| 1 | Odia | Praharaj, G. C. 1931–1940. *Purnnachandra Ordia bhashakosha*. 7 vols. [DSAL](https://dsal.uchicago.edu/dictionaries/praharaj/) | CC BY-NC-ND | [scan](https://archive.org/details/Purnachandra.Odia.Bhashakosha.Complete) | wanted |
 | 2 | Panjabi | Bashir, Kanwal and Abbas Kazmi. 2012. *Punjabi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/bashir/) | CC BY-NC-ND | none found | wanted |
 | 3 | Panjabi | Salah-ud-Din, Iqbal. 2002. *Vaḍḍī Panjābī lughat*. [DSAL](https://dsal.uchicago.edu/dictionaries/salah-ud-din/) | reserved | none found | wanted |
 | 3 | Pashto | Heston, Wilma L. 2005. *A Digital Dictionary of Pashto: 1,000 Words*. [DSAL](https://dsal.uchicago.edu/dictionaries/heston/) | CC BY-NC-ND | none found | wanted |
 | 3 | Persian | Hayyim, Sulayman. 1934–1936. *New Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/hayyim/) | CC BY-NC-ND, also © | [1](https://archive.org/details/in.ernet.dli.2015.69152), [2](https://archive.org/details/in.ernet.dli.2015.544298) | wanted |
-| 2 | Persian | Steingass, Francis Joseph. 1892. *A Comprehensive Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/steingass/) | CC BY-NC-ND | [scan](https://archive.org/details/AComprehensivePersian-EnglishDictionary-FrancisJosephSteingass) | wanted |
 | 1 | Rajasthani | Lāḷasa, Sītārāma. 2013. *Rājasthānī sabada kosa*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/lalasa-2nd/) | reserved | none found | copied in September 2026 (131,508 articles); not installed, because 11 of 20 sampled entries were wrong |
 | 3 | Sanskrit | Apte, Vaman Shivaram. 1957–1959. *The Practical Sanskrit–English Dictionary*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/apte/) | reserved | none found | wanted |
 | 1 | Sanskrit | Macdonell, Arthur Anthony. 1929. *A Practical Sanskrit Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/macdonell/) | none | [scan](https://archive.org/details/in.ernet.dli.2015.101571) | wanted; use [Cologne's edition](https://www.sanskrit-lexicon.uni-koeln.de/scans/MDScan/2020/web/index.php), which is CC BY-NC-SA 3.0 |
 | 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | 2007 edition: [1](https://archive.org/details/san_0764), [2](https://archive.org/details/san_0765), [3](https://archive.org/details/san_0244), [4](https://archive.org/details/san_0178), [5](https://archive.org/details/san_0290) | wanted |
-| 1 | Sindhi | Mewaram, Parmanand. 1910. *A Sindhi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/mewaram/) | CC BY-NC-ND | [scan](https://archive.org/details/pyki_sindhi-english-dictionary-compiled-by-paramananda-mewarama-1910-hyderabad-the-si) | wanted |
 | 2 | Sylheti | Gwynn, Roger. 2016. *Londoni Sylheti Dictionary, Part I: Sylheti–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn-sylheti/) | reserved | none found | wanted |
 | 3 | Tamil | Subramanian, Pavoorchatram Rajagopal. 1992. *Kriyavin tarkalat Tamil akarati*. [DSAL](https://dsal.uchicago.edu/dictionaries/crea/) | reserved | none found | wanted |
 | 2 | Tamil | Fabricius, Johann Philipp. 1972. *Tamil and English Dictionary*. 4th ed. [DSAL](https://dsal.uchicago.edu/dictionaries/fabricius/) | none | none found | wanted |
@@ -300,7 +298,6 @@ title page says:
 | 3 | Tamil | Winslow, Miron. 1862. *A Comprehensive Tamil and English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/winslow/) | none | [scan](https://archive.org/details/winslow-a-comprehensive-tamil-and-english-dictionary) | wanted |
 | 2 | Telugu | Brown, Charles Philip. 1903. *A Telugu–English Dictionary*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/brown/) | CC BY-NC-ND | none found | wanted |
 | 2 | Urdu | Fallon, S. W. 1879. *A New Hindustani–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/fallon/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69123) | wanted |
-| 1 | Urdu | Platts, John T. 1884. *A Dictionary of Urdu, Classical Hindi, and English*. [DSAL](https://dsal.uchicago.edu/dictionaries/platts/) | CC BY-NC-ND | [scan](https://archive.org/details/platts-a-dictionary-of-urdu-classical-hindi-and-english-1884) | partly in: 12 loanwords |
 | 3 | Urdu | Qureshi, Bashir Ahmad. 1971. *Kitabistan's 20th Century Standard Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/qureshi/) | reserved | none found | wanted |
 | 2 | Urdu | Shakespear, John. 1834. *A Dictionary, Hindustani and English*. 3rd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/shakespear/) | CC BY-NC-ND | [1849 ed.](https://archive.org/details/dictionaryhindus00shak) | wanted |
 
