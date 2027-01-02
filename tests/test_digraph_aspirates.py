@@ -46,17 +46,17 @@ def routed_rows(stem: str, key: str):
 
 
 @pytest.mark.parametrize("profile, source, expected", [
-    # Tulpule: IAST aspirates, Marathi aspirated sonorants (म्ह न्ह ल्ह व्ह), vocalic ṛ
+    # Tulpule: IAST aspirates, Marathi aspirated sonorants (म्ह न्ह ल्ह व्ह ळ्ह), vocalic ṛ
     ("tulpule-old-marathi", "akhara", "akʰara"),
-    ("tulpule-old-marathi", "mhaṇaṇē", "mʰaṇaṇē"),
-    ("tulpule-old-marathi", "avalhāvō", "avalʰāvō"),
+    ("tulpule-old-marathi", "mhaṇaṇe", "mʰaṇaṇe"),
+    ("tulpule-old-marathi", "avalhāvo", "avalʰāvo"),
     ("tulpule-old-marathi", "gavhara", "gavʰara"),
     ("tulpule-old-marathi", "cinha", "cinʰa"),
     ("tulpule-old-marathi", "dṛṣṭa", "dr̩ṣṭa"),
     # ण्ह, ऱ्ह and anusvāra + h stay sequences, as CDIAL writes Marathi kaṇhe, kurhāḍ
-    ("tulpule-old-marathi", "kaṇhāṇē", "kaṇhāṇē"),
-    ("tulpule-old-marathi", "kuṟhāḍī", "kuṟhāḍī"),
-    ("tulpule-old-marathi", "siṁhāḍā", "siṁhāḍā"),
+    ("tulpule-old-marathi", "kaṇhāṇe", "kaṇhāṇe"),
+    ("tulpule-old-marathi", "kurhāḍī", "kurhāḍī"),
+    ("tulpule-old-marathi", "siṃhāḍā", "siṁhāḍā"),
     # SIL Bareli: h after voiceless stops, ɦ after voiced ones; the dental bridge may sit on h/ɦ
     ("sil-bareli-pauri", "dʒibɦ", "jībʰ"),
     ("sil-bareli-pauri", "mɑth̪ɑ", "mātʰā"),
@@ -104,7 +104,8 @@ def test_tulpule_every_digraph_is_a_devanagari_aspirate_or_murmured_sonorant():
     asp = {"kh": "ख", "gh": "घ", "ch": "छ", "jh": "झ", "ṭh": "ठ", "ḍh": "ढ", "th": "थ",
            "dh": "ध", "ph": "फ", "bh": "भ"}
     son = {"mh": "म्ह", "nh": "न्ह", "lh": "ल्ह", "vh": "व्ह", "ḷh": "ळ्ह"}
-    rows = list(routed_rows("20260810-tulpule-old-marathi", "tulpule1999"))
+    rows = [row for stem in ("20260810-tulpule-old-marathi", "20270101-tulpule-old-marathi-rest")
+            for row in routed_rows(stem, "tulpule1999")]
     assert {profile for _, profile in rows} == {"tulpule-old-marathi"}
     for row, _ in rows:
         form, native = unicodedata.normalize("NFC", row[2]), row[4]
@@ -115,6 +116,7 @@ def test_tulpule_every_digraph_is_a_devanagari_aspirate_or_murmured_sonorant():
 
 @pytest.mark.parametrize("stem, key", [
     ("20260810-tulpule-old-marathi", "tulpule1999"),
+    ("20270101-tulpule-old-marathi-rest", "tulpule1999"),
     ("20260828-sil-bareli-pauri", "varkey-vunnamatla2018bareli"),
     ("20230526-kannauji", "kannauji"),
     ("20260828-sil-jaunsari", "john2008jaunsari"),
