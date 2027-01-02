@@ -52,7 +52,8 @@ OTHER_DICTIONARIES = ("20220913-kholosi", "20260725-bashir-khowar", "20260912-ke
                       "20260914-sheth", "20261231-callewaert-bhakti", "20261231-sen-bengali",
                       "20261231-molesworth-marathi", "20261231-tamil-lexicon", "20261231-platts-urdu",
                       "20261231-platts-urdu-persoarabic", "20261231-mcgregor-hindi", "20261231-gwynn-telugu",
-                      "20261231-sircar-ieg", "20270101-steingass-persian")
+                      "20261231-sircar-ieg", "20270101-steingass-persian", "20270101-tulpule-old-marathi-rest",
+                      "20270102-macdonell-sanskrit")
 
 
 @pytest.fixture(scope="module")
@@ -663,12 +664,12 @@ def test_links_come_from_the_table():
             if row["Parameter_ID"] or row["Borrowed_From_Key"]}
     assert made == {name: line["Target"].removeprefix("id:") if OWN_SET.fullmatch(line["Target"]) else line["Target"]
                     for name, line in LINKS.items() if line["Target"]}
-    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (18927, 100)
+    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (20511, 97)
     for name, line in LINKS.items():
         assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
     assert MANIFEST["counts"]["rows_by_link"] == {
-        "formed from other rows": 49866, "other spelling or form of another row": 16710, "borrowed from a headword of CDIAL": 10242,
-        "none": 4722, "under an entry of DEDR": 6875, "borrowed from a source word of another dictionary": 1294,
+        "formed from other rows": 49904, "other spelling or form of another row": 16716, "borrowed from a headword of CDIAL": 10339,
+        "none": 3094, "under an entry of DEDR": 6887, "borrowed from a source word of another dictionary": 2769,
         "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 316,
         "borrowed from a word that CDIAL lacks": 196, "under a set of Jambu's own, or borrowed from one": 4}
 
@@ -700,7 +701,7 @@ def test_every_link_that_the_book_does_not_state_names_who_made_it():
             seen[rule[name]] += 1
         else:
             assert rule[name] not in ("formed from", "by hand"), name
-    assert seen == {"another work": 18923, "a set of Jambu's own": 4, "formed from": 4653, "by hand": 141}
+    assert seen == {"another work": 20507, "a set of Jambu's own": 4, "formed from": 4691, "by hand": 141}
 
 
 @pytest.mark.parametrize("name, form, source", [
@@ -797,7 +798,8 @@ def test_meanings_of_known_words(name, form, gloss):
     ("p1630:e6", "siḍubu", "Parameter_ID", "d2536"),                                  # small-pox, as Tulu śiḍubu, not 2758
     ("p683:e6", "jājama", "Borrowed_From_Key", "molesworth1857:p313:e1"),             # 'a floor-cloth', Marathi j̈āj̈am, as Kittel says
     ("p264:e21", "ūṭu", "Borrowed_From_Key", "id:1900"),                              # from Marathi uṭhṇẽ, which Turner has
-    ("p1538:e32", "śumbha", "Borrowed_From_Key", ""),                                 # a demon; Marathi has only the second meaning
+    ("p1538:e32", "śumbha", "Borrowed_From_Key", "macdonell:śumbha-1"),               # a demon; Marathi has only the second meaning
+    ("p408:e7", "kaliṅga", "Borrowed_From_Key", "id:2935"),                            # a country, and only then the shrike, 2936
     ("p1634:e24", "siluku", "Borrowed_From_Key", "molesworth1857:p791:e70"),          # 'balance in hand', not DEDR 2498 'fall into the hands of'
     ("p1416:e7", "rājisu", "Derivation_Parent_Keys", "kittel1968:p1416:e5"),          # 'to shine', of rājita, not of rāj 'king'
     ("p116:e14", "altu", "Parameter_ID", "d234"),                                     # the book prints no meaning; a form of al 'to be not so-and-so'
