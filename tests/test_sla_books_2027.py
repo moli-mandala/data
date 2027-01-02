@@ -27,11 +27,11 @@ RAW = FORMS / "raw_data"
 
 # Package -> (file, citation key, lines of words.tsv, installed rows, inherited words, loans).
 PACKAGES = {
-    "baloch_jatki_2003": ("20270101-baloch-jatki-2003", "baloch2003jatki", 1398, 1391, 679, 154),
-    "brohi_sibi_1992": ("20270101-brohi-sibi", "brohi1992sibi", 1479, 1477, 927, 253),
-    "junejo_lari_2008": ("20270101-junejo-lari", "junejo2008", 314, 314, 203, 36),
+    "baloch_jatki_2003": ("20270101-baloch-jatki-2003", "baloch2003jatki", 1398, 1391, 683, 153),
+    "brohi_sibi_1992": ("20270101-brohi-sibi", "brohi1992sibi", 1479, 1477, 935, 257),
+    "junejo_lari_2008": ("20270101-junejo-lari", "junejo2008", 314, 314, 207, 37),
     "brohi_balochistan_2012": ("20270101-brohi-balochistan", "brohi2012balochistan", 708, 708, 533, 137),
-    "thalho_coast_2014": ("20270101-thalho-coast", "thalho2014", 2428, 2417, 1044, 177),
+    "thalho_coast_2014": ("20270101-thalho-coast", "thalho2014", 2428, 2417, 1064, 180),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
 
@@ -190,8 +190,8 @@ def test_origins_are_entries_or_lenders():
                 if number.split("-")[0] not in turner:
                     beside_turner.add(number)
     assert set(lenders) == {
-        "Arabic", "Balochi", "English", "Gujarati", "Hindi", "Pashto", "Persian", "Portuguese", "Sanskrit", "Siraiki"}
-    assert beside_turner == {"e54"}  # an Indo-Aryan word that Turner lacks and Jambu has as an entry
+        "Arabic", "Balochi", "Brahui", "English", "Gujarati", "Hindi", "Pashto", "Persian", "Portuguese", "Sanskrit", "Siraiki"}
+    assert beside_turner == {"e41", "e54"}  # Indo-Aryan words that Turner lacks and Jambu has as entries
 
 
 def test_every_link_names_who_stands_behind_it():

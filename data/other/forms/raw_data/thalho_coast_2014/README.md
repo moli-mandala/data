@@ -43,7 +43,7 @@ Every page was compared with the scan after it was typed. That corrected about 1
 
 The profile is `sindhi-books`, shared by the five books. It writes ᶑ for *ɗ*, because ڏ is retroflex, and c, cʰ, ś, ź for *č, čʰ, š, ž*. *ŋ* stands for the letter ڱ only; نگ is *ng*.
 
-The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. 1,079 words have none yet, among them many names of fish, birds and parts of boats.
+The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. 1,056 words have none yet, among them many names of fish, birds and parts of boats.
 
 ```sh
 make ingest SOURCE=20270101-thalho-coast

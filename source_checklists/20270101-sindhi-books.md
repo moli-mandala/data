@@ -38,7 +38,7 @@ What was not typed at all is listed in each README. The largest pieces are Junej
 which `WANTED_SOURCES.md` keeps on its list, and 551 names of clans, villages, creeks and islands in Thalho's book.
 
 The rows carry notes (3,925), a native spelling (5,993), a dialect tag (4,186, of which 770 have more than one),
-second forms that hang on their word (312), and the tag `uncertain` (975).
+second forms that hang on their word (312), and the tag `uncertain` (1,011).
 
 ## How the rows were checked
 
@@ -58,6 +58,10 @@ second forms that hang on their word (312), and the tag `uncertain` (975).
   below it changed 67 rows. 28 went to another entry and 4 to another section, 26 became loans, and 3 open words got an
   origin. Thalho's words were set beside these four books and Mewaram while their origins were worked out, and all 1,221
   links were read once more at the end, each beside the word that shows it.
+- **Open words beside all of Jambu.** After a complete build every open word was compared with the 2.38 million words of
+  the tables: with words of the same spelling and a shared word of meaning, and with words that have the same consonants
+  and a shared word of meaning. That gave 43 open words an origin, such as *ōprō* 'stranger', *taɗō* 'mat' and *viɗar*
+  'cloud', turned a loan into an inherited word and moved another word to another section.
 - **Sounds that show a loan.** An old *l* between vowels is *r* in Sindhi, Kachchhi and Lasi, and an old *s* is *h*. All
   words that keep the *l* or the *s*, or a voiceless stop after a nasal, were read once more.
 - **Loans that Turner names.** Words that Turner himself takes as loans in Sindhi, Kachchhi or Lahnda are loans here too.
@@ -88,11 +92,11 @@ The books give no origins. All links were assigned here:
 
 | | Words |
 |---|---:|
-| Inherited, linked to an entry | 3,386 |
-| Loans | 757 |
+| Inherited, linked to an entry | 3,422 |
+| Loans | 764 |
 | Second forms, which take the origin of their main form | 312 |
 | Made from another word of the book | 68 |
-| Open | 1,784 |
+| Open | 1,741 |
 
 - **Evidence.** `links.csv` in each package names the word that shows the link, mostly Turner's own Sindhi, Kachchhi or
   Lahnda word. The 16th column of the source files names who stands behind a link: Turner's entry and `claude-opus-5-6`
@@ -104,11 +108,11 @@ The books give no origins. All links were assigned here:
   `grammar.md` in the package lists the changes that the links rest on.
 - **Loan or inherited.** The rule is the batch's too: where Turner lists the same word as inherited, it is inherited
   here, unless its form speaks for a loan.
-- **Lenders.** Arabic 301, Persian 261, Balochi 71, English 43, Hindi 30, Sanskrit 30, Gujarati 8, Siraiki 8, Portuguese 4,
-  Pashto 1. Arabic words that came through Persian are labelled Arabic.
-- **Source words.** 165 loans hang on the entry of their source word. The others have the tags and the reason, because
+- **Lenders.** Arabic 302, Persian 262, Balochi 70, English 43, Hindi 32, Sanskrit 32, Gujarati 8, Siraiki 8, Portuguese 4,
+  Brahui 2, Pashto 1. Arabic words that came through Persian are labelled Arabic.
+- **Source words.** 170 loans hang on the entry of their source word. The others have the tags and the reason, because
   Jambu has no entry of their source word.
-- **Uncertain** links have the tag `uncertain`; 975 rows have it, some of them for an uncertain reading.
+- **Uncertain** links have the tag `uncertain`; 1,011 rows have it, some of them for an uncertain reading.
 
 Choices that somebody else might make differently:
 
@@ -129,8 +133,8 @@ Choices that somebody else might make differently:
 
 ## Not resolved
 
-- **1,784 words without an origin.** 1,079 of them stand in Thalho's book, which has many names of fish, birds, grasses and
-  parts of boats, and 299 in Baloch's. Many are local words that no dictionary at hand has.
+- **1,741 words without an origin.** 1,056 of them stand in Thalho's book, which has many names of fish, birds, grasses and
+  parts of boats, and 296 in Baloch's. Many are local words that no dictionary at hand has.
 - **A misnumbered entry of Turner.** *ɗembū* 'wasp' stands under 5065 like the Panjabi, Khetrani and Sinhala words for
   'hornet' that Jambu has already. The entry is really 5565 *\*ḍēhmu*, which the digital text prints as 5065, so its words
   stand under 'mark of punctuation'. All of them should move together.
