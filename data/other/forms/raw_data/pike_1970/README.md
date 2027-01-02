@@ -7,9 +7,9 @@ of a contract of the US Office of Education with the Summer Institute of Linguis
 [Scan](https://archive.org/details/micro_IA41153125_0127)
 
 Pages 27 to 130 list words of seven languages for the same 1,007 English headings, in fourteen sections: a
-Swadesh list of 100 words, then body parts, animals, plants and so on. Before them stand three papers that
-compare Gurung, Tamang and Thakali (pp. 1–26). Jambu uses the lists as a source for research. The scan is not in
-this repository.
+Swadesh list of 100 words, then body parts, animals, plants and so on. Before them stand three papers of
+comparison, by Pittman, Jessie Glover and Warren Glover (pp. 1–26). Jambu uses the lists as a source for research.
+The scan is not in this repository.
 
 | List | Jambu's language and village | By | Words | In the book of 1973 too | Rows here |
 |---|---|---|---|---|---|
@@ -73,8 +73,8 @@ Some lists run one line off for a stretch. There the remark names the heading be
 `Form` keeps the spelling of the report. Each linguist has their own, and a table for each in `conversion/`
 (`pike-gurung.txt` and so on) turns it into Jambu's. They explain it in Part II, pp. 9–13 (Gurung, Tamang and
 Thakali), Part III, pp. 132–134 (Gurung), 164 (Tamang) and 292–294 (Thakali), and Part IV, pp. 128 (Chepang) and
-135–151 (Newari). No such key was found for Sherpa and Sunwar. The Sherpa signs answer to those of 1973, which are
-explained there.
+135–151 (Newari). For Sunwar, Part IV only names a separate phonemic summary (p. 293), which was not at hand, and
+for Sherpa no key was found. The Sherpa signs answer to those of 1973, which are explained there.
 
 | In the report | In Jambu |
 |---|---|
