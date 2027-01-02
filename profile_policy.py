@@ -225,6 +225,7 @@ SCHWA = {
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
     "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
+    "ramamurti-sora",  # Ramamurti 1938 writes ə beside a in Sora: əl-, al-
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
     "munda-living", "santali-living",  # Living Dictionaries: Gtaʔ, Hill Remo, Sora and Santali ə beside a
     "cfel-koda-api", "cfel-koda-print",  # Publisher IPA: Munda schwa retained as a distinct quality.
@@ -395,6 +396,16 @@ OVERRIDES["biddulph-nager"] = {"u": "a"}
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
+
+# In Burrows's Ho vocabulary á is the vowel of "father" and a that of "rural"; "this is the only
+# vowel that need be inflected" (1915: 6).
+OVERRIDES["burrows-ho"] = {"á": "ā"}
+# Tickell spells Ho by ear in the English way of 1840 (sukám 'leaf' is sakām, booroo 'mountain' būrū):
+# u is the vowel of "sun", and his accents mark long vowels.
+OVERRIDES["tickell-ho"] = {"á": "ā", "à": "ā", "é": "ē", "ó": "ō", "u": "a"}
+
+# Ramamurti's Sora dictionary prints both length marks on one vowel, muttaː-siˑː (1938: 254).
+OVERRIDES["ramamurti-sora"] = {"iˑː": "ī"}
 
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.

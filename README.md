@@ -210,8 +210,10 @@ through Persian, Arabic, Balochi or English, or are compounds.
 
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
-entries in `data/other/params/20261231-munda-loan-donors.csv`, and for Bhaduri's Mundari dictionary in
-`data/other/params/20261231-bhaduri-loan-donors.csv`, unless Jambu had them already.
+entries in `data/other/params/20261231-munda-loan-donors.csv`, and for the books of Bhaduri (Mundari),
+Burrows (Ho), Ramamurti (Sora) and Tickell (Ho) in `20261231-bhaduri-loan-donors.csv`,
+`20261231-burrows-loan-donors.csv`, `20270101-ramamurti-loan-donors.csv` and `20270101-tickell-loan-donors.csv`
+beside it, unless Jambu had them already. Telugu loans in Sora lead to the Telugu word.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -1476,10 +1478,23 @@ code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude r
 2,162 of its words are linked as borrowed, 1,523 of them to a word of Turner's. Bhaduri compares many
 words with Hindi, Bengali or Sanskrit without calling them loans, and again the links are Jambu's own.
 
+The Ho vocabulary in Burrows's *Ho Grammar* of 1915 (`burrows_ho_1915`) is the third book read in this way:
+1,904 rows from 1,860 entries on 35 pages. 324 of its words are linked as borrowed, 255 of them to a word of
+Turner's. Burrows marks no loans, so these links are Jambu's own too.
+
+Ramamurti's *Sora-English Dictionary* of 1938 (`ramamurti_sora_1938`) is the fourth: 12,378 Sora rows from its
+308 pages, and 431 words of Gutob, Gorum and Remo that the author's son had collected and the book compares.
+4,118 rows name the words that they are made of. 792 of the others stand under a Munda etymon, and 614 are
+linked as borrowed, 353 of them to a word of Turner's and 133 to a Telugu word.
+
+Tickell's *Vocabulary of the Ho language* of 1840 (`tickell_ho_1840`) is the fifth and the oldest: 1,119 rows from
+1,140 entries, in an English spelling that `conversion/tickell-ho.txt` turns into Jambu's. 373 of its words stand
+under a Munda etymon, and 117 are linked as borrowed, 107 of them to a word of Turner's.
+
 Apart from these loans, a word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 245 records are the very
-words that Rau 2019 cites from Peterson, the archive, Campbell and Bhaduri; they replace the excerpts that
-`data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 354 records are the very
+words that Rau 2019 cites from Peterson, the archive, Campbell, Bhaduri and Ramamurti; they replace the
+excerpts that `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
 The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
@@ -1492,10 +1507,11 @@ Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry
 `data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
 a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
 common. A word of a Kherwarian language may also match the word that a set cites from another one.
-Similar sound alone never links a word. 14,912 words have their etymon from this, and 232
-Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary that the program
-passed over were linked by hand to the same etyma, because the set's word differs more in spelling or
-meaning; the note of each names that word.
+Similar sound alone never links a word. 15,282 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary and 174 of Burrows's
+vocabulary that the program passed over were linked by hand to the same etyma, because the set's word
+differs more in spelling or meaning; the note of each names that word. In the books of Ramamurti and Tickell
+Claude read every match, so all their links name `claude-opus-5-6` as their source, after the set.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
 entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
@@ -1820,6 +1836,27 @@ it out. It is empty for a loan whose source word Jambu does not have, because th
 sections above came in without that column. 89 of their origins were added or corrected later; the rows of those that link
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
+
+### Five books in Sindhi on the speech of Sindh and Balochistan (1 January 2027)
+
+These books describe Jatki, the Sindhi of Sibi and ten neighbouring varieties, and the words of Sindh's coast, in
+Sindhi. They were added for the same comparison with Kholosi, 6,307 rows in all. Four were typed from page images and
+read twice; the thesis of 2012 is typed text. Words and meanings only, because the books are in copyright. The importers
+share `sindhi_books_2027/sindhi_books.py`.
+
+| Package | Source | Languages | Rows |
+|---|---|---|---:|
+| `thalho_coast_2014` | Thalho 2014, *Akhar Paṭī* | Sindhi of the coast, Jatki, Kachchhi | 2,417 |
+| `brohi_sibi_1992` | Brohi 1992, *Sibī jī Bolī* | Sindhi (Firaki, Jaghdali and others), Dhatki, Lasi, Kachchhi, Khetrani, Zadjali (the Jadgali of Makran) | 1,477 |
+| `baloch_jatki_2003` | Baloch and Mirjat 2003, *Jatkī Bolī* | Jatki of Sindh | 1,391 |
+| `brohi_balochistan_2012` | Brohi 2012, *Study of Sindhi Language and Literature in Balochistan* | the same six languages as the book of 1992, in twelve varieties side by side | 708 |
+| `junejo_lari_2008` | Junejo 2008, *Lāṛī aĩ Kachchhī* | Kachchhi, Sindhi (Lari, Utradi, Vicholi), Lasi, Dhatki | 314 |
+
+The books give no origins. `links.csv` in each package holds those assigned here, each with the word of Turner's
+*Comparative Dictionary* that shows it: 3,422 words are inherited, 764 are loans, mostly from Arabic, Persian and Balochi,
+and 1,741 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it.
+A correction belongs in `links.csv`, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
+forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
