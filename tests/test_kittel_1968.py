@@ -50,8 +50,10 @@ OWN_SET = re.compile(r"(id:)?j\d+")                       # the targets in links
 CLAUDE = "claude-opus-5-6"
 # They name source words that Turner lacks, such as Persian chādar 'sheet'
 OTHER_DICTIONARIES = ("20220913-kholosi", "20260725-bashir-khowar", "20260912-keed", "20260913-zoller-linguistic-data",
-                      "20261231-callewaert-bhakti", "20261231-sen-bengali", "20261231-molesworth-marathi",
-                      "20261231-tamil-lexicon", "20261231-platts-urdu", "20261231-platts-urdu-persoarabic")
+                      "20260914-sheth", "20261231-callewaert-bhakti", "20261231-sen-bengali",
+                      "20261231-molesworth-marathi", "20261231-tamil-lexicon", "20261231-platts-urdu",
+                      "20261231-platts-urdu-persoarabic", "20261231-mcgregor-hindi", "20261231-gwynn-telugu",
+                      "20261231-sircar-ieg", "20270101-steingass-persian")
 
 
 @pytest.fixture(scope="module")
@@ -291,6 +293,15 @@ def test_what_looks_alike_and_is_not_the_same_word():
     assert list(by_key(*articles, apart=[pair])) == ["e1", "e1:sub:1", "e2"]
 
 
+def test_an_entry_can_be_a_spelling_of_a_compound():
+    articles = ("ಕುಡು | *kuḍu.* bent. — ಕುಡುಗೋಲ್. a kind of sickle.", "ಕೋಲ್ | *kōl.* a stick.", "ಕುಡಲು | *kuḍalu.* (corruption of ಕುಡುಗೋಲ್). a kind of sickle.")
+    assert "Variant_Of_Key" not in by_key(*articles)["e3"]
+    sickle = {"Entry": "p1000:e3", "Word": "ಕುಡಲು", "Other": "p1000:e1:sub:1", "Other_Word": "ಕುಡುಗೋಲ್"}
+    assert by_key(*articles, anchors=[sickle])["e3"]["Variant_Of_Key"] == "e1:sub:1"
+    with pytest.raises(SystemExit, match="p1000:e1:sub:1 is not ಕೋಲ್"):
+        by_key(*articles, anchors=[sickle | {"Other_Word": "ಕೋಲ್"}])
+
+
 def test_a_spelling_with_an_entry_of_its_own_gets_no_second_row():
     # the entry says of itself that it is the same word, though it hangs elsewhere
     found = by_key("~ಗೋಧಿ | *gōdhi.* = ಗೋದಿ 1. wheat.", "~ಗೋಧೂಮ | *gōdhūma.* wheat.", "~ಗೋದಿ | *gōdi. 1.* Tbh. of ಗೋಧೂಮ. wheat.",
@@ -299,6 +310,20 @@ def test_a_spelling_with_an_entry_of_its_own_gets_no_second_row():
     # neither does a participle
     found = by_key("ಉಡು | *uḍu. 1.* to put on. P. ps. ಉಟ್ಟು 1, ಉಡಿದು.", "ಉಟ್ಟು | *uṭṭu. 1.* P. p. of ಉಡು 1.")
     assert [row["Form"] for row in found.values()] == ["uḍu", "uḍidu", "uṭṭu"] and found["e2"]["Variant_Of_Key"] == "e1"
+    # nor a plural whose entry says so, though that is no spelling of the singular and has an origin of its own
+    we = {"Entry": "p1000:e2", "Word": "ನಾವು", "Target": "d3647", "Evidence": "", "Rule": "DEDR"}
+    articles = ("ನಾನ್ | *nān. 1.* I. its plural is ನಾವು. see Bp. 3, 22.", "ನಾವು | *nāvu.* the plural of ನಾನ್ 1 (C.). we.")
+    assert list(by_key(*articles, links=[we])) == ["e1", "e2"]
+    assert list(by_key(articles[0], "ನಾವು | *nāvu.* a boat.")) == ["e1", "e1:inflection:1", "e2"]
+
+
+def test_a_form_takes_no_meaning_from_the_equation_of_another_word():
+    """ಕಾವ is a participle of ಕಾ "to guard". The book says "= ಕಾಬ" of another ಕಾವ, which is one of ಕಾಣ್ "to see"."""
+    articles = ("ಕಾ | *kā. 1.* to guard.", "ಕಾಬ | *kāba.* seeing.", "ಕಾವ | *kāva.* = ಕಾಬ. relative participle present and future of ಕಾ 1, q. v.")
+    assert by_key(*articles)["e3"]["Gloss"] == "seeing"
+    pair = {"Entry": "p1000:e3", "Word": "ಕಾವ", "Other": "p1000:e2", "Other_Word": "ಕಾಬ"}
+    guarding = by_key(*articles, apart=[pair])["e3"]
+    assert "Gloss" not in guarding and guarding["Variant_Of_Key"] == "e1" and "participle" in guarding["Tags"]
 
 
 @pytest.mark.parametrize("compound, member, others", [
@@ -489,10 +514,10 @@ def test_the_installed_files_are_what_the_importer_builds(built):
 
 def test_counts():
     counts = MANIFEST["counts"]
-    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90227, 90227, 90227)
+    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90225, 90225, 90225)
     assert counts["entries_by_type"] == {"loan": 44939, "native": 18500} and counts["entries_added_in_the_revised_edition"] == 1262
     assert counts["rows_by_kind"] == {
-        "entry": 63419, "compound": 23751, "other spelling": 1853, "inflected form": 945, "form with a meaning of its own": 259}
+        "entry": 63419, "compound": 23751, "other spelling": 1853, "inflected form": 943, "form with a meaning of its own": 259}
     # no entry of the book is lost: the twenty without a row are letters, and remarks on how syllables are spelled
     entries = [line for line in AUDIT if line["Kind"] == "entry"]
     assert len({line["Entry"] for line in entries}) == 63439
@@ -603,7 +628,7 @@ def test_targets_exist():
     numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
     params = ("20260901-nihali-provisional", "20260910-shinaic-donors", "20260911-mewari-donors", "20261231-bhaduri-loan-donors",
               "20261231-dravidian-loan-donors", "20261231-munda-loan-donors", "20261231-odia-tribal-loan-donors",
-              "20270101-adivasi-odia-loan-donors", "20270101-telugu-loan-donors", "extensions_ia")
+              "20270101-adivasi-odia-loan-donors", "20270101-burushaski-loan-donors", "20270101-telugu-loan-donors", "extensions_ia")
     fields = ["ID", "Language_ID", "Form", "Gloss", "Source"]
     own = {line["ID"]: line["Source"] for line in read(ROOT / "data/other/params/20270101-kannada-loan-donors.csv", fields)}
     own_sets = {line["ID"] for path in (ROOT / "data/cognate-sets").glob("*.csv") if not path.name.endswith("-words.csv")
@@ -638,14 +663,14 @@ def test_links_come_from_the_table():
             if row["Parameter_ID"] or row["Borrowed_From_Key"]}
     assert made == {name: line["Target"].removeprefix("id:") if OWN_SET.fullmatch(line["Target"]) else line["Target"]
                     for name, line in LINKS.items() if line["Target"]}
-    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (18759, 102)
+    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (18927, 100)
     for name, line in LINKS.items():
         assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
     assert MANIFEST["counts"]["rows_by_link"] == {
-        "formed from other rows": 49840, "other spelling or form of another row": 16715, "borrowed from a headword of CDIAL": 10147,
-        "none": 4913, "under an entry of DEDR": 6841, "borrowed from a source word of another dictionary": 1258,
-        "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 314,
-        "borrowed from a word that CDIAL lacks": 195, "under a set of Jambu's own, or borrowed from one": 4}
+        "formed from other rows": 49866, "other spelling or form of another row": 16710, "borrowed from a headword of CDIAL": 10242,
+        "none": 4722, "under an entry of DEDR": 6875, "borrowed from a source word of another dictionary": 1294,
+        "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 316,
+        "borrowed from a word that CDIAL lacks": 196, "under a set of Jambu's own, or borrowed from one": 4}
 
 
 def test_every_link_that_the_book_does_not_state_names_who_made_it():
@@ -675,7 +700,7 @@ def test_every_link_that_the_book_does_not_state_names_who_made_it():
             seen[rule[name]] += 1
         else:
             assert rule[name] not in ("formed from", "by hand"), name
-    assert seen == {"another work": 18755, "a set of Jambu's own": 4, "formed from": 4628, "by hand": 140}
+    assert seen == {"another work": 18923, "a set of Jambu's own": 4, "formed from": 4653, "by hand": 141}
 
 
 @pytest.mark.parametrize("name, form, source", [
@@ -737,6 +762,10 @@ def test_what_the_words_are_made_of():
     ("p28:e30", "aṭōpu", "control, power"),                                           # the article repeats its headword before the meaning
     ("p1226:e24", "bondi", "(1) the body; (2) a bundle of coir or other rope"),       # the digital text lacks the full stop before "2"
     ("p1628:e11", "siṅgāḍi", "a bow"),                                                # the book misprints "a blow"
+    ("p1145:e24", "baramā", "a kind of auger, etc."),                                 # "a kind of anger", Persian barma 'an auger'
+    ("p622:e32", "caccariga", "a zealously active man"),                              # "jealously"
+    ("p1058:e8", "puligil", "the Indian beech"),                                      # "leech", the tree Pongamia glabra
+    ("p440:e18", "kāva", ""),                                                         # of kā 'to guard', not as kāba of kāṇ 'to see'
 ])
 def test_meanings_of_known_words(name, form, gloss):
     """Entries that once had no meaning, or a wrong part of one: most of them only name another word."""
@@ -777,6 +806,12 @@ def test_meanings_of_known_words(name, form, gloss):
     ("p802:e4", "toḷeyuvike", "Derivation_Parent_Keys", "kittel1968:p802:e1"),         # 'washing', of toḷe 'to wash'
     ("p1733:e22", "hiḍalu", "Derivation_Parent_Keys", "kittel1968:p1734:e2"),          # 'a broom', of hiḍi 'a handle; a broom'
     ("p1734:e26", "hiḍlu", "Variant_Of_Key", "kittel1968:p1733:e22"),
+    ("p461:e22", "kuḍalu", "Variant_Of_Key", "kittel1968:p463:e1:sub:3"),             # 'a kind of sickle', a spelling of the compound kuḍugōl
+    ("p1712:e56", "harisu", "Variant_Of_Key", "kittel1968:p1006:e33"),                # 'to make run', parisu, and not arisu 'to have cut off'
+    ("p1458:e18", "varṇasara", "Derivation_Parent_Keys", "kittel1968:p1458:e1|kittel1968:p1595:e14"),     # sara 'a string', not 'going'
+    ("p1143:e25", "bayrige", "Borrowed_From_Key", "steingass1892:p0179:e015"),        # 'a drill', Persian barma, as baramā beside it
+    ("p305:e11", "ēraṇiga", "Borrowed_From_Key", "sheth1923:p951:e11:s1:v1"),         # 'a goldsmith', Prakrit hēraṇṇia
+    ("p391:e4", "kayās", "Borrowed_From_Key", "mcgregor:p170:e21"),                   # 'a guess', Hindi qayās, which Platts lacks
 ])
 def test_links_of_known_words(name, form, field, target):
     assert BY_KEY[name]["Form"] == form and BY_KEY[name][field] == target
@@ -784,7 +819,7 @@ def test_links_of_known_words(name, form, field, target):
 
 def test_words_that_came_through_a_living_language_are_no_loans_from_sanskrit():
     came_through = re.compile(
-        r"((Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Syriac|Turkish|Portuguese|English|Latin|Tamil)\b")
+        r"((Old )?Marathi|Hindi|Hindustani|Panjabi|Assamese|Prakrit|Persian|Arabic|Syriac|Turkish|Portuguese|English|Latin|Tamil|Telugu)\b")
     checked = Counter()
     for name, line in LINKS.items():
         row, living = BY_KEY[name], bool(came_through.match(line["Evidence"]))
@@ -794,6 +829,7 @@ def test_words_that_came_through_a_living_language_are_no_loans_from_sanskrit():
         assert living or not line["Rule"].startswith("through the Marathi or Hindustani word"), name
     assert checked[True] > 1000 and checked[False] > 7000
     assert "loan:Sanskrit" not in BY_KEY["p423:e41"]["Tags"]                          # kāgada 'paper', Hindi kāgad
+    assert "loan:Sanskrit" not in BY_KEY["p647:e34"]["Tags"]                          # cintāka 'a necklace', Telugu cintāku 'tamarind leaf'
 
 
 def test_loans_are_marked_as_loans():
