@@ -122,11 +122,15 @@ def test_compiled_generic_derivatives_are_flattened_and_explicit_morphemes_are_n
     assert len(explicit) == 8
     assert all("derived" in row["Tags"].split() for row in section_rows)
     assert all("CDIAL section:" in row["Etymology"] for row in generic)
-    parent_languages = [
+    with open("cldf/languages.csv", newline="", encoding="utf-8") as handle:
+        nuristani = {row["ID"] for row in csv.DictReader(handle) if row["Clade"] == "Nuristani"}
+    # An inherited Nuristani word stands under its Proto-Indo-Iranian form, not Turner's entry.
+    parent_languages = {
         by_id[rank1[row["ID"]]["Parent_ID"]]["Language_ID"]
         for row in generic
-    ]
-    assert set(parent_languages) == {"Indo-Aryan"}
+        if row["Language_ID"] not in nuristani
+    }
+    assert parent_languages == {"Indo-Aryan"}
 
     branch_ids = {rank1[row["ID"]]["Parent_ID"] for row in explicit}
     assert len(branch_ids) == 2
