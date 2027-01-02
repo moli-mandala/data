@@ -1,0 +1,24 @@
+file: 20270101-radhakrishna-vpk-arts.csv
+defaults:
+  transcription:
+    profile: house
+  identity:
+    legacy_ids: stem
+    append_order: 164
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+    - - data/other/forms/raw_data/vpk_arts_1997/import_source.py
+      - --install
+    note: >-
+      Offline: builds the source file, the audit, the manifest and the sample from the reviewed
+      tables in the package.
+sources:
+  VPK15-Telugu:
+    identity:
+      # rows linked to a DEDR, DBIA or CDIAL entry keep their own <stem>-<row> address too
+      legacy_ids: file-order
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: true
+      etymology_provenance: mixed

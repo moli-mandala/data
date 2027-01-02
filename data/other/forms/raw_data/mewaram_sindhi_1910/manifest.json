@@ -1,0 +1,189 @@
+{
+  "source_id": "mewaram1910",
+  "bibliography": "Mewaram, Parmanand. 1910. A Sindhi–English Dictionary. Hyderabad, Sind: The Sind Juvenile Co-operative Society.",
+  "source": {
+    "name": "Digital Dictionaries of South Asia (DSAL), University of Chicago",
+    "url": "https://dsal.uchicago.edu/dictionaries/mewaram/",
+    "page_url": "https://dsal.uchicago.edu/cgi-bin/app/mewaram_query.py?page=<n>",
+    "pages": 688,
+    "copied": "2026-12-31",
+    "archive": "pages.tar.xz",
+    "archive_sha256": "96592824b4eea2a17c6d21183366fa465966f4dd43edfd3cc4b7e05381680fc7",
+    "redistributed": false,
+    "permission": "used with permission via the SARVA project"
+  },
+  "print": {
+    "checked_against": "the first edition, Hyderabad (Sind) 1910",
+    "scan": "https://archive.org/details/pyki_sindhi-english-dictionary-compiled-by-paramananda-mewarama-1910-hyderabad-the-si"
+  },
+  "scope": {
+    "included": "all 17,139 headwords of the dictionary and its Addenda (DSAL pages 1-688)",
+    "excluded": [
+      "title page, preface and abbreviations",
+      "words and phrases for which the book gives no meaning: audit only"
+    ]
+  },
+  "tables_made_by_hand": {
+    "corrections.csv": 5446,
+    "decisions.csv": 1225,
+    "vowels.csv": 10769,
+    "links.csv": 1144,
+    "loans.csv": 164
+  },
+  "links_made_with": {
+    "turner-words.csv": "9fd65f57cfbe64c0e9d735172a813cb75147bec8459c9704eec9fe9881385c3e",
+    "turner-entries.csv": "0ef1e7c50fe6c90204312c342388cb232b4ccab949676f052300b59e7e919279"
+  },
+  "outputs": {
+    "forms": "data/other/forms/20261231-mewaram-sindhi.csv",
+    "entry_texts": "data/other/entry_texts/20261231-mewaram-sindhi.csv",
+    "etymologies": "data/other/forms/etymologies/20261231-mewaram-sindhi.csv",
+    "citations": "data/other/forms/raw_data/mewaram_sindhi_1910/citations.csv",
+    "audit": "data/other/forms/raw_data/mewaram_sindhi_1910/audit.jsonl.gz",
+    "sample": "data/other/forms/raw_data/mewaram_sindhi_1910/sample.csv"
+  },
+  "counts": {
+    "articles": 17139,
+    "article_status": {
+      "rows": 17059,
+      "no row": 44,
+      "phrases only": 24,
+      "continues another article": 12
+    },
+    "corrections": 5446,
+    "rows": 30796,
+    "row_links": {
+      "no link": 12672,
+      "derived from another word": 8753,
+      "variant of another row": 4597,
+      "under a CDIAL entry": 4545,
+      "linked in the etymology sidecar": 162,
+      "borrowed from a CDIAL headword": 40,
+      "compound of other words": 27
+    },
+    "sidecar_links": 223,
+    "links_made_by": {
+      "the book itself": 12790,
+      "CDIAL": 3467,
+      "CDIAL;claude-opus-5-6": 1341,
+      "claude-opus-5-6": 587
+    },
+    "loans": 171,
+    "uncertain": 2822,
+    "vowels_supplied": {
+      "model": 4269,
+      "read": 2298,
+      "article": 1268,
+      "Turner": 360,
+      "elsewhere": 339,
+      "elsewhere, same meaning": 84,
+      "function word": 82
+    },
+    "entry_texts": {
+      "usage": 1475,
+      "cross-reference": 412,
+      "comparison": 81
+    },
+    "phrases": 1877,
+    "words_without_a_meaning": 20,
+    "words_printed_twice": 851
+  },
+  "seeded_sample_history": [
+    {
+      "seed": "mewaram1910-review-1",
+      "size": 20,
+      "material_errors": 2,
+      "classes": [
+        "a word typed wrongly by DSAL"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-2",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a reference that led to the wrong word"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-3",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a word typed wrongly by DSAL"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-4",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "a link to the wrong one of two CDIAL entries"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-5",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    },
+    {
+      "seed": "mewaram1910-review-6",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "two words typed without the space between them"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-7",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "the end of a neighbouring entry typed into this one"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-8",
+      "size": 20,
+      "material_errors": 1,
+      "classes": [
+        "words made from the second of two homonyms under the origin of the first"
+      ]
+    },
+    {
+      "seed": "mewaram1910-review-9",
+      "size": 20,
+      "material_errors": 0,
+      "classes": []
+    }
+  ],
+  "seeded_sample": {
+    "seed": "mewaram1910-review-9",
+    "size": 20,
+    "unit_ids": [
+      "275.1",
+      "518.7",
+      "92.11",
+      "486.23",
+      "36.19",
+      "81.5",
+      "233.20",
+      "252.14",
+      "188.2",
+      "680.6",
+      "180.24",
+      "320.11",
+      "29.17",
+      "73.11",
+      "436.26",
+      "115.6",
+      "312.21",
+      "552.11",
+      "679.11",
+      "50.6"
+    ],
+    "material_errors": 0,
+    "unreviewed": 0
+  }
+}

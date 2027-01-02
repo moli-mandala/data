@@ -9,12 +9,12 @@ from collections import defaultdict
 import labels
 import render
 import spelling
-from book import KEY, Book, Node, Word, alike, clean, plain_form, relations
+from book import CLAUDE, KEY, Book, Node, Word, alike, clean, plain_form, relations
 from parse import B0, B1, BOLD, I0, I1, unshow
 
 FORM_FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-    "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags",
+    "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source",
 ]
 TEXT_FIELDS = ["Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source"]
 USAGE = 20                                                          # position of usage texts on an entry page
@@ -41,8 +41,8 @@ def unnumbered(text: str) -> str:
 
 
 class Rows:
-    def __init__(self, book: Book, linker=None, loans: dict | None = None):
-        self.book, self.linker, self.loans = book, linker, loans or {}
+    def __init__(self, book: Book, linker=None, loans: dict | None = None, compounds: dict | None = None):
+        self.book, self.linker, self.loans, self.compounds = book, linker, loans or {}, compounds or {}
         self.forms: list[dict] = []
         self.texts: list[dict] = []
         self.taken: dict[tuple[str, str], dict] = {}               # (main key, plain form) → row
@@ -284,8 +284,9 @@ class Rows:
             self._inside(word)
         if self.linker:
             self._links()
-            if left := {place: found for place, found in self.loans.items() if found}:
-                raise SystemExit(f"loans.csv names words that are not entries: {left}")
+            for name, listed in (("loans.csv or donors.csv", self.loans), ("compounds.csv", self.compounds)):
+                if left := {place: found for place, found in listed.items() if found}:
+                    raise SystemExit(f"{name} names words that are not entries: {left}")
         self._once()
 
     def _once(self) -> None:
@@ -316,23 +317,46 @@ class Rows:
             row, fixed = rows[word.key], self.book.decision(word, "parent")
             forms = [spelling.house(rows[key]["Form"]) for key in word.keys if ":inflection:" not in key]
             word.link = self.linker.link(forms, row["Gloss"]) if fixed is None else self.linker.decided(fixed, forms, row["Gloss"])
-            if len(word.link.parents) == 1:                         # the build gives rows with more than one parent their ID
+            if lender := self.book.decision(word, "lender"):        # the entry has the word, but Telugu did not inherit it
+                word.link.lender = self.linker.lender(lender)
+            elif len(word.link.parents) == 1:                       # the build gives rows with more than one parent their ID
                 row["Parameter_ID"] = word.link.parents[0]
             if loan := self._loan(word, row):
-                word.loan = loan
+                word.loan, row["Parameter_ID"] = loan, ""
                 if loan.plain:                                      # everything else goes to the sidecar
-                    row["Borrowed_From_Key"] = f"id:{loan.numbers[0]}"
+                    row["Borrowed_From_Key"] = loan.key
             if word.link.parents or loan:
                 if self.book.decision(word, "from"):
                     raise SystemExit(f"editorial.csv: {row['Form']} on {word.place} has an origin of its own")
                 row["Derivation_Parent_Keys"] = ""
+                cited = loan.cited[0] if row["Borrowed_From_Key"] else self.linker.cited(word.link.parents[0]) if row["Parameter_ID"] else ""
+                row["Link_Source"] = cited and f"{cited};{CLAUDE}"
+            if parts := self._parts(word):
+                if word.link.parents or loan or row["Derivation_Parent_Keys"]:
+                    raise SystemExit(f"compounds.csv: {row['Form']} on {word.place} has an origin of its own")
+                word.parts = parts
+                row["Derivation_Parent_Keys"], row["Link_Source"] = "|".join(dict.fromkeys(part.key for part in parts)), CLAUDE
+
+    def _parts(self, word: Word) -> list[Word]:
+        """The words that compounds.csv names for an entry: {cintapaNDu} 'tamarind' is made of {cinta} and {paNDu}."""
+        named, found = self.compounds.get(word.place, {}), []
+        form = next((form for form in named if form in self.spelled[word.key]), None)
+        for spelled, place in named.pop(form) if form else []:
+            part = next((one for one in self.book.by_place[place].family if spelled in self.spelled[one.key]), word)
+            if part is word:
+                raise SystemExit(f"compounds.csv: {form} on {word.place} is not made of {spelled} on {place}")
+            found.append(part)
+        return found
 
     def _loan(self, word: Word, row: dict):
-        """The Sanskrit word that loans.csv names for an entry without a Dravidian one, by one of its spellings."""
+        """The foreign word that loans.csv or donors.csv names for an entry, by one of its spellings.
+
+        An entry with a Dravidian origin can have it for another of its meanings only: vāsam 'house' and 'rafter'.
+        """
         named = self.loans.get(word.place, [])
         loan = next((loan for loan in named if loan.form in self.spelled[word.key]), None)
-        if loan and word.link.parents:
-            raise SystemExit(f"loans.csv: {loan.form} on {word.place} is {row['Form']} {word.link.parents}")
+        if loan and word.link.parents and not all(loan.senses):
+            raise SystemExit(f"{loan.form} on {word.place} is a loan and {row['Form']} {word.link.parents}")
         if loan:
             named.remove(loan)
         return loan
@@ -347,7 +371,9 @@ class Rows:
                 Tags=tags if main else [*tags, "alternate"])
             self.taken.setdefault((word.key, plain_form(form)), row)
         word.status = "entry"
-        self.forms[-len(word.forms)]["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(target.key for target in self.parents(word)))
+        row = self.forms[-len(word.forms)]
+        row["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(target.key for target in self.parents(word)))
+        row["Link_Source"] = CLAUDE if self.book.decision(word, "from") else ""            # empty where Gwynn names the word himself
         if not word.first:                                          # the others of a heading have no examples
             self._usage(word)
 
@@ -387,6 +413,7 @@ class Rows:
             row = self.add(
                 word, word.key if not count else f"{word.key}:variant:{count}", form, native, Gloss=meaning, Notes="; ".join(notes) if not count else "",
                 Etymology=self.etymology(word) if not count else "", Variant_Of_Key=main.key,
+                Link_Source=CLAUDE if self.book.decision(word, "variant_of") else "",
                 Tags=[*named, *extra] if kind == "inflection" else [*named, "alternate"])
             self.taken.setdefault((main.key, plain_form(form)), row)
         word.status = kind

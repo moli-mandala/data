@@ -38,7 +38,7 @@ entry.
 | `rows.py` | rows, longer texts, sidecar and audit |
 | `text-corrections.csv`, `headword-corrections.csv`, `spelling.csv`, `latin.csv` | by hand: corrections, see below |
 | `reference-readings.csv`, `homographs.csv`, `spelling-pairs.csv`, `phrase-words.csv`, `compound-readings.csv`, `later-senses.csv` | by hand: 897 decisions on single entries, each with its reason |
-| `link-decisions.csv` | by hand: 1,877 links accepted or refused, each with its reason |
+| `link-decisions.csv` | by hand: 1,879 links accepted or refused, each with its reason |
 | `links.csv` | the link of every word that CDIAL has something for, its basis and the candidates left out |
 | `audit.csv.xz` | every headword, compound, phrase and proverb, and what became of it |
 | `sample-review.csv`, `manifest.json` | the entries compared with the printed page; counts and checksums |
@@ -93,12 +93,12 @@ explanation.
 
 | basis | words |
 |---|---:|
-| decided by reading: CDIAL prints the word and gives its meaning in other words | 784 |
+| decided by reading: CDIAL prints the word and gives its meaning in other words | 785 |
 | decided by reading: the book derives the word from this Sanskrit word | 332 |
 | decided by reading: Turner marks the word as a loan, or perhaps a loan | 148 |
 | decided by reading: other reasons | 38 |
 | CDIAL prints the same Panjabi (Lahnda, Multani, Pothohari, Kangri) word with a like meaning | 5,410 |
-| the same, for a spelling that differs in length, nasal vowel, ṇ and n, or b and v | 785 |
+| the same, for a spelling that differs in length, nasal vowel, ṇ and n, or b and v | 784 |
 | the same, where several CDIAL entries fit: by the first meaning | 101 |
 | **linked** | **7,598** |
 | decided by reading: CDIAL's words of this spelling are other words | 575 |
@@ -114,14 +114,14 @@ entries.
 
 | link of the row | rows |
 |---|---:|
-| under a CDIAL entry (`Parameter_ID`) | 5,807 |
+| under a CDIAL entry (`Parameter_ID`) | 5,806 |
 | borrowed from a CDIAL headword (`Borrowed_From_Key`) | 238 |
-| in the etymology sidecar | 330 |
-| variant of another row (`Variant_Of_Key`) | 7,798 |
+| in the etymology sidecar | 331 |
+| variant of another row (`Variant_Of_Key`) | 7,797 |
 | formed from another row (`Derivation_Parent_Keys`) | 5,575 |
-| none from the importer | 16,336 |
+| none from the importer | 16,337 |
 
-The sidecar `data/other/forms/etymologies/20261231-singh-panjabi.csv` begins with 514 links that the source
+The sidecar `data/other/forms/etymologies/20261231-singh-panjabi.csv` begins with 516 links that the source
 file cannot express: a word that CDIAL lists under several entries, a loan from a word of a modern
 language, and a loan from a numbered section of an entry. Its IDs follow from the order of the rows, so run
 the importer again after any change to the rows.
@@ -129,15 +129,15 @@ the importer again after any change to the rows.
 ### Words that CDIAL does not print
 
 The importer links a word only if CDIAL prints it as a Panjabi, Lahnda or Kangri word. The others were
-compared with all entries of CDIAL and with each other afterwards. That gave 5,249 of them an origin: 5,352
+compared with all entries of CDIAL and with each other afterwards. That gave 5,253 of them an origin: 5,356
 links, which stand after the importer's own in the sidecar, each with its reason in `Notes`. The importer
 keeps them when it runs again.
 
 | kind | links | |
 |---|---:|---|
-| `derived` | 2,577 | formed from another word of this book (2,014) or from a word of CDIAL (563) |
-| `reflex` | 1,748 | inherited |
-| `borrowed` | 824 | a loan, mostly from Sanskrit; 62 from Hindi |
+| `derived` | 2,578 | formed from another word of this book (2,015) or from a word of CDIAL (563) |
+| `reflex` | 1,749 | inherited |
+| `borrowed` | 826 | a loan, mostly from Sanskrit; 62 from Hindi |
 | `component` | 203 | the parts of 101 compounds and phrases |
 
 - **How they were found.** A matcher that had learned from the linked words of the neighbouring languages
@@ -153,7 +153,7 @@ keeps them when it runs again.
   'thorn' are Hindi, and their notes name the Panjabi word. Forms that Turner himself prints as Panjabi
   stay with him.
 - **Unsure.** 61 links have the status `uncertain`.
-- **Left open.** 11,111 rows have no origin yet. 1,179 of them are marked as loans from languages that
+- **Left open.** 11,108 rows have no origin yet. 1,179 of them are marked as loans from languages that
   CDIAL does not cover (Arabic 675, Persian 440, English 58, others 6). The rest are names of plants,
   animals and places, words that Turner does not have in any language, and learned Sanskrit words without
   an entry of their own. For 229 of them the book names Sanskrit or Hindi in `Etymology`. They have no

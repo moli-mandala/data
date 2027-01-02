@@ -1,0 +1,25 @@
+file: 20261231-mcgregor-hindi.csv
+defaults:
+  transcription:
+    profile: mcgregor-hindi
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 138
+  importer:
+    commands:
+      - [data/other/forms/raw_data/mcgregor_hindi_1993/import_source.py, --install]
+    note: >-
+      Needs DSAL's 1,083 pages (pages.tar.xz, not redistributed; $MCGREGOR_HINDI_PAGES or --pages).
+      Turner's headwords and Hindi words are read from data/cdial/cdial.csv.
+sources:
+  mcgregor:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: source-mapped

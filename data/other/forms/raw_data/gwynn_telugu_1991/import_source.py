@@ -3,13 +3,15 @@
 
 The text is DSAL's (574 pages, 27,674 articles), used with permission via the SARVA project. The pages are
 not redistributed: pass the archive with ``--pages`` or ``$GWYNN_TELUGU_PAGES``. Run from the git root
-(``data/``), with the real ``cldf/forms.csv`` and ``cldf/edges.csv`` in place:
+(``data/``), with the real ``cldf/forms.csv`` and ``data/form-identities.csv`` in place (``git lfs pull``) and, in a fresh
+checkout, after ``form_source_keys.py``, which writes the table of older IDs:
 
     python data/other/forms/raw_data/gwynn_telugu_1991/import_source.py --pages pages.tar.xz            # dry run
     python data/other/forms/raw_data/gwynn_telugu_1991/import_source.py --pages pages.tar.xz --install  # write
 
 ``corrections.csv`` repairs DSAL's text from the page images, ``editorial.csv`` holds the decisions made by
-hand. See README.md for the policy.
+hand, ``loans.csv`` and ``donors.csv`` the words from other languages, and ``compounds.csv`` those made of two or more others.
+See README.md for the policy.
 """
 
 from __future__ import annotations
@@ -37,6 +39,8 @@ from rows import FORM_FIELDS, TEXT_FIELDS, Rows  # noqa: E402
 
 ROOT = HERE.parents[4]
 sys.path.insert(1, str(ROOT))
+from etymology_assignments import with_later_rows  # noqa: E402
+
 STEM = "20261231-gwynn-telugu"
 OUTPUTS = {
     "forms": ROOT / f"data/other/forms/{STEM}.csv",
@@ -95,6 +99,15 @@ def load(archive: Path) -> list[Word]:
     return sorted(words, key=lambda word: word.place)
 
 
+def compounds() -> dict[tuple[int, float], dict[str, list[tuple]]]:
+    """The words that a word is made of, each with its article: {"aŋkagaṇitam": [("aŋkam", (1, 1)), ("gaṇitam", (155, 43))]}."""
+    found = defaultdict(dict)
+    for row in table("compounds.csv"):
+        parts = [part.partition("=") for part in row["parts"].split("|")]
+        found[place(row)][row["form"]] = [(form, place(dict(zip(("page", "entry"), at.split(".", 1))))) for form, _, at in parts]
+    return found
+
+
 def build_book(archive: Path) -> Book:
     return Book(load(archive), {(*place(row), row["field"]): row["value"] for row in table("editorial.csv")})
 
@@ -104,7 +117,7 @@ def installed() -> list[dict[str, str]]:
 
 
 def build(archive: Path) -> Rows:
-    rows = Rows(build_book(archive), Dravidian(ROOT), loans.read())
+    rows = Rows(build_book(archive), Dravidian(ROOT), loans.read(), compounds())
     rows.build()
     if unused := set(rows.book.editorial) - rows.book.used:
         raise SystemExit(f"editorial.csv has decisions that change nothing: {sorted(unused)}")
@@ -126,7 +139,7 @@ def main() -> None:
     if args.install:
         outputs.write_csv(OUTPUTS["forms"], FORM_FIELDS, rows.forms, header=False)
         outputs.write_csv(OUTPUTS["entry_texts"], TEXT_FIELDS, rows.texts)
-        outputs.write_csv(OUTPUTS["etymologies"], outputs.LINK_FIELDS, sidecar)
+        outputs.write_csv(OUTPUTS["etymologies"], outputs.LINK_FIELDS, with_later_rows(sidecar, OUTPUTS["etymologies"]))
         outputs.write_audit(OUTPUTS["audit"], rows)
         last = outputs.REVIEWS[-1]
         outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, outputs.sample(rows, last["seed"], last["size"]))

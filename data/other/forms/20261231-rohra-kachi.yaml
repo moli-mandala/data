@@ -1,0 +1,17 @@
+file: 20261231-rohra-kachi.csv
+defaults:
+  # ə ɪ ʊ are the short vowels, a i u the long ones; ɗ is the retroflex implosive.
+  transcription: {profile: rohra-kachi, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 185
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/rohra_kachi_1966/import_source.py, --install]
+    note: Typed from the page images of the scan; offline, no download needed.
+sources:
+  rohra1966kachi:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

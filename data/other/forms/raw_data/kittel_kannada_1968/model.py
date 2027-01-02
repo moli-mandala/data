@@ -256,6 +256,8 @@ class Dictionary:
         apart = [row for row in apart if row["Other"]]
         self.same = self._read_pairs(same, "same.tsv")
         self.apart = self._read_pairs(apart, "apart.tsv")
+        if both := self.same & self.apart:
+            raise SystemExit(f"same.tsv and apart.tsv both have {sorted(map(sorted, both))}")
         self._decided: set[frozenset] = set()                    # the pairs for which these tables overrule the spelling
         self._read_pairs(anchors, "anchors.tsv")
         self.anchors = {row["Entry"]: row["Other"] for row in anchors}
@@ -492,7 +494,7 @@ class Dictionary:
                 others = [taken] + [self._taken(word, named, asked) for named in pointers(word)]
                 if word.participle_of:                           # "= ಕಡಿದು. P. p. of ಕಡಿ": what the verb means
                     others = [others[1], taken, *others[2:]]
-                out = self._explained(word, [senses for senses in others if senses], asked) or self._taken(word, synonym(word), asked)
+                out = self._explained(word, [senses for senses in others if senses], asked) or self._taken(word, synonym(word), asked, only_explains=True)
                 out = out or [""]
             elif len(taken) == 1:
                 out[at] = taken[0]
@@ -505,6 +507,17 @@ class Dictionary:
         if len(asked) == 1:
             self._meanings[word.key] = out
         return out
+
+    def meaning_of_family(self, word: Word) -> list[str]:
+        """The meaning of an entry or, if it has none, of the word that it is another spelling of. A plural, a participle and
+        the like stay without one: their note says what they are."""
+        senses = self.meaning(word)
+        while not any(senses) and word.link and word.link[0] == "variant" and not word.participle_of and not forms_of(word):
+            word = self.by_id.get(word.link[1][0])
+            if not word:
+                break
+            senses = self.meaning(word)
+        return senses
 
     def printed_under(self, word: Word) -> Word | None:
         """ "ಅಱಗುಲಿ. see s. ಅಱ 2": the word is explained among the compounds of that entry."""
@@ -526,7 +539,7 @@ class Dictionary:
                 return list(senses)
         return list(word.senses)
 
-    def _taken(self, word: Word, named: list, asked: frozenset) -> list[str]:
+    def _taken(self, word: Word, named: list, asked: frozenset, only_explains: bool = False) -> list[str]:
         for reference in sorted(named, key=lambda ref: not (len(ref) > 2 and ref[2])):      # "= X, etc." first
             other = self.resolve(word, *reference[:2])
             if not other or other.key in asked or named == see_only(word) and not self.alike(word, other):
@@ -534,7 +547,7 @@ class Dictionary:
             senses = self.meaning(other, asked)
             if len(reference) > 3:                               # "= X No. 2": only that meaning
                 senses = [senses[number - 1] for number in reference[3] if number <= len(senses)]
-            if any(senses) and (len(senses) == 1 or named != synonym(word)):
+            if any(senses) and not (only_explains and len(senses) > 1):
                 return senses                                    # a synonym that means several things explains nothing
         return self._taken_from_variant(word, named, asked) if word.head else []
 
@@ -673,14 +686,16 @@ class Dictionary:
     def _link_to_origin(self, word: Word) -> None:
         listed = self.links.get(word.key)
         if listed and listed["Target"]:                          # without a target: a match that was looked at and refused
-            kind = "dedr" if listed["Target"].startswith("d") else "borrowed"
+            kind = "dedr" if listed["Target"].startswith(("d", "j")) else "borrowed"       # a loan from a set of Jambu's: id:j15
             word.link = (kind, [listed["Target"]])
             word.reasons.append((listed["Rule"], listed["Evidence"]))
             if word.is_loan and word.tadbhava_of and (source := self.resolve(word, *word.tadbhava_of[0][:2])):
                 self._sources.add(source.key)
             return
         if anchor := self.anchors.get(word.key):
-            self.hang(word, "variant", [anchor], "by hand", self.by_id[anchor].native)
+            other = self.by_id[anchor]
+            rule = '"=", the entry by hand' if self._names(word, other) or self._names(other, word) else "by hand"
+            self.hang(word, "variant", [anchor], rule, other.native)
             return
         for reference in word.participle_of:
             other = self.resolve(word, *reference[:2])
@@ -703,6 +718,12 @@ class Dictionary:
             if found and (word.is_loan or not word.doubts):
                 chosen = found[:1] if word.is_loan else found
                 self.hang(word, kind, [other.key for _, other in chosen], rule, chosen[0][0][0])
+
+    @staticmethod
+    def _names(word: Word, other: Word) -> bool:
+        """Whether the book gives the other word, or one that is spelled like it, as the same as this one."""
+        references = [*word.equals, *see_only(word), *related(word), *word.tadbhava_of, *([native] for native in word.spellings)]
+        return spelling(other.native) in {spelling(reference[0]) for reference in references}
 
     def _members_of_headword(self, word: Word) -> list[Word]:
         """The entries of the parts of a native headword. A loan was divided in Sanskrit, not in Kannada, unless its last

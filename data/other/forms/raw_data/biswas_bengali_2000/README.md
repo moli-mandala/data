@@ -135,18 +135,18 @@ agree, and what differs is nearly always another word that is spelled alike.
 
 ## Links
 
-The book has no etymologies. **All links are Jambu's own**, made by Claude, and the citation says so
+The book has no etymologies. **All links are Jambu's own**, made by Claude Opus 5.6, and the citation says so
 (`etymology_provenance`). `links.csv` has them one by one, with the word that decided it.
 
 | basis | what it rests on | words |
 |---|---|---:|
-| `turner` | CDIAL lists the Bengali word itself, or a word from which Bengali formed this one | 2,833 |
-| `sanskrit` | the word is spelled like a Sanskrit word in CDIAL, and the meanings fit | 3,929 |
+| `turner` | CDIAL lists the Bengali word itself, or a word from which Bengali formed this one | 2,832 |
+| `sanskrit` | the word is spelled like a Sanskrit word in CDIAL, and the meanings fit | 3,930 |
 | `sen` | Sen gives this origin for the same word | 822 |
 | `jambu` | Sen has the word without an entry of CDIAL, and Jambu [had found one](../../../../../source_checklists/20261231-origins-review.md) | 60 |
 
 They count in this order: Turner's own number stands before Sen's, and Sen's etymology before a likeness to
-Sanskrit. 2,838 words are inherited, 4,253 are loans from Sanskrit and 450 from other languages, and 103 are formed from
+Sanskrit. 2,837 words are inherited, 4,254 are loans from Sanskrit and 450 from other languages, and 103 are formed from
 a word that Turner lists. Where Turner or Sen is not sure himself, the word has the tag `uncertain` (13 words).
 
 **Turner's Bengali words** are in an older spelling (*-āna* for *-āno*, s for ś, long ī and ū). All 4,526 were

@@ -1,0 +1,18 @@
+file: 20261231-memoni-living.csv
+defaults:
+  # The dictionary writes an informal, English-based spelling.  The profile converts only what is clear in it:
+  # aa ee oo are long vowels, N marks a nasal vowel.  "th" stands for t, tʰ and ṭʰ alike and stays as typed.
+  transcription: {profile: memoni-living, preserve_hyphens: true}
+  identity:
+    legacy_ids: stem
+    append_order: 186
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/memoni_living_2026/import_source.py, --install]
+    note: Cut from the public snapshot of the dictionary; offline, no download needed.
+sources:
+  living-memoni2026:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

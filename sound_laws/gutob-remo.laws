@@ -1,0 +1,73 @@
+# Proto-Gutob-Remo to Gutob and Remo.
+# Order is chronology: every law works on what the laws above it have left.
+# Most of these laws are those of munda.laws that come after the changes common to Gutob and Remo; the others show only in words of
+# this branch. They were worked out by Claude on the words in Jambu and have not been checked by anyone.
+# The letters are those of munda.laws. The old forms are Jambu's own (data/reconstructions/munda.csv, IDs pgr-);
+# a form that is not there, such as *ŋgon, is what the Proto-Munda one gives at this level.
+# The branch has a vowel of its own, *ʉ, from Proto-Munda *u. Its *u comes from *ɤ and *ə, and its *ə stands only in the last syllable.
+
+%sound j = glide palatal voiced
+
+# gu Gutob, re Remo
+%lang gu = gr
+%lang re = gr
+
+%stage gr | Gutob and Remo
+
+## gu-u-i | ʉ becomes i | gu
+; *gʉraˀk > Gutob giraˀk 'to spin', *gʉnʉraˀk > Gutob giniraˀk 'spindle'
+ʉ > i
+
+## re-u-i | ʉ becomes i at the end and before final ɲ and m, otherwise u | re
+; *gʉraˀk > Remo guraˀk 'to spin', *gʉnʉraˀk > Remo gunuraˀk 'spindle'
+ʉ > i / _ # | _ {ɲ m} #
+ʉ > u
+
+## re-o-u | o is raised in final syllables before ŋ, t, k and l and at the end | re
+; *butoŋ > Remo butuŋ 'to fear', *soˀt > Remo suʔ 'dog'
+o > u / _ {ŋ ˀt ˀk l} # | _ #
+
+## gr-schwa-late | ə becomes o | gr
+; *kimiltəˀk > Gutob kimiltoˀk 'dark', *kerəŋ > Remo keroŋ 'paddy'. In Remo it is not raised like the old o
+ə > o
+
+## initial-o | o at the beginning becomes u before one consonant | re
+; *olaˀk > Remo ulaˀk 'leaf'
+o > u / # _ C V
+
+## l-loss | Final l is lost | re
+; *tanal > Remo tana 'to appear'
+l > ∅ / _ #
+
+## re-l-cluster | l is lost before a consonant | re
+; *eltiˀp > Remo etiˀp 'to pinch', *kimiltəˀk > Remo kimitoˀk 'dark'
+l > ∅ / _ C
+
+## re-b | b is lost before another consonant | re
+; *tobnaŋ > Remo tonaŋ 'above'
+b > ∅ / V _ {p t k g s d ɖ n l ɟ}
+
+## re-n | Final n is lost in words of more than one syllable | re
+; *ɖijon > Remo ɖijo 'house'
+n > ∅ / V C* V _ #
+
+## gu-nasal | u comes before a nasal and a consonant at the beginning of a word | gu
+; *ŋgon > Gutob uŋgon 'crab'
+∅ > u / # _ {m n ŋ} {p b t d ɖ k g s}
+
+## gu-t | t becomes ʈ before a syllable with ɖ | gu
+; *tobɖur > Gutob ʈobɖur 'white ant'
+t > ʈ / # _ V (C) ɖ
+
+## gu-n | n is lost before ɖ, often leaving a nasal vowel | gu
+; *lʉnɖiŋ > Gutob liɖiŋ 'navel'
+n > ∅ / V _ ɖ
+
+## re-t | Final ˀt becomes a glottal stop, final ˀc becomes j | re
+; *moˀc > Remo moj 'to pluck', *tʉrgʉˀt > Remo turguʔ 'behind'
+ˀt > ʔ
+ˀc > j / _ #
+
+## i-ny | Final ɲ becomes ŋ after i | gr
+; *tʉɲ > tiŋ 'to shoot' in both
+ɲ > ŋ / i _ #

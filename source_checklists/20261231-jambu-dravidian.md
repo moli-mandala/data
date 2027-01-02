@@ -7,13 +7,13 @@
 - Compiled rows carrying this unit's citation keys: 144
 - Input rows with checked grammatical evidence: 140
 - Compiled rows with canonical grammatical tags: 144
-- Source keys: jambu2026dravidian
+- Source keys: claude-opus-5-6, jambu2026dravidian
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: jambu2026dravidian; 140 installed records
+- [x] 1. Establish the source and scope — source keys: claude-opus-5-6, jambu2026dravidian; 140 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/ia_dravidian.py, data/other/forms/raw_data/merriam_dravidian_db.py
 - [x] 3. Plan the installed files and identifiers — 140 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 3 input language/lect IDs; registry gaps: none

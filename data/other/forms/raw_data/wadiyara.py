@@ -7,36 +7,51 @@ vowels.  The embedded TrueType font is sound, however, and its glyph IDs are
 the PDF's character IDs.  This script rebuilds the Unicode map from the font's
 ``cmap`` table before using the stable table geometry to extract the appendix.
 
-Two CSV files are written:
+``wadiyara_wordlist.csv`` is the list as printed: one row per numbered prompt with the answers of the
+three language resource persons (LRP), and a hyphen where one gave none.  ``wadiyara_origins.csv``
+holds what Jambu adds to each answer:
 
-* ``raw_data/wadiyara_wordlist.csv`` keeps one row per numbered prompt and the
-  three LRP columns, including hyphens for missing responses.
-* ``../20230306-wadiyara.csv`` is the repository's eight-column forms import.
-  Identical responses to a prompt are deduplicated. Existing manual CDIAL IDs
-  and review notes are retained by exact-form matching or conservative
-  within-gloss nearest-form matching for transcription corrections.
+Number, Form    the answer
+Tags            its word class
+Parameter_ID    the entry of Turner's Comparative Dictionary (CDIAL) that holds the word, with "?" where
+                the link is uncertain; for a loan the entry of the source word, if Jambu has one
+Same_Word       the word there, or the source word of a loan, that shows it
+Borrowed_From   the lender of a loan, with "?" where it is only probable
+Why_Borrowed    the reason
+Remark          a remark from the first import of 2023
+
+``--install`` writes the repository's import, ``../20230306-wadiyara.csv``, from these two files: one
+row for each different answer to a prompt, in the order of the persons, and one for each word where a
+cell holds two.  The PDF is needed only to read the word list again.
+
+    python3 data/other/forms/raw_data/wadiyara.py --install
+    python3 data/other/forms/raw_data/wadiyara.py A-Phonological-Description-of-Wadiyari.pdf
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
-import difflib
 import re
 import struct
+import sys
 import tempfile
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-import pdfplumber
-from pypdf import PdfReader, PdfWriter
-from pypdf.generic import DecodedStreamObject, NameObject
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[3]), str(HERE / "sindh_batch_2026")]
+
+from dialects import dialect_tag  # noqa: E402
+from sindh_sources import cite_links, origins, table  # noqa: E402
 
 
 FIRST_PDF_PAGE = 125  # printed page 108
 LAST_ITEM = 1650
 SOURCE = "zubair"
+# The three persons come from Dolatpur and Mori near Mirpur Khas (Zubair 2016, pp. 8 and 96).
+PLACE = dialect_tag("WK", "grainger-wk-mirpur-khas", "Mirpur Khas")
 
 # Four prompts are split into lettered subitems in the source. One item number
 # is visibly mistyped as 8092; its neighbours make the intended 0892 certain.
@@ -211,6 +226,9 @@ def _read_unicode_cmap(data: bytes) -> dict[int, int]:
 
 def repair_unicode_maps(source: Path, destination: Path) -> None:
     """Write a temporary PDF whose Type0 font maps reflect its embedded TTF."""
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import DecodedStreamObject, NameObject
+
     reader = PdfReader(source)
     repaired = set()
     for page in reader.pages[FIRST_PDF_PAGE - 1 :]:
@@ -312,6 +330,8 @@ def _canonical_form(text: str) -> str:
 
 
 def extract_wordlist(pdf: Path) -> list[dict[str, str]]:
+    import pdfplumber
+
     records = []
     with tempfile.TemporaryDirectory(prefix="wadiyara-") as directory:
         repaired = Path(directory) / "repaired.pdf"
@@ -395,47 +415,6 @@ def extract_wordlist(pdf: Path) -> list[dict[str, str]]:
     return records
 
 
-def read_manual_seed(path: Path) -> dict[str, list[list[str]]]:
-    by_form: dict[str, list[list[str]]] = defaultdict(list)
-    if not path.exists():
-        return by_form
-    with path.open(encoding="utf-8", newline="") as stream:
-        for row in csv.reader(stream):
-            if len(row) == 8 and row[2]:
-                by_form[_canonical_form(row[2])].append(row)
-    return by_form
-
-
-def _gloss_key(text: str) -> str:
-    text = re.sub(r"\([^)]*\)", " ", text.lower())
-    return " ".join(re.findall(r"[a-z]+", text))
-
-
-def _manual_match(
-    form: str, gloss: str, manual: dict[str, list[list[str]]]
-) -> tuple[list[str] | None, str | None]:
-    exact = manual.get(form)
-    if exact:
-        return exact[0], form
-
-    source_gloss = _gloss_key(gloss)
-    candidates = []
-    for manual_form, rows in manual.items():
-        for row in rows:
-            manual_gloss = _gloss_key(row[3])
-            if not manual_gloss or not (
-                manual_gloss in source_gloss or source_gloss in manual_gloss
-            ):
-                continue
-            score = difflib.SequenceMatcher(None, form, manual_form).ratio()
-            if score >= 0.78:
-                candidates.append((score, manual_form, row))
-    if not candidates:
-        return None, None
-    _score, manual_form, row = max(candidates, key=lambda item: item[0])
-    return row, manual_form
-
-
 def write_raw(records: list[dict[str, str]], path: Path) -> None:
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(
@@ -447,65 +426,63 @@ def write_raw(records: list[dict[str, str]], path: Path) -> None:
         writer.writerows(records)
 
 
-def write_forms(
-    records: list[dict[str, str]], path: Path, manual: dict[str, list[list[str]]]
-) -> tuple[int, int]:
-    rows = []
-    reused_manual = set()
+def installed_rows(records: list[dict[str, str]], lines: list[dict[str, str]]) -> tuple[list[list[str]], dict]:
+    """The rich import rows, and how many of them are inherited and borrowed."""
+    added = {(line["Number"], line["Form"]): line for line in lines}
+    if len(added) < len(lines):
+        raise ValueError("wadiyara_origins.csv: an answer has two lines")
+    rows, links, used, places = [], [], set(), {}
     for record in records:
-        consultants: dict[str, list[str]] = {}
+        number = record["number"]
+        answers: dict[str, list[str]] = {}
         for label in ("LRP1", "LRP2", "LRP3"):
-            form = record[label.lower()]
-            if not form or form == "-":
-                continue
-            consultants.setdefault(form, []).append(label)
-
-        for form, labels in consultants.items():
-            seed, matched_form = _manual_match(form, record["gloss"], manual)
-            seed = seed or ["WK", "", form, "", "", "", "", SOURCE]
-            if matched_form:
-                reused_manual.add(matched_form)
-            provenance = f"Wordlist no. {record['number']}; {', '.join(labels)}"
-            review_note = re.sub(
-                r"^Wordlist no\. [^;]+; LRP[123](?:, LRP[123])*(?:; )?",
-                "",
-                seed[6].strip(),
-            )
-            note = f"{provenance}; {review_note}" if review_note else provenance
-            rows.append(
-                ["WK", seed[1], form, record["gloss"], seed[4], seed[5], note, seed[7] or SOURCE]
-            )
-
-    with path.open("w", encoding="utf-8", newline="") as stream:
-        csv.writer(stream, lineterminator="\n").writerows(rows)
-    return len(rows), len(reused_manual)
+            cell = record[label.lower()]
+            if cell and cell != "-":
+                answers.setdefault(cell, []).append(label)
+        for cell, labels in answers.items():
+            # Two words stand with a comma and a space between them. A comma without a space is a
+            # low stroke for a second stress inside one word.
+            for form in re.split(r",\s+", cell):
+                line = added[number, form]
+                used.add((number, form))
+                note = f"Wordlist no. {number}; {', '.join(labels)}"
+                if line["Remark"]:
+                    note += f"; {line['Remark']}"
+                key = f"row {len(rows)}"
+                places[key] = f"zubair:{number}:{form}"
+                tags = " ".join([*line["Tags"].split(), PLACE])
+                rows.append(["WK", "", form, record["gloss"], "", "", note, SOURCE, "", "", key, "", "", "", tags])
+                if line["Parameter_ID"] or line["Borrowed_From"]:
+                    links.append({**line, "Entry_Key": key})
+    if unused := set(added) - used:
+        raise ValueError(f"wadiyara_origins.csv: no such answer: {sorted(unused)[:5]}")
+    counts = origins(rows, links)
+    for item in [*rows, *links]:  # later-links.csv names an answer by its number and form
+        key = "Entry_Key" if isinstance(item, dict) else 10
+        item[key] = places[item[key]]
+    cite_links(rows, links)
+    for item in rows:
+        item[10] = ""  # the words of this source are known by their spelling, not by a key
+    return rows, counts
 
 
 def main() -> None:
-    here = Path(__file__).resolve().parent
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pdf", type=Path, help="A-Phonological-Description-of-Wadiyari.pdf")
-    parser.add_argument(
-        "--raw-output", type=Path, default=here / "wadiyara_wordlist.csv"
-    )
-    parser.add_argument(
-        "--forms-output", type=Path, default=here.parent / "20230306-wadiyara.csv"
-    )
-    parser.add_argument(
-        "--manual-seed",
-        type=Path,
-        help="optional eight-column manual CSV whose CDIAL IDs/notes take precedence",
-    )
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("pdf", nargs="?", type=Path, help="read the word list again from this PDF")
+    parser.add_argument("--install", action="store_true", help="write the import from the two CSV files")
     args = parser.parse_args()
+    if not args.pdf and not args.install:
+        parser.error("name the PDF, or give --install")
 
-    manual = read_manual_seed(args.manual_seed or args.forms_output)
-    records = extract_wordlist(args.pdf)
-    write_raw(records, args.raw_output)
-    row_count, reused_count = write_forms(records, args.forms_output, manual)
-    print(
-        f"Extracted {len(records)} prompts and {row_count} unique prompt/form rows; "
-        f"reused manual metadata for {reused_count} forms."
-    )
+    wordlist = HERE / "wadiyara_wordlist.csv"
+    if args.pdf:
+        write_raw(extract_wordlist(args.pdf), wordlist)
+    if args.install:
+        records = table(wordlist)
+        rows, counts = installed_rows(records, table(HERE / "wadiyara_origins.csv"))
+        with (HERE.parent / "20230306-wadiyara.csv").open("w", encoding="utf-8", newline="") as stream:
+            csv.writer(stream, lineterminator="\n").writerows(rows)
+        print(f"{len(records)} prompts, {len(rows)} rows: {counts['inherited']} inherited, {counts['borrowed']} borrowed")
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+from etymology_assignments import changed_since_build, read_assignments
 from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
@@ -27,11 +28,10 @@ def form_ids():
 
 
 def unsettled_links(source):
-    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
+    """IDs of a source's words whose link is called uncertain. The build tags them so."""
     path = Path("data/other/forms/etymologies") / f"{source}.csv"
-    if not (DATA / path).exists():
-        return set()
-    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"}
+    rows = _read(path) if (DATA / path).exists() else ()
+    return {row["Form_ID"] for row in rows if row["Status"] == "uncertain"} | _unsettled_in_own_sets()[source]
 
 
 @lru_cache(maxsize=1)
@@ -48,12 +48,56 @@ def links_of(form_id):
 
 
 @lru_cache(maxsize=1)
+def _in_own_sets():
+    """Words of the cognate sets that Jambu made itself: data/cognate-sets. A file that the tables do not know yet is left out."""
+    batches = [list(_read(path)) for path in sorted((DATA / "data/cognate-sets").glob("*-words.csv"))]
+    words = {row["Form_ID"] for batch in batches for row in batch}
+    built = {(row["Child_ID"], row["Parent_ID"]) for row in _read("cldf/edges.csv") if row["Child_ID"] in words}
+    return [row for batch in batches if any((word["Form_ID"], word["Etymon_ID"]) in built for word in batch) for row in batch]
+
+
+@lru_cache(maxsize=1)
+def _own_set_links():
+    links = defaultdict(set)
+    for row in _in_own_sets():
+        links[row["Form_ID"]].add((row["Kind"], row["Etymon_ID"]))
+    return links
+
+
+def without_version(rows):
+    """Rows of an etymology file with the cited works alone as their Source, without the version of Claude that worked the link out."""
+    from etymology_assignments import VERSION
+
+    return [{**row, "Source": VERSION.sub("", row["Source"])} for row in rows]
+
+
+def own_set_links(form_id):
+    """The (kind, parent) pairs that a word of a dictionary has from Jambu's own cognate sets and not from the dictionary."""
+    return _own_set_links().get(form_id, set())
+
+
+@lru_cache(maxsize=1)
+def _unsettled_in_own_sets():
+    """Source file -> its words in these sets whose link is uncertain."""
+    from etymology_assignments import SidecarResolver
+
+    words, by_source = {row["Form_ID"] for row in _in_own_sets() if row["Status"] == "uncertain"}, defaultdict(set)
+    if words:
+        origin = SidecarResolver(row for row in _read("data/form-identities.csv") if row["Form_ID"] in words)
+        for word in words:
+            by_source[origin.path_for(word).stem].add(word)
+    return by_source
+
+
+@lru_cache(maxsize=1)
 def _curated():
-    """Links that a person or another work added to a source: data/other/forms/etymologies."""
+    """Links that a person or another work added to a source: data/other/forms/etymologies and data/cognate-sets."""
     curated = defaultdict(set)
     for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
         for row in _read(path.relative_to(DATA)):
             curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
+    for row in _in_own_sets():
+        curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
     return curated
 
 
@@ -64,21 +108,13 @@ def curated_links(form_id):
 
 @lru_cache(maxsize=1)
 def awaiting_rebuild():
-    """(word, parent, kind) of the curated links that were added after the tables were built last.
+    """(word, parent, kind) of the curated links that the tables lack because they were added after the last build.
 
-    The tables are rebuilt only now and then. A work whose curated links are all missing there was added
-    since; once a rebuild has brought in the first of them, the others may no longer be missing, unless
-    the word itself is new and not in the tables either.
+    The build writes down which files of curated links it has read. One that is new or has changed since
+    may hold links that come into the tables only with the next rebuild; those of all others have to be there.
     """
     built = {(child, link["Parent_ID"], link["Kind"]) for child, links in _links().items() for link in links}
-    known = set(form_ids().values())
-    batches = defaultdict(set)
-    for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
-        for row in _read(path.relative_to(DATA)):
-            batches[row["Source"].split("[")[0]].add((row["Form_ID"], row["Etymon_ID"], row["Kind"]))
-    unbuilt = (batch for batch in batches.values() if not batch & built)
-    new_words = {link for batch in batches.values() for link in batch if link[0] not in known}
-    return new_words.union(*unbuilt)
+    return {(row["Form_ID"], row["Etymon_ID"], row["Kind"]) for row in read_assignments(changed_since_build())} - built
 
 
 @lru_cache(maxsize=1)
@@ -135,8 +171,8 @@ def assert_linked_only_by_curation(forms, own=None):
         curated = curated_links(row["ID"])
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
-        for parent, kind in kinds - curated:
-            assert kind == "variant" and parent in own, (row["ID"], parent, kind)
+        for parent, kind in kinds - curated:                            # a corrected link stays there as long
+            assert missing or kind == "variant" and parent in own, (row["ID"], parent, kind)
         assert (row["Status"] == "unlinked") == (not links), (row["ID"], row["Status"], links)
         if curated & kinds:
             linked.add(row["ID"])

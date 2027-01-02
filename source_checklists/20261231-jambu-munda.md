@@ -3,22 +3,22 @@
 - Installed input: `data/other/forms/20261231-jambu-munda.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
-- Installed rows: 189
+- Installed rows: 467
 - Compiled rows carrying this unit's citation keys: 189
-- Input rows with checked grammatical evidence: 189
+- Input rows with checked grammatical evidence: 467
 - Compiled rows with canonical grammatical tags: 189
-- Source keys: jambu2026munda
+- Source keys: claude-opus-5-6, jambu2026munda
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: jambu2026munda; 189 installed records
+- [x] 1. Establish the source and scope — source keys: claude-opus-5-6, jambu2026munda; 467 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/munda_proto_kherwarian_1968.py, data/other/forms/raw_data/pinnow_munda_1959.py
-- [x] 3. Plan the installed files and identifiers — 189 unique immutable Entry_Key values
-- [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 189}; blank forms 0
-- [x] 6. Parse structured linguistic information — 189 input rows carry checked grammatical evidence; 189 compiled rows carry canonical grammatical tags
+- [x] 3. Plan the installed files and identifiers — 467 unique immutable Entry_Key values
+- [x] 4. Model languages and dialects before emitting forms — 4 input language/lect IDs; registry gaps: none
+- [x] 5. Emit the rich import schema — row widths {'15': 467}; blank forms 0
+- [x] 6. Parse structured linguistic information — 467 input rows carry checked grammatical evidence; 189 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: data/other/forms/20261231-jambu-munda.yaml; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 189 installed records; 189 compiled citation attestations.
+- Counts: 467 installed records; 189 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `data/other/forms/20261231-jambu-munda.yaml`.

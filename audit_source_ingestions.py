@@ -1081,6 +1081,27 @@ CORE_REVIEW_FILES = {
     },
 }
 
+CORE_REVIEW_FILES["20270101-gandhari-by-meaning"] = {
+    "importers": ["data/other/forms/raw_data/gandhari_by_meaning.py"],
+    "audits": ["data/other/forms/raw_data/20260805-gandhari-org-audit.csv",
+               "data/other/forms/raw_data/20270101-gandhari-by-meaning-choices.csv",
+               "data/other/forms/raw_data/20270101-gandhari-by-meaning-sample.csv"],
+    "tests": ["tests/test_gandhari_by_meaning.py", "tests/test_source_checklists.py"],
+    "profiles": ["conversion/gandhari.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+# Named here, because a file name of the second list would otherwise count for this one too.
+CORE_REVIEW_FILES["20260805-gandhari-org"] = {
+    "importers": ["data/other/forms/raw_data/gandhari_org.py"],
+    "audits": ["data/other/forms/raw_data/20260805-gandhari-org-audit.csv"],
+    "tests": ["tests/test_gandhari_org.py", "tests/test_source_checklists.py"],
+    "profiles": ["conversion/gandhari.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
     "importers": ["data/other/forms/raw_data/grierson_kashmiri_1932/import_source.py",
                   "data/other/forms/raw_data/grierson_kashmiri_1932/parse.py",
@@ -1093,6 +1114,26 @@ CORE_REVIEW_FILES["20261231-grierson-kashmiri"] = {
                "data/other/forms/raw_data/grierson_kashmiri_1932/report.json"],
     "tests": ["tests/test_koshur_1932.py"],
     "profiles": ["conversion/grierson-kashmiri.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
+CORE_REVIEW_FILES["20261231-mcgregor-hindi"] = {
+    "importers": ["data/other/forms/raw_data/mcgregor_hindi_1993/import_source.py",
+                  "data/other/forms/raw_data/mcgregor_hindi_1993/parse.py",
+                  "data/other/forms/raw_data/mcgregor_hindi_1993/rows.py",
+                  "data/other/forms/raw_data/mcgregor_hindi_1993/cdial.py"],
+    "audits": ["data/other/forms/raw_data/mcgregor_hindi_1993/audit.jsonl.gz",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/corrections.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/slips.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/headwords.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/phrases.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/bases.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/etyma.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/sample-review.csv",
+               "data/other/forms/raw_data/mcgregor_hindi_1993/manifest.json"],
+    "tests": ["tests/test_mcgregor_1993.py"],
+    "profiles": ["conversion/mcgregor-hindi.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
@@ -1141,6 +1182,80 @@ for _name in ("mohan-nihali", "desilva-vedda"):
         "profiles": [f"conversion/{_name}.txt"],
         "addenda": ["Dictionary or glossary"],
     }
+CORE_REVIEW_FILES["20270101-sunny-yasin"] = {
+    "importers": ["data/other/forms/raw_data/sunny_yasin_2023/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/sunny_yasin_2023/sunny-yasin-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-sunny-yasin-review.md"],
+    "tests": ["tests/test_sunny_yasin_2023.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/sunny-yasin.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+CORE_REVIEW_FILES["20270101-munshi-srinagar"] = {
+    "importers": ["data/other/forms/raw_data/munshi_srinagar_2019/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/munshi_srinagar_2019/munshi-srinagar-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-munshi-srinagar-review.md"],
+    "tests": ["tests/test_munshi_srinagar_2019.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/munshi-srinagar.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+CORE_REVIEW_FILES["20270101-kusunda-lists"] = {
+    "importers": ["data/other/forms/raw_data/kusunda_lists_2027/import_source.py",
+                  "data/other/forms/raw_data/kusunda_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/kusunda_lists_2027/kusunda-lists-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-kusunda-lists-review.md"],
+    "tests": ["tests/test_hodgson_1857.py", "tests/test_kusunda_links_2026.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/kusunda-hodgson.txt", "conversion/kusunda-rosetta.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+CORE_REVIEW_FILES["20270101-parker-ceylon"] = {
+    "importers": ["data/other/forms/raw_data/parker_ceylon_1909/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/parker_ceylon_1909/parker-ceylon-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-parker-ceylon-review.md"],
+    "tests": ["tests/test_parker_1909.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/parker-ceylon.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+CORE_REVIEW_FILES["20270101-biddulph-nager"] = {
+    "importers": ["data/other/forms/raw_data/biddulph_nager_1880/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/biddulph_nager_1880/biddulph-nager-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-biddulph-nager-review.md"],
+    "tests": ["tests/test_biddulph_1880.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/biddulph-nager.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+CORE_REVIEW_FILES["20270101-lorimer-yasin"] = {
+    "importers": ["data/other/forms/raw_data/lorimer_yasin_1962/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/lorimer_yasin_1962/lorimer-yasin-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-lorimer-yasin-review.md"],
+    "tests": ["tests/test_lorimer_1962.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/lorimer-yasin.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+CORE_REVIEW_FILES["20270101-zarubin-yasin"] = {
+    "importers": ["data/other/forms/raw_data/zarubin_yasin_1927/import_source.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/zarubin_yasin_1927/zarubin-yasin-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-zarubin-yasin-review.md"],
+    "tests": ["tests/test_zarubin_1927.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/zarubin-yasin.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
@@ -1154,6 +1269,40 @@ CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270101-rai-kuegler"] = {
+    "importers": ["data/other/forms/raw_data/rai_kuegler_1975/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/rai_kuegler_1975/{name}"
+               for name in ("audit.csv", "links.csv", "spellings.csv", "readings.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_rai_kuegler_1975.py"],
+    "profiles": ["conversion/rai-kuegler.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+
+CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
+    "importers": ["data/other/forms/raw_data/gustafsson_1989/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/gustafsson_1989/{name}"
+               for name in ("audit.csv", "entries.csv", "errata.csv", "links.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_gustafsson_1989.py"],
+    "profiles": ["conversion/gustafsson-adiwasi.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
+CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
+    "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
+                  "data/other/forms/raw_data/vanbik_2009/read_book.py"],
+    "audits": ["data/other/forms/raw_data/vanbik_2009/sets.csv",
+               "data/other/forms/raw_data/vanbik_2009/proto-forms.csv",
+               "data/other/forms/raw_data/vanbik_2009/words.csv",
+               "data/other/forms/raw_data/vanbik_2009/tones.csv",
+               "data/other/forms/raw_data/vanbik_2009/corrections.csv",
+               "data/other/forms/raw_data/vanbik_2009/edits.csv",
+               "data/other/forms/raw_data/vanbik_2009/other-readings.csv",
+               "data/other/forms/raw_data/vanbik_2009/sample-review.csv"],
+    "tests": ["tests/test_vanbik_2009.py"],
+    "profiles": [f"conversion/vanbik-{name}.txt" for name in (
+        "asho", "ipa", "khumi", "lai", "mara", "mindat-cho", "mizo", "sizang", "tedim")],
+    "addenda": ["Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
     "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
                   for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],
@@ -1165,50 +1314,41 @@ CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
                 "Etymological/comparative source"],
 }
 
+_SHETH = "data/other/forms/raw_data/sheth"
+_SHETH_IMPORTER = [f"{_SHETH}_rows.py", f"{_SHETH}_segment.py", f"{_SHETH}_references.py", f"{_SHETH}_etyma.py",
+                   "sheth_sources.py", "sheth_sources.tsv"]
+_SHETH_TABLES = [f"{_SHETH}_2026/{name}" for name in (
+    "audit.jsonl.gz", "headwords.tsv", "definition-words.tsv", "quotation-words.tsv", "sanskrit-words.tsv",
+    "cited-works.tsv", "cases.tsv", "print-review.tsv")]
+_SHETH_TESTS = ["tests/test_sheth_rows.py", "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py"]
+
 CORE_REVIEW_FILES["20260914-sheth"] = {
-    "importers": ["data/other/forms/raw_data/sheth.py",
-                  "data/other/forms/raw_data/sheth_parse.py",
-                  "data/other/forms/raw_data/sheth_integrate.py", "sheth_sources.py", "sheth_sources.tsv",
-                  "data/other/forms/raw_data/sheth_etyma.py"],
-    "audits": ["data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
-               "data/other/forms/raw_data/sheth_2026/integration-manifest.json",
-               "source_checklists/20260911-sheth-acquisition-manifest.json",
-               "source_checklists/audits/20260914-sheth-integration-audit.json",
-               "source_checklists/audits/20260914-sheth-source-tags.json",
-               "source_checklists/audits/20260914-sheth-sanskrit-review.json",
-               "data/other/forms/raw_data/sheth_2026/etymology-audit.jsonl.gz"],
-    "tests": ["tests/test_sheth_parser.py", "tests/test_sheth_integration.py",
-              "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py"],
+    "importers": [f"{_SHETH}.py", *_SHETH_IMPORTER],
+    "audits": [*_SHETH_TABLES, f"{_SHETH}_2026/plain-audit.jsonl.gz", f"{_SHETH}_2026/plain-report.json",
+               f"{_SHETH}_2026/plain-sample.json", "source_checklists/20260911-sheth-acquisition-manifest.json",
+               *(f"source_checklists/audits/20260914-sheth-{name}.json"
+                 for name in ("integration-audit", "source-tags", "sanskrit-review"))],
+    "tests": _SHETH_TESTS,
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
 
-# Named here, because a file name of the second import would otherwise count for this one too.
+# Named here, because a file name of the second part would otherwise count for this one too.
 CORE_REVIEW_FILES["20260914-sheth-sanskrit"] = {
-    "importers": ["data/other/forms/raw_data/sheth.py",
-                  "data/other/forms/raw_data/sheth_etyma.py",
-                  "data/other/forms/raw_data/sheth_integrate.py",
-                  "data/other/forms/raw_data/sheth_parse.py"],
+    "importers": [f"{_SHETH}_rows.py", f"{_SHETH}_etyma.py"],
     "audits": [],
-    "tests": ["tests/test_sheth_etyma.py", "tests/test_sheth_integration.py", "tests/test_sheth_parser.py",
-              "tests/test_sheth_source_tags.py", "tests/test_source_checklists.py"],
+    "tests": ["tests/test_sheth_etyma.py", "tests/test_sheth_rows.py"],
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary"],
 }
 
 CORE_REVIEW_FILES["20261231-sheth-complex"] = {
-    "importers": ["data/other/forms/raw_data/sheth_complex.py",
-                  "data/other/forms/raw_data/sheth_segment.py",
-                  "data/other/forms/raw_data/sheth_references.py", "sheth_sources.py", "sheth_sources.tsv",
-                  "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
-    "audits": ["data/other/forms/raw_data/sheth_2026/audit.jsonl.gz",
-               "data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz",
-               "data/other/forms/raw_data/sheth_2026/complex-report.json",
-               "data/other/forms/raw_data/sheth_2026/complex-sample.json",
-               "data/other/forms/raw_data/sheth_2026/print-review.tsv",
+    "importers": [*_SHETH_IMPORTER, "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
+    "audits": [*_SHETH_TABLES, f"{_SHETH}_2026/joint-vowels.tsv", f"{_SHETH}_2026/complex-audit.jsonl.gz",
+               f"{_SHETH}_2026/complex-report.json", f"{_SHETH}_2026/complex-sample.json",
                "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv"],
-    "tests": ["tests/test_sheth_complex.py", "tests/test_sheth_links.py", "tests/test_sheth_source_tags.py"],
+    "tests": [*_SHETH_TESTS, "tests/test_sheth_links.py"],
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
@@ -1224,6 +1364,39 @@ CORE_REVIEW_FILES["20261231-jukes-jatki"] = {
     "profiles": ["conversion/jukes-jatki.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
+
+# One dictionary in two files, which differ in their sound profile.
+for _stem in ("20261231-platts-urdu", "20261231-platts-urdu-persoarabic"):
+    CORE_REVIEW_FILES[_stem] = {
+        "importers": [f"data/other/forms/raw_data/platts_urdu_1884/{name}.py" for name in (
+            "import_source", "extract", "articles", "parse", "scripts", "spelling", "profiles", "exceptions",
+            "describe", "origins", "refer", "relate", "lookup", "entries", "match", "cited", "regular", "link",
+            "rows", "outputs")],
+        "audits": [f"data/other/forms/raw_data/platts_urdu_1884/{name}" for name in (
+            "audit.jsonl.gz", "manifest.json", "articles.jsonl.xz", "pages.csv", "corrections.csv",
+            "word_corrections.csv", "headword_corrections.csv", "letter_corrections.csv", "meanings_by_hand.csv",
+            "homonyms_by_hand.csv", "same_word_by_hand.csv", "sources_by_hand.csv", "sources_by_form.csv",
+            "links_by_hand.csv", "link_notes.csv", "sample.csv", "sample-review.csv")],
+        "tests": ["tests/test_platts_urdu_1884.py"],
+        "profiles": [f"conversion/{_stem.removeprefix('20261231-')}.txt"],
+        "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                    "Etymological/comparative source"],
+    }
+
+CORE_REVIEW_FILES["20270101-steingass-persian"] = {
+    "importers": [f"data/other/forms/raw_data/steingass_persian_1892/{name}.py" for name in (
+        "import_source", "extract", "script", "parse", "entries", "describe", "relate", "compounds", "profiles",
+        "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/steingass_persian_1892/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "articles.jsonl.xz", "pages.csv", "headword_corrections.csv",
+        "corrections.csv", "unprinted.csv", "splits.csv", "glosses.csv", "relations.csv", "members.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_steingass_1892.py"],
+    "profiles": ["conversion/steingass-persian.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-biswas-bengali"] = {
     "importers": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}.py" for name in (
         "import_source", "extract", "repair", "parse", "labels", "meaning", "letters", "romanise", "book",
@@ -1235,6 +1408,24 @@ CORE_REVIEW_FILES["20261231-biswas-bengali"] = {
     "profiles": ["conversion/cdial.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20261231-odia-tribal"] = {
+    "importers": ["data/other/forms/raw_data/odia_tribal_2018/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/odia_tribal_2018/{name}" for name in (
+        "odia-tribal-audit.jsonl", "odia-tribal-manifest.json", "odia-tribal-sample.json", "sample-review.csv",
+        "examples.csv.gz")],
+    "tests": ["tests/test_odia_tribal_2018.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/odia-tribal.txt", "conversion/odia-tribal-sounds.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
+CORE_REVIEW_FILES["20270101-odia-tribal-courses"] = {
+    "importers": ["data/other/forms/raw_data/odia_tribal_courses_2018/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/odia_tribal_courses_2018/{name}" for name in (
+        "odia-tribal-courses-audit.jsonl", "odia-tribal-courses-manifest.json", "odia-tribal-courses-sample.json",
+        "sample-review.csv", "sentences.csv.gz")],
+    "tests": ["tests/test_odia_tribal_courses_2018.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/odia-tribal.txt", "conversion/odia-tribal-sounds.txt", "conversion/olchiki-santali.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
 }
 CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
     "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
@@ -1259,6 +1450,19 @@ CORE_REVIEW_FILES["20261231-grierson-bihar"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20261231-praharaj-odia"] = {
+    "importers": [f"data/other/forms/raw_data/praharaj_odia_1931/{name}.py" for name in (
+        "import_source", "extract", "parse", "odia", "headwords", "labels", "origins", "sanskrit", "refs", "words",
+        "english", "book", "likeness", "formed", "meanings", "rows", "signs", "outputs")],
+    "audits": [f"data/other/forms/raw_data/praharaj_odia_1931/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "roots.csv", "references.csv", "apart.csv",
+        "editorial.csv", "links.csv", "origins.csv.gz", "citations.csv.gz", "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_praharaj_odia_1931.py"],
+    "profiles": ["conversion/cdial.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-molesworth-marathi"] = {
     "importers": ["data/other/forms/raw_data/molesworth_marathi_1857/import_molesworth.py",
                   "data/other/forms/raw_data/molesworth_marathi_1857/extract.py",
@@ -1279,6 +1483,21 @@ CORE_REVIEW_FILES["20261231-molesworth-marathi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270101-tulpule-old-marathi-rest"] = {
+    "importers": [f"data/other/forms/raw_data/tulpule_1999/{name}.py" for name in (
+        "import_tulpule", "book", "records", "wording", "romanise", "origin")]
+        + ["data/other/forms/raw_data/tulpule_citations.py"],
+    "audits": [f"data/other/forms/raw_data/tulpule_1999/{name}" for name in (
+        "audit.csv.gz", "manifest.json", "corrections.csv", "headwords.csv", "nasals.csv", "remarks.csv",
+        "links.csv", "citations.csv.gz", "sample-review.csv")],
+    "tests": ["tests/test_tulpule_1999.py"],
+    "profiles": ["conversion/tulpule-old-marathi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+# One importer writes both files of this dictionary.
+CORE_REVIEW_FILES["20260810-tulpule-old-marathi"] = CORE_REVIEW_FILES["20270101-tulpule-old-marathi-rest"]
+
 CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
     "importers": ["data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
                   "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",
@@ -1296,6 +1515,19 @@ CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20261231-mewaram-sindhi"] = {
+    "importers": [f"data/other/forms/raw_data/mewaram_sindhi_1910/{name}.py" for name in (
+        "import_source", "extract", "articles", "parse", "sindhi", "readings", "meaning", "render", "model",
+        "turner", "link", "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/mewaram_sindhi_1910/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "decisions.csv", "vowels.csv", "links.csv",
+        "loans.csv", "citations.csv", "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_mewaram_1910.py", "tests/test_sound_profiles.py"],
+    "profiles": ["conversion/mewaram-sindhi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-pts-pali"] = {
     "importers": [f"data/other/forms/raw_data/pts_pali_1921/{name}.py" for name in (
         "import_source", "extract", "markup", "heading", "pointers", "body", "gloss", "labels", "model",
@@ -1308,6 +1540,112 @@ CORE_REVIEW_FILES["20261231-pts-pali"] = {
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
+
+# The sources on the languages of Sindh and Kutch: one importer each on shared helpers, one test file.
+CORE_REVIEW_FILES.update({
+    f"20261231-{name}": {
+        "importers": [f"data/other/forms/raw_data/{package}/import_source.py",
+                      *(f"data/other/forms/raw_data/sindh_batch_2026/{helper}.py"
+                        for helper in ("sindh_sources", *helpers))],
+        "audits": [f"data/other/forms/raw_data/{package}/{file}" for file in (
+            f"{name}-audit.jsonl", "links.csv", f"{name}-manifest.json", f"{name}-sample.json")],
+        "tests": ["tests/test_sindh_batch_2026.py"],
+        "profiles": [f"conversion/{profile}.txt" for profile in profiles],
+        "addenda": [*addenda, "Etymological/comparative source"],
+    }
+    for name, package, helpers, profiles, addenda in (
+        ("grainger-sind", "grainger_sind_1980", (), ("grainger-sind", "grainger-sind-length"),
+         ("Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("grierson-sindhi", "grierson_sindhi_1919", ("survey_list",), ("grierson-sindhi-1919", "grierson-lsi"),
+         ("Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("grierson-odki", "grierson_odki_1922", ("survey_list",), ("grierson-lsi",),
+         ("Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("amin-lasi", "amin_lasi_2021", (), ("amin-lasi",), ("Survey wordlists or comparative tables",)),
+        ("memoni-living", "memoni_living_2026", (), ("memoni-living",),
+         ("Dictionary or glossary", "Website/API or external CLDF")),
+        ("neela-halai", "neela_halai_1977", ("thesis",), ("neela-halai",),
+         ("Dictionary or glossary", "OCR-heavy source")),
+        ("rohra-kachi", "rohra_kachi_1966", ("thesis",), ("rohra-kachi",),
+         ("Dictionary or glossary", "OCR-heavy source")),
+        ("jahdhami-oman", "jahdhami_oman_2017", (), ("jahdhami-oman",),
+         ("Survey wordlists or comparative tables",)),
+        ("baloch-jatki", "baloch_jatki_1990", (), ("baloch-jatki",),
+         ("Survey wordlists or comparative tables", "OCR-heavy source")),
+    )
+})
+
+CORE_REVIEW_FILES["20270101-ial-swadesh"] = {
+    "importers": ["data/other/forms/raw_data/ial_swadesh_2026/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/ial_swadesh_2026/{file}" for file in (
+        "ial-swadesh-audit.jsonl", "words.tsv", "readings.tsv", "links.csv", "ial-swadesh-manifest.json",
+        "ial-swadesh-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/ial-swadesh.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-junejo-lari-dictionary"] = {
+    "importers": ["data/other/forms/raw_data/junejo_lari_dictionary_2008/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/junejo_lari_dictionary_2008/{file}" for file in (
+        "junejo-lari-dictionary-audit.jsonl", "words.tsv", "links.csv", "junejo-lari-dictionary-manifest.json",
+        "junejo-lari-dictionary-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-lari-dictionary.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-junejo-prem-thar"] = {
+    "importers": ["data/other/forms/raw_data/junejo_prem_thar_1994/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/junejo_prem_thar_1994/{file}" for file in (
+        "junejo-prem-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "junejo-prem-thar-manifest.json",
+        "junejo-prem-thar-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-raknai-river"] = {
+    "importers": ["data/other/forms/raw_data/raknai_river_2007/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/raknai_river_2007/{file}" for file in (
+        "raknai-river-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "raknai-river-manifest.json",
+        "raknai-river-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/raknai-river.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20230306-wadiyara"] = {
+    "importers": ["data/other/forms/raw_data/wadiyara.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": ["data/other/forms/raw_data/wadiyara_wordlist.csv", "data/other/forms/raw_data/wadiyara_origins.csv"],
+    "tests": ["tests/test_zubair_2016.py"],
+    "profiles": ["conversion/wadiyara.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+
+# Five books in Sindhi on dialects of Sindhi and on Jatki: one importer on the helpers of the batch above.
+CORE_REVIEW_FILES.update({
+    f"20270101-{name}": {
+        "importers": [f"data/other/forms/raw_data/{package}/import_source.py",
+                      "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                      "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+        "audits": [f"data/other/forms/raw_data/{package}/{file}" for file in (
+            f"{name}-audit.jsonl", "links.csv", f"{name}-manifest.json", f"{name}-sample.json")],
+        "tests": ["tests/test_sla_books_2027.py"],
+        "profiles": ["conversion/sindhi-books.txt"],
+        "addenda": [*addenda, "Etymological/comparative source"],
+    }
+    for name, package, addenda in (
+        ("baloch-jatki-2003", "baloch_jatki_2003", ("Dictionary or glossary", "OCR-heavy source")),
+        ("brohi-sibi", "brohi_sibi_1992",
+         ("Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("junejo-lari", "junejo_lari_2008", ("Survey wordlists or comparative tables", "OCR-heavy source")),
+        ("brohi-balochistan", "brohi_balochistan_2012", ("Survey wordlists or comparative tables",)),
+        ("thalho-coast", "thalho_coast_2014", ("Dictionary or glossary", "OCR-heavy source")),
+    )
+})
 
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
@@ -1424,8 +1762,9 @@ UNIT_PRIMARY_SOURCES = {
     "20260912-muduga": {"arsenault-abraham2022muduga", "dedr"},
     "20260726-yoshioka-eastern-burushaski": {"yoshioka2012"},
     "20260718-merriam-dravidian-db": {"merriam2026dravidiandb"},
-    # It also cites Singh's Panjabi dictionary once, which is a unit of its own (20261231-singh-panjabi).
-    "20230403-arora": {"arora", "mcgregor"},
+    # It also cites Singh's Panjabi and McGregor's Hindi dictionary once each, which are units of their own
+    # (20261231-singh-panjabi, 20261231-mcgregor-hindi).
+    "20230403-arora": {"arora"},
 }
 
 PINNED_LEGACY_UNITS = {
@@ -1443,7 +1782,7 @@ UNIT_REVIEW_NOTES = {
     "20220913-kholosi": {
         "state": "657 words with 183 other forms, and 229 sentences, from seven sources that are in reach; three printed texts of Kholosi are still to be found (WANTED_SOURCES.md)",
         "exclusions": "610 of the 2,603 records are left out, each with its reason in kholosi_2026/records.csv: the Persian words, names, endings, inflected and unclear forms of Nourzaei's two stories, and a text without a translation",
-        "unresolved": "97 words have no origin, and 59 links carry the tag uncertain",
+        "unresolved": "75 words have no origin, and 75 origins carry the tag uncertain",
         "transcription": "conversion/kholosi-source.txt for the letters č š ž j x ɣ q đ ʰ; the spelling is that of the Living Dictionary, what each source writes stands beside it",
         "validation": "every word and link of the merged table was read once more after the merging; tests/test_kholosi.py compares the installed files with the tables of the folder",
         "representative": "peter 'boy' (8265), mangal 'fire' (9706), dem 'tongue' (5228), hokko 'one' (2462); browser refresh not requested",
@@ -2354,6 +2693,31 @@ UNIT_REVIEW_NOTES = {
             "`/concepts/2960`"
         ),
     },
+    "20270101-gandhari-by-meaning": {
+        "exclusions": (
+            "of the 1,210 articles without a single exact match that have their word or verb in the CDIAL, 153 "
+            "stay out, each with its reason in the table of choices: compounds, names, prefixed words, "
+            "doubtful meanings, and words that Turner lacks"
+        ),
+        "unresolved": (
+            "3,085 other articles of the snapshot have no word of their own in the CDIAL, mostly compounds, names and prefixed verbs; "
+            "source-site reuse terms were not stated"
+        ),
+        "transcription": "`conversion/gandhari.txt`, as for 20260805-gandhari-org",
+        "representative": "CDIAL 5228 (jivha 'tongue'), 6523 (deva 'god') and 5766 (tanu 'own')",
+    },
+    "20270101-tulpule-old-marathi-rest": {
+        "exclusions": (
+            "28 of the 19,907 articles only correct a misreading of a text and have no row; the quotations and "
+            "the Marathi definitions are not in the repository"
+        ),
+        "unresolved": (
+            "1,870 articles have no link: 304 of them are learned Sanskrit words that Turner lacks, and for 190 the "
+            "origin that the book gives cannot be right or stands in no entry; no page image of the book was at hand"
+        ),
+        "transcription": "`conversion/tulpule-old-marathi.txt`, from the transliteration of the printed book",
+        "representative": "CDIAL 10502 (jūjha 'battle'), 12056 (vīrāvẽ 'bravery') and 10991 (lāṭhī 'stick')",
+    },
     "20230521-rajasthani": {
         "exclusions": (
             "14 historical blank-form rows were removed from the installed input and retained in "
@@ -3145,7 +3509,9 @@ def build_units() -> list[Unit]:
         audits = list(dict.fromkeys([*audits, str(INSTALLED_RECORD_AUDIT.relative_to(ROOT))]))
         sources = sorted(source_counter)
         profiles = infer_profiles(path, uid, rows)
-        compiled_keys = UNIT_PRIMARY_SOURCES.get(uid, set(sources))
+        # A model of Claude stands beside the source of what it worked out, in several units (jambu2026munda;claude-opus-5-6).
+        own_keys = {key for key in sources if not key.startswith("claude-")} or set(sources)
+        compiled_keys = UNIT_PRIMARY_SOURCES.get(uid, own_keys)
         compiled_for_unit = {
             row["ID"]: row
             for key in compiled_keys
@@ -3230,7 +3596,7 @@ def section_evidence(unit: Unit) -> dict[str, tuple[bool, str]]:
             f"{unit.unregistered_languages + unit.unregistered_dialect_tags or 'none'}",
         ),
         "5. Emit the rich import schema": (
-            set(unit.row_widths) <= {"8", "9", "10", "11", "12", "13", "14", "15"}
+            set(unit.row_widths) <= {"8", "9", "10", "11", "12", "13", "14", "15", "16"}
             and unit.blank_form_count == 0,
             f"row widths {unit.row_widths}; blank forms {unit.blank_form_count}",
         ),

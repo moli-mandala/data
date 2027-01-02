@@ -36,7 +36,7 @@ every entry with its text, repairs, words, rows and the links considered.
 
 - **The edition.** DSAL calls the text the second edition of 1962. Its page count and its mention of
   Bangladesh, Meghalaya and Arunachal Pradesh show that it is the third, of 1987.
-- **Translations.** 6,632 meanings have no English in the book and were translated by Claude. The note on
+- **Translations.** 6,632 meanings have no English in the book and were translated by Claude Opus 5.6. The note on
   each word says so. No speaker of Assamese has checked them.
 - **CDIAL's placing comes first.** Where CDIAL prints the same Assamese word with the same meaning (2,675
   words), its entry is taken over. In 392 of these the two books explain the word so differently that the

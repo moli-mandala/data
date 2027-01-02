@@ -130,8 +130,8 @@ says is not said of the spellings that stand only at the first.
   transliteration without the silent final *a*, also in the first half of a doubled word (তুলতুলীয়া
   *tultulīẏā*); the sound profile turns it into Jambu's spelling of Assamese.
 - **Meanings.** `Gloss` holds the English of the book, meaning by meaning, joined with `; `, without words
-  that a later meaning repeats. A meaning that the book gives only in Assamese is translated by Claude. The
-  `Notes` then say "English translated from the Assamese definition by Claude", for the whole or for the
+  that a later meaning repeats. A meaning that the book gives only in Assamese is translated by Claude Opus 5.6. The
+  `Notes` then say "English translated from the Assamese definition by Claude Opus 5.6", for the whole or for the
   meaning named (7,015 rows), and the Assamese stands in the entry text of the same word. The feminine of a
   word takes its meaning, adapted where the English says "man" or "male"; the note says so too.
 - **Words explained by another word** ("X চোৱাঁ", 'see X'). If X is the same word in another spelling, the

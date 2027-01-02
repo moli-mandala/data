@@ -33,14 +33,30 @@ EXCLUDED_FILES = {
 
 CHECKED_PROFILE_FILES = {
     "orissa-munda": ["20261231-orissa-munda.csv"],
+    "odia-tribal": [("20261231-odia-tribal.csv", {"AdivasiOriya", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"}),
+                    ("20270101-odia-tribal-courses.csv", {"Bhatri", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"})],
+    "odia-tribal-sounds": [(name, {
+        "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})
+        for name in ("20261231-odia-tribal.csv", "20270101-odia-tribal-courses.csv")],
+    "olchiki-santali": [("20270101-odia-tribal-courses.csv", {"sa"})],
     "osada-turi": ["20261231-osada-turi.csv"],
     "mohan-nihali": ["20261231-mohan-nihali.csv"],
     "desilva-vedda": ["20261231-desilva-vedda.csv"],
+    "parker-ceylon": ["20270101-parker-ceylon.csv"],
+    "sunny-yasin": ["20270101-sunny-yasin.csv"],
+    "munshi-srinagar": ["20270101-munshi-srinagar.csv"],
+    "biddulph-nager": ["20270101-biddulph-nager.csv"],
+    "lorimer-yasin": ["20270101-lorimer-yasin.csv"],
+    "zarubin-yasin": ["20270101-zarubin-yasin.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
     "minegishi-santali": ["20261231-minegishi-santali.csv"],
     "campbell-santali": ["20261231-campbell-santali.csv"],
+    "bhaduri-mundari": ["20261231-bhaduri-mundari.csv"],
+    "burrows-ho": ["20261231-burrows-ho.csv"],
+    "ramamurti-sora": ["20270101-ramamurti-sora.csv"],
+    "tickell-ho": ["20270101-tickell-ho.csv"],
     "mla-sora": ["20261231-donegan-stampe-sora.csv"],
     "mla-gutob": ["20261231-donegan-stampe-gutob.csv"],
     "mla-korku": ["20261231-donegan-stampe-korku.csv"],
@@ -54,6 +70,7 @@ CHECKED_PROFILE_FILES = {
     "pts-pali": ["20261231-pts-pali.csv"],
     "sheth-ddsa": ["20260914-sheth.csv", "20260914-sheth-sanskrit.csv"],
     "jukes-jatki": ["20261231-jukes-jatki.csv"],
+    "mewaram-sindhi": ["20261231-mewaram-sindhi.csv"],
     "kholosi-source": ["20220913-kholosi.csv"],
     "sil-ho": ["20260914-sil-ho.csv"],
     "sil-bhumij": ["20260914-sil-bhumij.csv"],
@@ -65,9 +82,10 @@ CHECKED_PROFILE_FILES = {
         "20220913-kundalshahi.csv", "20220913-kvari.csv", "20220913-zadjali.csv",
         "20230403-arora.csv", "20230519-punjabi.csv", "20230524-sindhic.csv",
         "20230705-pashai.csv", "20260726-paranavitana-sigiri.csv",
-        "20260810-tulpule-old-marathi.csv", "20260813-wolf-kota.csv",
+        "20260813-wolf-kota.csv",
         ("20220913-kalkoti.csv", {"Phal"}),
     ],
+    "tulpule-old-marathi": ["20260810-tulpule-old-marathi.csv", "20270101-tulpule-old-marathi-rest.csv"],
     # The Kalkoti file carries its own source transcription plus four comparanda
     # in other languages that the build keeps on the preservation profile, so
     # each set is checked against the profile it is actually routed through.
@@ -75,7 +93,7 @@ CHECKED_PROFILE_FILES = {
                 ("20260825-hultman-kalkoti.csv", {"Kalk"})],
     "drasi": ["20260725-drasi.csv"],
     "yoshioka": ["20260726-yoshioka-eastern-burushaski.csv"],
-    "gandhari": ["20260805-gandhari-org.csv"],
+    "gandhari": ["20260805-gandhari-org.csv", "20270101-gandhari-by-meaning.csv"],
     "kullui": ["20260813-kullui-org.csv"],
     "toda": ["20260813-bhaskararao-toda.csv"],
     "rabha": ["20260813-rabha.csv"],
@@ -159,6 +177,12 @@ CHECKED_PROFILE_FILES = {
 }
 # The second part of Sheth's dictionary: its compounds, verb forms and articles of many senses.
 CHECKED_PROFILE_FILES["sheth-ddsa"] += ["20261231-sheth-complex.csv", "20261231-sheth-complex-sanskrit.csv"]
+# VanBik 2009 keeps the spelling of each language, so one file goes through nine profiles.
+CHECKED_PROFILE_FILES.update({profile: [("20270101-vanbik-kuki-chin.csv", languages)] for profile, languages in {
+    "vanbik-lai": {"HakhaChin", "FalamChin", "ThadoChin"}, "vanbik-mizo": {"Mizo", "PaiteChin"},
+    "vanbik-tedim": {"TedimChin"}, "vanbik-mara": {"MaraChin"}, "vanbik-sizang": {"SizangChin"},
+    "vanbik-mindat-cho": {"MindatCho"}, "vanbik-asho": {"AshoChin"}, "vanbik-khumi": {"KhumiChin"},
+    "vanbik-ipa": {"DaaiChin", "KaangChin", "MatuChin", "Pangkhua"}}.items()})
 
 
 def convert(profile: str, value: str) -> str:
@@ -413,9 +437,9 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("magahi-survey", "pʰut̺əl") == "pʰutal"
     assert convert("eastern-magar", "midʒaŋ") == "mijāŋ"
     assert convert("eastern-magar", "tuk̚tʃʲo") == "tuk̚cʸo"
-    assert convert("western-tamang", "dʑiu") == "ʣ̣iu"
-    assert convert("western-tamang", "tɕⁱam") == "ʦ̣ⁱām"
-    assert convert("western-tamang", "ʔa:tɕabel") == "ʔāʦ̣ābel"
+    assert convert("western-tamang", "dʑiu") == "jiu"
+    assert convert("western-tamang", "tɕⁱam") == "cⁱām"
+    assert convert("western-tamang", "ʔa:tɕabel") == "ʔācābel"
     assert convert("humla", "tsʲʰerwa") == "ʦʸʰerva"
     assert convert("humla", "tɻ̥a") == "tr̥a"
     assert convert("gurung", "mõɾaa") == "mõrā"
@@ -519,6 +543,17 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("orissa-munda", "u?phe", "uʔpʰe"),
         ("orissa-munda", "che:ne:", "chēnē"),  # its own chapter has /ceNe/: ch is not always an aspirate
         ("osada-turi", "jaṅ kaṭu", "jaŋ kaṭu"),
+        ("odia-tribal-sounds", "malaṁ", "mɔlɔŋ"),  # Ho 'forehead', moloŋ in the other sources
+        ("odia-tribal-sounds", "gulāṁbuï", "gulaṁbui"),  # the nasal before t, d, c, j, p, b stays open
+        ("odia-tribal-sounds", "rāṁ ri’tāṁg", "raŋ riʔtaŋg"),
+        ("odia-tribal-sounds", "r̥ṅkub", "ruŋkub"),
+        ("odia-tribal", "kʰaṇ-kʰaṇ", "kʰaṇ-kʰaṇ"),
+        ("odia-tribal", "saṁgawārī", "saṁgavārī"),
+        ("odia-tribal", "sān pïusī", "sān piusī"),
+        ("olchiki-santali", "ṭʰẽgṛi jaṅ", "ṭʰẽgṛi jaŋ"),
+        ("olchiki-santali", "kạṭup’", "kəṭup'"),
+        ("olchiki-santali", "ḍạ̃ḍa", "ḍə̃ḍa"),
+        ("olchiki-santali", "jʰapṭaw", "jʰapṭav"),
         ("osada-turi", "boˀ", "boʔ"),
         ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),
         ("kobayashi-kherwarian", "muːʧʰ", "mūcʰ"),
@@ -532,6 +567,28 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("campbell-santali", "ạ̃ṛic̓", "ə̃ṛic'"),
         ("campbell-santali", "ḍhiṅkạ", "ḍʰiŋkə"),
         ("campbell-santali", "ńãwạ̃i", "ñãvə̃i"),
+        ("bhaduri-mundari", "chhaṭ-paṭāo", "cʰaṭ-paṭāo"),
+        ("bhaduri-mundari", "ā̃chal", "ā̃cal"),
+        ("bhaduri-mundari", "āingā", "āiŋgā"),
+        ("bhaduri-mundari", "ārā'", "ārāʔ"),
+        ("bhaduri-mundari", "ākid'", "ākid'"),
+        ("bhaduri-mundari", "biswās", "bisvās"),
+        ("burrows-ho", "chánḍu", "cānḍu"),
+        ("burrows-ho", "chimtang", "cimtaŋ"),
+        ("burrows-ho", "siiṇ", "siĩ"),
+        ("burrows-ho", "engá", "eŋgā"),
+        # Barred j is /j/ and plain j is /y/; a ring marks a checked sound, or the flap of 'dog'.
+        ("ramamurti-sora", "ˈɟaːŋ-ən", "jāŋ-ən"),
+        ("ramamurti-sora", "jaːŋ-ən", "yāŋ-ən"),
+        ("ramamurti-sora", "ˈtʊdʊˑd̥-ən", "tuduˑd'-ən"),
+        ("ramamurti-sora", "soːd̥-ən", "sōṛ-ən"),
+        ("ramamurti-sora", "büd-", "bɨd-"),
+        # Tickell writes as an Englishman hears: oo is /u/, u is /a/, and ȳ is /ai/.
+        ("tickell-ho", "booroo", "būrū"),
+        ("tickell-ho", "sukám", "sakām"),
+        ("tickell-ho", "mȳoom", "maiūm"),
+        ("tickell-ho", "hattoo", "hatū"),
+        ("tickell-ho", "kwid", "kvid"),
         ("mla-sora", "J[An][r]Am", "ñənrəm"),
         ("mla-sora", "yar-DoG", "yar-ḍoŋ"),
         ("mla-gutob", "me'n", "meʔn"),
@@ -759,6 +816,11 @@ def test_house_policy_examples():
     assert pp.house_output("bʱ", "bh") == "bʰ"
     assert pp.house_output("w", "w") == "v"
     assert pp.house_output("ṅ", "ṅ") == "ŋ"
+    # the dotted letters are the retroflex affricates, so a palatal one cannot have them
+    assert pp.house_output("tɕ", "ʦ̣") == "c"
+    assert pp.house_output("d͡ʑʰ", "ʣ̣ʰ") == "jʰ"
+    assert pp.house_output("tɕʰː", "ʦ̣ʰ", {"tɕʰ": "cʰ"}) == "ccʰ"
+    assert pp.house_output("ʈʂʰ", "ʦ̣ʰ") == "ʦ̣ʰ"
     # source orthography with non-house marks is the profile author's call
     assert pp.house_output("â", "ā") == "ā"
     assert pp.house_output("ü", "ɨ") == "ɨ"

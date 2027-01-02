@@ -3,8 +3,11 @@
 
 ``data/reconstructions/<family>.csv`` has one row for each proto-form that Jambu proposes, with the languages or dialects
 that support it, and ``<family>-words.csv`` has the words that would hang on it.  A row of the kind ``chosen`` proposes no
-form of its own: it says which of several published forms heads the entry.  The README there explains the columns.
+form of its own: it says which of several published forms heads the entry.  The forms of single branches of Munda stand in
+``munda.csv``, with the language of the branch.  The README there explains the columns.
 A proposal has no effect until Aryaman Arora has accepted it (``accepted`` in the column ``Decision``).
+Each row names in ``By`` the model of Claude that worked it out, by its key in ``cldf/sources.bib``.  The accepted form, its
+text and its links have that key as their second source.
 
     uv run python reconstructions.py check      # the lists are sound, and the files below are up to date
     uv run python reconstructions.py install    # write what is accepted into the sources
@@ -24,6 +27,9 @@ An accepted form heads its entry.  ``select_own_headwords`` puts it there during
 The published form that stood there stays below it as a variant, with its own source.  A cited word, which is no
 reconstruction, gives way.
 
+Most entries are there anyway, from a dictionary or a published list of old forms.  Those of Proto-Bodo-Garo that Burling has
+a form for come from ``data/other/params/<published>.csv``, and the others are new.
+
 The entries of Proto-Burushaski come from ``burushaski_cognates.py`` and ``burushaski_comparisons.py`` and have no
 published form.  ``load_burushaski_catalog`` gives them the accepted ones during the build, so ``install`` writes nothing
 for them but the texts.
@@ -32,9 +38,11 @@ for them but the texts.
 from __future__ import annotations
 
 import csv
+import re
 import sys
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
+from contextlib import nullcontext
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -52,19 +60,21 @@ TEXTS = ROOT / "data/other/entry_texts"
 REGISTRY = ROOT / "data/form-identities.csv"
 RESPELLINGS = ROOT / "data/form-respellings.csv"
 LANGUAGES = ROOT / "cldf/languages.csv"
+BIBLIOGRAPHY = ROOT / "cldf/sources.bib"
 PDR_AUDIT = ROOT / "cldf/pdr-headword-audit.csv"
 COMPARISON_AUDIT = ROOT / "data/burushaski-indo-aryan-comparisons-audit.csv"
 OWN_TAG = "jambu-reconstruction"
 LOAN_TAG = "loanword"
 OLD_LOAN = "Old loan: "  # so begins the reason of a borrowed word, and then it says what shows that it is one
 TEXT_POSITION = 1  # below what Rau's entry says itself
+ABOVE_THE_END = 3  # so many lines of a sidecar stay below new links
 KINDS = {"published", "none", "new", "chosen"}
 DECISIONS = {"", "accepted", "rejected"}
 LANGUAGE_COLUMNS = ("Regular", "Exception", "Irregular", "Other_Word", "Head_Regular")
 AUTHORS = {
     "kobayashi2022": "Kobayashi 2022", "krishnamurti": "Krishnamurti 2003", "merriam2026dravidiandb": "Merriam and Fuls 2026",
     "pfeiffer2018": "Pfeiffer 2018", "southworth2005m": "Southworth 2005", "southworth2006proto": "Southworth 2006",
-    "starostin2006dravidian": "Starostin 2006–2013",
+    "starostin2006dravidian": "Starostin 2006–2013", "burling1959protobodo": "Burling 1959",
 }
 
 csv.field_size_limit(2**31 - 1)
@@ -79,6 +89,8 @@ class Family:
     language: str  # the proto-language of its entries
     numbered: bool = False  # its entries go by the numbers of a dictionary (DEDR) and not by permanent IDs
     dialects: tuple[str, ...] = ()  # its sets compare these dialects of one language, see ``load_burushaski_catalog``
+    varieties: tuple[str, ...] = ()  # names in its lists that are no languages in cldf/languages.csv, only dialects
+    published: str = ""  # the source file of the published forms, which also makes their entries
 
     @property
     def mark(self) -> str:
@@ -91,6 +103,9 @@ FAMILIES = (
     Family("dravidian", "jambu2026dravidian", "20261231-jambu-dravidian", 901, "PDr", numbered=True),
     Family("burushaski", "jambu2026burushaski", "20261231-jambu-burushaski", 902, "PBr",
            dialects=("Hunza", "Nager", "Yasin")),
+    Family("bodo-garo", "jambu2026bodogaro", "20270101-jambu-bodo-garo", 903, "PBG",
+           varieties=("A’tong", "Tintekiya", "Harigaya", "Wanang", "Margan", "Chapra", "Koch-Rabha", "Debbarma", "Riang",
+                      "Usoi"), published="20270101-stedt-proto-forms"),
 )
 
 
@@ -126,6 +141,16 @@ def entries() -> dict[str, dict]:
     return {row["Legacy_ID"]: row for row in registry().values()}
 
 
+def models() -> set[str]:
+    """The models of Claude that cldf/sources.bib has: claude-opus-5-6."""
+    return set(re.findall(r"^@misc\{(claude-[a-z0-9-]+),", BIBLIOGRAPHY.read_text(encoding="utf-8"), re.M))
+
+
+def credit(family: Family, row: dict) -> str:
+    """The sources of a form, a text or a link: the method, which has its own entry, and the model that applied it."""
+    return f"{family.source};{row['By']}"
+
+
 def headwords(family: Family) -> dict[str, str]:
     """The headword that each entry has in the built tables."""
     if family.numbered:
@@ -133,7 +158,9 @@ def headwords(family: Family) -> dict[str, str]:
     if family.dialects:
         return dict.fromkeys([ENTRY_PREFIX + item["Set_ID"] for item in load_catalog()]
                              + [row["Proto_Burushaski_ID"] for row in read(COMPARISON_AUDIT)], "")
-    return {key: row["Original"] for key, row in entries().items()}
+    with (PARAMS / f"{family.published}.csv").open(encoding="utf-8", newline="") if family.published else nullcontext([]) as rows:
+        waiting = {row[0]: row[2] for row in csv.reader(rows)}  # an entry has no permanent ID before its first build
+    return waiting | {key: row["Original"] for key, row in entries().items()}
 
 
 # ------------------------------------------------------------------------------- the build
@@ -192,7 +219,7 @@ def load_burushaski_catalog() -> list[dict]:
             if loan:  # the text on the entry says it better
                 notes = notes.partition(LOAN_NOTE.partition("{}")[0])[0]
             item.update(Proto_Form=row["Form"], Tags=f"{OWN_TAG} {LOAN_TAG}" if loan else OWN_TAG,
-                        Source=family.source, Notes=notes)
+                        Source=credit(family, row), Notes=notes)
     if own:
         raise ValueError(f"accepted forms without a Proto-Burushaski set: {sorted(own)}")
     return sets
@@ -224,8 +251,8 @@ def bare(form: str) -> str:
     return unicodedata.normalize("NFC", form).strip("*- ")
 
 
-def note(row: dict, names: dict[str, str]) -> str:
-    """What the form rests on, in a few sentences.  Its entry shows them."""
+def note(row: dict, names: dict[str, str], alone: bool = True) -> str:
+    """What the form rests on, in a few sentences.  Its entry shows them.  ``alone``: it goes back to no older entry."""
     reason = row["Reason"]
     old = row.get("Head", "").replace("**", "*")
     if row.get("Head_Source") in AUTHORS:
@@ -240,7 +267,8 @@ def note(row: dict, names: dict[str, str]) -> str:
     else:
         parts = [f"{row['Form']} is Jambu’s own form"
                  + (f", in place of {old}" if row["Kind"] == "published" else "")
-                 + (f". It is {names[row['Language_ID']]}, because no other branch has the word" if is_branch(row) else "") + "."]
+                 + (f". It is {names[row['Language_ID']]}" + (", because no other branch has the word" if alone else "")
+                    if is_branch(row) else "") + "."]
         if reason.startswith(OLD_LOAN):
             source, _, reason = reason.removeprefix(OLD_LOAN).partition(". ")
             parts.append(f"It is an old loan: {source}.")
@@ -280,17 +308,19 @@ def form_rows(family: Family) -> list[list[str]]:
             continue
         key = row["ID"] if row["Kind"] == "new" else f"jambu-{row['ID']}"
         rows.append([row["Language_ID"], row["ID"], row["Form"], row["Gloss"], "", "", "",
-                     family.source, "", "", key, "", "", "", OWN_TAG])
+                     credit(family, row), "", "", key, "", "", "", OWN_TAG])
     return rows
 
 
 def entry_rows(family: Family) -> list[list[str]]:
-    return [[row["ID"], row["Language_ID"], row["Form"], row["Gloss"], family.source]
+    return [[row["ID"], row["Language_ID"], row["Form"], row["Gloss"], credit(family, row)]
             for row in accepted(family) if row["Kind"] == "new" and not family.dialects]
 
 
 def text_rows(family: Family, names: dict[str, str]) -> list[list[str]]:
-    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names), family.source] for row in accepted(family)]
+    older = {word["Form_ID"] for word in words(family)}  # an entry among them is the form of a branch below an older one
+    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names, row["ID"] not in older),
+             credit(family, row)] for row in accepted(family)]
     return [["Form_ID", "Position", "Kind", "Format", "Content", "Source"], *rows] if rows else []
 
 
@@ -309,39 +339,54 @@ defaults:
 sources:
   {source}:
     forms: {{split_alternates: false}}
-    reference: {{editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}}
+    reference: {{editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}}
 """
 
 
 def link_rows(family: Family, names: dict[str, str]) -> list[dict]:
     """The sidecar rows, without the sidecar that they belong to."""
     listed_forms = {row["ID"]: row for row in proposals(family)}
+    waiting = {key for key, row in listed_forms.items() if row["Kind"] == "new" and row["Decision"] != "accepted"}
+
+    def address(key: str) -> str:
+        """An entry goes by its own ID until its first build gives it a permanent one, here and in the sidecar."""
+        return entries()[key]["Form_ID"] if key in entries() else key
+
     rows = []
     for word in words(family):
-        proposal = listed_forms.get(word["ID"])
-        if proposal and proposal["Kind"] == "new" and proposal["Decision"] != "accepted":
+        if waiting & {word["ID"], word["Form_ID"]}:
             continue
-        how = "" if word["Fit"] == "regular" else f", {word['Fit']}"
-        form = (proposal or {}).get("Form") or "the headword"
-        # a new set goes by its own ID until the first build gives its entry a permanent one, here and in the sidecar
-        entry = entries().get(word["ID"]) if proposal and proposal["Kind"] == "new" else entries()[word["ID"]]
+        form = listed_forms.get(word["ID"], {}).get("Form") or "the headword"
+        affix, irregular, difference = word["Fit"].partition("irregular")
+        how = "" if affix in ("", "regular") else f", {affix.rstrip(', ')}"
+        if irregular:
+            how = f"belongs to {form}{how}, but the sound laws give another outcome{difference}"
+        elif affix.startswith("because "):
+            how = f"belongs to {form}{how}"
+        else:
+            how = f"is what the sound laws make of {form}{how}"
+        name = word.get("Variety") or names.get(word["Language_ID"], word["Language_ID"])
         rows.append({
-            "Form_ID": word["Form_ID"],
-            "Etymon_ID": entry["Form_ID"] if entry else word["ID"],
-            "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": family.source,
-            "Notes": f"{family.mark}{names.get(word['Language_ID'], word['Language_ID'])} {word['Form']} is what the "
-                     f"sound laws make of {form}{how}", "Pos": "",
+            "Form_ID": address(word["Form_ID"]), "Etymon_ID": address(word["ID"]),
+            "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": credit(family, word),
+            "Notes": f"{family.mark}{name} {word['Form']} {how}", "Pos": "",
         })
     return rows
 
 
 def respelling_rows(family: Family) -> list[dict]:
+    """The entries that an earlier build made under another headword.  A new one gets its address under the accepted form."""
     if family.numbered or family.dialects:
         return []
-    return [{"Form_ID": entries()[row["ID"]]["Form_ID"], "Original": row["Form"],
-             "Reason": f"{family.mark}own reconstruction in place of the "
-                      f"{'published form' if row['Kind'] == 'published' else 'cited word'} {row['Head']}"}
-            for row in accepted(family) if row["Kind"] != "new"]
+    respelled, rows = {row["Form_ID"] for row in read(RESPELLINGS)}, []
+    for row in accepted(family):
+        entry = entries().get(row["ID"])
+        if row["Kind"] == "new" or not entry or (entry["Original"] == row["Form"] and entry["Form_ID"] not in respelled):
+            continue
+        rows.append({"Form_ID": entry["Form_ID"], "Original": row["Form"],
+                     "Reason": f"{family.mark}own reconstruction in place of the "
+                               f"{'published form' if row['Kind'] == 'published' else 'cited word'} {row['Head']}"})
+    return rows
 
 
 def csv_text(rows: list[list[str]]) -> str:
@@ -362,13 +407,18 @@ def source_files(family: Family, names: dict[str, str]) -> dict[Path, str | None
 
 
 def sidecar_rows(family: Family, names: dict[str, str]) -> tuple[list, list[str]]:
-    """All rows of all sidecars as install leaves them, and the words that another decision has linked since."""
+    """All rows of all sidecars as install leaves them, and the words that another decision has linked since.
+
+    A link that is there already keeps its place.  New ones go a few lines above the end of their sidecar, because two
+    branches that both add rows at the very end cannot be merged without help.
+    """
     from etymology_assignments import ACCEPTED, AssignmentRow, SidecarResolver, read_assignments
 
-    others = [row for row in read_assignments() if not row["Notes"].startswith(family.mark)]
-    taken = {row["Form_ID"] for row in others if row["Rank"] == "1" and row["Status"] in ACCEPTED}
+    present = read_assignments()
+    taken = {row["Form_ID"] for row in present
+             if row["Rank"] == "1" and row["Status"] in ACCEPTED and not row["Notes"].startswith(family.mark)}
     resolver = SidecarResolver(registry().values())
-    rows, left = [], []
+    links, left = {}, []
     for row in link_rows(family, names):
         if row["Form_ID"] in taken:
             left.append(row["Form_ID"])
@@ -376,13 +426,36 @@ def sidecar_rows(family: Family, names: dict[str, str]) -> tuple[list, list[str]
         path = resolver.path_for(row["Form_ID"])
         if path is None:
             raise ValueError(f"no source found for the word {row['Form_ID']}")
-        rows.append(AssignmentRow(row, path=path))
-    return others + rows, left
+        links[path, row["Form_ID"], row["Etymon_ID"]] = AssignmentRow(row, path=path)
+    sidecars, new = defaultdict(list), defaultdict(list)
+    for row in present:
+        if row["Notes"].startswith(family.mark):
+            row = links.pop((row.path, row["Form_ID"], row["Etymon_ID"]), None)
+        if row is not None:
+            sidecars[row.path].append(row)
+    for (path, *_), row in links.items():
+        new[path].append(row)
+    for path, rows in new.items():
+        place = max(len(sidecars[path]) - ABOVE_THE_END, 0)
+        sidecars[path][place:place] = rows
+    return [row for rows in sidecars.values() for row in rows], left
+
+
+def write_sidecars(rows: list) -> None:
+    """Writes only the sidecars that change, so that the lines of the others stay as they are."""
+    from etymology_assignments import assignment_files, read_assignments, write_file
+
+    sidecars = defaultdict(list)
+    for row in rows:
+        sidecars[row.path].append(row)
+    for path in {*assignment_files(), *sidecars}:
+        if path not in sidecars:
+            path.unlink()
+        elif read_assignments([path]) != sidecars[path]:
+            write_file(path, sidecars[path])
 
 
 def install() -> None:
-    from etymology_assignments import write_assignments
-
     problems = check(files=False)
     if problems:
         sys.exit("\n".join(problems))
@@ -394,7 +467,7 @@ def install() -> None:
             else:
                 path.write_text(text, encoding="utf-8")
         rows, left = sidecar_rows(family, names)
-        write_assignments(rows)
+        write_sidecars(rows)
         respelled, mine, new = read(RESPELLINGS), [], respelling_rows(family)
         for row in respelled:
             if row["Reason"].startswith(family.mark):
@@ -415,10 +488,13 @@ def install() -> None:
 
 def check(files: bool = True) -> list[str]:
     """What is wrong with the lists or, unless ``files`` is false, with the files made from them."""
-    names = language_names()
+    names, makers = language_names(), models()
     problems = []
     for family in FAMILIES:
         table, heads = proposals(family), headwords(family)
+        for row in table + words(family):
+            if row["By"] not in makers:
+                problems.append(f"{family.name}: {row['ID']}: By is no model of Claude in cldf/sources.bib: {row['By']!r}")
         for key, count in Counter(row["ID"] for row in table).items():
             if count > 1:
                 problems.append(f"{family.name}: {key} stands there {count} times")
@@ -444,9 +520,10 @@ def check(files: bool = True) -> list[str]:
             elif heads[row["ID"]] not in (row.get("Head", ""), row["Form"]):
                 problems.append(f"{where}: the entry is headed by {heads[row['ID']]}, not by {row['Head']}")
             for column in LANGUAGE_COLUMNS:
-                if unknown := set((row.get(column) or "").split()) - set(family.dialects or names):
+                if unknown := set((row.get(column) or "").split()) - set(family.dialects or [*names, *family.varieties]):
                     problems.append(f"{where}: unknown language {' '.join(sorted(unknown))}")
         known = {row["ID"] for row in table} | set(heads)
+        own = {row["ID"]: row for row in table if row["Kind"] == "new"}  # the form of a branch can hang on an older entry
         seen = Counter(word["Form_ID"] for word in words(family))
         for word in words(family):
             where = f"{family.name}: {word['Form_ID']} ({word['Language_ID']} {word['Form']})"
@@ -454,8 +531,10 @@ def check(files: bool = True) -> list[str]:
                 problems.append(f"{where}: under more than one entry")
             if word["ID"] not in known:
                 problems.append(f"{where}: no entry {word['ID']}")
-            if registry().get(word["Form_ID"], {}).get("Language_ID") != word["Language_ID"]:
+            if own.get(word["Form_ID"], registry().get(word["Form_ID"], {})).get("Language_ID") != word["Language_ID"]:
                 problems.append(f"{where}: no such word")
+            if word.get("Variety") and word["Variety"] not in family.varieties:
+                problems.append(f"{where}: unknown variety {word['Variety']}")
         if files and not problems:
             for path, text in source_files(family, names).items():
                 if (path.read_text(encoding="utf-8") if path.exists() else None) != text:
@@ -463,7 +542,8 @@ def check(files: bool = True) -> list[str]:
             from etymology_assignments import read_assignments
             wanted, _ = sidecar_rows(family, names)
             def own(rows):
-                return sorted((r["Form_ID"], r["Etymon_ID"], r["Notes"]) for r in rows if r["Notes"].startswith(family.mark))
+                return sorted((r["Form_ID"], r["Etymon_ID"], r["Source"], r["Notes"]) for r in rows
+                              if r["Notes"].startswith(family.mark))
             if own(wanted) != own(read_assignments()):
                 problems.append(f"{family.name}: the links in the sidecars are out of date: run reconstructions.py install")
     return problems

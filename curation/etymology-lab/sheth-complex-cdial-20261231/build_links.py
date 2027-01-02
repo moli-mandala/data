@@ -10,15 +10,18 @@ One line of the table covers the senses of one headword that share a decision (s
 for their Sanskrit equivalents; ``-`` means that the row was read and stays without a link, and a
 question mark makes the link uncertain.
 
-The words have no permanent ID yet.  It follows from their key and their row number, so the link
-files have to be written again whenever a row is added to the source or removed from it.
+The permanent ID of a word stands in ``data/form-identities.csv``.  For a row that no rebuild of the
+tables has seen yet it follows from the key and the row number, so the link files have to be written
+again when the source gains or loses a row before the next rebuild.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import html
+import pickle
 import re
 import sys
 from collections import Counter, defaultdict
@@ -29,13 +32,21 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
 from assign_form_ids import fingerprint, mint_id  # noqa: E402
-from etymology_assignments import FIELDS, FORMS_SIDECAR_DIR, write_file  # noqa: E402
+from etymology_assignments import FIELDS, FORMS_SIDECAR_DIR, with_versions, write_file  # noqa: E402
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 DECISIONS = HERE / "decisions.tsv"
 PRAKRIT, SANSKRIT = "20261231-sheth-complex", "20261231-sheth-complex-sanskrit"
-CITED = re.compile(r"(?P<word>(?:Pk|Ap)\. (?P<form>\S+)(?: '.*?')?)(?: \((?P<place>note|\d\S*)\))?")
+CITED = re.compile(r"(?P<word>(?:Pk|Ap)\. (?P<form>\S+)(?: '.*?')?)(?: \((?P<place>note|text|\d\S*)\))?")
+
+
+@functools.cache
+def registered() -> dict[str, str]:
+    """Entry key → permanent ID of the words of the dictionary that a rebuild has registered."""
+    with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
+        return {row["Source_Key"]: row["Form_ID"] for row in csv.DictReader(handle)
+                if row["Source_Key"].startswith("sheth1923:") and row["Status"] == "active"}
 
 
 class Row:
@@ -43,7 +54,7 @@ class Row:
 
     def __init__(self, stem: str, number: int, line: list[str]):
         self.source, self.key, self.variant_of, self.parents = line[7], line[10], line[11], line[13]
-        self.id = mint_id(fingerprint({}, self.key), f"{stem}-{number}", set())
+        self.id = registered().get(self.key) or mint_id(fingerprint({}, self.key), f"{stem}-{number}", set())
 
 
 def source_rows(stem: str) -> dict[str, Row]:
@@ -70,6 +81,8 @@ def turner(cited: str) -> str:
     word, place = match["word"], match["place"]
     if place == "note":
         return f"Turner names {word} in his note on the entry"
+    if place == "text":  # beside another word of the entry, so that the tables have no row for it
+        return f"Turner names {word} in the text of the entry"
     return f"Turner cites {word} {f'in section {place} of the entry' if place else 'here'}"
 
 
@@ -144,7 +157,8 @@ def links(table: list[dict[str, str]]) -> dict[str, list[dict[str, str]]]:
                 assert row.key not in out[SANSKRIT], row.key
                 out[SANSKRIT][row.key] = link(row, decision["Equivalent_Etymon"], sanskrit_note(decision))
     order = {PRAKRIT: prakrit, SANSKRIT: sanskrit}
-    return {stem: [rows[key] for key in order[stem] if key in rows] for stem, rows in out.items()}
+    return {stem: with_versions([rows[key] for key in order[stem] if key in rows], installed(stem))
+            for stem, rows in out.items()}
 
 
 def installed(stem: str) -> list[dict[str, str]]:
@@ -171,6 +185,10 @@ def claims(table: list[dict[str, str]]) -> list[str]:
             if row["Rank"] == "1" and row["Child_ID"] in words:
                 cited[row["Parent_ID"]].add(words[row["Child_ID"]])
 
+    pages = "".join(pickle.loads((ROOT / "data/cdial/cdial.pickle").read_bytes()))
+    parts = re.split(r"<number>(.*?)</number>", pages)
+    printed = {number.strip(): plain(text) for number, text in zip(parts[1::2], parts[2::2])}
+
     def quoted(gloss: str) -> str:
         return f" '{plain(gloss)}'" if gloss else ""
 
@@ -194,6 +212,9 @@ def claims(table: list[dict[str, str]]) -> list[str]:
                 text = plain(heads[entry.split("-")[0]]["Etymology"])
                 if match["form"] not in text:
                     wrong.append(f"{name}: {match['form']} is not in the note to {entry}")
+            elif match["place"] == "text":
+                if match["form"] not in printed[entry.split("-")[0]]:
+                    wrong.append(f"{name}: {match['form']} is not in the text of {entry}")
             elif not any(
                 match["word"] == f"{language}. {form}" + quoted(gloss)
                 for language, form, gloss in cited[match["place"] or entry]

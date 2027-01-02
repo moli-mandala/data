@@ -23,8 +23,8 @@
     ]
   },
   "links_made_with": {
-    "cldf/forms.csv": "4b7de4ce5fd6e1a7bfb5ac8f1df758dff4a131ee17b947d5be5bb46f9719c764",
-    "cldf/edges.csv": "5330d7d0f87d74a02e9207b1d88cfe7da03f2a3b420885481f3b047941f59400",
+    "cldf/forms.csv": "69e436a8192df854319be9b733979a929e4945e529fa2aa998b639e5d0889025",
+    "cldf/edges.csv": "d1fe20cd05a74a0082bbafc277d0c2956d0ef632be794cda3ccd5f9fd74d4fab",
     "data/dbia/forms.csv": "09d43c101aff48a799f86c60d775e6e6bea5fa3d5df05f77789122fd6183b105"
   },
   "outputs": {
@@ -37,30 +37,33 @@
   "counts": {
     "articles": 27675,
     "article_status": {
-      "entry": 26406,
-      "variant": 1167,
+      "entry": 26408,
+      "variant": 1165,
       "inflection": 100,
       "left out": 2
     },
-    "further_words_of_headings": 965,
+    "further_words_of_headings": 966,
     "rows": 30669,
     "row_links": {
-      "no link": 16898,
-      "under an entry of DEDR": 5019,
-      "borrowed from a CDIAL headword": 3980,
-      "other form of a word": 3299,
-      "derived from another word of the dictionary": 618,
-      "under an entry of DBIA or of DEDR's appendix of loans": 454,
-      "in the etymology sidecar: under several Dravidian entries": 222,
-      "in the etymology sidecar: borrowed from Indo-Aryan": 165,
-      "borrowed from a source that CDIAL lacks": 14
+      "compound of words of the dictionary": 7895,
+      "under an entry of DEDR": 5794,
+      "borrowed from a CDIAL headword": 4345,
+      "derived from another word of the dictionary": 3951,
+      "no link": 3641,
+      "other form of a word": 3296,
+      "in the etymology sidecar: borrowed from a source that CDIAL lacks": 572,
+      "under an entry of DBIA or of DEDR's appendix of loans": 446,
+      "borrowed from a source that CDIAL lacks": 277,
+      "in the etymology sidecar: under several Dravidian entries": 233,
+      "in the etymology sidecar: borrowed from Indo-Aryan": 211,
+      "in the etymology sidecar: borrowed from Tamil, Kannada or Tulu": 8
     },
-    "sidecar_links": 648,
+    "sidecar_links": 1307,
     "usage_texts": 5162,
     "rows_without_script": 106,
     "rows_without_gloss": 2,
-    "repairs": 923,
-    "decisions": 4603
+    "repairs": 925,
+    "decisions": 8737
   },
   "seeded_samples": [
     {

@@ -16,6 +16,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -41,7 +42,7 @@ RAW = read(ROOT / f"data/other/forms/{STEM}.csv", header=False)
 ROWS = [dict(zip(model.FORM_FIELDS, row)) for row in RAW]
 BY_KEY = {row["Entry_Key"]: row for row in ROWS}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEM}.csv")
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = [json.loads(line) for line in _handle]
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
@@ -197,7 +198,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_links_added_after_the_import():
     """They were found by comparing the words with CDIAL, or stand in Turner's own references ("cf. X", "v. X")."""
-    assert Counter(link["Kind"] for link in LATER) == {"reflex": 458, "derived": 445, "component": 335, "borrowed": 294}
+    assert Counter(link["Kind"] for link in LATER) == {"reflex": 457, "derived": 445, "component": 335, "borrowed": 295}
     assert all(link["Notes"] and link["Status"] in ("accepted", "uncertain") for link in LATER)
     # the order in which the importer writes the file, so that its next run changes nothing
     assert SIDECAR == OWN + LATER
@@ -495,7 +496,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "turner1931[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if "turner1931[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in match.Cdial.read(ROOT / "data/form-identities.csv")
@@ -509,11 +510,12 @@ def compiled():
 
 # Corrected here after the tables were built last: upāsan and upāsanā 'worship', which stood under 'archery';
 # kaṇḍeulo and ṭiṭihari, which belong to groups of their entries (2670, 5461) that have another number since then;
-# and udhinu, khodalnu, dābilo, dhutāhā and rĩdhnu, which no longer belong to an entry that only names them.
+# udhinu, khodalnu, dābilo, dhutāhā and rĩdhnu, which no longer belong to an entry that only names them;
+# and patto 'clue', whose link to pattra was only a guess.
 # The next build brings them in.
 AWAITING_REBUILD = {f"turner1931:{key}" for key in (
     "p52:e4", "p52:e5",
-    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42")}
+    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21")}
 
 
 def test_every_row_survives_the_build(compiled):
@@ -544,7 +546,8 @@ def test_every_link_survives_the_build(compiled):
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
             {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
-            {("derived" if len(parts) == 1 else "component", part) for part in parts} or sidecar.get(FORM_IDS[key], set()))
+            {("derived" if len(parts) == 1 else "component", part) for part in parts}
+            or sidecar.get(FORM_IDS[key], set()) | own_set_links(idents[key]))
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])}
         if found not in (expected, expected | later.get(FORM_IDS[key], set())):         # the next build brings later links in
             changed.add(key)

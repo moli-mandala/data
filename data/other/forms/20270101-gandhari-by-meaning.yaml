@@ -1,0 +1,14 @@
+file: 20270101-gandhari-by-meaning.csv
+defaults:
+  identity:
+    legacy_ids: stem
+    append_order: 192
+  transcription:
+  - profile: gandhari
+  importer:
+    commands:
+    - - data/other/forms/raw_data/gandhari_by_meaning.py
+      - --install
+    note: >-
+      Reads the audit file of 20260805-gandhari-org.csv and the table of choices beside the script.
+      The settings of the citation key gandhari stand in 20260805-gandhari-org.yaml.

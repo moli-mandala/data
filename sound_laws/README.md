@@ -6,14 +6,17 @@ lists each word that does not come out right, with its reason or as unexplained.
 
 | file | what |
 |---|---|
-| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Punjabi, Lahnda, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese and Odia: the laws in their order, then the recurring exceptions |
+| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Bihari, Punjabi, Lahnda, Saraiki, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese, Odia, Sinhala and Dhivehi, and to the Hindi, Awadhi, Braj, Punjabi, Marathi and Bengali of older texts: the laws in their order, then the recurring exceptions |
 | `indo-iranian.laws` | Proto-Indo-Iranian to Old Indo-Aryan and to Proto-Iranian. A noun is compared in the nominative, and a root in the form that the books have chosen |
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
 | `munda.laws` | Proto-Munda to 12 languages, from Santali to Gtaʔ |
+| `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` | the last stretch of `munda.laws` for three pairs of languages, each from its own old form: Proto-Sora-Gorum, Proto-Gutob-Remo and Proto-Kharia-Juang |
+| `bodo-garo.laws` | Proto-Bodo-Garo to Garo, A'tong, Koch, Rabha and Kokborok, by the word lists of 53 villages |
 | `burushaski.laws` | Proto-Burushaski to the dialects of Hunza, Nager and Yasin, tested on the words of Berger's dictionary (1998) |
 | `exceptions.csv` | reasons for single words |
 | `old-forms.csv` | the old form that a single word continues, where the headword is another one |
+| `entries.csv` | another form of an old word on which several languages agree, or a reason for the exceptions among all its later words |
 
 The old words are the headwords of the entries. All Proto-Burushaski ones, many of the Proto-Munda ones and some of the
 Proto-Dravidian ones are Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so
@@ -21,9 +24,12 @@ that a good fit proves less there than for Old Indo-Aryan. The Proto-Indo-Irania
 them out from the same words, too. Most words of Santali, Mundari, Ho and Korwa stand under a Proto-Kherwarian entry, and
 are tested on the Proto-Munda one above it.
 
-`sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words, which
-is what the alignments need. Here only an exact outcome counts, a rule may look at nothing but sounds, and
-whatever is irregular is listed as such. For the laws of another language those chains are a good beginning.
+Nearly all old forms of `sora-gorum.laws`, `gutob-remo.laws`, `kharia-juang.laws` and `bodo-garo.laws` are Jambu's own,
+too. The site runs a law file only when its `src/lib/laws/source.ts` has a line for the family.
+
+`sound_changes/` holds chains of rules for 151 lects, scored by how near they come to the attested words. Here
+only an exact outcome counts, a rule may look at nothing but sounds, and whatever is irregular is listed as such. For
+the laws of another language those chains are a good beginning.
 
 ## How a law is written
 
@@ -63,6 +69,12 @@ first one that the language has counts. If it has none of them, the order of the
 then before the first law of the language that comes after `b-p` in the file. An exception `instead of b-p` without a
 line of its own gives a name and a kind to the words that do not follow `b-p`.
 
+Some changes are the same in several languages and differ only in where they happen or in what becomes of the sound:
+Gujarati, Marathi and Bengali lengthen the vowel before a double consonant everywhere, Hindi only before the last syllable.
+Each has a law of its own then, with an ID that goes on from that of the first one after a hyphen: `compensatory`,
+`compensatory-w`. Laws whose IDs are related in this way count as one change when the site compares two languages, as long
+as no language has two of them.
+
 An example `hásta > hātʰ` in the sentence below a name should come out like that in a language of the law, and is best
 a word that is attested. An intermediate form may stand between the two.
 
@@ -77,7 +89,7 @@ the page goes, and then the page of the scan on which each paragraph begins: `19
 book, and only the first number of a range. An address without `{}`, such as a DOI, has no pages after it and leads to the
 whole work. The page of laws makes these numbers links; one that is not listed is shown as plain text. The title itself
 opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what stands after `/page/` in the
-address of the reader. The references so far were looked up by Claude.
+address of the reader. The references so far were looked up by Claude Opus 5.6.
 
 ## Roots of Dravidian words
 
@@ -120,25 +132,43 @@ page looks for the smallest account by itself: one or two laws that it breaks, o
 |---|---|
 | `Form_ID` | the word, as in `cldf/forms.csv` |
 | `Law` | the laws that it does not follow, separated by `;` (may be empty) |
-| `Kind` | `loan`, `analogy`, `affix` (another stem or suffix), `dialect`, `sporadic`, `etymology` (it does not belong to this old word), `spelling` or `data` (an error) |
+| `Kind` | `loan`, `analogy`, `affix` (another stem or suffix), `dialect`, `sporadic` (irregular change), `older` (an old variant), `expressive` (it imitates a sound or a movement), `etymology` (another word or stem), `spelling` or `data` (an error) |
 | `Note` | the reason in a few words |
-| `By`, `Date` | who gave it, and when. `Claude` marks a suggestion that nobody has judged yet |
+| `By`, `Date` | who gave it, and when. The key of a version of Claude in `cldf/sources.bib`, such as `claude-opus-5-6`, marks a suggestion that nobody has judged yet |
 
 A word that turns out to be a loan is better marked as one in the dictionary itself: loans are not tested.
 
 ## Old forms of single words
 
-A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. What descends from another form is
-tested from that one. Mostly the site finds it by itself from the ending of the later word: Hindi *calnā* from *calanaka-*,
-Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle *naṣṭa-* beside
-*náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word is tested from this
-form and no other.
+A dictionary gives one form of an old word, a verb in the 3rd person singular: *karṓti*. A modern verb stands there in the
+infinitive, which goes back to a noun made from the old verb. The site runs the laws on both, *cálati* > Hindi *cale* and
+*calanaka-* > *calnā*. The verb is regular if one of them comes out, because either may have taken its stem from the other.
+
+What descends from another form is tested from that one. Mostly the site finds it by itself from the ending of the later
+word, as Pali *calita* from *calita-*. `old-forms.csv` names the form where no rule can find it, as for the participle
+*naṣṭa-* beside *náśyati*, the gerund *kr̩tvā* or the causative *kārayati*, with its long vowel, beside *karṓti*. Then the word
+is tested from this form and no other.
 
 | column | what |
 |---|---|
 | `Form_ID` | the later word, as in `cldf/forms.csv` |
 | `Old_Form` | the old form that it continues, spelled like the headwords of the tables. A modern word with an old *-ka-* gets its form with it: *naṣṭaka* for Lahnda *naṭṭʰā* |
 | `Name` | what it is: `past participle`, `gerund`, `passive`, `verbal noun of the causative` |
+| `By`, `Date` | as in `exceptions.csv` |
+
+## What several later words say about their old word
+
+Some words are irregular in most languages, and in the same way. Hindi *bigaṛnā*, Nepali *bigranu* and five others
+cannot come from *vigʰaṭatē* but would all be regular from *\*viggaṭatē*. `entries.csv` names such a form, so that the
+site can say of each of these words that it is regular from there. They stay exceptions, because the form itself does not
+follow from the headword. Where Pali or Prakrit has the other form, no row is needed: the site tries the Pali and Prakrit words of
+the same entry by itself.
+
+| column | what |
+|---|---|
+| `Entry` | the entry, as in `cldf/forms.csv`: the number of Turner's dictionary |
+| `Old_Form` | the other form, without an asterisk, in the spelling of the headwords, with *e* and *o* short before two consonants. At least three languages have to agree on it. Empty if the row only gives a reason |
+| `Kind`, `Note` | a reason for all exceptions below this entry that have no other, as in `exceptions.csv`: the numbers from 11 to 99, which have influenced each other, or words that imitate a sound. Empty if the row only gives a form |
 | `By`, `Date` | as in `exceptions.csv` |
 
 ## Trying a change

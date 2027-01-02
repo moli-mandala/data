@@ -1,21 +1,27 @@
 # Jambu's own reconstructions
 
-Proto-forms that no publication has, or that differ from the published one. Claude worked them out from the words in Jambu. **None of them counts until Aryaman Arora has accepted it**: only rows with `accepted` in the column `Decision` reach the tables. There they carry the tag `jambu-reconstruction` and a source of their own (`jambu2026munda`, `jambu2026dravidian`, `jambu2026burushaski`), so nobody can take them for published forms.
+Proto-forms that no publication has, or that differ from the published one. Claude worked them out from the words in Jambu. **None of them counts until Aryaman Arora has accepted it**: only rows with `accepted` in the column `Decision` reach the tables. There they carry the tag `jambu-reconstruction` and a source of their own (`jambu2026munda`, `jambu2026dravidian`, `jambu2026burushaski`, `jambu2026bodogaro`), so nobody can take them for published forms.
 
-So far there are three families. Aryaman reads and decides on the proposals on a page outside this repository, which has the words of each set and the laws that they went through.
+So far there are four families. Aryaman reads and decides on the proposals on a page outside this repository, which has the words of each set and the laws that they went through.
 
-| Family | Proposed | Accepted on 2026-12-31 |
+| Family | Proposed | Accepted by 2027-01-01 |
 |---|---|---|
-| Munda | 366 forms | 189: all 63 that differ from Rau's form, the 93 sets of grade A to C that had no reconstruction, and the 33 new sets of grade A and B. The others are not decided yet |
+| Munda | 366 forms for Proto-Munda | 189: all 63 that differ from Rau's form, the 93 sets of grade A to C that had no reconstruction, and the 33 new sets of grade A and B. The others are not decided yet |
+| | 278 forms for single branches: 203 for Sora and Gorum, 49 for Gutob and Remo, 26 for Kharia and Juang | all 278 |
 | Dravidian | 140 forms, and for 110 entries another published form than the one that heads them now | all 250 |
-| Burushaski | 1,212 forms: 877 of words that Yasin has too, 20 of old loans, and 315 of words that only Hunza and Nager have | 1,200. The other twelve changed by a letter after Aryaman had accepted them, and wait for a second look |
+| Burushaski | 1,221 forms: 886 of words that Yasin has too, 20 of old loans, and 315 of words that only Hunza and Nager have | all 1,221. Twelve of them changed by a letter after Aryaman had accepted them, and 28 after a comparison with Holst 2017, and all of these were accepted again |
+| Bodo-Garo | 154 forms: 49 that differ from Burling's, and 105 of words that Burling has no form for | all 154 |
 
 | File | Content |
 |---|---|
-| `munda.csv` | one row for each proposal, or for each set that gets none, with the reason |
-| `munda-words.csv` | words without an origin that the laws derive from one of the forms |
+| `munda.csv` | one row for each proposal, or for each set that gets none, with the reason. The forms of single branches stand at the end |
+| `munda-words.csv` | words without an origin that the laws derive from one of the forms, and all words of the branch sets |
 | `dravidian.csv` | one row for each proposal |
 | `burushaski.csv` | one row for each proposal |
+| `bodo-garo.csv` | one row for each proposal. The 38 forms of Burling that stay as they are have none |
+| `bodo-garo-words.csv` | the words of all 192 sets, those of Burling's forms too |
+
+Each row says in `By` which model of Claude worked it out, by its key in `cldf/sources.bib`: `claude-opus-5-6` is Claude Opus 5.6. The accepted form, the text on its entry and the links of its words have this key as their second source, after that of the family.
 
 ## Commands
 
@@ -43,14 +49,15 @@ How far this carries, counting each language once per set:
 
 | Column | Content |
 |---|---|
-| `ID` | the entry: `m…` for a form of Rau 2019, `pinnow-…` for a set without a reconstruction, `pmu-…` for a new set |
+| `ID` | the entry: `m…` for a form of Rau 2019, `pinnow-…` for a set without a reconstruction, `pmu-…` for a new set, and `psg-…`, `pgr-…` or `pkj-…` for a set of one branch |
 | `Kind` | `published`: differs from Rau's form. `none`: the entry has only a cited word so far. `new`: Jambu has no entry yet |
+| `Language_ID` | `PMu`, or for a set of one branch `PSG` (Proto-Sora-Gorum), `PGR` (Proto-Gutob-Remo) or `PKJ` (Proto-Kharia-Juang) |
 | `Level` | `North Munda`: only North Munda has the word, so nothing shows that it is Proto-Munda (20 sets, see the questions) |
 | `Head` | the headword that the entry has now |
 | `Form` | the proposed form. Blank where none is proposed; `Reason` says why |
-| `Grade` | how many of the six branches (North Munda, Kharia, Juang, Sora-Gorum, Gutob-Remo, Gtaʔ) follow the laws. A: four or more, and at most one does not. B: four or more, or three and at most one does not. C: three, or two whose words differ by regular laws. D: less |
+| `Grade` | how many of the six branches (North Munda, Kharia, Juang, Sora-Gorum, Gutob-Remo, Gtaʔ) follow the laws. A: four or more, and at most one does not. B: four or more, or three and at most one does not. C: three, or two whose words differ by regular laws. D: less. For the forms of single branches see below |
 | `Expected` | what the laws give in each language that has a word |
-| `Regular`, `Irregular`, `Other_Word` | the languages whose word is just that, breaks a law, or is another word |
+| `Regular`, `Irregular`, `Other_Word` | the languages whose word is just that, breaks a law, or is another word. In the sets of single branches a language is regular when one of its words or their variants is what the laws give, perhaps with something more |
 | `Alternatives` | other forms that explain nearly as much |
 | `Reason` | why this form, and what does not fit |
 | `Stampe_1985` | the set of Stampe's *Munda Etyma* that already joins some of these words, with the languages that it cites |
@@ -63,7 +70,45 @@ Rau's other 63 forms agree with the laws as they are, and have no row.
 
 A word is listed when the laws derive it from the form of the set, its meaning is the same, and it has no origin in Jambu yet. `Fit` says whether it is regular as it stands, or after taking off a known prefix or ending, or doubled. Every line was read once, and 66 were taken out: compounds, words of another meaning and grammatical endings that only look alike.
 
-The 636 words of existing entries are linked whether or not the proposed form is accepted. Those of a new set wait until the set is accepted: 231 are linked, 330 wait.
+The 637 words of existing entries are linked whether or not the proposed form is accepted. Those of a new set wait until the set is accepted: 232 are linked, 329 wait.
+
+The sets of single branches have all their words here, also the irregular ones, 1,131 together. Every one was read once. `Fit` is then:
+
+| `Fit` | Meaning | Words |
+|---|---|---:|
+| `regular` | just what the laws give | 657 |
+| `with a-`, `with the infix -b-`, `doubled`, `in a compound`, `in its variant …` | what the laws give, with something more | 134 |
+| `irregular: …` | the word belongs here, but the laws give what stands after the colon. Another remark can stand before it: `with -bu, irregular: ram` | 340 |
+| `because …` | the form of a branch that hangs on an older entry (its own ID stands in `Form_ID`), and why it does | 6 more |
+
+## Forms for single branches
+
+278 forms stand for words that only two close languages share. Nothing shows that Proto-Munda had these words, so they get levels of their own, with the languages `PSG`, `PGR` and `PKJ`.
+
+Claude compared the words of the same meaning in the two languages and took the form from which the laws of the branch lead to both. These laws are in `sound_laws/sora-gorum.laws`, `gutob-remo.laws` and `kharia-juang.laws`. Most are those of `munda.laws` that come after the changes common to the branch. Words that both languages have from a neighbour, such as Odia, were left out where Claude recognised them.
+
+A hyphen stands between the parts of a compound, as in *\*or-el* ‘plough’, and `Expected` takes each part through the laws by itself. In Sora and Gorum a later part counts as standing after a vowel. So Gorum *orel* keeps its *e*, which becomes *i* after an *r* of the same part.
+
+Two sets have words of Gorum only (`psg-095` and `psg-198`), because those of Sora stand in Jambu as short forms of another word. Their `Reason` says of which.
+
+Five of the forms hang on an older entry, because Pinnow or Stampe has already put some of their words there. A sixth would hang on `pmu-035`, which is not decided.
+
+| `Grade` | Meaning | Forms |
+|---|---|---:|
+| A | both languages follow the laws, and their words differ, so neither has simply taken the word from the other | 53 |
+| B | both follow the laws, but the words look alike or are short | 59 |
+| C | short words that look alike, or one language is slightly off or has an ending that nothing explains | 132 |
+| D | weaker than that | 34 |
+
+With two languages there is little to test. When the meanings are shuffled, a form of three sounds still finds a regular word in the other language in about 1.3% of the tries, and a form of five or more in 0.3%. So short words may be alike by chance.
+
+Zide 1982 reconstructs forms for Sora, Juray and Gorum, but only its words are online. Zide 1965 and DeArmond 1976 on Gutob and Remo could not be opened. Some of the forms may be there already.
+
+Aryaman has accepted the forms, and has not answered these three questions yet:
+
+1. **Are Kharia and Juang one branch?** The words speak for a loose bond: 26 words here and nine in the undecided sets are known from these two alone. That is more than Kharia or Juang shares with Sora and Gorum alone (14 and nine), but far less than the 203 of Sora and Gorum. *Taken here:* one branch, Proto-Kharia-Juang. *Instead:* only mark the words as shared by the two.
+2. **A sixth vowel, \*ʉ, in Proto-Gutob-Remo?** In nine words Gutob has i where Remo has u, as in \*gʉraˀk ‘to spin’ (Gutob giraˀk, Remo guraˀk). Both languages also have i beside i and u beside u. In words with relatives elsewhere this vowel goes back to Proto-Munda \*u, while \*u of this branch comes from \*ɤ and \*ə. *Taken here:* \*ʉ. *Instead:* \*u as in Proto-Munda, and \*ɤ where both have u.
+3. **Where do these forms go?** *Taken here:* three levels of their own. *Instead:* under Proto-Munda, marked with the branch.
 
 ## Open questions
 
@@ -136,20 +181,32 @@ Burushaski has no known relative, so only its own dialects can be compared: Hunz
 
 34 sound laws lead from Proto-Burushaski to the three dialects. A computer applies them, in order and without exception, to every form that could be behind the words of a set, and takes the one that gives most of them exactly. In 52 sets Claude chose another form by hand. Each word that does not follow has a reason, which a program derived from the difference or Claude wrote.
 
-- **`none`, 706 forms:** the entry was there and had no headword.
+- **`none`, 715 forms:** the entry was there and had no headword.
 - **`new`, 171 forms:** Berger derives the word from another one, and so it only hung on that one so far. With its own form it gets an entry. This entry is derived from that of the other word, if there is one, and the word itself stays derived from its base.
-- 110 sets have no form and no row here. In 63 of them the neighbours have the word too, or it is formed from a borrowed one. In 35 the two words are too unlike each other for one form, eight imitate a sound, and in four each dialect formed the word anew.
+- 109 sets have no form and no row here. In 62 of them the neighbours have the word too, or it is formed from a borrowed one. In 35 the two words are too unlike each other for one form, eight imitate a sound, and in four each dialect formed the word anew.
 
 After Aryaman's answers to questions 4 and 5 below, two more groups were added:
 
 - **Old loans, 20 forms**, those whose `Reason` begins with “Old loan:”. Yasin and one of the others have 734 words that Berger calls borrowed, and 465 of these follow the laws. A form is only given where the dialects differ by a change that newer loans do not have, so that the word must have been there before Yasin went its own way. In 335 others the word is the same everywhere, which says nothing about its age. The entries have the tag `loanword`. 19 of them were there without a headword, and one is new.
 - **Proto-Hunza-Nager, 315 forms**, with the language `PHN` and the kind `new`. Berger gives no Yasin word for them, so a form goes back no further than the ancestor of Hunza and Nager. He has 590 such sets that he does not call borrowed. The other 275 get none: in 199 no law explains how the two words differ, 64 are formed from a loan or are found in a neighbouring language, too, and twelve are calls, imitate a sound, or belong to the nursery. In 309 of the 315 both dialects have the same word, so the form is just that word.
 
-How far this carries, counted on the first 877 forms:
+### After Holst 2017
 
-- 762 of 860 Hunza words are exactly as the laws predict (89%), 393 of 475 from Nager (83%) and 729 of 877 from Yasin (83%). But the laws were found on these same words, and with only two sides to compare this says little. In 370 sets all dialects have the same word, so the form is just that word.
-- The fair test: from the Hunza or Nager word alone, the laws allow about four Yasin words on average, and in half of the sets one or two. The real one is among them in 67% of 916 sets. In 46% the two words are equal anyway. A word from a random other set fits in 0.02%.
-- Berger worked out the older sounds himself (*Beiträge zur historischen Laut- und Formenlehre des Burushaski*, 2008). That book is not online and was not available, so some of these laws and forms may be there already, or may differ.
+J. H. Holst, *Die Herkunft des Buruschaski* (2017), gives 114 Proto-Burushaski forms. A comparison with them on 2027-01-01 changed the laws in three places:
+
+- **Unaccented \*e became a in Hunza and Nager**, except at the end of a word. Before, \*a had become e in Yasin in the ending -as. Inside native words e makes up 9% of the unaccented vowels in Yasin and less than 1% in Hunza and Nager, so these two are the ones that gave it up.
+- **Unaccented \*-o became -u in Yasin**, as in loans: Shina *bā̂go* ‘share’ is *bā̂go* in Hunza, but *bágu* in Yasin. Before, \*-u had become -o in Hunza and Nager.
+- **Yasin lost an unaccented i at the beginning before one consonant:** *isé* ‘that’ is *se* there.
+
+25 forms changed: \*wálto ‘four’, \*altʰámbo ‘eight’, \*ʦ̣o ‘brother’, \*biśíndo ‘six’, \*sáo ‘sand’ and seven more with \*-o; \*-wáldes ‘back’, \*-qʰúrpet ‘lung’, \*beskáreṭ ‘wether’ and seven more with \*e; \*-rẹ́n ‘hand’, \*gírkiʦ ‘rat’ and \*hahúlal ‘butterfly’ for reasons of their own. ‘That’ now has its long forms \*iné, \*isé and \*ité in place of the short ones. Nine words have a form for the first time: ‘fish’, ‘root’, ‘knee’, ‘wasp’, ‘gold’, ‘row’, ‘straight’, ‘to grow’ and ‘cliffs’. Eight of them had been left out because Berger compares them with a word of a neighbour, such as Shina *cʰúmo* ‘fish’. Where Holst has another form, the `Reason` gives it with its page.
+
+### How far this carries
+
+Counted on the 886 forms of words that Yasin has too:
+
+- 766 of 869 Hunza words are exactly as the laws predict (88%), 400 of 482 from Nager (83%) and 742 of 886 from Yasin (84%). But the laws were found on these same words, and with only two sides to compare this says little. In 348 sets all dialects have the same word, so the form is just that word.
+- The fair test: from the Hunza or Nager word alone, the laws allow between four and five Yasin words on average, and in half of the sets one or two. The real one is among them in 68% of 916 sets. In 46% the two words are equal anyway. A word from a random other set fits in 0.02%.
+- Berger worked out the older sounds himself (*Beiträge zur historischen Laut- und Formenlehre des Burushaski*, 2008). That book is not online and was not available, so some of these laws and forms may be there already, or may differ. What Holst quotes from it was taken into account.
 
 ## Spelling
 
@@ -174,10 +231,67 @@ The forms have the letters in which the tables write Berger's words: *c*, *ʦ* a
 
 ## Open questions
 
-Aryaman has answered the last two. The list takes the first answer of the others.
+Aryaman has answered questions 4 and 5. The list takes the first answer of the others.
 
 1. **A vowel \*ẹ between \*i and \*e?** Where Hunza and Nager have i, Yasin has i in some words and e in others: *garí* ‘lamp’ is the same everywhere, but ‘water’ is *ʦʰil* and *ʦel*. No sound beside the vowel tells the two groups apart, and all dialects also have words with e. So one vowel became two, or three became two. *Taken here:* a third vowel \*ẹ, which became i in Hunza and Nager and e in Yasin. *Instead:* \*e, raised to i in Hunza and Nager for no visible reason; \*i, lowered to e in Yasin for no visible reason.
 2. **\*ny in six words?** Hunza and Nager y stands beside Yasin ny at the beginning (*uyám* and *nyam* ‘sweet’), and n beside in at the end of a stem (*ɣán-* and *ɣaín-* ‘count’). *Taken here:* \*ny, two consonants, of which Hunza and Nager lost one. *Instead:* \*ñ, a sound of its own; no form for these words.
 3. **What about Hunza u beside Yasin e or i?** Twelve sets have it, such as *gármun* and *gármen* ‘eagle’, and no sound beside the vowel explains it. *Taken here:* \*u, and the Yasin vowel is an exception. *Instead:* a further vowel, such as \*ü.
 4. **Should borrowed words get a form too?** *Decided by Aryaman on 2026-12-31:* yes, where both dialects follow the laws, marked as an old loan. These are the 20 forms marked “Old loan:”.
 5. **Forms for words that only Hunza and Nager have?** *Decided by Aryaman on 2026-12-31:* yes, a form for these two together, marked as such. These are the 315 forms of Proto-Hunza-Nager.
+6. **\*-ʦ at the end of ‘rat’, ‘raven’ and ‘knee’?** Yasin has -s in them, and Hunza mostly too, but Nager has *gírkiʦ* and *ɣókuraʦ*, and ‘knee’ is *-dúmus* or *-dúmuʦ*. All have a plural in -co, like stems in -ʦ, while some 100 stems in -s have -śo. *Taken here:* \*-ʦ. *Instead:* \*-s, with ʦ from the plural.
+7. **Should Holst's forms stand below these?** They are published and can be cited. *Taken here:* no, only his differing forms are named in the `Reason`. *Instead:* as variants below the headword, each with its page, like Rau's in Munda.
+
+# Bodo-Garo
+
+## How the forms were found
+
+The words are from five surveys: Kim and others in Bangladesh (`kim-kim-sangma-ahmad2011tripura`, `kim-kim-sangma2012garo`, `kim-ahmad-kim-sangma2011kochbd`) and Kondakov in India (`kondakov2011koch`, `kondakov2013rabha`). They ask for some 400 meanings in 53 villages. Claude read all of them and found 192 sets of words that go back to one form.
+
+107 sound laws (`sound_laws/bodo-garo.laws`) lead from Proto-Bodo-Garo to thirteen varieties in three branches: Garo; A’tong, Rabha and six varieties of Koch; four of Kokborok. A computer applies them, in order and without exception, and the form of a set is the one that explains the words of most varieties.
+
+Burling published 112 forms in 1959 (*Proto-Bodo*). `data/other/forms/raw_data/stedt_proto_forms/` has them as the STEDT database quotes them. 87 of them have words in Jambu and make the entries of their sets:
+
+- **38 stay as they are** and have no row here.
+- **`published`, 49 forms:** in 20 the form fills in what Burling leaves open, and in 29 it differs, often only by a prefix. Jambu's form heads the entry, and Burling's stands below it, as with Rau's in Munda.
+- **`new`, 105 forms:** Burling has none for the word.
+
+How far this carries, counting each variety once per set:
+
+- 79% of 1,517 cases come out exactly, some of them with an ending or a prefix. But the laws were found on the same words, so new words would fit less often.
+- When a variety is left out and the form is worked out again from the others, 74% of 1,497 are right. Copying the word of another variety of its branch would be right for 38% on average.
+- When a whole branch is left out, it is 59% of 1,487. Copying a word from another branch gives 24%.
+- A word of another meaning fits in 0.2%.
+
+Jambu has no word list of Bodo, Dimasa, Tiwa or Deori, which belong to the same group. A form may change when they are added. Joseph and Burling's *The comparative phonology of the Boro-Garo languages* (2006) was not available, so some of the laws may be there already.
+
+## Spelling
+
+The forms are spelled like Burling's, with a hyphen after a prefix, as in *\*bə-sa* ‘child’, and with one sound more, *\*ʦ* (question 3). *c* and *j* are the affricates [tʃ] and [dʒ], and *y* is the glide.
+
+## `bodo-garo.csv`
+
+| Column | Content |
+|---|---|
+| `ID` | the entry, `pbg-…` |
+| `Kind` | `published` or `new`, as above |
+| `Head`, `Head_Source` | Burling's form, which headed the entry before |
+| `Form` | the proposed form |
+| `Grade` | A: the laws lead to words in all three branches (61 forms). B: in two (76). C: in one, though others have the word (16). D: only one branch has the word (one) |
+| `Expected` | what the laws give in each variety that has the word |
+| `Regular`, `Irregular` | the varieties in which at least one word is what the laws give, perhaps with something more, or none is |
+| `Reason` | why this form, and what does not fit |
+| `Decision`, `Comment` | as for Munda |
+
+## `bodo-garo-words.csv`
+
+All 7,535 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
+
+Each village counts here. 3,132 words are just what the laws give, 1,666 have something more, and 2,737 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
+
+## Open questions
+
+Aryaman has accepted the forms, and has not answered these questions yet.
+
+1. **Call it Proto-Bodo-Garo?** Burling calls it Proto-Bodo. Proto-Bodo-Garo is the usual name today. *Taken here:* Proto-Bodo-Garo, with the remark that Bodo and Dimasa are not compared yet. *Instead:* Proto-Bodo; keep the forms back until words of Bodo and Dimasa are in Jambu.
+2. **Write the prefixes, as in \*bə-sa ‘child’?** Burling gives the bare word, \*sa. Garo and Kokborok have a prefix there, and many other words have one in these two and nothing in A’tong, Koch and Rabha. But the prefix explains why these three keep a voiced stop, as in \*gə-dal ‘new’ (Koch pidan), while a voiced stop at the beginning of a word became voiceless, as in \*dəi ‘water’ (Koch ti). *Taken here:* with a hyphen after the prefix. *Instead:* the bare word, with the prefix in the remark.
+3. **An extra sound \*ʦ in ‘eat’ and ‘red’?** In these two words A’tong, Koch and Rabha have s where Garo and Kokborok have c: \*ʦaʔ ‘eat’ gives sa and ca, \*gə-ʦak ‘red’ gives sak and cak. Elsewhere c stands beside c and s beside s. *Taken here:* \*ʦ. *Instead:* \*c, with the s left unexplained.

@@ -1,0 +1,16 @@
+file: 20270101-jambu-bodo-garo.csv
+defaults:
+  transcription:
+    convert: false
+  identity:
+    legacy_ids: stem
+    append_order: 903
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [reconstructions.py, install]
+    note: Writes the accepted rows of data/reconstructions/bodo-garo.csv.
+sources:
+  jambu2026bodogaro:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

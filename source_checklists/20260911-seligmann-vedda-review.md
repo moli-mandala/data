@@ -4,9 +4,9 @@ The complete SOURCE_INGESTION_CHECKLIST.md is active. Applicable addenda:
 dictionary/glossary, OCR-heavy, and survey/locality labels. Etymological comparison
 prose is retained as source evidence, not installed as accepted graph analysis.
 
-**Addition of 2026-12-31:** the importer still links nothing, but 243 of the 502 words now lead to the Sinhala
-words from which they come, 47 of these links marked uncertain
-(`data/other/forms/etymologies/20260911-seligmann-vedda.csv`). They are Jambu's; the book's own comparisons
+**Addition of 2026-12-31 and 2027-01-01:** the importer still links nothing, but 406 of the 502 words now lead to
+the Sinhala words from which they come, or to the same Vedda word in another list, 98 of them with a link marked uncertain
+(`data/other/forms/etymologies/20260911-seligmann-vedda.csv`). The links are Jambu's; the book's own comparisons
 were read beside them.
 
 ## Coverage and evidence

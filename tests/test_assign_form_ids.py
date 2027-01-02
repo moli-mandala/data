@@ -1,6 +1,7 @@
 import pytest
 
 from assign_form_ids import (
+    EDGES_FIELDS,
     RESPELLINGS,
     apply_assignments,
     assign_ids,
@@ -9,6 +10,7 @@ from assign_form_ids import (
     has_dictionary_entry_id,
     is_retired_subentry,
     new_aliases,
+    read_rows,
 )
 from source_key_aliases import apply_source_key_aliases
 
@@ -73,7 +75,7 @@ def test_overlay_derivative_can_target_base_assigned_in_same_batch(tmp_path):
     assert apply_assignments(path, forms, assignments) == 0
 
 
-def test_overlay_derivative_rejects_unestablished_base():
+def test_overlay_derivative_may_hang_on_a_word_without_origin_but_not_on_its_own_derivative():
     from assign_form_ids import validate_assignments
 
     forms = [form("root", "cut", relation=""), form("base", "chhin"),
@@ -83,27 +85,30 @@ def test_overlay_derivative_rejects_unestablished_base():
         [],
         [dict(Form_ID="base", Etymon_ID="root", Kind="reflex", Rank="1", Status="rejected")],
         [dict(Form_ID="base", Etymon_ID="root", Kind="reflex", Rank="2", Status="accepted")],
-        [dict(Form_ID="base", Etymon_ID="passive", Kind="derived", Rank="1", Status="accepted")],
     ]:
-        with pytest.raises(ValueError, match="missing etymon"):
-            validate_assignments(forms, [derivative] + base_assignment)
+        validate_assignments(forms, [derivative] + base_assignment)
+    circle = dict(Form_ID="base", Etymon_ID="passive", Kind="derived", Rank="1", Status="accepted")
+    with pytest.raises(ValueError, match="missing etymon"):
+        validate_assignments(forms, [derivative, circle])
 
 
-def test_a_loan_or_variant_may_lead_to_a_word_without_a_known_origin():
-    """A Korku word of a word list lends to Nihali although nobody has explained it, just as
-    importers link such words with Borrowed_From_Key and Variant_Of_Key."""
+def test_all_but_a_reflex_may_lead_to_a_word_without_a_known_origin():
+    """A Korku word of a word list lends to Nihali although nobody has explained it, just as importers
+    link such words with Borrowed_From_Key, Variant_Of_Key and Derivation_Parent_Keys."""
     from assign_form_ids import validate_assignments
 
-    forms = [form("lender", "juna"), form("loan", "juna"), form("spelling", "junā")]
+    forms = [form("lender", "juna"), form("loan", "juna"), form("other", "junā"), form("phrase", "juna mandi")]
     loan = dict(Form_ID="loan", Etymon_ID="lender", Kind="borrowed", Rank="1", Status="accepted")
-    spelling = dict(Form_ID="spelling", Etymon_ID="loan", Kind="variant", Rank="1", Status="accepted")
     validate_assignments(forms, [loan])
-    validate_assignments(forms, [spelling])
-    validate_assignments(forms, [spelling, loan])
-    # descent and derivation still need an ancestor that is settled
-    for kind in ("reflex", "derived"):
-        with pytest.raises(ValueError, match="missing etymon"):
-            validate_assignments(forms, [loan | {"Kind": kind}])
+    for kind in ("variant", "derived"):
+        other = dict(Form_ID="other", Etymon_ID="loan", Kind=kind, Rank="1", Status="accepted")
+        validate_assignments(forms, [other])
+        validate_assignments(forms, [other, loan])
+    part = dict(Form_ID="phrase", Kind="component", Rank="1", Status="accepted")
+    validate_assignments(forms, [part | {"Etymon_ID": "lender", "Pos": "1"}, part | {"Etymon_ID": "other", "Pos": "2"}])
+    # descent still needs an ancestor that is settled
+    with pytest.raises(ValueError, match="missing etymon"):
+        validate_assignments(forms, [loan | {"Kind": "reflex"}])
     # two words that would be loans of each other have no origin at all
     circle = dict(Form_ID="lender", Etymon_ID="loan", Kind="borrowed", Rank="1", Status="accepted")
     with pytest.raises(ValueError, match="missing etymon"):
@@ -217,6 +222,19 @@ def test_derived_assignment_survives_reapplication(tmp_path):
     assert rows[0]["Kind"] == "derived"
     assert rows[0]["Note"] == assignments[0]["Notes"]
     assert local["Status"] == ""
+
+
+def test_only_the_cognate_part_of_an_accepted_links_notes_goes_into_the_tables(tmp_path):
+    forms = [form("pkc-809", "*nii", relation=""), form("f_sky", "kɨnni"), form("f_sun", "ni")]
+    path = tmp_path / "edges.csv"
+    path.write_text(",".join(EDGES_FIELDS) + "\n")
+    notes = {"f_sky": "cognate part: ni", "f_sun": "the same word as in VanBik"}
+    assignments = [dict(Form_ID=word, Etymon_ID="pkc-809", Kind="reflex", Rank="1", Status="accepted",
+                        Source="example", Notes=note) for word, note in notes.items()]
+    assert apply_assignments(path, forms, assignments) == 4
+    assert apply_assignments(path, forms, assignments) == 0
+    _, edges = read_rows(path)
+    assert {edge["Child_ID"]: edge["Note"] for edge in edges} == {"f_sky": "cognate part: ni", "f_sun": ""}
 
 
 def test_rejected_assignment_deletes_generated_alternate(tmp_path):
@@ -373,6 +391,19 @@ def test_only_addresses_that_somebody_can_know_are_kept(tmp_path, monkeypatch):
     (today, tomorrow, water, week, pain), addresses = run()
     assert addresses == {**public, "loan-7": week, "loan-dameli-18-1": pain}
     assert (within["0-2"], within["20270101-platts-0"], within["loan-7"]) == (tomorrow, water, week)
+
+
+def test_a_doubtful_link_leaves_its_mark_on_a_word_of_the_munda_archive(tmp_path, monkeypatch):
+    """The typing code of those files made the first import call words uncertain, so the build takes that tag off.
+    A link that we ourselves call doubtful keeps it."""
+    from assign_form_ids import ASSIGNMENT_FIELDS, read_rows, write_rows
+
+    words = [dict(form("0-1", "bomli"), Source="DSGO[5830]", Tags=""),
+             dict(form("0-2", "ili"), Source="DSGO[1]", Tags="uncertain"), form("j12", "bombī", relation="")]
+    write_rows(tmp_path / "assignments.csv", ASSIGNMENT_FIELDS, [
+        dict(Form_ID="0-1", Etymon_ID="j12", Kind="borrowed", Rank="1", Status="uncertain")])
+    whole_step(tmp_path, monkeypatch, words, [], {})()
+    assert [row["Tags"] for row in read_rows(tmp_path / "forms.csv")[1]] == ["uncertain", "", ""]
 
 
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():
@@ -543,7 +574,7 @@ def test_no_curated_link_names_a_withdrawn_word():
     assert [(link["Form_ID"], link["Etymon_ID"]) for link in withdrawn_links(read_assignments())] == []
 
 
-def test_overlay_components_roundtrip_and_require_all_bases(tmp_path):
+def test_overlay_components_roundtrip_and_require_all_parts(tmp_path):
     import csv
     import pytest
     from assign_form_ids import ASSIGNMENT_FIELDS, EDGES_FIELDS, validate_assignments, write_rows, read_rows
@@ -566,8 +597,9 @@ def test_overlay_components_roundtrip_and_require_all_bases(tmp_path):
     assert apply_assignments(edges, forms, readback) == 0
     for f in forms:
         if f['ID'] in ['forty', 'forty-two', 'root']: f['Status'] = 'unlinked'
+    validate_assignments(forms, assignments)  # twenty has no origin itself, and is a part all the same
     with pytest.raises(ValueError, match='missing etymon'):
-        validate_assignments(forms, assignments)
+        validate_assignments(forms[1:], assignments)
     forms[0]['Status'] = 'entry'
     bad = [dict(a) for a in assignments]
     bad[1]['Pos'] = '1'

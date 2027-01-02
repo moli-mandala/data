@@ -30,6 +30,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+import cognate_sets
 import source_meta
 from source_files import legacy_prefix_files
 
@@ -243,6 +244,21 @@ def strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
+def link_sources(forms):
+    """Who made the links that a row of a source file has, {form ID: its Link_Source}.
+
+    A second form in the same cell hangs on the first because the source lists the two together. That link is the
+    source's own, so the column says nothing about it unless the row also names the word that its forms hang on.
+    """
+    return {
+        row["ID"]: row["Link_Source"] for row in forms
+        if row.get("Link_Source") and not (
+            row.get("Variant_Of") and row["Parameter_ID"]
+            and not row.get("Variant_Of_Key") and not row.get("Borrowed_From_Key")
+        )
+    }
+
+
 def lending_language(info):
     """The label before the arrow: H in "H →", Kaf in "Pre-IA. <i>*ċvitra</i>- &gt; Kaf. <i>c̣</i>- → Ind. …"."""
     labels = re.sub(r"<i>.*?</i>-?", " ", info.partition("→")[0]).split()
@@ -419,10 +435,33 @@ def section_flags(info: str) -> list[str]:
 
 
 def strip_accent(s: str) -> str:
-    """Drop the Vedic pitch accent (combining acute / grave) from an OIA head-word."""
-    d = unicodedata.normalize("NFD", s)
-    d = "".join(c for c in d if c not in ("́", "̀"))
-    return unicodedata.normalize("NFC", d)
+    """Drop the Vedic pitch accent (combining acute / grave) from an OIA head-word. The mark of ś is none."""
+    return unicodedata.normalize("NFC", re.sub("(?<![sS])[\u0301\u0300]", "", unicodedata.normalize("NFD", s)))
+
+
+def derived_headword(base: str, suffix: str, language: str) -> str:
+    """The headword of a word that is derived from an etymon with a suffix, always reconstructed (*).
+
+    An Indo-Aryan verb takes the suffix before its ending and stays a complete verb: *dravaḍati beside
+    dravati, *pacyalatē beside pacyátē. Anything else is a stem and keeps a hyphen: *kaṭukk- beside kaṭu.
+    """
+    bare, morph = strip_accent(base).lstrip("*"), strip_accent(suffix).strip().strip("-")
+    verb = re.search(r"(a|[āō](?=t[iē]$))t[iē]$" if morph == "aya" else r"at[iē]$", bare) if language == "Indo-Aryan" else None
+    if verb:
+        root, ending = bare[:verb.start()], ("a" + verb[0][-2:])
+    else:
+        root, ending = bare, "-"
+        if root.endswith("n") and not strip_accent(base).startswith("*"):
+            root = root[:-1]  # an attested an- or in-stem; reconstructed roots keep their n
+    if root.endswith("ā"):
+        root = root[:-1] + "a"
+    vowel = morph[:1] in _OIA_VOWELS
+    if vowel and not verb and root.endswith("a"):
+        root = root[:-1]  # a stem in -a loses it before a vowel: *uccakka- beside ucca
+    link = "a" if root and root[-1] not in _OIA_VOWELS and morph and not vowel else ""
+    if verb and morph.endswith("a"):
+        ending = ending[1:]
+    return "*" + root + link + morph + ending
 
 
 _WITH_SUB = re.compile(r"(?i)-?<i>([^<]+)</i>-?\s+in place of\s+-?<i>([^<]+)</i>-?")
@@ -665,6 +704,7 @@ def write_pdr_headword_audit(decisions, path=PDR_HEADWORD_AUDIT):
 def main():
     with open("cldf/parameters.csv", encoding="utf-8") as f:
         params = list(csv.DictReader(f))
+    params.extend(cognate_sets.entries())
     with open("cldf/forms.csv", encoding="utf-8") as f:
         forms = list(csv.DictReader(f))
     source_entry_by_id = {
@@ -780,7 +820,8 @@ def main():
         is_html = header.lstrip().startswith("<")
         gloss = "" if is_html else header
         etymology = p.get("Etymology", "") or (header if is_html else "")
-        native = phonemic = original = tags = ""
+        native = phonemic = original = ""
+        tags = p.get("Tags", "")
         source = p.get("Source", "") or entry_references.get(p["ID"], "")
         headword_decision = pdr_headwords.get(p["ID"])
         if headword_decision:
@@ -908,29 +949,8 @@ def main():
                         mo_id, "Indo-Aryan", suffix.strip(), _MLABEL[kind],
                         "", "", "", "", "", _MTAG[kind], "CDIAL", "", "", "", "", "", "",
                     ])
-                # construct the headword: accent-stripped base + morpheme, always reconstructed (*).
-                # An extension of an Indo-Aryan -ati verb infixes the morpheme into the present stem
-                # (dravati + -ḍ- -> *dravaḍati, a complete verb); otherwise it is a bound stem and
-                # keeps a trailing hyphen (*katukk-).
-                base_bare = strip_accent(base_form).lstrip("*")
+                word = derived_headword(base_form, suffix, parent["Language_ID"])
                 morph_bare = strip_accent(suffix).strip().strip("-")  # 'kk', 'ḍ', 'aya'
-                is_verb = parent["Language_ID"] == "Indo-Aryan" and base_bare.endswith("ati")
-                root = base_bare[:-3] if is_verb else base_bare  # strip the -ati verb ending
-                if not is_verb and root.endswith("n") and not strip_accent(base_form).startswith("*"):
-                    root = root[:-1]  # attested an-/in-stem noun: drop -n (reconstructed roots keep it)
-                if root.endswith("ā"):
-                    root = root[:-1] + "a"  # shorten a stem-final long ā to short a
-                # break a root(C)+morpheme(C) cluster with an epenthetic -a-
-                sep = (
-                    "a"
-                    if root and root[-1] not in _OIA_VOWELS
-                    and morph_bare and morph_bare[0] not in _OIA_VOWELS
-                    else ""
-                )
-                if is_verb:
-                    word = ("*" + root + sep + morph_bare + "ati").replace("aati", "ati")
-                else:
-                    word = "*" + root + sep + morph_bare + "-"
                 # readable, linked etymology (data-entry links render like CDIAL cross-refs), e.g.
                 # "kk-extension of ⟨kaṭu⟩" with both the morpheme and the base head clickable.
                 base_link = f'<smallcaps><a data-entry="{pid}">{strip_accent(base_form)}</a></smallcaps>'
@@ -1309,7 +1329,9 @@ def main():
     combined_deriv = [tuple(e) for e in existing] + list(added)
 
     all_rows = etyma_rows + reflex_rows + ext_entry_rows
-    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv, formed=derived_words)
+    edge_rows, edge_status, edge_stats = build_edges(
+        all_rows, combined_deriv, formed=derived_words, link_sources=link_sources(forms)
+    )
     write_edges(edge_rows)
 
     def serialize(row):

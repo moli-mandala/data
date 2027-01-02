@@ -17,6 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links, without_version
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -41,7 +42,7 @@ RAW = read(ROOT / f"data/other/forms/{STEM}.csv", header=False)
 ROWS = [dict(zip(rows.FORM_FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEM}.csv")
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = {found["entry"]: found for found in map(json.loads, _handle)}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
@@ -135,12 +136,12 @@ def test_meanings(place, gloss):
 
 
 def test_translations_made_for_jambu_are_marked():
-    noted = [line for line in ROWS if re.search(r"translated (?:from the Assamese definition )?by Claude", line["Notes"])]
-    adapted = [line for line in ROWS if "English adapted by Claude" in line["Notes"]]
+    noted = [line for line in ROWS if re.search(r"translated (?:from the Assamese definition )?by Claude Opus 5\.6", line["Notes"])]
+    adapted = [line for line in ROWS if "English adapted by Claude Opus 5.6" in line["Notes"]]
     assert (len(noted), len(adapted), COUNTS["meanings_translated_for_jambu"]) == (7015, 205, 6632)
     assert all(line["Gloss"] for line in noted + adapted)
-    assert row("150.13")["Notes"] == "English translated from the Assamese definition by Claude"
-    assert row("497.8")["Notes"].startswith("‘collector of a tax or toll’ translated from the Assamese definition by Claude")
+    assert row("150.13")["Notes"] == "English translated from the Assamese definition by Claude Opus 5.6"
+    assert row("497.8")["Notes"].startswith("‘collector of a tax or toll’ translated from the Assamese definition by Claude Opus 5.6")
     assert row("308.23", "variant:2")["Gloss"] == "a cowherd woman; a milk-woman"          # গোপিকা, গোপিনী, গোপী
 
 
@@ -569,7 +570,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if f"{KEY}[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if f"{KEY}[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in match.Cdial.read(ROOT / "data/form-identities.csv")
@@ -604,6 +605,7 @@ def test_every_link_survives_the_build(compiled):
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
             {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
-            {("derived" if len(parts) == 1 else "component", part) for part in parts} or sidecar.get(FORM_IDS[key], set()))
+            {("derived" if len(parts) == 1 else "component", part) for part in parts}
+            or sidecar.get(FORM_IDS[key], set()) | own_set_links(idents[key]))
         assert {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])} == {
             (kind, merged.get(parent, parent)) for kind, parent in expected}, key

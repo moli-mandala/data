@@ -15,6 +15,7 @@ that starts or installs it, and delete its row once all of it is in. Ingestion i
 "Order" is a suggestion: 1 adds the most, 3 the least.
 
 Contents: [scans to request](#scans-to-request) · [requested by title](#requested-by-title) ·
+[Sindhi and its neighbours](#sindhi-and-its-neighbours) ·
 [Prakrit suggestions](#prakrit-suggested-titles) · [DSAL](#digital-dictionaries-of-south-asia-dsal) ·
 [Munda](#munda) · [language isolates](#language-isolates) · [other suggestions](#other-suggestions)
 
@@ -73,7 +74,7 @@ No usable copy of these was found online (checked December 2026).
 19. Berger, Hermann. 1974. *Das Yasin-Burushaski (Werchikwar)*. (Neuindische Studien 3.) Wiesbaden: Harrassowitz.
     **Needed:** the vocabulary. [archive.org](https://archive.org/details/rosettaproject_bsk_vertxt-1) has seven pages.
 20. Berger, Hermann. 2008. *Beiträge zur historischen Laut- und Formenlehre des Burushaski*. (Neuindische Studien 15.)
-    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against his sound laws.
+    Wiesbaden: Harrassowitz. **Needed:** all, to check the Proto-Burushaski forms of Jambu against the sound laws there.
 21. Morin, Yves-Charles, and Étienne Tiffou. 1989. *Dictionnaire complémentaire du bourouchaski du Yasin*. Paris:
     Peeters / SELAF. **Needed:** all.
 22. Lorimer, David L. R. 1938. *The Burushaski Language*, volume III: *Vocabularies and Index*. Oslo: Instituttet for
@@ -98,7 +99,11 @@ No usable copy of these was found online (checked December 2026).
     Of volume 1 (Krishnamurti 1962 or 1974), pages 148, 187, 188 and 267 and pages 52 and 54 of the front matter, which
     both scans lack, and pages 8, 78, 94, 110, 138, 161, 173, 178 and 289, which they cut off at an edge.
     Of volume 3 (Donappa 1991), pages 195–198, 211–214 and 291–294, which the only scan cuts off at an edge, and page
-    206, where a headword has a gap in the print. The preface of volume 3 says that a volume on carpentry was out by 1991.
+    206, where a headword has a gap in the print. Of volume 15 (Radhakrishna 1997), pages 61 and 71, which the only scan
+    lacks, and page 33, whose first column it cuts off.
+    Not all of these volumes may exist. By 1991 one on pottery (Sahitya Akademi) and one on carpentry (Telugu University)
+    were out, as the forewords of volumes 12 and 3 say. In 1997 those on toddy, jaggery and arrack and on animals, birds
+    and hunting were still in preparation, says the foreword of volume 15.
 
 **To check DSAL's text against**
 
@@ -110,35 +115,103 @@ No usable copy of these was found online (checked December 2026).
 
 **Kholosi**
 
-17. Anonby, Erik, and Hassan Mohebbi Bahmani. 2016. Shipwrecked and landlocked: Kholosi, an Indo-Aryan language in
+25. Anonby, Erik, and Hassan Mohebbi Bahmani. 2016. Shipwrecked and landlocked: Kholosi, an Indo-Aryan language in
     south-west Iran. In Jila Ghomeshi, Carina Jahani and Agnès Lenepveu-Hotz (eds.), *Further Topics in Iranian
     Linguistics*, 13–36. (Cahiers de Studia Iranica 58.) Paris: Association pour l'avancement des études iraniennes.
     **Needed:** the chapter. Jambu has only the 77 words that others quote from it.
-18. Nourzaei, Maryam. 2023. [On nominal and pronominal morphosyntax in Kholosi](https://doi.org/10.2143/SI.52.2.3294272).
+26. Nourzaei, Maryam. 2023. [On nominal and pronominal morphosyntax in Kholosi](https://doi.org/10.2143/SI.52.2.3294272).
     *Studia Iranica* 52(2), 193–225. **Needed:** the article.
-19. Nourzaei, Maryam. 2024. [Kholosi](https://doi.org/10.1515/9783110641578-005). In Charles G. Häberl (ed.), *Language
+27. Nourzaei, Maryam. 2024. [Kholosi](https://doi.org/10.1515/9783110641578-005). In Charles G. Häberl (ed.), *Language
     Diversity in Iran: New Texts and Perspectives from Non-Iranian Languages*, 119–162. Berlin: De Gruyter Mouton.
     **Needed:** the chapter.
 
-**Jadgali and Jatki**, for the comparison with Kholosi
+**Jadgali and the languages of Sindh**, for the comparison with Kholosi
 
-20. Barjasteh Delforooz, Behrooz. 2008. A sociolinguistic survey among the Jagdal in Iranian Balochistan. In Carina
+28. Barjasteh Delforooz, Behrooz. 2008. A sociolinguistic survey among the Jagdal in Iranian Balochistan. In Carina
     Jahani, Agnes Korn and Paul Titus (eds.), *The Baloch and Others: Linguistic, Historical and Socio-Political
     Perspectives on Pluralism in Balochistan*, 23–44. Wiesbaden: Reichert. **Needed:** the chapter. Jadgali is the other
-    Indo-Aryan language of southern Iran, and Jambu has only 65 words of it, from Oman (Zadjali). Recordings are in the
-    Endangered Languages Archive ([deposit dk0730](https://www.elararchive.org/dk0730/)).
-21. Baloch, Nabi Bakhsh Khan. A survey of Jatki, the speech of the Jats in Sindh, which he announces in his history of the
-    Sindhi language (3rd ed. 1990, [p. 45](https://archive.org/details/san2020-95/page/n79/mode/1up)). **Needed:** to find
-    out whether it was printed. The eight pages there are the only description of Jatki at hand, and it is the language
-    that shares most with Kholosi.
+    Indo-Aryan language of southern Iran, and Jambu has only some 200 words of it, from Oman (Zadjali) and from the
+    south of Makran. Recordings are in the Endangered Languages Archive ([deposit
+    dk0730](https://www.elararchive.org/dk0730/)).
+29. Woodland, Andrew. 1998. *A Grammatical Description of the Kachi Gujerati Language of Sindh, Pakistan*. MA thesis,
+    Canadian Institute of Linguistics and Trinity Western Seminary. xi + 169 pp. **Needed:** all of it. It is the only
+    grammar of Kachi Koli that Glottolog lists, and Jambu has only some 130 words of the language.
+30. Mukherjee, Sibasis. 1992. *Phonology and Morphology of Jadeja Dialect of Sindhi*. PhD thesis, Deccan College, Poona.
+    vii + 176 pp. **Needed:** the word list, if there is one, and the tables of forms.
+31. Birmani, Ali H., and Fasih Ahmed. 2017. Language of the Khetrans of Barkhan of Pakistani Balochistan: A preliminary
+    description. *Lingua* 191–192: 3–21. **Needed:** the article, which is not free.
+32. Sharma, Jagdish Chander. 1988. *A Descriptive Study of Dialect of Gade-Lohar, an Itinerant Tribe*. Calcutta:
+    Anthropological Survey of India. xi + 164 pp. **Needed:** the word list, if there is one, and the tables of forms. Jambu
+    has no words of this language of travelling smiths.
+33. Jeffery, David (ed.). 1999. *Sindh Survey Month*. Karachi. Unpublished manuscript. **Needed:** the word lists. In
+    November 1996 linguists and local workers asked 34 groups of Sindh for 125 basic words each. 27 of the groups had not
+    been described before, among them the Goaria, Jogi, Kabutra, Loarki, Jandavra and Rabari, of whose languages Jambu has
+    no words. No copy is online. Zubair's thesis of 2016 describes the survey (pp. 15–17) and prints its classification
+    (pp. 22–24). A copy may be at the [IAL Trust](https://www.ialtrust.org/) in Karachi, which published that thesis, or
+    in [SIL's archive](https://www.sil.org/resources/search/contributor/jeffery-david), which lists three items by Jeffery.
+34. Baloch, Nabi Bakhsh Khan. 1970. *Belāyani jā Bola*, [a survey of the poetical lore of the Las Bela country, with an
+    introduction to its history, ethnology, and language](https://catalog.crl.edu/Record/7637f7e4-3f70-5e7a-9a3a-cfb44e28c248/Description?lng=en).
+    2nd ed. Hyderabad: Zeb Adabi Markaz. 515 pp. **Needed:** the introduction on the language and the notes on words. It is
+    the source of most Lasi words that Junejo and Brohi have, and Jambu has only some 600 Lasi words. The Center for
+    Research Libraries has a copy.
+35. Allana, Ghulam Ali. 1979. *Sindhī Bolīa jī Lisānī Jāgrāfī* (Linguistic geography of the Sindhi language). Jamshoro:
+    Institute of Sindhology, University of Sindh. **Needed:** the word lists of the dialects. It is the book that the others
+    cite for them.
+36. Allana, Ghulam Ali. 1977. *Lāṛ jī Adabī aĩ Saqāfatī Tārīkh*, his thesis of 1971. Jamshoro: Institute of Sindhology,
+    University of Sindh. **Needed:** chapter 4, on Lari.
+37. Westphal-Hellbusch, Sigrid, and Heinz Westphal. 1964. [*The Jat of Pakistan*](https://search.worldcat.org/title/310483).
+    Berlin: Duncker & Humblot. **Needed:** whatever it says on the speech of the Jats; first find out whether it has words.
 
 ## Requested by title
 
 | Source | Online copy | Status |
 |---|---|---|
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
-| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volumes 1 (farming) and 3 (fishing). The other five on the left are being read; for the rest a scan is needed (no. 15) |
+| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volumes 1 (farming), 3 (fishing) and 15 (arts). The other four on the left are being read; for the rest a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
+
+## Sindhi and its neighbours
+
+For the comparison with Kholosi. Nine sources are in since 31 December 2026, and since 1 January 2027 the word lists of
+the IAL Trust, six books of the Sindhi Language Authority (SLA) and Thalho's words of the coast (see
+[README.md](README.md)). These are left. SLA has its books as free PDFs in its
+[library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
+programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
+second library, [library.sindhila.org](https://library.sindhila.org), has fewer books but as typed text, and lets
+programs read them. Ten texts that need a scan are [above](#scans-to-request).
+
+| Order | Language | Source | Copy | Status and note |
+|---|---|---|---|---|
+| 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | partly in: the first part, which ends before the letters ه and ی, without its printed pages 14 and 97, which the scan lacks. The book announces a second part, and no copy of it was found |
+| 1 | Lari | Thalho, Mansoor. 2019. *Lāṛī Lafẓan jī Motyan Mālhā*, a dictionary. Hyderabad: Sambara. | [scan](https://archive.org/details/san_0844), [no. 220](https://sindhilanguagelibrary.com/books/info/220) | wanted |
+| 1 | Lari of Karachi | Thalho, Mansoor. 2018. *Gaḍāp jā Gul*, a dictionary of the speech of Gadap. 162 pp. | [scan](https://archive.org/details/san_0156) | wanted |
+| 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
+| 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
+| 1 | Northern Sindhi | Prem, Hidayat. 1995. *Utrādī Bolī*. SLA. | [scan](https://archive.org/details/san_0345), [no. 18](https://sindhilanguagelibrary.com/books/info/18) | wanted |
+| 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |
+| 2 | Thari | Otho, Zahid. 2014. *Thar jī Lisānī Jāgrāfī aĩ Lahjā*. SLA. | [no. 127](https://sindhilanguagelibrary.com/books/info/127) | wanted |
+| 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
+| 2 | Northern Sindhi | Shaikh, Muhammad Fazil. 1992. *Māthele Ubāuṛe jī Bolī*. SLA. | [no. 115](https://sindhilanguagelibrary.com/books/info/115) | wanted |
+| 2 | Northern Sindhi | Sindhi, Memon Abdul Majid. 1993. *Shikārpur jī Bolī*. SLA. | [scan](https://archive.org/details/san_0347), [no. 74](https://sindhilanguagelibrary.com/books/info/74) | wanted |
+| 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
+| 2 | Dhatki | Meghwar. Comparative study of Sindhi, Dhatki, and other native and neighbouring languages. *Boli*, 130–162. | [PDF](https://journal.sindhila.org/index.php/boli-journal/article/download/42/34/82) | wanted; 207 basic meanings, in Sindhi letters without the short vowels. The author's article of 2008 on Dhatki, with a few dozen words, is [typed text](https://library.sindhila.org/book/32/read/1086) |
+| 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |
+| 2 | Kachchhi | Karani, Dulerai. *Kachchhī–Gujarātī Shabdakosh*. | [scan](https://archive.org/details/20240324_20240324_1419) | wanted |
+| 3 | Dhatki | Harijan, Raichand. 1975. *Tārīkh-e Registān*, part 2. | none found | wanted; the list of Dhatki words that later books print from it is in, with *Thar jī Bolī* |
+| 3 | Sindhi, Balochi | Bianchi, Gabriella. 1985. *Field Guide to the Commercial Marine and Brackish-water Species of Pakistan*. Rome: FAO. | [text](https://www.fao.org/4/r7066e/r7066e00.htm) | wanted; the names that fishermen of Sindh and Makran give to fish |
+| 3 | Sindhi | Tolani. 1973. Thesis on Sindhi. | [Shodhganga](http://hdl.handle.net/10603/172384) | wanted; to be downloaded by hand |
+| 3 | Sindhi | Shirt, George, and others. 1879. *A Sindhi–English Dictionary*. | [scan](https://archive.org/details/shirt-a-sindhi-english-dictionary) | wanted; Mewaram’s of 1910 ([below](#digital-dictionaries-of-south-asia-dsal)) comes first |
+| 3 | Sindhi | Stack, George. 1849. *A Dictionary, English and Sindhi*; 1855. *A Dictionary, Sindhi and English*. | [1849](https://archive.org/details/dictionaryenglis00stac), [1855](https://archive.org/details/dictionarysindh00stacgoog) | wanted |
+
+**Not found:** a word list of the Jatki of Kachchh, of which Baloch and Mirjat (2003, p. 104) have six sentences and some
+twenty words, and a published word list of the Jadgali of Iran.
+
+**Looked at and left out:** the lists of the ASJP database; volume IX.2 of the *Linguistic Survey of India* (1908),
+which has only two songs in Dhatki; the Sindhi column (Muscat) of Al Jahdhami 2017; Muhammad Umar Chand's book on the
+geography of Sindhi (2019, the library's no. 54), which has no word lists; the articles of SLA's journal of 2016 and 2017
+on [Kohistani](https://library.sindhila.org/book/22/read/886), [Upper Sindhi](https://library.sindhila.org/book/22/read/890)
+and [Lari](https://library.sindhila.org/book/47/read/1337), which are about Shah Latif's verse and about old loanwords; and
+Aliani and others, [English loanwords in Lasi](https://doaj.org/article/cdbafe2c8a4b442ebd2b5b08a44c0d70) (2022).
 
 ## Prakrit: suggested titles
 
@@ -160,15 +233,17 @@ Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These 
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Twelve are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
-Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Macalister's Jaipuri, Maniku's Dhivehi, Raverty's Pashto,
-Sheth's Prakrit and Singh's Panjabi, plus part of Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an
-etymology). The other 56 are below.
+Asia library. Twenty-two are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+*Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
+Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's Odia, Raverty's
+Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil Lexicon*, and
+Tulpule and Feldhaus's Old Marathi. The other 46 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks
+only its appendices.
 
-**In progress** (31 December 2026): the pages of eleven titles are saved and are being turned into entries, although
-the table still calls them wanted: *Candrakanta* (Assamese), Biswas's Bengali–English, McGregor (Hindi), Kittel
-(Kannada), Gundert (Malayalam), Molesworth (Marathi), Praharaj (Odia), Rhys Davids and Stede (Pali), Mewaram (Sindhi),
-the *Tamil Lexicon* and Platts (Urdu).
+**In progress** (2 January 2027): the text of two titles is saved and is being turned into entries, although the table
+still calls them wanted: Gundert (Malayalam) and Macdonell (Sanskrit, from Cologne). Saved too are Fallon (Hindustani), Brown
+(Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad (Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and
+Sharma (Manipuri).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -182,7 +257,6 @@ title page says:
 
 | Order | Language | Dictionary | Rights | Scan | Status |
 |---|---|---|---|---|---|
-| 1 | Assamese | University of Gauhati. 1962. *Candrakanta abhidhana*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/candrakanta/) | reserved | none found | wanted |
 | 2 | Baluchi | Barker, Muhammad Abd-al-Rahman. 1969. *A Course in Baluchi*. [DSAL](https://dsal.uchicago.edu/dictionaries/barker/) | CC BY-NC-ND | [1, loan only](https://archive.org/details/courseinbaluchi0001bark), [2, loan only](https://archive.org/details/courseinbaluchi0002bark) | wanted |
 | 2 | Baluchi | Collett, N. A. 1986. *A Grammar, Phrase Book and Vocabulary of Baluchi*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/collett/) | reserved | none found | wanted |
 | 2 | Baluchi | Dames, M. Longworth. 1881. *A Sketch of the Northern Balochi Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/dames-sketch/) | CC BY-NC-ND | [scan](https://archive.org/details/dli.csl.7738) | wanted |
@@ -190,15 +264,13 @@ title page says:
 | 3 | Baluchi | Mumtaz Ahmad. 1985. *Baluchi Glossary: Elementary Level*. [DSAL](https://dsal.uchicago.edu/dictionaries/mumtaz/) | reserved | none found | wanted |
 | 3 | Bengali | Bhattacarya, Subhasha. 2003. *Samsada Bangala uccarana abhidhana*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/bhattacharya/) | reserved | none found | wanted |
 | 3 | Bengali | Biswas, Sailendra. 2004. *Samsada Bangala abhidhana*. 7th ed. [DSAL](https://dsal.uchicago.edu/dictionaries/biswas-bangala/) | reserved | none found | wanted |
-| 1 | Bengali | Biswas, Sailendra. 2000. *Samsad Bengali–English Dictionary*. 3rd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/biswas-bengali/) | reserved | none found | wanted |
+| 1 | Bengali | Biswas, Sailendra. 2000. *Samsad Bengali–English Dictionary*. 3rd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/biswas-bengali/) | reserved | none found | scan needed for the appendices, pages 1065–1093 (birds, animals, plants, administrative terms), which DSAL's text lacks; the rest: [data PR 93](https://github.com/moli-mandala/data/pull/93) |
 | 2 | Bengali | Dasa, Jnanendramohana. 1937. *Bangala bhashara abhidhana*. 2nd ed. 2 vols. [DSAL](https://dsal.uchicago.edu/dictionaries/dasa/) | none | [1](https://archive.org/details/in.ernet.dli.2015.354931), [2](https://archive.org/details/in.ernet.dli.2015.354932) | wanted |
 | 3 | Dari | Bulkin, Carleton. 2012. *Dari Practical Dictionary*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/bulkin/) | CC BY-NC-ND, also © | [loan only](https://archive.org/details/darienglishengli0000bulk_2edi) | wanted |
 | 3 | English | Yule, Henry and A. C. Burnell. 1903. *Hobson-Jobson*. New ed. by William Crooke. [DSAL](https://dsal.uchicago.edu/dictionaries/hobsonjobson/) | CC BY-NC-ND | [scan](https://archive.org/details/hobsonjobsonglos00yulerich) | wanted |
 | 3 | Hindi | Bahri, Hardev. 1989. *Learners' Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/bahri/) | reserved | none found | wanted |
 | 3 | Hindi | Caturvedi, Mahendra. 1970. *A Practical Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/caturvedi/) | reserved | [scan](https://archive.org/details/DnsU_a-practical-hindi-english-dictionary-by-mahendra-chaturvedi-and-b.-n.-tivari-nat) | wanted |
 | 2 | Hindi | Dasa, Syamasundara. 1965–1975. *Hindi sabdasagara*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/dasa-hindi/) | reserved | [first](https://archive.org/details/in.ernet.dli.2015.348707), [last](https://archive.org/details/in.ernet.dli.2015.348714) | wanted |
-| 1 | Hindi | McGregor, R. S. 1993. *The Oxford Hindi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/mcgregor/) | reserved | none found | wanted |
-| 1 | Kannada | Kittel, F. 1968–1971. *Kittel's Kannada–English Dictionary*. Rev. M. Mariappa Bhat. [DSAL](https://dsal.uchicago.edu/dictionaries/kittel/) | reserved | [1894 ed.](https://archive.org/details/KittelKannadaEnglishDictionary), [rev. ed.](https://archive.org/details/kannada-dict-vol-1) | wanted |
 | 3 | Kashmiri | Hassan, Sheeba. 2010. *A Pronouncing Dictionary of Kashmiri Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/hassan/) | none | none found | wanted |
 | 3 | Khowar | Bashir, Elena, Maula Nigah and Rahmat Karim Baig. 2005. *A Digital Dictionary of Khowar: 1,000 Words*. 1st ed. [DSAL](https://dsal.uchicago.edu/dictionaries/khowar/) | none | none found | replaced by the 2nd edition |
 | 2 | Khowar | Bashir, Elena, Maula Nigah and Rahmat Karim Baig. 2022. *A Digital Dictionary of Khowar: 1,000 Words*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/khowar-2nd/) | none | none found | wanted; Bashir's 2023 Khowar lexicon is already in |
@@ -207,24 +279,19 @@ title page says:
 | 2 | Manipuri (Meitei) | Sharma, H. Surmangol. 2006. *Learners' Manipuri–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/sharma/) | reserved | none found | wanted |
 | 3 | Marathi | Berntsen, Maxine. 1975. *A Basic Marathi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/berntsen/) | reserved | none found | wanted |
 | 2 | Marathi | Date, Yasavanta Ramakrshna. 1932–1950. *Maharashtra sabdakosa*. [DSAL](https://dsal.uchicago.edu/dictionaries/date/) | CC BY-NC-ND | [first](https://archive.org/details/in.ernet.dli.2015.310468), [last](https://archive.org/details/in.ernet.dli.2015.310474) | wanted |
-| 1 | Marathi | Molesworth, J. T. 1857. *A Dictionary, Marathi and English*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/molesworth/) | CC BY-NC-ND | none found | wanted |
 | 3 | Marathi | Vaze, Shridhar Ganesh. 1911. *The Aryabhushan School Dictionary, Marathi–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/vaze/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69858) | wanted |
 | 3 | Nepali | Schmidt, Ruth Laila. 1993. *A Practical Dictionary of Modern Nepali*. [DSAL](https://dsal.uchicago.edu/dictionaries/schmidt/) | reserved | [scan](https://archive.org/details/egaw-a-practical-dictionary-of-modern-nepali-ruth-laila) | wanted |
 | 2 | Newar | Jørgensen, Hans. 1936. *A Dictionary of the Classical Newārī*. [DSAL](https://dsal.uchicago.edu/dictionaries/jorgensen/) | none | [scan](https://archive.org/details/adictionaryofclassicalnewaribyhansjorgensen) | wanted |
 | 2 | Newar | Malla, Kamal P. 2000. *A Dictionary of Classical Newari*. [DSAL](https://dsal.uchicago.edu/dictionaries/malla/) | reserved | [scan](https://archive.org/details/ADictionaryOfClassicalNewariKamalP.Malla) | wanted |
 | 2 | Newar | Manandhar, Thakur Lal. 1986. *Newari–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/manandhar/) | reserved | none found | wanted |
-| 1 | Odia | Praharaj, G. C. 1931–1940. *Purnnachandra Ordia bhashakosha*. 7 vols. [DSAL](https://dsal.uchicago.edu/dictionaries/praharaj/) | CC BY-NC-ND | [scan](https://archive.org/details/Purnachandra.Odia.Bhashakosha.Complete) | wanted |
-| 1 | Pali | Rhys Davids, T. W. and William Stede. 1921–1925. *The Pali Text Society's Pali–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/pali/) | none | [scan](https://archive.org/details/palitextsocietys00pali) | wanted |
 | 2 | Panjabi | Bashir, Kanwal and Abbas Kazmi. 2012. *Punjabi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/bashir/) | CC BY-NC-ND | none found | wanted |
 | 3 | Panjabi | Salah-ud-Din, Iqbal. 2002. *Vaḍḍī Panjābī lughat*. [DSAL](https://dsal.uchicago.edu/dictionaries/salah-ud-din/) | reserved | none found | wanted |
 | 3 | Pashto | Heston, Wilma L. 2005. *A Digital Dictionary of Pashto: 1,000 Words*. [DSAL](https://dsal.uchicago.edu/dictionaries/heston/) | CC BY-NC-ND | none found | wanted |
 | 3 | Persian | Hayyim, Sulayman. 1934–1936. *New Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/hayyim/) | CC BY-NC-ND, also © | [1](https://archive.org/details/in.ernet.dli.2015.69152), [2](https://archive.org/details/in.ernet.dli.2015.544298) | wanted |
-| 2 | Persian | Steingass, Francis Joseph. 1892. *A Comprehensive Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/steingass/) | CC BY-NC-ND | [scan](https://archive.org/details/AComprehensivePersian-EnglishDictionary-FrancisJosephSteingass) | wanted |
 | 1 | Rajasthani | Lāḷasa, Sītārāma. 2013. *Rājasthānī sabada kosa*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/lalasa-2nd/) | reserved | none found | copied in September 2026 (131,508 articles); not installed, because 11 of 20 sampled entries were wrong |
 | 3 | Sanskrit | Apte, Vaman Shivaram. 1957–1959. *The Practical Sanskrit–English Dictionary*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/apte/) | reserved | none found | wanted |
 | 1 | Sanskrit | Macdonell, Arthur Anthony. 1929. *A Practical Sanskrit Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/macdonell/) | none | [scan](https://archive.org/details/in.ernet.dli.2015.101571) | wanted; use [Cologne's edition](https://www.sanskrit-lexicon.uni-koeln.de/scans/MDScan/2020/web/index.php), which is CC BY-NC-SA 3.0 |
-| 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | none found | wanted |
-| 1 | Sindhi | Mewaram, Parmanand. 1910. *A Sindhi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/mewaram/) | CC BY-NC-ND | [scan](https://archive.org/details/pyki_sindhi-english-dictionary-compiled-by-paramananda-mewarama-1910-hyderabad-the-si) | wanted |
+| 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | 2007 edition: [1](https://archive.org/details/san_0764), [2](https://archive.org/details/san_0765), [3](https://archive.org/details/san_0244), [4](https://archive.org/details/san_0178), [5](https://archive.org/details/san_0290) | wanted |
 | 2 | Sylheti | Gwynn, Roger. 2016. *Londoni Sylheti Dictionary, Part I: Sylheti–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn-sylheti/) | reserved | none found | wanted |
 | 3 | Tamil | Subramanian, Pavoorchatram Rajagopal. 1992. *Kriyavin tarkalat Tamil akarati*. [DSAL](https://dsal.uchicago.edu/dictionaries/crea/) | reserved | none found | wanted |
 | 2 | Tamil | Fabricius, Johann Philipp. 1972. *Tamil and English Dictionary*. 4th ed. [DSAL](https://dsal.uchicago.edu/dictionaries/fabricius/) | none | none found | wanted |
@@ -234,7 +301,6 @@ title page says:
 | 3 | Tamil | Winslow, Miron. 1862. *A Comprehensive Tamil and English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/winslow/) | none | [scan](https://archive.org/details/winslow-a-comprehensive-tamil-and-english-dictionary) | wanted |
 | 2 | Telugu | Brown, Charles Philip. 1903. *A Telugu–English Dictionary*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/brown/) | CC BY-NC-ND | none found | wanted |
 | 2 | Urdu | Fallon, S. W. 1879. *A New Hindustani–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/fallon/) | CC BY-NC-ND | [scan](https://archive.org/details/in.ernet.dli.2015.69123) | wanted |
-| 1 | Urdu | Platts, John T. 1884. *A Dictionary of Urdu, Classical Hindi, and English*. [DSAL](https://dsal.uchicago.edu/dictionaries/platts/) | CC BY-NC-ND | [scan](https://archive.org/details/platts-a-dictionary-of-urdu-classical-hindi-and-english-1884) | partly in: 12 loanwords |
 | 3 | Urdu | Qureshi, Bashir Ahmad. 1971. *Kitabistan's 20th Century Standard Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/qureshi/) | reserved | none found | wanted |
 | 2 | Urdu | Shakespear, John. 1834. *A Dictionary, Hindustani and English*. 3rd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/shakespear/) | CC BY-NC-ND | [1849 ed.](https://archive.org/details/dictionaryhindus00shak) | wanted |
 
@@ -247,19 +313,46 @@ Jayatilaka's Sinhala (1935–); Bhaskararao's Telugu; Brown's Telugu (1852) and 
 *nighaṇṭu*s (Ramayya Pantulu 1979–1982, Srihari 2004); Das's (1902) and Jäschke's (1881) Tibetan; Inam Ullah's Torwali;
 and three Urdu dictionaries (Mujtahidi 2007, *Nūrullughāt* 1924–1931, *Urdū lughat* 1977–2010).
 
+## SIL (Summer Institute of Linguistics)
+
+Files to download by hand: SIL's site shows these record pages to everyone, but refuses automatic
+downloads. Each page has the PDF under "Download". The full list of SIL's works on South Asia, with
+what is in Jambu and what has no file at SIL, is in
+[sil_survey_sources.md](data/other/forms/raw_data/sil_survey_sources.md).
+
+| Order | Work | Size | Status |
+|---|---|---|---|
+| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
+| 1 | [Kotapish and Kotapish 1975, Darai–English, English–Darai glossary](https://www.sil.org/resources/archives/36955) | 152 pp. | download needed |
+| 1 | [Malistani and Gehring 1993, Hazaragi–Dari–English glossary](https://www.sil.org/resources/archives/38572) | 210 pp. | download needed |
+| 1 | [Pendur and others 2010, Adilabad Gondi, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57452) | 462 pp. | download needed |
+| 1 | [Johnson and Ramesh 2010, Kolami, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57449) | 280 pp. | download needed |
+| 1 | [Yun 2005, Pashai word list and texts](https://www.sil.org/resources/archives/39044) | 41 pp. | download needed |
+| 1 | [Canvin and Joseph 2026, Samvedi of Maharashtra](https://www.sil.org/resources/archives/111058) | 20 pp. | download needed |
+| 2 | [Glover, Glover and Gurung 1976, Gurung–Nepali–English glossary](https://www.sil.org/resources/archives/36872) | 223 pp. | download needed |
+| 2 | [Watters 2004, dictionary of Kham, Taka dialect](https://www.sil.org/resources/archives/36863) | 439 pp. | download needed |
+| 2 | [Hari and Lama 2004, Hyolmo–Nepali–English dictionary](https://www.sil.org/resources/archives/36861) | 848 pp. | download needed |
+| 2 | [Maibaum and Strahm 2005, Jirel–Nepali–English dictionary](https://www.sil.org/resources/archives/37019) | 869 pp. | download needed |
+| 2 | [Tamang and Tamang 2017, Western Tamang–Nepali dictionary](https://www.sil.org/resources/archives/84746) | 591 pp. | download needed |
+| 2 | [Caughley, Chepang–Nepali–English dictionary](https://www.sil.org/resources/archives/48156) | 341 pp. | download needed |
+| 2 | [Wong 2006, Sampang–Nepali–English dictionary](https://www.sil.org/resources/archives/37033) | 292 pp. | download needed |
+| 2 | [Lee 2026, Bahing (Bayung) survey](https://www.sil.org/resources/archives/111049) | 364 pp. | download needed |
+| 2 | [Clark 2026, Walungge, Dhokpya and Thudam](https://www.sil.org/resources/archives/111056) | 180 pp. | download needed |
+| 2 | [Eppele 2026, Bantawa survey](https://www.sil.org/resources/archives/111061) | 157 pp. | download needed |
+| 2 | [Varenkamp 2026, *Tamang Tam* (Eastern Tamang)](https://www.sil.org/resources/archives/111062) | 83 pp. | download needed |
+| 2 | [Hilty and Mitchell 2014, Lohorung survey](https://www.sil.org/resources/archives/57804) | 151 pp. | download needed |
+
+Not SIL, but of the same kind: the Linguistic Survey of Nepal at Tribhuvan University has
+[64 survey reports](https://cdltu.edu.np/sociolinguistic-survey-reports/) online. They have not been
+gone through yet.
+
 ## Munda
 
-**Odisha government dictionaries, 2018.** Odia to one tribal language each, with example sentences, by the Special
-Development Council of the Government of Odisha, [released under CC BY 4.0](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/).
-Order 1, wanted. Most files need an old Odia font converted rather than OCR:
-[Remo (Bonda)](https://archive.org/details/in.gov.tribals.74059), [Mundari](https://archive.org/details/in.gov.tribals.74076), [Gtaʔ (Didayi)](https://archive.org/details/in.gov.tribals.74056), [Ho](https://archive.org/details/in.gov.tribals.74057), [Sora](https://archive.org/details/in.gov.tribals.74072), [Juang](https://archive.org/details/in.gov.tribals.74054), [Kharia](https://archive.org/details/in.gov.tribals.74055), [Bhumij](https://archive.org/details/in.gov.tribals.74064), [Gadaba (Gutob or Ollari, to be checked)](https://archive.org/details/in.gov.tribals.74071).
-
-**Other wanted Munda sources** (those that need a scan are listed [above](#scans-to-request))
+These are wanted (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Note |
 |---|---|---|---|---|
-| 2 | Santali | Government of Odisha. 2018. Santali Odia Abhidhan. | [copy](https://archive.org/details/in.gov.tribals.74230) | Contents not checked yet. |
-| 1 | Sora | Ramamurti, G. V. 1938. Sora–English Dictionary. Madras: Government Press. | [copy](https://archive.org/details/in.ernet.dli.2015.98075) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
+| 2 | Santali | Majhi, Lasa. 2018 (first printed in 1995). *Santali Odia Abhidhan*. Ed. Chaitanya Prasad Majhi. Government of Odisha: Special Development Council, Mayurbhanj. | [copy](https://archive.org/details/in.gov.tribals.74230) | In progress. A scan of 418 pages without text, some 17,000 entries: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series and its 21 language courses. |
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
 | 3 | Sora | Ramamurti, G. V. 1931. A Manual of the So:ra: (or Savara) Language. Madras: Government Press. | [copy](https://archive.org/details/aclcpl00000316a867) | Mainly grammar. |
@@ -267,7 +360,6 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 3 | Santali | Prasad, Shivanandan. 1987. Santali Hindi Kosh. Deoghar: Hindi Vidyapith. | [copy](https://archive.org/details/faqg-santali-hindi-kosh-shivanandan-prasad-santali-and-) |  |
 | 3 | Santali | Phillips, Jeremiah. 1852. An Introduction to the Sántál Language. Calcutta. | [copy](https://archive.org/details/anintroductiont03philgoog) | Earliest large Santali vocabulary. |
 | 3 | Santali | Santali–English–Japanese word list. 1990. Journal of Asian and African Studies, ILCAA, Tokyo. DOI 10.15026/21764. | [copy](https://doi.org/10.15026/21764) |  |
-| 1 | Mundari | Bhaduri, Manindra Bhusan. 1931. A Mundari–English Dictionary. Calcutta: University of Calcutta. | [copy](https://archive.org/details/dli.calcutta.10338) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
 | 2 | Mundari | Osada, Toshiki and Madhu Purti. 2022. *Mundago kyōhon* (Mundari textbook, in Japanese). Tokyo: ILCAA. | [copy](https://tufs.repo.nii.ac.jp/records/53622) | CC BY-NC 3.0. |
 | 3 | Mundari | Hoffmann, Johann. 1903. Mundari Grammar. Calcutta: Bengal Secretariat Press. | [copy](https://archive.org/details/in.ernet.dli.2015.285071) |  |
 | 3 | Mundari | Nottrott, Alfred. 1882. Grammatik der Kolh-Sprache. Gütersloh: Bertelsmann. | [copy](https://archive.org/details/grammatikderkolh00nottuoft) |  |
@@ -275,8 +367,6 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 3 | Asuri | Konow, Sten. 1906. Asurī. In Grierson (ed.), *Linguistic Survey of India* 4. | [SEAlang’s copy](http://sealang.net/munda/dictionary/search.pl?caller=database&include=konow1906asuri) | 239 words. |
 | 3 | Gtaʔ | Mahapatra, Khageswar. n.d. *Gta’ Word List*. Manuscript, Santiniketan. | none found | Partly in: the digital copy that Jambu has stops at the letter *ḍ*. |
 | 2 | Kharia | Floor, H., V. Gheysens and G. Druart. 1934. Dictionary of the Kharia Language. Calcutta: Tea Districts Labour Association. | [copy](https://archive.org/details/dli.ministry.01715) | Rough OCR. |
-| 2 | Ho | Burrows, Lionel. 1915. Ho Grammar, with Vocabulary. Calcutta: Catholic Orphan Press. | [copy](https://archive.org/details/hogrammarwithvoc00burruoft) | Out of copyright. |
-| 2 | Ho | Tickell, Samuel Richard. 1840. Vocabulary of the Ho language. Journal of the Asiatic Society of Bengal 9. | [copy](https://archive.org/details/biostor-293061) | Oldest Ho vocabulary. |
 | 3 | Ho | Ramaswami, N. 2007. Ho Grammar. Mysore: Central Institute of Indian Languages. | [copy](https://archive.org/details/dli.language.2236) | Uploaded under CC BY-NC 4.0; words would have to be taken from examples. |
 | 3 | Bhumij | Ramaswami, N. 1992. Bhumij Grammar. Mysore: Central Institute of Indian Languages. | [copy](https://archive.org/details/dli.language.1596) | Uploaded under CC BY-NC 4.0; words would have to be taken from examples. |
 | 3 | Korwa, Asur, Birhor and others | Driver, W. H. P. 1888. Notes on some Kolarian tribes. Journal of the Asiatic Society of Bengal 57. | [copy](https://archive.org/details/biostor-281450) | Not yet checked for how many words it gives. |
@@ -284,27 +374,23 @@ Order 1, wanted. Most files need an old Odia font converted rather than OCR:
 | 2 | Santali, Mundari, Ho, Juang, Korku, Savara, Gadaba and many non-Munda languages | Campbell, George (ed.). 1874. Specimens of Languages of India. Calcutta: Bengal Secretariat Press. | [copy](https://archive.org/details/cu31924023063799) | Covers most families in Jambu, so not only a Munda source. |
 | 3 | Many, including Santali, Mundari and Savara | Hunter, William Wilson. 1868. A Comparative Dictionary of the Languages of India and High Asia. London: Trübner. | [copy](https://archive.org/details/comparativedicti00huntuoft) | Compiled from Hodgson; mostly non-Munda. |
 | 3 | Juang | Elwin, Verrier. 1948. Notes on the Juang. Man in India 28. | [copy](https://archive.org/details/in.ernet.dli.2015.106048) | Not yet checked for a word list. |
-| 1 | Munda (comparative) | Donegan, Patricia J. and David Stampe. 2004. Munda Etyma. Munda Lexical Archive. | see note | Pp. 2713–2932 of the archive's IndianLexicon.pdf. The natural next step for linking the new Munda words to each other. |
 | 2 | Austroasiatic (comparative) | Sidwell, Paul. 2024. 500 Proto Austroasiatic Etyma: Version 1.0. Journal of the Southeast Asian Linguistics Society 17. | [copy](https://evols.library.manoa.hawaii.edu/items/8b080116-59f4-44c8-9899-52e065c803d5) | Would give Proto-Munda forms an older stage. |
 | 2 | Sanskrit loans from Munda | Kuiper, F. B. J. 1948. Proto-Munda Words in Sanskrit. Amsterdam: Noord-Hollandsche Uitgevers Maatschappij. | see note | One scan is said to lack pages; compare [2](https://archive.org/details/in.ernet.dli.2015.103222), [3](https://archive.org/details/in.ernet.dli.2015.529061) and [4](https://archive.org/details/in.gov.ignca.10055) with [1](https://archive.org/details/srwe-proto-munda-words-in-sanskrit-by-f-b-j-kuiper-ling) before asking for a scan. |
 | 2 | Languages of Jharkhand | Office of the Registrar General, India. Linguistic Survey of India: Jharkhand. | [copy](https://beta.ruralindiaonline.org/v1/uploads/Linguistic_Survey_of_India_Jharkhand_f3c8b7fe82.pdf) | Found by search; the download failed, so its contents are unchecked. |
 
 ## Language isolates
 
-In are Berger's and Yoshioka's dictionaries of Burushaski, all of the larger Nihali word lists, three Kusunda
-sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+In are Berger's and Yoshioka's dictionaries of Burushaski, Lorimer's (1962) and Zarubin's (1927) vocabularies of Yasin, the published part of Sunny's
+(Yasin, the letter B), the words of Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
-| 1 | Burushaski (Yasin) | Sunny, Quwat K. 2023. Burushaski Barken. | [PDF](https://archive.org/details/burushaski-barken-burushaski-dictionary) | wanted; 39 pages |
-| 1 | Burushaski (Srinagar) | Munshi, Sadaf. 2019. Srinagar Burushaski: A Descriptive and Comparative Account. Leiden: Brill; and her dissertation of 2006. | [2019](https://archive.org/details/srinagar-burushaski-a-descriptive-and-comparative-account-by-sadaf-munshi), [2006](https://archive.org/details/jammu-and-kashmir-burushaski-language-language-contact-and-change-by-munshi-sadaf) | wanted; word lists of a dialect that Jambu lacks |
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
-| 3 | Burushaski | Biddulph, John. 1880. Tribes of the Hindoo Koosh. (vocabularies) | [scan](https://archive.org/details/dli.pahar.0973) | wanted; also has Shina, Khowar and others |
+| 3 | Burushaski (Hunza–Nager and Yasin), with Shina, Khowar, Wakhi and Shughni | Hayward, G. W. 1871. Letters on his Explorations in Gilgit and Yassin. *Journal of the Royal Geographical Society* 41: 1–46 (vocabularies on pp. 18–30). | [scan](https://archive.org/details/dli.pahar.0699) | wanted; some 300 words of each of the first four, written down in 1870 |
+| 4 | Burushaski, with Sarikoli and Wakhi | Biddulph, J. 1875. Vocabulary of Sirikol, Wakhan, and Kunjoot Dialects. In T. D. Forsyth, *Report of a Mission to Yarkund in 1873*, from p. 562. Calcutta. | [scan](https://archive.org/details/reportamissiont00forsgoog) | wanted; its Burushaski column is mostly empty |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
-| 3 | Vedda | Parker, Henry. 1909. Ancient Ceylon. (vocabulary) | [scan](https://archive.org/details/ancientceylonacc00park) | wanted |
-| 3 | Kusunda | Hodgson, Brian H. 1857. Comparative vocabulary of the languages of the broken tribes of Népál. *Journal of the Asiatic Society of Bengal* 26. | [scan](https://archive.org/details/journalofasiatic2689asia) | wanted; the oldest Kusunda words |
+| 3 | Vedda, hunters’ Sinhala | Seligmann, C. G. and Brenda Z. Seligmann. 1911. The Veddas. (appendix on the Kaele-base, after p. 450) | [scan](https://archive.org/details/veddas__00seliuoft) | wanted; the Vedda vocabulary of the book is in |
 
 **Only with permission:** StarLing's *Burushaski etymology* and the list of the *Global Lexicostatistical Database*
 ([starlingdb.org](https://starlingdb.org/)), the [Hunza Burushaski dictionary on Webonary](https://www.webonary.org/burushaski-hunza/)
@@ -316,20 +402,36 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 
 ## Other suggestions
 
-- **The rest of the Odisha government dictionaries** (see Munda), all wanted:
-  [Kui](https://archive.org/details/in.gov.tribals.74051), [Kuvi](https://archive.org/details/in.gov.tribals.74050), [Koya](https://archive.org/details/in.gov.tribals.74052),
-  [Gondi](https://archive.org/details/in.gov.tribals.74058), [Kisan](https://archive.org/details/in.gov.tribals.74053), [Oraon (Kurukh)](https://archive.org/details/in.gov.tribals.74075),
-  [Sadri](https://archive.org/details/in.gov.tribals.74074), [Desia](https://archive.org/details/in.gov.tribals.74073), [Bhunjia](https://archive.org/details/in.gov.tribals.74063),
-  [Bhuyan](https://archive.org/details/in.gov.tribals.74062), [Binjhal](https://archive.org/details/in.gov.tribals.74061).
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
+- **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
+  Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
+  (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
+- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
+  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
+  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
   [Word order typology in Kholosi](https://doi.org/10.22054/ls.2022.64388.1497) (*ʿIlm-i Zabān* 9(16), in Persian), and the
   same authors on [grammatical gender in Kholosi](https://jlil.shirazu.ac.ir/article_6625.html). Three texts that need a scan are
   [above](#scans-to-request). Nourzaei's recordings are in the Endangered Languages Archive (deposit dk0659).
+- **Books in the repository of the Ministry of Tribal Affairs**, free to read at archive.org:
+  - Gondi: [Hindi–Gondi](https://archive.org/details/in.gov.tribals.74992) (M. L. Pansari and Rupendra Kavi, 2014), and from Chhattisgarh's Tribal Research
+    Institute [Gondi](https://archive.org/details/in.gov.tribals.75304) and [Dandami Maria](https://archive.org/details/in.gov.tribals.75305) (2022).
+  - Dorli, close to Koya: [Hindi–Dorli](https://archive.org/details/in.gov.tribals.74993) (T. Radhakrishnan and Rajendra Singh, 2014) and
+    [Dorli](https://archive.org/details/in.gov.tribals.75325) (2022).
+  - Bhil languages, in Gujarati: [Bhili–Gujarati](https://archive.org/details/in.gov.tribals.75419) (1965), Shantibhai Acharya's
+    [Garasia Bhili](https://archive.org/details/in.gov.tribals.75532) (1967), [Chaudhari](https://archive.org/details/in.gov.tribals.75484) (1969) and
+    [Rathwi–Gujarati](https://archive.org/details/in.gov.tribals.75475) (1983).
+  - South India: K. Ramarao's [Koya phonology and morphology](https://archive.org/details/in.gov.tribals.74251) (1963), the grammar of
+    [Muduga and Kurumba](https://archive.org/details/in.gov.tribals.74679) (2017), and handbooks for
+    [Kurichiya](https://archive.org/details/in.gov.tribals.74680) (2020), [Kani](https://archive.org/details/in.gov.tribals.74683) (2019),
+    [Koraga](https://archive.org/details/in.gov.tribals.74685) (2019), [Kattunayakkan](https://archive.org/details/in.gov.tribals.75209) and
+    [Paniya](https://archive.org/details/in.gov.tribals.75213) (2018).
+  - The northeast: [Kokborok](https://archive.org/details/in.gov.tribals.74678) (1974), [Kaw Bru](https://archive.org/details/in.gov.tribals.74901) (2007),
+    [Hmar](https://archive.org/details/in.gov.tribals.74126) (2012) and [Lotha](https://archive.org/details/in.gov.tribals.75179) (2020).
 - **Sources that Turner cites**, such as Buddruss: [issue #11](https://github.com/moli-mandala/data/issues/11).
 - **Cited in Jambu but never taken in:** entries in `cldf/sources.bib` whose `included` field begins with "No", such as
   Karunatillake's *Sinhala Etymological Index* (1999), Cain's *Dhivehi* (2000), Lentz's Nuristani studies (1937),

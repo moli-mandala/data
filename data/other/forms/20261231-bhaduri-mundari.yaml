@@ -1,0 +1,18 @@
+file: 20261231-bhaduri-mundari.csv
+defaults:
+  transcription:
+    profile: bhaduri-mundari
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 176
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/bhaduri_mundari_1931/import_source.py, --install]
+    note: Reads records.csv and the three small tables beside it; the scan is not needed.
+sources:
+  BMED:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: true, etymology_provenance: mixed}

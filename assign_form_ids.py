@@ -14,7 +14,7 @@ source supplies no immutable record key, a simultaneous source-text edit and row
 manual registry reconciliation; the script refuses ambiguous matches rather than silently moving
 an ID to another form.
 
-Run after ``unify_cldf.py`` and before ``concepts.py`` / ``align.py``.
+Run after ``unify_cldf.py`` and before ``concepts.py``.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import cognate_sets
 import etymology_assignments as overlay
 from edges_build import validate_edge_dicts
 from form_note_policy import apply_form_note_policy, unfounded_tags
@@ -61,7 +62,6 @@ GRAPH_FILE_COLUMNS = {
     # These are normally regenerated later in the pipeline. Rewriting them too keeps a checkout
     # internally consistent immediately after the one-time ID migration.
     "form_concepts.csv": ("Form_ID",),
-    "alignments.csv": ("Form_ID", "Origin_ID"),
 }
 
 REGISTRY_FIELDS = [
@@ -143,7 +143,7 @@ ENTRY_LAYER = re.compile(r"[a-z]+\d+(?:[A-Za-z]|\([a-z]\))?")
 
 
 def has_dictionary_entry_id(row: dict[str, str]) -> bool:
-    """Keep only native CDIAL and DEDR entry identifiers as public IDs."""
+    """Keep only native CDIAL and DEDR entry identifiers, and those of Jambu's own sets, as public IDs."""
     form_id = row.get("ID", "")
     language_id = row.get("Language_ID", "")
     sources = {part.strip() for part in row.get("Source", "").split(";")}
@@ -152,7 +152,7 @@ def has_dictionary_entry_id(row: dict[str, str]) -> bool:
         or (row.get("Status") == "entry" and "CDIAL" in sources)
     )
     is_dedr = language_id == "PDr" and bool(DEDR_ENTRY_ID.fullmatch(form_id))
-    return is_cdial or is_dedr
+    return is_cdial or is_dedr or bool(cognate_sets.NUMBER.fullmatch(form_id))
 
 
 def legacy_position(legacy_id: str) -> tuple[str, int] | None:
@@ -565,8 +565,17 @@ def rewrite_graph_file(path: Path, columns: tuple[str, ...], mapping: dict[str, 
 
 ACCEPTED = overlay.ACCEPTED
 REJECTED = {"rejected", "no"}
-# Kinds of link that only name another attested word: the word that was lent, or the main word.
-NAMES_A_WORD = {"borrowed", "variant"}
+# Kinds of link that only name another attested word: the word that was lent, the main word of a
+# variant, the base of a derivative, a part of a compound.
+NAMES_A_WORD = {"borrowed", "variant", "derived", "component"}
+# The notes of an accepted link explain it and stay in its file. Only one that begins so goes into the
+# tables with it: it names the part of the word that goes back to the entry (ni in Khumi kɨnni 'sky').
+COGNATE_PART = "cognate part: "
+
+
+def note_in_tables(assignment: dict[str, str]) -> str:
+    note = assignment.get("Notes", "")
+    return note if note.startswith(COGNATE_PART) else ""
 
 
 # A dictionary sub-entry is identified as ``<entry>-<n>`` (CDIAL 103-2 under
@@ -623,9 +632,10 @@ def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str
         and a.get("Rank", "1") == "1"
         and a.get("Kind") in {"reflex", "borrowed", "derived", "component"}
     ]
-    # A loan only names the word that was lent, and a variant only its main word. Neither needs an
-    # origin of its own to stand there, and importers link such words the same way
-    # (Borrowed_From_Key, Variant_Of_Key). One that has a row here must be settled first.
+    # A loan only names the word that was lent, a variant its main word, a derivative its base, a
+    # compound its parts. None of these needs an origin of its own to stand there, and importers link
+    # such words the same way (Borrowed_From_Key, Variant_Of_Key, Derivation_Parent_Keys). One that
+    # has a row here must be settled first. Only a reflex leads to an entry or a word with an origin.
     settled = by_id.keys() - {child for child, _, _ in pending}
     parents = defaultdict(set)
     for child, parent, kind in pending:
@@ -686,7 +696,9 @@ def apply_assignments(
 ) -> int:
     """Patch the curated overlay into cldf/edges.csv (rank-1 upserts replace the accepted
     etymology; rank≥2 upserts add hypotheses; rejected rows delete generated non-primary edges).
-    A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form."""
+    A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form.
+    A row that only repeats the accepted link of a source file says who made it, unless the file
+    does so itself (Link_Source)."""
     fields, edges = read_rows(edges_path)
     if not fields:
         raise ValueError(f"{edges_path} missing — run unify_cldf.py first")
@@ -737,7 +749,7 @@ def apply_assignments(
                 ))
                 changed += 1
             else:
-                values = dict(Source=assignment.get("Source", ""),
+                values = dict(Source=match.get("Source") or assignment.get("Source", ""),
                               Note=assignment.get("Notes", ""))
                 if any(match.get(k, "") != v for k, v in values.items()):
                     match.update(values)
@@ -753,13 +765,16 @@ def apply_assignments(
                 if (existing["Parent_ID"], existing["Kind"]) != (etymon_id, kind):
                     existing.update(
                         Parent_ID=etymon_id, Kind=kind,
-                        Source=assignment.get("Source", ""), Note="",
+                        Source=assignment.get("Source", ""), Note=note_in_tables(assignment),
                     )
+                    changed += 1
+                elif assignment.get("Source") and not existing.get("Source"):
+                    existing["Source"] = assignment["Source"]
                     changed += 1
             else:
                 edge = dict(
                     Child_ID=form_id, Parent_ID=etymon_id, Kind=kind, Rank="1", Pos="",
-                    Source=assignment.get("Source", ""), Note="",
+                    Source=assignment.get("Source", ""), Note=note_in_tables(assignment),
                 )
                 add_edge(edge)
                 rank1_by_child[form_id] = edge
@@ -848,6 +863,7 @@ def main() -> None:
         (old, new) for old, new in new_aliases(mapping, addresses).items()
         if not legacy_position(old) or new in entries
     )
+    addresses.update(cognate_sets.merged())
 
     for row in forms:
         row["ID"] = mapping.get(row["ID"], row["ID"])
@@ -904,8 +920,9 @@ def main() -> None:
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
+    doubted = {row["Form_ID"] for row in assignments if row.get("Status", "").strip().lower() == "uncertain"}
     for row in forms:
-        withdrawn_tags = unfounded_tags(
+        withdrawn_tags = set() if row["ID"] in doubted else unfounded_tags(
             row.get("Gloss", ""), row.get("Description", ""), row.get("Source", ""), row.get("Etymology", "")
         )
         notes, source, etymology, promoted_tags = apply_form_note_policy(
@@ -929,6 +946,7 @@ def main() -> None:
         # (data/other/forms/etymologies/_pending.csv) are filed under the source that owns their
         # child, resolved against the registry this build has just produced.
         overlay.write_assignments(assignments, overlay.SidecarResolver(next_registry))
+        overlay.record_built_files()
     write_rows(
         args.aliases,
         ["Legacy_ID", "Form_ID"],

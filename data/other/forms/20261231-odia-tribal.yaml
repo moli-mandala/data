@@ -1,0 +1,77 @@
+file: 20261231-odia-tribal.csv
+defaults:
+  # The Form is the Odia spelling letter by letter. The volumes of the Indo-Aryan languages and of
+  # Gondi use the two letters ଅ and ଆ for a and ā; in the others ଅ writes o or ɔ and ଆ writes a.
+  transcription:
+    - profile: odia-tribal
+      languages: [AdivasiOriya, Bhunjia, Gondi, NDu, Or, Sadri]
+      input: form
+      preserve_hyphens: true
+    - profile: odia-tribal-sounds
+      input: form
+      preserve_hyphens: true
+  identity: {legacy_ids: stem, append_order: 180, dedupe_by_entry_key: true}
+  importer:
+    commands: [[data/other/forms/raw_data/odia_tribal_2018/import_source.py, --install]]
+    note: The words of every volume are in raw_data/odia_tribal_2018/records/, read from the PDFs of in.gov.tribals.74050-74076 on archive.org.
+sources:
+  hikaka2018kuvi:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  naik2018kui:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  madkami2018koya:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  tappo2018kisan:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  juanga2018juang:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  naik2018khadia:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  muduli2018didayi:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  bandia2018ho:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  gond2018gondi:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  majhi2018bonda:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  bariha2018binjhal:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  naik2018bhuyan:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  jagat2018bhunjia:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  sardar2018bhumij:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  muduli2018gadaba:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  gamango2018saora:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  panda2019desia:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  oram2018sadri:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  kispatta2018oraon:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  munda2018munda:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
