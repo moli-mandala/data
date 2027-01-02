@@ -23,15 +23,15 @@ text and have no row. The audit has every article with its headword, label, orig
 | rows | |
 |---|---:|
 | inherited, under a CDIAL entry | 6,169 |
-| borrowed from a CDIAL headword | 2,635 |
-| borrowed from a word of Macdonell's, Steingass's or Kittel's dictionary | 1,319 |
-| formed from one entry or another word (with the idioms) | 3,880 |
-| compounds | 3,357 |
-| other spellings of another row | 1,786 |
+| borrowed from a CDIAL headword | 2,632 |
+| borrowed from a word of Macdonell's, Steingass's or Kittel's dictionary | 1,364 |
+| formed from one entry or another word (with the idioms) | 3,849 |
+| compounds | 3,350 |
+| other spellings of another row | 1,785 |
 | linked in the sidecar to a word of another language | 286 |
 | linked in the sidecar to one of Jambu's own cognate sets | 20 |
 | marked as loanwords, without a link | 54 |
-| without a link or a loan mark | 1,460 |
+| without a link or a loan mark | 1,457 |
 
 ## Decisions to review
 
@@ -44,7 +44,7 @@ text and have no row. The audit has every article with its headword, label, orig
 - **Learned words with an ending.** *vīrāvẽ* 'bravery' is formed in Marathi, so it is no loan, although *vīra* 'hero'
   is a learned word. A word with a Sanskrit ending of its own is formed from the entry and a loan.
 - **Words that Turner lacks** lead to Macdonell's Sanskrit dictionary where it has the very word that the book names
-  (1,743 articles), also if Turner has a shorter one: *upādāna* 'material cause' and not *dádāti* 'gives', *gurukula*
+  (1,806 articles), also if Turner has a shorter one: *upādāna* 'material cause' and not *dádāti* 'gives', *gurukula*
   and not its two parts. Turner comes first wherever he has the word itself. 16 Persian and Arabic loans lead to
   Steingass and 12 Kannada ones to Kittel. Loans that none of them has keep only the loan mark (54).
 - **Kannada, Persian and Arabic.** 286 words are borrowed from a word that Jambu has from another source. The book

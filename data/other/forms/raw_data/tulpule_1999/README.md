@@ -83,15 +83,15 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
 | `Kind` | in Jambu | articles | named by the book |
 |---|---|---:|---:|
 | `reflex` | inherited from an entry (`Parameter_ID`) | 6,169 | 2,296 |
-| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,954 | 3,303 |
-| `formed` | formed from one of them with a prefix or an ending (`Derivation_Parent_Keys`) | 3,226 | 1,137 |
-| `parts` | a compound of two or more of them | 3,138 | 1,981 |
+| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,996 | 3,343 |
+| `formed` | formed from one of them with a prefix or an ending (`Derivation_Parent_Keys`) | 3,195 | 1,146 |
+| `parts` | a compound of two or more of them | 3,131 | 1,975 |
 | `own` | formed from other headwords of this book | 663 | 64 |
-| `variant` | another spelling or an abbreviation of a headword of this book | 909 | 826 |
+| `variant` | another spelling or an abbreviation of a headword of this book | 908 | 825 |
 | `word`, `words` | borrowed from a Kannada, Persian, Arabic, Telugu or other word that Jambu has (in the sidecars) | 286 | |
 | `set` | in one of Jambu's own cognate sets (`data/cognate-sets/`), since no entry has the word (in the sidecars) | 20 | 6 |
 | `none` | read and left without a link: the book's origin cannot be right, or no entry has it | 154 | |
-| empty | no origin is known | 1,360 | |
+| empty | no origin is known | 1,357 | |
 | `misreading` | no word | 28 | |
 
 - **Who made a link** stands in `Basis`: `book`, `spelling` (its list "cf.") and `see` ("See X") are the book's own
@@ -102,7 +102,7 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
   names, his entry counts: *jūjha* 'battle' comes from *yudhyatē* 'fights' and not from *yuddha*, *cāsa* 'furrow' from
   *\*carṣa* and not from *sītā*. The same goes for the numbered sections of an entry.
 - **Words that Turner lacks.** He has a Sanskrit word only where a later language has kept it. Where he has no entry
-  for the very word that the book names, the link leads to that word in another dictionary: 1,743 articles to
+  for the very word that the book names, the link leads to that word in another dictionary: 1,806 articles to
   Macdonell's Sanskrit dictionary, such as *yūpa* 'sacrificial post', *upādāna* 'material cause' (Turner has only the
   verb, *dádāti* 'gives') and *gurukuḷa* 'the disciples of a guru' (*gurukula* 'teacher's house', not its two parts);
   16 Persian and Arabic loans to Steingass's, and 12 Kannada ones to Kittel's. `links.csv` names these words by their
