@@ -51,6 +51,13 @@ Turner's entry and Claude; in the others the note or the cited page says who dou
 several entries; those were compared, so that one word has one origin everywhere. Strand's own reading is not followed
 in 160 entries, and the note says what it was.
 
+The surveys and older word lists (Liljegren, the survey of Northern Pakistan, Zoller, Grierson, Buddruss) had many
+words without any link. 1,899 of them have one now. 1,561 get the origin that the same word has in another source, 266
+lead to their parts (222 of these are numerals, which count by twenties: Kamviri *dyy viʦa duʦ* ‘50’ is made of ‘40’ and
+‘10’), 48 to the word that they are formed from, and 24 straight to an old form or a source word. Zoller's own
+proposals among them are marked `uncertain`. These links stand in the etymology files of their sources, with
+`claude-opus-5-6` and a note such as “made of …” or “the same word as …”.
+
 ## The 254 forms
 
 | Source | Count | |
