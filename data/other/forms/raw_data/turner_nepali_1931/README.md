@@ -127,7 +127,8 @@ several entries, or a loan from a numbered section of an entry. Its IDs follow f
 rows, so run the importer again after any change to the rows.
 
 After them stand 1,534 links that were added to 1,366 of the words without one; see the
-[review](../../../../../source_checklists/20261231-origins-review.md). The importer keeps them.
+[review](../../../../../source_checklists/20261231-origins-review.md). Links for 1,025 learned Sanskrit words
+followed on 2 January 2027 ([review](../../../../../source_checklists/20270102-learned-words-review.md)). The importer keeps all of them.
 
 A word that CDIAL lists has two rows under the same entry, one from each book, as with every other
 source.

@@ -193,8 +193,11 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
   from a word of another modern language. Rows that are added there later for other words stay when the importer runs
   again. So a link that is taken out of `links_by_hand.csv` has to be deleted there by hand.
 
-15,894 headwords have no link of any kind: 4,139 Hindi words, 3,888 Sanskrit words, most of them learned words that
-CDIAL does not list, and 7,867 others, nearly all Persian or Arabic.
+15,894 headwords have no link in the tables of this folder: 4,139 Hindi words, 3,888 Sanskrit words, most of them learned
+words that CDIAL does not list, and 7,867 others, nearly all Persian or Arabic. Two later programs have given most of them
+one: 3,407 learned words, compounds among them, lead to Macdonell's Sanskrit dictionary
+([review](../../../../../source_checklists/20270102-learned-words-review.md)), and 7,932 Persian and Arabic words to
+Steingass's Persian dictionary ([table](../persian_arabic_loans_2027/README.md)).
 
 ## Links between words of this dictionary
 

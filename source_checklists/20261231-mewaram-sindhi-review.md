@@ -99,6 +99,30 @@ ID. The final files were put on main at `b72122b4`, which has rebuilt tables. Th
 sound profiles, dialects, checklists and ambiguous meanings pass there (294 tests), and so do `make check-sources` and
 `profile_policy.py check`. The importer gives the same files there too.
 
+## Origins added on 2 January 2027
+
+The importer leaves 12,672 words without a link. Claude Opus 5.6 went through them and gave 3,521 an origin, after seven from a list of word
+families. The links stand behind the importer's own in `data/other/forms/etymologies/20261231-mewaram-sindhi.csv`.
+
+| | words | |
+|---|---:|---|
+| `derived` | 1,129 | formed from another word, mostly one of this book |
+| `borrowed` | 957 | from Sanskrit, Hindi, Panjabi or English |
+| `component` | 405 | made of two or more words |
+| `reflex` | 687 | inherited |
+| `variant` | 343 | another form of a word of this book |
+
+135 of them are marked `uncertain`, 92 inherited ones among them.
+
+- **How they were found.** The open words were compared with each other, with CDIAL and with the linked words of the other Indo-Aryan languages in
+  Jambu. Programs ranked the proposals, and every one below the safest class was read.
+- **Loan or inherited.** The sounds decide, and the importer's 4,605 inherited words and 142 loans show which sounds. Inherited words have ᶑ for *d* at the
+  beginning, ɓ for *b*, *r* for *l* and *h* for *s* between vowels, *ṇḍ* for *ṇṭ* and *nd* for *nt*. A word that keeps the old sound is a loan. `Notes` gives
+  the sound: "a loan: has d for ᶑ at the beginning".
+- **How they were checked.** Three random samples hold up at 97 to 98%. The errors that they showed were looked for in all rows of the same kind.
+- **What stays open.** 9,144 words. Some 3,100 of them are Persian or Arabic and are to lead to Steingass's dictionary; many others are names of
+  plants, animals and castes.
+
 ## Not done here
 
 - The compiled tables in `cldf/`, the generated checklist, `source_checklists/manifest.json` and `cldf/references.csv` are left to the

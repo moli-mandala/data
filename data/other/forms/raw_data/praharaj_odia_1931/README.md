@@ -176,8 +176,10 @@ found and checked.
   destroyed' (7027), *aṇāibā* 'to cause to incline' (1173) and *chaïḷā* 'clever' (5004).
 - **33 links of the importer were replaced** in `links.csv` (`how` is `read`), because they explained only a later sense of the word:
   *bāḷa* 'hair' stood under *bālá* 'child', *khura* 'razor' under *khura* 'hoof'. Three more stand in the sidecar as uncertain.
-- **56,540 headwords stay open:** 39,693 loans from Sanskrit, nearly all of them learned words that CDIAL has no entry for, 7,138 other
-  loans, mostly from Persian, Arabic and English, and 9,709 native words.
+- **Learned Sanskrit words** that CDIAL has no entry for came later the same day: 34,227 more words lead to Macdonell's Sanskrit
+  dictionary, or are made of words that it has ([review](../../../../../source_checklists/20270102-learned-words-review.md)). The table above does not count them.
+- **22,313 headwords stay open:** 5,683 loans from Sanskrit, 7,132 other loans, mostly from Persian, Arabic and English, and 9,498
+  native words.
 
 ## DSAL's text against the print
 
