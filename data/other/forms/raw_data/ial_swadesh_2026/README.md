@@ -41,7 +41,7 @@ The page says nothing about places. “Northern” and “Southern” Marwari ar
 
 ## Origins
 
-`links.csv` holds them: the entry of Turner's *Comparative Dictionary* with the word that shows the link, or the lender and the reason for a loan. Of the 2,820 rows 2,045 are inherited, 399 are loans, 38 are second forms and 338 stay open; 57 links are marked uncertain.
+`links.csv` holds them: the entry of Turner's *Comparative Dictionary* with the word that shows the link, or the lender and the reason for a loan. Of the 2,820 rows 2,056 are inherited, 400 are loans, 38 are second forms and 326 stay open; 65 links are marked uncertain.
 
 ```sh
 make ingest SOURCE=20270101-ial-swadesh

@@ -43,6 +43,6 @@ the texts on pp. 1–67.
 ## Origins
 
 Neither book gives any. The origins of the Nihali words are in `../nihali_links_2026/`, together with those of
-the five other Nihali sources. 269 Vedda words lead to the Sinhala word that they come from, and 11 more
-perhaps do (`data/other/forms/etymologies/20261231-desilva-vedda.csv`). Most names of things are a Sinhala word
+the five other Nihali sources. 322 Vedda words lead to the Sinhala words that they come from and 35 to a
+Vedda word of another list, 33 of them with doubt (`data/other/forms/etymologies/20261231-desilva-vedda.csv`). Most names of things are a Sinhala word
 with an ending that Sinhala does not have, *-pojja* (154 words) or *-tana* (22); the ending has no origin here.

@@ -6,6 +6,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from graphlib import TopologicalSorter
 from pathlib import Path
 
 import pytest
@@ -339,3 +340,127 @@ def test_words_checked_on_the_page_images(installed):
                "p455:e69:variant:2": "බොත්තම්අල්ලනවා", "p699:e7:variant:2": "සෙන්හිනා"}
     assert {k: form.get(k) for k in printed} == printed
     assert MAIN_END == (733, 67)
+
+
+# ---------------------------------------------------------------- origins added after the import
+
+ORIGINS = ROOT / "data/other/forms/etymologies/20261231-carter-sinhala.csv"
+WORKED_OUT = ";claude-opus-5-6"  # after the source of a link that the book does not state itself
+
+
+@pytest.fixture(scope="module")
+def registered():
+    """Permanent ID -> entry key of this book's rows, and (language, form) of all others that the added origins name."""
+    with ORIGINS.open(encoding="utf-8", newline="") as handle:
+        named = {x["Etymon_ID"] for x in csv.DictReader(handle) if x["Etymon_ID"].startswith("f_")}
+    keys, others = {}, {}
+    with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
+        for x in csv.DictReader(handle):
+            if x["Source_Key"].startswith("carter1924:"):
+                keys[x["Form_ID"]] = x["Source_Key"]
+            elif x["Form_ID"] in named:
+                others[x["Form_ID"]] = x
+    return keys, others
+
+
+@pytest.fixture(scope="module")
+def ranked(registered):
+    """Rank -> entry key -> its lines in the file of added origins; ``to`` is the entry key of a word of this book, else the ID."""
+    keys, lines = registered[0], {"1": {}, "2": {}}
+    with ORIGINS.open(encoding="utf-8", newline="") as handle:
+        for x in csv.DictReader(handle):
+            lines[x["Rank"]].setdefault(keys[x["Form_ID"]], []).append(x | {"to": keys.get(x["Etymon_ID"], x["Etymon_ID"])})
+    return lines
+
+
+@pytest.fixture(scope="module")
+def origins(ranked):
+    return ranked["1"]
+
+
+def test_added_origins_say_what_they_rest_on(installed, origins):
+    row = {r["Entry_Key"]: r for r in installed}
+    stated = 0
+    for key, lines in origins.items():
+        assert not row[key]["Variant_Of_Key"], key  # a second spelling has the origin of its main word
+        assert len({(x["Kind"], x["Notes"], x["Status"]) for x in lines}) == 1 and lines[0]["Notes"], key
+        if lines[0]["Kind"] == "component":
+            assert [x["Pos"] for x in lines] == [str(n) for n in range(1, len(lines) + 1)] and len(lines) > 1, key
+        else:
+            assert len(lines) == 1 and not lines[0]["Pos"], key
+        for x in lines:
+            if x["Source"].endswith(WORKED_OUT):
+                cited = x["Source"].removesuffix(WORKED_OUT)
+                assert cited == row[x["to"]]["Source"] if x["to"] in row else cited.startswith(("CDIAL[", "dedr[entry ")) or x["to"].startswith("f_"), x
+            else:  # what Carter says himself ("v. n. of X"): his article and nobody else
+                assert x["Source"] == row[key]["Source"] and x["Kind"] == "derived" and row[key]["Derivation_Parent_Keys"], x
+                stated += 1
+    assert stated == 723
+    assert Counter(lines[0]["Kind"] for lines in origins.values()) == {
+        "component": 20176, "derived": 16107, "borrowed": 8134, "reflex": 1211}
+
+
+def test_second_origins_are_loans_from_tamil(installed, origins, ranked):
+    """Turner has an old word for these nine, and a Tamil one is as close: māligāva 'palace', or Tamil māḷikai."""
+    row, second = {r["Entry_Key"]: r for r in installed}, ranked["2"]
+    assert len(second) == 9 and second["carter1924:p493:e37"][0]["Notes"] == "māligāva < Tamil māḷikai 'palace; temple', if it is a loan"
+    for key, lines in second.items():
+        assert key in origins or row[key]["Parameter_ID"] or row[key]["Borrowed_From_Key"], key  # no second without a first
+        assert [(x["Kind"], x["Status"]) for x in lines] == [("borrowed", "accepted")], key  # the build refuses an uncertain second
+        assert lines[0]["Source"].startswith(("madras-tamil-lexicon[", "dedr[")), key
+
+
+def test_added_origins_lead_to_an_old_word(installed, origins, ranked, registered):
+    """A link to a word without an origin stops the build, and so does a circle; the importer's own links count too."""
+    row = {r["Entry_Key"]: r for r in installed}
+    own = {k: [r["Variant_Of_Key"] or r["Derivation_Parent_Keys"]] for k, r in row.items() if r["Variant_Of_Key"] or r["Derivation_Parent_Keys"]}
+    TopologicalSorter({k: {*own.get(k, []), *(x["to"] for x in origins.get(k, []))} for k in row}).prepare()
+    settled = {k for k, r in row.items() if r["Parameter_ID"] or r["Borrowed_From_Key"]} - origins.keys()
+    while new := {k for k in row.keys() - settled if (k in origins or row[k]["Variant_Of_Key"])
+                  and all(to in settled or to not in row for to in ([x["to"] for x in origins[k]] if k in origins else own[k]))}:
+        settled |= new
+    assert origins.keys() <= settled
+    # A word of CDIAL gets another address when it is filed under another language, and a link to the old one stops the build.
+    with C.CDIAL.open(encoding="utf-8", newline="") as handle:
+        cdial = {(x[0], x[2]) for x in csv.reader(handle)}
+    others = registered[1]
+    assert {x["Etymon_ID"] for part in ranked.values() for lines in part.values() for x in lines if x["to"].startswith("f_")} == others.keys()
+    assert not [x for x in others.values() if x["Source"] == "CDIAL" and (x["Language_ID"], x["Original"]) not in cdial]
+
+
+def test_added_origins_of_loans_and_inherited_words(installed, origins):
+    row = {r["Entry_Key"]: r for r in installed}
+    single = {k: lines[0] for k, lines in origins.items() if lines[0]["Kind"] in ("reflex", "borrowed")}
+    assert not [k for k, x in single.items() if x["Kind"] == "reflex" and "loanword" in row[k]["Tags"].split()]
+
+    # Inherited words have lost the aspirates, ś and ṣ, r̥, and every k, c, t, ṭ and p that stood alone between vowels in the old
+    # word. 13 keep one or another of the same kind, nearly all by Turner's own account (piḷikula 'foul' under pratikūla).
+    def alone(word):
+        plain = unicodedata.normalize("NFC", re.sub("[\u0300\u0301]", "", unicodedata.normalize("NFD", word)))
+        return set(re.findall("(?<=[aāiīuūeēoōæǣ])[kctṭp](?=[aāiīuūeēoōæǣ])", plain))
+    words = {k: (row[k]["Form"].replace("·", ""), x["Notes"].split(" < ")[-1].split(";")[0]) for k, x in single.items() if x["Kind"] == "reflex"}
+    kept = {k: new for k, (new, old) in words.items() if re.search("[kgcjṭḍtdpb]h|[śṣ]|r̥", new) or alone(new) & alone(old)}
+    assert len(kept) <= 13, kept
+    # Each says which sound shows it, or that none does.
+    assert all("; " in x["Notes"] or x["Notes"].startswith("a ") for x in single.values())
+
+
+def test_known_added_origins(installed, origins):
+    form = {r["Entry_Key"]: r["Form"].replace("·", "-") for r in installed}
+    found = {k.removeprefix("carter1924:"): (x[0]["Kind"], *(form.get(y["to"], y["to"]) for y in x), x[0]["Notes"]) for k, x in origins.items()}
+    assert found["p448:e26"] == ("reflex", "509", "bæri < *abʰāriya; Turner's bāri 'impossible'")
+    assert found["p671:e16"] == ("borrowed", "13325", "sāgaraya < sāgara; a loan: keeps g between vowels")
+    assert found["p392:e20"] == ("borrowed", "8167", "a loan from Pali piḷakā: keeps k between vowels")
+    assert found["p448:e34"] == ("derived", "balanavā", "bælīma, verbal noun of balanavā")  # as the book says
+    assert found["p267:e19"] == ("component", "tēruma", "æti", "tērumæti < tēruma + æti")
+    assert found["p527:e33"] == ("component", "raja", "gedara", "raja-gedara < raja + gedara")
+    # Loans from Tamil lead to the Tamil word, and to the Sanskrit one if the Tamil word is itself a loan.
+    assert found["p175:e70"] == ("borrowed", "f_7b4onc7l7qddg", "kuḍaya < kuṭai 'umbrella'; a loan from Tamil")
+    assert found["p187:e21"] == ("borrowed", "3550", "koṭārama < kōṣṭʰāgāra; came through Tamil koṭṭāram 'granary'")
+    # One of two words that are spelled alike: 'result of merit' is made with kæma 'deed', not with kam 'desire' or kæma 'order'.
+    assert [x["to"] for x in origins["carter1924:p152:e52"]] == ["carter1924:p169:e45", "carter1924:p365:e48"]
+    # 75 links of the importer are corrected. 61 words are loans and stay with their entry; 14 belong to another one:
+    # kata 'woman, lustre' stood under 3033 kānti, where Turner writes "rather < kānta-¹".
+    importer = {r["Entry_Key"]: r["Parameter_ID"] or r["Borrowed_From_Key"].removeprefix("id:") for r in installed}
+    assert found["p147:e56"] == ("reflex", "3029", "kata < kānta; inherited: has lost the nasal before t")
+    assert Counter(x[0]["Etymon_ID"] == importer[k] for k, x in origins.items() if importer[k]) == {True: 61, False: 14}

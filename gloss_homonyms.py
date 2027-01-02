@@ -47,6 +47,8 @@ POS_TAGS = {
     "a": {"adj", "adv", "postp"},
 }
 TENSES = {"pret", "past", "ptcp", "aor"}
+# A word for 'light' or 'fast' is a verb in these languages, so the tags of their verbs allow an English adjective, too.
+STATES = {"Kuki-Chin-form-I", "Kuki-Chin-form-II", "Kuki-Chin-form-III", "Kuki-Chin-invariant"}
 
 _BRACKETS = re.compile(r"\([^()]*\)|\[[^][]*\]|\{[^{}]*\}")
 _SEPARATORS = re.compile(r"[;,/:]| or ")
@@ -103,7 +105,8 @@ def by_tags(senses, tags):
     """The senses that fit the part of speech in the tags; all of them where that says nothing."""
     tags = set(tags.split())
     kinds = [pos for pos, names in POS_TAGS.items() if tags & names]
-    fitting = [sense for sense in senses if kinds[0] in sense.pos] if len(kinds) == 1 else []
+    allowed = {"v", "a"} if kinds == ["v"] and tags & STATES else set(kinds)
+    fitting = [sense for sense in senses if allowed & set(sense.pos)] if len(kinds) == 1 else []
     return fitting or senses
 
 

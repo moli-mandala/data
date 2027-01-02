@@ -1,0 +1,21 @@
+file: 20270101-munshi-srinagar.csv
+defaults:
+  transcription:
+    profile: munshi-srinagar
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 211
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/munshi_srinagar_2019/import_source.py, --install]
+    note: Offline; the words stand in raw_data/munshi_srinagar_2019/words.tsv.
+sources:
+  munshi2019burushaski:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}
+  munshi2006burushaski:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}
