@@ -7,14 +7,15 @@ inherited word stands under a Proto-Indo-Iranian form, and a loan says so and na
 
 | Words of Katë, Kamviri, Waigali, Tregami, Ashkun and Prasun | Count |
 |---|---|
-| inherited from Proto-Indo-Iranian | 5,952 |
-| borrowed from Indo-Aryan | 6,481 |
-| borrowed from Persian, Pashto and others | 347 |
-| under a Proto-Nuristani form of Strand's that has no older origin | 788 |
-| without an origin | 1,426 |
+| inherited from Proto-Indo-Iranian | 6,364 |
+| borrowed from Indo-Aryan | 6,691 |
+| borrowed from Persian, Pashto and others | 383 |
+| under a Proto-Nuristani form of Strand's that has no older origin | 816 |
+| without an origin | 1,072 |
 
-1,238 of these words are marked `uncertain`. Of the words with an origin, between 42% and 51% are inherited in each of
-the six languages (the Bashgali of the older books counted as Katë). (Counted in a trial build of 2 January 2027.)
+1,302 of these words are marked `uncertain`. Of the words that are either inherited or borrowed, between 42% and 52% are
+inherited in each of the six languages (the Bashgali of the older books counted as Katë). (Counted in a trial build of
+2 January 2027.)
 
 This folder holds the 254 Proto-Indo-Iranian forms that Jambu lacked for this; 395 others were there already.
 Which word goes where stands in `data/nuristani_origins.csv`, which is edited by hand and described in the main
@@ -52,11 +53,17 @@ several entries; those were compared, so that one word has one origin everywhere
 in 160 entries, and the note says what it was.
 
 The surveys and older word lists (Liljegren, the survey of Northern Pakistan, Zoller, Grierson, Buddruss) had many
-words without any link. 1,899 of them have one now. 1,561 get the origin that the same word has in another source, 266
-lead to their parts (222 of these are numerals, which count by twenties: Kamviri *dyy viʦa duʦ* ‘50’ is made of ‘40’ and
-‘10’), 48 to the word that they are formed from, and 24 straight to an old form or a source word. Zoller's own
-proposals among them are marked `uncertain`. These links stand in the etymology files of their sources, with
-`claude-opus-5-6` and a note such as “made of …” or “the same word as …”.
+words without any link. 2,305 of them have one now:
+
+* 1,629 get the origin that the same word has in another source;
+* 525 lead to their parts. 222 of these are numerals, which count by twenties (Kamviri *dyy viʦa duʦ* ‘50’ is made of
+  ‘40’ and ‘10’), and 236 are terms for relatives (Prasun *gəndar nan* ‘grandmother’ is made of ‘big’ and ‘mother’);
+* 81 lead to the word that they are formed from;
+* 70 lead straight to an old form or a source word.
+
+Zoller's own proposals among them are marked `uncertain`. These links stand in the etymology files of their sources, with
+`claude-opus-5-6` and a note such as “made of …” or “the same word as …”. Half of the words that are still without an
+origin come from Zoller's book, a quarter from Grierson's survey, mostly short sentences and inflected forms.
 
 ## The 254 forms
 
@@ -105,7 +112,7 @@ each cited with its page, as in any etymological dictionary.
   only; Strand has all of them as inherited. Jambu follows Halfmann and marks the loans as uncertain.
 * Words with *l*. Halfmann shows that Katë never kept an old *l*, and takes such words for loans. 29 entries that Strand
   has as inherited are uncertain loans here for that reason.
-* 788 words stand under Proto-Nuristani forms for which Strand gives no older form, and so has Jambu.
+* 816 words stand under Proto-Nuristani forms for which Strand gives no older form, and so has Jambu.
 * Seven of Strand's forms were matched in 2026 with an entry that only looks alike (`data/nuristani_cognates.csv`,
   `data/nuristani_borrowings.csv`): ‘egg’ with *ā́riya* ‘Aryan’ (1347-2), ‘spindle whorl’ with ‘turn’ (11547), ‘to lick’ with
   ‘defective’ (11053-3), ‘to chop’ with ‘movement’ (4684), ‘daytime’ with ‘hair of a foetus’ (4058), a causative suffix with
