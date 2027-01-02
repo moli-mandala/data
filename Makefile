@@ -76,8 +76,8 @@ parser-diff:
 	@test -n "$(P)" || (echo "usage: make parser-diff P=cdial|dedr [ARGS=...]"; exit 2)
 	$(PY) parser_diff.py $(P) $(ARGS)
 
-# Content-only build: everything that determines forms/glosses/edges, without the slow
-# alignment and reference stages. Use it to check a parser or importer change end to end.
+# Content-only build: everything that determines forms/glosses/edges, without the meanings,
+# references and checks. Use it to check a parser or importer change end to end.
 forms: parsers
 	$(PY) large_tables.py unpack
 	$(PY) make_cldf.py
@@ -100,8 +100,6 @@ all: parsers
 	$(PY) form_source_keys.py
 	$(PY) attestations.py
 	$(PY) concepts.py
-	$(PY) align.py
-	$(PY) sound_changes/derive.py --workers 3
 	$(PY) make_refs.py
 	$(PY) audit_source_ingestions.py
 	$(MAKE) manual-survey-etymology-check

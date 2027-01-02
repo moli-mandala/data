@@ -4,4 +4,3 @@ data/form-identities.csv.gz filter=lfs diff=lfs merge=lfs -text
 # The same as they were stored until the first rebuild that packs them, and the alignments
 cldf/forms.csv filter=lfs diff=lfs merge=lfs -text
 data/form-identities.csv filter=lfs diff=lfs merge=lfs -text
-cldf/alignments.csv filter=lfs diff=lfs merge=lfs -text

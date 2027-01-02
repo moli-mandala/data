@@ -608,7 +608,9 @@ def test_duplicate_strand_oia_heads_are_merged_into_cdial():
         assert row["Redirect"] not in redirects
 
 
-def test_nuristani_group_heads_and_attestations_align_to_cdial():
+def test_nuristani_group_heads_and_attestations_stand_under_cdial():
+    from edges_util import aligned_parent, load_edges, rank1_map
+
     with open("data/nuristani_borrowings.csv", encoding="utf-8") as f:
         borrowings = {
             row["Proto_Nuristani_ID"]: row["Indo_Aryan_ID"]
@@ -629,13 +631,11 @@ def test_nuristani_group_heads_and_attestations_align_to_cdial():
         canonical for legacy, canonical in aliases.items()
         if legacy.startswith("n2571-") and canonical in forms
     )
-    aligned_origins = {entry_id: set() for entry_id in wanted}
-    with open("cldf/alignments.csv", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["Form_ID"] in aligned_origins:
-                aligned_origins[row["Form_ID"]].add(row["Origin_ID"])
+    rank1 = rank1_map(load_edges())
+    language = {entry_id: row["Language_ID"] for entry_id, row in forms.items()}
+    origin = {entry_id: aligned_parent(rank1, language, entry_id) for entry_id in wanted}
 
     for nuristani, indo_aryan in borrowings.items():
-        assert aligned_origins[nuristani] == {indo_aryan}
+        assert origin[nuristani] == indo_aryan
     for descendant in wanted - set(borrowings):
-        assert aligned_origins[descendant] == {borrowings[aliases.get("n2571", "n2571")]}
+        assert origin[descendant] == borrowings[aliases.get("n2571", "n2571")]
