@@ -91,6 +91,43 @@ whole work. The page of laws makes these numbers links; one that is not listed i
 opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what stands after `/page/` in the
 address of the reader. The references so far were looked up by Claude Opus 5.6.
 
+### Where the words do not follow the handbooks
+
+On 2027-01-02 all laws of Old Indo-Aryan and Proto-Dravidian were compared with four authors: Krishnamurti (2003), Masica (1991),
+Emeneau (1967 and 1970) and Turner (1975). A change that one of them describes is a law here if more words come out right only
+with it ("for") than only without it ("against"). The following changes failed that test, so look at the words before you write
+a law for one of them. The words are those of version 49 of the tables.
+
+| change | languages | described in | for : against |
+|---|---|---|---|
+| a vowel before an old double consonant stays short, as in Punjabi (true of Bhalesi and Bhadrawahi) | Kotgarhi, Kochi, Kiunthali, Jaunsari | Masica p. 197 | 51 : 236 |
+| inner long vowels of nouns stay long only under the old accent | Marathi | Turner 1975 p. 74 | 36 : 94 |
+| the breath of a first stop moves to the next syllable | West Pahari | Masica p. 204 | 1 : 52 |
+| *ḍḍ* becomes *ṛ*, like single *ḍ* | Garhwali, Jaunsari, Kiunthali | Turner 1975 p. 242; Masica p. 194 | 4 : 24 |
+| *sm* and *śm* become *mh*, and *ss* is the exception | the modern languages | Masica p. 178 | 1 : 27 |
+| inner *h* joins a first voiced stop | Gujarati | Turner 1975 p. 188 | 5 : 14 |
+| *ly* becomes *lʰ* | Sindhi | Turner 1975 p. 221 | 4 : 15 |
+| a first dental becomes retroflex before *ṭʰ* | Sindhi, Punjabi | Turner 1975 p. 217 | 6 : 9 |
+| *m* becomes *v* before the stress | Gujarati | Turner 1975 p. 29 | 3 : 11 |
+| all sibilants fall together | Kochi | Masica p. 199 | 1 : 12 |
+| the breath of inner aspirates moves to the first consonant | Konkani | Masica p. 204 | 1 : 4 |
+| *k* stays before a front vowel and an alveolar | Tamil, Malayalam | Krishnamurti p. 129 | 55 : 105 |
+| *ay* in the root becomes *ey*, *ē* or *iy* | Konda, Pengo, Manda, Kui, Kuwi, Kolami, Naikri, Naiki, Parji, Gadaba, Kurux, Malto | Krishnamurti p. 118 | 13 : 85 |
+| *c* becomes *k* before *i*, *e* and *o* as well | Kurux, Malto, Brahui | Krishnamurti p. 125–126 | 1 : 37 |
+| *mp* becomes *m* (Emeneau p. 80 has *mb*) | Kui, Parji, Gadaba | Krishnamurti p. 168 | 6 : 15 |
+| *i* and *ī* become central before *ṯ* | Kodagu | Krishnamurti p. 113 | 1 : 12 |
+| *nt* becomes *d* | Parji | Emeneau p. 77 | 0 : 9 |
+| *ŋk* becomes *ŋŋ* | Kodagu | Krishnamurti p. 170 | 1 : 8 |
+| *i* and *e* become *a* before a retroflex after any consonant (true after *p m c k*) | Kodagu | Emeneau p. 46 | 1 : 8 |
+
+Three laws stand here although the count is against them. In Kannada *p* became *h* and *ẓ* became *ḷ*, but the dictionaries
+mostly cite Old Kannada, which has neither change; its words count as older forms. In Gadaba *ṯ* became *y* in as many words as it became
+*r*, and most of those with *r* have a counterpart in Telugu.
+
+Where an outcome goes with the single word, no law can give it. *r* before *t* or *d* leaves a retroflex in some words and a dental in
+others, which Masica (p. 176) cannot predict, but two modern languages agree about a word in 86% of 1,279 pairs, where chance
+would give 51%.
+
 ## Roots of Dravidian words
 
 Endings differ from word to word in Dravidian. So the laws are tested on the root alone, which is the first consonant, the
