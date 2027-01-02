@@ -524,7 +524,9 @@ and with them these rules:
 - One word in several stems is one entry, and the stems are its numbered parts: *gava*, the stem of *gṓ* 'cow' in
   compounds (4093), is a part of 4255 now. The old number stays.
 - A word that a dictionary lists under two entries has one home, chosen by its sounds, then by its meaning, then by the
-  preference of the dictionary. The other entry is its second possibility.
+  preference of the dictionary. The other entry is its second possibility. Where all three are silent, a noun goes to
+  the noun and a verb to the verb, then a word to the entry that does not point to the other one, then to an attested
+  form before a reconstructed one, and last to the entry with more words.
 - Words formed from one root stay together. Only a part whose sounds or meaning point to another origin gets a set of
   Jambu's own, such as j477 for 'dwarf, short' with *a*, which stood under *\*kʰuṭṭa* 'defective'.
 - Where the DEDR divides one form by its meanings, its sets stay: Tamil *katir* is 'ray' in 1193, 'ear of grain' in 1194
@@ -535,7 +537,9 @@ The changes are in five places, each with its reason and the version of Claude t
 - `data/editorial-changes.csv` joins what stands twice: two entries that are one set, and the two rows of a word that is
   printed under two entries. Each row leads one address to another one. `editorial_changes.py` moves what hangs on it
   when everything else is linked. The address that goes stays in `cldf/forms.csv` with a `Redirect`. A row without `Into`
-  gives an entry another meaning.
+  gives an entry another meaning. In the same month Claude read all 2,782 pairs of words that are spelled alike under two
+  entries of Turner: 1,857 more words have one home since then, 14 doubtful ones still stand twice, and the other pairs are
+  two words or a compound. `Reason` says why the other entry of a word comes second, and the site shows it there.
 - `data/cognate-sets/moved-words.csv` has the words that move to another entry. It counts before the links that their
   sources give, whose files stay as they are. An origin of the source that stays possible has a second row there.
 - `data/cognate-sets/20270102-trial.csv` has the new sets, and `20270102-trial-words.csv` their words.

@@ -125,7 +125,9 @@ def own_set_links(form_id):
 
 @lru_cache(maxsize=1)
 def _with_own_origin():
-    return {row["Form_ID"] for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
+    """Word -> whether the file with its origin has changed since the last build."""
+    later = set(changed_since_build())
+    return {row["Form_ID"]: row.path in later for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
 
 
 @lru_cache(maxsize=1)
@@ -149,10 +151,16 @@ def home(entry):
 def as_built(form_id, links):
     """The (kind, parent) pairs of a word in the tables, where its source gives it ``links``.
 
-    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry."""
+    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry.
+    Where Jambu only drops a second origin of the source, that one is in the tables until the next build."""
+    own = own_set_links(form_id)
     if form_id in _with_own_origin():
-        links = {link for link in links if link[0] not in ORIGIN}
-    return {(kind, home(parent)) for kind, parent in {*links, *own_set_links(form_id)}}
+        dropped = {link for link in links if link[0] in ORIGIN} - own
+        if _with_own_origin()[form_id] and dropped & {(row["Kind"], row["Parent_ID"]) for row in links_of(form_id)}:
+            own = set()
+        else:
+            links = {link for link in links if link[0] not in ORIGIN}
+    return {(kind, home(parent)) for kind, parent in {*links, *own}}
 
 
 @lru_cache(maxsize=1)
@@ -302,15 +310,15 @@ def assert_linked_only_by_curation(forms, own=None):
     linked = set()
     for row in forms:
         links = _links().get(row["ID"], [])
-        kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
-        curated = curated_links(row["ID"])
+        kinds = {(home(link["Parent_ID"]), link["Kind"]) for link in links}
+        curated = {(home(parent), kind): (row["ID"], parent, kind) for parent, kind in curated_links(row["ID"])}
         if row["ID"] in joined:                                         # its curated link is that of the other word now
             continue
-        missing = {(row["ID"], *link) for link in curated - kinds}
+        missing = {curated[link] for link in curated.keys() - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
-        for parent, kind in kinds - curated:                            # a corrected link stays there as long
+        for parent, kind in kinds - curated.keys():                     # a corrected link stays there as long
             assert missing or kind == "variant" and parent in own, (row["ID"], parent, kind)
         assert (row["Status"] == "unlinked") == (not links), (row["ID"], row["Status"], links)
-        if curated & kinds:
+        if curated.keys() & kinds:
             linked.add(row["ID"])
     return linked

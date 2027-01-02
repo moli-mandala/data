@@ -72,6 +72,29 @@ def test_a_word_under_two_entries_keeps_one_address_and_its_other_origin(join):
     assert (kept["Gloss"], kept["Description"], kept["Tags"]) == ("to remove, lift", "also of boxes", "contaminated f")
 
 
+@pytest.mark.parametrize("language, kept, gone, tags", [
+    ("Sh", "dialect:Sh:koh:Kohistani m", "dialect:Sh:gur:Guresi", "m dialect:Sh:koh:Kohistani dialect:Sh:gur:Guresi"),      # ālos 'I came'
+    ("Sh", "", "dialect:Sh:gil:Gilgit f", "f dialect:Sh:gil:Gilgit"),
+    # Bengali ākʰ 'sugar-cane' is a word of Manbhum in one place and of all Bengali in the other
+    ("B", "dialect:B:cdial-B-manbhum:Manbhum", "", ""),
+    ("Ku", "m", "f dialect:Ku:gng:Gangoi", "m"),
+])
+def test_a_word_has_the_gender_and_the_dialects_of_both_its_copies(join, language, kept, gone, tags):
+    forms = [entry("1"), entry("2"), word("f_gone", language, Tags=gone), word("f_kept", language, Tags=kept)]
+    _, _, rows, _ = join(forms, ["f_gone reflex 1 1", "f_kept reflex 1 2"], [dict(ID="f_gone", Into="f_kept")])
+    assert rows["f_kept"]["Tags"] == tags
+
+
+def test_the_reason_for_the_home_of_a_word_stands_beside_its_other_origin(join):
+    """Marathi tātāvṇẽ 'to be worried' stands under taptá and tāntá, and its ā comes from the second."""
+    forms = [entry("5679"), entry("5763"), word("f_hot", "M"), word("f_faint", "M")]
+    _, _, _, cldf = join(forms, ["f_hot reflex 1 5679", "f_faint reflex 1 5763"],
+                         [dict(ID="f_hot", Into="f_faint", Reason="Its sounds fit this origin less well.")])
+    assert [(e["Parent_ID"], e["Rank"], e["Note"]) for e in read(cldf / "edges.csv")] == [
+        ("5763", "1", ""), ("5679", "2", "Its sounds fit this origin less well.")]
+    assert not read(cldf / "entry-texts.csv")
+
+
 def test_the_second_possibilities_of_both_copies_count_on_from_two(join):
     forms = [entry(i) for i in ("1", "2", "3", "4")] + [word("f_a"), word("f_b"), word("f_c")]
     _, links, _, _ = join(forms, [
