@@ -33,6 +33,10 @@ from common import (  # noqa: E402, F401
     FORMS, ROOT, arguments, check_rows, fold, read_jsonl, row, sample, sha256, squeeze, write_jsonl,
 )
 
+sys.path.append(str(ROOT))
+
+import cognate_sets  # noqa: E402
+
 LINK_FIELDS = ["Entry_Key", "Parameter_ID", "Same_Word", "Borrowed_From", "Why_Borrowed"]
 # How the reasons in links.csv name a work before its page, and its key in cldf/sources.bib.
 WORKS = {"Platts": "platts1884", "McGregor": "mcgregor", "Steingass": "steingass1892", "Jukes 1900,": "jukes1900jatki",
@@ -54,8 +58,8 @@ def tabbed(path: Path) -> list[dict]:
 
 
 def addresses() -> set[str]:
-    """Every entry that a link may name: Turner's, those of DEDR, and those that other sources gave Jambu."""
-    found: set[str] = set()
+    """Every entry that a link may name: Turner's, those of DEDR, those that other sources gave Jambu, and its own."""
+    found = {entry["ID"] for entry in cognate_sets.live()}
     for path in [ROOT / "data/cdial/params.csv", ROOT / "data/dedr/params.csv",
                  *sorted((ROOT / "data/other/params").glob("*.csv"))]:
         with path.open(encoding="utf-8-sig", newline="") as handle:
@@ -98,13 +102,13 @@ def origins(rows: list[list[str]], links: list[dict]) -> Counter:
     return count
 
 
-def link_source(entry: str, reason: str, version: str) -> str:
+def link_source(entry: str, reason: str, version: str, names: dict[str, str] = WORKS) -> str:
     """The works that support a link, with the page, then the version of Claude that made it."""
     number = re.fullmatch(r"(\d+[a-z]?)(?:-\d+[a-z]?)?", entry)
     works = [f"CDIAL[{number[1]}]"] if number else []
     if re.fullmatch(r"d\d+", entry):
         works = [f"dedr[entry {entry[1:]}]"]
-    for name, key in WORKS.items():
+    for name, key in names.items():
         pages = re.findall(rf"{name} (p\. \d+|pp\. \d+(?:–| and )\d+)", reason)
         works += [f"{key}[{page.replace(' and ', ', ')}]" for page in pages]
     return ";".join([*works, version])
