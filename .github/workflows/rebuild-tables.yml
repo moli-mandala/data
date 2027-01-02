@@ -4,7 +4,7 @@ name: Rebuild the tables
 # request that says what changed. Run it by hand after merging new dictionaries, with the button
 # "Run workflow" on https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml
 #
-# It is not started by every merge, because each rebuild makes the repository some 50 MB larger for good, also
+# It is not started by every merge, because each rebuild makes the repository 50 to 70 MB larger for good, also
 # when its pull request is closed, and GitHub asks for less than 5 GB. Merge what belongs together first, then
 # rebuild once.
 on:

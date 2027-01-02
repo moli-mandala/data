@@ -272,7 +272,7 @@ The site is built from the tables in `cldf/`, not from the sources:
    button "Run workflow") runs `make all` and offers the result as a pull request that says what
    changed. The other way is `make all` in a checkout, but commit + push `cldf/` and
    `data/form-identities/` **only when the user asks.** Each rebuild that is pushed makes the
-   repository some 50 MB larger for good.
+   repository 50 to 70 MB larger for good.
 3. In the `jambu` repo, name the commit with the new tables in `data-version.json`. The site then
    builds its database from it; see "Which data is live" in that repo's README.
 

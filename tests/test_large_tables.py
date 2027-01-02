@@ -75,6 +75,13 @@ def test_the_tables_come_out_as_they_went_in(checkout):
     assert not list(checkout.rglob("*.unfinished"))
 
 
+def test_no_two_tables_have_pieces_of_the_same_name(checkout):
+    """Git would compare the new piece of one table with the old piece of the other."""
+    large_tables.pack(checkout)
+    names = [path.name for name in large_tables.TABLES for path in large_tables.pieces_of(checkout / name)]
+    assert len(set(names)) == len(names)
+
+
 def test_the_registry_keeps_only_what_does_not_follow_from_the_words(checkout):
     large_tables.pack(checkout)
     files = large_tables.pieces_of(checkout / REGISTRY)

@@ -36,7 +36,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 WORDS = "cldf/forms.csv"
 REGISTRY = "data/form-identities.csv"
-TABLES = (WORDS, "cldf/edges.csv", REGISTRY)
+# Each table with the ending of its pieces. Git looks for the old version of a file by the last letters of its name,
+# so pieces of two tables with the same ID need different ones: otherwise a push of a rebuild takes a quarter more.
+TABLES = {WORDS: ".csv", "cldf/edges.csv": ".edges", REGISTRY: ".ids"}
 PIECE = 4_000_000  # bytes, on average
 
 
@@ -146,15 +148,15 @@ def checksum(blocks: Iterable[bytes]) -> str:
 
 def pack_table(root: Path, name: str) -> bool:
     """Write the pieces of a table that have changed, and make sure that the table comes out of them again."""
-    table, order = root / name, order_of(root / name)
+    table, order, ending = root / name, order_of(root / name), TABLES[name]
     order.parent.mkdir(exist_ok=True)
     names = []
     for stem, content in cut_registry(root) if name == REGISTRY else cut(records(table)):
-        piece = order.with_name(f"{stem}.csv")
+        piece = order.with_name(stem + ending)
         if not piece.exists() or piece.read_bytes() != content:
             piece.write_bytes(content)
         names.append(piece.name)
-    for piece in order.parent.glob("*.csv"):
+    for piece in order.parent.glob(f"*{ending}"):
         if piece.name not in names:
             piece.unlink()
     whole = checksum(records(table))

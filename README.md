@@ -97,7 +97,7 @@ score them and align words with their ancestors sound by sound.
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild makes the repository some 50 MB larger for
+rebuilt tables as a pull request that says what changed. Each rebuild makes the repository 50 to 70 MB larger for
 good, so merge all sources that belong together first.
 
 GitHub refuses files above 100 MB. So the repository has its three largest tables, `cldf/forms.csv`, `cldf/edges.csv`
