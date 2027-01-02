@@ -120,6 +120,7 @@ def test_the_sets_stand_in_the_order_of_their_numbers(folder):
     {"Word": "pōpaṭu", "Word_Language": "Pk", "Form": "pōpaṭu", "Stage": "MIA"},
     {"Word": "śúka", "Word_Language": "Sk", "Form": "śúka", "Stage": "OIA"},
     {"Form": "*jaṭā́ŋgʰr̩ḣ", "Stage": "OIA"},
+    {"Form": "*gālʰaḍa", "Stage": "MIA"},
 ])
 def test_an_ancestor_is_attested_or_has_a_star(folder, row):
     write_forms([row | {"Language_ID": "Pk"} if row["ID"] == "f_k" else row for row in TABLE])
