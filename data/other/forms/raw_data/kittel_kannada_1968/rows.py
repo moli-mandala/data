@@ -65,7 +65,8 @@ DOUBTED = {                                                      # rule of a lin
 PARTICIPLES = {"relative": ("relative participle", "relative participle"), "": ("past participle", "pp")}
 # Evidence of a link that leads to no Sanskrit word: Turner's reconstructions, and words of a language of today
 NOT_SANSKRIT = re.compile(
-    r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Syriac|Turkish|Portuguese|English|Latin|Tamil)\b"
+    r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Assamese|Prakrit|Persian|Arabic|Syriac|Turkish|Portuguese|English|Latin|Tamil"
+    r"|Telugu)\b"
 )
 
 OWN_SET = re.compile(r"(?:id:)?j\d+")                             # a set of Jambu's own (data/cognate-sets)
@@ -532,7 +533,7 @@ class Rows:
                 self._report(word, "form", native, "no row", f"the headword is also its {name}", key=key)
                 continue
             number += 1
-            own = self.spelled[self._root(word)].get(spelling(native)) or self._participle(word, native)
+            own = self.spelled[self._root(word)].get(spelling(native)) or self._entry_of_form(word, native)
             if own in self.words.by_id:
                 self._report(word, "form", native, "entry of its own", name, own, key=key)
                 continue
@@ -541,10 +542,15 @@ class Rows:
             self._add(word, child, roman(native), native, gloss, form_tags(name) + shared, link=link, notes=[note])
             self._report(word, "form", native, "row", name, key=child)
 
-    def _participle(self, word: Word, native: str) -> str:
-        """The entry of a participle that has an origin of its own: ಉಟ್ಟು, "P. p. of ಉಡು 1"."""
-        others = self.words.spelled.get(spelling(native), [])
-        return next((other.key for other in others if other.participle_of and self._names(other, word)), "")
+    def _entry_of_form(self, word: Word, native: str) -> str:
+        """The entry of a form that has an origin of its own: ಉಟ್ಟು, "P. p. of ಉಡು 1"; ನಾವು, "the plural of ನಾನ್ 1"."""
+        for other in self.words.spelled.get(spelling(native), []):
+            named = [reference for _, references in forms_of(other) for reference in references]
+            if any(self.words.resolve(other, *reference[:2]) is word for reference in named):
+                return other.key
+            if other.participle_of and self._names(other, word):
+                return other.key
+        return ""
 
     def _derived(self, word: Word, key: str) -> None:
         for number, (text, meaning, label) in enumerate(word.derived, 1):
