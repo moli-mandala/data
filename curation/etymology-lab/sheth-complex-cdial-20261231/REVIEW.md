@@ -89,7 +89,7 @@ Sanskrit word, or because it is a mere root.
 | `headword` | 1,016 | 674 | the equivalent is the headword; Turner cites no such Prakrit word, or only another form of it |
 | `equivalent` | 700 | 62 | the same with an equivalent that stands inside the entry or is another stem or spelling of the headword |
 | `root` | 27 | 508 | a verb with the root, and the prefix, of the headword; Turner cites no such Prakrit verb, or only another form of it |
-| `reading` | 182 | 89 | read by form and meaning; mostly words that Turner has in a modern language only |
+| `reading` | 183 | 89 | read by form and meaning; mostly words that Turner has in a modern language only |
 | `compound` | | 105 | the headword is the Sanskrit of this compound |
 
 | `Equivalent_Basis` | First part | Second part | Sheth's Sanskrit word … |
