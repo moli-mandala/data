@@ -4,9 +4,8 @@ name: Rebuild the tables
 # request that says what changed. Run it by hand after merging new dictionaries, with the button
 # "Run workflow" on https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml
 #
-# It is not started by every merge, because of Git LFS: each version of the large tables (0.3 GB for the
-# two packed ones, with 2.4 million words) stays in the repository's storage for good, also when its
-# pull request is closed, and GitHub's free plan includes 10 GB. Merge what belongs together first, then
+# It is not started by every merge, because each rebuild makes the repository 50 to 70 MB larger for good, also
+# when its pull request is closed, and GitHub asks for less than 5 GB. Merge what belongs together first, then
 # rebuild once.
 on:
   workflow_dispatch:
@@ -41,23 +40,6 @@ jobs:
       - name: Create the workspace scratch directory
         run: mkdir -p ../tmp
 
-      # The same cache as in python-app.yml: usually nothing has to be downloaded.
-      - name: Identify the Git LFS files
-        id: lfs
-        run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-
-      - name: Look for them in the cache
-        uses: actions/cache/restore@v4
-        with:
-          path: data/.git/lfs
-          key: lfs-${{ steps.lfs.outputs.key }}
-
-      - name: Fetch the Git LFS files
-        run: |
-          git lfs install --local
-          git lfs pull
-          python3 large_tables.py unpack
-
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
@@ -68,18 +50,24 @@ jobs:
         run: uv sync --locked --dev
 
       - name: Set the old tables aside
-        run: cp -r cldf ../old-cldf
+        run: |
+          uv run python large_tables.py unpack
+          cp -r cldf ../old-cldf
 
       - name: Rebuild all tables
         run: make all
 
       - name: Say what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           uv run python compare_tables.py ../old-cldf cldf > ../changes.md
-          cat >> ../changes.md <<'EOF'
+          size=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.size / 100000 | round / 10')
+          cat >> ../changes.md <<EOF
 
           To test the tables, press *Approve workflows to run* at the end of this page.
           To put them on the site after merging, name the new commit in the site's [data-version.json](https://github.com/aryamanarora/jambu/blob/main/data-version.json).
+          The repository has grown to $size GB, and GitHub asks for less than 5.
           EOF
           cat ../changes.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -91,8 +79,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch --quiet --create "$BRANCH"
-          # Until January 2027 these two tables were stored plain. Packed ones replace them (large_tables.py).
-          git rm --quiet --cached --ignore-unmatch cldf/forms.csv data/form-identities.csv
           git add --all
           if git diff --cached --quiet; then
             echo "The tables were already up to date." >> "$GITHUB_STEP_SUMMARY"
@@ -104,20 +90,3 @@ jobs:
           gh pr create --base main --title "Rebuild the tables" --body-file ../changes.md ||
             gh pr edit "$BRANCH" --body-file ../changes.md ||
             echo "[Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1)" >> "$GITHUB_STEP_SUMMARY"
-
-      # Then neither the checks of that pull request nor those of main download the new files. In
-      # python-app.yml the files are still pointers when the key is made, which Git LFS marks with "-".
-      - name: Identify the new Git LFS files
-        if: github.event_name != 'pull_request'
-        id: new-lfs
-        run: |
-          git lfs ls-files --long | cut -d' ' -f1 > ../current
-          find .git/lfs/objects -type f | grep -v -F -f ../current | xargs -r rm
-          echo "key=$(git lfs ls-files --long | sed 's/ \* / - /' | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-
-      - name: Keep them for the checks
-        if: github.event_name != 'pull_request' && steps.new-lfs.outputs.key != steps.lfs.outputs.key
-        uses: actions/cache/save@v4
-        with:
-          path: data/.git/lfs
-          key: lfs-${{ steps.new-lfs.outputs.key }}

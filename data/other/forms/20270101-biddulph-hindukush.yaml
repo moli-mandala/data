@@ -1,0 +1,28 @@
+file: 20270101-biddulph-hindukush.csv
+defaults:
+  # Biddulph spells by English (u is a, oo is ū). Khowar, Kati, Yidgha, Torwali and Kalami have x and ɣ for his
+  # kh and gh, the others kʰ and gʰ.
+  transcription:
+    - profile: biddulph-khowar
+      languages: [Kho, Kt, Yid]
+      input: form
+      preserve_hyphens: true
+    - profile: biddulph-torwali
+      languages: [Tor, Bshk]
+      input: form
+      preserve_hyphens: true
+    - profile: biddulph-shina
+      languages: [Sh, Chil, Gowro, Gaw]
+      input: form
+      preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 217
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/biddulph_hindukush_1880/import_source.py, --install]
+      - [data/other/forms/raw_data/biddulph_hindukush_1880/build_links.py, --install]
+    note: >-
+      Offline; the words stand in raw_data/biddulph_hindukush_1880/words.tsv and their origins in links.tsv. The
+      settings of the citation key biddulph1880 stand in 20270101-biddulph-nager.yaml.

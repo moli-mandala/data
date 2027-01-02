@@ -11,7 +11,7 @@ from burushaski_comparisons import (
     review_anchor,
     reviewed_sample_candidates,
 )
-from compiled import awaits_rebuild
+from compiled import awaits_rebuild, curated_links
 
 
 ROOT = Path(__file__).parents[1]
@@ -190,7 +190,8 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
     # An entry with an accepted form also has the other words that the form rests on.
     direct = {child for child, parent in rank1.items() if parent in projected}
     assert all(forms[child]["Language_ID"] == "Bur" for child in direct)
-    claimed = {child for child in direct if not forms[rank1[child]]["Form"]}
+    # A word that was linked later because it is the same one (Berger's bras 'rice') is no claim of its source.
+    claimed = {child for child in direct if not forms[rank1[child]]["Form"] and not curated_links(child)}
     assert len(claimed) <= len(audit) <= compiled_descendants
     assert {item for row in audit for item in row["Comparison_IDs"].split("|")} == {
         row["ID"] for row in comparisons

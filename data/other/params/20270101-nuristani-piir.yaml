@@ -1,0 +1,14 @@
+file: 20270101-nuristani-piir.csv
+defaults:
+  importer:
+    commands:
+      - [data/other/params/raw_data/nuristani_piir_2027/build.py, --install]
+    note: >-
+      writes the Proto-Indo-Iranian forms for the inherited Nuristani words and their entry texts
+      from the hand-made tables in data/other/params/raw_data/nuristani_piir_2027/
+sources:
+  halfmann2025:
+    reference:
+      editor: "Aryaman Arora and Claude Opus 5.6"
+      ocr: false
+      etymology_provenance: source

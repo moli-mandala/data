@@ -105,7 +105,8 @@ def as_csv(fields: list[str], rows: list, header: bool = True) -> str:
 
 
 def packed(text: str) -> bytes:
-    return gzip.compress(text.encode("utf-8"), 9, mtime=0)
+    """A .gz that is not compressed: git can then store each new version as its difference from the last."""
+    return gzip.compress(text.encode("utf-8"), 0, mtime=0)
 
 
 def sample(rows: Rows, seed: str, size: int) -> list[dict]:
@@ -211,8 +212,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.pages:
         records = extract.dump(extract.read(args.pages))
-        print("records.jsonl.gz is", "unchanged" if records == extract.RECORDS.read_bytes() else "different")
-        if args.install:
+        same = gzip.decompress(records) == gzip.decompress(extract.RECORDS.read_bytes())
+        print("records.jsonl.gz is", "unchanged" if same else "different")
+        if args.install and not same:
             extract.RECORDS.write_bytes(records)
     rows = build()
     counts = statistics(rows)
