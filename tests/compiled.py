@@ -28,6 +28,15 @@ def form_ids():
             for row in _read("data/form-identities.csv") if row["Status"] == "active"}
 
 
+@lru_cache(maxsize=1)
+def word_ids():
+    """Entry key -> permanent ID of the word that has the entry now: its own, or the one that it was joined with."""
+    now = {row["Legacy_ID"]: row["Form_ID"] for row in _read("cldf/old-addresses.csv")}
+    joined = {row["Source_Key"]: now[row["Form_ID"]] for row in _read("data/form-identities.csv")
+              if row["Status"] != "active" and row["Source_Key"] and row["Form_ID"] in now}
+    return joined | form_ids()
+
+
 def unsettled_links(source):
     """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
     path = Path("data/other/forms/etymologies") / f"{source}.csv"
@@ -160,8 +169,9 @@ def corrected_words():
 
 
 def by_entry_key(entry_keys):
-    """Entry key -> compiled form, for keys that must all be registered and compiled."""
-    ids = {key: form_ids()[key] for key in entry_keys}
+    """Entry key -> compiled form, for keys that must all be registered. The key of a row that the build
+    joined with another one gives the word of both."""
+    ids = {key: word_ids()[key] for key in entry_keys}
     wanted = set(ids.values())
     rows = {row["ID"]: row for row in _read("cldf/forms.csv") if row["ID"] in wanted}
     return {key: rows[form_id] for key, form_id in ids.items()}

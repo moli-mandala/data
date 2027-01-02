@@ -222,6 +222,21 @@ def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[st
     }
 
 
+def lead_to_living_words(addresses: dict[str, str], active_ids: set[str]) -> None:
+    """Let an address that led to a word which has gone into another one name the word of today.
+
+    Each build records where its own retired words went. Without this, an address that an earlier build
+    recorded would keep the ID of a word that is none any more.
+    """
+    for old in addresses:
+        word, passed = addresses[old], {old}
+        while word not in active_ids and word in addresses and word not in passed:
+            passed.add(word)
+            word = addresses[word]
+        if word in active_ids:
+            addresses[old] = word
+
+
 def settle_unchanged_records(
     forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str],
     settled: dict[str, dict[str, str]],
@@ -963,6 +978,7 @@ def main() -> None:
 
     from source_key_aliases import apply_source_key_aliases
     apply_source_key_aliases(addresses, registry, next_registry, active_ids)
+    lead_to_living_words(addresses, active_ids)
     # Within this build, a row is also found by its position.
     aliases = {**addresses, **{
         old: new for old, new in new_aliases(mapping, addresses).items() if old not in active_ids
@@ -975,11 +991,15 @@ def main() -> None:
     else:
         assignments = overlay.read_assignments()
     assignments, stale = drop_stale_subentry_assignments(assignments, active_ids)
+    # An addendum that is joined with its article only redirects: its words belong to the article.
+    joined = {row["ID"]: row["Redirect"] for row in forms if row["Redirect"] and row["Status"] == "entry"}
     led_on = set()
     for place, assignment in enumerate(assignments):
         for column in ("Form_ID", "Etymon_ID"):
             value = restored_ids.get(assignment.get(column, ""), assignment.get(column, ""))
             assignment[column] = value if value in active_ids else aliases.get(value, value)
+            if column == "Etymon_ID":
+                assignment[column] = joined.get(assignment[column], assignment[column])
             if assignment[column] != value:
                 led_on.add(place)
     migrate_assignment_schema(assignments)

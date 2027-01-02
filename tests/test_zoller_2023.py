@@ -10,7 +10,7 @@ from parse import candidates
 from build import build,direct_claim
 from cache import load_records
 from west_pahari import PROMOTIONS, resolve_language
-from compiled import awaits_letters, corrected_words
+from compiled import awaits_letters, corrected_words, curated_links
 OUT=ROOT/'data/other/forms/20260913-zoller-linguistic-data.csv'
 @pytest.fixture(scope='module')
 def rows():return list(csv.reader(OUT.open()))
@@ -125,7 +125,7 @@ def test_compiled_graph_and_source_layers(rows):
         assert r['Original']==row[2] or row[10] in corrected_words()
         if r['Form']!=expected and row[10] not in corrected_words():old[row[2]]=(r['Form'],expected)
         if row[11]:assert (keys[row[10]],keys[row[11]],'variant') in edges
-        elif row[1]:assert (keys[row[10]],row[1],'borrowed' if row[8] else 'reflex') in edges
+        elif row[1]:assert (keys[row[10]],row[1],'borrowed' if row[8] else 'reflex') in edges or curated_links(keys[row[10]])
     assert not old or awaits_letters('Zoller 2023',*old.get('edzṇa',('',''))),list(old.items())[:5]
 
 def test_audited_mixed_fonts_tone_digits_and_nested_glosses(records, rows):

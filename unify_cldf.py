@@ -752,7 +752,7 @@ def main():
             # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
             # that no entry has is caught with the edges.
             known = target in graph_node_ids or section_entry(target) in params_by_id
-            return target if known else ""
+            return merges.get(target, target) if known else ""
         return source_id_by_key.get(value, "")
 
     forms_by_param = defaultdict(list)
@@ -1091,7 +1091,7 @@ def main():
                 origin = borrowed_from
                 n_borrowed += 1
             elif marker:
-                origin = strip_marker(origin)
+                origin = merges.get(pid, pid)
                 relation = "borrowed"
                 borrowed_from = origin
                 vof = ""

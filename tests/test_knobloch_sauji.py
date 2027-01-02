@@ -7,6 +7,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from compiled import word_ids
 from segments import Tokenizer
 
 
@@ -191,7 +192,7 @@ def test_every_installed_row_survives_the_full_build():
     with forms_path.open(encoding="utf-8", newline="") as handle:
         compiled = [row for row in csv.DictReader(handle) if sauji.SOURCE_ID in row["Source"]
                     and row["Status"] != "entry"]  # two Gawar-Bati headwords cite the same words
-    assert len(compiled) == 573
+    assert {row["ID"] for row in compiled} == {word_ids()[row[10]] for row in installed_rows()}
     assert {row["Language_ID"] for row in compiled} == {"Sv"}
     # The profile converts both printed notations into house transcription while
     # Original keeps the source spelling and Phonemic keeps the printed IPA.
@@ -204,9 +205,6 @@ def test_every_installed_row_survives_the_full_build():
     assert (stem["Form"], stem["Original"]) == ("tʰil-", "thil-")  # bound hyphen survives
     twenty = compiled_at("Table 9, numeral 20")
     assert (twenty["Form"], twenty["Phonemic"]) == ("biś", "")
-    with (ROOT / "cldf/form-source-keys.csv").open(encoding="utf-8", newline="") as handle:
-        resolved = {row["Source_Key"] for row in csv.DictReader(handle)}
-    assert all(row[10] in resolved for row in installed_rows())
     with (ROOT / "cldf/references.csv").open(encoding="utf-8", newline="") as handle:
         references = {row["ID"] for row in csv.DictReader(handle)}
     assert {sauji.SOURCE_ID, sauji.BUDDRUSS_ID} <= references

@@ -9,6 +9,7 @@ from assign_form_ids import (
     fingerprint,
     has_dictionary_entry_id,
     is_retired_subentry,
+    lead_to_living_words,
     new_aliases,
 )
 from source_key_aliases import apply_source_key_aliases
@@ -377,6 +378,12 @@ def test_only_addresses_that_somebody_can_know_are_kept(tmp_path, monkeypatch):
     (today, tomorrow, water, week, pain), addresses = run()
     assert addresses == {**public, "loan-7": week, "loan-dameli-18-1": pain}
     assert (within["0-2"], within["20270101-platts-0"], within["loan-7"]) == (tomorrow, water, week)
+
+
+def test_an_old_address_follows_a_word_that_was_joined_with_another():
+    addresses = {"40-10968": "f_cat2", "f_cat3": "f_cat2", "f_cat2": "f_cat", "f_scrap": "f_ended", "f_a": "f_b", "f_b": "f_a"}
+    lead_to_living_words(addresses, {"f_cat"})
+    assert addresses == {"40-10968": "f_cat", "f_cat3": "f_cat", "f_cat2": "f_cat", "f_scrap": "f_ended", "f_a": "f_b", "f_b": "f_a"}
 
 
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():
