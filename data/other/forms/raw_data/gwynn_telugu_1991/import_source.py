@@ -39,6 +39,8 @@ from rows import FORM_FIELDS, TEXT_FIELDS, Rows  # noqa: E402
 
 ROOT = HERE.parents[4]
 sys.path.insert(1, str(ROOT))
+from etymology_assignments import with_later_rows  # noqa: E402
+
 STEM = "20261231-gwynn-telugu"
 OUTPUTS = {
     "forms": ROOT / f"data/other/forms/{STEM}.csv",
@@ -137,7 +139,7 @@ def main() -> None:
     if args.install:
         outputs.write_csv(OUTPUTS["forms"], FORM_FIELDS, rows.forms, header=False)
         outputs.write_csv(OUTPUTS["entry_texts"], TEXT_FIELDS, rows.texts)
-        outputs.write_csv(OUTPUTS["etymologies"], outputs.LINK_FIELDS, sidecar)
+        outputs.write_csv(OUTPUTS["etymologies"], outputs.LINK_FIELDS, with_later_rows(sidecar, OUTPUTS["etymologies"]))
         outputs.write_audit(OUTPUTS["audit"], rows)
         last = outputs.REVIEWS[-1]
         outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, outputs.sample(rows, last["seed"], last["size"]))
