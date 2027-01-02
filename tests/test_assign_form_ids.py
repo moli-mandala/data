@@ -758,6 +758,24 @@ def test_a_new_word_does_not_take_the_id_of_a_keyed_record_that_stood_there():
     assert remapped["d343-2"] == mapping["d343-1"] != remapped["d343-1"]
 
 
+def test_homonyms_with_one_source_key_keep_their_ids_when_the_rows_move():
+    """Bashir numbers the homonyms of one article, and a village gives several of them under one key."""
+    cell = dict(source="bashir2023", language="Khowar")
+    before = [
+        record("3-10", "baṣ¹", "suits", **cell), record("3-11", "baṣ¹", "suits", **cell),
+        record("3-12", "baṣ²", "should", **cell), record("3-13", "baṣ³", "place in a river", **cell),
+        record("3-14", "baṣ⁴", "light rain", **cell),
+    ]
+    mapping, registry = assign_ids(before, [], {row["ID"]: "bashir:baṣ" for row in before[1:]})
+    # the row above them has gone, one of them has gone too, and the meaning of another is corrected
+    after = [
+        record("3-10", "baṣ¹", "suits", **cell), record("3-11", "baṣ³", "place in a river", **cell),
+        record("3-12", "baṣ⁴", "drizzle", **cell),
+    ]
+    remapped, _ = assign_ids(after, registry, {row["ID"]: "bashir:baṣ" for row in after})
+    assert [remapped[f"3-{n}"] for n in (10, 11, 12)] == [mapping[f"3-{n}"] for n in (11, 13, 14)]
+
+
 def test_a_published_positional_address_keeps_naming_its_word():
     published = {"0-10": "f_scent", "0-11": "f_place", "0-12": "f_gone"}
     mapping = {"0-10": "f_today", "0-11": "f_scent", "0-12": "f_place", "0-13": "f_hope", "f_folded": "f_place"}
@@ -949,6 +967,25 @@ def test_a_folded_word_leads_to_the_row_with_its_meaning():
     assert leads_to["7-5"] == leads_to["7-6"] == remapped["7-3"]
     # The word of another entry in another dictionary is another word.
     assert leads_to["d3-1"] == mapping["d3-1"] != remapped["d4-1"]
+
+
+def test_a_folded_word_leads_to_the_row_of_its_village():
+    def sites(*names):
+        return ";".join(f"survey[{name}, broom]" for name in names)
+
+    before = [
+        record("7-1", "jhaḍu", "broom", sites("a")), record("7-2", "jhaḍu", "broom", sites("a, again")),
+        record("7-3", "jhaḍu", "broom", sites("b")), record("7-4", "jhaḍu", "Broom", sites("b, again")),
+        record("7-5", "jhaḍu", "to sweep", sites("c")), record("7-6", "jhaḍu", "sweep", sites("c, again")),
+    ]
+    mapping, registry = assign_ids(before, [])
+    after = [
+        record("7-1", "jhaḍu", "broom", sites("a", "a, again")), record("7-3", "jhaḍu", "broom", sites("b", "b, again")),
+        record("7-5", "jhaḍu", "to sweep", sites("c", "c, again")),
+    ]
+    remapped, _ = assign_ids(after, registry)
+    for old, word in (("7-2", "7-1"), ("7-4", "7-3"), ("7-6", "7-5")):
+        assert remapped[mapping[old]] == remapped[word] == mapping[word]
 
 
 def test_the_lists_of_respelled_words_name_each_id_once():
