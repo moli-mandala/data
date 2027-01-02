@@ -44,7 +44,7 @@ Dravidian 1, Malay 1 (14 rows name two languages, 3 none).
 
 - **The links to CDIAL are Jambu's.** Carter names a source word for few entries. A word is linked if Turner quotes the same
   Sinhala word with the same meaning (3,011 articles, 845 of them read by hand) or if Carter names the source and one
-  headword fits (174). Similar words that CDIAL does not quote stay without a link.
+  headword fits (174). The other words got their origin in a second pass (see [below](#origins-added-on-1-january-2027)).
 - **A loan in either book is a loan.** Turner calls 218 of these words loans, nearly all of them with a remark such as "←
   Pa." among the inherited words; they are borrowed here (`turner-loans.tsv`). Where he writes "perhaps" or "or ← Pa.", the
   word stays where he puts it.
@@ -57,10 +57,11 @@ Dravidian 1, Malay 1 (14 rows name two languages, 3 none).
   about begging' (`class` in `repairs.tsv`).
 - **Sinhala synonyms** are not glosses and stay in the audit.
 - **Inflected forms** (past tense, verbal noun, plural) stay in the notes and have no row.
-- **Compounds.** Carter names the parts of many compounds. They are written in `Etymology`; no component links are made.
+- **Compounds.** Carter names the parts of many compounds. The importer writes them in `Etymology`; the component links come from
+  the second pass.
 - **Verbal nouns of two verbs.** A noun that Carter derives from an intransitive and a transitive verb together ("v. n. of X and
   Y") is linked to the first; the notes name both. The build would read two bases as the parts of a compound.
-- **References.** "See X" takes over the meaning of X if one article fits. 253 targets were chosen by hand (`references.tsv`).
+- **References.** "See X" takes over the meaning of X if one article fits. 257 targets were chosen by hand (`references.tsv`).
 
 ## How DSAL's text was compared with the book
 
@@ -147,6 +148,86 @@ The committed tables lack this source until the next rebuild. `tests/test_source
 new source until then, so it now checks a source that `manifest.json` does not list in its own files and in
 `cldf/sources.bib`. What only the tables can show is checked once they contain it: that its grammar tags arrive, its line in
 `references.csv` and its checklist.
+
+## Origins added on 1 January 2027
+
+Of Carter's 55,266 headwords (the other rows are variants) the importer had linked 3,166 to CDIAL. Claude Opus 5.6 went through the
+rest, gave 45,553 an origin and corrected 75 of the importer's links. The links are in `data/other/forms/etymologies/20261231-carter-sinhala.csv`; the
+[package README](../data/other/forms/raw_data/carter_sinhala_1924/README.md#origins-added-later) explains its columns.
+
+| | words | lead to |
+|---|---:|---|
+| compounds | 20,176 | their parts: 15,765 to words of the book only, 1,618 to words outside it only, 2,793 to both |
+| formed from another word | 16,107 | 11,163 to a word of the book, 723 of these as Carter says himself; 4,944 to CDIAL |
+| borrowed from Sanskrit or Pali | 7,459 | CDIAL; 76 of them came through Tamil |
+| borrowed from Tamil | 675 | the word in the Madras *Tamil Lexicon* or in DEDR |
+| inherited | 1,211 | CDIAL |
+
+238 of them are marked `uncertain`, 140 of these because they may be loans from Tamil. Nine words that Turner lists have a Tamil word as a
+second link.
+
+### How they were found
+
+- **Single words** were compared with the Sinhala words that Turner quotes, with the headwords of CDIAL in their Sanskrit form
+  and with the forms that regular sound change gives. Turner's articles decided between entries of the same spelling. For learned
+  words Monier-Williams's Sanskrit dictionary and the Pali Text Society's dictionary show what they are made from.
+- **Compounds** were divided at Carter's own raised dot. For those that he prints without one, a program trained on the
+  dotted ones ranked the possible divisions into two of his headwords, and these were read.
+- **Words with an ending, a prefix or a helping verb** (*-kama*, *-tāva*, *-karanavā*, *-venavā*) lead to the word without it, and
+  verbal nouns, causatives and participles to their verb.
+- **The 7,700 words that were still open then** were read from A to Z beside Turner's text.
+- **Loans from Tamil.** Carter marks 199 words as Tamil and names few of their sources. All words without an origin were compared by
+  sound and meaning with the 117,000 words of the *Tamil Lexicon* and with DEDR, in two rounds, and the proposals were read. To see what
+  this had missed, the result was compared with Wikipedia's list of Sinhala words of Tamil origin, which nowhere served as
+  evidence: one in ten of its words was still open. So the 5,100 words open by then were read once more, which gave 130 further
+  loans. A word with a plain correspondence in sound and meaning is `accepted`, one with a looser one `uncertain` ("perhaps a loan
+  from Tamil"). If the Tamil word is itself a loan from Sanskrit, the link leads to the Sanskrit word and the note names the Tamil
+  one: *koṭārama* 'granary' < *kōṣṭhāgāra*, through *koṭṭāram*.
+- **Loan or inherited.** A word is a loan if Carter or Turner says so, or if it has a sound that inherited Sinhala words have lost:
+  aspirates, *ś*, *ṣ*, *r̥*, *ai*, *au*, groups of consonants, long vowels, or *k c t ṭ p* between vowels. `Notes` names the sound.
+  Where no sound decides, learned words of Sanskrit shape count as loans ("a learned word, though no sound shows it").
+
+### How they were checked
+
+Samples drawn at random showed few errors from the start; lists that put the doubtful cases together showed many more. About 1,700
+links were corrected or dropped in these checks:
+
+- Every base word was read together with all words that lead to it, the most used first.
+- 255 links to numbered sections of CDIAL were looked up in Turner's text.
+- The meanings of all 13,900 links that lead straight to CDIAL were compared with Turner's, and the least alike quarter was read.
+- The division of 3,174 compounds was compared with that in Monier-Williams: 349 differ, and in about 70 his was the right one.
+- **Words spelled alike** are the main source of errors. Carter often joins two of them in one article (*sak* 'conch', 'wheel' and
+  'eye'), and a compound then leads to the wrong old word. Each compound was compared with the separate senses of its base (816 bases,
+  about 110 with wrong compounds), and then every base that fits none of its compounds was read beside the words of nearly the same
+  spelling (2,360 cases, 198 corrected): *kam-pala* 'result of merit' is made with *kæma* 'deed' and not with *kam* 'desire'.
+- All 153 articles of Turner in which he calls a Sinhala word a loan ("← Tam.", "prob. ← Pa.") were compared with the links: some 80
+  words that stood as inherited are loans now.
+- When a word got its origin late, the compounds made with it were looked up again: 770 of them led to only one of their two parts.
+- The consonants of each loan were compared with those of the word it leads to. 664 differ, mostly by a Sanskrit ending; 33 of them
+  were formed from that word and not the word itself, or came through Tamil.
+- Inherited words that keep a *k*, *t* or *p* which should be lost between vowels were looked up in Turner. Five of them are loans
+  (*upā* 'device'). This also showed that 49 compounds with Sanskrit *ēka* 'one' hung on the pronoun *ēka* 'that one', which is *ē*
+  'that' + *eka*.
+- No link leads in a circle, also together with those of the importer, and every word of the book that a link names has an origin
+  itself.
+- In the last two random samples, 330 words together, one link was of the wrong kind (*anu-gata*, which led to the check of the
+  consonants).
+
+### Changes to the importer's links
+
+- **14 links are replaced** by one to another word: *æs* 'eye' (43 *ákṣi*, not 919), *aṭuva* 'barn' (180), *kata* 'woman; lustre'
+  (3029, as Turner himself prefers to 3033), *kohu* 'coir' (3539), *dahasa* 'thousand' (13307), *nu-* 'not' (6906), *baduru* 'good' (9145),
+  *maru* 'Cupid' (10063), *vadana* 'mouth, face' (11246), *vaka*, a tree (9115), *sara* 'reed' (12324), *sala*, a tree (12412),
+  *dalaya* 'petal' (6214) and *aḍaya* 'prop' (Tamil *aṭai*, as Turner says).
+- **61 words stay with their entry but are loans,** by Turner's own remark ("prob. ← Pa.") or because they keep a sound that inherited
+  words have lost: *mituru* 'friend', *adasa* 'mirror', *samuduraya* 'sea'.
+- **Four references** of Carter's led to the wrong one of two words that are spelled alike (20:66, 81:65, 172:4 and 209:71). They are
+  in `references.tsv` now.
+
+### What stays open
+
+6,547 headwords. 377 are loans from Portuguese, English and Dutch. Most others are names of plants and animals, learned Sanskrit words
+that CDIAL lacks, and words that neither CDIAL, Tamil nor a word of the book explains.
 
 ## Not done here
 
