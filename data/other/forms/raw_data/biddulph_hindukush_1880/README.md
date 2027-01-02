@@ -66,16 +66,16 @@ for *ɬ* (*shê* ‘three’).
 
 | | Turner or a set of Jambu's own | old Iranian or Nuristani form | loan | same word in a newer dictionary | formed from a word elsewhere | another word of the list | none |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Shina | 380 | | 37 | 123 | 17 | 55 | 86 |
-| Chilisso | 166 | | 22 | 6 | 4 | 13 | 34 |
-| Torwali | 324 | | 89 | 43 | 13 | 24 | 75 |
-| Kalami | 216 | | 38 | 10 | 7 | 23 | 43 |
-| Gowro | 210 | | 40 | 19 | 12 | 20 | 48 |
-| Gawar-Bati | 121 | | 16 | 8 | 3 | 3 | 22 |
-| Khowar | 257 | | 96 | 150 | 11 | 71 | 63 |
+| Shina | 380 | | 37 | 124 | 17 | 55 | 85 |
+| Chilisso | 166 | | 22 | 6 | 5 | 13 | 33 |
+| Torwali | 324 | | 90 | 43 | 16 | 25 | 70 |
+| Kalami | 216 | | 38 | 10 | 8 | 23 | 42 |
+| Gowro | 213 | | 40 | 20 | 14 | 20 | 42 |
+| Gawar-Bati | 121 | | 16 | 8 | 4 | 3 | 21 |
+| Khowar | 257 | | 97 | 150 | 12 | 71 | 61 |
 | Kati | 216 | 15 | 14 | 9 | 24 | 23 | 35 |
 | Yidgha | | 171 | 167 | 32 | 25 | 55 | 140 |
-| **together** | 1,890 | 186 | 519 | 400 | 116 | 287 | 546 |
+| **together** | 1,893 | 186 | 521 | 402 | 125 | 288 | 529 |
 
 The book gives no origins. Claude Opus 5.6 worked them out, and every link names it after the work that it rests on.
 Only where Turner quotes Biddulph's own word (45 words) does Turner's dictionary stand alone. A program listed for each
@@ -93,10 +93,10 @@ Claude chose among them and read each link once more beside its entry.
 - **Yidgha** is Iranian. Its words lead to the Proto-Indo-Iranian entries, or to the Proto-Iranian forms of Cheung
   (2007) and of Rastorgueva and Ėdel'man (2000–).
 - **Loans** lead to the word of the language that they were borrowed from, mostly Persian or, through it, Arabic.
-  124 of them lead to Steingass's dictionary (1892), which no release has yet. In their lines of `links.tsv` the target is
+  125 of them lead to Steingass's dictionary (1892), which no release has yet. In their lines of `links.tsv` the target is
   the key of Steingass's row, and `build_links.py` works out its address.
-- A link is `uncertain` (146 words) where a sound, an ending or the meaning is not explained, or where a neighbour can
+- A link is `uncertain` (148 words) where a sound, an ending or the meaning is not explained, or where a neighbour can
   have the word from the other side, and `Note` says what.
 
-The 546 words without an origin are mostly verbs and words that only these lists have. Some have a counterpart in a
+The 529 words without an origin are mostly verbs and words that only these lists have. Some have a counterpart in a
 neighbouring language, but no entry that covers them, such as Shina *muchâr* ‘proud’, which Burushaski has too.

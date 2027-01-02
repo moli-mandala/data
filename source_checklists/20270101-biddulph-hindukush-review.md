@@ -10,7 +10,7 @@
 | Licence | public domain by age; Biddulph died in 1921. The preface of 1971 is not used |
 | Citation key | `biddulph1880`, as for Appendix A; entry keys begin with `biddulph1880:shina:`, `biddulph1880:khowar:` and so on |
 | Installed | `20270101-biddulph-hindukush.csv` (3,944 rows), `append_order` 217 |
-| Origins | `raw_data/biddulph_hindukush_1880/links.tsv`: 3,111 words have an origin, 287 more belong to another word of their list, 546 stay open |
+| Origins | `raw_data/biddulph_hindukush_1880/links.tsv`: 3,127 words have an origin, 288 more belong to another word of their list, 529 stay open |
 | Profiles | `conversion/biddulph-shina.txt`, `biddulph-torwali.txt` and `biddulph-khowar.txt`, new |
 | Tests | `tests/test_biddulph_1880_vocabularies.py` |
 
