@@ -39,6 +39,7 @@ class Form:
     sense: str = ""                             # from beside.csv: the number of the one meaning that it shares, "" for all
     base: str = ""                              # from beside.csv: the place of the word that it is made from, "none", or "" for that of the first word
     native_word: bool = False                   # from beside.csv, label "native": a Dravidian word beside a borrowed one
+    shared: list[str] = field(default_factory=list)      # labels of the paragraph that belong to this word too
 
     def __post_init__(self) -> None:
         self.native = parted(self.native)
@@ -286,6 +287,7 @@ class Book:
                 full = form
         word.forms = out
         self._spellings(word)
+        self._share(word)
         if chosen:                                         # ``⟨അഹങ്കാരി⟩, f. — ⟨രിണി⟩``: the label belongs to the second word
             par.first = [name for name in par.first if not any(name in form.labels for form in out[1:])]
         if not out:
@@ -308,6 +310,25 @@ class Book:
                 word.also = [(number, label, name) for number, label, name in word.also if name != form[1:]]
             elif form:
                 word.also.append(("", how or "also", form))
+
+    def _share(self, word: Word) -> None:
+        """Give a label of the paragraph to its further words: ``⟨X, Y⟩ So.`` names both (``all``), ``⟨X⟩ & ⟨Y⟩ No.`` the last one (``last``).
+
+        The decision can also count the further words (``1,3``), and it names the labels that do not stand behind the words (``all Cann``, ``2 No``).
+        """
+        which, _, named = (self.decision(word, "shared") or "").partition(" ")
+        if not which:
+            return
+        par, further = word.par, word.forms[1:]
+        names = listed(word.key, named) if named else [
+            name for name in par.labels if name in REGIONS or name in USAGE or name in ("f", "fem", "m", "part")] + ["aM"] * ("aM" in par.languages)
+        chosen = further if which == "all" else further[-1:] if which == "last" else [further[int(number) - 1] for number in which.split(",")]
+        if not names or not chosen:
+            raise ValueError(f"{word.key} has no label to share")
+        for form in chosen:
+            form.shared = names
+        if which == "last":
+            par.labels = [name for name in par.labels if name not in names]
 
     def _spellings(self, word: Word) -> None:
         """Spellings of the word that look too different to be recognised: ``⟨മോറാഴി⟩, vu. ⟨മോറായി⟩``."""

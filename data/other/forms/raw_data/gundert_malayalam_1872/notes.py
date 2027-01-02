@@ -292,7 +292,7 @@ class Notes:
     def further(self, word: Word, form: Form) -> tuple[list[str], list[str]]:
         """Tags and notes of a word that is printed beside the first one."""
         tags, notes = [], []
-        for name in form.labels:
+        for name in form.labels + form.shared:
             tags += label_tags(name)
             if name in SUBJECTS:
                 notes.append(SUBJECTS[name])
