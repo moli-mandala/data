@@ -2,7 +2,7 @@
 
 Three reviewed tables say to which word of Berger's dictionary (1998) a word of the other Burushaski sources
 belongs, what the compounds and derived words of that dictionary are made of, and where the loanwords come from.
-`build_links.py` writes them into the etymology files of the twelve sources
+`build_links.py` writes them into the etymology files of the thirteen sources
 (`data/other/forms/etymologies/`) and stops when a word no longer has the form or meaning that the table
 gives.
 
@@ -12,10 +12,10 @@ Berger's dictionary comes first because it has the most words, marks the dialect
 on origin. Until the end of 2026 a word such as *buá* ‘cow’ stood in Jambu once for each source, without a link
 between the five.
 
-The links were worked out by Claude Opus 5.6. Those of the new sources (Sunny, Munshi, Biddulph, Lorimer, Zarubin) and of
-the second look name it in their `Source` as `claude-opus-5-6`; those of the first round are older than that rule.
+The links were worked out by Claude Opus 5.6. Those of the new sources (Sunny, Munshi, Biddulph, Lorimer, Zarubin, Hayward)
+and of the second look name it in their `Source` as `claude-opus-5-6`; those of the first round are older than that rule.
 
-## `words.tsv`: 9,661 words
+## `words.tsv`: 10,202 words
 
 | Source | the same word | formed from one | compound or phrase |
 |---|---:|---:|---:|
@@ -24,6 +24,7 @@ the second look name it in their `Source` as `claude-opus-5-6`; those of the fir
 | survey of northern Pakistan (Backstrom 1992) | 1,524 | 22 | 45 |
 | Biddulph 1880, Nager | 631 | 13 | 17 |
 | Zarubin 1927, Yasin | 544 | 10 | 5 |
+| Hayward 1871, Hunza–Nager and Yasin | 505 | 7 | 29 |
 | Zoller 2023, words compared with Indo-Aryan | 532 | 14 | 3 |
 | Munshi 2019 and 2006, Srinagar | 592 | 3 | 1 |
 | Hindu Kush lists (Liljegren) | 203 | 28 | 155 |
@@ -42,9 +43,11 @@ the second look name it in their `Source` as `claude-opus-5-6`; those of the fir
 
 **How it was made.** A program listed for each word the words of Berger's that are near it in form and
 meaning, and Claude chose among them line by line. Words from Yasin lead to the Yasin form that Berger
-cites, where there is one, and words from Srinagar and Biddulph's by preference to the Nager form. Yoshioka's headwords are bare roots, so they were compared without prefixes.
-A word that Berger lacks leads to the same word in Lorimer's Yasin vocabulary, in Yoshioka's or in Sunny's, if one of them has it, and
-otherwise has no line. Those without one are mostly recent loans from Urdu and English and names of places.
+cites, where there is one, and words from Srinagar and Biddulph's by preference to the Nager form. The two columns of
+Hayward's table mix the dialects, so each leads to the form of its own dialect where that fits, and otherwise to the other.
+Yoshioka's headwords are bare roots, so they were compared without prefixes.
+A word that Berger lacks leads to the same word in Lorimer's Yasin vocabulary or in one of the other sources, if one of them
+has it, and otherwise has no line. Those without one are mostly recent loans from Urdu and English and names of places.
 
 **Berger's own words.** The dictionary analyses 365 words as *a + b* and derives some 180 more from one other word. A
 part that is a word of its own leads there; where there are homonyms, the small number in the second text
@@ -66,7 +69,7 @@ of Grierson's now have one.
   Lorimer's *šolt*, *ṭɛṭɛ*, *gri·nj*, *sʌf* and *duḻʌs* ‘boy’. Berger has none of them.
 - Most of Yoshioka's are phrases and compounds of words that Berger has.
 
-## `loans.tsv`: 957 words
+## `loans.tsv`: 988 words
 
 `Donor_Source` cites the foreign word where it does not stand on the page of the loanword.
 
@@ -106,16 +109,20 @@ Arabic, 7 to English, 2 to Wakhi and one to Turkic. 23 have none, and `Note` say
   comes from. The rule is the one for Sunny: the link is `uncertain` (158 Khowar words and 17 Shina ones) unless the word has an origin of its own there or
   another neighbour has it too.
 - A word that the book marks as Persian leads to the Persian word, also when Khowar passed it on. 191 words lead
-  to 185 records with the page of Steingass's dictionary (1892), which Jambu does not have yet.
+  to 185 records with the page of Steingass's dictionary (1892), made before Jambu had that dictionary.
 
 **Zarubin, 24 words** of Yasin that neither Berger nor Lorimer has: 17 lead to a Persian word, with the page in
 Steingass, 6 to a Khowar one and one to Pashto. The book marks 87 words as loans, nearly always without saying from where;
 68 of these lead to Berger's or Lorimer's word.
 
+**Hayward, 31 words** that Berger lacks: 16 lead to a Shina word, 11 to a Persian one, 2 to Hindi or Urdu and 2 to Khowar.
+The Persian ones and four others lead to a row of Steingass's dictionary, or of Biddulph's or Hayward's own list of the
+neighbour, that no release has yet. For those `Donor` is the key of the row, and `build_links.py` works out its address.
+
 **The survey of 1992, 2 words.** ‘Garlic’ in Yasin (*uẓ̌ˈnu*, *wʌẓ̌ˈnu*) is Khowar *ʋreẓnú*.
 
-The loans from Urdu, 853 of Berger's words, 81 of Munshi's, 21 of Lorimer's, 15 of Sunny's and 8 of Biddulph's, are decided too and wait until
-Platts's dictionary is in Jambu.
+The loans from Urdu, 853 of Berger's words, 81 of Munshi's, 21 of Lorimer's, 15 of Sunny's and 8 of Biddulph's, are decided too
+and wait until the rows of Platts's dictionary have their permanent addresses.
 
 Loans never lead to an entry of Turner's. Jambu keeps the relation between Burushaski and Indo-Aryan words
 as a comparison without direction (`burushaski_comparisons.py`).

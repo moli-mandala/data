@@ -381,13 +381,12 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 ## Language isolates
 
 In are Berger's and Yoshioka's dictionaries of Burushaski, Lorimer's (1962) and Zarubin's (1927) vocabularies of Yasin, the published part of Sunny's
-(Yasin, the letter B), the words of Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+(Yasin, the letter B), the words of Munshi's two works on Srinagar, Hayward's and Biddulph's lists of 1871 and 1880, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
-| 3 | Burushaski (Hunza–Nager and Yasin), with Shina, Khowar, Wakhi and Shughni | Hayward, G. W. 1871. Letters on his Explorations in Gilgit and Yassin. *Journal of the Royal Geographical Society* 41: 1–46 (vocabularies on pp. 18–30). | [scan](https://archive.org/details/dli.pahar.0699) | wanted; some 300 words of each of the first four, written down in 1870 |
 | 4 | Burushaski, with Sarikoli and Wakhi | Biddulph, J. 1875. Vocabulary of Sirikol, Wakhan, and Kunjoot Dialects. In T. D. Forsyth, *Report of a Mission to Yarkund in 1873*, from p. 562. Calcutta. | [scan](https://archive.org/details/reportamissiont00forsgoog) | wanted; its Burushaski column is mostly empty |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
 | 3 | Vedda, hunters’ Sinhala | Seligmann, C. G. and Brenda Z. Seligmann. 1911. The Veddas. (appendix on the Kaele-base, after p. 450) | [scan](https://archive.org/details/veddas__00seliuoft) | wanted; the Vedda vocabulary of the book is in |

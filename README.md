@@ -262,8 +262,8 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey, Biddulph, Zarubin, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
-and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
+lists, the Linguistic Survey, Hayward, Biddulph, Zarubin, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they
+are, or are formed from, and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
 mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`, `second-look.tsv` and `loans.tsv` in
 `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
 writes the links.
@@ -1703,10 +1703,19 @@ another word of the list and 15 to Shina or Persian. The [package notes](data/ot
 explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
 `data/other/forms/raw_data/biddulph_hindukush_1880/` installs the book's nine other vocabularies, 3,944 words of Shina (Gilgit),
-Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,350 have an origin or belong to another word of
-their list: 1,874 lead to Turner's entries, 186 to old Iranian or Nuristani forms and 512 to the Persian, Arabic, Pashto or
+Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,395 have an origin or belong to another word of
+their list: 1,889 lead to Turner's entries, 186 to old Iranian or Nuristani forms and 519 to the Persian, Arabic, Pashto or
 other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
 *kh*, *gh* and *lh* stand for in each language.
+
+## Hayward's words of Hunza–Nager, Yasin, Gilgit, Chitral, Wakhan and Shughnan (1871)
+
+`data/other/forms/raw_data/hayward_1871/import_source.py` installs the word table in George W. Hayward's letters from Gilgit
+and Yasin: 611 words of Burushaski in two columns, 337 of Shina, 274 of Khowar, and 89 each of Wakhi and Shughni. 1,314 of
+the 1,400 have an origin or belong to another word: 541 of the Burushaski ones lead to words of Berger's and other newer
+dictionaries, 345 words to Turner's entries, 63 to old Iranian forms and 164 to the Persian, Shina or other word that they
+were borrowed from. The [package notes](data/other/forms/raw_data/hayward_1871/README.md) explain the spelling and say why
+the two Burushaski columns do not tell the dialects apart.
 
 ## Lorimer's Burushaski of Yasin (1962)
 

@@ -385,6 +385,11 @@ OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", 
 for _name in ("biddulph-nager", "biddulph-khowar", "biddulph-torwali", "biddulph-shina"):
     OVERRIDES[_name] = {"u": "a"}
 
+# Hayward's accents of 1871 mark long vowels, and now and then a stress: of the 68 accents in his Persian and Arabic
+# loans 59 stand on a long vowel (kitáb 'book', bahána 'pretence').
+for _name in ("hayward-burushaski", "hayward-shina", "hayward-khowar"):
+    OVERRIDES[_name] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
+
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
