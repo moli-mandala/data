@@ -10,28 +10,32 @@ Segmentation reuses the curated CDIAL grapheme inventory (conversion/cdial-post.
 profile make_cldf.py / models2 use — via longest-match tokenisation. Alignment is a
 feature-weighted Needleman–Wunsch; labelling is a small articulatory-feature rule set.
 
-Run after unify_cldf.py. Each final graph node is aligned to its final Origin_ID, so curated
+A research tool: until January 2027 a step of `make all` wrote its table, and the site showed it. Now the
+site runs the laws of sound_laws/ instead, and the scripts of this folder use the functions here. Run it
+on finished tables. Each graph node is aligned to its final Origin_ID, so curated
 borrowings, redirects, promoted section forms, and reparented descendants use the ancestry shown
 by the application.
 
-Output: cldf/alignments.csv, a NORMALISED (queryable) table — one row per aligned column:
+Output: ../tmp/sound_changes/alignments.csv, a NORMALISED (queryable) table — one row per aligned column:
     Form_ID, Origin_ID, Pos, Etymon_Idx, Etymon_Seg, Reflex_Seg, Change, Prev_Seg, Next_Seg
 
 This is a computed, approximate layer (no hand-aligned gold standard yet); it's tuned to read
 well on Indo-Aryan and degrade gracefully. A hand-override table can later be merged in here.
 
 Usage:
-    python align.py [--family INDO-ARYAN|ALL] [--limit N] [--out cldf/alignments.csv]
+    python sound_changes/align.py [--family INDO-ARYAN|ALL] [--limit N] [--out FILE]     (from data/)
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import os
 import sys
 import unicodedata
 from collections import defaultdict
 from functools import lru_cache
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # edges_util
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 PROFILE = "conversion/cdial-post.txt"
@@ -40,7 +44,7 @@ FORMS = "cldf/forms.csv"
 # Proto/reconstruction languages whose parameter Name is a true ancestor of the reflexes.
 PROTO_LANGS = {
     "Indo-Aryan", "PDr", "PSTDr", "PSD1", "PSD2", "PCDr", "PKMDr", "PNDr",
-    "PMu", "PSG", "PGR", "PKJ", "PBG", "PNur", "PA", "PIA", "OIA",
+    "PMu", "PSG", "PGR", "PKJ", "PBG", "PKC", "PCC", "PNC", "PPC", "PSPC", "PNur", "PA", "PIA", "OIA",
 }
 
 
@@ -346,8 +350,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--family", default="ALL", help="ALL, or a proto Language_ID e.g. Indo-Aryan")
     ap.add_argument("--limit", type=int, default=0, help="cap #origins (0 = all)")
-    ap.add_argument("--out", default="cldf/alignments.csv")
+    ap.add_argument("--out", default="../tmp/sound_changes/alignments.csv")
     args = ap.parse_args()
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
     tok = segmenter(load_graphemes(PROFILE))
 

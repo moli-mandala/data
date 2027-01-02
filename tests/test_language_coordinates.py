@@ -37,6 +37,7 @@ def test_only_geographically_undefined_languages_lack_coordinates():
         "PBr", "PHN", "TurkicUnspec", "PSTDr", "PSD1", "PSD2", "PCDr", "PKMDr", "PNDr",
         "PKher", "PreMu", "PSG", "PGR", "PKJ",  # reconstructed Munda stages.
         "PBG",  # Proto-Bodo-Garo.
+        "PKC", "PCC", "PNC", "PPC", "PSPC",  # Proto-Kuki-Chin and its branches.
         "PKus",  # Aaley and Bodt's ground forms of Kusunda.
         "Paniya", "Saurashtra", "Kurmali",  # Census source lacks precise site coordinates.
         "MalPaharia", "Sanori", "Bilaspuri", "Wagdi",  # Survey localities recorded; exact coordinates not asserted.

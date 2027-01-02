@@ -44,7 +44,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[3]), str(HERE / "sindh_batch_2026")]
 
 from dialects import dialect_tag  # noqa: E402
-from sindh_sources import origins, table  # noqa: E402
+from sindh_sources import cite_links, origins, table  # noqa: E402
 
 
 FIRST_PDF_PAGE = 125  # printed page 108
@@ -431,7 +431,7 @@ def installed_rows(records: list[dict[str, str]], lines: list[dict[str, str]]) -
     added = {(line["Number"], line["Form"]): line for line in lines}
     if len(added) < len(lines):
         raise ValueError("wadiyara_origins.csv: an answer has two lines")
-    rows, links, used = [], [], set()
+    rows, links, used, places = [], [], set(), {}
     for record in records:
         number = record["number"]
         answers: dict[str, list[str]] = {}
@@ -449,6 +449,7 @@ def installed_rows(records: list[dict[str, str]], lines: list[dict[str, str]]) -
                 if line["Remark"]:
                     note += f"; {line['Remark']}"
                 key = f"row {len(rows)}"
+                places[key] = f"zubair:{number}:{form}"
                 tags = " ".join([*line["Tags"].split(), PLACE])
                 rows.append(["WK", "", form, record["gloss"], "", "", note, SOURCE, "", "", key, "", "", "", tags])
                 if line["Parameter_ID"] or line["Borrowed_From"]:
@@ -456,6 +457,10 @@ def installed_rows(records: list[dict[str, str]], lines: list[dict[str, str]]) -
     if unused := set(added) - used:
         raise ValueError(f"wadiyara_origins.csv: no such answer: {sorted(unused)[:5]}")
     counts = origins(rows, links)
+    for item in [*rows, *links]:  # later-links.csv names an answer by its number and form
+        key = "Entry_Key" if isinstance(item, dict) else 10
+        item[key] = places[item[key]]
+    cite_links(rows, links)
     for item in rows:
         item[10] = ""  # the words of this source are known by their spelling, not by a key
     return rows, counts

@@ -24,7 +24,7 @@ Charles Carter, *A Sinhalese–English Dictionary* (Colombo: Baptist Missionary 
 | `page-259.tsv` | the 71 articles of page 259, which DSAL's text lacks, typed from the page image |
 | `spellings.tsv` | 9,561 words that DSAL types differently from the printed page, with the evidence for each |
 | `repairs.tsv` | 805 other repairs: articles split, joined or mended, headings written out in full, word classes |
-| `references.tsv` | 253 references to another article for which a rule did not find the right one |
+| `references.tsv` | 257 references to another article for which a rule did not find the right one |
 | `cdial-links.tsv` | 845 Sinhala words of CDIAL that were matched with Carter's article by hand |
 | `turner-loans.tsv` | 218 words that Turner calls loans, with his remark |
 | `pages.tsv` | checksum and number of articles of each page of DSAL |
@@ -91,6 +91,38 @@ CDIAL in `Borrowed_From_Key` and never in `Parameter_ID`; where Turner is unsure
 `uncertain`. The importer stops at a word that CDIAL's table marks as a loan and `turner-loans.tsv` lacks. The lending
 languages are Pali 302, Portuguese 206, Tamil 199, English 162, Dutch 122, Sanskrit 102, Indo-Aryan 2, Dravidian 1, Malay 1
 (14 rows name two languages, 3 none). Carter's mere comparisons are in the audit.
+
+## Origins added later
+
+On 1 January 2027 Claude gave 45,553 of the 52,100 headwords that these three cases leave without an origin a link of their
+own, and corrected 75 of the importer's. The rows are in `../../etymologies/20261231-carter-sinhala.csv`, which the importer does not touch; the
+[review](../../../../../source_checklists/20261231-carter-sinhala-review.md) says how they were found and checked.
+
+| `Kind` | words | |
+|---|---:|---|
+| `component` | 20,176 | compounds: one line for each part, in order (*raja-gedara* 'palace' < *raja* + *gedara*) |
+| `derived` | 16,107 | made from another word with an ending, a prefix or a helping verb, or a compound of which only one part has an origin |
+| `borrowed` | 8,134 | taken from Sanskrit or Pali (7,383), from Tamil (675), or from Sanskrit or Pali by way of Tamil (76) |
+| `reflex` | 1,211 | inherited |
+
+- **Where a link leads.** To Carter's own word, if he has it (26,928 words), and otherwise to the entry of CDIAL. So *raja-gedara*
+  leads to his *raja* 'king' and *gedara* 'house', and these to CDIAL. A loan from Tamil leads to the word of the Madras *Tamil
+  Lexicon* or of DEDR: *kuḍaya* 'umbrella' to *kuṭai*.
+- **`Source`** cites the word that the link leads to, followed by `claude-opus-5-6`, because the link is not in the book. The 723
+  that the book states itself (*bælīma*, "v. n. of *balanavā*") cite its article alone. They repeat the importer's
+  `Derivation_Parent_Keys`, because the site counts a word as linked only once it has a line here.
+- **`Notes`** gives the reason for a single word: "a loan: keeps k between vowels", "inherited: has lost t between vowels". A word is
+  a loan if it has a sound that inherited Sinhala words have lost or changed: an aspirate, *ś* or *ṣ*, *r̥*, *ai*, *au*, a
+  group of consonants, a long vowel, or *k c t ṭ p* between vowels.
+- Sanskrit words that CDIAL has only as the base of another (*ākāra* beside *ākāráyati*) are `derived` from that base.
+- **Nine words have a second link** (`Rank` 2) to a Tamil word that is as close as the old word under which Turner lists them:
+  *māligāva* 'palace' (9957, or Tamil *māḷikai*), *podiya* 'bundle' (8251, or *poti*), *pora* 'fight' (8419, or *pōr*).
+- **75 links of the importer are replaced.** 14 words belong to another entry of nearly the same sound: *æs* 'eye', *aṭuva* 'barn',
+  *kata* 'woman', *kohu* 'coir', *dahasa* 'thousand', *nu-* 'not', *baduru*, *maru*, *vadana*, *vaka*, *sara*, *sala*, *dalaya* and
+  *aḍaya*. The other 61 stay with their entry but are loans and not inherited, by Turner's own remark or by a sound (*mituru*
+  'friend', *adasa* 'mirror').
+- **6,547 headwords stay open:** loans from Portuguese, English and Dutch (377), names of plants and animals, learned Sanskrit
+  words that CDIAL lacks, and words that neither CDIAL, Tamil nor another word of the book explains.
 
 ## Corrections to DSAL's text
 

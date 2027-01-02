@@ -173,7 +173,7 @@ No usable copy of these was found online (checked December 2026).
 ## Sindhi and its neighbours
 
 For the comparison with Kholosi. Nine sources are in since 31 December 2026, and since 1 January 2027 the word lists of
-the IAL Trust, four books of the Sindhi Language Authority (SLA) and Thalho's words of the coast (see
+the IAL Trust, six books of the Sindhi Language Authority (SLA) and Thalho's words of the coast (see
 [README.md](README.md)). These are left. SLA has its books as free PDFs in its
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
@@ -182,23 +182,23 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Lari | Junejo, Abdul Jabbar. 2008. *Lāṛī aĩ Kachchhī*. SLA. | [typed text](https://library.sindhila.org/book/25), [no. 78](https://sindhilanguagelibrary.com/books/info/78) | partly in: the 314 words of five varieties that the book compares. The Lari dictionary, pp. 30–61, some 700 words, is wanted; it is a chapter of its own in the typed text |
 | 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | partly in: the first part, which ends before the letters ه and ی, without its printed pages 14 and 97, which the scan lacks. The book announces a second part, and no copy of it was found |
-| 1 | Lari | Thalho, Mansoor. 2019. *Lāṛī Lafẓan jī Motyan Mālhā*, a dictionary. Hyderabad: Sambara. | [no. 220](https://sindhilanguagelibrary.com/books/info/220) | wanted |
-| 1 | Thari | Junejo, Abdul Jabbar, and Hidayat Prem. 1995. *Thar jī Bolī*. SLA. | [scan](https://archive.org/details/san_0346), [no. 35](https://sindhilanguagelibrary.com/books/info/35) | wanted |
+| 1 | Lari | Thalho, Mansoor. 2019. *Lāṛī Lafẓan jī Motyan Mālhā*, a dictionary. Hyderabad: Sambara. | [scan](https://archive.org/details/san_0844), [no. 220](https://sindhilanguagelibrary.com/books/info/220) | wanted |
+| 1 | Lari of Karachi | Thalho, Mansoor. 2018. *Gaḍāp jā Gul*, a dictionary of the speech of Gadap. 162 pp. | [scan](https://archive.org/details/san_0156) | wanted |
 | 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
 | 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
-| 1 | Northern Sindhi | Prem, Hidayat. 1995. *Utrādī Bolī*. SLA. | [no. 18](https://sindhilanguagelibrary.com/books/info/18) | wanted |
+| 1 | Northern Sindhi | Prem, Hidayat. 1995. *Utrādī Bolī*. SLA. | [scan](https://archive.org/details/san_0345), [no. 18](https://sindhilanguagelibrary.com/books/info/18) | wanted |
 | 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |
 | 2 | Thari | Otho, Zahid. 2014. *Thar jī Lisānī Jāgrāfī aĩ Lahjā*. SLA. | [no. 127](https://sindhilanguagelibrary.com/books/info/127) | wanted |
 | 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
 | 2 | Northern Sindhi | Shaikh, Muhammad Fazil. 1992. *Māthele Ubāuṛe jī Bolī*. SLA. | [no. 115](https://sindhilanguagelibrary.com/books/info/115) | wanted |
-| 2 | Northern Sindhi | Sindhi, Memon Abdul Majid. *Shikārpur jī Bolī*. SLA. | [no. 74](https://sindhilanguagelibrary.com/books/info/74) | wanted |
-| 2 | Sindhi of the river | Raknai, Allahnawaz. 2007. *Sindhī Bolīa jo Daryāhī Lahjo*. SLA. | [typed text](https://library.sindhila.org/book/45), [no. 61](https://sindhilanguagelibrary.com/books/info/61) | wanted |
+| 2 | Northern Sindhi | Sindhi, Memon Abdul Majid. 1993. *Shikārpur jī Bolī*. SLA. | [scan](https://archive.org/details/san_0347), [no. 74](https://sindhilanguagelibrary.com/books/info/74) | wanted |
 | 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
 | 2 | Dhatki | Meghwar. Comparative study of Sindhi, Dhatki, and other native and neighbouring languages. *Boli*, 130–162. | [PDF](https://journal.sindhila.org/index.php/boli-journal/article/download/42/34/82) | wanted; 207 basic meanings, in Sindhi letters without the short vowels. The author's article of 2008 on Dhatki, with a few dozen words, is [typed text](https://library.sindhila.org/book/32/read/1086) |
 | 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |
 | 2 | Kachchhi | Karani, Dulerai. *Kachchhī–Gujarātī Shabdakosh*. | [scan](https://archive.org/details/20240324_20240324_1419) | wanted |
+| 3 | Dhatki | Harijan, Raichand. 1975. *Tārīkh-e Registān*, part 2. | none found | wanted; the list of Dhatki words that later books print from it is in, with *Thar jī Bolī* |
+| 3 | Sindhi, Balochi | Bianchi, Gabriella. 1985. *Field Guide to the Commercial Marine and Brackish-water Species of Pakistan*. Rome: FAO. | [text](https://www.fao.org/4/r7066e/r7066e00.htm) | wanted; the names that fishermen of Sindh and Makran give to fish |
 | 3 | Sindhi | Tolani. 1973. Thesis on Sindhi. | [Shodhganga](http://hdl.handle.net/10603/172384) | wanted; to be downloaded by hand |
 | 3 | Sindhi | Shirt, George, and others. 1879. *A Sindhi–English Dictionary*. | [scan](https://archive.org/details/shirt-a-sindhi-english-dictionary) | wanted; Mewaram’s of 1910 ([below](#digital-dictionaries-of-south-asia-dsal)) comes first |
 | 3 | Sindhi | Stack, George. 1849. *A Dictionary, English and Sindhi*; 1855. *A Dictionary, Sindhi and English*. | [1849](https://archive.org/details/dictionaryenglis00stac), [1855](https://archive.org/details/dictionarysindh00stacgoog) | wanted |
@@ -292,7 +292,7 @@ title page says:
 | 1 | Rajasthani | Lāḷasa, Sītārāma. 2013. *Rājasthānī sabada kosa*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/lalasa-2nd/) | reserved | none found | copied in September 2026 (131,508 articles); not installed, because 11 of 20 sampled entries were wrong |
 | 3 | Sanskrit | Apte, Vaman Shivaram. 1957–1959. *The Practical Sanskrit–English Dictionary*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/apte/) | reserved | none found | wanted |
 | 1 | Sanskrit | Macdonell, Arthur Anthony. 1929. *A Practical Sanskrit Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/macdonell/) | none | [scan](https://archive.org/details/in.ernet.dli.2015.101571) | wanted; use [Cologne's edition](https://www.sanskrit-lexicon.uni-koeln.de/scans/MDScan/2020/web/index.php), which is CC BY-NC-SA 3.0 |
-| 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | none found | wanted |
+| 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | 2007 edition: [1](https://archive.org/details/san_0764), [2](https://archive.org/details/san_0765), [3](https://archive.org/details/san_0244), [4](https://archive.org/details/san_0178), [5](https://archive.org/details/san_0290) | wanted |
 | 1 | Sindhi | Mewaram, Parmanand. 1910. *A Sindhi–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/mewaram/) | CC BY-NC-ND | [scan](https://archive.org/details/pyki_sindhi-english-dictionary-compiled-by-paramananda-mewarama-1910-hyderabad-the-si) | wanted |
 | 2 | Sylheti | Gwynn, Roger. 2016. *Londoni Sylheti Dictionary, Part I: Sylheti–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn-sylheti/) | reserved | none found | wanted |
 | 3 | Tamil | Subramanian, Pavoorchatram Rajagopal. 1992. *Kriyavin tarkalat Tamil akarati*. [DSAL](https://dsal.uchicago.edu/dictionaries/crea/) | reserved | none found | wanted |
@@ -386,20 +386,17 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 
 ## Language isolates
 
-In are Berger's and Yoshioka's dictionaries of Burushaski, all of the larger Nihali word lists, three Kusunda
-sources and two of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
+In are Berger's and Yoshioka's dictionaries of Burushaski, Lorimer's (1962) and Zarubin's (1927) vocabularies of Yasin, the published part of Sunny's
+(Yasin, the letter B), the words of Munshi's two works on Srinagar, Biddulph's list of Nager, all of the larger Nihali word lists, five Kusunda sources and three of Vedda. Not in yet (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
-| 1 | Burushaski (Yasin) | Lorimer, D. L. R. 1962. Werchikwar–English Vocabulary. Oslo: Instituttet for Sammenlignende Kulturforskning. | [scan](https://archive.org/details/werchikwar-english-vocubalry) | wanted; 391 pages, the largest source for Yasin |
-| 1 | Burushaski (Yasin) | Sunny, Quwat K. 2023. Burushaski Barken. | [PDF](https://archive.org/details/burushaski-barken-burushaski-dictionary) | wanted; 39 pages |
-| 1 | Burushaski (Srinagar) | Munshi, Sadaf. 2019. Srinagar Burushaski: A Descriptive and Comparative Account. Leiden: Brill; and her dissertation of 2006. | [2019](https://archive.org/details/srinagar-burushaski-a-descriptive-and-comparative-account-by-sadaf-munshi), [2006](https://archive.org/details/jammu-and-kashmir-burushaski-language-language-contact-and-change-by-munshi-sadaf) | wanted; word lists of a dialect that Jambu lacks |
 | 2 | Burushaski (Hunza) | Burushaski–Urdu dictionary (*Burushaski Urdu Lughat*). 3 vols. Karachi. 2006–. | [1](https://archive.org/details/burushaski-urdu-lughat-volume-1), [2](https://archive.org/details/burushaski-urdu-lughat-volume-2), [3](https://archive.org/details/burushaski-urdu-lughat-volume-3) | wanted; the largest dictionary, in Arabic script and Urdu, so it needs OCR and a translation of the meanings |
 | 3 | Burushaski | Leitner, G. W. 1889. The Hunza and Nagyr Handbook. | [scan](https://archive.org/details/dli.pahar.1177) | wanted |
-| 3 | Burushaski | Biddulph, John. 1880. Tribes of the Hindoo Koosh. (vocabularies) | [scan](https://archive.org/details/dli.pahar.0973) | wanted; also has Shina, Khowar and others |
+| 3 | Burushaski (Hunza–Nager and Yasin), with Shina, Khowar, Wakhi and Shughni | Hayward, G. W. 1871. Letters on his Explorations in Gilgit and Yassin. *Journal of the Royal Geographical Society* 41: 1–46 (vocabularies on pp. 18–30). | [scan](https://archive.org/details/dli.pahar.0699) | wanted; some 300 words of each of the first four, written down in 1870 |
+| 4 | Burushaski, with Sarikoli and Wakhi | Biddulph, J. 1875. Vocabulary of Sirikol, Wakhan, and Kunjoot Dialects. In T. D. Forsyth, *Report of a Mission to Yarkund in 1873*, from p. 562. Calcutta. | [scan](https://archive.org/details/reportamissiont00forsgoog) | wanted; its Burushaski column is mostly empty |
 | 2 | Nihali | Nagaraja, K. S. 2014. The Nihali Language. Mysore: Central Institute of Indian Languages. | [scan](https://archive.org/details/dli.language.0674) | partly in, from Wiktionary; the book would settle doubtful forms |
-| 3 | Vedda | Parker, Henry. 1909. Ancient Ceylon. (vocabulary) | [scan](https://archive.org/details/ancientceylonacc00park) | wanted |
-| 3 | Kusunda | Hodgson, Brian H. 1857. Comparative vocabulary of the languages of the broken tribes of Népál. *Journal of the Asiatic Society of Bengal* 26. | [scan](https://archive.org/details/journalofasiatic2689asia) | wanted; the oldest Kusunda words |
+| 3 | Vedda, hunters’ Sinhala | Seligmann, C. G. and Brenda Z. Seligmann. 1911. The Veddas. (appendix on the Kaele-base, after p. 450) | [scan](https://archive.org/details/veddas__00seliuoft) | wanted; the Vedda vocabulary of the book is in |
 
 **Only with permission:** StarLing's *Burushaski etymology* and the list of the *Global Lexicostatistical Database*
 ([starlingdb.org](https://starlingdb.org/)), the [Hunza Burushaski dictionary on Webonary](https://www.webonary.org/burushaski-hunza/)
@@ -414,6 +411,12 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
+- **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
+  Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
+  (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
+- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
+  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
+  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
