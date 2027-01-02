@@ -16,7 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import by_word, own_set_links, with_later_links, without_version
+from compiled import as_built, by_word, with_later_links, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -697,5 +697,6 @@ def test_every_link_survives_the_build(compiled):
     for name, line in BY_KEY.items():
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
-        expected |= {linked[idents[name]]} if idents[name] in linked else own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == with_later_links(expected, later[idents[name]]) or name in AWAITING_REBUILD, name
+        expected |= {linked[idents[name]]} if idents[name] in linked else set()
+        expected = with_later_links(as_built(idents[name], expected), later[idents[name]])
+        assert edges.get(idents[name], set()) == expected or name in AWAITING_REBUILD, name

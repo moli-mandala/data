@@ -6,10 +6,14 @@ each set, ``<batch>-words.csv`` the links of its words.  The build reads both as
 
 * ``unify_cldf.py`` makes an entry of each set, under its number (``entries``);
 * ``make_cldf.py`` puts the reason for the set on the page of the entry (``texts``);
-* ``etymology_assignments.py`` reads the links together with those in the other sidecars (``word_files``);
+* ``etymology_assignments.py`` reads the links together with those in the other sidecars (``word_files``), and they
+  count before those;
 * ``assign_form_ids.py`` leads the number of a merged set to the entry that its words went to (``merged``).
 
 The links may also lead to the older sets outside Turner and the DEDR, which have an address (``f_…``) and no number.
+
+``moved-words.csv`` belongs to no batch. It has the words that Jambu puts somewhere else than their source does: into
+another entry of Turner or the DEDR, or to the word that was lent.
 
     uv run python cognate_sets.py      # are the files sound?
 """
@@ -22,10 +26,12 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Callable
 
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / "data/cognate-sets"
 WORDS = "-words.csv"
+MOVED = "moved-words.csv"
 FIELDS = ["ID", "Language_ID", "Word", "Word_Language", "Form", "Stage", "Decision", "Gloss", "Source", "Reason",
           "Merged_Into"]
 NUMBER = re.compile(r"j[1-9]\d*")
@@ -49,7 +55,12 @@ def read(path: Path) -> list[dict]:
 
 
 def word_files() -> list[Path]:
+    """Every file of links: the words of the sets, and the words that move."""
     return sorted(FOLDER.glob(f"*{WORDS}"))
+
+
+def set_files() -> list[Path]:
+    return [path for path in word_files() if path.name != MOVED]
 
 
 def sets() -> list[dict]:
@@ -185,7 +196,7 @@ def replaced() -> list[str]:
     """Words whose link to something else ends with the next build. Often that is their base word, and should stay."""
     from etymology_assignments import ACCEPTED, read_assignments
 
-    sets_of = {link["Form_ID"]: link["Etymon_ID"] for link in read_assignments(word_files())
+    sets_of = {link["Form_ID"]: link["Etymon_ID"] for link in read_assignments(set_files())
                if link["Rank"] == "1" and link["Status"] in ACCEPTED}
     return [f"{edge['Child_ID']} leaves {edge['Parent_ID']} ({edge['Kind']}) for {sets_of[edge['Child_ID']]}"
             for edge in table("edges.csv", set(sets_of))
@@ -204,7 +215,7 @@ def problems() -> list[str]:
         if columns != (LINK_FIELDS if is_words else FIELDS):
             return [f"{path.name}: the columns are {columns}"]
         other = path.with_name(path.name.removesuffix(WORDS) + ".csv" if is_words else path.stem + WORDS)
-        if not other.exists():
+        if path.name != MOVED and not other.exists():
             found.append(f"{path.name}: {other.name} is missing")
 
     bib = set(re.findall(r"^@\w+\{([^,]+),", (ROOT / "cldf/sources.bib").read_text(encoding="utf-8"), re.M))
@@ -238,7 +249,7 @@ def problems() -> list[str]:
         }
         found += [f"{row['ID']}: {text}" for text, wrong in checks.items() if wrong]
 
-    links = read_assignments(word_files())
+    links = read_assignments(set_files())
     targets = {row["Merged_Into"] or row["ID"] for row in rows}
     older = {link["Etymon_ID"] for link in links if link["Etymon_ID"].startswith("f_")}
     words = {row["ID"]: row for row in table("forms.csv", {link["Form_ID"] for link in links} | older)}
@@ -265,10 +276,9 @@ def problems() -> list[str]:
         if link["Rank"] == "1" and link["Status"] in ACCEPTED:
             members[link["Etymon_ID"]] += versions
 
-    here = {link["Form_ID"] for link in links}
-    origins = Counter(link["Form_ID"] for link in read_assignments()
-                      if link["Form_ID"] in here and link["Rank"] == "1" and link["Status"] in ACCEPTED
-                      and link["Kind"] != "component")
+    found += moved_problems(unknown)
+    origins = Counter(link["Form_ID"] for link in read_assignments(word_files())
+                      if link["Rank"] == "1" and link["Kind"] != "component")
     found += [f"{word}: {count} links of rank 1, and only the last one would count"
               for word, count in origins.items() if count > 1]
 
@@ -283,9 +293,36 @@ def problems() -> list[str]:
     return found
 
 
+def moved_problems(unknown: Callable[[str], list[str]]) -> list[str]:
+    """What is wrong with the file of the words that move.
+
+    The note of each link names the word, in the spelling of its source or of Jambu. A word that came in after the last
+    rebuild is not in the tables yet, and the next build stops if there is none under its address.
+    """
+    from etymology_assignments import read_assignments
+
+    links = read_assignments([FOLDER / MOVED])
+    words = {row["ID"]: row for row in table("forms.csv", {link["Form_ID"] for link in links})}
+    settled = {link["Form_ID"] for link in read_assignments(word_files()) if link["Rank"] == "1"}
+    found = []
+    for link in links:
+        name = f"{link['Form_ID']} to {link['Etymon_ID']}"
+        if word := words.get(link["Form_ID"]):
+            spellings_of = [f"{word['Language_ID']} {word[column]}" for column in ("Form", "Original") if word[column]]
+            if not any(named(link["Notes"]).startswith(named(spelling)) for spelling in spellings_of):
+                found.append(f"{name}: this is {spellings_of[0]}, and the note says {link['Notes']!r}")
+        if unknown(link["Source"]) or not link["Source"]:
+            found.append(f"{name}: not in cldf/sources.bib: {link['Source']!r}")
+        if link["Form_ID"] not in settled:
+            found.append(f"{name}: a second origin, and no file here names the first one")
+    return found
+
+
 def main() -> int:
     found = problems()
-    print("\n".join(found) or f"{len(live())} sets, {sum(len(read(path)) for path in word_files())} words, all sound")
+    words, moved = (len({row["Form_ID"] for path in files for row in read(path)})
+                    for files in (set_files(), FOLDER.glob(MOVED)))
+    print("\n".join(found) or f"{len(live())} sets of {words} words, and {moved} words that move, all sound")
     for line in replaced():
         print(f"to look at: {line}")
     return 1 if found else 0

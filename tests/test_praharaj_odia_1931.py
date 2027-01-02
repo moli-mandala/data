@@ -18,7 +18,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import by_word, own_set_links, turner_lists_it, with_later_links
+from compiled import as_built, by_word, turner_lists_it, with_later_links
 from dialects import load_dialect_aliases, normalize_dialect
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -588,5 +588,5 @@ def test_every_link_survives_the_build(compiled):
         parent = FORM_IDS[parent.removeprefix(f"{KEY}:")] if parent.startswith(f"{KEY}:") else parent.removeprefix("id:")
         if FORM_IDS[name] in inside:
             kind, parent = "borrowed", inside[FORM_IDS[name]]
-        own = {(kind, merged.get(parent, parent))} if kind else own_set_links(FORM_IDS[name])
+        own = as_built(FORM_IDS[name], {(kind, merged.get(parent, parent))} if kind else set())
         assert links.get(name, set()) == with_later_links(own, later[FORM_IDS[name]]), name

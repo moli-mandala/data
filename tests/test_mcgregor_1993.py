@@ -15,7 +15,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import article, by_word, own_set_links, with_later_links
+from compiled import as_built, by_word, with_later_links
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
@@ -711,6 +711,5 @@ def test_every_link_survives_the_build(compiled):
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
         expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
-        expected |= {("borrowed", article(line["Borrowed_From_Key"].removeprefix("id:")))} if line["Borrowed_From_Key"] else set()
-        expected |= own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == with_later_links(expected, later[idents[name]]), name
+        expected |= {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))} if line["Borrowed_From_Key"] else set()
+        assert edges.get(idents[name], set()) == with_later_links(as_built(idents[name], expected), later[idents[name]]), name

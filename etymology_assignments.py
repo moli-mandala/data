@@ -13,7 +13,8 @@ annotate*, one CSV per source file, all sharing the overlay schema
   dictionary entry (CDIAL numbers and ``√`` roots, DEDR ``d…`` ids), e.g. the Proto-Indo-Iranian
   layer and restored CDIAL section-form derivations.
 * ``data/cognate-sets/<batch>-words.csv`` — the words of Jambu's own cognate sets, whatever source they come
-  from (``cognate_sets.py``).
+  from, and ``data/cognate-sets/moved-words.csv`` — the words that Jambu puts somewhere else than their source does
+  (``cognate_sets.py``).  Both stand above the sidecar of the source, which stays as it is (``in_force``).
 * ``data/other/forms/etymologies/_pending.csv`` — an inbox for tools that cannot resolve a form's
   source (the browser dev tool).  ``assign_form_ids.py`` files these rows into the right sidecar
   on every build; ``uv run python etymology_assignments.py sort`` does the same offline.
@@ -52,6 +53,8 @@ FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "
 # The statuses that put a row's link into the graph. ``uncertain`` does so for a link that its
 # source hedges ("prob. < IA"), and also gives the child the tag ``uncertain``.
 ACCEPTED = frozenset({"accepted", "uncertain", "yes", "active"})
+# The link of a word to its origin. The other kinds (``derived``, ``component``) say what it is formed from.
+ORIGIN = frozenset({"reflex", "borrowed", "variant"})
 # The version of Claude that worked a link out stands last in its Source: ``CDIAL[13917];claude-opus-5-6``.
 VERSION = re.compile(r"(?:^|;)claude-[a-z0-9-]+$")
 
@@ -125,6 +128,27 @@ def read_assignments(paths: Iterable[Path] | None = None) -> list[AssignmentRow]
         if path.exists():
             rows.extend(_read(path))
     return rows
+
+
+def in_force(rows: Iterable[dict]) -> list[dict]:
+    """The rows that count: what Jambu says itself (``data/cognate-sets``) stands above what the source says.
+
+    A word with a row of rank 1 there has all its origins from there, and so a row there repeats an origin
+    of the source that stays possible.  What the source says about the formation of the word stays, unless a
+    row there says that too.
+    """
+    rows = list(rows)
+    said = defaultdict(set)
+    for row in rows:
+        if _is_own(row) and row.get("Rank", "1") == "1":
+            said[row["Form_ID"]].add(row.get("Kind") in ORIGIN)
+    return [row for row in rows if row["Form_ID"] not in said or _is_own(row)
+            or row.get("Kind") not in ORIGIN and False not in said[row["Form_ID"]]]
+
+
+def _is_own(row: dict) -> bool:
+    path = getattr(row, "path", None)
+    return path is not None and path.parent == cognate_sets.FOLDER
 
 
 def write_file(path: Path, rows: Iterable[dict]) -> None:
@@ -352,7 +376,8 @@ class SidecarResolver:
     def path_for(self, child_id: str) -> Path | None:
         """Sidecar for ``child_id``; ``None`` when the form cannot be attributed to a source."""
         if not child_id.startswith("f_"):
-            if re.match(r"\d", child_id):
+            # j479: a set of Jambu's own that is a part of one of Turner's
+            if re.match(r"j?\d", child_id):
                 return CDIAL_SIDECAR
             if re.match(r"d\d", child_id):
                 return DEDR_SIDECAR
@@ -405,7 +430,7 @@ class SidecarResolver:
 def _misfiled(rows: list[AssignmentRow], resolver: SidecarResolver) -> list[tuple[AssignmentRow, Path | None]]:
     out = []
     for row in rows:
-        if row.path and row.path.parent == cognate_sets.FOLDER:
+        if _is_own(row):
             continue
         target = resolver.path_for(row["Form_ID"].strip())
         if row.path == PENDING or (target is not None and target != row.path):

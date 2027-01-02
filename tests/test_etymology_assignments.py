@@ -1,5 +1,6 @@
 """Curated links in data/other/forms/etymologies: the file that each belongs to, and those that wait for a build."""
 
+import cognate_sets
 import etymology_assignments as overlay
 
 
@@ -14,6 +15,28 @@ def test_the_source_word_of_a_loan_belongs_to_the_file_that_lists_it():
 
     assert file_of(legacy_id="loan-munda-sasta", source="platts1884[p. 660, s.v. sastā]") == "20261231-munda-loan-donors.csv"
     assert file_of(legacy_id="cheung-ediv-bar", source="cheung2007") == "20261025-cheung-ediv.csv"
+
+
+def test_a_set_of_our_own_that_is_a_part_of_an_entry_of_turner_has_its_link_beside_his():
+    resolver = overlay.SidecarResolver([])
+    assert resolver.path_for("j479") == resolver.path_for("8785-2") == overlay.CDIAL_SIDECAR
+
+
+def test_a_word_that_jambu_moves_has_its_origins_from_there_alone():
+    def link(file, kind, rank, etymon):
+        return overlay.AssignmentRow(Form_ID="f_word", Etymon_ID=etymon, Kind=kind, Rank=rank, path=file)
+
+    def parents(*rows):
+        return [row["Etymon_ID"] for row in overlay.in_force(rows)]
+
+    source, own = overlay.sidecar_for_source("sheth"), cognate_sets.FOLDER / "moved-words.csv"
+    theirs = [link(source, "reflex", "1", "8175"), link(source, "reflex", "2", "8390"), link(source, "derived", "1", "f_base")]
+    parts = [link(own, "component", "1", "8179"), link(own, "component", "1", "3330")]
+    assert parents(*theirs) == parents(*map(dict, theirs)) == ["8175", "8390", "f_base"]
+    assert parents(*theirs, link(own, "reflex", "1", "8179")) == ["f_base", "8179"]
+    assert parents(*theirs, link(own, "borrowed", "1", "f_lent"), link(own, "reflex", "2", "8175")) == ["f_base", "f_lent", "8175"]
+    assert parents(*theirs, *parts) == ["8179", "3330"]                                   # what it is formed from
+    assert parents(*theirs, link(own, "reflex", "2", "8179")) == ["8175", "8390", "f_base", "8179"]
 
 
 def test_only_a_file_that_changed_since_the_build_may_hold_links_that_the_tables_lack(tmp_path, monkeypatch):

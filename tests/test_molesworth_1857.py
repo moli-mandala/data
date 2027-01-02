@@ -14,7 +14,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import article as entry_now, by_word, own_set_links, turner_lists_it, with_later_links, without_version
+from compiled import as_built, by_word, turner_lists_it, with_later_links, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -625,6 +625,6 @@ def test_every_link_survives_the_build(compiled):
         elif line["Parameter_ID"]:
             expected = {("reflex", line["Parameter_ID"])}
         elif line["Borrowed_From_Key"]:
-            expected = {("borrowed", entry_now(line["Borrowed_From_Key"].removeprefix("id:")))}
-        expected |= linked.get(idents[name], set()) | own_set_links(idents[name])
+            expected = {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))}
+        expected = as_built(idents[name], expected | linked.get(idents[name], set()))
         assert edges.get(idents[name], set()) == with_later_links(expected, later[idents[name]]) or name in AWAITING_REBUILD, name
