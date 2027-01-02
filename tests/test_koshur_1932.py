@@ -228,7 +228,7 @@ def test_links_name_the_row_that_the_build_makes():
         assert number in found[line["Entry_Key"]] or number.split("-")[0] in found[line["Entry_Key"]], link
         assert "loan:Persian" not in line["Tags"], line["Entry_Key"]                # Turner derives it from Old Indo-Aryan
     for link in LATER:
-        assert link["Form_ID"] in of_id and link["Notes"] and link["Source"].startswith("CDIAL["), link
+        assert link["Form_ID"] in of_id and link["Notes"] and link["Source"].startswith(("CDIAL[", "platts1884[")), link
 
 
 def test_rulings_on_turners_words_name_rows_and_reasons():

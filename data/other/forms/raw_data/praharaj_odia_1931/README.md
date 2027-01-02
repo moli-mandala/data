@@ -146,6 +146,7 @@ Turner alone for `turner` (`CDIAL[7969]`), and for `sound` and `read` also Claud
 
 5,907 rows are inherited and 7,621 borrowed through the forms table. 2,163 more are borrowed from words that Turner names
 inside an entry, or from Hindi, Bengali and Panjabi words that he derives them from; these links need the etymology sidecar.
+Links that were added later to words without one (19) stand at its end, each with its reason.
 
 ## Origins added later
 

@@ -40,7 +40,7 @@ def entries():
 @cache
 def origins():
     links = vaagri.read(vaagri.LINKS)
-    assert len({link["item"] for link in links}) == len(links) == 1576
+    assert len({link["item"] for link in links}) == len(links) == 1575
     return {link["item"]: link for link in links}
 
 
@@ -111,7 +111,7 @@ def test_labels_are_tags_and_plurals_are_notes():
 
 def test_origins_rest_on_the_book_or_name_claude():
     kinds = Counter(link["kind"] for link in origins().values())
-    assert kinds == {"reflex": 1035, "borrowed": 303, "derived": 174, "component": 55, "loanword": 9}
+    assert kinds == {"reflex": 1034, "borrowed": 303, "derived": 174, "component": 55, "loanword": 9}
     new_number = {found[1]: row["Form_ID"].removeprefix("d") for row in table("data/dedr/entry-references.csv")
                   if (found := re.search(r"DED(?:\([^)]*\))? (\d+)", row["Source"]))}
     by_book = Counter()

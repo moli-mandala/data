@@ -391,7 +391,7 @@ def test_variants_of_a_loan_are_loans_and_derived_words_are_not():
 def test_words_whose_origin_turner_or_sen_doubts_are_uncertain():
     doubted = [line for line in ROWS if "uncertain" in line["Tags"].split() and not line["Variant_Of_Key"]]
     assert [line["Form"] for line in doubted] == ["abāk", "ām", "indhan", "upā", "car", "cācā", "ṭhikā", "ṭhikānā", "ḍuli", "thali", "dhan", "maynā", "lakhā"]
-    assert sum(line["Status"] == "uncertain" for line in SIDECAR) == 4                              # the loans from Hindi and Punjabi among them
+    assert sum(line["Status"] == "uncertain" for line in SIDECAR) == 5                              # the loans from Hindi and Punjabi among them
 
 
 def test_a_linked_word_is_not_among_those_left_out():
@@ -729,6 +729,7 @@ AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26", "biswas2000:p78
 def test_every_row_survives_the_build(compiled):
     nodes, _, _ = compiled
     unsettled = unsettled_links(STEM)                             # a doubtful link, also one from Jambu's own sets, gives a tag
+    waiting = {word for word, _, _ in awaiting_rebuild()}         # and a new one only with the next build
     assert set(nodes) == set(BY_KEY)
     for name, node in nodes.items():
         line = BY_KEY[name]
@@ -736,7 +737,7 @@ def test_every_row_survives_the_build(compiled):
         assert public_gloss(node["Gloss"], node["Source"]) == public_gloss(line["Gloss"], line["Source"]), name
         assert (node["Description"], node["Original"], node["Form"]) == (line["Notes"], line["Form"], house(line["Form"])), name
         tags = set(line["Tags"].split()) | ({"uncertain"} if node["ID"] in unsettled else set())
-        assert set(node["Tags"].split()) == tags or name in AWAITING_REBUILD, name
+        assert set(node["Tags"].split()) == tags or name in AWAITING_REBUILD or node["ID"] in waiting, name
 
 
 def test_every_link_survives_the_build(compiled):

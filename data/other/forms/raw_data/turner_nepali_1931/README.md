@@ -126,7 +126,7 @@ file cannot express: a parent that is a word of a modern language, a word that C
 several entries, or a loan from a numbered section of an entry. Its IDs follow from the order of the
 rows, so run the importer again after any change to the rows.
 
-After them stand 1,532 links that were added to 1,364 of the words without one; see the
+After them stand 1,534 links that were added to 1,366 of the words without one; see the
 [review](../../../../../source_checklists/20261231-origins-review.md). Links for 1,025 learned Sanskrit words
 followed on 2 January 2027 ([review](../../../../../source_checklists/20270102-learned-words-review.md)). The importer keeps all of them.
 

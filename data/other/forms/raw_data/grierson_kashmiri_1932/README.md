@@ -124,8 +124,9 @@ the two print alike all but one get the same display.
 - Another 78 rows are loans that the book names in words: Sanskrit 62, English 9, Hindi 6, Hindustani 1.
 - **Turner.** The *Comparative Dictionary* (CDIAL) cites 3,438 Kashmiri words, nearly all from this book.
   2,929 were found again here, by spelling and meaning, and 82 more through the word they are formed from.
-  They give 2,488 entries a link: 2,412 are inherited and 76 are loans in Turner's own words. No link was
-  added that Turner does not have. 234 words were not found, 94 are another word here, and 117 stand under
+  They give 2,488 entries a link: 2,412 are inherited and 76 are loans in Turner's own words. The import
+  added no link that Turner does not have. Two came later, *damölⁱ* 'stamping' under 6735 and *gazal* 'chimes' under
+  4046; the sidecar says why. 234 words were not found, 94 are another word here, and 117 stand under
   two numbers, of which the better one was chosen.
 - Grierson's own Sanskrit synonyms are translations, not etymologies, and were not used for links.
 

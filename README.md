@@ -2340,10 +2340,11 @@ and Arabic spelling of every headword were compared with each other, and the dou
 meaning, and the complete articles are entry texts. The letters S, P, A, T, E and PORT. before a word give the loan
 tags.
 
-12,333 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
-borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,316 rows name the word of
-this dictionary that they are formed from, and 25,959 are other forms of another word. 17,604 have no link, among
-them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks.
+13,583 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
+borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,598 rows name the word of
+this dictionary that they are formed from, and 26,040 are other forms of another word. 15,991 have no link, among
+them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks. `Link_Source` says whether Turner or
+Claude made a link; it is empty where Platts says it himself.
 
 Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the
 [source package](data/other/forms/raw_data/platts_urdu_1884/README.md) and the
@@ -2428,7 +2429,7 @@ compared by program, and `corrections.csv` lists 522 repairs of the text.
 Phrases and compounds are derived from their headword; spellings and forms are its variants. "The same as X"
 gives a link where the two are spellings of one word, and otherwise a note. Words that Grierson also writes
 in Persian letters are loans from Persian (3,790 rows). Turner took most of his Kashmiri words from this book:
-2,488 entries are linked to the CDIAL entry in which he quotes them, and no other links were added. The package has
+2,488 entries are linked to the CDIAL entry in which he quotes them, and two more words were linked later. The package has
 the works that each word is quoted from (26,281 references), and an audit of every article.
 
 The profile for Turner's own Kashmiri words (`conversion/cdial.txt`) gained four letters and lost a mistyped
@@ -2826,12 +2827,13 @@ central vowel, and *J* only another shape of the book's *j*. *ʀ* and *h* often 
 first (key with `:v2`); entries 836 and 2116 print two different words. A plural is in the notes, and so is every
 misprint that the reading set right.
 
-1,576 entries have an origin. The book prints a number of Turner's in 444 entries and one of Burrow and Emeneau's first
-edition (DED) in 76. 70 of Turner's numbers are missing or lead to another article than the one meant (*ḍar* 'fear' has
-186 for 6186), so such a link names Claude's version as its source. A link that rests on the printed number alone has
-only `CDIAL[…]` or `dedr[entry …]`. 303 words are loans from a word that Jambu has, among them 110 from Persian or
-Arabic (Steingass), 107 from the Dravidian words of DEDR and 40 from Tamil words that only the *Tamil Lexicon* has. 170
-doubtful origins have the tag `uncertain`, and 865 entries have no origin.
+1,575 entries have an origin there, and one more, *lo:kaḍɨ* 'jackal', in Jambu's own set j283. The book prints a number
+of Turner's in 444 entries and one of Burrow and Emeneau's first edition (DED) in 76. 70 of Turner's numbers are missing
+or lead to another article than the one meant (*ḍar* 'fear' has 186 for 6186), so such a link names Claude's version as
+its source. A link that rests on the printed number alone has only `CDIAL[…]` or `dedr[entry …]`. 303 words are loans
+from a word that Jambu has, among them 110 from Persian or Arabic (Steingass), 107 from the Dravidian words of DEDR and
+40 from Tamil words that only the *Tamil Lexicon* has. 169 doubtful origins have the tag `uncertain`, and 865 entries
+have no origin.
 
 The older rows without a key keep their addresses through `data/other/form-respellings.csv`. 14 of them had the number
 of a neighbouring entry and lead to the right one now (`data/other/form_aliases/20270102-vaagri.csv`).

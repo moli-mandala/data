@@ -10,7 +10,7 @@ etymological sources. The source was in Jambu since 2022; this is the review of 
 | Licence | none stated. Only the words, their short meanings and the comparisons are in |
 | Citation key | `srinivasa`; entry keys are `srinivasa:` and the printed number, with `:v2` for the second word of an entry |
 | Installed | `20220913-vaagri.csv` (2,492 rows from 2,441 entries; 2,456 rows before) |
-| Origins | `raw_data/vaagri_links.csv`: 1,576 entries, 170 of them `uncertain`. Before, 155 words had one |
+| Origins | `raw_data/vaagri_links.csv`: 1,575 entries, 169 of them `uncertain`; one more, *lo:kaḍɨ* 'jackal', is in Jambu's own set j283. Before, 155 words had one |
 | Profile | `conversion/vaagri.txt`, new, after the sound chapter of the book (pp. 1–13) |
 | Tests | `tests/test_vaagri.py` |
 

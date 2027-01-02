@@ -315,9 +315,9 @@ def test_links_added_after_the_import():
     """They were found by comparing the words that CDIAL does not print with its entries and with each other (see README.md)."""
     own, later = sidecar()
     assert own + later == table(importer.LINKS.relative_to(ROOT))
-    assert Counter(line["Kind"] for line in later) == {"derived": 2581, "reflex": 1763, "borrowed": 826, "component": 203} and len({line["Form_ID"] for line in later}) == 5268
+    assert Counter(line["Kind"] for line in later) == {"derived": 2581, "reflex": 1776, "borrowed": 826, "component": 203} and len({line["Form_ID"] for line in later}) == 5281
     assert all((line["Rank"] == "1" or turner_lists_it(line)) and line["Notes"] and line["Source"] for line in later)
-    assert Counter(line["Status"] for line in later) == {"accepted": 5310, "uncertain": 63}
+    assert Counter(line["Status"] for line in later) == {"accepted": 5322, "uncertain": 64}
     named = {importer.form_id(key, number): line for number, (key, line) in enumerate(rows().items())}
     for line in later:
         assert turner_lists_it(line) or not any(named[line["Form_ID"]][name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key")), line

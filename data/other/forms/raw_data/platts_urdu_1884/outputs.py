@@ -11,9 +11,11 @@ from pathlib import Path
 
 from entries import Entry
 from match import Cdial
-from rows import CDIAL, KEY, STEMS, Row, Rows, installed, locator
+from link import CLAUDE
+from rows import CDIAL, FIELDS, KEY, STEMS, Row, Rows, credit, installed, locator
 
 HERE = Path(__file__).resolve().parent
+OWN_SET = re.compile(r"j\d+")                                       # one of Jambu's own cognate sets
 LINK_FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
 SAMPLE_FIELDS = ["Unit_ID", "Printed_Page", "Raw_Text", "Rows", "Texts", "Link", "Material_Error", "Review_Note"]
 BIBLIOGRAPHY = ("Platts, John T. 1884. A Dictionary of Urdū, Classical Hindī, and English. London: W. H. Allen & Co.")
@@ -35,16 +37,22 @@ REVIEWS = [                                                         # rounds of 
     {"seed": "platts-urdu-r5", "size": 40, "compared_with": "the digital text", "material_errors": 0, "classes": [
         "Arabic plurals, comparatives and other forms whose base stands in Urdu script only: hung on that word (72)"]},
 ]
-# rules of link.py in which CDIAL itself prints the word; in the others the Sanskrit word is Platts's
-PRINTED = re.compile(r"\bin CDIAL\b|\bCDIAL prints|\bof CDIAL print|CDIAL: |CDIAL names")
 
 
-def write_csv(path: Path, fields, rows: list[dict], header: bool = True) -> None:
+def write_csv(path: Path, fields, rows: list[dict]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fields, lineterminator="\n")
-        if header:
-            writer.writeheader()
+        writer.writeheader()
         writer.writerows(rows)
+
+
+def write_source(path: Path, rows: list[dict]) -> None:
+    """A file of rows; the 16th column, who made a link, stands only in the rows that name somebody."""
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        for row in rows:
+            cells = [row[name] for name in FIELDS]
+            writer.writerow(cells if cells[-1] else cells[:-1])
 
 
 def digest(path: Path) -> str:
@@ -81,14 +89,35 @@ def permanent_ids(rows: list[Row], wanted: set[str], stem: str, repository: Path
     return known
 
 
+def note_on(row: Row, rank: int, lender: tuple[str, str] | None) -> str:
+    """What a link of the sidecar says of itself where ``link_notes.csv`` has nothing on it."""
+    said = row.why.partition("read by hand: ")[2]
+    if CLAUDE in row.by:
+        return said
+    if lender:
+        return f"CDIAL derives the word from {' '.join(lender)}" if row.by else f"Platts marks the word as {lender[0]}"
+    if said.startswith("CDIAL: "):
+        return said
+    if rank > 1:
+        return "CDIAL lists the word under this entry too" if row.by else "a headword of the same form and a similar meaning"
+    return ""
+
+
+def own_sets(repository: Path) -> set[str]:
+    """The numbers of Jambu's own cognate sets, which are in the tables only after the next rebuild."""
+    return {row["ID"] for path in (repository / "data/cognate-sets").glob("*.csv") for row in Cdial._read(path) if "ID" in row}
+
+
 def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
-    """The etymology sidecar of each file: numbered sections of CDIAL, words of other languages, second parents."""
+    """The etymology sidecar of each file: numbered sections of CDIAL, Jambu's own sets, words of other languages, second parents."""
     linked = [row for row in rows.rows if in_sidecar(row)]
     parents = {parent for row in linked for parent, _kind in row.links if not CDIAL.fullmatch(parent)}
+    sets = {parent for parent in parents if OWN_SET.fullmatch(parent)}
+    parents -= sets
     names = {row["ID"]: row["Name"] for row in Cdial._read(repository / "cldf/languages.csv")}
     lender = {row["ID"]: (names[row["Language_ID"]], row["Original"] or row["Form"])
               for row in Cdial._read(repository / "cldf/forms.csv") if row["ID"] in parents}
-    if missing := parents - set(lender):
+    if missing := parents - set(lender) | sets - own_sets(repository):
         raise ValueError(f"parents that Jambu does not have: {sorted(missing)[:5]}")
     above = {edge["Child_ID"]: edge["Parent_ID"] for edge in Cdial._read(repository / "cldf/edges.csv") if edge["Rank"] == "1"}
 
@@ -105,19 +134,12 @@ def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
         for row in mine:
             if not in_sidecar(row):
                 continue
-            by_cdial = bool(PRINTED.search(row.why))
-            said = row.why.partition("read by hand: CDIAL: ")[2]
             for rank, (parent, kind) in enumerate(row.links, 1):
-                source, note, status = f"CDIAL[{number(parent)}]" if by_cdial else locator(row.entry), "", "accepted"
                 if line := decided.pop((row.key, parent), None):
                     source, note, status = line["Source"], line["Notes"], line["Status"]
-                elif parent in lender:
-                    language, form = lender[parent]
-                    note = f"CDIAL derives the word from {language} {form}" if by_cdial else f"Platts marks the word as {language}"
-                elif said:
-                    note = f"CDIAL: {said}"
-                elif rank > 1:
-                    note = "CDIAL lists the word under this entry too" if by_cdial else "a headword of the same form and a similar meaning"
+                else:
+                    source = credit(row.by, number(parent) if "CDIAL" in row.by else parent, row.entry) or locator(row.entry)
+                    note, status = note_on(row, rank, lender.get(parent)), "accepted"
                 out[stem].append(dict(zip(LINK_FIELDS, (ids[row.key], parent, kind, rank, status, source, note, ""))))
     if decided:
         raise ValueError(f"link_notes.csv: no such links: {sorted(decided)}")
@@ -166,7 +188,8 @@ def link_record(rows: Rows, entry: Entry) -> dict:
     link = rows.links.get(entry)
     if link is None or not link.rule:
         return {}
-    out = {"parent": link.parent, "kind": link.kind, "rule": link.rule, "others": link.others, "lender": link.lender, "rejected": link.rejected}
+    out = {"parent": link.parent, "kind": link.kind, "rule": link.rule, "by": link.by if link else "", "others": link.others,
+           "lender": link.lender, "rejected": link.rejected}
     return {name: value for name, value in out.items() if value}
 
 
@@ -195,7 +218,7 @@ def rows_of(rows: Rows) -> dict[Entry, list[Row]]:
 def write_audit(path: Path, rows: Rows) -> None:
     made = rows_of(rows)
     text = "".join(json.dumps(record(rows, entry, made[entry]), ensure_ascii=False) + "\n" for entry in rows.dictionary.entries)
-    with path.open("wb") as handle, gzip.GzipFile("", "wb", 9, handle, mtime=0) as packed:
+    with path.open("wb") as handle, gzip.GzipFile("", "wb", 0, handle, mtime=0) as packed:      # not compressed: Git does that
         packed.write(text.encode("utf-8"))
 
 

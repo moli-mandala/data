@@ -434,7 +434,7 @@ def test_added_origins_say_what_they_rest_on():
                 assert source and (to.startswith("f_") or to in elsewhere or source.startswith((f"CDIAL[{to}]", f"dedr[entry {to[1:]},"))), line
     assert stated == ["p2289:e15"] and ADDED["p2289:e15"][0]["Source"] == BY_KEY["p2289:e15"]["Source"]           # as the book says itself
     assert Counter(lines[0]["Kind"] for lines in ADDED.values()) == {
-        "component": 54251, "derived": 17000, "variant": 4256, "reflex": 2765, "borrowed": 14948}
+        "component": 54251, "derived": 17000, "variant": 4256, "reflex": 2771, "borrowed": 14951}
 
 
 def test_added_origins_lead_to_an_old_word():
@@ -446,7 +446,7 @@ def test_added_origins_lead_to_an_old_word():
     assert {section_entry(to) or to for to in outside if not to.startswith("f_")} <= entries
     # words of Hindi, English and Odia that the sources of the last days of 2026 brought along: they get into the tables with this dictionary
     waiting = {"f_4alvj2mwqpqbg", "f_6pugvscw3kets", "f_d7qzb2dkpv6e4", "f_meel4m4iyctis", "f_oam5s4ow33njw", "f_v3owignt4das2", "f_w2akvtbrtnaww",
-               "f_nty7ixe2i3si6"} | set(identifiers("20270102-macdonell-sanskrit").values())
+               "f_nty7ixe2i3si6", "f_yxf2sqcy6gogy"} | set(identifiers("20270102-macdonell-sanskrit").values())
     known = {line["Form_ID"] for line in read(ROOT / "data/form-identities.csv") if line["Status"] == "active"}
     assert {to for to in outside if to.startswith("f_")} <= known | waiting
     # an inherited word leads to an entry, or to the three words that are entries themselves or stand in one

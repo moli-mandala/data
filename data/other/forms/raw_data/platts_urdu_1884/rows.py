@@ -11,7 +11,7 @@ from dataclasses import dataclass, field, replace
 
 from describe import class_tags, markdown, remark_tags
 from entries import Dictionary, Entry, brackets, house, native
-from link import Link
+from link import CLAUDE, Link
 from lookup import kin
 from origins import evenly, in_roman, loan_tags, paired
 from parse import plain
@@ -21,7 +21,7 @@ STEMS = {INDIC: "20261231-platts-urdu", PERSO: "20261231-platts-urdu-persoarabic
 KEY = "platts1884"
 LANGUAGE = "H"
 FIELDS = ("Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags")
+          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source")
 TEXT_FIELDS = ("Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source")
 CDIAL = re.compile(r"\d+[a-z]?(?:-\d+x?)?")
 NUMBER = re.compile(r"\d+")
@@ -41,6 +41,7 @@ class Row:
     values: dict[str, str]
     links: list[tuple[str, str]] = field(default_factory=list)      # parents outside this dictionary, best first
     why: str = ""                                                   # the rule that found them
+    by: str = ""                                                    # who stands behind them, if not Platts himself
 
     @property
     def stem(self) -> str:
@@ -55,6 +56,12 @@ def locator(entry: Entry) -> str:
     return f"{KEY}[{pages}, entry {record.article.number}{record.part}]"
 
 
+def credit(by: str, parent: str, entry: Entry) -> str:
+    """Who made a link, as ``Link_Source`` has it: each work with the number of the parent, or Platts with the article."""
+    places = {"CDIAL": f"CDIAL[{parent.split('-')[0]}]", "dedr": f"dedr[entry {parent.removeprefix('d')}]", KEY: locator(entry)}
+    return ";".join(places.get(work, work) for work in by.split(";"))
+
+
 def foreign(entry: Entry) -> bool:
     """Whether the book marks a word as Persian, Arabic, Turkish, English or Sanskrit alone."""
     letters = set(entry.record.letters.split())
@@ -67,8 +74,9 @@ def installed(entry: Entry) -> bool:
 
 
 class Rows:
-    def __init__(self, dictionary: Dictionary, links: dict[Entry, Link], linker=None):
+    def __init__(self, dictionary: Dictionary, links: dict[Entry, Link], linker=None, noted=frozenset()):
         self.dictionary, self.links, self.linker = dictionary, links, linker
+        self.noted = noted                               # links with a status or a note of their own: (Entry_Key, parent)
         self.rows: list[Row] = []
         self.texts: list[dict[str, str]] = []
         self.log: Counter = Counter()
@@ -200,6 +208,11 @@ class Rows:
             tags = ["loanword", "loan:Sanskrit"]
         return tags
 
+    @staticmethod
+    def lent_by(link: Link) -> list[str]:
+        """The same for a compound or a second form with a link of its own, which is a loan from Sanskrit if no lender stands there."""
+        return ["loanword", f"loan:{link.lender or 'Sanskrit'}"] if link.kind == "borrowed" else []
+
     # -------------------------------------------------------------------------------- rows
 
     def add(self, key: str, entry: Entry, word, **values: str) -> Row:
@@ -215,19 +228,25 @@ class Rows:
         return row
 
     def relate(self, row: Row, link: Link | None = None, variant_of: str = "", parts: list[Entry] = ()) -> None:
-        """Write one kind of relation into a row, or leave the links to the etymology sidecar."""
+        """Write one kind of relation into a row, or leave the links to the etymology sidecar.
+
+        ``Link_Source`` stays empty where the book itself says it.
+        """
         if link:
             row.links = [(link.parent, link.kind), *link.others]
-            row.why = link.rule
-            if len(row.links) == 1 and NUMBER.fullmatch(link.parent):
+            row.why, row.by = link.rule, link.by
+            if len(row.links) == 1 and NUMBER.fullmatch(link.parent) and (row.key, link.parent) not in self.noted:
                 if link.kind == "reflex":
                     row.values["Parameter_ID"] = link.parent
                 else:
                     row.values["Borrowed_From_Key"] = f"id:{link.parent}"
+                row.values["Link_Source"] = credit(link.by, link.parent, row.entry)
         elif variant_of:
             row.values["Variant_Of_Key"] = variant_of
         elif parts:
             row.values["Derivation_Parent_Keys"] = "|".join(p.key for p in parts)
+            if row.entry in self.dictionary.formed:         # the book does not say it
+                row.values["Link_Source"] = CLAUDE
 
     @staticmethod
     def said(remark: str) -> tuple[list[str], list[str]]:
@@ -274,21 +293,24 @@ class Rows:
             if own and self.placed.get(entry) and own.parent == self.placed[entry].parent and own.kind == self.placed[entry].kind:
                 own = Link()
             variant = same and not own
-            if not variant:
+            key = f"{entry.key}:{'variant' if variant else 'alternate'}:{number}"
+            chosen = self.linker.chosen(key) if self.linker else Link()
+            own = chosen or own
+            if not variant or chosen:
                 notes.append(f"= {entry.form}")
             kept = [t for t in entry.tags if t not in ("colloquial", "dialectal", "archaic", "poetic")]
-            lent = [] if own.kind == "reflex" or hindi and not own else loans
-            row = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss, Native=scripts,
-                           Notes="; ".join(notes), Tags=" ".join(dict.fromkeys([*kept, *tags, *lent])))
+            lent = self.lent_by(chosen) if chosen else [] if own.kind == "reflex" or hindi and not own else loans
+            row = self.add(key, entry, word, Gloss=entry.gloss, Native=scripts, Notes="; ".join(notes),
+                           Tags=" ".join(dict.fromkeys([*kept, *tags, *lent])))
             self.relate(row, own, target if variant else "")
             shown[form] = row
             self.log["second spelling, " + ("variant" if variant else "own link" if own else "no form of the same word")] += 1
 
     def compound(self, entry: Entry) -> None:
-        first, parts = entry.spellings[0], self.parents(entry)
+        first, parts, link = entry.spellings[0], self.parents(entry), self.links.get(entry) or Link()
         row = self.add(entry.key, entry, first, Gloss=entry.gloss, Notes="; ".join(dict.fromkeys(entry.notes)),
-                       Etymology=entry.etymology, Tags=" ".join(dict.fromkeys(entry.tags)))
-        self.relate(row, parts=parts)
+                       Etymology=entry.etymology, Tags=" ".join(dict.fromkeys([*entry.tags, *self.lent_by(link)])))
+        self.relate(row, link, parts=parts)
         shown = {house(first.form, first.profile)}
         for number, word in enumerate(entry.spellings[1:], 2):
             form = house(word.form, word.profile)
@@ -297,13 +319,16 @@ class Rows:
             shown.add(form)
             tags, notes = self.said(word.remark)
             variant = kin(house(first.form, first.profile), form, bool(VULGAR.search(word.remark)))
-            if not variant:
+            key = f"{entry.key}:{'variant' if variant else 'alternate'}:{number}"
+            chosen = self.linker.chosen(key) if self.linker else Link()
+            if not variant or chosen:
                 notes.append(f"= {first.form}")
             own = class_tags(word.word_class) if word.word_class else [t for t in entry.tags if t not in ("compound", "multiword-expression")]
             own = [*own, word.joint] if word.joint else own
-            new = self.add(f"{entry.key}:{'variant' if variant else 'alternate'}:{number}", entry, word, Gloss=entry.gloss,
-                           Notes="; ".join(notes), Etymology=word.origin, Tags=" ".join(dict.fromkeys([*own, *tags])))
-            self.relate(new, variant_of=entry.key if variant else "", parts=parts)
+            lent = self.lent_by(chosen or (link if variant else Link()))
+            new = self.add(key, entry, word, Gloss=entry.gloss, Notes="; ".join(notes), Etymology=word.origin,
+                           Tags=" ".join(dict.fromkeys([*own, *tags, *lent])))
+            self.relate(new, chosen, entry.key if variant else "", parts)
 
     # ------------------------------------------------------------------------------- texts
 

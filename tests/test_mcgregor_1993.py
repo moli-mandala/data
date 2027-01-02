@@ -280,6 +280,9 @@ def test_origins_chosen_by_hand_take_effect():
     rows_of = {(str(record["page"]), record["entry"]): [BY_KEY[name] for name in record.get("rows", [])] for record in AUDIT}
     for line in read(PKG / "bases.csv"):
         found, named = rows_of[line["Page"], line["Entry"]], line["Bases"]
+        if not named:                                                 # the word in question is not the article's base
+            assert found and not any(parents(row) for row in found) and line["Words"], line
+            continue
         wanted = {f"mcgregor:{part}" for part in named.lstrip("=").split("+")}
         if named.startswith("="):
             assert any({row["Variant_Of_Key"]} & {name for want in wanted for name in BY_KEY if name == want or name.startswith(want + ":") and ":s" not in name} for row in found), line

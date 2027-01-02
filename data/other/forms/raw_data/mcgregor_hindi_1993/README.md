@@ -94,7 +94,7 @@ Turner" (p. xi), and the raised numbers after them are Turner's numbers for homo
 | `[cf. X-]`, `[conn. X-]` | the same, but only if Turner has the Hindi word there | 1,789 | 658 |
 | `[ad. X-]`: adapted from it | borrowed (`Borrowed_From_Key`), with `loan:Sanskrit` | 715 | 442 |
 | `[S.]`: a Sanskrit loan | the same | 10,474 | 3,524 |
-| `[cf. H. X]`, `[H. X + H. Y]` | formed from these headwords (`Derivation_Parent_Keys`) | 5,669 | 5,617 |
+| `[cf. H. X]`, `[H. X + H. Y]` | formed from these headwords (`Derivation_Parent_Keys`) | 5,669 | 5,616 |
 | `= X` without a bracket, if X is the same word in another spelling | `Variant_Of_Key`, tag `alternate` | | 3,034 |
 | `[P. X]`, `[A. X]`, `[Engl. X]` … | the tags `loanword loan:<language>`, no link | | |
 | `[conn. H. X]`, `[?? …]` | in the etymology only | | |

@@ -129,14 +129,14 @@ the importer again after any change to the rows.
 ### Words that CDIAL does not print
 
 The importer links a word only if CDIAL prints it as a Panjabi, Lahnda or Kangri word. The others were
-compared with all entries of CDIAL and with each other afterwards. That gave 5,253 of them an origin: 5,356
+compared with all entries of CDIAL and with each other afterwards. That gave 5,266 of them an origin: 5,369
 links, which stand after the importer's own in the sidecar, each with its reason in `Notes`. The importer
 keeps them when it runs again.
 
 | kind | links | |
 |---|---:|---|
 | `derived` | 2,578 | formed from another word of this book (2,015) or from a word of CDIAL (563) |
-| `reflex` | 1,749 | inherited |
+| `reflex` | 1,762 | inherited |
 | `borrowed` | 826 | a loan, mostly from Sanskrit; 62 from Hindi |
 | `component` | 203 | the parts of 101 compounds and phrases |
 
@@ -152,8 +152,8 @@ keeps them when it runs again.
   after the nasal in `kaṇḍā` 'thorn', and ṇ for a single n between vowels. So `hāṛ` 'bone' and `kā̃ṭā`
   'thorn' are Hindi, and their notes name the Panjabi word. Forms that Turner himself prints as Panjabi
   stay with him.
-- **Unsure.** 61 links have the status `uncertain`.
-- **Left open.** 11,108 rows have no origin yet. 1,179 of them are marked as loans from languages that
+- **Unsure.** 62 links have the status `uncertain`.
+- **Left open.** 11,095 rows have no origin yet. 1,179 of them are marked as loans from languages that
   CDIAL does not cover (Arabic 675, Persian 440, English 58, others 6). The rest are names of plants,
   animals and places, words that Turner does not have in any language, and learned Sanskrit words without
   an entry of their own. For 229 of them the book names Sanskrit or Hindi in `Etymology`. They have no
