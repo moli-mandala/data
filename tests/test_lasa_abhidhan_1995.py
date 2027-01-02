@@ -69,7 +69,7 @@ def links():
 @cache
 def own_sets():
     """Jambu's own cognate sets: most have a number such as j20, two stand under the address of a reconstructed form."""
-    return {row["Etymon_ID"] for path in (ROOT / "data/cognate-sets").glob("*-words.csv") for row in table(path)}
+    return {row["Etymon_ID"] for path in (ROOT / "data/cognate-sets").glob("2*-words.csv") for row in table(path)}
 
 
 def donor(link):
@@ -230,7 +230,7 @@ def test_links_have_the_right_kind():
         if works[0].startswith("CDIAL["):
             number = works[0].removeprefix("CDIAL[").removesuffix("]")
             assert link["Etymon_ID"] == number or link["Etymon_ID"].startswith("f_"), link  # a word inside the entry
-    assert kinds == {("reflex", "Munda set"): 1139, ("borrowed", "CDIAL"): 4240, ("borrowed", "Jambu's set"): 54,
+    assert kinds == {("reflex", "Munda set"): 1139, ("borrowed", "CDIAL"): 4238, ("borrowed", "Jambu's set"): 56,
                      ("borrowed", "own"): 114, ("borrowed", "word"): 1932}
     assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 114
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)

@@ -129,8 +129,8 @@ each says what it rests on. Its source names the work that supports it and then 
 | | words |
 |---|---:|
 | inherited, a Munda set | 1,139 |
-| borrowed, an entry of Turner | 4,240 |
-| borrowed, one of Jambu's own cognate sets | 54 |
+| borrowed, an entry of Turner | 4,238 |
+| borrowed, one of Jambu's own cognate sets | 56 |
 | borrowed, one of 114 English words recorded for this book | 114 |
 | borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,932 |
 | **with an origin** | **7,479** |
