@@ -154,10 +154,11 @@ def build() -> tuple[list[list[str]], list[dict], list[dict]]:
 
 def check(rows: list[list[str]], audit: list[dict], sidecar: list[dict]) -> None:
     keys = [row[10] for row in rows]
-    if len(set(keys)) != len(keys) or len({item["Entry_Key"] for item in audit}) != len(audit):
+    known, named = set(keys), {link["Form_ID"] for link in sidecar}
+    if len(known) != len(keys) or len({item["Entry_Key"] for item in audit}) != len(audit):
         raise ValueError(f"repeated Entry_Key {[key for key, n in Counter(keys).items() if n > 1]}")
     aside = {row[10] for line, row in enumerate(rows)
-             if mint_id(fingerprint({}, row[10]), f"{STEM}-{line}", set()) in {link["Form_ID"] for link in sidecar}}
+             if mint_id(fingerprint({}, row[10]), f"{STEM}-{line}", set()) in named}
     if len(aside) != len(sidecar):
         raise ValueError("a line of the sidecar names no row")
     for row in rows:
@@ -168,7 +169,7 @@ def check(rows: list[list[str]], audit: list[dict], sidecar: list[dict]) -> None
         if sum(map(bool, (row[1], row[11], row[12], row[13]))) > 1:
             raise ValueError(f"a word is inherited, borrowed, made of others or a stem (which takes the link of its main form): {row}")
         others = [other for other in [row[11], row[12], *row[13].split("|")] if other.startswith(SOURCE)]
-        if row[10] in others or set(others) - set(keys):
+        if row[10] in others or set(others) - known:
             raise ValueError(f"leads to itself or to a missing word: {row}")
         if not LETTERS.fullmatch(row[2]):
             raise ValueError(f"odd letters in {row}")

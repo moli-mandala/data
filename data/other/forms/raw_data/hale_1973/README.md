@@ -54,7 +54,8 @@ half of the words, writes the Newari verbs as infinitives and has an error in ab
 nothing was taken from it.
 
 What looks like a slip of the book was kept as printed: Gurung `āhrobāq` 'count', Tamang `unppā`, Gurung
-`mik` for `mih` 'eye', Nepali `khet` for khel 'play'. The Nepali list often mixes up gh and dh, and bh and m
+`mik` for `mih` 'eye', Nepali `khet` for khel 'play'. Under 'hoe' the Tamang list has its words for 'knife',
+and under 'buffalo calf' the Magar list has its word for 'hoof'. The Nepali list often mixes up gh and dh, and bh and m
 (`argha candra` 'half moon' for ardha, `bhut` 'heart' for muṭu). "In this edition we lack the verbs of
 Kaike, Jirel, and Sherpa" (p. 1).
 
@@ -91,15 +92,30 @@ after a Tamang verb stands in the notes.
 Indo-Aryan Languages*, mostly by way of the same word in his Nepali dictionary of 1931; 320 are loans, as
 Turner marks them; 632 are phrases or are formed from other words. 168 fit nothing so far.
 
-**The other twelve.** 2,857 words are loans, nearly all from Nepali, and 513 are made of a Nepali and a
-native word. Each leads to the Nepali word in Turner's dictionary, or in this book where Turner lacks it.
-Only four of them are marked as Nepali by the book. They were found in two passes: every word was compared
-with the Nepali word under the same heading, and every word still open with all Nepali words of a similar
-meaning in Turner. Each proposal was read and decided one by one.
+**The other twelve.** 3,649 words are loans, nearly all from Nepali, and 933 are made of a Nepali and a
+native word. Each leads to the Nepali word in Turner's dictionary, or in this book where Turner lacks it. A few
+lead to Platts's Urdu dictionary or to an English word, and ten loans whose source word stands in none of these
+have only the mark. The book itself marks four words as Nepali.
 
-The share of loans differs much: about a quarter of the words in Magar and Gurung (23 and 22%), a seventh to
-a fifth in Jirel, Sunwar, Khaling, Kaike, Newari and Kham, a tenth in Tamang and Thakali, and one in
-twenty-five in Chepang and Sherpa.
+| | Words | Loans | Made with a Nepali word |
+|---|---|---|---|
+| Magar | 1,759 | 551 (31%) | 173 |
+| Gurung | 1,978 | 540 (27%) | 170 |
+| Sunwar | 1,626 | 395 (24%) | 73 |
+| Jirel | 1,050 | 238 (23%) | 49 |
+| Khaling | 1,814 | 370 (20%) | 55 |
+| Kham | 1,971 | 389 (20%) | 83 |
+| Newari | 2,024 | 396 (20%) | 116 |
+| Kaike | 850 | 163 (19%) | 15 |
+| Tamang | 1,819 | 264 (15%) | 92 |
+| Thakali | 1,806 | 208 (12%) | 59 |
+| Chepang | 1,596 | 98 (6%) | 44 |
+| Sherpa | 939 | 37 (4%) | 4 |
+
+A comparison with the Nepali word under the same heading finds fewer than two thirds of them. Every word still
+open was therefore also compared with all Nepali words of a similar meaning in Turner, with the loans that the
+other languages have under the heading, and with the endings that loan verbs take, and in the end all 14,958
+open words were read once more. Each proposal was read and decided one by one.
 
 A verb taken from Nepali shows by its ending or by a light verb after it, and such words count as borrowed
 as a whole:
@@ -115,10 +131,16 @@ as a whole:
 | Khaling | `-ey` with `mū-ne` 'do' or `'chu-ne` 'become' |
 | Newari | `-ae` with `yāta` 'do' or `jula` 'become' |
 | Chepang | `-ā.sā`, or `jāngh.sā` |
+| Jirel | `khit-` 'do' |
+
+They do so also where the language's own "not" stands before that verb, as in Magar `yāt ma-jāT-ke`
+'careless', literally 'not remembering'. Newari nouns with `-mha` 'person' count as borrowed too, such as
+`alsi-mha` 'lazy'. A Nepali word with another verb of the language, such as 'give', 'take' or 'strike', is made
+of both.
 
 Newari also has old loans from Middle Indo-Aryan that did not come through Nepali. Many have `l` for an old
 t or ṭ that stood between vowels: `gha(l)` 'jar' from ghaṭa, `ghā(l)` 'wound' from ghāta, `wā(l)` 'fence'
-from vāṭa. 28 of them are linked with Turner's entry.
+from vāṭa. 65 of them are linked with Turner's entry itself.
 
 Words that only resemble Nepali ones were left without a link: words for 'mother' and 'father', words that
 imitate a sound, and words that Nepali may have taken from its neighbours, such as Newari `jhyā(l)` 'window'
@@ -132,4 +154,5 @@ The origins were worked out by Claude Opus 5.6.
 uv run python data/other/forms/raw_data/hale_1973/import_source.py --install
 ```
 
-It needs no scan. `sample.csv` holds 65 rows, five of each language, drawn with the seed 1973.
+It needs no scan. `sample.csv` holds 65 rows, five of each language, drawn with the seed 1973. All were
+compared with the page images in January 2027 and agree with them.

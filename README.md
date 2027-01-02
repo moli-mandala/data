@@ -1963,9 +1963,8 @@ edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, 
 Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
 Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
 from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
-origins: 1,970 of the 2,138 Nepali words have one, and 3,370 words of the other languages lead to the Nepali
-word that they were borrowed from or made with. The native words of the twelve languages have no old forms
-yet.
+origins: 1,970 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
