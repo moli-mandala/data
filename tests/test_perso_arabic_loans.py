@@ -99,7 +99,7 @@ def test_representative_words():
     dil = of["sen-bengali", "dil", "sen1971bengali:donor:Pers:dil"]
     assert (dil["Kind"], dil["From"]) == ("variant", "steingass1892:p0531:e001")
     kinds = Counter(line["Kind"] for line in source.table())
-    assert kinds == {"borrowed": 30828, "variant": 2269, "component": 979, "derived": 26, "none": 224}
+    assert kinds == {"borrowed": 30827, "variant": 2269, "component": 979, "derived": 26, "none": 225}
 
 
 def test_built_tables_hold_the_links(links):

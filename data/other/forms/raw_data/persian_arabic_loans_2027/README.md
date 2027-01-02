@@ -1,6 +1,6 @@
 # Where the Persian and Arabic loanwords come from
 
-`links.tsv` leads 31,048 loanwords of 26 dictionaries and word lists to the Persian word that was borrowed, nearly
+`links.tsv` leads 31,047 loanwords of 26 dictionaries and word lists to the Persian word that was borrowed, nearly
 always one of Steingass's *Comprehensive Persian–English Dictionary* (1892). It also joins 2,324 Persian and
 Arabic words that 13 older sources had brought along as origins with the same words of Steingass's, and leads 730 of his
 Arabic words to the Arabic words of those sources.
@@ -18,7 +18,7 @@ Hindi word which Platts or McGregor calls so.
 | Source | Words | With a link | Open | Not Persian or Arabic | In Jambu's own sets |
 |---|---:|---:|---:|---:|---:|
 | Platts 1884, Urdu | 7,990 | 7,876 | 114 | – | – |
-| McGregor 1993, Hindi | 4,125 | 4,082 | 38 | – | 5 |
+| McGregor 1993, Hindi | 4,125 | 4,081 | 38 | 1 | 5 |
 | Praharaj 1931–40, Odia | 4,101 | 3,758 | 144 | 194 | 5 |
 | Raverty 1867, Pashto | 3,738 | 3,694 | 43 | – | 1 |
 | Molesworth 1857, Marathi | 3,037 | 3,010 | 24 | – | 3 |
@@ -29,7 +29,7 @@ Hindi word which Platts or McGregor calls so.
 | Candrakanta 1987, Assamese | 850 | 838 | 12 | – | – |
 | Tamil Lexicon, words from Persian or Arabic | 468 | 457 | 11 | – | – |
 | 18 shorter lists, mostly from Sindh | 1,189 | 1,150 | 36 | – | 3 |
-| together | 31,740 | 30,974 | 514 | 224 | 28 |
+| together | 31,740 | 30,973 | 514 | 225 | 28 |
 
 To these come 18 words of Praharaj's whose article names a Persian or Arabic word without calling them borrowed, and 56
 of Platts's that he takes from Sanskrit or leaves unexplained, such as *afīm* ‘opium’ and *ćilam* ‘bowl of a pipe’.
@@ -57,7 +57,7 @@ that word now leads to Steingass's.
 | Source | Words | Meaning |
 |---|---:|---|
 | `own`, or Steingass's page alone | 27,243 | the dictionary names the Persian or Arabic word itself |
-| `own;claude-opus-5-6` | 3,389 | the dictionary only calls the word Persian or Arabic, or names the foreign word in a garbled or different form. Claude Opus 5.6 worked out which word is meant |
+| `own;claude-opus-5-6` | 3,388 | the dictionary only calls the word Persian or Arabic, or names the foreign word in a garbled or different form. Claude Opus 5.6 worked out which word is meant |
 | another work with its page, then `claude-opus-5-6` | 3,468 | the source says at most “Persian”. Claude worked out the word, and the cited page has it |
 | `claude-opus-5-6` | 2 | worked out from the words alone |
 

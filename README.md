@@ -2329,7 +2329,7 @@ All words are Persian rows (`Pers`), also the 38,021 that the book marks as Arab
 are words that Arabic or Turkish took from Persian. The parts of compounds were looked up by rule and partly by
 reading (`Link_Source` `claude-opus-5-6`); about one compound in 75 may lead to a wrong word that is spelled alike.
 
-The Persian and Arabic loans of the other dictionaries lead to these words: 31,048 in 26 dictionaries and word lists, from
+The Persian and Arabic loans of the other dictionaries lead to these words: 31,047 in 26 dictionaries and word lists, from
 Platts's Urdu to the lists from Sindh, and also 2,324 Persian and Arabic words that older sources had brought along as
 origins. Each link is a line of `data/other/forms/raw_data/persian_arabic_loans_2027/links.tsv` and says who stands behind
 it. The [README](data/other/forms/raw_data/persian_arabic_loans_2027/README.md) there has the rules, and what is still open.
