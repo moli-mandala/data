@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Packed files from before January 2027, each with the hash by which Git knows its content
+# Packed files from before this rule, each with the hash by which Git knows its content
 KNOWN = ROOT / "tests/packed-files.txt"
 
 
