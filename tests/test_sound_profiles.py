@@ -79,9 +79,10 @@ CHECKED_PROFILE_FILES = {
         "20220913-kundalshahi.csv", "20220913-kvari.csv", "20220913-zadjali.csv",
         "20230403-arora.csv", "20230519-punjabi.csv", "20230524-sindhic.csv",
         "20230705-pashai.csv", "20260726-paranavitana-sigiri.csv",
-        "20260810-tulpule-old-marathi.csv", "20260813-wolf-kota.csv",
+        "20260813-wolf-kota.csv",
         ("20220913-kalkoti.csv", {"Phal"}),
     ],
+    "tulpule-old-marathi": ["20260810-tulpule-old-marathi.csv", "20270101-tulpule-old-marathi-rest.csv"],
     # The Kalkoti file carries its own source transcription plus four comparanda
     # in other languages that the build keeps on the preservation profile, so
     # each set is checked against the profile it is actually routed through.

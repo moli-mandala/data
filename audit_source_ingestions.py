@@ -1460,6 +1460,21 @@ CORE_REVIEW_FILES["20261231-molesworth-marathi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270101-tulpule-old-marathi-rest"] = {
+    "importers": [f"data/other/forms/raw_data/tulpule_1999/{name}.py" for name in (
+        "import_tulpule", "book", "records", "wording", "romanise", "origin")]
+        + ["data/other/forms/raw_data/tulpule_citations.py"],
+    "audits": [f"data/other/forms/raw_data/tulpule_1999/{name}" for name in (
+        "audit.csv.gz", "manifest.json", "corrections.csv", "headwords.csv", "nasals.csv", "remarks.csv",
+        "links.csv", "citations.csv.gz", "sample-review.csv")],
+    "tests": ["tests/test_tulpule_1999.py"],
+    "profiles": ["conversion/tulpule-old-marathi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+# One importer writes both files of this dictionary.
+CORE_REVIEW_FILES["20260810-tulpule-old-marathi"] = CORE_REVIEW_FILES["20270101-tulpule-old-marathi-rest"]
+
 CORE_REVIEW_FILES["20261231-carter-sinhala"] = {
     "importers": ["data/other/forms/raw_data/carter_sinhala_1924/import_carter.py",
                   "data/other/forms/raw_data/carter_sinhala_1924/carter_text.py",
@@ -2667,6 +2682,18 @@ UNIT_REVIEW_NOTES = {
         ),
         "transcription": "`conversion/gandhari.txt`, as for 20260805-gandhari-org",
         "representative": "CDIAL 5228 (jivha 'tongue'), 6523 (deva 'god') and 5766 (tanu 'own')",
+    },
+    "20270101-tulpule-old-marathi-rest": {
+        "exclusions": (
+            "28 of the 19,907 articles only correct a misreading of a text and have no row; the quotations and "
+            "the Marathi definitions are not in the repository"
+        ),
+        "unresolved": (
+            "1,870 articles have no link: 304 of them are learned Sanskrit words that Turner lacks, and for 190 the "
+            "origin that the book gives cannot be right or stands in no entry; no page image of the book was at hand"
+        ),
+        "transcription": "`conversion/tulpule-old-marathi.txt`, from the transliteration of the printed book",
+        "representative": "CDIAL 10502 (jūjha 'battle'), 12056 (vīrāvẽ 'bravery') and 10991 (lāṭhī 'stick')",
     },
     "20230521-rajasthani": {
         "exclusions": (

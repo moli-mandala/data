@@ -3723,19 +3723,34 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
+        "Website/API or external CLDF",
         "Etymological/comparative source"
       ],
       "audits": [
+        "data/other/forms/raw_data/tulpule_1999/audit.csv.gz",
+        "data/other/forms/raw_data/tulpule_1999/manifest.json",
+        "data/other/forms/raw_data/tulpule_1999/corrections.csv",
+        "data/other/forms/raw_data/tulpule_1999/headwords.csv",
+        "data/other/forms/raw_data/tulpule_1999/nasals.csv",
+        "data/other/forms/raw_data/tulpule_1999/remarks.csv",
+        "data/other/forms/raw_data/tulpule_1999/links.csv",
+        "data/other/forms/raw_data/tulpule_1999/citations.csv.gz",
+        "data/other/forms/raw_data/tulpule_1999/sample-review.csv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 4718,
       "compiled_rows": 4718,
-      "entry_key_count": 4718,
+      "entry_key_count": 4704,
       "id": "20260810-tulpule-old-marathi",
       "importers": [
-        "data/other/forms/raw_data/southworth_marathi.py",
-        "data/other/forms/raw_data/tulpule.py",
+        "data/other/forms/raw_data/tulpule_1999/import_tulpule.py",
+        "data/other/forms/raw_data/tulpule_1999/book.py",
+        "data/other/forms/raw_data/tulpule_1999/records.py",
+        "data/other/forms/raw_data/tulpule_1999/wording.py",
+        "data/other/forms/raw_data/tulpule_1999/romanise.py",
+        "data/other/forms/raw_data/tulpule_1999/origin.py",
         "data/other/forms/raw_data/tulpule_citations.py"
       ],
       "installed_file": "data/other/forms/20260810-tulpule-old-marathi.csv",
@@ -3746,23 +3761,21 @@
         "conversion/tulpule-old-marathi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 4718,
+      "row_count": 4704,
       "row_widths": {
-        "15": 4718
+        "16": 4704
       },
-      "source_grammar_evidence_rows": 4718,
+      "source_grammar_evidence_rows": 4703,
       "source_key_counts": {
-        "tulpule1999": 4718
+        "tulpule1999": 4704
       },
       "source_keys": [
         "tulpule1999"
       ],
       "tests": [
-        "tests/test_southworth_marathi.py",
-        "tests/test_tulpule.py",
-        "tests/test_source_checklists.py"
+        "tests/test_tulpule_1999.py"
       ],
-      "unique_entry_key_count": 4718,
+      "unique_entry_key_count": 4704,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
