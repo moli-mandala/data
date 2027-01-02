@@ -370,6 +370,10 @@ OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
 
+# Steingass's e and o are the long "unknown" vowels of older Persian (sher 'lion', roz 'day'), and á stands
+# for the long a that Arabic writes with ى (daʻwá); none of them is a stress.
+OVERRIDES["steingass-persian"] = {"e": "ē", "o": "ō", "á": "ā"}
+
 # Raverty writes æ for the vowel "partaking of the sounds of short a and e combined, but somewhat
 # shortened" (1867: xxiii), which is Pashto ə; the profile's longer rules give ʿ where it is an ع.
 OVERRIDES["raverty-pashto"] = {"æ": "ə"}
