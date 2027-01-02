@@ -124,7 +124,7 @@ such as *pannā* 'emerald' under *parṇá* 'leaf'.
   link. 11,771 rows name somebody. The links of the first import were sorted in the same way.
 - **Words of other dictionaries.** Platts's open words make families with words of other languages, and most of these
   families are sets of Jambu's own now (data PR 149). 22 belong to an older entry of Turner's. Their words in other
-  dictionaries got that link in the files of these dictionaries, with nine words *lor* 'tear' (11136): 174 rows in 44
+  dictionaries got that link in the files of these dictionaries, with eight words *lor* 'tear' (11136): 161 rows in 44
   files, each with its reason. Four links of other dictionaries were mended on the way: McGregor's *kheṛī* 'steel' hung
   on *kheṛī* 'afterbirth' and his *karkarā* 'crane' on a plant (2817), Kachchhi *pickari* 'syringe' on a verb 'to press'
   (8149) and not on its own family (j239), and Saraiki *bhūhaṛ* 'drizzle' had no origin.
