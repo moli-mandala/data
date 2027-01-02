@@ -53,10 +53,10 @@ same book ([Lexibank](https://doi.org/10.5281/zenodo.13143140), 10,933 records).
 half of the words, writes the Newari verbs as infinitives and has an error in about every fiftieth word, so
 nothing was taken from it.
 
-What looks like a slip of the book was kept as printed: Gurung `āhrobāq` 'count', Tamang `unppā`, Gurung
-`mik` for `mih` 'eye', Nepali `khet` for khel 'play'. Under 'hoe' the Tamang list has its words for 'knife',
-and under 'buffalo calf' the Magar list has its word for 'hoof'. The Nepali list often mixes up gh and dh, and bh and m
-(`argha candra` 'half moon' for ardha, `bhut` 'heart' for muṭu). "In this edition we lack the verbs of
+What looks like a slip of the book was kept as printed: Gurung `āhrobāq` 'count', Tamang `unppā`, Gurung `mik`
+for `mih` 'eye', Nepali `khet` for khel 'play'. Under 'hoe' the Tamang list has its words for 'knife', and
+under 'buffalo calf' the Magar list has its word for 'hoof'. The Nepali list often mixes up gh and dh, and bh
+and m (`argha candra` 'half moon' for ardha, `bhut` 'heart' for muṭu). "In this edition we lack the verbs of
 Kaike, Jirel, and Sherpa" (p. 1).
 
 ## Spelling
