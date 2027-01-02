@@ -112,7 +112,7 @@ the 131 villages were visited for volume 1 too and keep the dialect of that volu
 - The compiled tables in `cldf/` are left to the next release build. Only the hand-edited `dialects.csv` and
   `sources.bib` are changed.
 - The browser database was not refreshed (gate 13).
-- Five more volumes of the series have a scan (2, 4, 10, 12 and 15). They follow as sources of their own. No scan was
+- Five more volumes of the series have a scan (2, 4, 6, 12 and 15). They follow as sources of their own. No scan was
   found of volumes 5–9, 11, 13 and 14.
 
 ## Later changes
