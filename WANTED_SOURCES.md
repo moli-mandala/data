@@ -159,7 +159,7 @@ No usable copy of these was found online (checked December 2026).
 
 ## Sindhi and its neighbours
 
-For the comparison with Kholosi. Thirteen sources are in since 31 December 2026 (see [README.md](README.md)), and these
+For the comparison with Kholosi. Fourteen sources are in since 31 December 2026 (see [README.md](README.md)), and these
 are left. SLA is the Sindhi Language Authority, which has its books as free PDFs in its
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first.
@@ -171,7 +171,6 @@ Six texts that need a scan are [above](#scans-to-request).
 | 1 | The speech of Sibi (Jaghdali, Firaki) and 15 other varieties | Brohi, Dad Muhammad. 1992. *Sibī jī Bolī*. SLA. | [no. 203](https://sindhilanguagelibrary.com/books/info/203) | in progress: 1,492 words are typed, Lasi and the Jadgali of Makran among them |
 | 1 | Lari, Lasi, Thari, Kachchhi | Junejo, Abdul Jabbar. 2008. *Lāṛī aĩ Kachchhī*. SLA. | [no. 78](https://sindhilanguagelibrary.com/books/info/78) | in progress: the Lari dictionary, pp. 32–61, is in; the Lasi, Thari and Kachchhi words of the other chapters are typed |
 | 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | wanted |
-| 1 | Lari | Thalho, Mansoor. 2019. *Lāṛī Lafẓan jī Motyan Mālhā*, a dictionary. Hyderabad: Sambara. | [scan](https://archive.org/details/san_0844), [no. 220](https://sindhilanguagelibrary.com/books/info/220) | wanted |
 | 1 | Lari of Karachi | Thalho, Mansoor. 2018. *Gaḍāp jā Gul*, a dictionary of the speech of Gadap. 162 pp. | [scan](https://archive.org/details/san_0156) | wanted |
 | 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
 | 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |

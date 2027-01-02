@@ -1578,6 +1578,16 @@ CORE_REVIEW_FILES["20270101-raknai-river"] = {
     "profiles": ["conversion/raknai-river.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
 }
+CORE_REVIEW_FILES["20270101-thalho-lari"] = {
+    "importers": ["data/other/forms/raw_data/thalho_lari_2019/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/thalho_lari_2019/{file}" for file in (
+        "thalho-lari-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "thalho-lari-manifest.json",
+        "thalho-lari-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/thalho-lari.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20230306-wadiyara"] = {
     "importers": ["data/other/forms/raw_data/wadiyara.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
