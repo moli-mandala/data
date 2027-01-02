@@ -35,8 +35,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from unify_cldf import (  # noqa: E402
     ext_morpheme,
     form_number,
+    heading_text,
     is_derivation_section,
-    load_numbered_forms,
+    load_headings,
     section_kind,
     strip_accent,
 )
@@ -238,10 +239,11 @@ def load_entries():
     with open(CDIAL_CSV, newline="", encoding="utf-8") as fh:
         for i, r in enumerate(csv.reader(fh)):
             entries[r[1]].append(r + [i])  # the row index is the row's legacy id in make_cldf
-    numbered = load_numbered_forms()
+    headings = load_headings()
     annotated = {}
     for pid, rows in entries.items():
         last_num = 0
+        own_headings = headings.get(pid, {})
         out = []
         # pronoun / particle / numeral heads inflect and suffix too freely for a shape test
         head_note = next((r[6] for r in rows if r[0] == "Indo-Aryan"), "")
@@ -252,13 +254,18 @@ def load_entries():
             cog = r[8]
             info = cog.split(":", 1)[1] if ":" in cog else ""
             kind, suffix, _tag = section_kind(info)
-            if kind == "ext":
+            heading = heading_text(info)
+            if heading in own_headings:  # a text: the numbers are int
+                section = own_headings[heading]["Section"]
+                home = ("form", heading) if section else ("base",)
+                last_num = last_num if section else 0
+            elif kind == "ext":
                 home = ("ext", suffix)
             elif kind or "→" in info:  # "H →": a loan has its shape from the lending word
                 home = ("other",)
             else:
                 last_num = form_number(info, last_num)
-                own_form = last_num > 1 or numbered.get(pid, {}).get(last_num, {}).get("Section")
+                own_form = last_num > 1 or own_headings.get(last_num, {}).get("Section")
                 if is_derivation_section(info):
                     # Generic derivatives are no unextended base witnesses or candidates for
                     # surface-shape inference.

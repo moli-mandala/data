@@ -25,6 +25,7 @@ runs against the final persistent-ID graph.
 """
 
 import csv
+import html
 import os
 import re
 import sys
@@ -171,22 +172,33 @@ def load_section_headwords(path=SECTION_HEADWORDS):
         return {(row["Entry"], row["Suffix"]): row for row in csv.DictReader(fh)}
 
 
-NUMBERED_FORMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/cdial/numbered-forms.csv")
+HEADINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/cdial/headings.csv")
 
 
-def load_numbered_forms(path=NUMBERED_FORMS):
-    """What Turner's numbers mean in entries whose first line does not list their forms in that order → {entry: {number: row}}.
+def heading_text(info: str) -> str:
+    """The heading of a group of words in Turner's text without its markup."""
+    return html.unescape(re.sub(r"<[^>]+>", "", info)).strip()
 
-    Many forms stand only in the Addenda or at the head of their words (``2. *likhyatē 'is written': H. likhnā``).
-    ``Section`` is the address that the number leads to. A row with a ``Form`` makes that entry, one without leads to an
-    entry that exists, and without a ``Section`` the number tells meanings apart and the words stay with the headword.
-    Where he only describes a form (``2. With -kk-``), ``Printed`` is empty and ``By`` names who wrote it out.
+
+def load_headings(path=HEADINGS):
+    """Where the words below a heading of Turner's belong, if the build cannot tell by itself → {entry: {heading: row}}.
+
+    A heading is a number (an int here) or a text. A number has a row where the first line of the entry does not list
+    its form in that order: many stand only in the Addenda or at the head of their words (``2. *likhyatē 'is written':
+    H. likhnā``). A text has one where it names the form that the words come from (``replaced in MIA. by *nikka-``), or
+    where it speaks of the whole entry although it follows a number (``Other aberrant forms``).
+
+    ``Section`` is the address that the words go to. A row with a ``Form`` makes that entry, one without leads to an
+    entry that exists. Without a ``Section`` the number tells meanings apart, or the text belongs to the whole entry,
+    and the words stay with the headword. Where Turner only describes a form (``2. With -kk-``), ``Printed`` is empty
+    and ``By`` names who wrote it out. The headings of an addendum stand with the entry that it adds to.
     """
-    numbers = {}
+    headings = {}
     with open(path, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
-            numbers.setdefault(row["Entry"], {})[int(row["Number"])] = row
-    return numbers
+            heading = row["Heading"]
+            headings.setdefault(row["Entry"], {})[int(heading) if heading.isdigit() else heading] = row
+    return headings
 
 
 def load_language_clades(path="cldf/languages.csv"):
@@ -558,6 +570,11 @@ def _ref_form(m) -> str | None:
         return None
     w = (m.group(1) or m.group(2) or "").strip().rstrip("-").strip()
     return nfc(w) or None
+
+
+def spelled_as_here(form: str) -> str:
+    """A form of Turner's in the letters of the tables: bh → bʰ, ṅ → ŋ, r̥ → r̩."""
+    return re.sub("(?<=[kgcjṭḍtdpb])h", "ʰ", nfc(form)).replace("ṅ", "ŋ").replace("r\u0325", "r\u0329")
 
 
 def sound_variant(info: str, base_bare: str):
@@ -934,9 +951,17 @@ def main():
     n_ext_inferred = n_ext_inferred_nodes = 0
     inferred_ext = load_inferred_extensions()
     section_headwords = load_section_headwords()
-    numbered_forms = load_numbered_forms()
-    sections = {}  # entry -> {Turner's number: address of the form}, which the Addenda to the entry use as well
+    headings = load_headings()
+    named = {heading for rows in headings.values() for heading in rows if isinstance(heading, str)}
+    as_printed = {}  # (entry, heading of that table) -> the heading with its markup
+    for row in forms:
+        info = (row.get("Cognateset") or "").partition(":")[2]
+        if info and heading_text(info) in named:
+            pid = strip_marker(row["Parameter_ID"])
+            as_printed.setdefault((merges.get(pid, pid), heading_text(info)), info)
+    sections = {}  # entry -> {Turner's number or heading: address of the form}, which the Addenda to the entry use as well
     section_forms = {}  # entry -> the spellings of those forms
+    described = {}  # address of a form in headings.csv -> 'sound-variant' or 'replaced', a tag that its words have too
     reflex_rows = []
     ext_entry_rows = []  # synthetic extension/caus/morphemic-derivative + shared morpheme entries
     morpheme_id = {}  # suffix -> shared morpheme entry id (one `-kk-`/`-áya-`/… entry, reused)
@@ -969,11 +994,11 @@ def main():
         variant_tag = {}  # info -> the tag for its generated entry ('sound-variant' | 'replaced')
         if cdial:
             num = 2
-            numbers = numbered_forms.get(pid, {})
-            reserved = {row["Section"] for row in numbers.values() if row["Form"]}
+            own_headings = headings.get(pid, {})
+            reserved = {row["Section"] for row in own_headings.values() if row["Form"]}
 
             def next_address():
-                """The next `<etymon>-<n>` of this entry; those of numbered-forms.csv are passed over."""
+                """The next `<etymon>-<n>` of this entry; those of headings.csv are passed over."""
                 nonlocal num
                 while f"{pid}-{num}" in reserved:
                     num += 1
@@ -1086,7 +1111,7 @@ def main():
                 cg = r.get("Cognateset") or ""
                 info = cg.split(":", 1)[1] if ":" in cg else ""
                 kind, suffix, tag = section_kind(info)
-                if kind:
+                if kind and heading_text(info) not in own_headings:
                     requests.append((kind, suffix, tag, info, False))
             for kind, suffix, tag, info, inferred in requests:
                 promote(kind, suffix, tag, info, inferred)
@@ -1098,7 +1123,7 @@ def main():
             for r in group:
                 cg = r.get("Cognateset") or ""
                 info = cg.split(":", 1)[1] if ":" in cg else ""
-                if info in variant_by_info or not info:
+                if info in variant_by_info or not info or heading_text(info) in own_headings:
                     continue
                 v = sound_variant(info, strip_accent(base_form).lstrip("*"))
                 rep = None if v else _ref_form(_REPLACED_BY.match(info))
@@ -1110,7 +1135,7 @@ def main():
                     word, label = v
                     tag, etym = "sound-variant", f"{label} of {blink}"
                 else:
-                    word = rep if rep.startswith("*") else "*" + rep
+                    word = spelled_as_here(rep if rep.startswith("*") else "*" + rep)
                     tag, etym = "replaced", f"replaced {blink}"
                 ext_entry_rows.append([
                     new_id, "Indo-Aryan", word, base_row[3] if base_row else "",
@@ -1122,22 +1147,31 @@ def main():
                 else:
                     n_replaced += 1
 
-            # the numbers that the first line of the entry does not settle; one group holds Turner's own words
-            for number, row in numbers.items() if pid_key == pid else ():
-                address = row["Section"]
-                if address and (address in all_ids) == bool(row["Form"]):
-                    state = "stands for another form" if row["Form"] else "does not exist"
-                    raise ValueError(f"{os.path.basename(NUMBERED_FORMS)}: {address} {state}")
-                section_by_num[number] = address or pid
+            # the headings that the first line of the entry does not settle; one group holds Turner's own words
+            for heading, row in own_headings.items() if pid_key == pid else ():
+                address, where = row["Section"], f"{os.path.basename(HEADINGS)}: {pid} {heading}"
+                if address and (address in all_ids or address in params_by_id) == bool(row["Form"]):
+                    raise ValueError(f"{where}: {address} {'stands for another form' if row['Form'] else 'does not exist'}")
+                if isinstance(heading, str) and (pid, heading) not in as_printed:
+                    raise ValueError(f"{where}: no words stand below this heading")
+                section_by_num[heading] = address or pid
                 if row["Form"]:
                     all_ids.add(address)
                     spelled.add(strip_accent(row["Form"]).strip("*-"))
                     section_edges.append((address, pid))
                     n_section += 1
-                    source = "CDIAL" if row["Printed"] else f"CDIAL;{row['By']}"
+                    for tag in {"sound-variant", "replaced"} & set(row["Tags"].split()):
+                        described[address] = tag
+                    etymology = ""
+                    if isinstance(heading, str):
+                        etymology = f"CDIAL section: {as_printed[pid, heading]}"
+                        if "replaced" in row["Tags"].split():
+                            etymology = f"replaced {blink}; {etymology}"
                     reflex_rows.append([
-                        address, parent["Language_ID"], row["Form"], row["Gloss"], "", "", row["Printed"], "",
-                        row["Description"], row["Tags"], source, "", "", "", "", "", "",
+                        address, parent["Language_ID"], row["Form"],
+                        row["Gloss"] or (base_row[3] if base_row and isinstance(heading, str) else ""),
+                        "", "", row["Printed"], "", row["Description"], row["Tags"],
+                        "CDIAL" if row["Printed"] else f"CDIAL;{row['By']}", "", etymology, "", "", "", "",
                     ])
 
             # last, so every id above keeps its meaning: nodes for shape-inferred extensions
@@ -1266,7 +1300,12 @@ def main():
                     info = cog.split(":", 1)[1].strip() if ":" in cog else ""
                     _k, sfx, _tag = section_kind(info)
                     raw_info = cog.split(":", 1)[1] if ":" in cog else ""
-                    if sfx and sfx in ext_by_morph:
+                    if (heading := heading_text(info)) in section_by_num:  # a text: the numbers are int
+                        mk = origin[0] if origin and origin[0] in ">~" else ""
+                        origin = mk + section_by_num[heading]
+                        if section_by_num[heading] == merges.get(pid, pid):
+                            last_num = 0  # it speaks of the whole entry, and so do the groups after it
+                    elif sfx and sfx in ext_by_morph:
                         mk = origin[0] if origin and origin[0] in ">~" else ""
                         origin = mk + ext_by_morph[sfx]  # home to the promoted morpheme-bearing entry
                         rtags = [t for t in (r.get("Tags", "") or "").split() if t]
@@ -1298,6 +1337,10 @@ def main():
                                         rtags.append(t)
                                 r["Tags"] = " ".join(rtags)
                                 n_ext_inferred += 1
+
+            home = strip_marker(origin) if relation == "reflex" else ""
+            if home in described and described[home] not in r["Tags"].split():
+                r["Tags"] = f"{r['Tags']} {described[home]}".strip()
 
             # Preserve a generic derivative heading on every affected row, including rows whose
             # legacy Variant_Of encoding bypassed the ordinary reflex branch above.
