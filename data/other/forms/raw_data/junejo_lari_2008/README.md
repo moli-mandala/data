@@ -34,7 +34,7 @@ What the book says about the sounds: Lasi has ɓ for v (*ɓeṭʰo* ‘sat’), 
 
 The profile is `sindhi-books`, shared by the five books. It writes ᶑ for *ɗ*, because ڏ is retroflex, and c, cʰ, ś, ź for *č, čʰ, š, ž*.
 
-The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan.
+The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. `loans.csv` holds the loans whose source word is a row of some source, mostly of Steingass's Persian dictionary, with the key of that row.
 
 ```sh
 make ingest SOURCE=20270101-junejo-lari
