@@ -1833,8 +1833,8 @@ share `sindhi_books_2027/sindhi_books.py`.
 | `junejo_lari_2008` | Junejo 2008, *Lāṛī aĩ Kachchhī* | Kachchhi, Sindhi (Lari, Utradi, Vicholi), Lasi, Dhatki | 314 |
 
 The books give no origins. `links.csv` in each package holds those assigned here, each with the word of Turner's
-*Comparative Dictionary* that shows it: 3,386 words are inherited, 757 are loans, mostly from Arabic, Persian and Balochi,
-and 1,784 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it.
+*Comparative Dictionary* that shows it: 3,422 words are inherited, 764 are loans, mostly from Arabic, Persian and Balochi,
+and 1,741 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it.
 A correction belongs in `links.csv`, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
 forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
 
