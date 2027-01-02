@@ -7,6 +7,11 @@ Rule files: `sound_changes/rules/OIA-{PNur,Kt,Kam,Wg,Ash,Pr,Gmb}.sc`. Scratch to
 trials, `chron.py` order swaps, `oracle.py` neutralisation oracle, `loans.py` stratum
 diagnostics, `bysrc.py` per-source scores; `chronology.txt`, `oracle.txt`, `loans.txt` outputs).
 
+**Since 2027-01-01** only loans stand under Turner's entries in Jambu, and inherited Nuristani words under
+Proto-Indo-Iranian forms (`nuristani_origins.py`). The scores and examples below come from the tables before
+that, in which every Nuristani word had his headword as its ancestor. `extract.py` finds no Nuristani pairs for
+the parent `Indo-Aryan` any more.
+
 **Framing.** Nuristani is not descended from OIA. It is a third branch of Indo-Iranian. The
 files are *correspondence* chains read from the OIA side. Shared "changes" such as intervocalic
 loss are tagged with the ordinary CATALOG tags when the correspondence looks like the same
