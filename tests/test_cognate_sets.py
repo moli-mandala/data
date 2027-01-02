@@ -27,6 +27,7 @@ TABLE = [{"ID": word, "Language_ID": language, "Form": original, "Original": ori
          for word, (language, original) in WORDS.items()] + [
     {"ID": "f_e", "Language_ID": "Indo-Aryan", "Form": "lahaṁgā", "Status": "entry"},  # a set that Jambu had before
     {"ID": "f_h", "Language_ID": "H", "Form": "lahaṅgā"}]
+OLD = PARROT | {"Form": "*pōppaṭṭa", "Stage": "MIA"}  # with a reconstructed ancestor
 LINKS = [{"Child_ID": "f_m", "Parent_ID": "j1", "Kind": "reflex", "Rank": "1"},
          {"Child_ID": "f_g", "Parent_ID": "f_base", "Kind": "variant", "Rank": "1"},
          {"Child_ID": "f_k", "Parent_ID": "7748", "Kind": "reflex", "Rank": "2"},
@@ -42,6 +43,10 @@ def write_forms(rows):
     write(C.ROOT / "cldf/forms.csv", ["ID", "Language_ID", "Form", "Original", "Status"], rows)
 
 
+def write_links(rows):
+    write(C.ROOT / "cldf/edges.csv", ["Child_ID", "Parent_ID", "Kind", "Rank"], rows)
+
+
 @pytest.fixture
 def folder(tmp_path, monkeypatch):
     """A folder with one sound batch, and a function that writes another one over it."""
@@ -50,11 +55,11 @@ def folder(tmp_path, monkeypatch):
         write(tmp_path / f"{name}-words.csv", links.FIELDS, words)
 
     (tmp_path / "cldf").mkdir()
-    write(tmp_path / "cldf/edges.csv", ["Child_ID", "Parent_ID", "Kind", "Rank"], LINKS)
     (tmp_path / "cldf/sources.bib").write_text("@misc{claude-opus-5-6,\n}\n", encoding="utf-8")
     monkeypatch.setattr(C, "ROOT", tmp_path)
     monkeypatch.setattr(C, "FOLDER", tmp_path)
     write_forms(TABLE)
+    write_links(LINKS)
     monkeypatch.setattr(links, "assignment_files", C.word_files)
     batch()
     return batch
@@ -68,24 +73,44 @@ def test_a_sound_batch(folder):
     assert C.problems() == []
 
 
-@pytest.mark.parametrize("change, tag, name", [
-    ({}, "not-reconstructed", "popaṭ"),
-    ({"Form": "*poppaṭṭa"}, "not-reconstructed", "popaṭ"),
-    ({"Form": "*poppaṭṭa", "Decision": "rejected"}, "not-reconstructed", "popaṭ"),
-    ({"Form": "*poppaṭṭa", "Decision": "accepted"}, "jambu-reconstruction", "*poppaṭṭa"),
-    ({"Word": "khaṭṭana", "Word_Language": "Sk"}, "", "khaṭṭana"),
+@pytest.mark.parametrize("row, name, tag, begins", [
+    (PARROT, "popaṭ", "not-reconstructed", "The same"),
+    (OLD, "*pōppaṭṭa", "jambu-reconstruction", "Reconstructed for Middle Indo-Aryan with Jambu's sound laws. The same"),
+    (OLD | {"Stage": "OIA"}, "*pōppaṭṭa", "jambu-reconstruction", "Reconstructed for Old Indo-Aryan with"),
+    (OLD | {"Decision": "accepted"}, "*pōppaṭṭa", "jambu-reconstruction", "Reconstructed"),
+    (OLD | {"Decision": "rejected"}, "popaṭ", "not-reconstructed", "The same"),
+    (PARROT | {"Word": "khaṭṭana", "Word_Language": "Sk"}, "khaṭṭana", "not-reconstructed", "The same"),
+    (PARROT | {"Word": "khaṭṭana", "Word_Language": "Sk", "Form": "khaṭṭana", "Stage": "OIA"}, "khaṭṭana", "",
+     "Attested in Sanskrit. The same"),
+    (PARROT | {"Language_ID": "PDr", "Form": "*pōpaṭ"}, "*pōpaṭ", "jambu-reconstruction", "The same"),
 ])
-def test_a_word_heads_a_set_until_an_old_form_is_accepted(folder, change, tag, name):
-    folder([PARROT | change])
+def test_the_ancestor_heads_the_set_and_its_page_names_the_stage(folder, row, name, tag, begins):
+    folder([row])
     assert [(entry["Name"], entry["Tags"]) for entry in C.entries()] == [(name, tag)]
+    [(number, _, kind, markup, text, source)] = C.texts()
+    assert (number, kind, markup, source) == ("j1", "etymology", "markdown", "claude-opus-5-6")
+    assert text.startswith(begins) and text.endswith("The same word in three languages.")
 
 
-def test_the_page_shows_the_reason_and_an_old_form_that_awaits_a_decision(folder):
-    folder([PARROT | {"ID": "j10", "Form": "*poppaṭṭa", "Decision": "rejected"}, PARROT | {"ID": "j2", "Form": "*poppaṭṭa"}])
-    assert C.texts() == [
-        ["j2", 0, "etymology", "markdown", "Proposed old form: *\\*poppaṭṭa*. The same word in three languages.", "claude-opus-5-6"],
-        ["j10", 0, "etymology", "markdown", "The same word in three languages.", "claude-opus-5-6"],
-    ]
+def test_the_sets_stand_in_the_order_of_their_numbers(folder):
+    folder([PARROT | {"ID": "j10"}, PARROT | {"ID": "j2"}])
+    assert [entry["ID"] for entry in C.entries()] == [text[0] for text in C.texts()] == ["j2", "j10"]
+
+
+@pytest.mark.parametrize("row", [
+    {"Word": "pōpaṭu", "Word_Language": "Pk", "Form": "pōpaṭu", "Stage": "MIA"},
+    {"Word": "śúka", "Word_Language": "Sk", "Form": "śúka", "Stage": "OIA"},
+    {"Form": "*jaṭā́ŋgʰr̩ḣ", "Stage": "OIA"},
+])
+def test_an_ancestor_is_attested_or_has_a_star(folder, row):
+    write_forms([row | {"Language_ID": "Pk"} if row["ID"] == "f_k" else row for row in TABLE])
+    folder([PARROT | row], [link("f_m"), link("f_g"), link("f_k", Notes="Pk pōpaṭu")])
+    assert C.problems() == []
+
+
+def test_a_source_may_correct_an_accent_of_a_word(folder):
+    folder(words=[link("f_m"), link("f_g"), link("f_k", Notes="K popaṭu")])
+    assert C.problems() == []
 
 
 @pytest.mark.parametrize("found, sets, words", [
@@ -94,13 +119,21 @@ def test_the_page_shows_the_reason_and_an_old_form_that_awaits_a_decision(folder
     ("Language_ID is neither", [PARROT | {"Language_ID": "M"}], None),
     ("is empty", [PARROT | {"Reason": ""}], None),
     ("has no partner", [PARROT | {"Reason": "From *\\*poppaṭṭa."}], None),
-    ("no star", [PARROT | {"Form": "poppaṭṭa"}], None),
-    ("no such decision", [PARROT | {"Form": "*poppaṭṭa", "Decision": "yes"}], None),
-    ("a decision without an old form", [PARROT | {"Decision": "accepted"}], None),
+    ("without a star is no attested word", [OLD | {"Form": "pōppaṭṭa"}], None),
+    ("without a star is no attested word", [OLD | {"Form": "popaṭ"}], None),
+    ("without a star is no attested word",
+     [PARROT | {"Word": "khaṭṭana", "Word_Language": "Sk", "Form": "khaṭṭana", "Stage": "MIA"}], None),
+    ("Stage is OIA or MIA", [OLD | {"Stage": ""}], None),
+    ("Stage is OIA or MIA", [OLD | {"Stage": "NIA"}], None),
+    ("Stage is OIA or MIA", [PARROT | {"Stage": "MIA"}], None),
+    ("Stage is OIA or MIA", [OLD | {"Language_ID": "PDr"}], None),
+    ("letters that Jambu does not use", [OLD | {"Form": "*ḍhaṅga"}], None),
+    ("no such decision", [OLD | {"Decision": "yes"}], None),
+    ("a decision without a Form", [PARROT | {"Decision": "accepted"}], None),
     ("j1: not in cldf/sources.bib", [PARROT | {"Source": "claude-opus-0"}], None),
     ("merged into a set that is merged itself",
      [PARROT, PARROT | {"ID": "j2", "Merged_Into": "j3"}, PARROT | {"ID": "j3", "Merged_Into": "j1"}], None),
-    ("heads the set and is none of its words", [PARROT | {"Word_Language": "H"}], None),
+    ("is none of the words of the set", [PARROT | {"Word_Language": "H"}], None),
     ("f_k names no set", None, [link("f_m"), link("f_g"), link("f_k", Etymon_ID="j2")]),
     ("f_k names no set", None, [link("f_m"), link("f_g"), link("f_k", Etymon_ID="f_h")]),
     ("f_k names no set", None, [link("f_m"), link("f_g"), link("f_k", Etymon_ID="7748")]),
@@ -116,7 +149,17 @@ def test_the_check_finds_every_mistake(folder, found, sets, words):
 
 def test_the_build_takes_the_head_as_it_is_so_it_needs_the_spelling_of_jambu(folder):
     write_forms([{**row, "Form": row["Form"].replace("ṭ", "t")} for row in TABLE])
-    assert C.problems() == ["j1: M popaṭ heads the set and is none of its words"]
+    assert C.problems() == ["j1: M popaṭ is none of the words of the set"]
+
+
+def test_a_spelling_variant_of_a_word_may_head_the_set(folder):
+    folder([PARROT | {"Word": "pōppaṭṭu", "Word_Language": "K"}])
+    write_forms([*TABLE, {"ID": "f_v", "Language_ID": "K", "Form": "pōppaṭṭu"}])
+    variant = {"Child_ID": "f_v", "Kind": "variant", "Rank": "1"}
+    write_links([*LINKS, variant | {"Parent_ID": "f_else"}])
+    assert C.problems() == ["j1: K pōppaṭṭu is none of the words of the set"]
+    write_links([*LINKS, variant | {"Parent_ID": "f_k"}])
+    assert C.problems() == []
 
 
 def test_a_word_joins_a_set_that_jambu_had_before(folder):

@@ -19,20 +19,27 @@ from __future__ import annotations
 import csv
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FOLDER = ROOT / "data/cognate-sets"
 WORDS = "-words.csv"
-FIELDS = ["ID", "Language_ID", "Word", "Word_Language", "Form", "Decision", "Gloss", "Source", "Reason", "Merged_Into"]
+FIELDS = ["ID", "Language_ID", "Word", "Word_Language", "Form", "Stage", "Decision", "Gloss", "Source", "Reason",
+          "Merged_Into"]
 NUMBER = re.compile(r"j[1-9]\d*")
 STAR = re.compile(r"(?<!\\)\*")
 DECISIONS = {"", "accepted", "rejected"}
 LANGUAGES = {"Indo-Aryan", "PDr"}
+STAGES = {"OIA": "Old Indo-Aryan", "MIA": "Middle Indo-Aryan"}
+# Languages whose words can be the ancestor of a set as they are: the name and the stage.
+OLD_LANGUAGES = {"Sk": ("Sanskrit", "OIA"), "Pa": ("Pali", "MIA"), "Pk": ("Prakrit", "MIA")}
 SANSKRIT = "Sk"
+# The letters of an Indo-Aryan ancestor, as in the headwords from Turner: ŋ, ḣ and r̩ are Jambu's ṅ, ḥ and r̥.
+ANCESTOR = re.compile("[*]?(?:[aāiīuūēōïüáíúḗṓ]\u0301?|[rŕ]̩̄?|l̩|[kgcjṭḍtdpb]ʰ?|[ŋñṇnmyrlḷvśṣshḣṁ])+")
 # Tags of the headword. The app and the sound laws take every other head for an old form.
-OLD_FORM = "jambu-reconstruction"
+RECONSTRUCTION = "jambu-reconstruction"
 CITED_WORD = "not-reconstructed"
 
 
@@ -60,17 +67,21 @@ def live() -> list[dict]:
     return [row for row in sets() if not row["Merged_Into"]]
 
 
+def has_ancestor(row: dict) -> bool:
+    return bool(row["Form"]) and row["Decision"] != "rejected"
+
+
+def head(row: dict) -> tuple[str, str]:
+    """The headword of a set, and the tag that says what kind of word it is."""
+    if has_ancestor(row):
+        return row["Form"], RECONSTRUCTION if row["Form"].startswith("*") else ""
+    return row["Word"], CITED_WORD
+
+
 def entries() -> list[dict]:
-    """The sets as rows of cldf/parameters.csv, with the tag that says what kind of word the head is."""
-    rows = []
-    for row in live():
-        old = row["Decision"] == "accepted"
-        rows.append({
-            "ID": row["ID"], "Name": row["Form"] if old else row["Word"], "Language_ID": row["Language_ID"],
-            "Description": row["Gloss"], "Source": row["Source"],
-            "Tags": OLD_FORM if old else "" if row["Word_Language"] == SANSKRIT else CITED_WORD,
-        })
-    return rows
+    """The sets as rows of cldf/parameters.csv."""
+    return [{"ID": row["ID"], "Name": head(row)[0], "Language_ID": row["Language_ID"],
+             "Description": row["Gloss"], "Source": row["Source"], "Tags": head(row)[1]} for row in live()]
 
 
 def texts() -> list[list]:
@@ -79,8 +90,12 @@ def texts() -> list[list]:
 
 
 def reason(row: dict) -> str:
-    proposal = f"Proposed old form: *\\{row['Form']}*. " if row["Form"] and not row["Decision"] else ""
-    return proposal + row["Reason"]
+    """The reason for the set, which begins with the stage of its ancestor."""
+    if not has_ancestor(row) or not row["Stage"]:
+        return row["Reason"]
+    if row["Form"].startswith("*"):
+        return f"Reconstructed for {STAGES[row['Stage']]} with Jambu's sound laws. {row['Reason']}"
+    return f"Attested in {OLD_LANGUAGES[row['Word_Language']][0]}. {row['Reason']}"
 
 
 # ------------------------------------------------------------------------------------- the check
@@ -91,6 +106,27 @@ def table(name: str, ids: set[str]) -> list[dict]:
     with (ROOT / "cldf" / name).open(encoding="utf-8", newline="") as handle:
         fields = next(csv.reader(handle))
         return [dict(zip(fields, next(csv.reader([line])))) for line in handle if line.partition(",")[0] in ids]
+
+
+def spellings(words: set[str]) -> dict[str, list[dict]]:
+    """The spelling variants of these words. They hang on their word, and not on the set."""
+    with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:
+        links = (line.split(",", 3)[:3] for line in handle)
+        word_of = {child: word for child, word, kind in links if kind == "variant" and word in words}
+    found = defaultdict(list)
+    for variant in table("forms.csv", set(word_of)):
+        found[word_of[variant["ID"]]].append(variant)
+    return found
+
+
+def leads(row: dict, words: list[dict]) -> bool:
+    """Is the word that the row of a set names among these?"""
+    return any((word["Language_ID"], word["Form"]) == (row["Word_Language"], row["Word"]) for word in words)
+
+
+def plain(text: str) -> str:
+    """Without accents and other marks. A source may correct those, and a note still names its word."""
+    return "".join(letter for letter in unicodedata.normalize("NFD", text) if not unicodedata.combining(letter))
 
 
 def replaced() -> list[str]:
@@ -128,14 +164,22 @@ def problems() -> list[str]:
     numbers = Counter(row["ID"] for row in rows)
     found += [f"{number}: given {count} times" for number, count in numbers.items() if count > 1]
     for row in rows:
+        starred = row["Form"].startswith("*")
+        attested = OLD_LANGUAGES.get(row["Word_Language"], ("", ""))[1]
+        indo_aryan = row["Language_ID"] == "Indo-Aryan"
         checks = {
             "no number like j12": not NUMBER.fullmatch(row["ID"]),
             "Language_ID is neither Indo-Aryan nor PDr": row["Language_ID"] not in LANGUAGES,
             "Word, Word_Language, Gloss, Source or Reason is empty":
                 not all(row[column] for column in ("Word", "Word_Language", "Gloss", "Source", "Reason")),
-            "the old form has no star": bool(row["Form"]) and not row["Form"].startswith("*"),
+            "Form without a star is no attested word, as Word and Word_Language name it":
+                bool(row["Form"]) and not starred and not (row["Form"] == row["Word"] and row["Stage"] == attested),
+            "Stage is OIA or MIA exactly where an Indo-Aryan set has a Form":
+                row["Stage"] not in (STAGES if row["Form"] and indo_aryan else {""}),
+            f"letters that Jambu does not use: {row['Form']}": indo_aryan and bool(row["Form"])
+                and not ANCESTOR.fullmatch(unicodedata.normalize("NFC", row["Form"])),
             f"no such decision: {row['Decision']}": row["Decision"] not in DECISIONS,
-            "a decision without an old form": bool(row["Decision"]) and not row["Form"],
+            "a decision without a Form": bool(row["Decision"]) and not row["Form"],
             f"not in cldf/sources.bib: {unknown(row['Source'])}": bool(unknown(row["Source"])),
             "a star * of the markdown in Reason has no partner": bool(len(STAR.findall(row["Reason"])) % 2),
             "merged into a set that is merged itself": row["Merged_Into"] in merged(),
@@ -157,7 +201,7 @@ def problems() -> list[str]:
             found.append(f"{name} is no word of the tables")
             continue
         label = f"{word['Language_ID']} {word['Original'] or word['Form']}"
-        if not (link["Notes"] + " ").startswith(label + " "):
+        if not plain(link["Notes"] + " ").startswith(plain(label) + " "):
             found.append(f"{name} is {label}, and the note says {link['Notes']!r}")
         if unknown(link["Source"]) or not link["Source"]:
             found.append(f"{name}: not in cldf/sources.bib: {link['Source']!r}")
@@ -171,16 +215,14 @@ def problems() -> list[str]:
     found += [f"{word}: {count} links of rank 1, and only the last one would count"
               for word, count in origins.items() if count > 1]
 
-    for row in rows:
-        if row["Merged_Into"]:
-            continue
+    for row in live():
         languages = {word["Language_ID"] for word in members[row["ID"]]}
         if len(languages) < 2:
             found.append(f"{row['ID']}: words of {len(languages)} language(s)")
-        if row["Word_Language"] != SANSKRIT and not any(
-                (word["Language_ID"], word["Form"]) == (row["Word_Language"], row["Word"])
-                for word in members[row["ID"]]):
-            found.append(f"{row['ID']}: {row['Word_Language']} {row['Word']} heads the set and is none of its words")
+    strangers = [row for row in live() if row["Word_Language"] != SANSKRIT and not leads(row, members[row["ID"]])]
+    variants = spellings({word["ID"] for row in strangers for word in members[row["ID"]]}) if strangers else {}
+    found += [f"{row['ID']}: {row['Word_Language']} {row['Word']} is none of the words of the set" for row in strangers
+              if not any(leads(row, variants.get(word["ID"], [])) for word in members[row["ID"]])]
     return found
 
 
