@@ -195,7 +195,8 @@ def rows_of(rows: Rows) -> dict[Entry, list[Row]]:
 def write_audit(path: Path, rows: Rows) -> None:
     made = rows_of(rows)
     text = "".join(json.dumps(record(rows, entry, made[entry]), ensure_ascii=False) + "\n" for entry in rows.dictionary.entries)
-    with path.open("wb") as handle, gzip.GzipFile("", "wb", 9, handle, mtime=0) as packed:
+    # Not compressed: of such a file Git stores only what has changed.
+    with path.open("wb") as handle, gzip.GzipFile("", "wb", 0, handle, mtime=0) as packed:
         packed.write(text.encode("utf-8"))
 
 
