@@ -2510,6 +2510,29 @@ Rebuild with `make ingest SOURCE=20261231-mcgregor-hindi` (needs DSAL's saved pa
 [source package](data/other/forms/raw_data/mcgregor_hindi_1993/README.md) and the
 [review](source_checklists/20261231-mcgregor-hindi-review.md).
 
+## Macdonell's Sanskrit dictionary (2 January 2027)
+
+`data/other/forms/20270102-macdonell-sanskrit.csv` has the whole of A. A. Macdonell's *A Sanskrit-English Dictionary* (1893):
+60,824 rows from 20,752 articles, 7,475 of them verbs with their combinations, causatives and participles. Turner's dictionary
+has the Sanskrit words that live on in the modern languages; this one adds the learned words, compounds and formed words that
+they have borrowed. The text is the digital edition of the Cologne Digital Sanskrit Dictionaries (CC BY-NC-SA 3.0), compared word
+by word with the independent one of the Digital South Asia Library (used with permission via the SARVA project); 6,193 places are
+corrected in a table beside the importer. `Gloss` has the meanings with abbreviations, dashes and "id." written out, `Native` the
+Nāgarī that the book prints, `Etymology` its division of the word. 459 idioms are entry texts.
+
+58,892 rows have a link. 8,416 are words that Turner has and stand in his entries; 26,716 are formed from another word of the
+book and 22,988 are compounds of two or more, so that one can go from *himālaya* to *himá* and *ālaya*; 591 are other forms of a
+word, and 181 are roots that Turner only names. The column `Link_Source` says whether the book itself, Turner, Monier-Williams or
+only Claude Opus 5.6 stands behind a link. 1,352 words have a date from the Vedic text that the book names.
+
+To give a loan its source, name the key of the row, `macdonell:himālaya-1`, in `Borrowed_From_Key`. The key is the book's spelling
+without accents; the number counts the words of that spelling in the order of the book and is there also when there is only one.
+
+The importer needs Cologne's archive `mdtxt.zip` (`MACDONELL_ZIP`), which is not redistributed. Rebuild with
+`make ingest SOURCE=20270102-macdonell-sanskrit`. See the
+[source package](data/other/forms/raw_data/macdonell_sanskrit_1893/README.md) and the
+[review](source_checklists/20270102-macdonell-sanskrit-review.md).
+
 ## The Pali Text Society's Pali–English Dictionary (31 December 2026)
 
 `data/other/forms/20261231-pts-pali.csv` has the whole of T. W. Rhys Davids and William Stede's *Pali Text Society's
