@@ -97,6 +97,10 @@ Then, in `../jambu-static`: `npm run db:transform` reads `../data/cldf` directly
 either: these chains of rules for 151 lects, and the scripts there that align words with their ancestors sound by
 sound, are research and run by hand. Until January 2027 two steps of `make all` wrote their output to `cldf/`.
 
+`etymology_scorer/` proposes origins for words that have none, with a probability, and changes no file of the
+database: `uv run --group scorer python -m etymology_scorer score words.csv answers.csv`. Claude uses it for the words
+of new dictionaries. `etymology_scorer/README.md` says how it works, how often it is right, and what it cannot see.
+
 ## Importers, scratch, and research passes
 
 - Regenerate a source CSV with `make ingest SOURCE=<stem>`; `make sources` lists the sources whose

@@ -90,10 +90,11 @@ it. `attestations.py` writes both files. The dates and the dictionaries' abbrevi
 Run the complete data build with `make all`. It executes `make_cldf.py`, `link_refs.py`,
 `unify_cldf.py`, `assign_form_ids.py`, `attestations.py`, `concepts.py`, `make_refs.py` and some smaller steps.
 
-Two folders are not part of this build. [`sound_laws/`](sound_laws/README.md) holds ordered sound laws without
+Three folders are not part of this build. [`sound_laws/`](sound_laws/README.md) holds ordered sound laws without
 exceptions, which the site runs on every old word, with the reasons for the words that do not follow them.
 [`sound_changes/`](sound_changes/README.md) is research: chains of sound changes for 151 lects, with the scripts that
 score them and align words with their ancestors sound by sound.
+[`etymology_scorer/`](etymology_scorer/README.md) proposes an origin for a word that has none yet, and says how likely it is.
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
