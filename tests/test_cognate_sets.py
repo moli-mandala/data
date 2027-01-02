@@ -10,6 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "sound_changes")]
 import cognate_sets as C  # noqa: E402
 import derive  # noqa: E402
 import etymology_assignments as links  # noqa: E402
+from assign_form_ids import fingerprint, mint_id  # noqa: E402
 from tests.test_assign_form_ids import form, whole_step  # noqa: E402
 
 
@@ -47,6 +48,22 @@ def write_links(rows):
     write(C.ROOT / "cldf/edges.csv", ["Child_ID", "Parent_ID", "Kind", "Rank"], rows)
 
 
+def write_registry(rows=()):
+    write(C.ROOT / "data/form-identities.csv", ["Form_ID", "Source_Key"], rows)
+
+
+def write_source(name, *rows):
+    """A file in data/other, which has no line of column names."""
+    path = C.ROOT / "data/other" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        csv.writer(handle, lineterminator="\n").writerows(rows)
+
+
+def parrot_of(language, original, key):
+    return [language, "", original, "parrot", "", "", "", "birds2027[p. 1]", "", "", key, "", "", "", ""]
+
+
 @pytest.fixture
 def folder(tmp_path, monkeypatch):
     """A folder with one sound batch, and a function that writes another one over it."""
@@ -58,8 +75,10 @@ def folder(tmp_path, monkeypatch):
     (tmp_path / "cldf/sources.bib").write_text("@misc{claude-opus-5-6,\n}\n", encoding="utf-8")
     monkeypatch.setattr(C, "ROOT", tmp_path)
     monkeypatch.setattr(C, "FOLDER", tmp_path)
+    (tmp_path / "data").mkdir()
     write_forms(TABLE)
     write_links(LINKS)
+    write_registry()
     monkeypatch.setattr(links, "assignment_files", C.word_files)
     batch()
     return batch
@@ -173,6 +192,46 @@ def test_a_word_joins_a_set_that_jambu_had_before(folder):
 def test_a_word_that_has_left_the_tables_is_found(folder):
     write_forms([])
     assert "j1: f_m is no word of the tables" in C.problems()
+
+
+@pytest.fixture
+def newcomer(folder, monkeypatch):
+    """The address of Sindhi popaṭu, the second word of a dictionary that came in after the last rebuild."""
+    import source_files
+
+    file = "data/other/forms/20270102-new.csv"
+    monkeypatch.setattr(source_files, "appended_source_files", lambda: [file])
+    write_source("forms/20270102-new.csv", parrot_of("S", "suo", "birds:1"), parrot_of("S", "popaṭu", "birds:2"))
+    return mint_id(fingerprint({}, "birds:2"), "20270102-new-1", set())
+
+
+def test_a_word_that_waits_for_the_next_rebuild_is_found_in_its_source(folder, newcomer):
+    words = [link("f_m"), link("f_g", Form_ID=newcomer, Notes="S popaṭu")]
+    folder(words=words)
+    assert C.problems() == []
+    folder([PARROT | {"Word": "pōpaṭu", "Word_Language": "S"}], words)  # Jambu's spelling is open until the rebuild
+    assert C.problems() == []
+    folder([PARROT | {"Word_Language": "K"}], words)
+    assert C.problems() == ["j1: K popaṭ is none of the words of the set"]
+    folder(words=[link("f_m"), link("f_g", Form_ID=newcomer, Notes="S suo")])
+    assert C.problems() == [f"j1: {newcomer} is S popaṭu, and the note says 'S suo'"]
+
+
+def test_a_source_word_of_a_loan_is_found_before_the_rebuild_too(folder):
+    row = dict(Source="birds2027[p. 1]", Language_ID="H", Form="popaṭ", Gloss="parrot")
+    write_source("params/20270102-new-donors.csv", ["loan-new-popat", "H", "popaṭ", "parrot", "birds2027[p. 1]"])
+    address = mint_id(fingerprint(row), "loan-new-popat", set())
+    folder(words=[link("f_m"), link("f_g", Form_ID=address, Notes="H popaṭ")])
+    assert C.problems() == []
+
+
+@pytest.mark.parametrize("note, problems", [
+    ("K pōpaṭu", []), ("K papaṭu", []), ("K pipaṭu", ["j1: f_k is K papaṭu, and the note says 'K pipaṭu'"])])
+def test_a_source_may_correct_a_word_after_the_last_rebuild(folder, note, problems):
+    write_registry([{"Form_ID": "f_k", "Source_Key": "birds:3"}])
+    write_source("forms/20270102-new.csv", parrot_of("K", "papaṭu", "birds:3"))
+    folder(words=[link("f_m"), link("f_g"), link("f_k", Notes=note)])
+    assert C.problems() == problems
 
 
 def test_a_set_that_takes_a_word_from_its_base_word_says_so(folder):
