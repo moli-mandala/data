@@ -73,6 +73,7 @@ WEST_PAHARI = {"J"} | {code for code, name in abbrevs.items() if "West Pah" in n
 
 _QUOTE_SENTINEL = "\ue000"
 _INNER_DASH_SENTINEL = "\ue001"
+_HEADING_COLON = "\ue003"  # ``2. *tuḍa-: Si. tola``: before the ``<br/>`` that stands for the colon of a heading
 
 
 # An apostrophe is no quotation mark: ``'potter's wheel'``, ``'h.'s brother'``, ``'wasps' nest'``
@@ -170,6 +171,18 @@ _BARE_NUMBER = re.compile(r"(?<![\w.])[2-9]\.\s+(?=(?:[mfn]\.\s*)*')")
 
 # ``2``, ``2. *mōṭṭa-²`` and ``Addenda: śalmalí-. 1``: the number of the headword's form in a heading
 _FORM_NUMBER = re.compile(r"\W*(?:Addenda\b.*?(?<!\S))?(\d{1,2})(?![\w-])")
+
+# ``*kakkhāṭa- lex. 3. *kaṅkaṭa-²``: the number of the next form, and one of a homonym that stands inside the bold type
+_NEXT_NUMBER = re.compile(r"(?:^|[\s:;,]+|(?<=[.)]))\d{1,2}\.?$")
+_HOMONYM = re.compile(r"-?([¹²³⁴⁵⁶⁷⁸⁹])[\s.,;:-]*$")
+
+# ``Bi. ṭū̃ṛ 'beard of wheat'. 8. *ṭuṇṭa-¹: A. ṭũṭli`` and ``Addenda: gupháti. 2. gumpháti: Pk.``: the heading
+# of the words that follow stands at the end of another paragraph. It may name a second form
+# (``3. *laṭyatē or *lāṭyatē``, ``3. *dvaiyardha- X 4. *duvardha-``).
+_ENDS_IN_HEADING = re.compile(
+    r"(?<![\w.])(\d{1,2})\.?\s+(?:[^\W\d]+\.\s+)?†?\s*<b>[^<]*</b>"
+    rf"(?:\s+(?:or|X \d+\.)\s+†?\s*<b>[^<]*</b>)?{_HEADING_COLON}$"
+)
 
 _INDEPENDENT_GROUP = re.compile(
     r"^(?:caus|pass|intr|trans|denom|deriv|cf|x\b|→|.*→)", re.IGNORECASE
@@ -588,6 +601,13 @@ def parse(
                     neighbours.append((*form, word[1]))
         for index, meaning in special.items():
             words[index][1] = meaning
+        if lang == "Indo-Aryan":
+            for index, word in enumerate(words):
+                if index + 1 < len(words) or word[2].isdigit():
+                    word[2] = _NEXT_NUMBER.sub("", word[2])
+                if homonym := _HOMONYM.search(word[0]):
+                    word[0] = word[0][:homonym.start()]
+                    word[2] = "; ".join(filter(None, (homonym[1], word[2])))
         # ``WPah.kṭg. páṅkhṛɔ m., poet. paṅkho``: words of West Pahari poetry have a label of their own
         poem = None
         if lang in WEST_PAHARI:
@@ -885,6 +905,8 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
             printed_head = re.split('<br/>', corrected(str(entry), of_headwords(own_readings)), maxsplit=1)[0]
             text = plain_labels(corrected(str(entry), own_readings))
             text = take_lists(text, loan_lists)
+            # a new line of the book begins with no-break spaces, the words after the colon of a heading do not
+            text = re.sub(r'(?<=</b>)(?=<br/>(?!\xa0))', _HEADING_COLON, text)
             head_split = list(re.split(r'(<br/>)', text))
             data = head_split
             if len(head_split) > 1:
@@ -919,6 +941,8 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
             form_number = ""  # of the headword's form that the paragraph is about
             head_verbal = is_verbal_lemma(bold_forms[0].text)
             data[0] = 'Indo-Aryan. ' + data[0]
+            headings = [_ENDS_IN_HEADING.search(subentry) for subentry in data]
+            data = [subentry.replace(_HEADING_COLON, '') for subentry in data]
             for subentry_num, subentry in enumerate(data):
                 if subentry == '<br/>':
                     paragraph, language, form_number = None, "", ""
@@ -940,6 +964,8 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
                     named=rows[entry_start:],
                 )
                 rows.extend(rows_sub)
+                if headings[subentry_num]:
+                    carried = headings[subentry_num][1]
                 if subentry_num and rows_sub:
                     language = rows_sub[-1][0]
                     if own_number := _FORM_NUMBER.match(re.sub(r"<[^>]+>", "", info)):

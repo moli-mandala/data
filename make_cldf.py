@@ -1177,6 +1177,7 @@ def main():
                 # a comma lists alternate forms — the head-word is the first of them; a space
                 # WITHOUT a comma is a genuine multi-word head-word (e.g. "kaḥ punar"), kept whole.
                 headword = headword.split(",")[0].strip()
+                headword = re.sub(r"-?[¹²³⁴⁵⁶⁷⁸⁹]$", "", headword)  # ``kali-²,``: a homonym's number in the bold type
                 reformed = ""
                 if "˚" not in headword:
                     reformed = (

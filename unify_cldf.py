@@ -171,6 +171,24 @@ def load_section_headwords(path=SECTION_HEADWORDS):
         return {(row["Entry"], row["Suffix"]): row for row in csv.DictReader(fh)}
 
 
+NUMBERED_FORMS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/cdial/numbered-forms.csv")
+
+
+def load_numbered_forms(path=NUMBERED_FORMS):
+    """What Turner's numbers mean in entries whose first line does not list their forms in that order → {entry: {number: row}}.
+
+    Many forms stand only in the Addenda or at the head of their words (``2. *likhyatē 'is written': H. likhnā``).
+    ``Section`` is the address that the number leads to. A row with a ``Form`` makes that entry, one without leads to an
+    entry that exists, and without a ``Section`` the number tells meanings apart and the words stay with the headword.
+    Where he only describes a form (``2. With -kk-``), ``Printed`` is empty and ``By`` names who wrote it out.
+    """
+    numbers = {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            numbers.setdefault(row["Entry"], {})[int(row["Number"])] = row
+    return numbers
+
+
 def load_language_clades(path="cldf/languages.csv"):
     with open(path, encoding="utf-8") as f:
         return {row["ID"]: row["Clade"] for row in csv.DictReader(f)}
@@ -393,6 +411,25 @@ def section_kind(info: str):
     if m:
         return ("deriv-morph", m, "ext:" + m.strip("-"))
     return (None, None, None)
+
+
+_FORM_NUMBER = re.compile(r"(?:Addenda\b.*?[.)\]:,]\s+)?(\d{1,2})(?=\.(?!\d)|\s*$)(?!\.\s*\(?X\b)")
+
+
+def form_number(info: str, last: int) -> int:
+    """The number of the headword's form under which Turner has the words below this heading.
+
+    ``2``, ``2. *likhyatē 'is written'`` and ``Addenda: *jhukkati. 3. *jhōkkati`` name it. Words without a heading,
+    below a plain ``Deriv.`` or at the beginning of the Addenda belong to the headword as a whole (0), and so do
+    those that he counts by the word they were crossed with (``4. X gaṁthaï``). Any other heading stands inside
+    a numbered paragraph and keeps its number (``last``).
+    """
+    plain = re.sub(r"<[^>]+>", "", info).strip()
+    if number := _FORM_NUMBER.match(plain):
+        return int(number[1])
+    if not plain or is_derivation_section(info) or re.match(r"Addenda\b|\d", plain):
+        return 0
+    return last
 
 
 _CROSS = re.compile(r"\bX\b[^<]*<smallcaps>([^<]+)</smallcaps>")
@@ -897,6 +934,9 @@ def main():
     n_ext_inferred = n_ext_inferred_nodes = 0
     inferred_ext = load_inferred_extensions()
     section_headwords = load_section_headwords()
+    numbered_forms = load_numbered_forms()
+    sections = {}  # entry -> {Turner's number: address of the form}, which the Addenda to the entry use as well
+    section_forms = {}  # entry -> the spellings of those forms
     reflex_rows = []
     ext_entry_rows = []  # synthetic extension/caus/morphemic-derivative + shared morpheme entries
     morpheme_id = {}  # suffix -> shared morpheme entry id (one `-kk-`/`-áya-`/… entry, reused)
@@ -922,12 +962,28 @@ def main():
 
         # enumerate the numbered head-forms (same language as the etymon, not the self-reflex, not a
         # comma-alternate) in header order → form 2, 3, …. A promoted form is re-id'd `<etymon>-<n>`.
-        section_by_num, promoted_id, ext_by_morph, variant_by_info = {}, {}, {}, {}
+        promoted_id, ext_by_morph, variant_by_info = {}, {}, {}
+        section_by_num = sections.setdefault(merges.get(pid, pid), {})
+        spelled = section_forms.setdefault(merges.get(pid, pid), set())
         section_tag = {}  # suffix of a heading -> the tag of its entry and its words
         variant_tag = {}  # info -> the tag for its generated entry ('sound-variant' | 'replaced')
-        section_word = {}  # CDIAL form number -> its head-word (for the "altern. < N" link text)
         if cdial:
             num = 2
+            numbers = numbered_forms.get(pid, {})
+            reserved = {row["Section"] for row in numbers.values() if row["Form"]}
+
+            def next_address():
+                """The next `<etymon>-<n>` of this entry; those of numbered-forms.csv are passed over."""
+                nonlocal num
+                while f"{pid}-{num}" in reserved:
+                    num += 1
+                new_id = f"{pid}-{num}"
+                num += 1
+                while new_id in all_ids:  # rare clash with a make_cldf `<file>-<row>` id
+                    new_id += "x"
+                all_ids.add(new_id)
+                return new_id
+
             prev_or = False  # the previous head-form ended in "or" → the next is its alternate
             for r in group:
                 if r["Language_ID"] != parent["Language_ID"] or r.get("Variant_Of"):
@@ -936,6 +992,7 @@ def main():
                 # head, never numbered section forms — skip promotion; they fall through to the
                 # same-language branch below and become variants of the etymon.
                 if (r.get("Cognateset") or "").endswith("@variant"):
+                    prev_or = False  # ``kṣī́batē or kṣīvati. 2. kṣībati``: the alternate was this one
                     continue
                 # a head-form joined to the previous by "or" (e.g. "*dr̥kṣati or *drakṣati") is an
                 # alternate of the SAME form-slot, not a new numbered form; skip it so CDIAL's own
@@ -944,14 +1001,9 @@ def main():
                 prev_or = re.search(r"\bor$", (r.get("Description") or "").strip()) is not None
                 if r["ID"] in self_reflex_ids or alternate:
                     continue
-                new_id = f"{pid}-{num}"
-                while new_id in all_ids:  # rare clash with a make_cldf `<file>-<row>` id
-                    new_id += "x"
-                all_ids.add(new_id)
-                section_by_num[num] = new_id
-                section_word[num] = r.get("Form", "")
-                promoted_id[r["ID"]] = new_id
-                num += 1
+                number = num
+                promoted_id[r["ID"]] = section_by_num[number] = next_address()
+                spelled.add(strip_accent(r["Form"]).strip("*-"))
 
             # Promote derived-form sections with an explicit morpheme (extension "ext. -kk-",
             # causative "caus", or "Deriv. ... with -X-") to entries — one node per distinct suffix,
@@ -970,15 +1022,10 @@ def main():
             base_form = base_row[2] if base_row else ""
             def promote(kind, suffix, tag, info, inferred=False):
                 """Create the `<etymon>-<n>` derived entry for one suffix (idempotent per suffix)."""
-                nonlocal num, n_ext, n_svar, n_ext_inferred_nodes
+                nonlocal n_ext, n_svar, n_ext_inferred_nodes
                 if suffix in ext_by_morph:
                     return
-                new_id = f"{pid}-{num}"
-                while new_id in all_ids:
-                    new_id += "x"
-                all_ids.add(new_id)
-                ext_by_morph[suffix] = new_id
-                num += 1
+                ext_by_morph[suffix] = new_id = next_address()
                 given = section_headwords.get((pid, suffix))
                 morpheme, note = (given["Morpheme"], given["Note"]) if given else (suffix, "")
                 word = given["Headword"] if given else derived_headword(base_form, suffix, parent["Language_ID"])
@@ -1057,13 +1104,8 @@ def main():
                 rep = None if v else _ref_form(_REPLACED_BY.match(info))
                 if not v and not rep:
                     continue
-                new_id = f"{pid}-{num}"
-                while new_id in all_ids:
-                    new_id += "x"
-                all_ids.add(new_id)
-                variant_by_info[info] = new_id
+                variant_by_info[info] = new_id = next_address()
                 variant_tag[info] = "sound-variant" if v else "replaced"
-                num += 1
                 if v:
                     word, label = v
                     tag, etym = "sound-variant", f"{label} of {blink}"
@@ -1080,15 +1122,36 @@ def main():
                 else:
                     n_replaced += 1
 
+            # the numbers that the first line of the entry does not settle; one group holds Turner's own words
+            for number, row in numbers.items() if pid_key == pid else ():
+                address = row["Section"]
+                if address and (address in all_ids) == bool(row["Form"]):
+                    state = "stands for another form" if row["Form"] else "does not exist"
+                    raise ValueError(f"{os.path.basename(NUMBERED_FORMS)}: {address} {state}")
+                section_by_num[number] = address or pid
+                if row["Form"]:
+                    all_ids.add(address)
+                    spelled.add(strip_accent(row["Form"]).strip("*-"))
+                    section_edges.append((address, pid))
+                    n_section += 1
+                    source = "CDIAL" if row["Printed"] else f"CDIAL;{row['By']}"
+                    reflex_rows.append([
+                        address, parent["Language_ID"], row["Form"], row["Gloss"], "", "", row["Printed"], "",
+                        row["Description"], row["Tags"], source, "", "", "", "", "", "",
+                    ])
+
             # last, so every id above keeps its meaning: nodes for shape-inferred extensions
             for r in group:
                 suffix = inferred_ext.get(r["ID"])
                 if suffix:
                     promote("ext", suffix, "ext:" + suffix.strip("-"), "", True)
 
-        last_num = 1  # carry-forward form number within this entry (1 = the head itself)
+        last_num = 0  # form number of the heading above, 0 where it names none (1 is mostly the headword itself)
         for r in group:
             if r["ID"] in self_reflex_ids:
+                continue
+            # an addendum repeats the numbered form that it adds to (``*uccalyati. 2. uccālayati: Md. uhulan``)
+            if pid in merges and r["Language_ID"] == "Indo-Aryan" and strip_accent(r["Form"]).strip("*-") in spelled:
                 continue
             # Unetymologised manual-import form (blank Param_ID) → standalone "lone" node: kept in the
             # DB and searchable, empty Origin_ID, Relation="local" so it never enters the entries list.
@@ -1199,7 +1262,7 @@ def main():
                 relation = "reflex"
                 vof = ""
                 n_reflex += 1
-                if cdial:  # re-home to its numbered head-form or derived node via the Cognateset info
+                if cdial or pid in merges:  # re-home to its numbered head-form or derived node via the Cognateset info
                     info = cog.split(":", 1)[1].strip() if ":" in cog else ""
                     _k, sfx, _tag = section_kind(info)
                     raw_info = cog.split(":", 1)[1] if ":" in cog else ""
@@ -1219,22 +1282,11 @@ def main():
                             rtags.append(vt)
                         r["Tags"] = " ".join(rtags)
                     else:
-                        m_add = re.match(r"Addenda.*?(\d+)\s*$", info)  # "Addenda: *X. N" → form N
-                        if info.isdigit():
-                            last_num = int(info)
-                        elif m_add:
-                            last_num = int(m_add.group(1))
-                        elif is_derivation_section(info):
-                            # A generic CDIAL "Deriv." heading supplies no intermediate protoform.
-                            # Keep its forms as reflexes of the base.
-                            last_num = 1
-                        elif info == "":
-                            last_num = 1  # section-less paragraph → the main entry (the head)
-                        # else: a non-numeric label (e.g. "prob") carries forward the last form number
+                        last_num = form_number(info, last_num)
                         if last_num in section_by_num:
                             mk = origin[0] if origin and origin[0] in ">~" else ""
                             origin = mk + section_by_num[last_num]
-                        elif last_num == 1:
+                        elif last_num <= 1:
                             # shape-inferred extension of a base reflex (infer_extensions.py)
                             inf = inferred_ext.get(r["ID"])
                             if inf and inf in ext_by_morph:
@@ -1257,7 +1309,8 @@ def main():
                     r["Etymology"] = f"{etymology}; {detail}" if etymology else detail
                 n_deriv_flat += 1
 
-            if pid in merges and not borrowed_from:  # merged addendum → hang on the main entry
+            # merged addendum → hang on the main entry
+            if pid in merges and not borrowed_from and strip_marker(origin) == pid:
                 mk = origin[0] if origin and origin[0] in ">~" else ""
                 origin = mk + merges[pid]
 

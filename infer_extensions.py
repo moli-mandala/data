@@ -32,7 +32,14 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from unify_cldf import ext_morpheme, is_derivation_section, section_kind, strip_accent  # noqa: E402
+from unify_cldf import (  # noqa: E402
+    ext_morpheme,
+    form_number,
+    is_derivation_section,
+    load_numbered_forms,
+    section_kind,
+    strip_accent,
+)
 
 ROOT = Path(__file__).parent
 CDIAL_CSV = ROOT / "data/cdial/cdial.csv"
@@ -231,9 +238,10 @@ def load_entries():
     with open(CDIAL_CSV, newline="", encoding="utf-8") as fh:
         for i, r in enumerate(csv.reader(fh)):
             entries[r[1]].append(r + [i])  # the row index is the row's legacy id in make_cldf
+    numbered = load_numbered_forms()
     annotated = {}
     for pid, rows in entries.items():
-        last_num = 1
+        last_num = 0
         out = []
         # pronoun / particle / numeral heads inflect and suffix too freely for a shape test
         head_note = next((r[6] for r in rows if r[0] == "Indo-Aryan"), "")
@@ -248,21 +256,20 @@ def load_entries():
                 home = ("ext", suffix)
             elif kind or "→" in info:  # "H →": a loan has its shape from the lending word
                 home = ("other",)
-            elif info.isdigit():
-                last_num = int(info)
-                home = ("base",) if last_num == 1 else ("form", last_num)
-            elif is_derivation_section(info):
-                # Generic derivatives reset the numbered-form context, but are not
-                # unextended base witnesses or candidates for surface-shape inference.
-                last_num = 1
-                home = ("other",)
-            elif info == "":
-                last_num = 1
-                home = ("base",)
-            elif _INELIGIBLE.search(re.sub(r"<[^>]+>", "", info)) or re.search(r"(?i)in place of|^with\s+<i>|^replaced", info):
-                home = ("other",)
             else:
-                home = ("base",) if last_num == 1 else ("form", last_num)
+                last_num = form_number(info, last_num)
+                own_form = last_num > 1 or numbered.get(pid, {}).get(last_num, {}).get("Section")
+                if is_derivation_section(info):
+                    # Generic derivatives are no unextended base witnesses or candidates for
+                    # surface-shape inference.
+                    home = ("other",)
+                elif not info.isdigit() and (
+                    _INELIGIBLE.search(re.sub(r"<[^>]+>", "", info))
+                    or re.search(r"(?i)in place of|^with\s+<i>|^replaced", info)
+                ):
+                    home = ("other",)
+                else:
+                    home = ("form", last_num) if own_form else ("base",)
             out.append((r, home, info))
         annotated[pid] = (heads.get(pid, ""), out)
     return annotated
