@@ -198,12 +198,13 @@ def test_every_installed_row_survives_the_full_build_with_original_ipa():
     assert {row["Language_ID"] for row in compiled} == set(LANGUAGE_GLOTTOCODES)
     assert all(row["Original"] for row in compiled)
     assert not any("�" in row["Form"] for row in compiled)
-    hungry = next(
-        row for row in compiled
-        if row["Gloss"] == "he is, he was hungry"
-        and row["Language_ID"] == "RathwiBareli"
+    hungry = {
+        row["Gloss"]: row["Form"] for row in compiled
+        if row["Language_ID"] == "RathwiBareli"
         and row["Source"].endswith("item 184, Rathwi Bareli-Tharadpura]")
-    )
-    assert hungry["Form"] == "bʰūklū ce, bʰūklū hatɔ"  # bɦ: breathy-voiced stop
-    if not awaits_respelling("Bareli and Pauri list", HUNGRY, "bɦuklu tʃe, bɦuklu hʌt̪ɔ"):
-        assert hungry["Original"] == "bɦuklu tʃe, bɦuklu hʌt̪ɔ"
+    }
+    # bɦ: breathy-voiced stop. The cell holds two sentences.
+    if awaits_respelling("Bareli and Pauri list", HUNGRY, "bɦuklu tʃe, bɦuklu hʌt̪ɔ"):
+        assert hungry == {"he is, he was hungry": "bʰūklū ce, bʰūklū hatɔ"}
+    else:
+        assert hungry == {"he is hungry": "bʰūklū ce", "he was hungry": "bʰūklū hatɔ"}

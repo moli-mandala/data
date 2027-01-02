@@ -175,7 +175,8 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
     restored = {
         "tc-entry-4881-variant-1": ("f_ceth7b4fie2qq", "šaŋ", "dialect-variant"),
         "tc-entry-4841-variant-1": ("f_junqvljh6sslg", "šel", "dialect-variant"),
-        "tc-entry-355": ("f_46hjyhky4llba", "bak", "morphology"),
+        # 'Garden' is one word with "suddenly, quickly" in the tables until the rebuild that tells the two apart.
+        "tc-entry-355": (words.get("tc-entry-355", "f_46hjyhky4llba"), "bak", "morphology"),
     }
     tokenizer = Tokenizer(PROFILE)
     normalize = lambda value: unicodedata.normalize("NFC", value)

@@ -37,6 +37,12 @@ def word_ids():
     return joined | form_ids()
 
 
+@lru_cache(maxsize=1)
+def rows_without_a_word():
+    """Entry keys of the rows that data/other/form-corrections.csv leaves out of the tables, such as "no data"."""
+    return {row["Entry_Key"] for row in _read("data/other/form-corrections.csv") if row["Action"] == "drop"}
+
+
 def words_of(entry_keys):
     """IDs of the words that the rows with these entry keys are now, in one set for all of them.
 
@@ -44,7 +50,7 @@ def words_of(entry_keys):
     word for each, and the key of a later one is that of the cell with ":variant:2" behind it.
     """
     keys, ids = set(entry_keys), word_ids()
-    missing = sorted(keys - ids.keys())
+    missing = sorted(keys - ids.keys() - rows_without_a_word())
     assert not missing, (len(missing), missing[:5])
     return {word for key, word in ids.items() if key in keys or key.split(":variant:")[0] in keys}
 
@@ -236,8 +242,8 @@ def corrected_words():
 
 def by_entry_key(entry_keys):
     """Entry key -> compiled form, for keys that must all be registered. The key of a row that the build
-    joined with another one gives the word of both."""
-    ids = {key: word_ids()[key] for key in entry_keys}
+    joined with another one gives the word of both, and a row that holds no word is left out."""
+    ids = {key: word_ids()[key] for key in entry_keys if key in word_ids() or key not in rows_without_a_word()}
     wanted = set(ids.values())
     rows = {row["ID"]: row for row in _read("cldf/forms.csv") if row["ID"] in wanted}
     return {key: rows[form_id] for key, form_id in ids.items()}

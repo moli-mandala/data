@@ -66,8 +66,9 @@ def verify():
         expected = {key: value for key, value in expected.items() if key not in later}
     # A row that repeats a word of its village is one entry with the other one.
     now = {r["Legacy_ID"]: r["Form_ID"] for r in rows("cldf/old-addresses.csv")}
+    missing = expected.keys() - registered
     joined = {r["Source_Key"]: now[r["Form_ID"]] for r in rows("data/form-identities.csv")
-              if r["Source_Key"] in expected.keys() - registered and r["Form_ID"] in now}
+              if r["Source_Key"] in missing and r["Form_ID"] in now}
     expected = {key: value for key, value in expected.items() if key not in joined}
     legacy = {r["Legacy_ID"]: r["Source_Key"] for r in rows("cldf/form-source-keys.csv")
               if r["Source_Key"] in expected}

@@ -22,7 +22,13 @@ def assert_reviewed_source_graph(forms, source_edges=()):
     actual = set(actual_rows)
     assert len(actual_rows) == len(actual), 'Duplicate compiled edge tuples'
     waiting = awaiting_rebuild()
-    assert {edge[0] for edge in actual - expected} <= joined_words(by_id.values()) | {link[0] for link in waiting}
+    def word(link):
+        row = by_id.get(link[0], {})
+        return row.get('Language_ID'), row.get('Form'), *link[1:3]
+    # A link may also have gone to a word spelled alike, with which a corrected meaning joins its own word.
+    moved = {word(link) for link in waiting}
+    left = {edge[0] for edge in actual - expected if word(edge) not in moved}
+    assert left <= joined_words(by_id.values()) | {link[0] for link in waiting}, left
     assert {edge[:3] for edge in expected - actual} <= waiting
     linked = {r[0] for r in actual}
     for fid, row in by_id.items():
