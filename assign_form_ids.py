@@ -916,8 +916,8 @@ def main() -> None:
 
     changed = apply_assignments(args.forms.parent / "edges.csv", forms, assignments)
 
-    from nuristani_grouping import apply_to_build
-    grouped = apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
+    import nuristani_origins
+    nuristani = nuristani_origins.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
 
     import dravidian_loans
     loans = dravidian_loans.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
@@ -969,7 +969,8 @@ def main() -> None:
     print(
         f"assigned {len(mapping):,} durable form IDs; "
         f"kept {len(addresses):,} old addresses; applied {changed:,} etymology assignments; "
-        f"updated {len(grouped):,} Nuristani/CDIAL grouping records; "
+        f"found {nuristani['inherited']:,} Nuristani words under Indo-Aryan entries to be inherited "
+        f"and {nuristani['borrowed']:,} borrowed; "
         f"recorded {loans['loan set']:,} words of Dravidian loan sets and "
         f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed; "
         f"joined {joined['entry']:,} entries and {joined['word']:,} words with others, "

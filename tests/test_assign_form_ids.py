@@ -1,3 +1,5 @@
+from collections import Counter
+
 import pytest
 
 import cognate_sets
@@ -380,7 +382,7 @@ def whole_step(tmp_path, monkeypatch, forms, registry, aliases):
         "--aliases", str(aliases), "--assignments", str(tmp_path / "assignments.csv"),
         "--source-keys", str(tmp_path / "source-keys.csv"),
     ])
-    monkeypatch.setattr("nuristani_grouping.apply_to_build", lambda *args: [])
+    monkeypatch.setattr("nuristani_origins.apply_to_build", lambda *args: Counter())
     monkeypatch.setattr(
         "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
     monkeypatch.setattr("editorial_changes.apply_to_build", lambda *args: {"entry": 0, "word": 0, "meaning": 0})
@@ -416,7 +418,7 @@ def test_only_addresses_that_somebody_can_know_are_kept(tmp_path, monkeypatch):
     # 0-1 was public as the address of another word, which still exists, and 0-9 as that of a lost one.
     public = {"0-1": "f_other", "0-9": "f_lost", "f_absorbed": "f_other"}
     run, within = whole_step(tmp_path, monkeypatch, words, [], public), {}
-    monkeypatch.setattr("nuristani_grouping.apply_to_build", lambda forms, edges, table: within.update(table) or [])
+    monkeypatch.setattr("nuristani_origins.apply_to_build", lambda forms, edges, table: within.update(table) or Counter())
     (today, tomorrow, water, week, pain), addresses = run()
     assert addresses == {**public, "loan-7": week, "loan-dameli-18-1": pain}
     assert (within["0-2"], within["20270101-platts-0"], within["loan-7"]) == (tomorrow, water, week)

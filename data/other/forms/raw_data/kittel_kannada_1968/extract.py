@@ -105,7 +105,7 @@ def read(archive: Path) -> list[dict]:
 
 def dump(records: list[dict]) -> bytes:
     lines = "".join(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n" for record in records)
-    return gzip.compress(lines.encode(), 9, mtime=0)
+    return gzip.compress(lines.encode(), 0, mtime=0)                         # not compressed: see packed() in import_source.py
 
 
 def spelling_corrections() -> Callable[[str, str], str]:

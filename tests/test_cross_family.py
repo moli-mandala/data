@@ -161,7 +161,8 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
     assert len(comparisons) > 604
     # Sheth's Sanskrit equivalents are compiled as comparisons too (data/other/comparisons/).
     sheth = sum(row["Source"].split("[", 1)[0] == "sheth1923" for row in comparisons)
-    assert sum(not row["ID"].startswith("burushaski:") for row in comparisons) == (
+    # The build adds comparisons of its own to these, for Burushaski and for Nuristani.
+    assert sum(not row["ID"].startswith(("burushaski:", "nuristani:")) for row in comparisons) == (
         len(printed) + sheth
     )
     assert (len(manual), len(dbia)) == (211, 7)
@@ -173,6 +174,9 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
         if row["Source"].split("[", 1)[0] == "sheth1923":
             # Sheth's own Sanskrit equivalents: Prakrit article vs. its source-local Sanskrit node.
             assert {left["Language_ID"], right["Language_ID"]} <= {"Pk", "Ap", "As", "Sk"}
+        elif row["ID"].startswith("nuristani:"):
+            # Turner's entry and the Proto-Indo-Iranian form of its inherited Nuristani words.
+            assert (left["Language_ID"], right["Language_ID"]) == ("Indo-Aryan", "Indo-ir")
         else:
             (other,) = {left["Language_ID"], right["Language_ID"]} - {"Indo-Aryan"}
             assert other in {"PDr", *DRAVIDIAN_BRANCHES, "PBr"}

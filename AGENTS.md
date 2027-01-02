@@ -174,10 +174,11 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   word that goes back to the entry. `Pos` orders compound members
   on `component` edges. A variant's rank-1 edge points at its **true target** (parent or
   sibling); the etymon is reached transitively — there is no separate Variant_Of pointer.
-- Nuristani/CDIAL editorial groupings use the existing rank-1 `reflex` slot with
-  `grouping:cdial` in the edge Note and `etymology-group` in Tags. They assert neither inheritance
-  nor borrowing. `nuristani_grouping.py`, called after curated assignments, keeps mapped PNur
-  reconstructions and attestations as siblings under CDIAL; obsolete blank PII nodes redirect.
+- A Nuristani word is never a `reflex` of an Indo-Aryan entry (Aryaman's decision, 2027-01-01). `nuristani_origins.py`,
+  called after curated assignments, puts the words that a source files under such an entry under
+  Proto-Indo-Iranian (inherited) or turns their link into `borrowed`. Settle a word in
+  `data/nuristani_origins.csv`, not in a sidecar; README.md describes the columns. Only an entry without a row
+  keeps its words, with `etymology-group` in Tags.
 - A Dravidian word is never a `reflex` of an Indo-Aryan entry. `dravidian_loans.py`, called after
   the Nuristani pass, links the words of the numbered loan sets (DBIA `dbiaN`, DEDR appendix `daN`)
   to the donor in `data/dravidian-loan-sets.csv` as `borrowed` and redirects the set there; it also
