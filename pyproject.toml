@@ -33,6 +33,11 @@ dev = [
 plots = [
     "plotnine>=0.15.8",
 ]
+# For etymology_scorer/, which compares meanings with a small language model.
+scorer = [
+    "numpy==2.5.3",
+    "onnxruntime>=1.24",
+]
 
 [tool.pytest.ini_options]
 # Source packages under data/other/forms/raw_data reuse test basenames (test_source.py,
