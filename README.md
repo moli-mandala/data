@@ -2354,7 +2354,7 @@ Kashmiri Language* (1916–1932) with its Addenda: 56,042 rows from 21,163 artic
 edition of the Digital South Asia Library, used with permission via the SARVA project. Besides the headwords
 the rows are the compounds and phrases of each article (20,900), the case forms, feminines and participles
 that the book prints (12,700), and other spellings (4,100). The romanisation and the Nāgarī of every word were
-compared by program, and `corrections.csv` lists 521 repairs of the text.
+compared by program, and `corrections.csv` lists 522 repairs of the text.
 
 Phrases and compounds are derived from their headword; spellings and forms are its variants. "The same as X"
 gives a link where the two are spellings of one word, and otherwise a note. Words that Grierson also writes

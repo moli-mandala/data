@@ -57,8 +57,8 @@ The importer stops if a table names a word or a text that it does not find.
 | `inner.csv` | 958 | words explained inside the article of another word: where they begin (`Printed`), where the article goes on (`End`), and `Reading` `S` if the word is Sanskrit like its article though it begins otherwise |
 | `glosses.csv` | 1,152 | short meanings written by hand, for the article or for one `Head`. An empty `Gloss` means that the article has none of its own and takes the one of its reference |
 | `references.csv` | 820 | the article that "See X" means. `116.49` makes the word a variant of that article's headword (`#2`: of its second one), `~116.49` only gives it the meaning; `~` alone: the rules find the article, but it is another word; `-`: none |
-| `links.csv` | 1,753 | words found in CDIAL by reading: `9135` inherited from this entry, `>9135` borrowed from it, two numbers for a word that Turner has twice, `f_…` for the word of another modern language that Turner derives it from, `-` for another word than CDIAL's |
-| `bases.csv` | 1,224 | which of several articles is meant where a bracket names the words that a word is made from; `-`: no part of the word, `?`: it has no article |
+| `links.csv` | 1,762 | words found in CDIAL by reading: `9135` inherited from this entry, `>9135` borrowed from it, two numbers for a word that Turner has twice, `f_…` for the word of another modern language that Turner derives it from, `-` for another word than CDIAL's |
+| `bases.csv` | 1,228 | which of several articles is meant where a bracket names the words that a word is made from; `-`: no part of the word, `?`: it has no article |
 | `joints.csv` | 2,217 | compounds whose parts no article names, `फुकट\|खोर` |
 | `sounds.csv` | 74 | how च, ज or झ is said in a word for which the book prints an exception |
 
