@@ -42,7 +42,8 @@ def load_importer():
 importer = load_importer()
 ROWS = table(f"data/other/forms/{STEM}.csv", header=False)
 BY_KEY = {row[10]: row for row in ROWS}
-SIDECAR = table(f"data/other/forms/etymologies/{STEM}.csv")
+# The links of the package, which its README counts. Later ones name the version of Claude that worked them out.
+SIDECAR = [link for link in table(f"data/other/forms/etymologies/{STEM}.csv") if "claude-" not in link["Source"]]
 DONORS = {row[0]: row for row in table(f"data/other/params/{STEM}-loan-donors.csv", header=False)}
 
 

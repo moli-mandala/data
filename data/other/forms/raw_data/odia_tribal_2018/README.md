@@ -160,7 +160,9 @@ Koya and Sadri had no point on the map and get that of their dialect, marked as 
 
 The books say nothing about origins. The 13,254 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
 stand in `data/other/forms/etymologies/20261231-odia-tribal.csv`; each note names the words that were compared. **The nine Munda
-volumes have no links yet.** Their origins follow with those of the other Munda sources.
+volumes have no links yet.** Their origins follow with those of the other Munda sources. Links that were added to the file
+later, when Claude compared the open words of all Dravidian word lists, name the version of Claude in `Source` and are
+not counted here.
 
 | | five Indo-Aryan volumes | six Dravidian volumes |
 |---|---:|---:|
