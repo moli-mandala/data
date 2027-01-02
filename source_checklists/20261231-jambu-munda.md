@@ -7,13 +7,13 @@
 - Compiled rows carrying this unit's citation keys: 189
 - Input rows with checked grammatical evidence: 467
 - Compiled rows with canonical grammatical tags: 189
-- Source keys: jambu2026munda
+- Source keys: claude-opus-5-6, jambu2026munda
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: jambu2026munda; 467 installed records
+- [x] 1. Establish the source and scope — source keys: claude-opus-5-6, jambu2026munda; 467 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/munda_proto_kherwarian_1968.py, data/other/forms/raw_data/pinnow_munda_1959.py
 - [x] 3. Plan the installed files and identifiers — 467 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 4 input language/lect IDs; registry gaps: none

@@ -231,6 +231,7 @@ SCHWA = {
     "pinnow-munda", "pinnow-juang", "munda-proto-kherwarian", "zide-sora-juray",
     "bhattacharya-bonda", "bahl-korwa", "kharia-living", "sil-korku", "sil-ho", "sil-bhumij",
     "santali-cluster", "sil-korwa-kodaku", "sil-bonda-didayi", "sil-bonda-further", "nihali", "nihali-konow",
+    "vanbik-ipa",  # VanBik 2009 no. 189: Matu təm 'drum'
     "zoller-2023", "merriam-reconstruction", "muduga", "keed",
     # scholarly Dravidian transcriptions: Kodagu, Toda, Kota, Badaga ə is a phoneme
     "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
@@ -305,7 +306,9 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         # Loke and Naaba have a palatal stop, written c, beside the affricate tɕ (Loke cæ̤ 'hundred',
         # tɕæ̤ 'bird') and no retroflex affricate, so the affricate takes the letter that is free.
         *((profile, affricate) for profile in ("mustang-loke", "naaba")
-          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ"))}
+          for affricate in ("tɕ", "tɕʰ", "dʑ", "dʑʰ")),
+        # Khumi p’háng 'yawn', k’haayng 'thirst for': p and k are a short syllable before a root in h
+        ("vanbik-khumi", "p’h"), ("vanbik-khumi", "k’h")}
 
 # Rules that break the policy in profiles that were approved with their source package. The package
 # pins the profile by checksum, so a change needs a new approval there.
@@ -322,6 +325,8 @@ APPROVED = {
     "peterson-turi-grammar": {"ə", "ʌ"},
     # The colon of Deeney's Ho is the checked vowel (a: is aʔ) and no length mark; length is a_.
     "ho-mla": {"a:", "e:", "i:", "o:", "u:", "r:"},
+    # VanBik (2009: 164) prints one Tedim word with a colon too many: ta:ng:¹ 'line of a forest fire'.
+    "vanbik-tedim": {"g:", "ng:"},
 }
 
 # Marathi sources that write the dental affricates as c/j against palatal č/ǰ (SDML's stated
@@ -393,6 +398,13 @@ OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 # of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
 # Odia itself (figures in raw_data/odia_tribal_2018/README.md).
 OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
+
+# The letters of Khumi and Mara after the vowel charts of VanBik 2009: 536 (Khumi e [ɛ]; Mara u [ɯ],
+# ao [u], o [au]). Mara marks a high tone with an acute, a low one with a grave and a mid one with a
+# macron, which is left out because the macron is the length mark here.
+OVERRIDES["vanbik-khumi"] = {"e": "ɛ", "é": "ɛ́"}
+OVERRIDES["vanbik-mara"] = {"ā": "a", "ē": "e", "ī": "i", "ō": "au", "ū": "ɯ", "o": "au", "ó": "áu", "ò": "àu",
+                            "u": "ɯ", "ú": "ɯ́", "ù": "ɯ̀"}
 
 LENGTH_MARKS = ("ː", ":")  # half-length ˑ is a source distinction and is carried over
 MACRON = "̄"
