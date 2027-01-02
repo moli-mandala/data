@@ -1152,6 +1152,24 @@ CORE_REVIEW_FILES["20270102-macdonell-sanskrit"] = {
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270102-balochi-dsal"] = {
+    "importers": [f"data/other/forms/raw_data/balochi_dsal/{name}.py" for name in (
+        "import_source", "pages", "entry", "barker", "mumtaz", "collett", "course_rows", "dames", "dames_books",
+        "dames_words", "dames_origin", "dames_rows", "loans", "tables", "rows", "letters", "sounds")],
+    "audits": [f"data/other/forms/raw_data/balochi_dsal/{name}" for name in (
+        "audit.jsonl", "manifest.json", "same_words.csv", "sample.csv", "sample-review.csv",
+        "barker_typos.txt", "mumtaz_typos.txt", "collett_typos.txt", "dames_typos.txt", "dames_repairs.txt",
+        "lost_entries.txt", "lost_groups.txt", "brace_groups.txt", "printed_pages.txt",
+        "dames_pairs.txt", "dames_forms.txt", "dames_additions.txt",
+        "dames_meanings.txt", "dames_phrases.txt", "dames_notes.txt", "barker_notes.txt", "mumtaz_fricatives.txt",
+        "course_members.txt", "course_parts.txt", "dames_members.txt",
+        "course_formed.txt", "dames_derived.txt", "dames_references.txt",
+        "course_loans.txt", "dames_loans.txt", "dames_persian.txt", "dames_origins.txt")],
+    "tests": ["tests/test_balochi_dsal.py"],
+    "profiles": ["conversion/barker-baluchi.txt", "conversion/collett-baluchi.txt", "conversion/dames-baluchi.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',

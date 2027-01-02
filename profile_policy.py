@@ -189,6 +189,7 @@ TWO_SOUNDS = {
     "sil-gadaba", "census-ipa", "census-ascii", "more-ascii", "chattisgarhi", "sil-western-tharu", "halbi-woods", "sil-adi",
     "ghatage", "ghatage-western", "toulmin", "ia-dravidian-ipa", "sdml", "mla-sora", "mla-gutob", "drasi", "weinreich-domaaki",
     "nirmaan-mewari", "kurux-nepal", "kurux-nepal-whole-phonetic", "dhakal-darai",
+    "barker-baluchi",  # only where two words join: vat-sar 'absolute', kānūd-sāz 'lawmaker'
     # the isolates are reviewed with their own sources
     "kusunda-watters",
 }
@@ -551,6 +552,9 @@ for _name in ("gazetteers-indo-aryan", "gazetteers-pashto"):
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
+
+# Dames and Collett write Balochi e and o without a mark because both are always long: short ones do not exist.
+OVERRIDES["dames-baluchi"] = OVERRIDES["collett-baluchi"] = {"e": "ē", "o": "ō"}
 
 # Steingass's e and o are the long "unknown" vowels of older Persian (sher 'lion', roz 'day'), and á stands
 # for the long a that Arabic writes with ى (daʻwá); none of them is a stress.

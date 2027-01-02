@@ -1,0 +1,45 @@
+file: 20270102-balochi-dsal.csv
+defaults:
+  identity:
+    legacy_ids: stem
+    append_order: 250
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/balochi_dsal/import_source.py, --install]
+    note: >-
+      Needs DSAL's pages of the five books (--copies FOLDER or $DSAL_COPIES; not redistributed, the SHA-256 of each
+      archive is checked).
+sources:
+  # Each book has its own letters. Barker's course and Mumtaz Ahmad's glossary write phonemes with letters such as
+  # y, w, ə for i, u, a and y, w for ī, ū: the importer gives their sounds, and Original keeps their spelling.
+  barker1969baluchi:
+    transcription:
+      - {profile: barker-baluchi, input: phonemic, preserve_hyphens: true}
+    identity: {legacy_ids: file-order}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}
+  mumtaz1985baluchi:
+    transcription:
+      - {profile: barker-baluchi, input: phonemic, preserve_hyphens: true}
+    identity: {legacy_ids: file-order}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  collett1986baluchi:
+    transcription:
+      - {profile: collett-baluchi, preserve_hyphens: true}
+    identity: {legacy_ids: file-order}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  dames1922balochi:
+    transcription:
+      - {profile: dames-baluchi, preserve_hyphens: true}
+    identity: {legacy_ids: file-order}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}
+  dames1881balochi:
+    transcription:
+      - {profile: dames-baluchi, preserve_hyphens: true}
+    identity: {legacy_ids: file-order}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}
