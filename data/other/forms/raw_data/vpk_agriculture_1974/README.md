@@ -22,7 +22,8 @@ The dictionary has 13 chapters on 323 pages: land and soils, tenure, water, till
 | `entries.csv` | the reviewed table: one line for each entry, in Telugu script, with its villages, spellings, references and an English meaning |
 | `places.csv` | the 121 villages and three regions with the printed numbers and names, coordinates and where these come from |
 | `links.csv`, `link_candidates.csv` | the links to DEDR and DBIA with the word that supports each, and all that were considered |
-| `loans.csv` | words that the editor or the entry calls loans, and 95 donors in Turner's dictionary |
+| `compounds.csv` | the 2,852 entries that are compounds of known words, with these words |
+| `loans.csv` | 394 borrowed words: the donor word as the editor or the entry names it, its entry in Jambu, or both |
 | `errata.csv` | the volume's own list of 44 corrections, all of them carried out in `entries.csv` |
 | `missing_pages.csv` | what the printed index has for the missing pages |
 | `import_source.py`, `telugu.py` | write the installed file and the three below |
@@ -54,7 +55,7 @@ There are two separate scans of the second edition on archive.org: `in.ernet.dli
 
 - **Spellings.** The editor made the main variants entries of their own and cites the lesser ones only at the headword: `ఉ.` for another pronunciation (tag `sound-variant`), `రూ.` for another form (`alternate`). The villages of a cited spelling are counted with the headword, so its row has none. A trailing hyphen stands for the bracketed second word or the second part of the headword: *būḍida(tegulu)*, *būḍide-*. 13 of these spellings are printed so weakly that the reading is not certain; they have a note and the tag `uncertain`, and `~` in `entries.csv`.
 - **`చూ.` 'see'.** A word that only refers to another takes its meaning. It is a variant of it if the other entry lists it, and otherwise a synonym with the note “syn.”.
-- **Sub-entries** have their headword as parent and the tag `compound`. The source gives most of them a region and no village numbers. A sub-entry that is another spelling of an entry elsewhere points to that entry instead of its headword.
+- **Sub-entries** have their headword as parent and the tag `compound`, and their other part too if it is known. The source gives most of them a region and no village numbers. A sub-entry that is another spelling of an entry elsewhere points to that entry instead of its headword.
 - **Senses.** Numbered senses are rows of their own, unless they share one list of villages.
 - **Plurals.** The ending `(లు)`, which stands in brackets after about 110 headwords, is left out. A plural that the book spells out is in the note (“pl.”).
 - **The source's question mark** before a meaning is kept as a note and the tag `uncertain`; where it doubts only a part, such as a plant's Latin name, the meaning has “perhaps”. Before 10 synonyms and 17 references it became “syn. perhaps” and “see perhaps”; in `entries.csv` such a key ends in `?`.
@@ -69,11 +70,33 @@ There are two separate scans of the second edition on archive.org: `in.ernet.dli
 
 The front matter lists the villages with their taluk and district, and the word maps show where they are. 74 were found in GeoNames (quality B). 47 are placed by the word maps, to within a few kilometres (C); 36 of these have no name, because the pages with their lines of the list (52 and 54 of the front matter) are missing from both scans. Words that the source gives a region without numbers have the tag of the region, at the mean of its villages. The informants, whom the book names, are not recorded here.
 
+## Compounds
+
+2,852 entries are compounds of known words: *kārumabbu* 'rain cloud' is *kāru* 'black' and *mabbu* 'cloud'. They lead to their parts and have no etymon of their own. A part is the entry that the volume has for it. Where it has none, or only a namesake, the number of the part's etymon in DEDR, DBIA or Turner stands in its place (`id:d1278`), or the address of the word in another dictionary (`platts1884:p0315:e015`, `gwynn1991:p210:e17`); 1,651 compounds have such a part. A part was accepted where the meaning of the compound has the meaning of the part, or where the form leaves no doubt, and every pair was read with the meanings side by side. 2,320 more sub-entries lead to the headword that they are printed under, and their other part is open.
+
 ## Links
 
-The book has almost no etymologies, so the links are Jambu's own. A search listed the DEDR and DBIA entries with a word of the same shape and a related meaning, and the candidates were read one by one. 821 links were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. A link holds for a main entry; its spellings and compounds lead to it. Of the 148 Telugu words that DEDR itself quotes from this book, 144 stand under an entry that has links from here. The others are *āradoṇḍa*, a sub-entry here, *neriyu*, which is not in the volume, and *āmaḍa-kāya* and *amaḍa-kāya*, for DEDR a bitter cucumber and here a weed with blue flowers.
+The book has almost no etymologies, so the links are Jambu's own. A search listed the DEDR and DBIA entries with a word of the same shape and a related meaning, and the candidates were read one by one. 970 links were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. A link holds for a main entry; its spellings and compounds lead to it. Through the links, their headwords, parts and donors 8,626 of the 12,171 rows lead to an etymon or a donor that Jambu has. Of the 148 Telugu words that DEDR itself quotes from this book, 144 stand under an entry that has links from here. The others are *āradoṇḍa*, a sub-entry here, *neriyu*, which is not in the volume, and *āmaḍa-kāya* and *amaḍa-kāya*, for DEDR a bitter cucumber and here a weed with blue flowers.
 
-The editor lists about 180 loanwords in the introduction (pp. 112–115), and some entries print an origin (`< Hind. inām`). `Etymology` has the statement, with the tag `loanword` and, where the lender is named without a doubt, `loan:<Language>`. For 95 words the Sanskrit, Marathi, Hindi or Oriya donor is in Turner's dictionary, and `Borrowed_From_Key` names it.
+**Who says so.** The last column of `links.csv`, `loans.csv` and `compounds.csv` names the source of each link, and it goes into the sixteenth column of the installed row (`Link_Source`). `dedr[entry 48];claude-opus-5-6` means that Claude Opus 5.6 worked the link out and DEDR's entry 48 supports it. 66 words that DEDR quotes from this book have DEDR alone. A loan names the dictionary that has the borrowed word, such as `platts1884[p. 482, entry 29]` for Hindi *ḥauẓ* 'tank'. Where the entry or the editor's introduction gives the origin, the book stands first (`VPK-Telugu[introduction, p. 114]`). `claude-opus-5-6` alone means that no published work supports the link, as for the parts of a compound, and for a borrowed word that Jambu knows only from a book on a third language that borrowed it too.
+
+**Loans.** The editor lists about 180 loanwords in the introduction (pp. 112–115), and some entries print an origin (`< Hind. inām`). `Etymology` has the statement, with the tag `loanword` and, where the lender is named without a doubt, `loan:<Language>`. 333 loans lead to an entry of the donor: 232 to Turner's dictionary, 81 to Platts's Urdu, Molesworth's Marathi, Kittel's Kannada and other dictionaries, 18 to the Hindi and English words that Jambu keeps for the loans of other sources (`data/other/params`), and two to the DEDR entry of a southern word (*aḍa*, a dish cooked as an offering, and *kukki*, a cart basket for manure).
+
+1,834 of the 3,294 rows that are neither a compound nor another spelling have no origin at all.
+
+**Doubts.** These links were kept in spite of a doubt:
+
+| | | |
+|---|---|---|
+| *kāsara* 'balloon vine' (245-1-09) | d1429 | |
+| *perugu* 'to stack millet stalks on a cart' (211-1-40) | d4446 | |
+| *mogi* 'sprout of a grain' (147-1-22) | d4893 | *mogga* 'bud' |
+| *maḍama* 'part left unploughed in a ploughing strip' (073-2-10) | d4649 | 'heel' |
+| *soṇṭe* 'middle part of a straw stack' (217-2-15) | d2840 | Kannada *soṇṭa* 'hip, waist' |
+| *rāṭa* 'upright post in a cattle shed' (282-2-16) | d211 | *rāḍu* 'post, pillar' |
+| *pāyala* 'purslane' (251-1-05) | d3824 | Tamil *pacaḷai*, *vayalai* 'purslane' |
+| *tamme*, *timme* 'part of a tether that goes round the neck' (285-1-18, 064-1-38) | d3086 | 'ear lobe' |
+| *nāmu*, a rice disease in which the leaf turns white (193-2-09) | CDIAL 7067 | *nāman* 'name', in Telugu *nāmamu* also a white mark on the forehead |
 
 ## Gaps
 
@@ -92,5 +115,6 @@ Claude read the scans, translated the definitions, chose the links and did the r
 - **References.** About 1,500 words have no definition and only refer to another, so a misread reference gives a wrong meaning. All that led into another chapter, to a word of unlike meaning or to nothing were read again.
 - **Meanings.** They were read against the Telugu in several ways: all groups of entries with one meaning and different definitions (199), words that were translated in an unusual way, meanings much shorter than their definition, and the 840 that LaBSE, a model for comparing sentences of two languages, finds least like their definition. This changed about 550 meanings.
 - **Samples.** Eight random samples, 319 entries in all, were compared with the page images: word, spellings, villages, references and meaning. Every error of a sample was then searched for in the whole volume. The last three samples had 2, 2 and 0 errors in 40 entries each.
-- **Links.** Each link was read with its candidates by eye. Four were kept in spite of a doubt: *kāsara* 245-1-09 (d1429), *perugu* 211-1-40 (d4446), *naltum* 321-2-22 (d3655) and *muttum* 322-2-36 (d5052).
+- **Links.** Each link was read with its candidates by eye.
+- **Second look (January 2027).** The words of volumes 1, 3 and 15 that were still without an origin were compared with the dictionaries that had come into Jambu since, and all links were checked once more. The [review record](../../../../../source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) says how.
 - **The volume's own corrections.** All 44 are in the table.

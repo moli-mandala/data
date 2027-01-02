@@ -25,9 +25,9 @@ Figures stand on the pages between the parts.
 |---|---|
 | `entries.csv` | the reviewed table: one line for each entry, in Telugu script, with its places, spellings, references and an English meaning |
 | `places.csv` | the 70 places with the printed numbers and names, coordinates and where these come from, and the three regions |
-| `compounds.csv` | the 2,920 entries that are compounds, with their parts |
+| `compounds.csv` | the 3,133 entries that are compounds, with their parts |
 | `links.csv`, `link_candidates.csv` | the links to DEDR and DBIA with the word that supports each, and all that were considered |
-| `loans.csv` | 1,551 borrowed words and compounds with a borrowed part: the donor word as text, its entry in Jambu, or both |
+| `loans.csv` | 1,586 borrowed words and compounds with a borrowed part: the donor word as text, its entry in Jambu, or both |
 | `not_installed.csv` | the 17 words that are not installed, and why |
 | `import_source.py` | sets volume 1's importer to this volume, through [`vpk_series.py`](../vpk_series.py), and writes the installed file and the three below |
 | `audit.csv` | one line for each row: scan page, reading, meaning and its origin, relation, places, link, other candidates, remarks |
@@ -75,17 +75,17 @@ The foreword says that the field workers went to 202 villages. The book lists 70
 
 ## Compounds
 
-2,920 entries are compounds: *vaŋkāyaraŋgu* 'violet' is the colour (*raŋgu*) of the brinjal (*vaŋkāya*), and *rāgirēku* a sheet (*rēku*) of copper (*rāgi*). They lead to their parts and have no etymon of their own. A part is the entry that the volume has for it. Where it has none, or only a namesake, the number of the part's etymon in DEDR, DBIA or Turner stands in its place (`id:d1148`); 1,190 compounds have such a number, and 428 of them have only numbers. A part was accepted where the meaning of the compound has the meaning of the part, or where the form leaves no doubt, and every pair was read with the meanings side by side.
+3,133 entries are compounds: *vaŋkāyaraŋgu* 'violet' is the colour (*raŋgu*) of the brinjal (*vaŋkāya*), and *rāgirēku* a sheet (*rēku*) of copper (*rāgi*). They lead to their parts and have no etymon of their own. A part is the entry that the volume has for it. Where it has none, or only a namesake, the number of the part's etymon in DEDR, DBIA or Turner stands in its place (`id:d1148`), or the address of a borrowed word in another dictionary; 1,400 compounds have such a part, and 528 of them have no other. A part was accepted where the meaning of the compound has the meaning of the part, or where the form leaves no doubt, and every pair was read with the meanings side by side.
 
-69 compounds have a borrowed part that Jambu has no entry for. Their `Etymology` names it as “with Engl. lace (Jambu)”. They are not tagged as loans, because the word as a whole was made in Telugu.
+70 compounds have a borrowed part that is no entry of the volume. Their `Etymology` names it as “with Engl. lace (Jambu, Claude Opus 5.6)”. They are not tagged as loans, because the word as a whole was made in Telugu. 33 of them lead to the borrowed word too; the others contain one that Jambu does not have.
 
 ## Links
 
-The book prints no etymologies except the 90 foreign words, so all links are Jambu's own. A search listed the entries of DEDR, DBIA and Turner with a word of the same shape and a related meaning in Telugu, in another Dravidian language, in Sanskrit, Hindi, Marathi or Oriya. The candidates were read one by one. 1,173 links to DEDR and DBIA were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. Through them, their headwords, parts and donors 4,577 of the 6,599 rows lead to an etymon or a donor that Jambu has.
+The book prints no etymologies except the 90 foreign words, so all links are Jambu's own. A search listed the entries of DEDR, DBIA and Turner with a word of the same shape and a related meaning in Telugu, in another Dravidian language, in Sanskrit, Hindi, Marathi or Oriya. The candidates were read one by one. 1,187 links to DEDR and DBIA were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. Through them, their headwords, parts and donors 5,164 of the 6,599 rows lead to an etymon or a donor that Jambu has. The last column of `links.csv`, `loans.csv` and `compounds.csv`, and the sixteenth of the installed row, name who made each link, in the way that [volume 1's notes](../vpk_agriculture_1974/README.md#links) explain.
 
-**Loans.** Craftsmen's Telugu has many English and Hindustani words. 577 loans lead to an entry of the donor: 489 to Turner's dictionary, 86 to the Hindi and English words that Jambu keeps for the loans of other sources (`data/other/params`), and two to the DEDR entry of a Tamil word (*yāḷi*, the lion's head of a vina, and *vēlu*, the spear of Subrahmanya). 1,114 name the donor in `Etymology`, 140 of them beside such an entry. What does not come from the book ends in “(Jambu)”.
+**Loans.** Craftsmen's Telugu has many English and Hindustani words. 836 loans lead to an entry of the donor: 499 to Turner's dictionary, 199 to the Hindi and English words that Jambu keeps for the loans of other sources (`data/other/params`), 133 to Platts's dictionary of Urdu and seven others, and five to the DEDR entry of a southern word (*yāḷi*, the lion's head of a vina, *vēlu*, the spear of Subrahmanya, *koḍupu* 'drumstick', and *bāḍiśa* 'adze', twice). 1,120 name the donor in `Etymology`, 370 of them beside such an entry. What does not come from the book ends in “(Jambu, Claude Opus 5.6)”.
 
-648 of the 3,404 rows that are neither a compound nor another spelling have no origin at all.
+549 of the 3,191 rows that are neither a compound nor another spelling have no origin at all.
 
 **Doubts.** These links were kept in spite of a doubt:
 
@@ -97,6 +97,7 @@ The book prints no etymologies except the 90 foreign words, so all links are Jam
 | *koṇḍi* 'bent handle' | d2151 | 'hook, catch' |
 | *bēḍa* 'eighth of a rupee' | d4444 | as in Gwynn's dictionary |
 | *sēva* 'natural colour of the wood' | d2802 | *cēva* 'heartwood, strength' |
+| *kōḷḷu* 'legs of beds and chairs' | d2200 | as *kōḍu* 'leg of a cot' in the volume on baskets |
 
 51 donors are marked “perhaps”. The least certain are Engl. *alizarin* for *aljēri* 'alum', *condemn* for *kaṇḍem* 'spoiling of figures that fall down', *polish* for *pyāles*, *cabasa* for *kipās*, a shaken coconut shell, and Hindi *jānamāz* for *jālīmā* 'prayer cloth'. *sarvīsu*, *saratsa*, *sarals*, *sirals* and *sarēṣgam* (eight entries), all words for gum or glue, may all be Hindi *sarēs*.
 
@@ -118,4 +119,5 @@ Claude read the scan, translated the definitions, chose the links and did the re
 - **Meanings.** The groups of entries that share a meaning although their definitions differ were read again, and so were the meanings that a model for comparing sentences of two languages (LaBSE) finds least like their definition.
 - **Links.** 250 links were read once more beside the article that they lead to, and each origin number was compared by program with the letters that it stands for. The senses of one word were compared, and the 666 words that were still open were compared with the linked words of the same shape.
 - **Compounds.** All were read with the meanings of their parts. In a random sample of 170 there was one error.
+- **Second look (January 2027).** All words without an origin were compared with the dictionaries that had come into Jambu since, and all links were checked once more, together with those of volumes 1 and 3. The [review of volume 1](../../../../../source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) says how.
 - **Sample.** 93 rows drawn at random, the 40 of `sample.csv` among them, were compared with the page images: word, spellings, places, references and meaning. One meaning was wrong (201-2-15 *parimāṇam* 'measure, weight' had 'size'), and the synonyms without an entry were missing from the notes. Both are put right.

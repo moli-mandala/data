@@ -1332,6 +1332,17 @@ CORE_REVIEW_FILES["20270102-keller-1986"] = {
     "addenda": ["Survey wordlists or comparative tables"],
 }
 
+CORE_REVIEW_FILES["20270102-pike-1970"] = {
+    "importers": ["data/other/forms/raw_data/pike_1970/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/pike_1970/{name}"
+               for name in ("audit.csv", "cells.csv", "words.csv", "left_out.csv", "links.csv", "old-forms.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_pike_1970.py"],
+    "profiles": [f"conversion/pike-{name}.txt"
+                 for name in ("gurung", "tamang", "thakali", "chepang", "newari", "sunwar", "sherpa")],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],

@@ -1,6 +1,11 @@
+import csv
+import unicodedata
+
+import pytest
 from bs4 import BeautifulSoup
 
-from make_cldf import Row, merge_redundant_strand_rows
+from make_cldf import Row, convertors, merge_redundant_strand_rows, move_strand_accents
+from unify_cldf import apply_strand_oia_redirects
 from data.other.forms.raw_data.strand import (
     clean_strand_text,
     parse_legacy_entry,
@@ -17,6 +22,34 @@ def strand_row(input_file, language, parameter, form, gloss, ipa=""):
     )
     row.input_file = input_file
     return row
+
+
+def shown(spelling):
+    """A spelling of Strand's as the tables show it."""
+    sounds = convertors["strand"](move_strand_accents(unicodedata.normalize("NFC", spelling)), column="IPA")
+    return unicodedata.normalize("NFC", sounds.replace(" ", ""))
+
+
+@pytest.mark.parametrize("spelling, form", [
+    ("l′uka", "lúka"),  # the newer lexicon
+    ("lʹuka", "lúka"),  # the older one
+    ("i′uz", "iúz"),  # between two vowels the sign belongs to the second
+    ("bʹuːt", "bū́t"),
+    ("bʹâːs", "bā́s"),
+    ("phâʹg", "pʰǎg"),  # Palula has a second accent, on the end of a long vowel
+    ("ph`ar", "pʰár"),  # Khowar has two, and the profile keeps the first
+    ("ph´al", "pʰal"),
+])
+def test_strand_accents_stand_on_the_vowel_that_they_precede(spelling, form):
+    assert shown(spelling) == form
+
+
+def test_every_accent_of_the_newer_lexicon_is_kept():
+    with open("data/other/forms/20221003-strand3.csv", encoding="utf-8", newline="") as stream:
+        words = [row[2] for row in csv.reader(stream) if "′" in row[2]]
+
+    assert len(words) > 3000
+    assert [word for word in words if "\u0301" not in unicodedata.normalize("NFD", shown(word))] == []
 
 
 def test_row_drops_the_retired_inherited_tag_from_legacy_imports():
@@ -36,6 +69,27 @@ def test_strand3_etymology_wins_for_an_exact_form_duplicate():
     assert rows == [new]
     assert new.param == "n88"
     assert new.ipa == "puk"
+
+
+def test_an_older_copy_adds_only_what_the_newer_row_lacks():
+    """The spelling gives a word its permanent ID, so another accent sign or a hyphen must not be added to it."""
+    palm = strand_row("20221003-strand3.csv", "Kam", "n1", "dāśpā́r̆", "palm of hand")
+    older_palm = strand_row("20220913-strand.csv", "Kam", "8030", "dāśpā́r̆", "palm (of hand)")
+    kidney = strand_row("20221003-strand3.csv", "Kam", "n2", "pɨṇɨ́", "calf (muscle)")
+    older_kidney = strand_row("20220913-strand.csv", "Kam", "8377", "pɨṇɨ́", "calf (muscle); kidney")
+    palm.old_form, older_palm.old_form = "dâśp′âř", "dâśpʹâř"
+    kidney.old_form, older_kidney.old_form = "püṇ′ü", "püṇʹu"
+    ending = strand_row("20221003-strand3.csv", "Kt", "n3", "sta", "")
+    older_ending = strand_row("20220913-strand.csv", "Kt", "8031", "sta", "of, from")
+    ending.old_form, older_ending.old_form = "-sta", "sta"
+
+    rows, merged = merge_redundant_strand_rows([older_palm, older_kidney, older_ending, palm, kidney, ending])
+
+    assert merged == 3
+    assert rows == [palm, kidney, ending]
+    assert (palm.gloss, palm.old_form) == ("palm of hand", "dâśp′âř")
+    assert (kidney.gloss, kidney.old_form) == ("calf (muscle); kidney", "püṇ′ü; püṇʹu")
+    assert (ending.gloss, ending.old_form) == ("of, from", "-sta")
 
 
 def test_strand_homophones_merge_only_when_the_gloss_selects_one_etymon():
@@ -135,3 +189,15 @@ def test_strand_locations_become_dialect_tags():
     row = build_strand_row("Kam", "n1", "x", "test", "", "", "strand", "N", "Kmkt.km")
 
     assert row[14].split() == ["noun", "dialect:Kamviri"]
+
+
+def test_strands_indo_aryan_forms_may_lead_to_a_headword_with_a_suffix():
+    def row(key, origin=""):
+        return [key, "Indo-Aryan", *[""] * 9, origin, *[""] * 5]
+
+    entries, words = [row("10896"), row("n2059")], [row("lúka", "n2059")]
+    counts = apply_strand_oia_redirects(entries, words, {"n2059": "10896-5"}, [row("10896-5", "10896")])
+
+    assert counts == (1, 1)
+    assert [entry[0] for entry in entries] == ["10896"]
+    assert words[0][11] == "10896-5"

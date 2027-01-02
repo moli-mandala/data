@@ -55,11 +55,13 @@ two spellings stands for both.
 
 ## Origins
 
-`links.csv` gives 2,443 words an origin:
+`links.csv` gives 2,445 words an origin:
 
 - 1,369 inherited words have an entry in Turner's *Comparative Dictionary of the Indo-Aryan
   Languages*, or one of two that Jambu added to it (`e61`, `e82`), with the modern word that shows it
-  best.
+  best. Two more belong to sets of Jambu's own: `hengaabaa` 'to break down the lumps in a wet field' to
+  Bihari *hẽgā* 'harrow' (`j167`), and `pharhyaa` 'sari' to Nepali *phariyā* 'a woman's skirt' (`j233`).
+  These links stand in `data/other/forms/etymologies/20270101-rai-kuegler.csv`.
 - 275 are loans, marked by Turner's own remarks on the same words in his Nepali dictionary (1931)
   where he has them. The tag names the language that he names, such as `loan:Persian`. Persian,
   Arabic, Turkish and English words lead to the word of Hindi, Persian or English that Jambu had
@@ -71,7 +73,7 @@ two spellings stands for both.
   Turner's Nepali dictionary or to his article in the Comparative Dictionary; where he has neither,
   the phrase leads to its other words alone.
 
-300 words are open, nine of them phrases, because nothing in Turner fits both their sound and their
+298 words are open, nine of them phrases, because nothing in Turner fits both their sound and their
 meaning. 83 links are marked uncertain.
 
 The book names no origins. All of them were worked out by Claude Opus 5.6, and each link says so

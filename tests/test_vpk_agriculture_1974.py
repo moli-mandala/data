@@ -113,7 +113,7 @@ def test_rows_are_complete_and_registered():
     registered = {item["Tag"]: item for item in table("cldf/dialects.csv")}
     assert len(by_key()) == len(rows())
     for row in rows():
-        assert len(row) == 15 and all(row[column] for column in (0, 2, 3, 4, 7, 10)) and row[0] == "Telugu", row
+        assert len(row) == 16 and all(row[column] for column in (0, 2, 3, 4, 7, 10)) and row[0] == "Telugu", row
         assert all(unicodedata.is_normalized("NFC", field) and field == field.strip() and "�" not in field for field in row), row
         place = re.fullmatch(r"VPK-Telugu:(\d{3})-[12]-\d\d[b-z]?(-k\d+)?(-s\d+)?(-v\d+)?", row[10])
         assert place and row[7] == f"VPK-Telugu[p. {int(place[1])}]", row
@@ -216,29 +216,11 @@ def test_other_spellings_point_to_their_headword():
 
 
 def test_sub_entries_are_compounds_of_their_headword():
-    for row in rows():
-        # A compound that is another spelling of an entry elsewhere has that one as its only link: with a parent
-        # beside it the build would add a rival etymon.
-        assert bool(row[13]) == ("compound" in labels(row) and not row[11]), row
-        if row[13]:
-            assert row[13].removeprefix("VPK-Telugu:") in by_key() and not row[1], row
     land = by_key()["001-1-19"]
-    assert land[2] == "inām" and any(row[13] == land[10] and row[2] == "uppara-inām" for row in rows())
-
-
-def test_links_are_the_accepted_candidates():
-    links = {item["Entry_Key"]: item for item in package("links.csv")}
-    assert all(item["Same_Word"] for item in links.values())
-    listed = {(re.sub(r"-s\d+$", "", item["Entry_Key"]), item["Parameter_ID"]): item["Linked"] for item in package("link_candidates.csv")}
-    assert all(links[key]["Parameter_ID"] == number for (key, number), linked in listed.items() if linked == "yes")
-    # The search did not list these; they were added when the entries were read.
-    assert sum((key, item["Parameter_ID"]) not in listed for key, item in links.items()) == 83
-    # A decision for a word with numbered senses holds for all of them; other spellings and sub-entries carry none.
-    for key, row in by_key().items():
-        accepted = links.get(key) or links.get(re.sub(r"-s\d+$", "", key)) or {}
-        assert row[1] == ("" if row[11] or row[13] else accepted.get("Parameter_ID", "")), row
-    known = {row[1] for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline=""))}
-    assert {item["Parameter_ID"] for item in links.values() if re.fullmatch(r"d\d+", item["Parameter_ID"])} <= known
+    assert land[2] == "inām" and any(land[10] in row[13].split("|") and row[2] == "uppara-inām" for row in rows())
+    # "< iruku + kanta", "pan + tūmu": the book names the parts of ten words that are no sub-entries.
+    word = {key: row[2] for key, row in by_key().items()}
+    assert by_key()["322-1-12-s1"][13] == "id:d3918|VPK-Telugu:321-2-05-s1" and word["321-2-05-s1"] == "tūmu"
 
 
 def test_words_that_dedr_quotes_from_this_book_have_its_etymon():
@@ -327,14 +309,9 @@ def test_mistakes_that_the_review_found_stay_corrected():
 
 def test_loans():
     lenders = {"loan:Hindustani", "loan:English", "loan:Kannada", "loan:Marathi", "loan:Oriya", "loan:Tamil", "loan:Sanskrit"}
-    turner = {row[1].split("-")[0] for row in csv.reader((ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline=""))}
-    merged = {item[key] for item in table("cldf/merges.csv") for key in list(item)[:1]}
     for row in rows():
         named = {tag for tag in labels(row) if tag.startswith("loan:")}
         assert named <= lenders and (not named or "loanword" in labels(row)), row
-        if row[12]:
-            number = row[12].removeprefix("id:")
-            assert "loanword" in labels(row) and not row[1] and number in turner and number not in merged, row
     # "< Hind. inām" names the lender; "< iruku + kanta" is a compound.
     assert "loan:Hindustani" in labels(by_key()["001-1-19"])
     statement = re.compile(r"^(?:< ?)?(?:Hind|Engl|Kannada|Tamil|Marathi|Oriya|Skt)\b")

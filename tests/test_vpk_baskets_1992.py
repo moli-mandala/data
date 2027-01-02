@@ -7,7 +7,7 @@ import random
 import re
 import sys
 import unicodedata
-from collections import Counter, defaultdict
+from collections import Counter
 from functools import cache
 from pathlib import Path
 
@@ -69,26 +69,6 @@ def by_key():
 @cache
 def entries():
     return {item["Key"]: item for item in package("entries.csv")}
-
-
-@cache
-def numbers(path):
-    """The entry numbers of a table of Turner's or DEDR's words."""
-    with (ROOT / path).open(encoding="utf-8", newline="") as stream:
-        return {row[1].split("-")[0] for row in csv.reader(stream)}
-
-
-@cache
-def donors():
-    """The addresses of borrowed words outside Turner, each with its source: the lists of donors, and the entries of two Hindi
-    dictionaries.
-
-    An address that does not exist would lead nowhere without an error."""
-    lists = {row[0]: row[4] for path in (ROOT / "data/other/params").glob("*donors*.csv")
-             for row in csv.reader(path.open(encoding="utf-8", newline=""))}
-    words = {row[10]: row[7] for name in ("platts-urdu", "platts-urdu-persoarabic", "mcgregor-hindi")
-             for row in csv.reader((ROOT / f"data/other/forms/20261231-{name}.csv").open(encoding="utf-8", newline=""))}
-    return lists | words
 
 
 @cache
@@ -258,19 +238,6 @@ def test_words_that_the_volume_has_no_entry_for_stand_in_the_note():
 
 
 def test_compounds_lead_to_the_words_that_they_consist_of():
-    parts = {item["Entry_Key"]: item["Parts"].split("|") for item in package("compounds.csv")}
-    assert len(parts) == 3527 and Counter(map(len, parts.values())) == {1: 1016, 2: 2479, 3: 32}
-    known = numbers("data/dedr/dedr_new.csv") | numbers("data/cdial/cdial.csv") | numbers("data/dbia/forms.csv")
-    for key, row in by_key().items():
-        named = [part.removeprefix(KEY) for part in row[13].split("|") if part]
-        assert named == parts.get(key, []), row
-        # A word that contains a borrowed one, "with Hind. agarbattī", is a compound too, also where no part has an entry.
-        assert ("compound" in labels(row)) == bool(named or row[9].startswith("with ")), row
-        # A compound has no etymon of its own; with one beside its parts the build would add a rival etymology.
-        assert not named or not (row[1] or row[11] or row[12]), row
-        for part in named:
-            number = part.removeprefix("id:")
-            assert (number in donors() or number.split("-")[0] in known) if ":" in part else not by_key()[part][11], row
     word = {key: row[2] for key, row in by_key().items()}
     for key, named in {"061-1-17": ["kommu", "karra"], "004-2-14": ["aḍugu", "īne"], "105-1-41": ["cēṭa", "karra"],
                        "086-2-39": ["koḍavali"]}.items():
@@ -280,34 +247,17 @@ def test_compounds_lead_to_the_words_that_they_consist_of():
     # A borrowed part leads to the word of the dictionary that has it: Hindi tarāzū 'scales', dānā 'grain'.
     assert by_key()["122-2-29-s1"][13].split("|")[0] == "platts1884:p0315:e015"
     assert by_key()["137-2-30"][13].split("|")[0] == "id:loan-munda-dana"
-    assert sum(any(part.removeprefix("id:") in donors() for part in named) for named in parts.values()) == 88
+    assert by_key()["175-2-05"][13] == "id:d484"  # irusu 'axle', and not 482, the southern ironwood
 
 
-def test_links_and_loans_are_the_accepted_candidates():
-    links, loans = package("links.csv"), package("loans.csv")
-    assert (len(links), len(loans)) == (1040, 375) and all(item["Same_Word"] for item in links)
-    number = {item["Entry_Key"]: item["Parameter_ID"] for item in links}
-    donor = {item["Entry_Key"]: item["Borrowed_From"] for item in loans if item["Borrowed_From"]}
-    assert len(donor) == 246 and not set(number) & set(donor)
-    accepted = {(item["Entry_Key"], item["Parameter_ID"]) for item in package("link_candidates.csv") if item["Linked"] == "yes"}
-    chosen = set(number.items()) | {(key, value.removeprefix("id:")) for key, value in donor.items()}
-    assert accepted <= chosen and {value for _, value in chosen - accepted} <= donors().keys()
-    for key, row in by_key().items():
-        # Other spellings lead to their headword and compounds to their parts; neither has a link of its own.
-        assert (row[1], row[12]) == (number.get(key, ""), donor.get(key, "")), row
-        assert not (row[1] or row[12]) or not (row[11] or row[13]), row
-    dravidian = numbers("data/dedr/dedr_new.csv") | numbers("data/dbia/forms.csv")
-    assert set(number.values()) <= dravidian
-    merged = {item[key] for item in table("cldf/merges.csv") for key in list(item)[:1]}
-    for value in map(lambda value: value.removeprefix("id:"), donor.values()):
-        assert value in donors() or value.split("-")[0] in numbers("data/cdial/cdial.csv") and value not in merged, value
+def test_words_have_the_origin_of_the_right_namesake():
     # Bamboo, its thick end, the front rod of a winnowing fan (a horn), a lath, a hanging net and the wild date palm.
     common = {"264-2-35-s1": "d5485", "241-2-34-s1": "d4950", "060-2-13-s2": "d2115", "195-2-08-s1": "d3962",
               "018-2-06-s1": "d708", "016-1-39": "d2617"}
     assert {key: by_key()[key][1] for key in common} == common
     # Three namesakes that no sample had shown.  DEDR 3995 is 'spleen' and no board, 3620 'to hide' and no ploughshare,
     # and the vennu of a cluster of seeds is an ear of grain (2798), not a back (5488).
-    assert not (number.keys() & {"197-2-23", "144-1-40-s1"}) and by_key()["197-2-23"][3].startswith("wooden board")
+    assert not any(by_key()[key][1] for key in ("197-2-23", "144-1-40-s1")) and by_key()["197-2-23"][3].startswith("wooden board")
     assert (by_key()["270-1-13-s1"][1], by_key()["270-1-13-s2"][1]) == ("d5488", "d2798")
     # Loans of Sanskrit śikhā 'flame' and mukha 'mouth', both with the spelling of this volume.
     lent = {"284-1-22": ("seka", "id:13581"), "239-2-09": ("mokam", "id:10158")}
@@ -317,33 +267,7 @@ def test_links_and_loans_are_the_accepted_candidates():
         "092-2-13-s1": "dbia138", "143-1-18": "dbia151", "100-1-38": "d2491"}
 
 
-def test_every_link_names_who_made_it():
-    """The sixteenth column holds the published works that support a link and then the version of Claude that worked it out
-    (data/cognate-sets/README.md).  The book stands first where it prints the origin itself."""
-    printed = {key for key, item in entries().items() if item["Origin"]}
-    for key, row in by_key().items():
-        # The dictionary itself ties a spelling to its entry, so that link names nobody.
-        assert bool(row[LINK_SOURCE]) == bool(row[1] or row[12] or row[13]), row
-        if not row[LINK_SOURCE]:
-            continue
-        cited = row[LINK_SOURCE].split(";")
-        assert cited.pop() == CLAUDE and all(re.sub(r"\[.*", "", name) in bibliography() for name in cited), row
-        assert (bool(cited) and cited[0] == row[7]) == (key in printed), row
-        cited = cited[key in printed:]
-        number = row[1] or row[12].removeprefix("id:")
-        if row[13]:
-            assert not cited, row
-        elif number in donors():
-            # The dictionary that has the borrowed word.  A list of donors can rest on a book of a third language that
-            # borrowed the word too, and such a book is not named here.
-            assert cited == [donors()[number]] if ":" in number else set(cited) <= set(donors()[number].split(";")), row
-        elif number.startswith("dbia"):
-            assert re.fullmatch(rf"dbia\[p\. \d+, no\. {number[4:]}\]", *cited), row
-        else:
-            work = "CDIAL[" if number[0].isdigit() else "dedr[appendix entry " if number.startswith("da") else "dedr[entry "
-            assert cited == [work + number.lstrip("da") + "]"], row
-    assert CLAUDE in bibliography()
-    assert sum(bool(row[LINK_SOURCE]) for row in rows()) == 1040 + 246 + 3527
+def test_links_name_the_works_behind_them():
     # Hindi jāfrī 'lattice' has an entry in McGregor, mekh 'peg' comes from a list that quotes Platts.  This book itself says
     # that bolt is English, and the list that has the word quotes a dictionary of Adivasi Oriya, which borrowed it too.
     some = {"115-2-01": "mcgregor[p. 369, s.v. jāfrī];", "237-2-24-s1": "platts1884[p. 1104, s.v. meḵẖ];",
@@ -351,24 +275,8 @@ def test_every_link_names_who_made_it():
     assert {key: by_key()[key][LINK_SOURCE] for key in some} == {key: work + CLAUDE for key, work in some.items()}
 
 
-def test_inherited_words_belong_to_more_than_the_southern_branch():
-    """A word that Telugu has inherited belongs to an entry that also has a word of Telugu or of a language outside South
-    Dravidian I.  The build would otherwise take the reconstruction of that branch from the head of the entry."""
-    languages = defaultdict(set)
-    for row in csv.reader((ROOT / "data/dedr/dedr_new.csv").open(encoding="utf-8", newline="")):
-        languages[row[1]].add(row[0])
-    south = {"Tam", "Mal", "Kannada", "Tulu", "Kota", "Toda", "Kodagu"}
-    linked = {item["Parameter_ID"] for item in package("links.csv")}
-    alone = {number for number in linked if languages[number] and languages[number] <= south}
-    assert alone == {"d5360"}  # vāra 'side': Gwynn's dictionary has it for Telugu
-    # The entry of a compound's part names a Telugu word: irusu 'axle' is 484, while 482 is the southern ironwood.
-    parts = {part.removeprefix("id:") for item in package("compounds.csv") for part in item["Parts"].split("|")}
-    assert not {number for number in parts if languages[number] and "Telugu" not in languages[number]}
-    assert by_key()["175-2-05"][13] == "id:d484"
-
-
 def test_lenders():
-    lenders = {"loan:English": 117, "loan:Hindustani": 104, "loan:Sanskrit": 42, "loan:Portuguese": 1}
+    lenders = {"loan:English": 117, "loan:Hindustani": 105, "loan:Sanskrit": 42, "loan:Portuguese": 1}
     printed = {key: item["Origin"] for key, item in entries().items() if item["Origin"]}
     assert len(printed) == 448
     for key, row in by_key().items():

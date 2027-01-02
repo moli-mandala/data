@@ -43,7 +43,7 @@ STAGES = {"OIA": "Old Indo-Aryan", "MIA": "Middle Indo-Aryan"}
 OLD_LANGUAGES = {"Sk": ("Sanskrit", "OIA"), "Pa": ("Pali", "MIA"), "Pk": ("Prakrit", "MIA")}
 SANSKRIT = "Sk"
 # The letters of an Indo-Aryan ancestor, as in the headwords from Turner: ŋ, ḣ and r̩ are Jambu's ṅ, ḥ and r̥.
-ANCESTOR = re.compile("[*]?(?:[aāiīuūēōïüáíúḗṓ]\u0301?|[rŕ]̩̄?|l̩|[kgcjṭḍtdpb]ʰ?|[ŋñṇnmyrlḷvśṣshḣṁ])+")
+ANCESTOR = re.compile("[*]?(?:[aāiīuūēōïüáíúḗṓ]\u0301?|[rŕ]̩̄?|l̩|[kgcjṭḍtdpblmnṇ]ʰ?|[ŋñyrḷvśṣshḣṁ])+")
 # Tags of the headword. The app and the sound laws take every other head for an old form.
 RECONSTRUCTION = "jambu-reconstruction"
 CITED_WORD = "not-reconstructed"

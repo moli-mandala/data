@@ -87,7 +87,7 @@ Claude chose among them and read each link once more beside its entry.
   (`variant`).
 - **Kati** words lead to the same entries of Turner's as the Katë words that Strand collected, or where he has none to
   an old form of Nuristani alone. Whether a Nuristani word below an Indo-Aryan entry is inherited or borrowed is
-  decided for all sources together (`nuristani_grouping.py`).
+  decided for all sources together (`nuristani_origins.py`).
 - **Yidgha** is Iranian. Its words lead to the Proto-Indo-Iranian entries, or to the Proto-Iranian forms of Cheung
   (2007) and of Rastorgueva and Ėdel'man (2000–).
 - **Loans** lead to the word of the language that they were borrowed from, mostly Persian or, through it, Arabic.
