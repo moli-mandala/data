@@ -6,6 +6,8 @@ that support it, and ``<family>-words.csv`` has the words that would hang on it.
 form of its own: it says which of several published forms heads the entry.  The forms of single branches of Munda stand in
 ``munda.csv``, with the language of the branch.  The README there explains the columns.
 A proposal has no effect until Aryaman Arora has accepted it (``accepted`` in the column ``Decision``).
+Each row names in ``By`` the model of Claude that worked it out, by its key in ``cldf/sources.bib``.  The accepted form, its
+text and its links have that key as their second source.
 
     uv run python reconstructions.py check      # the lists are sound, and the files below are up to date
     uv run python reconstructions.py install    # write what is accepted into the sources
@@ -36,6 +38,7 @@ for them but the texts.
 from __future__ import annotations
 
 import csv
+import re
 import sys
 import unicodedata
 from collections import Counter, defaultdict
@@ -57,6 +60,7 @@ TEXTS = ROOT / "data/other/entry_texts"
 REGISTRY = ROOT / "data/form-identities.csv"
 RESPELLINGS = ROOT / "data/form-respellings.csv"
 LANGUAGES = ROOT / "cldf/languages.csv"
+BIBLIOGRAPHY = ROOT / "cldf/sources.bib"
 PDR_AUDIT = ROOT / "cldf/pdr-headword-audit.csv"
 COMPARISON_AUDIT = ROOT / "data/burushaski-indo-aryan-comparisons-audit.csv"
 OWN_TAG = "jambu-reconstruction"
@@ -137,6 +141,16 @@ def entries() -> dict[str, dict]:
     return {row["Legacy_ID"]: row for row in registry().values()}
 
 
+def models() -> set[str]:
+    """The models of Claude that cldf/sources.bib has: claude-opus-5-6."""
+    return set(re.findall(r"^@misc\{(claude-[a-z0-9-]+),", BIBLIOGRAPHY.read_text(encoding="utf-8"), re.M))
+
+
+def credit(family: Family, row: dict) -> str:
+    """The sources of a form, a text or a link: the method, which has its own entry, and the model that applied it."""
+    return f"{family.source};{row['By']}"
+
+
 def headwords(family: Family) -> dict[str, str]:
     """The headword that each entry has in the built tables."""
     if family.numbered:
@@ -205,7 +219,7 @@ def load_burushaski_catalog() -> list[dict]:
             if loan:  # the text on the entry says it better
                 notes = notes.partition(LOAN_NOTE.partition("{}")[0])[0]
             item.update(Proto_Form=row["Form"], Tags=f"{OWN_TAG} {LOAN_TAG}" if loan else OWN_TAG,
-                        Source=family.source, Notes=notes)
+                        Source=credit(family, row), Notes=notes)
     if own:
         raise ValueError(f"accepted forms without a Proto-Burushaski set: {sorted(own)}")
     return sets
@@ -294,19 +308,19 @@ def form_rows(family: Family) -> list[list[str]]:
             continue
         key = row["ID"] if row["Kind"] == "new" else f"jambu-{row['ID']}"
         rows.append([row["Language_ID"], row["ID"], row["Form"], row["Gloss"], "", "", "",
-                     family.source, "", "", key, "", "", "", OWN_TAG])
+                     credit(family, row), "", "", key, "", "", "", OWN_TAG])
     return rows
 
 
 def entry_rows(family: Family) -> list[list[str]]:
-    return [[row["ID"], row["Language_ID"], row["Form"], row["Gloss"], family.source]
+    return [[row["ID"], row["Language_ID"], row["Form"], row["Gloss"], credit(family, row)]
             for row in accepted(family) if row["Kind"] == "new" and not family.dialects]
 
 
 def text_rows(family: Family, names: dict[str, str]) -> list[list[str]]:
     older = {word["Form_ID"] for word in words(family)}  # an entry among them is the form of a branch below an older one
-    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names, row["ID"] not in older), family.source]
-            for row in accepted(family)]
+    rows = [[row["ID"], str(TEXT_POSITION), "etymology", "text", note(row, names, row["ID"] not in older),
+             credit(family, row)] for row in accepted(family)]
     return [["Form_ID", "Position", "Kind", "Format", "Content", "Source"], *rows] if rows else []
 
 
@@ -325,7 +339,7 @@ defaults:
 sources:
   {source}:
     forms: {{split_alternates: false}}
-    reference: {{editor: Aryaman Arora and Anthropic Claude, ocr: false, etymology_provenance: jambu}}
+    reference: {{editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}}
 """
 
 
@@ -354,7 +368,7 @@ def link_rows(family: Family, names: dict[str, str]) -> list[dict]:
         name = word.get("Variety") or names.get(word["Language_ID"], word["Language_ID"])
         rows.append({
             "Form_ID": address(word["Form_ID"]), "Etymon_ID": address(word["ID"]),
-            "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": family.source,
+            "Kind": "reflex", "Rank": "1", "Status": "accepted", "Source": credit(family, word),
             "Notes": f"{family.mark}{name} {word['Form']} {how}", "Pos": "",
         })
     return rows
@@ -474,10 +488,13 @@ def install() -> None:
 
 def check(files: bool = True) -> list[str]:
     """What is wrong with the lists or, unless ``files`` is false, with the files made from them."""
-    names = language_names()
+    names, makers = language_names(), models()
     problems = []
     for family in FAMILIES:
         table, heads = proposals(family), headwords(family)
+        for row in table + words(family):
+            if row["By"] not in makers:
+                problems.append(f"{family.name}: {row['ID']}: By is no model of Claude in cldf/sources.bib: {row['By']!r}")
         for key, count in Counter(row["ID"] for row in table).items():
             if count > 1:
                 problems.append(f"{family.name}: {key} stands there {count} times")
@@ -525,7 +542,8 @@ def check(files: bool = True) -> list[str]:
             from etymology_assignments import read_assignments
             wanted, _ = sidecar_rows(family, names)
             def own(rows):
-                return sorted((r["Form_ID"], r["Etymon_ID"], r["Notes"]) for r in rows if r["Notes"].startswith(family.mark))
+                return sorted((r["Form_ID"], r["Etymon_ID"], r["Source"], r["Notes"]) for r in rows
+                              if r["Notes"].startswith(family.mark))
             if own(wanted) != own(read_assignments()):
                 problems.append(f"{family.name}: the links in the sidecars are out of date: run reconstructions.py install")
     return problems
