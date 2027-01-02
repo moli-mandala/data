@@ -47,6 +47,9 @@ APPLY_TIERS = ("same-language",)
 OLD = {
     "Indo-Aryan", "MIA", "Pa", "Pk", "OIA", "Sk", "OSi", "NiDoc", "Ap", "Aś", "KharI", "Dhp",
     "OAw", "OMarw", "OG", "OM", "OB", "OH", "OMth", "OP", "OK", "OOr", "OA", "OBi", "OL", "OS",
+    # Aśoka's inscriptions and the Prakrits that Turner tells apart
+    "shah", "man", "gir", "kāl", "jau", "dh", "top", "ru", "rp", "sn", "mi", "kb", "bh", "gav", "nig", "ng",
+    "amg", "mg", "mh", "paiś", "ś", "vrāc", "BHSk",
 }
 # section headers whose forms are morphologically something else (derivatives, causatives,
 # compounds, inflected sub-paradigms): not eligible as candidates
@@ -141,6 +144,46 @@ def strip_ending(word: str) -> str:
         if word.endswith(e) and len(word) > len(e) + 1:
             return word[: -len(e)]
     return word
+
+
+# In the languages of the Hindu Kush and Nuristan n, ṇ, ḍh and t can become ŕ, ř, ṛ or r (Kati paŕ 'hand'
+# beside pāṇí, Ashkun kṛə 'made' beside kr̥tá), and some of them can keep the -k- of -aka-.
+MOUNTAINS = set("""Ash Bashg Bshk Dm Gaw Kal Kamd Kho Kt Mai Paš Phal Pr Sh Shum Sv Tor Wg Woṭ
+ar chil dar gil lauṛ nij rumb weg""".split())
+KEEP_K = {"Ash", "Bashg", "Kamd", "Kho", "Kt", "Pr", "Wg"}
+
+
+def belongs_to_ending_or_etymon(lang: str, form: str, head: str, note: str, heading: str) -> bool:
+    """Whether the last consonant is that of an ending or one of the etymon's own, and no suffix.
+
+    Khowar and Shina cite verbs by infinitives in -ik and -óĭki̯. Khowar has -ar 'from' and verbal
+    endings in -r- and -k-, Shina kinship terms have plurals in -āre, Sinhala and Dhivehi put -ak, -ek
+    'a, one' on nouns. A causative has a suffix of its own (Kashmiri muċarun 'to loosen', Garhwali
+    pilɔṇu 'to give to drink'). Seventy is sattari in Middle Indo-Aryan already. Under ā́kṣēti Turner
+    says himself that -kh- remained in the emphatic verb (Magahi hakai 'is').
+    """
+    spelling = unicodedata.normalize("NFD", form.replace("ɪ", "i").replace("ε", "e"))
+    plain = "".join(c for c in spelling if not unicodedata.combining(c))
+    etymon = strip_accent(head).strip("*-, ")
+    if etymon.endswith("saptati") or note.startswith(("pret", "caus")) or "remained" in heading:
+        return True
+    if lang == "K" and plain.endswith("arun"):
+        return True
+    if lang in ("Sh", "gil") and plain.endswith(("oiki", "are")):
+        return True
+    if lang == "Kho" and (plain.endswith("r") or etymon.endswith(("ti", "tē"))):
+        return True
+    if lang in ("Si", "Md") and plain.endswith(("ak", "ek", "ok")):
+        return True
+    if lang not in MOUNTAINS:
+        return False
+    word, old = skeleton(strip_ending(form)), skeleton(etymon_stem(head))
+    if word[-1] == "K":
+        return lang in KEEP_K and skeleton(etymon)[-1:] == ["K"]
+    if word[-1] not in ("R", "T"):
+        return False
+    in_its_place = len(word) == len(old) and word[:-1] == old[:-1] and old[-1] in ("N", "R", "T", "t")
+    return in_its_place or (old.count("N") > word.count("N") and "\u0303" in spelling)
 
 
 def etymon_stem(head: str) -> str:
@@ -239,7 +282,7 @@ def run(entries, evaluate: bool):
             if home == ("base",):
                 witnesses = [w for w in base if w != (lang, form)]
                 hit = detect(form, witnesses, head, lang)
-                if hit:
+                if hit and not belongs_to_ending_or_etymon(lang, form, head, r[6], info):
                     cls, wl, wf, tier = hit
                     results.append({
                         "Row": r[-1], "Language_ID": lang, "Parameter_ID": pid, "Original": form,

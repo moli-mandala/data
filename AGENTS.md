@@ -53,7 +53,9 @@ by `make all`. The stages, for when you need to run one by hand:
    `<a data-entry="ID">` markers; also touches `derivation.csv` / `merges.csv`. Idempotent.
 4. `unify_cldf.py` — fold `parameters.csv` (etyma) + `forms.csv` (reflexes) into ONE unified
    `cldf/forms.csv`, then **delete `parameters.csv`**. Applies the section-restructure, borrowed
-   forms, and merges.
+   forms, and merges. `derived_headword` forms the headwords of Turner's sections ("ext. -kk-", "caus.")
+   from the entry and the suffix. Where that gives an impossible word, or the heading names a double
+   consonant and no suffix ("with anal. -tt-"), `data/cdial/section-headwords.csv` gives the headword.
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
    rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`

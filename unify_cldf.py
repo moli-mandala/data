@@ -158,6 +158,19 @@ def load_inferred_extensions(path="data/cdial/inferred-extensions.csv"):
     return out
 
 
+SECTION_HEADWORDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/cdial/section-headwords.csv")
+
+
+def load_section_headwords(path=SECTION_HEADWORDS):
+    """Headwords of sections where the suffix of the heading does not simply join the etymon → {(entry, suffix): row}.
+
+    Without a ``Morpheme`` the heading names a change of sounds (``with anal. -tt-``: *āttapyatē beside ātapyatē),
+    and ``Note`` says which. Otherwise ``Note`` adds to the etymology, such as the participle that took the suffix.
+    """
+    with open(path, newline="", encoding="utf-8") as fh:
+        return {(row["Entry"], row["Suffix"]): row for row in csv.DictReader(fh)}
+
+
 def load_language_clades(path="cldf/languages.csv"):
     with open(path, encoding="utf-8") as f:
         return {row["ID"]: row["Clade"] for row in csv.DictReader(f)}
@@ -375,7 +388,7 @@ def section_kind(info: str):
         return ("ext", m, "ext:" + m.strip("-"))
     plain = re.sub(r"<[^>]+>", "", info).strip()
     if re.match(r"(?i)^caus", plain):
-        return ("caus", "-áya-", "caus")  # OIA causative morpheme
+        return ("caus", "-āpaya-", "caus")  # Pali carāpēti, Hindi carānā beside cárati
     m = derivation_morpheme(info)
     if m:
         return ("deriv-morph", m, "ext:" + m.strip("-"))
@@ -439,28 +452,56 @@ def strip_accent(s: str) -> str:
     return unicodedata.normalize("NFC", re.sub("(?<![sS])[\u0301\u0300]", "", unicodedata.normalize("NFD", s)))
 
 
+_VOWEL = f"[{''.join(sorted(_OIA_VOWELS))}\u0325\u0329]"  # the rings of r̥ and r̩ stand for the vowel
+
+
+def verb_stem(word: str, endings: str) -> str | None:
+    """A verb without its ending -ati, -atē (``endings`` lists the vowels before t); None for any other word.
+
+    A verb in -ayati loses -aya- as well, unless it has no other vowel: piccayati gives picc-, ḍayatē gives ḍay-.
+    """
+    stem = re.sub(rf"[{endings}]t[iē]$", "", word)
+    if stem == word:
+        return None
+    root = stem.removesuffix("ay")
+    return root if re.search(_VOWEL, root) else stem
+
+
+def stem_before_suffix(word: str) -> str:
+    """An attested stem without a last consonant that Middle Indo-Aryan lost: Prakrit vahaḍa beside váhas."""
+    if len(re.findall(_VOWEL, word)) > 1:
+        word = re.sub(r"(?<=[vm]a)nt$|(?<=[aiu])[sdtrk]$", "", word)
+    return word.removesuffix("n")
+
+
 def derived_headword(base: str, suffix: str, language: str) -> str:
     """The headword of a word that is derived from an etymon with a suffix, always reconstructed (*).
 
     An Indo-Aryan verb takes the suffix before its ending and stays a complete verb: *dravaḍati beside
-    dravati, *pacyalatē beside pacyátē. Anything else is a stem and keeps a hyphen: *kaṭukk- beside kaṭu.
+    dravati, *pacyalatē beside pacyátē. A causative is a verb in -āpayati, whatever it comes from: *jānāpayati
+    beside jānā́ti, *utsukyāpayati beside *utsukya. Anything else is a stem and keeps a hyphen: *kaṭukk- beside
+    kaṭu. Where this does not hold, data/cdial/section-headwords.csv gives the headword.
     """
     bare, morph = strip_accent(base).lstrip("*"), strip_accent(suffix).strip().strip("-")
-    verb = re.search(r"(a|[āō](?=t[iē]$))t[iē]$" if morph == "aya" else r"at[iē]$", bare) if language == "Indo-Aryan" else None
-    if verb:
-        root, ending = bare[:verb.start()], ("a" + verb[0][-2:])
+    causative = morph == "āpaya"
+    stem = verb_stem(bare, "aāēō" if causative else "a") if language == "Indo-Aryan" else None
+    if causative:
+        ending = "ti"
+    elif stem is None:
+        ending = "-"
     else:
-        root, ending = bare, "-"
-        if root.endswith("n") and not strip_accent(base).startswith("*"):
-            root = root[:-1]  # an attested an- or in-stem; reconstructed roots keep their n
+        ending = bare[-2:] if morph.endswith("a") else "a" + bare[-2:]
+    if stem is None:
+        # a reconstructed root such as *bʰann keeps its last consonant
+        root = bare if strip_accent(base).startswith("*") or language != "Indo-Aryan" else stem_before_suffix(bare)
+    else:
+        root = stem
     if root.endswith("ā"):
         root = root[:-1] + "a"
     vowel = morph[:1] in _OIA_VOWELS
-    if vowel and not verb and root.endswith("a"):
+    if vowel and stem is None and root.endswith("a"):
         root = root[:-1]  # a stem in -a loses it before a vowel: *uccakka- beside ucca
-    link = "a" if root and root[-1] not in _OIA_VOWELS and morph and not vowel else ""
-    if verb and morph.endswith("a"):
-        ending = ending[1:]
+    link = "a" if morph and not vowel and not re.search(_VOWEL + "$", root) else ""
     return "*" + root + link + morph + ending
 
 
@@ -855,6 +896,7 @@ def main():
     n_replaced = n_altern = 0
     n_ext_inferred = n_ext_inferred_nodes = 0
     inferred_ext = load_inferred_extensions()
+    section_headwords = load_section_headwords()
     reflex_rows = []
     ext_entry_rows = []  # synthetic extension/caus/morphemic-derivative + shared morpheme entries
     morpheme_id = {}  # suffix -> shared morpheme entry id (one `-kk-`/`-áya-`/… entry, reused)
@@ -881,6 +923,7 @@ def main():
         # enumerate the numbered head-forms (same language as the etymon, not the self-reflex, not a
         # comma-alternate) in header order → form 2, 3, …. A promoted form is re-id'd `<etymon>-<n>`.
         section_by_num, promoted_id, ext_by_morph, variant_by_info = {}, {}, {}, {}
+        section_tag = {}  # suffix of a heading -> the tag of its entry and its words
         variant_tag = {}  # info -> the tag for its generated entry ('sound-variant' | 'replaced')
         section_word = {}  # CDIAL form number -> its head-word (for the "altern. < N" link text)
         if cdial:
@@ -927,7 +970,7 @@ def main():
             base_form = base_row[2] if base_row else ""
             def promote(kind, suffix, tag, info, inferred=False):
                 """Create the `<etymon>-<n>` derived entry for one suffix (idempotent per suffix)."""
-                nonlocal num, n_ext, n_ext_inferred_nodes
+                nonlocal num, n_ext, n_svar, n_ext_inferred_nodes
                 if suffix in ext_by_morph:
                     return
                 new_id = f"{pid}-{num}"
@@ -936,21 +979,28 @@ def main():
                 all_ids.add(new_id)
                 ext_by_morph[suffix] = new_id
                 num += 1
+                given = section_headwords.get((pid, suffix))
+                morpheme, note = (given["Morpheme"], given["Note"]) if given else (suffix, "")
+                word = given["Headword"] if given else derived_headword(base_form, suffix, parent["Language_ID"])
+                if not morpheme:
+                    tag = "sound-variant"
+                elif kind != "caus":
+                    tag = "ext:" + morpheme.strip("-")
+                section_tag[suffix] = tag
                 # One shared morpheme node is reused for every occurrence of the suffix.
-                mo_id = morpheme_id.get(suffix)
-                if mo_id is None:
-                    clean = re.sub(r"[\s().\-]+", "", suffix) or f"m{len(morpheme_id)}"
+                mo_id = morpheme_id.get(morpheme)
+                if morpheme and mo_id is None:
+                    clean = re.sub(r"[\s().\-]+", "", morpheme) or f"m{len(morpheme_id)}"
                     mo_id = f"mo-{clean}"
                     while mo_id in all_ids:
                         mo_id += "x"
                     all_ids.add(mo_id)
-                    morpheme_id[suffix] = mo_id
+                    morpheme_id[morpheme] = mo_id
                     ext_entry_rows.append([
-                        mo_id, "Indo-Aryan", suffix.strip(), _MLABEL[kind],
+                        mo_id, "Indo-Aryan", morpheme.strip(), _MLABEL[kind],
                         "", "", "", "", "", _MTAG[kind], "CDIAL", "", "", "", "", "", "",
                     ])
-                word = derived_headword(base_form, suffix, parent["Language_ID"])
-                morph_bare = strip_accent(suffix).strip().strip("-")  # 'kk', 'ḍ', 'aya'
+                morph_bare = strip_accent(morpheme).strip().strip("-")  # 'kk', 'ḍ', 'āpaya'
                 # readable, linked etymology (data-entry links render like CDIAL cross-refs), e.g.
                 # "kk-extension of ⟨kaṭu⟩" with both the morpheme and the base head clickable.
                 base_link = f'<smallcaps><a data-entry="{pid}">{strip_accent(base_form)}</a></smallcaps>'
@@ -960,6 +1010,10 @@ def main():
                     "caus": f"{mo_link}-causative of {base_link}",
                     "deriv-morph": f"{mo_link}-derivative of {base_link}; CDIAL section: {info}",
                 }[kind]
+                if not morpheme:
+                    etym = f"{note} of {base_link}"  # "with tt for t of ⟨ātāra⟩", as for the variants below
+                elif note:
+                    etym += f", {note}"
                 entry_tags = f"derived {tag}" if kind == "deriv-morph" else tag
                 if inferred:
                     entry_tags += " inferred"
@@ -972,7 +1026,9 @@ def main():
                 section_edges.append((new_id, pid))     # derived from the base head
                 if mo_id:
                     section_edges.append((new_id, mo_id))  # …and from the morpheme (ext/caus compound)
-                n_ext += 1
+                    n_ext += 1
+                else:
+                    n_svar += 1
 
             # Promotion requests in id-stable order: explicit section headers, then "with -X-"
             # headers (shape-inferred extensions come last, after the sound-variant nodes below).
@@ -1145,14 +1201,14 @@ def main():
                 n_reflex += 1
                 if cdial:  # re-home to its numbered head-form or derived node via the Cognateset info
                     info = cog.split(":", 1)[1].strip() if ":" in cog else ""
-                    _k, sfx, sfx_tag = section_kind(info)
+                    _k, sfx, _tag = section_kind(info)
                     raw_info = cog.split(":", 1)[1] if ":" in cog else ""
                     if sfx and sfx in ext_by_morph:
                         mk = origin[0] if origin and origin[0] in ">~" else ""
                         origin = mk + ext_by_morph[sfx]  # home to the promoted morpheme-bearing entry
                         rtags = [t for t in (r.get("Tags", "") or "").split() if t]
-                        if sfx_tag not in rtags:  # the extension morpheme as a searchable tag on the reflex
-                            rtags.append(sfx_tag)
+                        if section_tag[sfx] not in rtags:  # the extension morpheme as a searchable tag on the reflex
+                            rtags.append(section_tag[sfx])
                         r["Tags"] = " ".join(rtags)
                     elif raw_info in variant_by_info:
                         mk = origin[0] if origin and origin[0] in ">~" else ""
@@ -1185,7 +1241,7 @@ def main():
                                 mk = origin[0] if origin and origin[0] in ">~" else ""
                                 origin = mk + ext_by_morph[inf]
                                 rtags = [t for t in (r.get("Tags", "") or "").split() if t]
-                                for t in ("ext:" + inf.strip("-"), "inferred"):
+                                for t in (section_tag[inf], "inferred"):
                                     if t not in rtags:
                                         rtags.append(t)
                                 r["Tags"] = " ".join(rtags)
