@@ -1234,6 +1234,16 @@ CORE_REVIEW_FILES["20270101-biddulph-nager"] = {
     "profiles": ["conversion/biddulph-nager.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270101-biddulph-hindukush"] = {
+    "importers": ["data/other/forms/raw_data/biddulph_hindukush_1880/import_source.py",
+                  "data/other/forms/raw_data/biddulph_hindukush_1880/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/biddulph_hindukush_1880/biddulph-hindukush-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-biddulph-hindukush-review.md"],
+    "tests": ["tests/test_biddulph_1880_vocabularies.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/biddulph-khowar.txt", "conversion/biddulph-torwali.txt", "conversion/biddulph-shina.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20270101-lorimer-yasin"] = {
     "importers": ["data/other/forms/raw_data/lorimer_yasin_1962/import_source.py",
                   "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
@@ -1285,6 +1295,18 @@ CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
     "tests": ["tests/test_gustafsson_1989.py"],
     "profiles": ["conversion/gustafsson-adiwasi.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
+CORE_REVIEW_FILES["20270101-hale-1973"] = {
+    "importers": ["data/other/forms/raw_data/hale_1973/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/hale_1973/{name}"
+               for name in ("audit.csv", "cells.csv", "notes.csv", "words.csv", "left_out.csv", "links.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_hale_1973.py"],
+    "profiles": [f"conversion/hale-{name}.txt"
+                 for name in ("nepali", "gurung", "tamang", "thakali", "magar", "kham", "kaike", "jirel", "sherpa",
+                              "sunwar", "khaling", "newari", "chepang")],
+    "addenda": ["Survey wordlists or comparative tables"],
 }
 
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
