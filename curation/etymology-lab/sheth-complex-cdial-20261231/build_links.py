@@ -206,7 +206,7 @@ def claims(part: str, book: Turner) -> list[str]:
     for decision in decisions(part):
         rows = [prakrit[f"{place}:v1"] for place in places(decision)]
         # An article that only refers to another one does not say whether its word is a verb
-        verb = not rows[0].tags or "verb" in rows[0].tags or not any(row.gloss for row in rows)
+        verb = True if "verb" in rows[0].tags else False if rows[0].tags and any(row.gloss for row in rows) else None
         # For a compound this is the Sanskrit of its first word; its own bracket has the rest
         first = rows[0].parents.removesuffix(":v1") if ":sub:" in decision["Entry"] else places(decision)[0]
         equivalent = equivalents.get(f"{first}:sanskrit")

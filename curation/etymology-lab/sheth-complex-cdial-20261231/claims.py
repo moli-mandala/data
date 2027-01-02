@@ -85,6 +85,11 @@ def same(word: str, cited: str, verb: bool) -> bool:
     return verb and re.search("[aāīeou]i$", his) is not None and glideless(stem(his[:-1])) == glideless(stem(ours))
 
 
+def verbal(cited: str) -> bool:
+    """Whether Turner's word is a verb in the third person ("dīsaï"), which is how he cites most verbs."""
+    return re.search("[aāīeou]i$", sounds(cited)) is not None
+
+
 def joined(headword: str, first: str, brackets: str) -> bool:
     """Whether a Sanskrit compound begins like its first word and ends in what Sheth's bracket adds to that.
 
@@ -220,8 +225,10 @@ def quoted(gloss: str) -> str:
     return f" '{plain(gloss)}'" if gloss else ""
 
 
-def wrong(line: dict[str, str], verb: bool, equivalent: str, turner: Turner) -> Iterator[str]:
-    """What one line of a table says of Turner's dictionary and is not so there."""
+def wrong(line: dict[str, str], verb: bool | None, equivalent: str, turner: Turner) -> Iterator[str]:
+    """What one line of a table says of Turner's dictionary and is not so there.
+
+    ``verb`` is None where Sheth's article does not say whether its word is one."""
     for number, text in ((line["Etymon"], line["Headword"]), (line["Equivalent_Etymon"], line["Equivalent_Headword"])):
         entry = number.rstrip("?")
         if entry in ("", "-"):
@@ -247,12 +254,14 @@ def wrong(line: dict[str, str], verb: bool, equivalent: str, turner: Turner) -> 
         if not there:
             yield f"{match['word']} is not in {place} of {etymon}"
     if basis in ("word", "headword+word", "reference+word"):
-        if not line["Cited"] or not same(line["Word"], match["form"], verb):
+        if not line["Cited"] or not same(line["Word"], match["form"], verb is not False):
             yield f"{line['Word']} is not {line['Cited'] or 'cited'}"
+        elif verb and not verbal(match["form"]):
+            yield f"{line['Word']} is a verb, and {match['word']} is none"
     elif etymon != "-":  # the note says that Turner does not cite the word, or only another form of it
         for section in turner.sections[main]:
             for language, form, _ in turner.cited[section]:
-                if same(line["Word"], form, verb):
+                if same(line["Word"], form, verb is not False) and (not verb or verbal(form)):
                     yield f"{section} cites {language}. {form}, but the line rests on {basis}"
     if basis == "compound" and not joined(turner.bare(etymon), equivalent, line["Equivalent"]):
         yield f"{turner.bare(etymon)} is not {equivalent} with {line['Equivalent']}"

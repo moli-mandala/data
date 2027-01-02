@@ -1320,12 +1320,15 @@ _SHETH_IMPORTER = [f"{_SHETH}_rows.py", f"{_SHETH}_segment.py", f"{_SHETH}_refer
 _SHETH_TABLES = [f"{_SHETH}_2026/{name}" for name in (
     "audit.jsonl.gz", "headwords.tsv", "definition-words.tsv", "quotation-words.tsv", "sanskrit-words.tsv",
     "cited-works.tsv", "cases.tsv", "print-review.tsv")]
-_SHETH_TESTS = ["tests/test_sheth_rows.py", "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py"]
+_SHETH_TESTS = ["tests/test_sheth_rows.py", "tests/test_sheth_source_tags.py", "tests/test_sheth_etyma.py",
+                "tests/test_sheth_links.py"]
+_SHETH_LINKS = "curation/etymology-lab/sheth-complex-cdial-20261231"
 
 CORE_REVIEW_FILES["20260914-sheth"] = {
-    "importers": [f"{_SHETH}.py", *_SHETH_IMPORTER],
+    "importers": [f"{_SHETH}.py", *_SHETH_IMPORTER, f"{_SHETH_LINKS}/build_links.py", f"{_SHETH_LINKS}/claims.py"],
     "audits": [*_SHETH_TABLES, f"{_SHETH}_2026/plain-audit.jsonl.gz", f"{_SHETH}_2026/plain-report.json",
-               f"{_SHETH}_2026/plain-sample.json", "source_checklists/20260911-sheth-acquisition-manifest.json",
+               f"{_SHETH}_2026/plain-sample.json", f"{_SHETH_LINKS}/decisions-20260914.tsv",
+               "source_checklists/20260911-sheth-acquisition-manifest.json",
                *(f"source_checklists/audits/20260914-sheth-{name}.json"
                  for name in ("integration-audit", "source-tags", "sanskrit-review"))],
     "tests": _SHETH_TESTS,
@@ -1344,11 +1347,11 @@ CORE_REVIEW_FILES["20260914-sheth-sanskrit"] = {
 }
 
 CORE_REVIEW_FILES["20261231-sheth-complex"] = {
-    "importers": [*_SHETH_IMPORTER, "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"],
+    "importers": [*_SHETH_IMPORTER, f"{_SHETH_LINKS}/build_links.py", f"{_SHETH_LINKS}/claims.py"],
     "audits": [*_SHETH_TABLES, f"{_SHETH}_2026/joint-vowels.tsv", f"{_SHETH}_2026/complex-audit.jsonl.gz",
                f"{_SHETH}_2026/complex-report.json", f"{_SHETH}_2026/complex-sample.json",
-               "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv"],
-    "tests": [*_SHETH_TESTS, "tests/test_sheth_links.py"],
+               f"{_SHETH_LINKS}/decisions-20261231.tsv"],
+    "tests": _SHETH_TESTS,
     "profiles": ["conversion/sheth-ddsa.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
                 "Etymological/comparative source"],

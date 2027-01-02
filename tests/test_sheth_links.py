@@ -181,3 +181,13 @@ def test_a_false_statement_about_turner_is_found(turner, column, false):
     decision = line(FIRST, "p214:e14", 1)
     assert list(claims.wrong(decision, False, "kakṣa", turner)) == []
     assert list(claims.wrong(decision | {column: false}, False, "kakṣa", turner))
+
+
+def test_a_verb_rests_on_a_word_of_turner_only_if_that_is_a_verb(turner):
+    """गडयड 'to thunder': Turner has only the noun beside it, gaḍayaḍa 'sound of thunder'."""
+    noun, verb = line(SECOND, "p285:e31", 1), line(SECOND, "p285:e32", 1)
+    assert noun["Cited"] == verb["Cited"] == "Pk. gaḍayaḍa 'sound of thunder'"
+    assert (noun["Basis"], verb["Basis"]) == ("word", "form")
+    for decision, is_verb in ((noun, False), (verb, True)):
+        assert list(claims.wrong(decision, is_verb, "", turner)) == []
+        assert list(claims.wrong(decision, not is_verb, "", turner))
