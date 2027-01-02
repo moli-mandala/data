@@ -620,6 +620,7 @@ def migrate_assignment_schema(assignments: list[dict[str, str]]) -> None:
 
 def validate_assignments(forms: list[dict[str, str]], assignments: list[dict[str, str]]) -> None:
     """Hard-fail before any file is mutated (same contract as the legacy overlay)."""
+    assignments = overlay.in_force(assignments)
     by_id = {row["ID"]: row for row in forms}
     linkable = {row["ID"] for row in forms if row.get("Status") != "unlinked"}
     # A base can gain its ancestry in this overlay before a derivative uses it.
@@ -695,7 +696,8 @@ def apply_assignments(
     edges_path: Path, forms: list[dict[str, str]], assignments: list[dict[str, str]]
 ) -> int:
     """Patch the curated overlay into cldf/edges.csv (rank-1 upserts replace the accepted
-    etymology; rank≥2 upserts add hypotheses; rejected rows delete generated non-primary edges).
+    etymology; rank≥2 upserts add hypotheses; rejected rows delete generated edges, and only one of
+    rank 1 deletes the accepted etymology: the form is `unlinked` then).
     A form gaining a rank-1 edge stops being `unlinked`; an `uncertain` one also tags the form.
     A row that only repeats the accepted link of a source file says who made it, unless the file
     does so itself (Link_Source)."""
@@ -718,7 +720,7 @@ def apply_assignments(
         by_pair[(edge["Child_ID"], edge["Parent_ID"])].append(edge)
 
     changed = 0
-    for assignment in assignments:
+    for assignment in overlay.in_force(assignments):
         status = assignment.get("Status", "accepted").strip().lower()
         form_id = assignment.get("Form_ID", "").strip()
         etymon_id = assignment.get("Etymon_ID", "").strip()
@@ -726,11 +728,14 @@ def apply_assignments(
         rank = assignment.get("Rank", "1")
         if status in REJECTED:
             group = by_pair.get((form_id, etymon_id), [])
-            doomed = [e for e in group if e["Rank"] != "1"]
+            doomed = [e for e in group if e["Rank"] != "1" or rank == "1"]
             if doomed:
                 dropped.update(id(e) for e in doomed)
-                by_pair[(form_id, etymon_id)] = [e for e in group if e["Rank"] == "1"]
+                by_pair[(form_id, etymon_id)] = [e for e in group if e not in doomed]
                 changed += len(doomed)
+            if rank1_by_child.get(form_id) in doomed:
+                del rank1_by_child[form_id]
+                by_form[form_id]["Status"] = "unlinked"
             continue
         if status == "uncertain":
             form = by_form[form_id]

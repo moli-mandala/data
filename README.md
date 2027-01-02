@@ -421,7 +421,7 @@ The digitised text writes `˅` for the upper of two marks on one letter: over ā
 It also types his ʊ as `v` (Ḍ. *svt* 'seven' is *sʊt* in the book) and has "n/a" for ε with a macron and an accent;
 `parse.py` restores both. Two entries have the number of another one there: *\*ḍēhmu* 'hornet' is 5565 in the book, and
 *śṓṣa* 'drying up' 12643. `MISNUMBERED` gives them their numbers back. Those that Jambu had made up for them, 5065-2 and
-12642-2, stand in `data/other/form_aliases/20270102-cdial-numbers.csv` and still lead there, also in source files.
+12642-2, lead there through `data/editorial-changes.csv`, and source files may go on naming them.
 
 Turner prints a meaning once for a run of words, and he names many words only to explain others. `parse.py` has
 four helpers for this:
@@ -480,15 +480,16 @@ and with them these rules:
 - Where the DEDR divides one form by its meanings, its sets stay: Tamil *katir* is 'ray' in 1193, 'ear of grain' in 1194
   and 'spindle' in 1195, although two dictionaries have it as one word.
 
-The changes are in four places, each with its reason and the version of Claude that proposed it:
+The changes are in five places, each with its reason and the version of Claude that proposed it:
 
 - `data/editorial-changes.csv` joins what stands twice: two entries that are one set, and the two rows of a word that is
   printed under two entries. Each row leads one address to another one. `editorial_changes.py` moves what hangs on it
   when everything else is linked. The address that goes stays in `cldf/forms.csv` with a `Redirect`. A row without `Into`
   gives an entry another meaning.
-- A word that moves to another entry has a row in the sidecar of its source, and so has a stem that becomes a part.
-- The words of a new set are in `data/cognate-sets/20270102-trial.csv`. A set that is a part of an entry, as j479 is of
-  8785, has a row in `data/cdial/etymologies.csv`.
+- `data/cognate-sets/moved-words.csv` has the words that move to another entry. It counts before the links that their
+  sources give, whose files stay as they are. An origin of the source that stays possible has a second row there.
+- `data/cognate-sets/20270102-trial.csv` has the new sets, and `20270102-trial-words.csv` their words.
+- `data/cdial/etymologies.csv` makes a stem a part of an entry, and also the new set j479 a part of 8785.
 - The heads of DEDR entries are in `data/reconstructions/dravidian.csv`.
 
 #### Dictionary of Gāndhārī

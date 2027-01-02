@@ -31,6 +31,7 @@ import sys
 import unicodedata
 from collections import defaultdict
 import cognate_sets
+import editorial_changes
 import source_meta
 from source_files import legacy_prefix_files
 
@@ -42,7 +43,6 @@ from burushaski_comparisons import append_comparisons as append_burushaski_compa
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
 from reconstructions import chosen_heads, is_own, load_burushaski_catalog, select_own_headwords
-from source_key_aliases import retired_numbers
 from utils import language_code
 
 _ADD_PTR = re.compile(r"\s*Add\.\s*\d+\.?")  # the now-defunct "Add. N" pointer after a merge
@@ -706,13 +706,9 @@ def main():
     with open("cldf/parameters.csv", encoding="utf-8") as f:
         params = list(csv.DictReader(f))
     params.extend(cognate_sets.entries())
+    params.extend(editorial_changes.old_numbers(params))
     with open("cldf/forms.csv", encoding="utf-8") as f:
         forms = list(csv.DictReader(f))
-    renumbered = retired_numbers()
-    for row in forms:
-        number = strip_marker(row["Parameter_ID"])
-        if number in renumbered:
-            row["Parameter_ID"] = row["Parameter_ID"].replace(number, renumbered[number])
     source_entry_by_id = {
         row["ID"]: row.get("Parameter_ID", "") for row in forms if row.get("Parameter_ID")
     }
@@ -771,7 +767,7 @@ def main():
         if not value:
             return ""
         if value.startswith("id:"):
-            target = renumbered.get(value[3:], value[3:])
+            target = value[3:]
             # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
             # that no entry has is caught with the edges.
             known = target in graph_node_ids or section_entry(target) in params_by_id

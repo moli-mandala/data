@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from edges_build import EDGES_HEADER
-from editorial_changes import ADD_DELIM, FIELDS, TABLE, apply_to_build, is_entry, read_changes
+from editorial_changes import ADD_DELIM, FIELDS, TABLE, apply_to_build, is_entry, old_numbers, read_changes
 
 ROOT = Path(__file__).resolve().parents[1]
 COLUMNS = ["ID", "Language_ID", "Form", "Gloss", "Native", "Phonemic", "Description", "Tags", "Source", "Etymology",
@@ -148,6 +148,24 @@ def test_entries_that_the_build_has_joined_already_are_passed_over(join):
     forms = [entry("2668"), entry("14348", Redirect="2668"), word("f_a", "Md")]
     count, links, _, cldf = join(forms, ["f_a reflex 1 2668"], [dict(ID="14348", Into="2668", Reason="Turner adds it.")])
     assert not count and links == ["f_a reflex 1 2668"] and not read(cldf / "entry-texts.csv")
+
+
+def test_words_that_their_source_has_joined_already_are_passed_over(join):
+    count, links, rows, _ = join([entry("1"), word("f_a")], ["f_a reflex 1 1"], [dict(ID="f_b", Into="f_a")], aliases={"f_b": "f_a"})
+    assert not count and links == ["f_a reflex 1 1"] and not rows["f_a"]["Redirect"]
+
+
+def test_a_number_that_the_dictionary_does_not_have_leads_to_the_right_one(join, tmp_path):
+    """Turner's 12643 śṓṣa 'drying up' was 12642-2 in Jambu, and Bengali śoṣa still names that number."""
+    forms, rename = [entry("12643", Form="śṓṣa")], [
+        dict(ID="12642-2", Into="12643", Source="me", Reason="It is 12643 in the book.")]
+    join(forms, [], [dict(ID="12643", Gloss="drying up", Reason="So it means.")])
+    assert old_numbers(forms, tmp_path) == []
+    write(tmp_path / TABLE, FIELDS, rename)
+    [old] = old_numbers(forms, tmp_path)
+    assert (old["ID"], old["Form"]) == ("12642-2", "śṓṣa") and old_numbers([*forms, old], tmp_path) == []
+    _, links, rows, _ = join([*forms, old, word("f_a", "B")], ["f_a borrowed 1 12642-2"], rename)
+    assert links == ["f_a borrowed 1 12643"] and rows["12642-2"]["Redirect"] == "12643"
 
 
 def test_an_entry_can_have_another_meaning_and_its_page_says_why(join):

@@ -9,7 +9,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from etymology_assignments import changed_since_build, read_assignments
+from etymology_assignments import ACCEPTED, changed_since_build, in_force, read_assignments
 from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
@@ -49,18 +49,26 @@ def links_of(form_id):
 
 @lru_cache(maxsize=1)
 def _in_own_sets():
-    """Words of the cognate sets that Jambu made itself: data/cognate-sets. A file that the tables do not know yet is left out."""
-    batches = [list(_read(path)) for path in sorted((DATA / "data/cognate-sets").glob("*-words.csv"))]
-    words = {row["Form_ID"] for batch in batches for row in batch}
-    built = {(row["Child_ID"], row["Parent_ID"]) for row in _read("cldf/edges.csv") if row["Child_ID"] in words}
-    return [row for batch in batches if any((word["Form_ID"], word["Etymon_ID"]) in built for word in batch) for row in batch]
+    """What Jambu says itself about the origin of words: the files of data/cognate-sets. They stand above the files of the sources.
+
+    A word is left out as long as its origin there is not in the tables. Only a file that is new or has changed since the
+    last build can have such words.
+    """
+    rows = read_assignments(sorted((DATA / "data/cognate-sets").glob("*-words.csv")))
+    words = {row["Form_ID"] for row in rows}
+    built = {(row["Child_ID"], row["Parent_ID"]) for row in _read("cldf/edges.csv") if row["Child_ID"] in words and row["Rank"] == "1"}
+    later = set(changed_since_build())
+    waiting = {row["Form_ID"] for row in rows if row.path in later and row["Rank"] == "1"
+               and ((row["Form_ID"], row["Etymon_ID"]) in built) != (row["Status"] in ACCEPTED)}
+    return [row for row in rows if row["Form_ID"] not in waiting]
 
 
 @lru_cache(maxsize=1)
 def _own_set_links():
     links = defaultdict(set)
     for row in _in_own_sets():
-        links[row["Form_ID"]].add((row["Kind"], row["Etymon_ID"]))
+        if row["Status"] in ACCEPTED:
+            links[row["Form_ID"]].add((row["Kind"], row["Etymon_ID"]))
     return links
 
 
@@ -93,11 +101,10 @@ def _unsettled_in_own_sets():
 def _curated():
     """Links that a person or another work added to a source: data/other/forms/etymologies and data/cognate-sets."""
     curated = defaultdict(set)
-    for path in sorted((DATA / "data/other/forms/etymologies").glob("*.csv")):
-        for row in _read(path.relative_to(DATA)):
+    sidecars = read_assignments(sorted((DATA / "data/other/forms/etymologies").glob("*.csv")))
+    for row in in_force([*sidecars, *_in_own_sets()]):
+        if row["Status"] in ACCEPTED:
             curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
-    for row in _in_own_sets():
-        curated[row["Form_ID"]].add((row["Etymon_ID"], row["Kind"]))
     return curated
 
 

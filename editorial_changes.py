@@ -12,6 +12,10 @@ Turner's dictionary (CDIAL) and the DEDR have some sets in two entries, and some
 
 A row without ``Into`` joins nothing: it gives an entry the meaning in ``Gloss`` and says why.
 
+The address that goes may also be a number that Jambu had by mistake, and that its dictionary does not have: 12642-2
+for Turner's 12643.  Sources and links that came in before go on naming it, and ``unify_cldf.py`` makes an entry of it
+for them (``old_numbers``), which is then joined like any other.
+
 Both keep their row in ``cldf/forms.csv``.  The one that goes names the other one in ``Redirect``, so that its address
 leads on, and it has no links any more.
 
@@ -74,6 +78,13 @@ def read_changes(root=ROOT):
     return rows
 
 
+def old_numbers(entries, root=ROOT):
+    """An entry for each number that no dictionary has, like the one that it leads to."""
+    by_id = {row["ID"]: row for row in entries}
+    return [{**by_id[change["Into"]], "ID": change["ID"]} for change in read_changes(root)
+            if change["ID"] not in by_id and change["Into"] in by_id]
+
+
 def is_entry(row):
     """An entry of a dictionary, or a reconstruction; everything else is a word of a language."""
     return row["Language_ID"] in PROTO_LANGS
@@ -99,8 +110,8 @@ def pairs(forms, changes, aliases):
             meanings.append((gone, merge))
             continue
         kept = find(merge["Into"])
-        if gone.get("Redirect") == kept["ID"]:
-            continue  # link_refs.py has joined them, as it does with many of Turner's additions
+        if kept["ID"] in (gone["ID"], gone.get("Redirect")):
+            continue  # they are one already: link_refs.py joins many of Turner's additions, and a source its double words
         if gone.get("Redirect") or kept.get("Redirect"):
             raise ValueError(f"{TABLE}: {merge['ID']} or {merge['Into']} leads to another address already")
         if is_entry(gone) != is_entry(kept) or not is_entry(gone) and gone["Language_ID"] != kept["Language_ID"]:

@@ -1,5 +1,7 @@
 import pytest
 
+import cognate_sets
+import etymology_assignments as overlay
 from assign_form_ids import (
     EDGES_FIELDS,
     RESPELLINGS,
@@ -11,6 +13,8 @@ from assign_form_ids import (
     is_retired_subentry,
     new_aliases,
     read_rows,
+    validate_assignments,
+    write_rows,
 )
 from source_key_aliases import apply_source_key_aliases
 
@@ -272,6 +276,30 @@ def test_rejected_assignment_deletes_generated_alternate(tmp_path):
     with edges_path.open(encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert [r["Parent_ID"] for r in rows] == ["123"]
+
+
+def test_what_jambu_says_itself_stands_above_the_file_of_the_source(tmp_path):
+    """Punjabi cāuṇā 'to lift' hangs on 4753 in its source and on 4941 here; the word for 'gums' loses its origin."""
+    def row(path, form_id, etymon_id, rank="1", status="accepted", kind="reflex"):
+        return overlay.AssignmentRow(
+            {"Form_ID": form_id, "Etymon_ID": etymon_id, "Kind": kind, "Rank": rank, "Status": status, "Source": "me"}, path=path)
+
+    sidecar, own = overlay.sidecar_for_source("singh"), cognate_sets.FOLDER / "moved-words.csv"
+    edges_path = tmp_path / "edges.csv"
+    write_rows(edges_path, EDGES_FIELDS, [
+        {"Child_ID": "f_lift", "Parent_ID": "4753", "Kind": "reflex", "Rank": "1"},
+        {"Child_ID": "f_gums", "Parent_ID": "7699", "Kind": "reflex", "Rank": "1"}])
+    forms = [{"ID": number, "Status": "entry"} for number in ("4753", "4941", "7699", "9028")] + [
+        {"ID": word, "Status": "", "Tags": ""} for word in ("f_lift", "f_gums")]
+    assignments = [
+        row(own, "f_lift", "4941"), row(own, "f_lift", "4753", rank="2"), row(own, "f_gums", "7699", status="rejected"),
+        row(sidecar, "f_lift", "4753"), row(sidecar, "f_lift", "9028", rank="2"), row(sidecar, "f_gums", "9028")]
+    validate_assignments(forms, assignments)
+    apply_assignments(edges_path, forms, assignments)
+    assert [(edge["Child_ID"], edge["Parent_ID"], edge["Rank"]) for edge in read_rows(edges_path)[1]] == [
+        ("f_lift", "4941", "1"), ("f_lift", "4753", "2")]
+    assert {row["ID"]: row["Status"] for row in forms[4:]} == {"f_lift": "", "f_gums": "unlinked"}
+    assert apply_assignments(edges_path, forms, assignments) == 0
 
 
 def test_fingerprint_ignores_generated_transcription_and_graph_assignment():
@@ -836,20 +864,6 @@ def test_a_retired_id_can_lead_to_a_word_without_a_source_key(tmp_path):
     aliases = {"d1-9": "f_part"}
     apply_source_key_aliases(aliases, before, after, {"f_word", "f_seven"}, paths=[path])
     assert aliases == {"d1-9": "f_word", "f_part": "f_word", "f_other": "f_seven"}
-
-
-def test_an_entry_of_cdial_can_get_another_number(tmp_path):
-    path = tmp_path / "aliases.csv"
-    path.write_text("Retired_Form_ID,Target_ID,Reason\n5065-2,5565,its number in the book\n", encoding="utf-8")
-    words = [{"Form_ID": "f_word", "Source_Key": "", "Status": "active"}]
-    aliases = {}
-    apply_source_key_aliases(aliases, words, words, {"f_word", "5065", "5565"}, paths=[path])
-    assert aliases == {"5065-2": "5565"}
-    with pytest.raises(ValueError, match="would replace active ID"):
-        apply_source_key_aliases({}, words, words, {"f_word", "5065-2", "5565"}, paths=[path])
-    path.write_text("Retired_Form_ID,Target_ID,Reason\nf_wrod,5565,a slip\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="unknown retired ID"):
-        apply_source_key_aliases({}, words, words, {"f_word", "5565"}, paths=[path])
 
 
 def test_a_respelled_word_can_also_change_its_language_and_meaning():
