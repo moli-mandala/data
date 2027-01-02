@@ -58,7 +58,7 @@ by `make all`. The stages, for when you need to run one by hand:
    rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
    per lexical source, `data/<dictionary>/etymologies.csv` for dictionary-entry children, and
-   `data/cognate-sets/<batch>-words.csv` for the words of Jambu's own sets).
+   `data/cognate-sets/<batch>-words.csv` for the words of Jambu's own sets, and `moved-words.csv` there).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
    build. `cldf/etymology-files.csv` records the sidecars as this build read them: a link that one of them
    has gained since may be missing in the tables until the next rebuild, and the tests allow for it
@@ -67,7 +67,8 @@ by `make all`. The stages, for when you need to run one by hand:
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. After it,
    `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
    permanent ID) from the registry. GitHub refuses files over
-   100 MB, so neither is committed; `conftest.py` makes them for the tests.
+   100 MB, so neither is committed; `conftest.py` makes them for the tests. At its end the step calls
+   `dravidian_loans.py` and `editorial_changes.py`.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
    heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
@@ -202,6 +203,14 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
   An Indo-Aryan set gets an ancestor, Old or Middle Indo-Aryan, that the sound laws allow. Only where none fits,
   one of the words heads the set, tagged `not-reconstructed`.
+- Where Turner or the DEDR has one set in two entries, or prints a word under two, `data/editorial-changes.csv` leads one
+  address to the other, and `editorial_changes.py`, which `assign_form_ids.py` calls last, moves what hangs on it. Both
+  rows stay in `forms.csv`; the one that goes has a `Redirect` and no links.
+- Where a word belongs to another origin than its source says, `data/cognate-sets/moved-words.csv` gives it that origin.
+  Leave the file and the sidecar of the source as they are: they hold what the source says, and its importer and its tests
+  expect that. `etymology_assignments.in_force()` lets the rows in `data/cognate-sets/` count before the sidecars.
+- Aryaman decides which entries are one or are split and which words move. The rules stand in `README.md` under "Where
+  Jambu differs from Turner and the DEDR".
 - What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
   published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
 - `unify_cldf.py` still synthesizes the legacy columns internally; `edges_build.py` is the
@@ -213,7 +222,7 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   a row belongs to the sidecar of the source that owns its *child*. Read them with
   `etymology_assignments.read_assignments()`, write with `write_assignments(rows, SidecarResolver())`,
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
-  generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
+  generated hypothesis edge, and with rank 1 also the accepted one; `Status=uncertain` accepts a rank-1 link that its source hedges
   ("prob. < IA") and tags the child `uncertain`.
 - `Source` in `edges.csv` says who made a link. A link in a source CSV takes it from `Link_Source`, the optional 16th
   column of the row, a sidecar link from its own `Source`. A sidecar row that repeats a link of the CSV only fills an

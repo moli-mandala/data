@@ -469,7 +469,9 @@ Jambu's own for a branch, no published one is considered. Aryaman Arora accepted
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
 The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
 It also types his ʊ as `v` (Ḍ. *svt* 'seven' is *sʊt* in the book) and has "n/a" for ε with a macron and an accent;
-`parse.py` restores both.
+`parse.py` restores both. Two entries have the number of another one there: *\*ḍēhmu* 'hornet' is 5565 in the book, and
+*śṓṣa* 'drying up' 12643. `MISNUMBERED` gives them their numbers back. Those that Jambu had made up for them, 5065-2 and
+12642-2, lead there through `data/editorial-changes.csv`, and source files may go on naming them.
 
 Turner prints a meaning once for a run of words, and he names many words only to explain others. `parse.py` has
 four helpers for this:
@@ -512,6 +514,33 @@ their notes begin "Marked as a loan from Sanskrit for now, not settled" and say 
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
 legacy numbers require an explicit reviewed row in `data/cross-family-comparison-overrides.csv`.
+
+#### Where Jambu differs from Turner and the DEDR
+
+Nearly all sets of the two dictionaries stand here as they are printed. In January 2027 Claude read 272 entries with all
+their words, 150 of them picked at random, and proposed 59 changes. Aryaman Arora accepted 58 of them on 1 January 2027,
+and with them these rules:
+
+- One word in several stems is one entry, and the stems are its numbered parts: *gava*, the stem of *gṓ* 'cow' in
+  compounds (4093), is a part of 4255 now. The old number stays.
+- A word that a dictionary lists under two entries has one home, chosen by its sounds, then by its meaning, then by the
+  preference of the dictionary. The other entry is its second possibility.
+- Words formed from one root stay together. Only a part whose sounds or meaning point to another origin gets a set of
+  Jambu's own, such as j477 for 'dwarf, short' with *a*, which stood under *\*kʰuṭṭa* 'defective'.
+- Where the DEDR divides one form by its meanings, its sets stay: Tamil *katir* is 'ray' in 1193, 'ear of grain' in 1194
+  and 'spindle' in 1195, although two dictionaries have it as one word.
+
+The changes are in five places, each with its reason and the version of Claude that proposed it:
+
+- `data/editorial-changes.csv` joins what stands twice: two entries that are one set, and the two rows of a word that is
+  printed under two entries. Each row leads one address to another one. `editorial_changes.py` moves what hangs on it
+  when everything else is linked. The address that goes stays in `cldf/forms.csv` with a `Redirect`. A row without `Into`
+  gives an entry another meaning.
+- `data/cognate-sets/moved-words.csv` has the words that move to another entry. It counts before the links that their
+  sources give, whose files stay as they are. An origin of the source that stays possible has a second row there.
+- `data/cognate-sets/20270102-trial.csv` has the new sets, and `20270102-trial-words.csv` their words.
+- `data/cdial/etymologies.csv` makes a stem a part of an entry, and also the new set j479 a part of 8785.
+- The heads of DEDR entries are in `data/reconstructions/dravidian.csv`.
 
 #### Dictionary of Gāndhārī
 
@@ -1897,8 +1926,8 @@ All three are by the Sindhi Language Authority, and explain in Sindhi what peopl
 | `raknai_river_2007` | Raknai 2007, the words of the boatmen and fishermen of the Indus: boats and their parts, nets, winds, crops, cattle, fish | 818 | 849 | 300 | 55 |
 | `junejo_lari_dictionary_2008` | the dictionary of Lari, the speech of the south, in Junejo's *Lāṛī aĩ Kachchhī* (2008) | 647 | 653 | 155 | 26 |
 
-The words of Raknai and of Lari come from the Authority's typed edition (library.sindhila.org), those of Lari and of Thar
-from page images. `words.tsv` in each package has the spelling, a reading in Latin letters and a short English meaning; the
+The words of Raknai come from the Authority's typed edition (library.sindhila.org), those of Thar from page images and
+those of Lari from both. `words.tsv` in each package has the spelling, a reading in Latin letters and a short English meaning; the
 Sindhi explanations stay out. Short vowels that neither the book nor a dictionary shows are a guess, and the note of the
 word says so. `left-out.tsv` lists the words that are not in, with the reason.
 
@@ -1945,6 +1974,41 @@ Steingass's Persian dictionary. 3,659 words are inherited, 849 are loans, mostly
 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it. A correction
 belongs in those two tables, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
 forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
+
+### Thalho's dictionary of Lari (2 January 2027)
+
+`thalho_lari_2019` holds Mansoor Thalho's *Lāṛī Lafẓan jī Motyan Mālhā* (2019), which explains in Sindhi what fishermen,
+herdsmen, peasants and women at home say in Lar, the south of Sindh: 1,068 rows, 434 inherited and 194 loans. 18 of them are
+words of the Jats of the coast (`jatki_sindh`). Their speech is the closest to Kholosi found so far, and the pronouns in
+the example sentences are in for that reason. The words were typed from page images, without the explanations; the files
+are like those of Junejo's dictionary of Lari. See the [review](source_checklists/20270101-thalho-lari-review.md).
+
+### Two books on northern Sindhi, and words of Dhatki, Marwari and Jadgali (2 January 2027)
+
+Two books of the Sindhi Language Authority, written in Sindhi, set the speech of the north against the standard, and four
+articles in Sindhi have words of its neighbours:
+
+| Package | Source | Rows |
+|---|---|---:|
+| `prem_utradi_1995` | Prem 1995, *Utrādī Bolī*, on the north from Khairpur to Jacobabad | 616 |
+| `memon_shikarpur_1993` | Memon Abdul Majid Sindhi 1993, *Śikārpur jī Bolī*, on the town of Shikarpur | 409 |
+| `meghwar_dhatki_2022` | Meghwar 2022, “Comparative Study of Sindhi, Dhatki …”, in *Sindhi Boli* 15 no. 2 | 262 |
+| `meghwar_dhatki_2008` | Meghwar 2008, on the Dhatki language, in *Sindhi Boli*, September 2008 | 77 |
+| `piyasi_thar_1995` | Piyasi 1995, 54 sentences in Dhatki, Marwari and Parkari, in *Sindhī Bolī* | 281 |
+| `allana_gujar_2001` | Allana 2001, nine sentences in Jatki, Kohistani of Sindh, Lasi and Jadgali, in *Mihrāṇ* | 115 |
+
+The books have a glossary and tables of pronouns, verb forms and sounds. They also name words of Lar, Kachchhi, Siraiki,
+Balochi and Brahui, which are in under those languages. The north says *puṭr* 'son' and *ḍrāhaṇ* 'to demolish' where
+standard Sindhi has lost the *r*, and *vīndum* 'I shall go' with *-m* for *-s*. 553 rows are inherited and 187 are loans.
+Both books were typed from page images; some 80 words stand in both glossaries, so each helped to read the other. Their
+importers and those of the four older books typed in the same way share `sindh_batch_2026/typed_book.py`.
+
+The article of 2022 repeats much of Junejo and Prem's book on Thar (`junejo_prem_thar_1994`) and corrects 80 Dhatki words
+of its list of two hundred meanings; the corrections and the new words are in, the repeated ones are not. The article of
+2008, which has verb forms and sentences, is in with what that of 2022 lacks. Piyasi's sentences and Allana's nine have one
+row for each word and variety, with the sentence in its note: *mẽ mānī kʰāī̃ so* 'I eat bread' in Jadgali, *tamī cevī pīṛ
+se* 'what illness do you have?' in Parkari. 590 of these 735 rows are inherited and 81 are loans. See the
+[review](source_checklists/20270102-northern-sindhi-books.md).
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 

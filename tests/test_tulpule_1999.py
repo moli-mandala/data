@@ -20,7 +20,7 @@ import pytest
 
 import cognate_sets
 import link_refs
-from compiled import article, awaits_rebuild, by_entry_key, curated_links, form_ids, links_of
+from compiled import article, as_built, awaits_rebuild, by_entry_key, curated_links, form_ids, links_of
 from gloss_policy import public_gloss
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -394,6 +394,6 @@ def test_every_row_and_every_link_arrives_in_the_tables():
                     ("variant", name(row["Variant_Of_Key"]))}
         expected |= {("component" if p in words and len(words) > 1 else "derived", name(p)) for p in parents}
         found = {(link["Kind"], link["Parent_ID"]): link for link in links_of(node["ID"])}
-        expected = {(kind, parent) for kind, parent in expected if parent}
+        expected = as_built(node["ID"], {(kind, parent) for kind, parent in expected if parent})
         assert expected <= found.keys(), (row, found)
         assert found.keys() - expected <= {(kind, parent) for parent, kind in curated_links(node["ID"])}, (row, found)
