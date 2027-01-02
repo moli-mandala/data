@@ -361,6 +361,10 @@ def test_inherited_words_belong_to_more_than_the_southern_branch():
     linked = {item["Parameter_ID"] for item in package("links.csv")}
     alone = {number for number in linked if languages[number] and languages[number] <= south}
     assert alone == {"d5360"}  # vāra 'side': Gwynn's dictionary has it for Telugu
+    # The entry of a compound's part names a Telugu word: irusu 'axle' is 484, while 482 is the southern ironwood.
+    parts = {part.removeprefix("id:") for item in package("compounds.csv") for part in item["Parts"].split("|")}
+    assert not {number for number in parts if languages[number] and "Telugu" not in languages[number]}
+    assert by_key()["175-2-05"][13] == "id:d484"
 
 
 def test_lenders():
