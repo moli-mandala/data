@@ -2024,6 +2024,15 @@ from them. Each language has a spelling of its own and so a sound profile of its
 origins: 2,013 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
 all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
 
+### Keller's word lists of Ladakh, 1986 (2 January 2027)
+
+`data/other/forms/raw_data/keller_1986/import_source.py --install` writes the handwritten lists at the end of
+Barb Keller's survey report on Ladakh: 1,329 words for 210 English ones in Purik, Balti, Ladakhi (Leh, Nubra
+and Shamskat), Zanskari, Lhasa Tibetan and Amdo Tibetan. Zanskari and Amdo are new to Jambu. The pages were read
+twice and compared with the Balti and Purik lists of the survey of Northern Pakistan, which asks for the same
+words. `cells.csv` holds the lists as written, `notes.csv` the 25 words that stand in a wrong line, and
+`links.csv` 15 loans and 56 words made of others. The Tibetan words themselves have no old forms yet.
+
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
 The pinned `data/other/forms/raw_data/selected_surveys.py` importer installs four
