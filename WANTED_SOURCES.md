@@ -164,6 +164,16 @@ No usable copy of these was found online (checked December 2026).
     University of Sindh. **Needed:** chapter 4, on Lari.
 37. Westphal-Hellbusch, Sigrid, and Heinz Westphal. 1964. [*The Jat of Pakistan*](https://search.worldcat.org/title/310483).
     Berlin: Duncker & Humblot. **Needed:** whatever it says on the speech of the Jats; first find out whether it has words.
+38. Hojjati, Reza. [*Tawṣīf-i Jāmiʿ-i Zabān-i Jadgālī*](https://www.adinehbook.com/gp/product/6000492227) (توصیف جامع زبان
+    جدگالی, A comprehensive description of Jadgali), in Persian. Published by Seyyed Mohammad Dortakideh, ISBN 600-04-9222-7;
+    the year was not seen. **Needed:** all of it. It is the only book found on the Jadgali of Iran, whose verbs would show
+    whether it stands nearer to Kholosi or to Lasi. A [thesis](https://elmnet.ir/doc/11218802-77711) has the same title.
+39. *Farhang-i Lughāt va Iṣṭilāḥāt-i Jadgālī–Fārsī* (فرهنگ لغات و اصطلاحات جدگالی - فارسی), [an article on
+    Civilica](https://civilica.com/doc/1535461/); author and year were not seen. **Needed:** the word list.
+40. *Āmūzish-i Zabān-i Jadgālī* (آموزش زبان جدگالی), at least seven lessons in Jadgali on [a blog of
+    2012](http://makkoran.loxblog.ir/posts/archive.php?pmonth=1&pyear=1391). **Needed:** the pages, saved from a browser. The
+    Internet Archive has copies of the [front page](http://web.archive.org/web/20190822100600/http://makkoran.loxblog.ir/). The
+    sites of nos. 38 to 40 did not answer a program on 2 January 2027.
 
 ## Requested by title
 
@@ -181,13 +191,14 @@ four articles with words of Dhatki, Marwari, Jadgali, Lasi and Jatki (see [READM
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
 second library, [library.sindhila.org](https://library.sindhila.org), has fewer books but as typed text, and lets
-programs read them. Ten texts that need a scan are [above](#scans-to-request).
+programs read them. Thirteen texts that need a scan are [above](#scans-to-request).
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
 | 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | partly in: the first part, which ends before the letters ه and ی, without its printed pages 14 and 97, which the scan lacks. The book announces a second part, and no copy of it was found |
 | 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
 | 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
+| 1 | Siraiki (Multani) | O'Brien, Edward. 1881. *Glossary of the Multani Language Compared with Punjábi and Sindhi*. Lahore. xiii + 293 pp. | [scan](https://archive.org/details/dli.ministry.02339) | wanted; some 2,000 entries, twenty years older than Jukes's dictionary. Being read since 2 January 2027 |
 | 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |
 | 2 | Thari | Otho, Zahid. 2014. *Thar jī Lisānī Jāgrāfī aĩ Lahjā*. SLA. | [no. 127](https://sindhilanguagelibrary.com/books/info/127) | wanted |
 | 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
@@ -195,6 +206,7 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
 | 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |
 | 2 | Kachchhi | Karani, Dulerai. *Kachchhī–Gujarātī Shabdakosh*. | [scan](https://archive.org/details/20240324_20240324_1419) | wanted |
+| 3 | Siraiki of Sindh | Burton, Richard F. 1849. A Grammar of the Játakí or Belohckí Dialect. *Journal of the Bombay Branch of the Royal Asiatic Society* 3(12), 84–125. | [scan](https://archive.org/details/jasb-volume-3-for-january-1849-part-i-issue-no-12) | wanted; tables of forms and example sentences. Its Jataki is Siraiki, not the Jatki of the Mir Jats |
 | 3 | Dhatki | Harijan, Raichand. 1975. *Tārīkh-e Registān*, part 2. | none found | wanted; the list of Dhatki words that later books print from it is in, with *Thar jī Bolī* |
 | 3 | Sindhi, Balochi | Bianchi, Gabriella. 1985. *Field Guide to the Commercial Marine and Brackish-water Species of Pakistan*. Rome: FAO. | [text](https://www.fao.org/4/r7066e/r7066e00.htm) | wanted; the names that fishermen of Sindh and Makran give to fish |
 | 3 | Sindhi | Tolani. 1973. Thesis on Sindhi. | [Shodhganga](http://hdl.handle.net/10603/172384) | wanted; to be downloaded by hand |
@@ -206,7 +218,7 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | 3 | Sindhi | Stack, George. 1849. *A Dictionary, English and Sindhi*; 1855. *A Dictionary, Sindhi and English*. | [1849](https://archive.org/details/dictionaryenglis00stac), [1855](https://archive.org/details/dictionarysindh00stacgoog) | wanted |
 
 **Not found:** a word list of the Jatki of Kachchh, of which Baloch and Mirjat (2003, p. 104) have six sentences and some
-twenty words, and a published word list of the Jadgali of Iran.
+twenty words.
 
 **Looked at and left out:** the lists of the ASJP database; volume IX.2 of the *Linguistic Survey of India* (1908),
 which has only two songs in Dhatki; the Sindhi column (Muscat) of Al Jahdhami 2017; Muhammad Umar Chand's book on the
