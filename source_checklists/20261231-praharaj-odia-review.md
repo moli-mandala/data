@@ -35,8 +35,9 @@ The 148,261 entries hold 155,389 words, because one entry can hold several. Each
   meaning (3,511 rows), his entry and his "→" for loans stand.
 - **Praharaj's source words are often guesses.** He names one for native words too, and not in Turner's spelling. 11,398
   rows are linked because the word that he names is a headword of CDIAL's, or a word inside an entry, and sound and meaning
-  fit. 424 fit another entry clearly better, and 1,376 were decided by reading. A source word that Turner lacks or that does
-  not fit only stands in `Etymology`.
+  fit. 424 fit another entry clearly better, and 1,376 were decided by reading. These 1,800 name Claude Opus 5.6 as their
+  source (`Link_Source`, or `Source` in the sidecar). A source word that Turner lacks or that does not fit only stands in
+  `Etymology`.
 - **Loan or inherited.** What the book marks as Sanskrit is borrowed from the Sanskrit word itself, but for 77 words that
   Turner lists as inherited in the same form. In the other words the sounds decide. Rustic words are mostly mispronounced
   Sanskrit and count as borrowed unless their sounds say otherwise.
