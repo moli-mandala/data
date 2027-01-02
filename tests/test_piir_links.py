@@ -144,7 +144,7 @@ def wanted(durable):
 def test_every_link_is_installed_once_at_its_rank(durable, overlay):
     links = list(wanted(durable))
     assert Counter((r["Kind"], r["Rank"]) for _, r in links) == {
-        ("reflex", "1"): 798 + 615, ("reflex", "2"): 5, ("derived", "1"): 124}
+        ("reflex", "1"): 798 + 614, ("reflex", "2"): 5, ("derived", "1"): 124}
     for key, row in links:
         assert [(r["Rank"], r["Status"]) for r in overlay[key]] == [(row["Rank"], "accepted")], key
 
@@ -159,7 +159,7 @@ def test_no_child_has_two_accepted_parents(durable, overlay):
 
 
 def test_parents_are_etyma_of_the_two_proto_indo_iranian_files():
-    """Never one of Strand's forms, which nuristani_grouping.py places under Indo-Aryan entries."""
+    """Never one of Strand's forms: data/strand_piir.csv leads each that repeats an etymon to it."""
     for row in B.wanted_links(T):
         assert row["Etymon_ID"] in T.by_key or row["Etymon_ID"] in T.wiktionary
 

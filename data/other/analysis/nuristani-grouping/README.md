@@ -1,5 +1,9 @@
 # Nuristani/CDIAL editorial grouping — 2026-09-13
 
+**Superseded on 2027-01-01.** Inherited Nuristani words now stand under Proto-Indo-Iranian forms and the others
+are loans from the Indo-Aryan entries: see `nuristani_origins.py` and `data/nuristani_origins.csv`. What follows
+describes the earlier state and is kept as a record; the correspondences that it lists are still in use.
+
 The editorial policy is to organize Nuristani evidence under its corresponding CDIAL entry when
 one can be identified. Proto-Nuristani reconstructions and their former attestations are siblings;
 the grouping does not decide between inheritance from Proto-Indo-Iranian and borrowing from
