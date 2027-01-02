@@ -3,9 +3,8 @@
 
     python3 data/other/forms/raw_data/thalho_gadap_2018/import_source.py --install
 
-The tables are those of the five books in ../sindhi_books_2027/sindhi_books.py. One is new: links.csv can name only
-entries of Jambu, so loans.csv has the loans whose source word is a word of some source, such as the Balochi words of
-this book or the Persian ones that Sen's Bengali dictionary names.
+The tables are those of the five other books in ../sindhi_books_2027/sindhi_books.py. In loans.csv the source words are
+also Balochi words of this book and the Persian ones that other dictionaries name.
 """
 
 import csv
@@ -16,9 +15,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "sindhi_books_2027"))
 
 import sindhi_books as books  # noqa: E402
-from sindh_sources import FORMS, ROOT, arguments, finish, sha256, table  # noqa: E402
+from sindh_sources import ROOT  # noqa: E402
 
-STEM, SOURCE, SEED = "20270102-thalho-gadap", "thalho2018", 2018
 CALLED_BALOCHI = "The book calls it a Balochi word"  # the one kind of origin that the book itself gives
 VARIETIES = {
     "Gadap": books.dialect("S", "thalho-s-gadap", "Gadap"),
@@ -56,30 +54,11 @@ def link_source(item: list[str], cited: dict[str, str]) -> str:
     return books.link_source(item)
 
 
-def main(finish=finish) -> list[list[str]]:
-    args = arguments(__doc__)
-    rows, audit = books.prepare(HERE, SOURCE, "Thalho", VARIETIES)
-    words = {item[10]: item for item in rows}
-    loans = table(HERE / "loans.csv")
-    for loan in loans:
-        item, lender = words[loan["Entry_Key"]], loan["Borrowed_From"]
-        item[9] = "; ".join(filter(None, [item[9], loan["Why_Borrowed"]]))
-        item[14] += f" loanword loan:{lender.removesuffix('?')}" + " uncertain" * lender.endswith("?")
-    inputs = {"scan": "https://archive.org/details/san_0156",
-              **{name: sha256(HERE / name) for name in ("words.tsv", "links.csv", "loans.csv")}}
-    summary = finish(STEM, HERE, "thalho-gadap", rows, audit, seed=SEED, inputs=inputs, install=args.install)
-    for loan in loans:
-        item = words[loan["Entry_Key"]]
-        if item[1] or item[11] or item[12] or item[13]:
-            raise ValueError(f"loans.csv: a second origin: {loan}")
-        item[12] = loan["Source_Word"]
+def main() -> list[list[str]]:
     cited = works()
-    rows = [[*item, link_source(item, cited)] for item in rows]
-    if args.install:
-        with (FORMS / f"{STEM}.csv").open("w", encoding="utf-8", newline="") as stream:
-            csv.writer(stream, lineterminator="\n").writerows(rows)
-    print({key: value for key, value in summary.items() if key != "inputs"}, "loans from words of a source:", len(loans))
-    return rows
+    return books.install(__doc__, HERE, stem="20270102-thalho-gadap", source="thalho2018", author="Thalho",
+                         varieties=VARIETIES, scan="https://archive.org/details/san_0156", seed=2018,
+                         link_source=lambda item: link_source(item, cited))
 
 
 if __name__ == "__main__":

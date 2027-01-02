@@ -14,9 +14,9 @@ from collections import Counter
 from functools import cache
 from pathlib import Path
 
-import pytest
 from segments.tokenizer import Tokenizer
 
+import loan_sources
 import tags
 from source_meta import SourceMeta
 
@@ -24,12 +24,6 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / "data/other/forms"
 PACKAGE = FORMS / "raw_data/thalho_gadap_2018"
 STEM, SOURCE, CLAUDE = "20270102-thalho-gadap", "thalho2018", "claude-opus-5-6"
-# The sources whose words are named as the lenders of some loans, and their files.
-LENDING = {"callewaert2009": ["20261231-callewaert-bhakti"], "sen1971bengali": ["20261231-sen-bengali"],
-           "cheung2007ediv": ["20261025-cheung-ediv"], "keed2018": ["20260912-keed"],
-           "grierson-lsi1928": ["20260813-grierson-lsi"], "kholosi": ["20220913-kholosi"],
-           "steingass1892": ["20270101-steingass-persian"], "mewaram1910": ["20261231-mewaram-sindhi"],
-           "platts1884": ["20261231-platts-urdu", "20261231-platts-urdu-persoarabic"], SOURCE: [STEM]}
 
 
 @cache
@@ -62,7 +56,7 @@ def test_importer_rebuilds_the_installed_files(monkeypatch):
     spec = importlib.util.spec_from_file_location("gadap_import_source", path)
     importer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(importer)
-    shared = sys.modules["sindh_sources"]
+    books, shared = sys.modules["sindhi_books"], sys.modules["sindh_sources"]
     built = []
 
     def compare(stem, here, name, new, audit, *, install, **options):
@@ -75,8 +69,9 @@ def test_importer_rebuilds_the_installed_files(monkeypatch):
         built.append((stem, *(summary[name] for name in ("source_records", "installed_rows", "inherited", "borrowed"))))
         return summary
 
+    monkeypatch.setattr(books, "finish", compare)
     monkeypatch.setattr(sys, "argv", ["import_source.py"])
-    assert importer.main(finish=compare) == list(rows().values())
+    assert importer.main() == list(rows().values())
     assert built == [(STEM, 1009, 992, 374, 101)]
 
 
@@ -186,19 +181,8 @@ def test_origins_are_entries_words_of_a_source_or_lenders():
         ("S", "Turner"): 199, ("Zadj", "Turner"): 115, ("lasi", "Turner"): 13, ("Bal", "Iranian"): 47}
 
 
-@pytest.mark.parametrize("prefix", LENDING)
-def test_the_source_words_of_loans_are_rows(prefix):
-    """The build drops the link to a word that it does not find, without an error."""
-    wanted = {loan["Source_Word"] for loan in table(PACKAGE / "loans.csv") if loan["Source_Word"].split(":")[0] == prefix}
-    found = set()
-    for stem in LENDING[prefix]:
-        with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
-            found |= wanted & {row[10] for row in csv.reader(stream) if len(row) > 10}
-    assert wanted and found == wanted
-
-
-def test_all_lending_sources_are_checked():
-    assert {loan["Source_Word"].split(":")[0] for loan in table(PACKAGE / "loans.csv")} == set(LENDING)
+def test_the_source_words_of_loans_are_rows():
+    loan_sources.check(table(PACKAGE / "loans.csv"))
 
 
 def test_every_link_names_who_stands_behind_it():

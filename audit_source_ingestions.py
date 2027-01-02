@@ -1632,7 +1632,8 @@ CORE_REVIEW_FILES.update({
                       "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
                       "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
         "audits": [f"data/other/forms/raw_data/{package}/{file}" for file in (
-            f"{name}-audit.jsonl", "links.csv", f"{name}-manifest.json", f"{name}-sample.json")],
+            f"{name}-audit.jsonl", "links.csv", "loans.csv", f"{name}-manifest.json",
+            f"{name}-sample.json")],
         "tests": ["tests/test_sla_books_2027.py"],
         "profiles": ["conversion/sindhi-books.txt"],
         "addenda": [*addenda, "Etymological/comparative source"],

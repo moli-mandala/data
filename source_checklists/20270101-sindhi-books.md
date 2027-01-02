@@ -9,14 +9,17 @@ sample. The purpose is the same as that of the batch: a comparison with Kholosi.
 | Source | Key | Stem `20270101-…` | Package | Records | Rows |
 |---|---|---|---|---:|---:|
 | Thalho 2014, *Akhar Paṭī*: words of Sindh's coast, among them those of the Jats | `thalho2014` | `thalho-coast` | `thalho_coast_2014` | 2,428 | 2,417 |
-| Brohi 1992, *Sibī jī Bolī*: the Sindhi of Sibi, and fifteen varieties beside it | `brohi1992sibi` | `brohi-sibi` | `brohi_sibi_1992` | 1,479 | 1,477 |
-| Baloch and Mirjat 2003, *Jatkī Bolī*: the Jatki of Sindh | `baloch2003jatki` | `baloch-jatki-2003` | `baloch_jatki_2003` | 1,398 | 1,391 |
+| Brohi 1992, *Sibī jī Bolī*: the Sindhi of Sibi, and sixteen varieties beside it | `brohi1992sibi` | `brohi-sibi` | `brohi_sibi_1992` | 1,815 | 1,813 |
+| Baloch and Mirjat 2003, *Jatkī Bolī*: the Jatki of Sindh | `baloch2003jatki` | `baloch-jatki-2003` | `baloch_jatki_2003` | 1,406 | 1,399 |
 | Brohi 2012, the thesis behind the book of 1992: twelve varieties side by side | `brohi2012balochistan` | `brohi-balochistan` | `brohi_balochistan_2012` | 708 | 708 |
 | Junejo 2008, *Lāṛī aĩ Kachchhī*: Kachchhi, Lasi, Lari, Upper Sindhi, Thari | `junejo2008` | `junejo-lari` | `junejo_lari_2008` | 314 | 314 |
-| **All** | | | | **6,327** | **6,307** |
+| **All** | | | | **6,671** | **6,651** |
 
-Rows by language: Sindhi 3,738, Jatki of Sindh 1,571, Kachchhi 296, Lasi 239, Dhatki 203, Khetrani 144, Zadjali
-(Jadgali) 116.
+Rows by language: Sindhi 4,069, Jatki of Sindh 1,579, Kachchhi 296, Lasi 239, Dhatki 203, Khetrani 144, Zadjali
+(Jadgali) 116, Memoni 5.
+
+The five files came in with 6,307 rows on 1 January. On 2 January 344 words of the books on Sibi and on Jatki were added,
+and most loans got their source word. The numbers below are those after that; "Build and tests" has both.
 
 The importers share `sindhi_books_2027/sindhi_books.py`, which also explains the columns of `words.tsv`.
 
@@ -26,19 +29,19 @@ All five books are in copyright. The Sindhi Language Authority gives four of the
 text; the scan of Thalho's book is on archive.org. The packages hold words and meanings only. The scans, the files, the
 running text and the example sentences are not kept.
 
-## What became of the 6,327 records
+## What became of the 6,671 records
 
 | Result | Records |
 |---|---:|
-| Read | 6,307 |
+| Read | 6,651 |
 | Left out, because the explanation in the book is not clear, mostly a Sindhi word that no dictionary at hand has | 18 |
 | Left out, the name of a region | 2 |
 
 What was not typed at all is listed in each README. The largest pieces are Junejo's Lari dictionary, some 700 words,
 which `WANTED_SOURCES.md` keeps on its list, and 551 names of clans, villages, creeks and islands in Thalho's book.
 
-The rows carry notes (3,925), a native spelling (5,993), a dialect tag (4,186, of which 770 have more than one),
-second forms that hang on their word (312), and the tag `uncertain` (1,011).
+The rows carry notes (4,254), a native spelling (6,338), a dialect tag (4,522, of which 933 have more than one),
+second forms that hang on their word (320), and the tag `uncertain` (1,060).
 
 ## How the rows were checked
 
@@ -46,6 +49,11 @@ second forms that hang on their word (312), and the tag `uncertain` (1,011).
   nine times. Then every page was read again beside the table. The second reading corrected some 345 rows, 110 of them in
   Thalho's book, and added some 1,140 words that the first had left out, 805 of them in the book on Sibi. One reading of
   such a scan is not enough.
+- **Pages without a word.** The second reading went along the rows of the table, so it never opened a page that no row
+  named. A list of those pages, made on 2 January, showed some 40 pages of the book on Sibi with rules and example sentences
+  (pp. 27-34, 65-68 and 99-166). They were typed and read twice: 336 words were new, and 80 known ones got another page. The
+  Jatki book gained eight small words from its pages on the local varieties. In the other three the pages without a word
+  are prefaces, history, references, verse, or lists that the README names as left out.
 - **Letter by letter.** The thesis is typed text. Its tables have 1,165 cells, and the Sindhi letters of each were
   compared by a script with the word that was read there. The notes name the misprints.
 - **Seeded samples.** The 20 rows of each package's sample were compared with the page, 100 in all, and agree.
@@ -92,27 +100,29 @@ The books give no origins. All links were assigned here:
 
 | | Words |
 |---|---:|
-| Inherited, linked to an entry | 3,422 |
-| Loans | 764 |
-| Second forms, which take the origin of their main form | 312 |
+| Inherited, linked to an entry | 3,659 |
+| Loans | 849 |
+| Second forms, which take the origin of their main form | 320 |
 | Made from another word of the book | 68 |
-| Open | 1,741 |
+| Open | 1,755 |
 
 - **Evidence.** `links.csv` in each package names the word that shows the link, mostly Turner's own Sindhi, Kachchhi or
   Lahnda word. The 16th column of the source files names who stands behind a link: Turner's entry and `claude-opus-5-6`
-  for an inherited word and for a loan from an entry, the book itself for a form that it gives beside another, and
-  `claude-opus-5-6` alone for the parts of a compound. A loan whose source word Jambu lacks has no link, so the column is
-  empty and the lender stands in the tags. Where an entry has sections, the link goes to the section of that word, by the
+  for an inherited word and for a loan from an entry, the book itself for a form that it gives beside another and where it
+  names the lender, and `claude-opus-5-6` alone for the parts of a compound. A loan whose source word Jambu lacks has no
+  link, so the column is empty and the lender stands in the tags. Where an entry has sections, the link goes to the section of that word, by the
   rule of `20261231-sindh-batch.md`.
 - **Jatki sounds.** *z*, *zʰ* or *ð* stands for an old *s*, *h* or *dh* between vowels (*sazō* 'hare', Sindhi *saho*).
   `grammar.md` in the package lists the changes that the links rest on.
 - **Loan or inherited.** The rule is the batch's too: where Turner lists the same word as inherited, it is inherited
   here, unless its form speaks for a loan.
-- **Lenders.** Arabic 302, Persian 262, Balochi 70, English 43, Hindi 32, Sanskrit 32, Gujarati 8, Siraiki 8, Portuguese 4,
-  Brahui 2, Pashto 1. Arabic words that came through Persian are labelled Arabic.
-- **Source words.** 170 loans hang on the entry of their source word. The others have the tags and the reason, because
-  Jambu has no entry of their source word.
-- **Uncertain** links have the tag `uncertain`; 1,011 rows have it, some of them for an uncertain reading.
+- **Lenders.** Arabic 334, Persian 298, Balochi 69, English 44, Hindi 33, Sanskrit 32, Siraiki 9, Gujarati 8, Urdu 8,
+  Brahui 8, Portuguese 4, Pashto 2. Arabic words that came through Persian are labelled Arabic.
+- **Source words.** 173 loans hang on an entry, mostly of Turner, and 612 on a word of another source in Jambu: 533 on
+  Steingass's Persian dictionary, 27 on Platts's Urdu, 52 on words of Balochi, English, Brahui and others. `loans.csv` in
+  each package has the key of that word. It was looked up by the spelling in Arabic letters, because Steingass's rows hold
+  only the first meanings. 64 loans have the tags and the reason alone, because no source in Jambu has their source word.
+- **Uncertain** links have the tag `uncertain`; 1,060 rows have it, some of them for an uncertain reading.
 
 Choices that somebody else might make differently:
 
@@ -133,8 +143,8 @@ Choices that somebody else might make differently:
 
 ## Not resolved
 
-- **1,741 words without an origin.** 1,056 of them stand in Thalho's book, which has many names of fish, birds, grasses and
-  parts of boats, and 296 in Baloch's. Many are local words that no dictionary at hand has.
+- **1,755 words without an origin.** 1,056 of them stand in Thalho's book, which has many names of fish, birds, grasses and
+  parts of boats, 296 in Baloch's and 295 in the book on Sibi. Many are local words that no dictionary at hand has.
 - **A misnumbered entry of Turner.** *ɗembū* 'wasp' stands under 5065 like the Panjabi, Khetrani and Sinhala words for
   'hornet' that Jambu has already. The entry is really 5565 *\*ḍēhmu*, which the digital text prints as 5065, so its words
   stand under 'mark of punctuation'. All of them should move together.
@@ -157,7 +167,8 @@ the Mir Jats. Jukes's *Jatki* of 1900 is Saraiki. Baloch's Jatki is none of thes
 
 ## Build and tests
 
-Two complete builds were compared row by row: `main` at cf8679f9 with pull request 127, without and with the five books.
+**1 January.** Two complete builds were compared row by row: `main` at cf8679f9 with pull request 127, without and with the
+five books, as they then were.
 
 - `cldf/forms.csv` grows from 2,379,776 to 2,386,083 rows. The 6,307 new rows are exactly those of the five books. No
   older row is gone, and only the five Kholosi words with a new remark are changed.
@@ -170,6 +181,8 @@ Two complete builds were compared row by row: `main` at cf8679f9 with pull reque
   its loan of Kannada *jañjaḍa* takes the place of Kittel's own link.
 - `main` at bcbc831d was merged after these builds. That changes no row of the five books, and the 232 tests on sources,
   dialects, bibliography and checklists pass with it.
+
+**2 January.** FIVEBUILD
 
 ## Gates not run
 
