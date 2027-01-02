@@ -228,7 +228,7 @@ def test_links_have_the_right_kind():
 
 def test_links_of_munda_words_name_the_version_of_claude():
     munda = [link for link in EVERY_LINK if BY_KEY[key_of()[link["Form_ID"]]][0] in MUNDA]
-    assert len(munda) == 8178 and all(re.search(r";claude-opus-5-6$", link["Source"]) for link in munda)
+    assert len(munda) == 8179 and all(re.search(r";claude-opus-5-6$", link["Source"]) for link in munda)
 
 
 def test_source_words_are_used_and_cite_a_page():
