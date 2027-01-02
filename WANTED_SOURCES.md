@@ -95,14 +95,17 @@ No usable copy of these was found online (checked December 2026).
 
 **Telugu**
 
-15. *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies). Hyderabad. **Needed:** volumes 5–9, 11, 13 and 14.
+15. *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies). Hyderabad. **Needed:** volumes 5, 7–11, 13 and 14.
     Of volume 1 (Krishnamurti 1962 or 1974), pages 148, 187, 188 and 267 and pages 52 and 54 of the front matter, which
     both scans lack, and pages 8, 78, 94, 110, 138, 161, 173, 178 and 289, which they cut off at an edge.
     Of volume 3 (Donappa 1991), pages 195–198, 211–214 and 291–294, which the only scan cuts off at an edge, and page
-    206, where a headword has a gap in the print. Of volume 15 (Radhakrishna 1997), pages 61 and 71, which the only scan
-    lacks, and page 33, whose first column it cuts off.
+    206, where a headword has a gap in the print. Of volume 6 (Dakshinamurthi 1992), page 280, whose last lines the only
+    scan cuts off, and pages 37, 179 and 182, each with headwords too faded to read. Of volume 15 (Radhakrishna 1997),
+    pages 61 and 71, which the only scan lacks, and page 33, whose first column it cuts off.
     Not all of these volumes may exist. By 1991 one on pottery (Sahitya Akademi) and one on carpentry (Telugu University)
-    were out, as the forewords of volumes 12 and 3 say. In 1997 those on toddy, jaggery and arrack and on animals, birds
+    were out, as the forewords of volumes 12 and 3 say. The one on pottery is volume 5 in the catalogue of the
+    [Library of Congress](https://lccn.loc.gov/sa64001943), which also counts the baskets as volume 6; that book prints no
+    number. In 1997 those on toddy, jaggery and arrack and on animals, birds
     and hunting were still in preparation, says the foreword of volume 15.
 
 **To check DSAL's text against**
@@ -167,7 +170,7 @@ No usable copy of these was found online (checked December 2026).
 | Source | Online copy | Status |
 |---|---|---|
 | Upadhyaya, U. P. (ed.). 1988–1997. *Tulu Lexicon*. 6 vols. | volume 1 only | scan needed (no. 1) |
-| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [10 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volumes 1 (farming), 3 (fishing) and 15 (arts). The other four on the left are being read; for the rest a scan is needed (no. 15) |
+| *Māṇḍalika Vṛttipadakōśam* (Telugu occupational vocabularies), a series by different editors, 1962–. | [2 weaving, 1971](https://archive.org/details/in.ernet.dli.2015.492082), [3 fishing, 1991](https://archive.org/details/mandalika-vritti-padakosam-fisheries), [4 house-building, 1968](https://archive.org/details/mandalikavruttip021240mbp), [6 baskets and other trades, 1992](https://archive.org/details/in.ernet.dli.2015.492081), [12 metal work, 1991](https://archive.org/details/in.ernet.dli.2015.386226), [15 arts, 1997](https://archive.org/details/in.ernet.dli.2015.394946). Their text layers are unusable. | partly in: volumes 1 (farming), 3 (fishing), 6 (baskets) and 15 (arts). The other three on the left are being read; for the rest a scan is needed (no. 15) |
 | Prakrit sources | see the next section | titles to be chosen |
 
 ## Sindhi and its neighbours
@@ -322,7 +325,7 @@ what is in Jambu and what has no file at SIL, is in
 
 | Order | Work | Size | Status |
 |---|---|---|---|
-| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
+| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973, which Jambu has from a scan, and of Trail 1973, which Jambu lacks (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
 | 1 | [Kotapish and Kotapish 1975, Darai–English, English–Darai glossary](https://www.sil.org/resources/archives/36955) | 152 pp. | download needed |
 | 1 | [Malistani and Gehring 1993, Hazaragi–Dari–English glossary](https://www.sil.org/resources/archives/38572) | 210 pp. | download needed |
 | 1 | [Pendur and others 2010, Adilabad Gondi, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57452) | 462 pp. | download needed |
@@ -408,9 +411,6 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
   (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
-- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
-  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
-  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
