@@ -249,10 +249,10 @@ for research that earns no money and forbid publishing the files again, so none 
 | [111062](https://www.sil.org/resources/archives/111062) | Varenkamp 2026, *Tamang Tam* (Eastern Tamang) | 83 pp. | file wanted |
 | [57804](https://www.sil.org/resources/archives/57804) | Hilty and Mitchell 2014, Lohorung survey | 151 pp. | file wanted |
 
-Two more sources hold SIL's own word lists: Keller's
-[survey of Ladakh](https://archive.org/details/ladakh-survey-report) (fieldwork 1985–86, handwritten
-lists) and Hale and Pike 1970, [*Tone Systems of Tibeto-Burman Languages of Nepal*
-II](https://archive.org/details/micro_IA41153125_0127).
+Two more sources with word lists are not in SIL's archive but on archive.org: Keller's
+[survey of Ladakh](https://archive.org/details/ladakh-survey-report) of 1986 in eight Tibetic varieties,
+**installed** (1,329 rows, `20270102-keller-1986.csv`), and Hale and Pike 1970, [*Tone Systems of
+Tibeto-Burman Languages of Nepal* II](https://archive.org/details/micro_IA41153125_0127).
 
 **Left out on purpose.** The vocabulary booklets of 1971–72 (Khaling 37051, Magar 36932, Kham 37021,
 Sunwar 37006, Newari 36999, Chepang 36902, Gurung 36953, Tamang 37008, Sherpa 36971, Jirel 36847,

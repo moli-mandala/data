@@ -1310,6 +1310,15 @@ CORE_REVIEW_FILES["20270101-hale-1973"] = {
     "addenda": ["Survey wordlists or comparative tables"],
 }
 
+CORE_REVIEW_FILES["20270102-keller-1986"] = {
+    "importers": ["data/other/forms/raw_data/keller_1986/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/keller_1986/{name}"
+               for name in ("audit.csv", "cells.csv", "notes.csv", "links.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_keller_1986.py"],
+    "profiles": ["conversion/keller-ladakh.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],

@@ -75,22 +75,35 @@ rare, and two variants of words that have no entry. The other 64 variants lead t
 
 ## Origins
 
-`links.csv` has 7,845 links:
+`links.csv` has 8,008 links:
 
-- 1,320 inherited words lead to an entry of Turner's *Comparative Dictionary of the Indo-Aryan
-  Languages*; `Same_Word` names the form that shows it best, where possible an Oriya one.
-- 1,549 loans. 650 are Sanskrit words, 601 come from Telugu (by the words of Gwynn's dictionary,
-  1991), 177 from English, 77 from Persian, Arabic and Hindi, 33 from a Dravidian language that
-  cannot be named. 99 loans name the language only.
-- 4,976 words and phrases made of other words of the book, such as `ak debar` 'to give a shout'.
+- 1,386 inherited words. 1,377 lead to an entry of Turner's *Comparative Dictionary of the
+  Indo-Aryan Languages*; `Same_Word` names the form that shows it best, where possible an Oriya one.
+  Nine lead to one of Jambu's own cognate sets, such as `ḍeŋga` 'tall' (j20). The source file has no
+  place for those, so they stand in `data/other/forms/etymologies/20270101-gustafsson-adiwasi.csv`.
+- 1,632 loans. 669 are Sanskrit words, 633 come from Telugu (by the words of Gwynn's dictionary,
+  1991), 180 from English, 87 from Persian, Arabic and Hindi, 48 from a Dravidian language that
+  cannot be named, and 15 from Oriya, Portuguese, Gutob, Tamil and Marathi. Where Turner lacks a
+  Sanskrit word, the loan leads to the word of Praharaj's Oriya dictionary (1931–40). Twelve loans
+  are phrases made of other loans, and two name the language only.
+- 5,002 words and phrases made of others, mostly of the book itself, such as `ak debar` 'to give a
+  shout'. In 206 of them a part has no entry in the book and leads to Turner, Gwynn or Praharaj.
 
-211 links are marked uncertain. 1,406 words are open, 227 of them phrases.
+269 links are marked uncertain. 1,243 words are open, 200 of them phrases.
 
-113 source words that neither Turner nor an older source of Jambu has (`loan-desia-en-…`: English,
+120 source words that neither Turner nor an older source of Jambu has (`loan-desia-en-…`: English,
 and a few Persian and Arabic words with their page in Platts) are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
 
-The origins were worked out by Claude Opus 5.6.
+The book names no origins. All of them were worked out by Claude Opus 5.6, and each link says so
+(`claude-opus-5-6`), after the article of Turner (`CDIAL`) or of Burrow and Emeneau (`dedr`) that it
+leads to.
+
+On 2 January 2027 the words that had been open were compared with the linked words of all languages
+in a complete build, and then put beside the open words that several languages share. That gave 165 of
+them an origin and 97 loans their source word. Reading the phrases beside their parts showed 28 that
+had led to another word of the same spelling, such as `koṛe dos` 'thirty', which has `dos` 'ten' and
+not `dos` 'a taboo'.
 
 ## Running it
 

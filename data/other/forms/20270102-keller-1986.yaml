@@ -1,0 +1,25 @@
+file: 20270102-keller-1986.csv
+defaults:
+  transcription:
+    profile: keller-ladakh
+  identity:
+    legacy_ids: stem
+    append_order: 221
+  importer:
+    commands:
+    - - data/other/forms/raw_data/keller_1986/import_source.py
+      - --install
+    note: >-
+      cells.csv is a transcription of the handwritten lists; README.md beside it says how they were
+      read and checked.
+sources:
+  keller1986ladakh:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: jambu
