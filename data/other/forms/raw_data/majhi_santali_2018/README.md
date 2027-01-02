@@ -129,12 +129,12 @@ each says what it rests on. Its source names the work that supports it and then 
 | | words |
 |---|---:|
 | inherited, a Munda set | 1,139 |
-| borrowed, an entry of Turner | 4,238 |
+| borrowed, an entry of Turner | 4,236 |
 | borrowed, one of Jambu's own cognate sets | 56 |
 | borrowed, one of 114 English words recorded for this book | 114 |
-| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,932 |
+| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,934 |
 | **with an origin** | **7,479** |
-| of these uncertain | 114 |
+| of these uncertain | 117 |
 
 - **Which language gave a word** is mostly open, because Odia, Bengali and the Hindi of Bihar have it alike. The note
   names the word that is nearest.
@@ -162,7 +162,7 @@ Odia has checked them.
 | headwords and Odia words with two readings of the program, and headwords with Campbell | some 650 headwords, 610 Odia words, and meanings that had rested on them, such as 'irregular' for 'regular' marriage. A second round found 23 more headwords |
 | the spelling rules with Campbell, letter by letter | the table above |
 | all words with the other Santali and Munda sources and with the dictionaries of Odia, Bengali, Hindi and Persian | some 14,000 proposals of an origin were read one by one |
-| links whose meaning shares no word with that of the older word (426), or whose older word has a homonym that fits (60) | about 20 links |
+| links whose meaning shares no word with that of the older word, in two readings (426 and 934), or whose older word has a homonym that fits (60) | some 30 links |
 | words of the same spelling and meaning inside the book | 91 pairs disagreed; 41 links were added or changed |
 | loans and inherited words with the same words of the other Munda sources | some 260 loans lead to the same record now, and some 110 inherited words to the Proto-Kherwarian form |
 | links with those that the other volumes of the series got on 2 January 2027 | 931 words alike; 133 differ for a reason; 18 links were taken over |
