@@ -269,7 +269,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_lenders_words_are_words_of_cdial():
     """The next build stops at an f_… target that it does not find in Turner's table."""
-    wanted = {found["Etymon_ID"] for found in SIDECAR if found["Etymon_ID"].startswith("f_")}
+    wanted = {found["Etymon_ID"] for found in OWN if found["Etymon_ID"].startswith("f_")}       # links added later may lead to other dictionaries
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("data/form-identities.csv is not downloaded")

@@ -2162,7 +2162,7 @@ Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The 
 headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
 compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
 are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
-from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,632 loans, among them
+from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,633 loans, among them
 633 from Telugu by the words of Gwynn's dictionary, and 5,002 words and phrases made of others, each
 with the version of Claude that found it. 120 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
