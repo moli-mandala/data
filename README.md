@@ -1597,7 +1597,8 @@ excerpts that `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's 
 Munda 1968. The importers link nothing else; the next package does.
 
 The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
-[a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026).
+[a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026), and so is
+[Lasa Majhi's Santali-Odia dictionary](#lasa-majhis-santali-odia-dictionary-2-january-2027) with 19,245 rows.
 
 `data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
 from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
@@ -2446,10 +2447,10 @@ stop or the final consonants of Munda. Two profiles turn it into Jambu's letters
 headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
 of the Gondi sentences.
 
-The books name no origins. 13,282 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
-to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
-Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
-those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
+The books name no origins. 21,460 words, about half of them, have links of Jambu's own to Turner, DEDR, a Munda set or a source word.
+155 source words that Jambu lacked, most of them English, Persian or Arabic, are in
+`data/other/params/20261231-odia-tribal-loan-donors.csv`. The twenty-first book, a scanned Santali dictionary, is
+[a source of its own](#lasa-majhis-santali-odia-dictionary-2-january-2027).
 
 Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
 [source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
@@ -2462,13 +2463,32 @@ the Government of Odisha printed in 2018 for its field staff and for teachers: 8
 same 364 words into English, Odia and the language, so one line of the list can be compared across all of them. Santali, in Ol
 Chiki letters, and Bhatri are among them, which the twenty dictionaries of the same series (above) lack.
 
-The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 3,002 of the
-4,605 words in the Indo-Aryan and Dravidian courses have links of Jambu's own to Turner, DEDR or a source word; the Munda words are
-to be linked together with those of the other Munda sources. The package also keeps the 370 example sentences of each course.
+The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 4,996 words
+have links of Jambu's own to Turner, DEDR, a Munda set or a source word. The package also keeps the 370 example sentences of each course.
 
 Rebuild with `make ingest SOURCE=20270101-odia-tribal-courses`. See the
 [source package](data/other/forms/raw_data/odia_tribal_courses_2018/README.md) and
 [review](source_checklists/20270101-odia-tribal-courses-review.md).
+
+## Lasa Majhi's Santali-Odia dictionary (2 January 2027)
+
+`data/other/forms/20270102-majhi-santali.csv` has the largest book of the same series, and the only one that goes from the language to
+Odia: Lasa Majhi's *Santali Odia Abhidhan* of 1995, in the printing of 2018. It gives 19,245 rows from 18,391 entries, which are 18,409 words
+and 836 further spellings. The scan lacks page 307. The state has released the book under CC BY 4.0.
+
+The book explains its words in Odia only. The English meanings were made from that, and the Odia stands in the note of each word. Claude
+Opus 5.6 read the page images, and two reading programs and Campbell's dictionary of 1899 were the check. The form is the book's spelling
+letter by letter. What its own signs stand for, such as ∞ for the checked *k*, was settled by comparing 3,588 words with Campbell's, and
+`conversion/majhi-santali.txt` gives them Jambu's letters.
+
+7,488 words have links of Jambu's own: 1,146 to a Munda set, 4,226 as loans to an entry of Turner's, 59 as loans to one of Jambu's own
+cognate sets, and 2,057 as loans to another Odia, Hindi, Bengali, Persian, Arabic or English word. 125 of them are marked as uncertain.
+English words that Jambu lacked, also 114, are in `data/other/params/20270102-majhi-santali-loan-donors.csv`. The package also keeps the
+1,313 example sentences. 542 words of Campbell's dictionary that had no link have one now, most of them from the same word in this book.
+
+Rebuild with `make ingest SOURCE=20270102-majhi-santali`. See the
+[source package](data/other/forms/raw_data/majhi_santali_2018/README.md) and
+[review](source_checklists/20270102-majhi-santali-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 

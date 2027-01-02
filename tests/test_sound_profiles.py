@@ -59,6 +59,7 @@ CHECKED_PROFILE_FILES = {
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
     "minegishi-santali": ["20261231-minegishi-santali.csv"],
     "campbell-santali": ["20261231-campbell-santali.csv"],
+    "majhi-santali": ["20270102-majhi-santali.csv"],
     "bhaduri-mundari": ["20261231-bhaduri-mundari.csv"],
     "burrows-ho": ["20261231-burrows-ho.csv"],
     "ramamurti-sora": ["20270101-ramamurti-sora.csv"],
@@ -577,6 +578,10 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("campbell-santali", "ạ̃ṛic̓", "ə̃ṛic'"),
         ("campbell-santali", "ḍhiṅkạ", "ḍʰiŋkə"),
         ("campbell-santali", "ńãwạ̃i", "ñãvə̃i"),
+        ("majhi-santali", "cāpaa", "capɔ"),  # Campbell's capo
+        ("majhi-santali", "nạ̃tu", "nə̃tu"),
+        ("majhi-santali", "kiriñāḥ", "kiriñak'"),
+        ("majhi-santali", "māṇḍiāw", "maṇḍiav"),
         ("bhaduri-mundari", "chhaṭ-paṭāo", "cʰaṭ-paṭāo"),
         ("bhaduri-mundari", "ā̃chal", "ā̃cal"),
         ("bhaduri-mundari", "āingā", "āiŋgā"),
