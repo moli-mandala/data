@@ -922,9 +922,6 @@ def main() -> None:
     import dravidian_loans
     loans = dravidian_loans.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
 
-    import editorial_changes
-    joined = editorial_changes.apply_to_build(forms, args.forms.parent, aliases)
-
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
@@ -944,6 +941,11 @@ def main() -> None:
             tag for tag in dict.fromkeys([*row.get("Tags", "").split(), *promoted_tags])
             if tag not in withdrawn_tags
         )
+
+    # After the notes, because the page that a word cites can come from its note (shackle-auto), and the word that stays
+    # takes over the citations of the one that goes.
+    import editorial_changes
+    joined = editorial_changes.apply_to_build(forms, args.forms.parent, aliases)
 
     write_rows(args.forms, fields, forms)
     write_rows(args.registry, REGISTRY_FIELDS, next_registry)
