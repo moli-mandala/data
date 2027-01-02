@@ -537,6 +537,10 @@ OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", 
 for _name in ("biddulph-nager", "biddulph-khowar", "biddulph-torwali", "biddulph-shina"):
     OVERRIDES[_name] = {"u": "a"}
 
+# The gazetteers of Baluchistan (1907) mark long vowels with an acute. One word ends in æ for the ae of Pashto -ay.
+for _name in ("gazetteers-indo-aryan", "gazetteers-pashto"):
+    OVERRIDES[_name] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū", "æ": "ay"}
+
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}

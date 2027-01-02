@@ -1774,6 +1774,19 @@ CORE_REVIEW_FILES["20270102-thalho-gadap"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
 }
 
+# Farmers' words from four volumes of the Baluchistan District Gazetteers, with the importer of the books above.
+CORE_REVIEW_FILES["20270102-balochistan-gazetteers"] = {
+    "importers": ["data/other/forms/raw_data/balochistan_gazetteers_1907/import_source.py",
+                  "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/balochistan_gazetteers_1907/{file}" for file in (
+        "balochistan-gazetteers-audit.jsonl", "words.tsv", "links.csv", "loans.csv", "balochistan-gazetteers-manifest.json",
+        "balochistan-gazetteers-sample.json")],
+    "tests": ["tests/test_gazetteers_1907.py"],
+    "profiles": ["conversion/gazetteers-indo-aryan.txt", "conversion/gazetteers-pashto.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
         "import_source", "extract", "tamil", "parse", "origin", "book", "senses", "english", "wording",
