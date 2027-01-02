@@ -291,7 +291,7 @@ def test_tags_are_registered():
     used = Counter(tag for line in ROWS for tag in line["Tags"].split())
     assert all(tag in GENDER_TAGS | GRAMMATICAL_TAGS or re.fullmatch(r"loan:[A-Z][a-z]+", tag) for tag in used), used
     assert {tag for tag in used if tag.startswith("loan:")} == {f"loan:{name}" for name in (
-        "Sanskrit Persian Arabic Turkish English Portuguese French Greek Malay Chinese Punjabi Lahnda Gujarati Sindhi Pashto Telugu").split()}
+        "Sanskrit Prakrit Persian Arabic Turkish English Portuguese French Greek Malay Chinese Punjabi Lahnda Gujarati Sindhi Pashto Telugu").split()}
 
 
 def test_phrases_have_the_form_that_their_word_class_asks_for():

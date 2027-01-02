@@ -15,7 +15,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import as_built
+from compiled import as_built, awaiting_rebuild, curated_links
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
@@ -713,4 +713,6 @@ def test_every_link_survives_the_build(compiled):
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
         expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
         expected |= {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))} if line["Borrowed_From_Key"] else set()
+        # and the links of words that the importer leaves open, which the etymology file has
+        expected |= {(kind, parent) for parent, kind in curated_links(idents[name]) if (idents[name], parent, kind) not in awaiting_rebuild()}
         assert edges.get(idents[name], set()) == as_built(idents[name], expected), name
