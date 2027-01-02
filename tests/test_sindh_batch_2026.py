@@ -25,18 +25,27 @@ RAW = FORMS / "raw_data"
 
 # Package -> (file, records in the source, installed rows, inherited words, loans).
 PACKAGES = {
-    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1835, 227),
-    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 809, 86),
-    "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 163, 8),
-    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 66, 14),
-    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 256, 169),
-    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1589, 872),
-    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 979, 273),
+    "grainger_sind_1980": ("20261231-grainger-sind", 2681, 2350, 1841, 229),
+    "grierson_sindhi_1919": ("20261231-grierson-sindhi", 1803, 1243, 818, 89),
+    "grierson_odki_1922": ("20261231-grierson-odki", 293, 236, 164, 8),
+    "amin_lasi_2021": ("20261231-amin-lasi", 114, 107, 67, 14),
+    "memoni_living_2026": ("20261231-memoni-living", 505, 486, 257, 169),
+    "neela_halai_1977": ("20261231-neela-halai", 3152, 2807, 1597, 879),
+    "rohra_kachi_1966": ("20261231-rohra-kachi", 2174, 1414, 985, 275),
     "jahdhami_oman_2017": ("20261231-jahdhami-oman", 100, 34, 10, 13),
-    "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 98, 2),
-    "ial_swadesh_2026": ("20270101-ial-swadesh", 2484, 2820, 2045, 399),
+    "baloch_jatki_1990": ("20261231-baloch-jatki", 129, 131, 100, 2),
+    "ial_swadesh_2026": ("20270101-ial-swadesh", 2484, 2820, 2056, 400),
+    "junejo_lari_dictionary_2008": ("20270101-junejo-lari-dictionary", 647, 653, 155, 26),
+    "raknai_river_2007": ("20270101-raknai-river", 818, 849, 300, 55),
+    "junejo_prem_thar_1994": ("20270101-junejo-prem-thar", 1425, 1404, 979, 142),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
+# These have a 16th column, Link_Source.
+CITED = {"20270101-junejo-lari-dictionary", "20270101-raknai-river", "20270101-junejo-prem-thar"}
+# Some links in these are newer than the source, and only those rows have it.
+LATER = {"20261231-grainger-sind", "20261231-grierson-sindhi", "20261231-grierson-odki", "20261231-amin-lasi",
+         "20261231-memoni-living", "20261231-neela-halai", "20261231-rohra-kachi", "20261231-baloch-jatki",
+         "20270101-ial-swadesh"}
 NEW_LANGUAGES = {"lasi", "memoni", "kachi_koli", "parkari_koli", "vaghri", "od", "jatki_sindh", "aer"}
 
 
@@ -130,7 +139,7 @@ def test_rows_use_registered_languages_dialects_tags_and_references(stem):
     allowed = tags.GRAMMATICAL_TAGS | tags.GENDER_TAGS | {"loanword", "uncertain"}
     keys = {row[10] for row in rows(stem)}
     cited = {citation.split("[")[0] for row in rows(stem) for citation in row[7].split(";")}
-    assert len(keys) == len(rows(stem)) and {len(row) for row in rows(stem)} == {15}
+    assert len(keys) == len(rows(stem)) and {len(row) for row in rows(stem)} == ({16} if stem in CITED else {15, 16} if stem in LATER else {15})
     # Two citation keys belong to older files of Jambu, which have their settings.
     assert cited == set(settings(stem).sources) or cited in ({"grierson1922lsi11"}, {"zadjali"})
     assert all(re.search(rf"^@\w+\{{{re.escape(key)},$", bibliography, re.M) for key in cited)
@@ -185,6 +194,13 @@ def test_readings_in_jambus_letters():
     assert read("rohra_kachi_1966", "rohra1966kachi:337:2") == "aīyā̃"
     # Jatki: š is ś, δ is ð, and ɗ is the retroflex implosive that Sindhi writes ڏ.
     assert read("baloch_jatki_1990", "baloch1990sindhi:15") == "śāṛō"
+    # The Sindhi books write every nasal before a stop as n; the importers give it the place of the stop.
+    assert read("junejo_lari_dictionary_2008", "junejo2008dictionary:lari:48:22") == "kīñjʰar"
+    assert read("raknai_river_2007", "raknai2007:1327:148") == "aŋgor"
+    assert read("raknai_river_2007", "raknai2007:1314:1") == "daryāh jo peṭ"
+    # Marwari and Gujarati have an ḷ, for which the Sindhi letters of the book on Thar use l, lh, r or ṛ.
+    assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:14:marwari") == "kāḷo"
+    assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:88:marwari") == "ṭɔŋg"
 
 
 def test_origins_are_entries_or_lenders():
@@ -215,7 +231,53 @@ def test_origins_are_entries_or_lenders():
                 else:  # e54 and the like are Indo-Aryan words that Turner lacks and Jambu has as entries
                     assert number.split("-")[0] in turner or re.fullmatch(r"e\d+", number) and number in known
     assert set(lenders) == {"Arabic", "Balochi", "English", "Gujarati", "Hindi", "Indo-Aryan", "Marathi", "Marwari",
-                            "Munda", "Persian", "Portuguese", "Sanskrit", "Sindhi"}
+                            "Munda", "Panjabi", "Persian", "Portuguese", "Sanskrit", "Sindhi"}
+
+
+def test_the_newer_links_say_who_made_them():
+    """Link_Source: the works that support a link, then the version of Claude that made it; for a second form, the book.
+
+    A loan whose source word Jambu lacks has no link, so it names nobody; its reason cites the work.
+    """
+    bibliography = (ROOT / "cldf/sources.bib").read_text(encoding="utf-8")
+    cited = set()
+    for package, (stem, *_) in PACKAGES.items():
+        if stem not in CITED:
+            continue
+        reasons = {link["Entry_Key"]: f"{link['Same_Word']}; {link['Why_Borrowed']}" for link in links(package)}
+        for row in rows(stem):
+            address = row[1] or row[12].removeprefix("id:")
+            if row[11]:
+                assert row[15] == row[7]
+            elif address:
+                *works, version = row[15].split(";")
+                assert version == "claude-opus-5-6"
+                assert ("platts1884" in row[15], "mcgregor" in row[15]) == ("Platts p." in reasons[row[10]], "McGregor p." in reasons[row[10]])
+                assert (f"CDIAL[{address.split('-')[0]}]" in works) == address[:1].isdigit()
+                cited |= {work.split("[")[0] for work in row[15].split(";")}
+            else:
+                assert not row[15]
+    assert cited == {"CDIAL", "claude-opus-5-6", "grierson-lsi1928", "jukes1900jatki", "mcgregor", "platts1884"}
+    assert all(re.search(rf"^@\w+\{{{re.escape(key)},$", bibliography, re.M) for key in cited)
+    # bādal 'cloud' is a loan from Hindi: Turner says so (11567), and Platts has the Hindi word.
+    assert entry("junejoprem1994thar:basic:21:sindhi:2")[15] == "CDIAL[11567];platts1884[p. 119];claude-opus-5-6"
+
+
+def test_links_added_or_corrected_later_say_so_too():
+    """later-links.csv names the links of the older sources that are newer than the sources, and what they were before."""
+    later = {line["Entry_Key"]: line for line in table("data/other/forms/raw_data/sindh_batch_2026/later-links.csv")}
+    named = {row[10]: row for stem in set(STEMS) - CITED for row in rows(stem) if len(row) != 15}
+    unlinked = {key for key in later if not key.startswith("zubair:")} - set(named)
+    assert set(named) <= set(later) and len(unlinked) == 5
+    for key in unlinked:  # loans whose source word Jambu lacks
+        assert "loanword" in entry(key)[14].split() and not entry(key)[12]
+    for key, row in named.items():
+        lender = [tag.removeprefix("loan:") for tag in row[14].split() if tag.startswith("loan:")]
+        assert len(row) == 16 and row[15].split(";")[-1] == later[key]["Version"] == "claude-opus-5-6"
+        assert "<".join([row[1] or row[12].removeprefix("id:"), *lender]) not in ("", later[key]["Before"])
+    # The l of Kachchhi jalṇū 'to hold' goes back to ll, as in Sindhi jhalaṇu; a single l would be r.
+    assert (named["rohra1966kachi:364:2"][1], later["rohra1966kachi:364:2"]["Before"]) == ("5351-2", "5351")
+    assert entry("grainger1980sind:21:22")[15] == "CDIAL[9455];dbia[p. 62];claude-opus-5-6"
 
 
 def test_learned_sanskrit_words_name_their_source_word():
@@ -318,6 +380,8 @@ def test_the_theses_on_kachchhi():
     # One printed entry with two words: poṛo 'lump of clay' and poṛo 'broad'.
     clay, broad = entry("neela1977halai:387:3"), entry("neela1977halai:387:3:2")
     assert (clay[2], clay[3], broad[2], broad[3], broad[1]) == ("poṛo", "lump of clay", "poṛo", "broad, wide", "8361")
+    # Turner's Addenda put jalṇū 'to hold' under the second form of his entry, *jhall-.
+    assert {row[1] for row in installed().values() if row[0] == "kcch" and row[3].startswith("to hold")} == {"5351-2"}
     # Turner has gharḍo 'old' only in his Addenda.
     assert entry("neela1977halai:342:9")[1:4] == ["4347a", "ghəḍpəṇ", "old age"]
     assert {row[0] for stem in ("20261231-neela-halai", "20261231-rohra-kachi") for row in rows(stem)} == {"kcch"}
@@ -364,6 +428,55 @@ def test_the_word_list_of_the_ial_trust():
     assert not {"ial2026swadesh:dhatki:123", "ial2026swadesh:dhatki:130"} & set(installed())
     # The letters and the phonetic spelling of one cell can hold two words.
     assert [entry(f"ial2026swadesh:balochi:057{rest}")[2] for rest in ("", ":2")] == ["ɾutəɡ", "ʤəɽ"]
+
+
+def test_the_dictionary_of_lari_words():
+    words = rows("20270101-junejo-lari-dictionary")
+    assert all(row[0] == "S" and "dialect:S:la:Lari" in row[14].split() for row in words)
+    assert {citation for row in words for citation in row[7].split(";")} == {
+        f"junejo2008dictionary[p. {page}]" for page in range(32, 62)}
+    # An entry with two spellings is a word and its second form.
+    worry, second = entry("junejo2008dictionary:lari:33:2"), entry("junejo2008dictionary:lari:33:2:also")
+    assert (worry[2], second[2], second[11]) == ("urkʰur", "urkur", worry[10])
+    # The one place where the page has a vowel sign that the publisher's typed text lacks.
+    assert entry("junejo2008dictionary:lari:33:7")[1:5] == ["831", "ulahaṇ", "to set (of the sun)", "اُلَهڻ"]
+
+
+def test_the_speech_of_the_river():
+    words = rows("20270101-raknai-river")
+    typed = sys.modules["sindh_sources"].tabbed(RAW / "raknai_river_2007/words.tsv")
+    assert len(typed) == len(words)
+    # The book leaves most short vowels out. Where no dictionary has the word, its row says that they are a guess.
+    guessed = {row[10] for row in words if "so they are a guess" in row[6]}
+    assert guessed == {f"raknai2007:{item['Number']}" for item in typed if item["Vowels"] == "guessed"} and len(guessed) == 181
+    # What the book names and nothing explains is listed beside the importer and not installed.
+    left = sys.modules["sindh_sources"].tabbed(RAW / "raknai_river_2007/left-out.tsv")
+    assert len(left) == 106 and {item["Chapter"] for item in left} <= {item["Chapter"] for item in typed}
+    # A name of a list of fish is explained by a field guide, and its note says so.
+    shark = entry("raknai2007:1327:147")
+    assert shark[2:4] == ["pāɠās", "large shark, of more than 140 cm"] and "Bianchi 1985, p. 117, writes Paggas." in shark[6]
+    # The one misprint that is corrected: ملين for ملس.
+    assert entry("raknai2007:1325:52")[2:5] == ["milis", "camel's hair", "ملس"]
+
+
+def test_the_book_on_thar():
+    words = rows("20270101-junejo-prem-thar")
+    typed = sys.modules["sindh_sources"].tabbed(RAW / "junejo_prem_thar_1994/words.tsv")
+    assert Counter(row[0] for row in words) == {
+        "S": 209, "thar": 703, "Marw": 211, "G": 187, "parkari_koli": 63, "lasi": 25, "kcch": 6}
+    # A word that the book gives twice for one variety is one row, which cites both places.
+    assert sum(row[7].count(";") for row in words) == len(typed) - len(words) == 29
+    assert entry("junejoprem1994thar:basic:78:dhatki")[7] == (
+        "junejoprem1994thar[p. 81, no. 78];junejoprem1994thar[p. 138, no. 268]")
+    # The table of basic words: one meaning in Sindhi, Dhatki, Marwari and Gujarati.
+    assert [entry(f"junejoprem1994thar:basic:169:{name}")[2] for name in ("sindhi", "dhatki", "marwari")] == ["ṭe", "ṭin", "tīn"]
+    # An answer that belongs to another meaning keeps its own, and the note names the question.
+    cat = entry("junejoprem1994thar:basic:25:gujarati")
+    assert cat[2:4] == ["ɓilāṛī", "cat"] and cat[6].startswith("Given for 'cut'")
+    guessed = [row for row in words if "so they are a guess" in row[6]]
+    assert len(guessed) == sum(item["Vowels"] == "guessed" for item in typed) == 71
+    left = sys.modules["sindh_sources"].tabbed(RAW / "junejo_prem_thar_1994/left-out.tsv")
+    assert len(left) == 37 and all(item["Reason"] for item in left)
 
 
 def test_new_languages_are_placed():

@@ -1,0 +1,32 @@
+{
+ "inputs": {
+  "left_out.tsv": "4b64d619c558df1d993b71da62f1e4ccf653c00910811ba01564c306fb6f2015",
+  "rosetta-kgg.txt": "e7967fa96ddd08543c286585a38831b3ecd05313802adc0d64330251162f84bd",
+  "scan of 1857": {
+   "file": "journalofasiatic2689asia_jp2.zip",
+   "retrieved": "2027-01-01",
+   "sha256": "6e3700250f61ed8e7d40c436ebf61a4a738b450592c9fee4b9b7da8c575d692b",
+   "url": "https://archive.org/details/journalofasiatic2689asia"
+  },
+  "words.tsv": "d49642a0808dcda1b24f69007733400962d3d07528d76820d079ac3c4f6f1058"
+ },
+ "installed_rows": 574,
+ "linked_rows": 0,
+ "record_status": {
+  "ingested": 574,
+  "left out": 253
+ },
+ "repeated_words": 0,
+ "rows_by_language": {
+  "Kusunda": 574
+ },
+ "rows_by_source": {
+  "hodgson1857kusunda": 250,
+  "rosetta2010kusunda": 324
+ },
+ "sample_seed": 1857,
+ "source_records": 827,
+ "stem": "20270101-kusunda-lists",
+ "uncertain_rows": 0,
+ "variant_rows": 29
+}

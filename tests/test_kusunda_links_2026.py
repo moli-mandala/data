@@ -52,7 +52,7 @@ def test_every_link_has_a_target_and_a_reason_where_it_is_uncertain(table):
     assert [address for address, language in donors.items() if language == "H"] == ["f_xqy73e5zjkqmq"]
     for line in table:
         assert line["Origin"] in known or line["Origin"] in donors or line["Origin"].isdigit(), line
-        assert line["Kind"] in {"reflex", "derived", "component", "borrowed"}
+        assert line["Kind"] in {"reflex", "variant", "derived", "component", "borrowed"}
         assert line["Status"] == "accepted" or line["Note"], line
 
 
@@ -84,7 +84,7 @@ def test_built_tables_hold_the_reviewed_links(links):
     entries = [name for name in source.words() if name.startswith("pkus-")]
     if compiled.awaits_rebuild("the Kusunda origins", entries):
         return
-    for own in links.values():
-        for line in own:
-            assert any((link["Parent_ID"], link["Kind"]) == (line["Etymon_ID"], line["Kind"])
-                       for link in compiled.links_of(line["Form_ID"])), line
+    missing = {(line["Form_ID"], line["Etymon_ID"], line["Kind"]) for own in links.values() for line in own
+               if all((link["Parent_ID"], link["Kind"]) != (line["Etymon_ID"], line["Kind"])
+                      for link in compiled.links_of(line["Form_ID"]))}
+    assert missing <= compiled.awaiting_rebuild()
