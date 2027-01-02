@@ -11372,6 +11372,7 @@
         "data/other/forms/raw_data/sheth_2026/plain-audit.jsonl.gz",
         "data/other/forms/raw_data/sheth_2026/plain-report.json",
         "data/other/forms/raw_data/sheth_2026/plain-sample.json",
+        "curation/etymology-lab/sheth-complex-cdial-20261231/decisions-20260914.tsv",
         "source_checklists/20260911-sheth-acquisition-manifest.json",
         "source_checklists/audits/20260914-sheth-integration-audit.json",
         "source_checklists/audits/20260914-sheth-source-tags.json",
@@ -11390,7 +11391,9 @@
         "data/other/forms/raw_data/sheth_references.py",
         "data/other/forms/raw_data/sheth_etyma.py",
         "sheth_sources.py",
-        "sheth_sources.tsv"
+        "sheth_sources.tsv",
+        "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py",
+        "curation/etymology-lab/sheth-complex-cdial-20261231/claims.py"
       ],
       "installed_file": "data/other/forms/20260914-sheth.csv",
       "languages": [
@@ -11406,7 +11409,7 @@
       "row_widths": {
         "15": 42605
       },
-      "source_grammar_evidence_rows": 35585,
+      "source_grammar_evidence_rows": 35586,
       "source_key_counts": {
         "sheth1923": 42605
       },
@@ -11416,7 +11419,8 @@
       "tests": [
         "tests/test_sheth_rows.py",
         "tests/test_sheth_source_tags.py",
-        "tests/test_sheth_etyma.py"
+        "tests/test_sheth_etyma.py",
+        "tests/test_sheth_links.py"
       ],
       "unique_entry_key_count": 42605,
       "unregistered_dialect_tags": [],
@@ -20305,7 +20309,7 @@
         "data/other/forms/raw_data/sheth_2026/complex-audit.jsonl.gz",
         "data/other/forms/raw_data/sheth_2026/complex-report.json",
         "data/other/forms/raw_data/sheth_2026/complex-sample.json",
-        "curation/etymology-lab/sheth-complex-cdial-20261231/decisions.tsv",
+        "curation/etymology-lab/sheth-complex-cdial-20261231/decisions-20261231.tsv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
@@ -20320,7 +20324,8 @@
         "data/other/forms/raw_data/sheth_etyma.py",
         "sheth_sources.py",
         "sheth_sources.tsv",
-        "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py"
+        "curation/etymology-lab/sheth-complex-cdial-20261231/build_links.py",
+        "curation/etymology-lab/sheth-complex-cdial-20261231/claims.py"
       ],
       "installed_file": "data/other/forms/20261231-sheth-complex.csv",
       "languages": [
