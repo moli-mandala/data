@@ -1182,23 +1182,6 @@ for _name in ("mohan-nihali", "desilva-vedda"):
         "profiles": [f"conversion/{_name}.txt"],
         "addenda": ["Dictionary or glossary"],
     }
-CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
-    "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
-                  "data/other/forms/raw_data/vanbik_2009/read_book.py"],
-    "audits": ["data/other/forms/raw_data/vanbik_2009/sets.csv",
-               "data/other/forms/raw_data/vanbik_2009/proto-forms.csv",
-               "data/other/forms/raw_data/vanbik_2009/words.csv",
-               "data/other/forms/raw_data/vanbik_2009/tones.csv",
-               "data/other/forms/raw_data/vanbik_2009/corrections.csv",
-               "data/other/forms/raw_data/vanbik_2009/edits.csv",
-               "data/other/forms/raw_data/vanbik_2009/other-readings.csv",
-               "data/other/forms/raw_data/vanbik_2009/sample-review.csv"],
-    "tests": ["tests/test_vanbik_2009.py"],
-    "profiles": [f"conversion/vanbik-{name}.txt" for name in (
-        "asho", "ipa", "khumi", "lai", "mara", "mindat-cho", "mizo", "sizang", "tedim")],
-    "addenda": ["Etymological/comparative source"],
-}
-
 CORE_REVIEW_FILES["20261231-singh-panjabi"] = {
     "importers": ["data/other/forms/raw_data/singh_panjabi_1895/import_source.py",
                   "data/other/forms/raw_data/singh_panjabi_1895/links.py"],
@@ -1230,6 +1213,22 @@ CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
+    "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
+                  "data/other/forms/raw_data/vanbik_2009/read_book.py"],
+    "audits": ["data/other/forms/raw_data/vanbik_2009/sets.csv",
+               "data/other/forms/raw_data/vanbik_2009/proto-forms.csv",
+               "data/other/forms/raw_data/vanbik_2009/words.csv",
+               "data/other/forms/raw_data/vanbik_2009/tones.csv",
+               "data/other/forms/raw_data/vanbik_2009/corrections.csv",
+               "data/other/forms/raw_data/vanbik_2009/edits.csv",
+               "data/other/forms/raw_data/vanbik_2009/other-readings.csv",
+               "data/other/forms/raw_data/vanbik_2009/sample-review.csv"],
+    "tests": ["tests/test_vanbik_2009.py"],
+    "profiles": [f"conversion/vanbik-{name}.txt" for name in (
+        "asho", "ipa", "khumi", "lai", "mara", "mindat-cho", "mizo", "sizang", "tedim")],
+    "addenda": ["Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
     "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
                   for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],

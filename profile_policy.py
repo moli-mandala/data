@@ -231,13 +231,13 @@ SCHWA = {
     "pinnow-munda", "pinnow-juang", "munda-proto-kherwarian", "zide-sora-juray",
     "bhattacharya-bonda", "bahl-korwa", "kharia-living", "sil-korku", "sil-ho", "sil-bhumij",
     "santali-cluster", "sil-korwa-kodaku", "sil-bonda-didayi", "sil-bonda-further", "nihali", "nihali-konow",
+    "vanbik-ipa",  # VanBik 2009 no. 189: Matu təm 'drum'
     "zoller-2023", "merriam-reconstruction", "muduga", "keed",
     # scholarly Dravidian transcriptions: Kodagu, Toda, Kota, Badaga ə is a phoneme
     "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
     # Iranian: ə is a distinct vowel in Iranist transcription and an Avestan letter.
     "cheung-ediv", "uesugi-oad",
     "raverty-pashto",
-    "vanbik-ipa",  # VanBik 2009 no. 189: Matu təm 'drum'
 }
 # Scholarly Munda transcriptions where ʌ is a distinct phoneme (Zide's Sora), kept as is.
 KEEP_WEDGE = {"zide-sora-juray", "pinnow-munda"}
