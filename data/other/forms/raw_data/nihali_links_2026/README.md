@@ -1,6 +1,6 @@
 # Origins of the Nihali words
 
-`words.tsv` holds one line for each of the 3,222 Nihali words of six sources (Mundlay 1996, Nagaraja
+`words.tsv` holds one line for each of the 3,217 Nihali words of six sources (Mundlay 1996, Nagaraja
 2014, Bhattacharya 1957, Konow 1906, Varghese Kumar 2015 and Mohan 2018) with all its 5,196 records
 and one origin. It was made on 2026-12-31 from what the sources and the editors of *The Nihali
 database* say about a word, looked up in Jambu, Platts's Urdu and Molesworth's Marathi dictionary, and
@@ -24,7 +24,7 @@ which writes the links of the six sources (`data/other/forms/etymologies/`), the
 | Korku, Hindi, Marathi or another loan | 1,429 |
 | uncertain loan | 336 |
 | partly borrowed | 162 |
-| unknown | 1,295 |
+| unknown | 1,290 |
 
 A loan leads to the nearest word that can be named, mostly Korku, Marathi or Hindi, and not to that
 word's own origin: Jambu follows the chain from there. Two sound correspondences helped with the
