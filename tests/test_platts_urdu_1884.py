@@ -126,6 +126,10 @@ def made():
     return rows.Rows(book, links, linker).build()
 
 
+# The note of a link that was added after the import begins with the word itself: "sĩhāsan < siṁhāsana; a learned word".
+ADDED_LATER = re.compile(r"(?:perhaps )?\S.*?(?: < |, derived from )")
+
+
 def own_links(name):
     """(parent, kind) of the older words that a row hangs on, best first."""
     line = BY_KEY[name]
@@ -133,7 +137,7 @@ def own_links(name):
         return [(line["Parameter_ID"], "reflex")]
     if line["Borrowed_From_Key"]:
         return [(line["Borrowed_From_Key"].removeprefix("id:"), "borrowed")]
-    return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], [])]
+    return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], []) if not ADDED_LATER.match(found["Notes"])]
 
 
 def at_home(links):

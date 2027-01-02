@@ -162,7 +162,8 @@ same spelling, nasal vowels aside, so Turner's own placing of the word decides.
 - **The sidecar** (`data/other/forms/etymologies/20261231-molesworth-marathi.csv`, 316 links of 187 words) holds
   what the forms table cannot: 125 words that Turner has under two or three entries, loans from a word of
   another modern language (49), and extended stems. Rows that are added there later for other words stay when the
-  importer runs again, if they have a note.
+  importer runs again, if they have a note. 12,818 learned Sanskrit words got a link there on 2 January 2027
+  ([review](../../../../../source_checklists/20270102-learned-words-review.md)).
 
 ## Links between Marathi words
 

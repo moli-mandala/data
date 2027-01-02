@@ -176,8 +176,9 @@ mere changes of meaning. The 203 that the neighbouring languages speak against m
 
 ### What stays open
 
-56,540 headwords: 39,693 loans from Sanskrit, nearly all of them learned words that CDIAL has no entry for, 7,138 other loans, mostly from
-Persian, Arabic and English, and 9,709 native words, many of them names of plants, animals, castes and places.
+34,227 of the words that this pass left open are learned Sanskrit words, which got a link to Macdonell's dictionary later the same day.
+They have [a review of their own](20270102-learned-words-review.md). After that 22,313 headwords are open: 5,683 loans from Sanskrit, 7,132 other loans, mostly from
+Persian, Arabic and English, and 9,498 native words, many of them names of plants, animals, castes and places.
 
 ## Not done here
 

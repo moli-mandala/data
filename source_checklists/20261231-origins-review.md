@@ -83,7 +83,9 @@ Three things differ from the other sources here:
 Nine tenths of these words lead to other words of the same book: 38,793 expressions to the words that they are made of, 7,353 words
 written together to their parts, and single words to the headword that they are formed from or are another form of.
 [The source's own review](20261231-praharaj-odia-review.md#origins-added-on-2-january-2027) says how this was done, which errors the
-checks found, and what stays open. The 39,693 loans from Sanskrit that are left are nearly all learned words that CDIAL has no entry for.
+checks found, and what stays open. Of the 39,693 loans from Sanskrit that this pass left, nearly all of them learned words
+that CDIAL has no entry for, most lead to Macdonell's dictionary now: [their review](20270102-learned-words-review.md) covers 72,624 such words
+of eight dictionaries.
 
 ## Words that only seemed to belong to no entry
 

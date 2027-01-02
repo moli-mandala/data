@@ -20,7 +20,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built
+from compiled import as_built, identifiers
 from dialects import load_dialect_aliases, normalize_dialect
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -412,6 +412,7 @@ ADDED = {}                    # entry -> its lines in the sidecar, without loans
 for _line in LATER:
     if not (_line["Etymon_ID"].startswith("j") or "steingass1892[" in _line["Source"]):
         ADDED.setdefault(NAMES[_line["Form_ID"]], []).append(_line | {"to": NAMES.get(_line["Etymon_ID"], _line["Etymon_ID"])})
+SANSKRIT = ("macdonell1893[", "monier-williams1899[")                # the dictionaries that say what a learned word comes from
 SINGLE = {name: lines[0] for name, lines in ADDED.items() if lines[0]["Kind"] in ("reflex", "borrowed")}
 
 
@@ -429,11 +430,11 @@ def test_added_origins_say_what_they_rest_on():
                 stated.append(name)
             elif to in BY_KEY:
                 assert source == BY_KEY[to]["Source"], line
-            else:
+            elif source != BY_KEY[name]["Source"] and not source.startswith(SANSKRIT):                     # those two: learned words
                 assert source and (to.startswith("f_") or to in elsewhere or source.startswith((f"CDIAL[{to}]", f"dedr[entry {to[1:]},"))), line
     assert stated == ["p2289:e15"] and ADDED["p2289:e15"][0]["Source"] == BY_KEY["p2289:e15"]["Source"]           # as the book says itself
     assert Counter(lines[0]["Kind"] for lines in ADDED.values()) == {
-        "component": 41516, "derived": 9459, "variant": 4256, "reflex": 2767, "borrowed": 998}
+        "component": 54251, "derived": 17000, "variant": 4256, "reflex": 2767, "borrowed": 14949}
 
 
 def test_added_origins_lead_to_an_old_word():
@@ -445,7 +446,7 @@ def test_added_origins_lead_to_an_old_word():
     assert {section_entry(to) or to for to in outside if not to.startswith("f_")} <= entries
     # words of Hindi, English and Odia that the sources of the last days of 2026 brought along: they get into the tables with this dictionary
     waiting = {"f_4alvj2mwqpqbg", "f_6pugvscw3kets", "f_d7qzb2dkpv6e4", "f_meel4m4iyctis", "f_oam5s4ow33njw", "f_v3owignt4das2", "f_w2akvtbrtnaww",
-               "f_nty7ixe2i3si6"}
+               "f_nty7ixe2i3si6"} | set(identifiers("20270102-macdonell-sanskrit").values())
     known = {line["Form_ID"] for line in read(ROOT / "data/form-identities.csv") if line["Status"] == "active"}
     assert {to for to in outside if to.startswith("f_")} <= known | waiting
     # an inherited word leads to an entry, or to the three words that are entries themselves or stand in one

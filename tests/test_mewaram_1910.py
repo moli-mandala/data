@@ -219,7 +219,8 @@ def test_links_lead_to_entries_of_cdial():
         # the build drops "id:113-3x" and "id:f_…" here, and ">13474" would be read as marked by the book itself
         assert not lender or re.fullmatch(r"id:\d+[a-z]?(?:-\d+)?", lender) and lender[3:].split("-")[0] in numbers, line["Entry_Key"]
     for found in SIDECAR:
-        assert found["Etymon_ID"].startswith("f_") or found["Etymon_ID"].split("-")[0] in numbers, found
+        # j83 is one of Jambu's own sets, to which words were added later
+        assert found["Etymon_ID"].startswith("f_") or re.fullmatch(r"j\d+", found["Etymon_ID"]) or found["Etymon_ID"].split("-")[0] in numbers, found
 
 
 def test_every_link_names_who_made_it():
