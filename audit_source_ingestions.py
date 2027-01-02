@@ -36,9 +36,8 @@ ROOT = Path(__file__).resolve().parent
 MASTER = ROOT / "SOURCE_INGESTION_CHECKLIST.md"
 OUTPUT_DIR = ROOT / "source_checklists"
 MANIFEST = OUTPUT_DIR / "manifest.json"
-# A list of every installed row, 62 MB. Git has the rows themselves, so a new version is not kept
-# with each rebuild: the committed file is the one of September 2026, `--records` writes today's,
-# and tests/test_source_checklists.py checks today's rows without writing them.
+# A list of every installed row, more than 60 MB. Git has the rows themselves, so the list is not in the
+# repository: `--records` writes it, and tests/test_source_checklists.py checks the rows without writing them.
 INSTALLED_RECORD_AUDIT = OUTPUT_DIR / "installed-record-audit.csv.gz"
 
 CORE_INPUTS = (
@@ -1236,6 +1235,16 @@ CORE_REVIEW_FILES["20270101-biddulph-nager"] = {
     "profiles": ["conversion/biddulph-nager.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270101-biddulph-hindukush"] = {
+    "importers": ["data/other/forms/raw_data/biddulph_hindukush_1880/import_source.py",
+                  "data/other/forms/raw_data/biddulph_hindukush_1880/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/biddulph_hindukush_1880/biddulph-hindukush-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270101-biddulph-hindukush-review.md"],
+    "tests": ["tests/test_biddulph_1880_vocabularies.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/biddulph-khowar.txt", "conversion/biddulph-torwali.txt", "conversion/biddulph-shina.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20270101-lorimer-yasin"] = {
     "importers": ["data/other/forms/raw_data/lorimer_yasin_1962/import_source.py",
                   "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
@@ -1287,6 +1296,18 @@ CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
     "tests": ["tests/test_gustafsson_1989.py"],
     "profiles": ["conversion/gustafsson-adiwasi.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
+}
+
+CORE_REVIEW_FILES["20270101-hale-1973"] = {
+    "importers": ["data/other/forms/raw_data/hale_1973/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/hale_1973/{name}"
+               for name in ("audit.csv", "cells.csv", "notes.csv", "words.csv", "left_out.csv", "links.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_hale_1973.py"],
+    "profiles": [f"conversion/hale-{name}.txt"
+                 for name in ("nepali", "gurung", "tamang", "thakali", "magar", "kham", "kaike", "jirel", "sherpa",
+                              "sunwar", "khaling", "newari", "chepang")],
+    "addenda": ["Survey wordlists or comparative tables"],
 }
 
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {

@@ -322,7 +322,7 @@ what is in Jambu and what has no file at SIL, is in
 
 | Order | Work | Size | Status |
 |---|---|---|---|
-| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
+| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973, which Jambu has from a scan, and of Trail 1973, which Jambu lacks (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
 | 1 | [Kotapish and Kotapish 1975, Darai–English, English–Darai glossary](https://www.sil.org/resources/archives/36955) | 152 pp. | download needed |
 | 1 | [Malistani and Gehring 1993, Hazaragi–Dari–English glossary](https://www.sil.org/resources/archives/38572) | 210 pp. | download needed |
 | 1 | [Pendur and others 2010, Adilabad Gondi, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57452) | 462 pp. | download needed |
@@ -408,9 +408,6 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
   (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
-- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
-  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
-  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,

@@ -1449,8 +1449,8 @@ def main():
                 params.writerow(row[:5] + ["", ""])
                 included_params.add(row[0])
 
-        # Compatibility stubs only: the final Nuristani grouping pass redirects these old
-        # public IDs to CDIAL; no PII ancestry is constructed from this historical catalog.
+        # Compatibility stubs only: nuristani_origins.py redirects these old public IDs to CDIAL;
+        # no PII ancestry is constructed from this historical catalog.
         with open("data/nuristani_cognates.csv", encoding="utf-8") as f:
             ancestor_ids = sorted({row["Ancestor_ID"] for row in csv.DictReader(f)})
         collisions = sorted(set(ancestor_ids) & included_params)

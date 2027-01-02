@@ -18,7 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import article, own_set_links, without_version
+from compiled import article, own_set_links, unsettled_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -728,13 +728,15 @@ AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26", "biswas2000:p78
 
 def test_every_row_survives_the_build(compiled):
     nodes, _, _ = compiled
+    unsettled = unsettled_links(STEM)                             # a doubtful link, also one from Jambu's own sets, gives a tag
     assert set(nodes) == set(BY_KEY)
     for name, node in nodes.items():
         line = BY_KEY[name]
         assert all(node[field] == line[field] for field in ("Language_ID", "Native", "Etymology", "Source")), name
         assert public_gloss(node["Gloss"], node["Source"]) == public_gloss(line["Gloss"], line["Source"]), name
         assert (node["Description"], node["Original"], node["Form"]) == (line["Notes"], line["Form"], house(line["Form"])), name
-        assert set(node["Tags"].split()) == set(line["Tags"].split()) or name in AWAITING_REBUILD, name
+        tags = set(line["Tags"].split()) | ({"uncertain"} if node["ID"] in unsettled else set())
+        assert set(node["Tags"].split()) == tags or name in AWAITING_REBUILD, name
 
 
 def test_every_link_survives_the_build(compiled):

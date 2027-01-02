@@ -11,10 +11,10 @@ Three reviewed tables, one line for each word; README.md says how they were made
 ``second-look.tsv``  the same for words of the older sources that had no link until Lorimer's Yasin vocabulary
                 was there to compare.
 ``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's, Biddulph's, Lorimer's and Zarubin's books and of the
-                survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), a record that came
-                with another source (``loan-munda-…``) or one of its own (``loan-bur-…``), which cites
-                ``Donor_Source`` or else the page of the loanword.  A line without a foreign word says in
-                ``Note`` why.
+                survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), one of
+                Biddulph's own Shina list by its key, a record that came with another source (``loan-munda-…``)
+                or one of its own (``loan-bur-…``), which cites ``Donor_Source`` or else the page of the
+                loanword.  A line without a foreign word says in ``Note`` why.
 
     python3 data/other/forms/raw_data/burushaski_links_2026/build_links.py [--install]
 
@@ -45,6 +45,8 @@ BERGER = ("20260726-berger-auto", "20220930-berger")
 # Sources that no release has yet, so that the registry does not know their words.
 NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin",
        "20270101-zarubin-yasin")
+# The Shina list of Biddulph's book, which shares words with the Nager list that Berger lacks.
+SHINA = ("20270101-biddulph-hindukush", "biddulph1880:shina:")
 # The survey of 1992, whose words have no keys.
 SURVEY = ("20230416-northern", "backstrom1992")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"
@@ -65,9 +67,9 @@ def registry() -> dict[str, dict[str, str]]:
 
 
 @lru_cache(maxsize=None)
-def rows(stem: str) -> dict[str, tuple[str, str, str, str, str]]:
-    """The Burushaski words of a source file by key: address, form, meaning, the file, the page."""
-    known = {line["Source_Key"]: line["Form_ID"] for line in registry().values() if line["Language_ID"] == "Bur"}
+def rows(stem: str, language: str = "Bur") -> dict[str, tuple[str, str, str, str, str]]:
+    """The words of a source file by key: address, form, meaning, the file, the page."""
+    known = {line["Source_Key"]: line["Form_ID"] for line in registry().values() if line["Language_ID"] == language}
     prefix = {Path(file).stem: prefix for prefix, file in legacy_prefix_files().items()}.get(stem, stem)
     result = {}
     with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
@@ -159,6 +161,7 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
     borrowers = {key: word for stem in (*BERGER, *NEW) for key, word in rows(stem).items()}
     borrowers |= {line["Form_ID"]: (line["Form_ID"], line["Original"], line["Gloss"], SURVEY[0], "")
                   for line in registry().values() if line["Language_ID"] == "Bur" and line["Source"] == SURVEY[1]}
+    shina = {key: word for key, word in rows(SHINA[0], "Sh").items() if key.startswith(SHINA[1])}
     for line in read(HERE / "loans.tsv", delimiter="\t"):
         check("loans.tsv", line, seen)
         address, _, _, stem, page = borrowers[line["Word"]]
@@ -173,9 +176,11 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
                 raise ValueError(f"loans.tsv: two records are called {donor}")
         else:
             found = registry().get(donor)
-            known = (found["Language_ID"], found["Original"], found["Gloss"]) if found else records()[donor]
+            known = (("Sh", *shina[donor][1:3]) if donor in shina
+                     else (found["Language_ID"], found["Original"], found["Gloss"]) if found else records()[donor])
             if record != known:
                 raise ValueError(f"loans.tsv: {donor} is {known}")
+            donor = shina[donor][0] if donor in shina else donor
         if line["Status"] == "uncertain" and not line["Note"]:
             raise ValueError(f"loans.tsv: {line['Word']}: a doubt needs its reason")
         result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line,
