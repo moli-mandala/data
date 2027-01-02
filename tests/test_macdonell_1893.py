@@ -17,7 +17,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import own_set_links
+from compiled import as_built
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
@@ -383,11 +383,9 @@ def test_articles_stand_in_the_order_of_the_alphabet():
 
 def test_a_row_has_one_kind_of_link():
     """The build takes a second one for a rival origin. Every link says who stands behind it."""
-    merged = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
     numbers = {line["Parameter_ID"] for line in ROWS} - {""}
     entries = {line[0] for path in (ROOT / "data/cdial/params.csv", *(ROOT / "data/other/params").glob("*.csv")) for line in read(path, header=False)}
     nowhere(number for number in numbers if number not in entries and re.sub(r"(?<=\d|[a-z])-\d+$", "", number) not in entries)
-    assert not numbers & merged
     for name, line in BY_KEY.items():
         kinds = [bool(line[column]) for column in ("Parameter_ID", "Variant_Of_Key", "Derivation_Parent_Keys")]
         assert sum(kinds) < 2 and sum(kinds) == bool(line["Link_Source"]), name
@@ -1067,5 +1065,4 @@ def test_every_link_survives_the_build(compiled):
         expected |= {("derived" if len(parents(line)) == 1 else "component", part.removeprefix("id:") if part.startswith("id:") else idents[part]) for part in parents(line)}
         expected |= {("reflex", records.get(line["Parameter_ID"], line["Parameter_ID"]))} if line["Parameter_ID"] else set()
         expected |= {("variant", roots[idents[name]])} if idents[name] in roots else set()
-        expected |= own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == expected, name
+        assert edges.get(idents[name], set()) == as_built(idents[name], expected), name

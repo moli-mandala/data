@@ -43,6 +43,9 @@ def workspace(tmp_path, package):
     documents = (DATA / "sanskrit.txt", DATA / "SOURCE_INGESTION_CHECKLIST.md")
     for table in (*DATA.glob("*.tsv"), *documents, *(DATA / "data/other").glob("*.csv")):
         shutil.copy2(table, data / table.relative_to(DATA))
+    # Single words were corrected after the reviews: these tests see them as they were.
+    corrections = data / "data/other/form-corrections.csv"
+    corrections.write_text(corrections.read_text(encoding="utf-8").partition("\n")[0] + "\n", encoding="utf-8")
     for settings in (DATA / "data/other/forms").glob("*.yaml"):
         shutil.copy2(settings, data / "data/other/forms" / settings.name)
     for table in (DATA / "data/other/forms").glob("*-muduga*.csv"):  # compared with Nair's Muduga

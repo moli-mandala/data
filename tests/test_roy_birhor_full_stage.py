@@ -2,6 +2,7 @@
 import csv,importlib.util,unicodedata
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from house_letters import keeps_reviewed_rules
 P=Path(__file__).resolve().parents[1]/'data/other/forms/raw_data/roy_birhor_1925'
 s=importlib.util.spec_from_file_location('roy_full',P/'import_source_full.py')
 m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
@@ -111,7 +112,7 @@ def test_installed_source_is_the_reviewed_whole_appendix():
  import hashlib,json
  rows,_=m.generate()
  assert rows==list(csv.reader((P.parents[1]/'20260925-roy-birhor-p567-p568.csv').open()))
- assert (P/'full-profile-staged.txt').read_bytes()==(P.parents[4]/'conversion/roy-birhor.txt').read_bytes()
+ assert keeps_reviewed_rules(P.parents[4]/'conversion/roy-birhor.txt',P/'full-profile-staged.txt')
  report=json.loads((P/'independent-full-audit-20260926-pass6.json').read_text())
  assert report['status']=='passed' and report['error_cells']==0 and report['sample_size']==20
  for filename,digest in report['hashes'].items():

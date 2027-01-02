@@ -52,9 +52,9 @@ def origins(word, seen=()):
 
 
 def test_each_word_has_one_decision_and_the_link_it_names():
-    assert len(words()) == len({row["Form_ID"] for row in words()}) == 2154
+    assert len(words()) == len({row["Form_ID"] for row in words()}) == 2151
     assert Counter(re.sub(r":.*", "", row["Decision"]) for row in words()) == {
-        "taken over": 1588, "left out": 517, "linked by hand": 38, "corrected": 11}
+        "taken over": 1586, "left out": 516, "linked by hand": 38, "corrected": 11}
     for row in words():
         if row["Decision"].startswith("left out"):
             assert row["Decision"].startswith("left out: ") and not row["Origin"]
@@ -108,7 +108,7 @@ def test_examples():
     assert origin["f_s3ty43wi7gxmo"].startswith("reflex: *əroj")
     assert origin["f_u6ekvkxj3qmt4"].startswith("borrowed: jamaʿ, platts1884")
     # Sora and Juray ajɛ 'unripe mango' belong to the etymon from which Indo-Aryan kairī may come.
-    assert {first_links()[word][0]["Etymon_ID"] for word in ("f_7nbvmggzxn5r2", "f_wp5axrovjvgaa", "f_gsqhvlwqizatg")} == {
+    assert {first_links()[word][0]["Etymon_ID"] for word in ("f_7nbvmggzxn5r2", "f_wp5axrovjvgaa", "f_prvlbphfhzrka")} == {
         "f_onr3m67gqsqgk"}
 
 

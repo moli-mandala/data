@@ -55,15 +55,28 @@ two spellings stands for both.
 
 ## Origins
 
-`links.csv` gives 1,799 words an origin: 1,292 have an entry in Turner's *Comparative Dictionary of
-the Indo-Aryan Languages*, with the modern word that shows it best; 255 are loans, marked by Turner's
-own remarks on the same words in his Nepali dictionary (1931) where he has them; and 252 are made of
-other words of the book. 386 single words have no link, because nothing in Turner fits both their
-sound and their meaning. Persian, Arabic, Turkish and English words lead to the word of
-Hindi, Persian or English that Jambu had already, or to one of 18 new records in
-`data/other/params/20270101-nepal-loan-donors.csv`. The tag names the language that Turner names,
-such as `loan:Persian`. Twenty learned Sanskrit words have only the tag, because Turner has no
-entry for them.
+`links.csv` gives 2,443 words an origin:
+
+- 1,369 inherited words have an entry in Turner's *Comparative Dictionary of the Indo-Aryan
+  Languages*, or one of two that Jambu added to it (`e61`, `e82`), with the modern word that shows it
+  best.
+- 275 are loans, marked by Turner's own remarks on the same words in his Nepali dictionary (1931)
+  where he has them. The tag names the language that he names, such as `loan:Persian`. Persian,
+  Arabic, Turkish and English words lead to the word of Hindi, Persian or English that Jambu had
+  already, or to one of 18 new records in `data/other/params/20270101-nepal-loan-donors.csv`. Learned
+  Sanskrit words that the Comparative Dictionary lacks lead to the word of the Nepali dictionary, or
+  to McGregor's Hindi dictionary (`baathaabaa` 'to ache', from *vyathā* 'pain').
+- 799 words and phrases are made of others, such as `pichro pilwaa` 'snail', the slippery worm. 378 of
+  them have a part that stands nowhere in the book by itself. That part leads to the same word in
+  Turner's Nepali dictionary or to his article in the Comparative Dictionary; where he has neither,
+  the phrase leads to its other words alone.
+
+300 words are open, nine of them phrases, because nothing in Turner fits both their sound and their
+meaning. 83 links are marked uncertain.
+
+The book names no origins. All of them were worked out by Claude Opus 5.6, and each link says so
+(`claude-opus-5-6`), after the dictionary whose remark is the reason, or the article of Turner
+(`CDIAL`) that it leads to.
 
 The preface warns (p. ix) that "many terms listed have been greatly influenced by the Nepali terms
 used in elicitation". So a link says which old word a Danuwar word goes back to. It does not say
@@ -73,8 +86,6 @@ Some changes of sound that the matches show again and again: r for d, dh and ḍ
 at the end of a word (*cā̃ri* 'silver', N. *cā̃di*; *mor* 'beer', Sk. *mada-*), o for a before r
 (*morbā* 'to die'), l for n at the beginning (*lal* 'straw', *lali* 'tube', *laram* 'soft') and n for
 l (*naŋauṭi* 'loincloth', *nipbā* 'to plaster').
-
-The origins were worked out by Claude Opus 5.6.
 
 ## Running it
 

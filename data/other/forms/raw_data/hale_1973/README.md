@@ -88,10 +88,10 @@ after a Tamang verb stands in the notes.
 
 `links.csv` holds them, with the word of a dictionary that shows each one and who says so.
 
-**Nepali.** 2,007 of 2,138 words: 1,022 come down from an entry in Turner's *Comparative Dictionary of the
+**Nepali.** 2,013 of 2,138 words: 1,024 come down from an entry in Turner's *Comparative Dictionary of the
 Indo-Aryan Languages*, mostly by way of the same word in his Nepali dictionary of 1931, and four belong to
-Jambu's own cognate sets; 326 are loans, as Turner or the comparison with other languages shows them; 655 are
-phrases or are formed from other words. 131 fit nothing so far.
+Jambu's own cognate sets; 326 are loans, as Turner or the comparison with other languages shows them; 659 are
+phrases or are formed from other words. 125 fit nothing so far.
 
 **The other twelve.** 3,649 words are loans, nearly all from Nepali, and 933 are made of a Nepali and a
 native word. Each leads to the Nepali word in Turner's dictionary, or in this book where Turner lacks it. A few

@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[4]
 RAW = Path(__file__).with_name('selected_surveys_2026')
 sys.path.insert(0, str(ROOT))
 from dialects import dialect_tag
+sys.path.append(str(RAW.parent))
+from census_prompts import meaning
 SOURCES = {'angika': 'regmi2017angika', 'majhi': 'chalise2014majhi', 'koraga':'bhat1971koraga', 'orissa':'census2002orissa'}
 EXPECTED = {'angika': 1050, 'majhi': 1050, 'koraga':1192, 'orissa':5065}
 def load(name): return json.loads((RAW / name).read_text())
@@ -77,7 +79,7 @@ def build(out):
             for j,p in enumerate(parts,1):
                 assert p['form'] and not any(c in p['form'] for c in ['(cid:', '\uf07f', '�'])
                 tags = [dt[m['id']], *p['tags'], 'uncertain']
-                row = [m['base'],'',p['form'],p['gloss'],'','','; '.join(p.get('notes',[])),f"{source}[p. {r['printed_page']}, item {r['item']}, {m['source_label']}]",'','',key+f':v{j}','','','',' '.join(tags)]
+                row = [m['base'],'',p['form'],meaning(p['gloss']),'','','; '.join(p.get('notes',[])),f"{source}[p. {r['printed_page']}, item {r['item']}, {m['source_label']}]",'','',key+f':v{j}','','','',' '.join(tags)]
                 rows.append(row); a['readings'].append({'row':row,'review':p['review']})
             audit.append(a)
         assert len({r[10] for r in rows}) == len(rows)

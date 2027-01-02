@@ -16,7 +16,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import as_built, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -198,7 +198,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_links_added_after_the_import():
     """They were found by comparing the words with CDIAL, or stand in Turner's own references ("cf. X", "v. X")."""
-    assert Counter(link["Kind"] for link in LATER) == {"reflex": 457, "derived": 445, "component": 335, "borrowed": 295}
+    assert Counter(link["Kind"] for link in LATER) == {"reflex": 458, "derived": 447, "component": 335, "borrowed": 296}
     assert all(link["Notes"] and link["Status"] in ("accepted", "uncertain") for link in LATER)
     # the order in which the importer writes the file, so that its next run changes nothing
     assert SIDECAR == OWN + LATER
@@ -515,7 +515,8 @@ def compiled():
 # The next build brings them in.
 AWAITING_REBUILD = {f"turner1931:{key}" for key in (
     "p52:e4", "p52:e5",
-    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21")}
+    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21",
+    "p459:e12", "p459:e13", "p459:e17")}        # their addendum 14327 is joined with its article 2245
 
 
 def test_every_row_survives_the_build(compiled):
@@ -547,8 +548,9 @@ def test_every_link_survives_the_build(compiled):
             {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
-            or sidecar.get(FORM_IDS[key], set()) | own_set_links(idents[key]))
+            or sidecar.get(FORM_IDS[key], set()))
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])}
-        if found not in (expected, expected | later.get(FORM_IDS[key], set())):         # the next build brings later links in
+        more = expected | later.get(FORM_IDS[key], set())                             # the next build brings later links in
+        if found not in (as_built(idents[key], expected), as_built(idents[key], more)):
             changed.add(key)
     assert changed <= AWAITING_REBUILD

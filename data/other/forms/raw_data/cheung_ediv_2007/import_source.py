@@ -396,6 +396,55 @@ def classify_note(note: str) -> tuple[str, str]:
     return "notes", note
 
 
+# Printed cells whose slash does not stand between two whole stems, or that hold a stem in
+# brackets or with a stray sign, written out as whole stems with a slash between them.
+WHOLE_STEMS = {
+    # letters that alternate: b/pcy- is bcy- or pcy-
+    ("Av", "paβ/θ-"): "paβ-/paθ-",
+    ("Av", "zgaβ(/θ)-"): "zgaβ-/zgaθ-",
+    ("Chvar", "b/pcy-"): "bcy-/pcy-",
+    ("Chvar", "bcrf/β-"): "bcrf-/bcrβ-",
+    ("Chvar", "m|sn/y-"): "m|sn-/m|sy-",
+    ("MPrs", "’/hndwc-"): "’ndwc-/hndwc-",
+    ("Sogd", "’px’r/nš"): "’px’rš/’px’nš",
+    ("Sogd", "wy’s/š"): "wy’s/wy’š",
+    ("Sar", "baγ̆mej-/baγ̆mï/ůg"): "baγ̆mej-/baγ̆mïg/baγ̆můg",
+    ("Sar", "naγ̆mej-/naγ̆mï/ůg"): "naγ̆mej-/naγ̆mïg/naγ̆můg",
+    ("Sar", "naγm̆ ej-/naγ̆mï/ůg"): "naγ̆mej-/naγ̆mïg/naγ̆můg",
+    ("Sar", "rawoz-/rawï/ůx̌t"): "rawoz-/rawïx̌t/rawůx̌t",
+    ("Shgh", "rawāz-/rawö/ǖx̌t"): "rawāz-/rawöx̌t/rawǖx̌t",
+    ("Wkh", "s(ə)por-/s(ə)pord/t-"): "s(ə)por-/s(ə)pord-/s(ə)port-",
+    # a third stem in brackets, a full stop for a comma, a stray bracket or space
+    ("Bal", "rapt (/ra(w)-"): "rapt/ra(w)-",
+    ("JHam", "sujayän (sot-)/suj-"): "sujayän/sot-/suj-",
+    ("Oss", "wæmun/wænd (ond)"): "wæmun/wænd/ond",
+    ("Oss", "wæmyn (omyn)/wæmd (omd)"): "wæmyn/omyn/wæmd/omd",
+    ("Wkh", "pыr(w)ыf́ -/poroft"): "pыr(w)ыf́-/poroft",
+    ("Wkh", "ṣ̌kəd-. ṣ̌kəβ-/ṣ̌kən-"): "ṣ̌kəd-/ṣ̌kəβ-/ṣ̌kən-",
+    ("Wkh", "wərəč̣-/wərəγ̆n- (wərəγ̆d)"): "wərəč̣-/wərəγ̆n-/wərəγ̆d",
+}
+# Samadi's sign for a Choresmian verb whose imperfect takes the prefix m- (m|’s- 'to come': m’sd
+# 'he came'), printed m| or m/. It is no part of the present stem that is cited.
+CHORESMIAN_IMPERFECT = re.compile(r"(?:^|(?<=/))(\(?)m[|/]\)?(?=\S)")
+
+
+def stems(language: str, printed: str, phonemic: str = "") -> tuple[str, str, str]:
+    """(Form, Phonemic, remark) of a printed cell.
+
+    Form holds whole stems with a slash between them, which the build makes into one row each
+    (``slash_alternates: whole``)."""
+    form, remark = WHOLE_STEMS.get((language, printed), printed), ""
+    if language == "MPrs" and "/" in form and form == printed and not phonemic:
+        form, phonemic = form.split("/")  # glt-/gard: a transliteration and its transcription
+    if language == "Chvar":
+        found = CHORESMIAN_IMPERFECT.search(form)
+        if found:
+            remark = f"imperfect with{' or without' if found[1] else ''} m- ({printed})"
+            form = CHORESMIAN_IMPERFECT.sub("", form)
+        form = form.removeprefix("|")
+    return form, phonemic, remark
+
+
 def _emit_item(it: I.Item, pid, head, entry, section, unit, lects, forms, audit, keys):
     lect = lects.get(it.label, {})
     language = lect.get("Language_ID", "")
@@ -440,9 +489,10 @@ def _emit_item(it: I.Item, pid, head, entry, section, unit, lects, forms, audit,
                 loci.append(value)
             elif kind == "notes":
                 notes.append(value)
+        written, phonemic, remark = stems(language, form, it.phonemic)
         forms.append({
-            "Language_ID": language, "Parameter_ID": pid, "Form": form, "Gloss": gloss,
-            "Native": "", "Phonemic": it.phonemic, "Notes": "; ".join(notes),
+            "Language_ID": language, "Parameter_ID": pid, "Form": written, "Gloss": gloss,
+            "Native": "", "Phonemic": phonemic, "Notes": "; ".join(filter(None, [*notes, remark])),
             "Source": locator(section.page), "Cognateset": "", "Etymology": "; ".join(etymology),
             "Entry_Key": entry_key, "Variant_Of_Key": "", "Borrowed_From_Key": "",
             "Derivation_Parent_Keys": "", "Tags": " ".join(tags),

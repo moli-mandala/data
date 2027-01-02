@@ -9,6 +9,7 @@ import unicodedata
 from pathlib import Path
 
 from segments.tokenizer import Tokenizer
+from compiled import corrected_words
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/cfel_koda_api_2026"
@@ -76,7 +77,7 @@ def test_visual_sample_and_source_fields_survive_parser():
     assert len(parsed) == stats["converted"] == 3223
     raw = {r[10]: r for r in csv.reader(path.open())}
     for row in parsed:
-        assert row.old_form == raw[row.entry_key][2]
+        assert row.old_form == raw[row.entry_key][2] or row.entry_key in corrected_words()
         assert row.native == raw[row.entry_key][4]
         assert row.gloss == raw[row.entry_key][3]
         assert row.form and "�" not in row.form

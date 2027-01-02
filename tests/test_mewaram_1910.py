@@ -18,6 +18,7 @@ import pytest
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
 from compiled import curated_links
+from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -268,7 +269,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_lenders_words_are_words_of_cdial():
     """The next build stops at an f_… target that it does not find in Turner's table."""
-    wanted = {found["Etymon_ID"] for found in SIDECAR if found["Etymon_ID"].startswith("f_")}
+    wanted = {found["Etymon_ID"] for found in OWN if found["Etymon_ID"].startswith("f_")}       # links added later may lead to other dictionaries
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("data/form-identities.csv is not downloaded")
@@ -785,7 +786,8 @@ def test_every_row_survives_the_build(compiled):
     assert set(idents) == set(BY_KEY) and set(idents.values()) == set(nodes)
     for key, line in BY_KEY.items():
         node = nodes[idents[key]]
-        assert all(node[name] == line[name] for name in ("Language_ID", "Gloss", "Native", "Source")), key
+        assert all(node[name] == line[name] for name in ("Language_ID", "Native", "Source")), key
+        assert public_gloss(node["Gloss"], KEY) == public_gloss(line["Gloss"], KEY), key
         assert "marked borrowing" not in node["Tags"] and set(line["Tags"].split()) <= set(node["Tags"].split()), key
 
 

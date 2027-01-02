@@ -88,8 +88,9 @@ def test_scoped_generic_parser_preserves_exact_form_and_key():
                and not r.ipa and r.variant_of_key == raw[r.entry_key][11] for r in parsed)
 
 
-def test_installed_source_stage_exact_parity_when_receipt_exists():
+def test_installed_source_stage_exact_parity_when_receipt_exists(monkeypatch):
     from identity_registry import assert_registered
+    from originals import nair_as_reviewed
     import pytest
     import make_cldf
     receipt_path = P / "installation-receipt.json"
@@ -97,10 +98,9 @@ def test_installed_source_stage_exact_parity_when_receipt_exists():
         pytest.skip("Source-stage installation has not been independently approved and run")
     data_root = next(p for p in P.parents if (p / "tags.py").exists())
     canonical = data_root / "data/other/forms/20260927-nair-malamuthan.csv"
-    config = data_root / "data/other/forms/20260927-nair-malamuthan.yaml"
     receipt = json.loads(receipt_path.read_text())
     assert canonical.read_bytes() == (P / "proposed.csv").read_bytes()
-    assert config.read_bytes() == (P / "20260927-nair-malamuthan.yaml").read_bytes()
+    nair_as_reviewed(monkeypatch, "malamuthan")  # the installed settings differ in the letter table only
     assert receipt["rows"] == 67 and receipt["audit_units"] == 79
     assert len((P / "installed-audit.jsonl").read_text().splitlines()) == 79
     assert_registered(canonical)

@@ -1,6 +1,8 @@
 """What the site shows as the meaning (gloss_policy)."""
 
-from gloss_policy import public_gloss, say_once, senses, unquoted
+import csv
+
+from gloss_policy import SPELLINGS, public_gloss, say_once, senses, spelt_as_meant, unquoted
 
 
 def test_joined_letters_are_set_apart():
@@ -43,3 +45,24 @@ def test_marks_with_nothing_on_one_side_go():
 
 def test_name_of_is_written_out():
     assert public_gloss("dwarf 2. N. of Vishnu", "uchida-rajapurohit2018") == "dwarf 2. name of Vishnu"
+
+
+def test_misspelt_english_words_are_spelt_as_meant():
+    assert public_gloss("rotton arecanut", "bhat1971koraga") == "rotten arecanut"
+    assert public_gloss("(the bird) flys", "ssnp") == "(the bird) flies"
+    assert public_gloss("Femal duck", "torwali2023") == "Female duck"
+    assert public_gloss("lamp wor- ship", "ghatage-konkani1963") == "lamp worship"
+    assert public_gloss("light (xheavy)", "amri") == "light (not heavy)"
+    # a word that only begins or ends like a misspelt one, or stands in another script or with marks, stays
+    for gloss in ("retailer", "harbour", "tassled", "Śaivas", "the ḍhūlfī̃ bush", "an- call"):
+        assert public_gloss(gloss, "zoller2005") == gloss
+
+
+def test_the_spelling_table_is_in_order():
+    with SPELLINGS.open(encoding="utf-8", newline="") as handle:
+        rows = [(row["Printed"], row["Meant"]) for row in csv.DictReader(handle, delimiter="\t")]
+    printed = [row[0] for row in rows]
+    assert printed == sorted(set(printed))
+    assert all(a == a.lower() and a.strip() == a and b.strip() and a != b for a, b in rows)
+    # what is meant is never itself taken for a misspelling
+    assert {b: spelt_as_meant(b) for _, b in rows} == {b: b for _, b in rows}

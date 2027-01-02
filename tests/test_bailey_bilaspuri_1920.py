@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 
 
 DATA = Path(__file__).resolve().parents[1]
@@ -100,7 +101,7 @@ def test_metadata_profile_and_parse():
     for row in installed():
         assert len(row) == 15 and row[0] == "bil"
         assert row[1] == row[4] == row[5] == row[8] == row[9] == row[12] == row[13] == ""
-        assert unicodedata.normalize("NFC", tokenizer(row[2], column="IPA").replace(" ", "").replace("#", "")) == row[2].lower().replace("w", "v").replace("ṅ", "ŋ").replace(" ", "")
+        assert unicodedata.normalize("NFC", tokenizer(row[2], column="IPA").replace(" ", "").replace("#", "")) == bailey_display(row[2].lower().replace("w", "v").replace("ṅ", "ŋ").replace(" ", ""))
         assert set(row[14].split()) <= set(GRAMMATICAL_TAGS) | set(GENDER_TAGS)
     assert source_meta.SourceMeta().transcription("bailey1920bilaspuri", CSV, "bil")[0] == "bailey-bilaspuri-1920"
     assert "bailey-bilaspuri-1920" not in profile_policy.audit({})

@@ -14,7 +14,8 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import as_built, without_version
+from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -600,7 +601,8 @@ def test_every_row_survives_the_build(compiled):
     assert set(idents) == set(BY_KEY) and set(idents.values()) == set(nodes)
     for name, line in BY_KEY.items():
         node = nodes[idents[name]]
-        assert all(node[column] == line[column] for column in ("Language_ID", "Gloss", "Native", "Source")), name
+        assert all(node[column] == line[column] for column in ("Language_ID", "Native", "Source")), name
+        assert public_gloss(node["Gloss"], node["Source"]) == public_gloss(line["Gloss"], line["Source"]), name
         assert set(line["Tags"].split()) <= set(node["Tags"].split()) and "marked borrowing" not in node["Tags"], name
 
 
@@ -619,6 +621,6 @@ def test_every_link_survives_the_build(compiled):
             expected = {("reflex", line["Parameter_ID"])}
         elif line["Borrowed_From_Key"]:
             expected = {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))}
-        expected |= linked.get(idents[name], set()) | own_set_links(idents[name])
+        expected = as_built(idents[name], expected | linked.get(idents[name], set()))
         # what was added later comes into the tables with the next build
         assert edges.get(idents[name], set()) in (expected, expected | later.get(idents[name], set())), name

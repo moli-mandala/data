@@ -23,9 +23,9 @@ VARIETIES = {
 }
 
 
-def main() -> None:
-    install(__doc__, HERE, stem="20270101-thalho-coast", source="thalho2014", author="Thalho", varieties=VARIETIES,
-            scan="https://archive.org/details/san2020-143", seed=2014)
+def main() -> list[list[str]]:
+    return install(__doc__, HERE, stem="20270101-thalho-coast", source="thalho2014", author="Thalho",
+                   varieties=VARIETIES, scan="https://archive.org/details/san2020-143", seed=2014)
 
 
 if __name__ == "__main__":

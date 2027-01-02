@@ -15,11 +15,14 @@ FORMS = ROOT / "data/other/forms"
 PACKAGE = FORMS / "raw_data/gustafsson_1989"
 DONORS = ROOT / "data/other/params/20270101-adivasi-odia-loan-donors.csv"
 KEY = "gustafsson1989adiwasi"
+STEM = "20270101-gustafsson-adiwasi"
+CLAUDE = "claude-opus-5-6"
 MISSING = {14, 51, 89, 295, 309, 337, 369, 521, 522, 523}  # pages that the scan lacks
-# Some loans lead to a word of another book: Gwynn's Telugu, the two Telugu vocabularies of occupations, and a few more.
+# Some links lead to a word of another book: Gwynn's Telugu, Praharaj's Odia, two Telugu vocabularies of occupations, and a few more.
 OTHER_BOOKS = (
-    "20261231-gwynn-telugu", "20261231-krishnamurti-vpk-agriculture", "20270101-donappa-vpk-fisheries", "20261231-gutob-living",
-    "20261231-callewaert-bhakti", "20261231-sen-bengali", "20260813-grierson-lsi",
+    "20261231-gwynn-telugu", "20261231-praharaj-odia", "20261231-krishnamurti-vpk-agriculture", "20270101-donappa-vpk-fisheries",
+    "20261231-gutob-living", "20261231-callewaert-bhakti", "20261231-sen-bengali", "20261231-platts-urdu",
+    "20261231-platts-urdu-persoarabic", "20261231-mcgregor-hindi", "20260813-grierson-lsi",
 )
 
 
@@ -43,7 +46,7 @@ def importer():
 
 @pytest.fixture(scope="module")
 def rows(importer):
-    with open(FORMS / "20270101-gustafsson-adiwasi.csv", encoding="utf-8", newline="") as stream:
+    with open(FORMS / f"{STEM}.csv", encoding="utf-8", newline="") as stream:
         return [dict(zip(importer.FIELDS, row, strict=True)) for row in csv.reader(stream)]
 
 
@@ -53,10 +56,11 @@ def by_key(rows):
 
 
 def test_installed_file_is_what_the_importer_writes(importer, rows):
-    built, audit = importer.build()
-    importer.check(built, audit)
+    built, audit, sidecar = importer.build()
+    importer.check(built, audit, sidecar)
     assert [dict(zip(importer.FIELDS, row, strict=True)) for row in built] == rows
     assert read(PACKAGE / "audit.csv") == audit
+    assert read(FORMS / f"etymologies/{STEM}.csv") == sidecar
 
 
 def test_every_entry_is_accounted_for(rows):
@@ -108,7 +112,24 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         for target in filter(None, (row["Parameter_ID"], row["Borrowed_From_Key"], *row["Derivation_Parent_Keys"].split("|"))):
             address = target if row["Parameter_ID"] else target.removeprefix("id:")
             assert target in targets or f"id:{address}" in targets or address.split("-")[0] in numbers, row
-    assert kinds == {"Parameter_ID": 1320, "Derivation_Parent_Keys": 4976, "Borrowed_From_Key": 1450, "Variant_Of_Key": 64}
+        # The book names no origins: each link has the version of Claude that found it, after the article it leads to.
+        assert bool(row["Link_Source"]) == bool(set(kind) - {"Variant_Of_Key"}), row
+        assert not row["Link_Source"] or re.fullmatch(rf"(?:(?:CDIAL|dedr)\[\d+[A-Za-z]?\];)?{CLAUDE}", row["Link_Source"]), row
+    assert kinds == {"Parameter_ID": 1377, "Derivation_Parent_Keys": 5002, "Borrowed_From_Key": 1619, "Variant_Of_Key": 64}
+
+
+def test_words_in_own_cognate_sets(importer, rows):
+    """A link to one of Jambu's own sets has no place in the source file and stands in the etymology sidecar."""
+    sets = {line["ID"]: line for line in read(ROOT / "data/cognate-sets/20270101-first.csv")}
+    address = {importer.mint_id(importer.fingerprint({}, row["Entry_Key"]), f"{STEM}-{line}", set()): row
+               for line, row in enumerate(rows)}
+    found = {}
+    for link in read(FORMS / f"etymologies/{STEM}.csv"):
+        row = address[link["Form_ID"]]
+        assert (link["Kind"], link["Rank"], link["Status"], link["Source"]) == ("reflex", "1", "accepted", CLAUDE), link
+        assert not any(row[name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Link_Source")), row
+        found.setdefault(sets[link["Etymon_ID"]]["ID"], []).append(row["Form"])
+    assert sorted(found) == ["j11", "j12", "j20", "j53", "j54", "j62", "j68"] and len(found["j53"]) == len(found["j54"]) == 2
 
 
 def test_known_words(by_key):
@@ -145,11 +166,11 @@ def test_no_letter_is_without_a_rule(rows):
 def test_source_words_of_the_loans_are_used(rows):
     with open(DONORS, encoding="utf-8", newline="") as stream:
         lines = list(csv.reader(stream))
-    used = {row["Borrowed_From_Key"].removeprefix("id:") for row in rows}
+    used = {target.removeprefix("id:") for row in rows for target in (row["Borrowed_From_Key"], *row["Derivation_Parent_Keys"].split("|"))}
     for line in lines:
         assert len(line) == 5 and line[0].startswith("loan-desia-"), line
         if line[1] == "Eng":
             assert line[4] == KEY, line
         else:  # Persian and Arabic words, in the Urdu form that Platts gives
             assert re.fullmatch(r"platts1884\[p\. \d+, s\.v\. .+\]", line[4]), line
-    assert len(lines) == 113 and {line[0] for line in lines} <= used
+    assert len(lines) == 120 and {line[0] for line in lines} <= used

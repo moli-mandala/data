@@ -11,8 +11,12 @@ references.csv  misprinted page and entry numbers of the index
 spellings.csv   where the index and the Devanagari part spell a word differently, and which is taken
 readings.csv    meanings worded by hand, and entries whose words no rule divides safely
 extras.csv      words that stand only in the notes on orthography and grammar
-links.csv       the words' origins: an entry of CDIAL with a word that shows it; for a loan also
-                the lender and the reason; or the words of the vocabulary that a word is made of
+links.csv       the words' origins: an entry of CDIAL with a word that shows it; for a loan the
+                source word, the lender and the reason; or the words that a word or phrase is made
+                of, words of this vocabulary or, where it lacks one, of Turner's Nepali dictionary
+
+The book names no origins.  So every link names the version of Claude that found it, after the
+dictionary whose remark is the reason, or the article of Turner (CDIAL) that it leads to.
 
 In readings.csv ``;`` stands between two words of an entry, ``~`` before another form of the same
 word, and braces hold a remark.  README.md explains the choices.
@@ -39,14 +43,16 @@ from dialects import dialect_tag  # noqa: E402
 
 STEM = "20270101-rai-kuegler"
 SOURCE = "rai-kuegler1975danuwar"
+CLAUDE = "claude-opus-5-6"  # the version that worked out the origins
 LANGUAGE = "DewasDoneDanuwar"
 DIALECT = dialect_tag(LANGUAGE, "danuwar_rai_phaparbari", "Phaparbari")
 SEED = 1975
 FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source",
     "Cognateset", "Etymology", "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key",
-    "Derivation_Parent_Keys", "Tags",
+    "Derivation_Parent_Keys", "Tags", "Link_Source",
 ]
+BOOKS = {"Turner 1931,": "turner1931", "Platts": "platts1884", "McGregor": "mcgregor", "Sen 1971,": "sen1971bengali"}  # as the reasons of links.csv name them
 AUDIT = ["Entry", "Status", "Index", "Index_Forms", "Corrections", "Words", "Meaning", "Tags",
          "Entry_Keys", "Link"]
 MARKS = {"n.": "noun", "v.": "verb", "aj.": "adj", "av.": "adv", "intr.": "intr", "tr.": "tr", "caus.": "caus"}
@@ -170,6 +176,14 @@ def remarks(item: dict, word: dict, form: str) -> str:
     return " ".join(notes)
 
 
+def made_by(link: dict) -> str:
+    """Who stands behind a link: the page that its reason names, or else the article of Turner that it leads to, and Claude."""
+    if page := re.search(rf"({'|'.join(BOOKS)}) p\. (\d+)", link["Reason"]):
+        return f"{BOOKS[page[1]]}[p. {page[2]}];{CLAUDE}"
+    article = re.fullmatch(r"(\d+[a-z]?)(?:-\d+)?", link["Parameter_ID"])
+    return f"CDIAL[{article[1]}];{CLAUDE}" if article else CLAUDE
+
+
 def build() -> tuple[list[list[str]], list[dict]]:
     links = {item["Entry_Key"]: item for item in read("links.csv")}
     rows, audit = [], []
@@ -177,12 +191,15 @@ def build() -> tuple[list[list[str]], list[dict]]:
     def add(key: str, form: str, gloss: str, notes: str, locator: str, variant: str, tags: list[str]) -> None:
         link = links.get(key, {})
         etymon, donor, extra = link.get("Parameter_ID", ""), "", []
-        if lender := link.get("Borrowed_From", ""):  # a loan is no reflex: the entry moves to another column
-            etymon, donor = "", f"id:{etymon}" if etymon else ""
-            extra = ["loanword", f"loan:{lender.rstrip('?')}"] + ["uncertain"] * lender.endswith("?")
+        if lender := link.get("Borrowed_From", ""):  # a loan is no reflex: its source word moves to another column
+            etymon, donor = "", f"id:{etymon}" if etymon and ":" not in etymon else etymon
+            extra = ["loanword", f"loan:{lender}"]
         made_of = "|".join(link.get("Derived_From", "").split())
+        extra += ["uncertain"] * bool(link.get("Uncertain"))
         rows.append([LANGUAGE, etymon, form, gloss, "", "", notes, f"{SOURCE}[{locator}]", "", "", key, variant,
-                     donor, made_of, " ".join(dict.fromkeys([*tags, *extra, DIALECT]))])
+                     donor, made_of, " ".join(dict.fromkeys([*tags, *extra, DIALECT])),
+                     # a loan whose source word is nowhere in Jambu has a tag, and no link
+                     made_by(link) if etymon or donor or made_of else ""])
 
     for item in entries():
         page, number, letter = place(item["entry"])
@@ -222,12 +239,13 @@ def build() -> tuple[list[list[str]], list[dict]]:
 
 def describe(link: dict) -> str:
     """The audit's line for a link: the entry, the word that shows it, and why a loan is one."""
+    doubt = bool(link["Uncertain"])
     if link["Derived_From"]:
-        return f"made of {link['Derived_From'].replace(SOURCE + ':', '').replace(' ', ' and ')}"
+        return "perhaps " * doubt + f"made of {link['Derived_From'].replace(SOURCE + ':', '').replace(' ', ' and ')}"
     text = f"{link['Parameter_ID'] or 'no entry'}: {link['Same_Word']}"
     if lender := link["Borrowed_From"]:
-        text += f" ({'probably a ' * lender.endswith('?')}loan from {lender.rstrip('?')}: {link['Reason']})"
-    return text
+        return text + f" ({'probably a ' * doubt}loan from {lender}: {link['Reason']})"
+    return "perhaps " * doubt + text
 
 
 def check(rows: list[list[str]], audit: list[dict]) -> None:
@@ -241,7 +259,9 @@ def check(rows: list[list[str]], audit: list[dict]) -> None:
             raise ValueError(f"dangling relation in {row}")
         if sum(map(bool, (row[1], row[11], row[12], row[13]))) > 1:
             raise ValueError(f"a word is inherited, borrowed, made of others or a variant (which takes the link of its main form): {row}")
-        if row[13] and (row[10] in row[13].split("|") or set(row[13].split("|")) - set(keys)):
+        if bool(row[15]) != any((row[1], row[12], row[13])):
+            raise ValueError(f"a link without its source, or a source without a link: {row}")
+        if row[13] and (row[10] in row[13].split("|") or {part for part in row[13].split("|") if part.startswith(SOURCE)} - set(keys)):
             raise ValueError(f"made of itself or of a missing word: {row}")
         if not re.fullmatch(r"-?[A-Za-z]+(?:[- .][A-Za-z]+)*", row[2]):
             raise ValueError(f"odd letters in {row}")

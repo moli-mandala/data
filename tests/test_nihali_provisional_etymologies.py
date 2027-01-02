@@ -45,7 +45,8 @@ def test_audit_covers_every_attested_nihali_record_once():
     assert len(audit) == len(audited_ids) == 4299
     # The reviewed cohort remains fixed. Later the sources gained two kinds of words that are no new
     # provisional hypotheses: short readings of an optional length, and the second word of an entry
-    # with a slash. One audited "word" was half of a remark; its address leads to the real word now.
+    # with a slash. One audited "word" was half of a remark, and eight repeat a word of the same village
+    # in the Noira survey; their addresses lead to the real word now.
     short_keys, second_keys = set(), set()
     for name in ("mundlay-nihali", "nagaraja-nihali-wiktionary", "nihali-database-bhattacharya"):
         with (ROOT / f"data/other/forms/20260817-{name}.csv").open(encoding="utf-8", newline="") as stream:
@@ -53,18 +54,16 @@ def test_audit_covers_every_attested_nihali_record_once():
                 short_keys |= {row[10]} if row[10].endswith(":short") else set()
                 second_keys |= {f"{row[10]}:variant:2"} if "/" in row[2] else set()
     keyed_ids = compiled.form_ids()
-    added, retired = short_keys, set()
+    added = short_keys
     if not compiled.awaits_rebuild("Nihali entries with a slash", second_keys):
         second_keys &= keyed_ids.keys()
         assert len(second_keys) == 22
         added = short_keys | second_keys
-        retired = audited_ids & {
-            row["Retired_Form_ID"]
-            for row in dicts(ROOT / "data/other/form_aliases/20261231-nihali-provisional.csv")
-        }
-        assert len(retired) == 1
+    retired = audited_ids - targets
+    words_now = {row["Legacy_ID"]: row["Form_ID"] for row in dicts(ROOT / "cldf/old-addresses.csv")
+                 if row["Legacy_ID"] in retired}
+    assert words_now.keys() == retired and set(words_now.values()) <= targets and len(retired) < 10
     assert targets - audited_ids == {keyed_ids[key] for key in added}
-    assert audited_ids - targets == retired
     short_ids = {keyed_ids[key] for key in short_keys}
     assert len(short_ids) == 22
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as stream:
@@ -1065,7 +1064,7 @@ def test_every_nihali_record_belongs_to_one_word_with_one_origin():
     every = [link for source in links.values() for link in source]
     assert len({link["Form_ID"] for link in every}) == len(every)
     assert Counter((link["Kind"], link["Status"]) for link in every) == {
-        ("borrowed", "accepted"): 2450, ("borrowed", "uncertain"): 581, ("variant", "accepted"): 590,
+        ("borrowed", "accepted"): 2444, ("borrowed", "uncertain"): 581, ("variant", "accepted"): 588,
     }
     # A donor record is a word of a named dictionary page, or one that no source in Jambu has.
     used = {link["Etymon_ID"] for link in every}

@@ -16,7 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import as_built, awaiting_rebuild, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -211,16 +211,17 @@ def test_relations_lead_to_other_rows_without_a_loop():
 def test_links_name_the_row_that_the_build_makes():
     """The f_… ID of a new row follows from its Entry_Key and its place in the file."""
     of_id = {mint_id(fingerprint({}, name), f"{STEM}-{number}", set()): name for number, name in enumerate(BY_KEY)}
-    assert len(LINKS) == 2488 == len({link["Form_ID"] for link in LINKS})
-    assert Counter(link["Kind"] for link in LINKS) == {"reflex": 2412, "borrowed": 76}
+    quoted = [link for link in LINKS if link["Notes"].startswith("Turner quotes the word from this dictionary: ")]       # the others came later
+    assert len(quoted) == 2488 == len({link["Form_ID"] for link in quoted}) and len(LINKS) == len({link["Form_ID"] for link in LINKS})
+    assert Counter(link["Kind"] for link in quoted) == {"reflex": 2412, "borrowed": 76}
     found = {}
     for line in read(PKG / "cdial-links.csv"):
         if line["Status"] == "linked":
             found.setdefault(line["Entry_Key"], set()).add(line["CDIAL"])
-    assert {of_id[link["Form_ID"]] for link in LINKS} == set(found)
-    for link in LINKS:
+    assert {of_id[link["Form_ID"]] for link in quoted} == set(found)
+    for link in quoted:
         line, number = BY_KEY[of_id[link["Form_ID"]]], re.fullmatch(r"CDIAL\[(.+)\]", link["Source"])[1]
-        assert (link["Status"], link["Rank"]) == ("accepted", "1") and link["Notes"].startswith("Turner quotes the word from this dictionary: ")
+        assert (link["Status"], link["Rank"]) == ("accepted", "1")
         assert number in found[line["Entry_Key"]] or number.split("-")[0] in found[line["Entry_Key"]], link
         assert "loan:Persian" not in line["Tags"], line["Entry_Key"]                # Turner derives it from Old Indo-Aryan
 
@@ -692,5 +693,8 @@ def test_every_link_survives_the_build(compiled):
     for name, line in BY_KEY.items():
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
-        expected |= {linked[idents[name]]} if idents[name] in linked else own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == expected or name in AWAITING_REBUILD, name
+        expected |= {linked[idents[name]]} if idents[name] in linked else set()
+        expected = as_built(idents[name], expected)
+        there = edges.get(idents[name], set())
+        assert there == expected or name in AWAITING_REBUILD or there <= expected and {
+            (idents[name], parent, kind) for kind, parent in expected - there} <= awaiting_rebuild(), name

@@ -7,10 +7,10 @@ Jatki is the speech of the Jat tribes who call themselves Baloch: in Sindh the M
 | | Words and forms | Installed |
 |---|---:|---:|
 | From the dictionary, pp. 119–144 | 891 | 885 |
-| Only in the grammar, the example sentences and the conversations, pp. 34–116 | 507 | 506 |
-| **All** | **1,398** | **1,391** |
+| Only in the grammar, the example sentences and the conversations, pp. 34–116 | 515 | 514 |
+| **All** | **1,406** | **1,399** |
 
-- 251 rows are forms of another word, such as a past tense, an oblique or a plural, and hang on it (`Lemma`).
+- 259 rows are forms of another word, such as a past tense, an oblique or a plural, and hang on it (`Lemma`).
 - Seven words are left out, because the Sindhi word that explains them could not be found in any dictionary at hand. `Not_Installed` marks them.
 - Not typed: the examples of pp. 69–73 that repeat one pattern for each person (“with me, with you, with him”), and the chapters on the history of the Jats and on Shah Latif, pp. 9–33. 300 sentences were typed and translated, to find words that the dictionary lacks; they are not here.
 
@@ -20,7 +20,7 @@ Jatki is the speech of the Jat tribes who call themselves Baloch: in Sindh the M
 
 The book explains each word in Sindhi, and the meanings here are translated from that. `Printed` is the word in Sindhi letters, `Reading` the same in Latin letters. ڪ is *k* and ک is *kʰ*, as in Sindhi. ي is *ī* and ے is *ē*. ڌ between vowels is read *δ*, because Baloch writes it beside ز and زهہ in the same words (*ɠēδū̃*, *ɠēzū̃* ‘wheat’). A vowel sign at the end of a word is kept in the reading, although Baloch says that most such vowels are silent (p. 42). Where the print lacks a vowel sign that the word needs, the note names the vowel that is not certain. The 308 words without `Printed` come from the pages on grammar and were read from the page without typing the Sindhi letters.
 
-The scan is small and its groups of dots run together, so doubtful letters were enlarged nine times. Every page was read twice. The second reading corrected about 115 rows, mostly in vowel signs and in letters that differ by their dots, and added 186 words.
+The scan is small and its groups of dots run together, so doubtful letters were enlarged nine times. Every page was read twice. The second reading corrected about 115 rows, mostly in vowel signs and in letters that differ by their dots, and added 186 words. A later look at the pages on the local varieties (pp. 103–116) added eight small words, such as *tū̃* and *atun* beside *atō* ‘you’.
 
 Known problems:
 
@@ -32,7 +32,7 @@ Known problems:
 
 The profile is `sindhi-books`, shared by the five books. It writes ᶑ for *ɗ*, because ڏ is retroflex, ð for *δ*, and c, cʰ, ś, ź for *č, čʰ, š, ž*.
 
-The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. They rest on the sound changes that `grammar.md` lists, such as *z*, *zʰ* or *δ* for an old *s*, *h* or *dh* between vowels: *sazō* ‘hare’, Sindhi *saho*.
+The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. `loans.csv` holds the loans whose source word is a row of some source, mostly of Steingass's Persian dictionary, with the key of that row. The origins rest on the sound changes that `grammar.md` lists, such as *z*, *zʰ* or *δ* for an old *s*, *h* or *dh* between vowels: *sazō* ‘hare’, Sindhi *saho*.
 
 ```sh
 make ingest SOURCE=20270101-baloch-jatki-2003

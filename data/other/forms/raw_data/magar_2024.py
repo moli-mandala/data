@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -17,6 +18,9 @@ import pymupdf as fitz
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from slipped_marks import restore_form  # noqa: E402
+
 PDF = HERE.parents[3] / "tmp" / "pdfs" / "magar-2024" / "source.pdf"
 OUTPUT = HERE.parent / "20260813-magar-2024.csv"
 SOURCE = "swenson2024magar"
@@ -151,6 +155,7 @@ def main() -> None:
     rows = []
     for concept, gloss, lect, form, printed_page in extracted:
         occurrence[(concept, lect)] += 1
+        form = restore_form(OUTPUT.stem, form)
         short_lect = lect.removeprefix("western_magar_").removeprefix(
             "central_magar_"
         )
