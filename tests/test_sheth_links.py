@@ -129,7 +129,8 @@ def test_links_lead_to_entries_of_turner_and_loans_to_the_dedr(stem, turner):
     (SECOND, "p2:e26", 1, "238", "238"),         # अइट्ठ [अदृष्ट]: headword
     (SECOND, "p17:e19", 1, "68-2x", ""),         # अग्गल 'more': agra with -la
     (SECOND, "p210:e14", 1, "2668-2", "2668-2"),  # कंटग: not the second number, 14348, in the Addenda
-    (SECOND, "p216:e8", 1, "2814", "-"),         # कड [कृत]: under the verb, where Turner does not print kr̥tá
+    (SECOND, "p86:e31", 1, "-", "-"),            # अवाय 'arrival of water', an artificial word, not apāya 'misfortune'
+    (SECOND, "p216:e8", 1, "2814", "2814"),      # कड [कृत]: Turner has kr̥tá under the verb
     (SECOND, "p227:e1", 1, "2779", "2779"),      # कर 'hand'
     (SECOND, "p227:e1", 2, "2780", "2780"),      # कर 'tax'
     (SECOND, "p227:e1", 5, "2782", "-"),         # कर 'hail'
@@ -138,7 +139,7 @@ def test_links_lead_to_entries_of_turner_and_loans_to_the_dedr(stem, turner):
     (SECOND, "p461:e22", 1, "6316", "6316"),     # दास 'slave'
     (SECOND, "p461:e22", 2, "6314", "6314"),     # दास 'fisherman'
     (SECOND, "p667:e26", 1, "-", "-"),           # मज्जण 'bathing', not mārjana 'cleaning'
-    (SECOND, "p688:e31", 1, "10264-3", "-"),     # मिआ, a queen: not 14755a, the number of the Addenda
+    (SECOND, "p688:e31", 1, "10264-3", "10264-3"),  # मिआ, a queen: not 14755a, the number of the Addenda
     (SECOND, "p712:e20", 1, "2461", "2461"),     # रिट्ठि 'sword': Turner refers from riṣṭi to r̥ṣṭí
     (SECOND, "p712:e20", 2, "10748", "10748"),   # रिट्ठि 'misfortune'
     (SECOND, "p712:e20", 3, "-", "-"),           # रिट्ठि 'hole'

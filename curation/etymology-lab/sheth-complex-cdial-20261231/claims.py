@@ -240,6 +240,10 @@ class Turner:
                     re.search(rf"(?:<|=|~|Sk\.|from|cf\.|replacing|Addenda:|also) ?[*†]*{spelling}(?!\w)", whole)
                     and not re.search(rf"{LATER}\. {spelling}(?!\w)", whole)):
                 return "printed"
+        # or shortened behind such a word, "kṛta- 'done' RV., °aka- 'made' MBh."
+        for group in re.finditer(rf"(?<![\w°*])[^\W\d_]+- (?:[mfn]+\.)* ?(?:'[^']*' )?(?:{TEXTS})\b[^°;:]*, °[^\W\d_]+-", whole):
+            if any(stands(spelling, group[0]) for spelling in spellings):
+                return "printed"
         if any(heads & self.references[spelling] for spelling in stems(word) if spelling in self.references):
             return "reference"
         return ""
