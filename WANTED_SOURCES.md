@@ -239,17 +239,16 @@ Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These 
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Twenty-two are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+Asia library. Twenty-three are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
 *Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
-Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's Odia, Raverty's
-Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil Lexicon*, and
-Tulpule and Feldhaus's Old Marathi. The other 46 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks
-only its appendices.
+Macdonell's Sanskrit, Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's
+Odia, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil
+Lexicon*, and Tulpule and Feldhaus's Old Marathi. The other 45 are below; one of them, Biswas's *Samsad Bengali–English
+Dictionary*, lacks only its appendices.
 
-**In progress** (2 January 2027): the text of two titles is saved and is being turned into entries, although the table
-still calls them wanted: Gundert (Malayalam) and Macdonell (Sanskrit, from Cologne). Saved too are Fallon (Hindustani), Brown
-(Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad (Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and
-Sharma (Manipuri).
+**In progress** (2 January 2027): the text of Gundert (Malayalam) is saved and is being turned into entries, although the
+table still calls it wanted. Saved too are Fallon (Hindustani), Brown (Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad
+(Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and Sharma (Manipuri).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -296,7 +295,6 @@ title page says:
 | 3 | Persian | Hayyim, Sulayman. 1934–1936. *New Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/hayyim/) | CC BY-NC-ND, also © | [1](https://archive.org/details/in.ernet.dli.2015.69152), [2](https://archive.org/details/in.ernet.dli.2015.544298) | wanted |
 | 1 | Rajasthani | Lāḷasa, Sītārāma. 2013. *Rājasthānī sabada kosa*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/lalasa-2nd/) | reserved | none found | copied in September 2026 (131,508 articles); not installed, because 11 of 20 sampled entries were wrong |
 | 3 | Sanskrit | Apte, Vaman Shivaram. 1957–1959. *The Practical Sanskrit–English Dictionary*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/apte/) | reserved | none found | wanted |
-| 1 | Sanskrit | Macdonell, Arthur Anthony. 1929. *A Practical Sanskrit Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/macdonell/) | none | [scan](https://archive.org/details/in.ernet.dli.2015.101571) | wanted; use [Cologne's edition](https://www.sanskrit-lexicon.uni-koeln.de/scans/MDScan/2020/web/index.php), which is CC BY-NC-SA 3.0 |
 | 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | 2007 edition: [1](https://archive.org/details/san_0764), [2](https://archive.org/details/san_0765), [3](https://archive.org/details/san_0244), [4](https://archive.org/details/san_0178), [5](https://archive.org/details/san_0290) | wanted |
 | 2 | Sylheti | Gwynn, Roger. 2016. *Londoni Sylheti Dictionary, Part I: Sylheti–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn-sylheti/) | reserved | none found | wanted |
 | 3 | Tamil | Subramanian, Pavoorchatram Rajagopal. 1992. *Kriyavin tarkalat Tamil akarati*. [DSAL](https://dsal.uchicago.edu/dictionaries/crea/) | reserved | none found | wanted |
@@ -410,6 +408,10 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
+- **Assamese:** Barua, Hemchandra. 1900. *Hema Kosha, or An Etymological Dictionary of the Assamese Language*. Ed. P. R. T. Gurdon
+  and Hemchandra Gosain. Some 22,000 words, with their origins. [Scan](https://archive.org/details/in.ernet.dli.2015.351764), out of
+  copyright; its machine-read text has the Assamese well enough to start from, but not the English. *Candrakanta*, which is in, is
+  later.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
