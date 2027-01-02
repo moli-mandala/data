@@ -173,7 +173,7 @@ No usable copy of these was found online (checked December 2026).
 ## Sindhi and its neighbours
 
 For the comparison with Kholosi. Nine sources are in since 31 December 2026, and since 1 January 2027 the word lists of
-the IAL Trust, six books of the Sindhi Language Authority (SLA) and Thalho's words of the coast and dictionary of Lari
+the IAL Trust, eight books of the Sindhi Language Authority (SLA) and Thalho's words of the coast and dictionary of Lari
 (see [README.md](README.md)). These are left. SLA has its books as free PDFs in its
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
@@ -186,12 +186,10 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | 1 | Lari of Karachi | Thalho, Mansoor. 2018. *Gaḍāp jā Gul*, a dictionary of the speech of Gadap. 162 pp. | [scan](https://archive.org/details/san_0156) | wanted |
 | 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
 | 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
-| 1 | Northern Sindhi | Prem, Hidayat. 1995. *Utrādī Bolī*. SLA. | [scan](https://archive.org/details/san_0345), [no. 18](https://sindhilanguagelibrary.com/books/info/18) | wanted |
 | 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |
 | 2 | Thari | Otho, Zahid. 2014. *Thar jī Lisānī Jāgrāfī aĩ Lahjā*. SLA. | [no. 127](https://sindhilanguagelibrary.com/books/info/127) | wanted |
 | 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
 | 2 | Northern Sindhi | Shaikh, Muhammad Fazil. 1992. *Māthele Ubāuṛe jī Bolī*. SLA. | [no. 115](https://sindhilanguagelibrary.com/books/info/115) | wanted |
-| 2 | Northern Sindhi | Sindhi, Memon Abdul Majid. 1993. *Shikārpur jī Bolī*. SLA. | [scan](https://archive.org/details/san_0347), [no. 74](https://sindhilanguagelibrary.com/books/info/74) | wanted |
 | 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
 | 2 | Dhatki | Meghwar. Comparative study of Sindhi, Dhatki, and other native and neighbouring languages. *Boli*, 130–162. | [PDF](https://journal.sindhila.org/index.php/boli-journal/article/download/42/34/82) | wanted; 207 basic meanings, in Sindhi letters without the short vowels. The author's article of 2008 on Dhatki, with a few dozen words, is [typed text](https://library.sindhila.org/book/32/read/1086) |
 | 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |

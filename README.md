@@ -1866,6 +1866,22 @@ words of the Jats of the coast (`jatki_sindh`). Their speech is the closest to K
 the example sentences are in for that reason. The words were typed from page images, without the explanations; the files
 are like those of Junejo's dictionary of Lari. See the [review](source_checklists/20270101-thalho-lari-review.md).
 
+### Two books on northern Sindhi (2 January 2027)
+
+Two books of the Sindhi Language Authority, written in Sindhi, set the speech of the north against the standard:
+
+| Package | Source | Rows |
+|---|---|---:|
+| `prem_utradi_1995` | Prem 1995, *Utrādī Bolī*, on the north from Khairpur to Jacobabad | 616 |
+| `memon_shikarpur_1993` | Memon Abdul Majid Sindhi 1993, *Śikārpur jī Bolī*, on the town of Shikarpur | 409 |
+
+Each has a glossary and tables of pronouns, verb forms and sounds. They also name words of Lar, Kachchhi, Siraiki,
+Balochi and Brahui, which are in under those languages. The north says *puṭr* 'son' and *ḍrāhaṇ* 'to demolish' where
+standard Sindhi has lost the *r*, and *vīndum* 'I shall go' with *-m* for *-s*. 553 rows are inherited and 187 are loans.
+Both books were typed from page images; some 80 words stand in both glossaries, so each helped to read the other. Their
+importers and those of the four older books typed in the same way share `sindh_batch_2026/typed_book.py`. See the
+[review](source_checklists/20270102-northern-sindhi-books.md).
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on
