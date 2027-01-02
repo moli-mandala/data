@@ -14,7 +14,7 @@ source supplies no immutable record key, a simultaneous source-text edit and row
 manual registry reconciliation; the script refuses ambiguous matches rather than silently moving
 an ID to another form.
 
-Run after ``unify_cldf.py`` and before ``concepts.py`` / ``align.py``.
+Run after ``unify_cldf.py`` and before ``concepts.py``.
 """
 
 from __future__ import annotations
@@ -61,7 +61,6 @@ GRAPH_FILE_COLUMNS = {
     # These are normally regenerated later in the pipeline. Rewriting them too keeps a checkout
     # internally consistent immediately after the one-time ID migration.
     "form_concepts.csv": ("Form_ID",),
-    "alignments.csv": ("Form_ID", "Origin_ID"),
 }
 
 REGISTRY_FIELDS = [

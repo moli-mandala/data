@@ -113,10 +113,9 @@ def verify():
     assert source_variants == 46
     assert actual_edges - reviewed == expected_edges, "Variant or ancestry graph mismatch"
     concepts = Counter(r["Form_ID"] for r in rows("cldf/form_concepts.csv") if r["Form_ID"] in ids)
-    alignments = Counter(r["Form_ID"] for r in rows("cldf/alignments.csv") if r["Form_ID"] in ids)
     paths = inputs + ["cldf/" + p for p in ["forms.csv", "edges.csv", "form-source-keys.csv",
         "form-id-aliases.csv", "references.csv", "languages.csv", "dialects.csv",
-        "form_concepts.csv", "concepts.csv", "alignments.csv", "sources.bib"]]
+        "form_concepts.csv", "concepts.csv", "sources.bib"]]
     paths += ["data/form-identities.csv", "errors.txt", "verify_manual_surveys.py",
               str(ADAPTER_PATH.relative_to(ROOT))]
     paths += [f"conversion/{p}.txt" for p in ("sil-ho", "sil-bhumij", "sil-dhurwa-2021")]
@@ -127,7 +126,6 @@ def verify():
             "installed_rows": len(keys), "compiled_nodes": len(keys),
             "statuses": dict(Counter(compiled[key_ids[k]]["Status"] for k in keys)),
             "nodes_with_concepts": sum(key_ids[k] in concepts for k in keys),
-            "nodes_with_alignments": sum(key_ids[k] in alignments for k in keys),
             "representative": {"entry_key": min(keys), "form_id": key_ids[min(keys)]},
         } for name, keys in source_keys.items()},
         "variant_edges": source_variants, "second_answers": len(later & registered), "reviewed_edges": len(edges) - len(expected_edges),
