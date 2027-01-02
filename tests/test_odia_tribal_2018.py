@@ -192,7 +192,7 @@ def test_sentences_belong_to_an_entry():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 21460
+    assert len(links()) == len(SIDECAR) == 21461
     kinds, uncertain = Counter(), Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
@@ -220,7 +220,7 @@ def test_links_have_the_right_kind():
         # Words of the article on vēlā 'time, sun'. The build makes them loans of the word behind it.
         ("Dravidian", "reflex", "dbia"): 4, ("Dravidian", "borrowed", "dbia"): 8,
         ("Dravidian", "borrowed", "CDIAL"): 2911, ("Dravidian", "borrowed", "word"): 724,
-        ("Munda", "reflex", "Munda set"): 2616, ("Munda", "borrowed", "CDIAL"): 3854, ("Munda", "borrowed", "dedr"): 12,
+        ("Munda", "reflex", "Munda set"): 2616, ("Munda", "borrowed", "CDIAL"): 3855, ("Munda", "borrowed", "dedr"): 12,
         ("Munda", "borrowed", "dbia"): 4, ("Munda", "borrowed", "word"): 1692}
     assert uncertain == {"Indo-Aryan": 42, "Dravidian": 96, "Munda": 218}
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
@@ -228,7 +228,7 @@ def test_links_have_the_right_kind():
 
 def test_links_of_munda_words_name_the_version_of_claude():
     munda = [link for link in EVERY_LINK if BY_KEY[key_of()[link["Form_ID"]]][0] in MUNDA]
-    assert len(munda) == 8178 and all(re.search(r";claude-opus-5-6$", link["Source"]) for link in munda)
+    assert len(munda) == 8179 and all(re.search(r";claude-opus-5-6$", link["Source"]) for link in munda)
 
 
 def test_source_words_are_used_and_cite_a_page():
@@ -292,7 +292,7 @@ def test_the_readme_has_the_present_numbers():
         line = next(line for line in readme.splitlines() if f"| `{volume}` |" in line)
         numbers = [f"{value:,}" if value else "" for value in (entries, rows[volume], linked[volume])]
         assert f"in.gov.tribals.{number})" in line and [cell.strip() for cell in line.split("|")[5:8]] == numbers
-    assert "**42,418** | **42,484** | **21,460**" in readme
+    assert "**42,418** | **42,484** | **21,461**" in readme
 
 
 def test_the_sample_was_compared_with_the_pages():

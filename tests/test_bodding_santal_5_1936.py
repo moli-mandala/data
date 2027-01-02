@@ -10,12 +10,16 @@ from collections import Counter
 from functools import cache
 from pathlib import Path
 
+import compiled
+from assign_form_ids import fingerprint, mint_id
+from etymology_assignments import VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/bodding_santal_5_1936"
 STEM = "20270102-bodding-santal-5"
 BOOK = "bodding1936santali:"
 CAMPBELL = "campbell1899santali:"
-ETYMON, FORM, GLOSS, NOTES, SOURCE, ETYMOLOGY, VARIANT, PARTS, TAGS = 1, 2, 3, 6, 7, 9, 11, 13, 14
+ETYMON, FORM, GLOSS, NOTES, SOURCE, ETYMOLOGY, VARIANT, PARTS, TAGS, LINK_SOURCE = 1, 2, 3, 6, 7, 9, 11, 13, 14, 15
 
 
 @cache
@@ -38,6 +42,21 @@ def campbell():
 def records():
     with (PACKAGE / "records.csv").open(encoding="utf-8", newline="") as stream:
         return {row["Record"]: row for row in csv.DictReader(stream)}
+
+
+@cache
+def links():
+    """Key of a word -> its lines in the link file. The ID of a new word follows from its Entry_Key and its place in the file."""
+    key_of = {mint_id(fingerprint({}, BOOK + key), f"{STEM}-{i}", set()): key for i, key in enumerate(words())}
+    found = {}
+    with (ROOT / f"data/other/forms/etymologies/{STEM}.csv").open(encoding="utf-8", newline="") as stream:
+        for link in csv.DictReader(stream):
+            found.setdefault(key_of[link["Form_ID"]], []).append(link)
+    return found
+
+
+def page(key):
+    return re.search(r"\[(p\. \d+)", words()[key][SOURCE])[1]
 
 
 def parts(key):
@@ -123,3 +142,64 @@ def test_rau_cites_two_words_of_this_volume():
     linked = {key: row[ETYMON] for key, row in words().items() if row[ETYMON]}
     assert linked == {"098-07": "m94", "461-19": "m62"}
     assert [words()[key][FORM] for key in linked] == ["roco", "tiṅgi"]
+
+
+def test_parts_that_bodding_does_not_name_cite_the_version_of_claude():
+    assert {len(row) for row in words().values()} == {16}
+    found = {key for key, row in words().items() if row[LINK_SOURCE]}
+    assert len(found) == 243
+    for key in found:
+        assert words()[key][PARTS] and words()[key][LINK_SOURCE] == f"BSDV5[{page(key)}];claude-opus-5-6"
+    assert {key.split(":")[0] for key in found} == {key for key, record in records().items() if record["Unnamed_Parts"]}
+
+
+def test_origins_say_on_what_they_rest():
+    first = {key: lines[0] for key, lines in links().items()}
+    assert Counter((link["Kind"], link["Status"]) for link in first.values()) == {
+        ("borrowed", "accepted"): 1603, ("borrowed", "uncertain"): 234,
+        ("reflex", "accepted"): 317, ("reflex", "uncertain"): 14}
+    # A linked word has no other parent; its variants and the phrases that are made of it follow it.
+    assert not [key for key in first if any(words()[key][i] for i in (1, 8, 11, 12, 13))]
+    # suṅgạ 'sting, awn' may be Munda, but Bodding names Bengali shuṅga.
+    second = {key: [(link["Rank"], link["Etymon_ID"], link["Kind"]) for link in lines[1:]] for key, lines in links().items() if lines[1:]}
+    assert second == {"381-09": [("2", "12509", "borrowed")]}
+
+    for key, link in first.items():
+        note, source = link["Notes"], link["Source"]
+        # What Bodding says is cited from the page of the word, and only where he says something.
+        assert words()[key][ETYMOLOGY] or not note.startswith("Bodding "), key
+        assert source.startswith(f"BSDV5[{page(key)}]") or "BSDV5" not in source, key
+        assert re.findall(r"CDIAL\[([^\]]+)\]", source) in ([], [link["Etymon_ID"]]), key
+        assert ("not certain" in note) == (link["Status"] == "uncertain"), key
+    # Without the version of Claude stand the words that Stampe, Munda or Pinnow cite, and those whose source word
+    # Bodding names himself.
+    himself = Counter(re.match(r"munda_etyma_1985: |Bodding names |Bodding says that it is English; ", link["Notes"])[0]
+                      for link in first.values() if not VERSION.search(link["Source"]))
+    assert himself == {"munda_etyma_1985: ": 177, "Bodding names ": 215, "Bodding says that it is English; ": 36}
+
+
+def test_examples_of_origins():
+    first = {key: lines[0] for key, lines in links().items()}
+    # 'thread' < sū́tra, 'contract work' < *ṭʰīkka, 'witness' < sākṣin
+    assert [(words()[key][FORM], first[key]["Etymon_ID"]) for key in ("392-03", "622-09", "224-06")] == [
+        ("sutạm", "13561"), ("ṭhikạ", "5503"), ("sạkhi", "13321")]
+    assert first["101-10"]["Notes"] == "Bodding names Persian and Hindi rozgār; rojgar < rozgār"
+    assert first["316-04"]["Notes"] == "Bodding compares Arabic and Hindi ṣalāh; not certain; sola < śalā́kā"
+    # 'six' and 'leaf' are Munda words.
+    assert [(words()[key][FORM], first[key]["Kind"]) for key in ("505-09", "164-09")] == [("turui", "reflex"), ("sakam", "reflex")]
+    # Two birds are named after their call and have no origin.
+    assert [words()[key][FORM] for key in ("366-08", "483-13")] == ["sugi cẹ̃ṛẹ̃", "toyo họḍgọr potam"]
+    assert not {"366-08", "483-13"} & set(first)
+
+
+def test_english_source_words_that_jambu_lacked():
+    donors = plain("data/other/params/20270102-bodding-loan-donors.csv")
+    assert [row[2] for row in donors] == ["rabbit", "roller", "settlement", "sheet", "Siam", "Sicily", "sleeper", "souchong",
+                                          "Sunday", "supervisor", "Sweden"]
+    for name, language, _, _, source in donors:
+        number, headword = re.fullmatch(r"BSDV5\[p\. (\d+), s\.v\. (.+)\]", source).groups()
+        loans = [links()[key][0] for key, row in words().items()
+                 if row[FORM] == headword and page(key) == f"p. {number}" and key in links()]
+        # A rebuild of the tables puts the permanent ID in the place of the name.
+        assert language == "Eng" and {compiled.form_ids().get(name, name)} & {
+            compiled.form_ids().get(link["Etymon_ID"], link["Etymon_ID"]) for link in loans}, name

@@ -9,7 +9,7 @@ not give itself. Details are in the
 | Source | Twenty Odia dictionaries of tribal languages, Special Development Councils and Planning and Convergence Department, Government of Odisha, Bhubaneswar 2018 and 2019; the PDFs at archive.org, `in.gov.tribals.74050` to `74076`, downloaded on 2026-12-31 |
 | Permission | CC BY 4.0, as [Creative Commons reported](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/) on 2019-11-12. The pages at archive.org name no licence |
 | Citation keys | one for each volume: `hikaka2018kuvi`, `naik2018kui`, `madkami2018koya`, `tappo2018kisan`, `juanga2018juang`, `naik2018khadia`, `muduli2018didayi`, `bandia2018ho`, `gond2018gondi`, `majhi2018bonda`, `bariha2018binjhal`, `naik2018bhuyan`, `jagat2018bhunjia`, `sardar2018bhumij`, `muduli2018gadaba`, `gamango2018saora`, `panda2019desia`, `oram2018sadri`, `kispatta2018oraon`, `munda2018munda` |
-| Installed | `data/other/forms/20261231-odia-tribal.csv` (42,484 rows) and `.yaml`, `append_order` 180; its etymology sidecar (21,460 links) and 160 source words in `data/other/params/20261231-odia-tribal-loan-donors.csv` |
+| Installed | `data/other/forms/20261231-odia-tribal.csv` (42,484 rows) and `.yaml`, `append_order` 180; its etymology sidecar (21,461 links) and 160 source words in `data/other/params/20261231-odia-tribal-loan-donors.csv` |
 | Package | `data/other/forms/raw_data/odia_tribal_2018/` |
 | Profiles | `conversion/odia-tribal.txt`, `conversion/odia-tribal-sounds.txt` |
 | Tests | `tests/test_odia_tribal_2018.py`, with additions to `tests/test_sound_profiles.py` |
@@ -37,11 +37,11 @@ The volumes and their counts are in the package README. The audit has every entr
 | inherited, a Prakrit word that Turner lacks | 3 | | |
 | inherited, an entry of DEDR | | 3,209 | |
 | inherited, a Munda set | | | 2,616 |
-| borrowed, an entry of Turner | 1,089 | 2,911 | 3,854 |
+| borrowed, an entry of Turner | 1,089 | 2,911 | 3,855 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 | |
 | borrowed, an entry of DEDR | 42 | 3 | |
 | borrowed, a source word that Turner lacks | 863 | 736 | 1,708 |
-| **with an origin** | **6,414** | **6,868** | **8,178** |
+| **with an origin** | **6,414** | **6,868** | **8,179** |
 | of these uncertain | 42 | 96 | 218 |
 
 The links of the nine Munda volumes came on 2 January 2027, in one piece of work with those of the ten Munda

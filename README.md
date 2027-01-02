@@ -246,9 +246,10 @@ through Persian, Arabic, Balochi or English, or are compounds.
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
 entries in `data/other/params/20261231-munda-loan-donors.csv`, and for the books of Bhaduri (Mundari),
-Burrows (Ho), Ramamurti (Sora) and Tickell (Ho) in `20261231-bhaduri-loan-donors.csv`,
-`20261231-burrows-loan-donors.csv`, `20270101-ramamurti-loan-donors.csv` and `20270101-tickell-loan-donors.csv`
-beside it, unless Jambu had them already. Telugu loans in Sora lead to the Telugu word.
+Burrows (Ho), Ramamurti (Sora), Tickell (Ho) and Bodding (Santali) in `20261231-bhaduri-loan-donors.csv`,
+`20261231-burrows-loan-donors.csv`, `20270101-ramamurti-loan-donors.csv`, `20270101-tickell-loan-donors.csv`
+and `20270102-bodding-loan-donors.csv` beside it, unless Jambu had them already. Telugu loans in Sora lead to
+the Telugu word.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -1583,11 +1584,18 @@ linked as borrowed, 353 of them to a word of Turner's and 133 to a Telugu word.
 
 Tickell's *Vocabulary of the Ho language* of 1840 (`tickell_ho_1840`) is the fifth and the oldest: 1,119 rows from
 1,140 entries, in an English spelling that `conversion/tickell-ho.txt` turns into Jambu's. 373 of its words stand
-under a Munda etymon, and 117 are linked as borrowed, 107 of them to a word of Turner's.
+under a Munda etymon, and 118 are linked as borrowed, 108 of them to a word of Turner's.
+
+The last volume of Bodding's *Santal Dictionary* of 1936 (`bodding_santal_5_1936`) is the sixth: 8,359 Santali rows from
+the 8,036 entries of R to Y on its 701 pages, read by OCR like Campbell's. The other four volumes are not open online.
+Bodding names a source word for 1,230 of them, more than the other five books together. 1,837 words are linked as
+borrowed, 1,302 of them to a word of Turner's, and 331 stand under a Munda etymon. Where Bodding names the source word
+himself, the link cites him.
+712 words of Campbell's that had no origin took over that of the same word in Bodding's book.
 
 Apart from these loans, a word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 354 records are the very
-words that Rau 2019 cites from Peterson, the archive, Campbell, Bhaduri and Ramamurti; they replace the
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 356 records are the very
+words that Rau 2019 cites from Peterson, the archive, Campbell, Bhaduri, Ramamurti and Bodding; they replace the
 excerpts that `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 

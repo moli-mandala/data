@@ -30,8 +30,8 @@ language, and mostly an example sentence in both.
 | [74073](https://archive.org/details/in.gov.tribals.74073) | `panda2019desia` | Desia | Adivasi Oriya | 2,878 | 2,662 | 1,497 |
 | [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,209 |
 | [74075](https://archive.org/details/in.gov.tribals.74075) | `kispatta2018oraon` | Oraon | Kurukh | 1,746 | 1,712 | 1,128 |
-| [74076](https://archive.org/details/in.gov.tribals.74076) | `munda2018munda` | Munda | Mundari | 1,729 | 1,704 | 893 |
-| | | | **18 languages** | **42,418** | **42,484** | **21,460** |
+| [74076](https://archive.org/details/in.gov.tribals.74076) | `munda2018munda` | Munda | Mundari | 1,729 | 1,704 | 894 |
+| | | | **18 languages** | **42,418** | **42,484** | **21,461** |
 
 "Gadaba" is Gutob in this book, not the Dravidian language of that name. Kisan is the Kurukh of the Kisan, Bhumij and
 Munda are Mundari. Bhunjia had no words in Jambu before. Compilers, councils and dates are in `cldf/sources.bib`.
@@ -158,7 +158,7 @@ Koya and Sadri had no point on the map and get that of their dialect, marked as 
 
 ## Links
 
-The books say nothing about origins. The 21,460 links are Jambu's own and stand in
+The books say nothing about origins. The 21,461 links are Jambu's own and stand in
 `data/other/forms/etymologies/20261231-odia-tribal.csv`; each note names the words that were compared. Those of the nine Munda
 volumes were added on 2 January 2027, together with those of the Munda
 [language courses](../odia_tribal_courses_2018/README.md). Their `Source` names the work that supports the link and then the
@@ -172,11 +172,11 @@ Dravidian word lists have notes of another kind and are not counted here.
 | inherited, a Prakrit word that Turner lacks | 3 | | |
 | inherited, an entry of DEDR | | 3,209 | |
 | inherited, a Munda set | | | 2,616 |
-| borrowed, an entry of Turner | 1,089 | 2,911 | 3,854 |
+| borrowed, an entry of Turner | 1,089 | 2,911 | 3,855 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 | |
 | borrowed, an entry of DEDR | 42 | 3 | |
 | borrowed, a source word that Turner lacks | 863 | 736 | 1,708 |
-| **with an origin** | **6,414** | **6,868** | **8,178** |
+| **with an origin** | **6,414** | **6,868** | **8,179** |
 | of these uncertain | 42 | 96 | 218 |
 
 - **How they were found.** The words were compared by sound and meaning with the words of Turner and DEDR, with Praharaj's Odia

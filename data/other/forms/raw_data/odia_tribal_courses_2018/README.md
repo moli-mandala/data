@@ -16,14 +16,14 @@ read by machine, are in.
 | [74101](https://archive.org/details/in.gov.tribals.74101) | `murmu2018santalicourse` | Santali | Santali | 367 | 419 | 234 |
 | [74102](https://archive.org/details/in.gov.tribals.74102) | `oram2018sadricourse` | Sadri | Sadri | 364 | 381 | 286 |
 | [74103](https://archive.org/details/in.gov.tribals.74103) | `oram2018oraoncourse` | Oraon | Kurukh | 364 | 412 | 284 |
-| [74104](https://archive.org/details/in.gov.tribals.74104) | `munda2018mundacourse` | Munda | Mundari | 363 | 438 | 224 |
+| [74104](https://archive.org/details/in.gov.tribals.74104) | `munda2018mundacourse` | Munda | Mundari | 363 | 438 | 225 |
 | [74105](https://archive.org/details/in.gov.tribals.74105) | `wadaka2018kuvicourse` | Kuvi | Kuvi | 361 | 479 | 308 |
 | [74106](https://archive.org/details/in.gov.tribals.74106) | `digal2018kuicourse` | Kui | Kui | 362 | 466 | 273 |
 | [74107](https://archive.org/details/in.gov.tribals.74107) | `madakami2018koyacourse` | Koya | Koya | 364 | 429 | 244 |
 | [74109](https://archive.org/details/in.gov.tribals.74109) | `tappo2018kisancourse` | Kisan | Kurukh | 364 | 382 | 255 |
 | [74110](https://archive.org/details/in.gov.tribals.74110) | `naik2018khadiacourse` | Khadia | Kharia | 364 | 404 | 220 |
 | [74111](https://archive.org/details/in.gov.tribals.74111) | `juanga2018juangcourse` | Juang | Juang | 364 | 425 | 214 |
-| [74112](https://archive.org/details/in.gov.tribals.74112) | `bandia2018hocourse` | Ho | Ho | 367 | 404 | 204 |
+| [74112](https://archive.org/details/in.gov.tribals.74112) | `bandia2018hocourse` | Ho | Ho | 367 | 404 | 205 |
 | [74113](https://archive.org/details/in.gov.tribals.74113) | `gond2018gondicourse` | Gondi | Gondi | 364 | 431 | 273 |
 | [74114](https://archive.org/details/in.gov.tribals.74114) | `muduli2018gadabacourse` | Gadaba | Gutob | 363 | 391 | 191 |
 | [74115](https://archive.org/details/in.gov.tribals.74115) | `muduli2018didayicourse` | Didayi | Gtaʔ | 364 | 431 | 143 |
@@ -32,7 +32,7 @@ read by machine, are in.
 | [74118](https://archive.org/details/in.gov.tribals.74118) | `sardar2018bhumijcourse` | Bhumija | Mundari | 366 | 393 | 223 |
 | [74120](https://archive.org/details/in.gov.tribals.74120) | `bariha2018binjhalcourse` | Binjhal | Binjhwari | 364 | 378 | 255 |
 | [74121](https://archive.org/details/in.gov.tribals.74121) | `naik2018bhuyancourse` | Bhuiyan | Odia | 364 | 405 | 273 |
-| | | | **19 languages** | **7,643** | **8,929** | **4,996** |
+| | | | **19 languages** | **7,643** | **8,929** | **4,998** |
 
 "Gadaba" is Gutob here, not the Dravidian language of that name, and "Didayi" is Gtaʔ. Kisan and Oraon are Kurukh, Bhumija and Munda
 are Mundari, and Bhuiyan is an Odia dialect. Compilers, councils and dates are in `cldf/sources.bib`.
@@ -112,7 +112,7 @@ The prefaces name the same areas as those of the dictionaries, so the courses sh
 
 ## Links
 
-The books say nothing about origins. The 4,996 links are Jambu's own and stand in
+The books say nothing about origins. The 4,998 links are Jambu's own and stand in
 `data/other/forms/etymologies/20270101-odia-tribal-courses.csv`; each note names the words that were compared, and the source of a link
 names the work that supports it (an entry of Turner or DEDR, a Munda set, the dictionary that has the source word) and then the version
 of Claude that made it, `claude-opus-5-6`. Those of the ten books of Munda languages were added on 2 January 2027.
@@ -123,10 +123,10 @@ of Claude that made it, `claude-opus-5-6`. Those of the ten books of Munda langu
 | inherited, an entry of Turner (CDIAL) | 1,207 | | |
 | inherited, an entry of DEDR, or its and DBIA's sets for 'axe' and 'sun' | | 1,065 | |
 | inherited, a Munda set | | | 1,060 |
-| borrowed, an entry of Turner | 121 | 545 | 773 |
+| borrowed, an entry of Turner | 121 | 545 | 775 |
 | borrowed, an entry of DEDR | 15 | 1 | |
 | borrowed, a source word that Turner lacks | 22 | 26 | 161 |
-| **with an origin** | **1,365** | **1,637** | **1,994** |
+| **with an origin** | **1,365** | **1,637** | **1,996** |
 | of these uncertain | 8 | 7 | 61 |
 
 They were found and judged as in the dictionaries: a link needs both sound and meaning, an inflected word leads to the entry of its

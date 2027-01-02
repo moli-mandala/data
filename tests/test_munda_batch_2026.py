@@ -171,7 +171,7 @@ def test_rows_use_registered_languages_dialects_tags_and_references(stem):
     keys = {row[10] for row in installed}
     neighbours = {row[10] for row in rows(NEIGHBOUR[stem])} if stem in NEIGHBOUR else set()
     assert len(keys) == len(installed)
-    assert {len(row) for row in installed} == {15}
+    assert {len(row) for row in installed} == {16 if stem == "20270102-bodding-santal-5" else 15}  # with Link_Source
     assert {row[7].split("[")[0] for row in installed} == declared
     assert all(re.search(rf"^@\w+\{{{re.escape(key)},$", bibliography, re.M) for key in declared)
     for row in installed:

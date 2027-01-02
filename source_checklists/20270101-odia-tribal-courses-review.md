@@ -9,7 +9,7 @@ not give itself. Details are in the
 | Source | *Sarala (Tribhasi) Bhasha Sikshyana Pustika*, twenty-one courses in tribal languages for field staff and teachers, Special Development Councils and Planning and Convergence Department, Government of Odisha, Bhubaneswar, November 2018; the PDFs at archive.org, `in.gov.tribals.74099` to `74121` without 74108 and 74119, downloaded on 2027-01-01 |
 | Permission | CC BY 4.0, as [Global Voices reported](https://globalvoices.org/2019/10/19/the-indian-state-of-odisha-publishes-online-dictionaries-in-21-indigenous-languages/) on 2019-10-19 for the "bi-lingual dictionaries and trilingual proficiency modules". The pages at archive.org name no licence |
 | Citation keys | one for each course: `amanatya2018bhatricourse`, `gamango2018saoracourse`, `murmu2018santalicourse`, `oram2018sadricourse`, `oram2018oraoncourse`, `munda2018mundacourse`, `wadaka2018kuvicourse`, `digal2018kuicourse`, `madakami2018koyacourse`, `tappo2018kisancourse`, `naik2018khadiacourse`, `juanga2018juangcourse`, `bandia2018hocourse`, `gond2018gondicourse`, `muduli2018gadabacourse`, `muduli2018didayicourse`, `kirsani2018bondacourse`, `jagat2018bhunjiacourse`, `sardar2018bhumijcourse`, `bariha2018binjhalcourse`, `naik2018bhuyancourse` |
-| Installed | `data/other/forms/20270101-odia-tribal-courses.csv` (8,929 rows) and `.yaml`, `append_order` 230; its etymology sidecar (4,996 links) |
+| Installed | `data/other/forms/20270101-odia-tribal-courses.csv` (8,929 rows) and `.yaml`, `append_order` 230; its etymology sidecar (4,998 links) |
 | Package | `data/other/forms/raw_data/odia_tribal_courses_2018/` |
 | Profiles | `conversion/olchiki-santali.txt` (new), `conversion/odia-tribal.txt`, `conversion/odia-tribal-sounds.txt` |
 | Tests | `tests/test_odia_tribal_courses_2018.py`, with additions to `tests/test_sound_profiles.py` |
@@ -28,10 +28,10 @@ rows. The number of the item is part of each `Entry_Key` and the same in all cou
 | inherited, an entry of Turner (CDIAL) | 1,207 | | |
 | inherited, an entry of DEDR, or its and DBIA's sets for 'axe' and 'sun' | | 1,065 | |
 | inherited, a Munda set | | | 1,060 |
-| borrowed, an entry of Turner | 121 | 545 | 773 |
+| borrowed, an entry of Turner | 121 | 545 | 775 |
 | borrowed, an entry of DEDR | 15 | 1 | |
 | borrowed, a source word that Turner lacks | 22 | 26 | 161 |
-| **with an origin** | **1,365** | **1,637** | **1,994** |
+| **with an origin** | **1,365** | **1,637** | **1,996** |
 | of these uncertain | 8 | 7 | 61 |
 
 The links of the ten courses in Munda languages came on 2 January 2027, in one piece of work with those of the nine Munda

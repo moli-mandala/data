@@ -52,9 +52,9 @@ def origins(word, seen=()):
 
 
 def test_each_word_has_one_decision_and_the_link_it_names():
-    assert len(words()) == len({row["Form_ID"] for row in words()}) == 2151
+    assert len(words()) == len({row["Form_ID"] for row in words()}) == 2151 + 854
     assert Counter(re.sub(r":.*", "", row["Decision"]) for row in words()) == {
-        "taken over": 1586, "left out": 516, "linked by hand": 38, "corrected": 11}
+        "taken over": 1586 + 712, "left out": 516 + 142, "linked by hand": 38, "corrected": 11}
     for row in words():
         if row["Decision"].startswith("left out"):
             assert row["Decision"].startswith("left out: ") and not row["Origin"]
@@ -63,7 +63,7 @@ def test_each_word_has_one_decision_and_the_link_it_names():
         kind, named = row["Origin"].split(": ", 1)
         assert link["Kind"] == kind and f", {link['Source'].split(';')[0]}" in named
         # Claude compared the two words, but the parentheses are Rau's own
-        assert link["Source"].endswith(";claude-opus-5-6") or link["Notes"] == "Rau puts the word in parentheses"
+        assert link["Source"].split(";")[-1] == "claude-opus-5-6" or link["Notes"] == "Rau puts the word in parentheses"
         assert named.endswith(" (uncertain)") == (link["Status"] == "uncertain")
 
 
@@ -77,7 +77,7 @@ def test_the_other_dictionary_has_the_origin_that_was_taken_over():
                 waiting += 1
             else:
                 assert origins(row["Form_ID"]) == theirs, row
-    assert waiting <= 6
+    assert waiting <= 7
 
 
 def test_notes_of_loans_name_the_word_and_its_source_word():
@@ -87,6 +87,26 @@ def test_notes_of_loans_name_the_word_and_its_source_word():
             link, = first_links()[row["Form_ID"]]
             word, source = named.search(link["Notes"]).groups()
             assert word and row["Origin"].startswith(f"borrowed: {source}, "), (row, link["Notes"])
+
+
+def test_campbells_words_have_the_origin_of_boddings():
+    """Campbell's Santali dictionary (1899) and the last volume of Bodding's (1936) were compared after the other lists."""
+    pairs = [row for row in words() if (row["Source"], row["Other_Source"]) == ("CSED", "BSDV5")]
+    assert pairs == words()[2151:] and len(pairs) == 854
+    links = {row["Form_ID"]: first_links()[row["Form_ID"]] for row in pairs}
+    assert Counter(len(found) for found in links.values()) == {1: 712, 0: 142}
+    assert Counter((link["Kind"], link["Status"]) for found in links.values() for link in found) == {
+        ("borrowed", "accepted"): 515, ("borrowed", "uncertain"): 136, ("reflex", "accepted"): 49, ("reflex", "uncertain"): 12}
+    for row in pairs:
+        for link in links[row["Form_ID"]]:
+            if row["Word"] == "roco":  # Rau cites Bodding's word, so its link stands in the source file
+                assert row["Origin"] == "reflex: *roˀc, rau"
+                continue
+            theirs, = first_links()[row["Other_ID"]]
+            assert [link[name] for name in ("Etymon_ID", "Kind")] == [theirs[name] for name in ("Etymon_ID", "Kind")]
+            assert link["Notes"].startswith("The source gives no origin; Bodding's Santal dictionary has the same word with this origin; ")
+            # An origin that is not certain for Bodding's word is not certain for Campbell's either.
+            assert theirs["Status"] == "accepted" or link["Status"] == "uncertain"
 
 
 def test_across_may_be_a_loan_or_a_munda_word():

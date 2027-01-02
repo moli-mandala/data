@@ -28,6 +28,7 @@ The text layer of the scan has good English but no accents in the Santali words.
 | *Meaning_From* | the entry to which he refers for the meaning: “the same as *rabać ribić*”. `campbell1899santali:…` is a word of Campbell's dictionary, which stands in for the four volumes that are missing |
 | *Variant_Of* | the word of which this is another form |
 | *Parents* | the words of which a phrase, a compound or a doubled word is made, or from which it is formed |
+| *Unnamed_Parts* | those of them that Bodding does not name. Claude Opus 5.6 found them by spelling and meaning |
 | *Tags* | the grammar in Jambu's tags |
 | *Note* | remarks on use, pronunciation and related words, in few words |
 | *Origin* | Bodding's remarks on the origin, in few words, with his abbreviations written out |
@@ -43,9 +44,27 @@ The text layer of the scan has good English but no accents in the Santali words.
 8,359 rows of Santali.
 
 - **Variants.** 2,055 rows are other forms of another row: 344 stand in the same entry, and for 1,711 entries Bodding says that the word is the same.
-- **Phrases, compounds and formed words.** 1,285 rows name the words that they are made of. 413 of those are words of Campbell's dictionary. These rows have no origin of their own.
+- **Phrases, compounds and formed words.** 1,285 rows name the words that they are made of. 395 of them have a word of Campbell's dictionary among these. In 243 rows Bodding does not name one of the words, and their `Link_Source` says that Claude found it. These rows have no origin of their own.
 - **Repeated words.** Three phrases are explained under each of their words in the same way, so they are one row.
 - **Etyma.** Rau 2019 cites two words of this volume for his Proto-Munda etyma, *roco* ‘to pinch off’ and *tiṅgi* ‘to put fuel on the fire’. They carry that link (`../munda_batch_2026/links.tsv`), and the excerpts that `data/munda/forms.csv` had for them are gone.
+
+## Origins
+
+Bodding says something on the origin of 1,932 words, and for 1,230 of these he names a source word in another language. 2,168 words have a link of their own in `../../etymologies/20270102-bodding-santal-5.csv`, and 753 other forms and 787 phrases follow one of them.
+
+| Words | The link leads to |
+|---:|---|
+| 331 | a Munda etymon of Stampe, Pinnow, Munda 1968 or Rau |
+| 1,302 | 663 entries of Turner's *Comparative Dictionary of the Indo-Aryan Languages*, or sections of one |
+| 485 | a source word that Turner does not have: 322 in Hindi, most of them of Persian or Arabic origin, 75 in Bengali, 36 in Odia, and others |
+| 47 | an English word. Eleven that Jambu did not have are in `../../../params/20270102-bodding-loan-donors.csv` |
+| 3 | one of Jambu's own cognate sets |
+
+- **Bodding's own word comes first.** Where he names a source word, the link leads to it, or to the entry of Turner that has it. The note says whether he names the word or only compares it. In two cases another entry fits better, and the note says so.
+- **Equal words have one origin.** The same word in Jambu's other lists of Santali, Mundari and Ho leads to the same entry. 712 words of Campbell's dictionary that had no origin got that of Bodding's word (`../shared_origins_2027`).
+- **The source of a link** is the page of this book where Bodding names the source word himself, and the cognate set where that cites the word. Where Claude looked the word up in Turner or another dictionary, that work and `claude-opus-5-6` stand there too.
+- **Uncertain** are 234 loans and 14 Munda words. For *suṅgạ* ‘sting, awn’ Bodding names Bengali *shuṅga*, while Munda 1968 has it as Proto-Kherwarian, so it has both origins.
+- **Without an origin** are 2,849 words. Many imitate a sound or a manner of moving, and some are named after a call, such as the birds *sugi cẹ̃ṛẹ̃* and *toyo họḍgọr potam*. Others look borrowed, but no source word was found.
 
 ## The text
 

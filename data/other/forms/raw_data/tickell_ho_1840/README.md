@@ -44,11 +44,11 @@ Tickell wrote what he heard in the English way. `conversion/tickell-ho.txt` turn
 
 ## Loans
 
-117 words are linked as borrowed, ten of them as uncertain. Tickell marks eleven words as Oriya (“Ooria”), and all of these have a source word, though not always an Oriya one: for *soka* ‘diviner’ it is Bihari *sokʰā* ‘wizard’. The other links are Jambu's own.
+118 words are linked as borrowed, ten of them as uncertain. Tickell marks eleven words as Oriya (“Ooria”), and all of these have a source word, though not always an Oriya one: for *soka* ‘diviner’ it is Bihari *sokʰā* ‘wizard’. The other links are Jambu's own.
 
 | Words | The link leads to |
 |---:|---|
-| 107 | 100 entries of Turner's *Comparative Dictionary of the Indo-Aryan Languages* |
+| 108 | 101 entries of Turner's *Comparative Dictionary of the Indo-Aryan Languages* |
 | 3 | 3 words of Praharaj's Odia dictionary that Turner does not have, such as *toṭā* ‘grove’ |
 | 2 | 2 source words that Jambu did not have, in `../../../params/20270101-tickell-loan-donors.csv`, with the page in Platts's Urdu dictionary |
 | 5 | other words that Jambu had already without an entry in Turner, such as Oriya *gauḍa* ‘cowherd’ for *gow* |
