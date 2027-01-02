@@ -120,10 +120,12 @@ loans.
   step no longer makes the link.
 - `errors.txt` is empty.
 - The whole test suite on the tables of the second build: 7,471 tests passed, 30 were skipped and 4 failed, none because of this
-  dictionary. Three fail on `main` too and are mended in open pull requests: `test_enriched_kalasha_cldf_graph_is_resolved` in
+  dictionary. Three fail after a rebuild of `main` too and are mended in open pull requests: `test_enriched_kalasha_cldf_graph_is_resolved` in
   #146, `test_compiled_alternates_keep_the_cell_identity` and `test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings`
   in #151. The fourth, `test_every_file_outside_git_lfs_is_far_below_the_limit_of_github`, finds the rebuilt `cldf/edges.csv` above
   its limit of 90 MB, which it is without this dictionary too. #154 keeps that table in pieces.
+- `main` at ac9e4c57 (#148 and #150) was merged after these builds. The 199 tests on sources, dialects, sound profiles, loans
+  between families and checklists pass with it.
 
 ## Gates not run
 
