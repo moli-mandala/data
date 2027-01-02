@@ -755,7 +755,7 @@ WORDS = """
 108/11            ūṅṭ          reflex 2387
 88/15             uṅṭ          variant 108/11
 231/40            paćhiyāʼo    variant 231/39
-401/7             jahāṅ        from 376/17
+401/7             jahāṅ        reflex 10391
 409/10            jahwāṅ       variant 401/7
 1240/48           hauda        variant 1240/47  Arabic
 1030/11           masālā       variant 1041/26  Arabic
@@ -1049,9 +1049,9 @@ WORDS = """
 1205/18  vi-hāyas    -               Sanskrit
 388/35   jamadagni   -               Sanskrit
 333/19   tilā        -               Arabic
-714/22   saiṅgar     -
+1036/30  masosnā     -
 658/44   sariyā      variant 625/14
-970/43   lonār       -
+1244/37  hīḍnā       -
 873/9    khadbadānā  -
 1/1      a           -
 # compounds and phrases
@@ -1205,6 +1205,8 @@ WHO = {
     "453/15": "CDIAL[4879]",                                                # Turner prints the word
     "3/56": "platts1884[p. 3, entry 56];claude-opus-5-6",                   # the book names a word that Turner has; regular.py calls it a loan
     "7/39": "CDIAL[1135];claude-opus-5-6", "7/6": "mcgregor[p. 131, s.v. ubhiyānā];claude-opus-5-6",              # read by hand
+    "1171/2": "monier-williams1899[p. 524, s.v. nakulaka];claude-opus-5-6",
+    "401/7": "claude-opus-5-6",                                             # an origin that no book gives
     "3/17": "claude-opus-5-6",                                              # formed from another word by its form and meaning alone
     "542/2": "", "159/15": ""}                                              # a Sanskrit word; the wife of a baqqāl
 
@@ -1276,7 +1278,7 @@ def test_decisions_by_hand_are_carried_out():
         # a second form stands apart if Turner has the two words under different headwords
         "second form, with an origin of its own": ["69/14"],
         # words that the book equates with two others, or with one that is formed from them
-        "same word, without the relation": ["308/18", "354/37", "538/38"],
+        "same word, without the relation": ["354/37", "538/38"],
         # compounds without a word class get no row
         "homonyms_by_hand: no row": ["1143/4:compound:16"],
         "meanings_by_hand: no row": [
@@ -1299,7 +1301,8 @@ def test_a_link_says_who_made_it():
             assert found == (link.CLAUDE if name in by_form else ""), name
         elif number and found:
             work, _, version = found.partition(f";{link.CLAUDE}") if link.CLAUDE in found else (found, "", None)
-            assert work == f"CDIAL[{number}]" or version == "" and (work == line["Source"] or re.fullmatch(r"mcgregor\[p\. \d+, s\.v\. [^\]]+\]", work)), name
+            assert work == f"CDIAL[{number}]" or version == "" and (
+                work in (line["Source"], link.CLAUDE) or re.fullmatch(r"(?:mcgregor|monier-williams1899)\[p\. \d+, s\.v\. [^\]]+\]", work)), name
         else:
             assert not found and (not number or line["Borrowed_From_Key"]), name
     for stem in STEMS:

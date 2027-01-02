@@ -45,7 +45,7 @@ PLACE = {False: "is a CDIAL headword", True: "stands beside a CDIAL headword"}
 
 @dataclass
 class Link:
-    parent: str = ""                                    # a CDIAL number, or the f_… ID of a Persian or Arabic word
+    parent: str = ""                                    # a number of CDIAL or of Jambu's own sets (j40), or the f_… ID of another word
     kind: str = ""                                      # "reflex" or "borrowed"
     rule: str = ""
     others: list[tuple[str, str]] = field(default_factory=list)      # further parents

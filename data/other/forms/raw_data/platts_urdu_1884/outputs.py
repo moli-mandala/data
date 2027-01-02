@@ -15,6 +15,7 @@ from link import CLAUDE
 from rows import CDIAL, FIELDS, KEY, STEMS, Row, Rows, credit, installed, locator
 
 HERE = Path(__file__).resolve().parent
+OWN_SET = re.compile(r"j\d+")                                       # one of Jambu's own cognate sets
 LINK_FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
 SAMPLE_FIELDS = ["Unit_ID", "Printed_Page", "Raw_Text", "Rows", "Texts", "Link", "Material_Error", "Review_Note"]
 BIBLIOGRAPHY = ("Platts, John T. 1884. A Dictionary of Urdū, Classical Hindī, and English. London: W. H. Allen & Co.")
@@ -102,14 +103,21 @@ def note_on(row: Row, rank: int, lender: tuple[str, str] | None) -> str:
     return ""
 
 
+def own_sets(repository: Path) -> set[str]:
+    """The numbers of Jambu's own cognate sets, which are in the tables only after the next rebuild."""
+    return {row["ID"] for path in (repository / "data/cognate-sets").glob("*.csv") for row in Cdial._read(path) if "ID" in row}
+
+
 def links(rows: Rows, repository: Path) -> dict[str, list[dict]]:
-    """The etymology sidecar of each file: numbered sections of CDIAL, words of other languages, second parents."""
+    """The etymology sidecar of each file: numbered sections of CDIAL, Jambu's own sets, words of other languages, second parents."""
     linked = [row for row in rows.rows if in_sidecar(row)]
     parents = {parent for row in linked for parent, _kind in row.links if not CDIAL.fullmatch(parent)}
+    sets = {parent for parent in parents if OWN_SET.fullmatch(parent)}
+    parents -= sets
     names = {row["ID"]: row["Name"] for row in Cdial._read(repository / "cldf/languages.csv")}
     lender = {row["ID"]: (names[row["Language_ID"]], row["Original"] or row["Form"])
               for row in Cdial._read(repository / "cldf/forms.csv") if row["ID"] in parents}
-    if missing := parents - set(lender):
+    if missing := parents - set(lender) | sets - own_sets(repository):
         raise ValueError(f"parents that Jambu does not have: {sorted(missing)[:5]}")
     above = {edge["Child_ID"]: edge["Parent_ID"] for edge in Cdial._read(repository / "cldf/edges.csv") if edge["Rank"] == "1"}
 
