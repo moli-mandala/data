@@ -338,7 +338,6 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 | Order | Language | Source | Copy | Note |
 |---|---|---|---|---|
 | 2 | Santali | Majhi, Lasa. 2018 (first printed in 1995). *Santali Odia Abhidhan*. Ed. Chaitanya Prasad Majhi. Government of Odisha: Special Development Council, Mayurbhanj. | [copy](https://archive.org/details/in.gov.tribals.74230) | In progress. A scan of 418 pages without text, some 17,000 entries: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series. |
-| 1 | Sora | Ramamurti, G. V. 1938. Sora–English Dictionary. Madras: Government Press. | [copy](https://archive.org/details/in.ernet.dli.2015.98075) | Rough OCR. Jambu has only the entries Rau 2019 cites. |
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
 | 3 | Sora | Ramamurti, G. V. 1931. A Manual of the So:ra: (or Savara) Language. Madras: Government Press. | [copy](https://archive.org/details/aclcpl00000316a867) | Mainly grammar. |
@@ -353,8 +352,6 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 | 3 | Asuri | Konow, Sten. 1906. Asurī. In Grierson (ed.), *Linguistic Survey of India* 4. | [SEAlang’s copy](http://sealang.net/munda/dictionary/search.pl?caller=database&include=konow1906asuri) | 239 words. |
 | 3 | Gtaʔ | Mahapatra, Khageswar. n.d. *Gta’ Word List*. Manuscript, Santiniketan. | none found | Partly in: the digital copy that Jambu has stops at the letter *ḍ*. |
 | 2 | Kharia | Floor, H., V. Gheysens and G. Druart. 1934. Dictionary of the Kharia Language. Calcutta: Tea Districts Labour Association. | [copy](https://archive.org/details/dli.ministry.01715) | Rough OCR. |
-| 2 | Ho | Burrows, Lionel. 1915. Ho Grammar, with Vocabulary. Calcutta: Catholic Orphan Press. | [copy](https://archive.org/details/hogrammarwithvoc00burruoft) | Out of copyright. |
-| 2 | Ho | Tickell, Samuel Richard. 1840. Vocabulary of the Ho language. Journal of the Asiatic Society of Bengal 9. | [copy](https://archive.org/details/biostor-293061) | Oldest Ho vocabulary. |
 | 3 | Ho | Ramaswami, N. 2007. Ho Grammar. Mysore: Central Institute of Indian Languages. | [copy](https://archive.org/details/dli.language.2236) | Uploaded under CC BY-NC 4.0; words would have to be taken from examples. |
 | 3 | Bhumij | Ramaswami, N. 1992. Bhumij Grammar. Mysore: Central Institute of Indian Languages. | [copy](https://archive.org/details/dli.language.1596) | Uploaded under CC BY-NC 4.0; words would have to be taken from examples. |
 | 3 | Korwa, Asur, Birhor and others | Driver, W. H. P. 1888. Notes on some Kolarian tribes. Journal of the Asiatic Society of Bengal 57. | [copy](https://archive.org/details/biostor-281450) | Not yet checked for how many words it gives. |
