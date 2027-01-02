@@ -9,7 +9,7 @@ not give itself. Details are in the
 | Source | Twenty Odia dictionaries of tribal languages, Special Development Councils and Planning and Convergence Department, Government of Odisha, Bhubaneswar 2018 and 2019; the PDFs at archive.org, `in.gov.tribals.74050` to `74076`, downloaded on 2026-12-31 |
 | Permission | CC BY 4.0, as [Creative Commons reported](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/) on 2019-11-12. The pages at archive.org name no licence |
 | Citation keys | one for each volume: `hikaka2018kuvi`, `naik2018kui`, `madkami2018koya`, `tappo2018kisan`, `juanga2018juang`, `naik2018khadia`, `muduli2018didayi`, `bandia2018ho`, `gond2018gondi`, `majhi2018bonda`, `bariha2018binjhal`, `naik2018bhuyan`, `jagat2018bhunjia`, `sardar2018bhumij`, `muduli2018gadaba`, `gamango2018saora`, `panda2019desia`, `oram2018sadri`, `kispatta2018oraon`, `munda2018munda` |
-| Installed | `data/other/forms/20261231-odia-tribal.csv` (42,484 rows) and `.yaml`, `append_order` 180; its etymology sidecar (13,282 links) and 155 source words in `data/other/params/20261231-odia-tribal-loan-donors.csv` |
+| Installed | `data/other/forms/20261231-odia-tribal.csv` (42,484 rows) and `.yaml`, `append_order` 180; its etymology sidecar (21,460 links) and 160 source words in `data/other/params/20261231-odia-tribal-loan-donors.csv` |
 | Package | `data/other/forms/raw_data/odia_tribal_2018/` |
 | Profiles | `conversion/odia-tribal.txt`, `conversion/odia-tribal-sounds.txt` |
 | Tests | `tests/test_odia_tribal_2018.py`, with additions to `tests/test_sound_profiles.py` |
@@ -30,21 +30,22 @@ No row is a variant or a derivative of another one, because the books do not say
 
 The volumes and their counts are in the package README. The audit has every entry with its rows or the reason.
 
-| | five Indo-Aryan volumes | six Dravidian volumes |
-|---|---:|---:|
-| words | 10,163 | 12,554 |
-| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,417 | |
-| inherited, a Prakrit word that Turner lacks | 3 | |
-| inherited, an entry of DEDR | | 3,209 |
-| borrowed, an entry of Turner | 1,089 | 2,911 |
-| borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 |
-| borrowed, an entry of DEDR | 42 | 3 |
-| borrowed, a source word that Turner lacks | 863 | 736 |
-| **with an origin** | **6,414** | **6,868** |
-| of these uncertain | 42 | 96 |
+| | five Indo-Aryan volumes | six Dravidian volumes | nine Munda volumes |
+|---|---:|---:|---:|
+| words | 10,163 | 12,554 | 19,767 |
+| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,417 | | |
+| inherited, a Prakrit word that Turner lacks | 3 | | |
+| inherited, an entry of DEDR | | 3,209 | |
+| inherited, a Munda set | | | 2,616 |
+| borrowed, an entry of Turner | 1,089 | 2,911 | 3,857 |
+| borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 | |
+| borrowed, an entry of DEDR | 42 | 3 | |
+| borrowed, a source word that Turner lacks | 863 | 736 | 1,705 |
+| **with an origin** | **6,414** | **6,868** | **8,178** |
+| of these uncertain | 42 | 96 | 218 |
 
-The nine Munda volumes (19,767 rows) have no links. Their Munda etyma and their Indo-Aryan loans come with the next work on
-the Munda sources, which has one method for all of them.
+The links of the nine Munda volumes came on 2 January 2027, in one piece of work with those of the ten Munda
+[courses](20270101-odia-tribal-courses-review.md) of the series.
 
 ## Decisions to review
 
@@ -69,12 +70,16 @@ the Munda sources, which has one method for all of them.
   Indo-Aryan volume is a loan from Sanskrit, one with the regular changes is inherited. In the Dravidian volumes
   every word that leads to an Indo-Aryan entry is a loan. Three words for 'where' lead to the pronoun *ká* as `derived`, as in Singh's
   Panjabi dictionary.
+- **Munda words.** A word of a Munda set (Pinnow, Stampe, Munda, Rau, Jambu's own reconstructions) is inherited, every other one with an
+  origin is a loan. Equal words lead to one source word, the one that the other volumes or the older Munda lists already have. Words for
+  relatives that only look Indo-Aryan, such as Gutob *buyāṁ* 'brother', have no link, and no word of a southern language stands
+  under a set that only the northern ones support.
 - **Dravidian words in the Indo-Aryan volumes** (42) are loans from an entry of DEDR, such as Desia *muṭlā* 'hammer' (4932).
-- **138 links are uncertain** (`Status`), half of them in Kuvi, Kui and Kurukh, where the sound or the meaning is not quite that of
-  the entry.
-- **155 new source words**, 90 English and 65 Persian, Arabic, Indo-Aryan or Portuguese. The English ones name the volumes that have
+- **356 links are uncertain** (`Status`), where the sound or the meaning is not quite that of the entry: 218 in the Munda volumes, and
+  138 in the others, half of them in Kuvi, Kui and Kurukh.
+- **160 new source words**, 95 English and 65 Persian, Arabic, Indo-Aryan or Portuguese. The English ones name the volumes that have
   borrowed them, the others their page in Platts or Praharaj.
-- **Left without a link:** phrases, compounds, words that imitate a sound, and words that Turner and DEDR do not have.
+- **Left without a link:** phrases, compounds, words that imitate a sound, and words that Turner, DEDR and the Munda sets do not have.
 
 ## Languages and dialects
 
@@ -94,6 +99,9 @@ the Munda sources, which has one method for all of them.
 - Every link was read. Comparing each with the next best entry of Turner or DEDR, and with the numbered sections of its own entry,
   showed 36 wrong ones and 126 that belonged in another section. Comparing the words without an origin with the linked ones gave
   274 links more.
+- The Munda words went through the same comparisons and some more, all listed in the package README. A random sample of 170 links showed no
+  error, but a list of those whose meaning shares no word with that of the word compared showed about two dozen. Comparing the open
+  words by their consonants alone, as the last step, still gave 148 links that the comparisons with vowels had missed.
 - Five seeded samples of 20 rows were compared with the page images. An early one had two wrong meanings, which led to the reading of all
   pairs. The other four have no error, among them the last one, which was drawn with a new seed after all corrections
   (`sample-review.csv`): 0 of 20 rows with a material error.
@@ -137,5 +145,4 @@ the plainest cases. The Gondi words may have kept an ending.
   generated checklist, `source_checklists/manifest.json` and `cldf/references.csv`. Only the hand-edited `sources.bib`,
   `languages.csv` and `dialects.csv` are changed.
 - The browser database was not refreshed (gate 13).
-- The Munda words have no links yet.
 - The Santali dictionary of the same series (`in.gov.tribals.74230`) is a scan without text and comes by itself.
