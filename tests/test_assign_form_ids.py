@@ -2,6 +2,8 @@ from collections import Counter
 
 import pytest
 
+import cognate_sets
+import etymology_assignments as overlay
 from assign_form_ids import (
     EDGES_FIELDS,
     RESPELLINGS,
@@ -15,6 +17,8 @@ from assign_form_ids import (
     lead_to_living_words,
     new_aliases,
     read_rows,
+    validate_assignments,
+    write_rows,
 )
 from source_key_aliases import apply_source_key_aliases
 
@@ -278,6 +282,30 @@ def test_rejected_assignment_deletes_generated_alternate(tmp_path):
     assert [r["Parent_ID"] for r in rows] == ["123"]
 
 
+def test_what_jambu_says_itself_stands_above_the_file_of_the_source(tmp_path):
+    """Punjabi cāuṇā 'to lift' hangs on 4753 in its source and on 4941 here; the word for 'gums' loses its origin."""
+    def row(path, form_id, etymon_id, rank="1", status="accepted", kind="reflex"):
+        return overlay.AssignmentRow(
+            {"Form_ID": form_id, "Etymon_ID": etymon_id, "Kind": kind, "Rank": rank, "Status": status, "Source": "me"}, path=path)
+
+    sidecar, own = overlay.sidecar_for_source("singh"), cognate_sets.FOLDER / "moved-words.csv"
+    edges_path = tmp_path / "edges.csv"
+    write_rows(edges_path, EDGES_FIELDS, [
+        {"Child_ID": "f_lift", "Parent_ID": "4753", "Kind": "reflex", "Rank": "1"},
+        {"Child_ID": "f_gums", "Parent_ID": "7699", "Kind": "reflex", "Rank": "1"}])
+    forms = [{"ID": number, "Status": "entry"} for number in ("4753", "4941", "7699", "9028")] + [
+        {"ID": word, "Status": "", "Tags": ""} for word in ("f_lift", "f_gums")]
+    assignments = [
+        row(own, "f_lift", "4941"), row(own, "f_lift", "4753", rank="2"), row(own, "f_gums", "7699", status="rejected"),
+        row(sidecar, "f_lift", "4753"), row(sidecar, "f_lift", "9028", rank="2"), row(sidecar, "f_gums", "9028")]
+    validate_assignments(forms, assignments)
+    apply_assignments(edges_path, forms, assignments)
+    assert [(edge["Child_ID"], edge["Parent_ID"], edge["Rank"]) for edge in read_rows(edges_path)[1]] == [
+        ("f_lift", "4941", "1"), ("f_lift", "4753", "2")]
+    assert {row["ID"]: row["Status"] for row in forms[4:]} == {"f_lift": "", "f_gums": "unlinked"}
+    assert apply_assignments(edges_path, forms, assignments) == 0
+
+
 def test_fingerprint_ignores_generated_transcription_and_graph_assignment():
     before = form("1-2", "kaal", rendered="kāl")
     after = form("99-8", "kaal", rendered="kɑːl", relation="reflex")
@@ -359,6 +387,7 @@ def whole_step(tmp_path, monkeypatch, forms, registry, aliases):
     monkeypatch.setattr("nuristani_origins.apply_to_build", lambda *args: Counter())
     monkeypatch.setattr(
         "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
+    monkeypatch.setattr("editorial_changes.apply_to_build", lambda *args: {"entry": 0, "word": 0, "meaning": 0})
     monkeypatch.setattr("source_key_aliases.apply_source_key_aliases", lambda *args: None)
 
     def run():
@@ -487,7 +516,7 @@ def test_the_dictionary_self_reference_assignments_all_point_at_live_sub_entries
         if row["Etymon_ID"]
         and re.fullmatch(re.escape(row["Etymon_ID"]) + r"-\d+[a-z]*", row["Form_ID"])
     ]
-    assert len(self_refs) == 2594
+    assert len(self_refs) == 2592
     assert all(row["Form_ID"] in live for row in self_refs)
 
 

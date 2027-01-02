@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 import _package_modules
-from compiled import article, own_set_links
+from compiled import as_built, own_set_links
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 from unify_cldf import section_entry
@@ -925,7 +925,7 @@ def test_every_link_survives_the_build(compiled):
             # a build turns a word under a set of loans into a loan of the word behind the set
             expected = {("borrowed", ids.get(donors[entry], donors[entry])) if entry in donors else ("reflex", entry)}
         elif lender := row["Borrowed_From_Key"].removeprefix("id:"):
-            expected = {("borrowed", article(lender) if lender[0].isdigit() else ids.get(lender, lender))}
+            expected = {("borrowed", lender if lender[0].isdigit() else ids.get(lender, lender))}
         elif parent := row["Variant_Of_Key"].removeprefix("kittel1968:"):
             expected = {("variant", forms[parent]["ID"])}
         else:
@@ -933,4 +933,4 @@ def test_every_link_survives_the_build(compiled):
             expected = {("derived" if len(parents) == 1 else "component", forms[parent]["ID"]) for parent in parents}
         others = own_set_links(forms[name]["ID"])                                     # they have their own source and tests
         made = {link for link in links.get(name, set()) if link[:2] not in others}
-        assert made == {(*link, row["Link_Source"]) for link in expected}, name
+        assert made == {(*link, row["Link_Source"]) for link in as_built(forms[name]["ID"], expected) - others}, name
