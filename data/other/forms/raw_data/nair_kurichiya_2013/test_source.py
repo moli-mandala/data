@@ -78,14 +78,15 @@ def test_actual_parser_preserves_literal_source_fields(monkeypatch):
     assert all(p.form == r[2] and p.source == r[7] and p.entry_key == r[10] for p, r in zip(parsed, raw))
 
 
-def test_installed_assets_and_global_metadata():
+def test_installed_assets_and_global_metadata(monkeypatch):
+    from originals import nair_as_reviewed
     # raw_data package -> forms directory
     installed = P.parent.parent / "20260927-nair-kurichiya.csv"
-    profile = P.parent.parent / "20260927-nair-kurichiya.yaml"
     receipt = json.loads((P / "installation-receipt.json").read_text())
     assert hashlib.sha256(installed.read_bytes()).hexdigest() == receipt["outputs"]["csv"]
     assert installed.read_bytes() == (P / "proposed.csv").read_bytes()
-    assert hashlib.sha256(profile.read_bytes()).hexdigest() == receipt["outputs"]["yaml"]
+    assert hashlib.sha256((P / "20260927-nair-kurichiya.yaml").read_bytes()).hexdigest() == receipt["outputs"]["yaml"]
+    nair_as_reviewed(monkeypatch, "kurichiya")  # the installed settings differ in the letter table only
     meta = source_meta.load()
     for lang in ("Kurichiya", "Malayalam"):
         assert meta.transcription("nair2013kurichiya", installed, lang) == (None, False)

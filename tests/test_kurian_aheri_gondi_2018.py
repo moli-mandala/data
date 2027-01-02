@@ -75,7 +75,7 @@ def test_profile_and_scoped_conversion():
 
     tokenizer = Tokenizer(str(PROFILE))
     assert tokenizer("muːɖu", column="IPA").replace(" ", "") == "mūḍu"
-    assert tokenizer("pəd̪ɛɳmid̪i", column="IPA").replace(" ", "") == "pad̪ɛṇmid̪i"
+    assert tokenizer("pəd̪ɛɳmid̪i", column="IPA").replace(" ", "") == "padɛṇmidi"
     assert tokenizer("hɛjːuŋ", column="IPA").replace(" ", "") == "hɛyyuŋ"
     assert tokenizer("pənːɛɳɖu", column="IPA").replace(" ", "") == "pannɛṇḍu"
     for row in installed():

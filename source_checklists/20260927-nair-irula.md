@@ -19,7 +19,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 256}; blank forms 0
 - [x] 6. Parse structured linguistic information — 256 input rows carry checked grammatical evidence; 256 compiled rows carry canonical grammatical tags
-- [x] 7. Build and verify the sound profile — profile route: data/other/forms/20260927-nair-irula.yaml; replacement characters in input forms: 0
+- [x] 7. Build and verify the sound profile — profile route: conversion/nair-kerala.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
 - [x] 10. Produce a complete audit trail — audit: data/other/forms/raw_data/20260828-sil-nilgiri-irula-audit.csv, source_checklists/installed-record-audit.csv.gz
@@ -33,7 +33,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - Counts: 256 installed records; 256 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
-- Transcription: `data/other/forms/20260927-nair-irula.yaml`.
+- Transcription: `conversion/nair-kerala.txt`.
 - Validation: full data and browser validation evidence is recorded centrally in `source_checklists/VALIDATION.md`.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 

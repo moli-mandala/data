@@ -220,8 +220,8 @@ def test_links_have_the_right_kind():
         # Words of the article on vēlā 'time, sun'. The build makes them loans of the word behind it.
         ("Dravidian", "reflex", "dbia"): 4, ("Dravidian", "borrowed", "dbia"): 8,
         ("Dravidian", "borrowed", "CDIAL"): 2911, ("Dravidian", "borrowed", "word"): 724,
-        ("Munda", "reflex", "Munda set"): 2616, ("Munda", "borrowed", "CDIAL"): 3857, ("Munda", "borrowed", "dedr"): 12,
-        ("Munda", "borrowed", "dbia"): 4, ("Munda", "borrowed", "word"): 1689}
+        ("Munda", "reflex", "Munda set"): 2616, ("Munda", "borrowed", "CDIAL"): 3854, ("Munda", "borrowed", "dedr"): 12,
+        ("Munda", "borrowed", "dbia"): 4, ("Munda", "borrowed", "word"): 1692}
     assert uncertain == {"Indo-Aryan": 42, "Dravidian": 96, "Munda": 218}
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 

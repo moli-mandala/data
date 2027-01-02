@@ -40,12 +40,16 @@ import argparse
 import csv
 import hashlib
 import re
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from slipped_marks import restore_form  # noqa: E402
+
 REPO = HERE.parents[3]
 ROOT = HERE.parents[4]
 PDF = ROOT / "tmp/pdfs/sil-surveys/silesr2011_033.pdf"
@@ -211,7 +215,8 @@ def build(sites, records, unassigned):
         key = ""
         # the source prints synonyms comma-separated; the compiler treats a comma as a form
         # separator, so split here and give each part its own record key
-        for part in [p.strip() for p in rec["form"].split(",") if p.strip()] or [rec["form"]]:
+        form = restore_form(INSTALLED.stem, rec["form"])
+        for part in [p.strip() for p in form.split(",") if p.strip()] or [form]:
             seen[(rec["gloss"], sid)] += 1
             key = (f"{KEY_PREFIX}:{rec['code']}:i{seen[(rec['gloss'], sid)]}"
                    f":{re.sub(r'[^a-z0-9]+', '-', rec['gloss'].lower()).strip('-')[:28]}")

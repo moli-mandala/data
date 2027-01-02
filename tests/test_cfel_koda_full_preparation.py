@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from segments import Tokenizer
+from compiled import corrected_words
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data/other/forms/raw_data'
@@ -63,7 +64,8 @@ def test_independent_audit_hashes_and_scoped_parser():
         parsed, stats = make_cldf.parse_file(str(path), errors, name=stem)
         assert len(parsed) == stats['converted'] == count and not errors.getvalue()
         assert {r.entry_key for r in parsed} == set(raw)
-        assert all(r.old_form == raw[r.entry_key][2] and r.native == raw[r.entry_key][4] for r in parsed)
+        assert all(r.old_form == raw[r.entry_key][2] for r in parsed if r.entry_key not in corrected_words())
+        assert all(r.native == raw[r.entry_key][4] for r in parsed)
 
 
 def test_native_only_variants_and_print_publisher_separation():

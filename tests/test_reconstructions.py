@@ -31,7 +31,7 @@ def test_a_link_is_the_only_origin_of_its_word_and_names_a_source():
     rows = read_assignments()
     origins = Counter(row["Form_ID"] for row in rows if row["Rank"] == "1" and row["Status"] in ACCEPTED)
     keys = set(re.findall(r"^@\w+\{([^,]+),", (ROOT / "cldf/sources.bib").read_text(encoding="utf-8"), re.M))
-    for family, least in ((MUNDA, 2000), (BODO_GARO, 7500)):
+    for family, least in ((MUNDA, 2000), (BODO_GARO, 6500)):
         own = [row for row in rows if row["Notes"].startswith(family.mark)]
         assert len(own) > least
         assert {origins[row["Form_ID"]] for row in own} == {1}

@@ -2,6 +2,7 @@
 import csv,importlib.util,io,json,sys,unicodedata
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/bailey_rambani_1908'
 CSV=DATA/'data/other/forms/20260925-bailey-rambani.csv'
@@ -26,7 +27,7 @@ def test_source_metadata_profile_and_parse():
  tokenizer=Tokenizer(str(PROFILE));raw=list(csv.reader(CSV.open()))
  for r in raw:
   actual=unicodedata.normalize('NFC',tokenizer(r[2],column='IPA').replace(' ','').replace('#',' '))
-  assert actual==r[2].replace('w','v').replace('ṅ','ŋ')
+  assert actual==bailey_display(r[2].replace('w','v').replace('ṅ','ŋ'))
  e=io.StringIO();parsed,stats=make_cldf.parse_file(str(CSV),e,name='20260925-bailey-rambani')
  assert not e.getvalue() and len(parsed)==stats['converted']==249
  assert {r.entry_key for r in parsed}=={r[10] for r in raw}

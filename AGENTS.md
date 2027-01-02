@@ -130,6 +130,7 @@ paths:
 
 ```bash
 uv run python large_tables.py unpack   # after a clone or a pull: the three largest tables are stored in pieces
+uv run python large_tables.py restore  # after a build that has stopped: git checkout does not bring these tables back
 make all                      # parsers (only if stale) + every stage → cldf/
 make forms                    # parsers + make_cldf → attestations: the content-only build (no meanings, references or checks)
 make cdial | make dedr        # re-parse one dictionary (only when parse.py / helpers / the page snapshot changed)

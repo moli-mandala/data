@@ -16,6 +16,7 @@ import sys
 import zlib
 from pathlib import Path
 
+import form_corrections
 import form_source_keys
 import large_tables
 import pytest
@@ -41,6 +42,20 @@ collect_ignore = [
     "data/other/forms/raw_data/nair_mullu_kurumba_2013/installation/test_installer.py",
     "data/other/forms/raw_data/nair_mullu_kurumba_2013/revision1/test_nair_mullu_kurumba_proposal.py",
 ]
+
+
+# Pinned as well, but run where they lie.
+WORDS_AS_REVIEWED = {
+    "data/other/forms/raw_data/nair_irula_2013/revision1-before-metadata-refinement/test_source.py",
+    "data/other/forms/raw_data/nair_irula_2013/test_source.py",
+}
+
+
+@pytest.fixture(autouse=True)
+def words_as_reviewed(request, monkeypatch):
+    """Single words were corrected after the reviews: these tests see them as they were."""
+    if request.path.relative_to(ROOT).as_posix() in WORDS_AS_REVIEWED:
+        monkeypatch.setattr(form_corrections, "load", lambda *args: {})
 
 
 def pytest_configure():

@@ -74,9 +74,9 @@ def test_profile_and_parser_preserve_distinct_layers():
     tokenizer = Tokenizer(str(PROFILE))
     for row in installed():
         assert "�" not in tokenizer(row[2], column="IPA"), row[10]
-    assert tokenizer("tʃʰɑvɡo", column="IPA").replace(" ", "") == "cʰɑvgo"
+    assert tokenizer("tʃʰɑvɡo", column="IPA").replace(" ", "") == "cʰavgo"
     assert tokenizer("aʈʰɡo", column="IPA").replace(" ", "") == "aṭʰgo"
-    assert tokenizer("tʃɑʊd̪ɐɡo", column="IPA").replace(" ", "") == "cɑud̪ɐgo"
+    assert tokenizer("tʃɑʊd̪ɐɡo", column="IPA").replace(" ", "") == "caudɐgo"
     errors = io.StringIO()
     rows, stats = make_cldf.parse_file(str(CSV), errors, name="20260925-mini-khirwar-numerals")
     original = {r[10]: r for r in installed()}

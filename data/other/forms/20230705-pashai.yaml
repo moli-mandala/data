@@ -1,7 +1,8 @@
 file: 20230705-pashai.csv
 defaults:
   transcription:
-  - profile: house
+  - profile: lehr-pashai
+    preserve_hyphens: true
   gloss:
     grammar_tags: true
 sources:
