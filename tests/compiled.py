@@ -9,7 +9,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from etymology_assignments import ACCEPTED, changed_since_build, in_force, read_assignments
+from etymology_assignments import ACCEPTED, ORIGIN, changed_since_build, in_force, read_assignments
 from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
@@ -82,6 +82,32 @@ def without_version(rows):
 def own_set_links(form_id):
     """The (kind, parent) pairs that a word of a dictionary has from Jambu's own cognate sets and not from the dictionary."""
     return _own_set_links().get(form_id, set())
+
+
+@lru_cache(maxsize=1)
+def _with_own_origin():
+    return {row["Form_ID"] for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
+
+
+@lru_cache(maxsize=1)
+def _joined():
+    """What Jambu joined with another entry or word (data/editorial-changes.csv), as far as the tables have no words under it any more."""
+    parents = {link["Parent_ID"] for links in _links().values() for link in links}
+    return {row["ID"]: row["Into"] for row in _read("data/editorial-changes.csv") if row["ID"] not in parents}
+
+
+def home(entry):
+    """The entry that has the words of this one in the tables. The build leads those of a joined entry to the other one."""
+    return _joined().get(entry, entry)
+
+
+def as_built(form_id, links):
+    """The (kind, parent) pairs of a word in the tables, where its source gives it ``links``.
+
+    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry."""
+    if form_id in _with_own_origin():
+        links = {link for link in links if link[0] not in ORIGIN}
+    return {(kind, home(parent)) for kind, parent in {*links, *own_set_links(form_id)}}
 
 
 @lru_cache(maxsize=1)

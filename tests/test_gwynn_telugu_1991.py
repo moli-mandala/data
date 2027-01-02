@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 import _package_modules
-from compiled import own_set_links
+from compiled import as_built
 from originals import NotCheckedHere
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -781,6 +781,6 @@ def test_every_link_survives_the_build(compiled):
             {("variant", nodes[line["Variant_Of_Key"]]["ID"])} if line["Variant_Of_Key"] else
             {("component" if "|" in line["Derivation_Parent_Keys"] else "derived", nodes[parent]["ID"])
              for parent in line["Derivation_Parent_Keys"].split("|") if parent}
-            or sidecar.get(nodes[name]["ID"], set()) | own_set_links(nodes[name]["ID"]))
-        found = links.get(name, set())
+            or sidecar.get(nodes[name]["ID"], set()))
+        expected, found = as_built(nodes[name]["ID"], expected), links.get(name, set())
         assert found == expected or waiting and found < expected, name
