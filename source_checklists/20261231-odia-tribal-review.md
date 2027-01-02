@@ -9,7 +9,7 @@ not give itself. Details are in the
 | Source | Twenty Odia dictionaries of tribal languages, Special Development Councils and Planning and Convergence Department, Government of Odisha, Bhubaneswar 2018 and 2019; the PDFs at archive.org, `in.gov.tribals.74050` to `74076`, downloaded on 2026-12-31 |
 | Permission | CC BY 4.0, as [Creative Commons reported](https://creativecommons.org/2019/11/12/government-releases-dictionaries-cc-by/) on 2019-11-12. The pages at archive.org name no licence |
 | Citation keys | one for each volume: `hikaka2018kuvi`, `naik2018kui`, `madkami2018koya`, `tappo2018kisan`, `juanga2018juang`, `naik2018khadia`, `muduli2018didayi`, `bandia2018ho`, `gond2018gondi`, `majhi2018bonda`, `bariha2018binjhal`, `naik2018bhuyan`, `jagat2018bhunjia`, `sardar2018bhumij`, `muduli2018gadaba`, `gamango2018saora`, `panda2019desia`, `oram2018sadri`, `kispatta2018oraon`, `munda2018munda` |
-| Installed | `data/other/forms/20261231-odia-tribal.csv` (42,484 rows) and `.yaml`, `append_order` 180; its etymology sidecar (13,254 links) and 155 source words in `data/other/params/20261231-odia-tribal-loan-donors.csv` |
+| Installed | `data/other/forms/20261231-odia-tribal.csv` (42,484 rows) and `.yaml`, `append_order` 180; its etymology sidecar (13,282 links) and 155 source words in `data/other/params/20261231-odia-tribal-loan-donors.csv` |
 | Package | `data/other/forms/raw_data/odia_tribal_2018/` |
 | Profiles | `conversion/odia-tribal.txt`, `conversion/odia-tribal-sounds.txt` |
 | Tests | `tests/test_odia_tribal_2018.py`, with additions to `tests/test_sound_profiles.py` |
@@ -33,14 +33,14 @@ The volumes and their counts are in the package README. The audit has every entr
 | | five Indo-Aryan volumes | six Dravidian volumes |
 |---|---:|---:|
 | words | 10,163 | 12,554 |
-| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,395 | |
+| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,417 | |
 | inherited, a Prakrit word that Turner lacks | 3 | |
-| inherited, an entry of DEDR | | 3,205 |
-| borrowed, an entry of Turner | 1,092 | 2,910 |
+| inherited, an entry of DEDR | | 3,209 |
+| borrowed, an entry of Turner | 1,089 | 2,911 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 |
-| borrowed, an entry of DEDR | 38 | 3 |
+| borrowed, an entry of DEDR | 42 | 3 |
 | borrowed, a source word that Turner lacks | 863 | 736 |
-| **with an origin** | **6,391** | **6,863** |
+| **with an origin** | **6,414** | **6,868** |
 | of these uncertain | 42 | 96 |
 
 The nine Munda volumes (19,767 rows) have no links. Their Munda etyma and their Indo-Aryan loans come with the next work on
@@ -69,7 +69,7 @@ the Munda sources, which has one method for all of them.
   Indo-Aryan volume is a loan from Sanskrit, one with the regular changes is inherited. In the Dravidian volumes
   every word that leads to an Indo-Aryan entry is a loan. Three words for 'where' lead to the pronoun *ká* as `derived`, as in Singh's
   Panjabi dictionary.
-- **Dravidian words in the Indo-Aryan volumes** (38) are loans from an entry of DEDR, such as Desia *muṭlā* 'hammer' (4932).
+- **Dravidian words in the Indo-Aryan volumes** (42) are loans from an entry of DEDR, such as Desia *muṭlā* 'hammer' (4932).
 - **138 links are uncertain** (`Status`), half of them in Kuvi, Kui and Kurukh, where the sound or the meaning is not quite that of
   the entry.
 - **155 new source words**, 90 English and 65 Persian, Arabic, Indo-Aryan or Portuguese. The English ones name the volumes that have
@@ -119,7 +119,8 @@ the plainest cases. The Gondi words may have kept an ending.
   | `cldf/dialects.csv` | 2,635 | 2,654 |
   | `cldf/languages.csv` | 619 | 620 |
 
-- **Links.** All 13,254 links of the sidecar arrived, and no word has two.
+- **Links.** All 13,254 links of the sidecar at that time arrived, and no word has two. 28 came later with the language courses of this series
+  (`20270101-odia-tribal-courses`), which have the same words, and 6 were changed.
 - **What moves in other sources.** The meaning table settles an ambiguous English word by similar words of all sources, so
   76 links between an older word and a concept changed, mostly for the better (*kite* is the toy, *watch* the one on the
   wrist). 24 older words for 'cold' went to the illness, because Binjhal *juḍ* and Bhunjia *juiṛ* have that meaning too;

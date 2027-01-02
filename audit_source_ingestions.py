@@ -1406,6 +1406,15 @@ CORE_REVIEW_FILES["20261231-odia-tribal"] = {
     "profiles": ["conversion/odia-tribal.txt", "conversion/odia-tribal-sounds.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270101-odia-tribal-courses"] = {
+    "importers": ["data/other/forms/raw_data/odia_tribal_courses_2018/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/odia_tribal_courses_2018/{name}" for name in (
+        "odia-tribal-courses-audit.jsonl", "odia-tribal-courses-manifest.json", "odia-tribal-courses-sample.json",
+        "sample-review.csv", "sentences.csv.gz")],
+    "tests": ["tests/test_odia_tribal_courses_2018.py", "tests/test_sound_profiles.py", "tests/test_dialects.py"],
+    "profiles": ["conversion/odia-tribal.txt", "conversion/odia-tribal-sounds.txt", "conversion/olchiki-santali.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
 CORE_REVIEW_FILES["20261231-candrakanta-assamese"] = {
     "importers": [f"data/other/forms/raw_data/candrakanta_assamese_1987/{name}.py" for name in (
         "import_source", "script", "text", "parse", "origin", "match", "similar", "link", "citations", "rows", "outputs")],

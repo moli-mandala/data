@@ -34,9 +34,12 @@ EXCLUDED_FILES = {
 
 CHECKED_PROFILE_FILES = {
     "orissa-munda": ["20261231-orissa-munda.csv"],
-    "odia-tribal": [("20261231-odia-tribal.csv", {"AdivasiOriya", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"})],
-    "odia-tribal-sounds": [("20261231-odia-tribal.csv", {
-        "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})],
+    "odia-tribal": [("20261231-odia-tribal.csv", {"AdivasiOriya", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"}),
+                    ("20270101-odia-tribal-courses.csv", {"Bhatri", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"})],
+    "odia-tribal-sounds": [(name, {
+        "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})
+        for name in ("20261231-odia-tribal.csv", "20270101-odia-tribal-courses.csv")],
+    "olchiki-santali": [("20270101-odia-tribal-courses.csv", {"sa"})],
     "osada-turi": ["20261231-osada-turi.csv"],
     "mohan-nihali": ["20261231-mohan-nihali.csv"],
     "desilva-vedda": ["20261231-desilva-vedda.csv"],
@@ -550,6 +553,10 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("odia-tribal", "kʰaṇ-kʰaṇ", "kʰaṇ-kʰaṇ"),
         ("odia-tribal", "saṁgawārī", "saṁgavārī"),
         ("odia-tribal", "sān pïusī", "sān piusī"),
+        ("olchiki-santali", "ṭʰẽgṛi jaṅ", "ṭʰẽgṛi jaŋ"),
+        ("olchiki-santali", "kạṭup’", "kəṭup'"),
+        ("olchiki-santali", "ḍạ̃ḍa", "ḍə̃ḍa"),
+        ("olchiki-santali", "jʰapṭaw", "jʰapṭav"),
         ("osada-turi", "boˀ", "boʔ"),
         ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),
         ("kobayashi-kherwarian", "muːʧʰ", "mūcʰ"),
