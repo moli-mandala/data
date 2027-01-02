@@ -50,7 +50,7 @@ def short(key):
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", rows.FIELDS)
 BY_KEY = {short(row["Entry_Key"]): row for row in ROWS}
 SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
-OWN, LATER = SIDECAR[:12449], SIDECAR[12449:]                                         # the importer's links, and those that were added to other words afterwards
+OWN, LATER = SIDECAR[:12455], SIDECAR[12455:]                                         # the importer's links, and those that were added to other words afterwards
 CITED = read(PKG / "citations.csv")
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _packed:
     AUDIT = [json.loads(line) for line in _packed]
@@ -267,6 +267,21 @@ def test_a_sub_word_is_made_from_the_main_word_or_from_one_before_it_that_fits_b
         ("kai", ""), ("kaikkūli", "e1"), ("kaikkūlikkāran", "e1:sub:1"), ("kaiviral", "e1"), ("maḻa", "")]
 
 
+@pytest.mark.parametrize("article, base", [
+    # the noun "groin" fits as well as the verb "to break", and "jump" and "breakfast" fit better than their verbs
+    ("⟨ഒടി⟩ T. M. Groin.¶⟨ഒടിയുക⟩ v. n. to break.¶VN. ⟨ഒടിവു⟩ breach.", "oṭiyuka"),
+    ("⟨കുതി⟩ T. M. Jump.¶⟨കുതിക്ക⟩ to jump.¶⟨കുതിപ്പു⟩ jumping.¶CV. ⟨കുതിപ്പിക്ക⟩ to make jump.", "kutikka"),
+    # the verb has another vowel: പിടെക്ക, കെടുക
+    ("⟨പിട⟩ T. M. Hen.¶⟨പിടെക്ക⟩ to palpitate.¶VN. ⟨പിടച്ചൽ⟩ palpitation.", "piṭekka"),
+    ("⟨തട്ടു⟩ T. M. Blow.¶⟨തട്ടുകെടുക⟩ to be upset.¶VN. ⟨തട്ടുകേടു⟩ loss.", "taṭṭukeṭuka"),
+    # without the label it is made from the word with which it shares most
+    ("⟨ഒടി⟩ T. M. Groin.¶⟨ഒടിയുക⟩ v. n. to break.¶⟨ഒടിവേദന⟩ pain in the groin.", "oṭi"),
+])
+def test_a_verbal_noun_and_a_causative_are_made_from_the_verb(build, article, base):
+    made = build(article)
+    assert {row["Entry_Key"]: row["Form"] for row in made}[made[-1]["Derivation_Parent_Keys"]] == base
+
+
 # ------------------------------------------------------------------ decisions made by hand
 
 
@@ -310,6 +325,8 @@ CHURN = "⟨മത്തു⟩ ⟦mattụ⟧ T. M. 1. (S. ⟨മദം⟩) Intox
      ["mattu ‘(1) intoxication; (2) a churn-staff’ O Also Tamil; (1) Sanskrit *madam*."]),
     ([CHURN], {"links": [{"key": "p9990:e1", "form": "mattu", "origin": "9750:Hindi"}]},
      ["mattu ‘(1) intoxication; (2) a churn-staff’ O Also Tamil; (1) Sanskrit *madam*. T loanword loan:Hindi"]),
+    (["⟨വികാരി⟩ 1. Undergoing a change. 2. (Port. vigario) a parson."], {"links": [{"key": "p9990:e1", "form": "vikāri", "origin": "loan:Sanskrit"}]},
+     ["vikāri ‘(1) undergoing a change; (2) a parson’ O (2) Portuguese *vigario*. T loanword loan:Sanskrit"]),
     # … and the words of this dictionary that a word is made from, two for a compound
     (["⟨കാൽ⟩ 5. Foot.", "⟨വിരൽ⟩ T. M. Finger.", "⟨കാല്വിരൽ⟩ T. M. Toe."],
      {"links": [{"key": "p9990:e3", "form": "kālviral", "origin": "p9990:e1"}, {"key": "p9990:e3", "form": "kālviral", "origin": "p9990:e2"}]},
@@ -389,10 +406,10 @@ def test_the_sidecar_has_the_origins_of_links_csv(made):
         # one of Jambu's own sets has no book that could be cited
         assert re.fullmatch(rf"(?:dedr\[(?:appendix )?entry \d+[^\]]*\];|dbia\[p\. \d+, no\. \d+\w?\];|CDIAL\[\d+\w*\];){CLAUDE}", line["Source"]) or (
             line["Source"] == CLAUDE and re.fullmatch(r"j\d+", line["Etymon_ID"])), line
-    assert len(ranks) == 11359 and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
+    assert len(ranks) == 11365 and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
     # a build turns the links to DBIA's sets and to those of DEDR's appendix into loans; thirteen words lead to the lending word itself
     assert Counter((line["Kind"], line["Source"].partition("[")[0]) for line in OWN) == {
-        ("reflex", "dedr"): 7048, ("borrowed", "CDIAL"): 5047, ("reflex", "dbia"): 340, ("borrowed", "dbia"): 10, ("borrowed", "dedr"): 3, ("borrowed", CLAUDE): 1}
+        ("reflex", "dedr"): 7054, ("borrowed", "CDIAL"): 5047, ("reflex", "dbia"): 340, ("borrowed", "dbia"): 10, ("borrowed", "dedr"): 3, ("borrowed", CLAUDE): 1}
     # a word has its links in one place: a build would replace those of its row by those of the sidecar
     inside = {ids[row["Entry_Key"]] for row in ROWS if row["Variant_Of_Key"] or row["Borrowed_From_Key"] or row["Derivation_Parent_Keys"]}
     assert not {line["Form_ID"] for line in SIDECAR} & inside and not {line["Form_ID"] for line in LATER} & set(ranks)
@@ -445,7 +462,7 @@ def test_every_repair_is_in_the_text():
     assert later == 10
     english = Counter(word for text in TEXTS.values() for word in re.findall(r"[A-Za-z]+", re.sub(r"⟨[^⟩]*⟩|⟦[^⟧]*⟧", "", text)))
     assert not [line for line in read(PKG / "english.csv") if line["typed"] in english]
-    assert MANIFEST["counts"]["repairs"] == sum(len(article.get("repairs", ())) for article in AUDIT) == len(read(PKG / "corrections.csv")) == 1027
+    assert MANIFEST["counts"]["repairs"] == sum(len(article.get("repairs", ())) for article in AUDIT) == len(read(PKG / "corrections.csv")) == 1028
 
 
 def test_the_audit_is_packed_without_compression():
@@ -663,7 +680,7 @@ def test_who_made_a_link():
             made["base word", bool(row["Link_Source"])] += 1
         else:
             assert not row["Link_Source"], name                                                                      # the book states every second spelling
-    assert made == {("loan", False): 601, ("loan", True): 129, ("base word", False): 21395, ("base word", True): 2854}
+    assert made == {("loan", False): 606, ("loan", True): 131, ("base word", False): 21364, ("base word", True): 2868}
     bibliography = (ROOT / "cldf/sources.bib").read_text(encoding="utf-8")
     assert bibliography.count(f"{{{CLAUDE},") == bibliography.count("{gundert1872,") == bibliography.count("{dalgado1936,") == 1
 
@@ -694,12 +711,12 @@ def test_targets_exist():
         else:
             assert entry in sets, line
             origins["DEDR" if re.match(r"d\d", entry) else "set of loans"] += 1
-    assert origins == {"DEDR": 7008, "Turner": 5047, "word": 2806, "set of loans": 380, "language": 320, "record": 13, "own set": 1}
+    assert origins == {"DEDR": 7014, "Turner": 5047, "word": 2812, "set of loans": 380, "language": 325, "record": 13, "own set": 1}
     there = {key for path in (ROOT / "data/other/forms").glob("*.csv") for key in re.findall(
         rf"(?<![^,])(?:{'|'.join(sorted({re.escape(line['source'].split(':')[0]) for line in lent if not line['source'].startswith('id:')}))}):[^,]+(?=,)",
         path.read_text(encoding="utf-8"))} if lent else set()
     missing = [line for line in lent if (line["source"].removeprefix("id:") not in records if line["source"].startswith("id:") else line["source"] not in there)]
-    assert len(lent) == 730 and not missing
+    assert len(lent) == 737 and not missing
 
 
 # ------------------------------------------------------------------ compiled tables

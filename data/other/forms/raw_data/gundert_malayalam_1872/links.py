@@ -105,14 +105,17 @@ class Links:
         """The loan tags of a row. ``said`` are those that follow from the book, ``like`` is the row whose origin it shares.
 
         They are dropped where the first meaning proved to be Dravidian, and added where the book does not say that a word is a loan.
+        A line with only a language goes before the book, which names another one for the second meaning: വികാരി 'changing; a parson'.
         """
         lines = self.lines.get(key) or self.lines.get(like) or []
         if not lines or lines[0].origin.startswith("p"):
             return said
         if lines[0].dravidian:
             return []
+        if said and (not lines[0].origin.startswith("loan:") or lines[0].origin in said):
+            return said
         donors = [line.donor for line in lines if line.donor]
-        return said or ["loanword", *dict.fromkeys(donors)] * bool(donors)
+        return ["loanword", *dict.fromkeys(donors)] * bool(donors)
 
     def attach(self, forms: list[dict[str, str]]) -> None:
         """Write into the rows which words of this dictionary they are made from, and which foreign words they come from."""

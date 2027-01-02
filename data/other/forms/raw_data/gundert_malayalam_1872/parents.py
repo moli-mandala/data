@@ -123,6 +123,20 @@ def share(word: str, native: str) -> float:
     return same(word.translate(alike), stem) / len(stem)
 
 
+def verbal(name: str) -> set[str]:
+    """What the causative and the verbal noun of a verb begin with: പിട for പിടെക്ക (പിടച്ചൽ), ഒടി for ഒടിയുക (ഒടിവു), and
+    തട്ടുകേടു for തട്ടുകെടുക, ഒരുമ്പാടു for ഒരുമ്പെടുക."""
+    stem = re.sub("(?:kka|uka|(?<=[^ki])ka)$", "", name)
+    if stem == name:
+        return set()
+    out = {stem, re.sub("(?<=[aeiou])y$", "", stem)}
+    if name.endswith("ekka"):
+        out.add(stem[:-1] + "a")
+    if re.search("[pk]eṭuka$", name):
+        out.add(name[:-5] + ("a" if name[-6] == "p" else "ē") + "ṭu")
+    return out
+
+
 class Parents:
     """The word from which each word of a ``book.Book`` is made."""
 
@@ -249,19 +263,22 @@ class Parents:
 
     def base(self, word, found):
         """The verb of a causative or a verbal noun (``CV.``, ``VN.``) and the noun of a verb (``denV.``), if the article has one
-        nearer than ``found``: ആഗ്രഹിപ്പിക്ക is made from ആഗ്രഹിക്ക, not from ആഗ്രഹം."""
+        nearer than ``found``: ആഗ്രഹിപ്പിക്ക is made from ആഗ്രഹിക്ക, not from ആഗ്രഹം.  A verb that fits as well as a noun goes before it:
+        ഒടിവു 'breach' is made from ഒടിയുക 'to break', not from ഒടി 'groin'."""
         verb = re.match(r"VN|CV|C\. ?V|V\. ?C|2nd\.? ?C", word.par.prefix)
         if not verb and not re.match(r"[Dd]en\.? ?V", word.par.prefix):
             return None
         short = str.maketrans("āīū", "aiu")
         text, article = letters(word.native).translate(short), self.articles[word.page, word.entry]
         size, best = max(same(text, letters(form.native).translate(short)) for form in found.forms), None
+        if verb and not found.native.endswith("ക"):
+            size = 2 if "C" in verb[0] else min(size, *(len(re.sub("ppu$", "", letters(form.native))) for form in found.forms)) - 1
         for other in article[:article.index(word)]:
             for form in other.forms if other is not found else []:
                 name = letters(form.native).translate(short)
-                stem = re.sub("(?:kka|uka|(?<=[^ki])ka)$" if verb else "(?:an)?am$", "", name)
-                if stem != name and len(stem) > max(size, 2) and text.startswith(stem) and (verb or not re.search("(?:ik|it|tv)am$", name)):
-                    size, best = len(stem) - 1, other                             # of two that fit as well, the nearer one
+                for stem in verbal(name) if verb else {re.sub("(?:an)?am$", "", name)} - {name}:
+                    if len(stem) > max(size, 2) and text.startswith(stem) and (verb or not re.search("(?:ik|it|tv)am$", name)):
+                        size, best = len(stem) - 1, other                         # of two that fit as well, the nearer one
         return best
 
     def before(self, word) -> list:

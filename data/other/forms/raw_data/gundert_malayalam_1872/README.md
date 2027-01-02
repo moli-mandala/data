@@ -28,19 +28,19 @@ Missionshaus, 1872; xviii + 1116 pp.). Citation key `gundert1872`.
 | `gloss.py`, `notes.py`, `remarks.py`, `etymology.py` | the wording of meanings, notes and Gundert's remarks on origin |
 | `citations.py` | the texts that an article cites |
 | `rows.py`, `links.py`, `outputs.py` | the rows, their links, sidecar, audit, sample and manifest |
-| `corrections.csv`, `letters.csv`, `english.csv` | by hand: 1,027 repairs of single places (`find` → `replace`, with their kind), 189 repairs of signs that DSAL shows as `/?/`, and 420 English words that DSAL mistyped |
+| `corrections.csv`, `letters.csv`, `english.csv` | by hand: 1,028 repairs of single places (`find` → `replace`, with their kind), 189 repairs of signs that DSAL shows as `/?/`, and 420 English words that DSAL mistyped |
 | `print.csv` | by hand, from the scan: the printed page of a paragraph where DSAL's differs, and its rank in print (`step` 0 main word, 1 sub-word, 2 word under a sub-word) |
 | `runs.csv`, `beside.csv`, `kinds.csv` | by hand: 6,555 lines with words that a paragraph explains on the way, 1,787 words printed beside another word, and 173 kinds of plants and animals |
-| `editorial.csv` | by hand: 10,318 decisions on single words (see below) |
+| `editorial.csv` | by hand: 10,338 decisions on single words (see below) |
 | `origins.csv` | by hand: 1,228 remarks on origin that the rules did not read correctly |
-| `links.csv` | 15,575 origins of 14,028 words in DEDR, DBIA, Turner, Jambu's own cognate sets or this dictionary, each with what was compared |
-| `donors.csv` | by hand: 730 loans whose source Turner lacks, such as Persian and Portuguese words, with the place in Jambu that has it |
+| `links.csv` | 15,592 origins of 14,042 words in DEDR, DBIA, Turner, Jambu's own cognate sets or this dictionary, each with what was compared |
+| `donors.csv` | by hand: 737 loans whose source Turner lacks, such as Persian and Portuguese words, with the place in Jambu that has it |
 | `names.csv`, `capitals.txt`, `foreign.txt` | one spelling for each name in the meanings, words that keep their capital, and words of European and Semitic languages |
 | `works.csv` | the texts that Gundert cites, with the spellings of their signs |
 | `citations.csv` | 33,469 references from words to texts |
 | `audit.jsonl.gz` | every article: its repaired text, the repairs, and the rows and remarks of each paragraph |
 | `sample.csv`, `sample-review.csv`, `manifest.json` | the last seeded sample and the verdicts on it, counts and checksums |
-| `known-words.csv` | by hand: 982 facts about words that once were wrong or easily could be, such as their meaning, base word or entry; the tests look them up |
+| `known-words.csv` | by hand: 1,025 facts about words that once were wrong or easily could be, such as their meaning, base word or entry; the tests look them up |
 
 `data/other/params/20270102-malayalam-loan-donors.csv` has 95 records of source words that Jambu lacked: 64
 Portuguese words, 58 of them with their page in Dalgado's *Portuguese Vocables in Asiatic Languages* (1936, `dalgado1936`),
@@ -108,7 +108,7 @@ Misprints of the book itself stay, with the exception of a few that `corrections
   "aM." (ancient Malayalam), and sixteen regions and communities registered in `cldf/dialects.csv` (South Malabar 895,
   North Malabar 671, Palghat 276 …). One label behind two words belongs to both, but after "&", "or" or "also" only to
   the last. A label behind "= X" belongs to X if the article of X has it too. A label of one sense stands in the notes.
-- **Loan tags** (`loanword`, `loan:Sanskrit` …) follow the first origin. A word whose first meaning is Dravidian has none, even if another
+- **Loan tags** (`loanword`, `loan:Sanskrit` …) follow the first meaning. A word whose first meaning is Dravidian has none, even if another
   meaning is a loan (pāṇṭu), and a word made from another one has them only where the book names the language there.
   "H." is Hindustani, tagged `loan:Hindi`.
 - **`Notes`** hold past tenses, equations, labels of single senses and cross-references.
@@ -143,36 +143,37 @@ addition (`etymology_provenance = mixed`).
 
 | rows | |
 |---|---:|
-| made from another word of the book | 23,815 |
-| compound of two words of the book | 434 |
-| under an entry of DEDR | 5,287 |
+| made from another word of the book | 23,797 |
+| compound of two words of the book | 435 |
+| under an entry of DEDR | 5,291 |
 | in a set of loans of DBIA or of DEDR's appendix | 321 |
 | borrowed from an entry of Turner | 4,721 |
-| several or uncertain origins | 1,030 |
-| borrowed from a word of another dictionary or a record (`donors.csv`) | 730 |
+| several or uncertain origins | 1,032 |
+| borrowed from a word of another dictionary or a record (`donors.csv`) | 737 |
 | loan from a word that Jambu lacks (only the tags) | 1,277 |
 | another spelling or form of a row | 2,259 |
-| without a link | 1,013 |
+| without a link | 1,017 |
 
 **Who made a link.** What the book states has no maker; every other link names the version of Claude that made it.
 
 - Links to DEDR, DBIA, Turner and Jambu's own sets stand in the sidecar, `data/other/forms/etymologies/20261231-gundert-malayalam.csv`
-  (12,449 links of 11,359 words). Its column `Source` has the entry and then the version: `dedr[entry 1];claude-opus-5-6`.
+  (12,455 links of 11,365 words). Its column `Source` has the entry and then the version: `dedr[entry 1];claude-opus-5-6`.
   A set of Jambu's own has no book to cite, so the version stands alone.
 - Links inside the book and those of `donors.csv` stand in the installed CSV. Its column `Link_Source` is empty where the book states the
   link, and otherwise has `claude-opus-5-6`, behind the work that has the source word (`steingass1892[p. 687];claude-opus-5-6`).
 - The book states a base word by its order (the main word, the word before one that is set a step deeper, the word in whose
-  paragraph another is explained), by a label ("CV." causative verb, "VN." verbal noun) or by its name: 21,395 of 24,249
-  derived rows. It states every second spelling, and the source word of 601 of the 730 loans.
+  paragraph another is explained), by a label ("CV." causative verb, "VN." verbal noun) or by its name: 21,364 of 24,232
+  derived rows. It states every second spelling, and the source word of 606 of the 737 loans.
 
 **Base words.** A sub-word is made from the word that it stands under or, if it begins with more of another word before it in the article,
 from that one (naṭappunilam 'cultivated ground' < naṭappu, not < naṭakka 'to walk'). A word that begins with neither has a base only if its
-label says so ("VN.", "CV."). 4,287 were set by hand, above all where a word is only spelled alike (vārijam 'lotus' is made from
+label says so ("VN.", "CV."). A causative or verbal noun goes to the verb before it, also where a simple noun begins in the same way (oṭivu 'breach' <
+oṭiyuka 'to break', not < oṭi 'groin'). 4,312 were set by hand, above all where a word is only spelled alike (vārijam 'lotus' is made from
 vāri 'water', not from vāri 'rafter'). Where the main word is not the first part of a compound, the first part is its base. Main words have the base that the book
 names behind them (laukikam "S. (lōkam)"), and words with a prefix or a lengthened first vowel have the simple word where the meaning
 is plain from it (akīrtti 'want of fame' < kīrtti, kaumāram < kumāran), but not others (anubhavam, upadēśam).
 
-**Dravidian words** (7,008 origins in DEDR). Most of DEDR's Malayalam words are Gundert's own. A word goes under the entry that
+**Dravidian words** (7,014 origins in DEDR). Most of DEDR's Malayalam words are Gundert's own. A word goes under the entry that
 prints the same word with a meaning in common. Derived words are left to their base word, unless DEDR lists them under another
 entry (kaṭalāṭi 'Achyranthes aspera', d1119, not kaṭal 'sea').
 
@@ -188,7 +189,7 @@ pair of meanings was read, because Turner often lists a namesake (attam 'evening
   his view. Words that came through Hindi, Marathi or Portuguese have that language in their tags.
 
 **Loans from other languages** (`donors.csv`). The Persian, Arabic, Hindustani, Portuguese, Marathi or English source word is looked up where Jambu has it:
-388 in Steingass's Persian dictionary, 136 in Platts's Urdu dictionary, 37 in those of Molesworth and McGregor, 23 among the source words
+388 in Steingass's Persian dictionary, 142 in Platts's Urdu dictionary, 38 in those of Molesworth and McGregor, 23 among the source words
 of KEED and of Sen's Bengali dictionary, and 146 in records. `named` is `book` where Gundert names this word, otherwise `Claude`. Twelve loans come from
 another word than the one he names, and the note says so: kavul 'agreement' is Arabic qaul, not qabūl. A compound that was borrowed whole has its
 source word in place of a base word (paujdār 'general', Persian faujdār). 1,277 loans have only their tags,
@@ -201,9 +202,10 @@ because Jambu lacks the source word: 1,247 are Sanskrit words that are not in Tu
 `links.csv`: `origin` is `d1159` (DEDR), `dbia15`, `da42` (DEDR's appendix), `13574-2` (a numbered section of Turner),
 `4832:Hindi` (Turner, borrowed through Hindi), `loan-dbia-38` (a lending word that Turner lacks), `j40` (one of Jambu's own sets), `p620:e2` (a word
 of this dictionary) or `loan:Persian`. `basis` is `same word and meaning` (7,031), `another spelling` (336), `made from` (645)
-or `read` (7,482: decided after reading both entries), and `evidence` is the word that it was compared with.
+or `read` (7,499: decided after reading both entries), and `evidence` is the word that it was compared with.
 
-Words of several languages that no entry covers are listed for Jambu's own cognate sets, not linked here (kolla 'yard round a house', Tamil *kollai*).
+Thirty words that Tamil or another neighbour has too, and that no entry covers, are listed for Jambu's own cognate sets and not linked here (kolla 'yard
+round a house', Tamil *kollai*).
 
 ## How it was checked
 
@@ -223,7 +225,7 @@ The dictionaries and lists only served to find doubtful words; nothing of them i
 
 **Meanings and links.** Meanings were compared with DEDR's for the same words, and loans with those that the Tamil Lexicon, Kittel's Kannada and Gwynn's Telugu
 dictionary have from the same source. The words of DEDR that no row reaches, the sub-words without a base (1,910), the words without a meaning (369), the
-rows with several origins and all 730 pairs of `donors.csv` were read one by one. For the whole book, lists of one kind were read: short, long and cut-off meanings,
+rows with several origins and all 737 pairs of `donors.csv` were read one by one. For the whole book, lists of one kind were read: short, long and cut-off meanings,
 numbered senses against the numbers in the paragraph, words behind "also", "or", "&" and "=", labels, genders, proper names, references, abbreviated words,
 base words, and places without a row.
 
