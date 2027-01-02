@@ -236,7 +236,9 @@ class Book:
             if not printed:
                 return
         labels = self.decision(word, "labels")
-        if labels:                                         # the labels of the paragraph, where they belong to a quotation
+        if labels and labels.startswith("+"):              # ``fine-eyed, f.``: a label behind the meaning
+            par.labels, par.first = ([*names, *labels[1:].split("|")] for names in (par.labels, par.first))
+        elif labels:                                       # the labels of the paragraph, where they belong to a quotation
             par.labels = [name for name in labels.split("|") if name != "none"]
         languages = self.decision(word, "languages")
         if languages:                                      # misprints: L. for S., P. for T.; or labels that name no language: Pers. pronoun
