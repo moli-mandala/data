@@ -163,7 +163,8 @@ same spelling, nasal vowels aside, so Turner's own placing of the word decides.
   what the forms table cannot: 127 words that Turner has under two or three entries, loans from a word of
   another modern language (49), and extended stems. Rows that are added there later for other words stay when the
   importer runs again, if they have a note. For a word that the importer links itself, a later row stays if its note
-  begins with "Turner has the same word": Turner lists that word in another entry, or in a second one.
+  begins with "Turner has the same word": Turner lists that word in another entry, or in a second one. 12,818 learned
+  Sanskrit words got a link there on 2 January 2027 ([review](../../../../../source_checklists/20270102-learned-words-review.md)).
 
 ## Links between Marathi words
 

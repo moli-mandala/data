@@ -198,7 +198,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_links_added_after_the_import():
     """They were found by comparing the words with CDIAL, or stand in Turner's own references ("cf. X", "v. X")."""
-    assert Counter(link["Kind"] for link in LATER) == {"reflex": 462, "derived": 447, "component": 335, "borrowed": 298}
+    assert Counter(link["Kind"] for link in LATER) == {"reflex": 462, "derived": 549, "component": 627, "borrowed": 1075}
     assert all(link["Notes"] and link["Status"] in ("accepted", "uncertain") for link in LATER)
     # the order in which the importer writes the file, so that its next run changes nothing
     assert SIDECAR == OWN + LATER

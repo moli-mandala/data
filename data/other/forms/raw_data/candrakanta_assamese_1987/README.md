@@ -202,6 +202,8 @@ keeps them. It stops if one of them no longer fits. That also happens to its own
 registered the words, because until then their IDs follow from the order of the rows: if rows are added or taken
 out before that, delete the old links first.
 
+Among them are 6,306 learned Sanskrit words, which lead to Macdonell's dictionary ([review](../../../../../source_checklists/20270102-learned-words-review.md)).
+
 Three Assamese words of CDIAL are probably misread, ৰ for ব, and are not linked to the words of this
 book: 9605 *bʰerā*, *bʰeruvā* (here *bʰeba*, *bʰebuwa*), 6123 *ḍāri* (*ḍabi*), 11497 *bāyar* (*bayab*).
 

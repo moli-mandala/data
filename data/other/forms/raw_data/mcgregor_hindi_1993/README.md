@@ -173,7 +173,8 @@ combining forms, prefixes and suffixes, and words with two languages.
 - Some 70 references name a word that DSAL's text lacks or that could not be found. They stand in the notes
   ("the same as …").
 - A word without a link is not thereby a word without an origin. Turner's dictionary leaves out most learned
-  words, and Persian, Arabic and English source words have no entries in Jambu.
+  words; 6,013 of them lead to Macdonell's Sanskrit dictionary since 2 January 2027, through the etymology sidecar
+  ([review](../../../../../source_checklists/20270102-learned-words-review.md)). Most Persian, Arabic and English source words have no link.
 - `tests/test_mcgregor_1993.py` checks the reading on short articles in the style of the book, because the
   pages are not in the repository. Where they are (`$MCGREGOR_HINDI_PAGES`), it also runs the importer and compares
   the result with the installed files.

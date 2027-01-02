@@ -176,7 +176,8 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
   again.
 
 17,507 headwords have no link of any kind: 5,650 Hindi words, 3,990 Sanskrit words, most of them learned words that
-CDIAL does not list, and 7,867 others, nearly all Persian or Arabic.
+CDIAL does not list, and 7,867 others, nearly all Persian or Arabic. 3,407 learned words, compounds among them, have got a link to
+Macdonell's Sanskrit dictionary since ([review](../../../../../source_checklists/20270102-learned-words-review.md)).
 
 ## Links between words of this dictionary
 

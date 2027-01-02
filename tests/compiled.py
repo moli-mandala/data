@@ -30,6 +30,17 @@ def form_ids():
             for row in _read("data/form-identities.csv") if row["Status"] == "active"}
 
 
+@lru_cache(maxsize=None)
+def identifiers(source):
+    """Entry key -> permanent ID of the rows of a source file. A row that no build has seen yet has the one that the next build gives it,
+    which follows from its place in the file."""
+    from assign_form_ids import fingerprint, mint_id
+
+    with (DATA / f"data/other/forms/{source}.csv").open(encoding="utf-8", newline="") as stream:
+        keys = [row[10] for row in csv.reader(stream)]
+    return {key: form_ids().get(key) or mint_id(fingerprint({}, key), f"{source}-{line}", set()) for line, key in enumerate(keys)}
+
+
 @lru_cache(maxsize=1)
 def word_ids():
     """Entry key -> permanent ID of the word that has the entry now: its own, or the one that it was joined with."""
