@@ -2636,7 +2636,7 @@ Rebuild with `make ingest SOURCE=20261231-biswas-bengali` (needs DSAL's saved pa
 [source package](data/other/forms/raw_data/biswas_bengali_2000/README.md) and
 [review](source_checklists/20261231-biswas-bengali-review.md).
 
-## Sheth's Prakrit–Hindi dictionary (14 September 2026 to 1 January 2027)
+## Sheth's Prakrit–Hindi dictionary (14 September 2026 to 2 January 2027)
 
 The whole of Hargovind Das T. Sheth's *Pāia-sadda-mahaṇṇavo* (Calcutta 1923–1928) is in, read from the digital edition
 of Digital Dictionaries of South Asia: 41,638 articles, 84,812 rows. `data/other/forms/20260914-sheth.csv` has the
@@ -2649,8 +2649,11 @@ The digital edition was typed by hand and has many errors: about one in thirty h
 more in the quotations. Both files were compared with scans of the printed book, the second before it came in and the
 first on 1 January 2027; the package lists each of the 13,500 corrections. 71,554 rows name the texts that Sheth cites.
 
-16,110 of these Prakrit rows and 12,339 Sanskrit ones have a link of their own to CDIAL. A word is linked where
-Turner cites it, or where Sheth's Sanskrit equivalent is Turner's headword; compounds and verb forms follow their headword.
+Every headword was compared with Turner's *Comparative Dictionary* by form and meaning: 27,369 Prakrit rows and 15,245
+Sanskrit ones have a link of their own. A word goes to the entry where Turner cites it, else to the one that has Sheth's
+Sanskrit word, if it is the Prakrit form of that word. Compounds and verb forms follow their headword, except 626 compounds
+that Turner treats in an entry. 88 of the links lead to the DEDR, which has local words that Turner lacks. 557 are
+uncertain. The tables of decisions say what each link rests on.
 
 Rebuild both files with `make ingest SOURCE=20260914-sheth`. See the
 [source package](data/other/forms/raw_data/sheth_2026/README.md), the reviews of

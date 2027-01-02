@@ -1,5 +1,10 @@
 # Sheth 1923 Sanskrit equivalents → CDIAL — research pass, 21 September 2026
 
+> **Replaced on 2 January 2027.** Every word of this part was compared with Turner anew, by form and meaning. Of the
+> 11,286 links below some 10,200 stay, 500 lead to another entry or section, and 600 are given up; some 13,300 are new.
+> See the [review of both parts](../sheth-complex-cdial-20261231/REVIEW.md). Its tables hold every decision now, and
+> `build_links.py` there writes the link files. The scripts here are kept as a record.
+
 Sheth's *Pāia-sadda-mahaṇṇavo* prints a bracketed Sanskrit equivalent for most Prakrit senses.
 The 14 September ingestion installed those as 26,191 standalone `Sk` rows plus source
 comparisons, with no ancestry. This pass links them, and the Prakrit senses they belong to, to

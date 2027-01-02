@@ -7,6 +7,13 @@ addenda for dictionaries, websites and etymological sources. The
 [package README](../data/other/forms/raw_data/sheth_2026/README.md) explains the files, how an article is read, the rule
 for changing a reading, and the kinds of error in the digital text.
 
+> **Later changes (2 January 2027).** The words of the first part were compared with Turner's dictionary one by one, as
+> those of the second had been; the [review of the links](../curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md)
+> has the numbers. That work also found 21 more typing errors in the Sanskrit brackets, most of them ्य read as य or द्ग
+> read as द्र; three labels and a cross-reference that had been read as part of a meaning; and three places where "see
+> above" does not mean the article just above. 68 lines of the four files changed, and none came or went. The numbers
+> below are those of 1 January.
+
 | | |
 |---|---|
 | Source | Hargovind Das T. Sheth, *Pāia-sadda-mahaṇṇavo*, Calcutta 1923–1928; the digital edition of Digital Dictionaries of South Asia (DDSA), copied on 2026-09-11, and two scans of the second edition, Varanasi 1963, on archive.org |
@@ -137,8 +144,8 @@ The full build ran on main at `0b444344` and was compared with the published tab
 
 ## Not done here
 
-- **Links for the first part by form and meaning.** September's pass looked up the Sanskrit equivalent only. The second
-  part was linked word by word, and the first should be, too: the review of the links gives the numbers.
+- **Links for the first part by form and meaning.** September's pass looked up the Sanskrit equivalent only. They were
+  made on 2 January 2027.
 - **English meanings.** The definitions are Hindi, so no row has a concept.
 - The compiled tables in `cldf/` are left to the next rebuild.
 - The browser database was not refreshed (gate 13).

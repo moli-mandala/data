@@ -29,8 +29,8 @@ Reviews: [14 September](../../../../../source_checklists/20260914-sheth-review.m
 [Sanskrit equivalents](../../../../../source_checklists/20260914-sheth-sanskrit-review.md),
 [31 December](../../../../../source_checklists/20261231-sheth-complex-review.md),
 [1 January](../../../../../source_checklists/20270101-sheth-comparison-review.md). Links to CDIAL:
-[September](../../../../../curation/etymology-lab/sheth-cdial-20260921/REVIEW.md),
-[December](../../../../../curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md).
+[both parts](../../../../../curation/etymology-lab/sheth-complex-cdial-20261231/REVIEW.md), and the
+[pass of September](../../../../../curation/etymology-lab/sheth-cdial-20260921/REVIEW.md) that they replace.
 
 ## Files
 
@@ -42,15 +42,15 @@ Reviews: [14 September](../../../../../source_checklists/20260914-sheth-review.m
 | `../sheth_rows.py` | the importer: rows, Sanskrit equivalents, comparisons, audit, reports, samples |
 | `../sheth_etyma.py` | reads the Sanskrit bracket of a row |
 | `../sheth_references.py`, `sheth_sources.tsv`, `sheth_sources.py` (in the root) | reader and list of the cited works |
-| `plain-audit.jsonl.gz`, `complex-audit.jsonl.gz` | one record for each article of the two files: rows, repairs, what was left out and why, every cited work |
+| `plain-audit.jsonl.gz`, `complex-audit.jsonl.gz` | one record for each article of the two files: rows, repairs, what was left out and why, every cited work. Written without compression, so that git keeps only what changes between two versions |
 | `plain-report.json`, `complex-report.json`, `plain-sample.json`, `complex-sample.json` | their counts and the last seeded samples |
 | `headwords.tsv` | 1,421 headwords that DDSA misreads or drops (`article`, `nth` headword, DDSA's reading, the book's, remark); "emended" in the remark means that the book itself has another spelling |
 | `joint-vowels.tsv` | 1,001 compounds whose first vowel DDSA dropped (`article`, number of the ring, DDSA's reading, the book's) |
 | `definition-words.tsv` | 5,357 misread Hindi words in definitions; `nth` tells equal words of an article apart, `scans` says how many of six OCR texts have the new reading |
 | `quotation-words.tsv` | 1,823 misread words in Prakrit quotations and forms |
-| `sanskrit-words.tsv` | 818 misread words in the Sanskrit brackets of the first part; those of the second are among the repairs in `../sheth_segment.py` |
+| `sanskrit-words.tsv` | 836 misread words in the Sanskrit brackets of the first part; those of the second are among the repairs in `../sheth_segment.py` |
 | `cited-works.tsv` | 810 odd spellings of cited works, for one article or (`*`) for all |
-| `cases.tsv` | 123 places that were once read wrongly, with the right value; the tests compare them |
+| `cases.tsv` | 125 places that were once read wrongly, with the right value; the tests compare them |
 | `print-review.tsv` | 1,515 odd readings that were looked up in the printed book; see below |
 
 ## How an article is read
@@ -107,7 +107,7 @@ has the regular word. Where the book has another legible reading and it is wrong
 the alphabet, the cited forms, the Sanskrit word or the dictionary's own headword prove it.
 
 What DDSA gets wrong, for whoever reads its text elsewhere. In the articles of the first part it misreads 2.8 % of the
-Hindi words in definitions (3,007 of 106,000), 2.3 % of the Sanskrit words (796 of 34,700), 3 % of the headwords (some
+Hindi words in definitions (3,007 of 106,000), 2.3 % of the Sanskrit words (814 of 34,700), 3 % of the headwords (some
 1,100 of 33,800) and 7 % of the words in quotations (816 of 11,300); in the second part the shares are about the same.
 
 - letters that look alike: इ/ह, ब/व, भ/म, ल/स, म/स, घ/ध, न/म, न/त, म/य, य/प/थ, ट/च, ट्ट/ट्ठ, ड्ड/ड्डु, च/व, प/ष, ण/णा, द्र/द्ग,

@@ -9,7 +9,8 @@ origin; this is the review of the import. With it the whole dictionary is in Jam
 > **Later changes (1 January 2027).** The first part was compared with the book too, and the importer of this part now
 > makes both; see [that review](20270101-sheth-comparison-review.md). `sheth_complex.py` is called `sheth_rows.py`,
 > `tests/test_sheth_complex.py` is `tests/test_sheth_rows.py`, and `complex-cases.tsv` is `cases.tsv`. That work also
-> changed 547 rows of this part, which has 42,207 now. The numbers below are those of 31 December.
+> changed 547 rows of this part, which has 42,207 now. On 2 January its links were read again beside those of the first
+> part, and 626 compounds got a link to the entry that Turner has for them. The numbers below are those of 31 December.
 
 | | |
 |---|---|
