@@ -34,7 +34,11 @@ class Meaning:
 
     @property
     def gloss(self) -> str:
-        return self.senses[0][1] if len(self.senses) == 1 else " ".join(f"{n}. {text}" for n, (_, text) in enumerate(self.senses, 1))
+        """The senses, numbered anew if there are several. A meaning that is a quotation as a whole stands without its marks."""
+        if len(self.senses) != 1:
+            return " ".join(f"{n}. {text}" for n, (_, text) in enumerate(self.senses, 1))
+        text = self.senses[0][1]
+        return text[1:-1] if re.fullmatch(r'"[^"]*"', text) else text
 
     def shown(self, number: str) -> str:
         """The number under which a sense of the book is shown: "" for the only one, None if it is not shown."""

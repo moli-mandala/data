@@ -20,14 +20,14 @@ from urllib.parse import unquote
 import pytest
 
 import _package_modules
-from compiled import own_set_links
+from compiled import article, own_set_links
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/gundert_malayalam_1872"
 STEM = "20261231-gundert-malayalam"
-_PACKAGE, (book, extract, import_source, outputs, parse, rows, words) = _package_modules.load(
-    PKG, "book", "extract", "import_source", "outputs", "parse", "rows", "words")
+_PACKAGE, (book, extract, import_source, links, outputs, parse, rows, words) = _package_modules.load(
+    PKG, "book", "extract", "import_source", "links", "outputs", "parse", "rows", "words")
 KEY = "gundert1872:"
 CLAUDE = "claude-opus-5-6"
 
@@ -50,6 +50,7 @@ def short(key):
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", rows.FIELDS)
 BY_KEY = {short(row["Entry_Key"]): row for row in ROWS}
 SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+OWN, LATER = SIDECAR[:12449], SIDECAR[12449:]                                         # the importer's links, and those that were added to other words afterwards
 CITED = read(PKG / "citations.csv")
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _packed:
     AUDIT = [json.loads(line) for line in _packed]
@@ -209,6 +210,8 @@ ARTICLES = [
     # the book doubts a meaning; once the sign was lost
     (["⟨പട്ടച്ചാവൽ⟩ B. a pheasant (?)", "⟨ആവണം⟩ T. Market, street. (?) ⟨ആ. ത്തിൽ⟩ RC."],
      ["paṭṭaccāval ‘a pheasant (?)’", "āvaṇam ‘market, street (?)’ O Also Tamil."]),
+    # a meaning that is a quotation as a whole stands without its marks, which a build would take away
+    (["⟨തുമര⟩ \"Dholl-gram\".", "⟨സാമൂരി⟩ \"Lord of the sea\" or Samorin."], ["tumara ‘Dholl-gram’", "sāmūri ‘\"Lord of the sea\" or Samorin’"]),
     # ligatures of Latin names, proper names, colons
     (["⟨താമര⟩ ⟦tāmara⟧ S. Lotus, Nymphæa nelumbo."], ["tāmara ‘lotus, Nymphaea nelumbo’ O Sanskrit. T loanword loan:Sanskrit"]),
     (["⟨കേളു⟩ ⟦kēḷu⟧ M. N. pr. of men (fr. ⟨കേരളൻ⟩)."], ["kēḷu ‘name of men’ O From *kēraḷan*. T proper-noun"]),
@@ -311,10 +314,18 @@ CHURN = "⟨മത്തു⟩ ⟦mattụ⟧ T. M. 1. (S. ⟨മദം⟩) Intox
     (["⟨കാൽ⟩ 5. Foot.", "⟨വിരൽ⟩ T. M. Finger.", "⟨കാല്വിരൽ⟩ T. M. Toe."],
      {"links": [{"key": "p9990:e3", "form": "kālviral", "origin": "p9990:e1"}, {"key": "p9990:e3", "form": "kālviral", "origin": "p9990:e2"}]},
      ["kāl ‘foot’ O Also Tamil, Kannada, Telugu, Tulu.", "viral ‘finger’ O Also Tamil.", "kālviral ‘toe’ < e1|e2 O Also Tamil."]),
+    # … and a set of Jambu's own, Indo-Aryan (j40) or Dravidian (j74)
+    (["⟨കദാ⟩ ⟦kadā⟧ When?"], {"links": [{"key": "p9990:e1", "form": "kadā", "origin": "j40"}]}, ["kadā ‘when?’ T loanword loan:Indo-Aryan"]),
+    (["⟨ജണ്ടി⟩ ⟦ǰaṇḍi⟧ H. A pair."], {"links": [{"key": "p9990:e1", "form": "jaṇṭi", "origin": "j74"}]}, ["jaṇṭi ‘a pair’ O Hindustani."]),
     # donors.csv: the source word of a loan that Turner lacks
     (["⟨കുലേർ⟩ Port. colher. A trowel."],
      {"donors": [{"key": "p9990:e1", "form": "kulēr", "source": "id:loan-malayalam-pt-colher", "named": "book", "cited": "dalgado1936[p. 117]"}]},
      ["kulēr ‘a trowel’ << id:loan-malayalam-pt-colher O Portuguese *colher*. T loanword loan:Portuguese"]),
+    # … which takes the place of the base word where a compound was borrowed whole
+    (["⟨ഫൌജ്⟩ P. fauj, An army.¶⟨ഫൌജദാർ⟩ a general."],
+     {"donors": [{"key": "p9990:e1:sub:1", "form": "phaujadār", "source": "steingass1892:p0941:e015", "named": "Claude", "cited": "steingass1892[p. 941]"}],
+      "links": [{"key": "p9990:e1:sub:1", "form": "phaujadār", "origin": "loan:Persian"}]},
+     ["phauju ‘an army’ O Persian *fauj*. T loanword loan:Persian", "phaujadār ‘a general’ << steingass1892:p0941:e015 T loanword loan:Persian"]),
 ])
 def test_decisions(build, articles, tables, expected):
     assert [brief(row) for row in build(*articles, **tables)] == expected
@@ -369,26 +380,31 @@ def test_the_installed_files_are_what_the_importer_builds(made):
 
 def test_the_sidecar_has_the_origins_of_links_csv(made):
     """One line for every origin in another work, the one of the first meaning first."""
-    assert SIDECAR == made[0].links.sidecar(ROWS, STEM, ROOT)
+    ids = links.permanent_ids(ROWS, STEM, ROOT)
+    assert OWN == made[0].links.sidecar(ids, ROOT)
     ranks = defaultdict(list)
-    for line in SIDECAR:
+    for line in OWN:
         ranks[line["Form_ID"]].append(int(line["Rank"]))
         assert line["Form_ID"].startswith("f_") and line["Status"] in ("accepted", "uncertain") and not line["Pos"]
-        assert re.fullmatch(rf"(?:dedr\[(?:appendix )?entry \d+[^\]]*\]|dbia\[p\. \d+, no\. \d+\w?\]|CDIAL\[\d+\w*\]);{CLAUDE}", line["Source"]), line
-    assert all(found == list(range(1, len(found) + 1)) for found in ranks.values())
-    assert (len(SIDECAR), len(ranks)) == (12277, 11191)
+        # one of Jambu's own sets has no book that could be cited
+        assert re.fullmatch(rf"(?:dedr\[(?:appendix )?entry \d+[^\]]*\];|dbia\[p\. \d+, no\. \d+\w?\];|CDIAL\[\d+\w*\];){CLAUDE}", line["Source"]) or (
+            line["Source"] == CLAUDE and re.fullmatch(r"j\d+", line["Etymon_ID"])), line
+    assert len(ranks) == 11359 and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
     # a build turns the links to DBIA's sets and to those of DEDR's appendix into loans; thirteen words lead to the lending word itself
-    assert Counter((line["Kind"], line["Source"].partition("[")[0]) for line in SIDECAR) == {
-        ("reflex", "dedr"): 6942, ("borrowed", "CDIAL"): 4984, ("reflex", "dbia"): 338, ("borrowed", "dbia"): 10, ("borrowed", "dedr"): 3}
-    assert not any(row["Parameter_ID"] for row in ROWS)                                                              # all such links stand there
+    assert Counter((line["Kind"], line["Source"].partition("[")[0]) for line in OWN) == {
+        ("reflex", "dedr"): 7048, ("borrowed", "CDIAL"): 5047, ("reflex", "dbia"): 340, ("borrowed", "dbia"): 10, ("borrowed", "dedr"): 3, ("borrowed", CLAUDE): 1}
+    # a word has its links in one place: a build would replace those of its row by those of the sidecar
+    inside = {ids[row["Entry_Key"]] for row in ROWS if row["Variant_Of_Key"] or row["Borrowed_From_Key"] or row["Derivation_Parent_Keys"]}
+    assert not {line["Form_ID"] for line in SIDECAR} & inside and not {line["Form_ID"] for line in LATER} & set(ranks)
+    assert not any(row["Parameter_ID"] for row in ROWS)
 
 
 def test_counts():
     counts = MANIFEST["counts"]
-    assert counts["articles"] == len(AUDIT) == 9291 and counts["rows"] == len(ROWS) == len(BY_KEY) == 40886
+    assert counts["articles"] == len(AUDIT) == 9291 and counts["rows"] == len(ROWS) == len(BY_KEY) == 40887
     assert counts["row_kinds"] == {
-        "word under a main word": 20790, "main word": 9202, "word explained in passing": 6727, "another word printed beside one": 2465, "another spelling": 1702}
-    assert counts["status"] == {"word": 36719, "no word": 648, "points": 164}
+        "word under a main word": 20790, "main word": 9202, "word explained in passing": 6728, "another word printed beside one": 2465, "another spelling": 1702}
+    assert counts["status"] == {"word": 36720, "no word": 648, "points": 164}
     assert sum(counts["status"].values()) == counts["paragraphs_and_words_in_passing"] and sum(counts["row_links"].values()) == len(ROWS)
     pages = set(range(1, outputs.PAGES + 1)) - {page for page, _ in TEXTS}
     assert len(pages) == 46 and 360 in pages                                                                         # no article ends there; 360 stands on page 354
@@ -415,7 +431,7 @@ def test_rows_name_the_printed_page():
     for name, row in BY_KEY.items():
         page, printed = int(re.match(r"p(\d+):", name)[1]), int(re.fullmatch(r"gundert1872\[p\. (\d+)(?:, s\.v\. [^\]]+)?\]", row["Source"])[1])
         earlier[page - printed if page != 354 else "354"] += 1
-    assert earlier == {0: 33973, 1: 6307, 2: 320, 3: 81, 4: 27, 5: 27, 6: 36, 7: 14, "354": 101}
+    assert earlier == {0: 33974, 1: 6307, 2: 320, 3: 81, 4: 27, 5: 27, 6: 36, 7: 14, "354": 101}
     assert [BY_KEY[name]["Source"] for name in ("p354:e2", "p354:e15", "p354:e16")] == ["gundert1872[p. 354]", "gundert1872[p. 359]", "gundert1872[p. 360]"]
 
 
@@ -429,7 +445,7 @@ def test_every_repair_is_in_the_text():
     assert later == 10
     english = Counter(word for text in TEXTS.values() for word in re.findall(r"[A-Za-z]+", re.sub(r"⟨[^⟩]*⟩|⟦[^⟧]*⟧", "", text)))
     assert not [line for line in read(PKG / "english.csv") if line["typed"] in english]
-    assert MANIFEST["counts"]["repairs"] == sum(len(article.get("repairs", ())) for article in AUDIT) == len(read(PKG / "corrections.csv")) == 1026
+    assert MANIFEST["counts"]["repairs"] == sum(len(article.get("repairs", ())) for article in AUDIT) == len(read(PKG / "corrections.csv")) == 1027
 
 
 def test_the_audit_is_packed_without_compression():
@@ -640,20 +656,20 @@ def test_who_made_a_link():
     made = Counter()
     for name, row in BY_KEY.items():
         if row["Borrowed_From_Key"]:
-            assert row["Link_Source"] == "" or re.fullmatch(rf"(?:[a-z][\w-]*\[[^\]]+\];)?{CLAUDE}", row["Link_Source"]), name
+            assert row["Link_Source"] == "" or re.fullmatch(rf"(?:[a-z][\w-]*\[[^\]]+\];)*{CLAUDE}", row["Link_Source"]), name
             made["loan", bool(row["Link_Source"])] += 1
         elif row["Derivation_Parent_Keys"]:
             assert row["Link_Source"] in ("", CLAUDE), name
             made["base word", bool(row["Link_Source"])] += 1
         else:
             assert not row["Link_Source"], name                                                                      # the book states every second spelling
-    assert made == {("loan", False): 578, ("loan", True): 85, ("base word", False): 21399, ("base word", True): 2818}
+    assert made == {("loan", False): 601, ("loan", True): 129, ("base word", False): 21395, ("base word", True): 2854}
     bibliography = (ROOT / "cldf/sources.bib").read_text(encoding="utf-8")
     assert bibliography.count(f"{{{CLAUDE},") == bibliography.count("{gundert1872,") == bibliography.count("{dalgado1936,") == 1
 
 
 def test_targets_exist():
-    """Every entry of Turner, DEDR and DBIA, and every source word in another dictionary or in a list of records, is there."""
+    """Every entry of Turner, DEDR and DBIA, every set of Jambu's own, and every source word in another dictionary or in a list of records is there."""
     numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
     addenda = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}                                       # they only lead to the main entry
     sets = {line["ID"] for work in ("dedr", "dbia") for line in read(ROOT / f"data/{work}/params.csv", ["ID"])}
@@ -672,15 +688,18 @@ def test_targets_exist():
         elif entry.startswith("loan-"):
             assert entry in records, line
             origins["record"] += 1
+        elif entry.startswith("j"):
+            assert entry in links.families(), line
+            origins["own set"] += 1
         else:
             assert entry in sets, line
             origins["DEDR" if re.match(r"d\d", entry) else "set of loans"] += 1
-    assert origins == {"DEDR": 6903, "Turner": 4984, "word": 2731, "set of loans": 377, "language": 272, "record": 13}
+    assert origins == {"DEDR": 7008, "Turner": 5047, "word": 2806, "set of loans": 380, "language": 320, "record": 13, "own set": 1}
     there = {key for path in (ROOT / "data/other/forms").glob("*.csv") for key in re.findall(
         rf"(?<![^,])(?:{'|'.join(sorted({re.escape(line['source'].split(':')[0]) for line in lent if not line['source'].startswith('id:')}))}):[^,]+(?=,)",
         path.read_text(encoding="utf-8"))} if lent else set()
     missing = [line for line in lent if (line["source"].removeprefix("id:") not in records if line["source"].startswith("id:") else line["source"] not in there)]
-    assert len(lent) == 663 and not missing
+    assert len(lent) == 730 and not missing
 
 
 # ------------------------------------------------------------------ compiled tables
@@ -688,7 +707,7 @@ def test_targets_exist():
 
 @pytest.fixture(scope="module")
 def compiled():
-    """What a build made of this source: the words by Entry_Key, the links that start there, and the addresses of all entries."""
+    """What a build made of this source: the words by Entry_Key, the links that start there, and the addresses of all records."""
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as handle:
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
@@ -728,18 +747,24 @@ def test_every_link_survives_the_build(compiled):
     forms, found, ids = compiled
     donors = {ids.get(line["Set_ID"], line["Set_ID"]): line["Donor_ID"]
               for line in read(ROOT / "data/dravidian-loan-sets.csv") if line["Decision"] == "loan"}
-    stated = defaultdict(set)
-    for line in SIDECAR:
-        # a build turns a word under a set of loans into a loan of the word behind the set
-        kind, entry = ("borrowed", donors[line["Etymon_ID"]]) if line["Etymon_ID"] in donors else (line["Kind"], line["Etymon_ID"])
-        stated[line["Form_ID"]].add((kind, ids.get(entry, entry), line["Source"]))
+
+    def stated(lines):
+        out = defaultdict(set)
+        for line in lines:
+            # a build turns a word under a set of loans into a loan of the word behind the set
+            kind, entry = ("borrowed", donors[line["Etymon_ID"]]) if line["Etymon_ID"] in donors else (line["Kind"], line["Etymon_ID"])
+            out[line["Form_ID"]].add((kind, ids.get(entry, article(entry)), line["Source"]))
+        return out
+
+    own, later = stated(OWN), stated(LATER)
     for name, row in BY_KEY.items():
         ident, lender = forms[name]["ID"], row["Borrowed_From_Key"].removeprefix("id:")
         parents = [forms[short(parent)]["ID"] for parent in row["Derivation_Parent_Keys"].split("|") if parent]
-        expected = stated[ident] | {("component" if len(parents) > 1 else "derived", parent, row["Link_Source"]) for parent in parents}
+        expected = own[ident] | {("component" if len(parents) > 1 else "derived", parent, row["Link_Source"]) for parent in parents}
         if row["Variant_Of_Key"]:
             expected.add(("variant", forms[short(row["Variant_Of_Key"])]["ID"], ""))
         if lender:
             expected.add(("borrowed", ids.get(lender, lender), row["Link_Source"]))
-        own = own_set_links(ident)                                                                                   # they have their own source and tests
-        assert {link for link in found[name] if link[:2] not in own} == expected, name
+        # Jambu's own sets have their own sources and tests, and links that were added later wait for the next build
+        links_there = {link for link in found[name] if link[:2] not in own_set_links(ident)}
+        assert links_there in (expected, expected | later[ident]), name

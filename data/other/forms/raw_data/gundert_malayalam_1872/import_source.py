@@ -33,11 +33,13 @@ import extract  # noqa: E402
 import outputs  # noqa: E402
 from book import Book  # noqa: E402
 from citations import FIELDS as CITATION_FIELDS, Citations  # noqa: E402
-from links import FIELDS as LINK_FIELDS  # noqa: E402
+from links import FIELDS as LINK_FIELDS, permanent_ids  # noqa: E402
 from rows import FIELDS, Rows  # noqa: E402
 
 ROOT = HERE.parents[4]
 sys.path.insert(1, str(ROOT))
+from etymology_assignments import with_later_rows  # noqa: E402
+
 STEM = "20261231-gundert-malayalam"
 OUTPUTS = {
     "forms": ROOT / f"data/other/forms/{STEM}.csv",
@@ -126,7 +128,9 @@ def main() -> None:
         review = outputs.REVIEWS[-1]
         drawn = outputs.sample(rows, {row["Unit_ID"]: row for row in table("sample-review.csv")}, review["seed"], review["size"])
         outputs.write_csv(OUTPUTS["forms"], FIELDS, rows.forms, header=False)
-        outputs.write_csv(OUTPUTS["etymologies"], LINK_FIELDS, rows.links.sidecar(rows.forms, STEM, ROOT))
+        ids = permanent_ids(rows.forms, STEM, ROOT)
+        inside = [ids[row["Entry_Key"]] for row in rows.forms if row["Variant_Of_Key"] or row["Borrowed_From_Key"] or row["Derivation_Parent_Keys"]]
+        outputs.write_csv(OUTPUTS["etymologies"], LINK_FIELDS, with_later_rows(rows.links.sidecar(ids, ROOT), OUTPUTS["etymologies"], inside))
         outputs.write_csv(OUTPUTS["citations"], CITATION_FIELDS, citations)
         outputs.write_audit(OUTPUTS["audit"], audit)
         outputs.write_csv(OUTPUTS["sample"], outputs.SAMPLE_FIELDS, drawn)

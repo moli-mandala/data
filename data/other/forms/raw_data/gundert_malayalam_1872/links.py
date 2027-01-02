@@ -1,12 +1,14 @@
-"""The origin of each word in Jambu: an entry of DEDR, DBIA or Turner, or the word of this dictionary that it is made from.
+"""The origin of each word in Jambu: an entry of DEDR, DBIA or Turner, one of Jambu's own cognate sets, or the word of this
+dictionary that it is made from.
 
 links.csv holds the decisions, one line for every origin; the origin of the first meaning comes first. README.md says
 how they were found. A word that is not listed keeps what the book says: its loan label and the word that it is made from.
 The entries of other books are not Gundert's: they stand in the sidecar, which names the entry and who found it.
 
 donors.csv has the loans whose source is no entry of Turner's: the Persian, Portuguese or English word that they come from,
-a row of another dictionary or a record of data/other/params. These links stand in the row, and so do those to base words;
-the column Link_Source names who made them, unless the book itself does.
+a row of another dictionary or a record of data/other/params. A compound that was borrowed whole (paujdār 'general', Persian
+faujdār) has its source there too, in place of the word that it seems to be made from. These links stand in the row, and so do
+those to base words; the column Link_Source names who made them, unless the book itself does.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from __future__ import annotations
 import csv
 import re
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 from typing import Iterator, NamedTuple
 
@@ -22,12 +25,20 @@ KEY = "gundert1872:"
 FOUND_BY = "claude-opus-5-6"                                            # the key in cldf/sources.bib
 SET = re.compile(r"(?:dbia|da)\d")                                      # words that DBIA and DEDR's appendix collect as loans
 DRAVIDIAN = re.compile(r"d\d")
+OWN = re.compile(r"j\d")                                                # Jambu's own cognate sets
 UNDECIDED = {"dbia80", "dbia141", "dbia181", "dbia196", "dbia332", "dbia336", "da32", "da33"}      # … where data/dravidian-loan-sets.csv leaves open who borrowed
 
 
+@cache
+def families() -> dict[str, str]:
+    """The family of each of Jambu's own cognate sets: j40 is Indo-Aryan."""
+    folder = Path(__file__).resolve().parents[5] / "data/cognate-sets"
+    return {row["ID"]: row["Language_ID"] for path in sorted(folder.glob("2*.csv")) if not path.name.endswith("-words.csv") for row in read(path)}
+
+
 class Line(NamedTuple):
-    """``origin`` is d1159, dbia15, da42, 13574-2, 4832:Hindi (Turner's entry, borrowed through Hindi), loan-dbia-38, p620:e2
-    (a word of this dictionary) or loan:Persian (only the language, which the book does not name)."""
+    """``origin`` is d1159, dbia15, da42, 13574-2, 4832:Hindi (Turner's entry, borrowed through Hindi), loan-dbia-38, j40 (one of
+    Jambu's own sets), p620:e2 (a word of this dictionary) or loan:Persian (only the language, which the book does not name)."""
     key: str
     form: str
     origin: str
@@ -40,18 +51,23 @@ class Line(NamedTuple):
         return "" if self.origin.startswith(("p", "loan:")) else self.origin.partition(":")[0]
 
     @property
+    def dravidian(self) -> bool:
+        """Whether the entry holds the word's own family, and not the words from which it was borrowed."""
+        return bool(DRAVIDIAN.match(self.origin) or OWN.match(self.origin) and families()[self.origin] == "PDr")
+
+    @property
     def donor(self) -> str:
         """The tag for the language that Malayalam borrowed the word from."""
         if self.origin.startswith("loan:"):
             return self.origin
-        if DRAVIDIAN.match(self.origin) or self.origin.startswith("p") or self.origin in UNDECIDED:
+        if self.dravidian or self.origin.startswith("p") or self.origin in UNDECIDED:
             return ""
-        return "loan:" + ("Indo-Aryan" if SET.match(self.origin) else self.origin.partition(":")[2] or "Sanskrit")
+        return "loan:" + ("Indo-Aryan" if SET.match(self.origin) or OWN.match(self.origin) else self.origin.partition(":")[2] or "Sanskrit")
 
     def compared(self) -> str:
         """What was compared, for a line of the sidecar."""
-        if DRAVIDIAN.match(self.origin) or SET.match(self.origin):
-            book = "DBIA" if self.origin.startswith("dbia") else "DEDR"
+        if DRAVIDIAN.match(self.origin) or SET.match(self.origin) or OWN.match(self.origin):
+            book = "DBIA" if self.origin.startswith("dbia") else "Jambu's own set" if OWN.match(self.origin) else "DEDR"
             return f"{book} has {self.evidence} here" if self.evidence else ""
         language = "Indo-Aryan" if self.evidence.startswith("*") else "Sanskrit"
         through = self.origin.partition(":")[2]
@@ -93,7 +109,7 @@ class Links:
         lines = self.lines.get(key) or self.lines.get(like) or []
         if not lines or lines[0].origin.startswith("p"):
             return said
-        if DRAVIDIAN.match(lines[0].origin):
+        if lines[0].dravidian:
             return []
         donors = [line.donor for line in lines if line.donor]
         return said or ["loanword", *dict.fromkeys(donors)] * bool(donors)
@@ -112,9 +128,9 @@ class Links:
                 row["Derivation_Parent_Keys"] = "|".join(made)
         for key, donor in self.donors.items():
             row = rows.get(key)
-            if not row or row["Form"] != donor.form or row["Variant_Of_Key"] or row["Derivation_Parent_Keys"] or self.entries(key):
+            if not row or row["Form"] != donor.form or row["Variant_Of_Key"] or any(not line.origin.startswith("loan:") for line in self.lines.get(key, ())):
                 raise ValueError(f"donors.csv: {key} is {row and row['Form']}, not {donor.form}, or has another link")
-            row["Borrowed_From_Key"], row["Link_Source"] = donor.source, donor.maker
+            row["Borrowed_From_Key"], row["Derivation_Parent_Keys"], row["Link_Source"] = donor.source, "", donor.maker
             row["Notes"] = "; ".join(filter(None, (row["Notes"], donor.note)))
 
     def entries(self, key: str) -> list[Line]:
@@ -125,10 +141,12 @@ class Links:
         """Whether a row has several origins, or an uncertain one."""
         return len(self.lines[key]) > 1 or bool(self.lines[key][0].status)
 
-    def sidecar(self, forms: list[dict[str, str]], stem: str, repository: Path) -> list[dict[str, str]]:
-        """The links to entries of other books. A row with several origins or an uncertain one also says what was compared."""
+    def sidecar(self, ids: dict[str, str], repository: Path) -> list[dict[str, str]]:
+        """The links to entries of other books. A row with several origins or an uncertain one also says what was compared.
+
+        ``ids`` are the permanent IDs of all rows.
+        """
         chosen = {key: found for key in self.lines if (found := self.entries(key))}
-        ids = permanent_ids(forms, set(chosen), stem, repository)
         addresses = {row["Legacy_ID"]: row["Form_ID"] for row in read(repository / "cldf/form-id-aliases.csv")
                      if SET.match(row["Legacy_ID"]) or row["Legacy_ID"].startswith("loan-")}
         pages = {}                                                      # of DBIA's sets, and of the lending words that only DBIA and DEDR name
@@ -138,12 +156,11 @@ class Links:
         out = []
         for key, lines in chosen.items():
             for rank, line in enumerate(lines, 1):
-                dravidian = line.entry.startswith("d")
-                printed = pages.get(line.entry) or (f"dedr[{'appendix ' * line.entry.startswith('da')}entry {line.entry.lstrip('da')}]" if dravidian
-                                                    else f"CDIAL[{line.entry.partition('-')[0]}]")
+                printed = pages.get(line.entry) or (f"dedr[{'appendix ' * line.entry.startswith('da')}entry {line.entry.lstrip('da')}]" if line.entry.startswith("d")
+                                                    else "" if OWN.match(line.entry) else f"CDIAL[{line.entry.partition('-')[0]}]")
                 out.append(dict(zip(FIELDS, (
-                    ids[key], addresses.get(line.entry, line.entry), "reflex" if dravidian else "borrowed", str(rank),
-                    line.status or "accepted", f"{printed};{FOUND_BY}", line.compared() if self.divided(key) else "", ""))))
+                    ids[key], addresses.get(line.entry, line.entry), "reflex" if line.dravidian or SET.match(line.entry) else "borrowed", str(rank),
+                    line.status or "accepted", ";".join(filter(None, (printed, FOUND_BY))), line.compared() if self.divided(key) else "", ""))))
         return out
 
 
@@ -152,7 +169,7 @@ def read(path: Path) -> Iterator[dict[str, str]]:
         yield from csv.DictReader(handle)
 
 
-def permanent_ids(forms: list[dict[str, str]], wanted: set[str], stem: str, repository: Path) -> dict[str, str]:
+def permanent_ids(forms: list[dict[str, str]], stem: str, repository: Path) -> dict[str, str]:
     """Entry_Key → f_… ID: the registered one, or for a row that no build has seen yet the one that a build will give.
 
     A build derives a new ID from the Entry_Key and the row's place in the file, if the row has no ``Parameter_ID``.
@@ -160,9 +177,6 @@ def permanent_ids(forms: list[dict[str, str]], wanted: set[str], stem: str, repo
     from assign_form_ids import fingerprint, mint_id
 
     known = {row["Source_Key"]: row["Form_ID"] for row in read(repository / "data/form-identities.csv")
-             if row["Source_Key"] in wanted and row["Status"] == "active"}
-    for index, row in enumerate(forms):
-        key = row["Entry_Key"]
-        if key in wanted and key not in known:
-            known[key] = mint_id(fingerprint({}, key), f"{stem}-{index}", set())
-    return known
+             if row["Source_Key"].startswith(KEY) and row["Status"] == "active"}
+    return {key: known.get(key) or mint_id(fingerprint({}, key), f"{stem}-{index}", set())
+            for index, key in enumerate(row["Entry_Key"] for row in forms)}
