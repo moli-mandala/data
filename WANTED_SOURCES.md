@@ -396,9 +396,6 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
   (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
-- **Biddulph's other vocabularies of 1880** (*Tribes of the Hindoo Koosh*, appendices B–J), most with declensions or a sketch of grammar:
-  Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. The Burushaski one is in.
-  [Scan](https://archive.org/details/dli.pahar.0973), out of copyright.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,
