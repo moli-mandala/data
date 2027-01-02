@@ -103,7 +103,11 @@ def test_every_old_form_names_a_word_and_says_what_it_is():
 
 
 def test_every_row_about_an_entry_gives_another_old_form_or_a_reason():
-    for row in rows_about_words("entries.csv", ["Entry", "Old_Form", "Kind", "Note", "By", "Date"]):
+    for row in rows_about_words("entries.csv", ["Entry", "Old_Form", "Stage", "Change", "Kind", "Note", "By", "Date"]):
         assert row["Old_Form"] or row["Kind"], row
         assert re.fullmatch(r"[^\s*-]*", row["Old_Form"]), row
+        # a form has its stage, and says how it differs from the headword
+        assert (row["Stage"] in {"OIA", "MIA"} and row["Change"]) if row["Old_Form"] else not row["Stage"] + row["Change"], row
+        # Old Indo-Aryan has no short e and o, and no two vowels side by side
+        assert row["Stage"] != "OIA" or not re.search("[eoïü]", row["Old_Form"]), row
         assert (row["Kind"] in KINDS and row["Note"]) if row["Kind"] else not row["Note"], row
