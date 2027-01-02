@@ -2106,11 +2106,11 @@ with the version of Claude that found it. 120 source words, nearly all English, 
 ### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
 
 `data/other/forms/raw_data/hale_1973/import_source.py --install` writes the word lists that Austin Hale
-edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
+edited for SIL (Norman 1973): 21,369 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
 Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
 Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
 from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
-origins: 2,013 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+origins: 2,013 of the 2,138 Nepali words have one, and 4,604 words of the other languages were borrowed, nearly
 all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
 
 ### Keller's word lists of Ladakh, 1986 (2 January 2027)
@@ -2121,6 +2121,17 @@ and Shamskat), Zanskari, Lhasa Tibetan and Amdo Tibetan. Zanskari and Amdo are n
 twice and compared with the Balti and Purik lists of the survey of Northern Pakistan, which asks for the same
 words. `cells.csv` holds the lists as written, `notes.csv` the 25 words that stand in a wrong line, and
 `links.csv` 15 loans and 56 words made of others. The Tibetan words themselves have no old forms yet.
+
+### SIL's word lists of seven languages of Nepal, 1970 (2 January 2027)
+
+`data/other/forms/raw_data/pike_1970/import_source.py --install` writes the word lists of SIL's report on tone
+(Hale and Pike 1970, Part II): Gurung, Tamang, Thakali, Chepang, Newari, Sunwar and Sherpa for 1,007 English
+headings. The same linguists gave longer lists to the book of 1973. 2,691 of the 6,282 words are the same there and
+have no second row: the row of 1973 cites both works. So the importer of `hale_1973` has to run again when
+`words.csv` of this package changes. The other words are 3,588 rows here. The report marks the four tones of
+Tamang, which the book writes in another way. `links.csv` holds the 1,054 words that were borrowed, nearly all from
+Nepali, or made with such a word, and `old-forms.csv` the 140 old forms that Pittman and Glover propose for Tamang,
+Gurung and Thakali. Those are not in the source file.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
