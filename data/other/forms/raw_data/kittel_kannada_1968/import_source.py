@@ -71,7 +71,8 @@ def build(records: list[dict] | None = None) -> Rows:
     names = ("headwords", "compounds", "same", "apart", "anchors", "links")
     words = Dictionary(records or extract.load(), extract.layout(), *(extract.table(f"{name}.tsv") for name in names))
     words.connect()
-    rows = Rows(words, extract.table("members.tsv"), Formation(words, extract.table("formed.tsv"), extract.table("parts.tsv")))
+    formation = Formation(words, extract.table("formed.tsv"), extract.table("parts.tsv"))
+    rows = Rows(words, extract.table("members.tsv"), formation, extract.table("cited.tsv"))
     rows.build()
     check(rows)
     return rows
@@ -127,6 +128,8 @@ def kind_of_row(row: dict) -> str:
 
 
 def kind_of_link(row: dict) -> str:
+    if re.fullmatch(r"(?:id:)?j\d+", row["Parameter_ID"] or row["Borrowed_From_Key"]):
+        return "under a set of Jambu's own, or borrowed from one"
     if target := row["Parameter_ID"]:
         of_loans = "an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR"
         return "under an entry of DEDR" if re.match(r"d\d", target) else f"under {of_loans}"

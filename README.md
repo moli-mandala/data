@@ -2471,19 +2471,20 @@ keep the rows that were added for other words, and an importer that does the sam
 ## Kittel's Kannada dictionary (31 December 2026)
 
 `data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
-edition of M. Mariappa Bhat (1968–1971): 90,231 rows, from 63,439 entries and the compounds printed under them. The text is
+edition of M. Mariappa Bhat (1968–1971): 90,227 rows, from 63,439 entries and the compounds printed under them. The text is
 the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
 words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
 page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,641 words stand under an entry of DEDR and 307 under a loan
-set of DBIA or DEDR's appendix. 10,645 are linked as loans: 9,872 to a headword of CDIAL, and 773 to a source word that CDIAL
-lacks, mostly a Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that came
-through Marathi or Hindustani goes to the source of that word. Compounds are linked to their members, learned words to the words
-that they are made of, and other spellings to the word that has the origin. 80% of the native entries and 82% of the others reach
-an older word in this way, and 7,435 rows have no link. Two dialects are new, Mangalore and the Bēḍas of Dharwar.
+and Turner, so the links to their dictionaries are Jambu's own. 6,841 words stand under an entry of DEDR and 314 under a loan
+set of DBIA or DEDR's appendix. 11,603 are linked as loans: 10,147 to a headword of CDIAL, and 1,456 to a source word that CDIAL
+lacks, mostly a Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
+came through Marathi or Hindustani goes to the source of that word if Jambu has it. Compounds are linked to their members, learned
+words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 88%
+of the others reach an older word in this way, and 4,913 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
+Dharwar. The 28 source words that Jambu did not have are entries in `data/other/params/20270101-kannada-loan-donors.csv`.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
 [package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the
@@ -2531,6 +2532,12 @@ modern languages are new: Hakha Lai, Falam Lai, Mara, Tedim, Thado Kuki, Paite, 
 
 The links are VanBik's, and his reconstructions keep their spelling. The tones of 497 sets stand as remarks on the entry,
 because he writes them in another chapter. Comparisons with Burmese and other languages outside Kuki-Chin are not taken in.
+
+SIL's survey of the Kuki-Chin languages of Bangladesh (`20260828-sil-kuki-chin-bangladesh.csv`: Mizo, Bawm, Pangkhua, Asho
+and Khumi) gives no etymology itself. Since 2 January 2027, 2,132 of its 3,235 words are linked to VanBik's sets, 256 of them
+as compounds. Claude made these links, and each cites the number and page of the set. Where only a part of a word belongs to
+the set, the note of the link names it: `cognate part: ni` for Khumi *kɨnni* 'sky'.
+
 Regenerate with `make ingest SOURCE=20270101-vanbik-kuki-chin`. See the
 [package notes](data/other/forms/raw_data/vanbik_2009/README.md) and the
 [review](source_checklists/20270101-vanbik-kuki-chin-review.md).

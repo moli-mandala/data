@@ -138,8 +138,8 @@ def test_words_that_a_list_only_marks_as_loans_lead_to_turner():
         "riezen2013easternmuria": "20260925-riezen-eastern-muria-numerals",
     }.items():
         for row in read_assignments([ROOT / f"data/other/forms/etymologies/{stem}.csv"]):
-            if not row["Source"].startswith(source):
-                continue  # Emeneau's two notes on Brahui words
+            if not row["Source"].startswith(source) or "claude-" in row["Source"]:
+                continue  # Emeneau's two notes on Brahui words, and links of words that the list does not mark
             assert row["Kind"] == "borrowed" and row["Rank"] == "1", row
             assert row["Source"].endswith(f";CDIAL[{row['Etymon_ID']}]"), row
             assert row["Etymon_ID"].split("-")[0] in headwords, row
