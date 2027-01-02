@@ -810,15 +810,29 @@ def restore_stacked_marks(entry):
     return re.sub('(?<=[āī])˅', '\u0306', entry)
 
 
+# Two entries have the number of another entry in the digital text, and the one that they have in the book is
+# missing there: {(digital text, headword): book}.
+MISNUMBERED = {("5065", "*ḍēhmu"): "5565", ("12642", "śṓṣa"): "12643"}
+_NUMBER_AND_HEADWORD = re.compile(r'(\s*)(\w+)(\s*</number>\s*<b>)([^<]*)')
+
+
+def renumbered(entry):
+    head = _NUMBER_AND_HEADWORD.match(entry)
+    number = MISNUMBERED.get((head[2], head[4])) if head else None
+    return head[1] + number + entry[head.end(2):] if number else entry
+
+
 readings = corrections()
 meaning_scopes, scopes_used = scopes(), set()
+# the numbers that the wanted entries have in the digital text
+PRINTED = ONLY | {digital for (digital, _), number in MISNUMBERED.items() if number in ONLY}
 
 # go through each entire digitised page
 for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
 
     # a single-entry run only touches the pages that carry that entry
     if ONLY and cached and not any(
-        re.search(r"<number>\s*" + re.escape(wanted) + r"\s*</number>", soups[page - 1]) for wanted in ONLY
+        re.search(r"<number>\s*" + re.escape(wanted) + r"\s*</number>", soups[page - 1]) for wanted in PRINTED
     ):
         continue
 
@@ -860,7 +874,7 @@ for page in tqdm(range(1, TOTAL_PAGES + 1), disable=bool(ONLY)):
         entry = entry.replace('*<i>', '<i>*')
         entry = entry.replace('<i>\'</i>', '\'')
 
-        entry = restore_stacked_marks(unicodedata.normalize('NFC', entry))
+        entry = renumbered(restore_stacked_marks(unicodedata.normalize('NFC', entry)))
         # Pin the parser: the default picks lxml when installed, which wraps the fragment in
         # <html><body>…</body></html> and leaks that wrapper into every entry's stored etymology.
         # html.parser keeps it a bare fragment (matching the historical output).
