@@ -28,9 +28,9 @@ VARIETIES = {
 }
 
 
-def main() -> None:
-    install(__doc__, HERE, stem="20270101-brohi-balochistan", source="brohi2012balochistan", author="Brohi",
-            varieties=VARIETIES, scan="https://library.sindhila.org/book/57", seed=2012)
+def main() -> list[list[str]]:
+    return install(__doc__, HERE, stem="20270101-brohi-balochistan", source="brohi2012balochistan",
+                   author="Brohi", varieties=VARIETIES, scan="https://library.sindhila.org/book/57", seed=2012)
 
 
 if __name__ == "__main__":
