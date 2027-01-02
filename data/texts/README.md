@@ -71,6 +71,7 @@ each of them.
 | Sen, Old and Middle Bengali | all | `sen_bengali_1971/records.csv` |
 | *Candrakānta Abhidhāna*, Assamese | those that it quotes from a text, some 2,200 | `candrakanta_assamese_1987/citations.csv` |
 | Praharaj, *Purnnachandra Ordia Bhashakosha*, Odia | those that it quotes from a text, some 14,200 | `praharaj_odia_1931/citations.csv.gz` |
+| Macdonell, *A Sanskrit-English Dictionary* | those for which it names one of five Vedic texts (RV., AV., VS., TS., ŚB.), some 1,350 | `macdonell_sanskrit_1893/citations.csv` |
 | Gandhari.org | all | `20260805-gandhari-org-audit.csv` |
 | Sircar, inscriptions | those with a reference to a dated corpus | `sircar_ieg_1966/audit.csv` |
 | Kittel, *Kannada–English Dictionary* | all | `kittel_kannada_1968/citations.csv.gz` |

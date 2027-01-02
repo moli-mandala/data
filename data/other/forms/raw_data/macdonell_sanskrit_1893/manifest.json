@@ -1,0 +1,64 @@
+{
+  "counts": {
+    "articles": 20752,
+    "rows": 60824,
+    "rows_of_verbs": 7475,
+    "rows_without_a_word_class": 557,
+    "left_out": {
+      "no meaning in the book": 583,
+      "only an inflected form of a verb": 93,
+      "given in another place, or no word of its own": 49,
+      "a root without a meaning, and without anything derived from it": 5
+    },
+    "rows_by_link": {
+      "derived": 26716,
+      "component": 22988,
+      "same word as Turner's": 8416,
+      "no link": 2113,
+      "variant": 591
+    },
+    "links_by_source": {
+      "macdonell1893;claude-opus-5-6": 30187,
+      "macdonell1893": 11182,
+      "CDIAL;claude-opus-5-6": 8384,
+      "monier-williams1899;claude-opus-5-6": 8044,
+      "claude-opus-5-6": 884,
+      "dbia;claude-opus-5-6": 21,
+      "dedr;claude-opus-5-6": 4,
+      "patyal5;claude-opus-5-6": 2,
+      "strand;claude-opus-5-6": 2,
+      "patyal2;claude-opus-5-6": 1
+    },
+    "roots_linked_in_the_sidecar": 181,
+    "words_cited_from_a_text": {
+      "RV": 1275,
+      "AV": 55,
+      "ŚB": 10,
+      "VS": 7,
+      "TS": 5
+    },
+    "idioms": 459,
+    "idioms_not_taken": 1447
+  },
+  "made by hand": {
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/additions.csv": "4470a9c96b09e6020e8a076581641098b18fcbf82835f8d1202e80ded5235b67",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/corrections.csv": "f2cf8987517c34e0b234dcc09fc8c0abdee5445c9c80ebccf1868f749e99c959",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/forms.csv": "75d7224fee832156eda129f9a998ab7dd591d536ac32738b2696f5b8a43f6a85",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/gaps.csv": "80708fa4c37b0021dc503de5227448e1553daf3a08daab3a7cc5250908edea02",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/idioms.csv": "55c619a01405f61f02d31f5dccfddda3056f0a7e5fe60c149f2082cb7fc85d8e",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/joins.csv": "2510d8ec89e0fdea67bdfa458b82f22123ba718367a21dfd8aa052e61cc0e7dd",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/links.csv": "cbbfe5b6d43d02b597feb0a9c4e75844f23189a16e8f0c20007532c348dbe6aa",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/meanings.csv": "053249d7d261817f381ee8ff16679a000f942a19b335379f29b76a9c116708d5",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/remarks.csv": "1dd7ba38304ffea3e206a3895e225a3ac0333c1d6f8b7eaf050e6a5118c5a5b6",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/returns.csv": "67854021154431329efe3979dd9e15ff1e65f48918813ae6d74e264050607302",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/roots.csv": "c3a0678d66131f0f68f32d6f96a029027a219b75969e0ac716039568e2811992"
+  },
+  "made by the importer": {
+    "data/other/forms/20270102-macdonell-sanskrit.csv": "df3c12d4816eda4ea9e7c8b3afd658afd9abe411182c38fcc3a663a4c4f4ab8d",
+    "data/other/entry_texts/20270102-macdonell-sanskrit.csv": "47125ce4e12227207c7f00e6cca9ea7d1199b6e8cc15b6398e38cd445193a52b",
+    "data/other/forms/etymologies/20270102-macdonell-sanskrit.csv": "d19b3fd893127351117c0734ba9441dcfc2346ef3e6c67f798f2baf864e7e6de",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/citations.csv": "61aa7360f238a082f59a302ad3b14463df6f718614e67d44bbddd4a966438024",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/audit.jsonl.gz": "0d3fad419b673318b2be2d1ec7cf42a8ab4791267815c406b8a1b709d987b466",
+    "data/other/forms/raw_data/macdonell_sanskrit_1893/sample.csv": "4c5658996a961f88e7aff2fab402387561bb7650a53417555e77bbaf014e6920"
+  }
+}
