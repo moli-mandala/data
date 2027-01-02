@@ -10,7 +10,7 @@
 | Licence | copyright of The Institute for Comparative Research in Human Culture, Oslo. Only facts about the words are in, with meanings in a wording of our own |
 | Citation key | `lorimer1962`; entry keys are `lorimer1962:` and the printed form |
 | Installed | `20270101-lorimer-yasin.csv` (3,665 rows), `append_order` 215 |
-| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 2,182 words that lead to another Burushaski word, nearly all of them Berger's, and 578 loans with their foreign words. 90 more words belong to another word of the list |
+| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 2,183 words that lead to another Burushaski word, nearly all of them Berger's, and 599 loans with their foreign words. 90 more words belong to another word of the list |
 | Profile | `conversion/lorimer-yasin.txt`, new |
 | Tests | `tests/test_lorimer_1962.py` |
 
@@ -25,8 +25,7 @@
 - **Loans from Khowar.** Yasin lies next to Chitral, and Lorimer compares 467 words with Khowar. A loan is accepted where the Khowar word
   is Persian, Arabic or Indo-Aryan, or where Kalasha or another neighbour has it too. Otherwise the link is `uncertain` (158 words), because Khowar can have
   the word from Burushaski. Lorimer's “Cp. Kho.” does not say which.
-- **Persian words** that Jambu lacks are records of their own in `data/other/params/20270101-burushaski-loan-donors.csv`, with
-  the page of Steingass's dictionary (1892). They should lead to its rows once that dictionary is in.
+- **Persian words** lead to Steingass's dictionary (1892) where no word that Jambu had before fits, and Urdu ones to Platts's (1884).
 
 ## Languages and dialects
 

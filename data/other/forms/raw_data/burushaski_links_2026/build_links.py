@@ -46,11 +46,11 @@ YOSHIOKA = "20260726-yoshioka-eastern-burushaski"
 # Sources that no release has yet, so that the registry does not know their words.
 NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin",
        "20270101-zarubin-yasin", "20270102-hayward-dardistan")
-# Words of other languages that no release has yet and that loans come from: Platts's Urdu dictionary, Steingass's
-# Persian one, and the Shina and Khowar lists of Biddulph and Hayward, which share words with their Burushaski lists
-# that Berger lacks.
-NEIGHBOURS = (("20261231-platts-urdu", "H"), ("20261231-platts-urdu-persoarabic", "H"), ("20270101-steingass-persian", "Pers"),
-              ("20270101-biddulph-hindukush", "Sh"), ("20270101-biddulph-hindukush", "Kho"),
+# Words of other languages that no release has yet and that loans come from: Platts's Urdu dictionary, McGregor's
+# Hindi and Steingass's Persian one, and the Shina and Khowar lists of Biddulph and Hayward, which share words with
+# their Burushaski lists that Berger lacks.
+NEIGHBOURS = (("20261231-platts-urdu", "H"), ("20261231-platts-urdu-persoarabic", "H"), ("20261231-mcgregor-hindi", "H"),
+              ("20270101-steingass-persian", "Pers"), ("20270101-biddulph-hindukush", "Sh"), ("20270101-biddulph-hindukush", "Kho"),
               ("20270102-hayward-dardistan", "Sh"))
 # The survey of 1992, whose words have no keys.
 SURVEY = ("20230416-northern", "backstrom1992")

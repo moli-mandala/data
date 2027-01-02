@@ -106,7 +106,7 @@ def test_representative_words(words, loans):
     kinds = Counter((line["Dialect"] in {"ThuiYasin", "YasinCenter"}, reading.get(line["Berger"], {}).get("kind"))
                     for line in words if line["Source"] == "20230416-northern" and line["Kind"] == "variant")
     assert {key: count for key, count in kinds.items() if key[1]} == {
-        (True, "yasin"): 294, (True, "entry"): 25, (False, "entry"): 1208}
+        (True, "yasin"): 294, (True, "entry"): 26, (False, "entry"): 1216, (False, "variant"): 7}
     # The others are words that Berger lacks, such as ‘roof’, and lead to Lorimer's Yasin vocabulary or to Yoshioka.
     roof = [line for line in words if line["Source"] == "20230416-northern" and line["Gloss"] == "roof"
             and line["Berger"] == "lorimer1962:šolt"]

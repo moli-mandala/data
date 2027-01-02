@@ -39,6 +39,7 @@ from edges_build import build_edges, write_edges
 from burushaski_cognates import apply_catalog as apply_burushaski_catalog
 from burushaski_cognates import derivations as burushaski_derivations
 from burushaski_comparisons import append_comparisons as append_burushaski_comparisons
+from burushaski_comparisons import load_same_words as load_same_burushaski_words
 from burushaski_comparisons import project_claims as project_burushaski_comparisons
 from burushaski_comparisons import write_audit as write_burushaski_comparison_audit
 from reconstructions import chosen_heads, is_own, load_burushaski_catalog, select_own_headwords
@@ -1305,6 +1306,7 @@ def main():
         INDO_ARYAN_CLADES,
         source_entry_by_id,
         burushaski_catalog,
+        load_same_burushaski_words(),
     )
     ext_entry_rows.extend(burushaski_comparison_rows)
     source_keys.extend(burushaski_comparison_source_keys)

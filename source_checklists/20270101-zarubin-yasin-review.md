@@ -22,7 +22,7 @@
 - **Words of the body and the family.** They stand as in the book, with the prefix of ‘my’ or ‘his’, and the note says which.
 - **Aspirates and *ṣ*.** Zarubin does not mark them. The rows have what is printed and do not take them over from Berger.
 - **Loans.** The book marks 87 words as loans, nearly always without the language. Where neither Berger nor Lorimer has the word, the foreign
-  word is ours: 17 Persian words, with the page of Steingass's dictionary (1892), 6 Khowar and one Pashto. Five of these links are `uncertain`.
+  word is ours: 17 Persian words in Steingass's dictionary (1892), 6 Khowar and one Pashto. Five of these links are `uncertain`.
 - **Lorimer's links.** Seven were corrected with this list beside them. *æya* ‘my own’ had been led to ‘my father’; *phʌŋ* ‘falsehood’,
   *pfəṭɛk* ‘headcloth’ and the particle *tsɛk* are words of Berger's, though the last two had passed for loans; *u·l-* ‘to be able’ and
   *awʊḻʊm* ‘ill’ are no longer uncertain; *wɛts bo·ṣ̌o* ‘last year's calf’ leads to *wec* too.

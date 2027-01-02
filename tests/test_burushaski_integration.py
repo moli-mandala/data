@@ -1,5 +1,6 @@
 """Guard source records and grammatical labels through the complete CLDF build."""
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -33,6 +34,38 @@ REVISED = {
     "berger-entry-3966-dialect-1", "berger-entry-3966:yasin:ccc7fe97d486", "berger-entry-3988",
     "berger-entry-4584", "berger-entry-754-attached-1407-1", "berger-entry-9297", "berger:pdf076:x1750:y784",
 }
+# The fixed expressions of 2 January 2027 (also these second forms), and the older words corrected with them.
+SECOND_FORMS = {
+    "berger-entry-108:variant:04cd0456ded9", "berger-entry-108:variant:44a6004698b0",
+    "berger-entry-558:variant:9fde1c6be2c0", "berger-entry-558:variant:ac44fce9f7bc",
+    "berger:p103:c2:y2123:variant:c20ba32c27ca",
+}
+CORRECTED_WITH_EXPRESSIONS = {
+    "berger-entry-10443", "berger-entry-1054-dialect-1:variant:a79874ba6bba",
+    "berger-entry-1054-dialect-1:yasin:a79874ba6bba", "berger-entry-2934", "berger-entry-2935",
+    "berger-entry-2935:variant:cda752982e8c", "berger-entry-2936", "berger-entry-3014", "berger-entry-3069",
+    "berger-entry-334:phrase:aya-buki", "berger-entry-3606", "berger-entry-3998", "berger-entry-4609",
+    "berger-entry-4819", "berger-entry-4891", "berger-entry-4945", "berger-entry-5704", "berger-entry-581",
+    "berger-entry-5922", "berger-entry-5922:yasin:bfe7cfd79f13", "berger-entry-5974", "berger-entry-6011",
+    "berger-entry-6479", "berger-entry-6479:variant:80989233220e", "berger-entry-6830", "berger-entry-7033",
+    "berger-entry-7320", "berger-entry-7323", "berger-entry-7323:variant:7f22ea13235b",
+    "berger-entry-7323:variant:a81243723c8f", "berger-entry-7337", "berger-entry-750", "berger-entry-7718",
+    "berger-entry-8379", "berger-entry-8380", "berger-entry-8380:variant:e12658bccd9d", "berger-entry-8559",
+    "berger-entry-967", "berger-entry-9969", "berger:p022:c2:e007", "berger:p039:c1:e001",
+    "berger:p056:c1:y0958", "berger:p190:c1:e008", "berger:p236:c2:e014", "berger:p236:c2:e015",
+    "berger:p236:c2:e016", "berger:p236:c2:e017", "berger:p236:c2:e019", "berger:p236:c2:e020",
+    "berger:p236:c2:e021", "berger:p252:c2:e007", "berger:p388:c2:e005", "berger:p412:c1:e003",
+    "berger:p426:c1:e004:dialect:1", "berger:p426:c1:y0755", "berger:pdf031:x1767:y1310",
+    "berger:pdf033:x1772:y719", "berger:pdf035:x1777:y2035", "berger:pdf058:x1754:y460",
+    "berger:pdf068:x156:y498", "berger:pdf080:x1781:y706", "berger:pdf080:x1781:y706:yasin:548fe8debb0b",
+    "berger:pdf184:x1775:y1065", "berger:pdf184:x1775:y1065:variant:51223430ef34", "berger:pdf198:x1784:y988",
+    "berger:pdf229:x1788:y1920:variant:767c83784d20", "berger:pdf234:x161:y1579",
+}
+
+
+def expressions(dictionary):
+    """Entry keys of the fixed expressions, such as `bar ét-` ‘to speak’, that the articles give beside their headword."""
+    return {key for key in dictionary if re.search(r":y\d+:phrase", key)} | SECOND_FORMS
 
 
 def rows(filename):
@@ -49,6 +82,9 @@ def compiled():
         raw |= dictionary | rows(BERGER[1])
         if awaits_rebuild("Berger 1998, rows of January 2027", ADDED):
             raw = {key: row for key, row in raw.items() if key not in ADDED | REVISED}
+        if awaits_rebuild("Berger 1998, fixed expressions", expressions(dictionary)):
+            waiting = expressions(dictionary) | CORRECTED_WITH_EXPRESSIONS
+            raw = {key: row for key, row in raw.items() if key not in waiting}
     # The only departures from the source files are the listed corrections.
     for key, item in form_corrections.load().items():
         if key in raw and item.action == "drop":
@@ -98,7 +134,8 @@ def test_compiled_source_text_and_all_grammatical_labels_are_preserved(compiled)
 def test_each_yasin_form_is_a_word_of_its_own(compiled):
     """Berger cites the Yasin form in the article of the Hunza word; it hangs on that word as a variant."""
     raw, ids, forms = compiled
-    yasin = {key: row for key, row in raw.items() if row[11] and YASIN in row[14].split()}
+    # A word whose corrected text waits for the rebuild is not among them, so its Yasin form is left out too.
+    yasin = {key: row for key, row in raw.items() if row[11] in raw and YASIN in row[14].split()}
     for key, row in yasin.items():
         assert ids[key] != ids[row[11]], key
         assert YASIN in forms[ids[key]]["Tags"].split(), key

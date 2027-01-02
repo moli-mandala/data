@@ -13,6 +13,11 @@ re-homes the attestations as their reflexes/variants, and emits sourced
 Proto-Burushaski <-> CDIAL comparisons.  The comparison is deliberately
 ``related / undetermined``; its confidence describes the source wording, not a
 new Jambu historical judgement.
+
+Turner and the survey of 1992 quote words that Berger's dictionary has too, in
+another spelling or under another number (girʌm for girám, gur 'wheat').
+``data/burushaski-same-words.csv`` names them.  They join the entry of Berger's
+word and bring their comparison along, so that no word has two entries.
 """
 
 from __future__ import annotations
@@ -29,6 +34,7 @@ from burushaski_cognates import COMPARISON_PREFIX, ENTRY_PREFIX, comparison_form
 
 ROOT = Path(__file__).resolve().parent
 AUDIT = ROOT / "data/burushaski-indo-aryan-comparisons-audit.csv"
+SAME_WORDS = ROOT / "data/burushaski-same-words.csv"
 
 COMPARISON_FIELDS = [
     "ID", "Entry_ID", "Compared_Entry_ID", "Relation", "Direction", "Confidence",
@@ -73,7 +79,7 @@ REVIEW_SAMPLE_ANCHORS = {
         "berger-entry-5243",
     ),
     "berger": ("berger-entry-57", "berger-entry-386", "berger-entry-347"),
-    "backstrom1992": ("13415:sinda", "12233:bras", "10198:mūmpʰalī", "4287:gūr"),
+    "backstrom1992": ("13415:sinda", "12233:bras", "12052:bīʣ̣oon", "4287:gūr"),
     "CDIAL": ("14406:kōər", "1517:ʌstām", "9190:buṭ"),
 }
 
@@ -334,6 +340,61 @@ def _confidence(citation: str, rows: Sequence[Sequence[str]]) -> str:
     return "low" if "?" in evidence else "medium"
 
 
+def load_same_words(path: Path = SAME_WORDS) -> list[dict[str, str]]:
+    """The quoted words that have an entry already, as words of Berger's."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _quoted(row: Sequence[str], target_id: str) -> tuple[str, str, str]:
+    """What names a word in SAME_WORDS: the CDIAL entry that it is compared with, its source and its form."""
+    return target_id, _citation_key((_split_citations(row[SOURCE]) or [""])[0]), row[ORIGINAL] or row[FORM]
+
+
+def _join_same_words(
+    sets: dict[str, list[list[str]]],
+    target_of: dict[str, str],
+    same_words: Sequence[dict[str, str]],
+    by_id: dict[str, list[str]],
+    source_id_by_key: dict[str, str],
+) -> set[str]:
+    """Move the sets of quoted words into those of the same words of Berger's.
+
+    Berger's word may be compared with another CDIAL entry, or belong to a set of the catalog, which
+    joins its Hunza and Yasin forms.  Returns the words whose comparison Turner takes back.
+    """
+    lines = {(line["CDIAL_ID"], line["Source"], line["Form"]): line for line in same_words}
+    set_of = {row[ID]: set_id for set_id, component in sets.items() for row in component}
+    used: set[tuple[str, str, str]] = set()
+    withdrawn: set[str] = set()
+    words_of = {
+        set_id: {row[ID]: _quoted(row, target_of[row[ID]]) for row in component} for set_id, component in sets.items()
+    }
+    for set_id, names in words_of.items():
+        found = lines.keys() & set(names.values())
+        if not found:
+            continue
+        keys = {lines[name]["Berger_Key"] for name in found}
+        if len(keys) > 1 or len(found) < len(set(names.values())):
+            raise ValueError(f"{set_id}: {SAME_WORDS.name} has only some of its words, or names two of Berger's")
+        home = by_id[source_id_by_key[keys.pop()]]
+        entry = by_id.get(home[ORIGIN].lstrip(">~"))
+        if home[ID] in set_of:
+            joined = set_of[home[ID]]
+        elif entry is not None and entry[LANG] == "PBr":
+            joined = entry[ID].removeprefix(ENTRY_PREFIX)
+        else:
+            raise ValueError(f"{set_id}: Berger's {home[FORM]} has no entry; lead it to this one in its sidecar")
+        if joined == set_id:
+            raise ValueError(f"{set_id}: {SAME_WORDS.name} names words that stand with Berger's {home[FORM]} already")
+        sets.setdefault(joined, []).extend(sets.pop(set_id))
+        withdrawn |= {form_id for form_id, name in names.items() if lines[name]["Comparison"] == "withdrawn"}
+        used |= found
+    if missing := sorted(lines.keys() - used):
+        raise ValueError(f"{SAME_WORDS.name}: no comparison has these words: {missing}")
+    return withdrawn
+
+
 def project_claims(
     rows: list[list[str]],
     language_clades: dict[str, str],
@@ -341,6 +402,7 @@ def project_claims(
     indo_aryan_clades: set[str],
     source_entry_by_id: dict[str, str] | None = None,
     catalog: Sequence[dict[str, str]] = (),
+    same_words: Sequence[dict[str, str]] = (),
 ) -> tuple[list[list[str]], list[tuple[str, str]], list[dict[str, str]], list[dict[str, str]]]:
     """Return proto rows, source keys, comparisons, and per-attestation audit rows.
 
@@ -348,6 +410,7 @@ def project_claims(
     Indo-Aryan and instead become reflexes/variants of the newly returned
     Proto-Burushaski nodes.  Some of these have an accepted form in ``catalog``
     (``reconstructions.load_burushaski_catalog``).  The words that it rests on all become its reflexes.
+    The words of ``same_words`` join the entry of Berger's word, which may be one of the catalog's.
     """
     by_id = {row[ID]: row for row in rows}
     heads = {item["Set_ID"]: item for item in catalog if item["Set_ID"].startswith(COMPARISON_PREFIX)}
@@ -370,100 +433,111 @@ def project_claims(
     proto_source_keys: list[tuple[str, str]] = []
     comparisons: list[dict[str, str]] = []
     audits: list[dict[str, str]] = []
-    used_set_ids: set[str] = set()
+    sets: dict[str, list[list[str]]] = {}
+    target_of: dict[str, str] = {}
 
     for target_id, target_rows in sorted(candidates_by_target.items()):
-        target = by_id[target_id]
         for component in _component_rows(target_rows, source_key_by_id):
-            anchor = _row_anchor(component[0], source_key_by_id)
-            set_id = f"{COMPARISON_PREFIX}{target_id}-{_hash(anchor)}"
-            if set_id in used_set_ids:
+            set_id = f"{COMPARISON_PREFIX}{target_id}-{_hash(_row_anchor(component[0], source_key_by_id))}"
+            if set_id in sets:
                 raise ValueError(f"duplicate Proto-Burushaski comparison set ID {set_id}")
-            used_set_ids.add(set_id)
-            proto_id = ENTRY_PREFIX + set_id
+            sets[set_id] = component
+            target_of.update((row[ID], target_id) for row in component)
+    glosses = {set_id: _representative(component)[GLOSS] for set_id, component in sets.items()}
+    withdrawn = _join_same_words(sets, target_of, same_words, by_id, source_id_by_key)
+
+    for set_id, component in sets.items():
+        proto_id = ENTRY_PREFIX + set_id
+        own = heads.pop(set_id, {})
+        own_form = own.get("Proto_Form", "")
+        note = (
+            "The CDIAL link is retained as a "
+            "cross-family comparison, not an accepted borrowing or inheritance edge."
+        )
+        if proto_id in by_id:  # an entry of the catalog, which has its words already
+            proto_source_key = "proto-burushaski:" + set_id
+            entry = by_id[proto_id]
+            entry[ETYMOLOGY] += " " + ("" if entry[FORM] else "No reconstruction is proposed. ") + note
+        else:
             proto_source_key = "proto-burushaski:indo-aryan:" + set_id
-            representative = _representative(component)
-            own = heads.pop(set_id, {})
-            own_form = own.get("Proto_Form", "")
-            note = (
-                "The CDIAL link is retained as a "
-                "cross-family comparison, not an accepted borrowing or inheritance edge."
-            )
             if not own:
                 note = (
                     "Form-less Proto-Burushaski grouping node for source-linked Burushaski "
                     "attestations. No reconstruction is proposed. " + note
                 )
             proto_rows.append([
-                proto_id, "PBr", own_form, representative[GLOSS], "", "", own_form,
+                proto_id, "PBr", own_form, glosses[set_id], "", "", own_form,
                 "", "", own.get("Tags") or "uncertain", own.get("Source", ""), "", note,
                 "", "", "", "",
             ])
             proto_source_keys.append((proto_id, proto_source_key))
 
-            component_ids = {row[ID] for row in component}
-            by_citation: dict[str, list[Sequence[str]]] = defaultdict(list)
-            for row in component:
-                prior_relation = row[RELATION]
-                claim_source_entry_id = source_entry_by_id.get(row[ID], "")
-                sibling = row[VARIANT_OF].lstrip(">~")
-                if sibling in component_ids:
-                    row[ORIGIN] = proto_id
-                    row[RELATION] = "variant"
-                else:
-                    row[ORIGIN] = proto_id
-                    row[RELATION] = "reflex"
-                    row[VARIANT_OF] = ""
-                row[BORROWED_FROM] = ""
-                citations = _claim_citations(row, target_id, claim_source_entry_id)
-                for citation in citations:
-                    by_citation[citation].append(row)
-                audits.append({
-                    "Status": "converted",
-                    "Reason": "Burushaski--CDIAL claim moved from ancestry to comparison layer",
-                    "Proto_Burushaski_ID": proto_id,
-                    "Proto_Source_Key": proto_source_key,
-                    "CDIAL_ID": target_id,
-                    "Claim_Source_Entry_ID": claim_source_entry_id,
-                    "Legacy_Form_ID": row[ID],
-                    "Source_Key": source_key_by_id.get(row[ID], ""),
-                    "Language_ID": row[LANG],
-                    "Form": row[FORM],
-                    "Gloss": row[GLOSS],
-                    "Source": row[SOURCE],
-                    "Prior_Relation": prior_relation,
-                    "New_Relation": row[RELATION],
-                    "Comparison_IDs": "",  # populated after citation rows are minted
-                })
+        component_ids = {row[ID] for row in component}
+        by_citation: dict[tuple[str, str], list[Sequence[str]]] = defaultdict(list)
+        own_audits: list[dict[str, str]] = []
+        for row in component:
+            target_id = target_of[row[ID]]
+            prior_relation = row[RELATION]
+            claim_source_entry_id = source_entry_by_id.get(row[ID], "")
+            sibling = row[VARIANT_OF].lstrip(">~")
+            if sibling in component_ids:
+                row[ORIGIN] = proto_id
+                row[RELATION] = "variant"
+            else:
+                row[ORIGIN] = proto_id
+                row[RELATION] = "reflex"
+                row[VARIANT_OF] = ""
+            row[BORROWED_FROM] = ""
+            if row[ID] in withdrawn:
+                continue
+            citations = _claim_citations(row, target_id, claim_source_entry_id)
+            for citation in citations:
+                by_citation[target_id, citation].append(row)
+            own_audits.append({
+                "Status": "converted",
+                "Reason": "Burushaski--CDIAL claim moved from ancestry to comparison layer",
+                "Proto_Burushaski_ID": proto_id,
+                "Proto_Source_Key": proto_source_key,
+                "CDIAL_ID": target_id,
+                "Claim_Source_Entry_ID": claim_source_entry_id,
+                "Legacy_Form_ID": row[ID],
+                "Source_Key": source_key_by_id.get(row[ID], ""),
+                "Language_ID": row[LANG],
+                "Form": row[FORM],
+                "Gloss": row[GLOSS],
+                "Source": row[SOURCE],
+                "Prior_Relation": prior_relation,
+                "New_Relation": row[RELATION],
+                "Comparison_IDs": "",  # populated after citation rows are minted
+            })
 
-            for key in filter(None, own.get("Evidence_Keys", "").split("|")):
-                row = by_id[source_id_by_key[key]]
-                if row[ID] not in component_ids:
-                    if row[VARIANT_OF].lstrip(">~") not in component_ids:
-                        raise ValueError(f"{proto_id}: {key} is no variant of a word of this entry")
-                    row[ORIGIN], row[RELATION], row[VARIANT_OF], row[BORROWED_FROM] = proto_id, "reflex", "", ""
+        for key in filter(None, own.get("Evidence_Keys", "").split("|")):
+            row = by_id[source_id_by_key[key]]
+            if row[ID] not in component_ids:
+                if row[VARIANT_OF].lstrip(">~") not in component_ids:
+                    raise ValueError(f"{proto_id}: {key} is no variant of a word of this entry")
+                row[ORIGIN], row[RELATION], row[VARIANT_OF], row[BORROWED_FROM] = proto_id, "reflex", "", ""
 
-            comparison_ids_by_form: dict[str, list[str]] = defaultdict(list)
-            for citation, evidence_rows in sorted(by_citation.items()):
-                comparison_id = (
-                    f"burushaski:{set_id}:cdial:{target_id}:{_hash(citation, 5)}"
-                )
-                comparisons.append({
-                    "ID": comparison_id,
-                    "Entry_ID": proto_id,
-                    "Compared_Entry_ID": target_id,
-                    "Relation": "related",
-                    "Direction": "undetermined",
-                    "Confidence": _confidence(citation, evidence_rows),
-                    "Source": citation,
-                    "Evidence": _evidence(citation, evidence_rows, target),
-                })
-                for row in evidence_rows:
-                    comparison_ids_by_form[row[ID]].append(comparison_id)
-            for audit in audits[-len(component):]:
-                audit["Comparison_IDs"] = "|".join(
-                    comparison_ids_by_form[audit["Legacy_Form_ID"]]
-                )
+        comparison_ids_by_form: dict[str, list[str]] = defaultdict(list)
+        for (target_id, citation), evidence_rows in sorted(by_citation.items()):
+            comparison_id = (
+                f"burushaski:{set_id}:cdial:{target_id}:{_hash(citation, 5)}"
+            )
+            comparisons.append({
+                "ID": comparison_id,
+                "Entry_ID": proto_id,
+                "Compared_Entry_ID": target_id,
+                "Relation": "related",
+                "Direction": "undetermined",
+                "Confidence": _confidence(citation, evidence_rows),
+                "Source": citation,
+                "Evidence": _evidence(citation, evidence_rows, by_id[target_id]),
+            })
+            for row in evidence_rows:
+                comparison_ids_by_form[row[ID]].append(comparison_id)
+        for audit in own_audits:
+            audit["Comparison_IDs"] = "|".join(comparison_ids_by_form[audit["Legacy_Form_ID"]])
+        audits += own_audits
 
     if heads:
         raise ValueError(f"accepted forms without an entry for their comparison: {sorted(heads)}")
