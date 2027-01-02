@@ -1139,6 +1139,19 @@ CORE_REVIEW_FILES["20261231-mcgregor-hindi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270102-macdonell-sanskrit"] = {
+    "importers": [f"data/other/forms/raw_data/macdonell_sanskrit_1893/{name}.py" for name in (
+        "import_source", "source", "spelling", "words", "meaning", "gloss", "verbs", "verbal", "prefix", "forms",
+        "lexicon", "remarks", "rows", "links", "idioms")],
+    "audits": [f"data/other/forms/raw_data/macdonell_sanskrit_1893/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "additions.csv", "joins.csv", "meanings.csv", "gaps.csv",
+        "forms.csv", "returns.csv", "remarks.csv", "idioms.csv", "links.csv", "roots.csv", "citations.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_macdonell_1893.py"],
+    "profiles": ["conversion/macdonell-sanskrit.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',

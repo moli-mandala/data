@@ -523,6 +523,10 @@ OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e"
 # profile has a rule for each group of consonants.
 OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
+# Macdonell prints Sanskrit e and o without a length mark; they are the long vowels Turner writes ē and
+# ō. His acute and grave are the Vedic accents.
+OVERRIDES["macdonell-sanskrit"] = {"e": "ē", "o": "ō", "é": "ḗ", "ó": "ṓ", "è": "ḕ", "ò": "ṑ"}
+
 # Hale 1973 (Part IV: 27): Khaling ū and ō are front rounded vowels; ō: stands in two words only.
 OVERRIDES["hale-khaling"] = {"ū": "ü", "ō": "ö", "ō:": "ȫ"}
 
