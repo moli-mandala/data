@@ -2512,10 +2512,11 @@ The digital edition was typed by hand and has many errors: about one in thirty h
 more in the quotations. Both files were compared with scans of the printed book, the second before it came in and the
 first on 1 January 2027; the package lists each of the 13,500 corrections. 71,554 rows name the texts that Sheth cites.
 
-Every headword was compared with Turner's *Comparative Dictionary* by form and meaning: 27,278 Prakrit rows and 15,244
-Sanskrit ones have a link of their own to CDIAL. A word goes to the entry where Turner cites it, else to the one that has
-Sheth's Sanskrit word, if it is the Prakrit form of that word. Compounds and verb forms follow their headword, except 626
-compounds that Turner treats in an entry. 523 of the links are uncertain. The tables of decisions say what each link rests on.
+Every headword was compared with Turner's *Comparative Dictionary* by form and meaning: 27,369 Prakrit rows and 15,245
+Sanskrit ones have a link of their own. A word goes to the entry where Turner cites it, else to the one that has Sheth's
+Sanskrit word, if it is the Prakrit form of that word. Compounds and verb forms follow their headword, except 626 compounds
+that Turner treats in an entry. 88 of the links lead to the DEDR, which has local words that Turner lacks. 557 are
+uncertain. The tables of decisions say what each link rests on.
 
 Rebuild both files with `make ingest SOURCE=20260914-sheth`. See the
 [source package](data/other/forms/raw_data/sheth_2026/README.md), the reviews of

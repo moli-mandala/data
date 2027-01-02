@@ -1,29 +1,31 @@
 # Sheth's Prakrit dictionary → CDIAL
 
 Where Turner's *Comparative Dictionary* has the words of Sheth's *Pāia-sadda-mahaṇṇavo*, and where it has the Sanskrit
-words in Sheth's brackets. The second part of the dictionary (`20261231-sheth-complex.csv`, 10,137 articles, among
-them nearly all of its verbs) was compared with Turner word by word on 31 December 2026, the first
-(`20260914-sheth.csv`, 31,501 articles) on 1 and 2 January 2027. For the first part this takes the place of the pass
-of 21 September 2026 ([sheth-cdial-20260921](../sheth-cdial-20260921/REVIEW.md)), which had looked up the Sanskrit
-words only.
+words in Sheth's brackets. 80 local words that Turner lacks lead to the *Dravidian Etymological Dictionary* (DEDR).
+
+The second part of the dictionary (`20261231-sheth-complex.csv`, 10,137 articles, among them nearly all of its verbs)
+was compared with Turner word by word on 31 December 2026, the first (`20260914-sheth.csv`, 31,501 articles) on 1 and
+2 January 2027. For the first part this takes the place of the pass of 21 September 2026
+([sheth-cdial-20260921](../sheth-cdial-20260921/REVIEW.md)), which had looked up the Sanskrit words only.
 
 | | First part | Second part |
 |---|---:|---:|
 | headwords | 31,519 | 10,206 |
-| lines of the table with a link | 12,129 of 31,952 | 5,602 of 10,571 |
+| lines of the table with a link | 12,199 of 31,968 | 5,619 of 10,575 |
 | compounds that have an entry of their own in Turner | | 626 |
-| links of Prakrit rows | 15,504 to 6,463 entries | 11,774 to 4,330 |
-| … of them uncertain | 387 | 136 |
-| links of Sanskrit equivalents | 8,465 to 3,816 entries | 6,779 to 2,037 |
+| links of Prakrit rows | 15,574 to 6,521 entries | 11,795 to 4,345 |
+| … of them to the DEDR | 65 | 21 |
+| … uncertain | 412 | 145 |
+| links of Sanskrit equivalents | 8,464 to 3,816 entries | 6,781 to 2,039 |
 | Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,835 of 42,605 (before 5,805) | 28,406 of 42,207 (before 26,707) |
 
 | Links, Prakrit and Sanskrit together | First part | Second part |
 |---|---:|---:|
 | before | 11,286 | 17,163 |
-| new | 13,280 | 1,396 |
+| new | 13,349 | 1,419 |
 | given up | 597 | 6 |
-| **now** | **23,969** | **18,553** |
-| … that lead to another entry or section than before | 494 | 92 |
+| **now** | **24,038** | **18,576** |
+| … that lead to another entry or section than before | 490 | 92 |
 
 Headwords have links of their own. So have the compounds that Turner treats in an entry, such as *bāvanna* 'fifty-two'
 (6661); they keep the link to their first member beside it. Every other compound, a verb form and a feminine hang on
@@ -34,7 +36,8 @@ their headword, and a second spelling on the first.
 - `decisions-20260914.tsv`, `decisions-20261231.tsv`: the decisions for the first and the second part, one line for
   the senses of a headword that share one.
 - `build_links.py`: writes the four link files from them (`--install`), compares them (no option), or tests every
-  statement of the tables against the compiled tables and Turner's text (`--claims`, 20 seconds).
+  statement of the tables against the compiled tables, Turner's text and the remarks of the DEDR (`--claims`, 20
+  seconds).
 - `claims.py`: what such a statement must fulfil.
 - `tests/test_sheth_links.py`: all of this again, and decisions that needed care.
 
@@ -42,7 +45,7 @@ their headword, and a second spelling on the first.
 |---|---|
 | `Entry`, `Senses` | article and senses: `p2:e26`, `1,2` stands for `sheth1923:p2:e26:s1` and `:s2` |
 | `Word`, `Equivalent`, `Meaning` | headword, Sheth's bracket (दे: a local word), beginning of his definition |
-| `Etymon`, `Headword` | Turner's entry; `-`: read, and no link; `?`: uncertain |
+| `Etymon`, `Headword` | Turner's entry, or one of the DEDR (`d4307`) with a Dravidian word of it; `-`: read, and no link; `?`: uncertain |
 | `Basis`, `Cited` | why; and the Prakrit word that Turner cites there: in another section (its number), in his note on the entry (`note`), or beside another word of it (`text`) |
 | `Equivalent_Etymon`, `…_Headword`, `…_Basis` | the same for the Sanskrit equivalent |
 | `Considered` | entries that were looked at and refused |
@@ -70,7 +73,7 @@ differs, because Turner derives the Prakrit word from another form than Sheth do
 | *kaṇṇaujja*, a town (p220:e10) | 2733 *kanyakubja* | कान्यकुब्ज, 3035 |
 
 In 356 lines only the equivalent has a link: it gives the meaning of a word that Turner does not have, as दृष्ट does
-for *pulaia* 'seen' (p609:e30). In 2,679 lines only the Prakrit word has one, because Turner does not have the
+for *pulaia* 'seen' (p609:e30). In 2,693 lines only the Prakrit word has one, because Turner does not have the
 Sanskrit word, or because it is a mere root.
 
 ## What a link rests on
@@ -78,20 +81,20 @@ Sanskrit word, or because it is a mere root.
 | `Basis` | First part | Second part | |
 |---|---:|---:|---|
 | `headword+word` | 4,581 | 5,287 | Sheth's Sanskrit equivalent is Turner's headword, and Turner cites this Prakrit word there with this meaning |
-| `word` | 3,979 | 3,853 | Turner cites this Prakrit word in this meaning; the equivalent is missing, another word, or a root |
+| `word` | 4,032 | 3,874 | Turner, or the DEDR, cites this Prakrit word in this meaning; the equivalent is missing, another word, or a root |
 | `reference+word` | 1,474 | 360 | the article only says "see X", and Turner cites the word himself |
-| `reference` | 2,147 | 401 | the article only says "see X", and this is the link of X |
-| `form` | 1,430 | 457 | Turner cites another form of the same word |
+| `reference` | 2,148 | 401 | the article only says "see X", and this is the link of X |
+| `form` | 1,439 | 457 | Turner, or the DEDR, cites another form of the same word |
 | `headword` | 1,017 | 672 | the equivalent is the headword; Turner cites no such Prakrit word, or only another form of it |
 | `equivalent` | 677 | 42 | the same with an equivalent that stands inside the entry or is another stem or spelling of the headword |
 | `root` | 27 | 508 | a verb with the root, and the prefix, of the headword; Turner cites no such Prakrit verb, or only another form of it |
-| `reading` | 172 | 89 | read by form and meaning; mostly words that Turner has in a modern language only |
+| `reading` | 179 | 89 | read by form and meaning; mostly words that Turner has in a modern language only |
 | `compound` | | 105 | the headword is the Sanskrit of this compound |
 
 | `Equivalent_Basis` | First part | Second part | Sheth's Sanskrit word … |
 |---|---:|---:|---|
 | `headword` | 6,475 | 6,149 | is the headword |
-| `printed` | 1,028 | 335 | is printed in the entry |
+| `printed` | 1,027 | 337 | is printed in the entry |
 | `variant` | 540 | 196 | is another spelling, gender or stem of the headword |
 | `note` | 377 | 94 | stands in Turner's note on the entry |
 | `reference` | 31 | 3 | is one from which Turner refers to the entry ("X- see Y-") |
@@ -99,7 +102,7 @@ Sanskrit word, or because it is a mere root.
 
 The column `Source` of a link follows from this. Where Turner himself has the word, it is his alone (`CDIAL[13917]`);
 where Claude worked the link out from him, the version of Claude stands behind it (`CDIAL[13917];claude-opus-5-6`), as
-[data/cognate-sets/README.md](../../../data/cognate-sets/README.md) asks. 5,858 links have it. Links that were there
+[data/cognate-sets/README.md](../../../data/cognate-sets/README.md) asks. 5,874 links have it. Links that were there
 before and stay keep their source.
 
 ## Rules
@@ -138,18 +141,37 @@ before and stay keep their source.
     delete, if they give it another origin: *piukula* 'father's family' (8175), *suaria* 'good conduct' (13462).
 11. **Names and numerals.** A name has a link only where Turner has the name. Of the ordinals and lunar days some
     thirty stand in Turner; the others have none.
+12. **Words from Dravidian.** A word that Turner does not have, and that the DEDR compares, leads there as a loan.
+
+## Words from Dravidian
+
+Turner leaves out most of the words that Sheth calls local. The DEDR names Prakrit words in its remarks on 98
+entries. In 66 of them it means a word of Sheth that Turner does not have with this meaning, as in entry 4307, Kannada
+*puli* 'tiger': "Cf. Pkt. *pulli* 'tiger'". Such a word has a link of the kind `borrowed` to that entry, with
+the DEDR as its source (`dedr[entry 4307]`). These are 86 senses of 80 articles, and two of Sheth's Sanskrit
+equivalents.
+
+The DEDR only says "Cf.", not who has borrowed. 58 of the 86 links are accepted, because form and meaning fit a
+Dravidian word well. 28 are uncertain: the DEDR has a question mark there, the forms agree only in part, the word
+imitates a sound, or Sheth derives it from Sanskrit. Three links rest on Claude's own comparison: *sūlā* 'prostitute'
+(2741), *kōlitta* 'firebrand' (2158) and *gōṇḍī* 'blossom' (2081, uncertain).
+
+The other 32 entries name a Prakrit word that Turner has as well (*rajju* 'writer'), one that Dravidian has taken
+from Indo-Aryan (*aṇiya* 'army'), one that stands in a set of Jambu's own (*khaḍḍa* 'beard', j42), or one that is not
+in Sheth.
 
 ## Uncertain links
 
-523 links in 448 lines. `Remark` has the reason for each.
+557 links in 478 lines. `Remark` has the reason for each.
 
 | Why | Lines | For example |
 |---|---:|---|
-| Turner himself only compares, names or doubts the word | 154 | *paṅga* 'to seize' (7619): he only compares it, in his note to an entry that he calls obscure |
-| the meaning is not among Turner's | 111 | *cavala* 'cowpea' (4749): Turner has 'rice' |
-| he has another formation of the same root | 69 | *ullua* 'rooted up' (2378) |
-| a sound or an ending is not explained | 72 | *apphuṇṇa* 'full' (1213), with *pph* for *pp* |
+| Turner himself only compares, names or doubts the word | 152 | *paṅga* 'to seize' (7619): he only compares it, in his note to an entry that he calls obscure |
+| the meaning is not among Turner's | 113 | *cavala* 'cowpea' (4749): Turner has 'rice' |
+| a sound or an ending is not explained | 77 | *apphuṇṇa* 'full' (1213), with *pph* for *pp* |
+| he has another formation of the same root | 70 | *ullua* 'rooted up' (2378) |
 | Sheth refers to several words and does not say which | 31 | *pāyavva* (8209): of *pā* 'to drink' or *pā* 'to protect' |
+| a loan from Dravidian is only one possibility | 24 | *tiṇisa* 'honeycomb' (DEDR 3268): the DEDR puts a question mark |
 | the word he refers to is itself uncertain | 11 | *ajiṇṇa* (159) |
 
 ## How the words were looked for
@@ -160,7 +182,7 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
 | List | Lines | Found |
 |---|---:|---|
 | words of the second part that had no link | 5,189 | 204 corrections |
-| Prakrit words of Turner that no line of the tables leads to | 1,418 | 735 of his 12,364 are left: 398 that Sheth does not have, and 337 that are spelled like another word of his |
+| Prakrit words of Turner that no line of the tables leads to | 1,418 | 738 of his 12,364 are left: 398 that Sheth does not have, and 340 that are spelled like another word of his |
 | entries with a Prakrit word to which no word of Sheth led | 138 | 28 links |
 | linked words that Turner has in another entry than that of the link | 470 | about 30 |
 | words of the same stem with and without a link; words that refer to a linked one | 959 | about 40 |
@@ -173,12 +195,15 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
 | Sanskrit equivalents whose link rests on a variant, a note or the meaning | 1,900 | most of September's 218 that are given up |
 | links to words that Turner doubts or only compares | 211 | 40 made uncertain |
 | words still without a link, beside the linked words of all other dictionaries in a full build | 662 | 11 |
+| local words without a link, once more beside the words of all languages, also with a first vowel lost or added | 2,102 | 6, all uncertain |
+| lines that join senses of different kinds, such as an animal and a plant | 509 | 1: *āḍi*, a bird (1127) and a fish |
 | "see X", where X is two words under different entries | 477 | 1 wrong |
+| Prakrit words that the DEDR names | 98 | 86 links to it |
 
 ## Checks
 
-- **Every statement is so.** `--claims` reads 43,150 lines against the compiled tables and Turner's text, and none is
-  wrong: headword, cited word, section, note, meaning, and that a word which Turner does cite is not said to be
+- **Every statement is so.** `--claims` reads 43,170 lines against the compiled tables, Turner's text and the DEDR, and
+  none is wrong: headword, cited word, section, note, meaning, and that a word which Turner does cite is not said to be
   missing.
 - **Four random samples**, each drawn after what the one before had shown was worked in. None of 530 links of words
   leads to a wrong word; seven led to the wrong section of the right entry, or to an entry beside it. None of 120
@@ -190,8 +215,8 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
 ## September's links
 
 The pass of 21 September looked up Sheth's Sanskrit words by their spelling, after writing ś and s alike. Of its
-11,286 links in the first part, 10,195 stay, 494 lead to another entry or section, and 597 are given up. What was
-wrong with them:
+11,286 links in the first part, 10,199 stay, 490 lead to another entry or section, and 597 are given up. (Four had been
+corrected before, by data PR 146.) What was wrong with them:
 
 - **Homonyms.** *sai* 'once' (sakr̥t) stood under 'dung' (śakr̥t), *assattha* 'ill' (asvastha) under the tree
   aśvattha, *kaccha* 'armpit' under 'undergrowth'.
@@ -212,6 +237,6 @@ say "see X".
   p439:e19, p450:e60. They follow the first.
 - **Some 80 numbered sections** that are not Turner's own but come from the importer of CDIAL (1589-2, 12430-2,
   5423-17) are the target of about 130 links. If that division changes, these links have to follow.
-- **Words without a link.** 32,182 senses have none. 22,901 of them have a Sanskrit word in their bracket, mostly a
-  learned one that Turner lacks, 5,654 are local words, 3,476 refer to a word without a link, and for 151 the book
-  says nothing.
+- **Words without a link.** 32,082 senses have none. 22,837 of them have a Sanskrit word in their bracket, mostly a
+  learned one that Turner lacks, 5,621 are local words, 3,473 refer to a word without a link, and for 151 the book
+  says nothing. Some 45 of these words have partners in other languages and can found sets of Jambu's own.
