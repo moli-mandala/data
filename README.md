@@ -1837,6 +1837,20 @@ sections above came in without that column. 89 of their origins were added or co
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
+### Thalho's dictionary of Gadap near Karachi (2 January 2027)
+
+`thalho_gadap_2018` is *Gaḍāp jā Gul* (2018), a dictionary in Sindhi of what people say in Gadap, the hill country
+north-east of Karachi. Speakers of Jadgali, Balochi and several kinds of Sindhi live there side by side, and the book says
+who uses a word. It was added for the comparison with Kholosi, because little has been printed on Jadgali: 228 of its 992
+rows are Jadgali (Zadjali in Jambu), 395 Sindhi, 341 Balochi and 28 Lasi.
+
+Like the five books below it was typed from page images, read twice, and holds words and meanings only. The headwords of every
+page were counted in its image as well, which showed 15 pages that both readings had passed over.
+
+ORIGINS
+See the [package notes](data/other/forms/raw_data/thalho_gadap_2018/README.md) and the
+[review](source_checklists/20270102-thalho-gadap-review.md).
+
 ### Five books in Sindhi on the speech of Sindh and Balochistan (1 January 2027)
 
 These books describe Jatki, the Sindhi of Sibi and ten neighbouring varieties, and the words of Sindh's coast, in
