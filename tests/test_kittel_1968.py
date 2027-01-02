@@ -42,11 +42,15 @@ ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", rows.COLUMNS)
 BY_KEY = {row["Entry_Key"].removeprefix("kittel1968:"): row for row in ROWS}
 AUDIT = read(PKG / "audit.csv.gz")
 LINKS = {line["Entry"]: line for line in read(PKG / "links.tsv", delimiter="\t")}
+PLACES = {line["Target"]: line["Source"] for line in read(PKG / "cited.tsv", delimiter="\t")}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 LINK_FIELDS = import_source.LINK_FIELDS
+OWN_SET = re.compile(r"(id:)?j\d+")                       # the targets in links.tsv that are sets of Jambu's own: j75, id:j15
+CLAUDE = "claude-opus-5-6"
 # They name source words that Turner lacks, such as Persian chādar 'sheet'
 OTHER_DICTIONARIES = ("20220913-kholosi", "20260725-bashir-khowar", "20260912-keed", "20260913-zoller-linguistic-data",
-                      "20261231-callewaert-bhakti", "20261231-sen-bengali")
+                      "20261231-callewaert-bhakti", "20261231-sen-bengali", "20261231-molesworth-marathi",
+                      "20261231-tamil-lexicon", "20261231-platts-urdu", "20261231-platts-urdu-persoarabic")
 
 
 @pytest.fixture(scope="module")
@@ -72,7 +76,7 @@ def record(article, ident="p1000:e1"):
     return {"id": ident} | extract._compact(out | {"added": head.startswith("*")})
 
 
-def build(*articles, members=(), **tables):
+def build(*articles, members=(), without=("Language_ID", "Source", "Link_Source"), **tables):
     """The rows of short articles, "headword | *roman.* text", without the empty fields and with the keys e1, e2 …
 
     "~" before the headword stands for small type and "*" for the star of the revised edition. ``tables`` are lines of the
@@ -83,12 +87,13 @@ def build(*articles, members=(), **tables):
     named = ("headwords", "compounds", "same", "apart", "anchors", "links")
     words = model.Dictionary(records, layout, *(tables.get(name, []) for name in named))
     words.connect()
-    out = rows.Rows(words, list(members), formation.Formation(words, tables.get("formed", []), tables.get("parts", [])))
+    made = formation.Formation(words, tables.get("formed", []), tables.get("parts", []))
+    out = rows.Rows(words, list(members), made, tables.get("cited", []))
     out.build()
     keys = ("Entry_Key", "Variant_Of_Key", "Derivation_Parent_Keys")
     return [{
         field: value.replace("kittel1968:p1000:", "") if field in keys else value
-        for field, value in row.items() if value and field not in ("Language_ID", "Source")
+        for field, value in row.items() if value and field not in without
     } for row in out.rows]
 
 
@@ -391,6 +396,44 @@ def test_words_formed_with_an_ending():
         by_key(*articles, formed=[wicked, line("e2", "ದುರ್ಜನ", "e1", "ದುರ್ಜನತೆ")])
 
 
+# ------------------------------------------------------------------ who made a link
+
+
+def test_only_links_that_the_book_does_not_state_name_who_made_them():
+    articles = ("~ಗಣ್ಡೂಷ | *gaṇḍūṣa.* a mouthful.", "~ಗಣ್ಡೂಷೆ | *gaṇḍūṣe.* a mouthful.", "~ಗರ್ವ | *garva.* pride.",
+                "~ಗರ್ವಿ | *garvi.* proud.", "~ಗರ್ವಿಷ್ಠ | *garviṣṭha.* (fr. ಗರ್ವ). very proud.", "~ಜಾಜಮ | *jājama.* a floor-cloth.",
+                "ಜರಗು | *jaragu.* = ಜರ. gold.", "ಜರ | *jara.* gold.", "ಅಡಿ | *aḍi.* the foot. — ಅಡಿಗಲ್ಲು. a foot-stone.")
+    line = lambda entry, word, other, base: {"Entry": f"p1000:{entry}", "Word": word, "Other": f"p1000:{other}", "Other_Word": base}
+    link = lambda entry, word, target: {"Entry": f"p1000:{entry}", "Word": word, "Target": target, "Evidence": "x", "Rule": "by hand"}
+    tables = {
+        "links": [link("e3", "garva", "4053"), link("e6", "jājama", "molesworth1857:p313:e1"), link("e9", "aḍi", "d72")],
+        "cited": [{"Target": "molesworth1857:p313:e1", "Source": "molesworth1857[p. 313, entry 1]"}],
+        "anchors": [line("e2", "ಗಣ್ಡೂಷೆ", "e1", "ಗಣ್ಡೂಷ"), line("e7", "ಜರಗು", "e8", "ಜರ")],
+        "formed": [line("e4", "ಗರ್ವಿ", "e3", "ಗರ್ವ"), line("e5", "ಗರ್ವಿಷ್ಠ", "e3", "ಗರ್ವ")],
+    }
+    found = by_key(*articles, without=(), **tables)
+    assert {name: row["Link_Source"] for name, row in found.items() if row.get("Link_Source")} == {
+        "e3": "CDIAL[4053];claude-opus-5-6",
+        "e6": "molesworth1857[p. 313, entry 1];claude-opus-5-6",
+        "e9": "dedr[entry 72];claude-opus-5-6",
+        "e2": "claude-opus-5-6",                                                      # a spelling that the book does not name
+        "e4": "claude-opus-5-6",
+    }
+    linked = {name for name, row in found.items() if any(row.get(field) for field in LINK_FIELDS)}
+    assert linked - {"e2", "e3", "e4", "e6", "e9"} == {"e5", "e7", "e9:sub:1"}        # "fr. ಗರ್ವ", "= ಜರ", and a printed compound
+    for cited in ([], [*tables["cited"], {"Target": "keed2018:p1:c1:e4:donor:1", "Source": "uchida-rajapurohit2018"}]):
+        with pytest.raises(SystemExit, match="cited.tsv lacks words of links.tsv, or has others"):
+            by_key(*articles, **tables | {"cited": cited})
+
+
+def test_a_pair_is_the_same_or_apart_but_not_both():
+    articles = ("~ವೃತ | *vṛita.* = ಋತ. true.", "~ಋತ | *ṛita.* true.")
+    pair = {"Entry": "p1000:e1", "Word": "ವೃತ", "Other": "p1000:e2", "Other_Word": "ಋತ"}
+    assert by_key(*articles, same=[pair])["e1"]["Variant_Of_Key"] == "e2"
+    with pytest.raises(SystemExit, match="same.tsv and apart.tsv both have"):
+        by_key(*articles, same=[pair], apart=[pair])
+
+
 # ------------------------------------------------------------------ script and spelling
 
 
@@ -445,10 +488,10 @@ def test_the_installed_files_are_what_the_importer_builds(built):
 
 def test_counts():
     counts = MANIFEST["counts"]
-    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90231, 90231, 90231)
+    assert (counts["entries"], counts["rows"], len(ROWS), len(BY_KEY)) == (63439, 90227, 90227, 90227)
     assert counts["entries_by_type"] == {"loan": 44939, "native": 18500} and counts["entries_added_in_the_revised_edition"] == 1262
     assert counts["rows_by_kind"] == {
-        "entry": 63419, "compound": 23751, "other spelling": 1857, "inflected form": 945, "form with a meaning of its own": 259}
+        "entry": 63419, "compound": 23751, "other spelling": 1853, "inflected form": 945, "form with a meaning of its own": 259}
     # no entry of the book is lost: the twenty without a row are letters, and remarks on how syllables are spelled
     entries = [line for line in AUDIT if line["Kind"] == "entry"]
     assert len({line["Entry"] for line in entries}) == 63439
@@ -558,20 +601,29 @@ def test_targets_exist():
     sets = {line["ID"] for work in ("dedr", "dbia") for line in read(ROOT / f"data/{work}/params.csv", ["ID"])}
     numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
     addenda = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
-    params = ("20261231-dravidian-loan-donors", "20261231-munda-loan-donors", "extensions_ia")
-    donors = {line["ID"] for name in params for line in read(ROOT / f"data/other/params/{name}.csv", ["ID"])}
+    params = ("20260901-nihali-provisional", "20260910-shinaic-donors", "20260911-mewari-donors", "20261231-bhaduri-loan-donors",
+              "20261231-dravidian-loan-donors", "20261231-munda-loan-donors", "20261231-odia-tribal-loan-donors",
+              "20270101-adivasi-odia-loan-donors", "20270101-telugu-loan-donors", "extensions_ia")
+    fields = ["ID", "Language_ID", "Form", "Gloss", "Source"]
+    own = {line["ID"]: line["Source"] for line in read(ROOT / "data/other/params/20270101-kannada-loan-donors.csv", fields)}
+    own_sets = {line["ID"] for path in (ROOT / "data/cognate-sets").glob("*.csv") if not path.name.endswith("-words.csv")
+                for line in read(path)}
+    donors = own | {line["ID"]: line["Source"] for name in params for line in read(ROOT / f"data/other/params/{name}.csv", fields)}
     under = {row["Parameter_ID"] for row in ROWS if row["Parameter_ID"]}
-    assert under <= sets, sorted(under - sets)[:5]
+    assert under <= sets | own_sets, sorted(under - sets - own_sets)[:5]
     borrowed = {row["Borrowed_From_Key"] for row in ROWS if row["Borrowed_From_Key"]}
     elsewhere = {key for key in borrowed if not key.startswith("id:")}
-    records = {key.removeprefix("id:") for key in borrowed - elsewhere}
+    records = {key.removeprefix("id:") for key in borrowed - elsewhere} - own_sets
     # not a word of Turner's addenda, which only leads to its main entry
     unknown = {name for name in records if name[0].isdigit() and re.match(r"\d+[a-z]?", name)[0] not in numbers - addenda}
-    assert not unknown and {name for name in records if not name[0].isdigit()} <= donors
+    lacking = {name for name in records if not name[0].isdigit()}                     # the records of words that CDIAL lacks
+    assert not unknown and lacking <= set(donors) and len(own) == 28 and set(own) <= lacking
     # the source words of other dictionaries have rows of their own there, under another language
-    language = {row["Entry_Key"]: row["Language_ID"] for name in OTHER_DICTIONARIES
-                for row in read(ROOT / f"data/other/forms/{name}.csv", rows.COLUMNS) if row["Entry_Key"] in elsewhere}
-    assert set(language) == elsewhere and "Kannada" not in language.values()
+    there = {row["Entry_Key"]: row for name in OTHER_DICTIONARIES
+             for row in read(ROOT / f"data/other/forms/{name}.csv", rows.COLUMNS) if row["Entry_Key"] in elsewhere}
+    assert set(there) == elsewhere and "Kannada" not in {row["Language_ID"] for row in there.values()}
+    # and cited.tsv says where they stand
+    assert PLACES == {name: donors[name] for name in lacking} | {name: row["Source"] for name, row in there.items()}
 
 
 def test_a_numbered_section_of_a_lettered_entry_can_be_linked():
@@ -584,15 +636,64 @@ def test_links_come_from_the_table():
     """links.tsv holds every link to another work, and no link that it refuses came in by another way."""
     made = {name: row["Parameter_ID"] or row["Borrowed_From_Key"].removeprefix("id:") for name, row in BY_KEY.items()
             if row["Parameter_ID"] or row["Borrowed_From_Key"]}
-    assert made == {name: line["Target"] for name, line in LINKS.items() if line["Target"]}
-    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (17593, 112)
+    assert made == {name: line["Target"].removeprefix("id:") if OWN_SET.fullmatch(line["Target"]) else line["Target"]
+                    for name, line in LINKS.items() if line["Target"]}
+    assert (len(made), sum(not line["Target"] for line in LINKS.values())) == (18759, 102)
     for name, line in LINKS.items():
         assert BY_KEY[name]["Form"] == line["Word"] and line["Rule"], name
     assert MANIFEST["counts"]["rows_by_link"] == {
-        "formed from other rows": 48567, "other spelling or form of another row": 16636, "borrowed from a headword of CDIAL": 9872,
-        "none": 7435, "under an entry of DEDR": 6641, "borrowed from a source word of another dictionary": 620,
-        "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 307,
-        "borrowed from a word that CDIAL lacks": 153}
+        "formed from other rows": 49840, "other spelling or form of another row": 16715, "borrowed from a headword of CDIAL": 10147,
+        "none": 4913, "under an entry of DEDR": 6841, "borrowed from a source word of another dictionary": 1258,
+        "under an article of Emeneau and Burrow's list of loans, or of the appendix of DEDR": 314,
+        "borrowed from a word that CDIAL lacks": 195, "under a set of Jambu's own, or borrowed from one": 4}
+
+
+def test_every_link_that_the_book_does_not_state_names_who_made_it():
+    """An entry or word of another work, and then the version of Claude that found it; Claude alone for a formation or a
+    spelling that the book does not name. An empty Link_Source means that the book says it."""
+    rule = {line["Entry"]: line["Rule"] for line in reversed(AUDIT) if line["Kind"] != "="}      # the first line is the row's own
+    formed = {line["Entry"] for line in read(PKG / "formed.tsv", delimiter="\t")}
+    anchored = {line["Entry"] for line in read(PKG / "anchors.tsv", delimiter="\t")}
+    seen = Counter()
+    for name, row in BY_KEY.items():
+        work, _, version = row["Link_Source"].rpartition(";")
+        if row["Parameter_ID"] or row["Borrowed_From_Key"]:
+            target = LINKS[name]["Target"]
+            if OWN_SET.fullmatch(target):                                             # the set is Claude's work, too
+                assert row["Link_Source"] == CLAUDE, name
+                seen["a set of Jambu's own"] += 1
+                continue
+            if target in PLACES:
+                assert work == PLACES[target], name
+            else:                                                                     # "d1234" → "dedr[entry 1234]"
+                assert re.search(r"\d+", work)[0] == re.search(r"\d+", target)[0], name
+            assert version == CLAUDE, name
+            seen["another work"] += 1
+        elif row["Link_Source"]:
+            assert row["Link_Source"] == CLAUDE and (rule[name], name in formed, name in anchored) in {
+                ("formed from", True, False), ("by hand", False, True)}, name
+            seen[rule[name]] += 1
+        else:
+            assert rule[name] not in ("formed from", "by hand"), name
+    assert seen == {"another work": 18755, "a set of Jambu's own": 4, "formed from": 4628, "by hand": 140}
+
+
+@pytest.mark.parametrize("name, form, source", [
+    ("p3:e2", "aṁśa", "CDIAL[2];claude-opus-5-6"),
+    ("p1001:e6", "parājita", "CDIAL[7799q-2];claude-opus-5-6"),
+    ("p4:e1", "aḥ", "dedr[entry 332];claude-opus-5-6"),
+    ("p1330:e23", "mukkir̤i", "dedr[entry 4896(a)];claude-opus-5-6"),
+    ("p5:e32", "akkaṭa", "dedr[appendix entry 1];claude-opus-5-6"),
+    ("p7:e23", "akrama", "dbia[no. 3];claude-opus-5-6"),
+    ("p7:e24", "akrāḷa", "molesworth1857[p. 2, entry 36];claude-opus-5-6"),           # 'frightful', Marathi akrāḷ
+    ("p21:e47", "aṅgūra", "platts1884[p. 98, s.v. angūr];claude-opus-5-6"),           # 'grape', a record of data/other/params
+    ("p565:e48", "garvi", "claude-opus-5-6"),                                         # the book does not say that it is from garva
+    ("p1425:e10", "roḍḍa", "claude-opus-5-6"),                                        # a set of Jambu's own is Claude's work, too
+    ("p3:e4", "aṁśacakra", ""),                                                       # it divides the word, aṁśa-cakra
+    ("p1:e5", "-a", ""),
+])
+def test_who_made_the_links_of_known_words(name, form, source):
+    assert (BY_KEY[name]["Form"], BY_KEY[name]["Link_Source"]) == (form, source)
 
 
 def test_the_affixes_that_formation_names():
@@ -632,9 +733,13 @@ def test_what_the_words_are_made_of():
     ("p179:e1", "āse", "(1) wish, desire; lust; expectation, hope; (2) a region, a quarter of the compass"),
     ("p96:e26", "ayvattu", "fifty"),
     ("p1388:e28", "mōm", "bees' wax"),
+    ("p1742:e9", "huṭṭa", "a comb (of wax in which bees store their honey)"),         # the book has "birth, etc.", the meaning of huṭṭa 2
+    ("p28:e30", "aṭōpu", "control, power"),                                           # the article repeats its headword before the meaning
+    ("p1226:e24", "bondi", "(1) the body; (2) a bundle of coir or other rope"),       # the digital text lacks the full stop before "2"
+    ("p1628:e11", "siṅgāḍi", "a bow"),                                                # the book misprints "a blow"
 ])
 def test_meanings_of_known_words(name, form, gloss):
-    """Entries that only name another word, and once had a wrong part of its meanings or none."""
+    """Entries that once had no meaning, or a wrong part of one: most of them only name another word."""
     assert (BY_KEY[name]["Form"], BY_KEY[name]["Gloss"]) == (form, gloss)
 
 
@@ -657,6 +762,21 @@ def test_meanings_of_known_words(name, form, gloss):
     ("p320:e11", "oṇṭegār̤a", "Derivation_Parent_Keys", "kittel1968:p320:e1|kittel1968:p573:e21"),         # "single", not "camel"
     ("p119:e26", "avagūde", "Derivation_Parent_Keys", ""),                                                # a plant; not ava "that man"
     ("p438:e35", "kālamēṣi", "Derivation_Parent_Keys", "kittel1968:p438:e1|kittel1968:p1376:e9"),         # kāla 'black', not 'time'
+    ("p895:e34", "nalinākṣa", "Derivation_Parent_Keys", "kittel1968:p895:e19|kittel1968:p9:e11"),         # akṣi 'eye', not akṣa 'die'
+    ("p565:e48", "garvi", "Derivation_Parent_Keys", "kittel1968:p565:e45"),            # 'proud', of garva 'pride'
+    ("p490:e7", "kṛita", "Borrowed_From_Key", "id:2814"),                              # 'done', inside Turner's article karóti
+    ("p1630:e6", "siḍubu", "Parameter_ID", "d2536"),                                  # small-pox, as Tulu śiḍubu, not 2758
+    ("p683:e6", "jājama", "Borrowed_From_Key", "molesworth1857:p313:e1"),             # 'a floor-cloth', Marathi j̈āj̈am, as Kittel says
+    ("p264:e21", "ūṭu", "Borrowed_From_Key", "id:1900"),                              # from Marathi uṭhṇẽ, which Turner has
+    ("p1538:e32", "śumbha", "Borrowed_From_Key", ""),                                 # a demon; Marathi has only the second meaning
+    ("p1634:e24", "siluku", "Borrowed_From_Key", "molesworth1857:p791:e70"),          # 'balance in hand', not DEDR 2498 'fall into the hands of'
+    ("p1416:e7", "rājisu", "Derivation_Parent_Keys", "kittel1968:p1416:e5"),          # 'to shine', of rājita, not of rāj 'king'
+    ("p116:e14", "altu", "Parameter_ID", "d234"),                                     # the book prints no meaning; a form of al 'to be not so-and-so'
+    ("p1425:e10", "roḍḍa", "Parameter_ID", "j75"),                                    # 'left', with a word of Telugu, and not eḍa
+    ("p632:e42", "cari", "Borrowed_From_Key", "id:j15"),                              # 'small shot', Marathi charā
+    ("p802:e4", "toḷeyuvike", "Derivation_Parent_Keys", "kittel1968:p802:e1"),         # 'washing', of toḷe 'to wash'
+    ("p1733:e22", "hiḍalu", "Derivation_Parent_Keys", "kittel1968:p1734:e2"),          # 'a broom', of hiḍi 'a handle; a broom'
+    ("p1734:e26", "hiḍlu", "Variant_Of_Key", "kittel1968:p1733:e22"),
 ])
 def test_links_of_known_words(name, form, field, target):
     assert BY_KEY[name]["Form"] == form and BY_KEY[name][field] == target
@@ -664,7 +784,7 @@ def test_links_of_known_words(name, form, field, target):
 
 def test_words_that_came_through_a_living_language_are_no_loans_from_sanskrit():
     came_through = re.compile(
-        r"((Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Turkish|Portuguese|English|Latin)\b")
+        r"((Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Syriac|Turkish|Portuguese|English|Latin|Tamil)\b")
     checked = Counter()
     for name, line in LINKS.items():
         row, living = BY_KEY[name], bool(came_through.match(line["Evidence"]))
@@ -700,7 +820,7 @@ def test_every_line_of_the_tables_is_used(built):
     for line in read(PKG / "slips.tsv", delimiter="\t"):
         assert line["Typed"] in (by_entry[line["Entry"].split(":sub:")[0]] if line["Entry"] else whole) and line["Typed"] != line["Read"], line
     readings = json.loads((PKG / "readings.json").read_text(encoding="utf-8"))
-    assert len(readings) == 1946 and {name.split("/")[0] for name in readings} <= set(by_entry)
+    assert len(readings) == 1960 and {name.split("/")[0] for name in readings} <= set(by_entry)
 
 
 def test_the_samples():
@@ -739,11 +859,11 @@ def compiled():
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:
         for edge in csv.DictReader(handle):
             if edge["Child_ID"] in forms:
-                links.setdefault(keys[edge["Child_ID"]], set()).add((edge["Kind"], edge["Parent_ID"]))
+                links.setdefault(keys[edge["Child_ID"]], set()).add((edge["Kind"], edge["Parent_ID"], edge["Source"]))
     ids = {line["Legacy_ID"]: line["Form_ID"] for line in read(ROOT / "cldf/form-id-aliases.csv")} | elsewhere
     forms = {keys[ident]: form for ident, form in forms.items()}
-    if "compound" not in forms["p403:e39"]["Tags"].split():
-        pytest.skip("cldf/ was built from the first version of this source, before its compounds had links")
+    if not any(CLAUDE in source for made in links.values() for _, _, source in made):
+        pytest.skip("cldf/ was built from a version of this source that did not say who made its links")
     return forms, links, ids
 
 
@@ -774,4 +894,6 @@ def test_every_link_survives_the_build(compiled):
         else:
             parents = [parent.removeprefix("kittel1968:") for parent in row["Derivation_Parent_Keys"].split("|") if parent]
             expected = {("derived" if len(parents) == 1 else "component", forms[parent]["ID"]) for parent in parents}
-        assert links.get(name, set()) == expected | own_set_links(forms[name]["ID"]), name
+        others = own_set_links(forms[name]["ID"])                                     # they have their own source and tests
+        made = {link for link in links.get(name, set()) if link[:2] not in others}
+        assert made == {(*link, row["Link_Source"]) for link in expected}, name
