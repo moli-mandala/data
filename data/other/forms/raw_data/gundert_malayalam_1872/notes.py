@@ -153,11 +153,19 @@ class Notes:
 
     # ------------------------------------------------------------------ labels
 
+    def classes(self, word: Word) -> list[str]:
+        """The tags of the label before a paragraph: CV., denV., VN."""
+        return [tag for text in sorted(self.book.classes(word)) for tag in class_tags(text)] if not word.run else []
+
+    def grammar(self, word: Word) -> list[str]:
+        """What the book calls a word, as tags: a causative verb, a verbal noun, a participle."""
+        labels = [*(word.forms[0].labels if word.forms else ()), *(() if word.run else (*word.par.labels, *word.par.first))]
+        return self.classes(word) + [tag for name in labels for tag in GRAMMAR.get(name, "").split()]
+
     def _labels(self, word: Word) -> tuple[list[str], list[tuple[str, str]]]:
         """Tags, and notes with the senses that they are about, from the labels of region, use and grammar."""
         tags, meaning = [], self.glosses.meaning(word)
-        for text in sorted(self.book._classes(word)) if not word.run else ():
-            tags += class_tags(text)
+        tags += self.classes(word)
         elsewhere = (self.book.decision(word, "without") or "").split("|")             # labels that belong to another word of the paragraph
         whole = [name for name in dict.fromkeys([*word.par.labels, *word.par.first, *(word.forms[0].labels if word.forms else []),
                                                 *(name for name in word.par.languages if name == "aM")]) if name not in elsewhere]

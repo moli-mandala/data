@@ -27,6 +27,8 @@ CONTENT = re.compile(r"[a-z]{3,}")
 SENSE = re.compile(r"(?:^|(?<= ))(\d+)\. ")
 REMARK = re.compile(r"(?:^|(?<=[;.] ))(\d+(?:, \d+)*): ")
 VERBAL = {"verb", "tr", "intr"}                                             # said of a word, and so also of another word for the same thing
+FORMED = {"caus", "denom", "noun", "participle", "ppp", "conjunctive-participle", "inf", "neg", "pass", "intensive", "desiderative", "diminutive",
+          "pl", "f"}                                                        # labels that call a word a form of another
 SHARED = {"noun", "adj", "adv", "num", "pron", "interj", "onomatopoeia", "proper-noun"}
 EMPTY = set("the and for with from who which that one its his her their not are was were has have had being having any some other another used said also "
             "etc esp especially kind sort species name called into upon out off over under all very".split())
@@ -35,6 +37,11 @@ EMPTY = set("the and for with from who which that one its his her their not are 
 def content(text: str) -> set[str]:
     """The words of a meaning that say something."""
     return {re.sub(r"(?<=...)s$", "", word) for word in CONTENT.findall(text.lower()) if word not in EMPTY}
+
+
+def stem(form: str) -> str:
+    """capala for capalam, as the book names a Sanskrit word in its remarks."""
+    return re.sub(r"[mn]$", "", form)
 
 
 def sentence(text: str) -> str:
@@ -165,13 +172,20 @@ class Rows:
         self.links.attach(self.forms)
         self._credit()
 
+    def _rows_of(self, word: Word) -> set[str]:
+        """The row of a word and, where it is a spelling, that of its main word."""
+        home = self.home(word)
+        return {home.key, self.main.get(home, home).key}
+
     def _credit(self) -> None:
         """Name Claude behind each base word that the book does not give itself, by its order or by its own words.
 
         The order gives the words under which a word is printed: the main word, the word before it where it is printed a step
-        deeper, the word in whose paragraph it is explained, or beside which it stands.
+        deeper, the word in whose paragraph it is explained, or beside which it stands. A label such as CV. (causative verb) or
+        VN. (verbal noun) says that the word is formed from one before it in the article.
         """
         rows = {row["Entry_Key"]: row for row in self.forms}
+        before: dict[tuple[int, int], set[str]] = defaultdict(set)
         for word, keys in self.made.items():
             above = [self.parents.at.get((word.page, word.entry, word.paragraph))] if word.run else []
             top = word
@@ -180,13 +194,16 @@ class Rows:
                 above.append(top)
             if top.group:
                 above.append(self.parents.group(top))
-            given = {self.main.get(self.home(other), self.home(other)).key for other in filter(None, above)}
+            given = {key for other in filter(None, above) for key in self._rows_of(other)}
+            if FORMED & set(self.notes.grammar(word)):
+                given |= before[word.page, word.entry]
+            before[word.page, word.entry] |= self._rows_of(word)
             for key in keys:
                 row = rows[key]
                 bases = [base for base in row["Derivation_Parent_Keys"].split("|") if base]
-                beside = {self.main.get(self.home(word), self.home(word)).key} if key != word.key else set()
-                named = set(CITED.findall(row["Etymology"] + row["Notes"]))
-                if any(base not in given | beside and rows[base]["Form"] not in named for base in bases):
+                beside = self._rows_of(word) if key != word.key else set()
+                named = {stem(name) for name in CITED.findall(row["Etymology"] + row["Notes"])}
+                if any(base not in given | beside and stem(rows[base]["Form"]) not in named for base in bases):
                     row["Link_Source"] = FOUND_BY
 
     def _tags(self, word: Word) -> tuple[list[str], list[str], str]:

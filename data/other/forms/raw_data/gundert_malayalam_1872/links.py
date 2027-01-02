@@ -60,18 +60,20 @@ class Line(NamedTuple):
 
 class Donor(NamedTuple):
     """The foreign word that a loan comes from. ``source`` is its Entry_Key in another source file (platts1884:p0763:e006) or a
-    record of data/other/params (id:loan-malayalam-pt-colher), ``word`` the same in writing, ``cited`` where it is printed."""
+    record of data/other/params (id:loan-malayalam-pt-colher), ``word`` the same in writing. ``named`` is "book" where Gundert
+    names this very word himself and "Claude" where the choice is Claude's; ``cited`` is the work that has the word."""
     key: str
     form: str
     source: str
     word: str
+    named: str
     cited: str
     note: str
 
     @property
     def maker(self) -> str:
-        """Who made the link: nobody but Gundert where the record has no other witness than his own "E. boat"."""
-        return "" if self.cited.startswith(KEY[:-1]) else f"{self.cited};{FOUND_BY}"
+        """What the column Link_Source says: nothing of a link that the book states, else the work that has the word and Claude."""
+        return "" if self.named == "book" else ";".join(filter(None, [self.cited, FOUND_BY]))
 
 
 class Links:

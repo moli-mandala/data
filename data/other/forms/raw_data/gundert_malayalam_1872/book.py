@@ -214,7 +214,7 @@ class Book:
             self.used.add(where)
         return self.decisions.get(where)
 
-    def _classes(self, word: Word) -> set[str]:
+    def classes(self, word: Word) -> set[str]:
         return {c for c in re.split(r"\s+(?=I)|(?<=[.\w])\s*(?:&|\band\b|\bor\b)\s*|:\s*|(?<=V)\.\s*(?:I|1)|[.,:]\s*$", word.par.prefix) if c}
 
     def _forms(self, word: Word) -> None:
@@ -366,7 +366,7 @@ class Book:
                 word.status = "left out: a quotation or a word printed short"
                 return []
             return [first, *printed[1:]]
-        classes = self._classes(word)
+        classes = self.classes(word)
         if classes & VERBS and parts[-1].endswith("ക") and WORD.fullmatch(parts[-1]):
             word.remarks.append(f"printed with an object: {first}")
             return [parts[-1]]
