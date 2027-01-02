@@ -1474,7 +1474,7 @@ OCR from two scans, and its package has the whole reading as a table beside the 
 origin: these links are Jambu's own, each was read by eye, and the note of each says so.
 
 Bhaduri's *Mundari-English Dictionary* of 1931 (`bhaduri_mundari_1931`) followed, also with the same
-code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude read from the page images.
+code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude Opus 5.6 read from the page images.
 2,162 of its words are linked as borrowed, 1,523 of them to a word of Turner's. Bhaduri compares many
 words with Hindi, Bengali or Sanskrit without calling them loans, and again the links are Jambu's own.
 
@@ -1837,6 +1837,27 @@ sections above came in without that column. 89 of their origins were added or co
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
+### Five books in Sindhi on the speech of Sindh and Balochistan (1 January 2027)
+
+These books describe Jatki, the Sindhi of Sibi and ten neighbouring varieties, and the words of Sindh's coast, in
+Sindhi. They were added for the same comparison with Kholosi, 6,307 rows in all. Four were typed from page images and
+read twice; the thesis of 2012 is typed text. Words and meanings only, because the books are in copyright. The importers
+share `sindhi_books_2027/sindhi_books.py`.
+
+| Package | Source | Languages | Rows |
+|---|---|---|---:|
+| `thalho_coast_2014` | Thalho 2014, *Akhar Paṭī* | Sindhi of the coast, Jatki, Kachchhi | 2,417 |
+| `brohi_sibi_1992` | Brohi 1992, *Sibī jī Bolī* | Sindhi (Firaki, Jaghdali and others), Dhatki, Lasi, Kachchhi, Khetrani, Zadjali (the Jadgali of Makran) | 1,477 |
+| `baloch_jatki_2003` | Baloch and Mirjat 2003, *Jatkī Bolī* | Jatki of Sindh | 1,391 |
+| `brohi_balochistan_2012` | Brohi 2012, *Study of Sindhi Language and Literature in Balochistan* | the same six languages as the book of 1992, in twelve varieties side by side | 708 |
+| `junejo_lari_2008` | Junejo 2008, *Lāṛī aĩ Kachchhī* | Kachchhi, Sindhi (Lari, Utradi, Vicholi), Lasi, Dhatki | 314 |
+
+The books give no origins. `links.csv` in each package holds those assigned here, each with the word of Turner's
+*Comparative Dictionary* that shows it: 3,422 words are inherited, 764 are loans, mostly from Arabic, Persian and Balochi,
+and 1,741 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it.
+A correction belongs in `links.csv`, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
+forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
+
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
 All 757 reviewed proposals are saved in the etymology overlay: 3,777 links on
@@ -2176,7 +2197,7 @@ stop or the final consonants of Munda. Two profiles turn it into Jambu's letters
 headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
 of the Gondi sentences.
 
-The books name no origins. 13,254 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
+The books name no origins. 13,282 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
 to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
 Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
 those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
@@ -2184,6 +2205,21 @@ those of the other Munda sources. The twenty-first book, a scanned Santali dicti
 Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
 [source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
 [review](source_checklists/20261231-odia-tribal-review.md).
+
+## The Odisha government's language courses (1 January 2027)
+
+`data/other/forms/20270101-odia-tribal-courses.csv` has the word lists of twenty-one small courses in tribal languages, which
+the Government of Odisha printed in 2018 for its field staff and for teachers: 8,929 rows in 19 languages. All of them translate the
+same 364 words into English, Odia and the language, so one line of the list can be compared across all of them. Santali, in Ol
+Chiki letters, and Bhatri are among them, which the twenty dictionaries of the same series (above) lack.
+
+The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 3,002 of the
+4,605 words in the Indo-Aryan and Dravidian courses have links of Jambu's own to Turner, DEDR or a source word; the Munda words are
+to be linked together with those of the other Munda sources. The package also keeps the 370 example sentences of each course.
+
+Rebuild with `make ingest SOURCE=20270101-odia-tribal-courses`. See the
+[source package](data/other/forms/raw_data/odia_tribal_courses_2018/README.md) and
+[review](source_checklists/20270101-odia-tribal-courses-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
@@ -2228,7 +2264,7 @@ the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) a
 `data/other/forms/20261231-candrakanta-assamese.csv` has the whole of the *Candrakānta Abhidhāna*
 (3rd edition, 1987), read from the digital edition of Digital Dictionaries of South Asia: 36,873 rows
 from 26,659 articles, with the printed Assamese script. The dictionary explains its words in Assamese
-and only some of them in English too. 6,632 meanings were translated by Claude, the note on the word
+and only some of them in English too. 6,632 meanings were translated by Claude Opus 5.6, the note on the word
 says so, and the Assamese stands in the entry text. DSAL's text types ব for ৱ and has many slips; the
 repairs are listed in the package. No scan of the book is online, so they rest on the text itself and
 on other Assamese dictionaries.
@@ -2429,19 +2465,20 @@ keep the rows that were added for other words, and an importer that does the sam
 ## Kittel's Kannada dictionary (31 December 2026)
 
 `data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
-edition of M. Mariappa Bhat (1968–1971): 90,231 rows, from 63,439 entries and the compounds printed under them. The text is
+edition of M. Mariappa Bhat (1968–1971): 90,227 rows, from 63,439 entries and the compounds printed under them. The text is
 the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
 words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
 page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,641 words stand under an entry of DEDR and 307 under a loan
-set of DBIA or DEDR's appendix. 10,645 are linked as loans: 9,872 to a headword of CDIAL, and 773 to a source word that CDIAL
-lacks, mostly a Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that came
-through Marathi or Hindustani goes to the source of that word. Compounds are linked to their members, learned words to the words
-that they are made of, and other spellings to the word that has the origin. 80% of the native entries and 82% of the others reach
-an older word in this way, and 7,435 rows have no link. Two dialects are new, Mangalore and the Bēḍas of Dharwar.
+and Turner, so the links to their dictionaries are Jambu's own. 6,841 words stand under an entry of DEDR and 314 under a loan
+set of DBIA or DEDR's appendix. 11,603 are linked as loans: 10,147 to a headword of CDIAL, and 1,456 to a source word that CDIAL
+lacks, mostly a Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
+came through Marathi or Hindustani goes to the source of that word if Jambu has it. Compounds are linked to their members, learned
+words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 88%
+of the others reach an older word in this way, and 4,913 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
+Dharwar. The 28 source words that Jambu did not have are entries in `data/other/params/20270101-kannada-loan-donors.csv`.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
 [package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the
@@ -2489,6 +2526,12 @@ modern languages are new: Hakha Lai, Falam Lai, Mara, Tedim, Thado Kuki, Paite, 
 
 The links are VanBik's, and his reconstructions keep their spelling. The tones of 497 sets stand as remarks on the entry,
 because he writes them in another chapter. Comparisons with Burmese and other languages outside Kuki-Chin are not taken in.
+
+SIL's survey of the Kuki-Chin languages of Bangladesh (`20260828-sil-kuki-chin-bangladesh.csv`: Mizo, Bawm, Pangkhua, Asho
+and Khumi) gives no etymology itself. Since 2 January 2027, 2,132 of its 3,235 words are linked to VanBik's sets, 256 of them
+as compounds. Claude made these links, and each cites the number and page of the set. Where only a part of a word belongs to
+the set, the note of the link names it: `cognate part: ni` for Khumi *kɨnni* 'sky'.
+
 Regenerate with `make ingest SOURCE=20270101-vanbik-kuki-chin`. See the
 [package notes](data/other/forms/raw_data/vanbik_2009/README.md) and the
 [review](source_checklists/20270101-vanbik-kuki-chin-review.md).

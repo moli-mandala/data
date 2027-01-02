@@ -108,8 +108,9 @@ def test_an_ancestor_is_attested_or_has_a_star(folder, row):
     assert C.problems() == []
 
 
-def test_a_source_may_correct_an_accent_of_a_word(folder):
-    folder(words=[link("f_m"), link("f_g"), link("f_k", Notes="K popaṭu")])
+@pytest.mark.parametrize("note", ["K popaṭu", "K pōpaṭu; pōpaṭ", "K pōpaṭu from Marathi"])
+def test_a_source_may_correct_an_accent_of_a_word_or_give_it_more_spellings(folder, note):
+    folder(words=[link("f_m"), link("f_g"), link("f_k", Notes=note)])
     assert C.problems() == []
 
 

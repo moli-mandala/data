@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(ROOT)]
 import read_sets  # noqa: E402
-from etymology_assignments import AssignmentRow, SidecarResolver, read_assignments, sidecar_for_source, write_assignments  # noqa: E402
+from etymology_assignments import AssignmentRow, SidecarResolver, read_assignments, sidecar_for_source, with_versions, write_assignments  # noqa: E402
 
 csv.field_size_limit(2**31 - 1)
 RAW = HERE.parent
@@ -517,8 +517,9 @@ def main() -> None:
     cited, pinnow_set = gather(sets)
     above = parents(sets)
 
-    others = [r for r in read_assignments() if not r["Notes"].startswith(MARK)]
-    own = {r["Form_ID"] for r in read_assignments() if r["Notes"].startswith(MARK)}
+    present = read_assignments()
+    others = [r for r in present if not r["Notes"].startswith(MARK)]
+    own = {r["Form_ID"] for r in present if r["Notes"].startswith(MARK)}
     parented = {e["Child_ID"] for e in read_csv(build / "edges.csv") if e["Rank"] == "1"} - own
     keyed = {r["Form_ID"]: r["Source_Key"] for r in read_csv(registry) if r["Status"] == "active" and r["Source_Key"]}
     words = [dict(w, Key=keyed.get(w["ID"], "")) for w in read_csv(build / "forms.csv")
@@ -549,7 +550,7 @@ def main() -> None:
         for entry in row["parented"] if row["deep"] else ():
             rows.append(link(entry_ids[entry], row["deep"], set_citation(row), f"{entry} is the Proto-Kherwarian form of the set",
                              KHERWARIAN_ENTRIES.stem))
-    write_assignments(others + list({r["Form_ID"]: r for r in rows}.values()))
+    write_assignments(others + with_versions({r["Form_ID"]: r for r in rows}.values(), present))
     print(f"{len(words):,} words without an etymon; {sum(1 for v in found.values() if v[0]):,} linked, "
           f"{sum(1 for v in found.values() if not v[0])} fit several etyma; {len(above)} Proto-Kherwarian entries placed")
     print(Counter(v[1] for v in found.values()).most_common())

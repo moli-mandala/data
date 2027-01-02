@@ -124,9 +124,12 @@ def leads(row: dict, words: list[dict]) -> bool:
     return any((word["Language_ID"], word["Form"]) == (row["Word_Language"], row["Word"]) for word in words)
 
 
-def plain(text: str) -> str:
-    """Without accents and other marks. A source may correct those, and a note still names its word."""
-    return "".join(letter for letter in unicodedata.normalize("NFD", text) if not unicodedata.combining(letter))
+def named(text: str) -> str:
+    """The word that a note names, without accents and other marks and without further spellings after a semicolon.
+
+    A source may correct those, and the note still names its word."""
+    letters = unicodedata.normalize("NFD", text.partition(";")[0].strip())
+    return "".join(letter for letter in letters if not unicodedata.combining(letter)) + " "
 
 
 def replaced() -> list[str]:
@@ -201,7 +204,7 @@ def problems() -> list[str]:
             found.append(f"{name} is no word of the tables")
             continue
         label = f"{word['Language_ID']} {word['Original'] or word['Form']}"
-        if not plain(link["Notes"] + " ").startswith(plain(label) + " "):
+        if not named(link["Notes"]).startswith(named(label)):
             found.append(f"{name} is {label}, and the note says {link['Notes']!r}")
         if unknown(link["Source"]) or not link["Source"]:
             found.append(f"{name}: not in cldf/sources.bib: {link['Source']!r}")

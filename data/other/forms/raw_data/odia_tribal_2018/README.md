@@ -11,27 +11,27 @@ language, and mostly an example sentence in both.
 
 | archive.org | citation key | book | in Jambu | entries | rows | with an origin |
 |---|---|---|---|---:|---:|---:|
-| [74050](https://archive.org/details/in.gov.tribals.74050) | `hikaka2018kuvi` | Kuvi | Kuvi | 1,963 | 2,466 | 1,326 |
-| [74051](https://archive.org/details/in.gov.tribals.74051) | `naik2018kui` | Kui | Kui | 1,745 | 1,679 | 878 |
-| [74052](https://archive.org/details/in.gov.tribals.74052) | `madkami2018koya` | Koya | Koya | 3,092 | 3,088 | 1,294 |
-| [74053](https://archive.org/details/in.gov.tribals.74053) | `tappo2018kisan` | Kisan | Kurukh | 1,747 | 1,691 | 1,100 |
+| [74050](https://archive.org/details/in.gov.tribals.74050) | `hikaka2018kuvi` | Kuvi | Kuvi | 1,963 | 2,466 | 1,327 |
+| [74051](https://archive.org/details/in.gov.tribals.74051) | `naik2018kui` | Kui | Kui | 1,745 | 1,679 | 879 |
+| [74052](https://archive.org/details/in.gov.tribals.74052) | `madkami2018koya` | Koya | Koya | 3,092 | 3,088 | 1,295 |
+| [74053](https://archive.org/details/in.gov.tribals.74053) | `tappo2018kisan` | Kisan | Kurukh | 1,747 | 1,691 | 1,102 |
 | [74054](https://archive.org/details/in.gov.tribals.74054) | `juanga2018juang` | Juang | Juang | 1,620 | 1,633 |  |
 | [74055](https://archive.org/details/in.gov.tribals.74055) | `naik2018khadia` | Kharia | Kharia | 1,763 | 1,791 |  |
 | [74056](https://archive.org/details/in.gov.tribals.74056) | `muduli2018didayi` | Didayi | Gtaʔ | 3,208 | 2,906 |  |
 | [74057](https://archive.org/details/in.gov.tribals.74057) | `bandia2018ho` | Ho | Ho | 2,245 | 2,316 |  |
 | [74058](https://archive.org/details/in.gov.tribals.74058) | `gond2018gondi` | Gondi | Gondi | 2,182 | 1,918 | 1,137 |
 | [74059](https://archive.org/details/in.gov.tribals.74059) | `majhi2018bonda` | Bonda | Remo | 3,653 | 3,414 |  |
-| [74061](https://archive.org/details/in.gov.tribals.74061) | `bariha2018binjhal` | Binjhal | Binjhwari | 1,727 | 1,697 | 1,128 |
-| [74062](https://archive.org/details/in.gov.tribals.74062) | `naik2018bhuyan` | Bhuyan | Odia | 2,145 | 2,331 | 1,386 |
-| [74063](https://archive.org/details/in.gov.tribals.74063) | `jagat2018bhunjia` | Bhunjia | Bhunjia | 1,751 | 1,744 | 1,187 |
+| [74061](https://archive.org/details/in.gov.tribals.74061) | `bariha2018binjhal` | Binjhal | Binjhwari | 1,727 | 1,697 | 1,129 |
+| [74062](https://archive.org/details/in.gov.tribals.74062) | `naik2018bhuyan` | Bhuyan | Odia | 2,145 | 2,331 | 1,389 |
+| [74063](https://archive.org/details/in.gov.tribals.74063) | `jagat2018bhunjia` | Bhunjia | Bhunjia | 1,751 | 1,744 | 1,190 |
 | [74064](https://archive.org/details/in.gov.tribals.74064) | `sardar2018bhumij` | Bhumij | Mundari | 2,189 | 2,666 |  |
 | [74071](https://archive.org/details/in.gov.tribals.74071) | `muduli2018gadaba` | Gadaba | Gutob | 1,446 | 1,284 |  |
 | [74072](https://archive.org/details/in.gov.tribals.74072) | `gamango2018saora` | Saora | Sora | 1,847 | 2,053 |  |
-| [74073](https://archive.org/details/in.gov.tribals.74073) | `panda2019desia` | Desia | Adivasi Oriya | 2,878 | 2,662 | 1,482 |
-| [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,208 |
+| [74073](https://archive.org/details/in.gov.tribals.74073) | `panda2019desia` | Desia | Adivasi Oriya | 2,878 | 2,662 | 1,497 |
+| [74074](https://archive.org/details/in.gov.tribals.74074) | `oram2018sadri` | Sadri | Sadri | 1,742 | 1,729 | 1,209 |
 | [74075](https://archive.org/details/in.gov.tribals.74075) | `kispatta2018oraon` | Oraon | Kurukh | 1,746 | 1,712 | 1,128 |
 | [74076](https://archive.org/details/in.gov.tribals.74076) | `munda2018munda` | Munda | Mundari | 1,729 | 1,704 |  |
-| | | | **18 languages** | **42,418** | **42,484** | **13,254** |
+| | | | **18 languages** | **42,418** | **42,484** | **13,282** |
 
 "Gadaba" is Gutob in this book, not the Dravidian language of that name. Kisan is the Kurukh of the Kisan, Bhumij and
 Munda are Mundari. Bhunjia had no words in Jambu before. Compilers, councils and dates are in `cldf/sources.bib`.
@@ -158,21 +158,23 @@ Koya and Sadri had no point on the map and get that of their dialect, marked as 
 
 ## Links
 
-The books say nothing about origins. The 13,254 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
+The books say nothing about origins. The 13,282 links of the eleven Indo-Aryan and Dravidian volumes are Jambu's own and
 stand in `data/other/forms/etymologies/20261231-odia-tribal.csv`; each note names the words that were compared. **The nine Munda
-volumes have no links yet.** Their origins follow with those of the other Munda sources.
+volumes have no links yet.** Their origins follow with those of the other Munda sources. Links that were added to the file
+later, when Claude compared the open words of all Dravidian word lists, name the version of Claude in `Source` and are
+not counted here.
 
 | | five Indo-Aryan volumes | six Dravidian volumes |
 |---|---:|---:|
 | words | 10,163 | 12,554 |
-| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,395 | |
+| inherited, an entry of Turner (CDIAL); three words for 'where' are formed from his *ká* | 4,417 | |
 | inherited, a Prakrit word that Turner lacks | 3 | |
-| inherited, an entry of DEDR | | 3,205 |
-| borrowed, an entry of Turner | 1,092 | 2,910 |
+| inherited, an entry of DEDR | | 3,209 |
+| borrowed, an entry of Turner | 1,089 | 2,911 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 |
-| borrowed, an entry of DEDR | 38 | 3 |
+| borrowed, an entry of DEDR | 42 | 3 |
 | borrowed, a source word that Turner lacks | 863 | 736 |
-| **with an origin** | **6,391** | **6,863** |
+| **with an origin** | **6,414** | **6,868** |
 | of these uncertain | 42 | 96 |
 
 - **How they were found.** The words were compared by sound and meaning with the words of Turner and DEDR, with Praharaj's Odia
@@ -187,8 +189,8 @@ volumes have no links yet.** Their origins follow with those of the other Munda 
   `data/other/params/20261231-odia-tribal-loan-donors.csv`, with their page in Platts or Praharaj; English words cite the volumes
   that have them.
 - **138 links are uncertain** (`Status`). The sound or the meaning leaves a doubt, and the note says so.
-- **Words without an entry** in Turner or DEDR stay open, among them common Odia words (*pacār-* 'to ask', *noni* 'girl', *kāndula*
-  'pigeon pea', *sāru* 'taro') and many Kurukh, Koya and Kui words that DEDR lacks (Kurukh *iñjo* 'fish', *cepa* 'rain').
+- **Words without an entry** in Turner or DEDR stay open, among them common Odia words (*pacār-* 'to ask', *noni* 'girl', *sāru*
+  'taro') and many Kurukh, Koya and Kui words that DEDR lacks (Kurukh *iñjo* 'fish', *cepa* 'rain').
 
 ## Reviews
 
@@ -207,6 +209,7 @@ has checked them.
 | 5,400 pairs of a word without an origin and a linked word of like sound and meaning | 274 new links |
 | 1,100 links with another entry of Turner or DEDR that fits about as well, and 525 links whose meaning shares no word with the word compared | 36 links |
 | links with the numbered sections of their entry, and like words of two volumes with each other | 126 links to another section or made alike |
+| words with the same words in the [language courses](../odia_tribal_courses_2018/README.md) of this series | 28 new links, most of them pronouns, and 6 changed ones |
 | five seeded samples of 20 rows with the page images | 2 meanings, both in an early sample; the other four, among them the last one (`sample-review.csv`), have no error |
 
 The wrong meanings had a few causes. The Odia headword is misprinted as another real word or cut short to one, it has two senses and

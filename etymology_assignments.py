@@ -38,6 +38,7 @@ import hashlib
 import re
 import sys
 from collections import Counter, defaultdict
+from copy import copy
 from pathlib import Path
 from typing import Iterable, Iterator
 
@@ -51,6 +52,8 @@ FIELDS = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "
 # The statuses that put a row's link into the graph. ``uncertain`` does so for a link that its
 # source hedges ("prob. < IA"), and also gives the child the tag ``uncertain``.
 ACCEPTED = frozenset({"accepted", "uncertain", "yes", "active"})
+# The version of Claude that worked a link out stands last in its Source: ``CDIAL[13917];claude-opus-5-6``.
+VERSION = re.compile(r"(?:^|;)claude-[a-z0-9-]+$")
 
 FORMS_SIDECAR_DIR = ROOT / FORMS_DIR / "etymologies"
 PENDING = FORMS_SIDECAR_DIR / "_pending.csv"
@@ -157,6 +160,23 @@ def write_assignments(
     return {path: len(group) for path, group in grouped.items()}
 
 
+def with_versions(own: Iterable[dict], present: Iterable[dict]) -> list[dict]:
+    """An importer's rows, with the version of Claude that a sidecar names behind the source of the same link.
+
+    Claude worked many links out while it wrote the importer, and the sidecar says which version
+    (``CDIAL[13917];claude-opus-5-6``).  The importer names only the work, so its next run must not lose that.
+    """
+    named = {(row["Form_ID"], row["Etymon_ID"], VERSION.sub("", row["Source"])): row["Source"]
+             for row in present if VERSION.search(row["Source"])}
+    rows = []
+    for row in own:
+        if source := named.get((row["Form_ID"], row["Etymon_ID"], row["Source"])):
+            row = copy(row)
+            row["Source"] = source
+        rows.append(row)
+    return rows
+
+
 def with_later_rows(own: list[dict], sidecar: Path, linked: Iterable[str] = ()) -> list[dict]:
     """The sidecar rows that an importer makes itself, then those that the file holds for other words.
 
@@ -166,8 +186,9 @@ def with_later_rows(own: list[dict], sidecar: Path, linked: Iterable[str] = ()) 
     CSV.  If it makes a link no longer and has no other for that word, the old row stays: delete it by
     hand.
     """
+    present = read_assignments([sidecar])
     done = {row["Form_ID"] for row in own} | set(linked)
-    return own + [row for row in read_assignments([sidecar]) if row["Form_ID"] not in done]
+    return with_versions(own, present) + [row for row in present if row["Form_ID"] not in done]
 
 
 def _digests() -> dict[str, str]:
