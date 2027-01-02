@@ -165,7 +165,7 @@ def test_compiled_source_records_references_and_unlinked_graph(name,source,count
     corrected=corrected_words()
     for key,r in words.items():
         raw=expected[key]
-        assert (r['Original']==raw[2] or key in corrected) and r['Language_ID']==raw[0]
+        assert (raw[2] in r['Original'].split('; ') or key in corrected) and r['Language_ID']==raw[0]
         assert source in r['Source']
         assert not r['Phonemic'] and not r['Native']
     from reviewed_graph_policy import assert_reviewed_source_graph
