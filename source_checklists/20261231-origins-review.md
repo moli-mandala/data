@@ -89,7 +89,7 @@ checks found, and what stays open. The 39,693 loans from Sanskrit that are left 
 
 While Jambu's own word families were collected (`data/cognate-sets/`), 371 words of many languages turned up that looked as if no entry of
 CDIAL or DEDR had them, although another dictionary names an origin or the same word stands in an entry in another form. All of them
-were judged. 275 have a link now, 59 of these as uncertain. One more waits for a pull request that creates its link file at the same time.
+were judged. 276 have a link now, 60 of these as uncertain.
 Six got a link in their own dictionary in the meantime; for the others the origin did not convince, or a word family has them. The
 largest groups:
 
