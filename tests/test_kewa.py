@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from compiled import home
 
 ROOT = Path(__file__).parents[1]
 RAW = ROOT / "data/other/forms/raw_data"
@@ -151,9 +152,15 @@ def test_kewa_contributes_prose_only_and_all_blocks_survive_the_full_build():
         (row["Form_ID"], row["Position"], row["Source"], row["Content"])
         for row in compiled
     }
+    # The texts of an entry that was joined with another one stand with that one, behind its own.
+    joined = [row for row in raw if home(row["Form_ID"]) != row["Form_ID"]]
+    assert len(joined) < len(raw) / 100
+    assert {(home(row["Form_ID"]), row["Source"], row["Content"]) for row in joined} <= {
+        (form_id, source, content) for form_id, _, source, content in compiled_keys
+    }
     assert all(
         (row["Form_ID"], row["Position"], row["Source"], row["Content"]) in compiled_keys
-        for row in raw
+        for row in raw if row not in joined
     )
     # KEWA itself remains prose-only. KEED 2018 legitimately cites Mayrhofer
     # on lexical attestations owned by KEED; those are secondary references.

@@ -438,7 +438,9 @@ Jambu's own for a branch, no published one is considered. Aryaman Arora accepted
 The CDIAL directory is `data/cdial/` and is basically identically structured to the DEDR directory. Cache at `data/cdial/cdial.pickle`, parse script is `data/cdial/parse.py`, helper info in `data/cdial/abbrevs.py`, and params are at `data/cdial/params.csv`.
 The digitised text writes `˅` for the upper of two marks on one letter: over ā and ī it is Turner's breve (long or short, stored as two forms), over õ his circumflex. `restore_stacked_marks` in `parse.py` restores them.
 It also types his ʊ as `v` (Ḍ. *svt* 'seven' is *sʊt* in the book) and has "n/a" for ε with a macron and an accent;
-`parse.py` restores both.
+`parse.py` restores both. Two entries have the number of another one there: *\*ḍēhmu* 'hornet' is 5565 in the book, and
+*śṓṣa* 'drying up' 12643. `MISNUMBERED` gives them their numbers back. Those that Jambu had made up for them, 5065-2 and
+12642-2, lead there through `data/editorial-changes.csv`, and source files may go on naming them.
 
 Turner prints a meaning once for a run of words, and he names many words only to explain others. `parse.py` has
 four helpers for this:
@@ -481,6 +483,33 @@ their notes begin "Marked as a loan from Sanskrit for now, not settled" and say 
 Likewise, cited Dravidian comparison forms are excluded from `cdial.csv` and parsed into the same
 article-comparison table. Old DED/DEDS numbers are resolved through current DEDR footers; ambiguous
 legacy numbers require an explicit reviewed row in `data/cross-family-comparison-overrides.csv`.
+
+#### Where Jambu differs from Turner and the DEDR
+
+Nearly all sets of the two dictionaries stand here as they are printed. In January 2027 Claude read 272 entries with all
+their words, 150 of them picked at random, and proposed 59 changes. Aryaman Arora accepted 58 of them on 1 January 2027,
+and with them these rules:
+
+- One word in several stems is one entry, and the stems are its numbered parts: *gava*, the stem of *gṓ* 'cow' in
+  compounds (4093), is a part of 4255 now. The old number stays.
+- A word that a dictionary lists under two entries has one home, chosen by its sounds, then by its meaning, then by the
+  preference of the dictionary. The other entry is its second possibility.
+- Words formed from one root stay together. Only a part whose sounds or meaning point to another origin gets a set of
+  Jambu's own, such as j477 for 'dwarf, short' with *a*, which stood under *\*kʰuṭṭa* 'defective'.
+- Where the DEDR divides one form by its meanings, its sets stay: Tamil *katir* is 'ray' in 1193, 'ear of grain' in 1194
+  and 'spindle' in 1195, although two dictionaries have it as one word.
+
+The changes are in five places, each with its reason and the version of Claude that proposed it:
+
+- `data/editorial-changes.csv` joins what stands twice: two entries that are one set, and the two rows of a word that is
+  printed under two entries. Each row leads one address to another one. `editorial_changes.py` moves what hangs on it
+  when everything else is linked. The address that goes stays in `cldf/forms.csv` with a `Redirect`. A row without `Into`
+  gives an entry another meaning.
+- `data/cognate-sets/moved-words.csv` has the words that move to another entry. It counts before the links that their
+  sources give, whose files stay as they are. An origin of the source that stays possible has a second row there.
+- `data/cognate-sets/20270102-trial.csv` has the new sets, and `20270102-trial-words.csv` their words.
+- `data/cdial/etymologies.csv` makes a stem a part of an entry, and also the new set j479 a part of 8785.
+- The heads of DEDR entries are in `data/reconstructions/dravidian.csv`.
 
 #### Dictionary of Gāndhārī
 

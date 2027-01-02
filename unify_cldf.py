@@ -32,6 +32,7 @@ import sys
 import unicodedata
 from collections import defaultdict
 import cognate_sets
+import editorial_changes
 import source_meta
 from section_addresses import SectionAddresses
 from source_files import legacy_prefix_files
@@ -801,6 +802,7 @@ def main():
     with open("cldf/parameters.csv", encoding="utf-8") as f:
         params = list(csv.DictReader(f))
     params.extend(cognate_sets.entries())
+    params.extend(editorial_changes.old_numbers(params))
     with open("cldf/forms.csv", encoding="utf-8") as f:
         forms = list(csv.DictReader(f))
     source_entry_by_id = {

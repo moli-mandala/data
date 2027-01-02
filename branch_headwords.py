@@ -20,6 +20,7 @@ The step needs the final links, since the etymology sidecars add words of other 
 from __future__ import annotations
 
 import csv
+import re
 import sys
 from collections import Counter, defaultdict
 
@@ -65,11 +66,16 @@ def choose(entry_id: str, rows: list[dict], clades: dict[str, str]) -> tuple[dic
     """The best form for the head of an entry, and whether it can stand there.
 
     ``rows`` are the rows below the entry, in the order of the table.  Of several published forms the one for the widest
-    branch wins, because the others can descend from it, and then the first one, as for Proto-Dravidian.
+    branch wins, because the others can descend from it, and then the first one, as for Proto-Dravidian.  A form that
+    its book gives for another number comes last: it may be of an entry that was joined with this one.
     """
+    def of_another(row: dict) -> bool:
+        number = re.search(r"DEDR (\d+)", row["Source"])
+        return number is not None and f"d{number[1]}" != entry_id
+
     forms = [row for row in rows if row["Language_ID"] in DRAVIDIAN_BRANCHES and row["Form"].startswith("*")]
     forms = [row for row in forms if is_own(row)] or [row for row in forms if row["Form"] != MISFITS.get(entry_id)]
-    forms.sort(key=lambda row: -len(DRAVIDIAN_BRANCHES[row["Language_ID"]]))
+    forms.sort(key=lambda row: (-len(DRAVIDIAN_BRANCHES[row["Language_ID"]]), of_another(row)))
     for form in forms:
         if not left_out(form, rows, clades):
             return form, True
