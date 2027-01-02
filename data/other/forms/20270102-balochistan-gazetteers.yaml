@@ -1,0 +1,25 @@
+file: 20270102-balochistan-gazetteers.csv
+defaults:
+  # kh and gh are kʰ and gʰ in the Indo-Aryan words, x and ɣ in the others.
+  transcription:
+    - profile: gazetteers-indo-aryan
+      languages: [lasi, khet, srk, S]
+      input: form
+      preserve_hyphens: true
+    - profile: gazetteers-pashto
+      languages: [Psht, wne, Bal, Brahui]
+      input: form
+      preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 223
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/balochistan_gazetteers_1907/import_source.py, --install]
+    note: Typed from the page images of the books; offline, no download needed.
+sources:
+  balochistan-gazetteers1907:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

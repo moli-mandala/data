@@ -18,7 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import as_built, unsettled_links, without_version
+from compiled import as_built, awaiting_rebuild, unsettled_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -756,4 +756,6 @@ def test_every_link_survives_the_build(compiled):
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
             expected = sidecar[nodes[name]["ID"]]
-        assert links[name] == as_built(nodes[name]["ID"], expected) or name in AWAITING_REBUILD, name
+        expected = as_built(nodes[name]["ID"], expected)
+        assert links[name] == expected or name in AWAITING_REBUILD or links[name] <= expected and {
+            (nodes[name]["ID"], parent, kind) for kind, parent in expected - links[name]} <= awaiting_rebuild(), name

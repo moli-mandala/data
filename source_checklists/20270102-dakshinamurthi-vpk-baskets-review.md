@@ -27,11 +27,11 @@ The book has one alphabet, on pp. 1–286.
 | headwords (4,717), and numbered senses with places of their own | 5,956 |
 | spellings that an entry only lists | 1,866 |
 | **installed** | **7,822** |
-| of these: linked to a DEDR or DBIA entry | 1,040 |
-| of these: borrowed from a word that Jambu has (184 in CDIAL, 31 in Platts and McGregor, 31 in the donor tables of other sources) | 246 |
+| of these: linked to a DEDR or DBIA entry | 1,049 |
+| of these: borrowed from a word that Jambu has (190 in CDIAL, 38 in other dictionaries, 31 in the donor tables of other sources, 2 in DEDR) | 261 |
 | of these: another spelling of a row | 2,195 |
-| of these: a compound that leads to its parts | 3,527 |
-| of these: an origin in `Etymology` (448 from the book, 169 from Jambu) | 617 |
+| of these: a compound that leads to its parts | 3,542 |
+| of these: an origin in `Etymology` (448 from the book, 171 from Jambu) | 619 |
 | faded headwords, in the audit only | 5 |
 
 ## Decisions to review
@@ -42,14 +42,14 @@ The book has one alphabet, on pp. 1–286.
   supports a link and then `claude-opus-5-6`, the version of Claude that worked it out, as
   `data/cognate-sets/README.md` asks (data PR 127). For a loan that is the dictionary that has the borrowed word. 20 loans
   lead to a word that Jambu knows only from a book on another language that borrowed it too (English *table* in word
-  lists of Munda languages); such a book is not named. This is the first source of the series that has the column; the
-  older links of volumes 1, 3 and 15 name no version yet.
+  lists of Munda languages); such a book is not named. This was the first source of the series with that column;
+  volumes 1, 3 and 15 got it with the second look.
 - **Copyright.** As with the other volumes, the package has no Telugu definitions and no text of the pages. The
   reading of each line and the definitions are kept in the project's own folder.
-- **Compounds lead to their parts, and a part can be a number.** More than half of the words are compounds. 1,209 of them
-  have the DEDR, DBIA or CDIAL number of a part in `Derivation_Parent_Keys`. 88 have the donor of a borrowed part there,
-  such as `platts1884:p0315:e015` (Hind. *tarāzū* 'scales' in *tarājusibbi* 'scale pan'). An address that does not exist
-  would be dropped by the build without an error, so a test looks each of them up.
+- **Compounds lead to their parts, and a part can be a number.** More than half of the words are compounds. 1,212 of
+  them have the DEDR, DBIA or CDIAL number of a part in `Derivation_Parent_Keys`. 104 have the donor of a borrowed
+  part there, such as `platts1884:p0315:e015` (Hind. *tarāzū* 'scales' in *tarājusibbi* 'scale pan'). An address that
+  does not exist would be dropped by the build without an error, so a test looks each of them up.
 - **The book's own origins.** It prints an origin for 448 entries. 243 of them name the Telugu words that the headword
   is made of (*aḍugu + īne*), and the links to these parts cite the book first. Where an origin stands at one sense, only
   that sense has it.
@@ -82,8 +82,7 @@ Hyderabad (C).
   sentence model (LaBSE), and all links were read in that order. Two led to a namesake and are gone: *balla* 'wooden
   board', which stands under DEDR 3995 in another dictionary although that article is about the spleen alone, and *nakku*
   'ploughshare' under 'to hide, crouch' (3620). One sense of *vennu* is the ear of grain (2798) and not the back (5488).
-  No sample had shown them. Volume 15 on main has *balla* under 3995 too; its correction follows with the next
-  additions to volumes 1, 3 and 15.
+  No sample had shown them. Volume 15 had *balla* under 3995 too until the second look at volumes 1, 3 and 15.
 - **Origins beside those of the other Telugu sources.** Each word with an origin was compared with the words of the same
   form and a shared word of the meaning in Gwynn's dictionary, DEDR and volumes 1, 3 and 15. 138 pairs differed. Most are
   two numbers for one word or two right views of a compound. Four words followed the other source: *cadara* 'square mat'
@@ -128,3 +127,9 @@ Hyderabad (C).
   `sources.bib` are changed.
 - The browser database was not refreshed (gate 13).
 - Three more volumes of the series have a scan (2, 4 and 12). They follow as sources of their own.
+
+## Later changes
+
+The second look at volumes 1, 3 and 15 on 2027-01-02 gave 39 more rows of this volume an origin and 14 a further part.
+The figures in the table and in the decisions are the new ones, those of the build are not. The [review of volume
+1](20261231-krishnamurti-vpk-agriculture-review.md#second-look-2027-01-02) describes it.

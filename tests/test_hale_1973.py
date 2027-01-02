@@ -18,14 +18,14 @@ STEM = "20270101-hale-1973"
 KEY = "hale1973nepal"
 CLAUDE = "claude-opus-5-6"
 COUNTS = {
-    "N": 2138, "Gurung": 1978, "WesternTamang": 1819, "Ths": 1806, "EasternMagar": 1759, "Kjl": 1971, "Kaike": 850,
+    "N": 2138, "Gurung": 1978, "WesternTamang": 1818, "Ths": 1806, "EasternMagar": 1759, "Kjl": 1971, "Kaike": 850,
     "Jirel": 1050, "SoluKhumbuSherpa": 939, "Sunwar": 1626, "Khaling": 1814, "New": 2024, "Chepang": 1596,
 }
 # Borrowed words, and words made of a borrowed and a native one, in the twelve lists beside the Nepali one.
 LOANS = {
-    "Gurung": (540, 170), "WesternTamang": (264, 92), "Ths": (208, 59), "EasternMagar": (551, 173), "Kjl": (389, 83),
-    "Kaike": (163, 15), "Jirel": (238, 49), "SoluKhumbuSherpa": (37, 4), "Sunwar": (395, 73), "Khaling": (370, 55),
-    "New": (396, 116), "Chepang": (98, 44),
+    "Gurung": (540, 170), "WesternTamang": (265, 92), "Ths": (213, 60), "EasternMagar": (551, 173), "Kjl": (389, 83),
+    "Kaike": (164, 15), "Jirel": (239, 49), "SoluKhumbuSherpa": (39, 4), "Sunwar": (397, 73), "Khaling": (370, 55),
+    "New": (401, 120), "Chepang": (98, 44),
 }
 DICTIONARIES = ("20261231-turner-nepali", "20261231-platts-urdu", "20261231-platts-urdu-persoarabic")
 
@@ -82,11 +82,11 @@ def test_every_cell_of_the_lists_is_accounted_for(importer, rows):
               if cell[name] not in ("", "-")}
     assert set(places) == filled and len(filled) == 19702
     audit = read(PACKAGE / "audit.csv")
-    assert Counter(item["Status"].split(":")[0] for item in audit) == {"installed": 21370, "given already": 210, "left out": 13}
-    assert len({row["Entry_Key"] for row in rows}) == len(rows) == 21370
+    assert Counter(item["Status"].split(":")[0] for item in audit) == {"installed": 21369, "given already": 211, "left out": 13}
+    assert len({row["Entry_Key"] for row in rows}) == len(rows) == 21369
     assert Counter(row["Language_ID"] for row in rows) == COUNTS
     manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["installed_rows"] == 21370 and manifest["rows_by_language"] == COUNTS and manifest["footnotes"] == 926
+    assert manifest["installed_rows"] == 21369 and manifest["rows_by_language"] == COUNTS and manifest["footnotes"] == 926
 
 
 def test_rows_name_their_place_in_the_book_and_the_village(importer, rows):
@@ -94,10 +94,14 @@ def test_rows_name_their_place_in_the_book_and_the_village(importer, rows):
     names = {language: name for name, (language, _) in importer.LANGUAGES.items()}
     registered = {row["ID"]: row for row in read(ROOT / "cldf/dialects.csv")}
     assert set(villages) <= {row["ID"] for row in read(ROOT / "cldf/languages.csv")}
+    earlier = importer.places_of_1970()  # SIL's report of 1970 has some of the words too, and is cited after the book
     repeated = 0
     for row in rows:
-        section, number, name, _ = row["Entry_Key"].removeprefix(KEY + ":").split(":")
-        places = row["Source"].split(";")
+        key = row["Entry_Key"].removeprefix(KEY + ":")
+        section, number, name, _ = key.split(":")
+        places, report = row["Source"].split(";"), earlier.pop(key, [])
+        assert places[len(places) - len(report):] == report, row
+        del places[len(places) - len(report):]
         repeated += len(places) - 1
         assert name == names[row["Language_ID"]], row
         assert places[0].endswith(f", {section.replace('App', 'App. A')}.{number}]"), row
@@ -107,7 +111,7 @@ def test_rows_name_their_place_in_the_book_and_the_village(importer, rows):
         dialects = [tag.split(":")[2:] for tag in row["Tags"].split() if tag.startswith("dialect:")]
         assert dialects == ([list(villages[row["Language_ID"]])] if villages[row["Language_ID"]] else []), row
         assert all(code in registered and registered[code]["Latitude"] for code, _ in dialects), row
-    assert repeated == 210
+    assert repeated == 211 and not earlier
 
 
 def test_meanings_and_word_classes(rows):
@@ -116,7 +120,7 @@ def test_meanings_and_word_classes(rows):
         assert ("verb" in tags) == bool(re.match(r"to [^(]", row["Gloss"])), row  # "to (dative)" is no verb
         assert not re.search(r"[\^|{}\[\]~]|  ", row["Gloss"]) and "�" not in row["Form"] + row["Gloss"] + row["Notes"], row
     tags = Counter(tag for row in rows for tag in row["Tags"].split())
-    assert tags["verb"] == 8030 and tags["noun"] == 7996 and tags["num"] == 365 and tags["stem"] == 67
+    assert tags["verb"] == 8030 and tags["noun"] == 7995 and tags["num"] == 365 and tags["stem"] == 67
 
 
 def test_links_have_one_kind_and_lead_somewhere(rows):
@@ -139,7 +143,7 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         if row["Link_Source"]:
             assert row["Link_Source"].split(";")[-1] == CLAUDE, row
             assert all(re.match(r"(?:turner1931|CDIAL|platts1884|sen1971bengali|hale1973nepal)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
-    assert kinds == {"Parameter_ID": 1024, "Derivation_Parent_Keys": 1592, "Borrowed_From_Key": 3887, "Variant_Of_Key": 44}
+    assert kinds == {"Parameter_ID": 1024, "Derivation_Parent_Keys": 1597, "Borrowed_From_Key": 3902, "Variant_Of_Key": 44}
 
 
 def test_loans_of_each_language(rows):

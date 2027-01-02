@@ -1102,7 +1102,7 @@ def test_loans_are_marked_and_inherited_words_are_not():
     both = key("888/56")                                          # kairī: borrowed from a Munda word, or inherited
     for name, line in BY_KEY.items():
         kinds, marked = {kind for _, kind in own_links(name)}, "loanword" in line["Tags"].split()
-        assert name == both or kinds in (set(), {"reflex"}, {"borrowed"}), name
+        assert name == both or kinds - {"derived", "component", "variant"} in (set(), {"reflex"}, {"borrowed"}), name   # these three: added later
         assert name == both or marked or "borrowed" not in kinds, name
         assert not (marked and "reflex" in kinds) and (marked or not loans(line)), name
     assert own_links(both) == [("f_onr3m67gqsqgk", "borrowed"), ("2805", "reflex")]

@@ -524,7 +524,9 @@ and with them these rules:
 - One word in several stems is one entry, and the stems are its numbered parts: *gava*, the stem of *gṓ* 'cow' in
   compounds (4093), is a part of 4255 now. The old number stays.
 - A word that a dictionary lists under two entries has one home, chosen by its sounds, then by its meaning, then by the
-  preference of the dictionary. The other entry is its second possibility.
+  preference of the dictionary. The other entry is its second possibility. Where all three are silent, a noun goes to
+  the noun and a verb to the verb, then a word to the entry that does not point to the other one, then to an attested
+  form before a reconstructed one, and last to the entry with more words.
 - Words formed from one root stay together. Only a part whose sounds or meaning point to another origin gets a set of
   Jambu's own, such as j477 for 'dwarf, short' with *a*, which stood under *\*kʰuṭṭa* 'defective'.
 - Where the DEDR divides one form by its meanings, its sets stay: Tamil *katir* is 'ray' in 1193, 'ear of grain' in 1194
@@ -535,7 +537,9 @@ The changes are in five places, each with its reason and the version of Claude t
 - `data/editorial-changes.csv` joins what stands twice: two entries that are one set, and the two rows of a word that is
   printed under two entries. Each row leads one address to another one. `editorial_changes.py` moves what hangs on it
   when everything else is linked. The address that goes stays in `cldf/forms.csv` with a `Redirect`. A row without `Into`
-  gives an entry another meaning.
+  gives an entry another meaning. In the same month Claude read all 2,782 pairs of words that are spelled alike under two
+  entries of Turner: 1,857 more words have one home since then, 14 doubtful ones still stand twice, and the other pairs are
+  two words or a compound. `Reason` says why the other entry of a word comes second, and the site shows it there.
 - `data/cognate-sets/moved-words.csv` has the words that move to another entry. It counts before the links that their
   sources give, whose files stay as they are. An origin of the source that stays possible has a second row there.
 - `data/cognate-sets/20270102-trial.csv` has the new sets, and `20270102-trial-words.csv` their words.
@@ -1937,6 +1941,22 @@ sections above came in without that column. 89 of their origins were added or co
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
+### Four gazetteers of Balochistan (2 January 2027)
+
+The *Baluchistan District Gazetteers* of 1907 list what farmers, herdsmen and revenue officers called their tools, crops, soils
+and dues. `balochistan_gazetteers_1907` holds 2,703 of these words from the volumes on Las Bela, Kachhi, Sibi and Loralai: Lasi
+(421), Jatki (592 of the Siraiki kind and 122 of the Sindhi kind), Khetrani (263), the Pashto of eleven places (1,053), Waneci
+(61), Brahui (180) and Balochi (11). Besides the *Linguistic Survey of India*, hardly any source of that age has words of Lasi,
+Khetrani or Waneci.
+
+The words were typed from page images. The spelling is that of the offices of the time: many marks of long vowels are missing,
+and *ṭ*, *ḍ*, *ṛ* are not told from *t*, *d*, *r*. The package notes say how *kh* and *gh* are read.
+
+The books give no origins. Those assigned here are in `links.csv` and `loans.csv`, each with the word that shows it: 800 words
+are inherited, 699 are loans, 121 are forms of another word or made from one, and 1,083, half of them Pashto, have no origin yet.
+See the [package notes](data/other/forms/raw_data/balochistan_gazetteers_1907/README.md) and the
+[review](source_checklists/20270102-balochistan-gazetteers-review.md).
+
 ### Thalho's dictionary of Gadap near Karachi (2 January 2027)
 
 `thalho_gadap_2018` is *Gaḍāp jā Gul* (2018), a dictionary in Sindhi of what people say in Gadap, the hill country
@@ -2057,8 +2077,9 @@ is tagged with the villages where it was heard in 1958 and 1959; the 121 survey 
 `cldf/dialects.csv`. The text was read from two scans on archive.org with a Telugu recogniser trained on the
 book, and checked against its index and the page images. The meanings are short English translations of the
 Telugu definitions, made for Jambu. The book is in copyright, so the definitions and the page images are not
-in this repository. 820 words are linked to DEDR and DBIA entries that were chosen by hand, and 95 loans to
-their donor in Turner's dictionary. Four pages are missing from both scans. Regenerate with
+in this repository. 970 words are linked to DEDR and DBIA entries that were chosen by hand, 333 loans to their
+donor, mostly in Turner's and Platts's dictionaries, and 2,852 compounds to the words they are made of. The sixteenth
+column of each row names who made its link. Four pages are missing from both scans. Regenerate with
 `make ingest SOURCE=20261231-krishnamurti-vpk-agriculture`. The
 [package notes](data/other/forms/raw_data/vpk_agriculture_1974/README.md) describe the reading, the villages
 and the links, and the [review record](source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) has
@@ -2067,44 +2088,45 @@ the build and the checks.
 ### Telugu dialect dictionary of fishing (*Māṇḍalika Vṛttipadakōśam* 3, 1991)
 
 `data/other/forms/20270101-donappa-vpk-fisheries.csv` has 12,308 rows from the 10,313 entries of Thoomati
-Donappa's dialect dictionary of Telugu fishing words, the third volume of the same series: fishes, nets, traps,
-boats, wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new
-dialects. The text was read twice from the only scan on archive.org and checked against the page images. Twelve
-columns of the scan are cut off at an edge, and six headwords are lost. 3,302 compounds lead to the words they are
-made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 226 loans to their donor in
-Turner's dictionary. 38 more rows are Tamil words, most of them of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
-repository. Regenerate with `make ingest SOURCE=20270101-donappa-vpk-fisheries`. The
-[package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md) describe the reading, the compounds and the
-links, and the [review record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the
-checks.
+Donappa's dialect dictionary of Telugu fishing words, the third volume of the same series: fishes, nets, traps, boats,
+wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new dialects. The
+text was read twice from the only scan on archive.org and checked against the page images. Twelve columns of the scan
+are cut off at an edge, and six headwords are lost. 4,337 compounds lead to the words they are made of, 934 words are
+linked to DEDR and DBIA entries that were chosen by hand, and 314 loans to their donor, mostly in Turner's dictionary.
+40 more words are loans from Tamil, most of them in villages at the Tamil border. As with the volume on farming, the
+Telugu definitions and the page images are not in this repository. Regenerate with `make ingest
+SOURCE=20270101-donappa-vpk-fisheries`. The [package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md)
+describe the reading, the compounds and the links, and the [review
+record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the checks.
 
 ### Telugu dialect dictionary of the arts and handicrafts (*Māṇḍalika Vṛttipadakōśam* 15, 1997)
 
 `data/other/forms/20270101-radhakrishna-vpk-arts.csv` has 6,599 rows from the 6,334 entries of Budaraju
 Radhakrishna's dialect dictionary of arts and handicrafts, volume 15 of the same series: sculpture, painting, music,
-drama, leather puppets, lace, and toys of wood, metal and clay. Each word is tagged with the places where it was
-heard from 1982 to 1984; 47 of the 70 are new dialects. The text was read twice from the only scan on archive.org and
+drama, leather puppets, lace, and toys of wood, metal and clay. Each word is tagged with the places where it was heard
+from 1982 to 1984; 47 of the 70 are new dialects. The text was read twice from the only scan on archive.org and
 checked against the page images. Pages 61 and 71 are missing from the scan, and 16 headwords of page 33 are cut off.
-2,920 compounds lead to the words they are made of, 1,173 words are linked to DEDR and DBIA entries that were chosen
-by hand, and 577 loans to their donor, mostly in Turner's dictionary. 1,114 rows name the English, Hindustani or
-Sanskrit word that they come from or contain. The Telugu definitions and the page images are not in this repository.
-Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
-[package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
-and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
+3,133 compounds lead to the words they are made of, 1,187 words are linked to DEDR and DBIA entries that were chosen
+by hand, and 836 loans to their donor, mostly in Turner's and Platts's dictionaries. 1,120 rows name the English,
+Hindustani or Sanskrit word that they come from or contain. The Telugu definitions and the page images are not in this
+repository. Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The [package
+notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links, and the
+[review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
 ### Telugu dialect dictionary of basket-making (*Māṇḍalika Vṛttipadakōśam* 6, 1992)
 
 `data/other/forms/20270102-dakshinamurthi-vpk-baskets.csv` has 7,822 rows from the 5,956 entries of Poranki
 Dakshinamurthi's dialect dictionary of basket-making and related crafts, another volume of the same series: bamboo and
-how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge, palmyra
-leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each word is
-tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the only scan on
-archive.org and checked against the page images. Five headwords are too faded to read. 3,527 compounds lead to the words
-they are made of, 1,040 words are linked to DEDR and DBIA entries that were chosen by hand, and 246 loans to their donor,
-mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made its link. The Telugu definitions and the
-page images are not in this repository. Regenerate with `make ingest SOURCE=20270102-dakshinamurthi-vpk-baskets`. The
-[package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md) describe the reading, the compounds and the links,
-and the [review record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
+how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge,
+palmyra leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each
+word is tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the
+only scan on archive.org and checked against the page images. Five headwords are too faded to read. 3,542 compounds
+lead to the words they are made of, 1,049 words are linked to DEDR and DBIA entries that were chosen by hand, and 261
+loans to their donor, mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made
+its link. The Telugu definitions and the page images are not in this repository. Regenerate with `make ingest
+SOURCE=20270102-dakshinamurthi-vpk-baskets`. The [package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md)
+describe the reading, the compounds and the links, and the [review
+record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
 
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
@@ -2162,7 +2184,7 @@ Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The 
 headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
 compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
 are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
-from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,632 loans, among them
+from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,633 loans, among them
 633 from Telugu by the words of Gwynn's dictionary, and 5,002 words and phrases made of others, each
 with the version of Claude that found it. 120 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
@@ -2170,11 +2192,11 @@ with the version of Claude that found it. 120 source words, nearly all English, 
 ### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
 
 `data/other/forms/raw_data/hale_1973/import_source.py --install` writes the word lists that Austin Hale
-edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
+edited for SIL (Norman 1973): 21,369 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
 Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
 Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
 from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
-origins: 2,013 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+origins: 2,013 of the 2,138 Nepali words have one, and 4,604 words of the other languages were borrowed, nearly
 all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
 
 ### Keller's word lists of Ladakh, 1986 (2 January 2027)
@@ -2185,6 +2207,17 @@ and Shamskat), Zanskari, Lhasa Tibetan and Amdo Tibetan. Zanskari and Amdo are n
 twice and compared with the Balti and Purik lists of the survey of Northern Pakistan, which asks for the same
 words. `cells.csv` holds the lists as written, `notes.csv` the 25 words that stand in a wrong line, and
 `links.csv` 15 loans and 56 words made of others. The Tibetan words themselves have no old forms yet.
+
+### SIL's word lists of seven languages of Nepal, 1970 (2 January 2027)
+
+`data/other/forms/raw_data/pike_1970/import_source.py --install` writes the word lists of SIL's report on tone
+(Hale and Pike 1970, Part II): Gurung, Tamang, Thakali, Chepang, Newari, Sunwar and Sherpa for 1,007 English
+headings. The same linguists gave longer lists to the book of 1973. 2,691 of the 6,282 words are the same there and
+have no second row: the row of 1973 cites both works. So the importer of `hale_1973` has to run again when
+`words.csv` of this package changes. The other words are 3,588 rows here. The report marks the four tones of
+Tamang, which the book writes in another way. `links.csv` holds the 1,054 words that were borrowed, nearly all from
+Nepali, or made with such a word, and `old-forms.csv` the 140 old forms that Pittman and Glover propose for Tamang,
+Gurung and Thakali. Those are not in the source file.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
@@ -2646,6 +2679,29 @@ lacks has its etymology only. Seven regional varieties are new.
 Rebuild with `make ingest SOURCE=20261231-mcgregor-hindi` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/mcgregor_hindi_1993/README.md) and the
 [review](source_checklists/20261231-mcgregor-hindi-review.md).
+
+## Macdonell's Sanskrit dictionary (2 January 2027)
+
+`data/other/forms/20270102-macdonell-sanskrit.csv` has the whole of A. A. Macdonell's *A Sanskrit-English Dictionary* (1893):
+60,824 rows from 20,752 articles, 7,475 of them verbs with their combinations, causatives and participles. Turner's dictionary
+has the Sanskrit words that live on in the modern languages; this one adds the learned words, compounds and formed words that
+they have borrowed. The text is the digital edition of the Cologne Digital Sanskrit Dictionaries (CC BY-NC-SA 3.0), compared word
+by word with the independent one of the Digital South Asia Library (used with permission via the SARVA project); 6,193 places are
+corrected in a table beside the importer. `Gloss` has the meanings with abbreviations, dashes and "id." written out, `Native` the
+Nāgarī that the book prints, `Etymology` its division of the word. 459 idioms are entry texts.
+
+58,892 rows have a link. 8,415 are words that Turner has and stand in his entries; 26,717 are formed from another word of the
+book and 22,988 are compounds of two or more, so that one can go from *himālaya* to *himá* and *ālaya*; 591 are other forms of a
+word, and 181 are roots that Turner only names. The column `Link_Source` says whether the book itself, Turner, Monier-Williams or
+only Claude Opus 5.6 stands behind a link. 1,352 words have a date from the Vedic text that the book names.
+
+To give a loan its source, name the key of the row, `macdonell:himālaya-1`, in `Borrowed_From_Key`. The key is the book's spelling
+without accents; the number counts the words of that spelling in the order of the book and is there also when there is only one.
+
+The importer needs Cologne's archive `mdtxt.zip` (`MACDONELL_ZIP`), which is not redistributed. Rebuild with
+`make ingest SOURCE=20270102-macdonell-sanskrit`. See the
+[source package](data/other/forms/raw_data/macdonell_sanskrit_1893/README.md) and the
+[review](source_checklists/20270102-macdonell-sanskrit-review.md).
 
 ## The Pali Text Society's Pali–English Dictionary (31 December 2026)
 

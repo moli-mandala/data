@@ -164,6 +164,16 @@ No usable copy of these was found online (checked December 2026).
     University of Sindh. **Needed:** chapter 4, on Lari.
 37. Westphal-Hellbusch, Sigrid, and Heinz Westphal. 1964. [*The Jat of Pakistan*](https://search.worldcat.org/title/310483).
     Berlin: Duncker & Humblot. **Needed:** whatever it says on the speech of the Jats; first find out whether it has words.
+38. Hojjati, Reza. [*Tawṣīf-i Jāmiʿ-i Zabān-i Jadgālī*](https://www.adinehbook.com/gp/product/6000492227) (توصیف جامع زبان
+    جدگالی, A comprehensive description of Jadgali), in Persian. Published by Seyyed Mohammad Dortakideh, ISBN 600-04-9222-7;
+    the year was not seen. **Needed:** all of it. It is the only book found on the Jadgali of Iran, whose verbs would show
+    whether it stands nearer to Kholosi or to Lasi. A [thesis](https://elmnet.ir/doc/11218802-77711) has the same title.
+39. *Farhang-i Lughāt va Iṣṭilāḥāt-i Jadgālī–Fārsī* (فرهنگ لغات و اصطلاحات جدگالی - فارسی), [an article on
+    Civilica](https://civilica.com/doc/1535461/); author and year were not seen. **Needed:** the word list.
+40. *Āmūzish-i Zabān-i Jadgālī* (آموزش زبان جدگالی), at least seven lessons in Jadgali on [a blog of
+    2012](http://makkoran.loxblog.ir/posts/archive.php?pmonth=1&pyear=1391). **Needed:** the pages, saved from a browser. The
+    Internet Archive has copies of the [front page](http://web.archive.org/web/20190822100600/http://makkoran.loxblog.ir/). The
+    sites of nos. 38 to 40 did not answer a program on 2 January 2027.
 
 ## Requested by title
 
@@ -181,13 +191,14 @@ four articles with words of Dhatki, Marwari, Jadgali, Lasi and Jatki (see [READM
 [library](https://sindhilanguagelibrary.com/books); the numbers are the library's. The library's `robots.txt` asks
 programs to leave the PDFs alone, and Shodhganga opens only in a browser, so a copy on archive.org comes first. SLA's
 second library, [library.sindhila.org](https://library.sindhila.org), has fewer books but as typed text, and lets
-programs read them. Ten texts that need a scan are [above](#scans-to-request).
+programs read them. Thirteen texts that need a scan are [above](#scans-to-request).
 
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
 | 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | partly in: the first part, which ends before the letters ه and ی, without its printed pages 14 and 97, which the scan lacks. The book announces a second part, and no copy of it was found |
 | 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
 | 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
+| 1 | Siraiki (Multani) | O'Brien, Edward. 1881. *Glossary of the Multani Language Compared with Punjábi and Sindhi*. Lahore. xiii + 293 pp. | [scan](https://archive.org/details/dli.ministry.02339) | wanted; some 2,000 entries, twenty years older than Jukes's dictionary. Being read since 2 January 2027 |
 | 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |
 | 2 | Thari | Otho, Zahid. 2014. *Thar jī Lisānī Jāgrāfī aĩ Lahjā*. SLA. | [no. 127](https://sindhilanguagelibrary.com/books/info/127) | wanted |
 | 2 | Thari | Bhavnani, Murli D. 1997. *Sindhī aĩ Tharī*. Delhi: Sindhi Academy. | [no. 263](https://sindhilanguagelibrary.com/books/info/263) | wanted |
@@ -195,6 +206,7 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | 2 | Sindhi, local speech | Sindhi, Hafiz Habib. 1994. *Māñar, Kakrālī aĩ Khārī*. SLA. | [no. 132](https://sindhilanguagelibrary.com/books/info/132) | wanted |
 | 2 | Sindhi | Jetley, Murlidhar K. 1964. *Morphology of Sindhi*. Thesis. | [Shodhganga](http://hdl.handle.net/10603/145755) | wanted; to be downloaded by hand |
 | 2 | Kachchhi | Karani, Dulerai. *Kachchhī–Gujarātī Shabdakosh*. | [scan](https://archive.org/details/20240324_20240324_1419) | wanted |
+| 3 | Siraiki of Sindh | Burton, Richard F. 1849. A Grammar of the Játakí or Belohckí Dialect. *Journal of the Bombay Branch of the Royal Asiatic Society* 3(12), 84–125. | [scan](https://archive.org/details/jasb-volume-3-for-january-1849-part-i-issue-no-12) | wanted; tables of forms and example sentences. Its Jataki is Siraiki, not the Jatki of the Mir Jats |
 | 3 | Dhatki | Harijan, Raichand. 1975. *Tārīkh-e Registān*, part 2. | none found | wanted; the list of Dhatki words that later books print from it is in, with *Thar jī Bolī* |
 | 3 | Sindhi, Balochi | Bianchi, Gabriella. 1985. *Field Guide to the Commercial Marine and Brackish-water Species of Pakistan*. Rome: FAO. | [text](https://www.fao.org/4/r7066e/r7066e00.htm) | wanted; the names that fishermen of Sindh and Makran give to fish |
 | 3 | Sindhi | Tolani. 1973. Thesis on Sindhi. | [Shodhganga](http://hdl.handle.net/10603/172384) | wanted; to be downloaded by hand |
@@ -206,7 +218,7 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | 3 | Sindhi | Stack, George. 1849. *A Dictionary, English and Sindhi*; 1855. *A Dictionary, Sindhi and English*. | [1849](https://archive.org/details/dictionaryenglis00stac), [1855](https://archive.org/details/dictionarysindh00stacgoog) | wanted |
 
 **Not found:** a word list of the Jatki of Kachchh, of which Baloch and Mirjat (2003, p. 104) have six sentences and some
-twenty words, and a published word list of the Jadgali of Iran.
+twenty words.
 
 **Looked at and left out:** the lists of the ASJP database; volume IX.2 of the *Linguistic Survey of India* (1908),
 which has only two songs in Dhatki; the Sindhi column (Muscat) of Al Jahdhami 2017; Muhammad Umar Chand's book on the
@@ -239,17 +251,16 @@ Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These 
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Twenty-two are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+Asia library. Twenty-three are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
 *Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
-Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's Odia, Raverty's
-Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil Lexicon*, and
-Tulpule and Feldhaus's Old Marathi. The other 46 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks
-only its appendices.
+Macdonell's Sanskrit, Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's
+Odia, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil
+Lexicon*, and Tulpule and Feldhaus's Old Marathi. The other 45 are below; one of them, Biswas's *Samsad Bengali–English
+Dictionary*, lacks only its appendices.
 
-**In progress** (2 January 2027): the text of two titles is saved and is being turned into entries, although the table
-still calls them wanted: Gundert (Malayalam) and Macdonell (Sanskrit, from Cologne). Saved too are Fallon (Hindustani), Brown
-(Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad (Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and
-Sharma (Manipuri).
+**In progress** (2 January 2027): the text of Gundert (Malayalam) is saved and is being turned into entries, although the
+table still calls it wanted. Saved too are Fallon (Hindustani), Brown (Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad
+(Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and Sharma (Manipuri).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -296,7 +307,6 @@ title page says:
 | 3 | Persian | Hayyim, Sulayman. 1934–1936. *New Persian–English Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/hayyim/) | CC BY-NC-ND, also © | [1](https://archive.org/details/in.ernet.dli.2015.69152), [2](https://archive.org/details/in.ernet.dli.2015.544298) | wanted |
 | 1 | Rajasthani | Lāḷasa, Sītārāma. 2013. *Rājasthānī sabada kosa*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/lalasa-2nd/) | reserved | none found | copied in September 2026 (131,508 articles); not installed, because 11 of 20 sampled entries were wrong |
 | 3 | Sanskrit | Apte, Vaman Shivaram. 1957–1959. *The Practical Sanskrit–English Dictionary*. Rev. ed. [DSAL](https://dsal.uchicago.edu/dictionaries/apte/) | reserved | none found | wanted |
-| 1 | Sanskrit | Macdonell, Arthur Anthony. 1929. *A Practical Sanskrit Dictionary*. [DSAL](https://dsal.uchicago.edu/dictionaries/macdonell/) | none | [scan](https://archive.org/details/in.ernet.dli.2015.101571) | wanted; use [Cologne's edition](https://www.sanskrit-lexicon.uni-koeln.de/scans/MDScan/2020/web/index.php), which is CC BY-NC-SA 3.0 |
 | 2 | Sindhi | Balocu, Nabī Bakhshu Khānu. 1960–1988. *Jāmiʻ Sindhī lughāta*. [DSAL](https://dsal.uchicago.edu/dictionaries/baloch/) | reserved | 2007 edition: [1](https://archive.org/details/san_0764), [2](https://archive.org/details/san_0765), [3](https://archive.org/details/san_0244), [4](https://archive.org/details/san_0178), [5](https://archive.org/details/san_0290) | wanted |
 | 2 | Sylheti | Gwynn, Roger. 2016. *Londoni Sylheti Dictionary, Part I: Sylheti–English*. [DSAL](https://dsal.uchicago.edu/dictionaries/gwynn-sylheti/) | reserved | none found | wanted |
 | 3 | Tamil | Subramanian, Pavoorchatram Rajagopal. 1992. *Kriyavin tarkalat Tamil akarati*. [DSAL](https://dsal.uchicago.edu/dictionaries/crea/) | reserved | none found | wanted |
@@ -410,10 +420,18 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
 
 - **Tulu while the *Lexicon* is out of reach:** Männer, A. 1886. *Tulu–English and English–Tulu Dictionary*.
   [Scan](https://archive.org/details/tuluenglishengli00mn), out of copyright.
+- **Assamese:** Barua, Hemchandra. 1900. *Hema Kosha, or An Etymological Dictionary of the Assamese Language*. Ed. P. R. T. Gurdon
+  and Hemchandra Gosain. Some 22,000 words, with their origins. [Scan](https://archive.org/details/in.ernet.dli.2015.351764), out of
+  copyright; its machine-read text has the Assamese well enough to start from, but not the English. *Candrakanta*, which is in, is
+  later.
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
   (pp. 333–371). [Scan](https://archive.org/details/journalofasiatic2689asia), out of copyright.
+- **Three more gazetteers of Balochistan**, out of copyright, with the same lists of farmers' words as the four that are in
+  ([README.md](README.md#four-gazetteers-of-balochistan-2-january-2027)): [I, Zhob](https://archive.org/details/in.ernet.dli.2015.39423) and
+  [V, Quetta-Pishin](https://archive.org/details/in.ernet.dli.2015.46886) for Pashto, [VII, Makran and Kharan](https://archive.org/details/in.ernet.dli.2015.31890)
+  for Balochi.
 - **Kholosi**, free online but out of reach on 31 December 2026, when their sites did not answer: Nourzaei 2023,
   [On orality and the sociolinguistic situation of the Kholosi community](https://journals.uu.se/orientaliasuecana/article/view/313)
   (*Orientalia Suecana* 72, CC BY 4.0); Ghasemi, Zare and Sharafzadeh 2022,

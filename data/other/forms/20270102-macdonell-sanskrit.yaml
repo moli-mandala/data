@@ -1,0 +1,25 @@
+file: 20270102-macdonell-sanskrit.csv
+defaults:
+  transcription:
+    profile: macdonell-sanskrit
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 240
+  importer:
+    commands:
+      - [data/other/forms/raw_data/macdonell_sanskrit_1893/import_source.py, --install]
+    note: >-
+      Needs mdtxt.zip of the Cologne Digital Sanskrit Dictionaries (version 2020, CC BY-NC-SA 3.0, not
+      redistributed; $MACDONELL_ZIP or --zip); its SHA-256 is checked.
+sources:
+  macdonell1893:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: source-mapped
