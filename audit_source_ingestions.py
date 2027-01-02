@@ -1139,6 +1139,19 @@ CORE_REVIEW_FILES["20261231-mcgregor-hindi"] = {
                 "Etymological/comparative source"],
 }
 
+CORE_REVIEW_FILES["20270102-macdonell-sanskrit"] = {
+    "importers": [f"data/other/forms/raw_data/macdonell_sanskrit_1893/{name}.py" for name in (
+        "import_source", "source", "spelling", "words", "meaning", "gloss", "verbs", "verbal", "prefix", "forms",
+        "lexicon", "remarks", "rows", "links", "idioms")],
+    "audits": [f"data/other/forms/raw_data/macdonell_sanskrit_1893/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "corrections.csv", "additions.csv", "joins.csv", "meanings.csv", "gaps.csv",
+        "forms.csv", "returns.csv", "remarks.csv", "idioms.csv", "links.csv", "roots.csv", "citations.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_macdonell_1893.py"],
+    "profiles": ["conversion/macdonell-sanskrit.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES.update({'20260914-sil-ho': {'importers': ['data/other/forms/raw_data/integrate_manual_surveys_2026.py',
                                    'data/other/forms/raw_data/sil_ho_2024/import_ho.py'],
                      'audits': ['data/other/forms/raw_data/sil_ho_2024/staged_audit.tsv',
@@ -1780,6 +1793,19 @@ CORE_REVIEW_FILES["20270102-thalho-gadap"] = {
         "thalho-gadap-sample.json")],
     "tests": ["tests/test_gadap_2018.py"],
     "profiles": ["conversion/sindhi-books.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
+
+# Farmers' words from four volumes of the Baluchistan District Gazetteers, with the importer of the books above.
+CORE_REVIEW_FILES["20270102-balochistan-gazetteers"] = {
+    "importers": ["data/other/forms/raw_data/balochistan_gazetteers_1907/import_source.py",
+                  "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/balochistan_gazetteers_1907/{file}" for file in (
+        "balochistan-gazetteers-audit.jsonl", "words.tsv", "links.csv", "loans.csv", "balochistan-gazetteers-manifest.json",
+        "balochistan-gazetteers-sample.json")],
+    "tests": ["tests/test_gazetteers_1907.py"],
+    "profiles": ["conversion/gazetteers-indo-aryan.txt", "conversion/gazetteers-pashto.txt"],
     "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
 }
 

@@ -1938,6 +1938,22 @@ sections above came in without that column. 89 of their origins were added or co
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
+### Four gazetteers of Balochistan (2 January 2027)
+
+The *Baluchistan District Gazetteers* of 1907 list what farmers, herdsmen and revenue officers called their tools, crops, soils
+and dues. `balochistan_gazetteers_1907` holds 2,703 of these words from the volumes on Las Bela, Kachhi, Sibi and Loralai: Lasi
+(421), Jatki (592 of the Siraiki kind and 122 of the Sindhi kind), Khetrani (263), the Pashto of eleven places (1,053), Waneci
+(61), Brahui (180) and Balochi (11). Besides the *Linguistic Survey of India*, hardly any source of that age has words of Lasi,
+Khetrani or Waneci.
+
+The words were typed from page images. The spelling is that of the offices of the time: many marks of long vowels are missing,
+and *ṭ*, *ḍ*, *ṛ* are not told from *t*, *d*, *r*. The package notes say how *kh* and *gh* are read.
+
+The books give no origins. Those assigned here are in `links.csv` and `loans.csv`, each with the word that shows it: 800 words
+are inherited, 699 are loans, 121 are forms of another word or made from one, and 1,083, half of them Pashto, have no origin yet.
+See the [package notes](data/other/forms/raw_data/balochistan_gazetteers_1907/README.md) and the
+[review](source_checklists/20270102-balochistan-gazetteers-review.md).
+
 ### Thalho's dictionary of Gadap near Karachi (2 January 2027)
 
 `thalho_gadap_2018` is *Gaḍāp jā Gul* (2018), a dictionary in Sindhi of what people say in Gadap, the hill country
@@ -2163,7 +2179,7 @@ Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The 
 headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
 compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
 are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
-from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,632 loans, among them
+from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,633 loans, among them
 633 from Telugu by the words of Gwynn's dictionary, and 5,002 words and phrases made of others, each
 with the version of Claude that found it. 120 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
@@ -2663,6 +2679,29 @@ lacks has its etymology only. Seven regional varieties are new.
 Rebuild with `make ingest SOURCE=20261231-mcgregor-hindi` (needs DSAL's saved pages). See the
 [source package](data/other/forms/raw_data/mcgregor_hindi_1993/README.md) and the
 [review](source_checklists/20261231-mcgregor-hindi-review.md).
+
+## Macdonell's Sanskrit dictionary (2 January 2027)
+
+`data/other/forms/20270102-macdonell-sanskrit.csv` has the whole of A. A. Macdonell's *A Sanskrit-English Dictionary* (1893):
+60,824 rows from 20,752 articles, 7,475 of them verbs with their combinations, causatives and participles. Turner's dictionary
+has the Sanskrit words that live on in the modern languages; this one adds the learned words, compounds and formed words that
+they have borrowed. The text is the digital edition of the Cologne Digital Sanskrit Dictionaries (CC BY-NC-SA 3.0), compared word
+by word with the independent one of the Digital South Asia Library (used with permission via the SARVA project); 6,193 places are
+corrected in a table beside the importer. `Gloss` has the meanings with abbreviations, dashes and "id." written out, `Native` the
+Nāgarī that the book prints, `Etymology` its division of the word. 459 idioms are entry texts.
+
+58,892 rows have a link. 8,415 are words that Turner has and stand in his entries; 26,717 are formed from another word of the
+book and 22,988 are compounds of two or more, so that one can go from *himālaya* to *himá* and *ālaya*; 591 are other forms of a
+word, and 181 are roots that Turner only names. The column `Link_Source` says whether the book itself, Turner, Monier-Williams or
+only Claude Opus 5.6 stands behind a link. 1,352 words have a date from the Vedic text that the book names.
+
+To give a loan its source, name the key of the row, `macdonell:himālaya-1`, in `Borrowed_From_Key`. The key is the book's spelling
+without accents; the number counts the words of that spelling in the order of the book and is there also when there is only one.
+
+The importer needs Cologne's archive `mdtxt.zip` (`MACDONELL_ZIP`), which is not redistributed. Rebuild with
+`make ingest SOURCE=20270102-macdonell-sanskrit`. See the
+[source package](data/other/forms/raw_data/macdonell_sanskrit_1893/README.md) and the
+[review](source_checklists/20270102-macdonell-sanskrit-review.md).
 
 ## The Pali Text Society's Pali–English Dictionary (31 December 2026)
 
