@@ -301,6 +301,13 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
         ("tagin-puroik", "ʁ"),
         # Ghatage's ċ occurs only in two OCR-garbled cells (Konkani pərvu:ċč); left for source review.
         ("ghatage-western", "ċ"),
+        # Hale 1973 (Part IV: 12-32): in all thirteen lists a is a mid central and ā a low vowel, and
+        # length is marked apart from that, so the macron of ā cannot stand for it.
+        *((f"hale-{language}", vowel + ":") for vowel in ("a", "ā", "a̩", "ā̩") for language in (
+            "nepali", "gurung", "tamang", "thakali", "kham", "jirel", "sherpa", "sunwar", "khaling",
+            "newari", "chepang")),
+        # The same after an h, which these two profiles read together with the vowel before it
+        *(("hale-gurung", vowels) for vowels in ("aha:", "āhā:", "ahā̩:")), ("hale-kham", "aha:"),
         # The dotted c of the Northern Pakistan survey is a retroflex affricate, though ssnp.py
         # writes it t͡ɕ: Khowar t͡ɕhɑɳ 'leaf' (c̣han), t͡ɕhoi 'six' (c̣hoi), but xɛch 'eye'.
         ("ssnp", "t͡ɕ"),
@@ -374,14 +381,19 @@ OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e"
 # profile has a rule for each group of consonants.
 OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
+# Hale 1973 (Part IV: 27): Khaling ū and ō are front rounded vowels; ō: stands in two words only.
+OVERRIDES["hale-khaling"] = {"ū": "ü", "ō": "ö", "ō:": "ȫ"}
+
 # Jukes's Jatki dictionary (1900) marks the long vowels with an acute, not a stress.
 OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
 
 # So does Hodgson in his vocabularies of 1857: Khas (Nepali) rāmro is his “Rámro”.
 OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
 
-# Biddulph (1880) writes Burushaski "according to simple English pronunciation": u as in "gun", ù as in "full".
-OVERRIDES["biddulph-nager"] = {"u": "a"}
+# Biddulph (1880) writes Burushaski and nine other languages "according to simple English pronunciation": u as in
+# "gun", ù as in "full".
+for _name in ("biddulph-nager", "biddulph-khowar", "biddulph-torwali", "biddulph-shina"):
+    OVERRIDES[_name] = {"u": "a"}
 
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).

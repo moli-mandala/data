@@ -95,8 +95,8 @@ Munshi names the source of most, and for 4 that Jambu lacks gives the Kashmiri w
 Kashmiri open, the form decides: *batek* ‘duck’ has the *k* of Kashmiri *batak*. Loans that Berger has too, such as *ġam*
 ‘sorrow’, lead to Berger's word.
 
-**Biddulph, 15 words** of Nager that Berger lacks: 14 lead to a Shina word and one to Persian. Five of the Shina words stand in
-Biddulph's own Shina list (pp. xlix–lxiii). Those links are uncertain, because Burushaski and Shina share the
+**Biddulph, 15 words** of Nager that Berger lacks: 14 lead to a Shina word and one to Persian. Five of the Shina words stand only in
+Biddulph's own Shina list (`../biddulph_hindukush_1880/`). Those links are uncertain, because Burushaski and Shina share the
 words and either can have them from the other.
 
 **Lorimer, 601 words** of Yasin that Berger lacks: 276 lead to a Khowar word, 253 to a Persian and 26 to a Shina one, 13 to

@@ -97,13 +97,19 @@ score them and align words with their ancestors sound by sound.
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild keeps its large tables (0.3 GB for the
-two packed ones, with 2.4 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan
-includes, so merge all sources that belong together first.
+rebuilt tables as a pull request that says what changed. Each rebuild makes the repository 50 to 70 MB larger for
+good, so merge all sources that belong together first.
 
-The two largest, `cldf/forms.csv` and `data/form-identities.csv`, are 0.9 GB long, and the repository holds them
-packed, as `cldf/forms.csv.gz` and `data/form-identities.csv.gz`. After a clone or a pull, `uv run python
-large_tables.py unpack` writes the plain tables, which everything here reads; builds and tests do it by themselves.
+GitHub refuses files above 100 MB. So the repository has its three largest tables, `cldf/forms.csv`, `cldf/edges.csv`
+and `data/form-identities.csv`, cut into pieces in folders with the same names. After a clone or a pull, `uv run python
+large_tables.py unpack` joins them to the tables that everything here reads; builds and tests do it by themselves.
+`make all` cuts the new tables at its end. Or do that with `uv run python large_tables.py pack`, and
+`git diff cldf/forms` then shows which words have changed.
+
+GitHub also keeps every version of every file for good, and asks for less than 5 GB in a repository. Of a new version
+of a text Git stores only the lines that differ, but it stores a compressed file whole. So audits that importers write
+as `.gz` are gzip files without compression (`compresslevel=0`). `tests/test_github_limits.py` checks that, and the size
+of every file.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
@@ -268,26 +274,39 @@ mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`,
 `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
 writes the links.
 
-Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
-available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
-curated assignments. Proto-Nuristani reconstructions and their former attested descendants become
-siblings directly beneath the corresponding Indo-Aryan entry. Attested variants retain their
-lexical variant target. The grouping leaves inheritance from PII versus borrowing from IA
-undetermined; its schema-compatible `reflex` edge has `grouping:cdial` in `Note`, and the form has
-an `etymology-group` tag which the site renders as “Grouped with.”
+Nuristani is a branch beside Indo-Aryan and Iranian. A Nuristani word is therefore either inherited, and
+then stands under a Proto-Indo-Iranian form, or a loan, and then has a `borrowed` link to the word it was
+borrowed from, mostly an Indo-Aryan entry; it is never a `reflex` of an Indo-Aryan one (Aryaman's decision,
+2027-01-01). Turner lists words of both kinds under his headwords, and the sources on Nuristani are matched
+with his numbers. `data/nuristani_origins.csv` says for each of those entries which of its Nuristani words
+are which, with the source of that reading, and `nuristani_origins.py` applies it at the end of
+`assign_form_ids.py`, after durable IDs and curated assignments.
 
-`data/nuristani_cognates.csv` and `data/nuristani_borrowings.csv` retain the previously reviewed
-correspondences and historical source interpretations; they no longer generate contrasting trees.
-`data/nuristani_cdial_groups.csv` supplies additional CDIAL correspondences for Strand's standalone
-PII heads, with the matching inventory in `data/other/analysis/nuristani-grouping/`. Real
-reconstructions retain their text and source attribution as grouped siblings. The old blank
-`pii-*` grouping nodes become redirects to CDIAL, preserving public IDs without retaining artificial
-ancestry. Heads without a resolved CDIAL correspondence keep their existing groups.
+| Column | Content |
+|---|---|
+| `Entry_ID` | The Indo-Aryan entry. A row without one names loans that no entry covers. |
+| `Origin` | `inherited`; `borrowed` from the entry, or from the word in `Etymon_ID`; `loanword`, when Jambu lacks the word it comes from; `unknown`. |
+| `Status` | `uncertain` marks the likelier of two readings: the words get the tag `uncertain` and keep the other reading as a second proposal. |
+| `Etymon_ID` | The Proto-Indo-Iranian form, or the two parts of a compound with `;` between them. |
+| `Words` | The words that the row is about: IDs of single words, languages (`Kt`), or `others` for all that no other row of the entry names. |
+| `Source` | Who says so. A reading that Claude worked out has the version of Claude after the work it rests on. |
 
-For an existing built checkout, `python nuristani_grouping.py --install` applies the same pass with
-bounded form loading, and validates all graph endpoints, accepted ancestry cycles and idempotence.
-It keeps pre-migration files and a change audit in `tmp/nuristani-cdial-grouping/`. This is a graph
-migration, not a re-ingestion or automatic merger of independent source records.
+To change the origin of a word, change its row, or add one with its ID in `Words`. `Headword`, `Meaning`
+and `Etymon_Form` only help the reader. A new word under an entry that has a row follows `others`, and so do
+the parts of a compound (`component`) and the base of a derived word (`derived`). A link that is `borrowed`
+in the source's own files stays as it is. A word under an entry without a row stays there as a `reflex` with
+the tag `etymology-group`, which the site shows as “Grouped with”, and `uv run python nuristani_origins.py`
+lists such entries in the built tables.
+
+Where a source gives a Proto-Nuristani form of the same origin, the inherited word stands under that form
+and the form under the Proto-Indo-Iranian one. An inherited word that Turner lists keeps his number in its
+citation (Waigali *niź* ‘to wash’ has `CDIAL[7185]`), and where his headword does not go back to the same old
+form itself, `cldf/comparisons.csv` leads from his entry to it. The
+correspondences of Strand's and NurED's old forms with Turner's entries stay in
+`data/nuristani_cognates.csv`, `data/nuristani_borrowings.csv` and `data/nuristani_cdial_groups.csv`, whose
+names say nothing on the origin. `data/strand_piir.csv` rewrites the Proto-Indo-Iranian forms of Strand's
+lexicon in Jambu's notation. The forms that Jambu lacked, and how the words were sorted, are described in
+[`data/other/params/raw_data/nuristani_piir_2027/`](data/other/params/raw_data/nuristani_piir_2027/README.md).
 
 Finally, some sources have unusual orthographies that we need to convert to the Sāmapriya-n system. The profiles used by the `segments` library to do so are stored as `conversions/*.txt`; these give substitution rules for orthographic normalisation.
 
@@ -1703,6 +1722,12 @@ Biddulph's *Tribes of the Hindoo Koosh*, one of the oldest lists of the language
 another word of the list and 15 to Shina or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
 explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
+`data/other/forms/raw_data/biddulph_hindukush_1880/` installs the book's nine other vocabularies, 3,944 words of Shina (Gilgit),
+Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,350 have an origin or belong to another word of
+their list: 1,874 lead to Turner's entries, 186 to old Iranian or Nuristani forms and 512 to the Persian, Arabic, Pashto or
+other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
+*kh*, *gh* and *lh* stand for in each language.
+
 ## Lorimer's Burushaski of Yasin (1962)
 
 `data/other/forms/raw_data/lorimer_yasin_1962/import_source.py` installs D. L. R. Lorimer's *Werchikwar–English Vocabulary*,
@@ -1956,6 +1981,20 @@ Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
 [package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
 and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
+### Telugu dialect dictionary of basket-making (*Māṇḍalika Vṛttipadakōśam* 6, 1992)
+
+`data/other/forms/20270102-dakshinamurthi-vpk-baskets.csv` has 7,822 rows from the 5,956 entries of Poranki
+Dakshinamurthi's dialect dictionary of basket-making and related crafts, another volume of the same series: bamboo and
+how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge, palmyra
+leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each word is
+tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the only scan on
+archive.org and checked against the page images. Five headwords are too faded to read. 3,527 compounds lead to the words
+they are made of, 1,040 words are linked to DEDR and DBIA entries that were chosen by hand, and 246 loans to their donor,
+mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made its link. The Telugu definitions and the
+page images are not in this repository. Regenerate with `make ingest SOURCE=20270102-dakshinamurthi-vpk-baskets`. The
+[package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md) describe the reading, the compounds and the links,
+and the [review record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
@@ -2008,6 +2047,16 @@ from the English index. `links.csv` holds the origins: 1,320 inherited words, 1,
 601 from Telugu by the words of Gwynn's dictionary, and 4,976 words and phrases made of other words of
 the book. 113 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
+
+### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
+
+`data/other/forms/raw_data/hale_1973/import_source.py --install` writes the word lists that Austin Hale
+edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
+Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
+Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
+from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
+origins: 2,007 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
@@ -2503,19 +2552,19 @@ keep the rows that were added for other words, and an importer that does the sam
 ## Kittel's Kannada dictionary (31 December 2026)
 
 `data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
-edition of M. Mariappa Bhat (1968–1971): 90,227 rows, from 63,439 entries and the compounds printed under them. The text is
+edition of M. Mariappa Bhat (1968–1971): 90,225 rows, from 63,439 entries and the compounds printed under them. The text is
 the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
 words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
 page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,841 words stand under an entry of DEDR and 314 under a loan
-set of DBIA or DEDR's appendix. 11,603 are linked as loans: 10,147 to a headword of CDIAL, and 1,456 to a source word that CDIAL
+and Turner, so the links to their dictionaries are Jambu's own. 6,875 words stand under an entry of DEDR and 316 under a loan
+set of DBIA or DEDR's appendix. 11,735 are linked as loans: 10,242 to a headword of CDIAL, and 1,493 to a source word that CDIAL
 lacks, mostly a Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
 came through Marathi or Hindustani goes to the source of that word if Jambu has it. Compounds are linked to their members, learned
-words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 88%
-of the others reach an older word in this way, and 4,913 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
+words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 89%
+of the others reach an older word in this way, and 4,722 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
 Dharwar. The 28 source words that Jambu did not have are entries in `data/other/params/20270101-kannada-loan-donors.csv`.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the

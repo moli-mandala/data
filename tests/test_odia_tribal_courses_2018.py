@@ -23,6 +23,7 @@ PKG = ROOT / "data/other/forms/raw_data/odia_tribal_courses_2018"
 INDO_ARYAN = {"Bhatri", "Bhunjia", "NDu", "Or", "Sadri"}
 DRAVIDIAN = {"Gondi", "Koya", "Kui", "Kurux", "Kuwi"}
 MUNDA = {"gt", "gu", "ho", "ju", "kh", "mu", "re", "sa", "so"}
+MUNDA_SETS = {"jambu2026munda", "munda1968proto", "pinnow1959versuch", "rau", "stampe1985etyma"}
 
 
 def table(path, header=True):
@@ -202,16 +203,18 @@ def test_sentences_are_the_same_in_every_course():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 3002
-    kinds = Counter()
+    assert len(links()) == len(SIDECAR) == 4996
+    kinds, uncertain = Counter(), Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
         # the work that supports the link, then the version of Claude that made it
         work, version = link["Source"].rsplit(";", 1)
         assert version == "claude-opus-5-6", link
+        family = "Indo-Aryan" if language in INDO_ARYAN else "Dravidian" if language in DRAVIDIAN else "Munda"
         source = re.match(r"(CDIAL|dedr|dbia)\[", work)
-        kinds["Indo-Aryan" if language in INDO_ARYAN else "Dravidian", kind, source[1] if source else "word"] += 1
-        assert language not in MUNDA  # linked together with the other Munda sources
+        native = re.split(r"[\[;]", work)[0] in MUNDA_SETS
+        kinds[family, kind, source[1] if source else "Munda set" if native else "word"] += 1
+        uncertain[family] += link["Status"] == "uncertain"
         assert link["Rank"] == "1" and link["Status"] in {"accepted", "uncertain"} and BY_KEY[key][2] in link["Notes"]
         if work.startswith("CDIAL["):
             number = work.removeprefix("CDIAL[").removesuffix("]")
@@ -219,13 +222,16 @@ def test_links_have_the_right_kind():
             assert kind == "borrowed" or language in INDO_ARYAN, link
         elif re.fullmatch(r"d\d+[a-z]?", etymon):
             assert work == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
+            assert language not in MUNDA, link  # their loans lead to the word that was borrowed
     assert kinds == {
         ("Indo-Aryan", "reflex", "CDIAL"): 1207, ("Indo-Aryan", "borrowed", "CDIAL"): 121,
         ("Indo-Aryan", "borrowed", "dedr"): 15, ("Indo-Aryan", "borrowed", "word"): 22,
         ("Dravidian", "reflex", "dedr"): 1063, ("Dravidian", "borrowed", "dedr"): 1,
         ("Dravidian", "reflex", "dbia"): 2,  # 'sun', a set of DBIA
-        ("Dravidian", "borrowed", "CDIAL"): 545, ("Dravidian", "borrowed", "word"): 26}
-    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 15
+        ("Dravidian", "borrowed", "CDIAL"): 545, ("Dravidian", "borrowed", "word"): 26,
+        ("Munda", "reflex", "Munda set"): 1060, ("Munda", "borrowed", "CDIAL"): 773, ("Munda", "borrowed", "dedr"): 4,
+        ("Munda", "borrowed", "word"): 157}
+    assert uncertain == {"Indo-Aryan": 8, "Dravidian": 7, "Munda": 61}
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 
 
@@ -239,7 +245,12 @@ def test_examples_of_origins():
     assert origin("gond2018gondicourse:p20:165:v2") == ("10667", "borrowed")  # rāheḍ beside it, *rahala
     assert origin("tappo2018kisancourse:p26:291") == ("d1222", "reflex")  # hāpnā 'to drink', Kurukh xappnā 'to swallow'
     assert origin("tappo2018kisancourse:p28:352") == ("d1416", "reflex")  # hāpnā 'to guard', Kurukh xāpnā
-    for key in ("digal2018kuicourse:p20:165", "madakami2018koyacourse:p20:165"):  # no like word in DEDR
+    # One Munda set for 'hand': Sora sii, Juang iti, Gutob titi, Gtaʔ nti, Remo titi, Kharia tiḥ
+    for course in ("gamango2018saora", "juanga2018juang", "muduli2018gadaba", "muduli2018didayi", "kirsani2018bonda", "naik2018khadia"):
+        assert origin(f"{course}course:p16:76") == ("f_gpvmmix7xbhjq", "reflex")
+    assert origin("murmu2018santalicourse:p18:122") == ("6943", "borrowed")  # Santali nạy 'river', nadī́
+    for key in ("digal2018kuicourse:p20:165", "madakami2018koyacourse:p20:165",  # no like word in DEDR
+                "murmu2018santalicourse:p18:122:v2"):  # gaḍa 'river', whose origin is not known
         assert key in BY_KEY and key not in links()
 
 
@@ -281,7 +292,7 @@ def test_the_readme_has_the_present_numbers():
         line = next(line for line in readme.splitlines() if f"| `{course}` |" in line)
         numbers = [f"{value:,}" if value else "" for value in (cells, rows[course], linked[course])]
         assert f"in.gov.tribals.{number})" in line and [cell.strip() for cell in line.split("|")[5:8]] == numbers
-    assert "**7,643** | **8,929** | **3,002**" in readme
+    assert "**7,643** | **8,929** | **4,996**" in readme
 
 
 def test_the_sample_was_compared_with_the_pages():
