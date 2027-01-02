@@ -107,7 +107,7 @@ words), `Link_Source` is empty. `claude-opus-5-6` is an entry of `cldf/sources.b
 for all links (`CLAUDE` in `book.py`), so links that a later version works out need a column of their own in the lists.
 
 The words were compared with the lists and dictionaries named below. In a last step, all that still had no link were
-read one by one, except those that are plainly learned Sanskrit words (3,792 words). 2,046 of them got a link of one of
+read one by one, except those that are plainly learned Sanskrit words (3,792 words). 2,044 of them got a link of one of
 the kinds below, some 95 from a remark of Brown's (`pagidi` 'manner', Sanskrit prakr̥ti) and some 75 because a
 neighbouring language has the same word (`boŋgaram` 'spinning top', Sanskrit bhramaraka).
 

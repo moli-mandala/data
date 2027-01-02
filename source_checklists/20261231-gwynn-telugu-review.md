@@ -226,6 +226,18 @@ The fourth one, in the same pull request, with 781 more origins:
   there as before.
 - **Test suite** on those tables: all 5,675 tests pass, 30 are skipped.
 
+The fifth one, a pull request of its own, with 2,044 more origins:
+
+- **Full build** of main at 3c4f1bdf with this change, compared with a full build of main itself: all 30,669 rows
+  and all 35,392 links of this source are there, 2,838 more than in the fourth one. 15 English source words are new
+  rows, and 31 records of Hindi-Urdu words are gone, because the loans lead to the rows of Platts's and McGregor's
+  dictionaries now. The pull requests merged since (125, 126 and 131 to 133) touch none of these words and links.
+- **Outside this source** two links change, those of Bengali *beṇi* 'braid' and Braj *markaṭī* 'spider', which led
+  to the wrong one of two Sanskrit words. The heads of six entries of DEDR (87, 1520, 2499, 2944, 4272 and 5193)
+  lose the reconstruction that is made for Tamil, Malayalam and Kannada, because a Telugu word stands below them
+  now. It stays below the head as another form.
+- **Test suite** on those tables: all 7,016 tests pass, 30 are skipped.
+
 The generated checklist, `source_checklists/manifest.json` and `cldf/references.csv` are left to the rebuild.
 
 ## Not done here
