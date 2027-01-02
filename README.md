@@ -2654,7 +2654,7 @@ by word with the independent one of the Digital South Asia Library (used with pe
 corrected in a table beside the importer. `Gloss` has the meanings with abbreviations, dashes and "id." written out, `Native` the
 Nāgarī that the book prints, `Etymology` its division of the word. 459 idioms are entry texts.
 
-58,892 rows have a link. 8,416 are words that Turner has and stand in his entries; 26,716 are formed from another word of the
+58,892 rows have a link. 8,415 are words that Turner has and stand in his entries; 26,717 are formed from another word of the
 book and 22,988 are compounds of two or more, so that one can go from *himālaya* to *himá* and *ālaya*; 591 are other forms of a
 word, and 181 are roots that Turner only names. The column `Link_Source` says whether the book itself, Turner, Monier-Williams or
 only Claude Opus 5.6 stands behind a link. 1,352 words have a date from the Vedic text that the book names.

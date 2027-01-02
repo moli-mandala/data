@@ -101,12 +101,12 @@ The book does not name cognates, so the origins were worked out. `links.csv` say
 | `dbia[…]`, `dedr[…]` and others `;claude-opus-5-6` | the word is a source word that another work has given Jambu and Turner lacks | 30 |
 | `claude-opus-5-6` | from the words alone | 884 |
 
-- **Same word as Turner's** (`Parameter_ID`): 8,416 words. Spelling and meaning were compared, with Monier-Williams's homonyms as a
+- **Same word as Turner's** (`Parameter_ID`): 8,415 words. Spelling and meaning were compared, with Monier-Williams's homonyms as a
   bridge where the two books word a meaning differently. Turner lists verbs by their present tense, so a root was found
   through its present stems. All pairs whose meanings share no English word were read, 1,765 of them twice; some 200 were different words.
 - **Roots** that Turner only names as roots (√): 181, in the etymology sidecar, because his roots have no number that could be written
   into the forms file.
-- **Formed words** (`Derivation_Parent_Keys`): 26,716 from one word, 22,988 compounds of two or more. Where several words of the
+- **Formed words** (`Derivation_Parent_Keys`): 26,717 from one word, 22,988 compounds of two or more. Where several words of the
   book are spelt alike, the meaning decided. Words whose meaning shares no word with that of their parts were read.
 - **Other spellings** of a word (`Variant_Of_Key`), second forms of verbs and participles, feminines in *-ī* and weak bases: 591.
 - **No link:** 1,932 words that Turner lacks and the book does not divide, or whose parts are no words of the book.

@@ -17,7 +17,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import own_set_links
+from compiled import as_built
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
@@ -1067,5 +1067,4 @@ def test_every_link_survives_the_build(compiled):
         expected |= {("derived" if len(parents(line)) == 1 else "component", part.removeprefix("id:") if part.startswith("id:") else idents[part]) for part in parents(line)}
         expected |= {("reflex", records.get(line["Parameter_ID"], line["Parameter_ID"]))} if line["Parameter_ID"] else set()
         expected |= {("variant", roots[idents[name]])} if idents[name] in roots else set()
-        expected |= own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == expected, name
+        assert edges.get(idents[name], set()) == as_built(idents[name], expected), name

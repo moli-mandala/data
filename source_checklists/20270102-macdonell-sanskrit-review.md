@@ -26,8 +26,8 @@ three times as many words; Macdonell's are those that one meets in literature.
 
 | rows | |
 |---|---:|
-| the same word as in Turner, under his entry | 8,416 |
-| formed from one other word of the book | 26,716 |
+| the same word as in Turner, under his entry | 8,415 |
+| formed from one other word of the book | 26,717 |
 | compounds of two or more words of the book | 22,988 |
 | other forms of another word | 591 |
 | roots that Turner names only as roots, linked in the sidecar | 181 |
@@ -75,7 +75,7 @@ have no meaning in the book and 93 only name an inflected form.
 ## Build and tests
 
 - **Full build.** `make all` ran in two separate clones on main at 75aef947, with and without this dictionary, and the two results were compared
-  row by row. All 60,824 rows arrive with every link: 8,416 to the same word of Turner, 772 variants, 26,716 formed from one word and 46,798 to
+  row by row. All 60,824 rows arrive with every link: 8,415 to the same word of Turner, 772 variants, 26,717 formed from one word and 46,798 to
   the parts of compounds. No older word, meaning or link is changed, added or lost, and `errors.txt` is empty in both.
 - **Dates.** 1,341 words get a date from the five Vedic texts that the book names; the column with the number of words of these texts is the only
   thing that changes in `cldf/texts.csv`.
