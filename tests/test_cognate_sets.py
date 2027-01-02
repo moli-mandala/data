@@ -49,7 +49,7 @@ def write_links(rows):
 
 
 def write_registry(rows=()):
-    write(C.ROOT / "data/form-identities.csv", ["Form_ID", "Source_Key"], rows)
+    write(C.ROOT / "data/form-identities.csv", ["Form_ID", "Source_Key", "Language_ID"], rows)
 
 
 def write_source(name, *rows):
@@ -230,6 +230,19 @@ def test_a_source_word_of_a_loan_is_found_before_the_rebuild_too(folder):
 def test_a_source_may_correct_a_word_after_the_last_rebuild(folder, note, problems):
     write_registry([{"Form_ID": "f_k", "Source_Key": "birds:3"}])
     write_source("forms/20270102-new.csv", parrot_of("K", "papaṭu", "birds:3"))
+    folder(words=[link("f_m"), link("f_g"), link("f_k", Notes=note)])
+    assert C.problems() == problems
+
+
+@pytest.mark.parametrize("note, problems", [
+    ("K popaṭu", []), ("K totā", []), ("K pipaṭu", ["j1: f_k is K totā, and the note says 'K pipaṭu'"])])
+def test_a_word_without_a_key_may_get_another_spelling(folder, monkeypatch, note, problems):
+    import assign_form_ids
+
+    respellings = C.ROOT / "data/form-respellings.csv"
+    write(respellings, ["Form_ID", "Original", "Language_ID"], [{"Form_ID": "f_k", "Original": "totā"}])
+    monkeypatch.setattr(assign_form_ids, "RESPELLINGS", [respellings])
+    write_registry([{"Form_ID": "f_k", "Language_ID": "K"}])
     folder(words=[link("f_m"), link("f_g"), link("f_k", Notes=note)])
     assert C.problems() == problems
 

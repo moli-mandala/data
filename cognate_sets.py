@@ -117,10 +117,10 @@ def in_the_sources(ids: set[str]) -> dict[str, dict]:
     """These words as the files of their sources have them now. The tables lack what came in or was corrected since the last rebuild.
 
     The registry has the key of every word of the tables. The address of a new word follows from its key and its row, and
-    that of a new source word of a loan from its name and content (``assign_form_ids.py``). Jambu's spelling of a word comes
-    from the build, so ``Form`` is empty.
+    that of a new source word of a loan from its name and content (``assign_form_ids.py``). A word without a key that was
+    respelled is in the lists of respellings. Jambu's spelling of a word comes from the build, so ``Form`` is empty.
     """
-    from assign_form_ids import fingerprint, mint_id
+    from assign_form_ids import RESPELLINGS, fingerprint, mint_id
     from source_files import legacy_prefix_files
 
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
@@ -133,6 +133,12 @@ def in_the_sources(ids: set[str]) -> dict[str, dict]:
         if address in ids:
             found[address] = {"ID": address, "Language_ID": language, "Form": "", "Original": original, "Status": ""}
 
+    language_of = {row["Form_ID"]: row["Language_ID"] for row in known}
+    for path in RESPELLINGS:
+        with path.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["Original"]:
+                    add(row["Form_ID"], row["Language_ID"] or language_of.get(row["Form_ID"], ""), row["Original"])
     for path in sorted((ROOT / "data/other/params").glob("*-donors.csv")):
         with path.open(encoding="utf-8", newline="") as handle:
             for name, language, original, gloss, source in (row[:5] for row in csv.reader(handle) if len(row) > 4):
