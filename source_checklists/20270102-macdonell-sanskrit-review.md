@@ -90,6 +90,8 @@ have no meaning in the book and 93 only name an inflected form.
   *Vedic* was missing among the tags of time in `tags.py`; it is there now, and the test passes. The other four (`test_kalasha.py`,
   `test_burushaski_comparisons.py`, `test_slash_alternates.py` and the one on the size of large files) fail in the same way on the tables that main
   builds without this source. Data PRs 151 and 154 mend the last three; PR 146, which is open, mends the first.
+- **Second build.** Main has joined some of Turner's entries since then (data PR 157). On a trial build of main at 45f238bd with this source all rows
+  arrive again; four words had to follow the joined entries (*pratud*, *śoṣa*, *upaviṣṭa*, *naṣṭa*), and all 104 tests pass.
 - `source_meta.py` and `profile_policy.py check` report no error. The importer, run a second time, writes the same files; a test repeats this
   where the archive of the text is present.
 
