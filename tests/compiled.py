@@ -4,13 +4,15 @@ A word is found by its entry key through the registry of permanent IDs, data/for
 """
 
 import csv
+import importlib.util
 import unicodedata
 import warnings
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from etymology_assignments import ACCEPTED, ORIGIN, changed_since_build, in_force, read_assignments
+from etymology_assignments import (
+    ACCEPTED, ORIGIN, TURNERS_WORD, changed_since_build, in_force, read_assignments)
 from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
@@ -26,6 +28,17 @@ def form_ids():
     """Entry key -> permanent ID. An entry of data/other/params has no key and goes by its name (pkus-14)."""
     return {row["Source_Key"] or row["Legacy_ID"]: row["Form_ID"]
             for row in _read("data/form-identities.csv") if row["Status"] == "active"}
+
+
+@lru_cache(maxsize=None)
+def identifiers(source):
+    """Entry key -> permanent ID of the rows of a source file. A row that no build has seen yet has the one that the next build gives it,
+    which follows from its place in the file."""
+    from assign_form_ids import fingerprint, mint_id
+
+    with (DATA / f"data/other/forms/{source}.csv").open(encoding="utf-8", newline="") as stream:
+        keys = [row[10] for row in csv.reader(stream)]
+    return {key: form_ids().get(key) or mint_id(fingerprint({}, key), f"{source}-{line}", set()) for line, key in enumerate(keys)}
 
 
 @lru_cache(maxsize=1)
@@ -103,11 +116,40 @@ def _in_own_sets():
 
 
 @lru_cache(maxsize=1)
+def persian_arabic_loans():
+    """The program that reads the one table of the Persian and Arabic loans of all dictionaries."""
+    spec = importlib.util.spec_from_file_location(
+        "persian_arabic_loans", DATA / "data/other/forms/raw_data/persian_arabic_loans_2027/build_links.py")
+    program = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(program)
+    return program
+
+
+@lru_cache(maxsize=1)
+def _persian_arabic_words():
+    """IDs of the words that have their origin from that table."""
+    program = persian_arabic_loans()
+    words = program.words()
+    return {words[line["Word"]].address for line in program.table() if line["Kind"] != "none" and line["Word"] in words}
+
+
+def without_persian_arabic_loans(rows):
+    """Rows of an etymology file without those of the table of Persian and Arabic loans, which came after the import of a dictionary.
+
+    tests/test_perso_arabic_loans.py compares them with the table and with the compiled tables.
+    """
+    return [row for row in rows if row["Form_ID"] not in _persian_arabic_words()]
+
+
+@lru_cache(maxsize=1)
 def _own_set_links():
-    links = defaultdict(set)
+    links, loans = defaultdict(set), _persian_arabic_words()
     for row in _in_own_sets():
         if row["Status"] in ACCEPTED:
             links[row["Form_ID"]].add((row["Kind"], row["Etymon_ID"]))
+    for row in _read("cldf/edges.csv"):
+        if row["Child_ID"] in loans and (row["Parent_ID"], row["Kind"]) in curated_links(row["Child_ID"]):
+            links[row["Child_ID"]].add((row["Kind"], row["Parent_ID"]))
     return links
 
 
@@ -119,7 +161,8 @@ def without_version(rows):
 
 
 def own_set_links(form_id):
-    """The (kind, parent) pairs that a word of a dictionary has from Jambu's own cognate sets and not from the dictionary."""
+    """The (kind, parent) pairs in the tables that a word of a dictionary has from Jambu and not from the dictionary:
+    from Jambu's own cognate sets or from its table of Persian and Arabic loans."""
     return _own_set_links().get(form_id, set())
 
 
@@ -190,6 +233,38 @@ def _curated():
 def curated_links(form_id):
     """The (parent, kind) pairs that the etymology files give a word."""
     return _curated().get(form_id, set())
+
+
+def turner_lists_it(link):
+    """Whether a curated link was read off Turner's own list of words (``etymology_assignments.TURNERS_WORD``).
+
+    It may stand on a word that the import of its dictionary linked already, or on a second spelling: it corrects
+    that link (rank 1) or gives the origin of another sense (rank 2 and higher).
+    """
+    return link["Notes"].startswith(TURNERS_WORD)
+
+
+def by_word(rows):
+    """The rows of an etymology file, listed by the word that they link."""
+    words = defaultdict(list)
+    for row in rows:
+        words[row["Form_ID"]].append(row)
+    return words
+
+
+def with_later_links(own, later):
+    """The (kind, parent) pairs that a word has in the tables: those of its dictionary, as later links change them.
+
+    ``later`` are the rows that were added to the word in its etymology file; those that wait for the next rebuild
+    are left out. One of rank 1 that calls the word inherited or borrowed takes the place of its inherited, borrowed
+    or variant link, and the links to what it is formed from stay beside it. An origin that Jambu's own sets give the
+    word stands in place of such a row in turn.
+    """
+    later = [link for link in later if (link["Form_ID"], link["Etymon_ID"], link["Kind"]) not in awaiting_rebuild()
+             and not (link["Rank"] == "1" and link["Kind"] in ORIGIN and link["Form_ID"] in _with_own_origin())]
+    if any(link["Rank"] == "1" and link["Kind"] in ("reflex", "borrowed") for link in later):
+        own = {(kind, parent) for kind, parent in own if kind not in ("reflex", "borrowed", "variant")}
+    return own | {(link["Kind"], home(link["Etymon_ID"])) for link in later}
 
 
 @lru_cache(maxsize=1)

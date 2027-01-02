@@ -60,7 +60,7 @@ STEMS = [stem for stems in PACKAGES.values() for stem in stems]
 LOANS = {
     "20261231-donegan-stampe-sora": (186, 32),
     "20261231-donegan-stampe-gutob": (341, 17),
-    "20261231-donegan-stampe-korku": (427, 120),
+    "20261231-donegan-stampe-korku": (428, 120),
     "20261231-donegan-stampe-juang": (506, 44),
     "20261231-donegan-stampe-remo": (126, 11),
     "20261231-gutob-living": (717, 69),
@@ -70,7 +70,7 @@ LOANS = {
     "20261231-sora-living": (24, 7),
     "20261231-santali-living": (51, 4),
     "20261231-korku-living": (13, 2),
-    "20261231-peterson-kharia": (1239, 303),
+    "20261231-peterson-kharia": (1242, 303),
     "20261231-kobayashi-kherwarian": (560, 124),
     "20261231-orissa-munda": (381, 49),
     "20261231-nagaraja-korku": (436, 96),
@@ -114,8 +114,10 @@ def plain_rows(path):
 
 @cache
 def linked_later():
-    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py."""
-    return {row["Form_ID"] for row in table("data/other/forms/raw_data/shared_origins_2027/words.csv")}
+    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py and,
+    for words of Campbell's that are in Majhi's Santali dictionary too, test_lasa_abhidhan_1995.py."""
+    return {row["Form_ID"] for path in ("shared_origins_2027/words.csv", "majhi_santali_2018/campbell-words.csv")
+            for row in table(f"data/other/forms/raw_data/{path}")}
 
 
 def links_of(stem):
@@ -402,14 +404,14 @@ def test_campbell_links_lead_to_munda_etyma_and_to_entries_of_turner():
     links = links_of(stem)
     etymon = {key_of[link["Form_ID"]]: link["Etymon_ID"] for link in links}
     assert len(etymon) == len(links)
-    assert Counter(link["Kind"] for link in links) == {"reflex": 579, "borrowed": 1801}
+    assert Counter(link["Kind"] for link in links) == {"reflex": 579, "borrowed": 1806}
     assert {(link["Rank"], link["Status"]) for link in links} == {("1", "accepted")}
     # A linked word has no other parent; its variants and derivatives follow it.
     assert not [key for key in etymon if any(installed[key][i] for i in (1, 8, 11, 12, 13))]
 
     loans = [link for link in links if link["Kind"] == "borrowed"]
     assert {link["Etymon_ID"].split("-")[0] for link in loans} <= entries_of_turner()
-    assert len({link["Etymon_ID"] for link in loans}) == 1361
+    assert len({link["Etymon_ID"] for link in loans}) == 1364
     for link in loans:
         form = installed[key_of[link["Form_ID"]]][2]
         assert link["Source"] == f"CDIAL[{link['Etymon_ID']}]"

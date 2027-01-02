@@ -148,8 +148,8 @@ uv run python data/other/forms/raw_data/callewaert_bhakti_2009/import_source.py 
 
 ## Open questions
 
-- About 12,400 words still have no link. Many are learned Sanskrit words that Turner lacks, such as
-  *nāyaka* and *muni*.
+- About 10,300 words still have no link. 2,107 learned Sanskrit words that Turner lacks, such as *nāyaka* and *muni*,
+  lead to Macdonell's dictionary since 2 January 2027 ([review](../../../../../source_checklists/20270102-learned-words-review.md)).
 - The 3,394 idioms have definitions in the records and could be installed if the database gets a place for
   phrases.
 - Words quoted from the mixed-language texts could be divided further, for instance by giving the Ādi Granth

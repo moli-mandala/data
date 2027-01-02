@@ -189,6 +189,7 @@ TWO_SOUNDS = {
     "sil-gadaba", "census-ipa", "census-ascii", "more-ascii", "chattisgarhi", "sil-western-tharu", "halbi-woods", "sil-adi",
     "ghatage", "ghatage-western", "toulmin", "ia-dravidian-ipa", "sdml", "mla-sora", "mla-gutob", "drasi", "weinreich-domaaki",
     "nirmaan-mewari", "kurux-nepal", "kurux-nepal-whole-phonetic", "dhakal-darai",
+    "barker-baluchi",  # only where two words join: vat-sar 'absolute', kānūd-sāz 'lawmaker'
     # the isolates are reviewed with their own sources
     "kusunda-watters",
 }
@@ -355,6 +356,7 @@ SCHWA = {
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
     "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
+    "majhi-santali",  # the same vowel, written ଆ with a dot: ଆ.ଡ଼ି
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "ramamurti-sora",  # Ramamurti 1938 writes ə beside a in Sora: əl-, al-
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
@@ -552,6 +554,14 @@ for _name in ("gazetteers-indo-aryan", "gazetteers-pashto"):
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
 
+# The accents in Hayward's table of 1871 mark long vowels, and now and then a stress: of the 68 accents in its Persian
+# and Arabic loans 59 stand on a long vowel (kitáb 'book', bahána 'pretence').
+for _name in ("hayward-burushaski", "hayward-shina", "hayward-khowar"):
+    OVERRIDES[_name] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
+
+# Dames and Collett write Balochi e and o without a mark because both are always long: short ones do not exist.
+OVERRIDES["dames-baluchi"] = OVERRIDES["collett-baluchi"] = {"e": "ē", "o": "ō"}
+
 # Steingass's e and o are the long "unknown" vowels of older Persian (sher 'lion', roz 'day'), and á stands
 # for the long a that Arabic writes with ى (daʻwá); none of them is a stress.
 OVERRIDES["steingass-persian"] = {"e": "ē", "o": "ō", "á": "ā"}
@@ -578,6 +588,9 @@ OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 # of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
 # Odia itself (figures in raw_data/odia_tribal_2018/README.md).
 OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
+# So does Majhi's Santali dictionary in the same script; ଅ behind a consonant stands for one vowel, not two
+# (ଚାପଅ is Campbell's capo; figures in raw_data/majhi_santali_2018/README.md).
+OVERRIDES["majhi-santali"] = {**OVERRIDES["odia-tribal-sounds"], "aa": "ɔ", "aã": "ɔ̃", "ãa": "ɔ̃"}
 
 # The letters of Khumi and Mara after the vowel charts of VanBik 2009: 536 (Khumi e [ɛ]; Mara u [ɯ],
 # ao [u], o [au]). Mara marks a high tone with an acute, a low one with a grave and a mid one with a

@@ -175,3 +175,46 @@ def test_numbers_of_compounds_and_misprinted_numbers_do_not_reach_the_headword()
     for (form, number), right in khowar.TURNER_CORRECTIONS.items():
         assert form in headwords and (form, number) not in installed
         assert not right or (form, right) in installed
+
+
+def test_a_base_is_a_whole_word_of_the_note_on_the_formation():
+    heads = {"par": "sound", "alík": "take", "nam": "name", "har": "each", "nan": "mother", "tat": "father", "kan": "tree"}
+
+    def bases(note, word=""):
+        return khowar._resolved_morph_parents([note], heads, "own", word)
+
+    assert bases("perfective participle of alík ‘to take’", "aldú") == ["take"]
+    assert bases("number name + suffix -ín", "čhor") == []
+    assert bases("goóm ‘wheat’ + le- ‘harvest’", "goóm¹") == []
+    # The note under 'mother' is about a compound further down, "parents", which names both parts.
+    assert bases("compound: nan ‘mother’ + tat ‘father’", "nan") == []
+    assert bases("compound: nan ‘mother’ + tat ‘father’") == ["mother", "father"]
+    assert bases("kan ‘tree’ + cọ c-̣ ‘gnaw’", "c̣oc̣hík") == []
+
+
+def test_homonyms_with_one_key_are_told_apart_by_the_word():
+    first, second = khowar.Entry("nar¹", 101, 88, sequence=1), khowar.Entry("nar²", 101, 88, sequence=2)
+    assert khowar._entry_key(first) == khowar._entry_key(second)
+    assert khowar._references([first, second]) == [khowar._entry_key(first), f"{khowar._entry_key(first)}#nar²"]
+
+    source = Path(__file__).parents[1] / "data/other/forms/20260725-bashir-khowar.csv"
+    with source.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.reader(stream))
+    first_word, meaning = {}, {}
+    for row in rows:
+        first_word.setdefault(row[10], row[2])
+        meaning.setdefault((row[10], row[2]), row[3])
+
+    def parents(word):
+        keys = {row[13] for row in rows if row[2] == word}
+        assert len(keys) == 1
+        return [(name.partition("#")[2] or first_word[name.partition("#")[0]]) for name in keys.pop().split("|") if name]
+
+    assert parents("narí") == parents("narkóku") == ["nar²"]  # 'male', 'rooster': not nar¹ 'mouth'
+    assert parents("ǰoš dreék") == ["ǰoš²"]  # 'to feed livestock': 'fodder', not 'ten'
+    assert parents("čhorín") == ["čhor"] and parents("čhor") == []  # 'set of four', "number name + suffix -ín"
+    assert parents("γečodyák") == ["γeč", "dik"]  # 'dragonfly': 'eye' + 'strike'
+    for row in rows:
+        for name in [row[11], row[12], *row[13].split("|")]:
+            key, _, word = name.partition("#")
+            assert not name or name.startswith("id:") or (key in first_word and (not word or (key, word) in meaning))

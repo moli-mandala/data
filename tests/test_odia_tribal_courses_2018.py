@@ -203,7 +203,7 @@ def test_sentences_are_the_same_in_every_course():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 4996
+    assert len(links()) == len(SIDECAR) == 4997
     kinds, uncertain = Counter(), Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
@@ -224,7 +224,7 @@ def test_links_have_the_right_kind():
             assert work == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
             assert language not in MUNDA, link  # their loans lead to the word that was borrowed
     assert kinds == {
-        ("Indo-Aryan", "reflex", "CDIAL"): 1207, ("Indo-Aryan", "borrowed", "CDIAL"): 121,
+        ("Indo-Aryan", "reflex", "CDIAL"): 1208, ("Indo-Aryan", "borrowed", "CDIAL"): 121,
         ("Indo-Aryan", "borrowed", "dedr"): 15, ("Indo-Aryan", "borrowed", "word"): 22,
         ("Dravidian", "reflex", "dedr"): 1063, ("Dravidian", "borrowed", "dedr"): 1,
         ("Dravidian", "reflex", "dbia"): 2,  # 'sun', a set of DBIA
@@ -292,7 +292,7 @@ def test_the_readme_has_the_present_numbers():
         line = next(line for line in readme.splitlines() if f"| `{course}` |" in line)
         numbers = [f"{value:,}" if value else "" for value in (cells, rows[course], linked[course])]
         assert f"in.gov.tribals.{number})" in line and [cell.strip() for cell in line.split("|")[5:8]] == numbers
-    assert "**7,643** | **8,929** | **4,996**" in readme
+    assert "**7,643** | **8,929** | **4,997**" in readme
 
 
 def test_the_sample_was_compared_with_the_pages():

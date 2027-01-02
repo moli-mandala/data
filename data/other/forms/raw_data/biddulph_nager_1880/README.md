@@ -61,19 +61,19 @@ have an *n* with a bar below for the one with a dot; both are typed *ṇ*.
 
 | | words |
 |---|---:|
-| the same word as one of Berger's | 631 |
-| formed from one of Berger's | 30 |
+| the same word as one of Berger's | 634 |
+| formed from one or more of Berger's | 27 |
 | formed from, or a variant of, another word of the list | 58 |
-| from Shina or Persian | 15 |
-| without a link | 14 |
+| from Shina, Urdu or Persian | 23 |
+| without a link | 6 |
 
 The links to Berger's dictionary and the loans are in `../burushaski_links_2026/words.tsv` and `loans.tsv`, and the
 relations within the list under `Kind` and `Of` in `words.tsv`. 29 links to Berger's words are uncertain and say why.
 
 Biddulph's own Shina list (pp. xlix–lxiii) shares several words with this one that Berger lacks (*muchâr* ‘proud’). They lead
 there where no other Shina source has the word. Those links are uncertain, because either
-language may have the word from the other. Eight of the 14 words without a link are Urdu and wait for Platts's
-dictionary (*shimâl* ‘north’).
+language may have the word from the other. Eight words come from Urdu (*shimâl* ‘north’). The six without a link are *ghol*
+‘air’, *ilut* ‘alongside’, *nâ* ‘and’, *praiyish* ‘clean’, *jool* ‘gentle’ and *dowom* ‘stern’.
 
 The nine other vocabularies of the book, of Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha,
 are in [`../biddulph_hindukush_1880/`](../biddulph_hindukush_1880/README.md).

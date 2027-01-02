@@ -10,6 +10,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from functools import lru_cache
+from itertools import zip_longest
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -17,7 +18,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, form_ids, home
+from compiled import as_built, form_ids, home, without_persian_arabic_loans
 from gloss_policy import public_gloss, spelt_as_meant
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -49,11 +50,11 @@ def is_pointer(path):
 
 
 FILES = {stem: read(ROOT / f"data/other/forms/{stem}.csv", header=False) for stem in STEMS}
-ROWS = [dict(zip(rows.FIELDS, line)) for stem in STEMS for line in FILES[stem]]
+ROWS = [dict(zip_longest(rows.FIELDS, line, fillvalue="")) for stem in STEMS for line in FILES[stem]]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 PROFILE = {line[10]: profile for profile, stem in rows.STEMS.items() for line in FILES[stem]}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEMS[0]}.csv")
-SIDECARS = {stem: read(ROOT / f"data/other/forms/etymologies/{stem}.csv") for stem in STEMS}
+SIDECARS = {stem: without_persian_arabic_loans(read(ROOT / f"data/other/forms/etymologies/{stem}.csv")) for stem in STEMS}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 PLACE = re.compile(r"platts1884:p(\d{4}):e(\d{3})(:.+)?")
 
@@ -113,27 +114,36 @@ def made():
     """
     def recorded(found):
         return link.Link(found.get("parent", ""), found.get("kind", ""), found.get("rule", ""), [tuple(pair) for pair in found.get("others", [])],
-                         found.get("rejected", []), lender=found.get("lender", ""))
+                         found.get("rejected", []), lender=found.get("lender", ""), by=found.get("by", ""))
 
     second = {}                                                 # second spellings that CDIAL has under an entry of their own
     for name, line in BY_KEY.items():
         if re.search(r":e\d+(?::[b-z])?:alternate:\d+$", name) and (found := own_links(name)):
-            second[entries.house(line["Form"], PROFILE[name]), line["Gloss"]] = link.Link(*found[0], others=found[1:])
+            second[entries.house(line["Form"], PROFILE[name]), line["Gloss"]] = link.Link(*found[0], others=found[1:], by="CDIAL")
     book = entries.Dictionary(articles.load())
     book.build()
     links = {entry: recorded(line.get("link", {})) for entry, line in zip(book.entries, audit(), strict=True)}
-    linker = SimpleNamespace(printed=lambda form, meaning: second.get((form, meaning), link.Link()))
-    return rows.Rows(book, links, linker).build()
+    decisions = {line["Entry_Key"]: link.decided(line) for line in read(PKG / "links_by_hand.csv")}
+    links |= {new: decisions[new.key] for entry in book.entries for new in entry.compounds if new.key in decisions}
+    linker = SimpleNamespace(printed=lambda form, meaning: second.get((form, meaning), link.Link()),
+                             chosen=lambda name: decisions.get(name, link.Link()))
+    noted = {(line["Entry_Key"], line["Etymon_ID"]) for line in read(PKG / "link_notes.csv")}
+    return rows.Rows(book, links, linker, noted).build()
 
 
-def own_links(name):
-    """(parent, kind) of the older words that a row hangs on, best first."""
+# The note of a link that was added after the import begins with the word itself: "sĩhāsan < siṁhāsana; a learned word".
+ADDED_LATER = re.compile(r"(?:perhaps )?\S.*?(?: < |, derived from )")
+
+
+def own_links(name, later=False):
+    """(parent, kind) of the older words that a row hangs on, best first. Links added after the import count only with ``later``."""
     line = BY_KEY[name]
     if line["Parameter_ID"]:
         return [(line["Parameter_ID"], "reflex")]
     if line["Borrowed_From_Key"]:
         return [(line["Borrowed_From_Key"].removeprefix("id:"), "borrowed")]
-    return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], [])]
+    return [(found["Etymon_ID"], found["Kind"]) for found in sidecar_links().get(identifiers()[name], [])
+            if later or not ADDED_LATER.match(found["Notes"])]
 
 
 def at_home(links):
@@ -144,7 +154,7 @@ def at_home(links):
 def test_the_importer_gives_the_installed_rows_and_texts(made):
     for stem, mine in outputs.by_file(made).items():
         for row, line in zip(mine, FILES[stem], strict=True):
-            assert list(row.values.values()) == line
+            assert list(row.values.values()) == line + [""] * (len(rows.FIELDS) - len(line))
     for text, line in zip(made.texts, TEXTS, strict=True):
         assert text == line
 
@@ -185,7 +195,7 @@ def test_the_articles_are_those_of_the_saved_pages():
 
 def test_rows_cite_the_page_and_the_entry():
     """An article that runs over a page break stands on DSAL's page where it ends, and cites all of its pages."""
-    assert len(ROWS) == len(BY_KEY) and {len(line) for stem in STEMS for line in FILES[stem]} == {15}
+    assert len(ROWS) == len(BY_KEY) and {len(line) for stem in STEMS for line in FILES[stem]} == {15, 16}
     spans = Counter()
     for line in ROWS:
         page, number, rest = PLACE.fullmatch(line["Entry_Key"]).groups()
@@ -286,7 +296,7 @@ def test_tags_are_registered():
     used = Counter(tag for line in ROWS for tag in line["Tags"].split())
     assert all(tag in GENDER_TAGS | GRAMMATICAL_TAGS or re.fullmatch(r"loan:[A-Z][a-z]+", tag) for tag in used), used
     assert {tag for tag in used if tag.startswith("loan:")} == {f"loan:{name}" for name in (
-        "Sanskrit Persian Arabic Turkish English Portuguese French Greek Malay Chinese Punjabi Lahnda Gujarati").split()}
+        "Sanskrit Prakrit Persian Arabic Turkish English Portuguese French Greek Malay Chinese Punjabi Lahnda Gujarati Sindhi Pashto Telugu").split()}
 
 
 def test_phrases_have_the_form_that_their_word_class_asks_for():
@@ -378,7 +388,7 @@ FIELDS = """
 416/14 | ćāpātī | Notes | = ćapātī
 1173/21 | wār | Notes | = bār
 424/4 | ćitrā | Notes | f. -ī; = ćitra
-159/7 | bag̠iyā | Notes | = bāg̠-ća
+568/39 | ḍolćā | Notes | = ḍol-ća
 1/2:compound:9 | ab-kā | Notes | f. -kī
 1/2:compound:12:alternate:2 | ab-loṅ | Notes | = ab-lag
 # native spellings
@@ -717,6 +727,7 @@ WORDS = """
 182/49            bhaṭṭā       reflex 9468
 573/45            ḍhok         from 573/50
 118/35            bāćh         reflex 12080
+840/8             kukrī        reflex 3208
 261/28            paṛhan       from 261/30
 879/33            kham         variant 493/26   Persian
 995/1             mutafarriqa  variant 994/28   Arabic
@@ -752,11 +763,11 @@ WORDS = """
 108/11            ūṅṭ          reflex 2387
 88/15             uṅṭ          variant 108/11
 231/40            paćhiyāʼo    variant 231/39
-401/7             jahāṅ        from 376/17
+401/7             jahāṅ        reflex 10391
 409/10            jahwāṅ       variant 401/7
 1240/48           hauda        variant 1240/47  Arabic
 1030/11           masālā       variant 1041/26  Arabic
-937/62            ghaneś       variant 937/61
+937/62            ghaneś       variant 937/61   Sanskrit
 846/24            kam          variant 847/2    Arabic
 916/12            gumbaẕ       variant 916/11   Persian
 620/10            zīj          variant 620/11   Persian
@@ -770,8 +781,8 @@ WORDS = """
 822/1    kar        borrowed 2780   Sanskrit
 821/63   kar        borrowed 2779   Sanskrit
 822/4    kar        borrowed 2639   ?
-1220/32  haṭh       -
-1220/33  haṭh       -               Sanskrit
+1220/32  haṭh       borrowed 13942  Sanskrit
+1220/33  haṭh       borrowed 13942  Sanskrit
 1162/2   nahār      reflex 299
 1162/1   nahār      -               Arabic
 1168/6   nīl        reflex 7563
@@ -830,7 +841,7 @@ WORDS = """
 302/44   pīwakkaṛ         from 301/39
 433/33   ćusakkaṛ         from 451/36
 554/4    dhīratā          from 553/40        Sanskrit
-159/7    bag̠iyā          -
+159/7    bag̠iyā          from 123/5
 330/16   taqrīrī          from 330/13
 183/17   bhaṭhiyār-ḵẖānā  from 183/15 486/9
 45/36    azmina           from 617/20        Arabic
@@ -1042,16 +1053,23 @@ WORDS = """
 1173/21  wār      variant 120/5             Persian
 # without an origin
 34/19    adhipa      -               Sanskrit
-965/20   laṅg        -               Sanskrit
 1205/18  vi-hāyas    -               Sanskrit
 388/35   jamadagni   -               Sanskrit
-333/19   tilā        -
-840/8    kukrī       -
-714/22   saiṅgar     -
+333/19   tilā        -               Arabic
+1036/30  masosnā     -
 658/44   sariyā      variant 625/14
-970/43   lonār       -
+1244/37  hīḍnā       -
 873/9    khadbadānā  -
 1/1      a           -
+# compounds and second forms that Turner has in an entry of their own
+447/2:compound:15              ćau-pās         reflex 4647
+592/49:variant:2               rusnā           reflex 10794
+914/16:variant:2               gallī           borrowed f_dii2mrelchbzq     Sindhi
+90/18:compound:10              indra-dhanush   borrowed 1577                Sanskrit
+921/1:compound:35:alternate:2  gau-śāl         borrowed 4334                Sanskrit
+515/41:compound:16             dus-sah         borrowed 6388                Sanskrit
+515/41:compound:16:variant:2   duh̥-sah        variant 515/41:compound:16   Sanskrit
+453/5                          ćaugnā          variant 447/2:compound:55
 # compounds and phrases
 20/32:compound:2              aṭhārah-kankarā   from 20/32
 20/32:compound:2:alternate:2  aṭhārah-goṭī      from 20/32
@@ -1099,13 +1117,16 @@ def test_every_relation_leads_to_a_word_of_the_book():
 
 
 def test_loans_are_marked_and_inherited_words_are_not():
-    both = key("888/56")                                          # kairī: borrowed from a Munda word, or inherited
+    kairi, lat = key("888/56"), key("952/2")
     for name, line in BY_KEY.items():
         kinds, marked = {kind for _, kind in own_links(name)}, "loanword" in line["Tags"].split()
-        assert name == both or kinds - {"derived", "component", "variant"} in (set(), {"reflex"}, {"borrowed"}), name   # these three: added later
-        assert name == both or marked or "borrowed" not in kinds, name
-        assert not (marked and "reflex" in kinds) and (marked or not loans(line)), name
-    assert own_links(both) == [("f_onr3m67gqsqgk", "borrowed"), ("2805", "reflex")]
+        # a word may also hang on what it is formed from, which was added later
+        assert name in (kairi, lat) or kinds - {"derived", "component", "variant"} in (set(), {"reflex"}, {"borrowed"}), name
+        assert name == kairi or marked or "borrowed" not in kinds, name
+        assert name == lat or not (marked and "reflex" in kinds), name
+        assert marked or not loans(line), name
+    assert own_links(kairi) == [("f_onr3m67gqsqgk", "borrowed"), ("2805", "reflex")]      # from a Munda word, or inherited
+    assert own_links(lat) == [("10915b", "borrowed"), ("10917", "reflex")]                # 'fool' is Sanskrit, 'fault' inherited
 
 
 def test_words_that_the_book_marks_as_foreign_are_loans():
@@ -1199,6 +1220,16 @@ def test_a_correction_must_find_its_text(tmp_path):
 # ------------------------------------------------------------------ decisions by hand
 
 
+WHO = {
+    "453/15": "CDIAL[4879]",                                                # Turner prints the word
+    "3/56": "platts1884[p. 3, entry 56];claude-opus-5-6",                   # the book names a word that Turner has; regular.py calls it a loan
+    "7/39": "CDIAL[1135];claude-opus-5-6", "7/6": "mcgregor[p. 131, s.v. ubhiyānā];claude-opus-5-6",              # read by hand
+    "1171/2": "monier-williams1899[p. 524, s.v. nakulaka];claude-opus-5-6",
+    "401/7": "claude-opus-5-6",                                             # an origin that no book gives
+    "3/17": "claude-opus-5-6",                                              # formed from another word by its form and meaning alone
+    "542/2": "", "159/15": ""}                                              # a Sanskrit word; the wife of a baqqāl
+
+
 def hand(name):
     """The rows of a table of decisions, each with the Entry_Key that it is about."""
     return [(line.get("Entry_Key") or f"platts1884:{line['Entry']}", line) for line in read(PKG / f"{name}.csv")]
@@ -1216,6 +1247,7 @@ def test_tables_of_decisions_are_in_order_and_complete():
         assert lines == sorted(lines, key=order), name
         assert len({tuple(line[field] for field in one) for line in lines}) == len(lines), name
         assert kinds is None or {line[kinds[0]] for line in lines} == kinds[1], name
+    assert not {line["Entry"] for _, line in hand("sources_by_form")} & {line["Entry"] for _, line in hand("sources_by_hand")}
     for _, line in hand("links_by_hand"):
         assert line["Reason"] and bool(line["Etymon_ID"]) == bool(line["Kind"]), line
         assert set(line["Kind"].split()) <= {"reflex", "borrowed"} and not (line["Lender"] and line["Kind"] == "reflex"), line
@@ -1265,13 +1297,35 @@ def test_decisions_by_hand_are_carried_out():
         # a second form stands apart if Turner has the two words under different headwords
         "second form, with an origin of its own": ["69/14"],
         # words that the book equates with two others, or with one that is formed from them
-        "same word, without the relation": ["308/18", "354/37", "538/38", "563/32"],
+        "same word, without the relation": ["354/37", "538/38"],
         # compounds without a word class get no row
         "homonyms_by_hand: no row": ["1143/4:compound:16"],
         "meanings_by_hand: no row": [
             "72/26:compound:1", "336/2:compound:5", "381/30:compound:14", "390/5:compound:1", "515/40:compound:3", "555/30:compound:1",
             "629/3:compound:1", "706/43:compound:14", "711/50:compound:1", "850/28:compound:1", "888/25:compound:1", "1176/27:compound:6",
             "1235/9:compound:1"]}
+
+
+def test_a_link_says_who_made_it():
+    """``Link_Source`` names the work that gives an origin and the version of Claude that worked it out.
+
+    It is empty where the book itself does: for a word of Sanskrit, Persian or Arabic, and for words formed from others.
+    """
+    who = {place(name): line["Link_Source"] for name, line in BY_KEY.items()}
+    assert {name: who[name] for name in WHO} == WHO
+    by_form = {name for name, _ in hand("sources_by_form")}
+    for name, line in BY_KEY.items():
+        number, found = line["Parameter_ID"] or line["Borrowed_From_Key"].removeprefix("id:"), line["Link_Source"]
+        if parents(line):
+            assert found == (link.CLAUDE if name in by_form else ""), name
+        elif number and found:
+            work, _, version = found.partition(f";{link.CLAUDE}") if link.CLAUDE in found else (found, "", None)
+            assert work == f"CDIAL[{number}]" or version == "" and (
+                work in (line["Source"], link.CLAUDE) or re.fullmatch(r"(?:mcgregor|monier-williams1899)\[p\. \d+, s\.v\. [^\]]+\]", work)), name
+        else:
+            assert not found and (not number or line["Borrowed_From_Key"]), name
+    for stem in STEMS:
+        assert all(line["Source"] for line in SIDECARS[stem])
 
 
 def test_the_samples_were_reviewed():
@@ -1320,6 +1374,6 @@ def test_every_link_survives_the_build(compiled):
         parts, found = parents(line), edges[idents[name]]
         relation = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else {
             ("derived" if len(parts) == 1 else "component", idents[part]) for part in parts}
-        older = as_built(idents[name], {(kind, parent) for parent, kind in own_links(name)})
+        older = as_built(idents[name], {(kind, parent) for parent, kind in own_links(name, later=True)})
         # a link that somebody has added to the sidecar since comes into the tables with the next build
         assert found == relation | older or found == relation and name not in linked_here or relation and found == older, name

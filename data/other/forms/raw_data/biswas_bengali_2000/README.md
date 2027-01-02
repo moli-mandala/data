@@ -182,10 +182,10 @@ Hindi or Punjabi word that Turner or Sen names.
 | under an entry of CDIAL (`Parameter_ID`) | 2,470 |
 | borrowed from a Sanskrit word (`Borrowed_From_Key`) | 4,119 |
 | borrowed from a source word that Sen names (`Borrowed_From_Key`) | 427 |
-| in the etymology sidecar (679 links) | 628 |
+| in the etymology sidecar (687 links) | 636 |
 | other form of a word (`Variant_Of_Key`) | 6,226 |
 | formed from another word (`Derivation_Parent_Keys`) | 22,429 |
-| none | 15,019 |
+| none | 15,011 |
 
 The sidecar has what the forms table cannot hold: links that Sen or Jambu gave, with their citation; words under two or
 three entries (49); words formed from one that only Turner lists; Hindi and Punjabi source words; and loans from the
@@ -251,7 +251,8 @@ two articles, and every article that only refers to another one.
 
 - The origins are Claude's work, and no person has checked them.
 - A word without a link is not thereby a word without an origin. CDIAL lacks many Sanskrit words, and most compounds are
-  only tied to one of their parts. Most loans from English have no link.
+  only tied to one of their parts. Most loans from English have no link. 6,721 learned Sanskrit words have got one since, in the
+  etymology sidecar ([review](../../../../../source_checklists/20270102-learned-words-review.md)).
 - A few articles join two words, and the row then has the origin of one of them: *jamā* 391.8 (Turner's verb, and Arabic
   *jamʿ* 'total'), *kaṣā* 214.8 ('astringent', and 'to tighten' from Punjabi), *loṭā* 932.19 and *luṭā* 929.13 ('to plunder' and
   'to roll'), *halkā* 1048.18 (Arabic *ḥalqa* 'troop', and 'hot wave'), *āṭāśe* 106.5 ('twenty-eighth', and '(a child) born in the

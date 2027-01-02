@@ -51,6 +51,7 @@ def test_bashir_khowar_sound_profile():
         "baɫéik": ("baḷéik", "bɑɫɛ́ik"),
         "aáγ": ("ā̌ɣ", "ɑ̌ːɣ"),
         "a̍tešxaná": ("a̍teśxaná", "ɑ̍t̪ɛɕxɑnɑ́"),
+        "nar²": ("nar²", "nɑɾ"),  # the number of a homonym is no sound
     }
     for source, (form, phonemic) in cases.items():
         source = unicodedata.normalize("NFD", source)
@@ -463,7 +464,7 @@ def test_ocr_provenance_is_explicit_on_references():
         "southworth2005m",
         "srinivasa",
         # These are in references.csv from the next rebuild of the tables on.
-    } | ({"grierson1885bihar", "gustafsson1989adiwasi", "jukes1900jatki"} & references.keys())
+    } | ({"grierson1885bihar", "gustafsson1989adiwasi", "jukes1900jatki", "majhi2018santali"} & references.keys())
     assert set(row["OCR"] for row in references.values()) <= {"Yes", "No"}
 
 

@@ -10,7 +10,7 @@
 | Licence | public domain by age; Biddulph died in 1921. The preface of 1971 is not used |
 | Citation key | `biddulph1880`, as for Appendix A; entry keys begin with `biddulph1880:shina:`, `biddulph1880:khowar:` and so on |
 | Installed | `20270101-biddulph-hindukush.csv` (3,944 rows), `append_order` 217 |
-| Origins | `raw_data/biddulph_hindukush_1880/links.tsv`: 3,109 words have an origin, 286 more belong to another word of their list, 549 stay open |
+| Origins | `raw_data/biddulph_hindukush_1880/links.tsv`: 3,149 words have an origin, 288 more belong to another word of their list, 507 stay open |
 | Profiles | `conversion/biddulph-shina.txt`, `biddulph-torwali.txt` and `biddulph-khowar.txt`, new |
 | Tests | `tests/test_biddulph_1880_vocabularies.py` |
 
@@ -31,7 +31,7 @@
 - **Loans between neighbours.** Shina, Burushaski, Khowar and the languages around them share words of which nobody knows who had them
   first. Such links are `uncertain`, and words without any entry wait for a cognate set of their own.
 - **Words that Turner quotes.** 45 words of these lists stand in Turner's dictionary with Biddulph's name. They keep
-  the entry, and the doubt, that he gives them.
+  the entry, and the doubt, that Turner gives them.
 
 ## Effect on the Burushaski list
 

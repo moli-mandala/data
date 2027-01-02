@@ -1,0 +1,32 @@
+file: 20270102-hayward-dardistan.csv
+defaults:
+  # Hayward's kh and gh are kʰ and ɣ in Burushaski and Shina, but x and ɣ in Khowar, Wakhi and Shughni.
+  transcription:
+    - profile: hayward-burushaski
+      languages: [Bur]
+      input: form
+      preserve_hyphens: true
+    - profile: hayward-shina
+      languages: [Sh]
+      input: form
+      preserve_hyphens: true
+    - profile: hayward-khowar
+      languages: [Kho, Wkh, Shgh]
+      input: form
+      preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 224
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/hayward_1871/import_source.py, --install]
+      - [data/other/forms/raw_data/hayward_1871/build_links.py, --install]
+      - [data/other/forms/raw_data/burushaski_links_2026/build_links.py, --install]
+    note: >-
+      Offline; the words stand in raw_data/hayward_1871/words.tsv, and their origins in links.tsv beside it and, for the
+      two Burushaski lists, in raw_data/burushaski_links_2026/.
+sources:
+  hayward1871:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

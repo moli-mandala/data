@@ -20,7 +20,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built
+from compiled import as_built, by_word, home, identifiers, turner_lists_it, with_later_links, without_persian_arabic_loans
 from dialects import load_dialect_aliases, normalize_dialect
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -51,7 +51,7 @@ FIELDS = ["Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", 
 LINKS = ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys")
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", FIELDS)
 BY_KEY = {row["Entry_Key"].removeprefix(f"{KEY}:"): row for row in ROWS}
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_persian_arabic_loans(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = {found["entry"]: found for found in map(json.loads, _handle)}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
@@ -59,8 +59,8 @@ DECIDED = {line["entry"]: line for line in read(PKG / "links.csv")}
 # the ID that a build gives a new row follows from its Entry_Key and its place in the file
 FORM_IDS = {name: mint_id(fingerprint({}, row["Entry_Key"]), f"{STEM}-{place}", set()) for place, (name, row) in enumerate(BY_KEY.items())}
 INSIDE = {FORM_IDS[name]: line for name, line in DECIDED.items() if line["etymon"].startswith("f_")}
-OWN = [line for line in SIDECAR if line["Form_ID"] in INSIDE]
-LATER = [line for line in SIDECAR if line["Form_ID"] not in INSIDE]                  # added to other words afterwards
+OWN = [line for line in SIDECAR if line["Form_ID"] in INSIDE and not turner_lists_it(line)]
+LATER = [line for line in SIDECAR if line["Form_ID"] not in INSIDE or turner_lists_it(line)]                  # added afterwards
 
 
 def tags(name):
@@ -342,7 +342,7 @@ def test_the_etymology_file_names_the_ids_of_a_build():
     assert SIDECAR == OWN + LATER and len(OWN) == len({line["Form_ID"] for line in OWN}) == 2163
     for line in SIDECAR:
         row = BY_KEY[of[line["Form_ID"]]]
-        assert not (row["Parameter_ID"] or row["Borrowed_From_Key"] or row["Variant_Of_Key"]), row["Entry_Key"]
+        assert turner_lists_it(line) or not (row["Parameter_ID"] or row["Borrowed_From_Key"] or row["Variant_Of_Key"]), row["Entry_Key"]
     for line in OWN:
         assert (line["Kind"], line["Rank"], line["Status"]) == ("borrowed", "1", "accepted") and line["Notes"], line
         assert all(re.fullmatch(rf"CDIAL\[\d+[a-z]?\]|{KEY}\[p\. .+\]|{CLAUDE}", source) for source in line["Source"].split(";")), line
@@ -408,10 +408,11 @@ def test_the_importer_keeps_links_that_were_added_later(tmp_path, monkeypatch):
 # ------------------------------------------------------------------ origins added after the import
 
 NAMES = {ident: name for name, ident in FORM_IDS.items()}
-ADDED = {}                    # entry -> its lines in the sidecar, without loans from Steingass's Persian and words of Jambu's own sets (j1 …)
+ADDED = {}                    # entry -> its lines in the sidecar, without loans from Steingass's Persian, words of Jambu's own sets (j1 …) and words that Turner lists
 for _line in LATER:
-    if not (_line["Etymon_ID"].startswith("j") or "steingass1892[" in _line["Source"]):
+    if not (_line["Etymon_ID"].startswith("j") or "steingass1892[" in _line["Source"] or turner_lists_it(_line)):
         ADDED.setdefault(NAMES[_line["Form_ID"]], []).append(_line | {"to": NAMES.get(_line["Etymon_ID"], _line["Etymon_ID"])})
+SANSKRIT = ("macdonell1893[", "monier-williams1899[")                # the dictionaries that say what a learned word comes from
 SINGLE = {name: lines[0] for name, lines in ADDED.items() if lines[0]["Kind"] in ("reflex", "borrowed")}
 
 
@@ -429,11 +430,11 @@ def test_added_origins_say_what_they_rest_on():
                 stated.append(name)
             elif to in BY_KEY:
                 assert source == BY_KEY[to]["Source"], line
-            else:
+            elif source != BY_KEY[name]["Source"] and not source.startswith(SANSKRIT):                     # those two: learned words
                 assert source and (to.startswith("f_") or to in elsewhere or source.startswith((f"CDIAL[{to}]", f"dedr[entry {to[1:]},"))), line
     assert stated == ["p2289:e15"] and ADDED["p2289:e15"][0]["Source"] == BY_KEY["p2289:e15"]["Source"]           # as the book says itself
     assert Counter(lines[0]["Kind"] for lines in ADDED.values()) == {
-        "component": 41516, "derived": 9459, "variant": 4256, "reflex": 2767, "borrowed": 998}
+        "component": 54251, "derived": 17000, "variant": 4256, "reflex": 2771, "borrowed": 14951}
 
 
 def test_added_origins_lead_to_an_old_word():
@@ -445,7 +446,7 @@ def test_added_origins_lead_to_an_old_word():
     assert {section_entry(to) or to for to in outside if not to.startswith("f_")} <= entries
     # words of Hindi, English and Odia that the sources of the last days of 2026 brought along: they get into the tables with this dictionary
     waiting = {"f_4alvj2mwqpqbg", "f_6pugvscw3kets", "f_d7qzb2dkpv6e4", "f_meel4m4iyctis", "f_oam5s4ow33njw", "f_v3owignt4das2", "f_w2akvtbrtnaww",
-               "f_nty7ixe2i3si6"}
+               "f_nty7ixe2i3si6", "f_yxf2sqcy6gogy"} | set(identifiers("20270102-macdonell-sanskrit").values())
     known = {line["Form_ID"] for line in read(ROOT / "data/form-identities.csv") if line["Status"] == "active"}
     assert {to for to in outside if to.startswith("f_")} <= known | waiting
     # an inherited word leads to an entry, or to the three words that are entries themselves or stand in one
@@ -468,12 +469,12 @@ def test_a_note_that_names_another_word_of_the_book_is_true():
         return unicodedata.normalize("NFD", word.replace("ʰ", "h").replace("ŋ", "ṅ").replace("v", "w")).translate({0x308: None, 0x325: 0x329, 0x323: None, 0x307: None})
     origins = {}
     for name, line in DECIDED.items():
-        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["kind"], line["etymon"]))
+        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["kind"], home(line["etymon"])))
     for name, line in SINGLE.items():
-        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["Kind"], line["Etymon_ID"]))
+        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["Kind"], home(line["Etymon_ID"])))
     named = {name: re.search(r"; the same word as ([^',]+?)(?: '|, |$)", line["Notes"]) for name, line in SINGLE.items()}
     false = {name for name, other in named.items() if other and not any(
-        (kind, etymon) == (SINGLE[name]["Kind"], SINGLE[name]["Etymon_ID"]) for word, kind, etymon in origins.get(plain(other[1]), ()) if word != name)}
+        (kind, etymon) == (SINGLE[name]["Kind"], home(SINGLE[name]["Etymon_ID"])) for word, kind, etymon in origins.get(plain(other[1]), ()) if word != name)}
     assert not false and sum(map(bool, named.values())) > 1900
 
 
@@ -678,13 +679,11 @@ def test_every_row_survives_the_build(compiled):
 def test_every_link_survives_the_build(compiled):
     forms, links = compiled
     merged = {line["Addendum_ID"]: line["Main_ID"] for line in read(ROOT / "cldf/merges.csv")}
-    later, inside = {line["Form_ID"] for line in LATER}, {line["Form_ID"]: line["Etymon_ID"] for line in OWN}
+    later, inside = by_word(LATER), {line["Form_ID"]: line["Etymon_ID"] for line in OWN}
     for name, row in BY_KEY.items():
-        if FORM_IDS[name] in later:
-            continue
         kind, parent = next(((kind, row[field]) for kind, field in zip(("reflex", "variant", "borrowed", "derived"), LINKS) if row[field]), ("", ""))
         parent = FORM_IDS[parent.removeprefix(f"{KEY}:")] if parent.startswith(f"{KEY}:") else parent.removeprefix("id:")
         if FORM_IDS[name] in inside:
             kind, parent = "borrowed", inside[FORM_IDS[name]]
-        expected = {(kind, merged.get(parent, parent))} if kind else set()
-        assert links.get(name, set()) == as_built(FORM_IDS[name], expected), name
+        own = as_built(FORM_IDS[name], {(kind, merged.get(parent, parent))} if kind else set())
+        assert links.get(name, set()) == with_later_links(own, later[FORM_IDS[name]]), name

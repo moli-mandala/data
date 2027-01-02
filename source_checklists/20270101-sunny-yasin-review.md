@@ -11,7 +11,7 @@
 | Citation key | `sunny2023burushaski` |
 | Installed | `20270101-sunny-yasin.csv` (683 rows), `append_order` 210 |
 | Left out | 13 of 697 lines: three names, nine sentences, one bare cross-reference. One word is printed twice |
-| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 221 words of Berger's, 25 of Lorimer's, 65 loans |
+| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 221 words of Berger's, 25 of Lorimer's, 80 loans |
 | Profile | `conversion/sunny-yasin.txt`, new |
 | Tests | `tests/test_sunny_yasin_2023.py` |
 
@@ -23,9 +23,9 @@
   linked to their word as forms, 153 as derived, 5 as compounds.
 - **The acute is not stress.** It marks the short, open vowels ([ʌ ɪ ʊ ɔ]), so *bá* ‘millet’ is [bʌ]. It stays as
   printed, and in Berger's words the same sign is the accent: the two cannot be compared letter by letter.
-- **Loans.** Sunny names a source for few words, so most of the 65 links are ours. 52 lead to Khowar words that have
-  the same form and meaning and that Berger's dictionary lacks. 32 of the 65 are accepted, where the foreign word has
-  a known origin elsewhere or Kalasha has it too; 33 are `uncertain`, each with its reason.
+- **Loans.** Sunny names a source for few words, so most of the 80 links are ours. 52 lead to Khowar words that have
+  the same form and meaning and that Berger's dictionary lacks. 45 of the 80 are accepted, where the foreign word has
+  a known origin elsewhere or Kalasha has it too; 35 are `uncertain`, each with its reason.
 - **Opinions of the author.** Sunny takes some Kurdish and Balti words to come from Burushaski. The notes say so, and
   no link is made.
 

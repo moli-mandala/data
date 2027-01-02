@@ -1,0 +1,15 @@
+file: 20270102-majhi-santali.csv
+defaults:
+  # The Form is the Odia spelling letter by letter, with the values of the book's own signs (raw_data/majhi_santali_2018/README.md).
+  transcription:
+    profile: majhi-santali
+    input: form
+    preserve_hyphens: true
+  identity: {legacy_ids: stem, append_order: 231, dedupe_by_entry_key: true}
+  importer:
+    commands: [[data/other/forms/raw_data/majhi_santali_2018/import_source.py, --install]]
+    note: Reads entries.csv and examples.csv beside it; the scan (in.gov.tribals.74230 on archive.org) is not needed.
+sources:
+  majhi2018santali:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: true, etymology_provenance: jambu}

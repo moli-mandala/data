@@ -55,7 +55,8 @@ def test_foreign_words_are_installed_and_used(loans):
     with source.DONORS.open(encoding="utf-8", newline="") as stream:
         donors = list(csv.reader(stream))
     assert donors == source.loans()[1]
-    assert {row[0] for row in donors} == {line["Donor"] for line in loans if line["Donor"].startswith("loan-bur-")}
+    used = [line["Donor"] for line in loans if line["Donor"].startswith("loan-bur-")]
+    assert sorted(row[0] for row in donors) == sorted({*used, *(row[0] for row in source.KEPT)})
     with (ROOT / "cldf/languages.csv").open(encoding="utf-8", newline="") as stream:
         languages = {row["ID"] for row in csv.DictReader(stream)}
     assert {line["Donor_Language"] for line in loans if line["Donor"]} <= languages
@@ -106,7 +107,7 @@ def test_representative_words(words, loans):
     kinds = Counter((line["Dialect"] in {"ThuiYasin", "YasinCenter"}, reading.get(line["Berger"], {}).get("kind"))
                     for line in words if line["Source"] == "20230416-northern" and line["Kind"] == "variant")
     assert {key: count for key, count in kinds.items() if key[1]} == {
-        (True, "yasin"): 294, (True, "entry"): 25, (False, "entry"): 1208}
+        (True, "yasin"): 294, (True, "entry"): 26, (False, "entry"): 1216, (False, "variant"): 7}
     # The others are words that Berger lacks, such as ‘roof’, and lead to Lorimer's Yasin vocabulary or to Yoshioka.
     roof = [line for line in words if line["Source"] == "20230416-northern" and line["Gloss"] == "roof"
             and line["Berger"] == "lorimer1962:šolt"]
@@ -122,11 +123,11 @@ def test_representative_words(words, loans):
 
 
 def test_links_name_the_version_of_claude(links):
-    """The links of new sources and of the second look do, those of the first round from before the rule do not."""
+    """Loans, the links of new sources and those of the second look do, those of the first round from before the rule do not."""
     second = {source.words()[line["Word"]][0] for line in source.read(PACKAGE / "second-look.tsv", delimiter="\t")}
     for stem, own in links.items():
         for line in own:
-            named = stem in source.NEW or line["Form_ID"] in second or (stem not in source.BERGER and line["Kind"] == "borrowed")
+            named = stem in source.NEW or line["Form_ID"] in second or line["Kind"] == "borrowed"
             assert line["Source"].endswith(";" + source.CLAUDE) == named, line
     keys = {line.partition("{")[2].strip().rstrip(",") for line in (ROOT / "cldf/sources.bib").open(encoding="utf-8")
             if line.startswith("@")}

@@ -10,11 +10,11 @@ Three reviewed tables, one line for each word; README.md says how they were made
                 where its source gives none (the survey of 1992).
 ``second-look.tsv``  the same for words of the older sources that had no link until Lorimer's Yasin vocabulary
                 was there to compare.
-``loans.tsv``   loanwords of Berger's, Sunny's, Munshi's, Biddulph's, Lorimer's and Zarubin's books and of the
-                survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), one of
-                Biddulph's own Shina list by its key, a record that came with another source (``loan-munda-…``)
-                or one of its own (``loan-bur-…``), which cites ``Donor_Source`` or else the page of the
-                loanword.  A line without a foreign word says in ``Note`` why.
+``loans.tsv``   loanwords of Berger's, Yoshioka's, Sunny's, Munshi's, Biddulph's, Lorimer's, Zarubin's and Hayward's
+                books and of the survey of 1992, and the foreign words they come from: a word that Jambu has (``f_…``), one
+                that no release has yet by its key (``NEIGHBOURS``), a record that came with another source
+                (``loan-munda-…``) or one of its own (``loan-bur-…``), which cites ``Donor_Source`` or else the
+                page of the loanword.  A line without a foreign word says in ``Note`` why.
 
     python3 data/other/forms/raw_data/burushaski_links_2026/build_links.py [--install]
 
@@ -42,17 +42,35 @@ from source_files import legacy_prefix_files  # noqa: E402
 
 FORMS = ROOT / "data/other/forms"
 BERGER = ("20260726-berger-auto", "20220930-berger")
+YOSHIOKA = "20260726-yoshioka-eastern-burushaski"
 # Sources that no release has yet, so that the registry does not know their words.
 NEW = ("20270101-sunny-yasin", "20270101-munshi-srinagar", "20270101-biddulph-nager", "20270101-lorimer-yasin",
-       "20270101-zarubin-yasin")
-# The Shina list of Biddulph's book, which shares words with the Nager list that Berger lacks.
-SHINA = ("20270101-biddulph-hindukush", "biddulph1880:shina:")
+       "20270101-zarubin-yasin", "20270102-hayward-dardistan")
+# Words of other languages that no release has yet and that loans come from: Platts's Urdu dictionary, McGregor's
+# Hindi and Steingass's Persian one, and the Shina and Khowar lists of Biddulph and Hayward, which share words with
+# their Burushaski lists that Berger lacks.
+NEIGHBOURS = (("20261231-platts-urdu", "H"), ("20261231-platts-urdu-persoarabic", "H"), ("20261231-mcgregor-hindi", "H"),
+              ("20270101-steingass-persian", "Pers"), ("20270101-biddulph-hindukush", "Sh"), ("20270101-biddulph-hindukush", "Kho"),
+              ("20270102-hayward-dardistan", "Sh"))
 # The survey of 1992, whose words have no keys.
 SURVEY = ("20230416-northern", "backstrom1992")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"
+# Records there to which only words of other languages lead.  Burushaski loans led to the Persian ones before Jambu had
+# Steingass's dictionary, and words of Kittel's Kannada dictionary, the Telugu basket makers' vocabulary and Thalho's Balochi
+# and Sindhi list from Gadap do so still.  The Turki word is the source of a Wakhi and a Shughni word of Hayward's.
+KEPT = (
+    ("loan-bur-pers-haivan", "Pers", "haivān", "animal, brute", "steingass1892[p. 436]"),
+    ("loan-bur-pers-kaman", "Pers", "kamān", "bow", "steingass1892[p. 1047]"),
+    ("loan-bur-pers-mihr", "Pers", "mihr", "love, affection", "steingass1892[p. 1353]"),
+    ("loan-bur-pers-pos", "Pers", "pōś", "covering, mantle, garment", "steingass1892[p. 260]"),
+    ("loan-bur-pers-surnay", "Pers", "surnāy", "", "berger-auto[p. 386]"),
+    ("loan-bur-pers-tas", "Pers", "tās", "cup, goblet", "steingass1892[p. 806]"),
+    ("loan-bur-pers-xanjar", "Pers", "xanjar", "dagger", "steingass1892[p. 476]"),
+    ("loan-bur-turkic-milteq", "TurkicUnspec", "milteq", "gun, musket", "shaw1880[p. 182]"),
+)
 SOURCE = "jambu2026burushaski-words"
 # The version of Claude that worked the links out (data/cognate-sets/README.md).  Those of the first round,
-# between the older sources and Berger, were made before versions were named.
+# which lead the words of the older sources to Berger's, were made before versions were named.
 CLAUDE = "claude-opus-5-6"
 
 
@@ -68,12 +86,14 @@ def registry() -> dict[str, dict[str, str]]:
 
 @lru_cache(maxsize=None)
 def rows(stem: str, language: str = "Bur") -> dict[str, tuple[str, str, str, str, str]]:
-    """The words of a source file by key: address, form, meaning, the file, the page."""
+    """The words that a source file has of a language, by key: address, form, meaning, the file, the page."""
     known = {line["Source_Key"]: line["Form_ID"] for line in registry().values() if line["Language_ID"] == language}
     prefix = {Path(file).stem: prefix for prefix, file in legacy_prefix_files().items()}.get(stem, stem)
     result = {}
     with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
         for number, row in enumerate(csv.reader(stream)):
+            if row[0] != language:
+                continue
             # A word that no release has yet: the address that the build will give the row.
             address = known.get(row[10]) or mint_id(fingerprint({}, row[10]), f"{prefix}-{number}", set())
             result[row[10]] = (address, row[2], row[3], stem, row[7])
@@ -94,6 +114,12 @@ def records() -> dict[str, tuple[str, str, str]]:
             with path.open(encoding="utf-8", newline="") as stream:
                 result |= {row[0]: (row[1], row[2], row[3]) for row in csv.reader(stream)}
     return result
+
+
+@lru_cache(maxsize=1)
+def neighbours() -> dict[str, tuple[str, str, str, str]]:
+    """The words of NEIGHBOURS by key: address, language, form, meaning."""
+    return {key: (word[0], language, *word[1:3]) for stem, language in NEIGHBOURS for key, word in rows(stem, language).items()}
 
 
 @lru_cache(maxsize=1)
@@ -158,13 +184,13 @@ def links() -> dict[str, list[dict]]:
 def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
     """The links of loans.tsv, by source file, and the records of the foreign words that Jambu lacks."""
     result, donors, seen = {}, {}, set()
-    borrowers = {key: word for stem in (*BERGER, *NEW) for key, word in rows(stem).items()}
+    borrowers = {key: word for stem in (*BERGER, YOSHIOKA, *NEW) for key, word in rows(stem).items()}
     borrowers |= {line["Form_ID"]: (line["Form_ID"], line["Original"], line["Gloss"], SURVEY[0], "")
                   for line in registry().values() if line["Language_ID"] == "Bur" and line["Source"] == SURVEY[1]}
-    shina = {key: word for key, word in rows(SHINA[0], "Sh").items() if key.startswith(SHINA[1])}
     for line in read(HERE / "loans.tsv", delimiter="\t"):
         check("loans.tsv", line, seen)
         address, _, _, stem, page = borrowers[line["Word"]]
+        page = page.split(";")[0]  # Yoshioka's words also cite the books that Yoshioka compares
         donor = line["Donor"]
         record = (line["Donor_Language"], line["Donor_Form"], line["Donor_Gloss"])
         if not donor:
@@ -176,16 +202,28 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
                 raise ValueError(f"loans.tsv: two records are called {donor}")
         else:
             found = registry().get(donor)
-            known = (("Sh", *shina[donor][1:3]) if donor in shina
+            known = (neighbours()[donor][1:] if donor in neighbours()
                      else (found["Language_ID"], found["Original"], found["Gloss"]) if found else records()[donor])
             if record != known:
                 raise ValueError(f"loans.tsv: {donor} is {known}")
-            donor = shina[donor][0] if donor in shina else donor
+            donor = neighbours()[donor][0] if donor in neighbours() else donor
         if line["Status"] == "uncertain" and not line["Note"]:
             raise ValueError(f"loans.tsv: {line['Word']}: a doubt needs its reason")
-        result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line,
-                                                         credit(page, named=stem not in BERGER)))
-    return result, sorted(donors.values())
+        result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line, credit(page, named=True)))
+    return result, sorted([*donors.values(), *map(list, KEPT)])
+
+
+def in_place(before: list[dict], lines: list[dict]) -> list[dict]:
+    """The lines in the order of the file as it is; a word that it lacks follows the one before it in ``lines``."""
+    places: dict[tuple[str, ...], int] = {}
+    for number, line in enumerate(before):
+        places.setdefault(tuple(line.values()), number)
+        places.setdefault((line["Form_ID"],), number)
+    placed, last = [], -1
+    for line in lines:
+        last = places.get(tuple(line.values()), places.get((line["Form_ID"],), last))
+        placed.append((last, line))
+    return [line for _, line in sorted(placed, key=lambda pair: pair[0])]
 
 
 def main() -> None:
@@ -198,10 +236,12 @@ def main() -> None:
         print(stem, dict(Counter(line["Kind"] for line in own)))
         if install:
             path = FORMS / f"etymologies/{stem}.csv"
-            others = [line for line in read_assignments([path]) if not line["Source"].startswith(SOURCE)]
+            before = read_assignments([path])
+            others = [line for line in before if not line["Source"].startswith(SOURCE)]
             if twice := {line["Form_ID"] for line in own} & {line["Form_ID"] for line in others}:
                 raise ValueError(f"{path.name} already links {sorted(twice)}")
-            write_file(path, [*others, *own])
+            if Counter(tuple(line.values()) for line in before) != Counter(tuple(line.values()) for line in [*others, *own]):
+                write_file(path, in_place(before, [*others, *own]))  # a file that only other lines have moved in stays as it is
     print(len(donors), "records of foreign words")
     if install:
         with DONORS.open("w", encoding="utf-8", newline="") as stream:
