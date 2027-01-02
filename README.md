@@ -458,6 +458,21 @@ four helpers for this:
 
 Many entries have several numbered headwords, and the paragraphs of their words begin with the same numbers. A group
 behind a dash in such a paragraph hangs on the numbered headword too, unless its own heading names another stem.
+Each numbered headword is an entry of its own in the tables, such as 7705-2. Four tables in `data/cdial/` say what the
+build cannot tell by itself:
+
+- `headings.csv`: forms that Turner names only above their words or in his Addenda ("2. \**likhyatē* 'is written': H.
+  *likhnā*") and those that he names without a number ("replaced in MIA. by \**nikka-*"), and where the words below
+  such a heading belong.
+- `section-headwords.csv`: the old form of a group with a suffix ("ext. *-kk-*") where the suffix does not simply join
+  the headword.
+- `section-addresses.csv`: every address that was ever given out, with its form. The build gives a new form the next
+  free number of its entry. The address of a form that has gone leads to the entry that has its words, and links to
+  it follow. After a form is respelled, respell it here too, or it gets a new address (accents and the star do not count).
+- `section-choices.csv`: the exceptions to the rule of `turner_sections.py`. Most dictionaries are linked to the number
+  of the whole entry. Where Turner prints the same word of the same language under one of its numbered headwords, the
+  build moves the word there: Hindi *būṭā* of every dictionary stands under 9297-2 \**būṭṭa* as in Turner. A loan from
+  Sanskrit stays with the Sanskrit word.
 
 Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
