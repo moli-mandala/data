@@ -70,10 +70,10 @@ have an *n* with a bar below for the one with a dot; both are typed *ṇ*.
 The links to Berger's dictionary and the loans are in `../burushaski_links_2026/words.tsv` and `loans.tsv`, and the
 relations within the list under `Kind` and `Of` in `words.tsv`. 29 links to Berger's words are uncertain and say why.
 
-Biddulph's own Shina list (pp. xlix–lxiii) shares several words with this one that Berger lacks (*muchâr* ‘proud’). Where
-Jambu has no such Shina word, the one of that list is given as the source. Those links are uncertain, because either
+Biddulph's own Shina list (pp. xlix–lxiii) shares several words with this one that Berger lacks (*muchâr* ‘proud’). They lead
+there where no other Shina source has the word. Those links are uncertain, because either
 language may have the word from the other. Eight of the 14 words without a link are Urdu and wait for Platts's
 dictionary (*shimâl* ‘north’).
 
-The book has nine more vocabularies, of Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. They
-are not in yet.
+The nine other vocabularies of the book, of Shina, Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha,
+are in [`../biddulph_hindukush_1880/`](../biddulph_hindukush_1880/README.md).
