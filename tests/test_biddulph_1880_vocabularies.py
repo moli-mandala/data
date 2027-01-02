@@ -117,7 +117,10 @@ def test_sidecar_holds_the_table_of_links():
     own = links.assignments()
     words = {line["Form_ID"] for line in own}
     assert comparable(line for line in sidecar if line["Form_ID"] in words) == comparable(own)
-    assert all(line["Source"].endswith(source.CLAUDE) for line in own)
+    # Turner names Biddulph as the source of 45 of the words, so their entry is Turner's own statement.
+    turner = [line for line in own if not line["Source"].endswith(source.CLAUDE)]
+    assert len({line["Form_ID"] for line in turner}) == 45
+    assert all(line["Source"] == f"CDIAL[{line['Etymon_ID']}]" for line in turner)
 
 
 def test_origins(table):
