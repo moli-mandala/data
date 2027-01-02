@@ -2141,13 +2141,13 @@
         "conversion/chattisgarhi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 2733,
+      "row_count": 2735,
       "row_widths": {
-        "8": 2733
+        "8": 2735
       },
       "source_grammar_evidence_rows": 24,
       "source_key_counts": {
-        "chattisgarhi": 2733
+        "chattisgarhi": 2735
       },
       "source_keys": [
         "chattisgarhi"
@@ -2495,13 +2495,13 @@
         "conversion/chattisgarhi.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 5759,
+      "row_count": 5755,
       "row_widths": {
-        "8": 5759
+        "8": 5755
       },
       "source_grammar_evidence_rows": 79,
       "source_key_counts": {
-        "bundeli": 5759
+        "bundeli": 5755
       },
       "source_keys": [
         "bundeli"
@@ -2791,7 +2791,7 @@
         "dar"
       ],
       "profiles": [
-        "conversion/house.txt"
+        "conversion/lehr-pashai.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 562,
@@ -2939,13 +2939,13 @@
         "conversion/cdial.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 5778,
+      "row_count": 5716,
       "row_widths": {
-        "8": 5778
+        "15": 5716
       },
-      "source_grammar_evidence_rows": 0,
+      "source_grammar_evidence_rows": 145,
       "source_key_counts": {
-        "shackle-auto": 5778
+        "shackle-auto": 5716
       },
       "source_keys": [
         "shackle-auto"
@@ -3022,7 +3022,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 14655,
       "compiled_rows": 15018,
-      "entry_key_count": 15172,
+      "entry_key_count": 15005,
       "id": "20260725-bashir-khowar",
       "importers": [
         "data/other/forms/raw_data/khowar.py"
@@ -3084,17 +3084,18 @@
         "Wkh"
       ],
       "profiles": [
+        "conversion/khowar-donors.txt",
         "conversion/khowar.txt",
         "data/other/forms/20260725-bashir-khowar.yaml"
       ],
       "replacement_character_count": 0,
-      "row_count": 15172,
+      "row_count": 15005,
       "row_widths": {
-        "15": 15172
+        "15": 15005
       },
-      "source_grammar_evidence_rows": 14810,
+      "source_grammar_evidence_rows": 14643,
       "source_key_counts": {
-        "bashir2023": 15172
+        "bashir2023": 15005
       },
       "source_keys": [
         "bashir2023"
@@ -3162,7 +3163,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 318,
       "compiled_rows": 6089,
-      "entry_key_count": 6102,
+      "entry_key_count": 6050,
       "id": "20260725-kalasha-trail-cooper",
       "importers": [
         "data/other/forms/raw_data/kalasha.py"
@@ -3188,13 +3189,13 @@
         "data/other/forms/20260725-kalasha-trail-cooper.yaml"
       ],
       "replacement_character_count": 0,
-      "row_count": 6102,
+      "row_count": 6050,
       "row_widths": {
-        "15": 6102
+        "15": 6050
       },
-      "source_grammar_evidence_rows": 320,
+      "source_grammar_evidence_rows": 315,
       "source_key_counts": {
-        "trail-cooper1999": 6102
+        "trail-cooper1999": 6050
       },
       "source_keys": [
         "trail-cooper1999"
@@ -3345,15 +3346,15 @@
         "conversion/ssnp.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 12779,
+      "row_count": 12831,
       "row_widths": {
-        "8": 12779
+        "8": 12831
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
-        "decker1992": 3752,
-        "rensch-decker-hallberg1992": 3871,
-        "rensch-hallberg-oleary1992": 5156
+        "decker1992": 3780,
+        "rensch-decker-hallberg1992": 3893,
+        "rensch-hallberg-oleary1992": 5158
       },
       "source_keys": [
         "decker1992",
@@ -4946,7 +4947,7 @@
       "row_widths": {
         "11": 665
       },
-      "source_grammar_evidence_rows": 165,
+      "source_grammar_evidence_rows": 171,
       "source_key_counts": {
         "swenson2025naaba": 665
       },
@@ -6799,7 +6800,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 0,
       "compiled_rows": 4444,
-      "entry_key_count": 4444,
+      "entry_key_count": 5157,
       "id": "20260826-sil-garobd",
       "importers": [
         "data/other/forms/20260826-sil-garobd.csv"
@@ -6817,13 +6818,13 @@
         "conversion/sil-bangladesh.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 4444,
+      "row_count": 5157,
       "row_widths": {
-        "15": 4444
+        "15": 5157
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
-        "kim-kim-sangma2012garo": 4444
+        "kim-kim-sangma2012garo": 5157
       },
       "source_keys": [
         "kim-kim-sangma2012garo"
@@ -6831,7 +6832,7 @@
       "tests": [
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 4444,
+      "unique_entry_key_count": 5157,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -6890,6 +6891,7 @@
       "audits": [
         "data/other/forms/raw_data/20260826-sil-koch-audit.csv",
         "data/other/forms/raw_data/20260826-sil-kochbd-audit.csv",
+        "data/other/forms/raw_data/20260826-sil-kochbd-unreleased-audit.csv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
@@ -6898,7 +6900,8 @@
       "entry_key_count": 2281,
       "id": "20260826-sil-koch",
       "importers": [
-        "data/other/forms/raw_data/sil_koch_2011.py"
+        "data/other/forms/raw_data/sil_koch_2011.py",
+        "data/other/forms/raw_data/sil_kochbd_unreleased.py"
       ],
       "installed_file": "data/other/forms/20260826-sil-koch.csv",
       "languages": [
@@ -6944,16 +6947,18 @@
         "data/other/forms/raw_data/sil_kochbd_2011_manual/staging_audit.tsv",
         "data/other/forms/raw_data/sil_kochbd_2011_manual/exclusion_policy.json",
         "data/other/forms/raw_data/sil_kochbd_2011_manual/shared_integration_manifest.json",
+        "data/other/forms/raw_data/20260826-sil-kochbd-unreleased-audit.csv",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 0,
       "compiled_rows": 1017,
-      "entry_key_count": 1017,
+      "entry_key_count": 1153,
       "id": "20260826-sil-kochbd",
       "importers": [
         "data/other/forms/raw_data/sil_kochbd_2011_manual/build_manual.py",
-        "data/other/forms/raw_data/sil_kochbd_2011_manual/build_post_freeze_package.py"
+        "data/other/forms/raw_data/sil_kochbd_2011_manual/build_post_freeze_package.py",
+        "data/other/forms/raw_data/sil_kochbd_unreleased.py"
       ],
       "installed_file": "data/other/forms/20260826-sil-kochbd.csv",
       "languages": [
@@ -6963,13 +6968,13 @@
         "conversion/sil-bangladesh.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 1017,
+      "row_count": 1153,
       "row_widths": {
-        "15": 1017
+        "15": 1153
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
-        "kim-ahmad-kim-sangma2011kochbd": 1017
+        "kim-ahmad-kim-sangma2011kochbd": 1153
       },
       "source_keys": [
         "kim-ahmad-kim-sangma2011kochbd"
@@ -6980,7 +6985,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 1017,
+      "unique_entry_key_count": 1153,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -7109,7 +7114,7 @@
       ],
       "profiles": [
         "conversion/sil-bangladesh-bengali.txt",
-        "data/other/forms/20260826-sil-tripura.yaml"
+        "conversion/sil-bangladesh.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 8997,
@@ -9572,7 +9577,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 5995,
       "compiled_rows": 5995,
-      "entry_key_count": 5995,
+      "entry_key_count": 5988,
       "id": "20260911-census-tamil-nadu",
       "importers": [
         "data/other/forms/raw_data/census_nepal.py"
@@ -9596,13 +9601,13 @@
         "conversion/census-ipa.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 5995,
+      "row_count": 5988,
       "row_widths": {
-        "15": 5995
+        "15": 5988
       },
-      "source_grammar_evidence_rows": 5995,
+      "source_grammar_evidence_rows": 5988,
       "source_key_counts": {
-        "census2023tamilnadu": 5995
+        "census2023tamilnadu": 5988
       },
       "source_keys": [
         "census2023tamilnadu"
@@ -9612,7 +9617,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 5995,
+      "unique_entry_key_count": 5988,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -9680,7 +9685,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 5931,
       "compiled_rows": 5931,
-      "entry_key_count": 5931,
+      "entry_key_count": 5905,
       "id": "20260911-census-uttar-pradesh",
       "importers": [
         "data/other/forms/raw_data/census_nepal.py"
@@ -9696,13 +9701,13 @@
         "conversion/census-ipa.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 5931,
+      "row_count": 5905,
       "row_widths": {
-        "15": 5931
+        "15": 5905
       },
-      "source_grammar_evidence_rows": 5931,
+      "source_grammar_evidence_rows": 5905,
       "source_key_counts": {
-        "census2023uttarpradesh": 5931
+        "census2023uttarpradesh": 5905
       },
       "source_keys": [
         "census2023uttarpradesh"
@@ -9712,7 +9717,7 @@
         "tests/test_sound_profiles.py",
         "tests/test_dialects.py"
       ],
-      "unique_entry_key_count": 5931,
+      "unique_entry_key_count": 5905,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -11669,7 +11674,7 @@
         "Ravula"
       ],
       "profiles": [
-        "data/other/forms/20260921-das-yerava.yaml"
+        "conversion/das-yerava-1987.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 90,
@@ -16588,7 +16593,7 @@
         "mu"
       ],
       "profiles": [
-        "data/other/forms/20260927-behera-whole-additions.yaml"
+        "conversion/sil-korwa-additions.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 2405,
@@ -17256,7 +17261,7 @@
         "Ravula"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-adiya.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 171,
@@ -17301,7 +17306,7 @@
         "Malayalam"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-aranadan.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 102,
@@ -17345,7 +17350,7 @@
         "BettaKurumba"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-betta-kurumba.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 206,
@@ -17393,7 +17398,7 @@
         "Cholanaickan"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-cholanaickan.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 104,
@@ -17436,7 +17441,7 @@
         "Irula"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-irula.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 256,
@@ -17482,7 +17487,7 @@
         "Tamil"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-kakkala.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 202,
@@ -17527,7 +17532,7 @@
         "Kanikkaran"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-kani.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 36,
@@ -17571,7 +17576,7 @@
         "Malayalam"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-kurichiya.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 118,
@@ -17613,7 +17618,7 @@
         "Malamuthan"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-malamuthan.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 67,
@@ -17655,7 +17660,7 @@
         "Malaveda"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-malaveda.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 223,
@@ -17699,7 +17704,7 @@
         "Mannan"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-mannan.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 154,
@@ -17744,7 +17749,7 @@
         "Muduga"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-muduga.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 204,
@@ -17792,7 +17797,7 @@
         "Mullu Kurumba"
       ],
       "profiles": [
-        "data/other/forms/20260927-nair-mullu-kurumba.yaml"
+        "conversion/nair-kerala.txt"
       ],
       "replacement_character_count": 0,
       "row_count": 135,
