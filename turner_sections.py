@@ -6,7 +6,8 @@ would hang on *būṭa while Turner's own Hindi būṭā stands under *būṭṭ
 of the same language in one section and not under the main number, every such word goes to that section.
 
 The rule reads the finished links, so it follows Turner's words wherever unify_cldf.py files them, also
-in a section that infer_extensions.py has found. A link that names a section stays as it is.
+in a section that infer_extensions.py has found. A link that names a section stays as it is, and so does
+an origin that Jambu gives the word itself (data/cognate-sets).
 
 data/cdial/section-choices.csv has the words for which that would be wrong, because another word is
 spelled the same way, and those that Turner prints in two sections. Section is the place of the word, or
@@ -69,13 +70,15 @@ def places(forms, edges):
     return turner, {word: key for word, key in linked.items() if (word, key[0]) not in named}
 
 
-def moves(forms, edges, choices):
-    """Return ``{form ID: section}`` for the words that go to a section, and those that could go to two."""
+def moves(forms, edges, choices, own=frozenset()):
+    """Return ``{form ID: section}`` for the words that go to a section, and those that could go to two.
+
+    ``own`` are the words whose origin Jambu gives itself."""
     turner, linked = places(forms, edges)
     settled, open_words = {}, {}
     for word, key in linked.items():
         sections = turner.get(key, {key[0]})
-        if key[0] in sections:
+        if key[0] in sections or word in own:
             continue
         section = choices.get(key) if key in choices else min(sections) if len(sections) == 1 else None
         if section is None:
@@ -85,13 +88,13 @@ def moves(forms, edges, choices):
     return settled, open_words
 
 
-def apply_to_build(forms, edges_path, root=ROOT):
+def apply_to_build(forms, edges_path, own=frozenset(), root=ROOT):
     """Pipeline hook after the curated links: rewrite the table of links, and return what ``moves`` found."""
     def read():
         with edges_path.open(encoding="utf-8", newline="") as stream:
             yield from csv.DictReader(stream)
 
-    settled, open_words = moves(forms, read(), read_choices(root))
+    settled, open_words = moves(forms, read(), read_choices(root), own)
     if settled:
         known = {row["ID"] for row in forms}
         if missing := set(settled.values()) - known:

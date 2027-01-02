@@ -925,7 +925,9 @@ def main() -> None:
     loans = dravidian_loans.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
 
     import turner_sections
-    filed, undecided = turner_sections.apply_to_build(forms, args.forms.parent / "edges.csv")
+    filed, undecided = turner_sections.apply_to_build(
+        forms, args.forms.parent / "edges.csv", overlay.with_own_origin(assignments)
+    )
 
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
