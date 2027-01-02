@@ -34,15 +34,15 @@ entry of their own.
 
 | links | rows |
 |---|---:|
-| under an entry of DEDR | 6,875 |
+| under an entry of DEDR | 6,887 |
 | under a loan set of DBIA or of DEDR's appendix | 316 |
-| borrowed from a headword of CDIAL | 10,242 |
+| borrowed from a headword of CDIAL | 10,339 |
 | borrowed from a word that CDIAL lacks | 196 |
-| borrowed from a word of another dictionary | 1,294 |
+| borrowed from a word of another dictionary | 2,769 |
 | under a set of Jambu's own, or borrowed from one | 4 |
-| other spelling or form of another row | 16,710 |
-| formed from other rows | 49,866 |
-| none | 4,722 |
+| other spelling or form of another row | 16,716 |
+| formed from other rows | 49,904 |
+| none | 3,094 |
 
 ## Decisions to review
 
@@ -53,29 +53,32 @@ entry of their own.
   before his opinion: `jōḷa` 'millet' stands under DEDR 2896 although he calls it a Tadbhava of *yavanāla*. His opinion stays in
   `Etymology`, and such words have no `loanword`.
 - **One link in each row.** A word's own origin goes first. Otherwise it hangs on the word that it is a spelling or form of, or
-  on the words that it is made from. So 85% of the native entries reach an older word, and 89% of the others.
+  on the words that it is made from. So 86% of the native entries reach an older word, and 96% of the others.
 - **Learned compounds hang on their parts.** Kittel divides some 20,000 learned words at a hyphen (`kāla-kṣēpa` 'spending the
   time'), and 4,900 more are formed from another entry by an ending or a stronger vowel (`durjanate` 'wickedness' from
   `durjana` 'a bad man'). Most were made in Sanskrit and borrowed ready-made. The link says from which words of the book they are
   made, and not in which language that was done; `loanword` stays. Many parts are spelled like several entries. Which one is
   meant was decided by the meaning and stands in `parts.tsv` and `formed.tsv`.
+- **Learned words that Turner lacks** hang on their row of Macdonell's Sanskrit dictionary (1893), which is in Jambu since 2027:
+  1,450 loans, such as `adhvara` 'a sacrifice'. Of several words with one spelling it is the one that has the meaning.
 - **Source words that other dictionaries name.** 634 loans that Turner does not explain hang on a source word that Jambu has from
   KEED (496), the Dictionary of Bhakti (73), Sen's Bengali dictionary (62) or a word list (3): `cādara` 'sheet' on Persian
   *chādar*. Most are Persian and Arabic.
-- **Marathi words.** Some 2,650 loans have a Marathi word beside them in Kittel, mostly as Molesworth has it. 529 loans for
+- **Marathi words.** Some 2,650 loans have a Marathi word beside them in Kittel, mostly as Molesworth has it. 537 loans for
   which neither Turner nor the sources above have a word hang on the row of Molesworth's dictionary in Jambu: `jājama` 'a
-  floor-cloth' on *j̈āj̈am*. In 72 of them Kittel names no Marathi word, and the link rests on form and meaning alone.
-- **Hindustani words.** 111 loans hang on the row of Platts's Urdu dictionary in Jambu in the same way: `kirāya` 'hire' on *kirāya*.
-  In 21 of them Kittel names no Hindustani word.
-- **Words of five other dictionaries.** 13 loans hang on Steingass's Persian (4), McGregor's Hindi (4), Sheth's Prakrit (2) or
-  Gwynn's Telugu dictionary (1) or on Sircar's glossary of inscriptions (2), because none of the works above has the word:
+  floor-cloth' on *j̈āj̈am*. In 77 of them Kittel names no Marathi word, and the link rests on form and meaning alone.
+- **Hindustani words.** 115 loans hang on the row of Platts's Urdu dictionary in Jambu in the same way: `kirāya` 'hire' on *kirāya*.
+  In 23 of them Kittel names no Hindustani word.
+- **Words of six other dictionaries.** 24 loans hang on Steingass's Persian (9), McGregor's Hindi (7), Sheth's Prakrit (2),
+  Tulpule and Feldhaus's Old Marathi (2) or Gwynn's Telugu dictionary (1) or on Sircar's glossary of inscriptions (3), because
+  none of the works above has the word:
   `ēraṇiga` 'goldsmith' on Prakrit *hēraṇṇia*.
 - **Jambu's own sets.** Words that none of these works has, but that several languages share, get a set in `data/cognate-sets/`.
   12 words of Kittel have their origin in its first file, such as `rāhuṭi` 'a small tent', and four hang on such a set in
   `links.tsv`. Three more words of that file have their origin here and will leave it: `pacārisu` 'to reproach' and `jaṇṭisu` 'to
   join' follow their base words, and `jañjaḍa` 'trouble' belongs to Turner's entry 5085.
 - **"=" does not always mean the same word.** Between learned Sanskrit words it often only joins synonyms. Two words that it
-  joins are taken as one if their sounds agree; 554 pairs were decided by hand.
+  joins are taken as one if their sounds agree; 560 pairs were decided by hand.
 - **Loans go to Turner's headword,** whichever language passed them on, as in data PR 49. Verbs in `-isu` go to the Sanskrit
   verb where he has it. Agent nouns, abstract nouns, participles, gerundives and derivatives with vr̥ddhi are not linked to the
   simpler word that he has instead, but hang on that word in Kittel.
@@ -152,6 +155,9 @@ were there already from KEED.
   that differ in a letter or two. 92 errors came out that all samples had passed. Some give another real word, such as "a kind of
   anger" for an auger. Of 30 that were looked up in the print, 26 are misprints of the edition of 1968 itself.
 - 394 rows changed in the fourth round and two are gone; all of these were read.
+- In the fifth round all words that were still open were read once more, and looked up where a source seemed possible. 1,440 loans
+  hang on words of Macdonell's Sanskrit dictionary now, and 188 other words have an origin. 1,708 rows changed in this round; the
+  268 without Macdonell were all read, and his links were read in lists with the meanings of both books side by side.
 - The English words of every entry were compared with those of its rows, and so were all 16,523 numbered meanings. Some 60 short
   entries got the full meaning that stands elsewhere in the book, and some 330 rows a small lost part, such as "R. Br." or "(one)".
 - Some 1,900 words whose meaning differs from the first meaning of the word that they hang on were read. About 110 hung on the
@@ -214,25 +220,38 @@ tables compared row by row.
   124,920 links in the source file 124,408 arrive as they stand, 304 as loans through their set of DBIA or of DEDR's appendix, and
   208 under the newer address of their word. So do all 23,721 names in `Link_Source`. No word, link, address or concept of another
   source changes.
+- **The fifth round** went through all ten steps too, on main at `6b4120dc` with Macdonell's dictionary (data PR 163).
+  Compared with the same build without this round 1,695 rows change, all of them this source's. `edges.csv` has 1,650 links
+  that are new and lacks 17 old ones. Of the 126,553 links in the source file 126,041 arrive as they stand, 304 as loans
+  through their set of DBIA or of DEDR's appendix, and 208 under the newer address of their word. So do all 25,343 names in
+  `Link_Source`. No word, link or address of another source changes. Seven words of other sources get another concept,
+  because the English word is ambiguous and is decided by related words: Hindi `ni-`, `ni` and `nī` go from BACK to BACK
+  (DIRECTION), which is right; Tamil `taṭi` from BOW to GREET, which is not; Sindhi `kamu` from one INTEREST to the other,
+  and Marathi `udgam` and Parachi `rhaɣam` 'spring' from SPRINGTIME to JUMP.
 
 The first version passed the whole test suite: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
-`8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a book
-that the repository does not have. On the tables of the last trial build 5,699 tests pass and two fail. One of these wants the
-alignments of Indo-Aryan words, which `derive.py` makes and the trial left out. The other wants a new copy of this source's
-checklist, because its documents had changed after the build; the copy is made. `make check-sources` passes, and
-`profile_policy.py check` reports no violation. With the links of 2027-01-02, the tests of this source and those on links, sets,
-checklists and tables pass on the committed tables. On the tables of the trial build two of these fail, neither through this source:
-the note of a Prakrit word in Jambu's own sets names an older spelling, which data PR 140 corrects, and the trial did not run
-`make_refs.py`. The fourth round was tested with the whole suite on rebuilt tables, with main at `75aef947`: 7,453 tests
-pass, 30 are skipped and five fail. The same five fail on tables that were rebuilt from main without this round. They are
-about 88 checklists that a build makes stale, the counts of Burushaski and of Kalasha links, one cell of the alternates with
-a slash, and the size of `cldf/edges.csv`, which data PR 154 stores in pieces.
+`8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a
+book that the repository does not have. On the tables of the last trial build 5,699 tests pass and two fail. One of these
+wants the alignments of Indo-Aryan words, which `derive.py` makes and the trial left out. The other wants a new copy of this
+source's checklist, because its documents had changed after the build; the copy is made. `make check-sources` passes, and
+`profile_policy.py check` reports no violation. With the links of 2027-01-02, the tests of this source and those on links,
+sets, checklists and tables pass on the committed tables. On the tables of the trial build two of these fail, neither through
+this source: the note of a Prakrit word in Jambu's own sets names an older spelling, which data PR 140 corrects, and the
+trial did not run `make_refs.py`. The fourth round was tested with the whole suite on rebuilt tables, with main at
+`75aef947`: 7,453 tests pass, 30 are skipped and five fail. The same five fail on tables that were rebuilt from main without
+this round. They are about 88 checklists that a build makes stale, the counts of Burushaski and of Kalasha links, one cell of
+the alternates with a slash, and the size of `cldf/edges.csv`, which data PR 154 stores in pieces. The fifth round was tested
+with the whole suite on rebuilt tables too, with main at `6b4120dc` and Macdonell's dictionary: 7,689 tests pass, 30 are
+skipped and five fail. Four of them fail in the same way on tables that were built without this round: words of other sources
+have changed on main since the last rebuild (Burushaski, Kalasha and Biddulph's Kati), and every build makes the checklists
+of its own documents stale. The fifth asks whether Git has the pieces of the new tables, and passes as soon as they are
+added.
 
 ## Not done here
 
 - The compiled tables in `cldf/` are left to the next rebuild. Since data PR 113 they hold this source without the links of
   2027-01-01 and 2027-01-02.
 - The browser database was not refreshed (gate 13); that belongs to the rebuild too.
-- Some 110 loans beside which Kittel puts a word of Marathi, Hindustani or another living language lead to no other word,
-  because none was found for them in Turner or the dictionaries that Jambu has. The same holds for some 2,800 other
-  loans, mostly simple Sanskrit words that Turner does not list, and for 1,809 native words that DEDR does not have.
+- Some 80 loans beside which Kittel puts a word of Marathi, Hindustani or another living language lead to no other word,
+  because none was found for them in Turner or the dictionaries that Jambu has. The same holds for some 1,300 other
+  loans, mostly Sanskrit words that neither Turner nor Macdonell lists, and for 1,747 native words that DEDR does not have.

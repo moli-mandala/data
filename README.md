@@ -2755,12 +2755,12 @@ page images. About 2,700 repairs are listed in the package. The quotations from 
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,875 words stand under an entry of DEDR and 316 under a loan
-set of DBIA or DEDR's appendix. 11,735 are linked as loans: 10,242 to a headword of CDIAL, and 1,493 to a source word that CDIAL
-lacks, mostly a Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
+and Turner, so the links to their dictionaries are Jambu's own. 6,887 words stand under an entry of DEDR and 316 under a loan
+set of DBIA or DEDR's appendix. 13,307 are linked as loans: 10,339 to a headword of CDIAL, and 2,968 to a source word that CDIAL
+lacks, mostly a learned Sanskrit, Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
 came through Marathi or Hindustani goes to the source of that word if Jambu has it. Compounds are linked to their members, learned
-words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 89%
-of the others reach an older word in this way, and 4,722 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
+words to the words that they are made of, and other spellings to the word that has the origin. 86% of the native entries and 96%
+of the others reach an older word in this way, and 3,094 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
 Dharwar. The 28 source words that Jambu did not have are entries in `data/other/params/20270101-kannada-loan-donors.csv`.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
