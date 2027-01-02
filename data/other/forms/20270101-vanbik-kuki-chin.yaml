@@ -1,0 +1,25 @@
+file: 20270101-vanbik-kuki-chin.csv
+defaults:
+  identity:
+    legacy_ids: stem
+    append_order: 905
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/vanbik_2009/build.py, --install]
+    note: Writes the source from the tables in data/other/forms/raw_data/vanbik_2009/. Its read_book.py makes those tables from the PDF of the book, which is not in the repository.
+sources:
+  vanbik2009kukichin:
+    transcription:
+      - {convert: false, languages: [PKC, PCC, PNC, PPC, PSPC]}
+      - {profile: vanbik-lai, languages: [HakhaChin, FalamChin, ThadoChin], preserve_hyphens: true}
+      - {profile: vanbik-mizo, languages: [Mizo, PaiteChin], preserve_hyphens: true}
+      - {profile: vanbik-tedim, languages: [TedimChin], preserve_hyphens: true}
+      - {profile: vanbik-mara, languages: [MaraChin], preserve_hyphens: true}
+      - {profile: vanbik-sizang, languages: [SizangChin], preserve_hyphens: true}
+      - {profile: vanbik-mindat-cho, languages: [MindatCho], preserve_hyphens: true}
+      - {profile: vanbik-asho, languages: [AshoChin], preserve_hyphens: true}
+      - {profile: vanbik-khumi, languages: [KhumiChin], preserve_hyphens: true}
+      - {profile: vanbik-ipa, languages: [DaaiChin, KaangChin, MatuChin, Pangkhua], preserve_hyphens: true}
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: source}

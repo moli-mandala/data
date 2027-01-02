@@ -1287,6 +1287,22 @@ CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
+    "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
+                  "data/other/forms/raw_data/vanbik_2009/read_book.py"],
+    "audits": ["data/other/forms/raw_data/vanbik_2009/sets.csv",
+               "data/other/forms/raw_data/vanbik_2009/proto-forms.csv",
+               "data/other/forms/raw_data/vanbik_2009/words.csv",
+               "data/other/forms/raw_data/vanbik_2009/tones.csv",
+               "data/other/forms/raw_data/vanbik_2009/corrections.csv",
+               "data/other/forms/raw_data/vanbik_2009/edits.csv",
+               "data/other/forms/raw_data/vanbik_2009/other-readings.csv",
+               "data/other/forms/raw_data/vanbik_2009/sample-review.csv"],
+    "tests": ["tests/test_vanbik_2009.py"],
+    "profiles": [f"conversion/vanbik-{name}.txt" for name in (
+        "asho", "ipa", "khumi", "lai", "mara", "mindat-cho", "mizo", "sizang", "tedim")],
+    "addenda": ["Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
     "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
                   for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],
@@ -3421,7 +3437,9 @@ def build_units() -> list[Unit]:
         audits = list(dict.fromkeys([*audits, str(INSTALLED_RECORD_AUDIT.relative_to(ROOT))]))
         sources = sorted(source_counter)
         profiles = infer_profiles(path, uid, rows)
-        compiled_keys = UNIT_PRIMARY_SOURCES.get(uid, set(sources))
+        # A model of Claude stands beside the source of what it worked out, in several units (jambu2026munda;claude-opus-5-6).
+        own_keys = {key for key in sources if not key.startswith("claude-")} or set(sources)
+        compiled_keys = UNIT_PRIMARY_SOURCES.get(uid, own_keys)
         compiled_for_unit = {
             row["ID"]: row
             for key in compiled_keys
