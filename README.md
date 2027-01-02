@@ -1886,6 +1886,17 @@ from the English index. `links.csv` holds the origins: 1,320 inherited words, 1,
 the book. 113 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
 
+### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
+
+`data/other/forms/raw_data/hale_1973/import_source.py --install` writes the word lists that Austin Hale
+edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, Gurung, Tamang, Thakali,
+Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
+Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
+from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
+origins: 1,970 of the 2,138 Nepali words have one, and 3,370 words of the other languages lead to the Nepali
+word that they were borrowed from or made with. The native words of the twelve languages have no old forms
+yet.
+
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
 The pinned `data/other/forms/raw_data/selected_surveys.py` importer installs four

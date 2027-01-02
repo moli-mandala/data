@@ -306,7 +306,7 @@ what is in Jambu and what has no file at SIL, is in
 
 | Order | Work | Size | Status |
 |---|---|---|---|
-| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973 and of Trail 1973 (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
+| 1 | [McAlpine 2000, *India and Nepal Word Lists*](https://www.sil.org/resources/archives/81509) | typed edition of Hale 1973, which Jambu has from a scan, and of Trail 1973, which Jambu lacks (Maithili, Chitwan Tharu, Parengi, Kolami, Kurukh, Kotia Oriya, Kupia, Halbi, Lamani, Hindi), 544 pp. | download needed |
 | 1 | [Kotapish and Kotapish 1975, Darai–English, English–Darai glossary](https://www.sil.org/resources/archives/36955) | 152 pp. | download needed |
 | 1 | [Malistani and Gehring 1993, Hazaragi–Dari–English glossary](https://www.sil.org/resources/archives/38572) | 210 pp. | download needed |
 | 1 | [Pendur and others 2010, Adilabad Gondi, Telugu, English and Hindi by subject](https://www.sil.org/resources/archives/57452) | 462 pp. | download needed |

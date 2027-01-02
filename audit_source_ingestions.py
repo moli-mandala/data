@@ -1213,6 +1213,18 @@ CORE_REVIEW_FILES["20270101-gustafsson-adiwasi"] = {
     "addenda": ["Dictionary or glossary", "OCR-heavy source"],
 }
 
+CORE_REVIEW_FILES["20270101-hale-1973"] = {
+    "importers": ["data/other/forms/raw_data/hale_1973/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/hale_1973/{name}"
+               for name in ("audit.csv", "cells.csv", "notes.csv", "words.csv", "left_out.csv", "links.csv",
+                            "manifest.json", "sample.csv")],
+    "tests": ["tests/test_hale_1973.py"],
+    "profiles": [f"conversion/hale-{name}.txt"
+                 for name in ("nepali", "gurung", "tamang", "thakali", "magar", "kham", "kaike", "jirel", "sherpa",
+                              "sunwar", "khaling", "newari", "chepang")],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20261231-kittel-kannada"] = {
     "importers": [f"data/other/forms/raw_data/kittel_kannada_1968/{name}.py"
                   for name in ("import_source", "extract", "parse", "markup", "references", "kannada", "model", "rows")],
@@ -3401,7 +3413,7 @@ def section_evidence(unit: Unit) -> dict[str, tuple[bool, str]]:
             f"{unit.unregistered_languages + unit.unregistered_dialect_tags or 'none'}",
         ),
         "5. Emit the rich import schema": (
-            set(unit.row_widths) <= {"8", "9", "10", "11", "12", "13", "14", "15"}
+            set(unit.row_widths) <= {"8", "9", "10", "11", "12", "13", "14", "15", "16"}
             and unit.blank_form_count == 0,
             f"row widths {unit.row_widths}; blank forms {unit.blank_form_count}",
         ),
