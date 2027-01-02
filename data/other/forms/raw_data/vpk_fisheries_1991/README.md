@@ -19,9 +19,9 @@ The words come from 131 fishing villages and towns: 54 on the coast, 41 in Telan
 |---|---|
 | `entries.csv` | the reviewed table: one line for each entry, in Telugu script, with its villages, spellings, references and an English meaning |
 | `places.csv` | the 131 villages with the printed numbers and names, coordinates and where these come from |
-| `compounds.csv` | the 3,302 main entries that end in another entry of the volume, with their parts |
+| `compounds.csv` | the 4,337 entries that are compounds of known words, with these words |
 | `links.csv`, `link_candidates.csv` | the links to DEDR and DBIA with the word that supports each, and all that were considered |
-| `loans.csv` | 264 borrowed words: 226 with their donor in Turner's dictionary, and 38 from Tamil with their entry in DEDR |
+| `loans.csv` | 363 borrowed words: their entry in Jambu, or the donor word as text |
 | `not_installed.csv` | the 18 words that are not installed, and why |
 | `import_source.py` | sets volume 1's importer to this volume, through [`vpk_series.py`](../vpk_series.py), and writes the installed file and the three below |
 | `audit.csv` | one line for each row: scan page, reading, meaning and its origin, relation, villages, link, other candidates, remarks |
@@ -66,13 +66,13 @@ The front matter lists the villages with their taluk and district. 115 were foun
 
 ## Compounds
 
-Nearly half of the book's words are compounds of a word that is an entry itself: *pulasavala* is a net (*vala*) for hilsa (*pulasa*). Here they lead to their parts and have no etymon of their own. `compounds.csv` names for 3,302 main entries the entry that is their last word, and for 804 of them also the first. A part was accepted where the meaning of the compound has the meaning of the part, or where the form leaves no doubt, and all pairs were read with both meanings side by side. In 46 compounds the first part is no entry of the volume, or an entry with another meaning, and its DEDR or CDIAL number stands in its place: *teracāpa* 'sail' has DEDR 3244, *tera* 'curtain', because the volume's own *tera* is the wave. Volume 1 does this only for the sub-entries.
+Nearly half of the book's words are compounds of a word that is an entry itself: *pulasavala* is a net (*vala*) for hilsa (*pulasa*). Here they lead to their parts and have no etymon of their own. `compounds.csv` names the parts of 4,337 entries: two or more for 1,933 of them, and for the others the one that is certain, mostly the last. A part was accepted where the meaning of the compound has the meaning of the part, or where the form leaves no doubt, and all pairs were read with both meanings side by side. In 1,385 compounds a part is no entry of the volume, or an entry with another meaning. Then the number of its etymon in DEDR, DBIA or Turner stands in its place, or the address of a borrowed word in another dictionary: *teracāpa* 'sail' has DEDR 3244, *tera* 'curtain', because the volume's own *tera* is the wave. 928 more compounds lead to the word that lists them, and their other part is open.
 
 ## Links
 
-The book has almost no etymologies (43 origins and languages are printed, and they stand in `Etymology`), so the links are Jambu's own. A search listed the entries of DEDR, DBIA and Turner with a word of the same shape and a related meaning in Telugu, in another Dravidian language, in Sanskrit, Hindi, Marathi or Oriya. The candidates were read one by one. 889 links to DEDR and DBIA and 226 loans from Turner's entries were accepted, where the form is the same but for the usual changes and the meanings clearly belong together. `links.csv` quotes the word that supports each. Of the 4,889 main rows that are neither a compound nor another spelling, 1,153 lead to an etymon; through their parts and headwords, 6,324 of all 12,308 rows do.
+The book has almost no etymologies (43 origins and languages are printed, and they stand in `Etymology`), so the links are Jambu's own. A search listed the entries of DEDR, DBIA and Turner with a word of the same shape and a related meaning in Telugu, in another Dravidian language, in Sanskrit, Hindi, Marathi or Oriya. The candidates were read one by one. 934 links to DEDR and DBIA were accepted, and 314 loans lead to their donor: 250 to Turner's dictionary, 52 to KEED, Platts and other dictionaries, and 12 to the words that Jambu keeps for the loans of other sources (`data/other/params`). In all of them the form is the same but for the usual changes, and the meanings clearly belong together. `links.csv` quotes the word that supports each. Of the 3,875 main rows that are neither a compound nor another spelling, 1,288 lead to an etymon or a donor; through their parts and headwords, 7,958 of all 12,308 rows do. The last column of the three tables, and the sixteenth of the installed row, name who made each link, in the way that [volume 1's notes](../vpk_agriculture_1974/README.md#links) explain.
 
-**Tamil words.** Tada and Pulinjeri Kuppam lie at the Tamil border, and the source marks some words of Ramachandrapuram as Tamil. Many words that were heard only there are Tamil in form: *kāt* 'wind' (Tamil *kāṟṟu*, spoken *kāttu*), *kavuru* 'rope' (*kayiṟu*), *viḍiñjiveḷḷi* 'morning star' (*veḷḷi*), *naṇḍu* 'crab' (*naṇṭu*). 36 such rows, and the sailors' *kacʰcām* 'south wind' (*kaccāṉ*), are recorded as borrowed from the DEDR entry of the Tamil word and not as inherited words of that entry.
+**Tamil words.** Tada and Pulinjeri Kuppam lie at the Tamil border, and the source marks some words of Ramachandrapuram as Tamil. Many words that were heard only there are Tamil in form: *kāt* 'wind' (Tamil *kāṟṟu*, spoken *kāttu*), *kavuru* 'rope' (*kayiṟu*), *viḍiñjiveḷḷi* 'morning star' (*veḷḷi*), *naṇḍu* 'crab' (*naṇṭu*). 36 such rows, and the sailors' *kacʰcām* 'south wind' (*kaccāṉ*), are recorded as borrowed from the DEDR entry of the Tamil word and not as inherited words of that entry. So are *ṭēki* 'ray' and *bāḍiti* 'adze', which the whole coast has.
 
 Some common words of the book are left open, because no etymon fits well enough, *kasa* 'bark dye' and *pīta* 'crab' among them. These links were kept in spite of a doubt:
 
@@ -88,8 +88,18 @@ Some common words of the book are left open, because no etymon fits well enough,
 | *aŋke*, *aŋkara* 'hook' | CDIAL 100 | |
 | *lākuḍu* 'post' | CDIAL 10875 | through Marathi *lākūḍ* |
 | *oḍḍīlu*, people who fish | CDIAL 2549 | |
+| *peṇḍe*, *peṇḍi* 'strip that holds a fish trap or a rim together' | d4399 | *peṇḍemu* 'anklet' |
+| *piḍulu* 'part of the meshes of a net' | d4148 | Tamil *piṭi* 'to hold' |
+| *keluka* 'muddy water' | d1588 | *kelaku* 'to stir' |
+| *tolku* 'wave' | d3361 | *toluku* 'to overflow' |
+| *cīru* 'handle rope of a fish trap; to cut up fish' | d2491 | 'to tear, slice' |
+| *rautu* 'gap between rocks that holds fish when the water has dried up' | d321 | *rāyi* 'stone' |
+| *ullem* 'mahseer' | d676 | *ullam* 'hilsa' |
+| *oggu* 'to lay eggs; to leave its young' (of a fish) | d934 | 'to lay a trap, net or wager' |
 | *ṭēki* 'ray', with its 120 compounds | d3249 | as a loan of Tamil *tirukkai* 'ray'; the book pairs Tamil *candratiriki* with Telugu *candraṭēki* |
 | *candava* 'pomfret' | CDIAL 4662 | *candraka* 'moon-shaped circle'; Sen derives Bengali *cāndā*, a fish, from the same word |
+
+Two donors are marked “perhaps”: Engl. *auger* for *āgari* 'iron bit of a drill', and Hind. *kālāpattī* 'caulking' for *kalapa*, the fibre between the planks of a boat.
 
 ## Gaps
 
@@ -109,4 +119,5 @@ Claude read the scan, translated the definitions, chose the links and did the re
 - **Links.** All were read once more from top to bottom, and words of the same shape beside a linked word were compared with it. Five links had led to entries that have no word of Telugu or of a language outside the southern branch; two of these words are Tamil, one belongs to another entry, and two links were dropped.
 - **Senses.** A spelling that only refers to a main word of several senses belongs to the sense that its villages share. 18 had landed on the first sense and were moved to a later one.
 - **Compounds.** All compounds with two parts were read with the meanings of both. A part that is spelled like an entry but means something else was replaced in 14 of them.
+- **Second look (January 2027).** All words without an origin were compared with the dictionaries that had come into Jambu since, and all links were checked once more, together with those of volumes 1 and 15. The [review of volume 1](../../../../../source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) says how.
 - **Sample.** 61 rows drawn at random, the 40 of `sample.csv` among them, were compared with the page images: word, spellings, villages, references and meaning. One was wrong, *daṇḍentāḍu* 205-1-23, a spelling under the wrong sense of its main word. This is what led to the check of the senses above.

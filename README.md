@@ -1945,8 +1945,9 @@ is tagged with the villages where it was heard in 1958 and 1959; the 121 survey 
 `cldf/dialects.csv`. The text was read from two scans on archive.org with a Telugu recogniser trained on the
 book, and checked against its index and the page images. The meanings are short English translations of the
 Telugu definitions, made for Jambu. The book is in copyright, so the definitions and the page images are not
-in this repository. 820 words are linked to DEDR and DBIA entries that were chosen by hand, and 95 loans to
-their donor in Turner's dictionary. Four pages are missing from both scans. Regenerate with
+in this repository. 970 words are linked to DEDR and DBIA entries that were chosen by hand, 333 loans to their
+donor, mostly in Turner's and Platts's dictionaries, and 2,852 compounds to the words they are made of. The sixteenth
+column of each row names who made its link. Four pages are missing from both scans. Regenerate with
 `make ingest SOURCE=20261231-krishnamurti-vpk-agriculture`. The
 [package notes](data/other/forms/raw_data/vpk_agriculture_1974/README.md) describe the reading, the villages
 and the links, and the [review record](source_checklists/20261231-krishnamurti-vpk-agriculture-review.md) has
@@ -1955,44 +1956,45 @@ the build and the checks.
 ### Telugu dialect dictionary of fishing (*Māṇḍalika Vṛttipadakōśam* 3, 1991)
 
 `data/other/forms/20270101-donappa-vpk-fisheries.csv` has 12,308 rows from the 10,313 entries of Thoomati
-Donappa's dialect dictionary of Telugu fishing words, the third volume of the same series: fishes, nets, traps,
-boats, wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new
-dialects. The text was read twice from the only scan on archive.org and checked against the page images. Twelve
-columns of the scan are cut off at an edge, and six headwords are lost. 3,302 compounds lead to the words they are
-made of, 889 words are linked to DEDR and DBIA entries that were chosen by hand, and 226 loans to their donor in
-Turner's dictionary. 38 more rows are Tamil words, most of them of villages at the Tamil border. As with the volume on farming, the Telugu definitions and the page images are not in this
-repository. Regenerate with `make ingest SOURCE=20270101-donappa-vpk-fisheries`. The
-[package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md) describe the reading, the compounds and the
-links, and the [review record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the
-checks.
+Donappa's dialect dictionary of Telugu fishing words, the third volume of the same series: fishes, nets, traps, boats,
+wind and tide. Each word is tagged with the fishing villages where it was heard; 122 of the 131 are new dialects. The
+text was read twice from the only scan on archive.org and checked against the page images. Twelve columns of the scan
+are cut off at an edge, and six headwords are lost. 4,337 compounds lead to the words they are made of, 934 words are
+linked to DEDR and DBIA entries that were chosen by hand, and 314 loans to their donor, mostly in Turner's dictionary.
+40 more words are loans from Tamil, most of them in villages at the Tamil border. As with the volume on farming, the
+Telugu definitions and the page images are not in this repository. Regenerate with `make ingest
+SOURCE=20270101-donappa-vpk-fisheries`. The [package notes](data/other/forms/raw_data/vpk_fisheries_1991/README.md)
+describe the reading, the compounds and the links, and the [review
+record](source_checklists/20270101-donappa-vpk-fisheries-review.md) has the build and the checks.
 
 ### Telugu dialect dictionary of the arts and handicrafts (*Māṇḍalika Vṛttipadakōśam* 15, 1997)
 
 `data/other/forms/20270101-radhakrishna-vpk-arts.csv` has 6,599 rows from the 6,334 entries of Budaraju
 Radhakrishna's dialect dictionary of arts and handicrafts, volume 15 of the same series: sculpture, painting, music,
-drama, leather puppets, lace, and toys of wood, metal and clay. Each word is tagged with the places where it was
-heard from 1982 to 1984; 47 of the 70 are new dialects. The text was read twice from the only scan on archive.org and
+drama, leather puppets, lace, and toys of wood, metal and clay. Each word is tagged with the places where it was heard
+from 1982 to 1984; 47 of the 70 are new dialects. The text was read twice from the only scan on archive.org and
 checked against the page images. Pages 61 and 71 are missing from the scan, and 16 headwords of page 33 are cut off.
-2,920 compounds lead to the words they are made of, 1,173 words are linked to DEDR and DBIA entries that were chosen
-by hand, and 577 loans to their donor, mostly in Turner's dictionary. 1,114 rows name the English, Hindustani or
-Sanskrit word that they come from or contain. The Telugu definitions and the page images are not in this repository.
-Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
-[package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
-and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
+3,133 compounds lead to the words they are made of, 1,187 words are linked to DEDR and DBIA entries that were chosen
+by hand, and 836 loans to their donor, mostly in Turner's and Platts's dictionaries. 1,120 rows name the English,
+Hindustani or Sanskrit word that they come from or contain. The Telugu definitions and the page images are not in this
+repository. Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The [package
+notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links, and the
+[review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
 ### Telugu dialect dictionary of basket-making (*Māṇḍalika Vṛttipadakōśam* 6, 1992)
 
 `data/other/forms/20270102-dakshinamurthi-vpk-baskets.csv` has 7,822 rows from the 5,956 entries of Poranki
 Dakshinamurthi's dialect dictionary of basket-making and related crafts, another volume of the same series: bamboo and
-how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge, palmyra
-leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each word is
-tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the only scan on
-archive.org and checked against the page images. Five headwords are too faded to read. 3,527 compounds lead to the words
-they are made of, 1,040 words are linked to DEDR and DBIA entries that were chosen by hand, and 246 loans to their donor,
-mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made its link. The Telugu definitions and the
-page images are not in this repository. Regenerate with `make ingest SOURCE=20270102-dakshinamurthi-vpk-baskets`. The
-[package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md) describe the reading, the compounds and the links,
-and the [review record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
+how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge,
+palmyra leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each
+word is tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the
+only scan on archive.org and checked against the page images. Five headwords are too faded to read. 3,542 compounds
+lead to the words they are made of, 1,049 words are linked to DEDR and DBIA entries that were chosen by hand, and 261
+loans to their donor, mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made
+its link. The Telugu definitions and the page images are not in this repository. Regenerate with `make ingest
+SOURCE=20270102-dakshinamurthi-vpk-baskets`. The [package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md)
+describe the reading, the compounds and the links, and the [review
+record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
 
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
