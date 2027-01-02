@@ -14,11 +14,19 @@ from segments import Tokenizer
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/rai_kuegler_1975"
 KEY = "rai-kuegler1975danuwar"
+CLAUDE = "claude-opus-5-6"
+# Some links lead to a word of another book: Turner's Nepali dictionary of 1931, Platts's Urdu and McGregor's Hindi.
+OTHER_BOOKS = ("20261231-turner-nepali", "20261231-platts-urdu", "20261231-mcgregor-hindi")
 
 
 def read(path):
     with open(path, encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+def column(path, number=0):
+    with open(path, encoding="utf-8", newline="") as stream:
+        return {line[number] for line in csv.reader(stream) if len(line) > number}
 
 
 @pytest.fixture(scope="module")
@@ -73,25 +81,25 @@ def test_rows_name_the_place_in_the_book_and_the_village(rows):
 
 def test_links_have_one_kind_and_lead_somewhere(rows):
     keys = {row["Entry_Key"] for row in rows}
-    donors = set()
-    for path in (ROOT / "data/other/params").glob("*.csv"):
-        with open(path, encoding="utf-8", newline="") as stream:
-            donors |= {line[0] for line in csv.reader(stream) if line}
-    with open(ROOT / "data/cdial/params.csv", encoding="utf-8", newline="") as stream:
-        turner = {line[0] for line in csv.reader(stream) if line}
+    words = keys.union(*(column(ROOT / f"data/other/forms/{stem}.csv", 10) for stem in OTHER_BOOKS))
+    records = set().union(*(column(path) for path in (ROOT / "data/other/params").glob("*.csv")))
+    turner = column(ROOT / "data/cdial/params.csv")
     kinds = Counter()
     for row in rows:
         kind = [name for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys") if row[name]]
         assert len(kind) <= 1, row
         kinds.update(kind)
-        if row["Parameter_ID"]:
-            assert row["Parameter_ID"].split("-")[0] in turner, row
-        if row["Borrowed_From_Key"]:
-            target = row["Borrowed_From_Key"].removeprefix("id:")
-            assert target in donors or target.split("-")[0] in turner, row
-            assert "loanword" in row["Tags"].split()
-        assert set(filter(None, (row["Variant_Of_Key"], *row["Derivation_Parent_Keys"].split("|")))) <= keys
-    assert kinds == {"Parameter_ID": 1292, "Derivation_Parent_Keys": 252, "Borrowed_From_Key": 235, "Variant_Of_Key": 62}
+        number = row["Parameter_ID"]  # 5599-2 is a section of 5599, and e61 one of the sets that Jambu added to Turner's
+        assert not number or number in records or number.split("-")[0] in turner, row
+        assert not row["Borrowed_From_Key"] or "loanword" in row["Tags"].split(), row
+        assert not row["Variant_Of_Key"] or row["Variant_Of_Key"] in keys, row
+        for target in filter(None, (row["Borrowed_From_Key"], *row["Derivation_Parent_Keys"].split("|"))):
+            assert target in words or target.startswith("id:") and (target[3:] in records or target[3:].split("-")[0] in turner), row
+        # The book names no origins: each link has the version of Claude that found it, after the dictionary or article that supports it.
+        assert bool(row["Link_Source"]) == bool(set(kind) - {"Variant_Of_Key"}), row
+        assert not row["Link_Source"] or re.fullmatch(
+            rf"(?:(?:CDIAL\[\d+[a-z]?\]|(?:turner1931|platts1884|mcgregor|sen1971bengali)\[p\. \d+\]);)?{CLAUDE}", row["Link_Source"]), row
+    assert kinds == {"Parameter_ID": 1369, "Derivation_Parent_Keys": 799, "Borrowed_From_Key": 275, "Variant_Of_Key": 62}
 
 
 def test_known_words(rows):
