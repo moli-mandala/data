@@ -157,23 +157,21 @@ the Mir Jats. Jukes's *Jatki* of 1900 is Saraiki. Baloch's Jatki is none of thes
 
 ## Build and tests
 
-Two complete builds were compared row by row: `main` at 0b444344 with pull requests 105 and 100, without and with the four
-books.
+Two complete builds were compared row by row: `main` at cf8679f9 with pull request 127, without and with the five books.
 
-- `cldf/forms.csv` grows from 1,949,085 to 1,952,974 rows. The 3,889 new rows are exactly those of the four books, and no
-  older row is gone or changed.
-- `cldf/edges.csv` loses no link and gains those of the new rows.
-- Dialects go from 2,662 to 2,678. No new language.
+- `cldf/forms.csv` grows from 2,379,776 to 2,386,083 rows. The 6,307 new rows are exactly those of the five books. No
+  older row is gone, and only the five Kholosi words with a new remark are changed.
+- `cldf/edges.csv` gains 3,977 links, all of them on the new rows, and loses none.
+- Dialects go from 2,773 to 2,794. No new language.
 - One older word lost a wrong meaning link: Burushaski *bas* 'enough; well' no longer stands under WELL, the water well.
   MEN'S HOUSE is a new concept, for Sindhi *otāx*.
-- The whole test suite on the tables of the second build: 5,764 passed, 30 skipped, none failed.
-
-The 67 rows that the second comparison changed came after that build. They change links and remarks only, and the tests of
-the four books and of the checklists pass with them.
+- The whole test suite on the tables of the second build: 7,103 passed, 30 skipped, 2 failed. The two fail in the same way
+  on the tables without the books, and both concern pull request 127: its file spells Prakrit *dūsāhia* as *dusāhia*, and
+  its loan of Kannada *jañjaḍa* takes the place of Kittel's own link.
 
 ## Gates not run
 
 - The compiled tables in `cldf/` are not committed, because that is done on request.
 - The browser database was not refreshed or inspected, for the same reason.
 - `audit_source_ingestions.py` was not run for the commit. Its checklists would name the whole rebuild, which waits. The
-  four files are registered there.
+  five files are registered there.
