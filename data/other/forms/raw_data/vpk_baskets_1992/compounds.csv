@@ -558,7 +558,7 @@ Entry_Key,Parts,Source
 046-1-03,045-2-41|127-1-42-s5,claude-opus-5-6
 046-1-06,040-1-22-s12|272-1-23,claude-opus-5-6
 046-1-17,id:d1376|105-1-19,claude-opus-5-6
-046-1-21,195-2-08-s4,VPK6-Telugu[p. 46];claude-opus-5-6
+046-1-21,keed2018:p207:c2:e18:donor:1|195-2-08-s4,VPK6-Telugu[p. 46];claude-opus-5-6
 046-1-25,177-2-38-s1,VPK6-Telugu[p. 46];claude-opus-5-6
 046-1-28,197-2-23,claude-opus-5-6
 046-1-33,platts1884:p0809:e017|175-1-04-s1,VPK6-Telugu[p. 46];claude-opus-5-6
@@ -587,6 +587,7 @@ Entry_Key,Parts,Source
 048-2-01,id:d1438|105-1-19,claude-opus-5-6
 048-2-24,048-2-09-s1|202-1-08-s1,claude-opus-5-6
 048-2-30,id:d1416,claude-opus-5-6
+048-2-35,id:loan-munda-en-coffee|keed2018:p401:c2:e1:donor:1,VPK6-Telugu[p. 48];claude-opus-5-6
 049-1-01,id:d1158,claude-opus-5-6
 049-1-08,175-1-04-s7,claude-opus-5-6
 049-1-11,049-1-08|190-2-05,claude-opus-5-6
@@ -798,9 +799,9 @@ Entry_Key,Parts,Source
 066-1-30,id:d2248|207-1-29,claude-opus-5-6
 066-1-40,121-2-13-s1,claude-opus-5-6
 066-2-02,046-1-41-s1|208-1-08-s1,claude-opus-5-6
-066-2-09,195-2-08-s4,VPK6-Telugu[p. 66];claude-opus-5-6
-066-2-18-s1,121-2-13-s1,claude-opus-5-6
-066-2-18-s2,121-2-13-s1,claude-opus-5-6
+066-2-09,051-1-39|195-2-08-s4,VPK6-Telugu[p. 66];claude-opus-5-6
+066-2-18-s1,051-1-39|121-2-13-s1,claude-opus-5-6
+066-2-18-s2,051-1-39|121-2-13-s1,claude-opus-5-6
 066-2-28,id:3828|101-2-36-s5,claude-opus-5-6
 066-2-31,id:3828|016-1-39,VPK6-Telugu[p. 66];claude-opus-5-6
 067-1-30,id:3952|177-2-38-s1,claude-opus-5-6
@@ -922,7 +923,7 @@ Entry_Key,Parts,Source
 076-2-36-s1,id:d4663,claude-opus-5-6
 076-2-36-s2,id:d4663,claude-opus-5-6
 077-1-10,264-2-35-s1,claude-opus-5-6
-077-1-12,id:3007|177-2-38-s1,claude-opus-5-6
+077-1-12,077-1-04-s1|177-2-38-s1,claude-opus-5-6
 077-1-19,120-2-38-s2,claude-opus-5-6
 077-2-18,077-1-24-s1|202-1-08-s3,claude-opus-5-6
 077-2-36,233-1-05-s1,claude-opus-5-6
@@ -1116,7 +1117,7 @@ Entry_Key,Parts,Source
 095-2-27-s2,095-1-32-s1|264-2-35-s1,claude-opus-5-6
 095-2-38,095-1-32-s6|200-1-29-s10,claude-opus-5-6
 095-2-42,095-1-32-s1|208-1-08-s2,claude-opus-5-6
-096-1-22,id:d2063,claude-opus-5-6
+096-1-22,id:d2526|id:d2063,claude-opus-5-6
 096-1-25,087-1-22-s1,claude-opus-5-6
 096-1-29,044-1-09-s3,claude-opus-5-6
 096-1-31,093-1-37-s1,claude-opus-5-6
@@ -1157,6 +1158,7 @@ Entry_Key,Parts,Source
 098-2-19,098-2-02-s2|074-2-16-s3,claude-opus-5-6
 098-2-24,098-2-02-s2|195-2-08-s4,claude-opus-5-6
 098-2-31,098-2-02-s1|208-1-08-s2,claude-opus-5-6
+098-2-35,id:d2384|id:d347,claude-opus-5-6
 099-1-21,099-1-06-s2|012-2-31-s4,claude-opus-5-6
 099-1-23,238-1-20,claude-opus-5-6
 099-1-41,099-1-28|032-2-19-s1,claude-opus-5-6
@@ -1329,6 +1331,7 @@ Entry_Key,Parts,Source
 111-2-40,110-2-15,VPK6-Telugu[p. 111];claude-opus-5-6
 112-1-06,110-2-15|261-1-07-s9,claude-opus-5-6
 112-1-11,110-2-15|272-2-27-s3,claude-opus-5-6
+112-1-17,platts1884:p0615:e006|id:d333,claude-opus-5-6
 112-1-22,044-1-09-s1,claude-opus-5-6
 112-1-25,044-1-09-s1,claude-opus-5-6
 112-1-31,264-2-35-s1,claude-opus-5-6
@@ -1390,12 +1393,15 @@ Entry_Key,Parts,Source
 117-1-14,id:10496|011-2-41,VPK6-Telugu[p. 117];claude-opus-5-6
 117-1-23,117-1-21|149-2-35-s3,claude-opus-5-6
 117-2-04,044-1-09-s1,claude-opus-5-6
-117-2-16,075-1-34-s1,claude-opus-5-6
-117-2-18,121-2-13-s1,claude-opus-5-6
-117-2-22,120-2-38-s1,claude-opus-5-6
+117-2-16,kholosi:donor:eng:tomato|075-1-34-s1,claude-opus-5-6
+117-2-18,kholosi:donor:eng:tomato|121-2-13-s1,claude-opus-5-6
+117-2-22,kholosi:donor:eng:tomato|120-2-38-s1,claude-opus-5-6
 117-2-31,id:loan-telugu-en-top|121-2-13-s1,claude-opus-5-6
+117-2-35,keed2018:p399:c2:e2:donor:1|199-1-28,VPK6-Telugu[p. 117];claude-opus-5-6
 118-1-08,id:d3408,claude-opus-5-6
 118-1-13,id:loan-desia-en-temper|125-2-30,VPK6-Telugu[p. 118];claude-opus-5-6
+118-1-24,118-1-22|199-1-28,VPK6-Telugu[p. 118];claude-opus-5-6
+118-1-29,118-1-22,VPK6-Telugu[p. 118];claude-opus-5-6
 118-1-38,118-1-33|208-1-08-s1,claude-opus-5-6
 118-2-11,id:loan-munda-en-double|060-2-13-s2,claude-opus-5-6
 118-2-16,id:loan-munda-en-double|075-1-34-s2,claude-opus-5-6
@@ -1406,9 +1412,10 @@ Entry_Key,Parts,Source
 119-1-09,119-1-06|093-1-37-s1,claude-opus-5-6
 119-1-23,119-1-27|146-1-41,claude-opus-5-6
 119-1-31,119-1-27|id:d2151,claude-opus-5-6
+119-1-34,keed2018:p515:c1:e7:donor:1,VPK6-Telugu[p. 119];claude-opus-5-6
 119-1-36,044-1-09-s1,claude-opus-5-6
 119-1-41,208-1-08-s1,claude-opus-5-6
-119-2-10,121-2-13-s1,VPK6-Telugu[p. 119];claude-opus-5-6
+119-2-10,119-2-07|bashir:donor:Eng:d666b06d90|121-2-13-s1,VPK6-Telugu[p. 119];claude-opus-5-6
 119-2-16,119-2-07|039-1-09-s2,claude-opus-5-6
 119-2-19,119-2-07|040-1-22-s6,claude-opus-5-6
 119-2-22,119-2-19|121-2-13-s1,claude-opus-5-6
@@ -1449,11 +1456,12 @@ Entry_Key,Parts,Source
 122-2-07,049-2-32-s9,claude-opus-5-6
 122-2-12,id:d3071|235-2-40-s2,claude-opus-5-6
 122-2-17,id:d3071|id:d3407|id:d2151,claude-opus-5-6
-122-2-21,075-1-34-s5,claude-opus-5-6
+122-2-21,kholosi:donor:eng:tomato|075-1-34-s5,claude-opus-5-6
 122-2-23,108-1-18,claude-opus-5-6
 122-2-29-s1,platts1884:p0315:e015|280-2-37-s5,VPK6-Telugu[p. 122];claude-opus-5-6
 122-2-29-s2,platts1884:p0315:e015|280-2-37-s5,VPK6-Telugu[p. 122];claude-opus-5-6
-122-2-41,208-1-08-s2,VPK6-Telugu[p. 122];claude-opus-5-6
+122-2-41,122-2-36|id:loan-odisha-en-class|208-1-08-s2,VPK6-Telugu[p. 122];claude-opus-5-6
+123-1-06,122-2-36,VPK6-Telugu[p. 123];claude-opus-5-6
 123-1-30-s1,123-1-11-s5|033-1-05-s3,claude-opus-5-6
 123-1-30-s2,123-1-11-s2|033-1-05-s10,claude-opus-5-6
 123-1-30-s3,123-1-11-s1|033-1-05-s10,claude-opus-5-6
@@ -2290,6 +2298,7 @@ Entry_Key,Parts,Source
 182-1-17,id:d4160|id:d4390,VPK6-Telugu[p. 182];claude-opus-5-6
 182-1-21,264-2-35-s2,VPK6-Telugu[p. 182];claude-opus-5-6
 182-1-34,182-1-21|208-1-08-s3,claude-opus-5-6
+182-2-06,id:loan-munda-en-pen,VPK6-Telugu[p. 182];claude-opus-5-6
 182-2-15,id:d4421|083-2-28-s4,claude-opus-5-6
 182-2-17,id:d4392|184-2-22,claude-opus-5-6
 182-2-19,075-1-34-s1,claude-opus-5-6
@@ -2406,6 +2415,7 @@ Entry_Key,Parts,Source
 191-2-08,011-2-41,claude-opus-5-6
 191-2-13,id:loan-desia-en-first|208-1-08-s2,claude-opus-5-6
 191-2-18,id:loan-bur-eng-first-class|208-1-08-s2,claude-opus-5-6
+191-2-25,id:loan-desia-en-first,claude-opus-5-6
 191-2-29,id:loan-bur-eng-first-class|044-1-09-s3,claude-opus-5-6
 191-2-34,213-2-09,VPK6-Telugu[p. 191];claude-opus-5-6
 192-1-04,191-2-38|195-2-08-s4,claude-opus-5-6
@@ -2423,7 +2433,7 @@ Entry_Key,Parts,Source
 193-1-34,193-1-24-s3|183-2-34-s3,claude-opus-5-6
 193-1-38,193-2-07-s3|033-1-05-s1,claude-opus-5-6
 193-1-41,193-2-07-s1|044-1-09-s7,claude-opus-5-6
-193-2-40,037-2-16-s1,claude-opus-5-6
+193-2-40,id:d3902|037-2-16-s1,claude-opus-5-6
 194-1-01,id:d3903|id:d796,claude-opus-5-6
 194-1-03,id:d333,VPK6-Telugu[p. 194];claude-opus-5-6
 194-1-06,093-1-37-s1,claude-opus-5-6
@@ -2492,6 +2502,8 @@ Entry_Key,Parts,Source
 198-1-21,id:dbia328|202-1-08-s1,claude-opus-5-6
 198-1-26,019-1-32,claude-opus-5-6
 198-1-36,202-1-08-s3,VPK6-Telugu[p. 198];claude-opus-5-6
+198-1-41,bashir:donor:Eng:d666b06d90,VPK6-Telugu[p. 198];claude-opus-5-6
+198-2-07,id:9465|id:loan-munda-jagah,claude-opus-5-6
 198-2-11-s1,198-2-10|044-1-09-s1,claude-opus-5-6
 198-2-11-s2,198-2-10|044-1-09-s1,claude-opus-5-6
 198-2-17,198-2-10|069-1-20,claude-opus-5-6
@@ -3016,7 +3028,7 @@ Entry_Key,Parts,Source
 245-1-25,044-1-09-s10,claude-opus-5-6
 245-2-02,245-1-30-s1|033-1-05-s3,claude-opus-5-6
 245-2-08,id:d4981|101-2-36-s5,claude-opus-5-6
-245-2-28,id:d1957,claude-opus-5-6
+245-2-28,id:d5126|id:d1957,claude-opus-5-6
 245-2-32,245-2-31|125-2-30,claude-opus-5-6
 245-2-35,035-1-05-s3,claude-opus-5-6
 246-1-01,042-2-38-s5,claude-opus-5-6
@@ -3137,6 +3149,7 @@ Entry_Key,Parts,Source
 255-1-42,id:d513|282-1-13,claude-opus-5-6
 255-2-10,255-2-02|208-1-08-s2,claude-opus-5-6
 255-2-19,044-1-09-s2,claude-opus-5-6
+255-2-31,id:loan-desia-en-light,VPK6-Telugu[p. 255];claude-opus-5-6
 255-2-42-s1,255-2-33-s1|208-1-08-s1,claude-opus-5-6
 255-2-42-s2,255-2-33-s1|208-1-08-s1,claude-opus-5-6
 256-1-11,208-1-08-s4,claude-opus-5-6
@@ -3495,11 +3508,13 @@ Entry_Key,Parts,Source
 283-2-13-s2,208-1-08-s2,claude-opus-5-6
 283-2-33,283-2-28-s1|093-1-37-s3,claude-opus-5-6
 283-2-37,283-2-28-s1|213-2-41-s1,claude-opus-5-6
+283-2-42,183-1-24,claude-opus-5-6
 284-1-07,202-1-08-s3,claude-opus-5-6
 284-1-18,175-1-04-s2,claude-opus-5-6
 284-1-28,284-1-24|208-1-08-s3,claude-opus-5-6
 284-1-33,id:loan-munda-en-second|id:loan-odisha-en-class|044-1-09-s3,claude-opus-5-6
 284-1-38,id:loan-munda-en-second|id:loan-odisha-en-class|208-1-08-s3,claude-opus-5-6
+284-2-06,284-1-24,claude-opus-5-6
 284-2-19,284-2-10|075-1-34-s1,claude-opus-5-6
 284-2-25,284-2-10|202-1-08-s3,claude-opus-5-6
 284-2-29,044-1-09-s3,claude-opus-5-6

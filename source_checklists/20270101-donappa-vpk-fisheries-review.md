@@ -27,11 +27,11 @@ The printed dictionary has one alphabet on 398 pages. They give 10,313 entries.
 | kinds that an article names in passing | 52 |
 | spellings that an entry only lists | 1,995 |
 | **installed** | **12,308** |
-| of these: linked to a DEDR or DBIA entry | 889 |
-| of these: borrowed from a word in CDIAL | 224 |
-| of these: borrowed from Tamil, with the DEDR entry of the Tamil word | 37 |
+| of these: linked to a DEDR or DBIA entry | 934 |
+| of these: borrowed from a word that Jambu has (250 in CDIAL, 52 in other dictionaries, 12 in the donor tables of other sources) | 314 |
+| of these: borrowed from Tamil, with the DEDR entry of the Tamil word | 40 |
 | of these: another spelling of a row | 3,168 |
-| of these: a compound that leads to its parts, or to the word that lists it | 4,251 |
+| of these: a compound that leads to its parts (4,337), or only to the word that lists it (928) | 5,265 |
 | words without a meaning in the source (12) and lost headwords (6), in the audit only | 18 |
 
 ## Decisions to review
@@ -39,16 +39,16 @@ The printed dictionary has one alphabet on 398 pages. They give 10,313 entries.
 - **Copyright.** As with volume 1, the package has no Telugu definitions and no text of the pages. The reading
   of each line and the definitions are kept in the project's own folder.
 - **Compounds lead to their parts.** Nearly half of the words are compounds of another entry (*pulasavala*, a
-  net for hilsa). 3,302 main entries have their last word as parent, and 804 of them the first word too. They
-  have no etymon of their own. In 46 cases the first part is a DEDR or CDIAL number, because the volume has no
-  entry for it or only a namesake. Volume 1 does this only for the compounds listed under a headword.
-- **Links are Jambu's own.** The book prints 43 origins and languages and no DEDR number. 889 words were linked to DEDR
-  and DBIA and 224 to their donor in Turner's dictionary by hand. Eleven words were linked in spite of a doubt; the
-  package README names them. Some common words are left open, *ṭēki* 'ray' with its 120 compounds first among them.
+  net for hilsa). 4,337 entries name their parts, 1,933 of them two or more. They have no etymon of their own. In
+  1,385 cases a part is a number of DEDR, DBIA or CDIAL or the address of a borrowed word, because the volume has no
+  entry for it or only a namesake.
+- **Links are Jambu's own.** The book prints 43 origins and languages and no DEDR number. 934 words were linked to
+  DEDR and DBIA and 314 to their donor by hand. Twenty words were linked in spite of a doubt; the package README names
+  them. The sixteenth column names who made each link.
 - **Tamil words of the border.** In Tada, Pulinjeri Kuppam and Ramachandrapuram part of the fishermen's words are
-  Tamil (*kāt* 'wind', *kavuru* 'rope', *viḍiñjiveḷḷi* 'morning star'). They are not inherited in Telugu, so 37 rows
-  have the DEDR entry of the Tamil word in `Borrowed_From_Key`. No other source in Jambu records a loan from one Dravidian
-  language into another in this way yet.
+  Tamil (*kāt* 'wind', *kavuru* 'rope', *viḍiñjiveḷḷi* 'morning star'). They are not inherited in Telugu, so 40 rows,
+  with a few older loans of the whole coast, have the DEDR entry of the Tamil word in `Borrowed_From_Key`. No other
+  source in Jambu records a loan from one Dravidian language into another in this way yet.
 - **Names of fishes** are translated by the group that the source's own words, plates and Latin names show. What
   the source does not identify is "a fish of the kavala kind".
 - **Gaps of the scan.** Twelve columns are cut off at an edge (one on each of pp. 195–198, 211–214 and 291–294).
@@ -117,7 +117,11 @@ the 131 villages were visited for volume 1 too and keep the dialect of that volu
 
 ## Later changes
 
-With volume 15, later on the same day, three words got another origin: *udayam* 'morning' (030-1-34) is a loan of Sanskrit *udaya*
-'rising', CDIAL 1931, and no longer of *udāra*, 1944. *ṭēki* 'ray' is a loan of Tamil *tirukkai* (DEDR 3249), and *candava*
-'pomfret' one of *candraka* 'moon-shaped circle' (CDIAL 4662); both were left open at first. So 264 rows are loans, 226 of them from
-Turner's entries.
+With volume 15, later on the same day, three words got another origin: *udayam* 'morning' (030-1-34) is a loan of
+Sanskrit *udaya* 'rising', CDIAL 1931, and no longer of *udāra*, 1944. *ṭēki* 'ray' is a loan of Tamil *tirukkai*
+(DEDR 3249), and *candava* 'pomfret' one of *candraka* 'moon-shaped circle' (CDIAL 4662); both were left open at
+first. So 264 rows were loans then, 226 of them from Turner's entries.
+
+A second look on 2027-01-02 gave 1,150 more rows an origin and 597 a further part, and corrected 10. The figures above
+are the new ones, except those of the build. The [review of volume
+1](20261231-krishnamurti-vpk-agriculture-review.md#second-look-2027-01-02) describes it.
