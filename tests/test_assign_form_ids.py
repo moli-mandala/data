@@ -378,6 +378,19 @@ def test_only_addresses_that_somebody_can_know_are_kept(tmp_path, monkeypatch):
     assert (within["0-2"], within["20270101-platts-0"], within["loan-7"]) == (tomorrow, water, week)
 
 
+def test_a_doubtful_link_leaves_its_mark_on_a_word_of_the_munda_archive(tmp_path, monkeypatch):
+    """The typing code of those files made the first import call words uncertain, so the build takes that tag off.
+    A link that we ourselves call doubtful keeps it."""
+    from assign_form_ids import ASSIGNMENT_FIELDS, read_rows, write_rows
+
+    words = [dict(form("0-1", "bomli"), Source="DSGO[5830]", Tags=""),
+             dict(form("0-2", "ili"), Source="DSGO[1]", Tags="uncertain"), form("j12", "bombī", relation="")]
+    write_rows(tmp_path / "assignments.csv", ASSIGNMENT_FIELDS, [
+        dict(Form_ID="0-1", Etymon_ID="j12", Kind="borrowed", Rank="1", Status="uncertain")])
+    whole_step(tmp_path, monkeypatch, words, [], {})()
+    assert [row["Tags"] for row in read_rows(tmp_path / "forms.csv")[1]] == ["uncertain", "", ""]
+
+
 def test_an_assignment_on_a_retired_dictionary_subentry_is_dropped_not_redirected():
     """A recycled positional pre-ID must not capture a curated etymology.
 
