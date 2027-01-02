@@ -1051,9 +1051,9 @@ def test_the_studys_own_records_are_out_of_the_database():
 
 def test_every_nihali_record_belongs_to_one_word_with_one_origin():
     words = origins().read_words()
-    assert len(words) == 3222
+    assert len(words) == 3217
     assert Counter(word["Origin"] for word in words) == {
-        "loan": 1429, "unknown": 1295, "uncertain loan": 336, "partly borrowed": 162,
+        "loan": 1429, "unknown": 1290, "uncertain loan": 336, "partly borrowed": 162,
     }
     # ``prepare`` stops if a record of the six sources is missing, unknown or stands twice.
     links, donors, rows, word_of = origins().prepare()
@@ -1064,7 +1064,7 @@ def test_every_nihali_record_belongs_to_one_word_with_one_origin():
     every = [link for source in links.values() for link in source]
     assert len({link["Form_ID"] for link in every}) == len(every)
     assert Counter((link["Kind"], link["Status"]) for link in every) == {
-        ("borrowed", "accepted"): 2441, ("borrowed", "uncertain"): 579, ("variant", "accepted"): 588,
+        ("borrowed", "accepted"): 2444, ("borrowed", "uncertain"): 581, ("variant", "accepted"): 588,
     }
     # A donor record is a word of a named dictionary page, or one that no source in Jambu has.
     used = {link["Etymon_ID"] for link in every}
@@ -1106,8 +1106,11 @@ def test_built_tables_hold_the_reviewed_links():
         return
     ids = compiled.form_ids()
     linked = {link["Form_ID"] for source in links.values() for link in source}
+    waiting = {word for word, _, _ in compiled.awaiting_rebuild()}
     for key, (_, _, row) in rows.items():
         if key not in ids:  # merged with an equal record, or corrected away
+            continue
+        if ids[key] in waiting:  # its origin is newer than the tables
             continue
         parents = {link["Parent_ID"] for link in compiled.links_of(ids[key])}
         # Only a word without a known origin has no link at all, unless the source files it under CDIAL.

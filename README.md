@@ -2568,6 +2568,12 @@ modern languages are new: Hakha Lai, Falam Lai, Mara, Tedim, Thado Kuki, Paite, 
 
 The links are VanBik's, and his reconstructions keep their spelling. The tones of 497 sets stand as remarks on the entry,
 because he writes them in another chapter. Comparisons with Burmese and other languages outside Kuki-Chin are not taken in.
+
+SIL's survey of the Kuki-Chin languages of Bangladesh (`20260828-sil-kuki-chin-bangladesh.csv`: Mizo, Bawm, Pangkhua, Asho
+and Khumi) gives no etymology itself. Since 2 January 2027, 2,132 of its 3,235 words are linked to VanBik's sets, 256 of them
+as compounds. Claude made these links, and each cites the number and page of the set. Where only a part of a word belongs to
+the set, the note of the link names it: `cognate part: ni` for Khumi *kɨnni* 'sky'.
+
 Regenerate with `make ingest SOURCE=20270101-vanbik-kuki-chin`. See the
 [package notes](data/other/forms/raw_data/vanbik_2009/README.md) and the
 [review](source_checklists/20270101-vanbik-kuki-chin-review.md).
