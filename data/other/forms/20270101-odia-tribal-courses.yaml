@@ -14,7 +14,7 @@ defaults:
     - profile: odia-tribal-sounds
       input: form
       preserve_hyphens: true
-  identity: {legacy_ids: stem, append_order: 203, dedupe_by_entry_key: true}
+  identity: {legacy_ids: stem, append_order: 230, dedupe_by_entry_key: true}
   importer:
     commands: [[data/other/forms/raw_data/odia_tribal_courses_2018/import_source.py, --install]]
     note: The words of every course are in raw_data/odia_tribal_courses_2018/words/, read from the PDFs of in.gov.tribals.74099-74121 on archive.org.
