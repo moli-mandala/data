@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source, Etymological/comparative source
 - Installed rows: 1577
-- Compiled rows carrying this unit's citation keys: 1667
+- Compiled rows carrying this unit's citation keys: 1660
 - Input rows with checked grammatical evidence: 1264
 - Compiled rows with canonical grammatical tags: 1263
 - Source keys: degener-shina2008
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1577 installed records; 1667 compiled citation attestations.
+- Counts: 1577 installed records; 1660 compiled citation attestations.
 - Exclusions: the proverb and folk-belief texts, attestation numbers and inflected forms in indented sub-paragraphs, non-Shina comparanda, the bibliography, and eight cross-reference records whose targets are not uniquely resolvable remain audit-only.
 - Unresolved cases: eight printed cross-references remain unlinked; sixteen uncertain readings across fifteen headword records remain explicitly marked, primarily in Burushaski and Indus Kohistani comparanda; no systematic parser error class remains.
 - Transcription: `conversion/degener-shina.txt`; doubled vowels map to macrons and mora-positioned acute marks map to the house pitch accents, while Original preserves Degener's Berger-style spelling; the rising/falling pitch interpretation remains identified for linguistic review.

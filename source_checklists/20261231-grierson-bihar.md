@@ -6,7 +6,7 @@
 - Installed rows: 14258
 - Compiled rows carrying this unit's citation keys: 14258
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 8
 - Source keys: grierson1885bihar
 
 ## Retrospective gate assessment

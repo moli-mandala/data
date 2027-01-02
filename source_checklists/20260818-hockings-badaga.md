@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source, Etymological/comparative source
 - Installed rows: 10246
-- Compiled rows carrying this unit's citation keys: 10247
+- Compiled rows carrying this unit's citation keys: 10250
 - Input rows with checked grammatical evidence: 10246
-- Compiled rows with canonical grammatical tags: 10247
+- Compiled rows with canonical grammatical tags: 10250
 - Source keys: hockings-pilotraichoor1992
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 10246 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 10246}; blank forms 0
-- [x] 6. Parse structured linguistic information — 10246 input rows carry checked grammatical evidence; 10247 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 10246 input rows carry checked grammatical evidence; 10250 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/badaga-hockings.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 10246 installed records; 10247 compiled citation attestations.
+- Counts: 10246 installed records; 10250 compiled citation attestations.
 - Exclusions: front matter, blank leaves, the English-Badaga reverse glossary, appendices, references, and publisher advertisement are outside the 10,099-article Badaga-English scope, as are its example sentences and proverbs; six articles are remarks on a sound and no words; no lexical article was structurally corrupt.
 - Unresolved cases: names of places and persons keep their DEDR numbers in the etymology and are not linked; 20 articles are image-reviewed and all others retain a typed transcription-review marker.
 - Transcription: `conversion/badaga-hockings.txt` converts source vowel-length colons to display macrons while preserving Original; the importer restores the underdots that the OCR garbles; durable scan-backed decisions live in `20260818-hockings-badaga-corrections.csv`, readings of single words, passages and DEDR numbers in `20260818-hockings-badaga-readings.csv`.

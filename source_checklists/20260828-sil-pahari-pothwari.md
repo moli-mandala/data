@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 3038
-- Compiled rows carrying this unit's citation keys: 3038
+- Compiled rows carrying this unit's citation keys: 3030
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: lothers-lothers2010pahari
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 3038 installed records; 3038 compiled citation attestations.
+- Counts: 3038 installed records; 3030 compiled citation attestations.
 - Exclusions: the 434 Abbottabad and Mansehra Hindko comparison cells, including eighteen source blanks at items 209--217, are audit-only; all 3,038 responses from the fourteen Pahari, Pothwari and Mirpuri target lists install.
 - Unresolved cases: no concept, list row, response cell or source symbol remains structurally unparsed; fourteen printed `AUS` labels in the invariant OSI row are retained raw and explicitly normalized to the Osia list.
 - Transcription: `conversion/sil-pahari-pothwari.txt`; no OCR is used. Appendix B.1 has a complete positioned Doulos SIL text layer, and content-stream order preserves the source's Indological Phonetic Script, length, nasalisation and breathy-voice marks.

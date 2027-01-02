@@ -6,7 +6,7 @@
 - Installed rows: 90
 - Compiled rows carrying this unit's citation keys: 90
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 2
 - Source keys: das1987yerava
 
 ## Retrospective gate assessment

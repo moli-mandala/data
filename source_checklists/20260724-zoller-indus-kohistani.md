@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 13003
-- Compiled rows carrying this unit's citation keys: 12365
+- Compiled rows carrying this unit's citation keys: 12377
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 9296
+- Compiled rows with canonical grammatical tags: 9303
 - Source keys: zoller2005
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 13003 installed records; 12365 compiled citation attestations.
+- Counts: 13003 installed records; 12377 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/zoller.txt`.

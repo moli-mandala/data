@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 2497
-- Compiled rows carrying this unit's citation keys: 2497
+- Compiled rows carrying this unit's citation keys: 2555
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: watters2013northerndhule
@@ -31,7 +31,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 2497 installed records; 2497 compiled citation attestations.
+- Counts: 2497 installed records; 2555 compiled citation attestations.
 - Exclusions: the 210-cell Toranmal comparison-control list, twenty-one target blanks and two ambiguous target cells remain cell-addressed and audit-only.
 - Unresolved cases: item 10/KEL at PDF 92 printed 84 left and item 31/MUN at PDF 97 printed 89 left are ambiguous targets; item 74/TOR at PDF 105 printed 97 right is an ambiguous control; none is guessed or installed.
 - Transcription: every IPA cell was transcribed and visually verified by hand from rendered pages; OCR/PDF text and later Noira/Bareli publications were locator or post-freeze reconciliation aids only and supplied or verified no retained reading.

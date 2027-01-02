@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 33
-- Compiled rows carrying this unit's citation keys: 45425
+- Compiled rows carrying this unit's citation keys: 143744
 - Input rows with checked grammatical evidence: 27
-- Compiled rows with canonical grammatical tags: 13832
+- Compiled rows with canonical grammatical tags: 111803
 - Source keys: grierson-lsi1928, hallberg1992pashto, liljegren-hindukush, oped2026, perder2013dameli, platts1884
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 33 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 2 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 33}; blank forms 0
-- [x] 6. Parse structured linguistic information — 27 input rows carry checked grammatical evidence; 13832 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 27 input rows carry checked grammatical evidence; 111803 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dameli-donors.txt, conversion/liljegren-hindukush.txt, conversion/perder-dameli.txt, conversion/ssnp.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 33 installed records; 45425 compiled citation attestations.
+- Counts: 33 installed records; 143744 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/dameli-donors.txt`, `conversion/liljegren-hindukush.txt`, `conversion/perder-dameli.txt`, `conversion/ssnp.txt`.

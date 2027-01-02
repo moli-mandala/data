@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 159
-- Compiled rows carrying this unit's citation keys: 163
+- Compiled rows carrying this unit's citation keys: 164
 - Input rows with checked grammatical evidence: 7
-- Compiled rows with canonical grammatical tags: 70
+- Compiled rows with canonical grammatical tags: 71
 - Source keys: burrow-emeneau1972den2
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 159 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 32 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 159}; blank forms 0
-- [x] 6. Parse structured linguistic information — 7 input rows carry checked grammatical evidence; 70 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 7 input rows carry checked grammatical evidence; 71 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/dedr.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 159 installed records; 163 compiled citation attestations.
+- Counts: 159 installed records; 164 compiled citation attestations.
 - Exclusions: of 448 split page-agent form candidates, 159 DEDS forms are installed after independent current-DEDR language/form/gloss corroboration; 20 comparison-only, 28 queried, 14 deleted, 3 loan, 1 active borrowed, 46 transcription-unreconciled, 25 DEDS target-unresolved, and 152 DBIA loan-entry-pending candidates remain audit-only.
 - Unresolved cases: the 46 uncorroborated DEDS transcriptions, 25 DEDS forms without a current target, all 152 active DBIA additions/corrections, and all 119 page-agent running-text segments await their applicable diplomatic or loan-entry review; no unreviewed prose or DBIA form is published.
 - Transcription: `conversion/dedr.txt`; printed S² labels are treated as DEN-II new-entry numbers, not historical DEDS IDs, and forms are routed only after current-DEDR language/form/gloss corroboration; 39 installed forms use a registered dialect ID.

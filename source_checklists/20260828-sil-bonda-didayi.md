@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 1938
-- Compiled rows carrying this unit's citation keys: 2171
+- Compiled rows carrying this unit's citation keys: 2148
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 73
+- Compiled rows with canonical grammatical tags: 75
 - Source keys: mathew-chamberlain2022bonda-didayi
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1938 installed records; 2171 compiled citation attestations.
+- Counts: 1938 installed records; 2148 compiled citation attestations.
 - Exclusions: 36 target cells at four source-disqualified prompts, seventeen explicit target no-entry/dash cells, one physically omitted target row, and all 840 Gutob, Parenga, Rona Desiya, and Oriya comparison cells are audit-only; 1,836 attested target cells yield 1,938 installed rows after comma alternatives.
 - Unresolved cases: Orapadar Upper Didayi item 174 `those` at PDF page 45 / printed page 40 is physically absent and remains missing without a guessed form; no glyph is ambiguous, clipped, or illegible.
 - Transcription: `conversion/sil-bonda-didayi.txt`; all 2,730 cells across thirty rendered pages were visually checked. The appendix is born-digital Unicode and OCR was not used; one broken text-map glyph was manually corrected from the rendered page.

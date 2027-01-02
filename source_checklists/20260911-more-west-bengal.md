@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 1835
-- Compiled rows carrying this unit's citation keys: 1835
+- Compiled rows carrying this unit's citation keys: 1795
 - Input rows with checked grammatical evidence: 1835
-- Compiled rows with canonical grammatical tags: 1835
+- Compiled rows with canonical grammatical tags: 1795
 - Source keys: census2016westbengal
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1835 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 3 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1835}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1835 input rows carry checked grammatical evidence; 1835 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1835 input rows carry checked grammatical evidence; 1795 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/more-ascii.txt, conversion/more-ipa.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1835 installed records; 1835 compiled citation attestations.
+- Counts: 1835 installed records; 1795 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/more-ascii.txt`, `conversion/more-ipa.txt`.

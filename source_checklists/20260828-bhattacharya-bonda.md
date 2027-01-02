@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 3330
-- Compiled rows carrying this unit's citation keys: 3330
+- Compiled rows carrying this unit's citation keys: 3274
 - Input rows with checked grammatical evidence: 183
-- Compiled rows with canonical grammatical tags: 183
+- Compiled rows with canonical grammatical tags: 179
 - Source keys: bhattacharya1968bonda
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 3330 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 3330}; blank forms 0
-- [x] 6. Parse structured linguistic information — 183 input rows carry checked grammatical evidence; 183 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 183 input rows carry checked grammatical evidence; 179 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/bhattacharya-bonda.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 3330 installed records; 3330 compiled citation attestations.
+- Counts: 3330 installed records; 3274 compiled citation attestations.
 - Exclusions: one exact repeated `da?tukui` alternant is audit-only; all 2,881 structured records remain accounted for and yield 3,330 installed rows.
 - Unresolved cases: eight malformed, absent, or multiply matching printed `see` targets remain unlinked and intentionally glossless; 27 uniquely resolved references link to their source targets, and one two-target reference receives only the targets' shared gloss. Three Hill Bondo records printed without definitions retain blank glosses.
 - Transcription: `conversion/bhattacharya-bonda.txt` identity-preserves NFC source Unicode; top-level commas and semicolons split alternants, question mark remains a source transcription symbol, and the three terminal `(E?)` provenance/query markers are audit-preserved but removed from Form and tagged `uncertain`.

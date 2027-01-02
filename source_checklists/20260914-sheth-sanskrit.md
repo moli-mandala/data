@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 26276
-- Compiled rows carrying this unit's citation keys: 123444
+- Compiled rows carrying this unit's citation keys: 124036
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 76064
+- Compiled rows with canonical grammatical tags: 76577
 - Source keys: sheth1923
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 26276 installed records; 123444 compiled citation attestations.
+- Counts: 26276 installed records; 124036 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/sheth-ddsa.txt`.

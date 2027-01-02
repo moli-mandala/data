@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 4939
-- Compiled rows carrying this unit's citation keys: 4648
+- Compiled rows carrying this unit's citation keys: 4741
 - Input rows with checked grammatical evidence: 83
 - Compiled rows with canonical grammatical tags: 79
 - Source keys: abraham-sako2021
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 4939 installed records; 4648 compiled citation attestations.
+- Counts: 4939 installed records; 4741 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/tagin-puroik.txt`.

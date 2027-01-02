@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 1619
-- Compiled rows carrying this unit's citation keys: 1619
+- Compiled rows carrying this unit's citation keys: 1501
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: john2008jaunsari
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1619 installed records; 1619 compiled citation attestations.
+- Counts: 1619 installed records; 1501 compiled citation attestations.
 - Exclusions: 1,110 Hindi, Bangani, Jaunpuri, Nagpuriya, and Sirmauri comparison-control responses and the three source-disqualified prompts 11, 23, and 24 are audit-only; 1,619 responses from seven Jaunsari lists install.
 - Unresolved cases: no private-use byte or source line remains unmapped or unparsed; Khanaad's coordinate uses the report's documented Kandar census-place identification.
 - Transcription: `conversion/sil-jaunsari.txt`; 5,059 SAG legacy-font occurrences were decoded with SIL's official SAGIPA2Uni.map and the exact 32 used bytes are pinned.

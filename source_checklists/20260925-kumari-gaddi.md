@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 392
-- Compiled rows carrying this unit's citation keys: 392
+- Compiled rows carrying this unit's citation keys: 390
 - Input rows with checked grammatical evidence: 151
 - Compiled rows with canonical grammatical tags: 151
 - Source keys: kumari2026gaddi
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 392 installed records; 392 compiled citation attestations.
+- Counts: 392 installed records; 390 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/kumari-gaddi-ipa.txt`.

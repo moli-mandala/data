@@ -6,7 +6,7 @@
 - Installed rows: 7290
 - Compiled rows carrying this unit's citation keys: 7328
 - Input rows with checked grammatical evidence: 4483
-- Compiled rows with canonical grammatical tags: 4486
+- Compiled rows with canonical grammatical tags: 4487
 - Source keys: PKED
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 7290 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 7290}; blank forms 0
-- [x] 6. Parse structured linguistic information — 4483 input rows carry checked grammatical evidence; 4486 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 4483 input rows carry checked grammatical evidence; 4487 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/peterson-kharia.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants

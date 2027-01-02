@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 990
-- Compiled rows carrying this unit's citation keys: 994
+- Compiled rows carrying this unit's citation keys: 962
 - Input rows with checked grammatical evidence: 982
-- Compiled rows with canonical grammatical tags: 986
+- Compiled rows with canonical grammatical tags: 954
 - Source keys: grierson1906korava, grierson_addenda_minora_iv_boundin
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 990 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 990}; blank forms 0
-- [x] 6. Parse structured linguistic information — 982 input rows carry checked grammatical evidence; 986 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 982 input rows carry checked grammatical evidence; 954 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/grierson-korvi-1906.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 990 installed records; 994 compiled citation attestations.
+- Counts: 990 installed records; 962 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/grierson-korvi-1906.txt`.

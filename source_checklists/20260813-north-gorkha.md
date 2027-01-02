@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 4269
-- Compiled rows carrying this unit's citation keys: 3967
+- Compiled rows carrying this unit's citation keys: 4176
 - Input rows with checked grammatical evidence: 56
 - Compiled rows with canonical grammatical tags: 56
 - Source keys: webster2022north-gorkha
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 4269 installed records; 3967 compiled citation attestations.
+- Counts: 4269 installed records; 4176 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/north-gorkha.txt`.

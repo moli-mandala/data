@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 2826
-- Compiled rows carrying this unit's citation keys: 2826
+- Compiled rows carrying this unit's citation keys: 3067
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 10
+- Compiled rows with canonical grammatical tags: 14
 - Source keys: vunnamatla-john-samuvel2012nimadi
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 2826 installed records; 2826 compiled citation attestations.
+- Counts: 2826 installed records; 3067 compiled citation attestations.
 - Exclusions: 1,207 responses/cells from the Parya Bhilali, Malvi, Hindi, Gujarati and Marathi comparison lists, five target cells printed `no entry`, 52 target cells for the four prompts absent from the appendix, and two target cells without primary forms are audit-only; 2,826 Nimadi attestations from thirteen lists install.
 - Unresolved cases: no response line or source code point remains structurally unparsed or unmapped; the two primary-form gaps and all four omitted prompts are represented explicitly instead of receiving conjectural forms.
 - Transcription: `conversion/sil-nimadi.txt`; the exact archived publisher PDF has a usable Unicode Doulos SIL text layer, so extraction uses positioned text rather than OCR and preserves the printed IPA in Original and Phonemic.

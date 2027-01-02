@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Etymological/comparative source
 - Installed rows: 4886
-- Compiled rows carrying this unit's citation keys: 4886
+- Compiled rows carrying this unit's citation keys: 4918
 - Input rows with checked grammatical evidence: 4424
-- Compiled rows with canonical grammatical tags: 4424
+- Compiled rows with canonical grammatical tags: 4431
 - Source keys: berger, ilcaa1967, yoshioka2012
 - Full-source state: 4,886 source rows installed from the font-decoded vocabulary; global compiled data still awaits a full rebuild
 
@@ -19,7 +19,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 4886 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 4886}; blank forms 0
-- [x] 6. Parse structured linguistic information — 4424 input rows carry checked grammatical evidence; 4424 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 4424 input rows carry checked grammatical evidence; 4431 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/yoshioka.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — Source-local variant endpoints/cycles and durable-ID/alias preservation pass in test_yoshioka_cleanup.py; global graph build pending
@@ -31,7 +31,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 4886 installed records; 4886 compiled citation attestations.
+- Counts: 4886 installed records; 4918 compiled citation attestations.
 - Exclusions: nine printed bare headings retained audit-only; 25 old parse fragments rejoined; all 3,212 legacy keys accounted for.
 - Unresolved cases: six ambiguous forms remain unlinked after image review of all 57 index entries (56/62 forms resolved); overall 214 entries fully resolved, two partial, four unresolved; 10 donor statements retain source uncertainty.
 - Transcription: native Gentium cmap recovery; c/č/c̣ distinct; full printed grammar, noun classes and plural suffixes retained alongside scoped tags.

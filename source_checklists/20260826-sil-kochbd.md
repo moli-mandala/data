@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 1153
-- Compiled rows carrying this unit's citation keys: 1017
+- Compiled rows carrying this unit's citation keys: 1157
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: kim-ahmad-kim-sangma2011kochbd
@@ -31,7 +31,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1153 installed records; 1017 compiled citation attestations.
+- Counts: 1153 installed records; 1157 compiled citation attestations.
 - Exclusions: 772 resolved A'tong/Bangla control rows, 90 ambiguous expanded rows, 25 printed blanks and 119 not-used rows are audit-only.
 - Unresolved cases: 225 ambiguity-only conceptual cells plus the unresolved variant at mixed item 241/site r produced 226 coordinates and 226 expanded rows with unresolved modifiers; the text layer and the Garo survey settle 136 of the 138 Koch ones, while 'snake' at two villages and 88 control rows stay out.
 - Transcription: every lexical cell was manually read from rendered physical pages 43--62; OCR, PDF text, raw legacy glyphs and installed forms were locator or post-freeze comparison only and supplied or verified no letter; the sign of the unreleased stop, which the hand reading left open, has its name in the text layer.

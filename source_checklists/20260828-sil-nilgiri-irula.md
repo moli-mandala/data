@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 2054
-- Compiled rows carrying this unit's citation keys: 2054
+- Compiled rows carrying this unit's citation keys: 2053
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 9
+- Compiled rows with canonical grammatical tags: 17
 - Source keys: ernest-oleary-kelsall2018irula
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 2054 installed records; 2054 compiled citation attestations.
+- Counts: 2054 installed records; 2053 compiled citation attestations.
 - Exclusions: 15 target cells explicitly marked missing, 1,319 neighbouring-language control responses, and 29 layout fragments are audit-only; 2,054 Irula forms are installed.
 - Unresolved cases: typed source-raster flags retain the low-resolution distinctions that need future source review; no record is structurally unparsed or unmapped.
 - Transcription: `conversion/sil-irula.txt`; structural OCR recovered the table layout and every installed IPA form was manually reviewed against enlarged 67--74 dpi source crops.

@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source, Etymological/comparative source
 - Installed rows: 14578
-- Compiled rows carrying this unit's citation keys: 11418
+- Compiled rows carrying this unit's citation keys: 14701
 - Input rows with checked grammatical evidence: 11344
-- Compiled rows with canonical grammatical tags: 8194
+- Compiled rows with canonical grammatical tags: 11389
 - Source keys: berger-auto
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 14578 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 14578}; blank forms 0
-- [x] 6. Parse structured linguistic information — 11344 input rows carry checked grammatical evidence; 8194 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 11344 input rows carry checked grammatical evidence; 11389 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/berger.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 14578 installed records; 11418 compiled citation attestations.
+- Counts: 14578 installed records; 14701 compiled citation attestations.
 - Exclusions: 2,250 pieces of text that are no entry (cross-references and fragments) are listed in berger_reading_2026/skipped.csv; example sentences, the appendix of proper names and the German index are left out.
 - Unresolved cases: 25 words whose accent or dots stay uncertain carry the tag uncertain; no page image was at hand, so the letters rest on the two text layers of the scan and on Yoshioka's citations; see berger_reading_2026/README.md.
 - Transcription: conversion/berger.txt; Berger's signs for prefixes and accent-moving endings are kept in the source file.

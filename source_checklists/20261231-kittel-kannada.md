@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 90225
-- Compiled rows carrying this unit's citation keys: 90230
+- Compiled rows carrying this unit's citation keys: 90270
 - Input rows with checked grammatical evidence: 81764
-- Compiled rows with canonical grammatical tags: 80746
+- Compiled rows with canonical grammatical tags: 81789
 - Source keys: kittel1968
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 90225 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'16': 90225}; blank forms 0
-- [x] 6. Parse structured linguistic information — 81764 input rows carry checked grammatical evidence; 80746 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 81764 input rows carry checked grammatical evidence; 81789 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/kittel-kannada.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 90225 installed records; 90230 compiled citation attestations.
+- Counts: 90225 installed records; 90270 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/kittel-kannada.txt`.

@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 3235
-- Compiled rows carrying this unit's citation keys: 3235
+- Compiled rows carrying this unit's citation keys: 3073
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 21
 - Source keys: kim-roy-sangma2011kukichin
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 3235 installed records; 3235 compiled citation attestations.
+- Counts: 3235 installed records; 3073 compiled citation attestations.
 - Exclusions: 307 standard Bangla responses and 333 external Myanmar Khumi comparison attestations are audit-only; 3,235 responses from ten Bangladesh lists install.
 - Unresolved cases: no private-use code point or source line remains unmapped or unparsed; all 53 explicit `no entry` records occur in the audit-only Myanmar Khumi comparison.
 - Transcription: `conversion/sil-bangladesh.txt`; all 16,029 SAG legacy-font occurrences were decoded from embedded font outlines and the exact 65 used glyphs are pinned.

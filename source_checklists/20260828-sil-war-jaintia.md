@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 2030
-- Compiled rows carrying this unit's citation keys: 2030
+- Compiled rows carrying this unit's citation keys: 1917
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: brightbill-kim-kim2007warjaintia
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 2030 installed records; 2030 compiled citation attestations.
+- Counts: 2030 installed records; 1917 compiled citation attestations.
 - Exclusions: 1,428 Pnar, Lyngngam, Khasi War and standard Khasi comparison responses plus one undefined printed site code U are audit-only; 2,030 responses from seven War-Jaintia lists install.
 - Unresolved cases: no private-use byte or source line remains unmapped or unparsed; the undefined site code U at item 119 is preserved as a typed source anomaly rather than guessed.
 - Transcription: `conversion/sil-bangladesh.txt`; all 2,398 SAG legacy-font occurrences were decoded with SIL's official SAGIPA2Uni.map and the exact 17 used bytes are pinned.

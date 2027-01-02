@@ -6,7 +6,7 @@
 - Installed rows: 2493
 - Compiled rows carrying this unit's citation keys: 2495
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 1
 - Source keys: nagaraja1999korku
 
 ## Retrospective gate assessment

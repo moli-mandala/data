@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 896
-- Compiled rows carrying this unit's citation keys: 896
+- Compiled rows carrying this unit's citation keys: 719
 - Input rows with checked grammatical evidence: 100
-- Compiled rows with canonical grammatical tags: 100
+- Compiled rows with canonical grammatical tags: 99
 - Source keys: grierson1903haijong
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 896 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 896}; blank forms 0
-- [x] 6. Parse structured linguistic information — 100 input rows carry checked grammatical evidence; 100 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 100 input rows carry checked grammatical evidence; 99 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/grierson-haijong-1903.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 896 installed records; 896 compiled citation attestations.
+- Counts: 896 installed records; 719 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/grierson-haijong-1903.txt`.

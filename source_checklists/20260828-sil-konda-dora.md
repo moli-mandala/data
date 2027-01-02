@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 452
-- Compiled rows carrying this unit's citation keys: 289
+- Compiled rows carrying this unit's citation keys: 290
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: blair-george2012kondadora
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 452 installed records; 289 compiled citation attestations.
+- Counts: 452 installed records; 290 compiled citation attestations.
 - Exclusions: 43 confirmed blank target cells, 86 confirmed blank control cells, and 342 attested Telugu and Adivasi Oriya control cells are audit-only; 385 attested Konda cells yield 452 installed rows after source-defined slash expansion.
 - Unresolved cases: no cell is ambiguous, clipped, illegible, source-questioned, or unresolved. The report's duplicate item number 212 is preserved as separate liver and foot prompts.
 - Transcription: `conversion/sil-konda-dora.txt`; all 856 image-scan cells (428 target and 428 controls) were manually transcribed and checked from rendered pages. The corrupt text/OCR layer is a locator scaffold only and never supplies an accepted reading.

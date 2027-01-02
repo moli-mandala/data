@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 1753
-- Compiled rows carrying this unit's citation keys: 607
+- Compiled rows carrying this unit's citation keys: 618
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: hugoniot-polster-ahmad-rajan2023easterngujari
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1753 installed records; 607 compiled citation attestations.
+- Counts: 1753 installed records; 618 compiled citation attestations.
 - Exclusions: twenty-five blank Indian target cells, eight blank non-target cells, 1,254 attested Pakistan Gujari cells republished from SSNP volume 3, 208 attested Urdu control cells, and one exact repeated Jammu target alternative are audit-only; 1,753 new Indian forms install.
 - Unresolved cases: no cell is ambiguous, clipped, illegible, or unresolved. The six Pakistan lists map explicitly to existing primary-source SSNP dialects and never overwrite them.
 - Transcription: `conversion/sil-eastern-gujari.txt`; all 3,150 cells across thirty-five lexical pages were manually compared with 180-dpi renders. The Unicode text layer was only a scaffold and OCR was not used.

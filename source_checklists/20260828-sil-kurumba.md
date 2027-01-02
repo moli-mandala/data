@@ -6,7 +6,7 @@
 - Installed rows: 3204
 - Compiled rows carrying this unit's citation keys: 3204
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 14
+- Compiled rows with canonical grammatical tags: 29
 - Source keys: blairetal2012kurumba
 - Full-source state: all 10,450 Appendix C cells manually reviewed and the 3,204 target-scope attestations installed through source-specific shared integration; consolidated CLDF and browser gates remain deferred
 

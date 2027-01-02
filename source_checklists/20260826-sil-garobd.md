@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 5157
-- Compiled rows carrying this unit's citation keys: 4444
+- Compiled rows carrying this unit's citation keys: 4898
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: kim-kim-sangma2012garo
@@ -31,7 +31,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 5157 installed records; 4444 compiled citation attestations.
+- Counts: 5157 installed records; 4898 compiled citation attestations.
 - Exclusions: 91 per-site printed gaps and 17 globally unused items are audit-only.
 - Unresolved cases: the text layer has no trace of a final glottal stop, so about one in eight Megam and Lyngngam words of items 161--307 that end in a vowel may lack one (121 printed lines); Garo has next to none (1 of 305 words of items 1--160).
 - Transcription: items 1--160 were read from the page images; the lost signs of 588 other lines come from the Tripura and Koch surveys, which print the same field lists of seven villages, and those of 518 lines from rules that items 1--160 bear out; the sources agree in all but 14 small points; `conversion/sil-bangladesh.txt` and, for Bangla, `conversion/sil-bangladesh-bengali.txt`.

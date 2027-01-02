@@ -6,7 +6,7 @@
 - Installed rows: 5440
 - Compiled rows carrying this unit's citation keys: 3951
 - Input rows with checked grammatical evidence: 5440
-- Compiled rows with canonical grammatical tags: 3741
+- Compiled rows with canonical grammatical tags: 3743
 - Source keys: DSKH
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 5440 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 5440}; blank forms 0
-- [x] 6. Parse structured linguistic information — 5440 input rows carry checked grammatical evidence; 3741 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 5440 input rows carry checked grammatical evidence; 3743 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/kharia-mla.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants

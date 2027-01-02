@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 5828
-- Compiled rows carrying this unit's citation keys: 1647
+- Compiled rows carrying this unit's citation keys: 1672
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: koshy2022bagheli
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 5828 installed records; 1647 compiled citation attestations.
+- Counts: 5828 installed records; 1672 compiled citation attestations.
 - Exclusions: 283 Standard Hindi control occurrences, 24 non-lexical by-name occurrences, 47 blank conceptual cells, and two legible but site-unassigned response lines are audit-only; 5,828 Bagheli occurrence rows from eighteen locality lists install and yield 5,829 compiled forms after one source comma-alternative expansion.
 - Unresolved cases: items 191 `berəʈɛ` and 195 `reŋeʈe` are readable but lack source site codes and remain excluded; item 189/a retains source uncertainty and item 121/l retains a medium-confidence uppercase/lowercase site-code interpretation.
 - Transcription: `conversion/sil-bagheli.txt`; the 92-block OCR output is comparison evidence only, and every response line and all 3,990 conceptual cells were manually inspected.

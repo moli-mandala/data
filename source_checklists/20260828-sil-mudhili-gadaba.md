@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 1538
-- Compiled rows carrying this unit's citation keys: 1538
+- Compiled rows carrying this unit's citation keys: 1488
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 16
 - Source keys: adimathara2019mudhili
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1538 installed records; 1538 compiled citation attestations.
+- Counts: 1538 installed records; 1488 compiled citation attestations.
 - Exclusions: eight target cells printed `No Entry`, 214 Srikakulam Telugu control responses, and five prompts printed `DISQUALIFIED` are audit-only; 1,538 target forms install.
 - Unresolved cases: two printed question-mark responses remain diplomatic in Phonemic with typed source-raster-unresolved notes; no record is structurally unparsed or unmapped.
 - Transcription: `conversion/sil-gadaba.txt`; structural OCR supplied layout only and every IPA form was visually transcribed from quarter-column crops of the 168-dpi source pages.

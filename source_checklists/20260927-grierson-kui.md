@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 1832
-- Compiled rows carrying this unit's citation keys: 1832
+- Compiled rows carrying this unit's citation keys: 1523
 - Input rows with checked grammatical evidence: 1292
-- Compiled rows with canonical grammatical tags: 1292
+- Compiled rows with canonical grammatical tags: 1128
 - Source keys: grierson1906kui
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1832 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 13 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1832}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1292 input rows carry checked grammatical evidence; 1292 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1292 input rows carry checked grammatical evidence; 1128 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/grierson-kui-1906.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1832 installed records; 1832 compiled citation attestations.
+- Counts: 1832 installed records; 1523 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/grierson-kui-1906.txt`.

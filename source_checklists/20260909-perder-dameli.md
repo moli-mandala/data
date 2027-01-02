@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Survey wordlists or comparative tables, Etymological/comparative source
 - Installed rows: 1856
-- Compiled rows carrying this unit's citation keys: 1866
+- Compiled rows carrying this unit's citation keys: 1657
 - Input rows with checked grammatical evidence: 1307
-- Compiled rows with canonical grammatical tags: 1315
+- Compiled rows with canonical grammatical tags: 1213
 - Source keys: cacopardo2008dameli, morgenstierne1942dameli, perder2013dameli
 - Full-source state: 1,856 lexical records installed from 3,398 audited source units; source review and fresh visual sample complete
 
@@ -19,7 +19,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1856 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1856}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1307 input rows carry checked grammatical evidence; 1315 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1307 input rows carry checked grammatical evidence; 1213 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/perder-dameli.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -31,7 +31,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1856 installed records; 1866 compiled citation attestations.
+- Counts: 1856 installed records; 1657 compiled citation attestations.
 - Exclusions: 522 audit-only units: affixes, phoneme inventories, non-Dameli comparanda, rejected forms, unglossed/repeated fragments and joint citations split into explicit children.
 - Unresolved cases: source-questioned glosses and historical numeral interpretation, tentative donor claims and four independently unglossed conjunct complements are retained with typed audit reasons.
 - Transcription: source Orientalist transcription preserved as Original; only separately bracketed source IPA in Phonemic; 75-rule perder-dameli profile retains tone, nasality, length and source segmental distinctions.

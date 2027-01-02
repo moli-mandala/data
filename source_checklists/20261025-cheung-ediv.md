@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Etymological/comparative source
 - Installed rows: 12960
-- Compiled rows carrying this unit's citation keys: 14139
+- Compiled rows carrying this unit's citation keys: 18185
 - Input rows with checked grammatical evidence: 2161
-- Compiled rows with canonical grammatical tags: 2169
+- Compiled rows with canonical grammatical tags: 2637
 - Source keys: cheung2007ediv
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 12960 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 56 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 12960}; blank forms 0
-- [x] 6. Parse structured linguistic information — 2161 input rows carry checked grammatical evidence; 2169 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 2161 input rows carry checked grammatical evidence; 2637 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/cheung-ediv.txt, data/other/forms/20261025-cheung-ediv.yaml; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 12960 installed records; 14139 compiled citation attestations.
+- Counts: 12960 installed records; 18185 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/cheung-ediv.txt`, `data/other/forms/20261025-cheung-ediv.yaml`.

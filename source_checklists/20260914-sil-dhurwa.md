@@ -6,7 +6,7 @@
 - Installed rows: 809
 - Compiled rows carrying this unit's citation keys: 809
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 0
+- Compiled rows with canonical grammatical tags: 3
 - Source keys: josephmichael2021dhurwa
 
 ## Retrospective gate assessment

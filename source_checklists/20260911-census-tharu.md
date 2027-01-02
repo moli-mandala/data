@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Website/API or external CLDF
 - Installed rows: 1520
-- Compiled rows carrying this unit's citation keys: 2263
+- Compiled rows carrying this unit's citation keys: 2267
 - Input rows with checked grammatical evidence: 0
-- Compiled rows with canonical grammatical tags: 18
+- Compiled rows with canonical grammatical tags: 22
 - Source keys: mitchell-eichentopf2013tharu
 
 ## Retrospective gate assessment
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1520 installed records; 2263 compiled citation attestations.
+- Counts: 1520 installed records; 2267 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/census-ipa.txt`.

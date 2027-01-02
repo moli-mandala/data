@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary
 - Installed rows: 1146
-- Compiled rows carrying this unit's citation keys: 1146
+- Compiled rows carrying this unit's citation keys: 1081
 - Input rows with checked grammatical evidence: 860
-- Compiled rows with canonical grammatical tags: 860
+- Compiled rows with canonical grammatical tags: 818
 - Source keys: grierson1916sodochi
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1146 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 3 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1146}; blank forms 0
-- [x] 6. Parse structured linguistic information — 860 input rows carry checked grammatical evidence; 860 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 860 input rows carry checked grammatical evidence; 818 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/grierson-sodochi-1916.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1146 installed records; 1146 compiled citation attestations.
+- Counts: 1146 installed records; 1081 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/grierson-sodochi-1916.txt`.

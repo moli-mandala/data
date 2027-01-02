@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 6320
-- Compiled rows carrying this unit's citation keys: 6320
+- Compiled rows carrying this unit's citation keys: 6815
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 5
 - Source keys: varkey-vunnamatla2018bareli
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 6320 installed records; 6320 compiled citation attestations.
+- Counts: 6320 installed records; 6815 compiled citation attestations.
 - Exclusions: 789 standard-language controls, 105 cells printed `NO ENTRY`, and all 33 cells for the source-disqualified `millet` prompt are audit-only; 6,320 regional attestations from 30 lists install.
 - Unresolved cases: two source forms end in a literal unmatched open bracket; both are preserved diplomatically and carry typed uncertainty notes, while no record remains structurally unparsed or unmapped.
 - Transcription: `conversion/sil-bareli-pauri.txt`; the PDF has a usable Unicode Charis/Doulos SIL text layer, so extraction uses positioned text rather than OCR and preserves the printed IPA in Original and Phonemic.

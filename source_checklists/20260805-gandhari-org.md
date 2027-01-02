@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, Website/API or external CLDF, Etymological/comparative source
 - Installed rows: 1512
-- Compiled rows carrying this unit's citation keys: 1512
+- Compiled rows carrying this unit's citation keys: 2569
 - Input rows with checked grammatical evidence: 1512
-- Compiled rows with canonical grammatical tags: 1512
+- Compiled rows with canonical grammatical tags: 2569
 - Source keys: gandhari
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1512 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1512}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1512 input rows carry checked grammatical evidence; 1512 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1512 input rows carry checked grammatical evidence; 2569 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/gandhari.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1512 installed records; 1512 compiled citation attestations.
+- Counts: 1512 installed records; 2569 compiled citation attestations.
 - Exclusions: of 5,807 Sanskrit-bearing API articles, 371 ambiguous matches, 3,923 unmatched articles, and 1 article without a parsed Sanskrit etymon remain audit-only; 1,512 unique exact accent-normalized CDIAL matches are installed.
 - Unresolved cases: the 4,295 non-unique or unmatched CDIAL assignments remain conservatively unlinked in the audit; source-site reuse terms were not stated.
 - Transcription: `conversion/gandhari.txt`; source spelling, Kharoshthi, and phonetic fields remain separate, with full paradigms retained only in the audit.

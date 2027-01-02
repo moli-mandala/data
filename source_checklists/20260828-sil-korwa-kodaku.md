@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
 - Installed rows: 4459
-- Compiled rows carrying this unit's citation keys: 6864
+- Compiled rows carrying this unit's citation keys: 6608
 - Input rows with checked grammatical evidence: 691
-- Compiled rows with canonical grammatical tags: 1326
+- Compiled rows with canonical grammatical tags: 1303
 - Source keys: behera2022korwakodaku
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 4459 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 2 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 4459}; blank forms 0
-- [x] 6. Parse structured linguistic information — 691 input rows carry checked grammatical evidence; 1326 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 691 input rows carry checked grammatical evidence; 1303 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/sil-korwa-kodaku.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 4459 installed records; 6864 compiled citation attestations.
+- Counts: 4459 installed records; 6608 compiled citation attestations.
 - Exclusions: 1,453 attested comparison-control responses, seventeen blank or unlisted control cells, fifty target cells printed or assigned `NO ENTRY`, and two responses carrying unidentified source site codes are audit-only; 4,458 variant-expanded rows from nine Korwa and nine Kodaku lists install.
 - Unresolved cases: PDF page 73 item 83 `buluŋg` bears unidentified source code `u`, and PDF page 84 item 173 `nɐʔa` bears unidentified source code `n`; both remain diplomatically transcribed in the unresolved ledger but are not reassigned.
 - Transcription: `conversion/sil-korwa-kodaku.txt`; Appendix B.5 is typeset Unicode rather than handwritten, but every one of its 2,900 printed response rows and all 5,250 conceptual cells were manually checked across PDF pages 66–90; OCR and text extraction served only as comparison scaffolds.

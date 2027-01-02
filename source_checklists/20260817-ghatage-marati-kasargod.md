@@ -4,9 +4,9 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Dictionary or glossary, OCR-heavy source
 - Installed rows: 1271
-- Compiled rows carrying this unit's citation keys: 1236
+- Compiled rows carrying this unit's citation keys: 1262
 - Input rows with checked grammatical evidence: 1195
-- Compiled rows with canonical grammatical tags: 1163
+- Compiled rows with canonical grammatical tags: 1187
 - Source keys: ghatage-kasargod1970
 
 ## Retrospective gate assessment
@@ -18,7 +18,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 - [x] 3. Plan the installed files and identifiers — 1271 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
 - [x] 5. Emit the rich import schema — row widths {'15': 1271}; blank forms 0
-- [x] 6. Parse structured linguistic information — 1195 input rows carry checked grammatical evidence; 1163 compiled rows carry canonical grammatical tags
+- [x] 6. Parse structured linguistic information — 1195 input rows carry checked grammatical evidence; 1187 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/ghatage.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1271 installed records; 1236 compiled citation attestations.
+- Counts: 1271 installed records; 1262 compiled citation attestations.
 - Exclusions: 1 corrupt alternate candidate remains audit-only while its readable main form is installed.
 - Unresolved cases: 1,115 OCR records remain explicitly unreviewed; 129 are source-image verified, and the deterministic 20-record sample passes after correction.
 - Transcription: `conversion/ghatage.txt`; every installed form retains `ocr-review`, and the source is marked OCR in the browser bibliography.

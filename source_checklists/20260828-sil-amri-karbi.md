@@ -4,7 +4,7 @@
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
 - Installed rows: 5092
-- Compiled rows carrying this unit's citation keys: 2097
+- Compiled rows carrying this unit's citation keys: 2161
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: abraham-daimary2021amrikarbi
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 5092 installed records; 2097 compiled citation attestations.
+- Counts: 5092 installed records; 2161 compiled citation attestations.
 - Exclusions: 631 Khasi and Assamese control responses, six explicit `no entry` cells, and 237 exact repeated target occurrences printed under multiple similarity groups are audit-only; 5,092 forms from three Amri Karbi and twelve Karbi lists install. Four reported Amri lists absent from Appendix B.3 are not reconstructed.
 - Unresolved cases: no transcription is unresolved or illegible. Excluded Assamese control item 91/Z faithfully retains the source-marked uncertainty `soʌ̆ĭ??` at PDF page 59.
 - Transcription: `conversion/sil-amri-karbi.txt`; Appendix B.3 is typeset Unicode, and all 5,219 conceptual cells plus all 5,966 printed records were manually compared against the 79 rendered canonical pages. No OCR was used.
