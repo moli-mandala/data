@@ -141,14 +141,18 @@ def install(stem: str, own: list[dict[str, str]]) -> None:
         return row["Form_ID"] in mine or bool(gone)
 
     present = read_assignments([path])
+    others = [row for row in present if not old(row)]
     # An importer writes its own links first and keeps those that were added later below them. Two pull requests that add
-    # rows at the end of the same file conflict, so these go above the last ten that name a version of Claude.
-    later = len(list(takewhile(lambda row: VERSION.search(row["Source"]), reversed(present))))
-    place = next((number for number, row in enumerate(present) if old(row)), len(present) - min(later, 10))
+    # rows at the end of the same file conflict, so these go above the last ten that name a version of Claude, and stay
+    # where they are as long as all rows below them name one.
+    later = len(list(takewhile(lambda row: VERSION.search(row["Source"]), reversed(others))))
+    place = next((number for number, row in enumerate(present) if old(row)), 0)
+    if place < len(others) - later:
+        place = len(others) - min(later, 10)
     for row in present:
         if old(row) and dict(row) not in own:
             print("replaced:", dict(row))
-    write_file(path, [*(row for row in present[:place]), *own, *(row for row in present[place:] if not old(row))])
+    write_file(path, [*others[:place], *own, *others[place:]])
 
 
 def main() -> None:
