@@ -139,6 +139,12 @@ class Turner:
             for row in csv.DictReader(handle):
                 if row["Rank"] == "1" and row["Child_ID"] in words:
                     self.cited[row["Parent_ID"]].add(words[row["Child_ID"]])
+        # The same words in the table made from his text, which has them under the entry, not under its sections
+        self.own: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
+        with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as handle:
+            for language, number, form, gloss, *_ in csv.reader(handle):
+                if language in ("Pk", "Ap"):
+                    self.own[number].add((language, form, gloss))
 
         self.sections: dict[str, list[str]] = defaultdict(list)
         for number in self.entries:
@@ -147,12 +153,25 @@ class Turner:
             addenda = defaultdict(list)
             for row in csv.DictReader(handle):
                 addenda[row["Main_ID"]].append(row["Addendum_ID"])
+        self.merged = {number for numbers in addenda.values() for number in numbers}
         pages = "".join(pickle.loads((ROOT / "data/cdial/cdial.pickle").read_bytes()))
         parts = re.split(r"<number>(.*?)</number>", pages)
         printed = {number.strip(): plain(text) for number, text in zip(parts[1::2], parts[2::2])}
         # An entry with the words of the Addenda that belong to it
         self.text = {number: re.sub(r"\s+", " ", " ".join(printed.get(part, "") for part in [number, *addenda[number]]))
                      for number in printed.keys() | addenda.keys()}
+
+    def cites(self, cited: str, number: str) -> bool:
+        """Whether Turner has a Prakrit word with its meaning ("Pk. kaccha 'armpit, side'") in this section.
+
+        Jambu gives a few of his words another origin than he does.  Such a word is in none of the sections in
+        the compiled tables, and then his own table decides."""
+        def found(words: set[tuple[str, str, str]]) -> bool:
+            return any(cited == f"{language}. {form}{quoted(gloss)}" for language, form, gloss in words)
+
+        main = number.split("-")[0]
+        return found(self.cited[number]) or found(self.own[main]) and not any(
+            found(self.cited[section]) for section in self.sections[main])
 
     def headword(self, number: str) -> str:
         row = self.entries[number]
@@ -233,7 +252,7 @@ def wrong(line: dict[str, str], verb: bool | None, equivalent: str, turner: Turn
         entry = number.rstrip("?")
         if entry in ("", "-"):
             continue
-        if entry not in turner.entries or turner.entries[entry]["Redirect"]:
+        if entry not in turner.entries or entry in turner.merged:
             yield f"{entry} is no entry"
             return
         if turner.shown(entry) != text:
@@ -249,8 +268,9 @@ def wrong(line: dict[str, str], verb: bool | None, equivalent: str, turner: Turn
             part, form = brackets(text)[1] if place == "note" else text, letters(match["form"])
             there = form in part or stands(form, part)
         else:
-            there = any(match["word"] == f"{language}. {form}{quoted(gloss)}"
-                        for language, form, gloss in turner.cited[place])
+            there = turner.cites(match["word"], place)
+            if leads_to := turner.entries[etymon]["Redirect"]:  # Jambu has joined the entry with another one
+                there = there or turner.cites(match["word"], leads_to)
         if not there:
             yield f"{match['word']} is not in {place} of {etymon}"
     if basis in ("word", "headword+word", "reference+word"):

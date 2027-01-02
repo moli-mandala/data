@@ -1,4 +1,5 @@
 """The links of Sheth's Prakrit dictionary to Turner's, and the two tables of decisions behind them."""
+import copy
 import csv
 import re
 import sys
@@ -86,17 +87,19 @@ def test_second_spellings_and_verb_forms_have_no_links_of_their_own(part):
 @pytest.mark.parametrize("stem", STEMS)
 def test_links_lead_to_entries_of_turner(stem, turner):
     linked = {row["Etymon_ID"] for row in B.installed(stem)}
-    assert not {entry for entry in linked if entry not in turner.entries or turner.entries[entry]["Redirect"]}
+    assert linked <= set(turner.entries) and not linked & turner.merged
 
 
 @pytest.mark.parametrize("part, entry, sense, prakrit, sanskrit", [
     (FIRST, "p93:e24", 1, "-", "-"),             # अस्सत्थ [अस्वस्थ] 'ill', not the tree
     (FIRST, "p170:e35", 1, "2356?", "2356"),     # उल्लण [उल्बण]: Turner refers from it to *urvara
+    (FIRST, "p189:e9", 1, "1853?", ""),          # ऊसअ 'pillow': Turner has it under 2555 too, and doubts both
     (FIRST, "p214:e14", 1, "2588", "2588"),      # कच्छ [कक्ष] 'armpit'
     (FIRST, "p214:e14", 2, "2589", "2589"),      # कच्छ [कक्ष] 'undergrowth'
     (FIRST, "p214:e14", 7, "-", "-"),            # कच्छ [कक्ष] 'harem'
     (FIRST, "p214:e14", 8, "2592", "2592"),      # कच्छ [कक्ष] 'girth': kakṣyā̀
     (FIRST, "p214:e14", 17, "2618", "-"),        # कच्छ [कक्ष] 'watery land': the word kaccha
+    (FIRST, "p263:e33", 1, "-", ""),             # कोड्ड: kuḍḍa 'wonder', not kuḍḍa 'wall', where Turner has it
     (FIRST, "p265:e36", 1, "3615", ""),          # कोल्हुअ 'jackal'
     (FIRST, "p265:e36", 2, "3536", ""),          # कोल्हुअ 'sugarcane press'
     (FIRST, "p377:e4", 1, "11006", ""),          # णंगल 'beak': Turner has it with 'plough'
@@ -112,6 +115,7 @@ def test_links_lead_to_entries_of_turner(stem, turner):
     (FIRST, "p860:e27", 1, "12292", "12292"),    # सत्त [शप्त] 'cursed'
     (FIRST, "p860:e29", 1, "13085-5", "13085-5"),  # सत्त [सक्त] 'attached'
     (FIRST, "p862:e2", 1, "13882", ""),          # सत्थ 'gone': srasta
+    (FIRST, "p911:e1", 1, "-", "-"),             # सुअरिअ [सुचरित]: Turner only names it, in an entry that he deletes
     (FIRST, "p917:e40", 1, "13476", "-"),        # सुपण्ण: the bracket सुवर्ण is a misprint for सुपर्ण
     (SECOND, "p2:e26", 1, "238", "238"),         # अइट्ठ [अदृष्ट]: headword
     (SECOND, "p17:e19", 1, "68-2x", ""),         # अग्गल 'more': agra with -la
@@ -124,6 +128,7 @@ def test_links_lead_to_entries_of_turner(stem, turner):
     (SECOND, "p461:e22", 1, "6316", "6316"),     # दास 'slave'
     (SECOND, "p461:e22", 2, "6314", "6314"),     # दास 'fisherman'
     (SECOND, "p667:e26", 1, "-", "-"),           # मज्जण 'bathing', not mārjana 'cleaning'
+    (SECOND, "p688:e31", 1, "10264-3", "-"),     # मिआ, a queen: not 14755a, the number of the Addenda
     (SECOND, "p712:e20", 1, "2461", "2461"),     # रिट्ठि 'sword': Turner refers from riṣṭi to r̥ṣṭí
     (SECOND, "p712:e20", 2, "10748", "10748"),   # रिट्ठि 'misfortune'
     (SECOND, "p712:e20", 3, "-", "-"),           # रिट्ठि 'hole'
@@ -191,3 +196,20 @@ def test_a_verb_rests_on_a_word_of_turner_only_if_that_is_a_verb(turner):
     for decision, is_verb in ((noun, False), (verb, True)):
         assert list(claims.wrong(decision, is_verb, "", turner)) == []
         assert list(claims.wrong(decision, not is_verb, "", turner))
+
+
+def test_what_jambu_moves_is_still_in_turners_dictionary(turner):
+    """The tables of decisions say what he has, also where Jambu gives one of his words another origin or joins two entries."""
+    jambu = copy.copy(turner)
+    word = ("Pk", "pōaï", "plaits")
+    jambu.cited = turner.cited | {"8785": turner.cited["8785"] - {word}, "j479": {word}}
+    thread = line(SECOND, "p615:e48", 1)
+    assert list(claims.wrong(thread, True, "", jambu)) == []
+    assert list(claims.wrong(thread | {"Cited": "Pk. pōaï 'sews'"}, True, "", jambu))
+
+    jambu, word = copy.copy(turner), ("Pk", "sōsa", "drying up")
+    jambu.entries = turner.entries | {"12642-2": turner.entries["12642-2"] | {"Redirect": "12643"}}
+    jambu.cited, jambu.own = (words | {"12642": words["12642"] - {word}, "12643": {word}} for words in (turner.cited, turner.own))
+    dryness = line(FIRST, "p936:e15", 1)
+    assert dryness["Etymon"] == "12642-2"
+    assert list(claims.wrong(dryness, False, "śōṣa", jambu)) == []

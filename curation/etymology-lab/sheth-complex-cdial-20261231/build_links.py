@@ -85,14 +85,18 @@ def headword(text: str) -> str:
     return f"Turner's {'reconstructed ' if text.startswith('*') else ''}headword"
 
 
-def turner(cited: str) -> str:
+def turner(cited: str, etymon: str) -> str:
     """The sentence about Turner's own Prakrit word, without its full stop."""
+    if not cited:
+        return ""
     match = CITED.fullmatch(cited)
     word, place = match["word"], match["place"]
     if place == "note":
         return f"Turner names {word} in his note on the entry"
     if place == "text":  # beside another word of the entry, so that the tables have no row for it
         return f"Turner names {word} in the text of the entry"
+    if place and place.split("-")[0] != etymon.rstrip("?").split("-")[0]:  # a number of the Addenda
+        return f"Turner cites {word} under {place}"
     return f"Turner cites {word} {f'in section {place} of the entry' if place else 'here'}"
 
 
@@ -105,12 +109,12 @@ def bracket(equivalent: str) -> str:
 
 def prakrit_note(decision: dict[str, str]) -> str:
     basis, equivalent, cited = decision["Basis"], decision["Equivalent"], decision["Cited"]
-    head = headword(decision["Headword"])
-    other_form = f"{turner(cited)}, not this form." if cited else "Turner cites no such Prakrit word."
+    head, cites = headword(decision["Headword"]), turner(cited, decision["Etymon"])
+    other_form = f"{cites}, not this form." if cited else "Turner cites no such Prakrit word."
     compound = ":sub:" in decision["Entry"]
     reference = f"Sheth only refers to another {'word' if compound else 'article'} (“{decision['Meaning']}”)"
     if basis == "headword+word":
-        note = f"Sheth's Sanskrit equivalent {equivalent} is {head}, and {turner(cited)}."
+        note = f"Sheth's Sanskrit equivalent {equivalent} is {head}, and {cites}."
     elif basis == "headword":
         note = f"Sheth's Sanskrit equivalent {equivalent} is {head}; {other_form}"
     elif basis == "equivalent":
@@ -126,9 +130,9 @@ def prakrit_note(decision: dict[str, str]) -> str:
         name = decision["Headword"].split(" '")[0]
         note = f"{head} {name} is the Sanskrit of this compound (Sheth's bracket: {equivalent}); {other_form}"
     elif basis == "word":
-        note = f"{turner(cited)}.{bracket(equivalent)}"
+        note = f"{cites}.{bracket(equivalent)}"
     elif basis == "form":
-        note = f"Another form of a word of this entry: {turner(cited)}.{bracket(equivalent)}"
+        note = f"Another form of a word of this entry: {cites}.{bracket(equivalent)}"
     elif basis == "root":
         parts = "prefix and root" if "+" in equivalent else "root"
         note = f"Sheth derives the verb from {equivalent}, the {parts} of {head}; " + (
@@ -138,7 +142,7 @@ def prakrit_note(decision: dict[str, str]) -> str:
     elif basis == "reference":
         note = f"{reference}; the link is that of the word there."
     elif basis == "reference+word":
-        note = f"{reference}; {turner(cited)}."
+        note = f"{reference}; {cites}."
     else:
         raise ValueError(f"{decision['Entry']}: unknown basis {basis!r}")
     return f"{note} {decision['Remark'][0].upper()}{decision['Remark'][1:]}." if decision["Remark"] else note

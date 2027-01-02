@@ -10,20 +10,20 @@ words only.
 | | First part | Second part |
 |---|---:|---:|
 | headwords | 31,519 | 10,206 |
-| lines of the table with a link | 12,124 of 31,952 | 5,598 of 10,570 |
-| compounds that have an entry of their own in Turner | | 627 |
-| links of Prakrit rows | 15,499 to 6,464 entries | 11,771 to 4,329 |
-| … of them uncertain | 385 | 133 |
+| lines of the table with a link | 12,129 of 31,952 | 5,602 of 10,571 |
+| compounds that have an entry of their own in Turner | | 626 |
+| links of Prakrit rows | 15,504 to 6,463 entries | 11,774 to 4,330 |
+| … of them uncertain | 387 | 136 |
 | links of Sanskrit equivalents | 8,465 to 3,816 entries | 6,779 to 2,037 |
 | Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,835 of 42,605 (before 5,805) | 28,406 of 42,207 (before 26,707) |
 
 | Links, Prakrit and Sanskrit together | First part | Second part |
 |---|---:|---:|
 | before | 11,286 | 17,163 |
-| new | 13,275 | 1,393 |
+| new | 13,280 | 1,396 |
 | given up | 597 | 6 |
-| **now** | **23,964** | **18,550** |
-| … that lead to another entry or section than before | 494 | 89 |
+| **now** | **23,969** | **18,553** |
+| … that lead to another entry or section than before | 494 | 92 |
 
 Headwords have links of their own. So have the compounds that Turner treats in an entry, such as *bāvanna* 'fifty-two'
 (6661); they keep the link to their first member beside it. Every other compound, a verb form and a feminine hang on
@@ -49,10 +49,11 @@ their headword, and a second spelling on the first.
 | `Remark` | what else there is to say |
 
 After a change of Turner's words in `data/cdial/`, `--claims` names the lines that are no longer so, as it did for 139
-of them after data PR 85. To change a decision, edit its line, run `build_links.py --install` and `--claims`, then the
-test. The links name a row by its permanent ID. `data/form-identities.csv` has it for every row that a build has seen;
-for a new one it follows from the key and the place of the row in the source file, so run the script too when the file
-gains or loses a row.
+of them after data PR 85. Where Jambu joins two of his entries or gives one of his words another origin, the lines
+stay as they are, because they say what Turner has. To change a decision, edit its line, run `build_links.py
+--install` and `--claims`, then the test. The links name a row by its permanent ID. `data/form-identities.csv` has it
+for every row that a build has seen; for a new one it follows from the key and the place of the row in the source
+file, so run the script too when the file gains or loses a row.
 
 ## Two questions, two links
 
@@ -69,7 +70,7 @@ differs, because Turner derives the Prakrit word from another form than Sheth do
 | *kaṇṇaujja*, a town (p220:e10) | 2733 *kanyakubja* | कान्यकुब्ज, 3035 |
 
 In 356 lines only the equivalent has a link: it gives the meaning of a word that Turner does not have, as दृष्ट does
-for *pulaia* 'seen' (p609:e30). In 2,680 lines only the Prakrit word has one, because Turner does not have the
+for *pulaia* 'seen' (p609:e30). In 2,679 lines only the Prakrit word has one, because Turner does not have the
 Sanskrit word, or because it is a mere root.
 
 ## What a link rests on
@@ -77,14 +78,14 @@ Sanskrit word, or because it is a mere root.
 | `Basis` | First part | Second part | |
 |---|---:|---:|---|
 | `headword+word` | 4,581 | 5,287 | Sheth's Sanskrit equivalent is Turner's headword, and Turner cites this Prakrit word there with this meaning |
-| `word` | 3,979 | 3,854 | Turner cites this Prakrit word in this meaning; the equivalent is missing, another word, or a root |
-| `reference+word` | 1,475 | 359 | the article only says "see X", and Turner cites the word himself |
-| `reference` | 2,147 | 402 | the article only says "see X", and this is the link of X |
-| `form` | 1,427 | 456 | Turner cites another form of the same word |
+| `word` | 3,979 | 3,853 | Turner cites this Prakrit word in this meaning; the equivalent is missing, another word, or a root |
+| `reference+word` | 1,474 | 360 | the article only says "see X", and Turner cites the word himself |
+| `reference` | 2,147 | 401 | the article only says "see X", and this is the link of X |
+| `form` | 1,430 | 457 | Turner cites another form of the same word |
 | `headword` | 1,017 | 672 | the equivalent is the headword; Turner cites no such Prakrit word, or only another form of it |
 | `equivalent` | 677 | 42 | the same with an equivalent that stands inside the entry or is another stem or spelling of the headword |
 | `root` | 27 | 508 | a verb with the root, and the prefix, of the headword; Turner cites no such Prakrit verb, or only another form of it |
-| `reading` | 169 | 86 | read by form and meaning; mostly words that Turner has in a modern language only |
+| `reading` | 172 | 89 | read by form and meaning; mostly words that Turner has in a modern language only |
 | `compound` | | 105 | the headword is the Sanskrit of this compound |
 
 | `Equivalent_Basis` | First part | Second part | Sheth's Sanskrit word … |
@@ -98,7 +99,7 @@ Sanskrit word, or because it is a mere root.
 
 The column `Source` of a link follows from this. Where Turner himself has the word, it is his alone (`CDIAL[13917]`);
 where Claude worked the link out from him, the version of Claude stands behind it (`CDIAL[13917];claude-opus-5-6`), as
-[data/cognate-sets/README.md](../../../data/cognate-sets/README.md) asks. 5,848 links have it. Links that were there
+[data/cognate-sets/README.md](../../../data/cognate-sets/README.md) asks. 5,858 links have it. Links that were there
 before and stay keep their source.
 
 ## Rules
@@ -108,8 +109,8 @@ before and stay keep their source.
    beside the meanings of all candidates.
 2. **Turner's place decides.** A word goes to the entry, and to the section of it, where he cites it, whatever Sheth
    derives it from. If he does not cite it, it goes to the entry of Sheth's Sanskrit word when it is the Prakrit form
-   of that word, not when it only has its meaning. Numbers from the Addenda that only repeat an entry (14348 = 2668-2,
-   14755a = 10264) are not used, except where the word stands only there.
+   of that word, not when it only has its meaning. Numbers from the Addenda that only repeat an entry are not used:
+   14348 is 2668-2, and the word of 14755a goes to 10264-3.
 3. **Verbs** go to the same verb: same prefix, same root. A causative goes to Turner's causative if he has one. An
    entry that has only a causative or a passive does not take the plain verb. A verb rests on "Turner cites this word"
    only if what he cites is the verb and not the noun beside it.
@@ -133,20 +134,21 @@ before and stay keep their source.
    only the same meaning, so they give a link only where the word itself is confirmed.
 10. **What Turner doubts is uncertain.** So is a word that he only compares ("Cf.") or that has his question mark or
     his "poss.", in his notes as well as in the entry. A word that he names only to explain another one, or that has
-    another prefix, has no link; the number stands in `Considered`.
+    another prefix, has no link; the number stands in `Considered`. Nor has a word of an entry that his Addenda
+    delete, if they give it another origin: *piukula* 'father's family' (8175), *suaria* 'good conduct' (13462).
 11. **Names and numerals.** A name has a link only where Turner has the name. Of the ordinals and lunar days some
     thirty stand in Turner; the others have none.
 
 ## Uncertain links
 
-518 links in 443 lines. `Remark` has the reason for each.
+523 links in 448 lines. `Remark` has the reason for each.
 
 | Why | Lines | For example |
 |---|---:|---|
-| Turner himself only compares, names or doubts the word | 151 | *paṅga* 'to seize' (7619): he only compares it, in his note to an entry that he calls obscure |
-| the meaning is not among Turner's | 112 | *cavala* 'cowpea' (4749): Turner has 'rice' |
+| Turner himself only compares, names or doubts the word | 154 | *paṅga* 'to seize' (7619): he only compares it, in his note to an entry that he calls obscure |
+| the meaning is not among Turner's | 111 | *cavala* 'cowpea' (4749): Turner has 'rice' |
 | he has another formation of the same root | 69 | *ullua* 'rooted up' (2378) |
-| a sound or an ending is not explained | 69 | *apphuṇṇa* 'full' (1213), with *pph* for *pp* |
+| a sound or an ending is not explained | 72 | *apphuṇṇa* 'full' (1213), with *pph* for *pp* |
 | Sheth refers to several words and does not say which | 31 | *pāyavva* (8209): of *pā* 'to drink' or *pā* 'to protect' |
 | the word he refers to is itself uncertain | 11 | *ajiṇṇa* (159) |
 
@@ -166,10 +168,12 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
 | lines that had joined senses of different words | | about 60 senses |
 | causatives, participles and other inflected words, beside the link of their verb | 2,887 | about 60 corrections |
 | words that Turner names only in his notes | 1,005 | about 30 verbs |
-| compounds that may have an entry of their own | 978 | the 627 above |
+| compounds that may have an entry of their own | 978 | the 626 above |
 | local words, and words whose equivalent is only a synonym, beside the words of all languages in Turner | 2,067 | 27 |
 | Sanskrit equivalents whose link rests on a variant, a note or the meaning | 1,900 | most of September's 218 that are given up |
 | links to words that Turner doubts or only compares | 211 | 40 made uncertain |
+| words still without a link, beside the linked words of all other dictionaries in a full build | 662 | 11 |
+| "see X", where X is two words under different entries | 477 | 1 wrong |
 
 ## Checks
 
