@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -11,6 +12,9 @@ import pdfplumber
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from slipped_marks import restore_form  # noqa: E402
+
 PDF = HERE.parents[3] / "tmp" / "pdfs" / "pyangaun-newar" / "official.pdf"
 OUTPUT = HERE.parent / "20260813-pyangaun-newar.csv"
 SOURCE = "smith2021pyangaun"
@@ -135,6 +139,7 @@ def extract(pdf_path: Path = PDF) -> list[tuple[int, str, str, int, int, str]]:
 def main() -> None:
     rows = []
     for number, gloss, form, page, variant, note in extract():
+        form = restore_form(OUTPUT.stem, form)
         rows.append(
             [
                 LECT,

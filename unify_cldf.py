@@ -60,6 +60,9 @@ INDO_ARYAN_CLADES = {
     "W. Hindi", "Rajasthanic", "Gujaratic", "Bhil", "Khandeshi",
     "Marathi-Konkani", "Halbic", "Insular", "Migratory",
 }
+IRANIAN_CLADES = {
+    "Old Iranian", "Middle Iranian", "E. Iranian", "NW Iranian", "SW Iranian", "Pamir",
+}
 
 # Internal row layout (positional): the graph columns (Origin_ID/Relation/Variant_Of/
 # Borrowed_From) exist only in memory — the serialized forms.csv drops them in favour of
@@ -167,8 +170,9 @@ def mark_cross_family_borrowings(rows, language_clades):
     """Classify structurally impossible inheritance edges as loans.
 
     Dravidian forms only inherit from Proto-Dravidian; forms in all other families cannot inherit
-    from an Indo-Aryan node. Existing curated loans remain unchanged, while newly detected edges
-    receive the same Relation/Borrowed_From representation as every other borrowing.
+    from an Indo-Aryan node. Iranian forms can inherit from Proto-Indo-Iranian, which the list of
+    languages files under Old Indo-Aryan. Existing curated loans remain unchanged, while newly
+    detected edges receive the same Relation/Borrowed_From representation as every other borrowing.
     """
     by_id = {row[0]: row for row in rows}
     newly_marked = 0
@@ -182,8 +186,10 @@ def mark_cross_family_borrowings(rows, language_clades):
         dravidian_from_non_proto = (
             child_clade in DRAVIDIAN_CLADES and origin[1] != "PDr"
         )
+        iranian_from_proto = origin[1] == "Indo-ir" and child_clade in IRANIAN_CLADES
         non_ia_from_ia = (
             origin_clade in INDO_ARYAN_CLADES and child_clade not in INDO_ARYAN_CLADES
+            and not iranian_from_proto
         )
         if not (dravidian_from_non_proto or non_ia_from_ia):
             continue
@@ -769,7 +775,7 @@ def main():
             # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
             # that no entry has is caught with the edges.
             known = target in graph_node_ids or section_entry(target) in params_by_id
-            return target if known else ""
+            return merges.get(target, target) if known else ""
         return source_id_by_key.get(value, "")
 
     forms_by_param = defaultdict(list)
@@ -1109,7 +1115,7 @@ def main():
                 origin = borrowed_from
                 n_borrowed += 1
             elif marker:
-                origin = strip_marker(origin)
+                origin = merges.get(pid, pid)
                 relation = "borrowed"
                 borrowed_from = origin
                 vof = ""

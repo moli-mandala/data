@@ -11,6 +11,7 @@ from pathlib import Path
 
 import yaml
 from segments import Tokenizer
+from house_letters import keeps_reviewed_rules
 
 DATA = Path(__file__).resolve().parents[1]
 PACKAGE = DATA / 'data/other/forms/raw_data/grierson_haijong_1903'
@@ -41,8 +42,10 @@ def test_whole_source_installation_matches_regeneration_and_frozen_review():
     assert sum(bool(r[4]) for r in rows) == 385
     report = json.loads((PACKAGE/'independent-final-output-audit-20260926.json').read_text())
     assert report['status'] == 'pass' and report['material_errors'] == 0
-    for canonical, reviewed in [(CSV,'full-proposed.csv'), (PACKAGE/'audit.jsonl','full-proposed-audit.jsonl'), (PROFILE,'full-profile-proposed.txt')]:
+    table = PACKAGE/'full-profile-proposed.txt'
+    for canonical, reviewed in [(CSV,'full-proposed.csv'), (PACKAGE/'audit.jsonl','full-proposed-audit.jsonl'), (table,'full-profile-proposed.txt')]:
         assert hashlib.sha256(canonical.read_bytes()).hexdigest() == report['input_sha256'][reviewed]
+    assert keeps_reviewed_rules(PROFILE, table)
     assert Counter(a['status'] for a in audit) == {
         'staged':857, 'parallel_native_witness':26, 'bound_marker':12,
         'source_blank':11, 'comparison_control':1,
@@ -74,7 +77,7 @@ def test_metadata_dialects_and_preservation_contract():
     assert metadata['defaults']['transcription']['preserve_hyphens'] is True
     assert metadata['sources'][SOURCE]['reference']['ocr'] is True
     assert metadata['sources'][SOURCE]['forms']['split_alternates'] is False
-    assert metadata['sources'][SOURCE]['identity']['dedupe_by_entry_key'] is True
+    assert metadata['sources'][SOURCE]['identity']['dedupe_by_meaning'] == 'village'
     assert source_meta.SourceMeta().transcription(SOURCE,CSV,'Hajong')[0] == 'grierson-haijong-1903'
     with (DATA/'cldf/dialects.csv').open() as handle:
         registry = {r['Tag']:r for r in csv.DictReader(handle)}

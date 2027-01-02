@@ -16,7 +16,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import article as entry_now, own_set_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -515,7 +515,8 @@ def compiled():
 # The next build brings them in.
 AWAITING_REBUILD = {f"turner1931:{key}" for key in (
     "p52:e4", "p52:e5",
-    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21")}
+    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21",
+    "p459:e12", "p459:e13", "p459:e17")}        # their addendum 14327 is joined with its article 2245
 
 
 def test_every_row_survives_the_build(compiled):
@@ -543,8 +544,8 @@ def test_every_link_survives_the_build(compiled):
     for key, line in BY_KEY.items():
         parts = [idents.get(part, part.removeprefix("id:")) for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = (
-            {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
-            {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
+            {("reflex", entry_now(line["Parameter_ID"]))} if line["Parameter_ID"] else
+            {("borrowed", entry_now(line["Borrowed_From_Key"][3:]))} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
             or sidecar.get(FORM_IDS[key], set()) | own_set_links(idents[key]))

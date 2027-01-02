@@ -20,6 +20,11 @@ CSV=DATA/f'data/other/forms/{STEM}.csv'
 FIELDS=('lang','param','old_form','gloss','native','ipa','notes','source','cognateset','etymology','entry_key','variant_of_key','borrowed_from_key','derivation_parent_keys','tags')
 def rows():return list(csv.reader(CSV.open(newline='')))
 
+@pytest.fixture(autouse=True)
+def as_approved(monkeypatch):
+    """The words as the book prints them; tests/test_nair_letters.py checks the letters that they have now."""
+    originals.nair_as_reviewed(monkeypatch, 'adiya')
+
 def test_complete_source_accounting_and_exact_approved_rows():
  r=rows();a=[json.loads(x) for x in (PACKAGE/'installed-audit.jsonl').read_text().splitlines()]
  assert CSV.read_bytes()==(PACKAGE/'proposed.csv').read_bytes()

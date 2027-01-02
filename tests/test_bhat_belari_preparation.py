@@ -119,13 +119,15 @@ def test_source_emission_preserves_uncertainty_and_paradigm_links(monkeypatch):
 def test_installed_source_uses_shared_citation_with_language_specific_profile():
     import csv,io
     import make_cldf,source_meta
+    from house_letters import rules
     from pybtex.database import parse_file
     project=ROOT.parents[4]
     source=project/'data/other/forms/20260922-bhat-belari.csv'
     meta=source_meta.load()
     assert meta.transcription('bhat1971koraga',source,'Belari')[0]=='bhat-belari'
     assert meta.transcription('bhat1971koraga',source,'Koraga')[0]=='selected-koraga'
-    assert (project/'conversion/bhat-belari.txt').read_text()==(ROOT/'bhat-belari.txt').read_text()
+    # only the dot between two syllables is no longer shown
+    assert rules(project/'conversion/bhat-belari.txt')==rules(ROOT/'bhat-belari.txt')|{'.':'NULL'}
     expected=[r['row'] for r in map(json.loads,(ROOT/'audit.jsonl').read_text().splitlines())]
     assert list(csv.reader(source.open()))==expected
     errors=io.StringIO()

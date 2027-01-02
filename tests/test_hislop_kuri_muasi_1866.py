@@ -3,6 +3,7 @@ import csv,importlib.util,json,sys
 from collections import Counter
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from profile_policy import hunterian_display  # Hunterian ch/chh/Ch → house spelling
 DATA=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(DATA))
 PACKAGE=DATA/'data/other/forms/raw_data/hislop_kuri_muasi_1866'
@@ -53,8 +54,8 @@ def test_reuse_keeps_both_citations_and_collector_witnesses():
 def test_profiles_tags_dialects_and_bibliography():
  rows,a=source.build();tok=Tokenizer(str(PROFILE))
  for row in rows:
-  assert tok(row[2],column='IPA').replace(' ','')==row[2].lower().replace('w','v')
- assert tok('Bhawadi',column='IPA').replace(' ','')=='bhavadi' # no unsupported aspirate phonology
+  assert tok(row[2],column='IPA').replace(' ','')==hunterian_display(row[2].lower().replace('w','v'))
+ assert tok('Bhawadi',column='IPA').replace(' ','')=='bʰavadi' # Hunterian: bh is one sound, and ch the plain c
  from tags import GRAMMATICAL_TAGS
  dialects={r['Tag']:r for r in csv.DictReader((DATA/'cldf/dialects.csv').open())}
  for row in rows:

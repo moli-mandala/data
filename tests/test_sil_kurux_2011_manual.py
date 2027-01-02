@@ -12,6 +12,7 @@ from pathlib import Path
 from segments.tokenizer import Tokenizer
 import originals
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
+from house_letters import keeps_reviewed_rules
 
 
 ROOT = Path(__file__).parents[1]
@@ -984,8 +985,8 @@ def test_shared_install_is_the_frozen_target_stage_byte_for_byte():
 
 
 def test_shared_profile_is_exact_and_explicitly_routed():
-    assert SHARED_PROFILE.read_bytes() == SOUND_PROFILE.read_bytes()
-    assert sha256(SHARED_PROFILE) == (
+    assert keeps_reviewed_rules(SHARED_PROFILE, SOUND_PROFILE)
+    assert sha256(SOUND_PROFILE) == (
         "50763b8b1dd7dec7819e6b6a8f21c0c44ab7a2f0bede4ed087ab874c71fd509f"
     )
     _routed("kim-ahmad-kim-sangma2011kurux", "sil-kurux", "data/other/forms/20260826-sil-kurux.csv")
@@ -1033,5 +1034,5 @@ def test_shared_integration_manifest_preserves_exclusions_and_deferred_gates():
         "excluded_not_used": 72,
     }
     assert manifest["audit"]["unresolved_lexical_coordinates"] == []
-    assert manifest["profile"]["sha256"] == sha256(SHARED_PROFILE)
+    assert manifest["profile"]["sha256"] == sha256(SOUND_PROFILE)
     assert len(manifest["deferred_gates"]) == 5

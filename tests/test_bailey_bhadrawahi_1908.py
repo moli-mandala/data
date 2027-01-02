@@ -2,6 +2,7 @@
 import csv,importlib.util,io,json,unicodedata
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/bailey_bhadrawahi_1908'
 CSV=DATA/'data/other/forms/20260925-bailey-bhadrawahi.csv'
@@ -26,7 +27,7 @@ def test_installed_metadata_profile_registry_and_parse():
   assert len(r)==15 and r[0]=='bhad'
   assert all(r[i]=='' for i in (1,4,5,8,9,11,12,13))
   assert set(r[14].split())<=tags.GRAMMATICAL_TAGS|tags.GENDER_TAGS
-  assert unicodedata.normalize('NFC',t(r[2],column='IPA').replace(' ','').replace('#',' '))==r[2].replace('w','v').replace('ṅ','ŋ')
+  assert unicodedata.normalize('NFC',t(r[2],column='IPA').replace(' ','').replace('#',' '))==bailey_display(r[2].replace('w','v').replace('ṅ','ŋ'))
  e=io.StringIO();parsed,stats=make_cldf.parse_file(str(CSV),e,name='20260925-bailey-bhadrawahi')
  assert not e.getvalue() and len(parsed)==stats['converted']==709
  raw={r[10]:r for r in rows}

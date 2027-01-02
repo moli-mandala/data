@@ -18,6 +18,7 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -25,6 +26,9 @@ from urllib.parse import quote
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent))
+from slipped_marks import restore_form  # noqa: E402
+
 DATA_ROOT = HERE.parents[4]
 WORKSPACE = DATA_ROOT.parent
 PDF = WORKSPACE / "tmp/pdfs/nimadi/silesr2012_002.pdf"
@@ -342,6 +346,7 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
     audit: list[dict[str, str]] = []
     for row in records:
         lect = row["Lect"]
+        form = restore_form(OUTPUT.stem, row["Form"])   # the snapshot has the text layer's order of marks
         target = lect in TARGET_LECTS
         no_entry = row["Category"] == "0" or row["Form"].casefold() == "no entry"
         missing = row["Source_Status"] in {"blank", "omitted_prompt", "implicit_missing"}
@@ -376,14 +381,14 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
             display = LECT_METADATA[lect][0]
             tag = f"dialect:Nimadi:{site_id}:{quote(display)}"
             forms.append([
-                "Nimadi", "", row["Form"], row["Gloss"], "", row["Form"], notes,
+                "Nimadi", "", form, row["Gloss"], "", form, notes,
                 citation, "", "", entry_key, "", "", "", tag,
             ])
         audit.append(dict(zip(AUDIT_FIELDS, [
             "wordlist response" if row["Source_Status"] == "response" else "wordlist matrix cell",
             SOURCE_KEY, row["PDF_Page"], row["Printed_Page"], row["Concept"],
             row["Gloss"], lect, "Nimadi target list" if target else "comparison list",
-            row["Category"], row["Response_Index"], row["Raw_Fragments"], row["Form"],
+            row["Category"], row["Response_Index"], row["Raw_Fragments"], form,
             row["Notes"], status, reason, "Nimadi" if target else "", site_id,
             citation, entry_key,
         ])))

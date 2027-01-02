@@ -73,6 +73,50 @@ SUBPOS_TAGS = {
 }
 
 
+# Turner enters some words that are spelled alike under several numbers, and the index below knows
+# only the first headwords of his articles, so a unique match can be the homonym. All matches whose
+# meaning differs from Turner's were read one by one (2027-01-01): article -> its number, or "" where
+# Turner has no such word.
+HOMONYMS = {
+    "154": "1182",        # aṃtra 'entrail': not 380 *antra¹ 'inner' but āntrá 'entrail'
+    "170": "",            # aparita 'unlimited': not 7906 párītta 'given up'
+    "288": "12303",       # śamedi 'makes quiet': not 12395a †śāmayati² 'perceives' but śamáyati 'allays'
+    "494": "2814",        # karavedi 'causes to be made': not 3060 *kārayati² 'calls' but karṓti 'does'
+    "562": "3652",        # kṣiva 'at night': not 3684 kṣipā 'act of throwing' but kṣapā́ 'night'
+    "569": "3759",        # khaḍa 'phlegm or saliva': not 3769 khaṭa 'thatching grass' but kṣvēḍa 'poison, snake'
+    "817": "6502",        # duśa 'clothes': not 6506 dūṣya¹ 'corruptible, wicked' but dūrśá 'some kind of coarse cloth'
+    "1035": "",           # pariṣava 'what is heard': not 7897 parisrava 'flow, stream'
+    "1264": "9377",       # bhadraga 'good': not 9378 bhadraka 'Cyperus pertenuis' but bhadrá¹ 'fortunate, delightful'
+    "1317": "9883",       # makaḍaga 'spider': not 9884 markaṭaka 'a species of grass' but markaṭa² 'spider'
+    "1356": "9871",       # maradi 'dies': not 9870 *marati 'crushes, rubs' but máratē 'will die'
+    "1660": "12375",      # Śakasiha 'Śākya lion': not 12253 śákya 'possible' but śākya
+    "1663": "12270",      # śaṃḍa 'castrated; gelding': not 12797 ṣaṇḍá¹ 'wood, thicket' but *śaṭṭa 'defective', śaṇḍhá 'eunuch'
+    "1751": "13323",      # sakha 'friendship': not 12379 śākhyá 'branching' but sākhiya 'association, party'
+    "2366": "12375",      # Śakarayakula 'Śākya royal family': not 12253 śákya 'possible' but śākya
+    "2407": "2814",       # karedi 'does': not 3060 *kārayati² 'calls' but karṓti 'does'
+    "3044": "2814",       # kidaga 'done; accomplished(?)': not 3423 *kr̥taka 'knife' but karṓti 'does'
+    "3168": "7778",       # paja 'path': not 7776 pádya 'relating to a foot' but pádyā 'footsteps'
+    "3421": "",           # subha 'water': not 12532 śubha 'bright, auspicious'
+    "3525": "",           # Purana '(name of a heretic)': not 8332 pū́raṇa 'act of filling'
+    "3813": "",           # daha '(name of a plant?)': not 6321 dāha 'burning', an origin that the dictionary doubts
+    "4201": "12375",      # Śakavhiraya 'chief king of the Śākya': not 12253 śákya 'possible' but śākya
+    "4292": "12375",      # Śakaraya 'Śākya king': not 12253 śákya 'possible' but śākya
+    "4832": "6983",       # navaga 'newly ordained; new': not 6985 navaka² 'consisting of 9' but náva¹ 'new, young'
+    "5011": "4754",       # caraga 'agent': not 4757 cāraka 'setting in motion' but cāra¹ '*one who moves about'
+    "5604": "6141",       # deyana 'giving': not 6364 dī́yati 'flies' but dádāti 'gives'
+    "5681": "",           # saṃmana 'honor': not 12976 saṁmāna 'measuring out'
+    "6272": "12414",      # śaḍa 'enclosure': not 12412 śāla 'the tree Vatica robusta or Shorea robusta' but śā́lā 'shed, stable, house'
+    "6674": "",           # amitrahoḍhaapoṣana 'not feeding on what is stolen from enemies': not 1 a- 'not', of the first part only
+    "6820": "",           # Yama 'belonging to Yama': not 10467 yā́ma 'cessation'
+    "225023": "",         # Ehiga '(personal name)': not 2574 ká² 'who?'
+    "225268": "10092",    # puṣpamaliga 'flower garland (or flower pot)': not 9913 mallikā 'Jasminum zambac' but mā́lā 'wreath, garland'
+    "225641": "",         # paritajana 'with limited people': not 7906 párītta 'given up'
+    "225686": "6983",     # Navagaavana 'Navaka village': not 6985 navaka² 'consisting of 9' but náva¹ 'new, young'
+    "227030": "",         # druṣgakala 'time of drought': not 6423 dúr- 'bad', of the first part only
+    "227442": "",         # dhanaga '(unit of weight)': not 6776 dhānaka 'coriander'
+}
+
+
 def strip_html(value: str | None) -> str:
     value = html.unescape(value or "")
     value = re.sub(r"<br\s*/?>", "; ", value, flags=re.I)
@@ -270,6 +314,7 @@ def build(entries: list[dict], output: Path, audit: Path, cdial_path: Path = DEF
             status, cdial_id, candidates = "missing", "", []
         else:
             cdial_id, candidates, status = match_cdial(etyma, index)
+            cdial_id = HOMONYMS.get(str(entry["_id"]), cdial_id)
         counts[status] += 1
         tags = grammatical_tags(entry, strict=status == "matched")
         citation = source_citation(entry)

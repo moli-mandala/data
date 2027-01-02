@@ -8,8 +8,14 @@ import io
 from pathlib import Path
 
 import originals
+import pytest
 
 BASE = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/nair_kakkala_2013'
+
+@pytest.fixture(autouse=True)
+def as_approved(monkeypatch):
+    """The words as the book prints them; tests/test_nair_letters.py checks the letters that they have now."""
+    originals.nair_as_reviewed(monkeypatch, 'kakkala')
 
 def records():
     return list(csv.reader((BASE / 'proposed.csv').open(newline='')))

@@ -186,7 +186,6 @@ programs read them. Ten texts that need a scan are [above](#scans-to-request).
 | Order | Language | Source | Copy | Status and note |
 |---|---|---|---|---|
 | 1 | Lari | Thalho, Mansoor. 2014. *Akhar Paṭī*, words of the coast. Sindhiya Publication. | [scan](https://archive.org/details/san2020-143), [no. 193](https://sindhilanguagelibrary.com/books/info/193) | partly in: the first part, which ends before the letters ه and ی, without its printed pages 14 and 97, which the scan lacks. The book announces a second part, and no copy of it was found |
-| 1 | Lari of Karachi | Thalho, Mansoor. 2018. *Gaḍāp jā Gul*, a dictionary of the speech of Gadap. 162 pp. | [scan](https://archive.org/details/san_0156) | wanted |
 | 1 | Thari | Bhawnani, Murli D. 1979. *Descriptive Analysis of Thari*. Thesis, Deccan College, Pune. 258 pp. | [Shodhganga](http://hdl.handle.net/10603/169640) | partly in: 317 words. The whole vocabulary is the file 11_vocabulary.pdf; to be downloaded by hand |
 | 1 | Kachchhi of the Vaghers | Vyas, Gajendra Shankerlal. 1966. *The Dialect of the Vaghers of Okhamandal: Descriptive Grammar*. Thesis, Gujarat University. vii + 486 pp. | [Shodhganga](http://hdl.handle.net/10603/46665) | wanted; to be downloaded by hand |
 | 2 | Lari | Ariser, Ali Nawaz. 2018. *Sindhī Bolī aĩ un jo Lāṛī Lahjo*. SLA. | [no. 100](https://sindhilanguagelibrary.com/books/info/100) | wanted |

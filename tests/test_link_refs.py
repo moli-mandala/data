@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from link_refs import extract_derivations, extract_roots
+from link_refs import compute_merges, extract_derivations, extract_roots
 
 
 def test_cf_bracket_is_not_parsed_as_an_etymology():
@@ -127,3 +127,34 @@ def test_cf_root_requires_a_structured_suffix():
         ("root-before-prose", "r2"),
         ("semicolon-root", "r2"),
     ]
+
+
+def test_addenda_join_the_article_that_they_add_to():
+    entries = {
+        "103": "<b>aṅkapāli-, -ikā</b> f. 'embrace' lex.",
+        "2245": "<b>úpaviśati</b> 'sits down' ŚBr. — Pp. <b>upaviṣṭa-</b> 'seated' KātyŚr.",
+        "5401": "<b>*jhuṇṭa</b>² 'tangle'. 4. <b>*jhūṭa-</b>².",
+        "5407": "<b>*jhūṭṭha</b> 'false'.",
+        "6658": "<b>dvā́daśa</b> 'twelve' RV. 2. <b>duvā́daśa</b> RV.",
+        "6659": "<b>dvādaśá</b> 'twelfth' VS.",
+        "7027": "<b>náśyati</b> 'is lost' RV. 2. Pp. <b>naṣṭá-</b> RV.",
+        "7028": "<b>*náśyatara</b> 'x'. 2. <b>náśyati</b>.",
+        "7815": "<b>parijvalati</b> intr. 'burns' Kir.",
+        "7817a": "<b>parijvalati</b>",
+        "13000": "<b>siñcáti</b> 'sprinkles'. 2. <b>*siktra-</b>.",
+        "13001": "<b>sikthá</b> 'wax'. 2. <b>*siktra-</b>.",
+        "14199": "<b>aṅkapāli-</b>",
+        "14327": "<b>upaviṣṭa-</b>",
+        "14532": "<b>*jhūṭa-²</b>",
+        "14636": "<b>dvā́daśa</b>",
+        "14659": "<b>naśyati</b>",  # accents are often left out, and the first head-word comes first
+        "14660": "<b>naṣṭá-</b>",
+        "14674": "<b>parijvalati</b>",
+        "14700": "<b>*siktra-</b>",  # two articles have it, so it stays by itself
+        "14701": "<b>*jhūṭa-</b>",
+    }
+    rows = [{"ID": number, "Description": f"<number>{number}</number> {text}"} for number, text in entries.items()]
+    assert compute_merges(rows) == {
+        "14199": "103", "14327": "2245", "14532": "5401", "14636": "6658",
+        "14659": "7027", "14660": "7027", "14674": "7815",
+    }

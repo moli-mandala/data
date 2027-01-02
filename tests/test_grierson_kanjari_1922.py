@@ -46,7 +46,7 @@ def test_source_profile_and_registered_dialects():
         assert len(r)==15 and r[0]=='Kanjari'
         assert all(not r[i] for i in [1,4,5,11,12,13])
         actual=tokenizer(r[2],column='IPA').replace(' ','').replace('#',' ').strip()
-        expected=hunterian_display(r[2].lower().replace('w','v').replace('ṅ','ŋ').replace('d̲z̲','ʣ'))
+        expected=hunterian_display(r[2].lower().replace('w','v').replace('ṅ','ŋ').replace('d̲z̲h','ʣʰ').replace('d̲z̲','ʣ'))
         for c in '?[]':expected=expected.replace(c,'')
         assert actual==expected,r[10]
         for tag in r[14].split():

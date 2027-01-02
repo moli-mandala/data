@@ -113,12 +113,12 @@ its title.
 | ESR 2008-002 Meitei speakers (archive 9145) | wordlists | **installed** (2,406; official SAG-IPA mapping, no OCR) |
 | ESR 2008-003 Bishnupriya speakers (archive 9100) | wordlists | **installed** (1,801; legacy font recovered against page images) |
 | ESR 2010-006 Santali cluster | comparative wordlists | **installed** (4,882) |
-| ESR 2011-023 Koch | 307-item bracketed-site-code appendix: four Bangladesh Koch sites, two Garo comparisons, and Standard Bangla | **manual review and shared source integration complete; consolidated build pending** (all 2,149 conceptual cells independently reviewed from physical pp. 43-62: 1,780 attested, 25 explicit blanks, 225 ambiguity-only legacy-modifier cells, and 119 globally not-used cells; 2,159 expanded audit rows preserve ten printed overlaps/variants; 1,017 unique target forms installed while 772 controls, 226 ambiguous rows, 25 blanks, and 119 not-used rows remain audit-only; seven sites, exact reference, and explicit 44-codepoint `sil-bangladesh` profile route registered; every retained reading came from page images, never OCR/PDF text, legacy data, or installed forms) |
+| ESR 2011-023 Koch | 307-item bracketed-site-code appendix: four Bangladesh Koch sites, two Garo comparisons, and Standard Bangla | **manual review and shared source integration complete; consolidated build pending** (all 2,149 conceptual cells independently reviewed from physical pp. 43-62: 1,780 attested, 25 explicit blanks, 225 ambiguity-only legacy-modifier cells, and 119 globally not-used cells; 2,159 expanded audit rows preserve ten printed overlaps/variants; 1,017 unique target forms installed from the hand reading, and since January 2027 another 136 of its 138 ambiguous Koch answers, whose sign is the unreleased stop (`sil_kochbd_unreleased.py`); 772 controls, 88 ambiguous control rows, 25 blanks, and 119 not-used rows remain audit-only; seven sites, exact reference, and explicit 44-codepoint `sil-bangladesh` profile route registered; the letters of every retained reading came from page images, never OCR/PDF text, legacy data, or installed forms) |
 | ESR 2011-025 Kuki-Chin communities | comparative wordlists | **installed** (3,235 Bangladesh attestations across five languages and ten sites; 640 controls audit-only; 65-glyph SAG-IPA recovery, no OCR) |
 | ESR 2011-038 Tripura | comparative wordlists | **installed** (8,997) |
 | ESR 2011-040 Kurux | 307-item bracketed-site-code appendix: five Kurux sites in Bangladesh/West Bengal plus Standard Bangla | **shared source integration complete; consolidated build pending** (exact 90-page PDF and all 19 wordlist pages pinned; all 1,842 conceptual cells reviewed: 1,661 attested, 136 blanks, 72 not-used, plus 27 retained variant rows = 1,869 rows; 1,365 target attestations installed with immutable source entry keys; 296 Bangla control forms remain audit-only; zero unresolved, ambiguous, or illegible readings; exact profile, five target-site rows plus audit-only control metadata, reference provenance, and focused integration tests pass) |
 | ESR 2011-042 Hajong | comparative wordlists | **installed** (3,311) |
-| ESR 2012-007 Garo | 307-item bracketed-site-code appendix: Garo, Koch, Megam and Lyngngam lists from Bangladesh and India plus Standard Bangla | **partial legacy-font recovery; manual completion active** (4,444 attested cells installed; exact 212-page PDF and all 42 wordlist pages rendered; items 1-155 independently reviewed: 2,635 conceptual cells = 2,556 ordinary attestations, one source-conflict cell with an attestation, 61 blank-only cells, and 17 not-used cells for whole-item 152; 2,728 attested response occurrences; item 12/site `p` remains the sole unresolved source conflict; items 156-307 pending; OCR/PDF text, legacy data, and installed forms supplied no reading) |
+| ESR 2012-007 Garo | 307-item bracketed-site-code appendix: Garo, Koch, Megam and Lyngngam lists from Bangladesh and India plus Standard Bangla | **installed** (5,157 forms; all 2,326 printed lines have a reading: items 1-160 by eye from the page images, 588 lines of the other items by the same field lists in the Tripura and Koch surveys, 518 by rule from the text layer, 21 beside the other villages; see "The signs that the Garo text layer loses" below; 91 printed gaps and 17 unused items audit-only) |
 | SIL Bangladesh 2007 Chak | *The Chak of Bangladesh: A Sociolinguistic Study*, Maggard, Sangma and Ahmad, ix + 56 pp.; the official SIL Bangladesh list names the report and the official program chart marks Chak **Done**, but neither exposes a file/archive link; independent descriptive literature explicitly reports extracting IPA wordlists from it and characterizes it as providing lexical data for four Cak varieties | **missing lexical candidate, high confidence; official locator confirmed** (publisher PDF/archive record still unavailable; primary wordlist pages, four-way labels and topology remain unverified; exact acquisition audit pinned in `sil_chak_2007_discovery.json`; secondary forms are not transcription evidence) |
 | SIL Bangladesh 2007 Chittagonian-speaking Community | *A Sociolinguistic Survey of the Chittagonian-speaking Community*, compiled by Loren Maggard, Mridul Sangma and Sayed Ahmad; field researchers Sayed Ahmad and Mridul Sangma; February 2007; title, responsibility and date visually verified from the primary SIL Bangladesh cover | **unclassified acquisition gap; primary cover located** (publisher PDF/archive record, extent, series ID and presence or absence of lexical/IPA wordlists remain unverified; exact acquisition audit pinned in `sil_chittagonian_2007_discovery.json`; absence of indexed lexical evidence is not evidence of absence) |
 | SIL Bangladesh 2007 Chakma and Tanchangya | *A Sociolinguistic Survey among the Chakma and Tanchangya Communities*, Maggard, Sangma and Ahmad, 2007, Dhaka manuscript; title, responsibility, year and place are from a secondary bibliography, not a primary cover or title page | **unclassified acquisition gap; comparison method reported secondarily** (the official survey-program chart marks Chakma **Done** and lists Tanchangya immediately beneath it; the archive browse exposes four Chakma and four Tangchangya records, but their catalog pages are inaccessible and the report is absent from the public eleven-report list; Clifton 2013 says the study used wordlist comparison plus recorded-text tests, but this does not establish that the manuscript publishes lexical/IPA forms; primary report, publisher, extent, series/archive ID and every wordlist page/list/cell remain unverified in `sil_bangladesh_2007_unlisted_reports_discovery.json`) |
@@ -185,7 +185,8 @@ lexical rows, or one of the three Bangladesh manual-recovery queues.
 A second audit pass found that three Bangladesh-series rows had been overstated as complete.  Their
 legacy-font importer's verified glyph table recovers most forms, but its per-record audits still
 exclude 1,514 attested cells solely because one or more glyphs lack a verified decoding: Koch 563,
-Kurux 239, and Garo 712.  These are now explicit manual-transcription queues, not accepted losses.
+Kurux 239, and Garo 712.  These became explicit manual-transcription queues, not accepted losses, and
+by January 2027 all of them had been read but 90 Koch rows, of which 88 are control words of other languages.
 The render-first dispatch record is `sil_bangladesh_legacy_manual_queue.md`.
 The historical audit scope is also stated explicitly as 239 legacy-excluded Kurux attestations,
 563 legacy-excluded Koch attestations, and 712 legacy-excluded Garo attestations; later manual
@@ -304,8 +305,8 @@ with explicit quality caveats.  This is the same model already used for the SSNP
 | silesr2011-033 Koch | **done** | 2,281 rows, 3 languages, 11 sites |
 | silesr2011-038 Tripura | **done** | 8,997 rows, 3 languages, 24 sites |
 | silesr2011-040 Kurux | **manual and shared source integration complete; consolidated build pending** | 1,365 target rows installed from the exhaustive 1,869-row audit (1,661 attested conceptual cells, 136 blanks, 72 not-used; 296 Bangla control forms audit-only), 2 languages, 6 sites |
-| silesr2011-023 Koch (BD) | **manual review and shared source integration complete; consolidated build pending** | 1,017 unique target rows installed from the exhaustive 2,159-row expanded audit; 772 controls, 226 ambiguous rows, 25 blanks, and 119 not-used rows audit-only; 3 languages, 7 sites |
-| silesr2012-007 Garo (BD) | **partial; manual review through item 155; full legacy-install reconciliation remains active** | 4,444 installed rows; 2,635 independently reviewed cells (2,556 ordinary attestations, one attested source conflict, 61 blank-only, 17 not-used), 5 languages, 17 sites |
+| silesr2011-023 Koch (BD) | **manual review and shared source integration complete; consolidated build pending** | 1,153 unique target rows, 1,017 of them from the exhaustive 2,159-row expanded audit and 136 whose unreleased stop was settled later; 772 controls, 90 ambiguous rows, 25 blanks, and 119 not-used rows audit-only; 3 languages, 7 sites |
+| silesr2012-007 Garo (BD) | **done** | 5,157 rows, 5 languages, 17 sites; no printed line is without a reading |
 | silesr2018-010 Nilgiri Irula | **done** | 2,054 rows, 1 language, 11 sites |
 | silesr2019-005 Mudhili Gadaba | **done** | 1,538 rows, 1 language, 7 sites |
 | silesr2008-013 Jaunsari | **done** | 1,619 rows, 1 language, 7 sites |
@@ -317,10 +318,38 @@ with explicit quality caveats.  This is the same model already used for the SSNP
 
 Importers: `sil_survey_wordlists.py` (Appendix B3 layout: Idukki, Palakkad), `sil_koch_2011.py`
 (coordinate-parsed table), `sil_bracket_wordlists.py` (bracketed site codes: Tripura, Kurux,
-Koch BD, Garo BD).  Sound profiles: `conversion/sil-survey.txt`, `sil-koch.txt`, `sil-tripura.txt`,
-`sil-kurux.txt`, `sil-bangladesh.txt`, `sil-nimadi.txt`.
+Koch BD, Garo BD).  Sound profiles: `conversion/sil-survey.txt`, `sil-koch.txt`, `sil-kurux.txt`,
+`sil-bangladesh.txt`, `sil-bangladesh-bengali.txt`, `sil-nimadi.txt`.
 
 All four bracketed-code reports parse with **no unparsed lines and full item coverage**.
+
+### The signs that the Garo text layer loses
+
+The text layer of 2012-007 has no glottal stop: "ma su" stands for maʔsu 'cow', and a final ʔ leaves no
+trace. The mark under a vowel comes out as an unreadable glyph, mostly one letter late ("doin�" is
+doi̯n 'fire'), and ɪ, ʊ, ə and ɽ as #, +, ) and '. Until January 2027 the list had the words in this
+state, and left out the 712 answers with the unreadable glyph.
+
+`20260826-sil-garobd-readings.csv` gives every printed line its reading. Three things made that possible
+without the page images of items 161-307. Items 1-160 had been read by eye
+(`sil_garobd_2012_manual/`). A printed line names every village that gave the word. And seven of the
+17 villages stand in the two sister reports too, which print the signs: Gajni, Nagar Sontosh, Nalchapra
+and Bangla in the Tripura survey, Nokshi, Kholchanda, Bharatpur, Nalchapra and Bangla in the Koch
+survey. Where two of these sources have a word, they agree in all but 14 small points.
+
+518 lines rest on the rules in the docstring of `sil_bracket_wordlists.py` alone. All 194 of them that
+have a gap or an unread sign were read one by one. What the rules cannot know is a final glottal stop. Garo
+words hardly have one (1 of 305 in items 1-160), but about one in eight words of Megam and Lyngngam that
+end in a vowel may lack it. The hand reading and the text layer differ in some letters (n and ŋ, ɪ and
+ɨ); the sister reports side with the text layer, so its letters stay.
+
+`python data/other/forms/raw_data/sil_bracket_wordlists.py garobd --from-audit --install` writes the
+list again without the PDF.
+
+The Koch survey prints the same corner behind a final stop that the Garo survey has, U+031A. The hand
+reading had left 138 Koch answers out because it did not want to guess what the corner means.
+`sil_kochbd_unreleased.py` adds 136 of them after the frozen stage of the package: 82 stand in both
+surveys, with the sign in the same place each time.
 
 ### 2018-011 Bareli/Pauri Unicode recovery
 

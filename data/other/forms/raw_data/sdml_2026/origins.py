@@ -19,10 +19,14 @@ import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
+from unicodedata import normalize
+
+from segments.tokenizer import Tokenizer
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[4]
 SIDECAR = DATA / "data/other/forms/etymologies/20260911-sdml.csv"
+CORRECTIONS = DATA / "data/other/form-corrections.csv"
 # The survey says nothing about origins. Which word each one is was worked out by this model, which is a source of its own
 # in cldf/sources.bib and stands after the dictionary.
 CLAUDE = "claude-opus-5-6"
@@ -75,12 +79,26 @@ def links(form_id, names, words):
 
 
 def surveyed():
-    """(ID, meaning, form) of the survey's words in the compiled tables."""
+    """(ID, meaning, form) of the survey's words in the compiled tables.
+
+    The form is what the letter table makes of the survey's own spelling, also where the tables were built with an
+    older one or before a slip of the survey was put right. Where a village gave the same answer twice, only the
+    first counts, because the build joins the two.
+    """
     csv.field_size_limit(10 ** 9)
+    meant = {row["Form"]: row["New_Form"] for row in read(CORRECTIONS) if row["Entry_Key"].startswith("sdml2026:")}
+    letters, heard = Tokenizer(str(DATA / "conversion/sdml.txt")), set()
     with open(DATA / "cldf/forms.csv", encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream):
-            if row["Source"].startswith("sdml2026["):
-                yield row["ID"], row["Gloss"], row["Form"]
+            if not row["Source"].startswith("sdml2026[") or row["Status"] == "entry":
+                continue
+            printed = row["Original"].split("; ")[0]
+            printed = meant.get(printed, printed)
+            form = normalize("NFC", letters(printed, column="IPA").replace(" ", "").replace("#", " "))
+            village = next(tag for tag in row["Tags"].split(";") if tag.startswith("dialect:")).split()[0]
+            if (village, row["Gloss"], form) not in heard:
+                heard.add((village, row["Gloss"], form))
+                yield row["ID"], row["Gloss"], form
 
 
 def in_a_set():

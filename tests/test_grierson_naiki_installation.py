@@ -4,6 +4,7 @@ from identity_registry import assert_registered
 from pathlib import Path
 import make_cldf,make_refs,pybtex
 from pybtex.database import parse_file
+from house_letters import keeps_reviewed_rules
 ROOT=Path(__file__).resolve().parents[1]
 P=ROOT/'data/other/forms/raw_data/grierson_naiki_1906'
 SOURCE='grierson1906naiki'
@@ -21,7 +22,7 @@ def test_actual_canonical_parser_preserves_all_694_rows():
   assert set(make_refs.source_ids(row[7]))=={SOURCE}
  assert all(not row[11] and not row[12] and not row[13] for row in raw.values())
 def test_exact_installed_profile_dialect_reference_and_identity():
- assert (ROOT/'conversion/grierson-naiki-1906.txt').read_bytes()==(P/'proposal-profile.txt').read_bytes()
+ assert keeps_reviewed_rules(ROOT/'conversion/grierson-naiki-1906.txt',P/'proposal-profile.txt')
  dialect=next(csv.DictReader((P/'proposed-dialect.csv').open()))
  actual={r['ID']:r for r in csv.DictReader((ROOT/'cldf/dialects.csv').open())}
  assert actual[dialect['ID']]==dialect
