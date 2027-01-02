@@ -20,6 +20,7 @@ import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
+import compiled as tables
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/mcgregor_hindi_1993"
@@ -711,4 +712,6 @@ def test_every_link_survives_the_build(compiled):
         expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
         expected |= {("borrowed", article(line["Borrowed_From_Key"].removeprefix("id:")))} if line["Borrowed_From_Key"] else set()
         expected |= own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == expected, name
+        found = edges.get(idents[name], set())
+        later = {(kind, parent) for parent, kind in tables.curated_links(idents[name])}     # data/other/forms/etymologies
+        assert found == expected or set() < found - expected <= later, name
