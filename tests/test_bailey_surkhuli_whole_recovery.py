@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from segments import Tokenizer
+from house_letters import bailey_display
 
 PACKAGE = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/bailey_surkhuli_1920'
 
@@ -89,7 +90,7 @@ def test_literal_profile_and_actual_scoped_parser():
     for row in parsed:
         raw = bykey[row.entry_key]
         assert (row.old_form,row.notes,row.source,row.tags) == (raw[2],raw[6],raw[7],raw[14])
-        expected = ' '.join(raw[2].replace('w','v').replace('ṅ','ŋ').replace('.','').split())
+        expected = bailey_display(' '.join(raw[2].replace('w','v').replace('ṅ','ŋ').replace('.','').split()))
         assert row.form == expected
     old, _ = make_cldf.parse_file(str(PACKAGE / 'legacy-before-whole-recovery.csv'), io.StringIO(), name='20260925-bailey-surkhuli')
     ids = {r.entry_key:r.id for r in parsed}

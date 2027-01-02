@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import curated_links
+from compiled import curated_links, words_of
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -163,7 +163,7 @@ def test_every_installed_row_survives_the_full_build():
         ]
     if not compiled:
         pytest.skip("cldf/forms.csv predates the Gadaba ingest; enforced after make all")
-    assert len(compiled) == len(forms())
+    assert {row["ID"] for row in compiled} == words_of(row["Entry_Key"] for row in forms())
     assert {row["Language_ID"] for row in compiled} == {"Gadaba"}
     if "Status" in compiled[0]:
         # The report prints no origins; only the etymology files may link its words.

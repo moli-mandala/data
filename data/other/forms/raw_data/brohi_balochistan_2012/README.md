@@ -21,7 +21,7 @@ Brohi sets twelve varieties side by side, with one form for each:
 | Utradi, Lari | Upper and Lower Sindh | Sindhi | 80, 85 |
 | Machki | the border with Punjab | Sindhi | 82 |
 | Kohistani | the hills west of Dadu and Karachi | Sindhi | 83 |
-| Jaghdali, Firaki | Sibi and the Kachhi plain | Sindhi | 56, 54 |
+| Jaghdali, Firaki | Sibi and the Kachhi plain | Sindhi | 56, 52 |
 | Khetrani | Barkhan | Khetrani | 83 |
 | Lasi | Las Bela | Lasi | 79 |
 | Jadgali of Makran | Ormara, Pasni, Gwadar, Jiwani | Zadjali | 78 |
@@ -49,7 +49,7 @@ The text is typed, so the letters are certain, but some stand in the wrong order
 
 The profile is `sindhi-books`, shared by the five books. It writes ᶑ for *ɗ*, because ڏ is retroflex, and c, cʰ, ś, ź for *č, čʰ, š, ž*.
 
-The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan.
+The book gives no origins. `links.csv` holds those assigned here: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan. `loans.csv` holds the loans whose source word is a row of some source, mostly of Steingass's Persian dictionary, with the key of that row.
 
 ```sh
 make ingest SOURCE=20270101-brohi-balochistan

@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import curated_links
+from compiled import curated_links, words_of
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -143,7 +143,7 @@ def test_every_installed_row_survives_the_full_build():
         ]
     if not compiled:
         pytest.skip("cldf/forms.csv predates the Irula ingest; enforced after make all")
-    assert len(compiled) == len(forms())
+    assert {row["ID"] for row in compiled} == words_of(row["Entry_Key"] for row in forms())
     assert {row["Language_ID"] for row in compiled} == {"Irula"}
     # ``make_cldf.py`` emits the graph-neutral rows before ``unify_cldf.py``
     # adds Status.  Accept either build stage while enforcing the same state.

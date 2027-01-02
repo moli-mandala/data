@@ -6,7 +6,7 @@ defaults:
       - [data/other/forms/raw_data/nair_aranadan_2013/import_source.py, --install]
     note: Complete reviewed Aranadan chapter and its explicitly attributed comparisons.
   transcription:
-    convert: false
+    profile: nair-kerala
     preserve_hyphens: true
   identity:
     dedupe_by_entry_key: true

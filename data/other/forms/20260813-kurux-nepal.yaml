@@ -8,7 +8,7 @@ defaults:
     profile: kurux-nepal-whole-phonetic
     preserve_hyphens: true
   identity:
-    dedupe_by_entry_key: true
+    dedupe_by_meaning: village
   forms:
     split_alternates: false
   gloss:
@@ -20,7 +20,7 @@ sources:
     gloss:
       grammar_tags: false
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
     reference:
       editor: Aryaman Arora; OpenAI Codex
       ocr: false

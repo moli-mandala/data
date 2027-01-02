@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from compiled import home
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "curation/etymology-lab/sheth-complex-cdial-20261231"
 sys.path.insert(0, str(PACKAGE))
@@ -61,7 +63,7 @@ def test_septembers_links_belong_to_rows_that_hang_on_no_other():
 
 def test_links_lead_to_entries_of_turner(etyma):
     for stem in (B.PRAKRIT, B.SANSKRIT, C.PRAKRIT, C.SANSKRIT):
-        wrong = {row["Etymon_ID"] for row in B.installed(stem)} - {entry for entry, other in etyma.items() if not other}
+        wrong = {home(row["Etymon_ID"]) for row in B.installed(stem)} - {entry for entry, other in etyma.items() if not other}
         assert not wrong, (stem, wrong)
 
 

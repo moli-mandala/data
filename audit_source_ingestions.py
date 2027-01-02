@@ -187,6 +187,7 @@ CORE_REVIEW_FILES = {
         "importers": [
             "data/other/forms/raw_data/sil_kochbd_2011_manual/build_manual.py",
             "data/other/forms/raw_data/sil_kochbd_2011_manual/build_post_freeze_package.py",
+            "data/other/forms/raw_data/sil_kochbd_unreleased.py",
         ],
         "audits": [
             "data/other/forms/raw_data/sil_kochbd_2011_manual/source_manifest.json",
@@ -195,6 +196,7 @@ CORE_REVIEW_FILES = {
             "data/other/forms/raw_data/sil_kochbd_2011_manual/staging_audit.tsv",
             "data/other/forms/raw_data/sil_kochbd_2011_manual/exclusion_policy.json",
             "data/other/forms/raw_data/sil_kochbd_2011_manual/shared_integration_manifest.json",
+            "data/other/forms/raw_data/20260826-sil-kochbd-unreleased-audit.csv",
         ],
         "tests": [
             "tests/test_sil_kochbd_2011_manual.py",
@@ -1617,6 +1619,7 @@ CORE_REVIEW_FILES["20270101-ial-swadesh"] = {
 }
 CORE_REVIEW_FILES["20270101-junejo-lari-dictionary"] = {
     "importers": ["data/other/forms/raw_data/junejo_lari_dictionary_2008/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
     "audits": [f"data/other/forms/raw_data/junejo_lari_dictionary_2008/{file}" for file in (
         "junejo-lari-dictionary-audit.jsonl", "words.tsv", "links.csv", "junejo-lari-dictionary-manifest.json",
@@ -1627,6 +1630,7 @@ CORE_REVIEW_FILES["20270101-junejo-lari-dictionary"] = {
 }
 CORE_REVIEW_FILES["20270101-junejo-prem-thar"] = {
     "importers": ["data/other/forms/raw_data/junejo_prem_thar_1994/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
     "audits": [f"data/other/forms/raw_data/junejo_prem_thar_1994/{file}" for file in (
         "junejo-prem-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "junejo-prem-thar-manifest.json",
@@ -1638,6 +1642,7 @@ CORE_REVIEW_FILES["20270101-junejo-prem-thar"] = {
 }
 CORE_REVIEW_FILES["20270101-raknai-river"] = {
     "importers": ["data/other/forms/raw_data/raknai_river_2007/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
     "audits": [f"data/other/forms/raw_data/raknai_river_2007/{file}" for file in (
         "raknai-river-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "raknai-river-manifest.json",
@@ -1645,6 +1650,85 @@ CORE_REVIEW_FILES["20270101-raknai-river"] = {
     "tests": ["tests/test_sindh_batch_2026.py"],
     "profiles": ["conversion/raknai-river.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-prem-utradi"] = {
+    "importers": ["data/other/forms/raw_data/prem_utradi_1995/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/prem_utradi_1995/{file}" for file in (
+        "prem-utradi-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "prem-utradi-manifest.json",
+        "prem-utradi-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/northern-sindhi.txt"],
+    "addenda": ["Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-memon-shikarpur"] = {
+    "importers": ["data/other/forms/raw_data/memon_shikarpur_1993/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/memon_shikarpur_1993/{file}" for file in (
+        "memon-shikarpur-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "memon-shikarpur-manifest.json",
+        "memon-shikarpur-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/northern-sindhi.txt"],
+    "addenda": ["Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-meghwar-dhatki"] = {
+    "importers": ["data/other/forms/raw_data/meghwar_dhatki_2022/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/meghwar_dhatki_2022/{file}" for file in (
+        "meghwar-dhatki-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "meghwar-dhatki-manifest.json",
+        "meghwar-dhatki-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-meghwar-dhatki-2008"] = {
+    "importers": ["data/other/forms/raw_data/meghwar_dhatki_2008/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/meghwar_dhatki_2008/{file}" for file in (
+        "meghwar-dhatki-2008-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv",
+        "meghwar-dhatki-2008-manifest.json", "meghwar-dhatki-2008-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-piyasi-thar"] = {
+    "importers": ["data/other/forms/raw_data/piyasi_thar_1995/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/piyasi_thar_1995/{file}" for file in (
+        "piyasi-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "piyasi-thar-manifest.json",
+        "piyasi-thar-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-allana-sentences"] = {
+    "importers": ["data/other/forms/raw_data/allana_gujar_2001/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/allana_gujar_2001/{file}" for file in (
+        "allana-sentences-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "allana-sentences-manifest.json",
+        "allana-sentences-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-thalho-lari"] = {
+    "importers": ["data/other/forms/raw_data/thalho_lari_2019/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/thalho_lari_2019/{file}" for file in (
+        "thalho-lari-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "thalho-lari-manifest.json",
+        "thalho-lari-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/thalho-lari.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
 }
 CORE_REVIEW_FILES["20230306-wadiyara"] = {
     "importers": ["data/other/forms/raw_data/wadiyara.py",
@@ -1662,7 +1746,8 @@ CORE_REVIEW_FILES.update({
                       "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
                       "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
         "audits": [f"data/other/forms/raw_data/{package}/{file}" for file in (
-            f"{name}-audit.jsonl", "links.csv", f"{name}-manifest.json", f"{name}-sample.json")],
+            f"{name}-audit.jsonl", "links.csv", "loans.csv", f"{name}-manifest.json",
+            f"{name}-sample.json")],
         "tests": ["tests/test_sla_books_2027.py"],
         "profiles": ["conversion/sindhi-books.txt"],
         "addenda": [*addenda, "Etymological/comparative source"],
@@ -1676,6 +1761,18 @@ CORE_REVIEW_FILES.update({
         ("thalho-coast", "thalho_coast_2014", ("Dictionary or glossary", "OCR-heavy source")),
     )
 })
+# A sixth one, on Gadap near Karachi, with an importer and tests of its own beside the shared ones.
+CORE_REVIEW_FILES["20270102-thalho-gadap"] = {
+    "importers": ["data/other/forms/raw_data/thalho_gadap_2018/import_source.py",
+                  "data/other/forms/raw_data/sindhi_books_2027/sindhi_books.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/thalho_gadap_2018/{file}" for file in (
+        "thalho-gadap-audit.jsonl", "words.tsv", "links.csv", "loans.csv", "thalho-gadap-manifest.json",
+        "thalho-gadap-sample.json")],
+    "tests": ["tests/test_gadap_2018.py"],
+    "profiles": ["conversion/sindhi-books.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
 
 CORE_REVIEW_FILES["20261231-tamil-lexicon"] = {
     "importers": [f"data/other/forms/raw_data/tamil_lexicon_1936/{name}.py" for name in (
@@ -2048,22 +2145,25 @@ UNIT_REVIEW_NOTES = {
     "20260826-sil-kochbd": {
         "state": (
             "all 307 Appendix A.3 items manually reviewed and the 1,017 resolved Koch "
-            "target attestations installed through shared source-specific integration; "
+            "target attestations installed through shared source-specific integration, with 136 more "
+            "since January 2027 whose unreleased stop two other copies settle; "
             "consolidated CLDF and browser gates remain deferred"
         ),
         "exclusions": (
-            "772 resolved A'tong/Bangla control rows, 226 ambiguous expanded rows, 25 printed "
+            "772 resolved A'tong/Bangla control rows, 90 ambiguous expanded rows, 25 printed "
             "blanks and 119 not-used rows are audit-only"
         ),
         "unresolved": (
             "225 ambiguity-only conceptual cells plus the unresolved variant at mixed "
-            "item 241/site r produce 226 coordinates and 226 expanded rows with unresolved "
-            "modifiers; none is guessed or installed"
+            "item 241/site r produced 226 coordinates and 226 expanded rows with unresolved "
+            "modifiers; the text layer and the Garo survey settle 136 of the 138 Koch ones, while 'snake' "
+            "at two villages and 88 control rows stay out"
         ),
         "transcription": (
             "every lexical cell was manually read from rendered physical pages 43--62; OCR, "
             "PDF text, raw legacy glyphs and installed forms were locator or post-freeze "
-            "comparison only and supplied or verified no reading"
+            "comparison only and supplied or verified no letter; the sign of the unreleased stop, "
+            "which the hand reading left open, has its name in the text layer"
         ),
         "validation": (
             "frozen-ledger, exhaustive reconciliation, staging, registry, reference, profile "
@@ -2106,26 +2206,26 @@ UNIT_REVIEW_NOTES = {
     },
     "20260826-sil-garobd": {
         "state": (
-            "partial legacy-font recovery; 712 attested audit records still require "
-            "independent visual transcription from rendered publisher pages"
+            "all 307 items installed; every printed line has a reading in "
+            "`data/other/forms/raw_data/20260826-sil-garobd-readings.csv`"
         ),
         "exclusions": "91 per-site printed gaps and 17 globally unused items are audit-only",
         "unresolved": (
-            "712 attested records contain at least one glyph without a verified decoder mapping; "
-            "all remain audit-only until manually transcribed and rechecked from rendered pages"
+            "the text layer has no trace of a final glottal stop, so about one in eight Megam and "
+            "Lyngngam words of items 161--307 that end in a vowel may lack one (121 printed lines); "
+            "Garo has next to none (1 of 305 words of items 1--160)"
         ),
         "transcription": (
-            "the decoded subset has no explicit profile route; the render-first manual package "
-            "is queued in `data/other/forms/raw_data/sil_bangladesh_legacy_manual_queue.md`"
+            "items 1--160 were read from the page images; the lost signs of 588 other lines come from "
+            "the Tripura and Koch surveys, which print the same field lists of seven villages, and "
+            "those of 518 lines from rules that items 1--160 bear out; the sources agree in all but 14 "
+            "small points; `conversion/sil-bangladesh.txt` and, for Bangla, "
+            "`conversion/sil-bangladesh-bengali.txt`"
         ),
         "validation": (
-            "exact partial-decoder disposition counts are guarded by "
-            "`tests/test_sil_bracket_wordlists.py`; manual source-local gates and the consolidated "
-            "build remain pending"
-        ),
-        "filled_note": (
-            "Checked boxes below describe only the installed subset. The source is not complete "
-            "until the manual-recovery gates above pass; addenda not listed are inapplicable."
+            "the readings, their sources, the stable numbering of the 713 words added in January 2027 "
+            "and a rebuild of the list from its audit table are guarded by "
+            "`tests/test_sil_bracket_wordlists.py`"
         ),
     },
     "20260828-sil-nilgiri-irula": {
@@ -3179,31 +3279,19 @@ UNIT_REVIEW_NOTES = {
 }
 
 UNIT_EVIDENCE_OVERRIDES = {
-    unit_id: {
+    "20260826-sil-garobd": {
         "2. Choose the extraction path": (
-            False,
-            "partial decoder: data/other/forms/raw_data/sil_bracket_wordlists.py; "
-            "render-first manual recovery package is queued but not yet begun",
-        ),
-        "5. Emit the rich import schema": (
-            False,
-            f"the decoded rows have the rich schema, but {omitted} otherwise attested records "
-            "are omitted pending manual transcription",
-        ),
-        "7. Build and verify the sound profile": (
-            False,
-            "complete input-symbol coverage cannot be asserted until the omitted attestations "
-            "are manually recovered",
+            True,
+            "text layer decoded through the font's glyph names, every printed line read again in "
+            "January 2027 from page images, two sister surveys or rules; items 161--307 were not read "
+            "by eye, because the report could not be fetched any more",
         ),
         "10. Produce a complete audit trail": (
-            False,
-            "the legacy audit pins every omission, but an independent visual-review ledger and "
-            "source-local manual manifest are pending",
+            True,
+            "one audit row for each village of each printed line, and one line in the table of readings "
+            "with the text layer, the reading and what it rests on",
         ),
-    }
-    for unit_id, omitted in {
-        "20260826-sil-garobd": 712,
-    }.items()
+    },
 }
 
 UNIT_EVIDENCE_OVERRIDES["20260726-yoshioka-eastern-burushaski"] = {
@@ -3227,8 +3315,8 @@ UNIT_EVIDENCE_OVERRIDES["20260826-sil-kochbd"] = {
     ),
     "5. Emit the rich import schema": (
         True,
-        "1,017 resolved target attestations use the 15-column schema and unique immutable "
-        "silkochbd2011 source keys",
+        "1,017 resolved target attestations and the 136 settled later use the 15-column schema and "
+        "unique immutable silkochbd2011 source keys",
     ),
     "7. Build and verify the sound profile": (
         True,

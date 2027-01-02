@@ -9,12 +9,15 @@ from collections import Counter
 from copy import copy
 
 from utils import mapping, superscript, language_code
+from alternates import look_alike
+import one_word
 import cognate_sets
 import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import extract_tags
 from form_grammar import extract_gloss_tags
+from gloss_policy import spelt_as_meant
 from second_stems import split_second_stems
 from tamil_morphology import append_note, extract_tamil_verb_morphology
 from entry_text_sources import read_entry_text_sources
@@ -239,7 +242,7 @@ def cut_boundary_marks(form, marks):
     return form.strip(marks)
 
 
-def expand_slash_alternates(form):
+def expand_slash_alternates(form, whole=False):
     """The full forms listed by a slash, for sources whose YAML sets `forms.slash_alternates`.
 
     ``ser / sɪr`` (a slash with space on either side) lists alternate whole responses. An unspaced
@@ -247,11 +250,17 @@ def expand_slash_alternates(form):
     alternative that is only an ending (nured ``malín̆/-i``, ``puṇḍrë́/-í``) names a form that
     cannot be spelled out without a morphological analysis, so it stays in Original and adds no
     row. Empty alternatives (a dangling ``ke kʊder/``) are dropped. Anything else is returned
-    unchanged."""
+    unchanged.
+
+    With ``whole`` (`slash_alternates: whole`) every slash stands between two full forms, as in the
+    principal parts of Cheung's Iranian verbs: ``dar ḱat-/dar a-ḱ-``, ``bärd-/-bär``, whose second
+    stem takes a prefix. A form printed on both sides (``pez-/pez-``, ``phʌli / phʌli``) counts once."""
     if "/" not in form:
         return [form]
+    if whole:
+        return [part for part in dict.fromkeys(map(str.strip, form.split("/"))) if part] or [form]
     if _SPACED_SLASH.search(form):
-        parts = [part.strip() for part in re.split(r"\s*/\s*", form)]
+        parts = dict.fromkeys(part.strip() for part in re.split(r"\s*/\s*", form))
         return [part for part in parts if part] or [form]
     words = form.split(" ")
     slashed = [n for n, word in enumerate(words) if "/" in word]
@@ -267,6 +276,57 @@ def expand_slash_alternates(form):
             continue
         out.append(" ".join(words[:n] + [choice] + words[n + 1:]))
     return out or [form]
+
+
+_TOP_LEVEL_COMMA = re.compile(r",(?![^()\[\]]*[)\]])")
+
+
+def expand_comma_alternates(form):
+    """The answers that commas divide in one cell, for sources whose YAML sets `forms.comma_alternates`.
+
+    A survey writes ``khɑ, khɑjo`` for "eat!, he ate" and ``hap, goɖhu`` for 'snake'. A comma within
+    brackets divides nothing, a dangling one adds no answer, and a form that stands twice counts once."""
+    parts = [part for part in dict.fromkeys(map(str.strip, _TOP_LEVEL_COMMA.split(form))) if part]
+    return parts or [form]
+
+
+def answers_in_cell(cell, gloss, *, commas=False, slashes=False, parallel=False):
+    """The answers in one cell of a word list as (form, meaning, group).
+
+    ``commas`` and ``slashes`` are the source's settings `forms.comma_alternates` and
+    `forms.slash_alternates`. With ``parallel`` (`gloss.parallel`) a gloss such as "eat!, he ate" or "go /
+    he went" lists the meanings of the forms in their order, and each form gets its own. Where the numbers
+    differ, and in every other source, the meaning is None: the whole gloss holds for each answer. Only
+    answers of the same group can be spellings of one word, because the groups differ in meaning."""
+    found = []
+    by_comma = expand_comma_alternates(cell) if commas else [cell]
+    meanings = [part.strip() for part in _TOP_LEVEL_COMMA.split(gloss)] if commas and parallel else []
+    for place, part in enumerate(by_comma):
+        meaning = meanings[place] if len(meanings) == len(by_comma) > 1 else None
+        by_slash = expand_slash_alternates(part, slashes == "whole") if slashes else [part]
+        own = (meaning or gloss).split(" / ") if slashes and parallel else []
+        for number, form in enumerate(by_slash):
+            if len(own) == len(by_slash) > 1:
+                found.append((form, own[number].strip(), (place, number)))
+            else:
+                found.append((form, meaning, (0 if meaning is None else place, 0)))
+    return found
+
+
+def without_brackets(form, parts):
+    """A word with the parts that its source brackets, for sources whose YAML sets `forms.bracketed_parts`.
+
+    Some surveys bracket what they left out when they compared the villages. In the Kokborok survey these are
+    endings and prefixes (`affixes`), which a hyphen joins to the word: ``kha (mɔ)`` 'to tie' is ``kha-mɔ`` and
+    ``(kai̯) ʂa`` 'one' ``kai̯-ʂa``, also where a bracket was never closed (``ʂuŋ (gogɨ``). With `words` a part that
+    stands apart is a word of its own: Garo ``piʃa (tiɾi)`` 'daughter' is ``piʃa tiɾi``, but ``(ɡo)bɾi`` 'four'
+    ``ɡo-bɾi``."""
+    if parts == "words":
+        form = re.sub(r"(?<=\S)[()](?=\S)", "-", form)
+        form = re.sub(r"[()]", "", form)
+    else:
+        form = re.sub(r"\s*[()]\s*", "-", form)
+    return re.sub(r"-+", "-", form).strip("- ")
 
 
 def _append_distinct(primary, secondary, separator="; "):
@@ -579,6 +639,14 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         if "." in row.param:
             row.param = row.param.split(".")[0]
 
+        slash_alternates, comma_alternates, parallel_meanings, bracketed_parts = (
+            meta.flag(source_key, section, name, meta.file_flag(settings_file, section, name, False))
+            for section, name in (
+                ("forms", "slash_alternates"), ("forms", "comma_alternates"), ("gloss", "parallel"),
+                ("forms", "bracketed_parts"),
+            )
+        )
+
         # split multiple forms into separate rows; comma-listed alternates share one definition, so
         # the first is the main reflex and the rest are variants of it (same etymon, own alignment).
         source_form = row.form
@@ -604,44 +672,50 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
             [normalize_dedr_marks(variant) for variant in dedr_variants]
             if uses_dedr_transcription
             # Commas and slashes inside a reconstruction are source notation, not the legacy
-            # manual-import convention for expanded attested alternates. Likewise, several SIL
-            # survey prompts elicit paired clauses in one table cell: commas in values such as
-            # "he is, he was hungry" and Korwa/Kodaku item 183 "bite!, he bit" separate the
-            # prompt's source-defined phrase parts, not lexical alternatives. One upstream record
-            # must remain one stable node in both cases.
+            # manual-import convention for expanded attested alternates. In the SIL surveys a comma
+            # divides the answers to a prompt with two parts ("bite!, he bit"), which are no
+            # alternates either: `forms.comma_alternates` treats them like the answers below.
             else [row.form]
             if is_merriam_reconstruction
+            or comma_alternates
             or meta.flag(source_key, "forms", "split_alternates", True) is False
             else list(row.form.split(","))
         )
-        # Slash-listed alternates ("ser / sɪr", nured "vr̆ẽč ku-/bu-") are separate attested forms
-        # when the source's YAML declares `forms.slash_alternates`. Each alternate becomes its
-        # own row, but Original keeps the whole source cell (so the first alternate keeps its
-        # durable identity) and the later alternates take non-consuming ids `<id>.<n>`, which
-        # leave every following row's positional legacy id unchanged.
-        slash_alternates = bool(meta.flag(
-            source_key, "forms", "slash_alternates",
-            meta.file_flag(settings_file, "forms", "slash_alternates", False),
-        ))
+        # Answers that a slash or a comma divides in one cell ("ser / sɪr", nured "vr̆ẽč ku-/bu-",
+        # "khɑ, khɑjo") are separate attested forms when the source's YAML declares
+        # `forms.slash_alternates` or `forms.comma_alternates`. Each answer becomes its own row, but
+        # Original keeps the whole source cell (so the first one keeps its durable identity) and the
+        # later ones take non-consuming ids `<id>.<n>`, which leave every following row's positional
+        # legacy id unchanged.
+        whole_forms = slash_alternates == "whole"
+        division = {"commas": comma_alternates, "slashes": slash_alternates}
+        # "he is, he was hungry" stands for "he is hungry, he was hungry"
+        prompt = spelt_as_meant(row.gloss) if parallel_meanings else row.gloss
+        # Without `forms.comma_alternates` the comma has divided the cell already ("jɑo, gjo" 'go!, he went').
+        own_meanings = [part.strip() for part in _TOP_LEVEL_COMMA.split(prompt)] if parallel_meanings else []
+        if len(forms) == 1 or len(own_meanings) != len(forms):
+            own_meanings = [None] * len(forms)
         pieces = [
-            (fj, form, alternate, alt_k)
+            (fj, form, answer, own_meanings[fj] or meaning, group, alt_k)
             for fj, form in enumerate(forms)
-            for alt_k, alternate in enumerate(
-                expand_slash_alternates(form) if slash_alternates else [form]
-            )
+            for alt_k, (answer, meaning, group) in enumerate(answers_in_cell(
+                form, prompt, **division, parallel=parallel_meanings and len(forms) == 1,
+            ))
         ]
-        alternate_count = Counter(fj for fj, _, _, _ in pieces)
+        alternate_count = Counter(piece[0] for piece in pieces)
         # The Phonemic analysis splits in parallel when it lists the same alternates.
         ipa_alternates = (
-            expand_slash_alternates(row.ipa)
-            if slash_alternates and len(forms) == 1 and row.ipa else []
+            [answer[0] for answer in answers_in_cell(row.ipa, "", **division)]
+            if (slash_alternates or comma_alternates) and len(forms) == 1 and row.ipa else []
         )
-        base_ipa = row.ipa
+        base_ipa, base_tags = row.ipa, row.tags
         base_entry_key, base_variant_of_key = row.entry_key, row.variant_of_key
         main_id = None
         piece_id = None
         base_notes = row.notes
-        for fj, piece, form, alt_k in pieces:
+        for fj, piece, form, meaning, group, alt_k in pieces:
+            if bracketed_parts:
+                form = without_brackets(form, bracketed_parts)
             reformed = form
             if not is_merriam_reconstruction:
                 if uses_dedr_transcription:
@@ -649,11 +723,18 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 else:
                     row.old_form = piece
             row.form = form
-            if slash_alternates:
+            if slash_alternates or comma_alternates:
                 row.ipa = (
-                    ipa_alternates[alt_k]
-                    if len(ipa_alternates) == alternate_count[fj] > 1 else base_ipa
+                    ipa_alternates[alt_k] if len(ipa_alternates) == alternate_count[fj] else base_ipa
                 )
+                if alternate_count[fj] > 1:
+                    # "khəʟ, u khəlok" holds one expression of several words, not two
+                    row.tags = " ".join(
+                        tag for tag in base_tags.split() if tag != "multiword-expression" or " " in form
+                    )
+            if meaning is not None:
+                row.gloss = meaning
+                row.separated = True
             # Editorial notes inside a cited form -- DEDR's citations and usage notes, Merriam's
             # "(< *…)" derivations -- move to the row's notes before conversion; Original (and
             # so the identity fingerprint) keeps the source text.
@@ -679,13 +760,23 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 is_manual and meta.flag(source_key, "identity", "legacy_ids") == "file-order"
             )
             if alt_k:
-                # a later slash alternate: a child of the first alternate of its cell, with a
-                # stable child key when the source has immutable record keys
+                # a later answer, with a stable child key when the source has immutable record keys. It
+                # is a variant of the first one with its meaning if it can be the same word; a synonym
+                # ("sin / dɑryɑb" 'river') must not take over the origin of the first. Stems of one verb
+                # (`whole`) belong together however different they are.
                 row.id = f"{piece_id}.{alt_k + 1}"
-                row.variant_of = piece_id
                 if base_entry_key:
                     row.entry_key = f"{base_entry_key}:variant:{alt_k + 1}"
-                    row.variant_of_key = base_entry_key
+                if group not in heads:
+                    heads[group] = (form, row.id, row.entry_key)
+                    row.variant_of = ""
+                    # the second answer of a cell that repeats another one belongs to the second there
+                    row.variant_of_key = base_variant_of_key and f"{base_variant_of_key}:variant:{alt_k + 1}"
+                else:
+                    head, head_id, head_key = heads[group]
+                    own_word = not whole_forms and not look_alike(head, form)
+                    row.variant_of = "" if own_word else head_id
+                    row.variant_of_key = "" if own_word else head_key
             else:
                 if is_cdial or stable_manual_id or not epid or re.fullmatch(r"\d+[a-z]?", epid):
                     row.id = f"{file_num}-{i}"
@@ -694,11 +785,11 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                     row.id = f"{epid}-{param_counter[epid]}"
                 piece_id = row.id
                 row.entry_key, row.variant_of_key = base_entry_key, base_variant_of_key
+                heads = {group: (form, row.id, row.entry_key)}
                 if fj == 0:
                     main_id = row.id
-                    row.variant_of = ""
-                else:
-                    row.variant_of = main_id
+                # 'he went' is no variant of 'go!'
+                row.variant_of = "" if fj == 0 or own_meanings[fj] else main_id
 
             # convert IPA
             if row.input_file == "20260910-dameli-donors.csv":
@@ -910,31 +1001,105 @@ def meaning_key(gloss: str) -> str:
     return re.sub(r"[\W_]+", " ", gloss.casefold()).strip()
 
 
+def citation_key(row) -> str:
+    """The first source that a row cites, without the page."""
+    return row.source.split(";", 1)[0].split("[", 1)[0]
+
+
+def identity_policy(row, meta, name, default=False):
+    """A setting of the row's source, or else of its file, on what counts as one word."""
+    return meta.flag(
+        citation_key(row), "identity", name,
+        meta.file_flag(getattr(row, "input_file", ""), "identity", name, default),
+    )
+
+
 def source_entry_dedupe_key(row, meta):
     """What a source's settings add to the key on which rows are folded into one word.
 
     ``dedupe_by_entry_key`` keeps every record of the source apart.  ``dedupe_by_meaning`` folds
     the records that repeat a word with the same meaning and word class, as a dictionary does
     that prints a compound under each of its parts; records without a meaning stay apart.
+    ``dedupe_by_meaning: village`` is for word lists: each source and each place that the tags name keeps
+    its words, and ``words_by_grammar`` looks at all labels, not only the word class.
     The owning input file's identity policy applies where the citation has none of its own.
     """
-    citation = row.source.split(";", 1)[0].split("[", 1)[0]
+    policy = identity_policy(row, meta, "dedupe_by_meaning")
+    if policy:
+        meaning, tags = meaning_key(row.gloss), row.tags.split()
+        if not meaning:
+            return f"record:{row.entry_key or row.id}"
+        if policy == "village":
+            part = [citation_key(row), *sorted(tag for tag in tags if tag.startswith("dialect:"))]
+        else:
+            part = sorted(WORD_CLASSES.intersection(tags))
+        return f"meaning:{' '.join(part)}:{meaning}"
+    return row.entry_key if identity_policy(row, meta, "dedupe_by_entry_key") else ""
 
-    def policy(name):
-        return meta.flag(
-            citation, "identity", name,
-            meta.file_flag(getattr(row, "input_file", ""), "identity", name, False),
-        )
 
-    if policy("dedupe_by_meaning"):
-        meaning = meaning_key(row.gloss)
-        word_class = " ".join(sorted(WORD_CLASSES.intersection(row.tags.split())))
-        return f"meaning:{word_class}:{meaning}" if meaning else f"record:{row.entry_key or row.id}"
-    return row.entry_key if policy("dedupe_by_entry_key") else ""
+def words_by_grammar(tags):
+    """Sort the answers of one village with one spelling and one meaning into words by their labels.
+
+    Two cells of a paradigm, such as "he went" and "they went" of a verb with one form for both, are words of
+    their own. An answer with fewer labels, or with none as in a story, goes to the first word that has them all.
+    ``tags`` has the tags of each answer; the result is a list of places in it for each word.
+    """
+    labels = [
+        frozenset(tag for tag in answer if tag != "uncertain" and not tag.startswith("dialect:")) for answer in tags
+    ]
+    words = {mark: [] for mark in labels if not any(mark < other for other in labels)}
+    for place, mark in enumerate(labels):
+        next(places for word, places in words.items() if mark <= word).append(place)
+    return list(words.values())
+
+
+def words_spelled_alike(rows, meta):
+    """Sort rows of one village and one spelling into words: a list of places in ``rows`` for each.
+
+    The etymon decides where the source gives one, and so does a setting of the source that says what
+    repeats a word. Without them a word list has only the English to tell one word with two senses
+    from two words that sound alike, see ``one_word``.
+    """
+    if len(rows) > 1 and identity_policy(rows[0], meta, "dedupe_by_meaning") == "village":
+        return words_by_grammar([row.tags.split() for row in rows])
+    if len(rows) == 1 or rows[0].param or source_entry_dedupe_key(rows[0], meta):
+        return [list(range(len(rows)))]
+    return one_word.words(
+        [row.gloss for row in rows], identity_policy(rows[0], meta, "one_word_except", None)
+    )
+
+
+def take_over_relations(rows, folded):
+    """A word that its source gives by itself and also as a form of another word stays a form of that word.
+
+    The two have to look alike: ētthī and īde 'here' do, and mātthe and dī 'upon' are two words for one thing.
+    """
+    relations = ("variant_of_key", "derivation_parent_keys", "borrowed_from_key")
+    kept_as = {gone.entry_key: kept for gone, kept in folded if gone.entry_key}
+    by_key = {row.entry_key: row for row in rows if row is not None and row.entry_key} | kept_as
+
+    def is_form_of(key, word):
+        """Whether the word under ``key`` looks like ``word`` and is not itself ``word`` or a variant of it."""
+        head, seen = by_key.get(key), set()
+        alike = head is not None and look_alike(head.form, word.form)
+        while head is not None and head.entry_key not in seen:
+            if head is word:
+                return False
+            seen.add(head.entry_key)
+            head = by_key.get(head.variant_of_key)
+        return alike
+
+    for gone, kept in folded:
+        if kept.param or kept.variant_of or any(getattr(kept, name) for name in relations):
+            continue
+        if not gone.variant_of_key or is_form_of(gone.variant_of_key, kept):
+            for name in relations:
+                setattr(kept, name, getattr(gone, name))
 
 
 def redirect_folded_records(rows, folded):
     """Point the graph columns of the remaining rows at the row that a folded record went into."""
+    take_over_relations(rows, folded)
     by_key = {gone.entry_key: kept.entry_key for gone, kept in folded if gone.entry_key and kept.entry_key}
     by_id = {gone.id: kept.id for gone, kept in folded}
     for row in rows:
@@ -953,9 +1118,16 @@ def redirect_folded_records(rows, folded):
         )
 
 
-def merge_attestation_tags(retained, duplicate):
-    """Keep every site's grammatical and dialect evidence when attestations merge."""
-    retained.tags = " ".join(dict.fromkeys(retained.tags.split() + duplicate.tags.split()))
+def merge_attestation_tags(retained, duplicate, one_village=False):
+    """Keep every site's grammatical and dialect evidence when attestations merge.
+
+    Where a list of ``one_village`` repeats a word, it is uncertain only if the list doubts it each time.
+    """
+    both = retained.tags.split(), duplicate.tags.split()
+    tags = dict.fromkeys([*both[0], *both[1]])
+    if one_village and "uncertain" in tags and not all("uncertain" in side for side in both):
+        del tags["uncertain"]
+    retained.tags = " ".join(tags)
 
 
 def main():
@@ -997,8 +1169,8 @@ def main():
     print(f"merged {strand_merged} legacy Strand rows into Strand3")
 
     # clean up duplicates in results
-    cleaned = {}
-    folded = []  # (record, the row that it went into) for sources that fold by meaning
+    spelled_alike = {}  # key -> places in results
+    folded = {}  # place of a record -> (it, the row that it went into) for sources that fold by meaning
     for i, row in enumerate(tqdm(results)):
         # SSNP survey lists are intentionally unetymologised. The same short
         # form can answer several different prompts, so collapsing blank-param
@@ -1030,35 +1202,39 @@ def main():
             )
             else "",
         )
-        if key not in cleaned:
-            cleaned[key] = (row, i)
-        else:
-            orig_row = cleaned[key][0]
-            if row.cognateset is None or row.cognateset == "":
+        spelled_alike.setdefault(key, []).append(i)
+    for key, places in spelled_alike.items():
+        for word in words_spelled_alike([results[place] for place in places], meta):
+            orig_row = results[places[word[0]]]
+            for place in (places[other] for other in word[1:]):
+                row = results[place]
+                if row.cognateset:
+                    continue
                 # dict.fromkeys, NOT set: set iteration order is hash-randomised per run, and
                 # these joined fields feed the durable-ID fingerprint — a nondeterministic order
                 # here silently re-minted ~650 f_ ids on every rebuild
                 def _merge(*values, sep='; '):
                     return sep.join(dict.fromkeys(x for x in values if x))
                 if key[3].startswith("meaning:"):
-                    folded.append((row, orig_row))
+                    folded[place] = (row, orig_row)
                 else:
                     orig_row.gloss = _merge(orig_row.gloss, row.gloss)
                 orig_row.native = _merge(orig_row.native, row.native)
                 orig_row.notes = _merge(orig_row.notes, row.notes)
                 orig_row.source = _merge(orig_row.source, row.source, sep=';')
-                merge_attestation_tags(orig_row, row)
+                one_village = identity_policy(row, meta, "dedupe_by_meaning") == "village"
+                merge_attestation_tags(orig_row, row, one_village)
                 orig_row.ipa = _merge(orig_row.ipa, row.ipa)
                 orig_row.old_form = _merge(orig_row.old_form, row.old_form)
                 # Long source analyses are already deduplicated by their
                 # extractor; do not recursively concatenate a growing block
-                # when normalised duplicate forms collapse here.
-                orig_row.etymology = orig_row.etymology or row.etymology
-
-                cleaned[key] = (orig_row, cleaned[key][1])
-                results[cleaned[key][1]] = orig_row
-                results[i] = None
-    redirect_folded_records(results, folded)
+                # when normalised duplicate forms collapse here. What a word list
+                # says of a word is short, and may differ from place to place.
+                orig_row.etymology = (
+                    _merge(orig_row.etymology, row.etymology) if one_village else orig_row.etymology or row.etymology
+                )
+                results[place] = None
+    redirect_folded_records(results, [folded[place] for place in sorted(folded)])
 
     tamil_morphology_review = []
 

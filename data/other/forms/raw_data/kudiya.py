@@ -46,7 +46,8 @@ def extract(pdf_path: Path = PDF) -> list[tuple[int, str, str, str, int, str]]:
             if form == "eɳ:aⁱ":
                 form = "eɳːaⁱ"
                 note = "Normalized source colon as phonetic length mark"
-            records.append((number, gloss, code, form, page_index - 5, note))
+            # the report types its English with the phonetic letter ɡ
+            records.append((number, gloss.replace("ɡ", "g"), code, form, page_index - 5, note))
 
     expected = list(range(1, 208))
     if any(numbers != expected for numbers in seen.values()):

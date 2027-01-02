@@ -4,8 +4,12 @@ sources:
     transcription:
     - profile: sil-nimadi
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
     forms:
-      split_alternates: false
+      # "khɑ, khɑjlijɔ" answers the prompt "eat!, he ate": two words with a meaning each
+      comma_alternates: true
+      slash_alternates: true
+    gloss:
+      parallel: true
     notes:
       audit_only: true

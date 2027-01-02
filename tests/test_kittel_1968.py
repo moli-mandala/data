@@ -15,7 +15,8 @@ from pathlib import Path
 import pytest
 
 import _package_modules
-from compiled import own_set_links
+from compiled import as_built, own_set_links
+from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 from unify_cldf import section_entry
 
@@ -625,7 +626,6 @@ def test_every_row_has_at_most_one_link():
 def test_targets_exist():
     sets = {line["ID"] for work in ("dedr", "dbia") for line in read(ROOT / f"data/{work}/params.csv", ["ID"])}
     numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
-    addenda = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
     params = ("20260901-nihali-provisional", "20260910-shinaic-donors", "20260911-mewari-donors", "20261231-bhaduri-loan-donors",
               "20261231-dravidian-loan-donors", "20261231-munda-loan-donors", "20261231-odia-tribal-loan-donors",
               "20270101-adivasi-odia-loan-donors", "20270101-burushaski-loan-donors", "20270101-telugu-loan-donors", "extensions_ia")
@@ -639,8 +639,8 @@ def test_targets_exist():
     borrowed = {row["Borrowed_From_Key"] for row in ROWS if row["Borrowed_From_Key"]}
     elsewhere = {key for key in borrowed if not key.startswith("id:")}
     records = {key.removeprefix("id:") for key in borrowed - elsewhere} - own_sets
-    # not a word of Turner's addenda, which only leads to its main entry
-    unknown = {name for name in records if name[0].isdigit() and re.match(r"\d+[a-z]?", name)[0] not in numbers - addenda}
+    # a number of Turner's addenda is good too: the build leads its words to the main entry
+    unknown = {name for name in records if name[0].isdigit() and re.match(r"\d+[a-z]?", name)[0] not in numbers}
     lacking = {name for name in records if not name[0].isdigit()}                     # the records of words that CDIAL lacks
     assert not unknown and lacking <= set(donors) and len(own) == 28 and set(own) <= lacking
     # the source words of other dictionaries have rows of their own there, under another language
@@ -909,7 +909,8 @@ def test_every_row_survives_the_build(compiled):
     rules = profile()
     for name, form in forms.items():
         row = BY_KEY[name]
-        assert all(form[field] == row[field] for field in ("Language_ID", "Gloss", "Native", "Etymology", "Source")), name
+        assert all(form[field] == row[field] for field in ("Language_ID", "Native", "Etymology", "Source")), name
+        assert public_gloss(form["Gloss"], form["Source"]) == public_gloss(row["Gloss"], row["Source"]), name
         assert form["Description"] == row["Notes"] and (form["Original"], form["Form"]) == (row["Form"], convert(row["Form"], rules)), name
         assert set(form["Tags"].split()) - set(row["Tags"].split()) <= {"uncertain"} and set(row["Tags"].split()) <= set(form["Tags"].split()), name
 
@@ -932,4 +933,4 @@ def test_every_link_survives_the_build(compiled):
             expected = {("derived" if len(parents) == 1 else "component", forms[parent]["ID"]) for parent in parents}
         others = own_set_links(forms[name]["ID"])                                     # they have their own source and tests
         made = {link for link in links.get(name, set()) if link[:2] not in others}
-        assert made == {(*link, row["Link_Source"]) for link in expected}, name
+        assert made == {(*link, row["Link_Source"]) for link in as_built(forms[name]["ID"], expected) - others}, name
