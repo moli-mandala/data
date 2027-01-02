@@ -124,6 +124,16 @@ def test_only_missing_and_outdated_tables_are_joined(checkout):
     assert table.read_bytes() == text
 
 
+def test_a_build_starts_from_the_pieces(checkout):
+    """Otherwise it would take the IDs of a build that has stopped for known ones, and Git shows no difference."""
+    large_tables.pack(checkout)
+    text = (checkout / REGISTRY).read_bytes()
+    (checkout / REGISTRY).write_text("the IDs of a build that is not finished")
+    assert large_tables.unpack(checkout) == []
+    assert large_tables.restore(checkout) == list(large_tables.TABLES)
+    assert (checkout / REGISTRY).read_bytes() == text
+
+
 def test_pieces_of_two_versions_are_noticed(checkout):
     large_tables.pack(checkout)
     (checkout / WORDS).unlink()

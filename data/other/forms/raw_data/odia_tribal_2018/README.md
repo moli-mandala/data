@@ -172,10 +172,10 @@ Dravidian word lists have notes of another kind and are not counted here.
 | inherited, a Prakrit word that Turner lacks | 3 | | |
 | inherited, an entry of DEDR | | 3,209 | |
 | inherited, a Munda set | | | 2,616 |
-| borrowed, an entry of Turner | 1,089 | 2,911 | 3,857 |
+| borrowed, an entry of Turner | 1,089 | 2,911 | 3,854 |
 | borrowed, one of the sets of loans in DBIA and DEDR's appendix | | 9 | |
 | borrowed, an entry of DEDR | 42 | 3 | |
-| borrowed, a source word that Turner lacks | 863 | 736 | 1,705 |
+| borrowed, a source word that Turner lacks | 863 | 736 | 1,708 |
 | **with an origin** | **6,414** | **6,868** | **8,178** |
 | of these uncertain | 42 | 96 | 218 |
 
