@@ -28,15 +28,11 @@ def form_ids():
 
 
 def unsettled_links(source):
-    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so.
-
-    Those that wait for the next rebuild of the tables have no tag yet and are left out.
-    """
+    """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
     path = Path("data/other/forms/etymologies") / f"{source}.csv"
     if not (DATA / path).exists():
         return set()
-    waiting = {word for word, _, _ in awaiting_rebuild()}
-    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"} - waiting
+    return {row["Form_ID"] for row in _read(path) if row["Status"] == "uncertain"}
 
 
 @lru_cache(maxsize=1)

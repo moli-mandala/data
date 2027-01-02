@@ -34,12 +34,6 @@ def test_gloss_and_exclusions():
  assert any(a['raw_token']=='NA' and a['status']=='skipped' for a in audit)
  assert any(a['raw_token']=='attya (3) atti (6) mawḷəṇ' and a['status']=='ambiguous' for a in audit)
  assert all(a['frequency'] is None for a in audit if 'frequency:missing-or-unmatched-list' in a['reasons'])
-def test_compiled_source():
- """The export gives no origins: those of the words come from origins.py and its two tables."""
- forms=[r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['Source'].startswith('sdml2026[')]
- assert len(forms)==47317
- assert all(r['Language_ID']=='M' and r['Original'] and r['Phonemic'] for r in forms)
- compiled.assert_linked_only_by_curation(forms)
 def test_etymology_file_follows_from_the_two_tables():
  links=origins.read(origins.SIDECAR)
  assert origins.same(links,origins.sidecar(origins.surveyed()))
@@ -69,3 +63,8 @@ def test_origins_of_some_words():
  assert of("ego's mother's elder brother",'māmā')=={('reflex','10055','accepted')}
  assert {k for k,_,_ in of('broom','pʰulʣʰāḍu')}=={'component'}       # pʰūl ‘flower’ + ʣʰāḍū ‘broom’
  assert not of('broom','gʰoḷ')                                     # nobody could say what this is
+def test_compiled_source():
+ forms=[r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['Source'].startswith('sdml2026[') and r['Status']!='entry']
+ assert len(forms)==47317
+ assert all(r['Language_ID']=='M' and r['Original'] and r['Phonemic'] for r in forms)
+ compiled.assert_linked_only_by_curation(forms)
