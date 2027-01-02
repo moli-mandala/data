@@ -168,6 +168,8 @@ Two complete builds were compared row by row: `main` at cf8679f9 with pull reque
 - The whole test suite on the tables of the second build: 7,103 passed, 30 skipped, 2 failed. The two fail in the same way
   on the tables without the books, and both concern pull request 127: its file spells Prakrit *dūsāhia* as *dusāhia*, and
   its loan of Kannada *jañjaḍa* takes the place of Kittel's own link.
+- `main` at bcbc831d was merged after these builds. That changes no row of the five books, and the 232 tests on sources,
+  dialects, bibliography and checklists pass with it.
 
 ## Gates not run
 
