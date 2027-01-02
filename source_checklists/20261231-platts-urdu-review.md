@@ -107,11 +107,11 @@ such as *pannā* 'emerald' under *parṇá* 'leaf'.
   that Jambu has beside it, 275 are borrowed, 614 are formed from other words of the book, and 107 are other spellings of
   a word. 603 more are marked as loans, though Jambu does not have their source word. No row was added or taken out, so
   no word changes its address.
-- **Compounds and second forms.** The first import hung every compound on its parts and every second form on the main
-  one, also where Turner has the word in an entry of its own. A program compared them with his headwords; 306 compounds
-  and 39 second forms were found right on reading and have that link now, such as *ćau-pās* 'on all sides' (4647),
-  *indra-dhanush* 'rainbow' (1577) and *rusnā* 'to take offence' (10794). A compound that Turner only reconstructs got
-  none.
+- **Compounds and second forms.** The first import hung every compound on the word under which the book prints it, and
+  every second form on the main one, also where Turner has the word in an entry of its own. A program compared them
+  with his headwords; 306 compounds and 39 second forms were found right on reading and have that link now, such as
+  *ćau-pās* 'on all sides' (4647), *indra-dhanush* 'rainbow' (1577) and *rusnā* 'to take offence' (10794). A compound
+  that Turner only reconstructs got none.
 - **Sanskrit words in another spelling.** The first import had missed *ćhatra* 'umbrella', *ćakshu* 'eye', *panćan* 'five'
   and some 90 others, because Turner writes *chattra*, *cákṣus* and *páñca*.
 - **Mistakes of the first import.** Setting the words of other languages beside Platts's showed six, mended now: *hūṅ*
@@ -145,7 +145,8 @@ such as *pannā* 'emerald' under *parṇá* 'leaf'.
   the etymology file adds to his words. Three do not come from this change: the tables of a trial build are not in git,
   Biddulph's Kati *uns* 'I' has another link since data PR 151, and McGregor's importer, which runs only where his pages
   are at hand, writes 2245 for Turner's addendum 14327 as soon as the tables join the two. On the tables of the second
-  build, the tests of 21 files that read these links were run again; only the last of the three failed.
+  build, the tests of 21 files that read these links were run again. Two failed: that of McGregor's importer, for the same
+  reason, and one that compared a list of addresses which this change wrote after the clone was made.
 
 ## Not done here
 

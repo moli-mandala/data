@@ -26,9 +26,10 @@ from both scans. The other 269 pages give 9,421 entries.
 | kinds that an entry names in a list | 164 |
 | spellings that an entry only lists | 2,750 |
 | **installed** | **12,171** |
-| of these: linked to a DEDR or DBIA entry | 891 |
-| of these: borrowed from a word in CDIAL | 95 |
+| of these: linked to a DEDR or DBIA entry | 1,036 |
+| of these: borrowed from a word that Jambu has (232 in CDIAL, 83 in other dictionaries, 18 in the donor tables of other sources, 2 in DEDR) | 335 |
 | of these: another spelling of a row | 3,705 |
+| of these: a compound that leads to its parts (2,852), or only to the headword that it is printed under (2,320) | 5,172 |
 | words of the four missing pages, from the printed index, in the audit only | 151 |
 
 ## Decisions to review
@@ -39,12 +40,15 @@ from both scans. The other 269 pages give 9,421 entries.
 - **Villages are tags.** A word has one row with a dialect tag for each village, up to 121 of them. The app
   shows every dialect tag as a label of its own, so long lists fill the screen until the app folds them.
 - **Listed spellings have no villages.** The editor counts the villages of a lesser spelling with its headword.
-- **Links are Jambu's own.** The book cites no DEDR numbers. 820 words were linked by hand, where the form is
-  the same but for the usual changes and the meanings clearly belong together. Four were kept in spite of a
-  doubt: *kāsara* 245-1-09 (d1429), *perugu* 211-1-40 (d4446), *naltum* 321-2-22 (d3655) and *muttum* 322-2-36 (d5052).
-- **Loans.** The editor's list and the origins printed at the entries give 239 rows the tag `loanword`. 95 words
-  have their donor in Turner's dictionary, chosen by hand.
-- **Sub-entries** are derived from their headword and tagged `compound`, also where the source has a phrase.
+- **Links are Jambu's own.** The book cites no DEDR numbers. 970 words were linked by hand, where the form is
+  the same but for the usual changes and the meanings clearly belong together. Nine origins were kept in spite of a
+  doubt; the package README names them.
+- **Who made a link** stands in the sixteenth column, as `data/cognate-sets/README.md` asks: the published work
+  that supports it and then `claude-opus-5-6`, the version of Claude that worked it out.
+- **Loans.** 435 rows have the tag `loanword`, by the editor's list, an origin printed at the entry, or a donor that
+  was found later. 333 words have their donor in Jambu, chosen by hand.
+- **Sub-entries** are derived from their headword and tagged `compound`, also where the source has a phrase. 2,852
+  compounds name their parts.
 - **Doubt.** The source's question marks and what is lost at the cut edges are tagged `uncertain` (353 rows).
 
 ## Languages and dialects
@@ -82,7 +86,52 @@ name, because the pages that name them are missing from both scans.
 - **References.** About 1,500 entries take their meaning from the entry that they refer to. References into another chapter,
   to nothing, or between words of unlike meaning were read on the page; 107 still name a word that is no entry on the
   scanned pages, and the audit says so.
-- **Links.** 4,187 candidates were read by eye. 103 of the 105 words that DEDR quotes from the book have DEDR's own number.
+- **Links.** 4,418 candidates were read by eye. 103 of the 105 words that DEDR quotes from the book have DEDR's own
+  number.
+
+## Second look (2027-01-02)
+
+Large dictionaries had come into Jambu after volumes 1, 3 and 15: Gwynn's Telugu, Platts's Urdu, McGregor's Hindi,
+Molesworth's Marathi, Kittel's Kannada, Praharaj's Odia and the Tamil Lexicon. So the words of the three volumes that
+had no origin were gone through once more, and the older links were checked.
+
+| rows that | volume 1 | volume 3 | volume 15 |
+|---|---:|---:|---:|
+| got an origin | 3,117 | 1,150 | 495 |
+| of these: compounds that lead to their parts | 2,721 | 1,003 | 220 |
+| of these: borrowed words that lead to their donor | 240 | 90 | 260 |
+| of these: words linked to DEDR or DBIA | 156 | 57 | 15 |
+| kept their origin and got a further part | 130 | 597 | 112 |
+| had a wrong origin | 5 | 10 | 28 |
+
+- **New origins.** Each open word was compared with the words of these dictionaries and of the other volumes by its
+  form and its meaning, and every proposal was read with both meanings side by side. The Hindustani, Marathi, Kannada
+  and Odia words that the introduction names as the source of a loan were looked up in the dictionaries of these
+  languages. Compounds with one known part were sorted by the rest of the word, so that *pedda* 'big' or *inupa* 'of
+  iron' was decided once for all of them, and were then set beside the same word in Gwynn's dictionary and in the
+  other volumes. At the end the 5,715 words that were still open in the four volumes were set beside the linked words
+  of all other languages in Jambu; about one in ten of the 700 best proposals was right.
+- **Older links.** Each was set beside the text of its article, beside the word of the article that is most like it,
+  and beside the origin of the same word in the other Telugu sources. Every part of a compound was compared with the
+  other compounds that have it. The loans from other dictionaries were read again in these dictionaries, because Tamil
+  *picāṉam*, a kind of rice, turned out to come from Telugu. This showed the wrong origins in the table, which samples
+  and tests had passed. Most hung on a look-alike: *palaka* 'board' (DBIA 257) stood under 'tooth' (DEDR 3986), and
+  *karakkāya* 'myrobalan' (1134) under 'rough' (1265). *balla* 'board' stood under DEDR 3995, 'enlargement of the
+  spleen', because Gwynn has both meanings under one headword.
+- **One set of links.** Two files in `data/other/forms/etymologies/` had given 365 words of volumes 1 and 3 the origin
+  of the same word in another source on 2027-01-01. Such a file adds its parts to those that the source's own table
+  gives a compound, which stops the build, and it takes the place of any other link without an error. All 365 words
+  were read beside the links here. 31 had an origin or a part there that was missing here, and it was taken over. Six
+  led to another word and were not, such as *teppa* 'rain cloud' to 'raft' (DEDR 3414). The others agreed, or had
+  less. Both files are gone, and a test refuses a word that has links in two places.
+- **Sample.** 130 of the new links, drawn at random, were read again, and none was wrong. Apart from that, nobody has
+  checked them but Claude. The package READMEs list the doubtful ones.
+- **Tables.** `make all` ran twice with these changes, on main at `75aef947` and at `93e3722d`, and ended without an
+  error both times. The first result was compared row by row with a build of main at `d44f88e6` that had the volume on
+  baskets: no word is gone, and outside the four volumes no word and no link changed, apart from Steingass's
+  dictionary, which had come in between. In the second, the links of all 38,900 rows arrive, each with its
+  `Link_Source`. Only four words have another link, because they stand in sets of Jambu's own (*buḍama* in j71,
+  *jaṇṭa* in j74, *talaparige* and *talapaṟṟe* in j78). The four volumes have 40,782 links now.
 
 ## Build and tests
 

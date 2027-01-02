@@ -1,10 +1,14 @@
 file: 20220913-vaagri.csv
 defaults:
+  # ":" marks length, R is a uvular trill that stands for an older s, and J is another shape of the book's j.
   transcription:
-  - profile: vaagri
+    profile: vaagri
+  identity:
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/vaagri.py]
+    note: Reads vaagri_dictionary.csv and vaagri_links.csv beside it; the scan is not needed.
 sources:
   srinivasa:
-    reference:
-      etymology_provenance: jambu
-    notes:
-      audit_only: true
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: true, etymology_provenance: mixed}

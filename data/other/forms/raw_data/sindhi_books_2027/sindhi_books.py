@@ -31,7 +31,7 @@ from pathlib import Path
 RAW = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(RAW.parents[3]), str(RAW / "sindh_batch_2026")]
 
-from sindh_sources import FORMS, arguments, finish, row, sha256, tabbed, table  # noqa: E402
+from sindh_sources import FORMS, ROOT, arguments, finish, row, sha256, tabbed, table  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 
@@ -89,15 +89,28 @@ def link_source(item: list[str]) -> str:
     return CLAUDE if entry or lender or parents else ""
 
 
+def works() -> dict[str, str]:
+    """The published works behind the entries that are not Turner's, such as the Proto-Iranian ones."""
+    found = {}
+    for path in sorted((ROOT / "data/other/params").glob("*.csv")):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            for line in csv.reader(stream):
+                # A row that cites wiktionary-piir[…] would count as a row of the Wiktionary importer, and IEW stands
+                # among Turner's abbreviations but not in cldf/sources.bib.
+                found[line[0]] = ";".join(
+                    work for work in line[4].split(";") if not re.match(r"(wiktionary-piir|IEW)\[", work))
+    return found
+
+
 def install(text: str, here: Path, *, stem: str, source: str, author: str, varieties: dict, scan: str, seed: int,
-            link_source=link_source) -> list[list[str]]:
+            link_source=link_source, prepare=prepare) -> list[list[str]]:
     args = arguments(text)
     rows, audit = prepare(here, source, author, varieties)
     words, loans = {item[10]: item for item in rows}, table(here / "loans.csv")
     for loan in loans:
         item, lender = words[loan["Entry_Key"]], loan["Borrowed_From"]
         item[9] = "; ".join(filter(None, [item[9], loan["Why_Borrowed"]]))
-        item[14] += f" loanword loan:{lender.removesuffix('?')}" + " uncertain" * lender.endswith("?")
+        item[14] = f"{item[14]} loanword loan:{lender.removesuffix('?')}".lstrip() + " uncertain" * lender.endswith("?")
     inputs = {"scan": scan, **{name: sha256(here / name) for name in ("words.tsv", "links.csv", "loans.csv")}}
     summary = finish(stem, here, stem.split("-", 1)[1], rows, audit, seed=seed, inputs=inputs, install=args.install)
     for loan in loans:  # only now, because finish() knows no keys of other sources

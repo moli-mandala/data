@@ -41,7 +41,7 @@ Eastern Magar, and so does Jambu. Words of Arakhala were put in where Yanchok ha
 - `words.csv`: 21,580 words, with page, spelling, meaning, word class and remarks. Three things are the
   importer's work and not the book's: a meaning takes in what the footnote says of it ("wear out" for
   matter and for hardware); `noun` and `verb` come from the sections, which the book divides in this way;
-  and 210 words that the book gives twice with the same meaning are one row that cites both places.
+  and 211 words that the book gives twice with the same meaning are one row that cites both places.
 - `left_out.csv`: 13 places that give no word: eight where the word of the neighbouring language was typed
   again by mistake (the Khaling "āsik bi-ne" under Sunwar), two words with a letter lost in the film, one
   with an x for another letter, and two that are no words.
@@ -53,11 +53,29 @@ same book ([Lexibank](https://doi.org/10.5281/zenodo.13143140), 10,933 records).
 half of the words, writes the Newari verbs as infinitives and has an error in about every fiftieth word, so
 nothing was taken from it.
 
-What looks like a slip of the book was kept as printed: Gurung `āhrobāq` 'count', Tamang `unppā`, Gurung `mik`
-for `mih` 'eye', Nepali `khet` for khel 'play'. Under 'hoe' the Tamang list has its words for 'knife', and
-under 'buffalo calf' the Magar list has its word for 'hoof'. The Nepali list often mixes up gh and dh, and bh
-and m (`argha candra` 'half moon' for ardha, `bhut` 'heart' for muṭu). "In this edition we lack the verbs of
-Kaike, Jirel, and Sherpa" (p. 1).
+What looks like a slip of the book was kept as printed where nothing but the look of the word shows it: Gurung
+`āhrobāq` 'count', Tamang `unppā`, Nepali `khet` for khel 'play'. Under 'buffalo calf' the Magar list has its word
+for 'hoof'. The Nepali list often mixes up gh and dh, and bh and m (`argha candra` 'half moon' for ardha, `bhut`
+'heart' for muṭu). "In this edition we lack the verbs of Kaike, Jirel, and Sherpa" (p. 1).
+
+## Corrections after the report of 1970
+
+Earlier and shorter lists of seven of these languages, by the same linguists, stand in SIL's report on tones of
+1970 ([its package](../pike_1970/README.md)). 2,686 words are the same in both and cite both. A comparison
+in January 2027 also showed slips of this book. They are mended in `words.csv`, with a remark that tells what is
+printed; `cells.csv` keeps the print.
+
+- 24 misprints, such as Gurung `reql phuqbā:` for `teql phuqbā:` 'greasy', Chepang `?i?` for `ti?` 'rain' and Sherpa
+  `hyaksang` for `kyaksang` 'rectum'.
+- The ticks of `č`, `čh` and `ǰ` were put in by hand and are often missing in the Sherpa list: 42 words have theirs
+  from the report. 114 Sherpa words still have a plain `c`, `ch` or `j`. The report confirms 82 of them and lacks the
+  others. The Jirel list may have the same gaps, and nothing checks it.
+- The Thakali words of VII.A.21–29 stand one line off: `suti` 'cotton' is printed beside "thread", and `Rup` 'thread'
+  beside "needle". The slip is older than the book. The report has a heading "blanket" before "cloth", and its
+  Thakali list, which runs one line off from "corn flour" on, has `kampel` 'blanket' beside "cloth". The book dropped the
+  heading and kept the word where it stood.
+- The Tamang words `'cākku` and `'churā` 'knife' are printed beside "kodali", a hoe, the next heading.
+- 19 Tamang verbs of list I have `the` before them, which means 'he' (XIII.B.12) and is no part of the verb.
 
 ## Spelling
 
@@ -93,25 +111,26 @@ Indo-Aryan Languages*, mostly by way of the same word in his Nepali dictionary o
 Jambu's own cognate sets; 326 are loans, as Turner or the comparison with other languages shows them; 659 are
 phrases or are formed from other words. 125 fit nothing so far.
 
-**The other twelve.** 3,649 words are loans, nearly all from Nepali, and 933 are made of a Nepali and a
+**The other twelve.** 3,666 words are loans, nearly all from Nepali, and 938 are made of a Nepali and a
 native word. Each leads to the Nepali word in Turner's dictionary, or in this book where Turner lacks it. A few
-lead to Platts's Urdu dictionary or to an English word, and ten loans whose source word stands in none of these
-have only the mark. The book itself marks four words as Nepali.
+lead to Platts's Urdu dictionary or to an English word, and 12 loans whose source word stands in none of these
+have only the mark. The book itself marks four words as Nepali, and the report of 1970 marks 135 of the words that
+both have.
 
 | | Words | Loans | Made with a Nepali word |
 |---|---|---|---|
 | Magar | 1,759 | 551 (31%) | 173 |
 | Gurung | 1,978 | 540 (27%) | 170 |
-| Sunwar | 1,626 | 395 (24%) | 73 |
-| Jirel | 1,050 | 238 (23%) | 49 |
+| Sunwar | 1,626 | 397 (24%) | 73 |
+| Jirel | 1,050 | 239 (23%) | 49 |
 | Khaling | 1,814 | 370 (20%) | 55 |
 | Kham | 1,971 | 389 (20%) | 83 |
-| Newari | 2,024 | 396 (20%) | 116 |
-| Kaike | 850 | 163 (19%) | 15 |
-| Tamang | 1,819 | 264 (15%) | 92 |
-| Thakali | 1,806 | 208 (12%) | 59 |
+| Newari | 2,024 | 401 (20%) | 120 |
+| Kaike | 850 | 164 (19%) | 15 |
+| Tamang | 1,818 | 265 (15%) | 92 |
+| Thakali | 1,806 | 213 (12%) | 60 |
 | Chepang | 1,596 | 98 (6%) | 44 |
-| Sherpa | 939 | 37 (4%) | 4 |
+| Sherpa | 939 | 39 (4%) | 4 |
 
 A comparison with the Nepali word under the same heading finds fewer than two thirds of them. Every word still
 open was therefore also compared with all Nepali words of a similar meaning in Turner, with the loans that the
@@ -141,7 +160,8 @@ of both.
 
 Newari also has old loans from Middle Indo-Aryan that did not come through Nepali. Many have `l` for an old
 t or ṭ that stood between vowels: `gha(l)` 'jar' from ghaṭa, `ghā(l)` 'wound' from ghāta, `wā(l)` 'fence'
-from vāṭa. 65 of them are linked with Turner's entry itself.
+from vāṭa; and an old s between vowels shows in the stem: `ghāa̩`, `ghās-` 'grass' from ghāsa. 67 of them are
+linked with Turner's entry itself.
 
 Words that only resemble Nepali ones were left without a link: words for 'mother' and 'father', words that
 imitate a sound, and words that Nepali may have taken from its neighbours, such as Newari `jhyā(l)` 'window'

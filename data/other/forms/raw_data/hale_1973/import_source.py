@@ -24,6 +24,9 @@ with an n is a word that only a footnote has, one with an s the stem of a Newari
 The Target of a link is such a key, the key of another source (turner1931:…, platts1884:…), id: with
 an entry of CDIAL or a record of data/other/params, or the address (f_…) of a word that CDIAL cites.
 Those last ones and the sets have no place in the source file, so they stand in the etymology sidecar.
+
+Seven of the lists had been printed before, in SIL's report on tones of 1970.  Its package, pike_1970,
+names in its words.csv the words that are the same there; their rows here cite both works.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import random
 import re
@@ -50,6 +54,7 @@ STEM = "20270101-hale-1973"
 SOURCE = "hale1973nepal"
 SEED = 1973
 INPUTS = ("cells.csv", "notes.csv", "words.csv", "left_out.csv", "links.csv")
+REPORT_OF_1970 = HERE.parent / "pike_1970"
 FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source",
     "Cognateset", "Etymology", "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key",
@@ -96,6 +101,18 @@ def cite(item: dict) -> str:
     return f"{SOURCE}[p. {item['Page']}, {section.replace('App', 'App. A')}.{number}]"
 
 
+def places_of_1970() -> dict[str, list[str]]:
+    """The citations of SIL's report of 1970 for the words that it has too."""
+    spec = importlib.util.spec_from_file_location("pike_import", REPORT_OF_1970 / "import_source.py")
+    report = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(report)
+    places: dict[str, list[str]] = {}
+    for item in report.read("words.csv"):
+        if item["Same_As"].startswith(f"{SOURCE}:"):
+            places.setdefault(item["Same_As"].removeprefix(f"{SOURCE}:"), []).append(report.cite(item))
+    return places
+
+
 def describe(link: dict) -> str:
     """The audit's line for a link."""
     text = {"inherited": "", "borrowed": f"borrowed from {link['Lender'].replace(' ', ' from ')}: ", "made of": "made of "}[link["Kind"]]
@@ -113,6 +130,7 @@ def build() -> tuple[list[list[str]], list[dict], list[dict]]:
         if item["Same_As"]:
             again.setdefault(item["Same_As"], []).append(item)
     rows, audit, sidecar = [], [], []
+    earlier = places_of_1970()
     for item in words:
         link = links.get(item["Key"])
         audit.append({
@@ -146,12 +164,14 @@ def build() -> tuple[list[list[str]], list[dict], list[dict]]:
             tags.append(dialect_tag(language, *village))
         rows.append([
             language, etymon, item["Form"], item["Meaning"], "", "", item["Remarks"],
-            ";".join(cite(place) for place in [item, *again.get(item["Key"], [])]), "", "", address(item["Key"]),
+            ";".join([*(cite(place) for place in [item, *again.get(item["Key"], [])]), *earlier.pop(item["Key"], [])]), "", "", address(item["Key"]),
             address(item["Stem_Of"]) if item["Stem_Of"] else "", donor, made_of, " ".join(tags), source])
     audit += [{"Entry_Key": address(item["Key"]), "Page": item["Page"], "Printed": item["Printed"],
                "Status": f"left out: {item['Reason']}", "Link": ""} for item in read("left_out.csv")]
     if unknown := set(links) - {item["Key"] for item in words if not item["Same_As"]}:
         raise ValueError(f"links of missing rows: {sorted(unknown)}")
+    if earlier:
+        raise ValueError(f"the report of 1970 names missing rows: {sorted(earlier)}")
     return rows, audit, sidecar
 
 
@@ -199,10 +219,11 @@ def main() -> None:
     aside = Counter(link["Kind"] for link in sidecar)
     summary = {
         "source": SOURCE, "stem": STEM,
-        "inputs": {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in INPUTS},
+        "inputs": {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in (*INPUTS, "../pike_1970/words.csv")},
         "headings": len(read("cells.csv")), "footnotes": len(read("notes.csv")),
         "words_by_status": dict(Counter(item["Status"].split(":")[0] for item in audit)),
         "installed_rows": len(rows), "rows_by_language": dict(Counter(row[0] for row in rows)),
+        "also_in_the_report_of_1970": sum("pike1970tone[" in row[7] for row in rows),
         "stem_rows": sum(bool(row[11]) for row in rows),
         "inherited_rows": sum(bool(row[1]) for row in rows) + aside["reflex"], "in_own_sets": aside["reflex"],
         "made_of_others": sum(bool(row[13]) for row in rows),

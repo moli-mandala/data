@@ -107,13 +107,14 @@ def links(rows: Rows, stem: str, repository: Path) -> list[dict]:
 
 
 def with_later_links(own: list[dict], rows: Rows, path: Path, stem: str, repository: Path) -> list[dict]:
-    """The links made here, then those that the file has got since for words that this import leaves without one."""
-    from etymology_assignments import with_later_rows
+    """The links made here, then those that the file has got since for words that this import leaves without one, or for a
+    word that Turner lists himself in another entry."""
+    from etymology_assignments import TURNERS_WORD, with_later_rows
 
     kept = with_later_rows(own, path)
     free = {row["Entry_Key"] for row in rows.forms if not (row["Parameter_ID"] or row["Borrowed_From_Key"] or row["Variant_Of_Key"])}
     ids = set(permanent_ids(rows.forms, free, stem, repository).values())
-    lost = sorted({row["Form_ID"] for row in kept[len(own):]} - ids)
+    lost = sorted({row["Form_ID"] for row in kept[len(own):] if not row["Notes"].startswith(TURNERS_WORD)} - ids)
     if lost:
         raise SystemExit(f"{path.name}: the links of {len(lost)} IDs, such as {lost[0]}, fit no word that this import leaves "
                          "without a link. Take them out by hand")

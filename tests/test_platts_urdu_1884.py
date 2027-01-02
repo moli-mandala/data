@@ -18,7 +18,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, form_ids, home
+from compiled import as_built, form_ids, home, without_persian_arabic_loans
 from gloss_policy import public_gloss, spelt_as_meant
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -54,7 +54,7 @@ ROWS = [dict(zip_longest(rows.FIELDS, line, fillvalue="")) for stem in STEMS for
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 PROFILE = {line[10]: profile for profile, stem in rows.STEMS.items() for line in FILES[stem]}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEMS[0]}.csv")
-SIDECARS = {stem: read(ROOT / f"data/other/forms/etymologies/{stem}.csv") for stem in STEMS}
+SIDECARS = {stem: without_persian_arabic_loans(read(ROOT / f"data/other/forms/etymologies/{stem}.csv")) for stem in STEMS}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 PLACE = re.compile(r"platts1884:p(\d{4}):e(\d{3})(:.+)?")
 
@@ -1115,7 +1115,8 @@ def test_loans_are_marked_and_inherited_words_are_not():
     kairi, lat = key("888/56"), key("952/2")
     for name, line in BY_KEY.items():
         kinds, marked = {kind for _, kind in own_links(name)}, "loanword" in line["Tags"].split()
-        assert name in (kairi, lat) or kinds in (set(), {"reflex"}, {"borrowed"}), name
+        # a word may also hang on what it is formed from, which was added later
+        assert name in (kairi, lat) or kinds - {"derived", "component", "variant"} in (set(), {"reflex"}, {"borrowed"}), name
         assert name == kairi or marked or "borrowed" not in kinds, name
         assert name == lat or not (marked and "reflex" in kinds), name
         assert marked or not loans(line), name

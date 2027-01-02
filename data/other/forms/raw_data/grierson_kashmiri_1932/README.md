@@ -28,9 +28,9 @@ Asiatic Society of Bengal, 1916–1932), xxiii, 1252 pp. Citation key `grierson1
 | `grammar.py`, `abbreviations.py`, `citations.py` | labels as tags, abbreviations in full, the works quoted |
 | `cdial.py` | finds the words that Turner took from this dictionary |
 | `rows.py`, `import_source.py` | rows, links, audit and counts; the command |
-| `corrections.csv` | by hand: 521 repairs of the text (`DSAL` → `Read_As`, with the reason) |
+| `corrections.csv` | by hand: 522 repairs of the text (`DSAL` → `Read_As`, with the reason) |
 | `meanings.csv` | by hand: 456 meanings that the program cannot cut out of the text (blank: the text gives none) |
-| `cdial-review.csv` | by hand: 260 decisions on Turner's words, each with its reason |
+| `cdial-review.csv` | by hand: 276 decisions on Turner's words, each with its reason |
 | `turner-words.csv` | the 3,438 Kashmiri words of CDIAL, copied from `data/cdial/cdial.csv` |
 | `audit.jsonl.gz` | every article: its words, what became of each, repairs, text not used |
 | `cdial-links.csv` | every one of Turner's words with the entry found for it, or the reason why there is none |

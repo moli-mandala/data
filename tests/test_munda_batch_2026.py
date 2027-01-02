@@ -70,10 +70,10 @@ LOANS = {
     "20261231-sora-living": (24, 7),
     "20261231-santali-living": (51, 4),
     "20261231-korku-living": (13, 2),
-    "20261231-peterson-kharia": (1242, 302),
+    "20261231-peterson-kharia": (1242, 303),
     "20261231-kobayashi-kherwarian": (560, 124),
     "20261231-orissa-munda": (381, 49),
-    "20261231-nagaraja-korku": (436, 95),
+    "20261231-nagaraja-korku": (436, 96),
     "20261231-mahapatra-gta": (50, 3),
     "20261231-minegishi-santali": (200, 46),
     "20261231-osada-turi": (65, 10),
@@ -114,8 +114,10 @@ def plain_rows(path):
 
 @cache
 def linked_later():
-    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py."""
-    return {row["Form_ID"] for row in table("data/other/forms/raw_data/shared_origins_2027/words.csv")}
+    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py and,
+    for words of Campbell's that are in Majhi's Santali dictionary too, test_lasa_abhidhan_1995.py."""
+    return {row["Form_ID"] for path in ("shared_origins_2027/words.csv", "majhi_santali_2018/campbell-words.csv")
+            for row in table(f"data/other/forms/raw_data/{path}")}
 
 
 def links_of(stem):

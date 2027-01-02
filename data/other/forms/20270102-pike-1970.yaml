@@ -1,0 +1,55 @@
+file: 20270102-pike-1970.csv
+defaults:
+  transcription:
+  # Each linguist has their own letters (see the package's README.md); hyphens stand before endings and
+  # inside compounds.
+  - profile: pike-gurung
+    languages:
+    - Gurung
+    preserve_hyphens: true
+  - profile: pike-tamang
+    languages:
+    - WesternTamang
+    preserve_hyphens: true
+  - profile: pike-thakali
+    languages:
+    - Ths
+    preserve_hyphens: true
+  - profile: pike-chepang
+    languages:
+    - Chepang
+    preserve_hyphens: true
+  - profile: pike-newari
+    languages:
+    - New
+    preserve_hyphens: true
+  - profile: pike-sunwar
+    languages:
+    - Sunwar
+    preserve_hyphens: true
+  - profile: pike-sherpa
+    languages:
+    - SoluKhumbuSherpa
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 222
+  importer:
+    commands:
+    - - data/other/forms/raw_data/pike_1970/import_source.py
+      - --install
+    note: >-
+      cells.csv is a transcription of the printed lists; README.md beside it says how it was made
+      and how words.csv came from it. Words that SIL's book of 1973 has too stand there, so the importer
+      of hale_1973 has to run after a change of words.csv.
+sources:
+  pike1970tone:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: jambu

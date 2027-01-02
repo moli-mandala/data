@@ -189,6 +189,7 @@ TWO_SOUNDS = {
     "sil-gadaba", "census-ipa", "census-ascii", "more-ascii", "chattisgarhi", "sil-western-tharu", "halbi-woods", "sil-adi",
     "ghatage", "ghatage-western", "toulmin", "ia-dravidian-ipa", "sdml", "mla-sora", "mla-gutob", "drasi", "weinreich-domaaki",
     "nirmaan-mewari", "kurux-nepal", "kurux-nepal-whole-phonetic", "dhakal-darai",
+    "barker-baluchi",  # only where two words join: vat-sar 'absolute', kānūd-sāz 'lawmaker'
     # the isolates are reviewed with their own sources
     "kusunda-watters",
 }
@@ -317,6 +318,7 @@ LONG_A = {
     "neela-halai", "rohra-kachi",
     # The lists of the IAL Trust: ə ɪ ʊ short, ɑ i u long
     "ial-swadesh",
+    "pike-gurung", "pike-tamang", "pike-sunwar",  # Hale and Pike 1970: a is the low vowel; the Sunwar list has a: for the mid one
 }
 LONG_I = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
@@ -354,6 +356,7 @@ SCHWA = {
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
     "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
+    "majhi-santali",  # the same vowel, written ଆ with a dot: ଆ.ଡ଼ି
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "ramamurti-sora",  # Ramamurti 1938 writes ə beside a in Sora: əl-, al-
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
@@ -439,6 +442,8 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
             "newari", "chepang")),
         # The same after an h, which these two profiles read together with the vowel before it
         *(("hale-gurung", vowels) for vowels in ("aha:", "āhā:", "ahā̩:")), ("hale-kham", "aha:"),
+        # Hale and Pike 1970: Newari aa: is the long low vowel and ay: the long æ; Sunwar a: is the mid vowel
+        *(("pike-newari", letters) for letters in ("aa:", "waa:", "yaa:", "ay:")), ("pike-sunwar", "a:"),
         # The dotted c of the Northern Pakistan survey is a retroflex affricate, though ssnp.py
         # writes it t͡ɕ: Khowar t͡ɕhɑɳ 'leaf' (c̣han), t͡ɕhoi 'six' (c̣hoi), but xɛch 'eye'.
         ("ssnp", "t͡ɕ"), ("ssnp", "t͡ɕh"),
@@ -523,6 +528,10 @@ OVERRIDES["sircar-ieg"] = {"e": "ē", "o": "ō", "E": "ē", "O": "ō", "ě": "e"
 # profile has a rule for each group of consonants.
 OVERRIDES["pts-pali"] = {"e": "ē", "o": "ō"}
 
+# Macdonell prints Sanskrit e and o without a length mark; they are the long vowels Turner writes ē and
+# ō. His acute and grave are the Vedic accents.
+OVERRIDES["macdonell-sanskrit"] = {"e": "ē", "o": "ō", "é": "ḗ", "ó": "ṓ", "è": "ḕ", "ò": "ṑ"}
+
 # Hale 1973 (Part IV: 27): Khaling ū and ō are front rounded vowels; ō: stands in two words only.
 OVERRIDES["hale-khaling"] = {"ū": "ü", "ō": "ö", "ō:": "ȫ"}
 
@@ -537,9 +546,16 @@ OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", 
 for _name in ("biddulph-nager", "biddulph-khowar", "biddulph-torwali", "biddulph-shina"):
     OVERRIDES[_name] = {"u": "a"}
 
+# The gazetteers of Baluchistan (1907) mark long vowels with an acute. One word ends in æ for the ae of Pashto -ay.
+for _name in ("gazetteers-indo-aryan", "gazetteers-pashto"):
+    OVERRIDES[_name] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū", "æ": "ay"}
+
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
+
+# Dames and Collett write Balochi e and o without a mark because both are always long: short ones do not exist.
+OVERRIDES["dames-baluchi"] = OVERRIDES["collett-baluchi"] = {"e": "ē", "o": "ō"}
 
 # Steingass's e and o are the long "unknown" vowels of older Persian (sher 'lion', roz 'day'), and á stands
 # for the long a that Arabic writes with ى (daʻwá); none of them is a stress.
@@ -567,6 +583,9 @@ OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 # of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
 # Odia itself (figures in raw_data/odia_tribal_2018/README.md).
 OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
+# So does Majhi's Santali dictionary in the same script; ଅ behind a consonant stands for one vowel, not two
+# (ଚାପଅ is Campbell's capo; figures in raw_data/majhi_santali_2018/README.md).
+OVERRIDES["majhi-santali"] = {**OVERRIDES["odia-tribal-sounds"], "aa": "ɔ", "aã": "ɔ̃", "ãa": "ɔ̃"}
 
 # The letters of Khumi and Mara after the vowel charts of VanBik 2009: 536 (Khumi e [ɛ]; Mara u [ɯ],
 # ao [u], o [au]). Mara marks a high tone with an acute, a low one with a grave and a mid one with a
@@ -683,7 +702,9 @@ def length_marks(profile: str) -> str:
     marks = set(LENGTH_MARKS)
     # Hahn p172 song uses colons as clause punctuation, not vowel length.
     # Its profile removes punctuation in display while Original remains exact.
-    if profile == "hahn-asur-1900":
+    # In the Tamang list of Hale and Pike 1970 the colon is a part of the tone mark at the end of a word;
+    # in the Newari one it makes another vowel (a: is ā, and the long a is written aa).
+    if profile in ("hahn-asur-1900", "pike-tamang", "pike-newari"):
         marks.discard(":")
     path = PROFILE_DIR / f"{profile}.txt"
     if path.exists():

@@ -118,9 +118,13 @@ def apply_borrowings(rows, borrowings):
     return applied
 
 
-def apply_strand_oia_redirects(etyma_rows, reflex_rows, redirects):
+def apply_strand_oia_redirects(etyma_rows, reflex_rows, redirects, extended_rows=()):
+    """Put the words of Strand's Old Indo-Aryan forms under Turner's entries.
+
+    ``extended_rows`` are Turner's headwords with a suffix (10896-5 *lagʰukk-), which this script
+    makes itself: a redirect may lead to one of them too."""
     rows = etyma_rows + reflex_rows
-    by_id = {row[0]: row for row in rows}
+    by_id = {row[0]: row for row in [*rows, *extended_rows]}
     missing = sorted(
         (strand, cdial)
         for strand, cdial in redirects.items()
@@ -762,9 +766,11 @@ def main():
     # Rich manual sources can describe graph relations with stable source-local
     # keys before make_cldf assigns numeric IDs. Resolve those keys here.
     source_id_by_key = {}
+    homonyms = {}  # A key that homonyms share names the first of them; key#word names one of the others.
     for r in forms:
         if r.get("Entry_Key"):
-            source_id_by_key.setdefault(r["Entry_Key"], r["ID"])
+            if source_id_by_key.setdefault(r["Entry_Key"], r["ID"]) != r["ID"]:
+                homonyms.setdefault(f'{r["Entry_Key"]}#{r["Original"]}', r["ID"])
 
     params_by_id = {p["ID"]: p for p in params}
     graph_node_ids = set(params_by_id) | {r["ID"] for r in forms}
@@ -778,7 +784,7 @@ def main():
             # that no entry has is caught with the edges.
             known = target in graph_node_ids or section_entry(target) in params_by_id
             return merges.get(target, target) if known else ""
-        return source_id_by_key.get(value, "")
+        return source_id_by_key.get(value) or homonyms.get(value, "")
 
     forms_by_param = defaultdict(list)
     for r in forms:
@@ -1299,7 +1305,7 @@ def main():
     derived_entries, derived_words = burushaski_derivations(burushaski_catalog, source_id_by_key, section_edges)
     section_edges.extend(derived_entries)
     n_strand_oia_redirects, n_strand_oia_references = apply_strand_oia_redirects(
-        etyma_rows, reflex_rows, load_strand_oia_redirects()
+        etyma_rows, reflex_rows, load_strand_oia_redirects(), ext_entry_rows
     )
     (
         burushaski_comparison_rows,

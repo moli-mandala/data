@@ -742,7 +742,6 @@ def test_every_row_survives_the_build(compiled):
 
 def test_every_link_survives_the_build(compiled):
     nodes, links, ids = compiled
-    waiting = {word for word, _, _ in awaiting_rebuild()}
     sidecar = defaultdict(set)
     for line in SIDECAR:
         sidecar[line["Form_ID"]].add((line["Kind"], ids.get(line["Etymon_ID"], line["Etymon_ID"])))
@@ -758,4 +757,6 @@ def test_every_link_survives_the_build(compiled):
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
             expected = sidecar[nodes[name]["ID"]]
-        assert links[name] == as_built(nodes[name]["ID"], expected) or name in AWAITING_REBUILD or nodes[name]["ID"] in waiting, name
+        expected = as_built(nodes[name]["ID"], expected)
+        assert links[name] == expected or name in AWAITING_REBUILD or links[name] <= expected and {
+            (nodes[name]["ID"], parent, kind) for kind, parent in expected - links[name]} <= awaiting_rebuild(), name

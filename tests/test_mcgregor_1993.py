@@ -15,16 +15,18 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import as_built, awaiting_rebuild, curated_links
+from compiled import as_built, by_word, with_later_links
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
+import compiled as tables
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/mcgregor_hindi_1993"
 STEM = "20261231-mcgregor-hindi"
 FORMS = ROOT / f"data/other/forms/{STEM}.csv"
+SIDECAR = ROOT / f"data/other/forms/etymologies/{STEM}.csv"                  # links that were added after the import
 TEXTS = ROOT / f"data/other/entry_texts/{STEM}.csv"
 REGISTRY = ROOT / "data/form-identities.csv"
 PAGES = Path(os.environ.get("MCGREGOR_HINDI_PAGES", ROOT.parent / "tmp/mcgregor-hindi-pages.tar.xz"))
@@ -708,11 +710,10 @@ def test_every_row_survives_the_build(compiled):
 
 def test_every_link_survives_the_build(compiled):
     _, idents, edges = compiled
+    later = by_word(read(SIDECAR))
     for name, line in BY_KEY.items():
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
         expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
         expected |= {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))} if line["Borrowed_From_Key"] else set()
-        # and the links of words that the importer leaves open, which the etymology file has
-        expected |= {(kind, parent) for parent, kind in curated_links(idents[name]) if (idents[name], parent, kind) not in awaiting_rebuild()}
-        assert edges.get(idents[name], set()) == as_built(idents[name], expected), name
+        assert edges.get(idents[name], set()) == with_later_links(as_built(idents[name], expected), later[idents[name]]), name
