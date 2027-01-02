@@ -16,7 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links
+from compiled import own_set_links, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -56,7 +56,7 @@ def is_pointer(path):
 RAW = read(FORMS, header=False)
 ROWS = [dict(zip(import_source.FORM_FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
-LINKS = read(SIDECAR)
+LINKS = without_version(read(SIDECAR))
 QUOTED = read(PKG / "citations.csv.gz")
 REPORT = json.loads((PKG / "report.json").read_text(encoding="utf-8"))
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))

@@ -1,6 +1,7 @@
 import pytest
 
 from assign_form_ids import (
+    EDGES_FIELDS,
     RESPELLINGS,
     apply_assignments,
     assign_ids,
@@ -9,6 +10,7 @@ from assign_form_ids import (
     has_dictionary_entry_id,
     is_retired_subentry,
     new_aliases,
+    read_rows,
 )
 from source_key_aliases import apply_source_key_aliases
 
@@ -220,6 +222,19 @@ def test_derived_assignment_survives_reapplication(tmp_path):
     assert rows[0]["Kind"] == "derived"
     assert rows[0]["Note"] == assignments[0]["Notes"]
     assert local["Status"] == ""
+
+
+def test_only_the_cognate_part_of_an_accepted_links_notes_goes_into_the_tables(tmp_path):
+    forms = [form("pkc-809", "*nii", relation=""), form("f_sky", "kɨnni"), form("f_sun", "ni")]
+    path = tmp_path / "edges.csv"
+    path.write_text(",".join(EDGES_FIELDS) + "\n")
+    notes = {"f_sky": "cognate part: ni", "f_sun": "the same word as in VanBik"}
+    assignments = [dict(Form_ID=word, Etymon_ID="pkc-809", Kind="reflex", Rank="1", Status="accepted",
+                        Source="example", Notes=note) for word, note in notes.items()]
+    assert apply_assignments(path, forms, assignments) == 4
+    assert apply_assignments(path, forms, assignments) == 0
+    _, edges = read_rows(path)
+    assert {edge["Child_ID"]: edge["Note"] for edge in edges} == {"f_sky": "cognate part: ni", "f_sun": ""}
 
 
 def test_rejected_assignment_deletes_generated_alternate(tmp_path):
