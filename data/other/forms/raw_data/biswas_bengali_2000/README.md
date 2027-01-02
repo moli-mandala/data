@@ -140,8 +140,8 @@ The book has no etymologies. **All links are Jambu's own**, made by Claude, and 
 
 | basis | what it rests on | words |
 |---|---|---:|
-| `turner` | CDIAL lists the Bengali word itself, or a word from which Bengali formed this one | 2,833 |
-| `sanskrit` | the word is spelled like a Sanskrit word in CDIAL, and the meanings fit | 3,929 |
+| `turner` | CDIAL lists the Bengali word itself, or a word from which Bengali formed this one | 2,832 |
+| `sanskrit` | the word is spelled like a Sanskrit word in CDIAL, and the meanings fit | 3,930 |
 | `sen` | Sen gives this origin for the same word | 822 |
 | `jambu` | Sen has the word without an entry of CDIAL, and Jambu [had found one](../../../../../source_checklists/20261231-origins-review.md) | 60 |
 

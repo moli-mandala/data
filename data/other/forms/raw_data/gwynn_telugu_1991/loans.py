@@ -20,10 +20,15 @@ has a word in common with that of the headword or of the word in "through", and 
 in one (*akṣam* 'axle' and 'dice'). Words under a set of Burrow and Emeneau's (``link.py``) are not listed here: their donor
 is Jambu's record of the set.
 
+"note" says what else speaks for a pair, mostly the meaning of the source or the dictionary that names it. "basis" is "note"
+where the two words are spelled so differently that ``close`` would take the pair for a slip: *battāyi*, a kind of orange
+'originally introduced from Batavia', Tamil vattāvi.
+
 ``donors.csv`` has the words whose source Turner does not have: words from Persian, Arabic, English and Portuguese, those of
 Marathi and Hindi that he leaves out, and Sanskrit words that no later language of his has. "source" is that word in Jambu:
-the ID of a record in ``data/other/params/``, or the address (f_…) of a word that another dictionary brought in. "word" is
-the same word after the name of its language, and "cited" tells where it is printed. Many are from Uchida and Rajapurohit's
+the ID of a record in ``data/other/params/``, or a word that another dictionary brought in, by its address (f_…) or, if that
+dictionary came after the last build of the tables, by its ``Entry_Key`` (platts1884:p1020:e017). "word" is the same word after
+the name of its language, and "cited" tells where it is printed. Many are from Uchida and Rajapurohit's
 Kannada dictionary, which names the source of its loans; "through" is then the Kannada word that has it (*japtī* 'attachment
 of property', Arabic ḍabṭ, Kannada japti). Few of these words came into Telugu straight from Persian or Arabic. The way, by
 Urdu, Marathi or Kannada, is mostly unknown, and a Hindi-Urdu word in the list only means that Jambu has the source in that form.
@@ -118,17 +123,17 @@ def bones(form: str) -> str:
 
 
 def close(telugu: str, other: str) -> bool:
-    """Whether the two words have the same consonants, give or take one in each, or one of them goes on where the other ends.
+    """Whether the two words have the same consonants, give or take one in each, or those of one stand within the other.
 
-    That catches slips in the lists and proves nothing. A phrase counts by its first word as well (*kuṣāmattu cēyu* 'to
+    That catches slips in the lists and proves nothing. A phrase counts by each of its words as well (*kuṣāmattu cēyu* 'to
     flatter'), and a nasal vowel can stand for a nasal (Marathi gũʣāīs, *gunjāyiṣī*).
     """
     def gaps(word: str) -> set[str]:
         return {word} | {word[:n] + word[n + 1:] for n in range(len(word))}
 
     nasal = unicodedata.normalize("NFC", unicodedata.normalize("NFD", other).replace("\u0303", "n"))
-    return any(gaps(one) & gaps(two) or one.startswith(two) or two.startswith(one)
-               for one in map(bones, (telugu, *telugu.split()[:1], *stems(telugu))) for two in map(bones, (other, nasal)))
+    return any(gaps(one) & gaps(two) or one.startswith(two) or two.startswith(one) or len(two) > 1 and two in one or len(one) > 1 and one in two
+               for one in map(bones, (telugu, *telugu.split(), *stems(telugu))) for two in map(bones, (other, nasal)))
 
 
 @dataclass(frozen=True)
@@ -147,9 +152,14 @@ class Loan:
 
     @property
     def plain(self) -> bool:
-        """The source file can name a whole entry or a record. A numbered section (13574-2), a word of another dictionary (f_…)
-        and the parts of an article need the sidecar."""
-        return not re.fullmatch(r"\d+[a-z]?-\d+|f_\w+", self.sources[0]) and not self.senses[0]
+        """The source file can name a whole entry, a record or the Entry_Key of a word. A numbered section (13574-2), the address
+        of a word (f_…), the parts of an article and a second source need the sidecar."""
+        return len(self.sources) == 1 and not re.fullmatch(r"\d+[a-z]?-\d+|f_\w+", self.sources[0]) and not self.senses[0]
+
+    @property
+    def key(self) -> str:
+        """The source as the column Borrowed_From_Key has it: an Entry_Key as it is, everything else after "id:"."""
+        return self.sources[0] if ":" in self.sources[0] else f"id:{self.sources[0]}"
 
 
 def read(folder: Path = HERE) -> dict[tuple[int, int], list[Loan]]:
@@ -163,9 +173,15 @@ def read(folder: Path = HERE) -> dict[tuple[int, int], list[Loan]]:
                     source, word, cited, near = row["cdial"], row["sanskrit"], f"CDIAL[{row['cdial']}]", through or [row["sanskrit"]]
                 else:
                     source, word, cited, near = row["source"], row["word"], row["cited"], [row["word"].partition(" ")[2], *through]
-                if not agree(form, word) and not any(close(form, other) for other in near):
+                if row["basis"] == "note":
+                    if not row["note"]:
+                        raise SystemExit(f"{name}: {form} needs a note")
+                elif not agree(form, word) and not any(close(form, other) for other in near):
                     raise SystemExit(f"{name}: {form} is not {row['through'] or word}")
-                found[int(row["page"]), int(row["entry"]), form].append((source, word, cited, row["basis"], row["sense"], row["through"]))
+                lines = found[int(row["page"]), int(row["entry"]), form]
+                if source in (line[0] for line in lines):
+                    raise SystemExit(f"{name}: {form} has {word} twice")
+                lines.append((source, word, cited, row["basis"], row["sense"], row["through"]))
     out = defaultdict(list)
     for (page, entry, form), lines in found.items():
         sources, words, cited, basis, senses, through = zip(*lines)
@@ -209,7 +225,8 @@ def proposals(repository: Path, words: list[tuple]) -> list[tuple]:
 def unproven(repository: Path) -> list[str]:
     """What the lists say of other words and the compiled tables do not: the words in "source", and those in "through" under their source.
 
-    A record that came after the last build is looked up in its own file.
+    A record that came after the last build is looked up in its own file. A word of a dictionary that came after it is passed over,
+    because only a build turns the spelling of that dictionary into Jambu's.
     """
     import link
 
@@ -217,6 +234,7 @@ def unproven(repository: Path) -> list[str]:
     sources = {source for _, loan in loans for source in loan.sources}
     language = {row["ID"]: row["Name"] for row in link.read(repository / "cldf/languages.csv")}
     records = {source: row["Form_ID"] for row in link.read(repository / "cldf/form-id-aliases.csv") if (source := row["Legacy_ID"]) in sources}
+    records |= {source: row["Form_ID"] for row in link.read(repository / "data/form-identities.csv") if (source := row["Source_Key"]) in sources}
     parents, words = defaultdict(list), defaultdict(list)
     for row in link.read(repository / "cldf/edges.csv"):
         parents[row["Child_ID"]].append(row["Parent_ID"])
@@ -238,7 +256,8 @@ def unproven(repository: Path) -> list[str]:
         return seen
 
     return [f"{name}: {word} is not {source}" for name, loan in loans if not loan.in_turner
-            for source, word in zip(loan.sources, loan.words) if records.get(source, source) not in words.get(word, [])] + [
+            for source, word in zip(loan.sources, loan.words)
+            if (":" not in source or source in records) and records.get(source, source) not in words.get(word, [])] + [
             f"{name}: {word} is not under {source}" for name, loan in loans for source, word in zip(loan.sources, loan.through)
             if word and not any(records.get(source, source) in above(ident) for ident in words.get(word, []))]
 

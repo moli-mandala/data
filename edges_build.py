@@ -12,6 +12,8 @@ everything into one table:
       Rank  1  = the accepted etymology (invariant: ≤1 rank-1 reflex/borrowed/variant edge
                  per node); 2+ = alternate hypotheses, in stored derivation order
       Pos   1… = compound member order on `component` edges (empty otherwise)
+      Source    who made the link: on rank-1 edges the Link_Source of the word's row in its source
+                file, or the Source of the sidecar row that made it. Empty says nothing about that
       Note      review markers for auto-classified edges (`review:auto-alternate`,
                  `review:cross-entry-variant`)
 
@@ -53,6 +55,7 @@ import os
 import re
 import sys
 from collections import defaultdict
+from types import MappingProxyType
 
 EDGES_HEADER = ["Child_ID", "Parent_ID", "Kind", "Rank", "Pos", "Source", "Note"]
 
@@ -71,13 +74,14 @@ def _strip_marker(pid: str) -> str:
     return pid[1:] if pid and pid[0] in ">~" else pid
 
 
-def build_edges(rows, deriv_edges, formed=frozenset()):
+def build_edges(rows, deriv_edges, formed=frozenset(), link_sources=MappingProxyType({})):
     """Classify the finished unified rows + ordered derivation edges into typed edges.
 
     rows        — iterable of 17-column lists (the final state of etyma/reflex/ext rows)
     deriv_edges — ordered (child_id, parent_id) pairs: link_refs output + appended section edges
     formed      — words with an etymon whose derivation pair names the word that they are formed
                   from, and so is no alternate etymology (burushaski_cognates.derivations)
+    link_sources — {word: who made the links that its source file gives it} (unify_cldf.link_sources)
 
     Returns (edge_rows, status_by_id, stats). edge_rows are EDGES_HEADER-shaped lists sorted by
     (Child_ID, Kind, Rank, Pos, Parent_ID); status_by_id maps every node id to
@@ -171,7 +175,7 @@ def build_edges(rows, deriv_edges, formed=frozenset()):
                 stats["waiver_cross_entry"] += 1
 
     for child, (parent, kind) in rank1.items():
-        emit(child, parent, kind, 1)
+        emit(child, parent, kind, 1, source=link_sources.get(child, ""))
 
     # ---- derivation-list classification ----------------------------------------------------
     per_child = defaultdict(list)
@@ -211,16 +215,18 @@ def build_edges(rows, deriv_edges, formed=frozenset()):
         else:
             roots = [p for p in live if p in root_ids]
             non_roots = [p for p in live if p not in root_ids]
+            # What ``formed`` has comes from Berger's own text and not from the word's row.
+            source = "" if child in formed else link_sources.get(child, "")
             for parent in roots:
-                emit(child, parent, "derived", 1)
+                emit(child, parent, "derived", 1, source=source)
                 stats["derived_root"] += 1
             if len(non_roots) >= 2:
                 for pos, parent in enumerate(non_roots, start=1):
-                    emit(child, parent, "component", 1, pos=pos)
+                    emit(child, parent, "component", 1, pos=pos, source=source)
                     stats["component_edges"] += 1
                 stats["component_groups"] += 1
             elif len(non_roots) == 1:
-                emit(child, non_roots[0], "derived", 1)
+                emit(child, non_roots[0], "derived", 1, source=source)
                 stats["derived_single"] += 1
 
     edges.sort(key=lambda e: (e[0], e[2], e[3], e[4] if e[4] != "" else 0, e[1]))

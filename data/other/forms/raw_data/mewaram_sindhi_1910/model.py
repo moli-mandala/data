@@ -177,6 +177,7 @@ class Book:
         self.say = say or (lambda form, at: roman(form))
         self.words, self.merged, self.unexplained, self.doubts, self.homonyms, self.turned = {}, {}, {}, [], [], []
         self.decided = set()                                                    # words whose parent decisions.csv names
+        self.chosen = set()                                                     # words whose parent is not the one that the book puts them under
         self.heeded = set()                                                     # the decisions that a word took
         self.sequence = list(articles)
         self.order = {at: n for n, at in enumerate(self.sequence)}
@@ -695,6 +696,7 @@ class Book:
             if said:
                 word.parents, word.variant_of = [self.kept(target.key) for target in said[1]], ''
                 self.decided.add(word.key)
+                self.chosen.add(word.key)
         self.turn()
         for word in list(self.words.values()):
             while circle := self.circle(word):
@@ -716,11 +718,13 @@ class Book:
             base = self.words[host.parents[0]] if host.parents else min(shorter, key=lambda w: ('verb' in w.tags, not letters(host).startswith(letters(w)), w.at, w.key))
             if not host.parents:
                 host.parents = [base.key]
+                self.chosen.add(host.key)
             if base in shorter:
                 base.parents = []
             for word in shorter:
                 if word is not base and holds(word, base):
                     word.parents = [base.key]
+                    self.chosen.add(word.key)
                 self.turned.append((word.key, key, base.key))
 
     def nearness(self, word, parent):

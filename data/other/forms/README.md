@@ -7,14 +7,30 @@ decisions for a source live beside it in `etymologies/<same stem>.csv` (schema
 `etymology_assignments.py` at the repo root. `etymologies/_pending.csv` is an inbox that the build
 files automatically.
 
-Format for the CSVs:
-- Language ID
-- Param ID
-- Form
-- Gloss
-- Native script
-- IPA
-- Notes
-- Source
+Format for the CSVs, which have no header. A list of words needs only the first eight columns:
+
+1. `Language_ID`
+2. `Parameter_ID`: the entry that the word goes back to (`13917`, `d1234`), empty if none is known
+3. `Form`
+4. `Gloss`
+5. `Native`: native script
+6. `Phonemic`: IPA
+7. `Notes`
+8. `Source`
+9. `Cognateset`
+10. `Etymology`: what the source says about the origin
+11. `Entry_Key`: a permanent name for the row within its source
+12. `Variant_Of_Key`: the word that this is another form of, by its `Entry_Key`
+13. `Borrowed_From_Key`: the word that this was borrowed from, by its `Entry_Key` or as `id:13474`
+14. `Derivation_Parent_Keys`: the words that this is formed from, with `|` between them
+15. `Tags`
+16. `Link_Source`: who made the link in column 2, 12, 13 or 14, if the source itself does not
+
+`SOURCE_INGESTION_CHECKLIST.md` says more about columns 1 to 15. `Link_Source` is written like `Source`, with keys from
+`cldf/sources.bib` and `;` between them, and goes into the column `Source` of `cldf/edges.csv`:
+`CDIAL[13917];claude-opus-5-6` for a link that Claude Opus 5.6 worked out with Turner's help, `claude-opus-5-6` for one that no
+book supports. An empty `Link_Source` says nothing about who made the link, since most older rows have none. A row in
+`etymologies/` with the same word, parent and `Kind` adds the `Source` of such a link without a change to the CSV. It does not
+replace a `Link_Source`.
 
 \d+.*?[ɦh]\n

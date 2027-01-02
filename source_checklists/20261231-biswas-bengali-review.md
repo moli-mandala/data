@@ -35,8 +35,8 @@ and links, and the words considered for a link.
 ## Decisions to review
 
 - **All origins are Jambu's own**, made by Claude, and no person has checked them. The book gives none.
-  `links.csv` names for each the word that decided it: 2,833 rest on a Bengali word in CDIAL, 882 on Sen's
-  dictionary and the origins that Jambu found for Sen's words, and 3,929 on a comparison with the Sanskrit words of CDIAL.
+  `links.csv` names for each the word that decided it: 2,832 rest on a Bengali word in CDIAL, 882 on Sen's
+  dictionary and the origins that Jambu found for Sen's words, and 3,930 on a comparison with the Sanskrit words of CDIAL.
 - **Loan or inherited.** Turner lists many loans without saying so. A word is a loan from Sanskrit if he or Sen
   calls it one, or if it is spelled like the Sanskrit word and has a sound that inherited words lose (ṇ, ṣ, ḥ,
   r̥, ī, ū, a single stop or *m* between vowels, a cluster).
