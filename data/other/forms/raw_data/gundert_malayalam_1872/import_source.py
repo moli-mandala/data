@@ -89,8 +89,10 @@ def check(rows: Rows, citations: list[dict], audit: list[dict]) -> None:
             raise ValueError(f"incomplete row: {row}")
         if missing := [parent for parent in parents + [row["Variant_Of_Key"]] * bool(row["Variant_Of_Key"]) if parent not in made or parent == key]:
             raise ValueError(f"{key}: relation to {missing}")
-        if row["Variant_Of_Key"] and (parents or made[row["Variant_Of_Key"]]["Variant_Of_Key"]):
+        if row["Variant_Of_Key"] and (parents or row["Borrowed_From_Key"] or made[row["Variant_Of_Key"]]["Variant_Of_Key"]):
             raise ValueError(f"{key}: a variant hangs on a main form and has no other relation")
+        if row["Link_Source"] and not (parents or row["Borrowed_From_Key"]):
+            raise ValueError(f"{key}: a maker without a link")
         if any(value != unicodedata.normalize("NFC", value) or value != value.strip() or re.search(r"[\n⟨⟩⟦⟧¶]|/\?/|  ", value) for value in row.values()):
             raise ValueError(f"signs of the source or stray blanks: {row}")
         if re.search(r"[^\u0d00-\u0d7f\u200c\u200d ]", row["Native"]):

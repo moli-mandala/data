@@ -56,8 +56,9 @@ def records(rows: Rows, texts: dict[tuple[int, int], str], repairs: dict[tuple[i
 
 
 def write_audit(path: Path, audit: list[dict]) -> None:
+    """Packed without compression: git compresses it anyway, and can then store a later version as the difference from this one."""
     text = "".join(json.dumps(line, ensure_ascii=False) + "\n" for line in audit)
-    with path.open("wb") as handle, gzip.GzipFile("", "wb", 9, handle, mtime=0) as packed:
+    with path.open("wb") as handle, gzip.GzipFile("", "wb", 0, handle, mtime=0) as packed:
         packed.write(text.encode("utf-8"))
 
 
@@ -97,6 +98,8 @@ def statistics(rows: Rows, audit: list[dict], citations: list[dict]) -> dict:
                 return "several or uncertain origins"
             return ("in a set of Indo-Aryan loans" if SET.match(entries[0].origin) else "under a DEDR entry" if DRAVIDIAN.match(entries[0].origin)
                     else "borrowed from an Indo-Aryan entry")
+        if row["Borrowed_From_Key"]:
+            return "borrowed from a word of another dictionary or a record"
         if row["Derivation_Parent_Keys"]:
             return "compound of other words" if "|" in row["Derivation_Parent_Keys"] else "made from another word"
         return "loan from a word without an entry" if "loanword" in row["Tags"].split() else "no link"

@@ -10,7 +10,7 @@ from pathlib import Path
 from book import Book, Form, Word
 from etymology import Origins
 from gloss import Glosses
-from links import Links
+from links import FOUND_BY, Links
 from malayalam import LETTER, VIRAMA
 from notes import Notes
 from parents import Parents
@@ -18,10 +18,11 @@ from words import joined, translit, variant, written
 
 FIELDS = [
     "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-    "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags",
+    "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source",
 ]
 LANGUAGE = "Malayalam"
 NAMED = re.compile(r"⟨([^⟩]*)⟩")
+CITED = re.compile(r"<i>([^<]*)</i>")
 CONTENT = re.compile(r"[a-z]{3,}")
 SENSE = re.compile(r"(?:^|(?<= ))(\d+)\. ")
 REMARK = re.compile(r"(?:^|(?<=[;.] ))(\d+(?:, \d+)*): ")
@@ -162,6 +163,31 @@ class Rows:
         place = {key: order[word] for word, keys in self.made.items() for key in keys}
         self.forms.sort(key=lambda row: place[row["Entry_Key"]])           # behind the word beside which they are printed
         self.links.attach(self.forms)
+        self._credit()
+
+    def _credit(self) -> None:
+        """Name Claude behind each base word that the book does not give itself, by its order or by its own words.
+
+        The order gives the words under which a word is printed: the main word, the word before it where it is printed a step
+        deeper, the word in whose paragraph it is explained, or beside which it stands.
+        """
+        rows = {row["Entry_Key"]: row for row in self.forms}
+        for word, keys in self.made.items():
+            above = [self.parents.at.get((word.page, word.entry, word.paragraph))] if word.run else []
+            top = word
+            while top.up:
+                top = top.up
+                above.append(top)
+            if top.group:
+                above.append(self.parents.group(top))
+            given = {self.main.get(self.home(other), self.home(other)).key for other in filter(None, above)}
+            for key in keys:
+                row = rows[key]
+                bases = [base for base in row["Derivation_Parent_Keys"].split("|") if base]
+                beside = {self.main.get(self.home(word), self.home(word)).key} if key != word.key else set()
+                named = set(CITED.findall(row["Etymology"] + row["Notes"]))
+                if any(base not in given | beside and rows[base]["Form"] not in named for base in bases):
+                    row["Link_Source"] = FOUND_BY
 
     def _tags(self, word: Word) -> tuple[list[str], list[str], str]:
         """The tags, the notes and the origin of a word."""

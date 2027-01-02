@@ -3,6 +3,10 @@
 links.csv holds the decisions, one line for every origin; the origin of the first meaning comes first. README.md says
 how they were found. A word that is not listed keeps what the book says: its loan label and the word that it is made from.
 The entries of other books are not Gundert's: they stand in the sidecar, which names the entry and who found it.
+
+donors.csv has the loans whose source is no entry of Turner's: the Persian, Portuguese or English word that they come from,
+a row of another dictionary or a record of data/other/params. These links stand in the row, and so do those to base words;
+the column Link_Source names who made them, unless the book itself does.
 """
 
 from __future__ import annotations
@@ -23,7 +27,7 @@ UNDECIDED = {"dbia80", "dbia141", "dbia181", "dbia196", "dbia332", "dbia336", "d
 
 class Line(NamedTuple):
     """``origin`` is d1159, dbia15, da42, 13574-2, 4832:Hindi (Turner's entry, borrowed through Hindi), loan-dbia-38, p620:e2
-    (a word of this dictionary) or loan:Persian (a loan whose source has no entry in Jambu)."""
+    (a word of this dictionary) or loan:Persian (only the language, which the book does not name)."""
     key: str
     form: str
     origin: str
@@ -54,12 +58,30 @@ class Line(NamedTuple):
         return f"{language} {self.evidence}" + (f", through {through}" if through else "")
 
 
+class Donor(NamedTuple):
+    """The foreign word that a loan comes from. ``source`` is its Entry_Key in another source file (platts1884:p0763:e006) or a
+    record of data/other/params (id:loan-malayalam-pt-colher), ``word`` the same in writing, ``cited`` where it is printed."""
+    key: str
+    form: str
+    source: str
+    word: str
+    cited: str
+    note: str
+
+    @property
+    def maker(self) -> str:
+        """Who made the link: nobody but Gundert where the record has no other witness than his own "E. boat"."""
+        return "" if self.cited.startswith(KEY[:-1]) else f"{self.cited};{FOUND_BY}"
+
+
 class Links:
     def __init__(self, folder: Path):
         self.lines: dict[str, list[Line]] = defaultdict(list)
         with (folder / "links.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 self.lines[KEY + row["key"]].append(Line(**row))
+        with (folder / "donors.csv").open(encoding="utf-8", newline="") as handle:
+            self.donors = {KEY + row["key"]: Donor(**row) for row in csv.DictReader(handle)}
 
     def tags(self, key: str, like: str, said: list[str]) -> list[str]:
         """The loan tags of a row. ``said`` are those that follow from the book, ``like`` is the row whose origin it shares.
@@ -75,7 +97,7 @@ class Links:
         return said or ["loanword", *dict.fromkeys(donors)] * bool(donors)
 
     def attach(self, forms: list[dict[str, str]]) -> None:
-        """Write into the rows which words of this dictionary they are made from."""
+        """Write into the rows which words of this dictionary they are made from, and which foreign words they come from."""
         rows = {row["Entry_Key"]: row for row in forms}
         for key, lines in self.lines.items():
             row = rows.get(key)
@@ -86,6 +108,12 @@ class Links:
                 raise ValueError(f"links.csv: {key} has an entry and is made from another word")
             if made or self.entries(key):
                 row["Derivation_Parent_Keys"] = "|".join(made)
+        for key, donor in self.donors.items():
+            row = rows.get(key)
+            if not row or row["Form"] != donor.form or row["Variant_Of_Key"] or row["Derivation_Parent_Keys"] or self.entries(key):
+                raise ValueError(f"donors.csv: {key} is {row and row['Form']}, not {donor.form}, or has another link")
+            row["Borrowed_From_Key"], row["Link_Source"] = donor.source, donor.maker
+            row["Notes"] = "; ".join(filter(None, (row["Notes"], donor.note)))
 
     def entries(self, key: str) -> list[Line]:
         """The entries of other books to which a row belongs."""

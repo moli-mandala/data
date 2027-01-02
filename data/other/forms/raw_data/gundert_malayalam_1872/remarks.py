@@ -17,6 +17,7 @@ NAMES = {name: full for name, full in LANGUAGES.items() if name != "Tdbh"} | {
     "Gond": "Gondi", "Ger": "German", "To": "Toda", "Uriya": "Odia", "Drav": "Dravidian", "Mah": "Marathi", "Tn": "Tamil",
     "Brazil": "Brazilian", "Mal": "Malayalam", "a. S": "Old Sanskrit", "a. T": "Old Tamil", "a. C": "Old Kannada", "a. M": "Old Malayalam"}
 OLD = {"S", "Ved"}                                          # their words end in a consonant, not in the half-u
+OTHERWISE = {"C", "aC", "a. C", "Te", "Tu"}                # Kannada, Telugu and Tulu, whose words end otherwise than the Malayalam word
 SANSKRIT = re.compile("[ഖഘഛഝഠഢഥധഫഭശഷസഹൃ]")             # letters that no Dravidian word has
 STOPS = {                                                   # Sanskrit words in -t, -d and -ṭ, which Malayalam writes with ൽ and ൾ
     "ചിൽ": "cit", "സൽ": "sat", "യൽ": "yat", "തൽ": "tat", "പൽ": "pat", "ഉൽ": "ud", "മൽ": "mat", "ദ്യുൽ": "dyut", "ജ്യുൽ": "jyut", "ദുൽ": "dul", "പരാവൽ": "parāvat",
@@ -100,13 +101,19 @@ def closed(form: str, known) -> str:
     return " ".join(parts)
 
 
-def shown(form: str, before: bool, after: bool, word: str, known, final: str) -> str:
-    """The transcription of a form; ``⟨ഗ⟩ —`` beside കറുപ്പു is the beginning of a word, — ⟨രി⟩ the end of one."""
+def shown(form: str, before: bool, after: bool, word: str, known, final: str, language: str = "") -> str:
+    """The transcription of a form; ``⟨ഗ⟩ —`` beside കറുപ്പു is the beginning of a word, — ⟨രി⟩ the end of one.
+
+    A beginning is written out for Tamil and Sanskrit. Kannada, Telugu and Tulu words end otherwise than the Malayalam word
+    (sūḍu, not *sūṭuka*), so it stays as it is printed: *sū-*.
+    """
     form = closed(form, known)
     if not final and form in STOPS:
         return STOPS[form]
     if form.endswith("വ്"):                                 # ചെവ്, the root of ചുവ
         final = ""
+    if after and language in OTHERWISE:
+        return translit(form, "") + "-"
     if after and word and len(aksharas(form)) < 3 and " " not in form + word:
         form = begin(word, form)
     elif before and word and " " not in form + word:
@@ -129,7 +136,7 @@ def _parts(text: str, word: str, place: str, foreign: Foreign, known, near: dict
                     parts.append(("sign", name[0] if name[0] in "+=" else ","))
                     name = name.lstrip("+= ")
                 before, after = bool(match.group("before")) and not i, bool(match.group("after")) and i == len(names) - 1
-                parts.append(("form", f"<i>{shown(name, before, after, word, known, '' if language in OLD or not language and SANSKRIT.search(name) else 'u')}</i>"))
+                parts.append(("form", f"<i>{shown(name, before, after, word, known, '' if language in OLD or not language and SANSKRIT.search(name) else 'u', language)}</i>"))
         elif what == "language":
             language = re.sub(r"(?<=\.)(?=\w)", " ", re.sub(r"\W+$", "", value))
             if last[0] == "text" and last[1] in COLOUR:
