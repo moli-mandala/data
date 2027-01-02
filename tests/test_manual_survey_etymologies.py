@@ -1,6 +1,7 @@
 import csv
 from pathlib import Path
 
+from cognate_sets import FOLDER
 from etymology_assignments import read_assignments
 
 
@@ -117,6 +118,9 @@ def test_source_owned_links_do_not_depend_on_duplicate_overlay_rows():
         }
     conflicts = []
     for row in assignments:
+        # What Jambu says itself about a word stands above its source (etymology_assignments.in_force).
+        if row.path.parent == FOLDER:
+            continue
         # A sidecar may name a word of a new source that the committed tables do not have yet.
         if not citation_keys(forms.get(row["Form_ID"], {}).get("Source", "")) & source_owned:
             continue

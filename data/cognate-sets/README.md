@@ -82,6 +82,20 @@ A batch need not wait until a rebuild has put its words into the tables. A trial
 source came in after the last one, and the check finds such a word in the file of its source. It does the same for a word that the source
 has corrected since. Until the rebuild, the address holds only as long as the word keeps its key and its row in the file.
 
+## Words that move
+
+`moved-words.csv` belongs to no batch. It has the words that Jambu puts somewhere else than their source does: into another entry of
+Turner or the DEDR, or to the word that was lent. Aryaman decides on them, as on the sets. The columns are those of the other files of
+words.
+
+- All files in this folder count before the sidecar of the source and before the link in the source's own file. Both stay as they are,
+  because they hold what the source says.
+- A word has all its origins from here. A row of rank 1 has the new one. Where the one that the source gives stays possible, a row of
+  rank 2 repeats it. What the source says about the formation of the word (`derived`, `component`) stays without a row.
+- `Notes` begins with the language and the word, in the spelling of the source or of Jambu, and says why the word moves. `Source` names
+  the published work that supports the new origin, then who proposed it.
+- A row of rank 1 with the `Status` `rejected` takes away the origin that the source gives, and the word has none then.
+
 ## Who proposed it
 
 A set, an old form or an origin that Claude worked out names the exact version as its source. `cldf/sources.bib` has one entry
