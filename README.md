@@ -1359,8 +1359,8 @@ permission via the SARVA project; the quotations are not in the repository. `For
 book. The book names a Sanskrit, Prakrit or Kannada word for most headwords. Each was looked up in Turner, and a word
 that he lacks in Macdonell's Sanskrit, Steingass's Persian or Kittel's Kannada dictionary: 6,169 words are inherited
 from an entry, 3,996 borrowed, nearly all from Sanskrit, 6,326 formed from one word or several, 663 formed from other
-words of the book, 908 other spellings of a word, 286 borrowed from words of other sources, and 20 belong to one of
-Jambu's own cognate sets; 1,511 have no link. `Link_Source` says whether the book or Claude made a link. The texts that
+words of the book, 908 other spellings of a word, 285 borrowed from words of other sources, and 34 belong to one of
+Jambu's own cognate sets; 1,498 have no link. `Link_Source` says whether the book or Claude made a link. The texts that
 the book cites give the words their dates. Regenerate with `make ingest SOURCE=20270101-tulpule-old-marathi-rest`. See
 the [package notes](data/other/forms/raw_data/tulpule_1999/README.md) and the
 [review](source_checklists/20270101-tulpule-old-marathi-rest-review.md).

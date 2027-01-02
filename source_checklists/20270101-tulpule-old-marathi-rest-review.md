@@ -25,13 +25,13 @@ text and have no row. The audit has every article with its headword, label, orig
 | inherited, under a CDIAL entry | 6,169 |
 | borrowed from a CDIAL headword | 2,632 |
 | borrowed from a word of Macdonell's, Steingass's or Kittel's dictionary | 1,364 |
-| formed from one entry or another word (with the idioms) | 3,849 |
-| compounds | 3,350 |
+| formed from one entry or another word (with the idioms) | 3,850 |
+| compounds | 3,349 |
 | other spellings of another row | 1,785 |
-| linked in the sidecar to a word of another language | 286 |
-| linked in the sidecar to one of Jambu's own cognate sets | 20 |
+| linked in the sidecar to a word of another language | 285 |
+| linked in the sidecar to one of Jambu's own cognate sets | 34 |
 | marked as loanwords, without a link | 54 |
-| without a link or a loan mark | 1,457 |
+| without a link or a loan mark | 1,444 |
 
 ## Decisions to review
 
@@ -47,7 +47,7 @@ text and have no row. The audit has every article with its headword, label, orig
   (1,806 articles), also if Turner has a shorter one: *upādāna* 'material cause' and not *dádāti* 'gives', *gurukula*
   and not its two parts. Turner comes first wherever he has the word itself. 16 Persian and Arabic loans lead to
   Steingass and 12 Kannada ones to Kittel. Loans that none of them has keep only the loan mark (54).
-- **Kannada, Persian and Arabic.** 286 words are borrowed from a word that Jambu has from another source. The book
+- **Kannada, Persian and Arabic.** 285 words are borrowed from a word that Jambu has from another source. The book
   names the language for most, and Claude found the word. Where the book names Sanskrit for a Persian word
   (*gaja* 'a measure of length', Persian *gaz*), the link says otherwise.
 - **The transliteration is the book's**, with *e*, *o*, nasals before stops and a tilde for nasal vowels. DSAL's own
