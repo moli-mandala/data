@@ -51,6 +51,7 @@ def test_bashir_khowar_sound_profile():
         "baɫéik": ("baḷéik", "bɑɫɛ́ik"),
         "aáγ": ("ā̌ɣ", "ɑ̌ːɣ"),
         "a̍tešxaná": ("a̍teśxaná", "ɑ̍t̪ɛɕxɑnɑ́"),
+        "nar²": ("nar²", "nɑɾ"),  # the number of a homonym is no sound
     }
     for source, (form, phonemic) in cases.items():
         source = unicodedata.normalize("NFD", source)

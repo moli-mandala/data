@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from compiled import turner_lists_it
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "data/other/forms/raw_data/carter_sinhala_1924"
 TARGET = ROOT / "data/other/forms/20261231-carter-sinhala.csv"
@@ -365,11 +367,14 @@ def registered():
 
 @pytest.fixture(scope="module")
 def ranked(registered):
-    """Rank -> entry key -> its lines in the file of added origins; ``to`` is the entry key of a word of this book, else the ID."""
+    """Rank -> entry key -> its lines in the file of added origins; ``to`` is the entry key of a word of this book, else the ID.
+
+    Words that Turner lists himself are not among them: see ``test_words_that_turner_lists_himself``."""
     keys, lines = registered[0], {"1": {}, "2": {}}
     with ORIGINS.open(encoding="utf-8", newline="") as handle:
         for x in csv.DictReader(handle):
-            lines[x["Rank"]].setdefault(keys[x["Form_ID"]], []).append(x | {"to": keys.get(x["Etymon_ID"], x["Etymon_ID"])})
+            if not turner_lists_it(x):
+                lines[x["Rank"]].setdefault(keys[x["Form_ID"]], []).append(x | {"to": keys.get(x["Etymon_ID"], x["Etymon_ID"])})
     return lines
 
 
@@ -408,6 +413,18 @@ def test_second_origins_are_loans_from_tamil(installed, origins, ranked):
         assert key in origins or row[key]["Parameter_ID"] or row[key]["Borrowed_From_Key"], key  # no second without a first
         assert [(x["Kind"], x["Status"]) for x in lines] == [("borrowed", "accepted")], key  # the build refuses an uncertain second
         assert lines[0]["Source"].startswith(("madras-tamil-lexicon[", "dedr[")), key
+
+
+def test_words_that_turner_lists_himself(installed, registered, origins):
+    """He has the very word in another entry than the import gives it, or in a second one for another sense."""
+    row = {r["Entry_Key"]: r for r in installed}
+    with ORIGINS.open(encoding="utf-8", newline="") as handle:
+        listed = [x | {"key": registered[0][x["Form_ID"]]} for x in csv.DictReader(handle) if turner_lists_it(x)]
+    assert len(listed) == 82 and {(x["Kind"], x["Status"]) for x in listed} == {("reflex", "accepted"), ("borrowed", "accepted")}
+    first = {x["key"] for x in listed if x["Rank"] == "1"} | origins.keys()
+    for x in listed:
+        assert x["Etymon_ID"].split("-")[0] in re.findall(r"CDIAL\[(\w+)\]", x["Source"]), x
+        assert x["key"] in first or any(row[x["key"]][name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys")), x
 
 
 def test_added_origins_lead_to_an_old_word(installed, origins, ranked, registered):

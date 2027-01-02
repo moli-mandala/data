@@ -159,8 +159,8 @@ found and checked.
 | `component` | 41,516 | expressions and compounds: one line for each word, in order (*ghara bhāṅgibā* 'to dismantle a house' < *ghara* + *bhāṅgibā*) |
 | `derived` | 9,459 | made from another word with an ending or a prefix, or an expression of which only one word is known |
 | `variant` | 4,256 | another form of a word that stands in the book by itself (*tejaṇā* beside *tejana*) |
-| `reflex` | 2,767 | inherited |
-| `borrowed` | 998 | taken from Sanskrit (951), from Hindi, Bengali or Panjabi (28), from Dravidian (16), from English (2) and from Munda (1) |
+| `reflex` | 2,765 | inherited |
+| `borrowed` | 997 | taken from Sanskrit (950), from Hindi, Bengali or Panjabi (28), from Dravidian (16), from English (2) and from Munda (1) |
 
 - **Where a link leads.** To the book's own word, if it has one (54,163 words), and otherwise to the entry of CDIAL. So *ghara
   bhāṅgibā* leads to *ghara* 'house' and *bhāṅgibā* 'to break', and these to CDIAL.
@@ -170,6 +170,9 @@ found and checked.
 - **`Source`** cites the word that the link leads to, followed by `claude-opus-5-6`, because the link is not in the book.
 - **`Notes`** gives the reason for a single word: "a loan: keeps t between vowels", "inherited: has lost k between vowels". "The same word
   as X" means that X is another headword with this very origin. 449 words are marked `uncertain`; their notes begin with "perhaps".
+- **Words that Turner lists himself.** 100 words have 108 more lines that begin with "Turner has the same word". They were read off
+  CDIAL's own Odia words, and the table does not count them. Three stand in place of an origin given on that day: *naśibā* 'to be
+  destroyed' (7027), *aṇāibā* 'to cause to incline' (1173) and *chaïḷā* 'clever' (5004).
 - **33 links of the importer were replaced** in `links.csv` (`how` is `read`), because they explained only a later sense of the word:
   *bāḷa* 'hair' stood under *bālá* 'child', *khura* 'razor' under *khura* 'hoof'. Three more stand in the sidecar as uncertain.
 - **56,540 headwords stay open:** 39,693 loans from Sanskrit, nearly all of them learned words that CDIAL has no entry for, 7,138 other
