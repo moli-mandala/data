@@ -9,10 +9,13 @@ models/runs
 wandb/
 tmp/
 cldf/forms-legacy.csv
-# The two largest tables, which the repository holds packed: see large_tables.py
+# The three largest tables, which the repository holds in pieces: see large_tables.py
 /cldf/forms.csv
+/cldf/edges.csv
 /data/form-identities.csv
 *.unfinished
 # Two tables of the latest build, too large for GitHub: see form_source_keys.py
 cldf/form-source-keys.*
 cldf/form-id-aliases.*
+# A list of every installed row, more than 60 MB: audit_source_ingestions.py --records
+/source_checklists/installed-record-audit.csv.gz

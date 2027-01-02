@@ -15,9 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          # The rebuild reads the committed identity registry, which is stored in Git LFS.
-          lfs: true
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -28,7 +25,9 @@ jobs:
         run: uv sync --locked --dev
 
       - name: Refresh the revisioned NurED snapshot
-        run: uv run python data/other/forms/raw_data/nured_org.py --refresh --install
+        run: |
+          uv run python large_tables.py unpack
+          uv run python data/other/forms/raw_data/nured_org.py --refresh --install
 
       - name: Rebuild the complete dataset
         run: make all

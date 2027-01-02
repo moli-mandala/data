@@ -62,7 +62,7 @@ next free number and never renumber.
 * Proto-Iranian entry to etymon: `reflex`, rank 1, citing the page of its own dictionary, in the
   sidecar of that dictionary (`20261025-cheung-ediv.csv`, `20261025-esija.csv`): 798 links.
 * Indo-Aryan entry to etymon: `reflex`, rank 1, citing the Cheung and ESIJa pages that make the
-  comparison, in `data/cdial/etymologies.csv`: 615 links, of which 48 stood already and 30 raise a
+  comparison, in `data/cdial/etymologies.csv`: 614 links, of which 48 stood already and 29 raise a
   second proposal of the Wiktionary layer to the accepted parent. The child is the CDIAL `√` root
   where there is one, otherwise the CDIAL headword. In two cases the headword hangs from a noun that
   is formed from the root: *vadhū́-* from \*wadʰúHs, *dūrá-* from \*duHrás. For 123 etyma the Sanskrit
@@ -70,14 +70,16 @@ next free number and never renumber.
   entry text of the etymon names it.
 * Installed verb or noun to its root: `derived`, rank 1, citing the page of the word, in
   `20260827-wiktionary-piir.csv`: 124 links.
-* Two links are removed. CDIAL 1 *a-* is the pronoun ‘this’, but spelling alone had put it under the
-  negative prefix \*a- and the augment \*Há-. It now stands under \*Ha- ‘this’.
+* Four links are removed, which spelling alone had made. CDIAL 1 *a-* is the pronoun ‘this’ and had
+  stood under the negative prefix \*a- and the augment \*Há-. It now stands under \*Ha- ‘this’. CDIAL
+  7030 *nas²* is the pronoun ‘us’ and had stood under \*náHs ‘nose’. CDIAL 12341 \*śarva is a horned
+  animal and had stood under the god \*Ćarwás. (The last two were found in January 2027.)
 
-No link points to the 125 Proto-Indo-Iranian forms of Strand's lexicon: `nuristani_grouping.py` places
-those under Indo-Aryan entries on purpose.
+No link points to the Proto-Indo-Iranian forms of Strand's lexicon. They stood under Indo-Aryan entries
+when this package was made; since January 2027 `data/strand_piir.csv` leads each that repeats an etymon to it.
 
-Running the importer of the Wiktionary layer again proposes the 30 raised links a second time. Run
-`build.py --install` after it: it drops the repeated proposals.
+Running the importer of the Wiktionary layer again proposes the 29 raised links a second time, and the
+four wrong ones. Run `build.py --install` after it: it drops them.
 
 ## Checks
 
