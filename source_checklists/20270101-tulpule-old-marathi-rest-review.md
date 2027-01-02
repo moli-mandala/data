@@ -82,8 +82,11 @@ No new language or dialect. Old Marathi grows from 4,878 words to 21,126.
 - The whole suite on built tables: 7,094 tests passed and three failed. Two of these are about Jambu's own cognate sets
   and were repaired in #140; the third was a test of this source with a wrong expectation.
 - After that build, 26 links were changed because of the sound laws. It had links of the same kinds.
-- The links to the words of Macdonell, Steingass and Kittel came after it. In a small build of Turner's entries with these
-  three dictionaries and this one, all of them arrive.
+- The links to the words of Macdonell, Steingass and Kittel came after it. All tables were built once more with them and
+  with Macdonell's dictionary on main at 93e3722d: 2,634,321 rows, and again each row and each link of this source
+  arrives. Its tests and those of `Link_Source`, of Macdonell and of Steingass pass on those tables.
+- That build also showed eight words that led in a circle through Kannada. They and 16 words of Jambu's newest cognate
+  sets were changed after it, to links of the same kinds.
 - Two runs of the importer give the same files.
 
 ## Not done here
