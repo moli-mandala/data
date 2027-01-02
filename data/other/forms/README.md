@@ -26,6 +26,9 @@ Format for the CSVs, which have no header. A list of words needs only the first 
 15. `Tags`
 16. `Link_Source`: who made the link in column 2, 12, 13 or 14, if the source itself does not
 
+Where homonyms share one `Entry_Key`, columns 12 to 14 name the first of them by the key alone and any other as `key#word`,
+with the word as column 3 has it: `bashir:khowar:4f93048283#nar²` is Khowar nar² 'male', not nar¹ 'mouth'.
+
 `SOURCE_INGESTION_CHECKLIST.md` says more about columns 1 to 15. `Link_Source` is written like `Source`, with keys from
 `cldf/sources.bib` and `;` between them, and goes into the column `Source` of `cldf/edges.csv`:
 `CDIAL[13917];claude-opus-5-6` for a link that Claude Opus 5.6 worked out with Turner's help, `claude-opus-5-6` for one that no

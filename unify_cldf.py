@@ -760,9 +760,11 @@ def main():
     # Rich manual sources can describe graph relations with stable source-local
     # keys before make_cldf assigns numeric IDs. Resolve those keys here.
     source_id_by_key = {}
+    homonyms = {}  # A key that homonyms share names the first of them; key#word names one of the others.
     for r in forms:
         if r.get("Entry_Key"):
-            source_id_by_key.setdefault(r["Entry_Key"], r["ID"])
+            if source_id_by_key.setdefault(r["Entry_Key"], r["ID"]) != r["ID"]:
+                homonyms.setdefault(f'{r["Entry_Key"]}#{r["Original"]}', r["ID"])
 
     params_by_id = {p["ID"]: p for p in params}
     graph_node_ids = set(params_by_id) | {r["ID"] for r in forms}
@@ -776,7 +778,7 @@ def main():
             # that no entry has is caught with the edges.
             known = target in graph_node_ids or section_entry(target) in params_by_id
             return merges.get(target, target) if known else ""
-        return source_id_by_key.get(value, "")
+        return source_id_by_key.get(value) or homonyms.get(value, "")
 
     forms_by_param = defaultdict(list)
     for r in forms:
