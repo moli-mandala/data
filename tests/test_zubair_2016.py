@@ -45,7 +45,9 @@ def test_importer_rebuilds_the_installed_file():
     prompts = table(RAW / "wadiyara_wordlist.csv")
     built, counts = importer.installed_rows(prompts, table(RAW / "wadiyara_origins.csv"))
     assert built == rows()
-    assert (len(prompts), len(built), counts["inherited"], counts["borrowed"]) == (1654, 2639, 1280, 387)
+    assert (len(prompts), len(built), counts["inherited"], counts["borrowed"]) == (1654, 2639, 1296, 387)
+    later = [line for line in table(RAW / "sindh_batch_2026/later-links.csv") if line["Entry_Key"].startswith("zubair:")]
+    assert sum(row[15:] != [] for row in built) == len(later) == 16
 
 
 def test_rows_have_a_registered_dialect_and_known_tags():

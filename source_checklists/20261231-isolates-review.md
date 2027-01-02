@@ -9,7 +9,7 @@
 | Licence | none stated; only words and meanings are taken | in copyright; only words and meanings are taken |
 | Citation key | `mohan2018nihali` | `desilva1972vedda` |
 | Installed | `20261231-mohan-nihali.csv` (897 rows), `append_order` 190 | `20261231-desilva-vedda.csv` (514 rows), `append_order` 191 |
-| Origins | `raw_data/nihali_links_2026/`, with the other Nihali sources | 262 loans from Sinhala, 7 uncertain ones and 11 words with a Sinhala part |
+| Origins | `raw_data/nihali_links_2026/`, with the other Nihali sources | 322 words lead to Sinhala words and 35 to a Vedda word of another list, 33 of them uncertain |
 | Profile | `conversion/mohan-nihali.txt`, new | `conversion/desilva-vedda.txt`, new |
 | Tests | `tests/test_isolates_2026.py` | the same |
 

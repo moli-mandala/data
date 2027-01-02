@@ -20,7 +20,7 @@ Jatki is spoken by the Mir Jats, whose home is the plain between Sibi and Jacoba
 
 `Printed` is the word in Sindhi letters with the vowel signs that the print has, and `Reading` is the same in Latin letters. *ɓ ɗ ɠ* are the implosives ٻ ڏ ڳ, *δ* is ذ and *z* is ز. A small ۲ under ي marks ē and a short stroke under it ī; the book does not explain the stroke. `^` stands for the small sign over a letter that no vowel follows, and is left out of the installed native form. Where the print lacks a vowel sign, the note says which vowel is not certain.
 
-Every word was read at least twice from the page images at six- to eightfold enlargement. Baloch's later book on the same dialect, *Jataki Boli* (Hyderabad: Sindhi Language Authority, 2003), prints most of the words again. It was used to tell ڪ (*k*) from ک (*kʰ*) and for the meaning of *māz* “meat”, where the book of 1990 has a misprint; its own words are not installed here. The profile is `baloch-jatki`; it writes ᶑ for *ɗ*, because ڏ is retroflex, and ð for *δ*.
+Every word was read at least twice from the page images at six- to eightfold enlargement. Baloch's later book on the same dialect, *Jataki Boli* (Hyderabad: Sindhi Language Authority, 2003), prints most of the words again. It was used to tell ڪ (*k*) from ک (*kʰ*) and for the meaning of *māz* “meat”, where the book of 1990 has “man”; its own words are not installed here. That “man” may still be right as another word, because the Jats of the coast say *māz* for it (Thalho, *Akhar Paṭī*, 2014, p. 157). The profile is `baloch-jatki`; it writes ᶑ for *ɗ*, because ڏ is retroflex, and ð for *δ*.
 
 `links.csv` holds the origins: the entry of Turner's *Comparative Dictionary* for an inherited word, the lender for a loan.
 

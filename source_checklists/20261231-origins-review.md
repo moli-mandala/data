@@ -1,11 +1,12 @@
 # Origins for the dictionaries added on 31 December 2026
 
-Eight Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
-Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 39,345 of
+Nine Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
+Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 84,973 of
 their unlinked words an origin. The rows are in the etymology sidecars `data/other/forms/etymologies/<source>.csv`.
 
 | source | words | inherited | borrowed | derived | compounds | corrected |
 |---|---:|---:|---:|---:|---:|---:|
+| `20261231-carter-sinhala` | 45,628 | 1,211 | 8,134 | 16,107 | 20,176 | 75 |
 | `20261231-callewaert-bhakti` | 28,296 | 16,660 | 7,926 | 295 | 3,415 | |
 | `20261231-singh-panjabi` | 5,249 | 1,748 | 824 | 2,576 | 101 | 23 |
 | `20261231-sen-bengali` | 1,999 | 1,396 | 171 | 202 | 45 | 185 |
@@ -16,7 +17,7 @@ their unlinked words an origin. The rows are in the etymology sidecars `data/oth
 | `20261231-maniku-dhivehi` | 166 | 115 | 28 | | 21 | 2 |
 
 The Munda sources of the same day are not part of it. Links that a source's importer had made stay as they
-were, except the 210 corrected ones and two in the Nepali importer's `editorial.csv`.
+were, except the 285 corrected ones and two in the Nepali importer's `editorial.csv`.
 
 ## How a word got its origin
 
@@ -38,8 +39,8 @@ were, except the 210 corrected ones and two in the Nepali importer's `editorial.
    whose base alone has an entry have a `derived` link.
 
 Sircar's Sanskrit words that are CDIAL headwords are `reflex`, as with the other Sanskrit sources. Pashto is
-Iranian, so an Indo-Aryan word there is always `borrowed`. 242 words are `uncertain`: 120 Nepali (mostly
-Turner's own "cf." and "perhaps"), 61 Panjabi, 33 Pashto, 21 in the *Dictionary of Bhakti*, 6 of Sircar's and
+Iranian, so an Indo-Aryan word there is always `borrowed`. 480 words are `uncertain`: 238 Sinhala (140 of them perhaps from Tamil),
+120 Nepali (mostly Turner's own "cf." and "perhaps"), 61 Panjabi, 33 Pashto, 21 in the *Dictionary of Bhakti*, 6 of Sircar's and
 one of Maniku's. The 21 are forms of four words on whose origin the dictionaries disagree: *kāni* 'respect',
 *lauṭi* 'to return', *kʰeha* 'dust' and *lesi* 'to light a lamp'.
 
@@ -59,6 +60,22 @@ prints. This pass took the others.
   the importer's `link-decisions.csv`. Three words that the book derives from Persian have their Indo-Aryan
   origin now (*irk* 'elbow', *baiṇt* 'cane', *pʰālsā*).
 - 11,111 rows have no origin yet: see the [README](../data/other/forms/raw_data/singh_panjabi_1895/README.md).
+
+## Carter's Sinhala
+
+Two thirds of these words lead to other words of the same book: compounds to their parts, and words with an ending or a helping
+verb to the word without it. So one wrong link between two words of the same spelling spoils many others, and random samples do
+not show it. [Its own review](20261231-carter-sinhala-review.md#origins-added-on-1-january-2027) says how the words were linked,
+which lists found such errors, and what stays open.
+
+Three things differ from the other sources here:
+
+- **The links name who worked them out.** After the cited work, `Source` has `claude-opus-5-6`, the entry for this version of Claude
+  in `cldf/sources.bib`. The links that the book states itself do not have it.
+- **Learned Sanskrit words that CDIAL has only as the base of another** are `derived` from that base, and the note names the Sanskrit
+  word: *hārita* 'lost', "Sanskrit hārita, derived from hārayati".
+- **675 loans lead to a Tamil word** of the *Tamil Lexicon* or of DEDR (*nariyā* 'jackal' to *nari*), 76 more to the Sanskrit word that
+  came through Tamil.
 
 ## *kahā̃* 'where?'
 
