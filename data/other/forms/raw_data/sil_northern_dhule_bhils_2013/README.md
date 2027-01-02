@@ -39,8 +39,8 @@ and the exhaustive staged audit SHA-256 is
 accounts for the 630 Astamba/Mundalwad/Toranmal cells republished in ESR
 2015-012 and the 840 Mandvi/Amalwadi/Segwi/Shahana cells republished in ESR
 2018-011. Later-source forms are comparison evidence only and never supply or
-verify a Dhule reading. Among the 2018 cells, 261 contain one literally equal
-form, 567 differ in publication representation, eight are blank in both
+verify a Dhule reading. Among the 2018 cells, 294 contain one literally equal
+form, 534 differ in publication representation, eight are blank in both
 reports, and four are attested in Dhule but excluded as item 70 in Bareli.
 The 2013 reading remains primary; later citations may merge only when complete
 compiled lexical identity agrees, and differing readings must remain distinct.

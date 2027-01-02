@@ -42,7 +42,7 @@ REGISTRY = ROOT / "data/form-identities.csv"
 # that another word has absorbed, and the names of entries in their source files.
 ADDRESSES = ROOT / "cldf/old-addresses.csv"
 # Words whose source spelling was corrected (Form_ID, the new Original, Reason): they keep their ID.
-RESPELLINGS = [ROOT / "data/form-respellings.csv", ROOT / "data/dedr/form-respellings.csv"]
+RESPELLINGS = [ROOT / folder / "form-respellings.csv" for folder in ("data", "data/dedr", "data/other")]
 # Curated etymology decisions live in per-source sidecars (see etymology_assignments.py); a single
 # overlay file is still accepted through --assignments for tests and one-off tools.
 SOURCE_KEYS = ROOT / "cldf/form-source-keys.csv"
@@ -157,9 +157,16 @@ def has_dictionary_entry_id(row: dict[str, str]) -> bool:
 
 
 def legacy_position(legacy_id: str) -> tuple[str, int] | None:
-    """Split a positional legacy ID such as ``0-137060`` into its layer and row index."""
+    """Split a positional legacy ID such as ``0-137060`` into its layer and row index.
+
+    The second answers of survey cells (``44-8314.2``) are a layer of their own (``44.2``), so that the answers of
+    one cell, which share its spelling and can share its meaning, are never taken for each other.
+    """
     layer, sep, index = (legacy_id or "").rpartition("-")
-    return (layer, int(index)) if sep and index.isdigit() else None
+    index, dot, answer = index.partition(".")
+    if not sep or not index.isdigit() or (dot and not answer.isdigit()):
+        return None
+    return layer + dot + answer, int(index)
 
 
 def nearest_legacy_position(
@@ -217,37 +224,65 @@ def new_aliases(mapping: dict[str, str], old_aliases: dict[str, str]) -> dict[st
     }
 
 
+def lead_to_living_words(addresses: dict[str, str], active_ids: set[str]) -> None:
+    """Let an address that led to a word which has gone into another one name the word of today.
+
+    Each build records where its own retired words went. Without this, an address that an earlier build
+    recorded would keep the ID of a word that is none any more.
+    """
+    for old in addresses:
+        word, passed = addresses[old], {old}
+        while word not in active_ids and word in addresses and word not in passed:
+            passed.add(word)
+            word = addresses[word]
+        if word in active_ids:
+            addresses[old] = word
+
+
 def settle_unchanged_records(
-    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str]
-) -> tuple[dict[str, str], dict[str, dict[str, str]]]:
-    """Fingerprints of the generated rows, and the identities of the records that did not change.
+    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str],
+    settled: dict[str, dict[str, str]],
+) -> dict[str, str]:
+    """Fingerprints of the generated rows. The records that did not change get their identities in ``settled``.
 
     A row added to or removed from a parser's output shifts every position below it, so a
     position can name a neighbouring homograph (CDIAL M. vās 'scent' and vās 'restingplace').
-    Where a fingerprint has as many generated rows as active identities, file order pairs them.
+    Equal words of several villages are told apart by the item of the survey that each cites and by their number in it.
+    Where a fingerprint then has as many generated rows as active identities, file order pairs them.
     These identities are settled first and no other row may take them.
     """
     fingerprints: dict[str, str] = {}
-    rows_by_fp: dict[str, list[str]] = defaultdict(list)
+    rows_by_fp: dict[str, list[tuple[str, tuple[str, str]]]] = defaultdict(list)
     identities_by_fp: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in forms:
         if has_dictionary_entry_id(row):
             continue
         source_key = source_keys.get(row["ID"], "")
         fp = fingerprints[row["ID"]] = fingerprint(row, source_key)
-        if not source_key:
-            rows_by_fp[fp].append(row["ID"])
+        if not source_key and row["ID"] not in settled:
+            rows_by_fp[fp].append((row["ID"], place_in_source(row, "ID")))
+    taken = {identity["Form_ID"] for identity in settled.values()}
     for row in registry:
-        if row.get("Status") == "active" and row.get("Fingerprint") and not row.get("Source_Key"):
+        if (
+            row.get("Status") == "active" and row.get("Fingerprint") and not row.get("Source_Key")
+            and row["Form_ID"] not in taken
+        ):
             identities_by_fp[row["Fingerprint"]].append(row)
 
-    settled: dict[str, dict[str, str]] = {}
-    for fp, old_ids in rows_by_fp.items():
-        rows = [(legacy_position(old_id), old_id) for old_id in old_ids]
-        identities = [
-            (legacy_position(identity.get("Legacy_ID", "")), identity)
-            for identity in identities_by_fp.get(fp, [])
-        ]
+    for fp, cited_rows in rows_by_fp.items():
+        records = identities_by_fp.get(fp, [])
+        if len(records) > 1 or len(cited_rows) > 1:
+            places = Counter(place for _, place in cited_rows)
+            old_places = Counter(place_in_source(record, "Legacy_ID") for record in records)
+            in_place = {
+                place: record for record in records
+                if "[" in (place := place_in_source(record, "Legacy_ID"))[0] and old_places[place] == places[place] == 1
+            }
+            settled.update((old_id, in_place[place]) for old_id, place in cited_rows if place in in_place)
+            cited_rows = [(old_id, place) for old_id, place in cited_rows if place not in in_place]
+            records = [record for record in records if place_in_source(record, "Legacy_ID") not in in_place]
+        rows = [(legacy_position(old_id), old_id) for old_id, _ in cited_rows]
+        identities = [(legacy_position(record.get("Legacy_ID", "")), record) for record in records]
         if not identities or None in dict(rows) or any(position is None for position, _ in identities):
             continue
         layers = Counter(layer for (layer, _), _ in rows)
@@ -263,7 +298,90 @@ def settle_unchanged_records(
             sorted((item for item in identities if item[0][0] in unchanged), key=lambda item: item[0]),
         ):
             settled[old_id] = identity
-    return fingerprints, settled
+    return fingerprints
+
+
+def settle_shared_keys(
+    forms: list[dict[str, str]], registry: list[dict[str, str]], source_keys: dict[str, str],
+    settled: dict[str, dict[str, str]],
+) -> None:
+    """Tell words that share one key of their source apart by spelling and meaning. Their identities go into ``settled``.
+
+    A dictionary can number the homonyms of one article (Bashir's Khowar baṣ² 'should' and baṣ³ 'place in a river').
+    Their key does not say which one a row is, and when rows above them come or go, the old position of the one
+    is the position of the other. A word with a corrected meaning is known by its spelling, and a respelled one by
+    its meaning.
+    """
+    def spelling(record: dict[str, str]) -> str:
+        return normalized(record.get("Original", "") or record.get("Form", ""))
+
+    def meaning(record: dict[str, str]) -> str:
+        return normalized(record.get("Gloss", ""))
+
+    rows: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in forms:
+        if (key := source_keys.get(row["ID"])) and row["ID"] not in settled and not has_dictionary_entry_id(row):
+            rows[key].append(row)
+    taken = {identity["Form_ID"] for identity in settled.values()}
+    identities: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for record in registry:
+        if record.get("Source_Key") in rows and record.get("Status") == "active" and record["Form_ID"] not in taken:
+            identities[record["Source_Key"]].append(record)
+    for key, records in identities.items():
+        if len(records) == len(rows[key]) == 1:
+            continue
+        for word in (lambda record: (spelling(record), meaning(record)), spelling, meaning):
+            pairs: dict = defaultdict(lambda: ([], []))
+            for row in rows[key]:
+                if row["ID"] not in settled:
+                    pairs[word(row)][0].append(row["ID"])
+            for record in records:
+                if record["Form_ID"] not in taken:
+                    pairs[word(record)][1].append(record)
+            for old_ids, same in pairs.values():
+                if len(old_ids) == len(same) == 1:
+                    settled[old_ids[0]] = same[0]
+                    taken.add(same[0]["Form_ID"])
+
+
+def place_in_source(record: dict[str, str], id_column: str) -> tuple[str, str]:
+    """What a record cites, and its number among the answers of one cell ("44-5765.2" is the second)."""
+    return normalized(record.get("Source", "")), record.get(id_column, "").rpartition("-")[2].partition(".")[2]
+
+
+def settle_cited_records(
+    forms: list[dict[str, str]], registry: list[dict[str, str]], respellings: list[dict[str, str]]
+) -> dict[str, dict[str, str]]:
+    """The words of the reviewed respelling list that are named by their place in the book.
+
+    A survey gives the same word for many villages, so its spelling and meaning do not tell which one a line is about.
+    The line cites the village and item where the word stands now (``Source``) and the cell as it is spelled there.
+    ``Answer`` is 2, 3 … for the later answers of a cell that holds several.
+    """
+    by_form_id = {row["Form_ID"]: row for row in registry if row.get("Status") == "active"}
+    wanted: dict[tuple[str, str, str], dict[str, str]] = {}
+    for line in respellings:
+        identity = by_form_id.get(line["Form_ID"])
+        place = (normalized(line["Source"]), normalized(line.get("Answer", "")), normalized(line["Original"]))
+        if identity:
+            if place in wanted:
+                raise ValueError(f"two respelled forms name one place: {place}")
+            wanted[place] = identity
+    settled: dict[str, dict[str, str]] = {}
+    if wanted:
+        for row in forms:
+            cell = normalized(row.get("Original", "") or row.get("Form", ""))
+            identity = wanted.get((*place_in_source(row, "ID"), cell))
+            if identity and identity["Language_ID"] == row.get("Language_ID", ""):
+                settled[row["ID"]] = identity
+    found = Counter(identity["Form_ID"] for identity in settled.values())
+    for place, identity in wanted.items():
+        # Once the registry has the word at this place, a later correction may move or respell it again.
+        before = (*place_in_source(identity, "Legacy_ID"), normalized(identity["Original"]))
+        rows = found[identity["Form_ID"]]
+        if rows > 1 or not rows and place != before:
+            raise ValueError(f"respelled form {identity['Form_ID']} matches {rows} generated rows: {place}")
+    return settled
 
 
 def settle_respelled_records(
@@ -275,7 +393,7 @@ def settle_respelled_records(
     A word that was stored under the wrong language, or with the wrong meaning as well, has the right one in the
     column ``Language_ID`` or ``Gloss``; a blank there means that it stays. The word of a numbered entry is looked
     for in that entry, whatever its meaning is now. Equal words, such as one form in several dialects or entries,
-    pair in file order.
+    pair in file order. Where other records had the spelling before, the old positions tell which are meant.
     """
     by_form_id = {row["Form_ID"]: row for row in registry}
     pending: dict[tuple[str, ...], list[dict[str, str]]] = defaultdict(list)
@@ -305,8 +423,16 @@ def settle_respelled_records(
             rows[(*word, "meaning", normalized(row.get("Gloss", "")))].append(row["ID"])
             rows[(*word, "entry", (legacy_position(row["ID"]) or ("",))[0])].append(row["ID"])
     file_order = lambda legacy_id: legacy_position(legacy_id) or ("", 0)
+    answer_number = lambda legacy_id: legacy_id.rpartition("-")[2].partition(".")[2]
     for key, identities in pending.items():
         found = sorted(rows[key], key=file_order)
+        old_places = {identity["Legacy_ID"] for identity in identities}
+        # A cell with two answers has both of them under its spelling, and each keeps its own identity.
+        answers = {answer_number(place) for place in old_places}
+        found = [row_id for row_id in found if answer_number(row_id) in answers]
+        if len(found) > len(identities) and old_places <= set(found):
+            # Other villages of the language had this spelling before. The words still stand at their old positions.
+            found = [row_id for row_id in found if row_id in old_places]
         # An entry can hold the word once more than before, but a meaning that several words share names none of them.
         if len(found) < len(identities) or (key[3] == "meaning" and len(found) > len(identities)):
             names = ", ".join(identity["Form_ID"] for identity in identities)
@@ -315,11 +441,21 @@ def settle_respelled_records(
             settled[old_id] = identity
 
 
-def folded_into(lost: dict[str, str], row: dict[str, str]) -> tuple[bool, bool]:
-    """Whether a row has the meaning of a lost record, and whether it stands in the same entry or file."""
+def places_in_book(record: dict[str, str]) -> set[str]:
+    """The pages, villages or sentences that a record cites: ``census[p. 5]`` of ``census[p. 5];DEDR``."""
+    return {citation for citation in map(normalized, record.get("Source", "").split(";")) if "[" in citation}
+
+
+def folded_into(lost: dict[str, str], row: dict[str, str]) -> tuple[bool, bool, bool]:
+    """Whether a row cites what a lost record cites, has its meaning, and stands in the same entry or file."""
+    places = places_in_book(lost)
     meanings = {normalized(row.get("Gloss", "")), *map(normalized, row.get("Gloss", "").split("; "))}
     here, there = legacy_position(row["ID"]), legacy_position(lost.get("Legacy_ID", ""))
-    return normalized(lost.get("Gloss", "")) in meanings, bool(here and there and here[0] == there[0])
+    return (
+        bool(places) and places <= places_in_book(row),
+        normalized(lost.get("Gloss", "")) in meanings,
+        bool(here and there and here[0] == there[0]),
+    )
 
 
 def assign_ids(
@@ -357,8 +493,11 @@ def assign_ids(
     claimed: set[str] = set()
     mapping: dict[str, str] = {}
     snapshots: dict[str, dict[str, str]] = {}
-    fingerprints, settled = settle_unchanged_records(forms, registry, source_keys)
-    settle_respelled_records(forms, registry, respellings or [], settled)
+    cited = [line for line in respellings or [] if line.get("Source")]
+    settled = settle_cited_records(forms, registry, cited)
+    fingerprints = settle_unchanged_records(forms, registry, source_keys, settled)
+    settle_respelled_records(forms, registry, [line for line in respellings or [] if not line.get("Source")], settled)
+    settle_shared_keys(forms, registry, source_keys, settled)
     reserved = {identity["Form_ID"] for identity in settled.values()}
     # The identity of a record that still stands at its old position is that record's own. A new
     # row with the same word must not take it (Pfeiffer's *cīr is given for d493 and for d2625,
@@ -396,7 +535,7 @@ def assign_ids(
             # Some historical snapshots gained keys without updating their old
             # content fingerprint. The immutable key still identifies the row.
             candidates = [candidate for candidate in by_source_key.get(source_key, [])
-                          if candidate["Form_ID"] not in claimed]
+                          if candidate["Form_ID"] not in claimed and candidate["Form_ID"] not in reserved]
             active_candidates = [candidate for candidate in candidates if candidate.get("Status") == "active"]
             candidates = active_candidates or candidates
             if len(candidates) == 1:
@@ -496,9 +635,10 @@ def assign_ids(
 
     # The reverse of a split: a transcription change can make make_cldf fold survey sites that
     # used to be separate nodes into one ("; "-joined Originals). The sites that lost their own
-    # node are aliased to the survivor so their curated etymologies follow them. A source that
-    # folds by meaning keeps one row for each meaning of a word, so of several rows the one with
-    # the meaning of the lost record is its survivor.
+    # node are aliased to the survivor so their curated etymologies follow them. Many villages can
+    # have one word, and a source that folds by meaning keeps one row for each meaning of it, so of
+    # several rows the one that cites the place of the lost record is its survivor, or else the one
+    # with its meaning.
     by_site: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
     for candidate in registry:
         if candidate.get("Status") == "active" and candidate["Form_ID"] not in claimed:
@@ -520,7 +660,7 @@ def assign_ids(
                     {normalized(p) for p in candidate.get("Original", "").split("; ")} <= parts
                     and set(source_identity(candidate.get("Source", "")).split(";")) <= sources
                     and (folded or ("[" in row["Source"] and candidate["Source"] == row["Source"]
-                                    and folded_into(candidate, row)[0]))
+                                    and folded_into(candidate, row)[1]))
                 ):
                     survivors[candidate["Form_ID"]][row["ID"]] = row
     for form_id, rows in survivors.items():
@@ -608,6 +748,29 @@ def drop_stale_subentry_assignments(
     for assignment in assignments:
         (stale if is_retired_subentry(assignment, active_ids) else kept).append(assignment)
     return kept, stale
+
+
+def drop_repeated_assignments(
+    assignments: list[dict[str, str]], led_on: set[int]
+) -> list[dict[str, str]]:
+    """Keep a link once that two words had before they became one entry.
+
+    ``led_on`` holds the places of the rows whose word or parent goes by another ID since. Such a row
+    goes if the entry has the same link already, or if it made one of the two words a variant of the
+    other.
+    """
+    def link(row: dict[str, str]) -> tuple[str, ...]:
+        return tuple(row.get(column) or "" for column in ("Form_ID", "Etymon_ID", "Kind", "Rank", "Pos"))
+
+    seen = {link(row) for place, row in enumerate(assignments) if place not in led_on}
+    kept = []
+    for place, row in enumerate(assignments):
+        if place in led_on:
+            if link(row) in seen or (row["Form_ID"] == row["Etymon_ID"] and row["Kind"] == "variant"):
+                continue
+            seen.add(link(row))
+        kept.append(row)
+    return kept
 
 
 def migrate_assignment_schema(assignments: list[dict[str, str]]) -> None:
@@ -893,6 +1056,7 @@ def main() -> None:
 
     from source_key_aliases import apply_source_key_aliases
     apply_source_key_aliases(addresses, registry, next_registry, active_ids)
+    lead_to_living_words(addresses, active_ids)
     # Within this build, a row is also found by its position.
     aliases = {**addresses, **{
         old: new for old, new in new_aliases(mapping, addresses).items() if old not in active_ids
@@ -905,11 +1069,19 @@ def main() -> None:
     else:
         assignments = overlay.read_assignments()
     assignments, stale = drop_stale_subentry_assignments(assignments, active_ids)
-    for assignment in assignments:
+    # An addendum that is joined with its article only redirects: its words belong to the article.
+    joined = {row["ID"]: row["Redirect"] for row in forms if row["Redirect"] and row["Status"] == "entry"}
+    led_on = set()
+    for place, assignment in enumerate(assignments):
         for column in ("Form_ID", "Etymon_ID"):
             value = restored_ids.get(assignment.get(column, ""), assignment.get(column, ""))
             assignment[column] = value if value in active_ids else aliases.get(value, value)
+            if column == "Etymon_ID":
+                assignment[column] = joined.get(assignment[column], assignment[column])
+            if assignment[column] != value:
+                led_on.add(place)
     migrate_assignment_schema(assignments)
+    assignments = drop_repeated_assignments(assignments, led_on)
     validate_assignments(forms, assignments)
 
     # Do not mutate sidecar graph files until every assignment has validated. A bad assignment

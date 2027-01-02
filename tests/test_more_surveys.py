@@ -2,6 +2,7 @@ import csv,importlib.util,json,re,unicodedata
 from pathlib import Path
 import pytest
 from segments import Tokenizer
+from compiled import by_entry_key
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('more_surveys',ROOT/'data/other/forms/raw_data/more_surveys.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 COUNTS={'jharkhand':4407,'himachal':6442,'rajasthan':4567,'west-bengal':1835,'kisan':1067}
@@ -41,7 +42,7 @@ def test_annotation_scope_and_line_wraps():
  def find(k,item,col):return [r for r in rows(k) if f':i{item}:c{col}:' in r[10]]
  assert [(r[2],r[3]) for r in find('jharkhand',38,7)]==[('engDa','my daughter'),('ningDa','your daughter'),('tangDa','his/her daughter')]
  assert [r[2] for r in find('kisan',4,3)]==['muɦərən','tseɦəra']
- assert find('kisan',8,3)[0][2]=='tʰ̪tʰ̪na'
+ assert find('kisan',8,3)[0][2]=='t̪ʰt̪ʰna'
  rr=find('rajasthan',24,1);assert 'sg' in rr[0][14].split() and 'pl' in rr[1][14].split()
  rr=find('jharkhand',31,1);assert 'Sikaripara' not in rr[0][14] and 'Sikaripara' in rr[2][14]
  assert [r[2] for r in find('rajasthan',104,0)]==['pAg','pAglya']
@@ -59,11 +60,7 @@ def test_reproducible(tmp_path):
 
 def test_compiled_preserves_every_key_and_citation():
  keys={r[10]:r for k in COUNTS for r in rows(k)}
- links=list(csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()));aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader((ROOT/'cldf/form-id-aliases.csv').open())}
- ids={r['Source_Key']:aliases[r['Legacy_ID']] for r in links if r['Source_Key'] in keys};assert ids.keys()==keys.keys()
- wanted=set(ids.values())
- forms={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['ID'] in wanted}
- for key,ident in ids.items():
-  row=keys[key];f=forms[ident];assert row[7] in f['Source'];assert f['Original'] and f['Form'] and '�' not in f['Form']
+ for key,f in by_entry_key(keys).items():
+  row=keys[key];assert row[7] in f['Source'];assert f['Original'] and f['Form'] and '�' not in f['Form']
   assert set(row[14].split())<=set(f['Tags'].split())
  refs={r['ID'] for r in csv.DictReader((ROOT/'cldf/references.csv').open())};assert set(m.SOURCES.values())<=refs

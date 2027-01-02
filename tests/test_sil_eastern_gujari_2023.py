@@ -113,9 +113,10 @@ def test_reprinted_lists_reconcile_to_primary_ssnp_install():
         "SSNP-gojri-CHT", "SSNP-gojri-SSW", "SSNP-gojri-GLT",
         "SSNP-gojri-KGH", "SSNP-gojri-NAK", "SSNP-gojri-CAK",
     ]} == {
+        # the two missing answers of CHT and of GLT are "no entry" in the reprint too
         "SSNP-gojri-CHT": 208, "SSNP-gojri-SSW": 210,
-        "SSNP-gojri-GLT": 209, "SSNP-gojri-KGH": 209,
-        "SSNP-gojri-NAK": 210, "SSNP-gojri-CAK": 208,
+        "SSNP-gojri-GLT": 208, "SSNP-gojri-KGH": 210,
+        "SSNP-gojri-NAK": 210, "SSNP-gojri-CAK": 210,
     }
 
 

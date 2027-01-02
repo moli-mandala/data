@@ -1,13 +1,18 @@
 """Installed whole Aranadan chapter: source-stage contracts, no full build."""
 import csv,io,json,unicodedata as ud
 from pathlib import Path
-import make_cldf,source_meta,pybtex
+import make_cldf,originals,pytest,source_meta,pybtex
 from pybtex.database import parse_file
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE=ROOT/'data/other/forms/raw_data/nair_aranadan_2013'
 STEM='20260927-nair-aranadan'
 CSV=ROOT/f'data/other/forms/{STEM}.csv'
 SOURCE='nair2013aranadan'
+@pytest.fixture(autouse=True)
+def as_approved(monkeypatch):
+    """The words as the book prints them; tests/test_nair_letters.py checks the letters that they have now."""
+    originals.nair_as_reviewed(monkeypatch, 'aranadan')
+
 def rows():return list(csv.reader(CSV.open()))
 def audit():return [json.loads(l) for l in (PACKAGE/'installed-audit.jsonl').read_text().splitlines()]
 def test_exact_installed_assets_and_all_parser_fields():

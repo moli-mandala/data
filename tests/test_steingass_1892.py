@@ -175,7 +175,8 @@ def test_meanings_are_clean():
         assert not re.search(r"[«»‹›⟦⟧{}<>|_/\[\]\ufffd\u0640\u064b-\u0652]|\s{2}|^\W*\s|\s[,;:.)]|\(\s|[,;:(]$|,,", gloss.replace("¹/₂₅₉₂₀", "a")), (name, gloss)
         assert not re.search(r"[\u0600-\u06ff]", gloss) or re.search(r"\bletters?\b|silent|mute|hamzah", gloss), (name, gloss)
         assert not re.search(r"\bq\. ?v\.?|\bm\. ?c\.|^(?:&c|i\.e|= |see |for the preceding)", gloss), (name, gloss)
-        assert gloss.count("(") == gloss.count(")") and public_gloss(gloss, line["Source"]) == gloss, (name, gloss)
+        meant = gloss.replace("earthern", "earthen").replace("langour", "languor")     # two misprints that the tables spell right
+        assert gloss.count("(") == gloss.count(")") and public_gloss(gloss, line["Source"]) == meant, (name, gloss)
     assert [place(line["Entry_Key"]) for line in ROWS if not line["Gloss"]] == [                           # the word they name is not in the book
         "36/28", "337/38", "946/14", "1025/31", "1221/42", "1369/3", "1534/34"]
 

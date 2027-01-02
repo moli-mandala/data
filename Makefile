@@ -79,7 +79,7 @@ parser-diff:
 # Content-only build: everything that determines forms/glosses/edges, without the meanings,
 # references and checks. Use it to check a parser or importer change end to end.
 forms: parsers
-	$(PY) large_tables.py unpack
+	$(PY) large_tables.py restore
 	$(PY) make_cldf.py
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py
@@ -90,7 +90,7 @@ forms: parsers
 	$(PY) attestations.py
 
 all: parsers
-	$(PY) large_tables.py unpack
+	$(PY) large_tables.py restore
 	$(PY) make_cldf.py
 	$(PY) link_refs.py
 	$(PY) unify_cldf.py

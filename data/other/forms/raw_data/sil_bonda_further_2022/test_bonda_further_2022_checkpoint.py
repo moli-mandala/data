@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from house_letters import keeps_reviewed_rules
+
 
 HERE = Path(__file__).resolve().parent
 MANUAL = HERE / "manual_chunks" / "items_001_005_hand_keyed.tsv"
@@ -792,7 +794,8 @@ def test_shared_integration_files_match_the_frozen_package():
     shared_profile = data_root / "conversion" / "sil-bonda-further.txt"
     assert digest(installed) == digest(HERE / "checkpoint_forms.csv")
     assert len(list(csv.reader(installed.open(encoding="utf-8", newline="")))) == 644
-    assert shared_profile.read_text(encoding="utf-8") == (HERE / "conversion_profile.tsv").read_text(encoding="utf-8")
+    # House letters write t̪ as t, beside ṭ for ʈ; the package kept the dental sign.
+    assert keeps_reviewed_rules(shared_profile, HERE / "conversion_profile.tsv", {"̪": "NULL"})
 
     dialects = (data_root / "cldf" / "dialects.csv").read_text(encoding="utf-8")
     assert "sil-bonda-further-2002-podeiguda-u-bonda" in dialects

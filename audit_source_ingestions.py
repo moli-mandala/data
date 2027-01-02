@@ -187,6 +187,7 @@ CORE_REVIEW_FILES = {
         "importers": [
             "data/other/forms/raw_data/sil_kochbd_2011_manual/build_manual.py",
             "data/other/forms/raw_data/sil_kochbd_2011_manual/build_post_freeze_package.py",
+            "data/other/forms/raw_data/sil_kochbd_unreleased.py",
         ],
         "audits": [
             "data/other/forms/raw_data/sil_kochbd_2011_manual/source_manifest.json",
@@ -195,6 +196,7 @@ CORE_REVIEW_FILES = {
             "data/other/forms/raw_data/sil_kochbd_2011_manual/staging_audit.tsv",
             "data/other/forms/raw_data/sil_kochbd_2011_manual/exclusion_policy.json",
             "data/other/forms/raw_data/sil_kochbd_2011_manual/shared_integration_manifest.json",
+            "data/other/forms/raw_data/20260826-sil-kochbd-unreleased-audit.csv",
         ],
         "tests": [
             "tests/test_sil_kochbd_2011_manual.py",
@@ -1308,6 +1310,15 @@ CORE_REVIEW_FILES["20270101-hale-1973"] = {
     "addenda": ["Survey wordlists or comparative tables"],
 }
 
+CORE_REVIEW_FILES["20270102-keller-1986"] = {
+    "importers": ["data/other/forms/raw_data/keller_1986/import_source.py"],
+    "audits": [f"data/other/forms/raw_data/keller_1986/{name}"
+               for name in ("audit.csv", "cells.csv", "notes.csv", "links.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_keller_1986.py"],
+    "profiles": ["conversion/keller-ladakh.txt"],
+    "addenda": ["Survey wordlists or comparative tables"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],
@@ -2039,22 +2050,25 @@ UNIT_REVIEW_NOTES = {
     "20260826-sil-kochbd": {
         "state": (
             "all 307 Appendix A.3 items manually reviewed and the 1,017 resolved Koch "
-            "target attestations installed through shared source-specific integration; "
+            "target attestations installed through shared source-specific integration, with 136 more "
+            "since January 2027 whose unreleased stop two other copies settle; "
             "consolidated CLDF and browser gates remain deferred"
         ),
         "exclusions": (
-            "772 resolved A'tong/Bangla control rows, 226 ambiguous expanded rows, 25 printed "
+            "772 resolved A'tong/Bangla control rows, 90 ambiguous expanded rows, 25 printed "
             "blanks and 119 not-used rows are audit-only"
         ),
         "unresolved": (
             "225 ambiguity-only conceptual cells plus the unresolved variant at mixed "
-            "item 241/site r produce 226 coordinates and 226 expanded rows with unresolved "
-            "modifiers; none is guessed or installed"
+            "item 241/site r produced 226 coordinates and 226 expanded rows with unresolved "
+            "modifiers; the text layer and the Garo survey settle 136 of the 138 Koch ones, while 'snake' "
+            "at two villages and 88 control rows stay out"
         ),
         "transcription": (
             "every lexical cell was manually read from rendered physical pages 43--62; OCR, "
             "PDF text, raw legacy glyphs and installed forms were locator or post-freeze "
-            "comparison only and supplied or verified no reading"
+            "comparison only and supplied or verified no letter; the sign of the unreleased stop, "
+            "which the hand reading left open, has its name in the text layer"
         ),
         "validation": (
             "frozen-ledger, exhaustive reconciliation, staging, registry, reference, profile "
@@ -2097,26 +2111,26 @@ UNIT_REVIEW_NOTES = {
     },
     "20260826-sil-garobd": {
         "state": (
-            "partial legacy-font recovery; 712 attested audit records still require "
-            "independent visual transcription from rendered publisher pages"
+            "all 307 items installed; every printed line has a reading in "
+            "`data/other/forms/raw_data/20260826-sil-garobd-readings.csv`"
         ),
         "exclusions": "91 per-site printed gaps and 17 globally unused items are audit-only",
         "unresolved": (
-            "712 attested records contain at least one glyph without a verified decoder mapping; "
-            "all remain audit-only until manually transcribed and rechecked from rendered pages"
+            "the text layer has no trace of a final glottal stop, so about one in eight Megam and "
+            "Lyngngam words of items 161--307 that end in a vowel may lack one (121 printed lines); "
+            "Garo has next to none (1 of 305 words of items 1--160)"
         ),
         "transcription": (
-            "the decoded subset has no explicit profile route; the render-first manual package "
-            "is queued in `data/other/forms/raw_data/sil_bangladesh_legacy_manual_queue.md`"
+            "items 1--160 were read from the page images; the lost signs of 588 other lines come from "
+            "the Tripura and Koch surveys, which print the same field lists of seven villages, and "
+            "those of 518 lines from rules that items 1--160 bear out; the sources agree in all but 14 "
+            "small points; `conversion/sil-bangladesh.txt` and, for Bangla, "
+            "`conversion/sil-bangladesh-bengali.txt`"
         ),
         "validation": (
-            "exact partial-decoder disposition counts are guarded by "
-            "`tests/test_sil_bracket_wordlists.py`; manual source-local gates and the consolidated "
-            "build remain pending"
-        ),
-        "filled_note": (
-            "Checked boxes below describe only the installed subset. The source is not complete "
-            "until the manual-recovery gates above pass; addenda not listed are inapplicable."
+            "the readings, their sources, the stable numbering of the 713 words added in January 2027 "
+            "and a rebuild of the list from its audit table are guarded by "
+            "`tests/test_sil_bracket_wordlists.py`"
         ),
     },
     "20260828-sil-nilgiri-irula": {
@@ -3170,31 +3184,19 @@ UNIT_REVIEW_NOTES = {
 }
 
 UNIT_EVIDENCE_OVERRIDES = {
-    unit_id: {
+    "20260826-sil-garobd": {
         "2. Choose the extraction path": (
-            False,
-            "partial decoder: data/other/forms/raw_data/sil_bracket_wordlists.py; "
-            "render-first manual recovery package is queued but not yet begun",
-        ),
-        "5. Emit the rich import schema": (
-            False,
-            f"the decoded rows have the rich schema, but {omitted} otherwise attested records "
-            "are omitted pending manual transcription",
-        ),
-        "7. Build and verify the sound profile": (
-            False,
-            "complete input-symbol coverage cannot be asserted until the omitted attestations "
-            "are manually recovered",
+            True,
+            "text layer decoded through the font's glyph names, every printed line read again in "
+            "January 2027 from page images, two sister surveys or rules; items 161--307 were not read "
+            "by eye, because the report could not be fetched any more",
         ),
         "10. Produce a complete audit trail": (
-            False,
-            "the legacy audit pins every omission, but an independent visual-review ledger and "
-            "source-local manual manifest are pending",
+            True,
+            "one audit row for each village of each printed line, and one line in the table of readings "
+            "with the text layer, the reading and what it rests on",
         ),
-    }
-    for unit_id, omitted in {
-        "20260826-sil-garobd": 712,
-    }.items()
+    },
 }
 
 UNIT_EVIDENCE_OVERRIDES["20260726-yoshioka-eastern-burushaski"] = {
@@ -3218,8 +3220,8 @@ UNIT_EVIDENCE_OVERRIDES["20260826-sil-kochbd"] = {
     ),
     "5. Emit the rich import schema": (
         True,
-        "1,017 resolved target attestations use the 15-column schema and unique immutable "
-        "silkochbd2011 source keys",
+        "1,017 resolved target attestations and the 136 settled later use the 15-column schema and "
+        "unique immutable silkochbd2011 source keys",
     ),
     "7. Build and verify the sound profile": (
         True,

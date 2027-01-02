@@ -142,25 +142,49 @@ def _is_addendum(pid):
     return pid.isdigit() and ADDENDA_LO <= int(pid) <= ADDENDA_HI
 
 
+def _bold_words(desc):
+    """{(headword with its accents, homograph superscript)} of all that an entry prints in bold."""
+    words = set()
+    for bold, after in _HEAD.findall(desc):
+        parts = [part.strip() for part in bold.split(",")]
+        words |= {(_base_acc(part), _sup(part) or SUP.get(after, "")) for part in parts if part[:1] not in "-°"}
+    return words
+
+
 def compute_merges(param_rows):
-    """Match each addendum to the main entry it supplements by head-word (same base + homograph
-    superscript, exactly one non-addendum candidate). Returns {addendum id -> main id}. These get
-    folded together downstream; for reference resolution the addendum is not a separate homograph."""
+    """Match each addendum to the main entry it supplements. Returns {addendum id -> main id}. These
+    get folded together downstream; for reference resolution the addendum is not a separate homograph.
+
+    An addendum repeats the head-word of its entry (same base + homograph superscript). If several
+    entries have it, the accent decides (dvā́daśa 'twelve', dvādaśá 'twelfth'), and an entry that says
+    nothing of its word, like 7817a, is passed over. If none has it, it may be a word that one entry
+    prints in bold further on, such as upaviṣṭa- under úpaviśati."""
     mains = defaultdict(list)  # (base, sup) -> [non-addendum ids]
-    adds = []  # (addendum id, key)
+    bold = defaultdict(list)  # (head-word with its accents, sup) -> the same
+    adds = []  # (addendum id, key, words)
+    explained = set()
     for p in param_rows:
-        key = _headword(p.get("Description") or "")
+        desc = p.get("Description") or ""
+        key = _headword(desc)
         if not key:
             continue
         if not key[0]:
             continue
+        words = _bold_words(desc)
         if _is_addendum(p["ID"]):
-            adds.append((p["ID"], key))
+            adds.append((p["ID"], key, words))
         else:
             mains[key].append(p["ID"])
+            for word in words:
+                bold[word].append(p["ID"])
+            if _base(desc[_HEAD.search(desc).end():]):
+                explained.add(p["ID"])
     merges = {}
-    for aid, key in adds:
+    for aid, key, words in adds:
         cands = mains.get(key, [])
+        if len(cands) != 1 and len(words) == 1:
+            (word,) = words
+            cands = [pid for pid in bold.get(word, []) if pid in explained and (not cands or pid in cands)]
         if len(cands) == 1:
             merges[aid] = cands[0]
     return merges

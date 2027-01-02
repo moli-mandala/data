@@ -9,6 +9,7 @@ import make_cldf
 import source_meta
 from pybtex.database import parse_file
 from identity_registry import assert_registered
+from originals import without_letter_table
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / 'data/other/forms/raw_data/sil_korwa_kodaku_2022/whole-recovery'
@@ -29,8 +30,16 @@ def test_exact_eight_asset_installation_and_receipt():
     assert len(receipt['installed_sha256']) == 8
     # The registries that all sources share have grown since; what this source added is still there.
     shared = {'cldf/languages.csv', 'cldf/dialects.csv', 'cldf/sources.bib'}
+    # The additions got a letter table later, cells with two answers became two words, and repeated answers one;
+    # the package keeps the settings that were approved.
+    settings = {f'data/other/forms/{stem}.yaml' for stem in ('20260828-sil-korwa-kodaku', '20260927-behera-whole-additions')}
+    later = ('forms', 'comma_alternates'), ('gloss', 'parallel')
+    for name in settings:
+        reviewed = HERE / 'routing-proposal' / Path(name).name
+        assert sha(reviewed) == receipt['installed_sha256'][name]
+        assert without_letter_table(ROOT / name, *later) == without_letter_table(reviewed)
     assert {name for name, expected in receipt['installed_sha256'].items()
-            if sha(ROOT / name) != expected} <= shared
+            if sha(ROOT / name) != expected} <= shared | settings
     for registry, added in (('languages', 'new-language'), ('dialects', 'all-new-dialects')):
         with (ROOT / f'cldf/{registry}.csv').open() as stream:
             current = {row['ID']: row for row in csv.DictReader(stream)}
@@ -59,13 +68,18 @@ def test_installed_rows_parse_and_keep_source_keys():
         assert len(source_rows) == count
         errors = io.StringIO()
         parsed, _ = make_cldf.parse_file(str(path), errors, name=stem)
-        assert not errors.getvalue() and len(parsed) == count
-        assert [row.entry_key for row in parsed] == [row[10] for row in source_rows]
+        assert not errors.getvalue()
+        first = [row for row in parsed if ':variant:' not in row.entry_key]
+        assert [row.entry_key for row in first] == [row[10] for row in source_rows]
         assert all(row.source.split('[', 1)[0] == KEY for row in parsed)
         rows += parsed
-    assert len({row.entry_key for row in rows}) == 6864
+    assert len({row.entry_key for row in rows}) == len(rows) == 6864 + 22
+    # A village's word is one entry, also where both files give it: 'father' stands in the word list and in a text.
     meta = source_meta.load()
-    assert {make_cldf.source_entry_dedupe_key(row, meta) for row in rows} == {row.entry_key for row in rows}
+    village = 'dialect:kw:sil-korwa-2004-rakkaya:Rakkaya%20Korwa'
+    father = [row for row in rows if (row.form, row.gloss) == ('appaŋg', 'father') and village in row.tags]
+    assert len(father) == 3 and {make_cldf.source_entry_dedupe_key(row, meta) for row in father} == {
+        f'meaning:{KEY} {village}:father'}
 
 
 def test_registered_dialects_and_references():

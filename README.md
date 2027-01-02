@@ -104,7 +104,8 @@ GitHub refuses files above 100 MB. So the repository has its three largest table
 and `data/form-identities.csv`, cut into pieces in folders with the same names. After a clone or a pull, `uv run python
 large_tables.py unpack` joins them to the tables that everything here reads; builds and tests do it by themselves.
 `make all` cuts the new tables at its end. Or do that with `uv run python large_tables.py pack`, and
-`git diff cldf/forms` then shows which words have changed.
+`git diff cldf/forms` then shows which words have changed. Git ignores the joined tables, so after a build that has
+stopped `git checkout` does not bring back those of the commit, but `uv run python large_tables.py restore` does.
 
 GitHub also keeps every version of every file for good, and asks for less than 5 GB in a repository. Of a new version
 of a text Git stores only the lines that differ, but it stores a compressed file whole. So audits that importers write
@@ -140,14 +141,42 @@ entries that no longer exist.
 `data/dedr/form-respellings.csv` is the list of respelled words for DEDR, whose words have no keys of their own. The
 ID of a row that was no word of its own, such as a repeated record or a piece of a meaning, leads on to the word that
 a file in `data/other/form_aliases/` names, by its source key or, in the column `Target_ID`, by its ID.
+`data/other/form-respellings.csv` does the same for surveys that give one word for many villages: its columns
+`Source` and `Answer` name the village and item where the corrected word stands, and its number within the cell. Equal
+words of several villages that did not change are told apart by the item that they cite. When two words become one,
+the links of both lead to it, and a link that both had is kept once.
 
 Some sources print a second stem or an inflected form behind the word: DEDR's Tamil *tin (tiṉp-,
 tiṉṟ-)* 'to eat'. With `forms: stems_in_notes: true` in its settings, such a bracket moves from the
 word to its notes (`second_stems.py`), so that Form is one word that can be compared and aligned.
-Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `identity:
-dedupe_by_meaning: true` folds a word that its source lists several times with one meaning, and
-`notes: munda_archive: true` spells out the coded remarks of the Munda Lexical Archive
-(`munda_archive_notes.py`).
+Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `notes: munda_archive:
+true` spells out the coded remarks of the Munda Lexical Archive (`munda_archive_notes.py`).
+
+Rows of one language that are spelled alike become one word if they have the same etymon number.
+Most survey lists have no numbers, and there one village can answer two questions alike because one
+word has both senses (*kal* 'yesterday', 'tomorrow') or because two words sound alike (*ŋa* 'five',
+'I'). `one_word.py` tells them apart by the English: the groups of meanings that one word often has
+stand in `one_word_senses.txt`, one group a line, and all other answers are words of their own. A
+source can settle the matter in its settings: `identity: dedupe_by_entry_key: true` keeps each of
+its records, `dedupe_by_meaning: true` folds a word that it lists several times with one meaning,
+and `one_word_except:` says that a glossary by English words repeats one word under each of its
+senses, except the homonyms listed there. Word lists say `dedupe_by_meaning: village`: a word that
+one place gives several times with one meaning, as in the stories of a grammar or in a survey that
+prints it with each group of similar words, is one entry with all its references, while the cells of
+a paradigm ("he went", "they went") stay apart.
+
+A survey cell often holds two answers: two words for one thing ("sin / dɑryɑb" 'river') or the two forms of
+a verb that one prompt asks for ("khɑ, khɑjo" under "eat!, he ate"). With `forms: slash_alternates: true` or
+`comma_alternates: true` each answer is a word of its own, and with `gloss: parallel: true` the meanings in the
+prompt go to the answers in their order (also in a list without these settings, whose cells a comma divides
+by default). The first answer keeps the address of the cell, `Original` keeps the
+whole cell for all of them, and a later answer with the same meaning is a variant of the first only if the two
+can be spellings of one word (`alternates.py`), so that a synonym does not get the origin of its neighbour.
+`slash_alternates: whole` is for the principal parts of a verb, which belong together however different they are.
+
+Some surveys bracket the parts of a word that they left out when they compared the villages. With `forms:
+bracketed_parts: affixes` a hyphen joins such an ending or prefix to its word (Kokborok "kha (mɔ)" 'to tie' is
+*kʰa-mɔ*); with `words` a bracket that stands apart holds a word of its own (Koch "piʃa (tiri)" 'daughter').
 
 The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
 takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose
@@ -327,8 +356,10 @@ scholarly Dravidian). `e ɛ o ɔ æ ɨ` keep their quality (no more `ɛ`→`e`, 
 consonant is doubled. Consonants use the Indological letters (`tʃ dʒ ʃ ʒ ʂ ʈ ɖ ɳ ɽ ɭ ɲ ŋ` →
 `c j ś ź ṣ ṭ ḍ ṇ ṛ ḷ ñ ŋ`, `ʱ`/`Ch` → `Cʰ`, IPA `j` → `y` where the source writes the affricate
 as `dʒ`, `w`/`ʋ` → `v`, `ṃ` → `ṁ`, `ṅ` → `ŋ`); the Marathi sources that contrast dental c/j with
-palatal č/ǰ (SDML, Ghatage) write the dental pair as the house `ʦ`/`ʣ`. Symbols with no house
-counterpart (`ɐ ɑ ɤ ɯ ø ʔ ʕ`, breathy `̤`, half-length `ˑ`, tone and stress marks) stay as the
+palatal č/ǰ (SDML, Ghatage) write the dental pair as the house `ʦ`/`ʣ`. `t d n` are the dental
+letters, so the dental sign of `t̪ d̪ n̪` is not written; where a source contrasts these with alveolar
+or retroflex consonants that it writes `t d n`, the profile gives those as `ṯ ḏ ṉ` or `ṭ ḍ ṇ`.
+Symbols with no house counterpart (`ɐ ɑ ɤ ɯ ø ʔ ʕ`, breathy `̤`, half-length `ˑ`, tone and stress marks) stay as the
 profile author chose; DEDR's `è`, Emeneau's Toda `ü` and the Chhattisgarhi/Magahi `ɔ`/`æ`
 (= Hindi au/ai) are explicit exemptions. `Original`/`Phonemic` always keep the source's own
 spelling, and form IDs are fingerprinted on `Original`, so a profile change never re-mints an ID.
@@ -2055,6 +2086,14 @@ are retained. The Census tables contain published gloss inconsistencies and some
 unresolved word-wrap boundaries; affected records are explicitly review-flagged.
 See `source_checklists/20260911-census-nepal-review.md` for scope and validation.
 
+Since 1 January 2027 `raw_data/census_displaced.csv` names 1,109 cells of eight volumes of this group and the next whose
+words stand on the line of another meaning, each with the meaning that it belongs to, read beside the other columns and
+the other words of its own column. The Himachal Pradesh lists of Bhateali, Bilaspuri and Gaddi run one to three lines late
+or early in their second half, and the Paniya words of Tamil Nadu follow the English alphabet where the table does not. The
+questionnaire exists in two versions: Awadhi, Khariboli, Pratapgarhi and Rathodi in Uttar Pradesh and Maliyad in Tamil Nadu
+answer the older one where the table prints the later ("to vomit" under "visit"). And single questions were misheard
+("weep" for "wipe"). These words keep a note of the meaning printed on their line.
+
 ### Additional Census and Nepal surveys (2026-09-11)
 
 `data/other/forms/raw_data/more_surveys.py` ingests the Indo-Aryan/Dravidian comparative
@@ -2074,9 +2113,9 @@ for source coverage, omissions, editorial decisions and validation status.
 `data/other/forms/raw_data/rai_kuegler_1975/import_source.py --install` writes SIL's vocabulary of
 Danuwar from Makwanpur (Kirtipur 1975): 2,805 rows from 1,959 numbered entries. The book gives each
 word twice, in Devanagari and in an English index in Roman letters; the two were compared entry by
-entry, and the 81 differences are in `spellings.csv`. `links.csv` holds the origins, 1,292 inherited
-words, 255 loans and 252 words made of other words of the book. The loans follow the remarks in
-Turner's Nepali dictionary. Eighteen Hindi and Urdu source words that neither Turner nor an older
+entry, and the 81 differences are in `spellings.csv`. `links.csv` holds the origins, 1,369 inherited
+words, 275 loans and 799 words and phrases made of others, each with the version of Claude that
+found it. The loans follow the remarks in Turner's Nepali dictionary. Eighteen Hindi and Urdu source words that neither Turner nor an older
 source of Jambu has are in `data/other/params/20270101-nepal-loan-donors.csv`. The book itself warns
 that many words came through the Nepali words of the questionnaire.
 
@@ -2087,9 +2126,9 @@ Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The 
 headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
 compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
 are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
-from the English index. `links.csv` holds the origins: 1,320 inherited words, 1,549 loans, among them
-601 from Telugu by the words of Gwynn's dictionary, and 4,976 words and phrases made of other words of
-the book. 113 source words, nearly all English, are in
+from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,632 loans, among them
+633 from Telugu by the words of Gwynn's dictionary, and 5,002 words and phrases made of others, each
+with the version of Claude that found it. 120 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
 
 ### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
@@ -2099,8 +2138,17 @@ edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, 
 Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
 Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
 from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
-origins: 2,007 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+origins: 2,013 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
 all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
+
+### Keller's word lists of Ladakh, 1986 (2 January 2027)
+
+`data/other/forms/raw_data/keller_1986/import_source.py --install` writes the handwritten lists at the end of
+Barb Keller's survey report on Ladakh: 1,329 words for 210 English ones in Purik, Balti, Ladakhi (Leh, Nubra
+and Shamskat), Zanskari, Lhasa Tibetan and Amdo Tibetan. Zanskari and Amdo are new to Jambu. The pages were read
+twice and compared with the Balti and Purik lists of the survey of Northern Pakistan, which asks for the same
+words. `cells.csv` holds the lists as written, `notes.csv` the 25 words that stand in a wrong line, and
+`links.csv` 15 loans and 56 words made of others. The Tibetan words themselves have no old forms yet.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
@@ -2366,6 +2414,12 @@ shared CLDF, with stable keys/IDs and 46 correct source-defined variant edges.
 Current source profiles reproduce every compiled display form; source transcription,
 locators and dialect tags survive unchanged. No database was rebuilt. Full-build,
 repository-wide suite and global retrospective audit gates remain unclaimed. See the [integration review](source_checklists/20260914-manual-surveys-review.md).
+
+Since 1 January 2027 the cells with two answers ("eat!, he ate") are two words each, 312 more in Ho and 164 more
+in Bhumij. In the Ho list the hand reading had typed a stroke for the printed letter l, and for the line between the
+two forms of 20 verbs: "dʒom|ida|dʒomʌme" is *jomlida* and *jomame*. The machine reading of the same cells in
+the package (`ocr_scaffold.tsv`) has the l. `data/other/form-corrections.csv` holds the 268 cells, and 25 others in
+which a nasal vowel was misread (*ũr* 'skin'). The survey underlines its dental stops, so its plain t is ṭ.
 
 ## Jukes's Saraiki dictionary and Grierson's *Bihar Peasant Life* (31 December 2026)
 

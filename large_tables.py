@@ -14,11 +14,15 @@ these tables is in the repository as text files of some 4 MB, in a folder of its
 
 ``order.txt`` in each folder has the checksum of the whole table and then the names of its pieces in order.
 
-Everything else reads and writes the plain tables, which Git ignores. ``make all`` cuts them at its end, and
-every build and every run of the tests first joins those that are missing or older than their pieces. After a
-fresh clone or a pull::
+Everything else reads and writes the plain tables, which Git ignores. ``make all`` first joins all of them and at
+its end cuts the new ones. Every run of the tests joins those that are missing or older than their pieces, so it
+keeps the tables of a build that is not finished. After a fresh clone or a pull::
 
     uv run python large_tables.py unpack
+
+After a build that has stopped, this brings back the tables of the commit, which Git cannot do::
+
+    uv run python large_tables.py restore
 """
 
 from __future__ import annotations
@@ -170,11 +174,13 @@ def pack_table(root: Path, name: str) -> bool:
     return changed
 
 
-def unpack_table(root: Path, name: str) -> bool:
+def unpack_table(root: Path, name: str, always: bool = False) -> bool:
     """Write a table, unless it is there and not older than its pieces. Several runs of the tests may do so at the
     same time, and so it is replaced in one step."""
     table, order = root / name, order_of(root / name)
-    if not order.exists() or (table.exists() and table.stat().st_mtime_ns >= order.stat().st_mtime_ns):
+    if not order.exists():
+        return False
+    if not always and table.exists() and table.stat().st_mtime_ns >= order.stat().st_mtime_ns:
         return False
     unfinished = table.with_name(f"{table.name}.{os.getpid()}.unfinished")
     try:
@@ -199,9 +205,14 @@ def unpack(root: Path = ROOT) -> list[str]:
     return [name for name in TABLES if unpack_table(root, name)]
 
 
+def restore(root: Path = ROOT) -> list[str]:
+    """Join all tables, also where an unfinished build has left newer ones."""
+    return [name for name in TABLES if unpack_table(root, name, always=True)]
+
+
 if __name__ == "__main__":
-    actions = {"pack": pack, "unpack": unpack}
+    actions = {"pack": pack, "unpack": unpack, "restore": restore}
     if len(sys.argv) != 2 or sys.argv[1] not in actions:
-        sys.exit("usage: large_tables.py pack|unpack")
+        sys.exit("usage: large_tables.py pack|unpack|restore")
     for name in actions[sys.argv[1]]():
-        print(f"{sys.argv[1]}ed {name}")
+        print(f"{sys.argv[1].removesuffix('e')}ed {name}")

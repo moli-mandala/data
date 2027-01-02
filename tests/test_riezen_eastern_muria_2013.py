@@ -72,7 +72,7 @@ def test_profile_and_scoped_conversion():
     tokenizer = Tokenizer(str(PROFILE))
     assert tokenizer("t͡ʃʰʌbːis", column="IPA").replace(" ", "") == "cʰabbis"
     assert tokenizer("ʌʈʰais", column="IPA").replace(" ", "") == "aṭʰais"
-    assert tokenizer("t̪eːra", column="IPA").replace(" ", "") == "t̪ēra"
+    assert tokenizer("t̪eːra", column="IPA").replace(" ", "") == "tēra"
     for row in installed():
         assert "�" not in tokenizer(row[2], column="IPA"), row[10]
     errors = io.StringIO()

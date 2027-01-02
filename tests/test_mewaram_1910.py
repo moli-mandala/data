@@ -18,6 +18,7 @@ import pytest
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
 from compiled import as_built, curated_links
+from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -785,7 +786,8 @@ def test_every_row_survives_the_build(compiled):
     assert set(idents) == set(BY_KEY) and set(idents.values()) == set(nodes)
     for key, line in BY_KEY.items():
         node = nodes[idents[key]]
-        assert all(node[name] == line[name] for name in ("Language_ID", "Gloss", "Native", "Source")), key
+        assert all(node[name] == line[name] for name in ("Language_ID", "Native", "Source")), key
+        assert public_gloss(node["Gloss"], KEY) == public_gloss(line["Gloss"], KEY), key
         assert "marked borrowing" not in node["Tags"] and set(line["Tags"].split()) <= set(node["Tags"].split()), key
 
 

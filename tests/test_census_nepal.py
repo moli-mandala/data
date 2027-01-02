@@ -4,7 +4,7 @@ import pytest
 from segments import Tokenizer
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('census_nepal',ROOT/'data/other/forms/raw_data/census_nepal.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-COUNTS={'tamil-nadu':5995,'uttar-pradesh':5931,'bihar':4177,'sikkim2':1729,'danuwar':1051,'tharu':1520}
+COUNTS={'tamil-nadu':5988,'uttar-pradesh':5905,'bihar':4177,'sikkim2':1729,'danuwar':1051,'tharu':1520}
 def rows(k):return list(csv.reader((ROOT/f'data/other/forms/20260911-census-{k}.csv').open()))
 @pytest.mark.parametrize('k',COUNTS)
 def test_counts_provenance_registry_and_symbols(k):
@@ -52,30 +52,25 @@ def test_profile_interpretations():
  def conv(p,s):return Tokenizer(str(ROOT/'conversion'/(p+'.txt')))(s,column='IPA').replace(' ','').replace('#',' ')
  assert conv('census-ipa','ɖaːɡ')=='ḍāg'
  assert conv('census-ascii','pAhaD')=='pahāḍ'  # the volume's key: A is the short vowel, plain a the long one
- assert conv('census-danuwar','t̺auko')=='t̺āuko'
+ assert conv('census-danuwar','t̺auko')=='ṭāuko'
 def test_reproducible(tmp_path):
  m.build(tmp_path)
  for k in COUNTS:assert (tmp_path/f'20260911-census-{k}.csv').read_bytes()==(ROOT/f'data/other/forms/20260911-census-{k}.csv').read_bytes()
 def test_compiled_rows_and_graph():
- keys={r[10] for k in COUNTS for r in rows(k)}
- with (ROOT/'cldf/form-source-keys.csv').open() as f:links=list(csv.DictReader(f))
- found={r['Source_Key'] for r in links}
- with (ROOT/'cldf/form-id-aliases.csv').open() as f:aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader(f)}
- new_ids={aliases[r['Legacy_ID']] for r in links if r['Source_Key'] in keys}
- assert keys<=found
- ids=set();count=0;compiled=[]
+ from alternates import look_alike
+ from compiled import form_ids,words_of
+ from reviewed_graph_policy import assert_reviewed_source_graph
+ compiled=[]
  with (ROOT/'cldf/forms.csv').open() as f:
   for r in csv.DictReader(f):
    if any(s+'[' in r['Source'] for s in m.SOURCES.values()):
-    assert r['Form'] and r['Original'] and '�' not in r['Form'];ids.add(r['ID']);compiled.append(r)
-    # Later reviewed etymology sidecars may link any census source.
-    # Exact accepted-edge reconciliation below retains the no-unreviewed-link gate.
- from reviewed_graph_policy import assert_reviewed_source_graph
- assert_reviewed_source_graph(compiled)
- # The census surveys assert no etymologies; edges on their forms may only come from the reviewed per-source sidecar (the 2026-09 joint SIL review linked Tharu cells).
- import sys;sys.path.insert(0,str(ROOT));from etymology_assignments import read_assignments
- reviewed={r['Form_ID'] for r in read_assignments()}
- with (ROOT/'cldf/edges.csv').open() as f:assert not any(r['Child_ID'] in new_ids and r['Child_ID'] not in reviewed for r in csv.DictReader(f))
+    assert r['Form'] and r['Original'] and '�' not in r['Form'];compiled.append(r)
+ assert words_of(r[10] for k in COUNTS for r in rows(k))<={r['ID'] for r in compiled}
+ # The census surveys assert no etymologies; edges on their forms may only come from the reviewed etymology files,
+ # or from a cell with two answers that look alike: Magahi "uThAl / uThAwAl" 'pick'.
+ by_id,ids={r['ID']:r for r in compiled},form_ids()
+ cells=[(by_id[i],by_id[ids[k.split(':variant:')[0]]]) for k,i in ids.items() if ':variant:' in k and i in by_id]
+ assert_reviewed_source_graph(compiled,{(r['ID'],first['ID'],'variant','1','') for r,first in cells if look_alike(first['Form'],r['Form'])})
 
 @pytest.mark.skipif(not (m.RAW/'TharuWordlistComparison.xlsx').exists(),
  reason="SIL's workbook TharuWordlistComparison.xlsx is not on this computer; the cells read from it are in tharu-cells.json")

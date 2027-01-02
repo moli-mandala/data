@@ -611,6 +611,6 @@ def test_every_link_survives_the_build(compiled):
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
             or sidecar.get(FORM_IDS[name], set()))
-        expected, extra = as_built(idents[name], expected), later.get(FORM_IDS[name])
-        found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}
-        assert found == expected or extra and found in (extra, expected | extra), name        # a later link comes in with the next build
+        found, extra = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}, later.get(FORM_IDS[name], set())
+        # a later link comes in with the next build
+        assert found in [as_built(idents[name], links) for links in (expected, extra or expected, expected | extra)], name

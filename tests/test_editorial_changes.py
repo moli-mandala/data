@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from edges_build import EDGES_HEADER
-from editorial_changes import ADD_DELIM, FIELDS, TABLE, apply_to_build, is_entry, old_numbers, read_changes
+from editorial_changes import ADD_DELIM, FIELDS, TABLE, apply_to_build, is_entry, join_sources, old_numbers, read_changes
 
 ROOT = Path(__file__).resolve().parents[1]
 COLUMNS = ["ID", "Language_ID", "Form", "Gloss", "Native", "Phonemic", "Description", "Tags", "Source", "Etymology",
@@ -125,6 +125,11 @@ def test_the_words_of_an_entry_go_to_the_page_that_has_the_texts_of_both(join):
     assert [(t["Form_ID"], t["Content"], t["Source"]) for t in read(cldf / "entry-texts.csv")] == [
         ("8633", "of pratōlī", "x"), ("8633", "of *pradura", "x"), ("8633", "They are one.", "me")]
     assert [(c["ID"], c["Entry_ID"]) for c in read(cldf / "comparisons.csv")] == [("c2", "8633")]
+
+
+def test_the_author_of_a_reconstruction_stays_the_last_of_the_sources():
+    assert join_sources("dedr[entry 1148];merriam[DEDR 1148];starostin", "dedr[entry 1144];dedr") == (
+        "dedr[entry 1148];dedr[entry 1144];merriam[DEDR 1148];starostin")
 
 
 def test_a_compound_with_parts_of_its_own_does_not_go_along_with_its_entry(join):

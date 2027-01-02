@@ -10,10 +10,10 @@ import unicodedata as ud
 from pathlib import Path
 
 import pytest
-import yaml
 from pybtex.database import parse_file
 
 import make_cldf
+import originals
 import source_meta
 from tags import GRAMMATICAL_TAGS
 
@@ -23,6 +23,12 @@ SOURCE = DATA / "data/other/forms/raw_data/nair_kani_2013"
 REVIEW = SOURCE / "whole-recovery"
 STEM = "20260927-nair-kani"
 CSV = DATA / f"data/other/forms/{STEM}.csv"
+
+
+@pytest.fixture(autouse=True)
+def as_approved(monkeypatch):
+    """The words as the book prints them; tests/test_nair_letters.py checks the letters that they have now."""
+    originals.nair_as_reviewed(monkeypatch, "kani")
 
 
 def sha(path):
@@ -145,8 +151,7 @@ def test_installed_counts_literals_and_dispositions():
 
 def test_installed_registry_reference_and_policy():
     meta = source_meta.SourceMeta(source_meta.yaml_files())
-    settings = yaml.safe_load((CSV.with_suffix(".yaml")).read_text())
-    assert settings["defaults"]["transcription"] == {"convert": False, "preserve_hyphens": True}
+    assert meta.transcription_rule("nair2013kani", CSV, "Kanikkaran") == {"convert": False, "preserve_hyphens": True}
     assert meta.flag("nair2013kani", "identity", "dedupe_by_entry_key") is True
     assert meta.flag("nair2013kani", "forms", "split_alternates") is False
     assert meta.flag("nair2013kani", "reference", "ocr") is False

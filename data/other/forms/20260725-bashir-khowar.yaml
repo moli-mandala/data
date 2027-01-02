@@ -4,6 +4,10 @@ defaults:
   - profile: khowar
     language_prefixes:
     - Kho
+  # the words of other languages that Bashir names as the origin of a loan
+  - profile: khowar-donors
+    languages: [Bur, H, Pers, Wkh]
+    preserve_hyphens: true
   - convert: false
 sources:
   bashir2023:

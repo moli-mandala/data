@@ -515,7 +515,8 @@ def compiled():
 # The next build brings them in.
 AWAITING_REBUILD = {f"turner1931:{key}" for key in (
     "p52:e4", "p52:e5",
-    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21")}
+    "p70:e3", "p244:e3", "p49:e33", "p129:e26", "p309:e30", "p329:e18", "p536:e30", "p256:e24", "p289:e42", "p362:e21",
+    "p459:e12", "p459:e13", "p459:e17")}        # their addendum 14327 is joined with its article 2245
 
 
 def test_every_row_survives_the_build(compiled):
@@ -548,8 +549,8 @@ def test_every_link_survives_the_build(compiled):
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
             or sidecar.get(FORM_IDS[key], set()))
-        expected = as_built(idents[key], expected)
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])}
-        if found not in (expected, expected | later.get(FORM_IDS[key], set())):         # the next build brings later links in
+        more = expected | later.get(FORM_IDS[key], set())                             # the next build brings later links in
+        if found not in (as_built(idents[key], expected), as_built(idents[key], more)):
             changed.add(key)
     assert changed <= AWAITING_REBUILD

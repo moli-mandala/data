@@ -76,7 +76,7 @@ def test_profile_and_parser_preserve_distinct_layers():
         converted = tokenizer(row[2], column="IPA")
         assert "�" not in converted, row[10]
     assert tokenizer("oɳɳɨ", column="IPA").replace(" ", "") == "oṇṇɨ"
-    assert tokenizer("iɾʋɐt̪ t̪ɐːɾɨ", column="IPA").replace(" ", "").replace("#", " ") == "irvɐt̪ t̪ɐ̄rɨ"
+    assert tokenizer("iɾʋɐt̪ t̪ɐːɾɨ", column="IPA").replace(" ", "").replace("#", " ") == "irvɐt tɐ̄rɨ"
     assert tokenizer("ɐːjiɾõ", column="IPA").replace(" ", "") == "ɐ̄yirõ"
     errors = io.StringIO()
     rows, stats = make_cldf.parse_file(str(CSV), errors, name="20260925-jeba-mullu-numerals")

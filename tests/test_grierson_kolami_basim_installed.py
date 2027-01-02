@@ -57,9 +57,9 @@ def test_actual_canonical_parser_preserves_all_source_fields_and_initial_identit
         meta=source_meta.load();source='grierson1906kolamibasim'
         assert meta.flag(source,'forms','split_alternates',True) is False
         assert meta.flag(source,'gloss','grammar_tags',True) is False
-        assert meta.file_flag(CANONICAL.name,'identity','dedupe_by_entry_key',False) is True
+        assert meta.file_flag(CANONICAL.name,'identity','dedupe_by_meaning',False) == 'village'
         errors=io.StringIO();parsed,stats=make_cldf.parse_file(str(CANONICAL),errors,name=CANONICAL.stem)
         assert not errors.getvalue() and len(parsed)==stats['converted']==827
         assert [[getattr(row,f) for f in fields] for row in parsed]==rows(CANONICAL)
-        assert len({make_cldf.source_entry_dedupe_key(row,meta) for row in parsed})==827
+        assert len({row.entry_key for row in parsed})==827
     finally:os.chdir(old_cwd)

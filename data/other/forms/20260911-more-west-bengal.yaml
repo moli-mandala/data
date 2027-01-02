@@ -10,4 +10,6 @@ sources:
     transcription:
     - profile: more-ascii
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
+    forms:
+      bracketed_parts: words     # kOr(a) "to do": the bracket holds the ending of the Bengali verbal noun

@@ -4,6 +4,8 @@ from collections import Counter
 
 from segments.tokenizer import Tokenizer
 
+from compiled import by_entry_key
+
 
 SOURCE_FILE = "data/other/forms/20260813-magar-2024.csv"
 
@@ -66,11 +68,7 @@ def test_magar_2024_ipa_profile():
 
 
 def test_magar_2024_compiled_rows_keep_source_entries():
-    with open("cldf/form-source-keys.csv", encoding="utf-8", newline="") as stream:
-        rows = [
-            row
-            for row in csv.DictReader(stream)
-            if row["Source_Key"].startswith("magar-2024:")
-        ]
-    assert len(rows) == 1769
-    assert len({row["Source_Key"] for row in rows}) == 1769
+    with open(SOURCE_FILE, encoding="utf-8", newline="") as stream:
+        keys = {row[10] for row in csv.reader(stream)}
+    # a village that gives one word twice has one entry for it
+    assert len(by_entry_key(keys)) == len(keys) == 1769
