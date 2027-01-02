@@ -57,7 +57,8 @@ by `make all`. The stages, for when you need to run one by hand:
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
    rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
-   per lexical source, plus `data/<dictionary>/etymologies.csv` for dictionary-entry children).
+   per lexical source, `data/<dictionary>/etymologies.csv` for dictionary-entry children, and
+   `data/cognate-sets/<batch>-words.csv` for the words of Jambu's own sets).
    Rows in the `_pending.csv` inbox are filed under the source that owns their child on every
    build. `cldf/etymology-files.csv` records the sidecars as this build read them: a link that one of them
    has gained since may be missing in the tables until the next rebuild, and the tests allow for it
@@ -177,9 +178,16 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   `munda.csv` also holds the forms of three pairs of languages (`PSG`, `PGR`, `PKJ`), for words that only
   these two share. Burling's Proto-Bodo-Garo forms are a published source (`raw_data/stedt_proto_forms/`);
   its entries have the IDs of `bodo-garo.csv`, where a row stands only if Jambu's own form differs or is new.
+  VanBik's Proto-Kuki-Chin (`raw_data/vanbik_2009/`) is a published source too, with the entries `pkc-1` to `pkc-1355`.
 - Source-attributed article comparisons that do not assert an accepted ancestry relation live in
   `cldf/comparisons.csv`, never `edges.csv` or ordinary reflex rows. Their direction and confidence
   describe the printed claim and may remain explicitly undetermined/low.
+- Words that no entry of CDIAL or the DEDR covers get a set of Jambu's own, `j1`, `j2` …, in `data/cognate-sets/`.
+  Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
+  An Indo-Aryan set gets an ancestor, Old or Middle Indo-Aryan, that the sound laws allow. Only where none fits,
+  one of the words heads the set, tagged `not-reconstructed`.
+- What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
+  published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
 - `unify_cldf.py` still synthesizes the legacy columns internally; `edges_build.py` is the
   serialization boundary (classification rules + invariants live there, cross-checked by
   `tests/test_edges.py` via `unify_cldf.py --legacy-cols`). Read edges with `edges_util.py`
@@ -191,6 +199,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   and audit placement with `uv run python etymology_assignments.py check`. `Status=rejected` deletes a
   generated hypothesis edge; `Status=uncertain` accepts a rank-1 link that its source hedges
   ("prob. < IA") and tags the child `uncertain`.
+- `Source` in `edges.csv` says who made a link. A link in a source CSV takes it from `Link_Source`, the optional 16th
+  column of the row, a sidecar link from its own `Source`. A sidecar row that repeats a link of the CSV only fills an
+  empty one. Empty says nothing about who made the link. In new files, give a `Link_Source` to every link that the
+  source itself does not state (`data/other/forms/README.md`).
 - `make_cldf.py` merge-joins are **order-deterministic** (dict.fromkeys) — set-based joins
   once re-minted ~650 durable f_ ids per rebuild; `reconcile_form_ids.py` repaired the
   historic drift once and is a no-op on current builds.

@@ -6,7 +6,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 
 | file | what |
 |---|---|
-| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Punjabi, Lahnda, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese and Odia: the laws in their order, then the recurring exceptions |
+| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Bihari, Punjabi, Lahnda, Saraiki, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese, Odia, Sinhala and Dhivehi, and to the Hindi, Awadhi, Braj, Punjabi, Marathi and Bengali of older texts: the laws in their order, then the recurring exceptions |
 | `indo-iranian.laws` | Proto-Indo-Iranian to Old Indo-Aryan and to Proto-Iranian. A noun is compared in the nominative, and a root in the form that the books have chosen |
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
@@ -89,7 +89,7 @@ the page goes, and then the page of the scan on which each paragraph begins: `19
 book, and only the first number of a range. An address without `{}`, such as a DOI, has no pages after it and leads to the
 whole work. The page of laws makes these numbers links; one that is not listed is shown as plain text. The title itself
 opens at § 1 if its page is given, otherwise at page 1. On archive.org the page is what stands after `/page/` in the
-address of the reader. The references so far were looked up by Claude.
+address of the reader. The references so far were looked up by Claude Opus 5.6.
 
 ## Roots of Dravidian words
 
@@ -134,7 +134,7 @@ page looks for the smallest account by itself: one or two laws that it breaks, o
 | `Law` | the laws that it does not follow, separated by `;` (may be empty) |
 | `Kind` | `loan`, `analogy`, `affix` (another stem or suffix), `dialect`, `sporadic` (irregular change), `older` (an old variant), `expressive` (it imitates a sound or a movement), `etymology` (another word or stem), `spelling` or `data` (an error) |
 | `Note` | the reason in a few words |
-| `By`, `Date` | who gave it, and when. `Claude`, or the key of a version of it in `cldf/sources.bib`, `claude-opus-5-6`, marks a suggestion that nobody has judged yet |
+| `By`, `Date` | who gave it, and when. The key of a version of Claude in `cldf/sources.bib`, such as `claude-opus-5-6`, marks a suggestion that nobody has judged yet |
 
 A word that turns out to be a loan is better marked as one in the dictionary itself: loans are not tested.
 

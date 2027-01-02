@@ -64,10 +64,19 @@ No new language or dialect.
 
 ## Build and tests
 
-- **Tests.** `tests/test_steingass_1892.py` has 23 tests, which all pass before a rebuild.
+- **Full build.** `make all` ran in a separate clone on main at 72fd4998, with and without this dictionary, and the two
+  results were compared row by row. All 91,844 rows arrive with every link: 133 borrowed, 9,432 variants, 7,320 formed
+  from one word and 34,430 to the parts of compounds. No older word, meaning or link is changed, added or lost, and
+  `errors.txt` is empty.
+- **Concepts.** An ambiguous English meaning is settled by similar words of all sources, so 15 older words get another
+  concept or none. For the better: Persian *ālūdan* 'to stain' is no longer SPOT, and Hindi *śukoh* 'dignity, train' no
+  longer TRAIN. For the worse: Brahui *rāstīko* 'right' is CORRECT now, and two Parji words for 'bark' are BARKING.
+- **Size.** The tables grow by 3.8% in rows. The large files in Git LFS grow by 11.7 MB for each rebuild, from 331 to
+  342 MB, and the largest plain table, `cldf/edges.csv`, from 77.9 to 80.3 MB.
+- **Tests.** `tests/test_steingass_1892.py` has 23 tests, which pass before and after a rebuild. On the trial build the
+  repository's whole suite passes: 7,180 passed, 30 skipped.
 - `source_meta.py` and `profile_policy.py check` report no error. The importer, run a second time, writes the same
   files; a test repeats this.
-- **Full build.** Still to be done.
 
 ## Not done here
 

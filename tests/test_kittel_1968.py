@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 import _package_modules
+from compiled import own_set_links
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 from unify_cldf import section_entry
 
@@ -724,7 +725,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        forms = {line["ID"]: line for line in csv.DictReader(handle) if "kittel1968[" in line["Source"]}
+        forms = {line["ID"]: line for line in csv.DictReader(handle) if "kittel1968[" in line["Source"] and line["Status"] != "entry"}
     if not forms:
         pytest.skip("cldf/ was built before this source was added")
     lenders = {row["Borrowed_From_Key"] for row in ROWS} - {""}
@@ -773,4 +774,4 @@ def test_every_link_survives_the_build(compiled):
         else:
             parents = [parent.removeprefix("kittel1968:") for parent in row["Derivation_Parent_Keys"].split("|") if parent]
             expected = {("derived" if len(parents) == 1 else "component", forms[parent]["ID"]) for parent in parents}
-        assert links.get(name, set()) == expected, name
+        assert links.get(name, set()) == expected | own_set_links(forms[name]["ID"]), name

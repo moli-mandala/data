@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Jambu's own cognate sets: words that belong together and that no entry of Turner's dictionary or of the DEDR covers.
+
+``data/cognate-sets/README.md`` has the rules, and explains the two files of each batch: ``<batch>.csv`` has one row for
+each set, ``<batch>-words.csv`` the links of its words.  The build reads both as they are:
+
+* ``unify_cldf.py`` makes an entry of each set, under its number (``entries``);
+* ``make_cldf.py`` puts the reason for the set on the page of the entry (``texts``);
+* ``etymology_assignments.py`` reads the links together with those in the other sidecars (``word_files``);
+* ``assign_form_ids.py`` leads the number of a merged set to the entry that its words went to (``merged``).
+
+The links may also lead to the older sets outside Turner and the DEDR, which have an address (``f_…``) and no number.
+
+    uv run python cognate_sets.py      # are the files sound?
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+FOLDER = ROOT / "data/cognate-sets"
+WORDS = "-words.csv"
+FIELDS = ["ID", "Language_ID", "Word", "Word_Language", "Form", "Stage", "Decision", "Gloss", "Source", "Reason",
+          "Merged_Into"]
+NUMBER = re.compile(r"j[1-9]\d*")
+STAR = re.compile(r"(?<!\\)\*")
+DECISIONS = {"", "accepted", "rejected"}
+LANGUAGES = {"Indo-Aryan", "PDr"}
+STAGES = {"OIA": "Old Indo-Aryan", "MIA": "Middle Indo-Aryan"}
+# Languages whose words can be the ancestor of a set as they are: the name and the stage.
+OLD_LANGUAGES = {"Sk": ("Sanskrit", "OIA"), "Pa": ("Pali", "MIA"), "Pk": ("Prakrit", "MIA")}
+SANSKRIT = "Sk"
+# The letters of an Indo-Aryan ancestor, as in the headwords from Turner: ŋ, ḣ and r̩ are Jambu's ṅ, ḥ and r̥.
+ANCESTOR = re.compile("[*]?(?:[aāiīuūēōïüáíúḗṓ]\u0301?|[rŕ]̩̄?|l̩|[kgcjṭḍtdpb]ʰ?|[ŋñṇnmyrlḷvśṣshḣṁ])+")
+# Tags of the headword. The app and the sound laws take every other head for an old form.
+RECONSTRUCTION = "jambu-reconstruction"
+CITED_WORD = "not-reconstructed"
+
+
+def read(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def word_files() -> list[Path]:
+    return sorted(FOLDER.glob(f"*{WORDS}"))
+
+
+def sets() -> list[dict]:
+    """All sets by their numbers, also those whose words went to another entry."""
+    rows = [row for path in sorted(FOLDER.glob("*.csv")) if not path.name.endswith(WORDS) for row in read(path)]
+    return sorted(rows, key=lambda row: int(row["ID"][1:]))
+
+
+def merged() -> dict[str, str]:
+    """The entry that the words of a set went to, by the number of the set."""
+    return {row["ID"]: row["Merged_Into"] for row in sets() if row["Merged_Into"]}
+
+
+def live() -> list[dict]:
+    return [row for row in sets() if not row["Merged_Into"]]
+
+
+def has_ancestor(row: dict) -> bool:
+    return bool(row["Form"]) and row["Decision"] != "rejected"
+
+
+def head(row: dict) -> tuple[str, str]:
+    """The headword of a set, and the tag that says what kind of word it is."""
+    if has_ancestor(row):
+        return row["Form"], RECONSTRUCTION if row["Form"].startswith("*") else ""
+    return row["Word"], CITED_WORD
+
+
+def entries() -> list[dict]:
+    """The sets as rows of cldf/parameters.csv."""
+    return [{"ID": row["ID"], "Name": head(row)[0], "Language_ID": row["Language_ID"],
+             "Description": row["Gloss"], "Source": row["Source"], "Tags": head(row)[1]} for row in live()]
+
+
+def texts() -> list[list]:
+    """What the page of each set says about it, as rows of cldf/entry-texts.csv."""
+    return [[row["ID"], 0, "etymology", "markdown", reason(row), row["Source"]] for row in live()]
+
+
+def reason(row: dict) -> str:
+    """The reason for the set, which begins with the stage of its ancestor."""
+    if not has_ancestor(row) or not row["Stage"]:
+        return row["Reason"]
+    if row["Form"].startswith("*"):
+        return f"Reconstructed for {STAGES[row['Stage']]} with Jambu's sound laws. {row['Reason']}"
+    return f"Attested in {OLD_LANGUAGES[row['Word_Language']][0]}. {row['Reason']}"
+
+
+# ------------------------------------------------------------------------------------- the check
+
+
+def table(name: str, ids: set[str]) -> list[dict]:
+    """The rows of a table of cldf/ that begin with one of these. The tables are too long to take every row apart."""
+    with (ROOT / "cldf" / name).open(encoding="utf-8", newline="") as handle:
+        fields = next(csv.reader(handle))
+        return [dict(zip(fields, next(csv.reader([line])))) for line in handle if line.partition(",")[0] in ids]
+
+
+def spellings(words: set[str]) -> dict[str, list[dict]]:
+    """The spelling variants of these words. They hang on their word, and not on the set."""
+    with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:
+        links = (line.split(",", 3)[:3] for line in handle)
+        word_of = {child: word for child, word, kind in links if kind == "variant" and word in words}
+    found = defaultdict(list)
+    for variant in table("forms.csv", set(word_of)):
+        found[word_of[variant["ID"]]].append(variant)
+    return found
+
+
+def leads(row: dict, words: list[dict]) -> bool:
+    """Is the word that the row of a set names among these?"""
+    return any((word["Language_ID"], word["Form"]) == (row["Word_Language"], row["Word"]) for word in words)
+
+
+def plain(text: str) -> str:
+    """Without accents and other marks. A source may correct those, and a note still names its word."""
+    return "".join(letter for letter in unicodedata.normalize("NFD", text) if not unicodedata.combining(letter))
+
+
+def replaced() -> list[str]:
+    """Words whose link to something else ends with the next build. Often that is their base word, and should stay."""
+    from etymology_assignments import ACCEPTED, read_assignments
+
+    sets_of = {link["Form_ID"]: link["Etymon_ID"] for link in read_assignments(word_files())
+               if link["Rank"] == "1" and link["Status"] in ACCEPTED}
+    return [f"{edge['Child_ID']} leaves {edge['Parent_ID']} ({edge['Kind']}) for {sets_of[edge['Child_ID']]}"
+            for edge in table("edges.csv", set(sets_of))
+            if edge["Rank"] == "1" and edge["Parent_ID"] != sets_of[edge["Child_ID"]]]
+
+
+def problems() -> list[str]:
+    """Everything that is wrong with the files. The build would stop at some of it and pass over the rest."""
+    from etymology_assignments import ACCEPTED, FIELDS as LINK_FIELDS, read_assignments
+
+    found = []
+    for path in sorted(FOLDER.glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as handle:
+            columns = next(csv.reader(handle), [])
+        is_words = path.name.endswith(WORDS)
+        if columns != (LINK_FIELDS if is_words else FIELDS):
+            return [f"{path.name}: the columns are {columns}"]
+        other = path.with_name(path.name.removesuffix(WORDS) + ".csv" if is_words else path.stem + WORDS)
+        if not other.exists():
+            found.append(f"{path.name}: {other.name} is missing")
+
+    bib = set(re.findall(r"^@\w+\{([^,]+),", (ROOT / "cldf/sources.bib").read_text(encoding="utf-8"), re.M))
+
+    def unknown(source: str) -> list[str]:
+        return [part for part in source.split(";") if part.partition("[")[0] not in bib]
+
+    rows = sets()
+    numbers = Counter(row["ID"] for row in rows)
+    found += [f"{number}: given {count} times" for number, count in numbers.items() if count > 1]
+    for row in rows:
+        starred = row["Form"].startswith("*")
+        attested = OLD_LANGUAGES.get(row["Word_Language"], ("", ""))[1]
+        indo_aryan = row["Language_ID"] == "Indo-Aryan"
+        checks = {
+            "no number like j12": not NUMBER.fullmatch(row["ID"]),
+            "Language_ID is neither Indo-Aryan nor PDr": row["Language_ID"] not in LANGUAGES,
+            "Word, Word_Language, Gloss, Source or Reason is empty":
+                not all(row[column] for column in ("Word", "Word_Language", "Gloss", "Source", "Reason")),
+            "Form without a star is no attested word, as Word and Word_Language name it":
+                bool(row["Form"]) and not starred and not (row["Form"] == row["Word"] and row["Stage"] == attested),
+            "Stage is OIA or MIA exactly where an Indo-Aryan set has a Form":
+                row["Stage"] not in (STAGES if row["Form"] and indo_aryan else {""}),
+            f"letters that Jambu does not use: {row['Form']}": indo_aryan and bool(row["Form"])
+                and not ANCESTOR.fullmatch(unicodedata.normalize("NFC", row["Form"])),
+            f"no such decision: {row['Decision']}": row["Decision"] not in DECISIONS,
+            "a decision without a Form": bool(row["Decision"]) and not row["Form"],
+            f"not in cldf/sources.bib: {unknown(row['Source'])}": bool(unknown(row["Source"])),
+            "a star * of the markdown in Reason has no partner": bool(len(STAR.findall(row["Reason"])) % 2),
+            "merged into a set that is merged itself": row["Merged_Into"] in merged(),
+        }
+        found += [f"{row['ID']}: {text}" for text, wrong in checks.items() if wrong]
+
+    links = read_assignments(word_files())
+    targets = {row["Merged_Into"] or row["ID"] for row in rows}
+    older = {link["Etymon_ID"] for link in links if link["Etymon_ID"].startswith("f_")}
+    words = {row["ID"]: row for row in table("forms.csv", {link["Form_ID"] for link in links} | older)}
+    targets |= {address for address in older if words.get(address, {}).get("Status") == "entry"}
+    members = defaultdict(list)
+    for link in links:
+        word = words.get(link["Form_ID"])
+        name = f"{link['Etymon_ID']}: {link['Form_ID']}"
+        if link["Etymon_ID"] not in targets:
+            found.append(f"{name} names no set")
+        if not word:
+            found.append(f"{name} is no word of the tables")
+            continue
+        label = f"{word['Language_ID']} {word['Original'] or word['Form']}"
+        if not plain(link["Notes"] + " ").startswith(plain(label) + " "):
+            found.append(f"{name} is {label}, and the note says {link['Notes']!r}")
+        if unknown(link["Source"]) or not link["Source"]:
+            found.append(f"{name}: not in cldf/sources.bib: {link['Source']!r}")
+        if link["Rank"] == "1" and link["Status"] in ACCEPTED:
+            members[link["Etymon_ID"]].append(word)
+
+    here = {link["Form_ID"] for link in links}
+    origins = Counter(link["Form_ID"] for link in read_assignments()
+                      if link["Form_ID"] in here and link["Rank"] == "1" and link["Status"] in ACCEPTED
+                      and link["Kind"] != "component")
+    found += [f"{word}: {count} links of rank 1, and only the last one would count"
+              for word, count in origins.items() if count > 1]
+
+    for row in live():
+        languages = {word["Language_ID"] for word in members[row["ID"]]}
+        if len(languages) < 2:
+            found.append(f"{row['ID']}: words of {len(languages)} language(s)")
+    strangers = [row for row in live() if row["Word_Language"] != SANSKRIT and not leads(row, members[row["ID"]])]
+    variants = spellings({word["ID"] for row in strangers for word in members[row["ID"]]}) if strangers else {}
+    found += [f"{row['ID']}: {row['Word_Language']} {row['Word']} is none of the words of the set" for row in strangers
+              if not any(leads(row, variants.get(word["ID"], [])) for word in members[row["ID"]])]
+    return found
+
+
+def main() -> int:
+    found = problems()
+    print("\n".join(found) or f"{len(live())} sets, {sum(len(read(path)) for path in word_files())} words, all sound")
+    for line in replaced():
+        print(f"to look at: {line}")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

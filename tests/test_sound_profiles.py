@@ -33,9 +33,12 @@ EXCLUDED_FILES = {
 
 CHECKED_PROFILE_FILES = {
     "orissa-munda": ["20261231-orissa-munda.csv"],
-    "odia-tribal": [("20261231-odia-tribal.csv", {"AdivasiOriya", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"})],
-    "odia-tribal-sounds": [("20261231-odia-tribal.csv", {
-        "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})],
+    "odia-tribal": [("20261231-odia-tribal.csv", {"AdivasiOriya", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"}),
+                    ("20270101-odia-tribal-courses.csv", {"Bhatri", "Bhunjia", "Gondi", "NDu", "Or", "Sadri"})],
+    "odia-tribal-sounds": [(name, {
+        "Koya", "Kui", "Kurux", "Kuwi", "gt", "gu", "ho", "ju", "kh", "mu", "re", "so"})
+        for name in ("20261231-odia-tribal.csv", "20270101-odia-tribal-courses.csv")],
+    "olchiki-santali": [("20270101-odia-tribal-courses.csv", {"sa"})],
     "osada-turi": ["20261231-osada-turi.csv"],
     "mohan-nihali": ["20261231-mohan-nihali.csv"],
     "desilva-vedda": ["20261231-desilva-vedda.csv"],
@@ -51,6 +54,9 @@ CHECKED_PROFILE_FILES = {
     "minegishi-santali": ["20261231-minegishi-santali.csv"],
     "campbell-santali": ["20261231-campbell-santali.csv"],
     "bhaduri-mundari": ["20261231-bhaduri-mundari.csv"],
+    "burrows-ho": ["20261231-burrows-ho.csv"],
+    "ramamurti-sora": ["20270101-ramamurti-sora.csv"],
+    "tickell-ho": ["20270101-tickell-ho.csv"],
     "mla-sora": ["20261231-donegan-stampe-sora.csv"],
     "mla-gutob": ["20261231-donegan-stampe-gutob.csv"],
     "mla-korku": ["20261231-donegan-stampe-korku.csv"],
@@ -170,6 +176,12 @@ CHECKED_PROFILE_FILES = {
 }
 # The second part of Sheth's dictionary: its compounds, verb forms and articles of many senses.
 CHECKED_PROFILE_FILES["sheth-ddsa"] += ["20261231-sheth-complex.csv", "20261231-sheth-complex-sanskrit.csv"]
+# VanBik 2009 keeps the spelling of each language, so one file goes through nine profiles.
+CHECKED_PROFILE_FILES.update({profile: [("20270101-vanbik-kuki-chin.csv", languages)] for profile, languages in {
+    "vanbik-lai": {"HakhaChin", "FalamChin", "ThadoChin"}, "vanbik-mizo": {"Mizo", "PaiteChin"},
+    "vanbik-tedim": {"TedimChin"}, "vanbik-mara": {"MaraChin"}, "vanbik-sizang": {"SizangChin"},
+    "vanbik-mindat-cho": {"MindatCho"}, "vanbik-asho": {"AshoChin"}, "vanbik-khumi": {"KhumiChin"},
+    "vanbik-ipa": {"DaaiChin", "KaangChin", "MatuChin", "Pangkhua"}}.items()})
 
 
 def convert(profile: str, value: str) -> str:
@@ -537,6 +549,10 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("odia-tribal", "kʰaṇ-kʰaṇ", "kʰaṇ-kʰaṇ"),
         ("odia-tribal", "saṁgawārī", "saṁgavārī"),
         ("odia-tribal", "sān pïusī", "sān piusī"),
+        ("olchiki-santali", "ṭʰẽgṛi jaṅ", "ṭʰẽgṛi jaŋ"),
+        ("olchiki-santali", "kạṭup’", "kəṭup'"),
+        ("olchiki-santali", "ḍạ̃ḍa", "ḍə̃ḍa"),
+        ("olchiki-santali", "jʰapṭaw", "jʰapṭav"),
         ("osada-turi", "boˀ", "boʔ"),
         ("kobayashi-kherwarian", "guɳˈɖɛ", "guṇḍɛ"),
         ("kobayashi-kherwarian", "muːʧʰ", "mūcʰ"),
@@ -556,6 +572,22 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("bhaduri-mundari", "ārā'", "ārāʔ"),
         ("bhaduri-mundari", "ākid'", "ākid'"),
         ("bhaduri-mundari", "biswās", "bisvās"),
+        ("burrows-ho", "chánḍu", "cānḍu"),
+        ("burrows-ho", "chimtang", "cimtaŋ"),
+        ("burrows-ho", "siiṇ", "siĩ"),
+        ("burrows-ho", "engá", "eŋgā"),
+        # Barred j is /j/ and plain j is /y/; a ring marks a checked sound, or the flap of 'dog'.
+        ("ramamurti-sora", "ˈɟaːŋ-ən", "jāŋ-ən"),
+        ("ramamurti-sora", "jaːŋ-ən", "yāŋ-ən"),
+        ("ramamurti-sora", "ˈtʊdʊˑd̥-ən", "tuduˑd'-ən"),
+        ("ramamurti-sora", "soːd̥-ən", "sōṛ-ən"),
+        ("ramamurti-sora", "büd-", "bɨd-"),
+        # Tickell writes as an Englishman hears: oo is /u/, u is /a/, and ȳ is /ai/.
+        ("tickell-ho", "booroo", "būrū"),
+        ("tickell-ho", "sukám", "sakām"),
+        ("tickell-ho", "mȳoom", "maiūm"),
+        ("tickell-ho", "hattoo", "hatū"),
+        ("tickell-ho", "kwid", "kvid"),
         ("mla-sora", "J[An][r]Am", "ñənrəm"),
         ("mla-sora", "yar-DoG", "yar-ḍoŋ"),
         ("mla-gutob", "me'n", "meʔn"),
