@@ -1,7 +1,8 @@
 # Sheth's Prakrit dictionary → CDIAL
 
 Where Turner's *Comparative Dictionary* has the words of Sheth's *Pāia-sadda-mahaṇṇavo*, and where it has the Sanskrit
-words in Sheth's brackets. 80 local words that Turner lacks lead to the *Dravidian Etymological Dictionary* (DEDR).
+words in Sheth's brackets. 80 words that Turner lacks, most of them local, lead to the *Dravidian Etymological
+Dictionary* (DEDR).
 
 The second part of the dictionary (`20261231-sheth-complex.csv`, 10,137 articles, among them nearly all of its verbs)
 was compared with Turner word by word on 31 December 2026, the first (`20260914-sheth.csv`, 31,501 articles) on 1 and
@@ -17,7 +18,7 @@ was compared with Turner word by word on 31 December 2026, the first (`20260914-
 | … of them to the DEDR | 65 | 21 |
 | … uncertain | 412 | 145 |
 | links of Sanskrit equivalents | 8,464 to 3,816 entries | 6,781 to 2,039 |
-| Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,835 of 42,605 (before 5,805) | 28,406 of 42,207 (before 26,707) |
+| Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,845 of 42,605 (before 5,805) | 28,412 of 42,207 (before 26,707) |
 
 | Links, Prakrit and Sanskrit together | First part | Second part |
 |---|---:|---:|
@@ -209,8 +210,9 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
   leads to a wrong word; seven led to the wrong section of the right entry, or to an entry beside it. None of 120
   links of Sanskrit equivalents is wrong. Of 355 lines without a link, four should have had one. Each of these finds
   led to one of the lists above.
-- **A full build** with these links was compared with one of the same state without them, row by row. All 42,514 links
-  arrive, 15,350 rows of the dictionary change, and none of any other source.
+- **A full build** with these links was compared with one of the same state without them, row by row: 15,350 rows of the
+  dictionary change, and none of any other source. The tables were built once more after the last corrections, which
+  brought the links to the DEDR: all 42,614 links arrive.
 
 ## September's links
 
@@ -239,4 +241,8 @@ say "see X".
   5423-17) are the target of about 130 links. If that division changes, these links have to follow.
 - **Words without a link.** 32,082 senses have none. 22,837 of them have a Sanskrit word in their bracket, mostly a
   learned one that Turner lacks, 5,621 are local words, 3,473 refer to a word without a link, and for 151 the book
-  says nothing. Some 45 of these words have partners in other languages and can found sets of Jambu's own.
+  says nothing. 39 families of these words have partners in other languages and can found sets of Jambu's own.
+- **Words from Iranian.** *bandira* 'port' (p627:e24), *suṅkāṇia* 'helmsman' (p911:e29), *jīṇa* 'saddle-skin' (p358:e11),
+  *tīriyā* 'quiver' (p439:e36), *khapusā*, *kavāsa* and *kavisā* 'a kind of shoe' (p271:e33, p232:e51, p233:e16), *sāhi*
+  'prince' and *sāhāṇusāhi* 'king of the Śakas' (p897:e8, p896:e28) look like Persian *bandar*, *sukkānī*, *zīn*,
+  *tīr*, *kafš*, *šāh* and *šāhanšāh*. They can lead to these words when Steingass's dictionary is in the tables.
