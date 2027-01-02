@@ -252,6 +252,7 @@ class Dictionary:
         self.compounds: dict[str, list[Word]] = defaultdict(list)
         self.left_out: list[tuple[str, str, str]] = []           # compounds that a correction removes: key, spelling, why
         self._add_compounds(compounds)
+        self.by_key = self.by_id | {word.key: word for words in self.compounds.values() for word in words}
         self.other_words = {(row["Entry"], row["Other_Word"]) for row in apart if not row["Other"]}
         apart = [row for row in apart if row["Other"]]
         self.same = self._read_pairs(same, "same.tsv")
@@ -287,10 +288,9 @@ class Dictionary:
         """Words that Kittel equates. The pairs of same.tsv are one word although they look different, those of apart.tsv
         two words although they look alike. If the other word has no entry, its column in apart.tsv is empty. A compound in
         apart.tsv is another word than the entry of its spelling (ಬೆಳ್ಳಾನೆ "a white elephant" and "whiteness")."""
-        known = self.by_id | {word.key: word for words in self.compounds.values() for word in words}
         for row in table:
             for entry, word in ((row["Entry"], row["Word"]), (row["Other"], row["Other_Word"])):
-                if entry not in known or known[entry].native != word:
+                if entry not in self.by_key or self.by_key[entry].native != word:
                     raise SystemExit(f"{name}: {entry} is not {word}")
         return {frozenset((row["Entry"], row["Other"])) for row in table}
 
@@ -544,6 +544,8 @@ class Dictionary:
             other = self.resolve(word, *reference[:2])
             if not other or other.key in asked or named == see_only(word) and not self.alike(word, other):
                 continue
+            if forms_of(word) and frozenset((word.key, other.key)) in self.apart:
+                continue                                         # ಕಾವ, a participle of ಕಾ "to guard", "= ಕಾಬ" of ಕಾಣ್ "to see"
             senses = self.meaning(other, asked)
             if len(reference) > 3:                               # "= X No. 2": only that meaning
                 senses = [senses[number - 1] for number in reference[3] if number <= len(senses)]
@@ -579,8 +581,8 @@ class Dictionary:
 
     def connect(self) -> None:
         """Give every entry at most one link. Its own origin comes first; the other spellings of a word hang on the one
-        that has an origin, or on the one that the others point to. A word of anchors.tsv hangs on the entry named there,
-        and does not join the families of the other words that it is equated with."""
+        that has an origin, or on the one that the others point to. A word of anchors.tsv hangs on the entry or compound
+        named there, and does not join the families of the other words that it is equated with."""
         for word in self.words:
             self._link_to_origin(word)
         near = self._equations()
@@ -693,7 +695,7 @@ class Dictionary:
                 self._sources.add(source.key)
             return
         if anchor := self.anchors.get(word.key):
-            other = self.by_id[anchor]
+            other = self.by_key[anchor]
             rule = '"=", the entry by hand' if self._names(word, other) or self._names(other, word) else "by hand"
             self.hang(word, "variant", [anchor], rule, other.native)
             return

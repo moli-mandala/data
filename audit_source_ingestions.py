@@ -36,9 +36,8 @@ ROOT = Path(__file__).resolve().parent
 MASTER = ROOT / "SOURCE_INGESTION_CHECKLIST.md"
 OUTPUT_DIR = ROOT / "source_checklists"
 MANIFEST = OUTPUT_DIR / "manifest.json"
-# A list of every installed row, 62 MB. Git has the rows themselves, so a new version is not kept
-# with each rebuild: the committed file is the one of September 2026, `--records` writes today's,
-# and tests/test_source_checklists.py checks today's rows without writing them.
+# A list of every installed row, more than 60 MB. Git has the rows themselves, so the list is not in the
+# repository: `--records` writes it, and tests/test_source_checklists.py checks the rows without writing them.
 INSTALLED_RECORD_AUDIT = OUTPUT_DIR / "installed-record-audit.csv.gz"
 
 CORE_INPUTS = (

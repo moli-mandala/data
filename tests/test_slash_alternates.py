@@ -105,13 +105,18 @@ def test_nured_word_alternates_get_stable_child_keys(make_cldf):
 def test_compiled_alternates_keep_the_cell_identity():
     """After the build the first alternate keeps the cell's durable id (and its curated
     etymology); the later alternate is a new node with the same Original and site tag."""
+    from compiled import curated_links, links_of
+
     csv.field_size_limit(2**31 - 1)
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
         cell = [row for row in csv.DictReader(stream)
                 if row["Original"] == "ser / sɪr" and "location TSW, item 2]" in row["Source"]]
     assert [(row["ID"], row["Form"]) for row in cell] == [
         ("f_5ms6sn2vha7tg", "ser"), (cell[1]["ID"], "sir")]
-    assert cell[0]["Status"] == "" and cell[1]["Status"] == "unlinked"
+    # The second word does not take the origin of the first. It has one only where it was given one of its own.
+    links = {(link["Parent_ID"], link["Kind"]) for link in links_of(cell[1]["ID"])}
+    assert links <= curated_links(cell[1]["ID"])
+    assert cell[0]["Status"] == "" and cell[1]["Status"] == ("" if links else "unlinked")
     assert cell[0]["Tags"] == cell[1]["Tags"] == "dialect:Goj:SSNP-gojri-TSW:Ragushu"
     with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as stream:
         parents = [row for row in csv.DictReader(stream) if row["Child_ID"] == "f_5ms6sn2vha7tg"]

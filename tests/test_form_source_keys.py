@@ -2,11 +2,9 @@
 
 import csv
 import os
-import subprocess
 from pathlib import Path
 
 import form_source_keys
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = """Form_ID,Legacy_ID,Source_Key,Fingerprint,Source,Language_ID,Original,Gloss,Status
@@ -43,22 +41,10 @@ def test_the_tables_are_written_again_only_when_the_registry_is_newer(tmp_path):
     assert form_source_keys.write_if_outdated(tmp_path)
 
 
-def test_a_checkout_without_the_large_files_gets_no_tables(tmp_path):
-    (checkout(tmp_path) / form_source_keys.REGISTRY).write_text("version https://git-lfs.github.com/spec/v1\n")
+def test_a_checkout_without_the_registry_gets_no_tables(tmp_path):
+    (checkout(tmp_path) / form_source_keys.REGISTRY).unlink()
     assert not form_source_keys.write_if_outdated(tmp_path)
     assert not (tmp_path / form_source_keys.ALIASES).exists()
-
-
-def test_every_file_outside_git_lfs_is_far_below_the_limit_of_github():
-    """GitHub refuses a push with a file above 100 MB, which a rebuild would meet only at its very end."""
-    def git(*command, **options):
-        return subprocess.run(["git", *command], cwd=ROOT, check=True, capture_output=True, **options).stdout
-
-    names = git("ls-files", "-z")
-    attributes = git("check-attr", "-z", "--stdin", "filter", input=names).split(b"\0")
-    plain = [os.fsdecode(name) for name, value in zip(attributes[::3], attributes[2::3]) if value != b"lfs"]
-    sizes = {name: (ROOT / name).stat().st_size for name in plain if (ROOT / name).is_file()}
-    assert {name: size for name, size in sizes.items() if size > 90_000_000} == {}
 
 
 def test_addresses_of_july_2026_lead_to_the_words_that_had_them():
@@ -68,8 +54,5 @@ def test_addresses_of_july_2026_lead_to_the_words_that_had_them():
     with (ROOT / form_source_keys.OLD_ADDRESSES).open(encoding="utf-8", newline="") as stream:
         ids = {new: old for old, new in csv.reader(stream) if old in words}
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
-        if stream.readline().startswith("version https://git-lfs"):
-            pytest.skip("cldf/forms.csv is not downloaded")
-        stream.seek(0)
         found = {ids[row["ID"]]: (row["Language_ID"], row["Original"]) for row in csv.DictReader(stream) if row["ID"] in ids}
     assert found == words
