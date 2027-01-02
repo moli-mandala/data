@@ -137,7 +137,15 @@ such as *pannā* 'emerald' under *parṇá* 'leaf'.
   the ancestor *\*lōkkaḍa* (`data/cognate-sets/20270102-platts-families.csv`).
 - **Left to other sets.** *loṛh* 'wish', *kat* 'where?' and *khuḍḍī* 'pit' have no link here, because the sets j478, j372
   and j370, which are on their way, explain them better.
-@BUILD@
+- **Build and tests.** `make all` ran twice in a separate clone, the second time with this whole change on main at
+  45f238bd: no error, and `errors.txt` is empty. All 398 links that the change adds to the etymology files and to the
+  sets stand in the tables, and each of their 388 words has one first origin. The repository's whole suite ran on the
+  tables of the first build (main at 48033a01): 7,921 passed, 30 were skipped and five failed. Two of the five are mended
+  here: *khaṅkhaṛ* 'dried up' stood under CDIAL 2587 and in the set j182, and McGregor's test did not know the links that
+  the etymology file adds to his words. Three do not come from this change: the tables of a trial build are not in git,
+  Biddulph's Kati *uns* 'I' has another link since data PR 151, and McGregor's importer, which runs only where his pages
+  are at hand, writes 2245 for Turner's addendum 14327 as soon as the tables join the two. On the tables of the second
+  build, the tests of 21 files that read these links were run again; only the last of the three failed.
 
 ## Not done here
 
