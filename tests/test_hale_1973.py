@@ -139,7 +139,7 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         if row["Link_Source"]:
             assert row["Link_Source"].split(";")[-1] == CLAUDE, row
             assert all(re.match(r"(?:turner1931|CDIAL|platts1884|sen1971bengali|hale1973nepal)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
-    assert kinds == {"Parameter_ID": 1022, "Derivation_Parent_Keys": 1588, "Borrowed_From_Key": 3887, "Variant_Of_Key": 44}
+    assert kinds == {"Parameter_ID": 1024, "Derivation_Parent_Keys": 1592, "Borrowed_From_Key": 3887, "Variant_Of_Key": 44}
 
 
 def test_loans_of_each_language(rows):

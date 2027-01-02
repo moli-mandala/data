@@ -233,6 +233,7 @@ SCHWA = {
     "bhattacharya-bonda", "bahl-korwa", "kharia-living", "sil-korku", "sil-ho", "sil-bhumij",
     "santali-cluster", "sil-korwa-kodaku", "sil-bonda-didayi", "sil-bonda-further", "nihali", "nihali-konow",
     "vanbik-ipa",  # VanBik 2009 no. 189: Matu təm 'drum'
+    "keller-ladakh",  # eight Tibetic lists of 1985–86: ə beside a, above all in Amdo
     "zoller-2023", "merriam-reconstruction", "muduga", "keed",
     # scholarly Dravidian transcriptions: Kodagu, Toda, Kota, Badaga ə is a phoneme
     "ia-dravidian-ipa", "census-dravidian", "dedr", "toda", "badaga-hockings", "kudiya",
