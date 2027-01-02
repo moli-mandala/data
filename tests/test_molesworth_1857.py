@@ -606,6 +606,10 @@ def test_every_row_survives_the_build(compiled):
         assert set(line["Tags"].split()) <= set(node["Tags"].split()) and "marked borrowing" not in node["Tags"], name
 
 
+# These two words stand under another form of Turner's entry now, which the tables have with the next build.
+MOVED = {"molesworth1857:p396:e9": "6091-2", "molesworth1857:p427:e55": "5858-2"}
+
+
 def test_every_link_survives_the_build(compiled):
     _, idents, edges = compiled
     linked, later = {}, {}
@@ -623,4 +627,5 @@ def test_every_link_survives_the_build(compiled):
             expected = {("borrowed", line["Borrowed_From_Key"].removeprefix("id:"))}
         expected = as_built(idents[name], expected | linked.get(idents[name], set()))
         # what was added later comes into the tables with the next build
-        assert edges.get(idents[name], set()) in (expected, expected | later.get(idents[name], set())), name
+        before = {("reflex", MOVED[name])} if name in MOVED else expected
+        assert edges.get(idents[name], set()) in (before, expected, expected | later.get(idents[name], set())), name
