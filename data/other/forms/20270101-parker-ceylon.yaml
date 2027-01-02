@@ -1,0 +1,18 @@
+file: 20270101-parker-ceylon.csv
+defaults:
+  transcription:
+    profile: parker-ceylon
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 213
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/parker_ceylon_1909/import_source.py, --install]
+    note: Offline; the words stand in raw_data/parker_ceylon_1909/words.tsv.
+sources:
+  parker1909ceylon:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

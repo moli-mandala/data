@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write the origins of the Kusunda words from the reviewed table ``links.csv``.
 
-The table has one line per link.  ``Word`` and ``Origin`` are keys of the three Kusunda sources
-(``KusundaGM-…``, ``watters2006kusunda:…``, ``aaley2021kusundagipan:…``), entries of Proto-Kusunda
+The table has one line per link.  ``Word`` and ``Origin`` are keys of the Kusunda sources
+(``KusundaGM-…``, ``watters2006kusunda:…``, ``aaley2021kusundagipan:…``, ``kusunda-lists-2027:…``), entries of Proto-Kusunda
 (``pkus-86``, in ``data/other/params/20260901-aaley-bodt-kusunda.csv``), or, for loans, the number of a
 CDIAL entry or the address of a Nepali word.  ``Form``, ``Gloss`` and ``Origin_Form`` are there to read
 and to check: the script stops when a source no longer has that form under that key.
@@ -31,7 +31,8 @@ from assign_form_ids import fingerprint, mint_id  # noqa: E402
 from etymology_assignments import read_assignments, write_file  # noqa: E402
 
 FORMS = ROOT / "data/other/forms"
-STEMS = ["20260901-aaley-bodt-kusunda", "20260901-watters-kusunda", "20260901-aaley-kusunda-gipan"]
+STEMS = ["20260901-aaley-bodt-kusunda", "20260901-watters-kusunda", "20260901-aaley-kusunda-gipan",
+         "20270101-kusunda-lists"]
 ENTRIES = ROOT / "data/other/params/20260901-aaley-bodt-kusunda.csv"
 SOURCE = "jambu2026kusunda"
 

@@ -1,4 +1,4 @@
-"""Where the Burushaski words belong: the two tables of raw_data/burushaski_links_2026."""
+"""Where the Burushaski words belong: the three tables of raw_data/burushaski_links_2026."""
 
 import csv
 import importlib.util
@@ -22,7 +22,7 @@ SPEC.loader.exec_module(source)
 
 @pytest.fixture(scope="module")
 def words():
-    return source.read(PACKAGE / "words.tsv", delimiter="\t")
+    return [line for table in ("words.tsv", "second-look.tsv") for line in source.read(PACKAGE / table, delimiter="\t")]
 
 
 @pytest.fixture(scope="module")
@@ -32,7 +32,7 @@ def loans():
 
 @pytest.fixture(scope="module")
 def links():
-    """Every link of the two tables. Raises if a word no longer has the form or meaning of its table."""
+    """Every link of the three tables. Raises if a word no longer has the form or meaning of its table."""
     result = source.links()
     for stem, own in source.loans()[0].items():
         result.setdefault(stem, []).extend(own)
@@ -103,9 +103,14 @@ def test_representative_words(words, loans):
         ("buá", "variant", "buá"), ("buvā", "variant", "buá")]
     # A word that the survey of 1992 has from Yasin leads to the Yasin form, where Berger cites one.
     reading = {row["key"]: row for row in source.read(ROOT / "data/other/forms/raw_data/berger_reading_2026/reading.csv")}
-    kinds = Counter((line["Dialect"] in {"ThuiYasin", "YasinCenter"}, reading[line["Berger"]]["kind"])
+    kinds = Counter((line["Dialect"] in {"ThuiYasin", "YasinCenter"}, reading.get(line["Berger"], {}).get("kind"))
                     for line in words if line["Source"] == "20230416-northern" and line["Kind"] == "variant")
-    assert kinds == {(True, "yasin"): 291, (True, "entry"): 25, (False, "entry"): 1208}
+    assert {key: count for key, count in kinds.items() if key[1]} == {
+        (True, "yasin"): 294, (True, "entry"): 25, (False, "entry"): 1208}
+    # The others are words that Berger lacks, such as ‘roof’, and lead to Lorimer's Yasin vocabulary or to Yoshioka.
+    roof = [line for line in words if line["Source"] == "20230416-northern" and line["Gloss"] == "roof"
+            and line["Berger"] == "lorimer1962:šolt"]
+    assert {line["Dialect"] for line in roof} == {"ThuiYasin", "YasinCenter"}
     # A compound leads to its parts, in order; the homonym is the one that Berger numbers.
     gusset = of["20260726-berger-auto", "berger-entry-3687"]
     assert (gusset["Form"], gusset["Kind"], gusset["Berger_Form"]) == ("haġurċáp", "component", "haġúr + sap")
@@ -114,6 +119,18 @@ def test_representative_words(words, loans):
     lent = {line["Form"]: line for line in loans}
     # Berger cites Shina, Khowar and Urdu beside the Turkic word from which the choga has its name.
     assert (lent["śuqá"]["Donor_Language"], lent["śuqá"]["Donor_Form"]) == ("TurkicUnspec", "coka")
+
+
+def test_links_name_the_version_of_claude(links):
+    """The links of new sources and of the second look do, those of the first round from before the rule do not."""
+    second = {source.words()[line["Word"]][0] for line in source.read(PACKAGE / "second-look.tsv", delimiter="\t")}
+    for stem, own in links.items():
+        for line in own:
+            named = stem in source.NEW or line["Form_ID"] in second or (stem not in source.BERGER and line["Kind"] == "borrowed")
+            assert line["Source"].endswith(";" + source.CLAUDE) == named, line
+    keys = {line.partition("{")[2].strip().rstrip(",") for line in (ROOT / "cldf/sources.bib").open(encoding="utf-8")
+            if line.startswith("@")}
+    assert source.CLAUDE in keys
 
 
 def test_built_tables_hold_the_reviewed_links(links):

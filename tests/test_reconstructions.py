@@ -14,6 +14,7 @@ import reconstructions as R  # noqa: E402
 from etymology_assignments import ACCEPTED, read_assignments  # noqa: E402
 
 MUNDA, DRAVIDIAN, BURUSHASKI, BODO_GARO = R.FAMILIES
+OPUS = "claude-opus-5-6"  # which worked out all of these forms so far
 BRANCHES = {"PSG": {"so", "go"}, "PGR": {"gu", "re"}, "PKJ": {"kh", "ju"}}
 
 
@@ -34,7 +35,7 @@ def test_a_link_is_the_only_origin_of_its_word_and_names_a_source():
         own = [row for row in rows if row["Notes"].startswith(family.mark)]
         assert len(own) > least
         assert {origins[row["Form_ID"]] for row in own} == {1}
-        assert {row["Source"] for row in own} == {family.source} <= keys
+        assert {row["Source"] for row in own} == {f"{family.source};{OPUS}"} and {family.source, OPUS} <= keys
 
 
 @pytest.fixture
@@ -65,7 +66,7 @@ def test_an_accepted_form_is_marked_as_jambus_own(decided):
     names = R.language_names()
     forms = list(csv.reader(R.source_files(MUNDA, names)[R.FORMS / f"{MUNDA.stem}.csv"].splitlines()))
     assert {tuple(row[i] for i in (0, 1, 2, 7, 14)) for row in forms} == {
-        ("PMu", row["ID"], row["Form"], "jambu2026munda", "jambu-reconstruction") for row in chosen.values()}
+        ("PMu", row["ID"], row["Form"], f"jambu2026munda;{OPUS}", "jambu-reconstruction") for row in chosen.values()}
     assert all(len(row) == 15 for row in forms)
     # only the new set needs an entry; the other two entries get a new headword and keep their address
     assert [row[:3] for row in R.entry_rows(MUNDA)] == [[chosen["new"]["ID"], "PMu", chosen["new"]["Form"]]]
@@ -131,7 +132,7 @@ def test_only_jambus_own_dravidian_forms_get_a_row():
     names = R.language_names()
     forms = list(csv.reader(R.source_files(DRAVIDIAN, names)[R.FORMS / f"{DRAVIDIAN.stem}.csv"].splitlines()))
     assert {tuple(row[i] for i in (0, 1, 2, 7, 14)) for row in forms} == {
-        (row["Language_ID"], key, row["Form"], "jambu2026dravidian", "jambu-reconstruction") for key, row in own.items()}
+        (row["Language_ID"], key, row["Form"], f"jambu2026dravidian;{OPUS}", "jambu-reconstruction") for key, row in own.items()}
     # the entries of DEDR exist and keep their numbers
     assert R.entry_rows(DRAVIDIAN) == R.respelling_rows(DRAVIDIAN) == []
     # a published form that heads its entry is the author's, and is no form of Jambu's
@@ -200,7 +201,7 @@ def test_a_language_called_regular_has_a_word_that_fits():
 
 
 def test_a_link_says_what_the_sound_laws_make_of_the_form(monkeypatch):
-    word = {"Form_ID": next(iter(R.registry())), "Language_ID": "Koch", "Variety": "Chapra", "Form": "ram"}
+    word = {"Form_ID": next(iter(R.registry())), "Language_ID": "Koch", "Variety": "Chapra", "Form": "ram", "By": OPUS}
     said = {
         "regular": "is what the sound laws make of *lam",
         "with -bu": "is what the sound laws make of *lam, with -bu",
@@ -251,7 +252,7 @@ def test_an_accepted_burushaski_form_heads_the_entry_of_its_set():
     assert {key: item["Proto_Form"] for key, item in sets.items() if item.get("Proto_Form")} == {
         key: row["Form"] for key, row in decided.items()}
     assert all((sets[key]["Tags"], sets[key]["Source"]) == (
-        f"{R.OWN_TAG} loanword" if row["Reason"].startswith("Old loan:") else R.OWN_TAG, BURUSHASKI.source)
+        f"{R.OWN_TAG} loanword" if row["Reason"].startswith("Old loan:") else R.OWN_TAG, f"{BURUSHASKI.source};{OPUS}")
         and "blank" not in sets[key]["Notes"] for key, row in decided.items())
     # the other sets stay as they are, and only an accepted form makes a new one
     assert [item for key, item in sets.items() if key not in decided] == [

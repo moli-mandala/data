@@ -1,0 +1,18 @@
+file: 20270101-zarubin-yasin.csv
+defaults:
+  transcription:
+    profile: zarubin-yasin
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 216
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/zarubin_yasin_1927/import_source.py, --install]
+    note: Offline; the words stand in raw_data/zarubin_yasin_1927/words.tsv.
+sources:
+  zarubin1927:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: mixed}

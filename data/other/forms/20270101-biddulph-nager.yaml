@@ -1,0 +1,18 @@
+file: 20270101-biddulph-nager.csv
+defaults:
+  transcription:
+    profile: biddulph-nager
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 214
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/biddulph_nager_1880/import_source.py, --install]
+    note: Offline; the words stand in raw_data/biddulph_nager_1880/words.tsv.
+sources:
+  biddulph1880:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
