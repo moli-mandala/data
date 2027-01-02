@@ -207,9 +207,11 @@ def with_later_links(own, later):
 
     ``later`` are the rows that were added to the word in its etymology file; those that wait for the next rebuild
     are left out. One of rank 1 that calls the word inherited or borrowed takes the place of its inherited, borrowed
-    or variant link, and the links to what it is formed from stay beside it.
+    or variant link, and the links to what it is formed from stay beside it. An origin that Jambu's own sets give the
+    word stands in place of such a row in turn.
     """
-    later = [link for link in later if (link["Form_ID"], link["Etymon_ID"], link["Kind"]) not in awaiting_rebuild()]
+    later = [link for link in later if (link["Form_ID"], link["Etymon_ID"], link["Kind"]) not in awaiting_rebuild()
+             and not (link["Rank"] == "1" and link["Kind"] in ORIGIN and link["Form_ID"] in _with_own_origin())]
     if any(link["Rank"] == "1" and link["Kind"] in ("reflex", "borrowed") for link in later):
         own = {(kind, parent) for kind, parent in own if kind not in ("reflex", "borrowed", "variant")}
     return own | {(link["Kind"], home(link["Etymon_ID"])) for link in later}
