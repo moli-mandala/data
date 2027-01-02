@@ -200,6 +200,19 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
     return result, sorted(donors.values())
 
 
+def in_place(before: list[dict], lines: list[dict]) -> list[dict]:
+    """The lines in the order of the file as it is; a word that it lacks follows the one before it in ``lines``."""
+    places: dict[tuple[str, ...], int] = {}
+    for number, line in enumerate(before):
+        places.setdefault(tuple(line.values()), number)
+        places.setdefault((line["Form_ID"],), number)
+    placed, last = [], -1
+    for line in lines:
+        last = places.get(tuple(line.values()), places.get((line["Form_ID"],), last))
+        placed.append((last, line))
+    return [line for _, line in sorted(placed, key=lambda pair: pair[0])]
+
+
 def main() -> None:
     borrowed, donors = loans()
     result = links()
@@ -215,7 +228,7 @@ def main() -> None:
             if twice := {line["Form_ID"] for line in own} & {line["Form_ID"] for line in others}:
                 raise ValueError(f"{path.name} already links {sorted(twice)}")
             if Counter(tuple(line.values()) for line in before) != Counter(tuple(line.values()) for line in [*others, *own]):
-                write_file(path, [*others, *own])  # a file that only other lines have moved in stays as it is
+                write_file(path, in_place(before, [*others, *own]))  # a file that only other lines have moved in stays as it is
     print(len(donors), "records of foreign words")
     if install:
         with DONORS.open("w", encoding="utf-8", newline="") as stream:
