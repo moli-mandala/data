@@ -500,10 +500,15 @@ build cannot tell by itself:
 - `section-addresses.csv`: every address that was ever given out, with its form. The build gives a new form the next
   free number of its entry. The address of a form that has gone leads to the entry that has its words, and links to
   it follow. After a form is respelled, respell it here too, or it gets a new address (accents and the star do not count).
-- `section-choices.csv`: the exceptions to the rule of `turner_sections.py`. Most dictionaries are linked to the number
-  of the whole entry. Where Turner prints the same word of the same language under one of its numbered headwords, the
-  build moves the word there: Hindi *būṭā* of every dictionary stands under 9297-2 \**būṭṭa* as in Turner. A loan from
-  Sanskrit stays with the Sanskrit word.
+- `section-choices.csv`: where words go that the rule of `turner_sections.py` does not place, or would place wrongly. Most
+  dictionaries are linked to the number of the whole entry. Where Turner prints the same word of the same language under
+  one of its numbered headwords, the build moves the word there: Hindi *būṭā* of every dictionary stands under 9297-2
+  \**būṭṭa* as in Turner. A loan from Sanskrit stays with the Sanskrit word. Of the words that Turner does not print, the
+  table has some 1,200 that the headword does not give by the sound laws of `sound_laws/`, and exactly one of his
+  numbered headwords does, such as Old Hindi *bedhi* 'pierced' under 11739-2 \**vēddhati*. Tried on Turner's own words,
+  the test named the headword under which he has them in 4,558 of 4,781 cases, not counting headwords that
+  `infer_extensions.py` found, which the table leaves out; and each word was read. The table also has some 60 of his own
+  words that have no number in his text, with the reason. The link of a word that the table moves names who decided it.
 
 Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The

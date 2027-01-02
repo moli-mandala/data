@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 import turner_sections  # noqa: E402
 from compiled import _with_own_origin, awaits_rebuild  # noqa: E402
 from test_section_addresses import NEW, built_sections  # noqa: E402
-from turner_sections import FIELDS, TABLE, apply_to_build, moves, read_choices  # noqa: E402
+from turner_sections import FIELDS, TABLE, apply_to_build, credited, moves, read_choices  # noqa: E402
 
 
 def word(ident, form, source="CDIAL", language="H"):
@@ -29,7 +29,9 @@ TURNER = [word("t1", "būṭā"), word("t2", "būṛ")], [link("t1", "9297-2"), 
 
 
 def moved(words, links, choices=None, own=frozenset()):
-    return moves([*TURNER[0], *words], [*TURNER[1], *links], choices or {}, own)
+    """Where the words go, without the name of who decided it."""
+    settled, undecided = moves([*TURNER[0], *words], [*TURNER[1], *links], {key: (section, "claude") for key, section in (choices or {}).items()}, own)
+    return {ident: section for ident, (section, _) in settled.items()}, undecided
 
 
 def test_a_word_goes_to_the_section_where_turner_prints_it():
@@ -93,6 +95,23 @@ def test_a_word_in_two_sections_waits_for_a_choice():
     assert moved(words, links, {key: ""}) == ({}, {})                                    # it is another word
 
 
+def test_a_choice_places_words_that_turner_does_not_print_and_his_own_without_a_number():
+    words = [word("m1", "būṭiyā", "mcgregor[p. 747]"), word("t3", "būṭī"), word("m2", "būṭī", "mcgregor[p. 747]")]
+    links = [link("m1", "9297"), link("t3", "9297"), link("m2", "9297")]
+    assert moved(words, links) == ({}, {})
+    choices = {("9297", "H", "būṭiyā"): "9297-2", ("9297", "H", "būṭī"): "9297-2"}
+    assert moved(words, links, choices) == ({"m1": "9297-2", "t3": "9297-2", "m2": "9297-2"}, {})
+    assert moved(words, links, choices, own={"m1", "t3"}) == ({"m2": "9297-2"}, {})
+    assert moved(words, links, {("9297", "H", "būṛ"): ""}) == ({}, {})                   # his own word stays
+
+
+def test_a_link_names_who_moved_it_behind_the_works():
+    assert credited("", "CDIAL", "5777", "claude") == "CDIAL[5777];claude"
+    assert credited("", "callewaert2009[p. 1456]", "11739", "claude") == "callewaert2009[p. 1456];CDIAL[11739];claude"
+    assert credited("platts1884[p. 300];CDIAL[5777]", "platts1884[p. 300]", "5777", "claude") == "platts1884[p. 300];CDIAL[5777];claude"
+    assert credited("CDIAL[5777];claude", "mcgregor[p. 440]", "5777", "claude") == "CDIAL[5777];claude"
+
+
 def test_the_build_rewrites_the_first_link_alone(tmp_path):
     (tmp_path / "data/cdial").mkdir(parents=True)
     edges = tmp_path / "edges.csv"
@@ -102,9 +121,11 @@ def test_the_build_rewrites_the_first_link_alone(tmp_path):
         writer.writeheader()
         writer.writerows(links)
     forms = [*TURNER[0], word("m1", "būṭā", "mcgregor[p. 747]"), word("m2", "būṭā", "platts1884[p. 173]"), word("9297-2", "*būṭṭa")]
-    assert apply_to_build(forms, edges, {"m2"}, tmp_path) == ({"m1": "9297-2"}, {})
+    choices(tmp_path, "9297,H,būṛ,9297-2,by the sound laws,claude")
+    assert apply_to_build(forms, edges, {"m2"}, tmp_path) == ({"m1": ("9297-2", ""), "t2": ("9297-2", "claude")}, {})
     with edges.open(encoding="utf-8", newline="") as handle:
-        assert list(csv.DictReader(handle)) == [*TURNER[1], link("m1", "9297-2"), links[3], links[4]]
+        assert list(csv.DictReader(handle)) == [
+            links[0], link("t2", "9297-2") | {"Source": "CDIAL[9297];claude"}, link("m1", "9297-2"), links[3], links[4]]
     with pytest.raises(ValueError, match="do not exist"):
         apply_to_build(forms[:-1], edges, frozenset(), tmp_path)
 
@@ -122,7 +143,7 @@ def choices(tmp_path, *rows):
 def test_the_table_of_exceptions(tmp_path):
     assert read_choices(tmp_path) == {}
     assert choices(tmp_path, "8205,B,pĩpul,,the fig tree,claude", "774,Si,vaḷa,774-2,two sections,claude") == {
-        ("8205", "B", "pĩpul"): "", ("774", "Si", "vaḷa"): "774-2"}
+        ("8205", "B", "pĩpul"): ("", "claude"), ("774", "Si", "vaḷa"): ("774-2", "claude")}
     for rows in (["774,Si,vaḷa,774-2,,claude"], ["774,Si,vaḷa,775-2,why,claude"], ["774,Si,vaḷa,,why,claude"] * 2):
         with pytest.raises(ValueError):
             choices(tmp_path, *rows)
@@ -147,15 +168,18 @@ def test_no_word_is_left_under_the_wrong_section():
     assert not left
     # A word that could go to two sections is named in the table of exceptions.
     assert not undecided, f"{TABLE} has to say where these belong"
-    # Each exception is needed: if its words hung on the whole entry, they would not all find their place without it.
-    words = {row["ID"]: (row["Language_ID"], row["Form"].strip().strip("-°")) for row in forms if not row["Source"].startswith("CDIAL")}
+    # Each choice is needed: if its words hung on the whole entry, they would not all find their place without it.
+    words = {row["ID"]: (row["Language_ID"], row["Form"].strip().strip("-°")) for row in forms}
+    his = {row["ID"] for row in forms if row["Source"].startswith("CDIAL")}
     back, places = [], {key: [] for key in chosen}
     for edge in edges:
         place = turner_sections.PLACE.fullmatch(edge["Parent_ID"])
         key = (place[1], *words[edge["Child_ID"]]) if place and edge["Rank"] == "1" and edge["Child_ID"] in words else None
-        if key in chosen:
+        # A word of Turner's own stands where he prints it, unless the link says that somebody moved it.
+        if key in chosen and (edge["Child_ID"] not in his or edge["Source"].endswith(";" + chosen[key][1])):
             places[key].append(edge["Child_ID"])
             edge = edge | {"Parent_ID": place[1]}
         back.append(edge)
     alone, waiting = moves(forms, back, {})
-    assert not [key for key, section in chosen.items() if all(word not in waiting and alone.get(word, "") == section for word in places[key])]
+    assert not [key for key, (section, _) in chosen.items()
+                if all(word not in waiting and alone.get(word, ("",))[0] == section for word in places[key])]

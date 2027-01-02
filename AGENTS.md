@@ -73,7 +73,8 @@ by `make all`. The stages, for when you need to run one by hand:
    permanent ID) from the registry. GitHub refuses files over
    100 MB, so neither is committed; `conftest.py` makes them for the tests. At its end the step calls
    `nuristani_origins.py`, `dravidian_loans.py`, `turner_sections.py` and `editorial_changes.py`, in this order.
-   `turner_sections.py` moves a word that is linked to a whole entry of Turner's to the section where he prints it.
+   `turner_sections.py` moves a word that is linked to a whole entry of Turner's to the section where he prints it, or
+   where `data/cdial/section-choices.csv` puts it.
    So a link in the tables can name `9297-2` where the source file says `9297`: tests compare them with
    `as_built` in `tests/compiled.py`.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the

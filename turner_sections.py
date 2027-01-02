@@ -13,9 +13,12 @@ A loan from Sanskrit stays with the Sanskrit word. McGregor takes Hindi kapāl f
 kapāla 2744, while Turner has kapāl as an inherited word under *kappāla 2744-4. Such a loan leaves an
 attested headword only for another attested form, or where Turner takes the word for a loan too.
 
-data/cdial/section-choices.csv has the words for which all this would be wrong, mostly because another word
-is spelled the same way, and those that Turner prints in two sections. Section is the place of the word, or
-empty where it stays under the main number.
+data/cdial/section-choices.csv goes before the rule. It has the words for which all this would be wrong, mostly
+because another word is spelled the same way, those that Turner prints in two sections, and those that he does not
+print at all, but that only the form of one section gives by the sound laws: Old Hindi bedhi 'pierced' belongs to
+*vēddhati 11739-2. Section is the place of the word, or empty where it stays under the main number. The table also
+has words of Turner's own to which his text gives no number, such as Hindi tamolī 'betel seller' in 5777 tāmbūlika
+"and *tāmbōlika in Pk. and NIA." A link that the table moves names who decided it (By) as its last source.
 """
 from __future__ import annotations
 
@@ -33,7 +36,7 @@ OLD_LANGUAGES = {"loan:Sanskrit", "loan:Pali", "loan:Prakrit"}
 
 
 def read_choices(root=ROOT):
-    """(entry, language, word) -> section, or "" for the main number."""
+    """(entry, language, word) -> (section, or "" for the main number, who decided it)."""
     path = Path(root) / TABLE
     if not path.exists():
         return {}
@@ -48,18 +51,19 @@ def read_choices(root=ROOT):
                 raise ValueError(f"{path}: {key} stands there twice, or has no note or no name")
             if row["Section"] and not re.fullmatch(re.escape(row["Entry"]) + r"-\d+x?", row["Section"]):
                 raise ValueError(f"{path}: {row['Section']} is no section of {row['Entry']}")
-            choices[key] = row["Section"]
+            choices[key] = row["Section"], row["By"]
     return choices
 
 
 def places(forms, edges):
-    """Read the links once. Return where Turner has each word, and the words linked to a whole entry.
+    """Read the links once. Return where Turner has each word, and the words of others and his own linked to a whole entry.
 
     The first is ``{(entry, language, word): {number of the entry or of a section: kind of link}}``, the second
-    ``{form ID: ((entry, language, word), whether it is a loan from an old language)}``.
+    ``{form ID: ((entry, language, word), whether it is a loan from an old language)}``, the third
+    ``{form ID: (entry, language, word)}``.
     """
     words = {row["ID"]: row for row in forms}
-    turner, linked, named = defaultdict(dict), {}, set()
+    turner, linked, his, named = defaultdict(dict), {}, {}, set()
     for edge in edges:
         place = PLACE.fullmatch(edge["Parent_ID"]) if edge["Kind"] in KINDS else None
         word = words.get(edge["Child_ID"]) if place else None
@@ -69,33 +73,47 @@ def places(forms, edges):
         if word["Source"].startswith("CDIAL"):
             if edge["Rank"] == "1":  # not where he would allow it as a second possibility
                 turner[key][edge["Parent_ID"]] = edge["Kind"]
+                if not place[2]:
+                    his[word["ID"]] = key
         elif place[2]:
             named.add((word["ID"], place[1]))
         elif edge["Rank"] == "1":
             lenders = {tag for tag in word.get("Tags", "").split() if tag.startswith("loan:")}
             linked[word["ID"]] = key, edge["Kind"] == "borrowed" and (not lenders or bool(lenders & OLD_LANGUAGES))
-    return turner, {word: (key, loan) for word, (key, loan) in linked.items() if (word, key[0]) not in named}
+    return turner, {word: (key, loan) for word, (key, loan) in linked.items() if (word, key[0]) not in named}, his
 
 
 def moves(forms, edges, choices, own=frozenset()):
-    """Return ``{form ID: section}`` for the words that go to a section, and those that could go to two.
+    """Return ``{form ID: (section, who decided it)}`` for the words that go to a section, and those that could go to two.
 
-    ``own`` are the words whose origin Jambu gives itself."""
-    turner, linked = places(forms, edges)
+    ``own`` are the words whose origin Jambu gives itself. Nobody is named where Turner's text decides."""
+    turner, linked, his = places(forms, edges)
     attested = {row["ID"] for row in forms if PLACE.fullmatch(row["ID"]) and not row["Form"].startswith("*")}
-    settled, open_words = {}, {}
+    settled = {word: choices[key] for word, key in his.items() if choices.get(key, ("",))[0] and word not in own}
+    open_words = {}
     for word, (key, loan) in linked.items():
-        sections = turner.get(key)
-        if not sections or key[0] in sections or word in own:
+        if word in own:
             continue
-        if key not in choices and loan and key[0] in attested:
+        if key in choices:
+            if choices[key][0]:
+                settled[word] = choices[key]
+            continue
+        sections = turner.get(key, {})
+        if key[0] in sections:
+            continue
+        if loan and key[0] in attested:
             sections = {place for place, kind in sections.items() if place in attested or kind == "borrowed"}
-        section = choices[key] if key in choices else min(sections, default="") if len(sections) < 2 else None
-        if section is None:
+        if len(sections) > 1:
             open_words[word] = sorted(sections)
-        elif section:
-            settled[word] = section
+        elif sections:
+            settled[word] = min(sections), ""
     return settled, open_words
+
+
+def credited(source, word, entry, by):
+    """The sources of a link that somebody moved: what it names itself or else the word, Turner's entry, and last who did it."""
+    works = [work for work in (source or word).split(";") if work not in ("", "CDIAL", by)]
+    return ";".join([*works, *([] if any(work.startswith("CDIAL[") for work in works) else [f"CDIAL[{entry}]"]), by])
 
 
 def apply_to_build(forms, edges_path, own=frozenset(), root=ROOT):
@@ -106,8 +124,8 @@ def apply_to_build(forms, edges_path, own=frozenset(), root=ROOT):
 
     settled, open_words = moves(forms, read(), read_choices(root), own)
     if settled:
-        known = {row["ID"] for row in forms}
-        if missing := set(settled.values()) - known:
+        words = {row["ID"]: row["Source"] for row in forms}
+        if missing := {section for section, _ in settled.values()} - words.keys():
             raise ValueError(f"{TABLE} names sections that do not exist: {sorted(missing)}")
         new = edges_path.with_suffix(".new")
         with new.open("w", encoding="utf-8", newline="") as stream:
@@ -117,7 +135,10 @@ def apply_to_build(forms, edges_path, own=frozenset(), root=ROOT):
                     writer = csv.DictWriter(stream, fieldnames=list(edge), lineterminator="\n")
                     writer.writeheader()
                 if edge["Child_ID"] in settled and edge["Rank"] == "1" and edge["Kind"] in KINDS:
-                    edge["Parent_ID"] = settled[edge["Child_ID"]]
+                    section, by = settled[edge["Child_ID"]]
+                    if by:
+                        edge["Source"] = credited(edge["Source"], words[edge["Child_ID"]], edge["Parent_ID"], by)
+                    edge["Parent_ID"] = section
                 writer.writerow(edge)
         new.replace(edges_path)
     return settled, open_words
