@@ -22,15 +22,16 @@ text and have no row. The audit has every article with its headword, label, orig
 
 | rows | |
 |---|---:|
-| inherited, under a CDIAL entry | 6,165 |
-| borrowed from a CDIAL headword | 2,659 |
-| formed from one entry or another word of the book (with the idioms) | 4,606 |
-| compounds | 3,574 |
-| other spellings of another row | 1,786 |
-| linked in the sidecar to a word of another language | 286 |
-| linked in the sidecar to one of Jambu's own cognate sets | 20 |
-| marked as loanwords, without a link | 368 |
-| without a link or a loan mark | 1,502 |
+| inherited, under a CDIAL entry | 6,169 |
+| borrowed from a CDIAL headword | 2,632 |
+| borrowed from a word of Macdonell's, Steingass's or Kittel's dictionary | 1,362 |
+| formed from one entry or another word (with the idioms) | 3,851 |
+| compounds | 3,349 |
+| other spellings of another row | 1,785 |
+| linked in the sidecar to a word of another language | 279 |
+| linked in the sidecar to one of Jambu's own cognate sets | 37 |
+| marked as loanwords, without a link | 58 |
+| without a link or a loan mark | 1,444 |
 
 ## Decisions to review
 
@@ -39,12 +40,15 @@ text and have no row. The audit has every article with its headword, label, orig
   another entry than before, and 723 are formed from a word and no longer reflexes of it.
 - **Turner's placing decides** where he has the same Marathi word with the same meaning, also against the book.
 - **The book's word is often a homonym or a synonym.** Its bracket says "Sk. yaṣṭi" for *lāṭhī* 'stick'; Turner has
-  *\*laṣṭi*. About 3,900 of the 6,165 inherited words lead to an entry that Claude chose.
+  *\*laṣṭi*. About 3,900 of the 6,169 inherited words lead to an entry that Claude chose.
 - **Learned words with an ending.** *vīrāvẽ* 'bravery' is formed in Marathi, so it is no loan, although *vīra* 'hero'
   is a learned word. A word with a Sanskrit ending of its own is formed from the entry and a loan.
-- **Words that Turner lacks.** Loans whose Sanskrit word has no entry keep only the loan mark (304). Macdonell's
-  Sanskrit dictionary, which is being prepared, can take most of them.
-- **Kannada, Persian and Arabic.** 286 words are borrowed from a word that Jambu has from another source. The book
+- **Words that Turner lacks** lead to Macdonell's Sanskrit dictionary where it has the very word that the book names
+  (1,806 articles), also if Turner has a shorter one: *upādāna* 'material cause' and not *dádāti* 'gives', *gurukula*
+  and not its two parts. Turner comes first wherever he has the word itself. 16 Persian and Arabic loans lead to
+  Steingass and 10 Kannada ones to Kittel. Loans that none of them has keep only the loan mark, and so do four whose
+  Kannada word comes from Marathi, such as *gaḍada* 'dark' (58 in all).
+- **Kannada, Persian and Arabic.** 279 words are borrowed from a word that Jambu has from another source. The book
   names the language for most, and Claude found the word. Where the book names Sanskrit for a Persian word
   (*gaja* 'a measure of length', Persian *gaz*), the link says otherwise.
 - **The transliteration is the book's**, with *e*, *o*, nasals before stops and a tilde for nasal vowels. DSAL's own
@@ -78,6 +82,11 @@ No new language or dialect. Old Marathi grows from 4,878 words to 21,126.
 - The whole suite on built tables: 7,094 tests passed and three failed. Two of these are about Jambu's own cognate sets
   and were repaired in #140; the third was a test of this source with a wrong expectation.
 - After that build, 26 links were changed because of the sound laws. It had links of the same kinds.
+- The links to the words of Macdonell, Steingass and Kittel came after it. All tables were built once more with them and
+  with Macdonell's dictionary on main at 93e3722d: 2,634,321 rows, and again each row and each link of this source
+  arrives. Its tests and those of `Link_Source`, of Macdonell and of Steingass pass on those tables.
+- That build also showed eight words that led in a circle through Kannada. They and 16 words of Jambu's newest cognate
+  sets were changed after it, to links of the same kinds.
 - Two runs of the importer give the same files.
 
 ## Not done here

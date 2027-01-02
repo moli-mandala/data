@@ -1420,10 +1420,11 @@ the 19,907 articles of S. G. Tulpule and Anne Feldhaus's *A Dictionary of Old Ma
 210 idioms. The first file held the words that an earlier importer could link to Turner; one importer writes both now.
 The text is the digital edition of the Digital South Asia Library. Its rights are Anne Feldhaus's, and it is used with
 permission via the SARVA project; the quotations are not in the repository. `Form` is the transliteration of the printed
-book. The book names a Sanskrit, Prakrit or Kannada word for most headwords, and each was looked up in Turner: 6,165
-words are inherited from an entry, 2,659 borrowed from Sanskrit, 7,318 formed from one entry or several, 652 formed from
-other words of the book, 909 other spellings of a word, 286 borrowed from other languages, and 20 belong to one of
-Jambu's own cognate sets; 1,870 have no link. `Link_Source` says whether the book or Claude made a link. The texts that
+book. The book names a Sanskrit, Prakrit or Kannada word for most headwords. Each was looked up in Turner, and a word
+that he lacks in Macdonell's Sanskrit, Steingass's Persian or Kittel's Kannada dictionary: 6,169 words are inherited
+from an entry, 3,994 borrowed, nearly all from Sanskrit, 6,327 formed from one word or several, 663 formed from other
+words of the book, 908 other spellings of a word, 279 borrowed from words of other sources, and 37 belong to one of
+Jambu's own cognate sets; 1,502 have no link. `Link_Source` says whether the book or Claude made a link. The texts that
 the book cites give the words their dates. Regenerate with `make ingest SOURCE=20270101-tulpule-old-marathi-rest`. See
 the [package notes](data/other/forms/raw_data/tulpule_1999/README.md) and the
 [review](source_checklists/20270101-tulpule-old-marathi-rest-review.md).
