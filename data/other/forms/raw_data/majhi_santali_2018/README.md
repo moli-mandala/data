@@ -130,9 +130,9 @@ each says what it rests on. Its source names the work that supports it and then 
 |---|---:|
 | inherited, a Munda set | 1,146 |
 | borrowed, an entry of Turner | 4,226 |
-| borrowed, one of Jambu's own cognate sets | 57 |
+| borrowed, one of Jambu's own cognate sets | 59 |
 | borrowed, one of 114 English words recorded for this book | 114 |
-| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,945 |
+| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,943 |
 | **with an origin** | **7,488** |
 | of these uncertain | 125 |
 

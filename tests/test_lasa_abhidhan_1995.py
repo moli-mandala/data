@@ -230,8 +230,8 @@ def test_links_have_the_right_kind():
         if works[0].startswith("CDIAL["):
             number = works[0].removeprefix("CDIAL[").removesuffix("]")
             assert link["Etymon_ID"] == number or link["Etymon_ID"].startswith("f_"), link  # a word inside the entry
-    assert kinds == {("reflex", "Munda set"): 1146, ("borrowed", "CDIAL"): 4226, ("borrowed", "Jambu's set"): 57,
-                     ("borrowed", "own"): 114, ("borrowed", "word"): 1945}
+    assert kinds == {("reflex", "Munda set"): 1146, ("borrowed", "CDIAL"): 4226, ("borrowed", "Jambu's set"): 59,
+                     ("borrowed", "own"): 114, ("borrowed", "word"): 1943}
     assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 125
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 

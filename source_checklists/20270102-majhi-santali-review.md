@@ -25,8 +25,8 @@ give no rows.
 |---|---:|
 | inherited, a Munda set | 1,146 |
 | borrowed, an entry of Turner (CDIAL) | 4,226 |
-| borrowed, one of Jambu's own cognate sets | 57 |
-| borrowed, a source word that Turner lacks | 2,059 |
+| borrowed, one of Jambu's own cognate sets | 59 |
+| borrowed, a source word that Turner lacks | 2,057 |
 | **with an origin** | **7,488** |
 | of these uncertain | 125 |
 | without an origin | 10,921 |
