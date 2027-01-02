@@ -156,7 +156,9 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
 - **All ancestry/derivation relations live in `cldf/edges.csv`**: `(Child_ID, Parent_ID, Kind, Rank, Pos, Source,
   Note)` with Kind ∈ {reflex, borrowed, variant, component, derived}. Rank 1 = the accepted
   etymology (≤1 per node across reflex/borrowed/variant); Rank ≥2 = alternate hypotheses
-  (`Note` carries `review:*` markers for auto-classified ones). `Pos` orders compound members
+  (`Note` carries `review:*` markers for auto-classified ones). What a sidecar says in `Notes` on a rank-1
+  reflex, loan or variant stays there, unless it begins with `cognate part: ` and so names the part of the
+  word that goes back to the entry. `Pos` orders compound members
   on `component` edges. A variant's rank-1 edge points at its **true target** (parent or
   sibling); the etymon is reached transitively — there is no separate Variant_Of pointer.
 - Nuristani/CDIAL editorial groupings use the existing rank-1 `reflex` slot with
