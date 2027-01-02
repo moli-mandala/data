@@ -31,8 +31,8 @@ Missionshaus, 1872; xviii + 1116 pp.). Citation key `gundert1872`.
 | `corrections.csv`, `letters.csv`, `english.csv` | by hand: 1,026 repairs of single places (`find` → `replace`, with their kind), 189 repairs of signs that DSAL shows as `/?/`, and 420 English words that DSAL mistyped |
 | `print.csv` | by hand, from the scan: the printed page of a paragraph where DSAL's differs, and its rank in print (`step` 0 main word, 1 sub-word, 2 word under a sub-word) |
 | `runs.csv`, `beside.csv`, `kinds.csv` | by hand: 6,554 lines with words that a paragraph explains on the way, 1,787 words printed beside another word, and 173 kinds of plants and animals |
-| `editorial.csv` | by hand: 10,312 decisions on single words (see below) |
-| `origins.csv` | by hand: 1,204 remarks on origin that the rules did not read correctly |
+| `editorial.csv` | by hand: 10,315 decisions on single words (see below) |
+| `origins.csv` | by hand: 1,212 remarks on origin that the rules did not read correctly |
 | `links.csv` | 15,280 origins of 13,760 words in DEDR, DBIA, Turner or this dictionary, each with what was compared |
 | `donors.csv` | by hand: 663 loans whose source Turner lacks, such as Persian and Portuguese words, with the place in Jambu that has it |
 | `names.csv`, `capitals.txt`, `foreign.txt` | one spelling for each name in the meanings, words that keep their capital, and words of European and Semitic languages |
@@ -40,6 +40,7 @@ Missionshaus, 1872; xviii + 1116 pp.). Citation key `gundert1872`.
 | `citations.csv` | 33,469 references from words to texts |
 | `audit.jsonl.gz` | every article: its repaired text, the repairs, and the rows and remarks of each paragraph |
 | `sample.csv`, `sample-review.csv`, `manifest.json` | the last seeded sample and the verdicts on it, counts and checksums |
+| `known-words.csv` | by hand: 954 facts about words that once were wrong or easily could be, such as their meaning, base word or entry; the tests look them up |
 
 `data/other/params/20270102-malayalam-loan-donors.csv` has 86 records of source words that Jambu lacked: 58
 Portuguese words with their page in Dalgado's *Portuguese Vocables in Asiatic Languages* (1936, `dalgado1936`), and 28
@@ -163,9 +164,10 @@ words under the one that they are made from. The entries of DEDR, DBIA and Turne
   paragraph another is explained), by a label ("CV." causative verb, "VN." verbal noun) or by its name: 21,399 of 24,217
   derived rows. It states every second spelling, and the source word of 578 of the 663 loans.
 
-**Base words.** A sub-word is made from the nearest word above it with which it begins, otherwise from the main word. 4,212
-were set by hand, above all where the nearest word is only spelled alike (vārijam 'lotus' is made from vāri 'water', not from vāri
-'rafter'). Where the main word is not the first part of a compound, the first part is its base. Main words have the base that the book
+**Base words.** A sub-word is made from the word that it stands under or, if it begins with more of another word before it in the article,
+from that one (naṭappunilam 'cultivated ground' < naṭappu, not < naṭakka 'to walk'). A word that begins with neither has a base only if its
+label says so ("VN.", "CV."). 4,212 were set by hand, above all where a word is only spelled alike (vārijam 'lotus' is made from
+vāri 'water', not from vāri 'rafter'). Where the main word is not the first part of a compound, the first part is its base. Main words have the base that the book
 names behind them (laukikam "S. (lōkam)"), and words with a prefix or a lengthened first vowel have the simple word where the meaning
 is plain from it (akīrtti 'want of fame' < kīrtti, kaumāram < kumāran), but not others (anubhavam, upadēśam).
 

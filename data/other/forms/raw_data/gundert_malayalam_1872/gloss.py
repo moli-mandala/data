@@ -71,6 +71,7 @@ class Glosses:
         text = re.sub(r"^[Ii]n (⟨[^⟩]*⟩),? (?=[A-Za-z(])", r"(in \1) ", text)                  # a word that is used only in the one phrase
         text = MALAYALAM.sub(lambda m: translit(joined(m.group(1))), text)
         text = re.sub(r"(?<=[a-z])- (?!(?:or|and|&|to)\b)(?=[a-z])", "-", expand(text)).strip()            # morning- star, at the end of a line
+        text = re.sub(r"(?<=[a-z]{3})(?<!\betc)\. (?=[a-z])", "; ", text)                          # slight acquaintance. So. experience
         text = OPENING.sub(lambda m: m.group(1) + self.lower(m.group(2)), text)
         return SEPARATOR.sub(lambda m: m.group(1) + self.lower(m.group(2)), text)
 

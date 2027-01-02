@@ -593,6 +593,8 @@ def define(sense: Sense) -> None:
                         (sense.sources if t[0] == "source" else sense.labels).append(t[1])
                         if t[0] in ("region", "use"):
                             sense.places.append((t[1], *place(text[:i], behind, out, t[1])))
+                elif inner == "?" and re.search(r"[a-z]\W?$", out.rstrip()):                # ``a pheasant (?)``
+                    out, taken = out.rstrip(" .,;") + " (?) ", j
                 elif ROMAN.fullmatch(inner):
                     pass
                 elif ETYMOLOGICAL.search(inner) or "⟨" in inner or re.match(r"(?:with )?(?:Acc|Dat|Loc|Soc|Instr|Abl|Gen)\.", inner):

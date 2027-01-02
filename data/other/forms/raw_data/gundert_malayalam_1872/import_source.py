@@ -56,9 +56,8 @@ def table(name: str, folder: Path = HERE) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def build(archive: Path) -> tuple[Rows, list[dict], list[dict]]:
-    """The rows, the references to texts and one audit record for every article."""
-    texts = extract.read(archive, HERE)
+def build(texts: dict[tuple[int, int], str]) -> tuple[Rows, list[dict], list[dict]]:
+    """The rows, the references to texts and one audit record for every article. ``texts`` are those that ``extract.read`` makes."""
     rows = Rows(Book(texts, HERE), HERE)
     rows.build()
     if unused := sorted(set(rows.book.decisions) - rows.book.used):
@@ -120,7 +119,7 @@ def main() -> None:
     args = parser.parse_args()
     if not args.pages:
         parser.error("the pages are not redistributed: name the archive with --pages or $GUNDERT_MALAYALAM_PAGES")
-    rows, citations, audit = build(Path(args.pages))
+    rows, citations, audit = build(extract.read(Path(args.pages), HERE))
     check(rows, citations, audit)
     counts = outputs.statistics(rows, audit, citations)
     if args.install:
