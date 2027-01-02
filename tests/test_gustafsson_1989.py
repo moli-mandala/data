@@ -115,7 +115,7 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         # The book names no origins: each link has the version of Claude that found it, after the article it leads to.
         assert bool(row["Link_Source"]) == bool(set(kind) - {"Variant_Of_Key"}), row
         assert not row["Link_Source"] or re.fullmatch(rf"(?:(?:CDIAL|dedr)\[\d+[A-Za-z]?\];)?{CLAUDE}", row["Link_Source"]), row
-    assert kinds == {"Parameter_ID": 1377, "Derivation_Parent_Keys": 5002, "Borrowed_From_Key": 1618, "Variant_Of_Key": 64}
+    assert kinds == {"Parameter_ID": 1377, "Derivation_Parent_Keys": 5002, "Borrowed_From_Key": 1619, "Variant_Of_Key": 64}
 
 
 def test_words_in_own_cognate_sets(importer, rows):

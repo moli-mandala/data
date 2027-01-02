@@ -1,11 +1,12 @@
 # Origins for the dictionaries added on 31 December 2026
 
-Nine Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
-Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 84,973 of
+Ten Indo-Aryan and Pashto dictionaries came into the repository on 31 December 2026 with few links to
+Turner's *Comparative Dictionary* (CDIAL), because the books cite no entry of it. This pass gave 143,969 of
 their unlinked words an origin. The rows are in the etymology sidecars `data/other/forms/etymologies/<source>.csv`.
 
 | source | words | inherited | borrowed | derived | compounds | corrected |
 |---|---:|---:|---:|---:|---:|---:|
+| `20261231-praharaj-odia` | 58,996 | 2,767 | 998 | 9,459 | 41,516 | 37 |
 | `20261231-carter-sinhala` | 45,628 | 1,211 | 8,134 | 16,107 | 20,176 | 75 |
 | `20261231-callewaert-bhakti` | 28,296 | 16,660 | 7,926 | 295 | 3,415 | |
 | `20261231-singh-panjabi` | 5,249 | 1,748 | 824 | 2,576 | 101 | 23 |
@@ -16,8 +17,8 @@ their unlinked words an origin. The rows are in the etymology sidecars `data/oth
 | `20261231-macalister-jaipuri` | 331 | 284 | 13 | 30 | 4 | |
 | `20261231-maniku-dhivehi` | 166 | 115 | 28 | | 21 | 2 |
 
-The Munda sources of the same day are not part of it. Links that a source's importer had made stay as they
-were, except the 285 corrected ones and two in the Nepali importer's `editorial.csv`.
+The columns leave out 4,256 of the Odia words, which are other forms of a word of the same book (`variant`). The Munda sources of the
+same day are not part of this. Links that a source's importer had made stay as they were, except the 322 corrected ones and two in the Nepali importer's `editorial.csv`.
 
 ## How a word got its origin
 
@@ -39,7 +40,7 @@ were, except the 285 corrected ones and two in the Nepali importer's `editorial.
    whose base alone has an entry have a `derived` link.
 
 Sircar's Sanskrit words that are CDIAL headwords are `reflex`, as with the other Sanskrit sources. Pashto is
-Iranian, so an Indo-Aryan word there is always `borrowed`. 480 words are `uncertain`: 238 Sinhala (140 of them perhaps from Tamil),
+Iranian, so an Indo-Aryan word there is always `borrowed`. 929 words are `uncertain`: 449 Odia, 238 Sinhala (140 of them perhaps from Tamil),
 120 Nepali (mostly Turner's own "cf." and "perhaps"), 61 Panjabi, 33 Pashto, 21 in the *Dictionary of Bhakti*, 6 of Sircar's and
 one of Maniku's. The 21 are forms of four words on whose origin the dictionaries disagree: *kāni* 'respect',
 *lauṭi* 'to return', *kʰeha* 'dust' and *lesi* 'to light a lamp'.
@@ -76,6 +77,32 @@ Three things differ from the other sources here:
   word: *hārita* 'lost', "Sanskrit hārita, derived from hārayati".
 - **675 loans lead to a Tamil word** of the *Tamil Lexicon* or of DEDR (*nariyā* 'jackal' to *nari*), 76 more to the Sanskrit word that
   came through Tamil.
+
+## Praharaj's Odia
+
+Nine tenths of these words lead to other words of the same book: 38,793 expressions to the words that they are made of, 7,353 words
+written together to their parts, and single words to the headword that they are formed from or are another form of.
+[The source's own review](20261231-praharaj-odia-review.md#origins-added-on-2-january-2027) says how this was done, which errors the
+checks found, and what stays open. The 39,693 loans from Sanskrit that are left are nearly all learned words that CDIAL has no entry for.
+
+## Words that only seemed to belong to no entry
+
+While Jambu's own word families were collected (`data/cognate-sets/`), 371 words of many languages turned up that looked as if no entry of
+CDIAL or DEDR had them, although another dictionary names an origin or the same word stands in an entry in another form. All of them
+were judged. 272 have a link now, 59 of these as uncertain.
+Nine got a link in their own dictionary in the meantime; for the others the origin did not convince, or a word family has them. The
+largest groups:
+
+| entry | words | |
+|---|---:|---|
+| 3197-2 *\*kīdr̥śaḍ-* | 27 | Gojri *kiṛo*, *kehṛā* 'who?, which?' |
+| 12583 *śŕ̥ṅga* | 25 | Bhilali *siṅgaḍā* 'horns' |
+| 8289 *púruṣa* | 16 | *purkhā* 'ancestor', a loan, as McGregor and Turner's Nepali dictionary say |
+| 13337 *sādhú* | 14 | *sāhūkār* 'money-lender', formed from *sāhū* 'merchant' |
+| 10191 *muṇḍa* | 14 | Bhili *munnī* 'girl' |
+| 5949-2 *\*tīmana* | 11 | *tīan*, *tiunā* 'vegetables' |
+| 10749a *rīḍhaka* | 10 | *rīṛh* 'spine' |
+| 11184 *vaktrá* | 9 | Marwari *bāko* 'mouth', uncertain |
 
 ## *kahā̃* 'where?'
 
