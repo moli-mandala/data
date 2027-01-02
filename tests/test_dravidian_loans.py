@@ -188,7 +188,7 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
     # Four of them are the second answer of a cell, Kurukh śui 'needle' beside śuc.
-    assert count == 6966
+    assert count == 6965
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā

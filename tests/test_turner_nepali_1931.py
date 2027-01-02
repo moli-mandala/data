@@ -16,7 +16,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, without_version
+from compiled import as_built, by_word, turner_lists_it, with_later_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -48,8 +48,8 @@ with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{i}", set()) for i, key in enumerate(BY_KEY)}
 _BY_IMPORTER = {FORM_IDS[a["rows"][0]] for a in AUDIT if a.get("rows") and a.get("link", {}).get("parent")}
-OWN = [link for link in SIDECAR if link["Form_ID"] in _BY_IMPORTER]
-LATER = [link for link in SIDECAR if link["Form_ID"] not in _BY_IMPORTER]         # added to other words afterwards
+OWN = [link for link in SIDECAR if link["Form_ID"] in _BY_IMPORTER and not turner_lists_it(link)]
+LATER = [link for link in SIDECAR if link["Form_ID"] not in _BY_IMPORTER or turner_lists_it(link)]         # added afterwards
 
 
 def row(place, tail=""):
@@ -186,7 +186,7 @@ def test_sidecar_ids_are_those_of_a_build():
     ranks = {}
     for link in SIDECAR:
         line = BY_KEY[key_of[link["Form_ID"]]]
-        assert not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
+        assert turner_lists_it(link) or not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
         assert link["Source"]
     for link in OWN:
         assert link["Kind"] in ("reflex", "borrowed") and link["Status"] == "accepted"
@@ -198,7 +198,7 @@ def test_sidecar_ids_are_those_of_a_build():
 
 def test_links_added_after_the_import():
     """They were found by comparing the words with CDIAL, or stand in Turner's own references ("cf. X", "v. X")."""
-    assert Counter(link["Kind"] for link in LATER) == {"reflex": 458, "derived": 447, "component": 335, "borrowed": 296}
+    assert Counter(link["Kind"] for link in LATER) == {"reflex": 462, "derived": 447, "component": 335, "borrowed": 298}
     assert all(link["Notes"] and link["Status"] in ("accepted", "uncertain") for link in LATER)
     # the order in which the importer writes the file, so that its next run changes nothing
     assert SIDECAR == OWN + LATER
@@ -536,10 +536,9 @@ def test_every_row_survives_the_build(compiled):
 def test_every_link_survives_the_build(compiled):
     nodes, keys, edges = compiled
     idents = {keys[ident]: ident for ident in nodes}
-    sidecar, later = {}, {}
-    for links, found in ((OWN, sidecar), (LATER, later)):
-        for link in links:
-            found.setdefault(link["Form_ID"], set()).add((link["Kind"], link["Etymon_ID"]))
+    sidecar, later = {}, by_word(LATER)
+    for link in OWN:
+        sidecar.setdefault(link["Form_ID"], set()).add((link["Kind"], link["Etymon_ID"]))
     changed = set()
     for key, line in BY_KEY.items():
         parts = [idents.get(part, part.removeprefix("id:")) for part in line["Derivation_Parent_Keys"].split("|") if part]
@@ -550,7 +549,6 @@ def test_every_link_survives_the_build(compiled):
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
             or sidecar.get(FORM_IDS[key], set()))
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])}
-        more = expected | later.get(FORM_IDS[key], set())                             # the next build brings later links in
-        if found not in (as_built(idents[key], expected), as_built(idents[key], more)):
+        if found != with_later_links(as_built(idents[key], expected), later[FORM_IDS[key]]):
             changed.add(key)
     assert changed <= AWAITING_REBUILD

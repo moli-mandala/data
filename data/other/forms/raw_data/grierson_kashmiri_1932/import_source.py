@@ -74,7 +74,8 @@ def opened(path: Path):
         with path.open("w", encoding="utf-8", newline="") as stream:
             yield stream
         return
-    with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as packed:
+    level = 0 if path == AUDIT_OUTPUT else 9                       # Git keeps of a file that is not compressed only the changed lines
+    with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=level) as packed:
         with io.TextIOWrapper(packed, encoding="utf-8", newline="") as stream:
             yield stream
 
