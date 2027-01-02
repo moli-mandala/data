@@ -9,7 +9,7 @@ not give itself. Details are in the
 | Source | *Sarala (Tribhasi) Bhasha Sikshyana Pustika*, twenty-one courses in tribal languages for field staff and teachers, Special Development Councils and Planning and Convergence Department, Government of Odisha, Bhubaneswar, November 2018; the PDFs at archive.org, `in.gov.tribals.74099` to `74121` without 74108 and 74119, downloaded on 2027-01-01 |
 | Permission | CC BY 4.0, as [Global Voices reported](https://globalvoices.org/2019/10/19/the-indian-state-of-odisha-publishes-online-dictionaries-in-21-indigenous-languages/) on 2019-10-19 for the "bi-lingual dictionaries and trilingual proficiency modules". The pages at archive.org name no licence |
 | Citation keys | one for each course: `amanatya2018bhatricourse`, `gamango2018saoracourse`, `murmu2018santalicourse`, `oram2018sadricourse`, `oram2018oraoncourse`, `munda2018mundacourse`, `wadaka2018kuvicourse`, `digal2018kuicourse`, `madakami2018koyacourse`, `tappo2018kisancourse`, `naik2018khadiacourse`, `juanga2018juangcourse`, `bandia2018hocourse`, `gond2018gondicourse`, `muduli2018gadabacourse`, `muduli2018didayicourse`, `kirsani2018bondacourse`, `jagat2018bhunjiacourse`, `sardar2018bhumijcourse`, `bariha2018binjhalcourse`, `naik2018bhuyancourse` |
-| Installed | `data/other/forms/20270101-odia-tribal-courses.csv` (8,929 rows) and `.yaml`, `append_order` 230; its etymology sidecar (3,002 links) |
+| Installed | `data/other/forms/20270101-odia-tribal-courses.csv` (8,929 rows) and `.yaml`, `append_order` 230; its etymology sidecar (4,996 links) |
 | Package | `data/other/forms/raw_data/odia_tribal_courses_2018/` |
 | Profiles | `conversion/olchiki-santali.txt` (new), `conversion/odia-tribal.txt`, `conversion/odia-tribal-sounds.txt` |
 | Tests | `tests/test_odia_tribal_courses_2018.py`, with additions to `tests/test_sound_profiles.py` |
@@ -22,18 +22,20 @@ another plant than its line. A cell with several words gives a row for each, whi
 of another one, because the books do not say how the words of a cell belong together. The audit has every cell with its
 rows. The number of the item is part of each `Entry_Key` and the same in all courses.
 
-| | five Indo-Aryan courses | six Dravidian courses |
-|---|---:|---:|
-| words | 2,006 | 2,599 |
-| inherited, an entry of Turner (CDIAL) | 1,207 | |
-| inherited, an entry of DEDR, or its and DBIA's sets for 'axe' and 'sun' | | 1,065 |
-| borrowed, an entry of Turner | 121 | 545 |
-| borrowed, an entry of DEDR | 15 | 1 |
-| borrowed, a source word that Turner lacks | 22 | 26 |
-| **with an origin** | **1,365** | **1,637** |
-| of these uncertain | 8 | 7 |
+| | five Indo-Aryan courses | six Dravidian courses | ten Munda courses |
+|---|---:|---:|---:|
+| words | 2,006 | 2,599 | 4,324 |
+| inherited, an entry of Turner (CDIAL) | 1,207 | | |
+| inherited, an entry of DEDR, or its and DBIA's sets for 'axe' and 'sun' | | 1,065 | |
+| inherited, a Munda set | | | 1,060 |
+| borrowed, an entry of Turner | 121 | 545 | 773 |
+| borrowed, an entry of DEDR | 15 | 1 | |
+| borrowed, a source word that Turner lacks | 22 | 26 | 161 |
+| **with an origin** | **1,365** | **1,637** | **1,994** |
+| of these uncertain | 8 | 7 | 61 |
 
-The ten courses in Munda languages (4,324 rows) have no links, as in the dictionaries. Their origins come with the next work on the Munda sources.
+The links of the ten courses in Munda languages came on 2 January 2027, in one piece of work with those of the nine Munda
+[dictionaries](20261231-odia-tribal-review.md) of the series.
 
 ## Decisions to review
 
@@ -48,7 +50,7 @@ The ten courses in Munda languages (4,324 rows) have no links, as in the diction
 - **Letters in an impossible order** (some 50), such as a vowel sign typed before its consonant or a nasal sign behind a closed one, were put right.
   `words/` keeps the cell as printed.
 - **Left out:** the other forms in the tables of cases and tenses, and the 370 sentences of each course, which are in `sentences.csv.gz`.
-- **Links are Jambu's own**, found and judged as in the dictionaries. 15 are uncertain (`Status`).
+- **Links are Jambu's own**, found and judged as in the dictionaries. 76 are uncertain (`Status`), 61 of them in the Munda courses.
 
 ## Languages and dialects
 
@@ -87,9 +89,13 @@ beforehand, with the meaning, language and native spelling of the source files, 
 have here; the two sources have no other links. On those tables the whole test suite passes (7,034 tests passed, 30 were skipped, none
 failed).
 
+With the 1,994 links of the courses' Munda words a third complete build, of main at `75aef947` (2 January 2027), ended in the same way. All
+4,996 lines of the sidecar arrived, and no word has two first links. In the whole suite on those tables 7,443 tests passed, 30 were skipped
+and four failed; none of the four comes from this source (the review of the dictionaries, `20261231-odia-tribal-review.md`, says what
+they are).
+
 ## Not done here
 
 - The compiled tables in `cldf/` are left to the next full build, and so are the generated checklist, `source_checklists/manifest.json` and
   `cldf/references.csv`. Only the hand-edited `sources.bib` and `dialects.csv` are changed.
 - The browser database was not refreshed (gate 13).
-- The Munda words have no links yet.
