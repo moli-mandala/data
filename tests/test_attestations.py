@@ -257,13 +257,15 @@ def test_signs_after_a_quotation(tulpule, words, citations):
 
 def test_nearly_all_old_marathi_words_have_a_citation(catalogue):
     rows = list(attestations.table(RAW / "tulpule_1999/citations.csv.gz"))
-    assert len(rows) == 44_612
+    assert len(rows) == 45_075
     assert {row["Siglum"] for row in rows} <= set(catalogue.signs["tulpule1999"])
     cited = {row["Entry_Key"] for row in rows}
-    assert len(cited) == 19_833
-    with (ROOT / "data/other/forms/20260810-tulpule-old-marathi.csv").open(encoding="utf-8", newline="") as stream:
-        installed = {re.sub(r":v\d+$", "", row[10]) for row in csv.reader(stream)}
-    assert len(installed) > 4_000 and len(installed - cited) < 10
+    assert len(cited) == 19_876 + 210                                         # entries, and the idioms inside them
+    installed = set()
+    for stem in ("20260810-tulpule-old-marathi", "20270101-tulpule-old-marathi-rest"):
+        with (ROOT / f"data/other/forms/{stem}.csv").open(encoding="utf-8", newline="") as stream:
+            installed |= {re.sub(r":v\d+$", "", row[10]) for row in csv.reader(stream)}
+    assert len(installed) == 20_089 and len(installed - cited) == 30
 
 
 # ---------------------------------------------------------------- on the compiled tables
