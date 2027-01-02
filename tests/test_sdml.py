@@ -37,7 +37,8 @@ def test_gloss_and_exclusions():
 def test_etymology_file_follows_from_the_two_tables():
  links=origins.read(origins.SIDECAR)
  assert origins.same(links,origins.sidecar(origins.surveyed()))
- assert len({r['Form_ID'] for r in links})==42936 and len(links)==47938
+ assert len({r['Form_ID'] for r in links})==42901 and len(links)==47903
+ assert not {r['Form_ID'] for r in links}&origins.in_a_set()      # a word of a set has its link there
  names={r[0]:r for r in csv.reader(DONORS.open())}   # a rebuild writes permanent IDs for these names
  foreign={r['Etymon_ID'] for r in links if r['Source']==origins.CLAUDE}
  assert foreign in (set(names),{compiled.form_ids().get(n) for n in names})

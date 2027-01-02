@@ -9,6 +9,8 @@ origin_words.csv  one line for every link of every dictionary word (Lexeme is on
 origin_forms.csv  for each meaning and each form that was heard, the lexeme it belongs to; several, joined by
                   +, are the parts of a compound or phrase. Forms that nobody could place are not listed.
 
+A word that one of Jambu's own cognate sets has (data/cognate-sets) gets its link there and none here.
+
 Run from the data repository: compares data/other/forms/etymologies/20260911-sdml.csv with the two tables;
 with --install it writes the file. The words are read from cldf/forms.csv, which needs the Git LFS files.
 """
@@ -81,9 +83,14 @@ def surveyed():
                 yield row["ID"], row["Gloss"], row["Form"]
 
 
+def in_a_set():
+    """The words that one of Jambu's own cognate sets has."""
+    return {row["Form_ID"] for path in (DATA / "data/cognate-sets").glob("*-words.csv") for row in read(path)}
+
+
 def sidecar(forms):
-    words, where = lexemes(), placed()
-    return [row for form_id, meaning, form in sorted(forms) if (meaning, form) in where
+    words, where, elsewhere = lexemes(), placed(), in_a_set()
+    return [row for form_id, meaning, form in sorted(forms) if (meaning, form) in where and form_id not in elsewhere
             for row in links(form_id, where[meaning, form], words)]
 
 
