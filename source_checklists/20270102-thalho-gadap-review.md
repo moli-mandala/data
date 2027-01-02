@@ -124,7 +124,7 @@ loans.
   #146, `test_compiled_alternates_keep_the_cell_identity` and `test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings`
   in #151, which is merged. The fourth, `test_every_file_outside_git_lfs_is_far_below_the_limit_of_github`, found the rebuilt
   `cldf/edges.csv` above its limit of 90 MB, which it is without this dictionary too. Since #154 `main` keeps that table in pieces.
-- `main` at 5a2cc6f0 (with #148 to #152 and #154) was merged after these builds. The 366 tests on sources, dialects, sound profiles,
+- `main` at 9b27ecf2 (with #148 to #156, #158 and #162) was merged after these builds. The 366 tests on sources, dialects, sound profiles,
   loans between families, cognate sets, Nuristani origins, checklists and the sizes of files pass with it, and `cognate_sets.py`
   still finds every word of the sets.
 
