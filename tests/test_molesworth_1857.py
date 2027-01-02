@@ -14,7 +14,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import article as entry_now, own_set_links, without_version
+from compiled import article as entry_now, own_set_links, without_persian_arabic_loans, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -55,7 +55,7 @@ RAW = read(FORMS, header=False)
 ROWS = [dict(zip(FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEM}.csv")
-SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
+SIDECAR = without_version(without_persian_arabic_loans(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")))
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{i}", set()) for i, key in enumerate(BY_KEY)}
 LINK_NOTES = {"", importer.ALSO, importer.FROM}
 OWN = [link for link in SIDECAR if link["Notes"] in LINK_NOTES]

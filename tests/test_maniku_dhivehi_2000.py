@@ -496,7 +496,7 @@ def test_relations_survive_the_build(compiled):
         later = {(kind, parent) for parent, kind in curated_links(ids[key])}     # added after the import
         assert found == own or found & later and found <= own | later or key in AWAITING_REBUILD, key
         assert found or nodes[ids[key]]["Status"] == "unlinked", key
-        kinds.update(kind for kind, _ in found)
+        kinds.update(kind for kind, _ in found & own)
     assert kinds["variant"] == 602
 
 

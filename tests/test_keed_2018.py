@@ -8,7 +8,7 @@ import unicodedata
 from pathlib import Path
 from functools import lru_cache
 import pytest
-from compiled import awaits_rebuild
+from compiled import awaits_rebuild, without_persian_arabic_loans
 from make_cldf import parse_file, WESTERN_SURVEY_FILES
 from segments import Tokenizer
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -176,7 +176,7 @@ def sidecar():
     """The curated links of KEED's words, and the key of each word by its ID."""
     with (ROOT/'data/form-identities.csv').open() as f:
         keys={r['Form_ID']:r['Source_Key'] for r in csv.DictReader(f) if r['Source_Key'].startswith('keed2018:')}
-    with (ROOT/'data/other/forms/etymologies/20260912-keed.csv').open() as f:return list(csv.DictReader(f)),keys
+    with (ROOT/'data/other/forms/etymologies/20260912-keed.csv').open() as f:return without_persian_arabic_loans(csv.DictReader(f)),keys
 
 def test_loans_are_linked_to_their_sources():
     """The etymology sidecar names the source of a loan once: on KEED's own source word where it has a row, else on the loan."""

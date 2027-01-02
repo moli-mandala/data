@@ -2265,8 +2265,13 @@ All words are Persian rows (`Pers`), also the 38,021 that the book marks as Arab
 are words that Arabic or Turkish took from Persian. The parts of compounds were looked up by rule and partly by
 reading (`Link_Source` `claude-opus-5-6`); about one compound in 75 may lead to a wrong word that is spelled alike.
 
-To give a loan its source, name the key of the row, `steingass1892:p0949:e012`, in `Borrowed_From_Key`, or its `f_` ID in
-an etymology sidecar.
+The Persian and Arabic loans of the other dictionaries lead to these words: 30,997 in 26 dictionaries and word lists, from
+Platts's Urdu to the lists from Sindh, and also 2,324 Persian and Arabic words that older sources had brought along as
+origins. Each link is a line of `data/other/forms/raw_data/persian_arabic_loans_2027/links.tsv` and says who stands behind
+it. The [README](data/other/forms/raw_data/persian_arabic_loans_2027/README.md) there has the rules, and what is still open.
+
+To give another loan its source, name the key of the row, `steingass1892:p0949:e012`, in `Borrowed_From_Key`, or its `f_` ID
+in an etymology sidecar.
 
 Rebuild with `make ingest SOURCE=20270101-steingass-persian`. See the
 [source package](data/other/forms/raw_data/steingass_persian_1892/README.md) and the

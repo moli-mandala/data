@@ -4,6 +4,7 @@ A word is found by its entry key through the registry of permanent IDs, data/for
 """
 
 import csv
+import importlib.util
 import unicodedata
 import warnings
 from collections import defaultdict
@@ -96,10 +97,39 @@ def _in_own_sets():
 
 
 @lru_cache(maxsize=1)
+def persian_arabic_loans():
+    """The program that reads the one table of the Persian and Arabic loans of all dictionaries."""
+    spec = importlib.util.spec_from_file_location(
+        "persian_arabic_loans", DATA / "data/other/forms/raw_data/persian_arabic_loans_2027/build_links.py")
+    program = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(program)
+    return program
+
+
+@lru_cache(maxsize=1)
+def _persian_arabic_words():
+    """IDs of the words that have their origin from that table."""
+    program = persian_arabic_loans()
+    words = program.words()
+    return {words[line["Word"]].address for line in program.table() if line["Kind"] != "none" and line["Word"] in words}
+
+
+def without_persian_arabic_loans(rows):
+    """Rows of an etymology file without those of the table of Persian and Arabic loans, which came after the import of a dictionary.
+
+    tests/test_perso_arabic_loans.py compares them with the table and with the compiled tables.
+    """
+    return [row for row in rows if row["Form_ID"] not in _persian_arabic_words()]
+
+
+@lru_cache(maxsize=1)
 def _own_set_links():
-    links = defaultdict(set)
+    links, loans = defaultdict(set), _persian_arabic_words()
     for row in _in_own_sets():
         links[row["Form_ID"]].add((row["Kind"], row["Etymon_ID"]))
+    for row in _read("cldf/edges.csv"):
+        if row["Child_ID"] in loans and (row["Parent_ID"], row["Kind"]) in curated_links(row["Child_ID"]):
+            links[row["Child_ID"]].add((row["Kind"], row["Parent_ID"]))
     return links
 
 
@@ -111,7 +141,8 @@ def without_version(rows):
 
 
 def own_set_links(form_id):
-    """The (kind, parent) pairs that a word of a dictionary has from Jambu's own cognate sets and not from the dictionary."""
+    """The (kind, parent) pairs in the tables that a word of a dictionary has from Jambu and not from the dictionary:
+    from Jambu's own cognate sets or from its table of Persian and Arabic loans."""
     return _own_set_links().get(form_id, set())
 
 
