@@ -175,8 +175,8 @@ the same entry by itself.
 | `By`, `Date` | as in `exceptions.csv` |
 
 On 2027-01-02 all of Turner's headwords that have words in three or more modern languages were tested, 6,308 of them (Lahnda and
-Saraiki count as one language). 3,268 hold: at most two modern languages have no word that comes from the headword by the laws. Of
-the others 327 are explained by a Pali or Prakrit word, and 668 have a form here. A form had to pass four tests, and so should a new one:
+Saraiki count as one language). 3,295 hold: at most two modern languages have no word that comes from the headword by the laws. Of
+the others 332 are explained by a Pali or Prakrit word, and 659 have a form here. A form had to pass four tests, and so should a new one:
 
 1. At least three languages have words that only this form explains, neither the headword nor a Pali or Prakrit word. Two of them are
    modern, and they belong to two regions, or else three are modern. Two languages are enough for a form that is attested, or that
@@ -188,6 +188,9 @@ the others 327 are explained by a Pali or Prakrit word, and 668 have a form here
 
 For the rest no single form was found. Where the reason is known, the row has it in place of a form. If a whole group of headwords
 fails in the same way, look at the law first.
+
+Kashmiri, Shina and Khowar had no part in this. Where only one of the two forms gives their word, it is the headword 93 times and the
+form here 32 times, which suggests that most of these changes belong to the languages of the plains alone.
 
 ## Trying a change
 
