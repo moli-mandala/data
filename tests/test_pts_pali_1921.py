@@ -15,7 +15,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import by_word, own_set_links, turner_lists_it, with_later_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -215,7 +215,8 @@ def test_sidecar_ids_are_those_of_a_build():
     assert [one["Etymon_ID"] for one in OWN if one["Form_ID"] == FORM_IDS[key("1.5")]] == ["6", "2"]      # aŋsa 'shoulder'
     for one in LATER:
         line = BY_KEY[key_of[one["Form_ID"]]]
-        assert not (one["Form_ID"] in ranks or line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
+        assert turner_lists_it(one) or not (
+            one["Form_ID"] in ranks or line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
 
 
 def test_links_follow_the_audit():
@@ -599,10 +600,9 @@ def test_every_row_survives_the_build(compiled):
 
 def test_every_link_survives_the_build(compiled):
     nodes, keys, edges = compiled
-    idents, sidecar, later = {keys[ident]: ident for ident in nodes}, {}, {}
-    for links, found in ((OWN, sidecar), (LATER, later)):
-        for one in links:
-            found.setdefault(one["Form_ID"], set()).add((one["Kind"], one["Etymon_ID"]))
+    idents, sidecar, later = {keys[ident]: ident for ident in nodes}, {}, by_word(LATER)
+    for one in OWN:
+        sidecar.setdefault(one["Form_ID"], set()).add((one["Kind"], one["Etymon_ID"]))
     for name, line in BY_KEY.items():
         parts = [idents[part] for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = (
@@ -611,5 +611,5 @@ def test_every_link_survives_the_build(compiled):
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
             or sidecar.get(FORM_IDS[name], set()) | own_set_links(idents[name]))
-        found, extra = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}, later.get(FORM_IDS[name])
-        assert found == expected or extra and found in (extra, expected | extra), name        # a later link comes in with the next build
+        found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[name], [])}
+        assert found == with_later_links(expected, later[FORM_IDS[name]]), name

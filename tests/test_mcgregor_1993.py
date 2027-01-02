@@ -15,7 +15,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import article, own_set_links
+from compiled import article, by_word, own_set_links, with_later_links
 import originals
 from gloss_policy import public_gloss
 from make_cldf import parse_file
@@ -25,6 +25,7 @@ ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/mcgregor_hindi_1993"
 STEM = "20261231-mcgregor-hindi"
 FORMS = ROOT / f"data/other/forms/{STEM}.csv"
+SIDECAR = ROOT / f"data/other/forms/etymologies/{STEM}.csv"                  # links that were added after the import
 TEXTS = ROOT / f"data/other/entry_texts/{STEM}.csv"
 REGISTRY = ROOT / "data/form-identities.csv"
 PAGES = Path(os.environ.get("MCGREGOR_HINDI_PAGES", ROOT.parent / "tmp/mcgregor-hindi-pages.tar.xz"))
@@ -705,10 +706,11 @@ def test_every_row_survives_the_build(compiled):
 
 def test_every_link_survives_the_build(compiled):
     _, idents, edges = compiled
+    later = by_word(read(SIDECAR))
     for name, line in BY_KEY.items():
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
         expected |= {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else set()
         expected |= {("borrowed", article(line["Borrowed_From_Key"].removeprefix("id:")))} if line["Borrowed_From_Key"] else set()
         expected |= own_set_links(idents[name])
-        assert edges.get(idents[name], set()) == expected, name
+        assert edges.get(idents[name], set()) == with_later_links(expected, later[idents[name]]), name

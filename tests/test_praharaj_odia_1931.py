@@ -18,7 +18,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links
+from compiled import by_word, own_set_links, turner_lists_it, with_later_links
 from dialects import load_dialect_aliases, normalize_dialect
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -57,8 +57,8 @@ DECIDED = {line["entry"]: line for line in read(PKG / "links.csv")}
 # the ID that a build gives a new row follows from its Entry_Key and its place in the file
 FORM_IDS = {name: mint_id(fingerprint({}, row["Entry_Key"]), f"{STEM}-{place}", set()) for place, (name, row) in enumerate(BY_KEY.items())}
 INSIDE = {FORM_IDS[name]: line for name, line in DECIDED.items() if line["etymon"].startswith("f_")}
-OWN = [line for line in SIDECAR if line["Form_ID"] in INSIDE]
-LATER = [line for line in SIDECAR if line["Form_ID"] not in INSIDE]                  # added to other words afterwards
+OWN = [line for line in SIDECAR if line["Form_ID"] in INSIDE and not turner_lists_it(line)]
+LATER = [line for line in SIDECAR if line["Form_ID"] not in INSIDE or turner_lists_it(line)]                  # added afterwards
 
 
 def tags(name):
@@ -340,7 +340,7 @@ def test_the_etymology_file_names_the_ids_of_a_build():
     assert SIDECAR == OWN + LATER and len(OWN) == len({line["Form_ID"] for line in OWN}) == 2169
     for line in SIDECAR:
         row = BY_KEY[of[line["Form_ID"]]]
-        assert not (row["Parameter_ID"] or row["Borrowed_From_Key"] or row["Variant_Of_Key"]), row["Entry_Key"]
+        assert turner_lists_it(line) or not (row["Parameter_ID"] or row["Borrowed_From_Key"] or row["Variant_Of_Key"]), row["Entry_Key"]
     for line in OWN:
         assert (line["Kind"], line["Rank"], line["Status"]) == ("borrowed", "1", "accepted") and line["Notes"], line
         assert all(re.fullmatch(rf"CDIAL\[\d+[a-z]?\]|{KEY}\[p\. .+\]|{CLAUDE}", source) for source in line["Source"].split(";")), line
@@ -582,12 +582,11 @@ def test_every_row_survives_the_build(compiled):
 def test_every_link_survives_the_build(compiled):
     forms, links = compiled
     merged = {line["Addendum_ID"]: line["Main_ID"] for line in read(ROOT / "cldf/merges.csv")}
-    later, inside = {line["Form_ID"] for line in LATER}, {line["Form_ID"]: line["Etymon_ID"] for line in OWN}
+    later, inside = by_word(LATER), {line["Form_ID"]: line["Etymon_ID"] for line in OWN}
     for name, row in BY_KEY.items():
-        if FORM_IDS[name] in later:
-            continue
         kind, parent = next(((kind, row[field]) for kind, field in zip(("reflex", "variant", "borrowed", "derived"), LINKS) if row[field]), ("", ""))
         parent = FORM_IDS[parent.removeprefix(f"{KEY}:")] if parent.startswith(f"{KEY}:") else parent.removeprefix("id:")
         if FORM_IDS[name] in inside:
             kind, parent = "borrowed", inside[FORM_IDS[name]]
-        assert links.get(name, set()) == ({(kind, merged.get(parent, parent))} if kind else own_set_links(FORM_IDS[name])), name
+        own = {(kind, merged.get(parent, parent))} if kind else own_set_links(FORM_IDS[name])
+        assert links.get(name, set()) == with_later_links(own, later[FORM_IDS[name]]), name

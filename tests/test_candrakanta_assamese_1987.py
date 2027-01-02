@@ -17,7 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import by_word, own_set_links, turner_lists_it, with_later_links, without_version
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -51,8 +51,8 @@ COUNTS = MANIFEST["counts"]
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{i}", set()) for i, key in enumerate(BY_KEY)}
 _BY_IMPORTER = {FORM_IDS[word["rows"][0]] for found in AUDIT.values() for word in found.get("words", [])
                 if word.get("link", {}).get("parent") and word.get("rows")}
-OWN = [link_ for link_ in SIDECAR if link_["Form_ID"] in _BY_IMPORTER]
-LATER = [link_ for link_ in SIDECAR if link_["Form_ID"] not in _BY_IMPORTER]        # added to other words afterwards
+OWN = [link_ for link_ in SIDECAR if link_["Form_ID"] in _BY_IMPORTER and not turner_lists_it(link_)]
+LATER = [link_ for link_ in SIDECAR if link_["Form_ID"] not in _BY_IMPORTER or turner_lists_it(link_)]        # added afterwards
 
 
 def row(place, tail=""):
@@ -215,7 +215,7 @@ def test_sidecar_ids_are_those_of_a_build():
     assert SIDECAR == OWN + LATER                                  # the order in which the importer writes them
     for found in SIDECAR:
         line = BY_KEY[key_of[found["Form_ID"]]]
-        assert not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
+        assert turner_lists_it(found) or not (line["Parameter_ID"] or line["Borrowed_From_Key"] or line["Variant_Of_Key"]), line["Entry_Key"]
     for found in OWN:
         line = BY_KEY[key_of[found["Form_ID"]]]
         assert not line["Derivation_Parent_Keys"], line["Entry_Key"]
@@ -596,12 +596,10 @@ def test_every_row_survives_the_build(compiled):
 def test_every_link_survives_the_build(compiled):
     nodes, keys, edges = compiled
     merged = {line["Addendum_ID"]: line["Main_ID"] for line in read(ROOT / "cldf/merges.csv")}
-    idents, sidecar, later = {keys[ident]: ident for ident in nodes}, {}, {found["Form_ID"] for found in LATER}
+    idents, sidecar, later = {keys[ident]: ident for ident in nodes}, {}, by_word(LATER)
     for found in OWN:
         sidecar.setdefault(found["Form_ID"], set()).add((found["Kind"], found["Etymon_ID"]))
     for key, line in BY_KEY.items():
-        if idents[key] in later:
-            continue
         parts = [idents[part] for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = (
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
@@ -609,5 +607,5 @@ def test_every_link_survives_the_build(compiled):
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts}
             or sidecar.get(FORM_IDS[key], set()) | own_set_links(idents[key]))
-        assert {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])} == {
-            (kind, merged.get(parent, parent)) for kind, parent in expected}, key
+        assert {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])} == with_later_links(
+            {(kind, merged.get(parent, parent)) for kind, parent in expected}, later[idents[key]]), key

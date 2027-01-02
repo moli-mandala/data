@@ -1374,8 +1374,8 @@ and the corrections are in tables beside the importer. The Devanagari is transcr
 the short *a* only where it is said and च and ज in the two sounds that Molesworth describes. The complete articles
 are entry texts, and `Gloss` has a short meaning. His letters C, R, W and N. D. are the dialects
 `molesworth-konkan`, `-rajapur`, `-wari` and `-north-desh`; S, (S), P, A, T and Port. give the loan tags, but H
-(Hindustani) does not. 9,258 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
-the Sanskrit headword; 3,398 of them are borrowed, because one of the two books says so. 10,909 name the Marathi words
+(Hindustani) does not. 9,263 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
+the Sanskrit headword; 3,399 of them are borrowed, because one of the two books says so. 10,907 name the Marathi words
 that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth-marathi`. See the
 [package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the
 [review](source_checklists/20261231-molesworth-marathi-review.md).

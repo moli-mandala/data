@@ -46,3 +46,15 @@ def test_an_importer_that_runs_again_keeps_the_version_and_the_later_links(tmp_p
         ("f_a", "CDIAL[1];claude-opus-5-6"), ("f_b", "claude-opus-5-5"), ("f_c", "CDIAL[3]"),  # the link of f_c is another one now
         ("f_d", "dedr[4]"), ("f_later", "CDIAL[5];claude-opus-5-6")]
     assert again[0]["Source"] == "CDIAL[1]"
+
+
+def test_an_importer_that_runs_again_keeps_what_turner_lists_himself(tmp_path):
+    """Such a link may stand on a word that the importer links as well, here or in its CSV; any other may not."""
+    def link(form, etymon, rank="1", notes=""):
+        return {"Form_ID": form, "Etymon_ID": etymon, "Kind": "reflex", "Rank": rank, "Status": "accepted", "Source": "CDIAL", "Notes": notes, "Pos": ""}
+
+    path, turner = tmp_path / "book.csv", "Turner has the same word: khaśa ‘itch’"
+    stands, falls = [link("f_a", "3854", "2", turner), link("f_csv", "3883", notes=turner)], [link("f_a", "9"), link("f_csv", "9")]
+    overlay.write_file(path, [link("f_a", "3853"), *stands, *falls])
+    assert [dict(row) for row in overlay.with_later_rows([link("f_a", "3853")], path, ["f_csv"])] == [link("f_a", "3853"), *stands]
+    assert [dict(row) for row in overlay.with_later_rows([link("f_a", "3854")], path, ["f_csv"])] == [link("f_a", "3854"), stands[1]]

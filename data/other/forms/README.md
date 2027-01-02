@@ -36,4 +36,9 @@ book supports. An empty `Link_Source` says nothing about who made the link, sinc
 `etymologies/` with the same word, parent and `Kind` adds the `Source` of such a link without a change to the CSV. It does not
 replace a `Link_Source`.
 
+Some importers write the file in `etymologies/` of their source themselves. They keep what was added there later for words
+that they leave without a link (`with_later_rows` in `etymology_assignments.py`). For a word that they link themselves, a
+later row stays only if its note begins with `Turner has the same word`: he lists that very word, in the same language and
+spelling, in another entry or in a second one.
+
 \d+.*?[ɦh]\n

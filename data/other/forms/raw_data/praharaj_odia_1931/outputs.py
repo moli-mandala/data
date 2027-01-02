@@ -92,14 +92,15 @@ def sidecar(rows: Rows, stem: str, repository: Path) -> list[list[str]]:
 
 
 def with_later_links(own: list[list[str]], rows: Rows, path: Path, stem: str, repository: Path) -> list[list[str]]:
-    """The links made here, then those that the file has got since for words that this import leaves without one."""
-    from etymology_assignments import with_later_rows
+    """The links made here, then those that the file has got since for words that this import leaves without one, or for a
+    word that Turner lists himself in another entry."""
+    from etymology_assignments import TURNERS_WORD, with_later_rows
 
     ours = re.compile("|".join(re.escape(text).replace(r"\{\}", ".+") for text in set(BASIS.values())))          # of an earlier run, too
     kept = with_later_rows([dict(zip(LINK_FIELDS, line)) for line in own], path)[len(own):]
     later = [row for row in kept if not ours.fullmatch(row["Notes"])]
     free = {row.key for row in rows.rows if not (row.parameter or row.borrowed_from or row.variant_of)} if later else set()
-    if lost := sorted({row["Form_ID"] for row in later} - set(permanent_ids(rows.rows, free, stem, repository).values())):
+    if lost := sorted({row["Form_ID"] for row in later if not row["Notes"].startswith(TURNERS_WORD)} - set(permanent_ids(rows.rows, free, stem, repository).values())):
         raise SystemExit(f"{path.name}: the links of {len(lost)} IDs, such as {lost[0]}, fit no word that this import leaves without a link. "
                          "Take them out by hand")
     return own + [[row[name] for name in LINK_FIELDS] for row in later]

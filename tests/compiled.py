@@ -10,7 +10,7 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from etymology_assignments import changed_since_build, read_assignments
+from etymology_assignments import TURNERS_WORD, changed_since_build, read_assignments
 from originals import NotCheckedHere
 
 DATA = Path(__file__).resolve().parents[1]
@@ -143,6 +143,36 @@ def _curated():
 def curated_links(form_id):
     """The (parent, kind) pairs that the etymology files give a word."""
     return _curated().get(form_id, set())
+
+
+def turner_lists_it(link):
+    """Whether a curated link was read off Turner's own list of words (``etymology_assignments.TURNERS_WORD``).
+
+    It may stand on a word that the import of its dictionary linked already, or on a second spelling: it corrects
+    that link (rank 1) or gives the origin of another sense (rank 2 and higher).
+    """
+    return link["Notes"].startswith(TURNERS_WORD)
+
+
+def by_word(rows):
+    """The rows of an etymology file, listed by the word that they link."""
+    words = defaultdict(list)
+    for row in rows:
+        words[row["Form_ID"]].append(row)
+    return words
+
+
+def with_later_links(own, later):
+    """The (kind, parent) pairs that a word has in the tables: those of its dictionary, as later links change them.
+
+    ``later`` are the rows that were added to the word in its etymology file; those that wait for the next rebuild
+    are left out. One of rank 1 that calls the word inherited or borrowed takes the place of its inherited, borrowed
+    or variant link, and the links to what it is formed from stay beside it.
+    """
+    later = [link for link in later if (link["Form_ID"], link["Etymon_ID"], link["Kind"]) not in awaiting_rebuild()]
+    if any(link["Rank"] == "1" and link["Kind"] in ("reflex", "borrowed") for link in later):
+        own = {(kind, parent) for kind, parent in own if kind not in ("reflex", "borrowed", "variant")}
+    return own | {(link["Kind"], article(link["Etymon_ID"])) for link in later}
 
 
 @lru_cache(maxsize=1)

@@ -159,15 +159,16 @@ same spelling, nasal vowels aside, so Turner's own placing of the word decides.
   placing stands, unless the word keeps a consonant that inheritance would have changed (चरित).
 - **Learned and popular form.** In "अंजलि … S pop. अंजळी" the learned form is the loan and the popular one the
   inherited word.
-- **The sidecar** (`data/other/forms/etymologies/20261231-molesworth-marathi.csv`, 316 links of 187 words) holds
-  what the forms table cannot: 125 words that Turner has under two or three entries, loans from a word of
+- **The sidecar** (`data/other/forms/etymologies/20261231-molesworth-marathi.csv`, 320 links of 189 words) holds
+  what the forms table cannot: 127 words that Turner has under two or three entries, loans from a word of
   another modern language (49), and extended stems. Rows that are added there later for other words stay when the
-  importer runs again, if they have a note.
+  importer runs again, if they have a note. For a word that the importer links itself, a later row stays if its note
+  begins with "Turner has the same word": Turner lists that word in another entry, or in a second one.
 
 ## Links between Marathi words
 
-10,909 words name the Marathi word or words that they are made from (`Derivation_Parent_Keys`): 8,209 one,
-2,700 several. They come from the bracket ("(टाळ & कुटणें)"), or from the article in which the word stands. A word
+10,907 words name the Marathi word or words that they are made from (`Derivation_Parent_Keys`): 8,209 one,
+2,698 several. They come from the bracket ("(टाळ & कुटणें)"), or from the article in which the word stands. A word
 is linked only if every word it is made from has an article. If a word has several articles, the meaning that the
 bracket gives it, its label or `bases.csv` picks one.
 

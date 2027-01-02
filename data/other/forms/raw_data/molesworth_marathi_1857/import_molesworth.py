@@ -1241,7 +1241,7 @@ def write(records: list[Record], entries, apart: dict[str, str], digest: str) ->
     for record in records:
         if record.host:
             inside[record.host.key] += record.rows
-    with AUDIT.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as handle:
+    with AUDIT.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=0, mtime=0, filename="") as handle:
         header = {"source": KEY, "pages_sha256": digest, "entries": len(entries), "articles": len(records)}
         handle.write((json.dumps(header) + "\n").encode())
         for page, number, words, markup in entries:
