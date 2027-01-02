@@ -47,6 +47,10 @@ were supplied and the links.
 - **About ninety word classes of the book are changed.** It prints "a." for about fifty nouns and "n." for about forty adjectives.
 - **Links are Turner's.** No origin was added that CDIAL does not have for the same Sindhi word. New origins are a separate piece of
   work. 60 rows have a second choice in the sidecar, mostly because Turner himself gives the word under two entries.
+- **Each link says who made it** (`Link_Source`, added on 2027-01-01). Where the book itself puts two words together, the cell is empty
+  (12,790 links). 3,467 links are Turner's: he has the same Sindhi word with the same meaning. 1,341 are his entries too, but
+  Claude Opus 5.6 settled by reading that the words of the two books are the same. 587 words hang on another base than the one
+  under which the book prints them; that choice is Claude's alone.
 - **Loans.** A word is a loan if either book calls it one: 133 rows by Turner's text, 28 that the book calls corruptions of English words and
   one that it calls Biluchi. Nine more are loans by their sounds: *kaljug̠u*, *nisco*, *sīlu*, *nīlu* and *kā̃cu*, and, marked as uncertain,
   *jaraṇu* 'to burn' and the lunar days *ḇārisi*, *terasi* and *cauḍ̠isi*. Persian and Arabic words have no tag.

@@ -25,6 +25,7 @@ from turner import LANGUAGE, LENDERS, MATCH, Turner
 
 HERE = Path(__file__).resolve().parent
 NAMED = (*LENDERS, 'Sanskrit', 'Persian', 'Bihari')                                         # a tag loan:<name> each
+CLAUDE = 'claude-opus-5-6'                                                                  # cldf/sources.bib; it made links.csv and loans.csv
 
 
 @dataclass
@@ -43,6 +44,11 @@ class Link:
     def sidecar(self):
         """Whether the etymology sidecar has to hold the link: a lender's word, several entries, or an uncertain link."""
         return self.parent.startswith('f_') or bool(self.others) or self.uncertain and bool(self.parent)
+
+    @property
+    def judged(self):
+        """Whether it takes more than Turner's own word: the two books differ in spelling or meaning, or only the sounds show the loan."""
+        return not self.rule.startswith('same word and meaning') or self.remark.startswith('judged by')
 
     @property
     def tags(self):
@@ -103,6 +109,15 @@ class Linker:
             seen.add(ident)
             ident = self.cdial.parent[ident]
         return ident.split('-')[0]
+
+    def credit(self, link, parent):
+        """who made the link to `parent`"""
+        return f'CDIAL[{self.root(parent)}]' + f';{CLAUDE}' * link.judged
+
+    def cells(self, link):
+        """the cells of a row that hold its link to CDIAL"""
+        where = {'Parameter_ID': link.parent} if link.kind == 'reflex' else {'Borrowed_From_Key': 'id:' + link.parent}
+        return where | {'Link_Source': self.credit(link, link.parent)}
 
     def lender(self, link, spelled):
         """the lender and the doubt that loans.csv has for the word"""
