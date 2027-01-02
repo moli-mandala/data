@@ -2721,6 +2721,28 @@ The importer needs Cologne's archive `mdtxt.zip` (`MACDONELL_ZIP`), which is not
 [source package](data/other/forms/raw_data/macdonell_sanskrit_1893/README.md) and the
 [review](source_checklists/20270102-macdonell-sanskrit-review.md).
 
+## Five vocabularies of Balochi (2 January 2027)
+
+`data/other/forms/20270102-balochi-dsal.csv` has the vocabularies of five books: M. L. Dames's *Sketch of the Northern Balochi
+Language* (1881) and its second edition, the *Text Book of the Balochi Language* (1922), Barker and Mengal's *Course in Baluchi*
+(1969), Mumtaz Ahmad's *Baluchi Glossary* (1985) and N. A. Collett's *Grammar, Phrase Book and Vocabulary of Baluchi* (1986).
+Jambu had 686 Balochi words; these are 12,568 rows, among them 2,020 phrases. The texts are the digital editions of the Digital
+South Asia Library, used with permission via the SARVA project. Those of Dames lack 256 entries and the meanings behind his
+braces, which come from scans of the books.
+
+Every row names its dialect: Rakhshani (5,897), Eastern Hill (4,126), Kechi (2,513), Makrani (28) or Panjguri (4). `Original`
+keeps the letters of each book; the table form is the same spelling for all five.
+
+8,713 rows have a link. 3,871 are loans that lead to the word of the source language, mostly in Steingass's Persian and Mewaram's
+Sindhi dictionary; Dames names the language for 1,376 of his words, and the rest was worked out, where sound and meaning are clear,
+with `claude-opus-5-6` in `Link_Source`. 4,279 are formed from other words or are phrases and compounds of them, and 563 are other
+forms of a word. The inherited words have no link yet. `same_words.csv` in the package says which words of the five books are the
+same (1,849 words, 4,895 rows), so that an origin found for one can go to all.
+
+Rebuild with `make ingest SOURCE=20270102-balochi-dsal` (needs DSAL's saved pages, `$DSAL_COPIES`). See the
+[source package](data/other/forms/raw_data/balochi_dsal/README.md) and the
+[review](source_checklists/20270102-balochi-dsal-review.md).
+
 ## The Pali Text Society's Pali–English Dictionary (31 December 2026)
 
 `data/other/forms/20261231-pts-pali.csv` has the whole of T. W. Rhys Davids and William Stede's *Pali Text Society's
