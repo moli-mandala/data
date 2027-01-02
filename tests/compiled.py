@@ -64,6 +64,13 @@ def _own_set_links():
     return links
 
 
+def without_version(rows):
+    """Rows of an etymology file with the cited works alone as their Source, without the version of Claude that worked the link out."""
+    from etymology_assignments import VERSION
+
+    return [{**row, "Source": VERSION.sub("", row["Source"])} for row in rows]
+
+
 def own_set_links(form_id):
     """The (kind, parent) pairs that a word of a dictionary has from Jambu's own cognate sets and not from the dictionary."""
     return _own_set_links().get(form_id, set())

@@ -18,7 +18,7 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import own_set_links
+from compiled import own_set_links, without_version
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -42,7 +42,7 @@ def read(path, fields=None):
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", rows.FIELDS)
 BY_KEY = {row["Entry_Key"]: row for row in ROWS}
 TEXTS = {text["Entry_Key"]: text for text in read(ROOT / f"data/other/entry_texts/{STEM}.csv")}
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_version(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 LINKS = [link.Link(**line) for line in read(PKG / "links.csv")]
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = [json.loads(line) for line in _handle]
