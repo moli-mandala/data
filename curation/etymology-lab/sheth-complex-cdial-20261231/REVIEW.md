@@ -209,7 +209,8 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
 
 - **Every statement is so.** `--claims` reads 43,176 lines against the compiled tables, Turner's text and the DEDR, and
   none is wrong: headword, cited word, section, note, meaning, and that a word which Turner does cite is not said to be
-  missing.
+  missing. That holds for tables built after 2 January 2027; the ones before spell 23 of Turner's entries otherwise,
+  such as *sōdʰayayati* for *śōdʰayayati* (12630-2), and 48 lines do not agree with them.
 - **Four random samples**, each drawn after what the one before had shown was worked in. None of 530 links of words
   leads to a wrong word; seven led to the wrong section of the right entry, or to an entry beside it. None of 120
   links of Sanskrit equivalents is wrong. Of 355 lines without a link, four should have had one. Each of these finds
