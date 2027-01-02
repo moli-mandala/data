@@ -170,6 +170,7 @@ the same entry by itself.
 | `Old_Form` | the other form, without an asterisk, in the spelling of the headwords, with *e* and *o* short before two consonants. Empty if the row only gives a reason |
 | `Stage` | `OIA` if the form can be Old Indo-Aryan: one that a text or a lexicon has, or one with another vowel or suffix. `MIA` if it has what only Middle Indo-Aryan has, such as a double consonant from two different ones, *cʰ* from *kṣ*, or two syllables drawn together |
 | `Change` | how the form differs from the headword, in a few words |
+| `Attested` | where a text or a dictionary has the form, if one does: *Prakrit paccʰuttāva (Sheth p. 511)*. It may have another ending there, a short vowel before two consonants, or what Prakrit leaves of a consonant between vowels. Sheth's pages are those of the second edition. Empty if the form is reconstructed, and only then does the site put an asterisk before it |
 | `Kind`, `Note` | a reason for all exceptions below this entry that have no other, as in `exceptions.csv`: the numbers from 11 to 99, which have influenced each other, or words that imitate a sound. Empty if the row only gives a form |
 | `By`, `Date` | as in `exceptions.csv` |
 
