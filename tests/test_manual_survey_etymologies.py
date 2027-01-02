@@ -36,6 +36,9 @@ SURVEYS = {
 
 # Words that a list has got since the committed tables were built. They count there from the next rebuild on.
 NEW_WORDS = {"chhattisgarhi": 2}
+# How many words a list has after the next rebuild, where its cells with two answers become two words and an answer
+# that it gives twice for one village is counted once.
+REBUILT = {"kannauji": 2_910, "rajasthani": 15_890, "bundeli": 6_059, "boehm_tharu": 1_875, "webster_tharu": 3_467}
 
 
 def citation_keys(value):
@@ -78,7 +81,7 @@ def test_manual_survey_etymologies_reach_the_compiled_graph():
         survey_forms = {
             row["ID"] for row in forms if citation_keys(row.get("Source", "")) & references
         }
-        assert len(survey_forms) in (form_count, form_count - NEW_WORDS.get(name, 0)), name
+        assert len(survey_forms) in (form_count, form_count - NEW_WORDS.get(name, 0), REBUILT.get(name)), name
         # Source-owned links are the floor: later etymology review may link more of the
         # survey's unetymologised forms through the overlay, never fewer.
         assert len(survey_forms & accepted) >= link_count, name

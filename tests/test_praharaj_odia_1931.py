@@ -20,6 +20,7 @@ import _package_modules
 from assign_form_ids import fingerprint, mint_id
 from compiled import own_set_links
 from dialects import load_dialect_aliases, normalize_dialect
+from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 from unify_cldf import section_entry
 from utils import language_code
@@ -573,7 +574,8 @@ def test_every_row_survives_the_build(compiled):
     for name, form in forms.items():
         row = BY_KEY[name]
         assert form["ID"] == FORM_IDS[name] and "�" not in form["Form"], name
-        assert all(form[field] == row[field] for field in ("Language_ID", "Gloss", "Native", "Source")), name
+        assert all(form[field] == row[field] for field in ("Language_ID", "Native", "Source")), name
+        assert form["Gloss"] == public_gloss(row["Gloss"], KEY), name
         assert "marked borrowing" not in form["Tags"] and set(tags(name)) <= set(form["Tags"].split()), name
 
 

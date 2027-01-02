@@ -4,6 +4,7 @@ from collections import Counter
 
 from segments.tokenizer import Tokenizer
 from compiled import awaits_letters, by_entry_key
+from make_cldf import expand_slash_alternates
 
 
 SOURCE_FILE = "data/other/forms/20260813-santali-cluster.csv"
@@ -102,4 +103,5 @@ def test_santali_cluster_compiled_rows_keep_raw_source_transcription():
     # Exact house conversion replaces the former arbitrary changed-form threshold.
     old = {row['Phonemic']: (row['Form'], _convert(row['Phonemic'])) for row in forms if row['Form'] != _convert(row['Phonemic'])}
     assert not old or awaits_letters("The Santali cluster", *old.get("ʈʃando", ("", ""))), list(old.items())[:5]
-    assert all(row['Original'] == row['Phonemic'] for row in forms)
+    # a cell with two answers, such as "kãth / bhit" 'wall', has a word for each after a rebuild
+    assert all(row['Phonemic'] in {row['Original'], *expand_slash_alternates(row['Original'])} for row in forms)

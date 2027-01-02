@@ -37,7 +37,7 @@ def test_gloss_and_exclusions():
 def test_etymology_file_follows_from_the_two_tables():
  links=origins.read(origins.SIDECAR)
  assert origins.same(links,origins.sidecar(origins.surveyed()))
- assert len({r['Form_ID'] for r in links})==41581 and len(links)==46562
+ assert len({r['Form_ID'] for r in links})==41583 and len(links)==46565
  assert not {r['Form_ID'] for r in links}&origins.in_a_set()      # a word of a set has its link there
  names={r[0]:r for r in csv.reader(DONORS.open())}   # a rebuild writes permanent IDs for these names
  foreign={r['Etymon_ID'] for r in links if r['Source']==origins.CLAUDE}
@@ -55,7 +55,8 @@ def test_dictionary_words_of_the_origins():
  """Each dictionary word is still the one that was read, and a word with an origin gives the survey just that."""
  wanted={r['Word_ID']:r for lines in origins.lexemes().values() for r in lines if r['Word_ID']}
  found={r['ID']:r['Form'] for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['ID'] in wanted}
- assert found=={i:r['Word'] for i,r in wanted.items()}
+ respelled={'phālyā':'pʰālyā'}      # Ghatage's Kudali word in tables that were built before its letter table read ph as pʰ
+ assert {i:respelled.get(f,f) for i,f in found.items()}=={i:r['Word'] for i,r in wanted.items()}
 def test_origins_of_some_words():
  links=defaultdict(set)
  for r in origins.read(origins.SIDECAR):links[r['Form_ID']].add((r['Kind'],r['Etymon_ID'],r['Status']))

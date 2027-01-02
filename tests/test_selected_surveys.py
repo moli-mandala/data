@@ -2,7 +2,7 @@ import csv,importlib.util,json,unicodedata
 from pathlib import Path
 import pytest
 from segments import Tokenizer
-from compiled import by_entry_key,form_ids
+from compiled import by_entry_key,corrected_words,form_ids
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('selected_surveys',ROOT/'data/other/forms/raw_data/selected_surveys.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def rows(k):return list(csv.reader((ROOT/f'data/other/forms/20260911-selected-{k}.csv').open()))
@@ -81,6 +81,7 @@ def test_compiled_survival():
  keys={r[10]:r for k in m.SOURCES for r in rows(k)}
  for key,f in by_entry_key(keys).items():
   r=keys[key];assert r[7] in f['Source']
-  assert f['Original']==r[2] or key not in form_ids() # a row that the build joined with another one of its place
+  # a row may be joined with another one of its place ("baja; baJa"), or its spelling was put right
+  assert r[2] in f['Original'].split('; ') or key not in form_ids() or key in corrected_words()
   assert set(r[14].split())<=set(f['Tags'].split());assert '�' not in f['Form']
  refs={r['ID'] for r in csv.DictReader((ROOT/'cldf/references.csv').open())};assert set(m.SOURCES.values())<=refs

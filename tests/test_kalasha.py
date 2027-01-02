@@ -213,8 +213,8 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
     ]
     # The parts of compounds and derived words, and the second of two possible origins. An addendum of Turner's
     # that is joined with its article is no second origin beside it.
-    stated = {(words[raw[10]], words.get(parent, parent.removeprefix("id:")))
+    stated = {(words[raw[10]], words.get(parent, article(parent.removeprefix("id:"))))
               for raw in known for parent in raw[13].split("|")
               if parent in words or parent.startswith("id:") and parent != f"id:{article(raw[1])}"}
-    assert len(stated) > 200 and stated <= {(edge["Child_ID"], edge["Parent_ID"]) for edge in source_edges}
+    assert len(stated) > 200 and stated <= {(edge["Child_ID"], article(edge["Parent_ID"])) for edge in source_edges}
     assert all(edge["Child_ID"] in by_id and edge["Parent_ID"] in by_id for edge in source_edges)

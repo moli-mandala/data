@@ -57,7 +57,8 @@ def test_reproducible(tmp_path):
  m.build(tmp_path)
  for k in COUNTS:assert (tmp_path/f'20260911-census-{k}.csv').read_bytes()==(ROOT/f'data/other/forms/20260911-census-{k}.csv').read_bytes()
 def test_compiled_rows_and_graph():
- from compiled import words_of
+ from alternates import look_alike
+ from compiled import form_ids,words_of
  from reviewed_graph_policy import assert_reviewed_source_graph
  compiled=[]
  with (ROOT/'cldf/forms.csv').open() as f:
@@ -65,8 +66,11 @@ def test_compiled_rows_and_graph():
    if any(s+'[' in r['Source'] for s in m.SOURCES.values()):
     assert r['Form'] and r['Original'] and '�' not in r['Form'];compiled.append(r)
  assert words_of(r[10] for k in COUNTS for r in rows(k))<={r['ID'] for r in compiled}
- # The census surveys assert no etymologies; edges on their forms may only come from the reviewed etymology files.
- assert_reviewed_source_graph(compiled)
+ # The census surveys assert no etymologies; edges on their forms may only come from the reviewed etymology files,
+ # or from a cell with two answers that look alike: Magahi "uThAl / uThAwAl" 'pick'.
+ by_id,ids={r['ID']:r for r in compiled},form_ids()
+ cells=[(by_id[i],by_id[ids[k.split(':variant:')[0]]]) for k,i in ids.items() if ':variant:' in k and i in by_id]
+ assert_reviewed_source_graph(compiled,{(r['ID'],first['ID'],'variant','1','') for r,first in cells if look_alike(first['Form'],r['Form'])})
 
 @pytest.mark.skipif(not (m.RAW/'TharuWordlistComparison.xlsx').exists(),
  reason="SIL's workbook TharuWordlistComparison.xlsx is not on this computer; the cells read from it are in tharu-cells.json")

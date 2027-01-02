@@ -191,8 +191,8 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
             assert set(r['Source'].split(';'))<=set(compiled['Source'].split(';'))
             continue
         assert compiled['Language_ID']=='Dm'
-        assert compiled['Original']==r['Form']
-        assert compiled['Phonemic']==r['Phonemic']
+        # two rows of one word may differ here ('baloi', 'ba.loi')
+        assert r['Form'] in compiled['Original'].split('; ') and r['Phonemic'] in compiled['Phonemic'].split('; ')
         assert set(r['Tags'].split())<=set(compiled['Tags'].split())
         assert set(r['Source'].split(';'))<=set(compiled['Source'].split(';'))
     assert rows[keys['perder2013dameli:p40:prose:y269:x284']]['Form']=='ʦ̣ai'

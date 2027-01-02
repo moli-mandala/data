@@ -20,7 +20,7 @@ import pytest
 
 import cognate_sets
 import link_refs
-from compiled import awaits_rebuild, by_entry_key, curated_links, form_ids, links_of
+from compiled import article, awaits_rebuild, by_entry_key, curated_links, form_ids, links_of
 from gloss_policy import public_gloss
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -382,7 +382,7 @@ def test_every_row_and_every_link_arrives_in_the_tables():
     if awaits_rebuild("Tulpule and Feldhaus, the words without an entry in Turner", [row["Entry_Key"] for row in installed(REST)]):
         return
     ids, nodes = form_ids(), by_entry_key(every_row())
-    name = lambda target: ids.get(target, target)       # an entry key, a donor's name or a root (r313); Turner's numbers stay
+    name = lambda target: ids.get(target, article(target))      # an entry key, a donor's name, a root (r313) or one of Turner's numbers
     for key, row in every_row().items():
         node = nodes[key]
         assert all(node[column] == row[column] for column in ("Language_ID", "Native", "Source")), (row, node)

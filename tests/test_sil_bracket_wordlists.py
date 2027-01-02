@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import assert_linked_only_by_curation, awaits_rebuild, form_ids, words_of
+from compiled import assert_linked_only_by_curation, awaits_rebuild, form_ids, word_ids, words_of
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -354,9 +354,18 @@ def test_every_installed_row_survives_the_full_build(name):
             row for row in csv.DictReader(s)
             if key in {p.split("[", 1)[0].strip() for p in row["Source"].split(";")}
         ]
+    def answer(row):
+        return row["Form"], row["Gloss"], row["Tags"].split()[0]
+
     keys = {row["Entry_Key"] for row in installed(name)}
     if awaits_rebuild(f"SIL survey {name}", ADDED_SINCE[name]):
         keys &= form_ids().keys()
+    else:
+        # Two similarity groups of an item can list one word of one village. The second of two new rows was joined
+        # with the first before it got an address of its own.
+        given = {answer(row) for row in installed(name) if row["Entry_Key"] in word_ids()}
+        keys -= {row["Entry_Key"] for row in installed(name)
+                 if row["Entry_Key"] not in word_ids() and answer(row) in given}
     assert {row["ID"] for row in compiled} == words_of(keys)
     assert {row["Language_ID"] for row in compiled} == set(REPORTS[name][3])
     # The source itself asserts no etymologies, but it gives a second word for some answers, and later

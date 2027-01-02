@@ -64,11 +64,20 @@ def verify():
     else:
         waiting |= expected.keys() & form_corrections.load().keys()
         expected = {key: value for key, value in expected.items() if key not in later}
+    # Two lines of one item can share their second answer: "d̪e emonme, omkid̪ɑ" and "emonme, omkid̪ɑ" 'give!, he gave'.
+    # The build joined the two before the later one got an address of its own.
+    def answer(row):
+        return row.form, row.gloss, tuple(tag for tag in row.tags.split() if tag.startswith("dialect:"))
+
+    given = {answer(row) for key, (_, row) in expected.items() if key in registered}
+    expected = {key: value for key, value in expected.items()
+                if key in registered or key not in later or answer(value[1]) not in given}
     # A row that repeats a word of its village is one entry with the other one.
     now = {r["Legacy_ID"]: r["Form_ID"] for r in rows("cldf/old-addresses.csv")}
     missing = expected.keys() - registered
     joined = {r["Source_Key"]: now[r["Form_ID"]] for r in rows("data/form-identities.csv")
               if r["Source_Key"] in missing and r["Form_ID"] in now}
+    repeated_variants = sum(bool(expected[key][1].variant_of_key) for key in joined if key not in later)
     expected = {key: value for key, value in expected.items() if key not in joined}
     legacy = {r["Legacy_ID"]: r["Source_Key"] for r in rows("cldf/form-source-keys.csv")
               if r["Source_Key"] in expected}
@@ -97,7 +106,7 @@ def verify():
     # The surveys name no etyma; a link beyond their own variants comes from a reviewed sidecar.
     reviewed = {(r["Form_ID"], r["Etymon_ID"], r["Kind"], r["Rank"]) for r in read_assignments()}
     linked = {child for child, _, _, _ in actual_edges}
-    expected_edges, source_variants = set(), 0
+    expected_edges, source_variants = set(), repeated_variants
     respelled = {}
     for key, (name, raw) in expected.items():
         row = compiled[key_ids[key]]
