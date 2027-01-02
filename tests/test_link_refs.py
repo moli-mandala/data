@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from link_refs import compute_merges, extract_derivations, extract_roots
+from link_refs import build_resolver, compute_merges, extract_derivations, extract_roots, linkify
 
 
 def test_cf_bracket_is_not_parsed_as_an_etymology():
@@ -158,3 +158,19 @@ def test_addenda_join_the_article_that_they_add_to():
         "14199": "103", "14327": "2245", "14532": "5401", "14636": "6658",
         "14659": "7027", "14660": "7027", "14674": "7815",
     }
+
+
+def test_the_headword_of_a_joined_addendum_leads_to_its_article():
+    entries = {
+        "1707": "<b>utkaṇṭaka</b> 'horripilated' Hcar. [<smallcaps>káṇṭaka</smallcaps>-]",
+        "2668": "<b>kaṇṭa</b>¹ m. 'thorn' BhP. 2. <b>káṇṭaka-</b> m. 'thorn' ŚBr.",
+        "2670": "<b>kaṇṭin-</b> 'thorny' [<smallcaps>kaṇṭa</smallcaps>-]",
+        "14347": "<b>kaṇṭa-¹</b>",
+        "14348": "<b>káṇṭaka-</b>",
+    }
+    rows = [{"ID": number, "Description": f"<number>{number}</number> {text}"} for number, text in entries.items()]
+    merges = compute_merges(rows)
+    assert merges == {"14347": "2668", "14348": "2668"}
+    resolve = build_resolver(rows, merges)
+    linked = [dict(row, Description=linkify(row["Description"], resolve)[0]) for row in rows]
+    assert extract_derivations(linked) == [("1707", "2668"), ("2670", "2668")]
