@@ -97,13 +97,19 @@ score them and align words with their ancestors sound by sound.
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild keeps its large tables (0.3 GB for the
-two packed ones, with 2.4 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan
-includes, so merge all sources that belong together first.
+rebuilt tables as a pull request that says what changed. Each rebuild makes the repository 50 to 70 MB larger for
+good, so merge all sources that belong together first.
 
-The two largest, `cldf/forms.csv` and `data/form-identities.csv`, are 0.9 GB long, and the repository holds them
-packed, as `cldf/forms.csv.gz` and `data/form-identities.csv.gz`. After a clone or a pull, `uv run python
-large_tables.py unpack` writes the plain tables, which everything here reads; builds and tests do it by themselves.
+GitHub refuses files above 100 MB. So the repository has its three largest tables, `cldf/forms.csv`, `cldf/edges.csv`
+and `data/form-identities.csv`, cut into pieces in folders with the same names. After a clone or a pull, `uv run python
+large_tables.py unpack` joins them to the tables that everything here reads; builds and tests do it by themselves.
+`make all` cuts the new tables at its end. Or do that with `uv run python large_tables.py pack`, and
+`git diff cldf/forms` then shows which words have changed.
+
+GitHub also keeps every version of every file for good, and asks for less than 5 GB in a repository. Of a new version
+of a text Git stores only the lines that differ, but it stores a compressed file whole. So audits that importers write
+as `.gz` are gzip files without compression (`compresslevel=0`). `tests/test_github_limits.py` checks that, and the size
+of every file.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
@@ -268,26 +274,39 @@ mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`,
 `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
 writes the links.
 
-Nuristani evidence uses CDIAL entries as editorial grouping points wherever a correspondence is
-available. `nuristani_grouping.py` runs at the end of `assign_form_ids.py`, after durable IDs and
-curated assignments. Proto-Nuristani reconstructions and their former attested descendants become
-siblings directly beneath the corresponding Indo-Aryan entry. Attested variants retain their
-lexical variant target. The grouping leaves inheritance from PII versus borrowing from IA
-undetermined; its schema-compatible `reflex` edge has `grouping:cdial` in `Note`, and the form has
-an `etymology-group` tag which the site renders as “Grouped with.”
+Nuristani is a branch beside Indo-Aryan and Iranian. A Nuristani word is therefore either inherited, and
+then stands under a Proto-Indo-Iranian form, or a loan, and then has a `borrowed` link to the word it was
+borrowed from, mostly an Indo-Aryan entry; it is never a `reflex` of an Indo-Aryan one (Aryaman's decision,
+2027-01-01). Turner lists words of both kinds under his headwords, and the sources on Nuristani are matched
+with his numbers. `data/nuristani_origins.csv` says for each of those entries which of its Nuristani words
+are which, with the source of that reading, and `nuristani_origins.py` applies it at the end of
+`assign_form_ids.py`, after durable IDs and curated assignments.
 
-`data/nuristani_cognates.csv` and `data/nuristani_borrowings.csv` retain the previously reviewed
-correspondences and historical source interpretations; they no longer generate contrasting trees.
-`data/nuristani_cdial_groups.csv` supplies additional CDIAL correspondences for Strand's standalone
-PII heads, with the matching inventory in `data/other/analysis/nuristani-grouping/`. Real
-reconstructions retain their text and source attribution as grouped siblings. The old blank
-`pii-*` grouping nodes become redirects to CDIAL, preserving public IDs without retaining artificial
-ancestry. Heads without a resolved CDIAL correspondence keep their existing groups.
+| Column | Content |
+|---|---|
+| `Entry_ID` | The Indo-Aryan entry. A row without one names loans that no entry covers. |
+| `Origin` | `inherited`; `borrowed` from the entry, or from the word in `Etymon_ID`; `loanword`, when Jambu lacks the word it comes from; `unknown`. |
+| `Status` | `uncertain` marks the likelier of two readings: the words get the tag `uncertain` and keep the other reading as a second proposal. |
+| `Etymon_ID` | The Proto-Indo-Iranian form, or the two parts of a compound with `;` between them. |
+| `Words` | The words that the row is about: IDs of single words, languages (`Kt`), or `others` for all that no other row of the entry names. |
+| `Source` | Who says so. A reading that Claude worked out has the version of Claude after the work it rests on. |
 
-For an existing built checkout, `python nuristani_grouping.py --install` applies the same pass with
-bounded form loading, and validates all graph endpoints, accepted ancestry cycles and idempotence.
-It keeps pre-migration files and a change audit in `tmp/nuristani-cdial-grouping/`. This is a graph
-migration, not a re-ingestion or automatic merger of independent source records.
+To change the origin of a word, change its row, or add one with its ID in `Words`. `Headword`, `Meaning`
+and `Etymon_Form` only help the reader. A new word under an entry that has a row follows `others`, and so do
+the parts of a compound (`component`) and the base of a derived word (`derived`). A link that is `borrowed`
+in the source's own files stays as it is. A word under an entry without a row stays there as a `reflex` with
+the tag `etymology-group`, which the site shows as “Grouped with”, and `uv run python nuristani_origins.py`
+lists such entries in the built tables.
+
+Where a source gives a Proto-Nuristani form of the same origin, the inherited word stands under that form
+and the form under the Proto-Indo-Iranian one. An inherited word that Turner lists keeps his number in its
+citation (Waigali *niź* ‘to wash’ has `CDIAL[7185]`), and where his headword does not go back to the same old
+form itself, `cldf/comparisons.csv` leads from his entry to it. The
+correspondences of Strand's and NurED's old forms with Turner's entries stay in
+`data/nuristani_cognates.csv`, `data/nuristani_borrowings.csv` and `data/nuristani_cdial_groups.csv`, whose
+names say nothing on the origin. `data/strand_piir.csv` rewrites the Proto-Indo-Iranian forms of Strand's
+lexicon in Jambu's notation. The forms that Jambu lacked, and how the words were sorted, are described in
+[`data/other/params/raw_data/nuristani_piir_2027/`](data/other/params/raw_data/nuristani_piir_2027/README.md).
 
 Finally, some sources have unusual orthographies that we need to convert to the Sāmapriya-n system. The profiles used by the `segments` library to do so are stored as `conversions/*.txt`; these give substitution rules for orthographic normalisation.
 

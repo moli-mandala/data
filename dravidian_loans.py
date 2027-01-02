@@ -152,7 +152,7 @@ def link_loans(forms, edges, sets, aliases, dravidian, indo_aryan):
 
 
 def apply_to_build(forms, edges_path, aliases, root=ROOT):
-    """Final pipeline hook, after ID assignment, editorial overlays and Nuristani grouping."""
+    """Final pipeline hook, after ID assignment, editorial overlays and the origins of Nuristani words."""
     from edges_build import EDGES_HEADER, validate_edge_dicts
     from unify_cldf import DRAVIDIAN_CLADES, INDO_ARYAN_CLADES, load_language_clades
 

@@ -78,6 +78,10 @@ the older sets outside Turner.
 
 Words of later sources go into the sidecar of their own source, as for every other entry.
 
+A batch need not wait until a rebuild has put its words into the tables. A trial build (`make forms`) gives the address of a word whose
+source came in after the last one, and the check finds such a word in the file of its source. It does the same for a word that the source
+has corrected since. Until the rebuild, the address holds only as long as the word keeps its key and its row in the file.
+
 ## Who proposed it
 
 A set, an old form or an origin that Claude worked out names the exact version as its source. `cldf/sources.bib` has one entry

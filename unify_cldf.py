@@ -1285,7 +1285,7 @@ def main():
         n_merged += 1
 
     n_curated_borrowings = apply_borrowings(etyma_rows, load_borrowings())
-    # Nuristani/CDIAL grouping runs after durable IDs and editorial overlays.
+    # Nuristani words get their origins after durable IDs and curated links (nuristani_origins.py).
     burushaski_catalog = load_burushaski_catalog()
     burushaski_rows, burushaski_source_keys = apply_burushaski_catalog(
         etyma_rows + reflex_rows + ext_entry_rows,
