@@ -38,7 +38,7 @@ The table on p. 133 comes after a quotation from Raichand Harijan's *Tārīkh-e 
 
 ## Origins
 
-The article has no etymologies. `links.csv` holds those that were added for Jambu: each word was looked up by form and meaning in the book of 1994, in the other lists of Dhatki, Marwari, Kachchhi and Parkari, and in Turner's *Comparative Dictionary*, and the loans in Platts. 217 words have an entry, and 14 are loans. A `?` marks the 9 that are not certain, and 31 words are open. Words that the book of 1994 has too have the same origin there. The last column of the installed file, `Link_Source`, names the works that support each link and the version of Claude that made it.
+The article has no etymologies. `links.csv` holds those that were added for Jambu: each word was looked up by form and meaning in the book of 1994, in the other lists of Dhatki, Marwari, Kachchhi and Parkari, and in Turner's *Comparative Dictionary*, and the loans in Platts. 217 words have an entry, and 14 are loans. A `?` marks the 13 that are not certain, and 31 words are open. Words that the book of 1994 has too have the same origin there. The last column of the installed file, `Link_Source`, names the works that support each link and the version of Claude that made it.
 
 ```sh
 make ingest SOURCE=20270102-meghwar-dhatki

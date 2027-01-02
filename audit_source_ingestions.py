@@ -1665,6 +1665,17 @@ CORE_REVIEW_FILES["20270102-meghwar-dhatki-2008"] = {
     "profiles": ["conversion/junejo-prem-thar.txt"],
     "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
 }
+CORE_REVIEW_FILES["20270102-piyasi-thar"] = {
+    "importers": ["data/other/forms/raw_data/piyasi_thar_1995/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/piyasi_thar_1995/{file}" for file in (
+        "piyasi-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "piyasi-thar-manifest.json",
+        "piyasi-thar-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20270102-allana-sentences"] = {
     "importers": ["data/other/forms/raw_data/allana_gujar_2001/import_source.py",
                   "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",

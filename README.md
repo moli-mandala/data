@@ -1881,9 +1881,9 @@ words of the Jats of the coast (`jatki_sindh`). Their speech is the closest to K
 the example sentences are in for that reason. The words were typed from page images, without the explanations; the files
 are like those of Junejo's dictionary of Lari. See the [review](source_checklists/20270101-thalho-lari-review.md).
 
-### Two books on northern Sindhi, and words of Dhatki and Jadgali (2 January 2027)
+### Two books on northern Sindhi, and words of Dhatki, Marwari and Jadgali (2 January 2027)
 
-Two books of the Sindhi Language Authority, written in Sindhi, set the speech of the north against the standard, and three
+Two books of the Sindhi Language Authority, written in Sindhi, set the speech of the north against the standard, and four
 articles in Sindhi have words of its neighbours:
 
 | Package | Source | Rows |
@@ -1892,6 +1892,7 @@ articles in Sindhi have words of its neighbours:
 | `memon_shikarpur_1993` | Memon Abdul Majid Sindhi 1993, *Śikārpur jī Bolī*, on the town of Shikarpur | 409 |
 | `meghwar_dhatki_2022` | Meghwar 2022, “Comparative Study of Sindhi, Dhatki …”, in *Sindhi Boli* 15 no. 2 | 262 |
 | `meghwar_dhatki_2008` | Meghwar 2008, on the Dhatki language, in *Sindhi Boli*, September 2008 | 77 |
+| `piyasi_thar_1995` | Piyasi 1995, 54 sentences in Dhatki, Marwari and Parkari, in *Sindhī Bolī* | 281 |
 | `allana_gujar_2001` | Allana 2001, nine sentences in Jatki, Kohistani of Sindh, Lasi and Jadgali, in *Mihrāṇ* | 115 |
 
 The books have a glossary and tables of pronouns, verb forms and sounds. They also name words of Lar, Kachchhi, Siraiki,
@@ -1902,9 +1903,9 @@ importers and those of the four older books typed in the same way share `sindh_b
 
 The article of 2022 repeats much of Junejo and Prem's book on Thar (`junejo_prem_thar_1994`) and corrects 80 Dhatki words
 of its list of two hundred meanings; the corrections and the new words are in, the repeated ones are not. The article of
-2008, which has verb forms and sentences, is in with what that of 2022 lacks. Allana's nine sentences have one row for
-each word and variety, with the sentence in its note: *mẽ mānī kʰāī̃ so* 'I eat bread' in Jadgali, *āyū mānī kʰāyī̃ to* in
-Jatki. 390 of these 454 rows are inherited and 24 are loans. See the
+2008, which has verb forms and sentences, is in with what that of 2022 lacks. Piyasi's sentences and Allana's nine have one
+row for each word and variety, with the sentence in its note: *mẽ mānī kʰāī̃ so* 'I eat bread' in Jadgali, *tamī cevī pīṛ
+se* 'what illness do you have?' in Parkari. 590 of these 735 rows are inherited and 81 are loans. See the
 [review](source_checklists/20270102-northern-sindhi-books.md).
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)

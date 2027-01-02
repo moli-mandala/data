@@ -42,6 +42,7 @@ PACKAGES = {
     "memon_shikarpur_1993": ("20270102-memon-shikarpur", 406, 409, 263, 69),
     "meghwar_dhatki_2022": ("20270102-meghwar-dhatki", 262, 262, 217, 14),
     "meghwar_dhatki_2008": ("20270102-meghwar-dhatki-2008", 77, 77, 66, 6),
+    "piyasi_thar_1995": ("20270102-piyasi-thar", 281, 281, 200, 57),
     "allana_gujar_2001": ("20270102-allana-sentences", 115, 115, 107, 4),
     "thalho_lari_2019": ("20270101-thalho-lari", 1047, 1068, 434, 194),
 }
@@ -49,7 +50,7 @@ STEMS = [stem for stem, *_ in PACKAGES.values()]
 # These have a 16th column, Link_Source.
 CITED = {"20270101-junejo-lari-dictionary", "20270101-raknai-river", "20270101-junejo-prem-thar",
          "20270102-prem-utradi", "20270102-memon-shikarpur", "20270102-meghwar-dhatki", "20270102-meghwar-dhatki-2008",
-         "20270102-allana-sentences", "20270101-thalho-lari"}
+         "20270102-piyasi-thar", "20270102-allana-sentences", "20270101-thalho-lari"}
 # Some links in these are newer than the source, and only those rows have it.
 LATER = {"20261231-grainger-sind", "20261231-grierson-sindhi", "20261231-grierson-odki", "20261231-amin-lasi",
          "20261231-memoni-living", "20261231-neela-halai", "20261231-rohra-kachi", "20261231-baloch-jatki",
@@ -211,6 +212,7 @@ def test_readings_in_jambus_letters():
     assert read("memon_shikarpur_1993", "memon1993shikarpur:93:4") == "ḍramb"
     assert read("meghwar_dhatki_2022", "meghwar2022dhatki:159:24") == "biṛʰaṇ"
     assert read("meghwar_dhatki_2008", "meghwar2008dhatki:2:4") == "aveḷā"
+    assert read("piyasi_thar_1995", "piyasi1995thar:74:9") == "jañjīr"
     assert read("allana_gujar_2001", "allana2001gujar:552:3") == "mañjʰārā̃"
     # Marwari and Gujarati have an ḷ, for which the Sindhi letters of the book on Thar use l, lh, r or ṛ.
     assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:14:marwari") == "kāḷo"
@@ -243,7 +245,7 @@ def test_origins_are_entries_or_lenders():
                 elif row[0] == "Bal":  # an Iranian one
                     assert number.startswith("cheung-ediv-")
                 else:  # e54 and the like are Indo-Aryan words that Turner lacks and Jambu has as entries
-                    assert number.split("-")[0] in turner or re.fullmatch(r"e\d+", number) and number in known
+                    assert number.split("-")[0] in turner or re.fullmatch(r"e\d+|family-.+", number) and number in known
     assert set(lenders) == {"Arabic", "Balochi", "English", "Gujarati", "Hindi", "Indo-Aryan", "Marathi", "Marwari",
                             "Munda", "Panjabi", "Persian", "Portuguese", "Sanskrit", "Sindhi", "Siraiki"}
 
@@ -531,6 +533,8 @@ def test_thalhos_dictionary_of_lari():
     ("meghwar_dhatki_2022", "meghwar2022dhatki", 10, 14,
      {"thar": 221, "kcch": 28, "parkari_koli": 10, "S": 3}, {"brohi-thar-thari": 2, "la": 3}),
     ("meghwar_dhatki_2008", "meghwar2008dhatki", 2, 13, {"thar": 77}, {}),
+    ("piyasi_thar_1995", "piyasi1995thar", 0, 6,
+     {"thar": 172, "Marw": 104, "parkari_koli": 5}, {"brohi-thar-thari": 66}),
     ("allana_gujar_2001", "allana2001gujar", 0, 7,
      {"jatki_sindh": 31, "S": 29, "Zadj": 29, "lasi": 26}, {"baloch-s-kohistan": 29, "allana-zadj-jadgali": 29}),
 ])
@@ -608,6 +612,26 @@ def test_allanas_sentences():
     assert sum("…" in said for _, said in sentences) == 3
     # The sign of the present tense is to in Jatki, Kohistani and Lasi, as tʰo in Sindhi, and so in Jadgali.
     assert [(row[0], row[1]) for row in words if row[2] == "so"] == [("Zadj", "13768")]
+
+
+def test_piyasis_sentences():
+    sentences, words = Counter(), rows("20270102-piyasi-thar")
+    for row in words:
+        quoted = re.match(r"(?:The essay names no single dialect for it\. )?In (.+? ‘.+?’)(?=\.(?: [A-Z]|$))", row[6])
+        for sentence in quoted[1].split("’; ") if quoted else []:
+            said = re.fullmatch(r"(.+?) ‘(.+?)’?", sentence)[1]
+            assert re.search(rf"(?<!\S){re.escape(row[2])}(?!\S)", re.sub("[,.!?…]", "", said)), (row[10], said)
+            sentences[row[0], "brohi-thar-thari" in row[14], said] += len(row[2].split())
+    # Every word of the 54 sentences has a row, but for three names and a word that is not clear.
+    assert Counter(language for language, *_ in sentences) == {"thar": 31, "Marw": 22, "parkari_koli": 1}
+    unread = {word for (language, thari, said), _ in sentences.items() for word in re.sub("[,.!?…]", "", said).split()
+              if not any(word in row[2].split() for row in words)}
+    assert unread == {"māṛɓo", "murdʰar", "śiv"}
+    # The words for the sounds of Thari stand beside the Sindhi ones.
+    beside = [row for row in words if "Given beside Sindhi" in row[6]]
+    assert len(beside) == 31 and all("dialect:thar:brohi-thar-thari:Thari" in row[14] for row in beside)
+    # Two sources have Dhatki words for the colocynth, and both keep the s of Sanskrit trapusa.
+    assert [entry(key)[1:3] for key in ("piyasi1995thar:84:2", "meghwar2008dhatki:5:10")] == [["5993", "tos"], ["5993", "turūs"]]
 
 
 def test_new_languages_are_placed():
