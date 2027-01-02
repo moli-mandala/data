@@ -23,7 +23,7 @@ COUNTS = {"Gurung": 271, "WesternTamang": 856, "Ths": 131, "Chepang": 327, "New"
 # Words that the book of 1973 has too: they stand there.
 SHARED = {"Gurung": 737, "Thakali": 895, "Chepang": 240, "Newari": 252, "Sunwar": 75, "Sherpa": 492}
 # Borrowed words, and words made of a borrowed and a native one.
-LOANS = {"Gurung": (86, 37), "WesternTamang": (191, 48), "Ths": (30, 12), "Chepang": (42, 14), "New": (218, 76),
+LOANS = {"Gurung": (86, 37), "WesternTamang": (191, 48), "Ths": (30, 12), "Chepang": (44, 14), "New": (218, 76),
          "Sunwar": (233, 48), "SoluKhumbuSherpa": (15, 4)}
 DICTIONARIES = ("20261231-turner-nepali", "20261231-platts-urdu", "20261231-platts-urdu-persoarabic")
 
@@ -152,8 +152,10 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         for target in filter(None, (row["Variant_Of_Key"], row["Borrowed_From_Key"], *row["Derivation_Parent_Keys"].split("|"))):
             assert target != row["Entry_Key"], row
             assert target in words or target.startswith("id:") and (target[3:] in donors or target[3:].split("-")[0] in turner), row
-        assert row["Link_Source"] == (CLAUDE if set(kind) - {"Variant_Of_Key"} else ""), row
-    assert kinds == {"Derivation_Parent_Keys": 239, "Borrowed_From_Key": 807, "Variant_Of_Key": 16}
+        source = row["Link_Source"].split(";")
+        assert source[-1] == (CLAUDE if set(kind) - {"Variant_Of_Key"} else ""), row
+        assert not source[:-1] or source[0].startswith("caughley2000chepang[") and row["Language_ID"] == "Chepang", row
+    assert kinds == {"Derivation_Parent_Keys": 239, "Borrowed_From_Key": 809, "Variant_Of_Key": 16}
 
 
 def test_loans_of_each_language(rows):

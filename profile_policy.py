@@ -318,6 +318,7 @@ LONG_A = {
     # The lists of the IAL Trust: ə ɪ ʊ short, ɑ i u long
     "ial-swadesh",
     "pike-gurung", "pike-tamang", "pike-sunwar",  # Hale and Pike 1970: a is the low vowel; the Sunwar list has a: for the mid one
+    "caughley-chepang",  # a is the low vowel, ə the mid one
 }
 LONG_I = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",

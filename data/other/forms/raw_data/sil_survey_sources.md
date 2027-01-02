@@ -256,6 +256,10 @@ Tibeto-Burman Languages of Nepal* II](https://archive.org/details/micro_IA411531
 earlier lists of seven of the languages of Hale 1973, **installed** (3,588 rows, `20270102-pike-1970.csv`; 2,691 more
 words stand with the same words of 1973).
 
+The [STEDT database](https://stedtdb.johnblowe.com/) in Berkeley has the typed text of Caughley's *Dictionary of Chepang*
+of 2000 (Pacific Linguistics 502), **installed** (8,997 rows, `20270102-caughley-chepang.csv`). It also has part of the Kulung
+glossary of 1975 and four of the booklets below (Chepang, Gurung, Tamang, Thakali).
+
 **Left out on purpose.** The vocabulary booklets of 1971–72 (Khaling 37051, Magar 36932, Kham 37021,
 Sunwar 37006, Newari 36999, Chepang 36902, Gurung 36953, Tamang 37008, Sherpa 36971, Jirel 36847,
 Thakali 36858, Chitwan Tharu 36904, Nepali 36931): the lists of 1973 took their words over.

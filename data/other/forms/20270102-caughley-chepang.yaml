@@ -1,0 +1,26 @@
+file: 20270102-caughley-chepang.csv
+defaults:
+  transcription:
+    profile: caughley-chepang
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 241
+  importer:
+    commands:
+    - - data/other/forms/raw_data/caughley_2000/import_source.py
+      - --install
+    note: >-
+      stedt.csv holds the dictionary's text as the STEDT database gives it; README.md beside it says how the
+      other tables came from it.
+sources:
+  caughley2000chepang:
+    identity:
+      dedupe_by_entry_key: true
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
+    reference:
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: mixed

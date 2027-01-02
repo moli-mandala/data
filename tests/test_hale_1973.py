@@ -25,7 +25,7 @@ COUNTS = {
 LOANS = {
     "Gurung": (540, 170), "WesternTamang": (265, 92), "Ths": (213, 60), "EasternMagar": (551, 173), "Kjl": (389, 83),
     "Kaike": (164, 15), "Jirel": (239, 49), "SoluKhumbuSherpa": (39, 4), "Sunwar": (397, 73), "Khaling": (370, 55),
-    "New": (401, 120), "Chepang": (98, 44),
+    "New": (401, 120), "Chepang": (101, 43),
 }
 DICTIONARIES = ("20261231-turner-nepali", "20261231-platts-urdu", "20261231-platts-urdu-persoarabic")
 
@@ -142,8 +142,8 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         assert bool(row["Link_Source"]) == bool(set(kind) - {"Variant_Of_Key"}), row
         if row["Link_Source"]:
             assert row["Link_Source"].split(";")[-1] == CLAUDE, row
-            assert all(re.match(r"(?:turner1931|CDIAL|platts1884|sen1971bengali|hale1973nepal)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
-    assert kinds == {"Parameter_ID": 1024, "Derivation_Parent_Keys": 1597, "Borrowed_From_Key": 3902, "Variant_Of_Key": 44}
+            assert all(re.match(r"(?:turner1931|CDIAL|platts1884|sen1971bengali|hale1973nepal|caughley2000chepang)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
+    assert kinds == {"Parameter_ID": 1024, "Derivation_Parent_Keys": 1596, "Borrowed_From_Key": 3903, "Variant_Of_Key": 44}
 
 
 def test_loans_of_each_language(rows):

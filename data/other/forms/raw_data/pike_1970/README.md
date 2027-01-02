@@ -108,7 +108,7 @@ and long syllables, and `=` like the low pitch of long ones.
 
 ## Origins
 
-`links.csv` has 1,054 of the 3,588 words: 815 are loans, and 239 are made of a loan and a native word. Nearly all
+`links.csv` has 1,056 of the 3,588 words: 817 are loans, and 239 are made of a loan and a native word. Nearly all
 come from Nepali and lead to the word in Turner's Nepali dictionary of 1931, or in the list of 1973 where Turner
 lacks it. What counts as borrowed and what as made of both is told in the README of the book of 1973. 112 origins are
 marked as uncertain. Eight loans whose source word Jambu does not have carry the mark alone.
@@ -120,7 +120,7 @@ marked as uncertain. Eight loans whose source word Jambu does not have carry the
 | Newari | 838 | 218 | 76 |
 | Tamang | 856 | 191 | 48 |
 | Thakali | 131 | 30 | 12 |
-| Chepang | 327 | 42 | 14 |
+| Chepang | 327 | 44 | 14 |
 | Sherpa | 366 | 15 | 4 |
 
 48 of the Newari loans are old ones from Middle Indo-Aryan that did not come through Nepali, such as `sykha` 'chain'
@@ -129,9 +129,10 @@ from *śr̥ṅkhala* and `wa:` 'fence' from *vāṭa*. They lead to Turner's ent
 The report marks 224 words as Nepali, seven as English and one as Tibetan, and 142 of these 232 stand in the book of
 1973 too. Eight of the words marked as Nepali have no origin here, because no Nepali word was found for them:
 Chepang `dhar.kun` 'post', `blaang` 'door' and `saay?` 'bead', Thakali `syaangi` 'knife', `pahp` 'injury' and `chal`
-'paint', and Sherpa `kazye` 'loud' and 'high pitch', which looks like Tibetan *skad che* 'a loud voice'.
+'paint', and Sherpa `kazye` 'loud' and 'high pitch', which looks like Tibetan *skad che* 'a loud voice'. In
+[Caughley's dictionary of 2000](../caughley_2000/README.md) `blaŋh` 'plank, door' and `sayʔ` 'seed, bead' are native Chepang words.
 
-The origins were worked out by Claude Opus 5.6. 627 were read and decided one by one. The other 427 words stand
+The origins were worked out by Claude Opus 5.6. 629 were read and decided one by one. The other 427 words stand
 beside nearly the same word with the same meaning in the book of 1973, and have its origin, except for 17 where
 another one fits better.
 

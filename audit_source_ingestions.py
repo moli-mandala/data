@@ -1343,6 +1343,17 @@ CORE_REVIEW_FILES["20270102-pike-1970"] = {
     "addenda": ["Survey wordlists or comparative tables"],
 }
 
+CORE_REVIEW_FILES["20270102-caughley-chepang"] = {
+    "importers": ["data/other/forms/raw_data/caughley_2000/import_source.py",
+                  "data/other/forms/raw_data/caughley_2000/glosses.py"],
+    "audits": [f"data/other/forms/raw_data/caughley_2000/{name}"
+               for name in ("audit.csv", "stedt.csv", "corrections.csv", "origins.csv", "alternatives.csv", "meanings.csv",
+                            "same.csv", "links.csv", "manifest.json", "sample.csv")],
+    "tests": ["tests/test_caughley_2000.py"],
+    "profiles": ["conversion/caughley-chepang.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF"],
+}
+
 CORE_REVIEW_FILES["20270101-vanbik-kuki-chin"] = {
     "importers": ["data/other/forms/raw_data/vanbik_2009/build.py",
                   "data/other/forms/raw_data/vanbik_2009/read_book.py"],

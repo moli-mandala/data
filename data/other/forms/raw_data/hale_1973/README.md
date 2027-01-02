@@ -111,9 +111,9 @@ Indo-Aryan Languages*, mostly by way of the same word in his Nepali dictionary o
 Jambu's own cognate sets; 326 are loans, as Turner or the comparison with other languages shows them; 659 are
 phrases or are formed from other words. 125 fit nothing so far.
 
-**The other twelve.** 3,666 words are loans, nearly all from Nepali, and 938 are made of a Nepali and a
+**The other twelve.** 3,669 words are loans, nearly all from Nepali, and 937 are made of a Nepali and a
 native word. Each leads to the Nepali word in Turner's dictionary, or in this book where Turner lacks it. A few
-lead to Platts's Urdu dictionary or to an English word, and 12 loans whose source word stands in none of these
+lead to Platts's Urdu dictionary or to an English word, and 14 loans whose source word stands in none of these
 have only the mark. The book itself marks four words as Nepali, and the report of 1970 marks 135 of the words that
 both have.
 
@@ -129,7 +129,7 @@ both have.
 | Kaike | 850 | 164 (19%) | 15 |
 | Tamang | 1,818 | 265 (15%) | 92 |
 | Thakali | 1,806 | 213 (12%) | 60 |
-| Chepang | 1,596 | 98 (6%) | 44 |
+| Chepang | 1,596 | 101 (6%) | 43 |
 | Sherpa | 939 | 39 (4%) | 4 |
 
 A comparison with the Nepali word under the same heading finds fewer than two thirds of them. Every word still
@@ -166,6 +166,10 @@ linked with Turner's entry itself.
 Words that only resemble Nepali ones were left without a link: words for 'mother' and 'father', words that
 imitate a sound, and words that Nepali may have taken from its neighbours, such as Newari `jhyā(l)` 'window'
 and `ka:si` 'flat roof'.
+
+The Chepang words were compared once more with [Caughley's dictionary of 2000](../caughley_2000/README.md). Seven more
+loans come from there, such as `gode?` 'heel' from Nepali *goṛo* 'foot'. Five words that had seemed borrowed are native
+there: `hāl.kāy.sā` 'to insult' is `hal-` 'evil, especially of speech' with `kay-` 'to quarrel'.
 
 The origins were worked out by Claude Opus 5.6.
 
