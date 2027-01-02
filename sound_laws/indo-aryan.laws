@@ -1,9 +1,9 @@
-# Old Indo-Aryan to Pali, Prakrit and thirteen modern languages. README.md says how a law is written.
+# Old Indo-Aryan to Pali, Prakrit, seventeen modern languages and six of older texts. README.md says how a law is written.
 # Order is chronology: every law works on what the laws above it have left.
 
 %lang Pa = mia pali
 %lang Pk = mia pkt
-%lang H = mia pkt nia central
+%lang H = mia pkt nia central hindi
 %lang P = mia pkt nia northwest
 %lang S = mia pkt nia northwest
 %lang Khol = mia pkt nia northwest
@@ -16,6 +16,16 @@
 %lang Ku = mia pkt nia north
 %lang L = mia pkt nia northwest
 %lang Mth = mia pkt nia central
+%lang OH = mia pkt nia central hindi old
+%lang OAw = mia pkt nia central hindi old
+%lang Brj = mia pkt nia central hindi old
+%lang Bi = mia pkt nia central hindi
+%lang MB = mia pkt nia east old
+%lang OM = mia pkt nia west old
+%lang srk = mia pkt nia northwest
+%lang OP = mia pkt nia northwest old
+%lang Si = mia sinh
+%lang Md = mia sinh
 
 %book Bahri = Hardev Bahri, Lahndi Phonology, with special reference to Awāṇkārī, Allahabad 1962 | https://archive.org/details/Lahndi_Phonology/page/{}/mode/1up | p9=n44 p10=n45 p17=n52 p35=n70 p36=n71 p38=n73 p39=n74 p47=n82 p57=n92 p140=n175 p142=n177
 %book Beames = John Beames, A Comparative Grammar of the Modern Aryan Languages of India, volume 1, London 1872 | https://archive.org/details/in.ernet.dli.2015.70507/page/{}/mode/1up | 27=n97 40=n164 41=n169 43=n176 45=n187 46=n192 47=n201 52=n215 53=n217 58=n235 59=n236 61=n264 62=n265 63=n267 64=n268 65=n270 66=n274 68=n280 73=n298 78=n312 80=n321 81=n326 82=n330 83=n335 85=n342
@@ -23,6 +33,8 @@
 %book Chatterji = Suniti Kumar Chatterji, The Origin and Development of the Bengali Language, volume 1, Calcutta 1926 | https://archive.org/details/OriginDevelopmentOfBengali/CHATTERJI_Origin-Development-of-Bengali_Vol-1/page/{}/mode/1up | 142=n370 147=n394 148=n396 156=n409 158=n411 162=n417 167=n425 170=n433 171=n437 172=n440 173=n448 175=n453 178=n463 180=n466 181=n467 184=n473 187=n482 188=n483 191=n490 196=n499 203=n509 235=n528 240=n537 259=n564 260=n565 262=n567 266=n578 267=n582 270=n589 277=n603 280=n608 284=n613 286=n618 287=n622 288=n625 289=n628 292=n633 295=n638 302=n647 304=n652
 %book Chatterji 2 = Suniti Kumar Chatterji, The Origin and Development of the Bengali Language, volume 2, Calcutta 1926 | https://archive.org/details/in.ernet.dli.2015.70510/page/{}/mode/1up | 697=n321
 %book Geiger = Wilhelm Geiger, Pāli Literature and Language, second part, translated by Batakrishna Ghosh, Calcutta 1943 | https://archive.org/details/in.ernet.dli.2015.282559/page/{}/mode/1up | 4=n79 5=n80 6=n80 10=n82 11=n83 12=n83 15=n85 16=n86 19=n87 23=n89 24=n90 25=n90 26=n91 28=n93 29=n93 30=n94 31=n95 33=n96 35=n98 36=n98 37=n99 38=n100 39=n101 40=n102 42=n104 43=n105 44=n105 45=n106 46=n106 49=n109 50=n109 51=n110 52=n111 53=n112 54=n114 55=n115 56=n116 57=n117 58=n118 59=n119 62=n121 64=n122 66=n124 74=n131
+%book Geiger 1919 = Wilhelm Geiger, Maldivian Linguistic Studies, edited by H. C. P. Bell, Journal of the Ceylon Branch of the Royal Asiatic Society, volume 27, extra number, Colombo 1919 | https://archive.org/details/jornalofceylonbr27wilh/page/{}/mode/1up | p104=n119 p105=n120 p108=n123 p109=n124 p110=n125 p111=n126 p112=n127 p113=n128 p114=n129 p115=n130 p116=n131 p117=n132 p118=n133 p119=n134 p120=n135 p121=n136
+%book Geiger 1938 = Wilhelm Geiger, A Grammar of the Sinhalese Language, Colombo 1938 | https://archive.org/details/geiger-sinhala_grammar/page/{}/mode/1up | 8=n35 9=n36 10=n37 11=n38 12=n39 13=n41 15=n42 18=n43 19=n44 21=n46 23=n48 24=n49 25=n51 26=n51 29=n54 30=n54 31=n56 32=n58 35=n60 39=n64 42=n67 44=n70 46=n72 50=n74 51=n75 55=n79 56=n80 57=n81 61=n85 63=n86 64=n87 65=n88 71=n92 74=n95 80=n101 83=n105 138=n154
 %book Grierson 1909 = George A. Grierson, An Introduction to the Maithilī Dialect of the Bihārī Language, second edition, Calcutta 1909 | https://archive.org/details/introductiontoma00grierich/page/{}/mode/1up | 32=n38
 %book Grierson 1916 = George A. Grierson, Linguistic Survey of India, volume 9, part 4: Pahāṛī Languages and Gujurī, Calcutta 1916 | https://archive.org/details/in.ernet.dli.2015.32110/page/{}/mode/1up | p33=n51 p114=n134 p116=n136
 %book Grierson 1919 = George A. Grierson, Linguistic Survey of India, volume 8, part 1: Sindhī and Lahndā, Calcutta 1919 | https://archive.org/details/in.ernet.dli.2015.227024/page/{}/mode/1up | p22=n44 p238=n267
@@ -50,20 +62,24 @@ V1 > V1[-acc]
 ? dialect | prati- keeps its t
 t > ṭ / # p r a _ i
 
-## r-vowel | Vocalic r̩ becomes i, ri or u | pkt -M | | Pischel § 47–57; Beames § 43; Chatterji § 173–174; Trumpp § 1; Turner § 18
+## rt-si | Vocalic r̩ makes the t after it retroflex | sinh | |
+; kr̩tá > kaḷa 'done', hr̩tá > haḷa 'taken', vistr̩ta > vatuḷa 'spread'
+t > ṭ / r̩ _ V
+
+## r-vowel | Vocalic r̩ becomes i, ri or u | pkt -M -OM | | Pischel § 47–57; Beames § 43; Chatterji § 173–174; Trumpp § 1; Turner § 18
 ; hŕ̩daya > hiaya 'heart', r̩ṇá > riṇa 'debt', pr̩ccʰā > puccʰā 'asking'. A and u are also common in the dictionaries; i is the most frequent
 r̩ > u / p _ {c tʰ}
 r̩ > r i / # _
 r̩ > i
 
-## r-vowel-m | Vocalic r̩ becomes a, ri or u | M | | Pischel § 49; Bloch § 30–31
+## r-vowel-m | Vocalic r̩ becomes a, ri or u | M OM | | Pischel § 49; Bloch § 30–31
 ; mŕ̩ttikā > mātī 'earth', kr̩ntana > kā̃taṇ 'shaving'. In most other languages i is the most frequent
 ? dialect | r̩ becomes i or u, as in the north
 r̩ > u / p _ {c tʰ}
 r̩ > r i / # _
 r̩ > a
 
-## r-vowel-pa | Vocalic r̩ becomes a, i or u | pali | | Geiger § 12
+## r-vowel-pa | Vocalic r̩ becomes a, i or u | pali sinh | | Geiger § 12
 ; kr̩tá > kata 'done', dr̩ṣṭá > diṭṭʰa 'seen', pr̩ccʰati > puccʰati 'asks'. A is the general outcome
 r̩ > u / p _ {c tʰ} | # _ j
 r̩ > i / d _ {ś ṣ s} | p _ ṣ | _ {ŋ g dʰ ṇ ś} | # _
@@ -74,12 +90,13 @@ r̩ > a
 ? analogy | The s left an aspirate, as inside a word
 {ś ṣ s ḣ} {k kʰ c cʰ p pʰ} > {k k c c p p}@2 {k kʰ c cʰ p pʰ}@2 / # {n d} {i u} _ | # c a t u _ // # {n d} {i u} _ ṣ
 
-## sm-ss | sm and śm become ss | nia -P -S -L | | Pischel § 313
+
+## sm-ss | sm and śm become ss | nia -P -OP -S -L -srk | | Pischel § 313
 ; raśmí > rassi > rās 'rein' in Hindi, vismarati > bisre 'forgets' in Nepali, bʰásman > bʰās 'ash'. ṣm gives mʰ, see s-nasal. Pali and Prakrit mostly have mʰ for sm as well
 ? dialect | sm became mʰ or m, as in Pali and Prakrit
 {s ś} m > s s / V _
 
-## sm-ss-nw | sm, śm and ṣm become ss | P S L Khol | | Pischel § 313
+## sm-ss-nw | sm, śm and ṣm become ss | P OP S L srk Khol | | Pischel § 313
 ; bʰásman > bʰass 'ash' in Punjabi, vismārayati > visāre 'forgets', kōṣmaka > kosā 'lukewarm' in Lahnda
 {s ś ṣ} m > s s / V _
 
@@ -98,7 +115,7 @@ i ṁ > ī / _ {s h}
 n {t d} r > ṇ {ṭ ḍ} r
 {t tʰ d dʰ} r > {ṭ ṭʰ ḍ ḍʰ} r
 
-## ud-yy | dy becomes yy after the prefix ud- | pali | | Geiger § 55
+## ud-yy | dy becomes yy after the prefix ud- | pali sinh | | Geiger § 55
 ; udyāna > uyyāna 'garden', udyōga > uyyōga 'effort'. Elsewhere dy gives jj
 ? dialect | dy became jj, as elsewhere
 d y > y y / # u _
@@ -128,7 +145,7 @@ r > ∅ / C {C - ṭ - ḍ - ṭʰ - ḍʰ} _ V
 N1 > ∅ / T s _ V
 {r l ḣ} > ∅ / _ {s h} N | _ T T | _ T s
 
-## three | Of three consonants the weakest is lost | mia -S -L -Khol |  | Geiger § 58; Pischel § 334
+## three | Of three consonants the weakest is lost | mia -S -L -srk -Khol |  | Geiger § 58; Pischel § 334
 ; vástra > vattʰa 'garment', mántra > manta 'charm', pā́rṣṇi > paṇʰi 'heel'
 ? loan | r is kept after two consonants as in Sanskrit
 s > ∅ / T _ T
@@ -136,7 +153,7 @@ s > ∅ / T _ T
 N1 > ∅ / T s _ V
 {r l ḣ} > ∅ / _ {s h} N | _ T T | _ T s
 
-## three-l | Of three consonants the weakest is lost, but r stays after nt nd, tt and rdʰ | L |  | Bahri p. 39
+## three-l | Of three consonants the weakest is lost, but r stays after nt nd, tt and rdʰ | L srk |  | Bahri p. 39
 ; úṣṭra > uṭṭʰ 'camel', śikṣya > sikkʰ 'pupil', but mántra > mandr 'charm'
 ? loan | All three consonants are kept as in Sanskrit
 s > ∅ / T _ T
@@ -161,7 +178,7 @@ k s > kʰ / C _
 k s > k kʰ
 {t p c} s > c cʰ
 
-## stha-retro | stʰ becomes ṭʰ, but not where l or r begins the next syllable | Pa M |  | Geiger § 64; Bloch § 110
+## stha-retro | stʰ becomes ṭʰ, but not where l or r begins the next syllable | Pa M OM |  | Geiger § 64; Bloch § 110
 ; stʰā́na > ṭʰāna 'place' in Pali and ṭʰāṇ in Marathi, but stʰālikā > tʰāḷī 'dish', stʰirá > tʰira 'firm'. The books only say that both sounds stand side by side
 ? dialect | stʰ becomes tʰ
 s tʰ > ṭ ṭʰ // _ {V L} {l ḷ r}
@@ -172,7 +189,7 @@ s tʰ > ṭ ṭʰ // _ {V L} {l ḷ r}
 ṁ s {t tʰ} > n tʰ
 s T1 > T1[plain] T1[asp]
 
-## two-mora | A long vowel is shortened before two consonants | mia -S -P -B -L -Khol |  | Geiger § 5–6; Pischel § 83–84; Beames § 40; Turner § 19
+## two-mora | A long vowel is shortened before two consonants | mia -S -P -OP -B -L -srk -Khol -MB |  | Geiger § 5–6; Pischel § 83–84; Beames § 40; Turner § 19
 ; mārga > magga 'path', rātri > ratti 'night'
 ? loan | The long vowel is kept before two consonants, as in Sanskrit
 {ā ī ū ē ō} > {a i u e o} / _ C C
@@ -205,7 +222,7 @@ t m > p p
 ? spelling | saṁm- is written with its ṁ
 N1 N2 > N2 N2
 
-## ny | A nasal + y becomes ññ | pali | | Geiger § 55; Pischel § 282
+## ny | A nasal + y becomes ññ | pali sinh | | Geiger § 55; Pischel § 282
 ; anyá > añña 'other', púṇya > puñña 'merit'
 ? dialect | ny became nn, as in Prakrit
 {n ṇ ñ} y > ñ ñ
@@ -235,12 +252,12 @@ m {r l} > m b / V _
 ? dialect | dv became dd
 d v > v v / u _
 
-## dv-b | dv- at the beginning becomes b | H P S G M N Ku L Khol |  | Pischel § 300; Beames § 85; Bloch § 129; Chatterji § 277; Turner § 51
+## dv-b | dv- at the beginning becomes b | hindi P OP S G M N Ku L srk Khol OM |  | Pischel § 300; Beames § 85; Bloch § 129; Chatterji § 277; Turner § 51
 ; dvā́ra > bār 'door', dvālayati > bāle 'kindles'
 ? dialect | dv- becomes d, as in Pali and Bengali
 d v > b / # _
 
-## rt-tt-b | r makes the dental after it retroflex | B | | Pischel § 289–291; Chatterji § 266
+## rt-tt-b | r makes the dental after it retroflex | B MB sinh | | Pischel § 289–291; Chatterji § 266
 ; vártatē > bāṭe 'is, becomes', cʰardati > cʰāṛe 'lets go'. In the other languages this is the less frequent outcome
 ? dialect | The dental stays, as in the west
 r {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ}@2 {ṭ ṭʰ ḍ ḍʰ}@2
@@ -249,7 +266,7 @@ r {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ}@2 {ṭ ṭʰ ḍ ḍʰ}@2
 ; saṁyōga > sañjōa 'union'
 ṁ y > ñ j
 
-## am-l | ṁl becomes ll | pali nia | | Geiger § 74
+## am-l | ṁl becomes ll | pali nia sinh | | Geiger § 74
 ; saṁlapati > sallapati 'talks together'
 ṁ l > l l
 
@@ -265,7 +282,7 @@ r {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ}@2 {ṭ ṭʰ ḍ ḍʰ}@2
 ; bárkarakaḥ > baxoro 'sheep'. Also in moxoro 'ant' from markaṭa. Sindhi has k in both: ɓakiru, makoṛo
 r k > k kʰ
 
-## assimilation | Unlike consonants become one double consonant | mia -S -L -Khol |  | Geiger § 51–54; Pischel § 270, 279, 287, 297; Beames § 73–75, 83; Chatterji § 235; Turner § 73–75, 84
+## assimilation | Unlike consonants become one double consonant | mia -S -L -srk -Khol |  | Geiger § 51–54; Pischel § 270, 279, 287, 297; Beames § 73–75, 83; Chatterji § 235; Turner § 73–75, 84
 ; The weaker sound gives way: stops beat s, s beats nasals, then l, v, y, r. Between equals the second wins.
 ? loan | The two consonants are kept as in Sanskrit
 T1 T2 > T2[plain] T2
@@ -306,13 +323,13 @@ l {y v r} > l l
 v {y r l} > v v
 {r y} y > y y
 
-## ny-nj | ny and jñ become ñj | L |  | Bahri p. 38
+## ny-nj | ny and jñ become ñj | L srk |  | Bahri p. 38
 ; jánya > jañj 'marriage party', stanya > tʰañj 'milk', dʰānyà > dʰāñj 'rice'
 ? dialect | nn or n stands there, as in Punjabi
 {n ṇ} y > ñ j / V _
 j ñ > ñ j / V _
 
-## assimilation-l | Unlike consonants become one double consonant, but not tr dr | L |  | Bahri p. 9, 10
+## assimilation-l | Unlike consonants become one double consonant, but not tr dr | L srk |  | Bahri p. 9, 10
 ; The weaker sound gives way: stops beat s, s beats nasals, then l, v, y, r. Between equals the second wins: saptá > satt 'seven'. But tr and dr stay: trimyati > trimme 'drips', pautraka > potrā 'grandson'
 ? loan | The two consonants are kept as in Sanskrit
 T1 T2 > T2[plain] T2
@@ -367,7 +384,7 @@ repeat: {C - ṁ} > ∅ / _ #
 ? analogy | The verb took the ending -ati of the other verbs
 a y a > ē / _ t {i ē}
 
-## o-short | The new ō is short before two consonants | mia -P |  | Geiger § 6; Pischel § 84
+## o-short | The new ō is short before two consonants | mia -P -OP |  | Geiger § 6; Pischel § 84
 ; avastarati > ottʰarati 'spreads over'
 ? spelling | ō is written long before two consonants
 ō > o / _ C C
@@ -390,7 +407,7 @@ dʰ > h / V C* d a _ a
 
 %stage pk | Prakrit | about 1 to 500 CE
 
-## d-initial | Initial d becomes ḍ | L |  | Bahri p. 57
+## d-initial | Initial d becomes ḍ | L srk |  | Bahri p. 57
 ; dáśa > ḍah 'ten', dákṣiṇa > ḍakkʰiṇ 'south', dōṣa > ḍoh 'fault'. In many places it is spoken with the breath drawn in, as in Sindhi. Before r, and as dʰ, it stays
 ? dialect | d is kept, as in Punjabi
 d > ḍ / # _ // _ r
@@ -414,7 +431,7 @@ dʰ > δ / V _ V
 ? loan | p or b is kept in words taken over from Sanskrit
 {p b} > v / V _ V
 
-## v-gone | v is lost between vowels, but not after a | B Or | | Chatterji § 235
+## v-gone | v is lost between vowels, but not after a | B Or MB OP | | Chatterji § 235
 ; rāva > rā 'noise', cʰāpa > cʰāva > cʰā 'young of an animal'
 ? dialect | v is kept, as in Hindi
 v > ∅ / {V - a} _ V
@@ -457,7 +474,7 @@ v > ∅ / V _ {u ū}
 {n ñ} {n ñ} > ṇ ṇ
 {nʰ ñʰ} > ṇʰ
 
-## vv-bb-s | Double v becomes bb | S Khol
+## vv-bb-s | Double v becomes bb | S Khol srk
 ; kʰarvakaḥ > kʰavvaü > kʰaɓo 'dwarfish'
 ? dialect | vv became a single v
 v v > b b
@@ -484,6 +501,186 @@ v v > b b
 y > j / # _
 y y > j j
 
+%stage si | Sinhala and Dhivehi | about 200 BCE to 900 CE
+
+## breath-si | Aspirates lose their breath | sinh | | Geiger 1938 § 35
+; kʰīra > kiri 'milk', gʰōsa > gos 'noise'
+C1[asp] > C1[plain]
+
+## stop-loss-si | k, g, t and d are lost between vowels | sinh | | Geiger 1938 § 42
+; gīta > gī 'song', pāda > pā 'foot'. In writing, y, v or h often fills the gap: gata > giya 'gone'
+? loan | a single stop stays in words taken over from Pali or Sanskrit
+{k g t d} > ∅ / V _ V
+
+## d-si | ṭ and ḍ become ḷ between vowels | sinh | | Geiger 1938 § 50
+; vaṭa > vaḷa 'pit', kukkuṭa > kukuḷu 'cock'
+{ṭ ḍ} > ḷ / V _ V
+
+## p-si | p becomes v between vowels | sinh | | Geiger 1938 § 55
+; apara > avara 'western', dīpa > div 'island'
+p > v / V _ V
+
+## c-si | c becomes d between vowels and s elsewhere | sinh | | Geiger 1938 § 44–45
+; vacana > vadana 'word', pañca > pas 'five'
+c > d / V _ V
+c > s
+
+## j-si | j becomes d | sinh | | Geiger 1938 § 46
+; jana > dana 'people', ajja > ada 'today'
+? loan | j stays in words taken over from Pali or Sanskrit
+j > d
+
+## umlaut-si | Before i, in a heavy syllable, a becomes æ, u becomes i and o becomes e | sinh | | Geiger 1938 § 12–14
+; vāpi > væv 'pond', hattʰi > hæt 'elephant', bʰūmi > bim 'earth'
+? analogy | the vowel stays in compounds and beside forms without i
+{a ā u ū o ō} > {æ ǣ i ī e ē} / _ C C {i ī}
+{ā ū ō} > {ǣ ī ē} / _ C {i ī}
+{ā ū ō} > {ǣ ī ē} / _ {i ī}
+{a ā} > {æ ǣ} / _ C C* a C C* ī y
+
+## likeness-si | The short vowel of a light first syllable is made like the i, u or a after it | sinh | | Geiger 1938 § 18–19
+; maṇi > miṇi 'jewel', taruṇa > turuṇu 'young', divasa > davas 'day'
+a > i / # C C* _ C {i ī}
+a > u / # C C* _ C {u ū}
+u > i / # C* _ C {i ī}
+i > a / # C* _ C {a ā} C V
+a > i / # C C* _ {i ī}
+
+## last-long-si | Long vowels at the end are shortened | sinh | | Geiger 1938 § 8
+; mahī > mihi 'earth'
+V1 > V1[short] / V C C* _ #
+
+## last-i-si | i and u are lost at the end after a heavy syllable | sinh | | Geiger 1938 § 23
+; vāpi > væv 'pond', but maṇi > miṇi 'jewel'
+{i u} > ∅ / V C C _ #
+{i u} > ∅ / V[long] C _ #
+
+## aka-si | Two a at the end become u after a heavy syllable, as in -aka, -ata and -ada | Si | | Geiger 1938 § 24
+; kaṇṭaka > kaṇṭaa > kaṭu 'thorn', sāvaka > savu 'disciple', ōsada > osu 'medicine'
+a {a ā} > u / V C C _ #
+a {a ā} > u / V[long] C _ #
+
+## aka-md | Two a at the end become i after a heavy syllable, as in -aka, -ata and -ada | Md | | Geiger 1919 p. 114–115
+; kaṇṭaka > kaṇṭaa > kaṣi 'bone', dāraka > dari 'child'
+a {a ā} > i / V C C _ #
+a {a ā} > i / V[long] C _ #
+
+## y-si | y is lost between vowels, and -aya at the end becomes ā | sinh | | Geiger 1938 § 10
+; samaya > samā 'time', vissaya > visā 'refuge'
+a y {a ā} > ā / V C C* _ #
+y > ∅ / C V _ V
+
+## nasal-stop-si | A nasal is lost before a voiceless stop, and becomes one sound with a voiced one | sinh | | Geiger 1938 § 64
+; kaṇṭaka > kaṭu 'thorn', dantā > dat 'teeth', canda > saⁿda 'moon', jambu > daᵐba 'rose apple'
+? loan | the nasal before a voiced stop is a full sound in words taken over from Pali or Sanskrit
+{ŋ ñ ṇ n m ṁ} > ∅ / _ {k ṭ t p s}
+ŋ g > ⁿg
+{ñ n} d > ⁿd
+ṇ ḍ > ⁿḍ
+m b > ᵐb
+
+## nn-si | ñ becomes n | sinh | | Geiger 1938 § 56
+; raññā > ran 'forest'
+ñ > n
+
+## a-u-si | a becomes u before r and ḷ in the syllable after a heavy one | sinh | | Geiger 1938 § 24
+; uttara > uturu 'north', makkaṭa > makuḷu 'spider'
+a > u / V C C _ {r ḷ} V
+a > u / V {ⁿg ⁿd ⁿḍ ᵐb} _ {r ḷ} V
+
+## last-h-si | -aha at the end becomes ā | sinh | | Geiger 1938 § 83
+; niggaha > nigā 'blame', kalaha > kalā 'quarrel'
+a h {a ā} > ā / V C C* _ #
+
+## contraction-si | Two vowels in contact become one, and the first prevails | sinh | | Geiger 1938 § 9–10
+; pāda > pā 'foot', gīta > gī 'song', rakkʰita > ræki 'protected', but ākula > avul 'confused'
+a i > ā / V C C* _ #
+a i > ∅ / V[long] _ #
+{a ā} {a ā} > ∅ / V[long] _
+{a ā i ī} > ∅ / V[long] _
+{u ū} > ∅ / V[long] _ #
+{u ū} > v u / {ā ē} _
+{i ī} {i ī} > ī
+{u ū} {u ū} > ū
+{a ā i ī u ū} > ∅ / V C C* V _ #
+{a ā} > ∅ / V C C* _ {i ī u ū}
+a {a ā} > ā / V C C* _ C
+
+## short-si | Long vowels are shortened before a consonant | sinh | | Geiger 1938 § 8
+; gāma > gam 'village', nīla > nil 'blue'
+V1 > V1[short] / _ C
+
+## hiatus-si | In the first syllable, a before another vowel becomes i or u | sinh | | Geiger 1938 § 29–30
+; sata > siya 'hundred', paduma > piyum 'lotus', nagara > nuvara 'town'
+a > i / # C C* _ a #
+a > i / # C C* _ {e ē u ū o ō}
+a > u / # C C* _ a C V
+
+## double-si | Double consonants are made single | sinh | | Geiger 1938 § 35
+; putta > put 'son', vassa > vas 'year'
+C1 C1 > C1
+
+## final-si | A final a is lost after a consonant | sinh | | Geiger 1938 § 23
+; gāma > gam 'village'. Dictionaries give the noun with a later ending: gama 'the village'
+a > ∅ / V C _ #
+
+%stage md | Dhivehi | since about 900 CE
+
+## ae-md | æ becomes e | Md | | Geiger 1919 p. 111
+; kæti > keti 'Pleiades', dæri > deri 'woman'
+{æ ǣ} > {e ē}
+
+## p-md | p becomes f | Md | | Geiger 1919 p. 116
+; pas > fas 'five'
+p > f
+
+## tt-md | ṭ becomes ṣ | Md | | Geiger 1919 p. 116
+; kaṭi > kaṣi 'bone'
+ṭ > ṣ
+
+## round-md | i and e become u and o before ṣ and ḷ | Md | | Geiger 1919 p. 113
+; fiṣ > fuṣ 'side', eṣ > oṣ 'kernel'
+{i ī e ē} > {u ū o ō} / _ {ṣ ḷ}
+
+## y-md | y becomes d at the beginning of a word | Md | | Geiger 1919 p. 118
+; yam > dan 'watch of the night'
+y > d / # _
+
+## s-md | s becomes h before a vowel | Md | | Geiger 1919 p. 108
+; sit > hit 'mind', sor > horu 'thief'
+s > h / _ V
+
+## u-md | A consonant that cannot stand at the end of a word gets a u | Md | | Geiger 1919 p. 115
+; mag > magu 'way', haⁿd > haⁿdu 'moon'
+∅ > u / V {r ḷ ḍ g d b j v ⁿg ⁿd ⁿḍ ᵐb ṇ} _ #
+
+## last-h-md | h is lost at the end of a word and lengthens the vowel before it | Md | | Geiger 1919 p. 105
+; geh > gē 'house'
+a h > ā / _ #
+e h > ē / _ #
+i h > ī / _ #
+o h > ō / _ #
+u h > ū / _ #
+
+## m-md | m becomes n at the end of a word | Md | | Geiger 1919 p. 120
+; dum > dun 'smoke', ham > han 'skin'
+m > n / _ #
+
+## l-md | l is lost at the end of a word and lengthens or changes the vowel before it | Md | | Geiger 1919 p. 121
+; mal > mau 'flower', tel > teu 'oil', mul > mū 'root', nil > nū 'blue'
+l > u / {a e} _ #
+o l > ō / _ #
+u l > ū / _ #
+i l > ū / _ #
+
+## t-md | t becomes i at the end of a word after a, o and u | Md | | Geiger 1919 p. 118
+; rat > rai 'red', fat > fai 'leaf'
+t > i / {a o u} _ #
+
+## k-md | k at the end of a word becomes a closing of the throat | Md | | Geiger 1919 p. 120
+; ruk > ruʔ 'tree'
+k > ʔ / _ #
+
 %stage nia | Middle to New Indo-Aryan | about 600 to 1200 CE
 
 ## nh-n | nʰ at the beginning loses its breath | nia
@@ -491,7 +688,7 @@ y y > j j
 ? dialect | nʰā- becomes nahā-, as in Hindi nahānā 'to bathe'
 nʰ > n / # _
 
-## v-b | Initial v becomes b, and vv becomes bb | H N B Or A Mth Ku | | Beames § 64; Hoernle § 17; Bloch § 150; Chatterji § 235, 280, 289; Turner § 37, 50
+## v-b | Initial v becomes b, and vv becomes bb | hindi N B Or A Mth Ku MB | | Beames § 64; Hoernle § 17; Bloch § 150; Chatterji § 235, 280, 289; Turner § 37, 50
 ; vána > ban 'forest', cárvati > cavvaï > cābe 'chews'
 ? loan | v is kept in words taken over from Sanskrit
 v > b / # _
@@ -503,23 +700,23 @@ v v > b b
 {c j jʰ} {c j jʰ} > {ʦ ʣ ʣ} {ʦ ʣ ʣʰ} / _ {a ā u ū o ō}
 {c j jʰ} > {ʦ ʣ ʣʰ} / _ {a ā u ū o ō}
 
-## ch-s | cʰ becomes s | M | | Beames § 58; Bloch § 102–103
+## ch-s | cʰ becomes s | M OM | | Beames § 58; Bloch § 102–103
 ; cʰalati > saḷe 'pains', kaccʰapa > kāsav 'turtle'
 ? loan | cʰ is kept in words from other languages
 c cʰ > s s
 cʰ > s
 
-## s-palatal-m | s becomes ś before i and e | M | | Bloch § 155
+## s-palatal-m | s becomes ś before i and e | M OM | | Bloch § 155
 ; uśīra > uśīr 'a fragrant grass', hasita > haśī 'derision'
 ? dialect | s is kept, most often before an i that has been lost
 s > ś / _ {i ī} | # _ {e ē}
 
-## m-v | m between vowels becomes a nasal v | H P N B S M A Ku L Khol |  | Pischel § 251; Beames § 65; Bloch § 137; Chatterji § 181, 284
+## m-v | m between vowels becomes a nasal v | hindi P OP N B S M A Ku L srk Khol MB OM |  | Pischel § 251; Beames § 65; Bloch § 137; Chatterji § 181, 284
 ; grā́ma > gāma > gā̃v 'village'
 ? loan | m between vowels is kept in words taken over from Sanskrit
 V1 m > V1[nasal] v / _ V
 
-## v-i | v is lost beside i and u | nia -M -G |  | Hoernle § 33, 123
+## v-i | v is lost beside i and u | nia -M -G -OM |  | Hoernle § 33, 123
 ; návikā > naī 'new', pipāsā > pivāsa > piās 'thirst', kūpaka > kūvaya > kūā 'well'
 ? loan | v beside i is kept in words taken over from Sanskrit
 v > ∅ / V _ {i ī u ū} | {i ī ĩ ī̃ u ū ũ ū̃} _ V
@@ -547,7 +744,7 @@ v > ∅ / V _ {i ī u ū} // _ i v
 ? dialect | ŋg became a nasal vowel and g, as in Hindi
 ŋ g > ŋ ŋ / _ V
 
-## ng-b | ŋg and ŋgʰ become ŋ | B A Ku | | Chatterji § 284
+## ng-b | ŋg and ŋgʰ become ŋ | B A Ku MB | | Chatterji § 284
 ; áŋga > āŋ 'body', jáŋgʰā > jāŋ 'leg'
 ? dialect | ŋg became a nasal vowel and g, as in Hindi
 ŋ {g gʰ} > ŋ ŋ / _ V
@@ -557,14 +754,14 @@ v > ∅ / V _ {i ī u ū} // _ i v
 ? dialect | The stop is kept after its nasal
 {ŋ ñ ṇ m} {g j ḍ b} > {ŋ ñ ṇ m} {ŋ ñ ṇ m}@1 / _ V
 
-## nasal-voiced-l | d, ḍ and b give way to the nasal before them | L |  | Bahri p. 35, 36
+## nasal-voiced-l | d, ḍ and b give way to the nasal before them | L srk |  | Bahri p. 35, 36
 ; bandʰati > bannʰe 'ties', daṇḍá > ḍann 'force', kambalá > kammal 'blanket'. The d from older t stays: prānta > pānd 'end'
 ? dialect | The stop is kept after its nasal, as in Punjabi
 n {d dʰ} > n {n nʰ}
 ṇ ḍ > ṇ ṇ
 m b > m m
 
-## nasal-voice | A voiceless stop becomes voiced after a nasal | P S L Khol |  | Bloch § 82; Turner § 37
+## nasal-voice | A voiceless stop becomes voiced after a nasal | P OP S L srk Khol |  | Bloch § 82; Turner § 37
 ; dánta > dand 'tooth', páñca > pañj 'five', kaṇṭaka > kaṇḍā 'thorn'
 ? loan | The stop stays voiceless, as in the languages to the east
 {k c ṭ t p kʰ cʰ ṭʰ tʰ pʰ} > {g j ḍ d b gʰ jʰ ḍʰ dʰ bʰ} / N _
@@ -573,7 +770,7 @@ m b > m m
 ; āṇḍakaḥ > āno 'egg'. g and b stay: maŋgala > mangal 'fire'
 {ñ ṇ} {j ḍ} > {ñ ṇ} {ñ ṇ}@1 / _ V
 
-## s-h | s between vowels becomes h | P S L | | Trumpp § 11; Beames § 66
+## s-h | s between vowels becomes h | P S L srk | | Trumpp § 11; Beames § 66
 ; dāsī́ > ᶑāhi 'servant', śvāsá > sāh 'breath'
 ? dialect | s is kept, as in Hindi
 s > h / V _ V
@@ -588,7 +785,7 @@ s > z / V _ V
 ? dialect | l is kept
 l > r / V _ V
 
-## l-between-m | l and ḍ between vowels become r | Mth |  | Hoernle § 30
+## l-between-m | l and ḍ between vowels become r | Mth OAw Brj Bi |  | Hoernle § 30
 ; aŋgúli > ā̃gur 'finger', tāla > tār 'palm', kīṭaka > kiṛā > kirā 'worm'. A double consonant stays: bʰalla > bʰāl, haḍḍa > hāṛ
 ? dialect | l or ṛ is kept, as in Hindi
 {l ḍ} > r / V _ V
@@ -599,17 +796,17 @@ l > r / V _ V
 n {d dʰ} > n {n nʰ}
 m bʰ > m mʰ
 
-## mb | mb becomes mm | H N B A Mth Ku | | Bloch § 82; Chatterji § 288
+## mb | mb becomes mm | hindi N B A Mth Ku MB | | Bloch § 82; Chatterji § 288
 ; āmrá > amba > ām 'mango', nímba > nīm 'neem'
 ? dialect | mb is kept or becomes b, as in the west
 m b > m m / _ V
 
-## mbh | mbʰ becomes m as well | N B A Ku | | Chatterji § 288; Kakati § 292
+## mbh | mbʰ becomes m as well | N B A Ku MB | | Chatterji § 288; Kakati § 292
 ; kumbʰakāra > kumār 'potter', stambʰa > tʰām 'post'
 ? dialect | The aspirate is kept, as in Hindi
 m bʰ > m m / _ V
 
-## neuter-m | Final -ayaṁ, -iaṁ and -uaṁ, from the neuter -akam, -ikam and -ukam, become ẽ ī̃ ū̃ | M | | Bloch § 39, 62
+## neuter-m | Final -ayaṁ, -iaṁ and -uaṁ, from the neuter -akam, -ikam and -ukam, become ẽ ī̃ ū̃ | M OM | | Bloch § 39, 62
 ; jīrakam > jīrayaṁ > jirẽ 'cumin', mauktikam > mottiaṁ > motī̃ 'pearl'
 a y a ṁ > ē̃ / _ #
 {i ī} a ṁ > ī̃ / _ #
@@ -620,7 +817,7 @@ a y a ṁ > ē̃ / _ #
 a y a ṁ > ũ / _ #
 {i ī} a ṁ > ī̃ / _ #
 
-## iabb | Before a double b the vowels ia become i | B A Or |  | Chatterji 2 § 697
+## iabb | Before a double b the vowels ia become i | B A Or MB |  | Chatterji 2 § 697
 ; calitavyaka > caliabbā > caḷibā 'to move' in Odia
 i a > i / _ b b
 
@@ -628,20 +825,24 @@ i a > i / _ b b
 ; karitavya > kariabba > karab 'to do'
 i a > a / _ b b
 
-## ia-ua | ia and ua become e and o before a consonant | H P M B Or A L |  | Bloch § 63–64; Turner § 27
+## ia-ua | ia and ua become e and o before a consonant | hindi P OP M B Or A L srk MB OM |  | Bloch § 63–64; Turner § 27
 ; vícalati > viaḷaï > veḷe 'shakes' in Marathi, suvarṇaka > sonā 'gold' in Hindi
 ? dialect | The two vowels stay apart
 i a > ē / _ {C - y}
 u a > ō / _ {C - y}
 
-## iaa-e | iā becomes e before a consonant as well | M | | Bloch § 63
+## iaa-e | iā becomes e before a consonant as well | M OM | | Bloch § 63
 ; maṇikārá > maṇiāra > maṇer 'glass-maker', andʰikāra > ãdʰer 'darkness'
 ? dialect | The two vowels stay apart
 i ā > ē / _ {C - y}
 
-## ay-one | āya keeps its y in a word of one syllable | H G M B A | |
+## ay-one | āya keeps its y in a word of one syllable | hindi G M B A MB -old OM | |
 ; rā́jan > rāy 'king', pā́da > pāy 'foot' in Marathi, gʰāta > gʰāy 'wound'
 ā y a > ā y / # C* _ #
+
+## ay-one-old | āya stays in a word of one syllable | old
+; gʰāta > gʰāya 'wound', pā́da > pāya 'foot', rā́jan > rāya 'king'
+ā y a > ā y a / # C* _ #
 
 ## va-s | v is lost before ā | S
 ; katʰāvārttā > kahāta 'talk', caturtʰapādikā > cotʰāī 'quarter'
@@ -657,7 +858,7 @@ a y a > a i / _ C
 {i ī} {i ī} > ī
 {u ū} {u ū} > ū
 
-## nasal-plain | Aspirated nasals lose their aspiration | G M N B Or A | | Turner § 55, 90
+## nasal-plain | Aspirated nasals lose their aspiration | G M N B Or A MB OM | | Turner § 55, 90
 ; grīṣma > gimʰa > gīm 'summer', cihna > cinʰa > cin 'mark'
 ? dialect | mʰ and nʰ are kept
 N1[asp] > N1[plain]
@@ -673,7 +874,7 @@ N1[asp] > N1[plain]
 ṇ ḍ > ṇ ṇ
 n d > n n
 
-## stress | Stress settles on the last heavy syllable before the final | nia -B -Or | | Bloch § 32, 36; Turner § 15
+## stress | Stress settles on the last heavy syllable before the final | nia -B -Or -MB | | Bloch § 32, 36; Turner § 15
 ; The final syllable does not count. With no heavy syllable the first is stressed.
 ? sporadic | The stress lay on another syllable, mostly the first
 Long1 > Long1[acc] / _ C* (Short (C))* V (ṁ) #
@@ -681,7 +882,7 @@ Short1 > Short1[acc] / _ C C C* (Short (C))* V (ṁ) #
 Short1 > Short1[acc] / # C* _ (C) (Short (C))* V (ṁ) # | # C* _ (C) #
 Long1 > Long1[acc] / # C* _ (C) #
 
-## n-retro-late | n between vowels becomes ṇ | P S G M Or Ku L | | Bloch § 132–134; Turner § 37, 48, 66
+## n-retro-late | n between vowels becomes ṇ | P OP S G M Or Ku L srk OM | | Bloch § 132–134; Turner § 37, 48, 66
 ; vána > vaṇ 'forest', kʰāni > kʰāṇ 'mine'
 ? loan | n is kept in words taken over from Sanskrit or Persian
 {n nʰ} > {ṇ ṇʰ} / V _ V
@@ -692,12 +893,12 @@ Long1 > Long1[acc] / # C* _ (C) #
 v a > i / ā _ ṇ u #
 a > i / ō _ ṇ u #
 
-## nn-dental | Double ṇṇ becomes nn | P S G M Or Ku L | | Bloch § 132, 135; Turner § 48, 77
+## nn-dental | Double ṇṇ becomes nn | P OP S G M Or Ku L srk OM | | Bloch § 132, 135; Turner § 48, 77
 ; kárṇa > kaṇṇa > kān 'ear', parṇá > pān 'leaf'
 ? dialect | ṇ is kept, as in Prakrit
 {ṇ ṇʰ} {ṇ ṇʰ} > {n n} {n nʰ}
 
-## l-retro | l between vowels becomes ḷ | G M Or | | Bloch § 144; Chatterji § 292; Turner § 37, 53
+## l-retro | l between vowels becomes ḷ | G M Or OM | | Bloch § 144; Chatterji § 292; Turner § 37, 53
 ; kāla > kāḷ 'time', pʰala > pʰaḷ 'fruit'. A double l stays: galla > gāl
 ? loan | l is kept in words taken over from Sanskrit, Hindi or Persian
 l > ḷ / V _ V
@@ -707,7 +908,7 @@ l > ḷ / V _ V
 ? dialect | ḍ is kept between vowels
 ḍ > ṛ / V[oral] _ V
 
-## r-flap-p | ḍ and ḍʰ between vowels become ṛ and ṛʰ | P S L Khol |  | Trumpp § 7; Chatterji § 270
+## r-flap-p | ḍ and ḍʰ between vowels become ṛ and ṛʰ | P OP S L srk Khol |  | Trumpp § 7; Chatterji § 270
 ; gʰōṭaka > gʰōḍaa > gʰoṛā 'horse', paṭʰati > paṛʰe 'reads'. The double ḍḍ stays: haḍḍ 'bone'
 {ḍ ḍʰ} > {ṛ ṛʰ} / V[oral] _ V
 
@@ -724,18 +925,18 @@ a > ∅ / V C (C) _ C1 C1 V // h _
 ; hástaḥ > hattʰu > hatʰu 'hand', satyakaḥ > saco 'true'
 C1 C1 > C1
 
-## pretonic | Before the stress long vowels and double consonants are shortened | H G N P Mth Ku L | | Beames § 40; Hoernle § 25; Turner § 21–22
+## pretonic | Before the stress long vowels and double consonants are shortened | hindi G N P OP Mth Ku L srk | | Beames § 40; Hoernle § 25; Turner § 21–22
 ; uttāra > utār 'descent', bʰaṇḍāra > bʰãḍār 'store'
 ? analogy | The length is kept, as in the word without the suffix
 Long1 > Long1[short] / _ C* (V C*)* V[acc]
 C1 C1 > C1 / _ (V C*)* V[acc]
 
-## pretonic-eo | e and o become i and u before the stress | P
+## pretonic-eo | e and o become i and u before the stress | P OP
 ; kēdārikā > kiārī 'flower-bed', lōhakāra > luhār 'blacksmith', jyēṣṭʰajānikā > jiṭʰāṇī 'wife of the elder brother of the husband'
 ? analogy | e or o is kept, as in the word without the suffix
 {ē ō e o} > {i u i u} / # C* _ C* (V C*)* V[acc]
 
-## pretonic-c | A double consonant is made single before the stress | M | | Bloch § 43–46
+## pretonic-c | A double consonant is made single before the stress | M OM | | Bloch § 43–46
 ; satkāra > sakār 'reception', palāśa > paḷās
 ? analogy | The length is kept, as in the word without the suffix
 C1 C1 > C1 / _ (V C*)* V[acc]
@@ -744,20 +945,20 @@ C1 C1 > C1 / _ (V C*)* V[acc]
 ; āmiṣá > āĩsa 'flesh', bʰū́mi > bʰuĩ 'ground', gōsvāmin > gosāĩ. mm from rm stays, as in kāmi 'worker'
 m i > ĩ / V _
 
-## compensatory | A double consonant is made single and the vowel before it long | H N Or Mth Ku | | Beames § 41, 73; Hoernle § 143, 147; Grierson 1919 p. 238
+## compensatory | A double consonant is made single and the vowel before it long | hindi N Or Mth Ku | | Beames § 41, 73; Hoernle § 143, 147; Grierson 1919 p. 238
 ; hattʰa > hātʰ 'hand', satta > sāt 'seven'. The vowel stays short when more than one syllable follows: bakkaraya > bakrā 'goat'
 ? dialect | The double consonant is kept, as in Punjabi and the speech around Delhi
 V1 C1 C1 > V1 C1 / # C* _ V C* V (C) V
 V1 C1 C1 > V1[long] C1 / # C* _
 C1 C1 > C1
 
-## compensatory-w | A double consonant is made single and the vowel before it always long | G M B A | | Bloch § 47, 81; Chatterji § 158; Turner § 19, 56
+## compensatory-w | A double consonant is made single and the vowel before it always long | G M B A MB OM | | Bloch § 47, 81; Chatterji § 158; Turner § 19, 56
 ; hattʰa > hātʰ 'hand', satta > sāt 'seven', pattʰaraṇa > pātʰraṇ 'spreading'. In Hindi the vowel stays short when more than one syllable follows
 ? dialect | The double consonant is kept, as in Punjabi and Sindhi
 V1 C1 C1 > V1[long] C1 / # C* _
 C1 C1 > C1
 
-## nasal-stop-w | Vowel + nasal + consonant becomes a long nasal vowel | G M N B Ku | | Bloch § 68; Chatterji § 175–177; Turner § 78
+## nasal-stop-w | Vowel + nasal + consonant becomes a long nasal vowel | G M N B Ku MB OM | | Bloch § 68; Chatterji § 175–177; Turner § 78
 ; dánta > dā̃t 'tooth', vaŋka > vā̃k 'curve'. The vowel is long also when more than one syllable follows
 ? dialect | Vowel, nasal and stop are kept, as in Punjabi and Sindhi
 V1[-acc] N1 > V1[nasal] / _ {T S h v l r} C* (V C*)* V[acc]
@@ -772,7 +973,7 @@ V1 N1 > V1[long][nasal] / # C* _ {T S h v l r} // _ {d dʰ}
 V1 N1 > V1[nasal] / _ {T S h v l r} // _ {d dʰ}
 V1 > V1[long] / # C* _ N {d dʰ}
 
-## nasal-stop | Vowel + nasal + consonant becomes a nasal vowel | H Mth | | Beames § 78; Hoernle § 149; Bloch § 68
+## nasal-stop | Vowel + nasal + consonant becomes a nasal vowel | hindi Mth | | Beames § 78; Hoernle § 149; Bloch § 68
 ; danta > dā̃t 'tooth', pañca > pā̃c 'five'. Here too the vowel stays short when more than one syllable follows: bandʰaṇiā > bãdʰnī 'tie-dye'
 ? dialect | Vowel, nasal and stop are kept, as in Punjabi and the speech around Delhi
 V1[-acc] N1 > V1[nasal] / _ {T S h v l r} C* (V C*)* V[acc]
@@ -813,7 +1014,7 @@ a u > ō / _ #
 i > y / {a ā} _ ā
 {ī ū} > {i u} / V C* _ ā
 
-## ava | ava becomes au | H P N B Or S Mth Ku L Khol |  | Hoernle § 122
+## ava | ava becomes au | hindi P OP N B Or S Mth Ku L srk Khol MB |  | Hoernle § 122
 ; pavana > paun 'wind', náva > nau 'nine'
 ? dialect | v is kept
 a v a > a u / _ C
@@ -826,34 +1027,34 @@ a v a > ɔ / _ C
 a u > ɔ / _ C
 a i > ɛ / _ C
 
-## verb-e | The ending -aï becomes -e | nia -Or -S -M |  | Hoernle § 77; Bloch § 58; Turner § 28
+## verb-e | The ending -aï becomes -e | nia -Or -S -M -old -OM |  | Hoernle § 77; Bloch § 58; Turner § 28
 ; máratē > maraï > mare 'dies' in Hindi
 ? dialect | The two vowels stay apart
 a i > ē / _ #
 
-## verb-e-one | The ending -aï becomes -e, but not in a word of one syllable | Or S M | | Hoernle § 77; Bloch § 58; Turner § 28
+## verb-e-one | The ending -aï becomes -e, but not in a word of one syllable | Or S M OM | | Hoernle § 77; Bloch § 58; Turner § 28
 ; máratē > maraï > mare 'dies'. A word of one syllable keeps the two vowels: nadī́ > naï 'river' in Odia, yádi > ʣaï 'if' in Marathi
 a i > ē / V C* _ #
 
-## i-e | Final i after ā becomes e | H Mth P Ku N L
+## i-e | Final i after ā becomes e | H Mth P Ku N L srk Bi
 ; jāi > jāe 'goes'
 ? dialect | The ending stays -i
 i > ē / {ā ū} _ #
 
-## v-e | v and y between ā and final e are lost | H B Or S A Mth
+## v-e | v and y between ā and final e are lost | H B Or S A Mth Bi MB
 ; karāvēi > karāvē > karāe 'causes to do'
 ? dialect | v is kept before the ending
 {v y} > ∅ / ā _ ē #
 
-## y-v | y between ā and final e becomes v | P N L
+## y-v | y between ā and final e becomes v | P OP N L srk
 ; kʰā́dati > kʰāyaï > kʰāve 'eats', jā́yatē > jāve 'is born', dʰūmāyati > dʰũāve 'smokes' in Nepali
 y > v / ā _ ē #
 
-## y-e | y between ā and final e is lost | G M Ku
+## y-e | y between ā and final e is lost | G M Ku OM
 ; gā́yati > gāyaï > gāyē > gāe 'sings'
 y > ∅ / ā _ ē #
 
-## av-m | The causative ending -āve becomes -ave | M |  | Bloch § 51–52
+## av-m | The causative ending -āve becomes -ave | M OM |  | Bloch § 51–52
 ; bʰarāpayati > bʰarve 'feeds', caḍʰāpayati > ʦaḍʰve 'raises'
 ? analogy | The ending keeps its long ā, as in the other tenses
 ā > a / V C* _ v ē #
@@ -871,7 +1072,7 @@ u > v / {a ā} _ #
 ; navakaḥ > nao 'new', śyāvakaḥ > sāo 'green'
 {v y} > ∅ / {a ā} _ ō
 
-## final-loss | Final short vowels are lost | nia -Or -S | | Hoernle § 42–45; Bloch § 37–39; Chatterji § 147–151; Turner § 25, 38
+## final-loss | Final short vowels are lost | nia -Or -S -old | | Hoernle § 42–45; Bloch § 37–39; Chatterji § 147–151; Turner § 25, 38
 ; hásta > hātʰ 'hand', rā́tri > rāt 'night'
 ? dialect | The final vowel is kept, as in older Hindi, Braj and Awadhi
 {a i u} > ∅ / C _ #
@@ -927,18 +1128,18 @@ C1[asp] > C1[plain] / V (C) _
 ; rámatē > raye 'plays', whence rayen
 V1[nasal] > V1[oral]
 
-## tr-tar | An a comes between t or d and r at the end of a word | L |  | Bahri p. 47
+## tr-tar | An a comes between t or d and r at the end of a word | L srk |  | Bahri p. 47
 ; putrá > puttar 'son', citrá > cittar 'picture'
 ? dialect | tr or dr is kept at the end of a word
 t r > t t a r / V _ #
 d r > d d a r / V _ #
 
-## final-v-p | Final v becomes u | P
+## final-v-p | Final v becomes u | P OP
 ; bʰāvá > bʰāu 'price', nāvā́ > nāu 'boat'
 ? loan | v is kept
 v > u / V _ #
 
-## final-v | Final v is lost after a nasal vowel | B A |  | Kakati § 296
+## final-v | Final v is lost after a nasal vowel | B A MB |  | Kakati § 296
 ; grā́ma > gā̃va > gā̃ 'village', vā́ma > bā̃ 'left'
 v > ∅ / ā̃ _ #
 
@@ -946,7 +1147,7 @@ v > ∅ / ā̃ _ #
 ; śáva > xa 'corpse', bāndʰavá > bāndʰa 'kinsman'
 v > ∅ / a _ #
 
-## final-v-l | Final v is lost after a long vowel | L |  | Bahri p. 17
+## final-v-l | Final v is lost after a long vowel | L srk |  | Bahri p. 17
 ; tāpá > tā 'heat', nā́man > nā̃ 'name', lēpa > le 'plaster'
 ? dialect | v is kept, as in Punjabi nā̃v
 v > ∅ / {ā ā̃ ē} _ #
@@ -956,7 +1157,7 @@ v > ∅ / {ā ā̃ ē} _ #
 ? dialect | The two vowels stay apart
 a > ∅ / {ē ō e o} _ # | {ē ō e o} _ C
 
-## r-flap | ḍ ḍʰ after an oral vowel become ṛ ṛʰ | H Or Ku | | Hoernle § 104, 114; Chatterji § 270
+## r-flap | ḍ ḍʰ after an oral vowel become ṛ ṛʰ | hindi Or Ku -Bi | | Hoernle § 104, 114; Chatterji § 270
 ; gʰōṭaka > gʰōḍaa > gʰoṛā 'horse'
 ? dialect | ḍ is kept, most often where it was double
 {ḍ ḍʰ} > {ṛ ṛʰ} / V[oral] _
@@ -979,7 +1180,7 @@ s > h
 ; gʰaṭa > gʰar 'pot'
 {ḍ ḍʰ} > r / V _
 
-## r-flap-b | ḍ ḍʰ after any vowel become ṛ ṛʰ | B Mth | | Chatterji § 270
+## r-flap-b | ḍ ḍʰ after any vowel become ṛ ṛʰ | B Mth Bi MB | | Chatterji § 270
 ; gʰōṭaka > gʰōḍaa > gʰoṛā 'horse', kʰaṇḍa > kʰā̃ṛ 'piece'
 {ḍ ḍʰ} > {ṛ ṛʰ} / V _
 
@@ -989,7 +1190,7 @@ s > h
 {ḍ ḍʰ} > {r rʰ} / V[oral] _
 {ḍ ḍʰ} > {ṛ ṛʰ} / V[nasal] _
 
-## r-plain | rʰ and ṛʰ lose their aspiration | N B Ku |  | Turner § 40
+## r-plain | rʰ and ṛʰ lose their aspiration | N B Ku MB |  | Turner § 40
 ; āṣāḍʰá > asārʰ > asār 'the month June-July', ardʰá > āṛ 'half' in Bengali
 ? spelling | The aspirate is still written
 {rʰ ṛʰ} > {r ṛ}
@@ -1002,12 +1203,12 @@ s > h
 ; sēvakaḍakaḥ > sevṛɔ 'Jain monk', vallabʰatama > vālam 'dearest'. The a is then lost like any other
 ɛ > a / V C C* _ C
 
-## syncope | A short a or i between two single consonants is lost | H G M |  | Bloch § 50, 163; Chatterji § 167–168; Turner § 24
+## syncope | A short a or i between two single consonants is lost | H G M Bi |  | Bloch § 50, 163; Chatterji § 167–168; Turner § 24
 ; taravāri > tarvār 'sword', pārasika > pārsī 'Persian'. It starts at the end of the word, so of two in a row the last goes
 ? spelling | The a is written but not spoken
 rtl: {a i} > ∅ / V C _ C V
 
-## syncope-u-h | A short u is lost in the same way, but not before h | H
+## syncope-u-h | A short u is lost in the same way, but not before h | H Bi
 ; kukkuṭaka > kukṛā 'cock', lakkuṭikā > lakṛī 'stick', but anuhāra > anuhār 'resemblance'
 ? spelling | The u is written but not spoken
 rtl: u > ∅ / V C _ C V // _ h
@@ -1017,7 +1218,7 @@ rtl: u > ∅ / V C _ C V // _ h
 ? spelling | The a is written but not spoken
 rtl: {a i} > ∅ / V C _ C V // h _
 
-## ng-medial | ŋ between vowels is spoken ŋg | B | | Chatterji § 284
+## ng-medial | ŋ between vowels is spoken ŋg | B MB | | Chatterji § 284
 ; raŋgāpayati > rāŋāe > rāŋgāe 'reddens', ḍaŋgaka > ḍāŋgā 'high ground'. At the end of a word and before a consonant it stays ŋ: jáŋgʰā > jāŋ 'leg'
 ? spelling | It is written ŋ, as at the end of a word
 ŋ > ŋ g / V _ V
@@ -1032,7 +1233,7 @@ rtl: {a i} > ∅ / V C _ C V // h _
 ? spelling | The u is written but not spoken
 rtl: u > ∅ / V C _ C V
 
-## single-in | A double consonant is made single after the second vowel of a word | P
+## single-in | A double consonant is made single after the second vowel of a word | P OP srk
 ; jʰalakkati > jʰalke 'shines', maṇikkaka > maṇkā 'bead'
 ? dialect | The double consonant is kept
 C1 C1 > C1 / V C C* V _ V
@@ -1042,32 +1243,32 @@ C1 C1 > C1 / V C C* V _ V
 ? spelling | The a is written but not spoken
 rtl: {a i} > ∅ / V C (C) _ C V
 
-## syncope-l | A short a or i in the middle of a word is lost, but not after v | L |  | Bahri p. 140
+## syncope-l | A short a or i in the middle of a word is lost, but not after v | L srk |  | Bahri p. 140
 ; kōṣṭʰaḍikā > koṭʰṛī 'room', but camarikā > cãvarī 'fly-whisk'
 ? spelling | The a is written but not spoken
 rtl: {a i} > ∅ / V C (C) _ C V // v _
 
-## double-long | A double consonant is made single after a long vowel, e and o | P L
+## double-long | A double consonant is made single after a long vowel, e and o | P OP L srk
 ; annādya > anājj > anāj 'grain', jyḗṣṭʰa > jeṭʰ 'elder brother of the husband'
 ? dialect | The double consonant is kept after a long vowel, as in some dialects
 C1 C1 > C1 / {ā ī ū e o ē ō} _
 
-## double-p | A double consonant is made single when more than one syllable follows, and beside another consonant | P L |  | Bahri p. 142
+## double-p | A double consonant is made single when more than one syllable follows, and beside another consonant | P L srk |  | Bahri p. 142
 ; kajjalaka > kajlā 'lamp-black', but hásta > hattʰ 'hand'
 ? spelling | The double consonant is written as in the simple word
 C1 C1 > C1 / _ V C* V | _ C
 
-## single-end | At the end of a longer word a double consonant is single | P L
+## single-end | At the end of a longer word a double consonant is single | P OP L srk
 ; catuṣka > caük 'square', tarákṣu > tarakʰ 'hyena' in Lahnda, but hásta > hattʰ 'hand'
 ? dialect | The double consonant is kept
 C1 C1 > C1 / V C* V _ #
 
-## i-a-last | i becomes a in the last closed syllable | P | |
+## i-a-last | i becomes a in the last closed syllable | P OP | |
 ; dákṣiṇa > dakkʰaṇ 'south', tittirá > tittar 'partridge'
 ? dialect | i stays in the western dialects
 i > a / V C C* _ C C* #
 
-## n-after-r | ṇ becomes n after r | P L
+## n-after-r | ṇ becomes n after r | P OP L srk
 ; caraṇaka > carnā 'drawers', pariṇāpayati > parnāve 'gives in marriage'
 ? dialect | ṇ is kept after r
 ṇ > n / {r ṛ} _
@@ -1077,7 +1278,7 @@ i > a / V C C* _ C C* #
 ? dialect | ava is kept or becomes o
 a v a > a / _ C
 
-## ava-oa | av becomes o before ā | B A
+## ava-oa | av becomes o before ā | B A MB
 ; yavānī́ > joān 'a spice', vapāpayati > boāe 'has sown'
 ? dialect | v is kept before ā
 a v > o / _ ā
@@ -1086,7 +1287,7 @@ a v > o / _ ā
 ; yavānī́ > juāṇi 'a spice', mattapāla > matuāḷa 'drunk'
 a v > u / _ ā
 
-## av-au | v before a consonant becomes u | nia -M | | Hoernle § 34, 122
+## av-au | v before a consonant becomes u | nia -M -OM | | Hoernle § 34, 122
 ; dʰamanikā > dʰãvanī > dʰaünī 'bellows'
 ? dialect | v is kept before a consonant
 ã v > a u / _ N
@@ -1097,7 +1298,7 @@ a v > a u / _ C
 ? dialect | āv becomes ū or o
 ā v > a u / _ C
 
-## av-au-nasal | After a nasal vowel v becomes ũ at the end of a word and before a consonant | H N S B Ku
+## av-au-nasal | After a nasal vowel v becomes ũ at the end of a word and before a consonant | H N S B Ku Bi MB
 ; kamalaka > kãvlā > kãũlā 'jaundice', bʰramaraka > bʰãũrā 'black bee'
 ? dialect | v is kept, as in Gujarati and Marathi
 ã v > ã ũ / _ C | _ #
@@ -1106,11 +1307,16 @@ a v > a u / _ C
 ; grā́ma > gāũ 'village', nā́man > nāũ 'name'
 ā̃ v > ā ũ / _ #
 
+## end-nasal | A last ā or ū is nasal after a nasal consonant | srk
+; kāṇaka > kāṇā > kāṇā̃ 'one-eyed', jambuka > jammū > jammū̃ 'a tree'
+? dialect | The vowel stays without the nasal
+{ā ū} > {ā̃ ū̃} / {n ṇ m ñ} _ #
+
 ## ava-nasal-s | ãva becomes ãũ before a consonant | S
 ; camarikā > cãũrī 'fly-whisk', bʰramarikā > bʰãũrī 'giddiness'
 ã v a > ã ũ / _ C
 
-## av-au-long | v before a consonant becomes u after other vowels too | P N | | Hoernle § 122
+## av-au-long | v before a consonant becomes u after other vowels too | P OP N | | Hoernle § 122
 ; dʰāvanikā > dʰāvnī > dʰāuni 'running to and fro'
 v > u / {ā e ā̃ ẽ} _ C
 ã v > a u / _ C
@@ -1120,12 +1326,12 @@ v > u / {ā e ā̃ ẽ} _ C
 ? loan | i and u are kept, as in Sanskrit
 {i u} > a / V C* _ C #
 
-## retro-spread | A dental at the beginning becomes retroflex before a retroflex stop | H Mth | | Turner § 44
+## retro-spread | A dental at the beginning becomes retroflex before a retroflex stop | hindi Mth | | Turner § 44
 ; trúṭyati > tuṭṭaï > ṭūṭe 'breaks', dr̩ṣṭi > ḍīṭʰ 'look'. A flap ṛ has no such effect: tāḍikā > tāṛī
 ? dialect | The dental at the beginning is kept
 {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ} / # _ V {ṭ ṭʰ ḍ ḍʰ}
 
-## n-plain | ṇ becomes n | H N B A Mth | | Hoernle § 112; Bloch § 132; Chatterji § 286; Turner § 48
+## n-plain | ṇ becomes n | hindi N B A Mth MB | | Hoernle § 112; Bloch § 132; Chatterji § 286; Turner § 48
 ? dialect | ṇ is kept, as in Rajasthani, Punjabi and Haryanvi
 {ṇ ṇʰ} > {n nʰ} // _ {ṭ ṭʰ ḍ ḍʰ}
 
@@ -1140,7 +1346,7 @@ v > u / {ā e ā̃ ẽ} _ C
 {ī̃ ū̃} > {ĩ ũ} / _ C
 {i u} > {ī ū} / _ C #
 
-## nasal-long | A nasal between a long vowel and a stop is lost, and the vowel is nasal | S P |  | Trumpp § 14
+## nasal-long | A nasal between a long vowel and a stop is lost, and the vowel is nasal | S P OP |  | Trumpp § 14
 ; sāṇḍʰa > sā̃ḍʰ 'bull', āntrá > ā̃d 'gut'. After a short vowel the nasal stays: dánta > dand 'tooth'
 ? dialect | The nasal consonant is kept
 Long1 N1 > Long1[nasal] / _ T
@@ -1174,11 +1380,11 @@ u > ū / # C* _ C #
 ? dialect | v is kept after o
 v > ∅ / {u ū o ō ũ ū̃ õ ō̃} _ C
 
-## v-v | v is lost before another v | M
+## v-v | v is lost before another v | M OM
 ; jēmāpayati > jevāvī > jeve 'feeds'
 v > ∅ / V _ v
 
-## v-before-n | v is lost between ā and n | H
+## v-before-n | v is lost between ā and n | H Bi
 ; prāpaṇaka > pāvnā > pānā 'to get', carvāpanaka > cabānā 'to chew'
 ? dialect | v is kept, as in Braj
 v > ∅ / ā _ n
@@ -1188,21 +1394,21 @@ v > ∅ / ā _ n
 ? spelling | They are written as two letters
 T1[plain] h > T1[asp]
 
-## nasal-after-m | A vowel after m loses its nasality | N B A Mth
+## nasal-after-m | A vowel after m loses its nasality | N B A Mth MB
 ; māṁsá > mās 'flesh' in Maithili, maṇḍala > māral 'circle' in Assamese, muṇḍāpayati > muṛāe 'has shaved' in Bengali
 ? spelling | The nasal vowel is written
 V1[nasal] > V1[oral] / m _
 
-## nasal-nv | Between n and v a vowel loses its nasality | H
+## nasal-nv | Between n and v a vowel loses its nasality | hindi
 ; námati > nave 'bends', nāmáyati > nāve 'bends'
 V1[nasal] > V1[oral] / n _ v
 
-## nasal-v-m | A vowel before v loses its nasality | M | | Bloch § 69
+## nasal-v-m | A vowel before v loses its nasality | M OM | | Bloch § 69
 ; grā́ma > gāv 'village', kámala > kavaḷ 'lotus'
 ? spelling | The nasal vowel is written, as in older books
 {ã ā̃ ẽ ē̃} > {a ā e ē} / _ v
 
-## h-after-c | h is lost after a consonant | P G M N B Ku L
+## h-after-c | h is lost after a consonant | P OP G M N B Ku L srk
 ; virādʰāpayati > birāve 'opposes' in Nepali, kalahakaḥ > kaḷɔ 'quarrel' in Gujarati, mukʰahāra > muhār 'string of a camel' in Punjabi
 ? dialect | h is kept after a consonant
 h > ∅ / C _
@@ -1212,7 +1418,7 @@ h > ∅ / C _
 ? dialect | y is kept after a consonant
 y > ∅ / C _
 
-## v-after-c | v is lost after a consonant | B N
+## v-after-c | v is lost after a consonant | B N MB
 ; pallavaka > pālā 'foliage', mattapāla > mātāl 'drunk'
 ? dialect | v is kept after a consonant
 v > ∅ / C _
@@ -1236,12 +1442,12 @@ V1 h V1 > V1 / V C* _
 ? dialect | h is kept before i
 h > ∅ / V _ {i ī}
 
-## a-after-iu | a is lost after i and u before another syllable | nia -M -Or -S |  | Turner § 27
+## a-after-iu | a is lost after i and u before another syllable | nia -M -Or -S -old -OM |  | Turner § 27
 ; pītalaka > pīlā 'yellow', dʰūpanikā > dʰūnī 'incense'
 ? dialect | The two vowels stay apart
 a > ∅ / {ī ū i u} _ C V
 
-## a-before-iu | a is lost before ī and ū | S L B Or A
+## a-before-iu | a is lost before ī and ū | S L srk B Or A MB
 ; ardʰapūraka > adʰūrā 'half full', vahatuka > vahū 'bullock'
 ? dialect | The two vowels are kept
 a > ∅ / V C* _ {ī ū}
@@ -1250,7 +1456,7 @@ a > ∅ / V C* _ {ī ū}
 ; padūnaka > paunā 'three quarters', hastakūṭaka > hatʰauṛā 'hammer'
 ū > u / a _ C
 
-## aa-short | ā is short before i and u when another syllable follows | H Ku |  | Hoernle § 25
+## aa-short | ā is short before i and u when another syllable follows | H Ku Bi |  | Hoernle § 25
 ; ādr̩saka > aisā 'such', prāhuṇakaḥ > pauṇo 'guest' in Kumaoni
 ? analogy | The ā is kept, as in the shorter word
 ā > a / # C* _ {i ī u ū} C* V C* #
@@ -1260,12 +1466,12 @@ a > ∅ / V C* _ {ī ū}
 ? analogy | The ā is kept, as in the shorter word
 ā > a / # C* _ C* V C* V C* #
 
-## i-before-eou | i is lost before e, o and u | H P G L
+## i-before-eou | i is lost before e, o and u | H P OP G L srk Bi
 ; vr̩ścikuka > bicʰū 'scorpion', lōhituka > lohū 'blood', nivēśa > nes 'dwelling' in Gujarati
 ? dialect | The two vowels are kept
 i > ∅ / C _ {e ē o ō u ū}
 
-## i-before-e | i is lost before the e of the verb ending | nia -N -Ku
+## i-before-e | i is lost before the e of the verb ending | nia -N -Ku -old
 ; vikrīyatē > bike 'is sold', uddʰīyatē > udʰe 'flies up' in Assamese
 ? dialect | The two vowels are kept
 {i ī} > ∅ / V C _ {ē e} #
@@ -1280,7 +1486,7 @@ i > ∅ / C _ {e ē o ō u ū}
 ? spelling | i is written
 i > y / V C _ V
 
-## ai-e-m | aï becomes e before a consonant in the first syllable as well | M | | Bloch § 58
+## ai-e-m | aï becomes e before a consonant in the first syllable as well | M OM | | Bloch § 58
 ; kadala > keḷ 'plantain', kʰadirá > kʰer 'the tree Acacia catechu'
 ? dialect | The two vowels stay apart
 a {i ī} > e / _ C
@@ -1319,7 +1525,7 @@ i > a / _ ḷ
 ; kṣōdukaka > kʰuā 'crushed', dʰautukaka > dʰuā 'washed'
 {ō o} > ∅ / _ {u ū}
 
-## aya-a | aya between consonants becomes ā after the first syllable | B Or
+## aya-a | aya between consonants becomes ā after the first syllable | B Or MB
 ; gʰarakarmikā > gʰarāmi 'thatcher', uḍḍayana > uṛāṇa 'flying' in Odia
 ? dialect | aya becomes e or a
 a i > ā / V C* _ C
@@ -1329,11 +1535,11 @@ a i > ā / V C* _ C
 ? dialect | The two vowels stay apart
 a i > a / _ C
 
-## nasal-m-vowel | ṁ makes the vowel before it nasal | Or B S
+## nasal-m-vowel | ṁ makes the vowel before it nasal | Or B S MB
 ; kāṁsyaka > kãsā 'bell-metal'
 V1 ṁ > V1[nasal]
 
-## a-initial-b | a at the beginning becomes ā before a single consonant | B |  | Chatterji § 156
+## a-initial-b | a at the beginning becomes ā before a single consonant | B MB |  | Chatterji § 156
 ; alaktaka > āltā 'lac', alagna > ālag 'separate'
 ? dialect | a is kept
 a > ā / # _ C
@@ -1360,12 +1566,12 @@ a y > ∅ / V C* _ {o ō}
 ; satēra > ser 'a weight', pʰullataila > pʰulel 'scented oil', pratōlī > pol 'gate'
 a > ∅ / C _ {e o ē ō}
 
-## au-o-first | au becomes o at the beginning | H | |
+## au-o-first | au becomes o at the beginning | H Bi | |
 ; apagʰāṭa > ohāṛ 'cover', apaśrāpayati > osāe 'winnows'
 ? dialect | au stays
 a {u ū} > ō / # _ C
 
-## uva-o | uva and ua become o at the beginning | G H S P |  | Pischel § 155
+## uva-o | uva and ua become o at the beginning | G H S P OP Bi |  | Pischel § 155
 ; upagrahakaḥ > ogʰɔ 'bundle of cut crops' in Gujarati, upajñānaḥ > oñāṇu 'sign' in Sindhi, ū́badʰya > ojʰ 'entrails' in Hindi and Punjabi
 u (v) a > ō / # _ C
 
@@ -1373,12 +1579,12 @@ u (v) a > ō / # _ C
 ; upári > var 'above', upāyana > vāṇ 'gift'
 u v > v / # _ V
 
-## final-v-h | v becomes u after ā at the end | H | |
+## final-v-h | v becomes u after ā at the end | H Bi | |
 ; nāvā́ > nāu 'boat', śárāva > sarāu 'dish'
 ? spelling | āu and āv are two ways to write the same word
 v > u / ā _ #
 
-## eo-iu-h | e and o become i and u before h | H | |
+## eo-iu-h | e and o become i and u before h | H Bi | |
 ; cʰōhāraka > cʰuhārā 'dried date', mēhāyati > mihāe 'becomes damp'
 ? dialect | e or o is kept before h
 {e o} > {i u} / # C* _ h V C* V
@@ -1409,7 +1615,7 @@ y > ∅ / ā _ C
 ? dialect | i or u is kept
 {i u ĩ ũ} > {a a ã ã} / V C C* _ C C* V
 
-## ai-e-l | ai becomes e before l | P | |
+## ai-e-l | ai becomes e before l | P OP | |
 ; cʰagalaka > cʰelā 'kid', kadalaka > kelā 'banana'
 ? dialect | The two vowels stay apart
 a i > e / _ l
@@ -1418,7 +1624,7 @@ a i > e / _ l
 ; kaṭāhikā > kaṛāi 'pan', yūtʰikā > jui 'jasmine'
 h > ∅ / V _ {i ī} #
 
-## nasal-ev | The nasal sound is lost between e and v | H P | |
+## nasal-ev | The nasal sound is lost between e and v | hindi P OP | |
 ; jḗmati > jeve 'eats', hēmantá > hevãt 'winter'
 {ẽ ē̃} > {e ē} / _ v
 
@@ -1487,7 +1693,7 @@ o > u / _ C (C) {i ĩ ī ī̃}
 {i u} > o / _ C* {o ō} // V _
 {i u} > e / _ C // V _
 
-## i-u | Long and short i, u become one | G N B Or A Mth Khol |  | Chatterji § 162–164
+## i-u | Long and short i, u become one | G N B Or A Mth Khol MB |  | Chatterji § 162–164
 ; Gujarati, Nepali, Bengali and Odia have one i and one u, whatever length the spelling gives them
 ? never
 {ī ū ī̃ ū̃} > {i u ĩ ũ}
@@ -1497,12 +1703,12 @@ o > u / _ C (C) {i ĩ ī ī̃}
 ? dialect | o is kept after n
 o > u / n _ #
 
-## ai-e | aï becomes e after the first syllable | H P M N Ku L |  | Bloch § 58
+## ai-e | aï becomes e after the first syllable | H P OP M N Ku L srk Bi |  | Bloch § 58
 ; vatsataraka > bacʰaïrā > bacʰerā 'calf', bʰallataraka > bʰalerā 'better'
 ? dialect | The two vowels stay apart
 a i > e / V C* _
 
-## au-o-late | aü becomes o after the first syllable | G M B Or A | | Bloch § 59; Turner § 28
+## au-o-late | aü becomes o after the first syllable | G M B Or A MB | | Bloch § 59; Turner § 28
 ; laŋgapaṭṭaka > laŋgaüṭā > laŋgoṭā 'loincloth'
 ? dialect | The two vowels stay apart
 a u > o / V C* _
@@ -1526,7 +1732,7 @@ i u > u / _ #
 ; bárkarakaḥ > baxoro 'sheep'. Also in moxoro 'ant', daroto 'old', vazoro 'elder'
 a > o / V C _ C o #
 
-## stress-gone | The stress is no longer written | nia -B -Or
+## stress-gone | The stress is no longer written | nia -B -Or -MB
 ? never
 V1[acc] > V1[-acc]
 
@@ -1540,14 +1746,14 @@ V1[acc] > V1[-acc]
 ## s-palatal | s became ś beside i or e | G | dialect | Turner § 54 | after length-gone
 s > ś / _ {i ī ĩ ī̃ e ẽ} | {i ī ĩ ī̃} _
 
-## iu-a-g | i or u became a | G M | dialect | Bloch § 42, 50; Turner § 23 | after length-gone
+## iu-a-g | i or u became a | G M OM | dialect | Bloch § 42, 50; Turner § 23 | after length-gone
 {i u ĩ ũ ī ū ī̃ ū̃} > {a a ã ã a a ã ã} / _ C
 
 ## ks-cch | kṣ became ccʰ, as in the north-west and west | mia | dialect | Geiger § 56; Pischel § 317–322; Beames § 81; Bloch § 104; Chatterji § 259; Turner § 35, 89 | instead of stop-s
 k s > c cʰ
 {t p c} s > c cʰ
 
-## r-a | r̩ became a | pkt -M | dialect | Pischel § 49; Bloch § 30–31; Chatterji § 173; Turner § 18 | instead of r-vowel
+## r-a | r̩ became a | pkt -M -OM | dialect | Pischel § 49; Bloch § 30–31; Chatterji § 173; Turner § 18 | instead of r-vowel
 r̩ > a
 
 ## r-i | r̩ became i | pkt | dialect | Pischel § 50; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-m
@@ -1565,7 +1771,7 @@ r̩ > u
 ## r-u | r̩ became u | pkt | dialect | Pischel § 51; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-m
 r̩ > u
 
-## rt-tt | r made the dental after it retroflex | mia -B | dialect | Geiger § 64; Pischel § 289–291; Bloch § 113–116; Turner § 35, 43 | before assimilation, assimilation-s
+## rt-tt | r made the dental after it retroflex | mia -B -MB | dialect | Geiger § 64; Pischel § 289–291; Bloch § 113–116; Turner § 35, 43 | before assimilation, assimilation-s
 r {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ}@2 {ṭ ṭʰ ḍ ḍʰ}@2
 
 ## dental-retro | A dental became retroflex by itself | mia | sporadic | Geiger § 64; Pischel § 333; Beames § 59; Bloch § 117–118; Chatterji § 267; Turner § 44 | after assimilation, assimilation-s
@@ -1663,10 +1869,10 @@ v > ∅ / V _ V
 ## m-v-odd | m between vowels became v, and no vowel is nasal | pkt | dialect | Pischel § 251; Bloch § 137 | after assimilation, assimilation-s, assimilation-l
 m > v / V _ V
 
-## v-m | v became m | pkt -M | sporadic | Pischel § 261 | after p-v
+## v-m | v became m | pkt -M -OM | sporadic | Pischel § 261 | after p-v
 v > m
 
-## s-h-odd | s became h | pkt -P -S -L | dialect | Pischel § 262–264 | after assimilation, assimilation-s, assimilation-l
+## s-h-odd | s became h | pkt -P -S -L -srk | dialect | Pischel § 262–264 | after assimilation, assimilation-s, assimilation-l
 s > h / V _ V | # _
 
 ## first-vowel | The first vowel was lost | mia | sporadic | Pischel § 141; Beames § 46; Turner § 23 | after assimilation, assimilation-s
@@ -1901,19 +2107,19 @@ y a > i / V _ C
 ## va-u | v became u, and the a after it was lost | nia | sporadic | | before contraction
 v a > u / V _ C
 
-## va-o | v became o, and the a after it was lost | B A Mth | sporadic | | before contraction
+## va-o | v became o, and the a after it was lost | B A Mth MB | sporadic | | before contraction
 v a > o / V _ C
 
-## ah-aih | a became ai before h | P L H | dialect | | after stress-gone, i-u
+## ah-aih | a became ai before h | P OP L srk hindi | dialect | | after stress-gone, i-u
 a > a i / _ h
 
-## ah-auh | a became au before h | P L H Mth | dialect | | after stress-gone, i-u
+## ah-auh | a became au before h | P OP L srk hindi Mth | dialect | | after stress-gone, i-u
 a > a u / _ h
 
-## h-tone | An h is written after the vowel, where the tone has changed | P L S | spelling | | after stress-gone, i-u
+## h-tone | An h is written after the vowel, where the tone has changed | P OP L srk S | spelling | | after stress-gone, i-u
 ∅ > h / V _ C
 
-## breath-first | The breath of ṛʰ comes before it | P L | dialect | | after stress-gone, i-u
+## breath-first | The breath of ṛʰ comes before it | P OP L srk | dialect | | after stress-gone, i-u
 ṛʰ > h ṛ
 nʰ > h n
 lʰ > h l
@@ -1921,7 +2127,7 @@ lʰ > h l
 ## l-lh | l became lʰ | nia | sporadic | Bloch § 148 | after stress-gone, i-u
 l > lʰ / V _ V | V _ # | V _ C | l _
 
-## nasal-written | The nasal before a stop is written as a nasal vowel, as in Hindi | P L S | spelling | | after stress-gone, i-u
+## nasal-written | The nasal before a stop is written as a nasal vowel, as in Hindi | P OP L srk S | spelling | | after stress-gone, i-u
 {a ā i ī u ū e o} N > {ã ā̃ ĩ ī̃ ũ ū̃ ẽ õ} / _ T
 
 ## later-long | The vowel became long before two consonants in a later syllable too | nia | analogy | Hoernle § 65; Bloch § 49 | before compensatory, compensatory-w, syncope-p, syncope-l
@@ -1940,59 +2146,59 @@ m a > ũ / V _
 m a > ã / V _
 m ā > ā̃ / V _
 
-## v-o-final | Final v is written o | Mth B A N | spelling | | after stress-gone, i-u
+## v-o-final | Final v is written o | Mth B A N MB | spelling | | after stress-gone, i-u
 v > o / V _ #
 
-## harmony | ā became o after u, and e after i | B A | dialect | Chatterji § 191–192 | after stress-gone, i-u
+## harmony | ā became o after u, and e after i | B A MB | dialect | Chatterji § 191–192 | after stress-gone, i-u
 ā > o / {u o} C* _
 ā > e / {i e} C* _
 
-## umlaut-i | -iyā became -e, and the vowel before it changed, as in Calcutta | B | dialect | Chatterji § 187–190 | after stress-gone, i-u
+## umlaut-i | -iyā became -e, and the vowel before it changed, as in Calcutta | B MB | dialect | Chatterji § 187–190 | after stress-gone, i-u
 {ā ā̃ o õ} > {e ẽ u ũ} / _ C* i ā #
 i ā > e / V C C* _ #
 
-## umlaut-u | -uyā became -o, and ā before it e, as in Calcutta | B | dialect | Chatterji § 187–190 | after stress-gone, i-u
+## umlaut-u | -uyā became -o, and ā before it e, as in Calcutta | B MB | dialect | Chatterji § 187–190 | after stress-gone, i-u
 {ā ā̃} > {e ẽ} / _ C* u ā #
 u ā > o / V C C* _ #
 
 ## r-flap-odd | r became ṛ | nia | sporadic | | after stress-gone, i-u
 r > ṛ / V _
 
-## nh-kept | The breath of ṇʰ was kept | M | dialect | | after stress-gone, i-u
+## nh-kept | The breath of ṇʰ was kept | M OM | dialect | | after stress-gone, i-u
 ṇ > nʰ
 
-## ng-kept | g is kept after ŋ | A B N Or | dialect | | after stress-gone, i-u
+## ng-kept | g is kept after ŋ | A B N Or MB | dialect | | after stress-gone, i-u
 ŋ > ŋ g / V _ V
 
-## nk-ng | ŋk became ŋ | Ku N A B Or Mth | dialect | | after stress-gone, i-u
+## nk-ng | ŋk became ŋ | Ku N A B Or Mth MB | dialect | | after stress-gone, i-u
 {ã ā̃ ĩ ũ} k > {a ā i u} ŋ
 
 ## y-added | A y was added before ā | nia | sporadic | | after stress-gone, i-u
 ∅ > y / C _ {ā o ū}
 
-## iar | -ār became -iār, as in the words for craftsmen | H P L S G B A Or Mth N | affix | | after stress-gone, i-u
+## iar | -ār became -iār, as in the words for craftsmen | hindi P OP L srk S G B A Or Mth N MB | affix | | after stress-gone, i-u
 ā {r l} > i ā {r l}@2 / C _
 
 ## no-nasal-in | The nasal was lost | nia | sporadic | Bloch § 71; Chatterji § 180; Turner § 79 | before syncope, syncope-h, syncope-p, syncope-l, syncope-cc, length-gone
 V1[nasal] > V1[oral]
 
-## mbh-kept | mbʰ is kept as in Sanskrit | N B A Or Ku Mth H | loan | | after stress-gone, i-u
+## mbh-kept | mbʰ is kept as in Sanskrit | N B A Or Ku Mth hindi MB | loan | | after stress-gone, i-u
 {m mʰ} > {m m} {bʰ bʰ}@1 / _ V
 
-## iyaa | The verb is made from a noun in -i: -iyā- | H P L S G M B A Or Mth | affix | | before verb-e, verb-e-one
+## iyaa | The verb is made from a noun in -i: -iyā- | hindi P OP L srk S G M B A Or Mth MB OM | affix | | before verb-e, verb-e-one
 ā v > i ā v / C _
 ā > i ā / C _ {ē e}
 
 ## iu-kept | i or u was kept in the middle of the word | G | analogy | Bloch § 50 | before syncope
 {i u} > {ī ū} / V C _ C V
 
-## u-kept | u was kept in the middle of the word | M | analogy | Bloch § 50 | after stress-gone, i-u
+## u-kept | u was kept in the middle of the word | M OM | analogy | Bloch § 50 | after stress-gone, i-u
 ∅ > u / V C _ C V
 
-## i-kept | i was kept in the middle of the word | M | analogy | Bloch § 50 | after stress-gone, i-u
+## i-kept | i was kept in the middle of the word | M OM | analogy | Bloch § 50 | after stress-gone, i-u
 ∅ > i / V C _ C V
 
-## u-o-in | u became o in the middle of the word, where it is lost elsewhere | M G | sporadic | | before syncope
+## u-o-in | u became o in the middle of the word, where it is lost elsewhere | M G OM | sporadic | | before syncope
 u > o / V C _ C V
 
 ## aa-contract | a and a became ā, and not e | nia | sporadic | | before y-glide
@@ -2007,7 +2213,7 @@ a a > ā / C _ C
 ## aa-o-late | ā became o | nia | sporadic | | after stress-gone, i-u
 {ā ā̃} > {o õ} / _ C
 
-## aa-u-late | ā of a later syllable became u | Or B M A Mth | dialect | | after stress-gone, i-u
+## aa-u-late | ā of a later syllable became u | Or B M A Mth MB OM | dialect | | after stress-gone, i-u
 ā > u / V C* _ C
 
 ## aa-a-late | ā of a later syllable became a | nia | sporadic | | after stress-gone, i-u
@@ -2033,13 +2239,13 @@ a a > ā / C _ C
 ## u-i-late | u became i | nia | sporadic | | after stress-gone, i-u
 {u ũ} > {i ĩ} / _ C
 
-## a-i-late | a became i, most often after h | S P L | sporadic | | after stress-gone, i-u
+## a-i-late | a became i, most often after h | S P OP L srk | sporadic | | after stress-gone, i-u
 a > i / _ C
 
-## h-i | An i is heard after h | P L | dialect | | after stress-gone, i-u
+## h-i | An i is heard after h | P OP L srk | dialect | | after stress-gone, i-u
 ∅ > i / V h _ C V
 
-## syncope-late | A short a in the middle of the word was lost, as in Hindi | A Or Mth B N Ku | dialect | | after stress-gone, i-u
+## syncope-late | A short a in the middle of the word was lost, as in Hindi | A Or Mth B N Ku MB | dialect | | after stress-gone, i-u
 rtl: {a i} > ∅ / V C (C) _ C V
 
 ## r-added | An r stands after the first consonant as well | nia | sporadic | | before three, three-s, three-l
@@ -2066,26 +2272,26 @@ V1[oral] > V1[nasal]
 ## no-nasal-long | The nasal was lost, and the vowel is long | nia | sporadic | | after stress-gone, i-u
 {ã ĩ ũ} > {ā ī ū}
 
-## nasal-long-odd | The nasal before a stop was lost, and the vowel is long, as in Hindi | P L S Or Ku | loan | | after stress-gone, i-u
+## nasal-long-odd | The nasal before a stop was lost, and the vowel is long, as in Hindi | P OP L srk S Or Ku | loan | | after stress-gone, i-u
 {a i u} {ŋ ñ ṇ n m} > {ā̃ ī̃ ū̃} / _ T
 
 ## nasal-gone | The nasal before a stop was lost | nia | sporadic | | after stress-gone, i-u
 {ŋ ñ ṇ n m} > ∅ / V _ T
 
-## mbh-mmh | mbʰ became mmʰ | P L | dialect | | after stress-gone, i-u
+## mbh-mmh | mbʰ became mmʰ | P OP L srk | dialect | | after stress-gone, i-u
 m bʰ > m mʰ / V _
 
 ## mb-m-or | mb and mbʰ became m | Or | dialect | Chatterji § 288 | after stress-gone, i-u
 m {b bʰ} > m / V _
 
-## ndh-nh | dʰ after a nasal vowel became nʰ | S M H | dialect | | after stress-gone, i-u
+## ndh-nh | dʰ after a nasal vowel became nʰ | S M hindi OM | dialect | | after stress-gone, i-u
 {ā̃ ī̃ ū̃ ẽ õ} dʰ > {ā ī ū e o} nʰ
 
 ## ia-e | iā was contracted to e | nia | sporadic | | after stress-gone, i-u
 i ā > e
 i ā̃ > ẽ
 
-## nasal-av | ãv became õ | A B Or | dialect | | after stress-gone, i-u
+## nasal-av | ãv became õ | A B Or MB | dialect | | after stress-gone, i-u
 {ã ā̃} v > õ
 
 ## breath-added | m, n or v got a breath | nia | sporadic | | after stress-gone, i-u
@@ -2119,13 +2325,13 @@ m b > b b / _ V
 ## flap-after-nasal | ḍ became ṛ after a nasal vowel too | nia | dialect | | after r-flap, r-flap-p, r-flap-g
 {ḍ ḍʰ} > {ṛ ṛʰ} / V[nasal] _
 
-## final-v-u | Final v became u, as in Braj and Awadhi | nia -P | dialect | Hoernle § 122 | after final-loss, ea-oa
+## final-v-u | Final v became u, as in Braj and Awadhi | nia -P -OP | dialect | Hoernle § 122 | after final-loss, ea-oa
 v > u / V _ #
 
 ## i-y-late | i, e or u, o before a vowel lost its syllable | nia | spelling |  | after stress-gone, i-u
 {i ī e u ū o} > {y y y v v v} / C _ V
 
-## u-syncope | u was lost like a and i | H N B Ku Mth P L | sporadic | | after syncope, syncope-h, syncope-p, syncope-l
+## u-syncope | u was lost like a and i | H N B Ku Mth P OP L srk Bi MB | sporadic | | after syncope, syncope-h, syncope-p, syncope-l
 u > ∅ / V C _ C V
 
 ## a-i | a became i | nia | sporadic | Hoernle § 57; Chatterji § 196; Turner § 33 | before syncope, syncope-h, syncope-p, syncope-l, syncope-cc, length-gone
@@ -2143,23 +2349,23 @@ a > ā / V C* _ C
 ## h-added | An h fills the gap between two vowels, or stands before the first | nia | sporadic |  | after stress-gone, i-u
 ∅ > h / V _ V | # _ V
 
-## v-b-odd | v became b, as in Hindi | P S G M L Khol | dialect | Bloch § 150; Turner § 50 | after stress-gone, i-u
+## v-b-odd | v became b, as in Hindi | P OP S G M L srk Khol OM | dialect | Bloch § 150; Turner § 50 | after stress-gone, i-u
 v > b
 
-## n-n | ṇ became n, as in Hindi | P S G M Or L | loan | Bloch § 132; Turner § 48 | after n-retro-late
+## n-n | ṇ became n, as in Hindi | P OP S G M Or L srk OM | loan | Bloch § 132; Turner § 48 | after n-retro-late
 {ṇ ṇʰ} > {n nʰ}
 
-## l-retro-p | l between vowels became ḷ | P L | dialect | Bloch § 144 | after contraction
+## l-retro-p | l between vowels became ḷ | P OP L srk | dialect | Bloch § 144 | after contraction
 l > ḷ / V _ V
 
-## ll-lh | Double l became lʰ | P S N L M Mth | dialect | Bloch § 148 | after contraction
+## ll-lh | Double l became lʰ | P OP S N L srk M Mth OM | dialect | Bloch § 148 | after contraction
 l l > lʰ
 
-## nd-nn | A voiced stop was lost after its nasal, as in Sindhi | P N B L | dialect | Beames § 78; Bloch § 82 | after contraction
+## nd-nn | A voiced stop was lost after its nasal, as in Sindhi | P OP N B L srk MB | dialect | Beames § 78; Bloch § 82 | after contraction
 {n ṇ} {d ḍ} > n n
 {n ṇ} {dʰ ḍʰ} > n nʰ
 
-## nasal-asp | A nasal became the first half of the double stop after it | P L | dialect | Bahri p. 36 | after contraction
+## nasal-asp | A nasal became the first half of the double stop after it | P OP L srk | dialect | Bahri p. 36 | after contraction
 {ŋ ñ ṇ n m} {gʰ jʰ ḍʰ dʰ bʰ} > {g j ḍ d b} {gʰ jʰ ḍʰ dʰ bʰ}
 
 ## broken-r | An a came between a consonant and r at the end, as in words taken from Sanskrit | nia | loan | Beames § 45; Hoernle § 138 | after ims
@@ -2172,10 +2378,10 @@ C1 r > C1 a r / # _
 ## first-broken-s | A vowel came between the first consonant and r | S | loan | Trumpp § 15 | after ims
 C1 r > C1 i r / # _
 
-## mb-m | mb and mbʰ became m, as in Hindi | P G M Or L | dialect | Bloch § 82; Chatterji § 288; Turner § 78 | after contraction
+## mb-m | mb and mbʰ became m, as in Hindi | P OP G M Or L srk OM | dialect | Bloch § 82; Chatterji § 288; Turner § 78 | after contraction
 m {b bʰ} > m m
 
-## early-i | A final i or u is heard before the consonant already | B | dialect | Chatterji § 184, 188 | before final-loss
+## early-i | A final i or u is heard before the consonant already | B MB | dialect | Chatterji § 184, 188 | before final-loss
 C1 i > i C1 / V _ #
 C1 u > u C1 / V _ #
 
@@ -2191,13 +2397,13 @@ n > l / # _
 ## eo-iu-late | e or o became ī or ū before a consonant | nia | dialect | Chatterji § 203 | before length-gone
 {ē ō ē̃ ō̃ e o ẽ õ} > {ī ū ī̃ ū̃ ī ū ī̃ ū̃} / _ C
 
-## a-o-late | a became o | A B Or N M Ku Mth | sporadic | Kakati § 271 | after stress-gone, i-u
+## a-o-late | a became o | A B Or N M Ku Mth MB OM | sporadic | Kakati § 271 | after stress-gone, i-u
 a > o
 
 ## r-rr | ṛ was kept after an oral vowel | N | dialect | | instead of r-flap-n
 {ḍ ḍʰ} > {ṛ ṛʰ} / V _
 
-## single-p | A double consonant was made single | P L | dialect | | after double-p
+## single-p | A double consonant was made single | P OP L srk | dialect | | after double-p
 C1 C1 > C1
 
 ## shortened-in | A long vowel was shortened in a later syllable | nia | analogy | Hoernle § 25; Bloch § 52; Turner § 22 | before final-loss
@@ -2209,7 +2415,7 @@ rtl: {a i} > ∅ / V C (C) _ C V
 ## r-ri | r̩ became ri | S | dialect | Pischel § 56; Trumpp § 1 | instead of r-vowel
 r̩ > r i
 
-## r-moved | r moved to the first consonant of the word | S P L G | dialect | Trumpp § 15 | after ims
+## r-moved | r moved to the first consonant of the word | S P OP L srk G | dialect | Trumpp § 15 | after ims
 T1 V1 r > T1 r V1 / # _ C
 T1 V1 C1 r > T1 r V1 C1 / # _
 
@@ -2222,7 +2428,7 @@ v > b / # _
 ## hiatus-late | One of two vowels in a row was lost, in later times | nia | sporadic | Bloch § 61 | after stress-gone, i-u
 {a i u e o ī ū ã ĩ ũ ẽ õ} > ∅ / V _ C | C _ V
 
-## nasal-voice-odd | A voiceless stop became voiced after a nasal, as in Punjabi | H N G M B Or Ku A Mth | dialect | Bloch § 82 | after contraction
+## nasal-voice-odd | A voiceless stop became voiced after a nasal, as in Punjabi | hindi N G M B Or Ku A Mth MB OM | dialect | Bloch § 82 | after contraction
 {k c t p kʰ cʰ tʰ pʰ} > {g j d b gʰ jʰ dʰ bʰ} / N _
 
 ## a-e-g | a became ɛ | G | dialect | Turner § 28 | before stress-gone, i-u
@@ -2238,7 +2444,7 @@ a > ɛ / _ C
 d v > b b / V _
 d v > b / # _
 
-## iu-short | ī and ū became short before two consonants | P S L Khol | dialect | Trumpp § 19; Beames § 41 | after assimilation, assimilation-s
+## iu-short | ī and ū became short before two consonants | P OP S L srk Khol | dialect | Trumpp § 19; Beames § 41 | after assimilation, assimilation-s
 {ī ū} > {i u} / _ C C
 
 ## l-v | l became v after a vowel, as in the speech of Almora | Ku | dialect | | after stress-gone, i-u
@@ -2246,7 +2452,7 @@ l > v / V _
 ## s-palatal-k | s is spoken ś, as in the speech of Gangoli | Ku | dialect |  | after stress-gone, i-u
 s > ś
 
-## s-palatal-m3 | ś stands for s before other vowels too | M | dialect | Bloch § 156–157 | after stress-gone, i-u
+## s-palatal-m3 | ś stands for s before other vowels too | M OM | dialect | Bloch § 156–157 | after stress-gone, i-u
 s > ś
 
 ## y-written | y is written between a palatal and ā | N Ku | spelling |  | after stress-gone, i-u
@@ -2280,3 +2486,189 @@ V1 > ∅ / V _
 V1 > ∅ / _ V
 
 ## double-kept-khol | A double consonant is kept, as in Panjabi | Khol | dialect | | instead of double-single
+
+## umlaut-off-si | The vowel was not changed before i | sinh | analogy | Geiger 1938 § 15 | instead of umlaut-si
+
+## likeness-off-si | The vowel was not made like the one after it | sinh | analogy | Geiger 1938 § 18–19 | instead of likeness-si
+
+## umlaut-light-si | a became æ before i in a light syllable too | sinh | analogy | Geiger 1938 § 12 | instead of likeness-si
+{a ā} > {æ ǣ} / _ C {i ī}
+
+## likeness-heavy-si | a became i before i in a heavy syllable too | sinh | analogy | Geiger 1938 § 19 | instead of umlaut-si
+{a ā} > {i ī} / _ C C* {i ī}
+
+## hiatus-off-si | a stayed a before another vowel | sinh | sporadic | Geiger 1938 § 29–30 | instead of hiatus-si
+
+## long-kept-si | The long vowel stayed long | sinh | sporadic | Geiger 1938 § 11 | instead of short-si
+
+## aa-short-si | Two a in contact became one short a | sinh | sporadic | Geiger 1938 § 10 | after short-si
+a a > a
+
+## aa-long-si | Two a in contact became a long ā | sinh | sporadic | Geiger 1938 § 10 | after short-si
+a a > ā
+
+## u-v-si | u at the beginning became v before another vowel | sinh | sporadic | Geiger 1938 § 30 | after hiatus-si
+u v > v / # _ V
+u > v / # _ V
+
+## first-vowel-si | The first vowel was lost, after single stops had gone | sinh | sporadic | Geiger 1938 § 30 | after double-si
+{a i u} > ∅ / # _ C V
+
+## nasal-full-si | The nasal before a voiced stop is a full sound, as in words from Pali and Sanskrit | sinh | loan | Geiger 1938 § 64–65 | instead of nasal-stop-si
+
+## j-kept-si | j stayed, as in words from Pali and Sanskrit | sinh | loan | Geiger 1938 § 46 | instead of j-si
+
+## stop-kept-si | A single stop stayed between vowels, as in words from Pali and Sanskrit | sinh | loan | Geiger 1938 § 39 | instead of stop-loss-si
+
+## n-n-si | ṇ is written n, which sounds the same | sinh | spelling | Geiger 1938 § 57–58 | after nn-si
+ṇ > n
+
+## n-retro-si | n is written ṇ, which sounds the same | sinh | spelling | Geiger 1938 § 57–58 | after nn-si
+n > ṇ
+
+## l-l-si | ḷ is written l, which sounds the same | sinh | spelling | Geiger 1938 § 51, 74 | after a-u-si
+ḷ > l
+
+## l-retro-si | l is written ḷ, which sounds the same | sinh | spelling | Geiger 1938 § 61 | after nn-si
+l > ḷ
+
+## nasal-on-si | A nasal stands before a voiced stop by itself | sinh | sporadic | Geiger 1938 § 71 | before nasal-stop-si
+{g d ḍ b} > {ⁿg ⁿd ⁿḍ ᵐb} / V _
+
+## nasal-off-si | The nasal before a voiced stop was lost | sinh | sporadic | Geiger 1938 § 65 | after nasal-stop-si
+{ⁿg ⁿd ⁿḍ ᵐb} > {g d ḍ b}
+
+## m-mb-si | A stop stands after m and n, most often before r, l or another vowel | sinh | sporadic | Geiger 1938 § 63 | after nasal-stop-si
+{m n ṇ} > {ᵐb ⁿd ⁿḍ} / V _ V
+
+## ita-u-si | -ita became -u, as in the participles of the first conjugation | sinh | analogy | Geiger 1938 § 31, 138 | after contraction-si
+i > u / _ #
+
+## a-u-odd-si | a became u, most often in the second syllable | sinh | sporadic | Geiger 1938 § 24, 26 | after a-u-si
+{a ā} > u
+
+## a-i-odd-si | a became i, most often in the second syllable | sinh | sporadic | Geiger 1938 § 24 | after a-u-si
+{a ā} > i
+
+## syncope-si | A short vowel of the second syllable was lost | sinh | sporadic | Geiger 1938 § 24, 26 | after double-si
+{a i u} > ∅ / V C _ C V
+
+## a-ae-si | a became æ by itself | sinh | sporadic | Geiger 1938 § 31 | after short-si
+a > æ
+
+## u-i-odd-si | u became i, and o became e | sinh | sporadic | Geiger 1938 § 31 | after short-si
+{u o} > {i e}
+
+## i-u-odd-si | i became u, and e became o | sinh | sporadic | Geiger 1938 § 13, 24, 31 | after short-si
+{i e} > {u o}
+
+## i-a-odd-si | i, u or e became a | sinh | sporadic | Geiger 1938 § 19, 24 | after short-si
+{i u e} > a
+
+## open-si | i became e, and u became o | sinh | sporadic | Geiger 1938 § 32 | after short-si
+{i u} > {e o}
+
+## close-si | e became i, and o became u | sinh | sporadic | Geiger 1938 § 25, 30 | after short-si
+{e o} > {i u}
+
+## e-ae-si | e became æ | sinh | sporadic | Geiger 1938 § 32 | after short-si
+e > æ
+
+## a-o-si | a became o, most often after p, k and g | sinh | sporadic | Geiger 1919 p. 113 | after short-si
+a > o
+
+## a-e-si | a became e | sinh | sporadic | | after short-si
+{a æ} > e
+
+## level-si | Two vowels were made alike: a–i and i–a became e–e, a–u and u–a o–o | sinh | sporadic | Geiger 1938 § 21 | after short-si
+a C1 {i e} > e C1 e
+{i e} C1 a > e C1 e
+a C1 {u o} > o C1 o
+{u o} C1 a > o C1 o
+
+## glide-si | y, v or h stands between two vowels | sinh | sporadic | Geiger 1938 § 42 | after hiatus-si
+∅ > y / {a ā} _ V
+∅ > v / {a ā} _ {u ū o ō}
+
+## h-between-si | h stands between two like vowels | sinh | sporadic | Geiger 1938 § 42 | before contraction-si
+∅ > h / V _ V
+
+## s-h-si | s became h, more and more since the 8th century | Si | dialect | Geiger 1938 § 80–82 | after final-si
+s > h
+
+## s-lost-si | s became h and was lost | Si | dialect | Geiger 1938 § 80–81 | after final-si
+s > ∅ / # _
+a s a > ā
+a s > ā / _ #
+
+## h-lost-si | h was lost | Si | dialect | Geiger 1938 § 80, 83 | after double-si
+a h a > ā
+h > ∅
+
+## long-si | The last vowel of a word of one syllable is long | sinh | sporadic | Geiger 1938 § 11 | after final-si
+V1[short] > V1[long] / # C* _ #
+
+## single-si | ṭṭ and ḍḍ became ḷ, as if they were single | sinh | sporadic | | before d-si
+ṭ ṭ > ṭ
+ḍ ḍ > ḍ
+
+## s-kept-md | s stayed s before a vowel, as in words that were taken over later | Md | loan | Geiger 1919 p. 108 | instead of s-md
+
+## h-lost-md | h was lost | Md | sporadic | Geiger 1919 p. 105, 109 | after s-md
+h > ∅ / # _ V
+h > ∅ / V _ V
+
+## h-long-md | h was lost between two vowels, which became one long vowel | Md | sporadic | Geiger 1919 p. 105–106 | after last-h-md
+{a ā} h {a ā} > ā
+{a ā} h {u ū o ō} > ō
+{i ī} h {i ī u ū} > ī
+{e ē} h {e ē i ī a ā u ū} > ē
+{u ū} h {u ū a ā i ī} > ū
+{o ō} h {o ō u ū a ā i ī} > ō
+
+## last-a-md | The last a stayed | Md | sporadic | | instead of final-si
+
+## o-md | The last u is o, as in the dialects of the south | Md | dialect | | after k-md
+u > o / _ #
+
+## ai-md | A long vowel at the end is written with i | Md | spelling | Geiger 1919 p. 119 | after k-md
+ā > a i / _ #
+ē > e i / _ #
+ū > u i / _ #
+ō > o i / _ #
+
+## tt-kept-md | ṭ stayed ṭ, as in words that were taken over later | Md | loan | | instead of tt-md
+
+## p-kept-md | p stayed p, as in words that were taken over later | Md | loan | | instead of p-md
+
+## l-kept-md | l stayed at the end of a word | Md | dialect | Geiger 1919 p. 121 | instead of l-md
+
+## k-kept-md | k is still written at the end of a word | Md | spelling | Geiger 1919 p. 120 | instead of k-md
+
+## round-off-md | i and e stayed before ṣ and ḷ | Md | sporadic | Geiger 1919 p. 113 | instead of round-md
+
+## t-h-md | t became h at the beginning | Md | sporadic | | before s-md
+t > h / # _
+
+## voice-md | k and t became g and d at the beginning | Md | sporadic | Geiger 1919 p. 117 | after p-md
+{k t} > {g d} / # _
+
+## n-l-md | n became l, or l became n | Md | sporadic | Geiger 1919 p. 115–116 | before y-md
+n > l
+l > n
+
+## au-a-md | The vowel of al is ā and not au at the end | Md | sporadic | | before l-md
+a l > ā / _ #
+
+## stem-n-md | The last consonant of a verb became n, as it does before the n of the infinitive | Md | analogy | Geiger 1919 p. 104–105 | after k-md
+{d ⁿd b ᵐb l v ḷ t} > n / V _ ā #
+
+## last-tt-md | The last ṣ is spoken as a closing of the throat and often left out | Md | spelling | Geiger 1919 p. 121 | after k-md
+ṣ > ∅ / V _ #
+
+## a-e-last-md | ā became ē at the end | Md | sporadic | Geiger 1919 p. 112 | after k-md
+ā > ē / _ #
+ā > e i / _ #
+
+## v-lost-md | v was lost between two vowels, and the first of them with it | Md | sporadic | Geiger 1919 p. 110 | after y-md
+{a ā i u} v > ∅ / _ V
