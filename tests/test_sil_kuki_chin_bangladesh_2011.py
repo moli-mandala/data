@@ -2,13 +2,16 @@
 
 import csv
 import json
+import re
 import subprocess
 import sys
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
+
+from compiled import assert_linked_only_by_curation, form_ids
 
 ROOT = Path(__file__).parents[1]
 SOURCE_DIR = ROOT / "data/other/forms/raw_data/sil_kuki_chin_bangladesh_2011"
@@ -19,6 +22,8 @@ INSTALLED = ROOT / "data/other/forms/20260828-sil-kuki-chin-bangladesh.csv"
 AUDIT = ROOT / "data/other/forms/raw_data/20260828-sil-kuki-chin-bangladesh-audit.csv"
 MANIFEST = ROOT / "data/other/forms/raw_data/20260828-sil-kuki-chin-bangladesh-manifest.json"
 COMPILED = ROOT / "cldf/forms.csv"
+LINKS = ROOT / "data/other/forms/etymologies/20260828-sil-kuki-chin-bangladesh.csv"
+VANBIK_SETS = ROOT / "data/other/forms/raw_data/vanbik_2009/sets.csv"
 PDF = Path("/tmp/kuki-chin-appendix-a.pdf")
 SOURCE_KEY = "kim-roy-sangma2011kukichin"
 FORM_FIELDS = [
@@ -148,15 +153,48 @@ def test_manifest_representatives_source_languages_and_dialects_are_registered()
         assert dialects[dialect_id]["Quality"] == "C"
 
 
-@pytest.mark.skipif(not COMPILED.exists(), reason="cldf/forms.csv has not been built")
-def test_every_installed_row_survives_the_full_build():
+def compiled_rows():
     with COMPILED.open(encoding="utf-8", newline="") as stream:
-        compiled = [
+        return [
             row for row in csv.DictReader(stream)
             if SOURCE_KEY in {part.split("[", 1)[0].strip() for part in row["Source"].split(";")}
         ]
+
+
+@pytest.mark.skipif(not COMPILED.exists(), reason="cldf/forms.csv has not been built")
+def test_every_installed_row_survives_the_full_build():
+    compiled = compiled_rows()
     if not compiled:
         pytest.skip("cldf/forms.csv predates the Kuki-Chin ingest; enforced after make all")
     assert len(compiled) == len(forms())
     assert {row["Language_ID"] for row in compiled} == set(LANGUAGES)
     assert all(row["Original"] for row in compiled)
+    assert_linked_only_by_curation(compiled)
+
+
+def test_links_to_vanbiks_sets_cite_the_set_and_name_a_part_of_the_word():
+    """Which words belong to which set of VanBik 2009 is Claude's judgement: the survey itself gives no etymology."""
+    names = {form_id: name for name, form_id in form_ids().items()}      # the build writes f_... for pkc-809
+    words = {row["ID"]: row for row in compiled_rows()}
+    with VANBIK_SETS.open(encoding="utf-8", newline="") as stream:
+        pages = {row["Set"]: row["Page"] for row in csv.DictReader(stream)}
+    found = defaultdict(list)
+    with LINKS.open(encoding="utf-8", newline="") as stream:
+        for link in csv.DictReader(stream):
+            number = names.get(link["Etymon_ID"], link["Etymon_ID"]).removeprefix("pkc-")
+            assert link["Source"] == f"vanbik2009kukichin[p. {pages[number]}, no. {number}];claude-opus-5-6", link
+            word = words[link["Form_ID"]]["Form"]
+            part = re.match("cognate part: ([^;]+)", link["Notes"])
+            assert not part or part[1] in word and part[1] != word, (word, link)
+            found[link["Form_ID"]].append((number, part[1] if part else word, link["Kind"], link["Pos"]))
+    for links in found.values():
+        kinds = [("reflex", "")] if len(links) == 1 else [("component", str(n)) for n in range(1, len(links) + 1)]
+        assert [link[2:] for link in links] == kinds, links
+
+    def links_of(item, place):
+        return [link[:2] for link in found[form_ids()[f"silkukichin2011:{item}:sil-kuki-chin-2011-{place}:i1"]]]
+
+    assert links_of("g001", "bilaichari-pangkhua") == [("1170", "van")]                           # rɨvan 'sky'
+    assert links_of("g001", "manglung-headman-para") == [("809", "ni")]                          # kɨnni 'sky'
+    assert links_of("g002", "boro-kukyachari") == [("432", "khɔ"), ("809", "ni")]                # khɔni 'sun'
+    assert links_of("g208", "bethel-para-bawm") == [("1351", "ṭhiṭ")]                            # əṭhiṭ 'to sew'

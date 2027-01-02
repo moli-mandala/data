@@ -17,7 +17,7 @@ import csv
 import sys
 
 from build_links import HERE, installed, source_rows
-from etymology_assignments import FORMS_SIDECAR_DIR, write_file
+from etymology_assignments import FORMS_SIDECAR_DIR, with_versions, write_file
 
 CORRECTIONS = HERE / "corrections-20260914.tsv"
 PRAKRIT, SANSKRIT = "20260914-sheth", "20260914-sheth-sanskrit"
@@ -63,7 +63,7 @@ def corrected() -> dict[str, list[dict[str, str]]]:
                     rows.insert(len(rows) - 5, row)
                 else:
                     rows[at] = row
-    return files
+    return {stem: with_versions(rows, installed(stem)) for stem, rows in files.items()}
 
 
 def main() -> None:

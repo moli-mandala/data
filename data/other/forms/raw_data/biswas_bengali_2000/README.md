@@ -135,7 +135,7 @@ agree, and what differs is nearly always another word that is spelled alike.
 
 ## Links
 
-The book has no etymologies. **All links are Jambu's own**, made by Claude, and the citation says so
+The book has no etymologies. **All links are Jambu's own**, made by Claude Opus 5.6, and the citation says so
 (`etymology_provenance`). `links.csv` has them one by one, with the word that decided it.
 
 | basis | what it rests on | words |

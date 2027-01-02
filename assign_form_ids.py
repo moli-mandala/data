@@ -568,6 +568,14 @@ REJECTED = {"rejected", "no"}
 # Kinds of link that only name another attested word: the word that was lent, the main word of a
 # variant, the base of a derivative, a part of a compound.
 NAMES_A_WORD = {"borrowed", "variant", "derived", "component"}
+# The notes of an accepted link explain it and stay in its file. Only one that begins so goes into the
+# tables with it: it names the part of the word that goes back to the entry (ni in Khumi kɨnni 'sky').
+COGNATE_PART = "cognate part: "
+
+
+def note_in_tables(assignment: dict[str, str]) -> str:
+    note = assignment.get("Notes", "")
+    return note if note.startswith(COGNATE_PART) else ""
 
 
 # A dictionary sub-entry is identified as ``<entry>-<n>`` (CDIAL 103-2 under
@@ -757,7 +765,7 @@ def apply_assignments(
                 if (existing["Parent_ID"], existing["Kind"]) != (etymon_id, kind):
                     existing.update(
                         Parent_ID=etymon_id, Kind=kind,
-                        Source=assignment.get("Source", ""), Note="",
+                        Source=assignment.get("Source", ""), Note=note_in_tables(assignment),
                     )
                     changed += 1
                 elif assignment.get("Source") and not existing.get("Source"):
@@ -766,7 +774,7 @@ def apply_assignments(
             else:
                 edge = dict(
                     Child_ID=form_id, Parent_ID=etymon_id, Kind=kind, Rank="1", Pos="",
-                    Source=assignment.get("Source", ""), Note="",
+                    Source=assignment.get("Source", ""), Note=note_in_tables(assignment),
                 )
                 add_edge(edge)
                 rank1_by_child[form_id] = edge

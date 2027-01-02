@@ -233,8 +233,8 @@ We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), 
 Asia library. Eighteen are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
 *Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
 Maniku's Dhivehi, McGregor's Hindi, Molesworth's Marathi, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit,
-Singh's Panjabi and the *Tamil Lexicon*, plus part of Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an
-etymology). The other 50 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks only its appendices.
+Singh's Panjabi, the *Tamil Lexicon*, and Tulpule and Feldhaus's Old Marathi. The other 50 are below; one of them, Biswas's
+*Samsad Bengali–English Dictionary*, lacks only its appendices.
 
 **In progress** (1 January 2027): the text of six titles is saved and is being turned into entries, although the table
 still calls them wanted: Gundert (Malayalam), Praharaj (Odia), Mewaram (Sindhi), Platts (Urdu), Macdonell (Sanskrit, from
@@ -352,7 +352,7 @@ These are wanted (those that need a scan are listed [above](#scans-to-request)):
 
 | Order | Language | Source | Copy | Note |
 |---|---|---|---|---|
-| 2 | Santali | Majhi, Lasa. 2018 (first printed in 1995). *Santali Odia Abhidhan*. Ed. Chaitanya Prasad Majhi. Government of Odisha: Special Development Council, Mayurbhanj. | [copy](https://archive.org/details/in.gov.tribals.74230) | In progress. A scan of 418 pages without text, some 17,000 entries: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series. |
+| 2 | Santali | Majhi, Lasa. 2018 (first printed in 1995). *Santali Odia Abhidhan*. Ed. Chaitanya Prasad Majhi. Government of Odisha: Special Development Council, Mayurbhanj. | [copy](https://archive.org/details/in.gov.tribals.74230) | In progress. A scan of 418 pages without text, some 17,000 entries: Santali in Odia letters with Odia meanings. Jambu has the other twenty dictionaries of this series and its 21 language courses. |
 | 2 | Sora | Ramamurti, G. V. 1933. English–Sora Dictionary. Madras: Government Press. | [copy](https://archive.org/details/tdl.28429-english-sora-dictionary) | Rough OCR. |
 | 3 | Sora | Ramamurti, G. V. (ed.). 1914. Telugu–Savara Dictionary. | [copy](https://archive.org/details/in.ernet.dli.2015.383125) |  |
 | 3 | Sora | Ramamurti, G. V. 1931. A Manual of the So:ra: (or Savara) Language. Madras: Government Press. | [copy](https://archive.org/details/aclcpl00000316a867) | Mainly grammar. |
@@ -417,6 +417,21 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
   [Word order typology in Kholosi](https://doi.org/10.22054/ls.2022.64388.1497) (*ʿIlm-i Zabān* 9(16), in Persian), and the
   same authors on [grammatical gender in Kholosi](https://jlil.shirazu.ac.ir/article_6625.html). Three texts that need a scan are
   [above](#scans-to-request). Nourzaei's recordings are in the Endangered Languages Archive (deposit dk0659).
+- **Books in the repository of the Ministry of Tribal Affairs**, free to read at archive.org:
+  - Gondi: [Hindi–Gondi](https://archive.org/details/in.gov.tribals.74992) (M. L. Pansari and Rupendra Kavi, 2014), and from Chhattisgarh's Tribal Research
+    Institute [Gondi](https://archive.org/details/in.gov.tribals.75304) and [Dandami Maria](https://archive.org/details/in.gov.tribals.75305) (2022).
+  - Dorli, close to Koya: [Hindi–Dorli](https://archive.org/details/in.gov.tribals.74993) (T. Radhakrishnan and Rajendra Singh, 2014) and
+    [Dorli](https://archive.org/details/in.gov.tribals.75325) (2022).
+  - Bhil languages, in Gujarati: [Bhili–Gujarati](https://archive.org/details/in.gov.tribals.75419) (1965), Shantibhai Acharya's
+    [Garasia Bhili](https://archive.org/details/in.gov.tribals.75532) (1967), [Chaudhari](https://archive.org/details/in.gov.tribals.75484) (1969) and
+    [Rathwi–Gujarati](https://archive.org/details/in.gov.tribals.75475) (1983).
+  - South India: K. Ramarao's [Koya phonology and morphology](https://archive.org/details/in.gov.tribals.74251) (1963), the grammar of
+    [Muduga and Kurumba](https://archive.org/details/in.gov.tribals.74679) (2017), and handbooks for
+    [Kurichiya](https://archive.org/details/in.gov.tribals.74680) (2020), [Kani](https://archive.org/details/in.gov.tribals.74683) (2019),
+    [Koraga](https://archive.org/details/in.gov.tribals.74685) (2019), [Kattunayakkan](https://archive.org/details/in.gov.tribals.75209) and
+    [Paniya](https://archive.org/details/in.gov.tribals.75213) (2018).
+  - The northeast: [Kokborok](https://archive.org/details/in.gov.tribals.74678) (1974), [Kaw Bru](https://archive.org/details/in.gov.tribals.74901) (2007),
+    [Hmar](https://archive.org/details/in.gov.tribals.74126) (2012) and [Lotha](https://archive.org/details/in.gov.tribals.75179) (2020).
 - **Sources that Turner cites**, such as Buddruss: [issue #11](https://github.com/moli-mandala/data/issues/11).
 - **Cited in Jambu but never taken in:** entries in `cldf/sources.bib` whose `included` field begins with "No", such as
   Karunatillake's *Sinhala Etymological Index* (1999), Cain's *Dhivehi* (2000), Lentz's Nuristani studies (1937),
