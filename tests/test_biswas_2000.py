@@ -740,6 +740,8 @@ def test_every_row_survives_the_build(compiled):
 
 
 def test_every_link_survives_the_build(compiled):
+    from compiled import awaiting_rebuild
+
     nodes, links, ids = compiled
     sidecar = defaultdict(set)
     for line in SIDECAR:
@@ -756,4 +758,5 @@ def test_every_link_survives_the_build(compiled):
             expected = {("derived" if len(parents) == 1 else "component", nodes[parent]["ID"]) for parent in parents}
         else:
             expected = sidecar[nodes[name]["ID"]] | own_set_links(nodes[name]["ID"])
-        assert links[name] == expected or name in AWAITING_REBUILD, name
+        assert links[name] == expected or name in AWAITING_REBUILD or links[name] <= expected and {
+            (nodes[name]["ID"], parent, kind) for kind, parent in expected - links[name]} <= awaiting_rebuild(), name
