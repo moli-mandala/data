@@ -17,6 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import curated_links
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -51,9 +52,7 @@ MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 COUNTS = MANIFEST["counts"]
 # the f_… ID of a new row follows from its Entry_Key and its place in the file
 FORM_IDS = {key: mint_id(fingerprint({}, key), f"{STEM}-{number}", set()) for number, key in enumerate(BY_KEY)}
-OWN = [found for found in SIDECAR if re.fullmatch(r"CDIAL\[\d+[a-z]?\]", found["Source"]) and (
-    not found["Notes"] or found["Notes"].startswith(("CDIAL derives the word from ", "CDIAL asks whether ", "CDIAL lists the word under this entry too",
-                                                   "Perhaps a loan, judged by its sounds: ")))]
+OWN = SIDECAR[:COUNTS["sidecar_links"]]                                        # links added later stand behind those of the importer
 
 
 def row(place):
@@ -117,7 +116,7 @@ def test_every_article_of_the_688_pages_is_accounted_for():
 
 
 def test_counts():
-    assert len(ROWS) == len(BY_KEY) == COUNTS["rows"] == 30796 and {len(line) for line in RAW} == {15}
+    assert len(ROWS) == len(BY_KEY) == COUNTS["rows"] == 30796 and {len(line) for line in RAW} == {16}
     kinds = Counter(re.sub(r"\d+[b-g]?", "", key.split(":", 2)[2]) for key in BY_KEY)
     assert kinds == {"e": 17488, "e:derived:": 9572, "e:variant:": 1884, "e:derived::variant:": 1546, "e:inflection:": 252, "e:inflection::variant:": 54}
     assert sum(page >= 665 for page in (int(key.split(":")[1][1:]) for key in BY_KEY)) == 1005                      # the Addenda
@@ -223,6 +222,36 @@ def test_links_lead_to_entries_of_cdial():
         assert found["Etymon_ID"].startswith("f_") or found["Etymon_ID"].split("-")[0] in numbers, found
 
 
+def test_every_link_names_who_made_it():
+    """Turner where he has the same Sindhi word with the same meaning, and this version of Claude where it was settled by reading
+    or by rule. A link that the book makes itself names nobody."""
+    decided = {(line["key"], line["form"]) for line in read(PKG / "links.csv") if line["etymon"]}
+    beside = {found["Form_ID"]: found["Source"] for found in OWN}
+    for key, line in BY_KEY.items():
+        number = (line["Parameter_ID"] or line["Borrowed_From_Key"].removeprefix("id:")).split("-")[0]
+        made_by = {f"CDIAL[{number}]", f"CDIAL[{number}];{link.CLAUDE}"} if number else {"", link.CLAUDE} if line["Derivation_Parent_Keys"] else {""}
+        assert line["Link_Source"] in made_by, key
+        if (key.split(":", 1)[1], line["Form"]) in decided and not line["Variant_Of_Key"]:          # another spelling follows its main word
+            assert (line["Link_Source"] or beside[FORM_IDS[key]]).endswith(link.CLAUDE), key
+    for found in OWN:
+        cited, parent = re.fullmatch(rf"CDIAL\[(\d+[a-z]?)\](;{link.CLAUDE})?", found["Source"]), found["Etymon_ID"].split("-")[0]
+        assert cited and (parent.startswith("f_") or parent == cited[1]), found
+        assert cited[2] or not found["Notes"].startswith("Perhaps a loan, judged by its sounds"), found
+    assert COUNTS["links_made_by"] == {"the book itself": 12790, "CDIAL": 3467, f"CDIAL;{link.CLAUDE}": 1341, link.CLAUDE: 587}
+
+
+@pytest.mark.parametrize("place, made_by", [
+    ("p172:e1", "CDIAL[5273]"),                                                # jatāiṇu 'to inform': Turner has the word
+    ("p1:e6", "CDIAL[2071];claude-opus-5-6"),                                  # ubati: he writes ubato
+    ("p395:e16", "CDIAL[3007];claude-opus-5-6"),                               # kā̃cu 'glass': its sounds show the loan
+    ("p639:e20:derived:2", "claude-opus-5-6"),                                 # veṛhāiṇu 'to cause to fight': its verb is in another article
+    ("p1:e2:derived:1", ""),                                                   # ābidāru: printed under ābu
+    ("p137:e12", ""),                                                          # parapoṭo 'great-grandson': has its own article, and stands under para- too
+])
+def test_makers_of_links(place, made_by):
+    assert row(place)["Link_Source"] == made_by
+
+
 def test_sidecar_ids_are_those_of_a_build():
     key_of, ranks = {ident: key for key, ident in FORM_IDS.items()}, {}
     for found in SIDECAR:
@@ -236,7 +265,6 @@ def test_sidecar_ids_are_those_of_a_build():
             r"CDIAL asks whether the word is a loan from \w|Perhaps a loan, judged by its sounds: \w", found["Notes"]), line["Entry_Key"]
     assert (len(OWN), len(ranks)) == (COUNTS["sidecar_links"], COUNTS["row_links"]["linked in the etymology sidecar"]) == (223, 162)
     assert all(rank == list(range(1, len(rank) + 1)) for rank in ranks.values())
-    assert OWN == SIDECAR[:len(OWN)]                                           # links added later stand behind those of the importer
 
 
 def test_lenders_words_are_words_of_cdial():
@@ -654,7 +682,7 @@ def test_forms_of_a_word(small):
 
 def test_a_causative_comes_from_the_simple_verb(small):
     found, _ = small("‹ڀِڄائِڻُ› ¦ _v. t_. To wet. ‹ڀِڄَڻُ›_v. i_. To get wet. ‹ڀِڄَ›_n_. Wetness.")
-    assert (found["e1"]["Form"], found["e1"]["Derivation_Parent_Keys"]) == ("bhij̄āiṇu", "e1:derived:1")
+    assert (found["e1"]["Form"], found["e1"]["Derivation_Parent_Keys"], found["e1"]["Link_Source"]) == ("bhij̄āiṇu", "e1:derived:1", link.CLAUDE)
     assert found["e1:derived:1"]["Form"] == "bhij̄aṇu" and "Derivation_Parent_Keys" not in found["e1:derived:1"]
 
 
@@ -740,7 +768,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith(f"{KEY}[")}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith(f"{KEY}[") and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     with (ROOT / "data/form-identities.csv").open(encoding="utf-8", newline="") as handle:
@@ -765,12 +793,12 @@ def test_every_row_survives_the_build(compiled):
 
 def test_every_link_survives_the_build(compiled):
     _, idents, edges = compiled
-    sidecar, later = {}, {found["Form_ID"] for found in SIDECAR} - {found["Form_ID"] for found in OWN}
+    sidecar = {}
     for found in OWN:
         sidecar.setdefault(found["Form_ID"], set()).add((found["Kind"], found["Etymon_ID"]))
     for key, line in BY_KEY.items():
-        if idents[key] in later:
-            continue
+        if curated_links(idents[key]) - {(parent, kind) for kind, parent in sidecar.get(idents[key], ())}:
+            continue                                                           # linked since, in the sidecar or in a cognate set of Jambu's own
         expected = (
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else

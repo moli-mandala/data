@@ -13,6 +13,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -373,7 +374,7 @@ def compiled():
     if is_pointer(ROOT / "cldf/forms.csv") or is_pointer(REGISTRY):
         pytest.skip("the Git LFS files are not downloaded")
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as handle:
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith("raverty1867[")}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith("raverty1867[") and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     with REGISTRY.open(encoding="utf-8", newline="") as handle:
@@ -411,7 +412,7 @@ def test_every_link_survives_the_build(compiled):
         parents = [part for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else \
             {("derived" if len(parents) == 1 else "component", idents[part]) for part in parts} if (parts := parents) else set()
-        expected |= linked.get(idents[name], set())
+        expected |= linked.get(idents[name], set()) | own_set_links(idents[name])
         # the next build brings the later links in
         found = edges.get(idents[name], set())
         assert found in (expected, expected | later.get(idents[name], set())) or name in AWAITING_REBUILD, name

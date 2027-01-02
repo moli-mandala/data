@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 
 import _package_modules
-from compiled import article
+from compiled import article, own_set_links
 from gloss_policy import public_gloss
 from originals import NotCheckedHere
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -75,11 +75,22 @@ def lent(word):
     return word.get("sanskrit", {}).get("cdial") or word.get("donor", {}).get("source") or []
 
 
+@lru_cache(maxsize=None)
+def others():
+    """The words of Platts's and McGregor's dictionaries that donors.csv names by their Entry_Key, from the files of those dictionaries."""
+    named = {line["source"] for line in read(PKG / "donors.csv") if ":" in line["source"]}
+    found = {line["Entry_Key"]: line for name in ("platts-urdu", "platts-urdu-persoarabic", "mcgregor-hindi")
+             for line in read(ROOT / f"data/other/forms/20261231-{name}.csv", rows.FORM_FIELDS) if line["Entry_Key"] in named}
+    assert set(found) == named
+    return found
+
+
 def in_sidecar(word):
     """Whether a word has several origins or one that belongs to one of its meanings, or comes from a numbered section of CDIAL,
-    from a word that another dictionary brought in, or from a Dravidian lender."""
+    from a word that is known by its address, or from a Dravidian lender."""
     loan, dravidian = word.get("sanskrit") or word.get("donor") or {}, word.get("dravidian", {})
-    return len(dravidian.get("parents", [])) > 1 or "borrowed_from" in dravidian or "senses" in loan or any(re.match(r"\d+[a-z]?-|f_", source) for source in lent(word)[:1])
+    return (len(dravidian.get("parents", [])) > 1 or "borrowed_from" in dravidian or "senses" in loan or len(lent(word)) > 1
+            or any(re.match(r"\d+[a-z]?-|f_", source) for source in lent(word)))
 
 
 @lru_cache(maxsize=None)
@@ -242,7 +253,8 @@ def test_relations_point_to_rows_and_entries():
     for line in ROWS:
         name, parent, lender = line["Entry_Key"], line["Parameter_ID"], line["Borrowed_From_Key"]
         assert not parent or parent in dravidian, name
-        assert not lender or lender.startswith("id:") and (re.fullmatch(r"id:\d+[a-z]?", lender) and lender[3:] in sanskrit or lender[3:] in donors), name
+        assert not lender or lender in others() or lender.startswith("id:") and (
+            re.fullmatch(r"id:\d+[a-z]?", lender) and lender[3:] in sanskrit or lender[3:] in donors), name
         assert bool(parent) + bool(lender) + bool(line["Variant_Of_Key"]) + bool(line["Derivation_Parent_Keys"]) < 2, name
         for other in filter(None, [line["Variant_Of_Key"], *line["Derivation_Parent_Keys"].split("|")]):
             assert other in BY_KEY and other != name and not BY_KEY[other]["Variant_Of_Key"], name
@@ -254,7 +266,7 @@ def test_sidecar_ids_are_those_of_a_build():
     for line in SIDECAR:
         assert line["Kind"] in ("reflex", "borrowed") and line["Status"] == "accepted" and line["Source"]
         ranks.setdefault(line["Form_ID"], []).append(int(line["Rank"]))
-    assert (len(SIDECAR), len(ranks)) == (1207, 927) and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
+    assert (len(SIDECAR), len(ranks)) == (1307, 1024) and all(found == list(range(1, len(found) + 1)) for found in ranks.values())
     assert set(sidecar_ids().values()) == set(ranks)
     assert not [name for name in sidecar_ids() if BY_KEY[name]["Parameter_ID"] or BY_KEY[name]["Borrowed_From_Key"] or BY_KEY[name]["Variant_Of_Key"]]
 
@@ -268,18 +280,36 @@ def test_links_follow_the_audit():
         if len(dravidian) == 1 and not in_sidecar(word):
             assert BY_KEY[name]["Parameter_ID"] == dravidian[0], name
         if loan and not in_sidecar(word):
-            assert BY_KEY[name]["Borrowed_From_Key"] == f"id:{loan[0]}", name
+            assert BY_KEY[name]["Borrowed_From_Key"] == (loan[0] if ":" in loan[0] else f"id:{loan[0]}"), name
         counts["one Dravidian entry"] += len(dravidian) == 1
         counts["several Dravidian entries"] += len(dravidian) > 1
         counts["Indo-Aryan"] += "sanskrit" in word
         counts["another source"] += "donor" in word
         counts["compound"] += bool(parts)
-    assert counts == {"one Dravidian entry": 5984, "several Dravidian entries": 233, "Indo-Aryan": 4418, "another source": 697, "compound": 7311}
-    # each meaning of these four has an origin of its own, the first one before the others: bandu 'bond' and 'vulture', rautu 'rider' and 'stone',
-    # vali 'cold' and 'fold of skin', vāsam 'house' and 'rafter'
-    assert both == [key("374.7"), key("459.4"), key("475.25"), key("481.2")]
-    assert all([kind for _, kind in origins(place)] == ["borrowed", "reflex"] for place in ("374.7", "459.4", "481.2"))
+    assert counts == {"one Dravidian entry": 6253, "several Dravidian entries": 233, "Indo-Aryan": 4556, "another source": 849, "compound": 7916}
+    # each meaning of these five has an origin of its own, the first one before the others: bandu 'bond' and 'vulture', mānam 'measure' and 'honour',
+    # which is a loan as well (dbia297), rautu 'rider' and 'stone', vali 'cold' and 'fold of skin', vāsam 'house' and 'rafter'
+    assert both == [key("374.7"), key("418.11"), key("459.4"), key("475.25"), key("481.2")]
+    assert all([kind for _, kind in origins(place)] == ["borrowed", "reflex"] for place in ("374.7", "418.11", "459.4", "481.2"))
     assert origins("475.25") == [("d5312", "reflex"), ("11412", "borrowed")]
+
+
+def test_a_link_names_who_made_it():
+    """Gwynn states that two spellings are one word, or that a verb is the causative of another. Claude worked out everything else."""
+    decided = {nth(a["entry"], number) for a in AUDIT for number in range(len(a.get("others", [])) + 1)
+               if {"from", "variant_of"} & {name.removesuffix(f" {number}") for name in a.get("decisions", {})}}
+    for name, line in BY_KEY.items():
+        found, made_by = [line[field] for field in ("Parameter_ID", "Borrowed_From_Key")], line["Link_Source"]
+        if any(found) or "|" in line["Derivation_Parent_Keys"]:
+            assert made_by.endswith(book.CLAUDE) and ("[" in made_by or not line["Parameter_ID"]), name
+        elif name in decided and (line["Variant_Of_Key"] or line["Derivation_Parent_Keys"]):
+            assert made_by == book.CLAUDE, name
+        else:                                                                                       # one word said twice is a compound, too
+            assert not made_by or made_by == book.CLAUDE and line["Derivation_Parent_Keys"] and not line["Variant_Of_Key"], name
+    assert all(line["Source"].endswith(f";{book.CLAUDE}") for line in SIDECAR)
+    assert [row(place)["Link_Source"] for place in ("1.1", "282.8", "111.44", "1.2")] == [                # aŋkam, nakka, kamatam, aŋkagaṇitam
+        "CDIAL[100];claude-opus-5-6", "dedr[entry 3606];claude-opus-5-6", "dbia[p. 21, no. 79b];claude-opus-5-6", "claude-opus-5-6"]
+    assert (ROOT / "cldf/sources.bib").read_text(encoding="utf-8").count(f"\n@misc{{{book.CLAUDE},") == 1
 
 
 def test_representative_links():
@@ -293,7 +323,7 @@ def test_representative_links():
     assert row("111.44")["Parameter_ID"] == "dbia79b" and not row("111.44")["Borrowed_From_Key"] and row("111.44")["Tags"] == "noun"
     mannika = sidecar_ids()[key("410.23")]                                                          # 'durability; respect'
     assert [(line["Kind"], line["Source"], line["Notes"]) for line in SIDECAR if line["Form_ID"] == mannika] == [
-        ("reflex", "dedr[entry 4778]", ""), ("reflex", "dbia[p. 53, no. 291]", "DBIA has mannike 'respect' here")]
+        ("reflex", "dedr[entry 4778];claude-opus-5-6", ""), ("reflex", "dbia[p. 53, no. 291];claude-opus-5-6", "DBIA has mannike 'respect' here")]
     # loans that have changed their shape: jalaga 'leech' from jalūkā, uvida 'woman' from yuvati, mandasa 'chest' from mañjūṣā
     assert [row(place)["Borrowed_From_Key"] for place in ("203.30", "78.37", "403.21")] == ["id:5161", "id:10504", "id:9721"]
     # Sanskrit mukha lent mukʰam 'face', and mogam, which Gwynn lists as another spelling, is the Dravidian word
@@ -310,6 +340,9 @@ def test_loans_lead_to_the_right_one_of_like_headwords():
     # the numbered section of the entry that has the word itself: aṣṭami, pratiṣṭʰita, dʰvamsincu 'to destroy'
     assert [origins(place) for place in ("40.20", "362.57", "281.21")] == [[("937-2", "borrowed")], [("8609-2", "borrowed")], [("6896-5", "borrowed")]]
     assert origins("415.20") == [("9972", "borrowed"), ("9964", "borrowed")]                        # mahiṣi 'queen; she-buffalo'
+    assert origins("418.11")[0] == ("10041", "borrowed")                                            # mānam 'measure; sense of respect'
+    assert row("316.14")["Borrowed_From_Key"] == "id:7714" and row("316.15")["Parameter_ID"] == "dbia250"            # paṇam 'wager', paṇam 'coin'
+    assert row("539.5")["Borrowed_From_Key"] == "id:13260"                                          # sariga 'gold lace', Marathi sarī, not Persian zarī
 
 
 def test_words_that_the_first_import_of_dedr_had_lost():
@@ -338,32 +371,33 @@ def test_words_from_tamil_kannada_and_tulu():
 
 
 def test_words_whose_source_turner_does_not_have():
-    """donors.csv names a record, or a word that another dictionary brought in, and both exist in the language that it says."""
+    """donors.csv names a record, or a word that another dictionary brought in, and each exists in the language that it says."""
     lines = read(PKG / "donors.csv")
     named = {line["source"]: line["word"] for line in lines}
     languages = {line["ID"]: line["Name"] for line in read(ROOT / "cldf/languages.csv")}
     known = {line["ID"]: line for path in (ROOT / "data/other/params").glob("*.csv") for line in read(path, ["ID", "Language_ID", "Form"])}
     known |= {line["Form_ID"]: line for line in link.read(ROOT / "data/form-identities.csv") if line["Form_ID"] in named and line["Status"] == "active"}
+    known |= others()
     for source, word in named.items():
         assert word.startswith(languages[known[source]["Language_ID"]] + " "), source
     assert Counter(line["word"].split()[0] for line in lines) == {
-        "Hindi-Urdu": 180, "Persian": 166, "Arabic": 132, "Marathi": 115, "English": 46, "Sanskrit": 31, "Indo-Aryan": 17, "Portuguese": 6, "Turkish": 4, "Latin": 1}
+        "Hindi-Urdu": 234, "Persian": 171, "Marathi": 150, "Arabic": 136, "English": 67, "Sanskrit": 37, "Indo-Aryan": 17, "Tamil": 14, "Kannada": 11,
+        "Portuguese": 6, "Turkish": 4, "Latin": 1, "Pali": 1, "Prakrit": 1}
     # the source file names a record, and the sidecar a word of another dictionary: aŋgūru 'grapes', kurcī 'chair'
     assert row("2.10")["Borrowed_From_Key"] == "id:loan-munda-angur" and row("133.56")["Borrowed_From_Key"] == ""
     assert [(line["Etymon_ID"], line["Source"], line["Notes"]) for line in SIDECAR if line["Form_ID"] == sidecar_ids()[key("133.56")]] == [
-        ("f_nvvh5lxnvumqg", "uchida-rajapurohit2018[p. 244, col. 2, entry 3]", "Arabic kursī, as in Kannada kurci")]
+        ("f_nvvh5lxnvumqg", "uchida-rajapurohit2018[p. 244, col. 2, entry 3];claude-opus-5-6", "Arabic kursī, as in Kannada kurci")]
     # the records that came with this source, one for each word that Jambu did not have in any form
     own = read(ROOT / "data/other/params/20270101-telugu-loan-donors.csv", ["ID", "Language_ID", "Form", "Gloss", "Source"])
-    assert len(own) == 42 and {line["ID"] for line in own} <= set(named) and all(line["Gloss"] and "[p. " in line["Source"] for line in own)
+    assert len(own) == 26 and {line["ID"] for line in own} <= set(named) and all(line["Gloss"] and "[p. " in line["Source"] for line in own)
 
 
 def test_a_derived_word_has_an_origin_of_its_base_word():
-    origin = defaultdict(set)
-    for _, word in WORDS:
-        for name in word.get("rows", []):
-            origin[spelling.house(BY_KEY[name]["Form"])].update(word.get("dravidian", {}).get("parents", []))
-    formed = [(line, base[1]) for line in read(PKG / "editorial.csv") if (base := re.fullmatch(r"formed from (.+), which has this origin", line["reason"]))]
-    assert len(formed) == 1598
+    origin, parents = defaultdict(set), {name: word.get("dravidian", {}).get("parents", []) for name, word in WORDS}
+    for line in ROWS:
+        origin[spelling.house(line["Form"])].update(parents.get(line["Variant_Of_Key"] or line["Entry_Key"], []))
+    formed = [(line, base[1]) for line in read(PKG / "editorial.csv") if (base := re.fullmatch(r"formed from (.+), which has this origin(; .+)?", line["reason"]))]
+    assert len(formed) == 1753
     for line, base in formed:                                                                       # gaṭṭipaḍu 'to become hard', gaṭṭi 'hard'
         assert set(line["value"].split("|")) <= origin[base], (line["page"], line["entry"], base)
 
@@ -380,14 +414,15 @@ def strengthened(word):
 def test_a_word_formed_from_another_one_leads_to_it():
     words = dict(WORDS)
     made = [line for line in read(PKG / "editorial.csv") if line["field"].startswith("from")]
-    assert len(made) == 3029
+    assert len(made) == 3910
     for line in made:                                                                               # kaṣṭapaḍu 'to toil', kaṣṭam 'difficulty'
         number = line["field"].partition(" ")[2]
         name = nth(f"{line['page']}.{line['entry']}", number)
         parent = BY_KEY[name]["Derivation_Parent_Keys"]
         assert spelling.house(line["value"].partition("=")[0]) in SPELLED[parent], line
-        # a word formed from a Dravidian one belongs to the entry itself, as DEDR has it
-        assert lent(words[parent]) or not any(re.match(r"d\d", entry) for entry in words[parent].get("dravidian", {}).get("parents", [])), line
+        # a word formed from a Dravidian one belongs to the entry itself, as DEDR has it, unless another part stands beside that word or it unites several entries
+        entries = [] if lent(words[parent]) else [entry for entry in words[parent].get("dravidian", {}).get("parents", []) if re.match(r"d\d", entry)]
+        assert len(entries) != 1 or not re.fullmatch(r"formed with the (ending|prefix|verb) [^ ,;]+", line["reason"]), line
         if ending := re.match(r"formed with the ending -([^ ,;]+)", line["reason"]):
             assert any(form.endswith((ending[1], ending[1] + "m")) for form in SPELLED[name]), line
         if line["reason"].endswith("and the first vowel strengthened"):                             # pāṇḍityam 'scholarship', paṇḍita 'scholarly'
@@ -399,21 +434,22 @@ def test_a_word_formed_from_another_one_leads_to_it():
     assert (row("16.12")["Form"], row("16.12")["Parameter_ID"], row("16.12")["Variant_Of_Key"]) == ("adoo", "d1", "")       # adi 'that' and -ō
 
 
-def test_a_compound_leads_to_its_two_words():
+def test_a_compound_leads_to_its_words():
     lines = read(PKG / "compounds.csv")
-    assert len(lines) == len({tuple(line.values())[:3] for line in lines}) == 7311
+    assert len(lines) == len({tuple(line.values())[:3] for line in lines}) == 7916
+    assert Counter(line["parts"].count("|") + 1 for line in lines) == {2: 7734, 3: 178, 4: 4}
     named = {}
     for line in lines:
         name = next(name for number in range(5) if line["form"] in SPELLED[name := nth(f"{line['page']}.{line['entry']}", number)])
-        named[name] = parts = [line[field].partition("=") for field in ("first", "second")]
+        named[name] = parts = [part.partition("=") for part in line["parts"].split("|")]
         parents = BY_KEY[name]["Derivation_Parent_Keys"].split("|")
-        parents = parents * 2 if len(parents) == 1 else parents                                     # one word said twice
-        for (form, _, place), parent in zip(parts, parents, strict=True):
-            assert form in SPELLED[parent] and parent.startswith(key(place)) and parent != name, line
+        found = [next(parent for parent in parents if re.fullmatch(f"{key(place)}(:.+)?", parent) and form in SPELLED[parent]) for form, _, place in parts]
+        assert list(dict.fromkeys(found)) == parents and name not in parents, line                  # a word can be said twice
     assert set(named) == {name for name, word in WORDS if "compound" in word}
-    # cintapaṇḍu 'ripe tamarind', digvijayam 'conquest of the world', vidēśam 'foreign country', whose prefix has an article too
-    assert [[form for form, _, _ in named[key(place)]] for place in ("183.24", "262.45", "485.17")] == [
-        ["cinta", "paṇḍu"], ["dikku", "vijayam"], ["vi", "dēśam"]]
+    # cintapaṇḍu 'ripe tamarind', digvijayam 'conquest of the world', vidēśam 'foreign country', whose prefix has an article too,
+    # and dʰātusādʰanaśāstram 'metallurgy'
+    assert [[form for form, _, _ in named[key(place)]] for place in ("183.24", "262.45", "485.17", "279.17")] == [
+        ["cinta", "paṇḍu"], ["dikku", "vijayam"], ["vi", "dēśam"], ["dʰātuvu", "sādʰana", "śāstram"]]
 
 
 def test_a_linked_word_is_not_among_those_left_out():
@@ -467,7 +503,7 @@ def test_a_correction_that_does_not_fit_stops_the_import():
 
 def test_decisions_are_recorded():
     made = read(PKG / "editorial.csv")
-    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 7587
+    assert len(made) == MANIFEST["counts"]["decisions"] == sum(len(a.get("decisions", {})) for a in AUDIT) == 8737
     assert {re.sub(r" \d$", "", line["field"]) for line in made} == {
         "forms", "words", "kind", "key", "variant_of", "target", "gloss", "notes", "tags", "usage", "parent", "lender", "from"}
     assert all(line["reason"] for line in made)
@@ -624,7 +660,8 @@ def test_words_of_dedr_and_gwynn_compare():
 
 def test_words_of_turner_and_gwynn_compare():
     # letters that Telugu does not have: Arabic ḍabṭ, xālin, ʿivaẓ, Persian sifāriś, and Marathi gũʣāīs with its nasal vowel
-    for telugu, foreign in {"japtī": "ḍabṭ", "kʰāḷī": "xālin", "sipʰārsu": "sifāriś", "gunjāyiṣī": "gũʣāīs", "kuṣāmattu cēyu": "kuśāmattu"}.items():
+    for telugu, foreign in {"japtī": "ḍabṭ", "kʰāḷī": "xālin", "sipʰārsu": "sifāriś", "gunjāyiṣī": "gũʣāīs", "kuṣāmattu cēyu": "kuśāmattu",
+                            "hālīsikkā": "sikka", "nāgapūr santrā": "santarā"}.items():
         assert loans.close(telugu, foreign), telugu
     for telugu, sanskrit in {"pʰalam": "phála", "aŋkam": "aṅká", "rāju": "rā́jan", "manassu": "mánas", "vākku": "vā́c", "dēśam": "dēśá",
                              "gr̩ham": "gr̥há", "ṭaŋkasāla": "ṭaṅkaśālā", "śʰānti": "śānti", "maŋgaḷam": "maṅgala",
@@ -641,12 +678,13 @@ def test_words_of_turner_and_gwynn_compare():
 def test_loans_were_read():
     pairs = read(PKG / "loans.csv")
     named = {(f"{line['page']}.{line['entry']}", line["form"]) for line in pairs}
-    assert (len(pairs), len(named)) == (4433, 4418) and Counter(line["basis"] for line in pairs) == {"meaning": 2691, "read": 1742}
-    assert sum(bool(line["through"]) for line in pairs) == 610
+    assert (len(pairs), len(named)) == (4573, 4556) and Counter(line["basis"] for line in pairs) == {"meaning": 2743, "read": 1827, "note": 3}
+    assert sum(bool(line["through"]) for line in pairs) == 703
     others = read(PKG / "donors.csv")
     foreign = {(f"{line['page']}.{line['entry']}", line["form"]) for line in others}
-    assert (len(others), len(foreign)) == (698, 697) and Counter(line["basis"] for line in others) == {"meaning": 516, "read": 182} and not foreign & named
-    # a word that does not agree with its source is close to it, or to the word of another language that is named
+    assert (len(others), len(foreign)) == (850, 849) and Counter(line["basis"] for line in others) == {"meaning": 588, "read": 256, "note": 6}
+    assert not foreign & named
+    # a word that does not agree with its source is close to it, or to the word of another language that is named, or a note says why it is the source
     assert sum(map(len, loans.read().values())) == len(named | foreign)
     # each has found its word, under the main spelling or another one
     for list_, kind in ((named, "sanskrit"), (foreign, "donor")):
@@ -670,13 +708,16 @@ def test_the_last_sample_has_no_material_error():
 # rows that changed together with the links of compounds.csv or after them: adō 'one', which is no form of oka, the misprint madaṭa vippu,
 # avaram 'stern', which is no loan, nine words of DBIA that come from the second Sanskrit word of their article, six whose
 # entry follows from the words that DEDR gained with data PR 94, eleven loans that led to the wrong one of two like headwords
-# or to the entry in place of its section, kēki 'peacock', mukʰam 'face' with the words formed from it and mogam, and the loans from
-# Tamil, Kannada and Tulu, some of which stood under their entry of DEDR
+# or to the entry in place of its section, kēki 'peacock', mukʰam 'face' with the words formed from it and mogam, the loans from
+# Tamil, Kannada and Tulu, some of which stood under their entry of DEDR, paṇam 'wager', which is not the coin, and its adverb,
+# six words whose base got an entry of DEDR, such as lessagā 'well', and five loans that now lead to the numbered section of their entry
 CHANGED = {key("16.12"), key("16.12", "variant:1"), key("38.1"), key("406.9", "synonym:1"), key("424.24", "synonym:1")} | {
     key(place) for place in ("69.55", "69.57", "129.24", "129.25", "141.13", "151.8", "272.37", "272.42",
                                  "62.20", "176.16", "330.45", "331.9", "331.10", "413.14", "40.20", "281.21", "281.48", "293.10",
                                  "322.49", "362.56", "362.57", "366.15", "371.37", "399.1", "415.20",
-                                 "138.30", "426.1", "426.2", "426.7", "426.15", "426.19", "439.33", "443.6")} | {
+                                 "138.30", "426.1", "426.2", "426.7", "426.15", "426.19", "439.33", "443.6",
+                                 "316.14", "316.16", "89.2", "94.16", "154.13", "220.13", "298.8", "464.17",
+                                 "134.20", "152.27", "201.29", "277.45", "380.31")} | {
     key(f"{line['page']}.{line['entry']}") for line in read(PKG / "editorial.csv") if line["field"] == "lender"}
 
 
@@ -684,23 +725,24 @@ CHANGED = {key("16.12"), key("16.12", "variant:1"), key("38.1"), key("406.9", "s
 def compiled():
     """What a build made of this source: the nodes by Entry_Key, the links that start there, and the IDs of all entries.
 
-    compounds.csv came after the words themselves. As long as the tables have no such link, they lack all that came with it,
-    and the last value says so.
+    The links name the model that worked them out (CLAUDE) since the last larger change of the lists. As long as no link in the
+    tables does, they lack what came with that change, and the last value says so.
     """
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as handle:
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Language_ID"] == "Telugu" and "gwynn1991[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Language_ID"] == "Telugu" and "gwynn1991[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in link.read(ROOT / "data/form-identities.csv") if line["Form_ID"] in nodes}
-    links = {}
+    links, waiting = {}, True
     for edge in link.read(ROOT / "cldf/edges.csv"):
         if edge["Child_ID"] in nodes:
             links.setdefault(keys[edge["Child_ID"]], set()).add((edge["Kind"], edge["Parent_ID"]))
+            waiting &= book.CLAUDE not in edge["Source"]
     ids = {line["Legacy_ID"]: line["Form_ID"] for line in link.read(ROOT / "cldf/form-id-aliases.csv")}
-    waiting = not any(kind == "component" for found in links.values() for kind, _ in found)
+    ids |= {line["Source_Key"]: line["Form_ID"] for line in link.read(ROOT / "data/form-identities.csv") if line["Source_Key"] in others()}
     if waiting:
         warnings.warn("gwynn1991: the tables wait for a rebuild, so links that they lack are not reported", NotCheckedHere, stacklevel=1)
     return {keys[ident]: node for ident, node in nodes.items()}, links, ids, waiting
@@ -741,6 +783,6 @@ def test_every_link_survives_the_build(compiled):
             {("variant", nodes[line["Variant_Of_Key"]]["ID"])} if line["Variant_Of_Key"] else
             {("component" if "|" in line["Derivation_Parent_Keys"] else "derived", nodes[parent]["ID"])
              for parent in line["Derivation_Parent_Keys"].split("|") if parent}
-            or sidecar.get(nodes[name]["ID"], set()))
+            or sidecar.get(nodes[name]["ID"], set()) | own_set_links(nodes[name]["ID"]))
         found = links.get(name, set())
         assert found == expected or waiting and found < expected, name

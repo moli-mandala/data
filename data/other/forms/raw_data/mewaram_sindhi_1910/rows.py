@@ -2,12 +2,12 @@
 import re
 from collections import defaultdict
 
-from link import Link
+from link import CLAUDE, Link
 from model import INFLECTED, IRREGULAR, alike, bare, classes, clean, content, holds, shared, stem
 
 KEY = 'mewaram1910'
 FORM_FIELDS = ['Language_ID', 'Parameter_ID', 'Form', 'Gloss', 'Native', 'Phonemic', 'Notes', 'Source', 'Cognateset', 'Etymology',
-               'Entry_Key', 'Variant_Of_Key', 'Borrowed_From_Key', 'Derivation_Parent_Keys', 'Tags']
+               'Entry_Key', 'Variant_Of_Key', 'Borrowed_From_Key', 'Derivation_Parent_Keys', 'Tags', 'Link_Source']
 TEXT_FIELDS = ['Form_ID', 'Entry_Key', 'Position', 'Kind', 'Format', 'Content', 'Source']
 DIALECT = {'lower': 'dialect:S:la:Lari', 'upper': 'dialect:S:mewaram1910-upper-sind:Upper%20Sind'}
 SPLIT = {name for name, (tags, _) in INFLECTED.items() if set(tags.split()) & {'pp', 'pret', 'participle'}}
@@ -100,6 +100,7 @@ class Rows:
                     base.parents = [key for key in base.parents if key != word.key]
                     if word.key not in self.back(base):
                         word.parents = [base.key]
+                        self.book.chosen.add(word.key)
                         self.remarks[word.key].append(f'causative of {self.short(base.key)}, which stands in the same article')
             for word in sorted(words, key=lambda w: w.role != 'head'):
                 if not self.loose(word) or any(self.links.get(key, Link()).parent for key in self.back(word)):
@@ -109,6 +110,7 @@ class Rows:
                 if hosts:
                     host = min(hosts, key=lambda w: (-len(shared(word.gloss, w.gloss)), len(stem(w.forms[0])), 'verb' not in w.tags, w.key))
                     word.parents = [host.key]
+                    self.book.chosen.add(word.key)
                     self.remarks[word.key].append(f'made from {self.short(host.key)}, the word of the same article that has an origin')
 
     def loose(self, word):
@@ -179,9 +181,9 @@ class Rows:
         elif link.sidecar:
             pass
         elif link.parent:
-            values |= {'Parameter_ID': link.parent} if link.kind == 'reflex' else {'Borrowed_From_Key': 'id:' + link.parent}
-        else:
-            values['Derivation_Parent_Keys'] = '|'.join(word.parents)
+            values |= self.linker.cells(link)
+        elif word.parents:
+            values |= {'Derivation_Parent_Keys': '|'.join(word.parents), 'Link_Source': CLAUDE * (word.key in self.book.chosen)}
             tags += ['compound'] * (len(word.parents) > 1)
         self.add(word, word.key, word.forms[0], tags, notes, **values)
         self.words_about(word)
@@ -219,11 +221,9 @@ class Rows:
             if (alike(form, main) or word.relation in IRREGULAR) and not self.elsewhere(link, self.links.get(self.root(word).key, Link()), word.relation in SPLIT):
                 self.add(word, key, form, [*tags, 'alternate'], [], Variant_Of_Key=self.root(word).key if not word.relation else word.key)
                 continue
-            values = {}
-            if link.parent and not link.sidecar:
-                values = {'Parameter_ID': link.parent} if link.kind == 'reflex' else {'Borrowed_From_Key': 'id:' + link.parent}
             self.links[key] = link
-            self.add(word, key, form, tags + link.tags, [f'= <i>{self.say(main, word.at)}</i>'], **values)
+            self.add(word, key, form, tags + link.tags, [f'= <i>{self.say(main, word.at)}</i>'],
+                     **self.linker.cells(link) if link.parent and not link.sidecar else {})
 
     def twin(self, word, form):
         """the word that stands for this spelling, with the same meaning, in an article of its own"""

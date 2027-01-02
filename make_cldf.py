@@ -11,6 +11,7 @@ from copy import copy
 from utils import mapping, superscript, language_code
 from alternates import look_alike
 import one_word
+import cognate_sets
 import form_corrections
 import source_meta
 from dialects import load_dialect_aliases, normalize_dialect
@@ -141,6 +142,14 @@ def write_cross_family_comparisons(parameter_ids, loan_sets=None):
     return loan_notes
 
 
+# The columns of cldf/forms.csv as Row.formatted gives them; unify_cldf.py turns the last five into links.
+FORMS_HEADER = [
+    "ID", "Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Original", "Cognateset",
+    "Description", "Tags", "Source", "Variant_Of", "Etymology", "Entry_Key", "Variant_Of_Key",
+    "Borrowed_From_Key", "Derivation_Parent_Keys", "Link_Source",
+]
+
+
 class Row:
     def __init__(self, row, id):
         self.id = id
@@ -170,6 +179,8 @@ class Row:
         self.variant_of_key = '' if len(row) < 12 else row[11]
         self.borrowed_from_key = '' if len(row) < 13 else row[12]
         self.derivation_parent_keys = '' if len(row) < 14 else row[13]
+        # Optional sixteenth column: who made the row's link, if not the source itself.
+        self.link_source = '' if len(row) < 16 else row[15]
         if '.' in self.cognateset:
             parts = list(self.cognateset.split("."))
             if parts[1] == '0':
@@ -196,6 +207,7 @@ class Row:
             self.variant_of_key,
             self.borrowed_from_key,
             self.derivation_parent_keys,
+            self.link_source,
         ]
         return rows
 
@@ -1226,28 +1238,7 @@ def main():
     # write out all the forms
     with open("cldf/forms.csv", "w") as fout:
         forms = csv.writer(fout)
-        forms.writerow(
-            [
-                "ID",
-                "Language_ID",
-                "Parameter_ID",
-                "Form",
-                "Gloss",
-                "Native",
-                "Phonemic",
-                "Original",
-                "Cognateset",
-                "Description",
-                "Tags",
-                "Source",
-                "Variant_Of",
-                "Etymology",
-                "Entry_Key",
-                "Variant_Of_Key",
-                "Borrowed_From_Key",
-                "Derivation_Parent_Keys",
-            ]
-        )
+        forms.writerow(FORMS_HEADER)
 
         done = set()
         for row in results:
@@ -1465,6 +1456,10 @@ def main():
         for ancestor_id in ancestor_ids:
             params.writerow([ancestor_id, "", "Indo-ir", "", "", "", ""])
             included_params.add(ancestor_id)
+
+    # unify_cldf.py adds the entries themselves.
+    included_params.update(entry["ID"] for entry in cognate_sets.entries())
+    munda_entry_texts.extend(cognate_sets.texts())
 
     loan_notes = write_cross_family_comparisons(included_params, loan_sets)
 

@@ -18,6 +18,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links
 from dialects import load_dialect_aliases, normalize_dialect
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 from unify_cldf import section_entry
@@ -25,7 +26,7 @@ from utils import language_code
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/praharaj_odia_1931"
-STEM, KEY = "20261231-praharaj-odia", "praharaj1931"
+STEM, KEY, CLAUDE = "20261231-praharaj-odia", "praharaj1931", "claude-opus-5-6"
 _PACKAGE, (book, english, formed, import_source, meanings, origins, outputs, rows, signs) = _package_modules.load(
     PKG, "book", "english", "formed", "import_source", "meanings", "origins", "outputs", "rows", "signs")
 
@@ -43,7 +44,7 @@ def read(path, fields=None):
 
 
 FIELDS = ["Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags"]
+          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source"]
 LINKS = ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys")
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", FIELDS)
 BY_KEY = {row["Entry_Key"].removeprefix(f"{KEY}:"): row for row in ROWS}
@@ -341,7 +342,20 @@ def test_the_etymology_file_names_the_ids_of_a_build():
         assert not (row["Parameter_ID"] or row["Borrowed_From_Key"] or row["Variant_Of_Key"]), row["Entry_Key"]
     for line in OWN:
         assert (line["Kind"], line["Rank"], line["Status"]) == ("borrowed", "1", "accepted") and line["Notes"], line
-        assert all(re.fullmatch(rf"CDIAL\[\d+[a-z]?\]|{KEY}\[p\. .+\]", source) for source in line["Source"].split(";")), line
+        assert all(re.fullmatch(rf"CDIAL\[\d+[a-z]?\]|{KEY}\[p\. .+\]|{CLAUDE}", source) for source in line["Source"].split(";")), line
+
+
+def test_a_link_that_the_book_does_not_state_names_who_made_it():
+    """Turner, where he prints the same Odia word, and otherwise the version of Claude that settled it."""
+    of = {ident: name for name, ident in FORM_IDS.items()}
+    made = {name: row["Link_Source"] for name, row in BY_KEY.items() if row["Link_Source"]}
+    said = made | {of[line["Form_ID"]]: line["Source"] for line in OWN}
+    assert said.keys() == {name for name, line in DECIDED.items() if line["how"] != "named" or line["etymon"].startswith("f_")}
+    for name, source in said.items():
+        line, book = DECIDED[name], BY_KEY[name]["Source"]
+        number = line["number"] if line["etymon"].startswith("f_") else line["etymon"] if line["kind"] != "derived" else ""
+        rest = source.removeprefix(f"CDIAL[{number}]").strip(";")
+        assert rest in {"turner": [""], "named": [book]}.get(line["how"], [CLAUDE, f"{book};{CLAUDE}"]), name
 
 
 def test_loans_lead_to_words_that_turner_still_has():
@@ -574,4 +588,4 @@ def test_every_link_survives_the_build(compiled):
         parent = FORM_IDS[parent.removeprefix(f"{KEY}:")] if parent.startswith(f"{KEY}:") else parent.removeprefix("id:")
         if FORM_IDS[name] in inside:
             kind, parent = "borrowed", inside[FORM_IDS[name]]
-        assert links.get(name, set()) == ({(kind, merged.get(parent, parent))} if kind else set()), name
+        assert links.get(name, set()) == ({(kind, merged.get(parent, parent))} if kind else own_set_links(FORM_IDS[name])), name

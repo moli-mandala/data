@@ -79,7 +79,7 @@ def apply(row, corrections: dict[str, Correction]) -> bool:
     # make_cldf compares its gloss too. Words that never had a number merge as before.
     row.separated = bool(row.param)
     row.param = row.cognateset = ""
-    row.variant_of_key = row.borrowed_from_key = row.derivation_parent_keys = ""
+    row.variant_of_key = row.borrowed_from_key = row.derivation_parent_keys = row.link_source = ""
     row.etymology = f"Listed with another word, whose origin it does not share: {item.reason}."
     row.gloss = item.new_gloss or row.gloss
     row.tags = " ".join(

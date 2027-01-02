@@ -30,6 +30,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+import cognate_sets
 import source_meta
 from source_files import legacy_prefix_files
 
@@ -241,6 +242,21 @@ def apply_borrowings_to_unified():
 def strip_marker(pid: str) -> str:
     """Reflex Parameter_IDs may carry a borrowing / semi-tatsama marker (>, ~)."""
     return pid[1:] if pid and pid[0] in ">~" else pid
+
+
+def link_sources(forms):
+    """Who made the links that a row of a source file has, {form ID: its Link_Source}.
+
+    A second form in the same cell hangs on the first because the source lists the two together. That link is the
+    source's own, so the column says nothing about it unless the row also names the word that its forms hang on.
+    """
+    return {
+        row["ID"]: row["Link_Source"] for row in forms
+        if row.get("Link_Source") and not (
+            row.get("Variant_Of") and row["Parameter_ID"]
+            and not row.get("Variant_Of_Key") and not row.get("Borrowed_From_Key")
+        )
+    }
 
 
 def lending_language(info):
@@ -688,6 +704,7 @@ def write_pdr_headword_audit(decisions, path=PDR_HEADWORD_AUDIT):
 def main():
     with open("cldf/parameters.csv", encoding="utf-8") as f:
         params = list(csv.DictReader(f))
+    params.extend(cognate_sets.entries())
     with open("cldf/forms.csv", encoding="utf-8") as f:
         forms = list(csv.DictReader(f))
     source_entry_by_id = {
@@ -803,7 +820,8 @@ def main():
         is_html = header.lstrip().startswith("<")
         gloss = "" if is_html else header
         etymology = p.get("Etymology", "") or (header if is_html else "")
-        native = phonemic = original = tags = ""
+        native = phonemic = original = ""
+        tags = p.get("Tags", "")
         source = p.get("Source", "") or entry_references.get(p["ID"], "")
         headword_decision = pdr_headwords.get(p["ID"])
         if headword_decision:
@@ -1311,7 +1329,9 @@ def main():
     combined_deriv = [tuple(e) for e in existing] + list(added)
 
     all_rows = etyma_rows + reflex_rows + ext_entry_rows
-    edge_rows, edge_status, edge_stats = build_edges(all_rows, combined_deriv, formed=derived_words)
+    edge_rows, edge_status, edge_stats = build_edges(
+        all_rows, combined_deriv, formed=derived_words, link_sources=link_sources(forms)
+    )
     write_edges(edge_rows)
 
     def serialize(row):

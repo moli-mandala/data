@@ -15,6 +15,7 @@ import make_cldf
 import unify_cldf
 import burushaski_comparisons
 import form_corrections
+import cognate_sets
 from assign_form_ids import assign_ids
 from dialects import load_dialect_aliases, normalize_dialect
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
@@ -217,6 +218,7 @@ def test_source_only_compilation_retains_homonyms_variants_and_durable_identity(
     for filename in ["data/cross-family-comparisons.csv", "data/manual-cross-family-comparisons.csv", "data/dbia/comparisons.csv"]:
         (tmp_path / filename).write_text(",".join(make_cldf.CROSS_FAMILY_COLUMNS) + "\n")
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cognate_sets, "FOLDER", tmp_path / "data/cognate-sets")
     for name in ["lang_set", "param_set", "included_params"]:
         monkeypatch.setattr(make_cldf, name, set())
     make_cldf.main()

@@ -127,6 +127,11 @@ largely come from this dictionary. `how` says what decided:
 | `sound` | 424 | another entry of his fits sound and meaning clearly better than the word that the book names |
 | `read` | 1,376 | decided by reading |
 
+`Link_Source`, the optional last column of the installed table, and `Source` in the sidecar say who stands behind a link:
+Turner alone for `turner` (`CDIAL[7969]`), and for `sound` and `read` also Claude Opus 5.6, which settled them
+(`CDIAL[491-4];claude-opus-5-6`), with the book between the two where it names the same source word. In the table, the links
+`named` and the variants have none, because they are the book's own.
+
 - **Sanskrit words** are borrowed from the Sanskrit word itself, not inherited. Of two or more headwords that are spelled
   alike, the one whose meaning fits the first sense was taken; all pairs whose meanings lie far apart were read. 77 words
   that the book marks as Sanskrit are inherited, because Turner lists the same form as an inherited Odia word.

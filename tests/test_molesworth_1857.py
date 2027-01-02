@@ -14,7 +14,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import article as entry_now
+from compiled import article as entry_now, own_set_links
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -582,7 +582,7 @@ def compiled():
     if is_pointer(ROOT / "cldf/forms.csv") or is_pointer(REGISTRY):
         pytest.skip("the Git LFS files are not downloaded")
     with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as handle:
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith("molesworth1857[")}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith("molesworth1857[") and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     with REGISTRY.open(encoding="utf-8", newline="") as handle:
@@ -621,6 +621,6 @@ def test_every_link_survives_the_build(compiled):
             expected = {("reflex", line["Parameter_ID"])}
         elif line["Borrowed_From_Key"]:
             expected = {("borrowed", entry_now(line["Borrowed_From_Key"].removeprefix("id:")))}
-        expected |= linked.get(idents[name], set())
+        expected |= linked.get(idents[name], set()) | own_set_links(idents[name])
         # what was added later comes into the tables with the next build
         assert edges.get(idents[name], set()) in (expected, expected | later.get(idents[name], set())), name
