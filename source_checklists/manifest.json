@@ -284,9 +284,9 @@
         "conversion/cdial.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 158299,
+      "row_count": 158282,
       "row_widths": {
-        "9": 158299
+        "9": 158282
       },
       "source_grammar_evidence_rows": 0,
       "source_key_counts": {
@@ -313,7 +313,7 @@
         "Buddruss Woṭ": 42,
         "Burrow KharDoc": 28,
         "C.Shackle": 2,
-        "CDIAL": 158299,
+        "CDIAL": 158282,
         "CII": 1,
         "COJ": 1,
         "CPD": 2,
@@ -20633,6 +20633,7 @@
       ],
       "tests": [
         "tests/test_turner_nepali_1931.py",
+        "tests/test_turner_sections.py",
         "tests/test_source_checklists.py"
       ],
       "unique_entry_key_count": 27305,

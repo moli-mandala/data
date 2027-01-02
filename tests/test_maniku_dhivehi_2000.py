@@ -361,9 +361,9 @@ def small_build(folder, monkeypatch, lines, numbers):
              "data/dedr/params.csv", "data/dbia/params.csv", "data/etymologies.csv"]
     comparisons = ["data/cross-family-comparisons.csv", "data/manual-cross-family-comparisons.csv",
                    "data/dbia/comparisons.csv"]
-    cdial, params, (header, *inferred) = (
+    cdial, params, (header, *inferred), sections = (
         read(ROOT / f"data/cdial/{name}.csv", header=False)
-        for name in ("cdial", "params", "inferred-extensions"))
+        for name in ("cdial", "params", "inferred-extensions", "section-addresses"))
     kept = [place for place, line in enumerate(cdial) if line[1] in numbers]
     moved = {str(old): new for new, old in enumerate(kept)}     # the third table names line numbers
     tables = dict.fromkeys(empty, []) | {
@@ -371,6 +371,7 @@ def small_build(folder, monkeypatch, lines, numbers):
         "data/cdial/params.csv": [line for line in params if line[0] in numbers],
         "data/cdial/inferred-extensions.csv": [header] + [
             [moved[line[0]], *line[1:]] for line in inferred if line[0] in moved],
+        "data/cdial/section-addresses.csv": sections,
         f"data/other/forms/{STEM}.csv": lines, "data/nuristani_cognates.csv": [["Ancestor_ID"]],
         "data/strand_oia_redirects.csv": [["Strand_ID", "CDIAL_ID"]],
         **dict.fromkeys(comparisons, [make_cldf.CROSS_FAMILY_COLUMNS]),

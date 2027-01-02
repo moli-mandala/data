@@ -32,7 +32,15 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from unify_cldf import ext_morpheme, is_derivation_section, section_kind, strip_accent  # noqa: E402
+from unify_cldf import (  # noqa: E402
+    ext_morpheme,
+    form_number,
+    heading_text,
+    is_derivation_section,
+    load_headings,
+    section_kind,
+    strip_accent,
+)
 
 ROOT = Path(__file__).parent
 CDIAL_CSV = ROOT / "data/cdial/cdial.csv"
@@ -47,6 +55,9 @@ APPLY_TIERS = ("same-language",)
 OLD = {
     "Indo-Aryan", "MIA", "Pa", "Pk", "OIA", "Sk", "OSi", "NiDoc", "Ap", "Aś", "KharI", "Dhp",
     "OAw", "OMarw", "OG", "OM", "OB", "OH", "OMth", "OP", "OK", "OOr", "OA", "OBi", "OL", "OS",
+    # Aśoka's inscriptions and the Prakrits that Turner tells apart
+    "shah", "man", "gir", "kāl", "jau", "dh", "top", "ru", "rp", "sn", "mi", "kb", "bh", "gav", "nig", "ng",
+    "amg", "mg", "mh", "paiś", "ś", "vrāc", "BHSk",
 }
 # section headers whose forms are morphologically something else (derivatives, causatives,
 # compounds, inflected sub-paradigms): not eligible as candidates
@@ -143,6 +154,46 @@ def strip_ending(word: str) -> str:
     return word
 
 
+# In the languages of the Hindu Kush and Nuristan n, ṇ, ḍh and t can become ŕ, ř, ṛ or r (Kati paŕ 'hand'
+# beside pāṇí, Ashkun kṛə 'made' beside kr̥tá), and some of them can keep the -k- of -aka-.
+MOUNTAINS = set("""Ash Bashg Bshk Dm Gaw Kal Kamd Kho Kt Mai Paš Phal Pr Sh Shum Sv Tor Wg Woṭ
+ar chil dar gil lauṛ nij rumb weg""".split())
+KEEP_K = {"Ash", "Bashg", "Kamd", "Kho", "Kt", "Pr", "Wg"}
+
+
+def belongs_to_ending_or_etymon(lang: str, form: str, head: str, note: str, heading: str) -> bool:
+    """Whether the last consonant is that of an ending or one of the etymon's own, and no suffix.
+
+    Khowar and Shina cite verbs by infinitives in -ik and -óĭki̯. Khowar has -ar 'from' and verbal
+    endings in -r- and -k-, Shina kinship terms have plurals in -āre, Sinhala and Dhivehi put -ak, -ek
+    'a, one' on nouns. A causative has a suffix of its own (Kashmiri muċarun 'to loosen', Garhwali
+    pilɔṇu 'to give to drink'). Seventy is sattari in Middle Indo-Aryan already. Under ā́kṣēti Turner
+    says himself that -kh- remained in the emphatic verb (Magahi hakai 'is').
+    """
+    spelling = unicodedata.normalize("NFD", form.replace("ɪ", "i").replace("ε", "e"))
+    plain = "".join(c for c in spelling if not unicodedata.combining(c))
+    etymon = strip_accent(head).strip("*-, ")
+    if etymon.endswith("saptati") or note.startswith(("pret", "caus")) or "remained" in heading:
+        return True
+    if lang == "K" and plain.endswith("arun"):
+        return True
+    if lang in ("Sh", "gil") and plain.endswith(("oiki", "are")):
+        return True
+    if lang == "Kho" and (plain.endswith("r") or etymon.endswith(("ti", "tē"))):
+        return True
+    if lang in ("Si", "Md") and plain.endswith(("ak", "ek", "ok")):
+        return True
+    if lang not in MOUNTAINS:
+        return False
+    word, old = skeleton(strip_ending(form)), skeleton(etymon_stem(head))
+    if word[-1] == "K":
+        return lang in KEEP_K and skeleton(etymon)[-1:] == ["K"]
+    if word[-1] not in ("R", "T"):
+        return False
+    in_its_place = len(word) == len(old) and word[:-1] == old[:-1] and old[-1] in ("N", "R", "T", "t")
+    return in_its_place or (old.count("N") > word.count("N") and "\u0303" in spelling)
+
+
 def etymon_stem(head: str) -> str:
     w = strip_accent(head).lstrip("*")
     return re.sub(r"(ati|āti|ayati|ayatē|atē|ti|ana|aka|ika)$", "", w) if len(w) > 4 else w
@@ -188,9 +239,11 @@ def load_entries():
     with open(CDIAL_CSV, newline="", encoding="utf-8") as fh:
         for i, r in enumerate(csv.reader(fh)):
             entries[r[1]].append(r + [i])  # the row index is the row's legacy id in make_cldf
+    headings = load_headings()
     annotated = {}
     for pid, rows in entries.items():
-        last_num = 1
+        last_num = 0
+        own_headings = headings.get(pid, {})
         out = []
         # pronoun / particle / numeral heads inflect and suffix too freely for a shape test
         head_note = next((r[6] for r in rows if r[0] == "Indo-Aryan"), "")
@@ -201,25 +254,29 @@ def load_entries():
             cog = r[8]
             info = cog.split(":", 1)[1] if ":" in cog else ""
             kind, suffix, _tag = section_kind(info)
-            if kind == "ext":
+            heading = heading_text(info)
+            if heading in own_headings:  # a text: the numbers are int
+                section = own_headings[heading]["Section"]
+                home = ("form", heading) if section else ("base",)
+                last_num = last_num if section else 0
+            elif kind == "ext":
                 home = ("ext", suffix)
             elif kind or "→" in info:  # "H →": a loan has its shape from the lending word
                 home = ("other",)
-            elif info.isdigit():
-                last_num = int(info)
-                home = ("base",) if last_num == 1 else ("form", last_num)
-            elif is_derivation_section(info):
-                # Generic derivatives reset the numbered-form context, but are not
-                # unextended base witnesses or candidates for surface-shape inference.
-                last_num = 1
-                home = ("other",)
-            elif info == "":
-                last_num = 1
-                home = ("base",)
-            elif _INELIGIBLE.search(re.sub(r"<[^>]+>", "", info)) or re.search(r"(?i)in place of|^with\s+<i>|^replaced", info):
-                home = ("other",)
             else:
-                home = ("base",) if last_num == 1 else ("form", last_num)
+                last_num = form_number(info, last_num)
+                own_form = last_num > 1 or own_headings.get(last_num, {}).get("Section")
+                if is_derivation_section(info):
+                    # Generic derivatives are no unextended base witnesses or candidates for
+                    # surface-shape inference.
+                    home = ("other",)
+                elif not info.isdigit() and (
+                    _INELIGIBLE.search(re.sub(r"<[^>]+>", "", info))
+                    or re.search(r"(?i)in place of|^with\s+<i>|^replaced", info)
+                ):
+                    home = ("other",)
+                else:
+                    home = ("form", last_num) if own_form else ("base",)
             out.append((r, home, info))
         annotated[pid] = (heads.get(pid, ""), out)
     return annotated
@@ -239,7 +296,7 @@ def run(entries, evaluate: bool):
             if home == ("base",):
                 witnesses = [w for w in base if w != (lang, form)]
                 hit = detect(form, witnesses, head, lang)
-                if hit:
+                if hit and not belongs_to_ending_or_etymon(lang, form, head, r[6], info):
                     cls, wl, wf, tier = hit
                     results.append({
                         "Row": r[-1], "Language_ID": lang, "Parameter_ID": pid, "Original": form,

@@ -1320,6 +1320,7 @@ def test_every_link_survives_the_build(compiled):
         parts, found = parents(line), edges[idents[name]]
         relation = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else {
             ("derived" if len(parts) == 1 else "component", idents[part]) for part in parts}
-        older = as_built(idents[name], {(kind, parent) for parent, kind in own_links(name)})
+        older = {(kind, parent) for parent, kind in own_links(name)}
+        every, first, last = (as_built(idents[name], links) for links in (relation | older, relation, older))
         # a link that somebody has added to the sidecar since comes into the tables with the next build
-        assert found == relation | older or found == relation and name not in linked_here or relation and found == older, name
+        assert found == every or found == first and name not in linked_here or relation and found == last, name

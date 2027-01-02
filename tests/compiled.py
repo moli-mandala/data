@@ -10,8 +10,10 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from etymology_assignments import ACCEPTED, ORIGIN, changed_since_build, in_force, read_assignments
+import section_addresses
+from etymology_assignments import ACCEPTED, ORIGIN, changed_since_build, in_force, read_assignments, with_own_origin
 from originals import NotCheckedHere
+from turner_sections import KINDS, PLACE
 
 DATA = Path(__file__).resolve().parents[1]
 
@@ -125,34 +127,52 @@ def own_set_links(form_id):
 
 @lru_cache(maxsize=1)
 def _with_own_origin():
-    return {row["Form_ID"] for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
+    return with_own_origin(_in_own_sets())
 
 
 @lru_cache(maxsize=1)
-def _joined():
-    """What Jambu joined with another entry or word (data/editorial-changes.csv), as far as the tables have no words under it any more."""
+def _moved():
+    """What has its words elsewhere now, as far as the tables have none under it any more.
+
+    Those are the entries and words that Jambu joined with another one (data/editorial-changes.csv), the forms of Strand's
+    that another entry has already (data/strand_piir.csv), and the sections of Turner's entries that the build no longer
+    makes (data/cdial/section-addresses.csv)."""
     parents = {link["Parent_ID"] for links in _links().values() for link in links}
-    rows = list(_read("data/editorial-changes.csv"))
-    names = {row["ID"] for row in rows}
-    # A number that no dictionary has is an entry with a permanent ID, and the build writes that one into the etymology files.
+    joined = {row["ID"]: row["Into"] for row in _read("data/editorial-changes.csv")}
+    joined |= {row["Strand_ID"]: row["Etymon_ID"] for row in _read("data/strand_piir.csv") if row["Etymon_ID"]}
+    # An entry that no dictionary numbers has a permanent ID, and the build writes that one into the etymology files.
+    names = {*joined, *joined.values()}
     own = {row["Legacy_ID"]: row["Form_ID"] for row in _read("cldf/form-id-aliases.csv") if row["Legacy_ID"] in names}
-    return {name: row["Into"] for row in rows for name in (row["ID"], own.get(row["ID"], row["ID"])) if name not in parents}
+    moved = {address: own.get(into, into) for name, into in joined.items() for address in (name, own.get(name, name))}
+    return {name: entry for name, entry in (section_addresses.leads() | moved).items() if name not in parents}
 
 
 def home(entry):
-    """The entry that has the words of this one in the tables. The build leads those of a joined entry to the other one,
-    and those of an addendum that Turner puts to an entry of his main part to that entry."""
+    """The entry that has the words of this one in the tables. The build leads those of an addendum that Turner puts to
+    an entry of his main part to that entry, and those of a joined entry or of a section that is gone to the other one."""
     entry = article(entry)
-    return _joined().get(entry, entry)
+    while entry in _moved():
+        entry = article(_moved()[entry])
+    return entry
+
+
+def place(form_id, kind, entry):
+    """The parent that a word has in the tables, where its source links it to this entry: the one that has the words of the
+    entry now, or if that is a whole entry of Turner's, perhaps the section in it that turner_sections.py found."""
+    entry = home(entry)
+    parents = [link["Parent_ID"] for link in links_of(form_id) if link["Kind"] == kind and link["Rank"] == "1"]
+    sections = [parent for parent in parents if (found := PLACE.fullmatch(parent)) and found[1] == entry and found[2]]
+    return sections[0] if kind in KINDS and sections and entry not in parents else entry
 
 
 def as_built(form_id, links):
     """The (kind, parent) pairs of a word in the tables, where its source gives it ``links``.
 
-    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry."""
+    An origin that Jambu gives the word itself stands in place of the source's. Both may be an entry that has its words
+    elsewhere now, and a word that is linked to a whole entry of Turner's may stand in one of its sections."""
     if form_id in _with_own_origin():
         links = {link for link in links if link[0] not in ORIGIN}
-    return {(kind, home(parent)) for kind, parent in {*links, *own_set_links(form_id)}}
+    return {(kind, place(form_id, kind, parent)) for kind, parent in {*links, *own_set_links(form_id)}}
 
 
 @lru_cache(maxsize=1)
@@ -192,7 +212,7 @@ def awaiting_rebuild():
     may hold links that come into the tables only with the next rebuild; those of all others have to be there.
     """
     built = {(child, link["Parent_ID"], link["Kind"]) for child, links in _links().items() for link in links}
-    return {(row["Form_ID"], row["Etymon_ID"], row["Kind"]) for row in read_assignments(changed_since_build())} - built
+    return {(row["Form_ID"], home(row["Etymon_ID"]), row["Kind"]) for row in read_assignments(changed_since_build())} - built
 
 
 @lru_cache(maxsize=1)
@@ -227,16 +247,17 @@ def joined_words(rows):
     return repeated | retired_words()
 
 
-def awaits_rebuild(name, new_keys):
+def awaits_rebuild(name, new_keys, known=None):
     """Whether the tables are still those from before a source was replaced by a new version.
 
     ``new_keys`` are entry keys, or names of entries, that only the new version has. As long as none of them is registered,
     the tables hold the old version, and a comparison with the new one says nothing; the test reports
     it in pytest's warnings summary and checks the rest. The next rebuild ends this for good.
+    ``known`` is what the tables have, where the registry of words does not tell it: a section of an entry goes by its address.
     """
     new_keys = set(new_keys)
     assert new_keys, name
-    if new_keys & form_ids().keys():
+    if new_keys & (form_ids().keys() if known is None else set(known)):
         return False
     warnings.warn(f"{name}: the tables wait for a rebuild, so its words were not compared with them",
                   NotCheckedHere, stacklevel=2)
@@ -303,9 +324,9 @@ def assert_linked_only_by_curation(forms, own=None):
     for row in forms:
         links = _links().get(row["ID"], [])
         kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
-        curated = curated_links(row["ID"])
         if row["ID"] in joined:                                         # its curated link is that of the other word now
             continue
+        curated = {(place(row["ID"], kind, parent), kind) for parent, kind in curated_links(row["ID"])}
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
         for parent, kind in kinds - curated:                            # a corrected link stays there as long

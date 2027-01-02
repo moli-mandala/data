@@ -13,6 +13,7 @@ import yaml
 from segments import Tokenizer
 
 import compiled
+import nuristani_origins
 
 ROOT = Path(__file__).parents[1]
 FORMS = ROOT / "data/other/forms"
@@ -106,11 +107,13 @@ def test_every_letter_is_known(installed):
 
 
 def test_sidecar_holds_the_table_of_links():
-    """Raises if a word no longer has the form or meaning of its line. A rebuild writes permanent addresses for records."""
+    """Raises if a word no longer has the form or meaning of its line. A rebuild writes permanent addresses for records,
+    and the entry that has the words now for a section of Turner's that is gone."""
     address = compiled.form_ids()
 
     def comparable(lines):
-        return sorted(sorted({**line, "Etymon_ID": address.get(line["Etymon_ID"], line["Etymon_ID"])}.items()) for line in lines)
+        return sorted(sorted({**line, "Etymon_ID": compiled.home(address.get(line["Etymon_ID"], line["Etymon_ID"]))}.items())
+                      for line in lines)
 
     with links.SIDECAR.open(encoding="utf-8", newline="") as stream:
         sidecar = list(csv.DictReader(stream))
@@ -148,5 +151,8 @@ def test_compiled_words(installed, table):
                and nfc(row["Form"]) == spelled(installed[name][0], installed[name][2]) for name, row in built.items())
     ids = compiled.form_ids()
     for name, line in table.items():
-        parents = {(link["Parent_ID"], link["Kind"]) for link in compiled.links_of(built[name]["ID"])}
-        assert all((ids.get(target, target), line["Kind"]) in parents for target in line["Target"].split(" + ")), name
+        if line["Language"] in nuristani_origins.LANGUAGES:
+            continue  # data/nuristani_origins.csv says for each of Turner's entries which of them are inherited
+        word = built[name]["ID"]
+        links = {(line["Kind"], ids.get(target, target)) for target in line["Target"].split(" + ")}
+        assert compiled.as_built(word, links) <= {(link["Kind"], link["Parent_ID"]) for link in compiled.links_of(word)}, name

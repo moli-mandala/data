@@ -40,8 +40,8 @@ by `make all`. The stages, for when you need to run one by hand:
    etymon (`make inferred-extensions`; a `parsers` dependency, so `make all` refreshes it). Only
    the same-language-witness tier is written (≈92% precision against Turner's own "ext." sections;
    `--metrics` prints the evaluation). `unify_cldf.py` homes those rows to the entry's extension
-   node, creating it last so existing `<etymon>-<n>` ids keep their meaning, and tags both node
-   and reflex `inferred`. Never hand-edit the table; change the detector and regenerate.
+   node and tags both node and reflex `inferred`. Never hand-edit the table; change the detector and
+   regenerate. It names rows of `cdial.csv` by number, so it has to run again when a row comes or goes there.
 2. `make_cldf.py` — raw `data/**` → `cldf/{forms,parameters,languages,references}.csv`.
    Per-source settings (transcription profile, dedupe-by-key, alternates splitting, excluded
    languages, gloss handling, audit-only notes, reference metadata) come from the YAML beside each
@@ -53,7 +53,11 @@ by `make all`. The stages, for when you need to run one by hand:
    `<a data-entry="ID">` markers; also touches `derivation.csv` / `merges.csv`. Idempotent.
 4. `unify_cldf.py` — fold `parameters.csv` (etyma) + `forms.csv` (reflexes) into ONE unified
    `cldf/forms.csv`, then **delete `parameters.csv`**. Applies the section-restructure, borrowed
-   forms, and merges.
+   forms, and merges. `derived_headword` forms the headwords of Turner's sections ("ext. -kk-", "caus.")
+   from the entry and the suffix. Where that gives an impossible word, or the heading names a double
+   consonant and no suffix ("with anal. -tt-"), `data/cdial/section-headwords.csv` gives the headword.
+   `data/cdial/headings.csv` has the forms that Turner names only above their words, and `section_addresses.py`
+   gives every section its address from `data/cdial/section-addresses.csv`, to which it adds the new ones.
 5. `assign_form_ids.py` — replace order-dependent IDs on attested forms with persistent `f_…` IDs,
    rewrite graph references, preserve old public IDs in `cldf/old-addresses.csv`, and apply the curated
    etymology sidecars (`etymology_assignments.py`: one `data/other/forms/etymologies/<source>.csv`
@@ -68,7 +72,11 @@ by `make all`. The stages, for when you need to run one by hand:
    `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
    permanent ID) from the registry. GitHub refuses files over
    100 MB, so neither is committed; `conftest.py` makes them for the tests. At its end the step calls
-   `dravidian_loans.py` and `editorial_changes.py`.
+   `nuristani_origins.py`, `dravidian_loans.py`, `turner_sections.py` and `editorial_changes.py`, in this order.
+   `turner_sections.py` moves a word that is linked to a whole entry of Turner's to the section where he prints it, or
+   where `data/cdial/section-choices.csv` puts it.
+   So a link in the tables can name `9297-2` where the source file says `9297`: tests compare them with
+   `as_built` in `tests/compiled.py`.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
    heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
@@ -234,7 +242,9 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
 - **Section forms**: CDIAL entries with numbered sub-headers (`2. *kṣata-²`, `3. …`) are promoted
   to their own entries with IDs `{cdial-id}-{n}`, derived from the head via a `derivation.csv`
   edge (their `Origin_ID` is NULL — they're etyma). Reflexes are re-homed onto them by the `info`
-  half of their cognateset (see below). ID collisions get an `x` suffix appended.
+  half of their cognateset (see below). `data/cdial/section-addresses.csv` keeps the IDs for good, so the
+  number is not always Turner's: 1697-3 is his form 4. Sections of entries up to 188 have an `x` (`7-2x`),
+  because `7-2` is also the second row of an old source file. `README.md` describes the tables behind them.
 - **Non-CDIAL reflex IDs** are `{param}-{n}` (e.g. `m1-1`, `d1-1`), NOT `{file}-{row}`. But CDIAL
   numeric etyma (`re.fullmatch(r"\d+[a-z]?", epid)`) keep `{file}-{row}` — otherwise "other"-source
   reflexes hung on numeric CDIAL etyma collide with section-form IDs like `3643-2`.

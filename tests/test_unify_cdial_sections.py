@@ -1,4 +1,5 @@
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from unify_cldf import (
     derived_headword,
     ext_morpheme,
     is_derivation_section,
+    load_section_headwords,
     section_flags,
     section_kind,
 )
@@ -43,20 +45,72 @@ def test_derivation_sections_with_explicit_morphemes_remain_branches():
     assert section_kind(historical) == ("deriv-morph", "-er-", "ext:er")
 
 
-def test_a_derived_word_keeps_the_ending_of_its_verb_and_the_sounds_of_its_base():
-    def derived(base, suffix):
-        return derived_headword(base, suffix, "Indo-Aryan")
+def derived(base, suffix):
+    return derived_headword(base, suffix, "Indo-Aryan")
 
+
+def test_a_derived_word_keeps_the_ending_of_its_verb_and_the_sounds_of_its_base():
     assert derived("drávati", "-ḍ-") == "*dravaḍati"
     assert derived("lipyátē", "-ṭṭ-") == "*lipyaṭṭatē"
-    assert derived("pacyátē", "-aya-") == "*pacyayatē"
-    assert derived("śr̩ṇṓti", "-aya-") == "*śr̩ṇayati"
+    assert derived("vícinati", "-ḍa-") == "*vicinaḍati"
     assert derived("jā́ti", "-kk-") == "*jātikk-"
     assert derived("káṭu", "-kk-") == "*kaṭukk-"
     assert derived("kṓśa", "-ṭṭ-") == "*kōśaṭṭ-"
     assert derived("uccá", "-akka-") == "*uccakka-"
-    assert derived("hástin", "-l-") == "*hastil-"
     assert derived("*laṭṭʰ", "-ḍ-") == "*laṭṭʰaḍ-"
+
+
+def test_a_suffix_takes_the_place_of_aya():
+    assert derived("piccáyati", "-kk-") == "*piccakkati"  # Hindi picaknā 'is pressed flat'
+    assert derived("daráyati", "-al-") == "*daralati"
+    assert derived("ḍáyatē", "-kk-") == "*ḍayakkatē"  # here -ay- belongs to the root
+
+
+def test_a_derived_word_loses_the_last_consonant_of_its_base_as_prakrit_did():
+    assert derived("hástin", "-l-") == "*hastil-"
+    assert derived("váhas", "-ḍ-") == "*vahaḍ-"  # Prakrit vahaḍa
+    assert derived("kakúd", "-ḍa-") == "*kakuḍa-"  # Prakrit kaüḍa
+    assert derived("bálavant", "-kk-") == "*balavakk-"  # Kati balok
+    assert derived("śyāyant", "-ḍ-") == "*śyāyantaḍ-"  # Kashmiri hạndurᵘ
+    assert derived("nápāt", "-kk-") == "*napātakk-"
+    assert derived("mātŕ̩", "-ḍ-") == "*mātr̩ḍ-"  # r̩ is a vowel
+
+
+def test_a_causative_is_a_verb_in_apayati():
+    assert section_kind("Caus.") == ("caus", "-āpaya-", "caus")
+    causatives = {
+        "cárati": "*carāpayati",  # Pali carāpēti, Hindi carānā
+        "pacyátē": "*pacyāpayati", "jānā́ti": "*jānāpayati", "śr̩ṇṓti": "*śr̩ṇāpayati", "jā́grati": "*jāgrāpayati",
+        "māráyati": "*mārāpayati", "*utsukya": "*utsukyāpayati", "pinaddʰa": "*pinaddʰāpayati", "*bōll": "*bōllāpayati",
+    }
+    assert {base: derived(base, "-āpaya-") for base in causatives} == causatives
+
+
+def test_the_headwords_given_by_hand_belong_to_headings():
+    with open("data/cdial/cdial.csv", newline="", encoding="utf-8") as handle:
+        headings = {(row[1], row[8].partition(":")[2]) for row in csv.reader(handle)}
+    with open("data/cdial/inferred-extensions.csv", newline="", encoding="utf-8") as handle:
+        inferred = {(row["Parameter_ID"], f"-{row['Morpheme']}-") for row in csv.DictReader(handle)}
+    sections = {(entry, section_kind(heading)[1]): heading for entry, heading in headings if section_kind(heading)[0]}
+    given = load_section_headwords()
+    assert not set(given) - set(sections) - inferred
+    assert all(row["Headword"].startswith("*") and (row["Morpheme"] or row["Note"]) for row in given.values())
+    # "With anal. -tt-" is no suffix: the consonant of the etymon itself is double
+    doubled = {key for key, heading in sections.items() if re.match(r"(?i)with anal\.", heading)}
+    assert doubled and not [key for key in doubled if key not in given or given[key]["Morpheme"]]
+
+
+def test_no_suffix_is_inferred_from_an_ending_or_from_an_old_text():
+    with open("data/cdial/inferred-extensions.csv", newline="", encoding="utf-8") as handle:
+        inferred = {(row["Language_ID"], row["Original"]) for row in csv.DictReader(handle)}
+    assert len(inferred) > 1000
+    for word in [
+        ("gir", "chudaka"),  # kṣudraka in Aśoka's inscription
+        ("K", "muċarun"), ("Garh", "pilɔṇu"),  # causatives
+        ("mag", "hakai"),  # Turner: -kh- remained in the emphatic verb
+        ("Kt", "paŕ"),  # pāṇí
+    ]:
+        assert word not in inferred, word
 
 
 def test_a_group_whose_origin_turner_doubts_is_uncertain():

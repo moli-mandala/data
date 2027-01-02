@@ -257,3 +257,27 @@ def test_pali_label_without_its_full_stop_is_a_language_label():
     rows = parsed_entries()["242"]
     assert forms(rows, "Pa") == ["ajja", "ajjā"]
     assert not [row for row in rows if "ajjā" in row[8]]
+
+
+def group(entry, language, form):
+    """The heading above a word in Turner's text: the number of the headword's form, or words of his."""
+    (row,) = [row for row in parsed_entries()[entry] if row[0] == language and row[2] == form]
+    return row[8].partition(":")[2]
+
+
+def test_a_heading_at_the_end_of_a_paragraph_belongs_to_the_words_after_it():
+    # ``Or. ṭuṇḍa 'beak'; Bi. ṭū̃ṛ 'beard of wheat'. 8. *ṭuṇṭa-¹: A. ṭũṭli``: the digital text breaks the line there
+    assert [group("5853", *word) for word in (("Or", "ṭuṇḍa"), ("A", "ṭũṭli"), ("K", "ṭū̃ṭⁱ"))] == ["7", "8", "9"]
+    # ``P. ṭūṭī: N. ṭuṭo``, and two forms in one paragraph
+    assert group("5853", "P", "ṭūṭī") == "10" and group("5853", "S", "ṭoṭī") == "11"
+    # in the Addenda, and where the heading names two forms
+    assert group("14401", "Sh", "kuš") == "2" and group("14750", "Kt", "meṭé") == "4"
+
+
+def test_the_numbers_beside_a_headword_are_no_part_of_it():
+    entries = parsed_entries()
+    first_line = {entry: [(row[2], row[6]) for row in entries[entry] if row[0] == "Indo-Aryan"] for entry in ("2587", "2598")}
+    # ``*kakkhāṭa- lex. 3. *kaṅkaṭa-²``: the 3 is that of the next form, the raised 2 tells it from another word
+    assert ("*kaṅkaṭa", "²") in first_line["2598"] and ("kakkaṭa", "²") in first_line["2587"]
+    raised = "¹²³⁴⁵⁶⁷⁸⁹"
+    assert not [row for rows in entries.values() for row in rows if row[0] == "Indo-Aryan" and row[2][-1] in raised]

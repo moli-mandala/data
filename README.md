@@ -322,7 +322,8 @@ are which, with the source of that reading, and `nuristani_origins.py` applies i
 
 To change the origin of a word, change its row, or add one with its ID in `Words`. `Headword`, `Meaning`
 and `Etymon_Form` only help the reader. A new word under an entry that has a row follows `others`, and so do
-the parts of a compound (`component`) and the base of a derived word (`derived`). A link that is `borrowed`
+the parts of a compound (`component`) and the base of a derived word (`derived`). A numbered form of an entry
+(`2814-6`) follows the rows of its entry (`2814`) unless it has its own. A link that is `borrowed`
 in the source's own files stays as it is. A word under an entry without a row stays there as a `reflex` with
 the tag `etymology-group`, which the site shows as “Grouped with”, and `uv run python nuristani_origins.py`
 lists such entries in the built tables.
@@ -488,6 +489,28 @@ four helpers for this:
 
 Many entries have several numbered headwords, and the paragraphs of their words begin with the same numbers. A group
 behind a dash in such a paragraph hangs on the numbered headword too, unless its own heading names another stem.
+Each numbered headword is an entry of its own in the tables, such as 7705-2. Four tables in `data/cdial/` say what the
+build cannot tell by itself:
+
+- `headings.csv`: forms that Turner names only above their words or in his Addenda ("2. \**likhyatē* 'is written': H.
+  *likhnā*") and those that he names without a number ("replaced in MIA. by \**nikka-*"), and where the words below
+  such a heading belong.
+- `section-headwords.csv`: the old form of a group with a suffix ("ext. *-kk-*") where the suffix does not simply join
+  the headword.
+- `section-addresses.csv`: every address that was ever given out, with its form. The build gives a new form the next
+  free number of its entry. The address of a form that has gone leads to the entry that has its words, and links to
+  it follow. After a form is respelled, respell it here too, or it gets a new address (accents and the star do not count).
+- `section-choices.csv`: where words go that the rule of `turner_sections.py` does not place, or would place wrongly. Most
+  dictionaries are linked to the number of the whole entry. Where Turner prints the same word of the same language under
+  one of its numbered headwords, the build moves the word there: Hindi *būṭā* of every dictionary stands under 9297-2
+  \**būṭṭa* as in Turner. A loan from Sanskrit stays with the Sanskrit word. Of the words that Turner does not print, the
+  table has some 1,200 that the headword does not give by the sound laws of `sound_laws/`, and exactly one of his
+  numbered headwords does, such as Old Hindi *bedhi* 'pierced' under 11739-2 \**vēddhati*. Tried on Turner's own words,
+  the test named the headword under which he has them in 4,558 of 4,781 cases, not counting headwords that
+  `infer_extensions.py` found, which the table leaves out; and each word was read. The table also has some 60 of his own
+  words that have no number in his text, with the reason, and some 190 loans from Sanskrit that are spelled like a
+  numbered headword and not like the entry's first, such as Hindi *sakhī* 'female friend' under 13074-2 *sakhī́*. The link
+  of a word that the table moves names who decided it.
 
 Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The

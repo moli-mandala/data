@@ -13,7 +13,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import own_set_links, without_version
+from compiled import as_built, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -412,7 +412,7 @@ def test_every_link_survives_the_build(compiled):
         parents = [part for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else \
             {("derived" if len(parents) == 1 else "component", idents[part]) for part in parts} if (parts := parents) else set()
-        expected |= linked.get(idents[name], set()) | own_set_links(idents[name])
+        expected |= linked.get(idents[name], set())
         # the next build brings the later links in
-        found = edges.get(idents[name], set())
-        assert found in (expected, expected | later.get(idents[name], set())) or name in AWAITING_REBUILD, name
+        wanted = [as_built(idents[name], links) for links in (expected, expected | later.get(idents[name], set()))]
+        assert edges.get(idents[name], set()) in wanted or name in AWAITING_REBUILD, name

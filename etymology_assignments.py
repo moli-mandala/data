@@ -146,6 +146,11 @@ def in_force(rows: Iterable[dict]) -> list[dict]:
             or row.get("Kind") not in ORIGIN and False not in said[row["Form_ID"]]]
 
 
+def with_own_origin(rows: Iterable[dict]) -> set[str]:
+    """The words whose origin Jambu gives itself (``data/cognate-sets``), whatever their source says."""
+    return {row["Form_ID"] for row in rows if _is_own(row) and row.get("Rank", "1") == "1" and row.get("Kind") in ORIGIN}
+
+
 def _is_own(row: dict) -> bool:
     path = getattr(row, "path", None)
     return path is not None and path.parent == cognate_sets.FOLDER

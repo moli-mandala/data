@@ -59,11 +59,11 @@ def sha256(path: Path) -> str:
 
 
 def write(path: Path, text: str) -> None:
-    """A file with the same bytes whenever it has the same text, packed or not."""
+    """A file with the same bytes whenever it has the same text. A .gz file is not compressed, so that Git stores only what has changed in it."""
     data = text.encode("utf-8")
     if path.suffix == ".gz":
         packed = io.BytesIO()
-        with gzip.GzipFile(filename="", mode="wb", fileobj=packed, mtime=0) as stream:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=packed, mtime=0, compresslevel=0) as stream:
             stream.write(data)
         data = packed.getvalue()
     path.write_bytes(data)

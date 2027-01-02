@@ -722,8 +722,9 @@ def compiled():
 
 
 # Corrected here after the tables were built last: sastā, also written śastā, is a loan, and beṇi 'braid, tress' led to
-# the confluence of two rivers. The next build brings it in.
-AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26", "biswas2000:p785:e32"}
+# the confluence of two rivers. candroday 'moon-rise' found no origin while Turner's candrōdaya was mistyped. The next build
+# brings it in.
+AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26", "biswas2000:p785:e32", "biswas2000:p347:e19"}
 
 
 def test_every_row_survives_the_build(compiled):

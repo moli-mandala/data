@@ -190,15 +190,18 @@ def compute_merges(param_rows):
     return merges
 
 
-def build_resolver(param_rows, skip=frozenset()):
+def build_resolver(param_rows, merges=None):
     """headword-base → {homograph: id}, base → {all ids}, and accent-preserving base → {ids}.
-    Returns a resolve(base, sup, acc) fn (acc = the accent-preserving reference base, optional)."""
+    Returns a resolve(base, sup, acc) fn (acc = the accent-preserving reference base, optional).
+
+    The head-word of an addendum in ``merges`` leads to the entry that it is joined with. Mostly both have
+    the same, but káṇṭaka-, the base of utkaṇṭaka-, stands inside 2668 kaṇṭa- and heads only an addendum."""
+    merges = merges or {}
     byhom = defaultdict(dict)
     bybase = defaultdict(set)
     byacc = defaultdict(set)
     for p in param_rows:
-        if p["ID"] in skip:
-            continue
+        entry = merges.get(p["ID"], p["ID"])
         m = _HEAD.search(p.get("Description") or "")
         if not m:
             continue
@@ -206,9 +209,9 @@ def build_resolver(param_rows, skip=frozenset()):
         if not b:
             continue
         h = _sup(m.group(1)) or SUP.get(m.group(2), "")
-        byhom[b].setdefault(h, p["ID"])
-        bybase[b].add(p["ID"])
-        byacc[_base_acc(m.group(1))].add(p["ID"])
+        byhom[b].setdefault(h, entry)
+        bybase[b].add(entry)
+        byacc[_base_acc(m.group(1))].add(entry)
 
     def resolve(base, sup, acc=None):
         if not base or base not in bybase:
@@ -442,7 +445,7 @@ def main():
     fields = list(params[0].keys())
     # addenda folded into a main entry aren't separate homographs for reference resolution
     merges = compute_merges(params)  # addendum id -> main id
-    resolve = build_resolver(params, skip=set(merges))
+    resolve = build_resolver(params, merges)
     with open("cldf/merges.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Addendum_ID", "Main_ID"])
