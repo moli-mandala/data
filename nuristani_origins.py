@@ -46,6 +46,7 @@ READER = "claude-opus-5-6"  # who extended a printed reading to words that the s
 OLDER = {"PNur", "Indo-ir", "IE"}  # what a Nuristani word can be inherited from
 KATI = {"Kt", "Kam", "Bashg", "Kaf"}  # names that the sources use for dialects of one language
 LANGUAGES = {"PNur", "Ash", "Wg", "Gmb", "Pr", *KATI}
+SECTION = re.compile(r"(\d+[a-z]?)-\d+x?")  # the address of a numbered form in one of Turner's entries
 
 
 # ------------------------------------------------------------------------------ the tables
@@ -207,7 +208,7 @@ class Placement:
         return self.find(parent) if self.language(parent) == "Indo-Aryan" else None
 
     def read(self, rows):
-        """Resolve the table to ``{entry: [(words, reading)]}``."""
+        """Resolve the table to ``{entry: [(words, reading)]}``; see :meth:`rows_on`."""
         readings = defaultdict(list)
         for row in rows:
             etyma = tuple(self.find(i) for i in row["Etymon_ID"].split(";") if i)
@@ -216,7 +217,16 @@ class Placement:
             entry = self.find(row["Entry_ID"]) if row["Entry_ID"] else ""
             words = {self.own(word) for word in row["Words"].split(";")}
             readings[entry].append((words, reading))
-        return readings
+        self.readings = readings
+
+    def whole(self, entry):
+        """The entry that a numbered section belongs to, or the entry itself."""
+        section = SECTION.fullmatch(entry)
+        return self.find(section[1]) if section and section[1] in self.by_id else entry
+
+    def rows_on(self, entry):
+        """What the table says about the words of an entry. A section without rows follows its whole entry."""
+        return self.readings.get(entry) or self.readings.get(self.whole(entry), [])
 
     def reading_of(self, node, rows, edge=None):
         """The reading of one word: a row that names it, then its language, then all the others.
@@ -262,7 +272,7 @@ def place_words(forms, edges, catalog, origins, strand, aliases, nuristani):
     moved = {**p.placeholders, **p.spell_strand(strand)}
     for node, target in moved.items():
         p.by_id[node].update(Redirect=target, Status="entry")
-    readings = p.read(origins)
+    p.read(origins)
 
     # Every word that stands under an entry, and what the table says about it.
     entry, reading, variants = {}, {}, []
@@ -276,7 +286,7 @@ def place_words(forms, edges, catalog, origins, strand, aliases, nuristani):
             variants.append(node)  # follows the word that it is a variant of
         elif (at := p.entry_of(node)) is not None:
             entry[node] = at
-            reading[node] = p.reading_of(node, readings.get(at, []))
+            reading[node] = p.reading_of(node, p.rows_on(at))
         elif edge and edge["Kind"] == "reflex" and above not in OLDER | nuristani:
             edge["Kind"] = "borrowed"
             p.changed["borrowed from another language"] += 1
@@ -303,13 +313,13 @@ def place_words(forms, edges, catalog, origins, strand, aliases, nuristani):
         if head := own_head(node):
             return head, p.link[node]["Source"]
         word = (language_group(p.language(node)), consonants(p.by_id[node]["Form"]))
-        found = [head for head in heads_of[entry[node]]
+        found = [head for head in {*heads_of[entry[node]], *heads_of[p.whole(entry[node])]}
                  if word in records[head] and same_origin(reading[node], reading[head])]
         return (found[0], f"strand;{READER}") if len(found) == 1 else ("", "")
 
     def inherited_form(of):
         """The Proto-Indo-Iranian form behind an entry, for a loan that may be inherited."""
-        for _, its in readings.get(of, []):
+        for _, its in p.rows_on(of):
             if its["origin"] == "inherited" and len(its["etyma"]) == 1:
                 return its["etyma"][0]
         above = ancestry(of, p.link, moved)
@@ -367,13 +377,13 @@ def place_words(forms, edges, catalog, origins, strand, aliases, nuristani):
         node, part = edge["Child_ID"], edge["Parent_ID"]
         if edge["Kind"] not in {"component", "derived"} or p.language(node) not in nuristani:
             continue
-        its = p.reading_of(node, readings.get(p.find(part), []), edge) if p.language(part) == "Indo-Aryan" else None
+        its = p.reading_of(node, p.rows_on(p.find(part)), edge) if p.language(part) == "Indo-Aryan" else None
         if its and its["origin"] == "inherited" and len(its["etyma"]) == 1:
             edge.update(Parent_ID=its["etyma"][0], Source=its["source"])
             if its["uncertain"]:
                 p.add_tag(node, "uncertain")
 
-    for words, _ in readings.get("", []):
+    for words, _ in p.readings[""]:
         for node in [*words, *(i for i, edge in p.link.items() if edge["Parent_ID"] in words)]:
             p.add_tag(node, "loanword")
 

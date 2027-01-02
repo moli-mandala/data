@@ -9,8 +9,10 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from etymology_assignments import ACCEPTED, ORIGIN, changed_since_build, in_force, read_assignments
+import section_addresses
+from etymology_assignments import ACCEPTED, ORIGIN, changed_since_build, in_force, read_assignments, with_own_origin
 from originals import NotCheckedHere
+from turner_sections import KINDS, PLACE
 
 DATA = Path(__file__).resolve().parents[1]
 
@@ -86,32 +88,46 @@ def own_set_links(form_id):
 
 @lru_cache(maxsize=1)
 def _with_own_origin():
-    return {row["Form_ID"] for row in _in_own_sets() if row["Rank"] == "1" and row["Kind"] in ORIGIN}
+    return with_own_origin(_in_own_sets())
 
 
 @lru_cache(maxsize=1)
-def _joined():
-    """What Jambu joined with another entry or word (data/editorial-changes.csv), as far as the tables have no words under it any more."""
+def _moved():
+    """What has its words elsewhere now, as far as the tables have none under it any more.
+
+    Those are the entries and words that Jambu joined with another one (data/editorial-changes.csv), and the sections of
+    Turner's entries that the build no longer makes (data/cdial/section-addresses.csv)."""
     parents = {link["Parent_ID"] for links in _links().values() for link in links}
     rows = list(_read("data/editorial-changes.csv"))
     names = {row["ID"] for row in rows}
     # A number that no dictionary has is an entry with a permanent ID, and the build writes that one into the etymology files.
     own = {row["Legacy_ID"]: row["Form_ID"] for row in _read("cldf/form-id-aliases.csv") if row["Legacy_ID"] in names}
-    return {name: row["Into"] for row in rows for name in (row["ID"], own.get(row["ID"], row["ID"])) if name not in parents}
+    moved = section_addresses.leads() | {name: row["Into"] for row in rows for name in (row["ID"], own.get(row["ID"], row["ID"]))}
+    return {name: entry for name, entry in moved.items() if name not in parents}
 
 
 def home(entry):
-    """The entry that has the words of this one in the tables. The build leads those of a joined entry to the other one."""
-    return _joined().get(entry, entry)
+    """The entry that has the words of this one in the tables."""
+    while entry in _moved():
+        entry = _moved()[entry]
+    return entry
+
+
+def _section(form_id, kind, entry):
+    """Where the tables have a word that its source links to a whole entry of Turner's: in the section that turner_sections.py found, or there."""
+    places = [link["Parent_ID"] for link in links_of(form_id) if link["Kind"] == kind and link["Rank"] == "1"]
+    sections = [place for place in places if (found := PLACE.fullmatch(place)) and found[1] == entry and found[2]]
+    return sections[0] if kind in KINDS and sections and entry not in places else entry
 
 
 def as_built(form_id, links):
     """The (kind, parent) pairs of a word in the tables, where its source gives it ``links``.
 
-    An origin that Jambu gives the word itself stands in place of the source's, and both may be a joined entry."""
+    An origin that Jambu gives the word itself stands in place of the source's. Both may be an entry that has its words
+    elsewhere now, and a word that is linked to a whole entry of Turner's may stand in one of its sections."""
     if form_id in _with_own_origin():
         links = {link for link in links if link[0] not in ORIGIN}
-    return {(kind, home(parent)) for kind, parent in {*links, *own_set_links(form_id)}}
+    return {(kind, _section(form_id, kind, home(parent))) for kind, parent in {*links, *own_set_links(form_id)}}
 
 
 @lru_cache(maxsize=1)
@@ -151,7 +167,7 @@ def awaiting_rebuild():
     may hold links that come into the tables only with the next rebuild; those of all others have to be there.
     """
     built = {(child, link["Parent_ID"], link["Kind"]) for child, links in _links().items() for link in links}
-    return {(row["Form_ID"], row["Etymon_ID"], row["Kind"]) for row in read_assignments(changed_since_build())} - built
+    return {(row["Form_ID"], home(row["Etymon_ID"]), row["Kind"]) for row in read_assignments(changed_since_build())} - built
 
 
 @lru_cache(maxsize=1)
@@ -205,7 +221,7 @@ def assert_linked_only_by_curation(forms, own=None):
     for row in forms:
         links = _links().get(row["ID"], [])
         kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
-        curated = curated_links(row["ID"])
+        curated = {(_section(row["ID"], kind, home(parent)), kind) for parent, kind in curated_links(row["ID"])}
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
         for parent, kind in kinds - curated:                            # a corrected link stays there as long

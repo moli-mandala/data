@@ -293,7 +293,8 @@ are which, with the source of that reading, and `nuristani_origins.py` applies i
 
 To change the origin of a word, change its row, or add one with its ID in `Words`. `Headword`, `Meaning`
 and `Etymon_Form` only help the reader. A new word under an entry that has a row follows `others`, and so do
-the parts of a compound (`component`) and the base of a derived word (`derived`). A link that is `borrowed`
+the parts of a compound (`component`) and the base of a derived word (`derived`). A numbered form of an entry
+(`2814-6`) follows the rows of its entry (`2814`) unless it has its own. A link that is `borrowed`
 in the source's own files stays as it is. A word under an entry without a row stays there as a `reflex` with
 the tag `etymology-group`, which the site shows as “Grouped with”, and `uv run python nuristani_origins.py`
 lists such entries in the built tables.

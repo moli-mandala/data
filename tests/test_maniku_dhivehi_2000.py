@@ -17,7 +17,7 @@ import _package_modules
 import burushaski_comparisons
 import make_cldf
 import unify_cldf
-from compiled import curated_links
+from compiled import as_built, curated_links
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/maniku_dhivehi_2000"
@@ -492,7 +492,8 @@ def test_relations_survive_the_build(compiled):
             own = {("variant" if line["Variant_Of_Key"] else "borrowed", ids[parent])}
         else:
             own = set()
-        later = {(kind, parent) for parent, kind in curated_links(ids[key])}     # added after the import
+        own = as_built(ids[key], own)
+        later = as_built(ids[key], {(kind, parent) for parent, kind in curated_links(ids[key])})     # added after the import
         assert found == own or found & later and found <= own | later or key in AWAITING_REBUILD, key
         assert found or nodes[ids[key]]["Status"] == "unlinked", key
         kinds.update(kind for kind, _ in found)

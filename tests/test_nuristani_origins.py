@@ -95,6 +95,22 @@ def test_one_word_can_differ_from_the_others_and_from_its_language(entry):
     assert links["f_two"] == []
 
 
+def test_a_section_without_rows_follows_its_entry(entry):
+    """Turner's numbered forms have addresses of their own, ``10-2``, and few of them have another origin than the entry."""
+    forms = [*entry, node("10-2", "Indo-Aryan", "*daśat", "entry", "CDIAL"), node("q", "Indo-ir", "daćat", "entry"),
+             node("10-3", "Indo-Aryan", "*daśaka", "entry", "CDIAL"), node("a", "Ash", "dus"), node("w", "Wg", "das"),
+             node("same", "Kam", "duċ", source="CDIAL")]
+    edges = [edge("n1", "10"), edge("k", "n1"), edge("a", "10-2"), edge("w", "10-3"), edge("same", "10-2")]
+    origins = [says("10", "inherited", "p"), says("10", "borrowed", words="Wg")]
+    links, *_ = run(forms, edges, origins, heads={"n1": "10"})
+    assert links["a"] == [("p", "reflex", "1")] and links["w"] == [("10-3", "borrowed", "1")]
+    assert links["same"] == [("n1", "reflex", "1")]  # Strand's old form for the word stands under the entry
+
+    edges = [edge("a", "10-2"), edge("w", "10-3")]
+    links, *_ = run(forms, edges, [*origins, says("10-2", "inherited", "q")])
+    assert links["a"] == [("q", "reflex", "1")] and links["w"] == [("10-3", "borrowed", "1")]
+
+
 def test_another_record_of_a_word_joins_the_proto_nuristani_form_of_the_first(entry):
     """Kamviri and Katë are dialects of one language, and the sources write its sounds in different ways."""
     forms = [*entry, node("same", "Kam", "dū̃ċ", source="CDIAL"), node("other", "Kam", "dus", source="CDIAL")]

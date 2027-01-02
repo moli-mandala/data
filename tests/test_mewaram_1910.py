@@ -17,7 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import curated_links
+from compiled import as_built, curated_links
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -801,4 +801,4 @@ def test_every_link_survives_the_build(compiled):
             {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)} or sidecar.get(idents[key], set()))
-        assert edges.get(idents[key], set()) == expected, key
+        assert edges.get(idents[key], set()) == as_built(idents[key], expected), key
