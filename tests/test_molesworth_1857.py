@@ -134,7 +134,7 @@ def test_the_notes_give_the_present_numbers():
     assert len(tables) == 11
     for name, number in tables:
         assert int(number.replace(",", "")) == len(read(PKG / name)), name
-    for text in ("**83,349**", "(43,884)", "10,909 words name", "8,209 one,\n2,700 several"):
+    for text in ("**83,349**", "(43,884)", "10,907 words name", "8,209 one,\n2,698 several"):
         assert text in notes, text
 
 
