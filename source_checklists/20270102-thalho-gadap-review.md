@@ -103,7 +103,27 @@ Turbat for Kech.
 
 ## Build and tests
 
-BUILD
+Two complete trial builds of `main` at 75aef947 on 2 January 2027: one without this dictionary and with the five books of
+`20270101-sindhi-books.md` as they were, one with the dictionary, the 344 words added to those books and the source words of their
+loans.
+
+- `cldf/forms.csv` grows from 2,539,831 to 2,541,167 rows, by the 992 rows of this dictionary and the 344 of the five books. No older
+  row is gone, and only rows of the five books change.
+- All 736 links of the dictionary arrive as the kind that its file gives: 374 inherited, 268 borrowed, 69 forms of another word and
+  25 derived.
+- An earlier build had shown 12 inherited Balochi words as loans, among them *pas* ‘goat’ and *pit* ‘father’. They stand under a
+  Proto-Indo-Iranian entry, and `unify_cldf.py` counted that stage among the Indo-Aryan ones. A word of an Iranian language is no
+  loan any more for that reason alone, which `tests/test_cross_family_borrowings.py` tests. No other word of Jambu was affected.
+- Four words of other sources get another meaning link, because `concepts.py` judges an ambiguous meaning by all words: three times
+  *nabz* ‘the pulse’ leaves LENTILS for PULSE, and Marathi *pāḍṇẽ* ‘to make to fall’ gets FALL for CUT DOWN. In the first run Odia
+  *māin* ‘a mine’ also got MY, from the meaning ‘my, mine’ of Jadgali *maĩ*. That word is glossed ‘my’ now, and a second run of the
+  step no longer makes the link.
+- `errors.txt` is empty.
+- The whole test suite on the tables of the second build: 7,471 tests passed, 30 were skipped and 4 failed, none because of this
+  dictionary. Three fail on `main` too and are mended in open pull requests: `test_enriched_kalasha_cldf_graph_is_resolved` in
+  #146, `test_compiled_alternates_keep_the_cell_identity` and `test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings`
+  in #151. The fourth, `test_every_file_outside_git_lfs_is_far_below_the_limit_of_github`, finds the rebuilt `cldf/edges.csv` above
+  its limit of 90 MB, which it is without this dictionary too. #154 keeps that table in pieces.
 
 ## Gates not run
 

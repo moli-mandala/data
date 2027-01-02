@@ -182,7 +182,15 @@ five books, as they then were.
 - `main` at bcbc831d was merged after these builds. That changes no row of the five books, and the 232 tests on sources,
   dialects, bibliography and checklists pass with it.
 
-**2 January.** FIVEBUILD
+**2 January.** Two more complete builds, of `main` at 75aef947, without and with the 344 words that were added to the books on Sibi and
+on Jatki, the source words of the loans and the dictionary of Gadap (`20270102-thalho-gadap-review.md`):
+
+- The 344 rows arrive, and no older row is gone.
+- 606 older rows of the five books change: 533 loans hang on their source word now, 85 rows name more pages, 26 more dialects, and
+  seven have another spelling.
+- One older link leads elsewhere: Lasi *pā̃je* ‘own’ stands under 5983 *tmán* and no longer under 1135 *ātmán*. Seven name other pages.
+- No word of another source gains, loses or changes a link.
+- The results of the whole test suite are in the review of the dictionary of Gadap.
 
 ## Gates not run
 
