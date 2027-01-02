@@ -213,7 +213,7 @@ def test_english_words_are_marked():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 7479
+    assert len(links()) == len(SIDECAR) == 7488
     kinds = Counter()
     for name, link in links().items():
         works = link["Source"].split(";")
@@ -230,9 +230,9 @@ def test_links_have_the_right_kind():
         if works[0].startswith("CDIAL["):
             number = works[0].removeprefix("CDIAL[").removesuffix("]")
             assert link["Etymon_ID"] == number or link["Etymon_ID"].startswith("f_"), link  # a word inside the entry
-    assert kinds == {("reflex", "Munda set"): 1139, ("borrowed", "CDIAL"): 4236, ("borrowed", "Jambu's set"): 56,
-                     ("borrowed", "own"): 114, ("borrowed", "word"): 1934}
-    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 117
+    assert kinds == {("reflex", "Munda set"): 1146, ("borrowed", "CDIAL"): 4226, ("borrowed", "Jambu's set"): 57,
+                     ("borrowed", "own"): 114, ("borrowed", "word"): 1945}
+    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 125
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 
 

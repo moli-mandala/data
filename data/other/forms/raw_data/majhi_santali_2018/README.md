@@ -16,7 +16,7 @@ words have no dialect in Jambu.
 | entries | 18,391 |
 | rows | 19,245 |
 | of these further spellings of the word above them | 836 |
-| words with an origin | 7,479 |
+| words with an origin | 7,488 |
 
 Citation key: `majhi2018santali`.
 
@@ -122,19 +122,19 @@ everyday word.
 
 ## Links
 
-The 7,479 links are Jambu's own and stand in `data/other/forms/etymologies/20270102-majhi-santali.csv`. The note of
+The 7,488 links are Jambu's own and stand in `data/other/forms/etymologies/20270102-majhi-santali.csv`. The note of
 each says what it rests on. Its source names the work that supports it and then the version of Claude that made it,
 `claude-opus-5-6`. Where the book marks an English word, the source is the book alone.
 
 | | words |
 |---|---:|
-| inherited, a Munda set | 1,139 |
-| borrowed, an entry of Turner | 4,236 |
-| borrowed, one of Jambu's own cognate sets | 56 |
+| inherited, a Munda set | 1,146 |
+| borrowed, an entry of Turner | 4,226 |
+| borrowed, one of Jambu's own cognate sets | 57 |
 | borrowed, one of 114 English words recorded for this book | 114 |
-| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,934 |
-| **with an origin** | **7,479** |
-| of these uncertain | 117 |
+| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,945 |
+| **with an origin** | **7,488** |
+| of these uncertain | 125 |
 
 - **Which language gave a word** is mostly open, because Odia, Bengali and the Hindi of Bihar have it alike. The note
   names the word that is nearest.
@@ -163,6 +163,9 @@ Odia has checked them.
 | the spelling rules with Campbell, letter by letter | the table above |
 | all words with the other Santali and Munda sources and with the dictionaries of Odia, Bengali, Hindi and Persian | some 14,000 proposals of an origin were read one by one |
 | links whose meaning shares no word with that of the older word, in two readings (426 and 934), or whose older word has a homonym that fits (60) | some 30 links |
+| links to Turner whose meaning shares no word with any form that he names himself (779), and the 20 that the remarks on origins in volume 5 (R to Y) of Bodding's *Santal Dictionary* speak against | 14 links lead to a better word, such as *tār* 'wire' and *sārā* 'funeral pyre'; one is out; four are uncertain |
+| links to Turner that his neighbouring entries fit as well or better (211) | 18 links lead to the neighbour, such as *rāj* 'rule' to 'kingship' and not to 'king' |
+| everyday words without a link with the Munda sets once more | ten more links, such as *cedāḥ* 'why?' |
 | words of the same spelling and meaning inside the book | 91 pairs disagreed; 41 links were added or changed |
 | loans and inherited words with the same words of the other Munda sources | some 260 loans lead to the same record now, and some 110 inherited words to the Proto-Kherwarian form |
 | links with those that the other volumes of the series got on 2 January 2027 | 931 words alike; 133 differ for a reason; 18 links were taken over |
