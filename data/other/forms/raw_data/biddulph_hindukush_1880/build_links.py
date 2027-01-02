@@ -2,11 +2,11 @@
 """Lead the words of Biddulph's nine vocabularies to their origins.
 
 ``links.tsv`` has one line for each word with an origin outside its own list and is the place to correct one.
-``Word`` is the word's ``ID`` in ``words.tsv``.  ``Kind`` is ``reflex`` of an entry of Turner's or of an old Iranian or
-Nuristani form, ``borrowed`` from a word of another language, ``variant`` for the same word in a newer dictionary of
-the language, ``derived`` for a word formed from the target, or ``component`` for a compound, whose parts stand in
-their order with " + " between them.  ``Target`` is an address in Jambu, or the key of a word of Steingass's Persian
-dictionary, which no release had when the line was written.
+``Word`` is the word's ``ID`` in ``words.tsv``.  ``Kind`` is ``reflex`` of an entry of Turner's, of one of Jambu's own
+sets (``data/cognate-sets/``) or of an old Iranian or Nuristani form, ``borrowed`` from a word of another language,
+``variant`` for the same word in a newer dictionary of the language, ``derived`` for a word formed from the target, or
+``component`` for a compound, whose parts stand in their order with " + " between them.  ``Target`` is an address in
+Jambu, or the key of a word of Steingass's Persian dictionary, which no release had when the line was written.
 
     python3 data/other/forms/raw_data/biddulph_hindukush_1880/build_links.py [--install]
 
@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 sys.path[:0] = [str(HERE), str(ROOT)]
 
+import cognate_sets  # noqa: E402
 from assign_form_ids import fingerprint, mint_id  # noqa: E402
 from etymology_assignments import read_assignments, write_file  # noqa: E402
 from import_source import BOOK, CLAUDE, STEM, key  # noqa: E402
@@ -65,6 +66,12 @@ def records() -> dict[str, tuple[str, str, str]]:
     return found
 
 
+@lru_cache(maxsize=1)
+def own_sets() -> dict[str, tuple[str, str, str]]:
+    """Jambu's own cognate sets by their numbers: language, head, meaning."""
+    return {row["ID"]: (row["Language_ID"], row["Name"], row["Description"]) for row in cognate_sets.entries()}
+
+
 @lru_cache(maxsize=None)
 def words(book: str) -> dict[str, tuple[str, str, str, str, bool]]:
     """The words of a book by their keys: address, language, form, meaning, and whether their own list explains them."""
@@ -88,7 +95,7 @@ def target_of(name: str) -> tuple[str, tuple[str, str, str] | None]:
         return address, tuple(word)
     if found := registry().get(name):
         return name, (found["Language_ID"], found["Original"], found["Gloss"])
-    return name, records().get(name)  # etymology_assignments.py check reports an address that Jambu does not have
+    return name, own_sets().get(name) or records().get(name)  # etymology_assignments.py check reports an address that Jambu does not have
 
 
 def changed(line: dict[str, str]) -> bool:

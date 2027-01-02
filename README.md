@@ -1787,8 +1787,8 @@ explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
 `data/other/forms/raw_data/biddulph_hindukush_1880/` installs the book's nine other vocabularies, 3,944 words of Shina (Gilgit),
 Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,398 have an origin or belong to another word of
-their list: 1,890 lead to Turner's entries, 186 to old Iranian or Nuristani forms and 519 to the Persian, Arabic, Pashto or
-other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
+their list: 1,885 lead to Turner's entries, 5 to Jambu's own sets, 186 to old Iranian or Nuristani forms and 519 to the
+Persian, Arabic, Pashto or other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
 *kh*, *gh* and *lh* stand for in each language.
 
 ## Hayward's words of Hunza–Nager, Yasin, Gilgit, Chitral, Wakhan and Shughnan (1871)

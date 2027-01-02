@@ -64,7 +64,7 @@ for *ɬ* (*shê* ‘three’).
 
 ## Origins
 
-| | Turner | old Iranian or Nuristani form | loan | same word in a newer dictionary | formed from a word elsewhere | another word of the list | none |
+| | Turner or a set of Jambu's own | old Iranian or Nuristani form | loan | same word in a newer dictionary | formed from a word elsewhere | another word of the list | none |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Shina | 380 | | 37 | 123 | 17 | 55 | 86 |
 | Chilisso | 166 | | 22 | 6 | 4 | 13 | 34 |
@@ -85,6 +85,8 @@ Claude chose among them and read each link once more beside its entry.
 - A word leads to Turner's entry where a neighbouring or newer form of it stands there or the sound laws of the
   language lead to it. A word that a newer dictionary of the language has without an origin leads to that word
   (`variant`).
+- Four words for ‘short’ and ‘low’ and Khowar *loliko* ‘to see’ lead to sets of Jambu's own (j477, j478), which take
+  these words of the north-west out of Turner's entries 3895 and 10922.
 - **Kati** words lead to the same entries of Turner's as the Katë words that Strand collected, or where Turner has none to
   an old form of Nuristani alone. Whether a Nuristani word below an Indo-Aryan entry is inherited or borrowed is
   decided for all sources together (`nuristani_origins.py`).
