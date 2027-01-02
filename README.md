@@ -278,6 +278,9 @@ with undetermined direction. Exact Berger page locators and etymology snippets a
 CDIAL cross-reference chains cite both the article that prints the Burushaski item and the terminal
 comparison endpoint. Backstrom contributes lexical attestations, but its legacy Jambu targets are
 explicitly marked as editorial links rather than claims made by the wordlist source.
+Where Turner or that survey has a word of Berger's in another spelling or under another number (Turner's *gūr*
+and Berger's *gur* 'wheat'), `data/burushaski-same-words.csv` names the two, and the quoted word joins the entry of
+Berger's word and brings its comparison along. Words of the survey that are plain loans from Urdu lead to the Urdu word.
 
 The earlier compiled migration snapshot accounts for 654 direct Burushaski claim attestations in 418 PBr grouping
 sets and 426 source-attributed comparisons: 431 attestations from the cleaned Berger OCR ingest, 39 from the
@@ -287,9 +290,10 @@ sample is `data/burushaski-indo-aryan-comparisons-sample.csv`.
 These are historical build counts, from before the new reading of Berger's dictionary.
 
 Berger's Burushaski--German dictionary (1998, printed pp. 9--486) was read again in December 2026.
-The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 7,524
-headwords and expressions, 1,824 second forms, 1,957 Yasin forms and 163 irregular plurals, with
-English meanings, dialect labels, plurals and Berger's remarks on origin. To correct a word, change
+The reading is one table, `data/other/forms/raw_data/berger_reading_2026/reading.csv`: 10,359
+headwords and expressions, 2,136 second forms, 1,957 Yasin forms and 163 irregular plurals, with
+English meanings, dialect labels, plurals and Berger's remarks on origin. 2,835 fixed expressions, such as
+*bar ét-* 'to speak', were added in January 2027. To correct a word, change
 it there and run `import_source.py --install` in the same folder. That also writes the redirects of
 2,810 former entries and the 1,198 sets of `data/burushaski_cognates.csv` in which a Hunza or Nager
 word stands beside its Yasin form. The rows of August and September 2026, which were made by program
@@ -297,8 +301,8 @@ and had German words, halves of divided words and machine translations among the
 `data/other/forms/raw_data/berger_2026/`; `berger_cleanup.py` no longer installs them.
 
 The words of the other Burushaski sources (Yoshioka, Backstrom's survey, Zoller, Liljegren's Hindu Kush
-lists, the Linguistic Survey, Biddulph, Zarubin, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they are, or are formed from,
-and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
+lists, the Linguistic Survey, Hayward, Biddulph, Zarubin, Lorimer, Sunny, Munshi and Bashir) lead to the word of Berger's that they
+are, or are formed from, and compounds and loanwords to their parts and foreign sources. Where Berger lacks a word, they lead to another source that has it,
 mostly Lorimer's Yasin vocabulary. Three reviewed tables hold this, `words.tsv`, `second-look.tsv` and `loans.tsv` in
 `data/other/forms/raw_data/burushaski_links_2026/`; its README says how they were made, and `build_links.py --install` there
 writes the links.
@@ -1784,20 +1788,29 @@ of animals (Sinhala, dialect `Kaele-basa`). 328 lead to a Sinhala word or to a V
 
 `data/other/forms/raw_data/biddulph_nager_1880/import_source.py` installs 748 words from the Burushaski appendix of John
 Biddulph's *Tribes of the Hindoo Koosh*, one of the oldest lists of the language. 661 lead to a word of Berger's, 58 to
-another word of the list and 15 to Shina or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
+another word of the list and 23 to Shina, Urdu or Persian. The [package notes](data/other/forms/raw_data/biddulph_nager_1880/README.md)
 explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
 `data/other/forms/raw_data/biddulph_hindukush_1880/` installs the book's nine other vocabularies, 3,944 words of Shina (Gilgit),
-Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,350 have an origin or belong to another word of
-their list: 1,874 lead to Turner's entries, 186 to old Iranian or Nuristani forms and 512 to the Persian, Arabic, Pashto or
-other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
+Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,437 have an origin or belong to another word of
+their list: 1,893 lead to Turner's entries, 5 to Jambu's own sets, 189 to old Iranian or Nuristani forms and 533 to the
+Persian, Arabic, Pashto or other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
 *kh*, *gh* and *lh* stand for in each language.
+
+## Hayward's words of Hunza–Nager, Yasin, Gilgit, Chitral, Wakhan and Shughnan (1871)
+
+`data/other/forms/raw_data/hayward_1871/import_source.py` installs the word table in George W. Hayward's letters from Gilgit
+and Yasin: 611 words of Burushaski in two columns, 337 of Shina, 274 of Khowar, and 89 each of Wakhi and Shughni. 1,320 of
+the 1,400 have an origin or belong to another word: 541 of the Burushaski ones lead to words of Berger's and other newer
+dictionaries, 345 words to Turner's entries, 63 to old Iranian forms and 170 to the Persian, Shina or other word that they
+were borrowed from. The [package notes](data/other/forms/raw_data/hayward_1871/README.md) explain the spelling and say why
+the two Burushaski columns do not tell the dialects apart.
 
 ## Lorimer's Burushaski of Yasin (1962)
 
 `data/other/forms/raw_data/lorimer_yasin_1962/import_source.py` installs D. L. R. Lorimer's *Werchikwar–English Vocabulary*,
 the largest source for the dialect of Yasin: 3,224 words and 441 further forms, typed from the page images and read a second
-time against the book's English index. 1,898 are the same word as one of Berger's, 273 are formed from one, and 578 lead to a
+time against the book's English index. 1,923 are the same word as one of Berger's, 249 are formed from one, and 599 lead to a
 Khowar, Persian or other foreign word. The [package notes](data/other/forms/raw_data/lorimer_yasin_1962/README.md) explain the
 letters, the speakers and what “Cp. Kho.” means for a loan.
 
@@ -1812,7 +1825,7 @@ translated from Russian. 559 lead to a word of Berger's or Lorimer's and 24 to a
 
 `data/other/forms/raw_data/munshi_srinagar_2019/import_source.py` installs 869 words of the Burushaski that some 300
 people speak in Srinagar, from the examples, tables and texts of Sadaf Munshi's grammar (2019) and the loanwords in the
-dissertation of 2006. 592 lead to a word of Berger's, 4 to one of Lorimer's, 111 to another word of the list, and 44 are loans from English, Kashmiri
+dissertation of 2006. 593 lead to a word of Berger's, 4 to one of Lorimer's, 111 to another word of the list, and 125 are loans from Urdu, English, Kashmiri
 and Shina. Both works reserve all rights, so only facts about the words are in, without sentences; the
 [package notes](data/other/forms/raw_data/munshi_srinagar_2019/README.md) say what is left out.
 
@@ -1820,7 +1833,7 @@ and Shina. Both works reserve all rights, so only facts about the words are in, 
 
 `data/other/forms/raw_data/sunny_yasin_2023/import_source.py` installs the published part of Quwat K. Sunny's
 lexicon, the letter B: 683 words of Yasin, typed from the page images. 221 lead to a word of Berger's, 25 to one of
-Lorimer's, 258 to another word of the book, and 65 are loans, mostly from Khowar. The book reserves all rights, so only facts about the
+Lorimer's, 258 to another word of the book, and 80 are loans, mostly from Khowar. The book reserves all rights, so only facts about the
 words are in, without examples; the
 [package notes](data/other/forms/raw_data/sunny_yasin_2023/README.md) say how it was read.
 
@@ -2366,7 +2379,7 @@ are words that Arabic or Turkish took from Persian. The parts of compounds were 
 reading (`Link_Source` `claude-opus-5-6`); about one compound in 75 may lead to a wrong word that is spelled alike.
 
 The Persian and Arabic loans of the other dictionaries lead to these words: 31,047 in 26 dictionaries and word lists, from
-Platts's Urdu to the lists from Sindh, and also 2,324 Persian and Arabic words that older sources had brought along as
+Platts's Urdu to the lists from Sindh, and also 2,297 Persian and Arabic words that older sources had brought along as
 origins. Each link is a line of `data/other/forms/raw_data/persian_arabic_loans_2027/links.tsv` and says who stands behind
 it. The [README](data/other/forms/raw_data/persian_arabic_loans_2027/README.md) there has the rules, and what is still open.
 
@@ -2843,7 +2856,8 @@ of a neighbouring entry and lead to the right one now (`data/other/form_aliases/
 The corrected Yoshioka source has 4,886 rows from 3,233 entries/senses. Native
 Gentium font decoding replaces OCR repair, restores indented entries, and preserves
 grammatical labels, noun classes, full plural forms and suffix paradigms. Exact
-cross-references become variant links. Follow-up image review resolves 56 of 62
+cross-references become variant links. 2,487 rows lead to words of Berger's and 319 to the Urdu, English,
+Persian or other word that they were borrowed from; 148, mostly names, have no origin. Follow-up image review resolves 56 of 62
 forms in the 57 previously unresolved index entries; six ambiguous forms
 retain their candidate senses without an accepted edge. Historical
 entry keys and aliases preserve existing identities. Source-local validation passes;

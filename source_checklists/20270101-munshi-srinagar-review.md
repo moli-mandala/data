@@ -10,7 +10,7 @@
 | Licence | all rights reserved by Brill and by the author; only facts about the words are taken, with meanings in our own wording and without sentences or texts |
 | Citation keys | `munshi2019burushaski` (794 rows), `munshi2006burushaski` (75) |
 | Installed | `20270101-munshi-srinagar.csv` (869 rows), `append_order` 211 |
-| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 592 words of Berger's, 4 of Lorimer's, 44 loans |
+| Origins | `raw_data/burushaski_links_2026/`, with the other Burushaski sources: 593 words of Berger's, 4 of Lorimer's, 125 loans |
 | Profile | `conversion/munshi-srinagar.txt`, new |
 | Tests | `tests/test_munshi_srinagar_2019.py` |
 
@@ -24,8 +24,8 @@
   one in the column `Printed`.
 - **Contradictions in the book.** Four words have two meanings that exclude each other, such as *doɹ̣* ‘right’ and, on p. 30,
   ‘left’. The meaning that most places have stands, and a note names the other.
-- **Loans.** A loan that Berger has too leads to Berger's word and through it to the foreign one. The 44 others lead to it
-  directly; 3 of them, from Shina, are `uncertain`, each with its reason. 83 from Urdu wait for Platts's dictionary.
+- **Loans.** A loan that Berger has too leads to Berger's word and through it to the foreign one. The 125 others lead to it
+  directly, 81 of them to the Urdu word in Platts's dictionary; 3 from Shina and 3 from Urdu are `uncertain`, each with its reason.
 
 ## Languages and dialects
 

@@ -1277,6 +1277,18 @@ CORE_REVIEW_FILES["20270101-biddulph-hindukush"] = {
     "profiles": ["conversion/biddulph-khowar.txt", "conversion/biddulph-torwali.txt", "conversion/biddulph-shina.txt"],
     "addenda": ["Dictionary or glossary"],
 }
+CORE_REVIEW_FILES["20270102-hayward-dardistan"] = {
+    "importers": ["data/other/forms/raw_data/hayward_1871/import_source.py",
+                  "data/other/forms/raw_data/hayward_1871/build_links.py",
+                  "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],
+    "audits": [f"data/other/forms/raw_data/hayward_1871/hayward-dardistan-{name}"
+               for name in ("audit.jsonl", "manifest.json", "sample.json")]
+              + ["source_checklists/20270102-hayward-dardistan-review.md"],
+    "tests": ["tests/test_hayward_1871.py", "tests/test_burushaski_links_2026.py", "tests/test_sound_profiles.py",
+              "tests/test_dialects.py"],
+    "profiles": ["conversion/hayward-burushaski.txt", "conversion/hayward-shina.txt", "conversion/hayward-khowar.txt"],
+    "addenda": ["Dictionary or glossary"],
+}
 CORE_REVIEW_FILES["20270101-lorimer-yasin"] = {
     "importers": ["data/other/forms/raw_data/lorimer_yasin_1962/import_source.py",
                   "data/other/forms/raw_data/burushaski_links_2026/build_links.py"],

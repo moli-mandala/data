@@ -81,6 +81,11 @@ WORDS = {
     "pác̣i": "side",
     "buc̣": "plane tree",
     "śiriḍáko": "main post of the house",
+    # corrected in January 2027
+    "ṣũṹ ét-": "to blow (with bellows)",
+    "karénṭ": "current",
+    "baríṣ": "threshing",
+    "bismán -\u0307t-": "to circumcise",
 }
 
 
@@ -91,6 +96,22 @@ def test_words_that_had_lost_their_marks():
     for form, meaning in WORDS.items():
         assert any(meaning in gloss for gloss in meanings[form]), form
     assert not {"rag", "ras", "biéeço", "śiridáko"} & meanings.keys()
+
+
+def test_fixed_expressions_stand_beside_the_headword_of_their_article():
+    added = [line for line in READING if re.search(r":y\d+:phrase(?::\d+)?$", line["key"])]
+    assert len(added) >= 2835
+    meanings = {line["form"]: line["gloss"] for line in added}
+    for form, meaning in {"bar ét-": "to speak", "haṅ man-\u0301": "to fall silent", "yaṭ gálći": "the next time",
+                          "turma-hín": "eleven", "traṅ -\u0307t-": "to divide, to share out, to allot"}.items():
+        assert meanings[form] == meaning
+    # An expression is made from the word that the article is about. Eight have one that is no entry by itself.
+    assert len([line for line in added if not line["base"]]) <= 8
+    for line in added:
+        assert line["kind"] == "entry" and line["form"] != BY_KEY.get(line["base"], {}).get("form"), line["key"]
+        assert not line["turner"] and not line["loan"], line["key"]
+    sample = importer.read(PACKAGE / "sample-expressions.csv")
+    assert len(sample) == 40 and {row["Entry_Key"] for row in sample} <= {line["key"] for line in added}
 
 
 def consonants(form):
@@ -118,7 +139,8 @@ def test_the_consonants_agree_with_the_words_that_yoshioka_cites_from_berger():
     # Words of the same letters with other marks are mostly real differences: another dialect, another word.
     other_marks = {form for form in cited - ours if bare(form) in set(map(bare, ours))}
     assert len(same) >= 1780, len(same)
-    assert len(other_marks) <= 350, len(other_marks)
+    # The expressions added in January 2027 brought three more such pairs (-úmuśo ót- and @-úmušo ót- are not among them).
+    assert len(other_marks) <= 353, len(other_marks)
 
 
 def test_sets_join_a_hunza_or_nager_word_with_its_yasin_form():

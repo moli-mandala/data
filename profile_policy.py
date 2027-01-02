@@ -554,6 +554,11 @@ for _name in ("gazetteers-indo-aryan", "gazetteers-pashto"):
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
 
+# The accents in Hayward's table of 1871 mark long vowels, and now and then a stress: of the 68 accents in its Persian
+# and Arabic loans 59 stand on a long vowel (kitáb 'book', bahána 'pretence').
+for _name in ("hayward-burushaski", "hayward-shina", "hayward-khowar"):
+    OVERRIDES[_name] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
+
 # Dames and Collett write Balochi e and o without a mark because both are always long: short ones do not exist.
 OVERRIDES["dames-baluchi"] = OVERRIDES["collett-baluchi"] = {"e": "ē", "o": "ō"}
 

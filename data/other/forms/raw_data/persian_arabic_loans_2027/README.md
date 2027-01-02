@@ -1,8 +1,8 @@
 # Where the Persian and Arabic loanwords come from
 
 `links.tsv` leads 31,047 loanwords of 26 dictionaries and word lists to the Persian word that was borrowed, nearly
-always one of Steingass's *Comprehensive Persian–English Dictionary* (1892). It also joins 2,324 Persian and
-Arabic words that 13 older sources had brought along as origins with the same words of Steingass's, and leads 730 of his
+always one of Steingass's *Comprehensive Persian–English Dictionary* (1892). It also joins 2,297 Persian and
+Arabic words that 13 older sources had brought along as origins with the same words of Steingass's, and leads 728 of his
 Arabic words to the Arabic words of those sources.
 
     python3 data/other/forms/raw_data/persian_arabic_loans_2027/build_links.py --install
@@ -56,9 +56,9 @@ that word now leads to Steingass's.
 
 | Source | Words | Meaning |
 |---|---:|---|
-| `own`, or Steingass's page alone | 27,243 | the dictionary names the Persian or Arabic word itself |
+| `own`, or Steingass's page alone | 27,242 | the dictionary names the Persian or Arabic word itself |
 | `own;claude-opus-5-6` | 3,388 | the dictionary only calls the word Persian or Arabic, or names the foreign word in a garbled or different form. Claude Opus 5.6 worked out which word is meant |
-| another work with its page, then `claude-opus-5-6` | 3,468 | the source says at most “Persian”. Claude worked out the word, and the cited page has it |
+| another work with its page, then `claude-opus-5-6` | 3,440 | the source says at most “Persian”. Claude worked out the word, and the cited page has it |
 | `claude-opus-5-6` | 2 | worked out from the words alone |
 
 ## How it was made
