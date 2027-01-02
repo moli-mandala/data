@@ -130,7 +130,7 @@ def test_a_loan_names_its_source_word(tables, words):
 
 def test_the_sidecar_has_every_link_to_a_word_of_another_source(tables):
     with kholosi.LINKS.open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream))
+        rows = compiled.without_persian_arabic_loans(csv.DictReader(stream))
     wanted = sorted(link for w in tables["words"] for link in kholosi.split(w["Linked_To"]))
     assert sorted(f"{row['Etymon_ID']}:{row['Kind']}:{row['Status']}" for row in rows) == wanted
     assert len({row["Form_ID"] for row in rows}) == len(rows)

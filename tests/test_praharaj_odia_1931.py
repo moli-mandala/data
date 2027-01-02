@@ -20,7 +20,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, by_word, identifiers, turner_lists_it, with_later_links
+from compiled import as_built, by_word, identifiers, turner_lists_it, with_later_links, without_persian_arabic_loans
 from dialects import load_dialect_aliases, normalize_dialect
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -51,7 +51,7 @@ FIELDS = ["Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", 
 LINKS = ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys")
 ROWS = read(ROOT / f"data/other/forms/{STEM}.csv", FIELDS)
 BY_KEY = {row["Entry_Key"].removeprefix(f"{KEY}:"): row for row in ROWS}
-SIDECAR = read(ROOT / f"data/other/forms/etymologies/{STEM}.csv")
+SIDECAR = without_persian_arabic_loans(read(ROOT / f"data/other/forms/etymologies/{STEM}.csv"))
 with gzip.open(PKG / "audit.jsonl.gz", "rt", encoding="utf-8") as _handle:
     AUDIT = {found["entry"]: found for found in map(json.loads, _handle)}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))

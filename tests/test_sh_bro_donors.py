@@ -1,7 +1,7 @@
 import csv,importlib.util,json,unicodedata
 from pathlib import Path
 
-from compiled import form_ids
+from compiled import form_ids, own_set_links
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/'data/other/params/raw_data'
@@ -39,6 +39,7 @@ def test_compiled_donor_heads():
   if q['Status']=='word-of-the-dictionary':ident=form_ids()[key]
   assert ident in forms,key
   f=forms[ident];assert f['Language_ID']==q['Language_ID']
-  assert (f['Status']=='entry')==(q['Status']!='word-of-the-dictionary')
+  # A Persian or Arabic word that leads to Steingass's dictionary is no entry itself.
+  assert (f['Status']=='entry')==(q['Status']!='word-of-the-dictionary' and not own_set_links(ident))
   if q['Status']=='install':assert f['Form']==q['Form'] and f['Gloss']==q['Gloss']
   for citation in f['Source'].split(';'):assert citation.split('[',1)[0] in refs
