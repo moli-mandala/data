@@ -73,7 +73,7 @@ No new language or dialect.
   concept or none. For the better: Persian *ālūdan* 'to stain' is no longer SPOT, and Hindi *śukoh* 'dignity, train' no
   longer TRAIN. For the worse: Brahui *rāstīko* 'right' is CORRECT now, and two Parji words for 'bark' are BARKING.
 - **Size.** The tables grow by 3.8% in rows. The large files in Git LFS grow by 11.7 MB for each rebuild, from 331 to
-  342 MB, and the largest plain table, `cldf/edges.csv`, from 77.9 to 80.3 MB.
+  342 MB, and the largest plain table, `cldf/edges.csv`, from 77.9 to about 81 MB.
 - **Tests.** `tests/test_steingass_1892.py` has 24 tests, which pass before and after a rebuild. On the trial build the
   repository's whole suite passes: 7,180 passed, 30 skipped.
 - `source_meta.py` and `profile_policy.py check` report no error. The importer, run a second time, writes the same
