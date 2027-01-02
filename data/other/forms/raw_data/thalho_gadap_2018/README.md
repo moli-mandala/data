@@ -48,9 +48,9 @@ The profile is `sindhi-books`, shared by the earlier five books. It writes ᶑ f
 The book gives no origins, except that it calls 21 words of Sindhi, Jadgali and Lasi Balochi. The others were assigned here and are in two tables:
 
 - `links.csv` names entries of Jambu: Turner's *Comparative Dictionary* for an inherited word of Sindhi, Jadgali or Lasi, a Proto-Iranian or Proto-Indo-Iranian entry for one of Balochi, and the lender of a loan.
-- `loans.csv` has the loans whose source word is a row of some source, such as the Balochi words of this book and the Persian and Arabic ones that other dictionaries name.
+- `loans.csv` has the loans whose source word is a row of some source, such as the Balochi words of this book and the Persian and Arabic ones of Steingass and of other dictionaries.
 
-237 words have no origin yet, 67 of them Balochi. Jambu has no source word for 81 of the 287 loans.
+236 words have no origin yet, 66 of them Balochi. Jambu has no source word for 20 of the 288 loans.
 
 ```sh
 make ingest SOURCE=20270102-thalho-gadap

@@ -24,10 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / "data/other/forms"
 PACKAGE = FORMS / "raw_data/thalho_gadap_2018"
 STEM, SOURCE, CLAUDE = "20270102-thalho-gadap", "thalho2018", "claude-opus-5-6"
-# The sources whose words are named as the lenders of some loans.
-LENDING = {"callewaert2009": "20261231-callewaert-bhakti", "sen1971bengali": "20261231-sen-bengali",
-           "cheung2007ediv": "20261025-cheung-ediv", "keed2018": "20260912-keed",
-           "grierson-lsi1928": "20260813-grierson-lsi", "kholosi": "20220913-kholosi", SOURCE: STEM}
+# The sources whose words are named as the lenders of some loans, and their files.
+LENDING = {"callewaert2009": ["20261231-callewaert-bhakti"], "sen1971bengali": ["20261231-sen-bengali"],
+           "cheung2007ediv": ["20261025-cheung-ediv"], "keed2018": ["20260912-keed"],
+           "grierson-lsi1928": ["20260813-grierson-lsi"], "kholosi": ["20220913-kholosi"],
+           "steingass1892": ["20270101-steingass-persian"], "mewaram1910": ["20261231-mewaram-sindhi"],
+           "platts1884": ["20261231-platts-urdu", "20261231-platts-urdu-persoarabic"], SOURCE: [STEM]}
 
 
 @cache
@@ -75,7 +77,7 @@ def test_importer_rebuilds_the_installed_files(monkeypatch):
 
     monkeypatch.setattr(sys, "argv", ["import_source.py"])
     assert importer.main(finish=compare) == list(rows().values())
-    assert built == [(STEM, 1009, 992, 374, 160)]
+    assert built == [(STEM, 1009, 992, 374, 101)]
 
 
 def test_rows_use_registered_languages_dialects_tags_and_references():
@@ -153,7 +155,7 @@ def test_no_page_of_the_dictionary_is_passed_over():
 def test_origins_are_entries_words_of_a_source_or_lenders():
     links = {link["Entry_Key"]: link for link in table(PACKAGE / "links.csv")}
     loans = {loan["Entry_Key"]: loan for loan in table(PACKAGE / "loans.csv")}
-    assert len(links) == 374 + 160 and len(loans) == 127 and not links.keys() & loans.keys()
+    assert len(links) == 374 + 101 and len(loans) == 187 and not links.keys() & loans.keys()
     turner = first_column(ROOT / "data/cdial/params.csv")
     others = set().union(*(first_column(path) for path in (ROOT / "data/other/params").glob("*.csv")))
     lenders, kinds = Counter(), Counter()
@@ -178,7 +180,7 @@ def test_origins_are_entries_words_of_a_source_or_lenders():
             number = re.fullmatch(r"(\d+[a-z]?)(-\d+[a-z]?)?", entry)
             assert number[1] in turner if number else entry in others, key
             kinds[row[0], "loan" if lender else "Turner" if number else "Iranian"] += 1
-    assert lenders == {"Persian": 132, "Arabic": 56, "Urdu": 27, "Sindhi": 26, "English": 23, "Balochi": 22, "Portuguese": 1}
+    assert lenders == {"Persian": 132, "Arabic": 56, "Urdu": 28, "Sindhi": 26, "English": 23, "Balochi": 22, "Portuguese": 1}
     # A word of Sindhi, Jadgali or Lasi is inherited from an entry of Turner, one of Balochi from an Iranian one.
     assert {kind: count for kind, count in kinds.items() if kind[1] != "loan"} == {
         ("S", "Turner"): 199, ("Zadj", "Turner"): 115, ("lasi", "Turner"): 13, ("Bal", "Iranian"): 47}
@@ -188,8 +190,11 @@ def test_origins_are_entries_words_of_a_source_or_lenders():
 def test_the_source_words_of_loans_are_rows(prefix):
     """The build drops the link to a word that it does not find, without an error."""
     wanted = {loan["Source_Word"] for loan in table(PACKAGE / "loans.csv") if loan["Source_Word"].split(":")[0] == prefix}
-    with (FORMS / f"{LENDING[prefix]}.csv").open(encoding="utf-8", newline="") as stream:
-        assert wanted and wanted <= {row[10] for row in csv.reader(stream) if len(row) > 10}
+    found = set()
+    for stem in LENDING[prefix]:
+        with (FORMS / f"{stem}.csv").open(encoding="utf-8", newline="") as stream:
+            found |= wanted & {row[10] for row in csv.reader(stream) if len(row) > 10}
+    assert wanted and found == wanted
 
 
 def test_all_lending_sources_are_checked():

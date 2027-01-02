@@ -1862,8 +1862,10 @@ rows are Jadgali (Zadjali in Jambu), 395 Sindhi, 341 Balochi and 28 Lasi.
 Like the five books below it was typed from page images, read twice, and holds words and meanings only. The headwords of every
 page were counted in its image as well, which showed 15 pages that both readings had passed over.
 
-ORIGINS
-See the [package notes](data/other/forms/raw_data/thalho_gadap_2018/README.md) and the
+The book names an origin only for 21 words, which it calls Balochi. 374 words are inherited, 288 are loans, mostly from Persian
+and Arabic, and 236 have no origin yet. `links.csv` names the entry of Jambu that a word goes back to, and `loans.csv` the word
+of another source, such as Steingass's Persian dictionary, that it was borrowed from. A correction belongs there, not in a
+sidecar. See the [package notes](data/other/forms/raw_data/thalho_gadap_2018/README.md) and the
 [review](source_checklists/20270102-thalho-gadap-review.md).
 
 ### Five books in Sindhi on the speech of Sindh and Balochistan (1 January 2027)
