@@ -528,6 +528,10 @@ OVERRIDES["biddulph-nager"] = {"u": "a"}
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
 OVERRIDES["lorimer-yasin"] = {"ɛ": "e", "ɛ̃": "ẽ", "æ": "a"}
 
+# Steingass's e and o are the long "unknown" vowels of older Persian (sher 'lion', roz 'day'), and á stands
+# for the long a that Arabic writes with ى (daʻwá); none of them is a stress.
+OVERRIDES["steingass-persian"] = {"e": "ē", "o": "ō", "á": "ā"}
+
 # In Burrows's Ho vocabulary á is the vowel of "father" and a that of "rural"; "this is the only
 # vowel that need be inflected" (1915: 6).
 OVERRIDES["burrows-ho"] = {"á": "ā"}

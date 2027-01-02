@@ -1385,6 +1385,20 @@ for _stem in ("20261231-platts-urdu", "20261231-platts-urdu-persoarabic"):
                     "Etymological/comparative source"],
     }
 
+CORE_REVIEW_FILES["20270101-steingass-persian"] = {
+    "importers": [f"data/other/forms/raw_data/steingass_persian_1892/{name}.py" for name in (
+        "import_source", "extract", "script", "parse", "entries", "describe", "relate", "compounds", "profiles",
+        "rows", "outputs")],
+    "audits": [f"data/other/forms/raw_data/steingass_persian_1892/{name}" for name in (
+        "audit.jsonl.gz", "manifest.json", "articles.jsonl.xz", "pages.csv", "headword_corrections.csv",
+        "corrections.csv", "unprinted.csv", "splits.csv", "glosses.csv", "relations.csv", "members.csv",
+        "sample.csv", "sample-review.csv")],
+    "tests": ["tests/test_steingass_1892.py"],
+    "profiles": ["conversion/steingass-persian.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF",
+                "Etymological/comparative source"],
+}
+
 CORE_REVIEW_FILES["20261231-biswas-bengali"] = {
     "importers": [f"data/other/forms/raw_data/biswas_bengali_2000/{name}.py" for name in (
         "import_source", "extract", "repair", "parse", "labels", "meaning", "letters", "romanise", "book",
