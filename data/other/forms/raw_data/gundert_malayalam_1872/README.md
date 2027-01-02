@@ -32,7 +32,7 @@ Missionshaus, 1872; xviii + 1116 pp.). Citation key `gundert1872`.
 | `print.csv` | by hand, from the scan: the printed page of a paragraph where DSAL's differs, and its rank in print (`step` 0 main word, 1 sub-word, 2 word under a sub-word) |
 | `runs.csv`, `beside.csv`, `kinds.csv` | by hand: 6,555 lines with words that a paragraph explains on the way, 1,787 words printed beside another word, and 173 kinds of plants and animals |
 | `editorial.csv` | by hand: 10,338 decisions on single words (see below) |
-| `origins.csv` | by hand: 1,228 remarks on origin that the rules did not read correctly |
+| `origins.csv` | by hand: 1,235 remarks on origin that the rules did not read correctly |
 | `links.csv` | 15,592 origins of 14,042 words in DEDR, DBIA, Turner, Jambu's own cognate sets or this dictionary, each with what was compared |
 | `donors.csv` | by hand: 737 loans whose source Turner lacks, such as Persian and Portuguese words, with the place in Jambu that has it |
 | `names.csv`, `capitals.txt`, `foreign.txt` | one spelling for each name in the meanings, words that keep their capital, and words of European and Semitic languages |
