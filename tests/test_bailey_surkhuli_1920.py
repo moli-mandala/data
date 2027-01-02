@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display, keeps_reviewed_rules
 
 
 DATA = Path(__file__).resolve().parents[1]
@@ -89,7 +90,7 @@ def test_profile_policy_language_and_bibliography():
         assert row[1] == row[4] == row[5] == row[8] == row[9] == row[12] == row[13] == ""
         assert row[2] and "�" not in row[2]
         original = unicodedata.normalize("NFC", row[2])
-        assert unicodedata.normalize("NFC", tokenizer(original, column="IPA").replace(" ", "").replace("#", " ")) == original.replace("w", "v").replace("ṅ", "ŋ").replace(".", "")
+        assert unicodedata.normalize("NFC", tokenizer(original, column="IPA").replace(" ", "").replace("#", " ")) == bailey_display(original.replace("w", "v").replace("ṅ", "ŋ").replace(".", ""))
         assert set(row[14].split()) <= set(GRAMMATICAL_TAGS) | set(GENDER_TAGS) | {"uncertain"}
     assert source_meta.SourceMeta().transcription("bailey1920surkhuli", CSV, "surkh")[0] == "bailey-surkhuli-1920"
     rule = source_meta.SourceMeta().transcription_rule("bailey1920surkhuli", CSV, "surkh")
@@ -117,7 +118,7 @@ def test_cldf_parse_preserves_originals():
     for row in rows:
         r = raw[row.entry_key]
         assert (row.old_form,row.notes,row.source,row.tags) == (r[2],r[6],r[7],r[14])
-        assert row.form == r[2].replace("w","v").replace("ṅ","ŋ").replace(".","")
+        assert row.form == bailey_display(r[2].replace("w","v").replace("ṅ","ŋ").replace(".",""))
     old_errors = io.StringIO()
     old, _ = make_cldf.parse_file(str(PACKAGE / "legacy-before-whole-recovery.csv"), old_errors, name="20260925-bailey-surkhuli")
     assert not old_errors.getvalue() and len(old) == 267
@@ -130,7 +131,7 @@ def test_return_punctuation_preserved_as_evidence_not_display():
     row = rows["bailey1920surkhuli:p157:item:2"]
     assert row[2] == "ōru. ăs̲h̲ṇo" and row[14] == "uncertain"
     display = Tokenizer(str(PROFILE))(row[2], column="IPA").replace(" ", "").replace("#", " ")
-    assert display == "ōru ăs̲h̲ṇo"
+    assert display == "ōru ăśṇo"
     assert "word separation" in row[6]
 
 
@@ -152,6 +153,7 @@ def test_independent_audit_and_narrow_normalization_addendum():
     for path, expected in addendum["sha256"].items():
         assert hashlib.sha256(historical.get(path, DATA / path).read_bytes()).hexdigest() == expected
     approval = json.loads((PACKAGE / "root-morphology-continuity-approval-20260926.json").read_text())
-    for filename, canonical in [("whole-proposed.csv",CSV),("whole-proposed-audit.jsonl",PACKAGE/"audit.jsonl"),("whole-proposed-profile.txt",PROFILE)]:
+    for filename, canonical in [("whole-proposed.csv",CSV),("whole-proposed-audit.jsonl",PACKAGE/"audit.jsonl"),("whole-proposed-profile.txt",PACKAGE/"whole-proposed-profile.txt")]:
         assert hashlib.sha256(canonical.read_bytes()).hexdigest() == approval["sha256"][filename]
         assert canonical.read_bytes() == (PACKAGE / filename).read_bytes()
+    assert keeps_reviewed_rules(PROFILE, PACKAGE / "whole-proposed-profile.txt")

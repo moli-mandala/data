@@ -61,6 +61,7 @@ def test_actual_canonical_parser_metadata_identity_and_repeat_noop(monkeypatch):
     spec.loader.exec_module(module)
     installer = sys.modules[module.install_main.__module__]
     originals.accept_nair_2013(monkeypatch, installer, installer.APPROVAL)
+    originals.nair_as_reviewed(monkeypatch, 'mannan', (module, 'sha'))
     report = module.main()
     assert_registered(DATA / module.TARGETS['csv'])
     assert report['parser_monkeypatch'] is False

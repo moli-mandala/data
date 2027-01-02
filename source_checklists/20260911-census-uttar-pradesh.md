@@ -3,9 +3,9 @@
 - Installed input: `data/other/forms/20260911-census-uttar-pradesh.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables
-- Installed rows: 5931
+- Installed rows: 5905
 - Compiled rows carrying this unit's citation keys: 5931
-- Input rows with checked grammatical evidence: 5931
+- Input rows with checked grammatical evidence: 5905
 - Compiled rows with canonical grammatical tags: 5931
 - Source keys: census2023uttarpradesh
 
@@ -13,12 +13,12 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: census2023uttarpradesh; 5931 installed records
+- [x] 1. Establish the source and scope — source keys: census2023uttarpradesh; 5905 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/census_nepal.py
-- [x] 3. Plan the installed files and identifiers — 5931 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 5905 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 4 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'15': 5931}; blank forms 0
-- [x] 6. Parse structured linguistic information — 5931 input rows carry checked grammatical evidence; 5931 compiled rows carry canonical grammatical tags
+- [x] 5. Emit the rich import schema — row widths {'15': 5905}; blank forms 0
+- [x] 6. Parse structured linguistic information — 5905 input rows carry checked grammatical evidence; 5931 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/census-ipa.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
 - [x] 9. Model etymology and graph relations conservatively — covered by tests/test_edges.py and compiled edge invariants
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 5931 installed records; 5931 compiled citation attestations.
+- Counts: 5905 installed records; 5931 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/census-ipa.txt`.

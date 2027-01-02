@@ -11,6 +11,7 @@ import pytest
 
 import originals
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
+from house_letters import keeps_reviewed_rules
 
 
 ROOT = Path(__file__).parents[1]
@@ -202,8 +203,9 @@ def test_shared_source_specific_installation_is_exact_and_fully_routed():
     assert hashlib.sha256(installed.read_bytes()).hexdigest() == (
         "edb29a8f65fea0600e3d54bfcf2adef81fd833c47b619de5cd701bd61df4031c"
     )
-    assert profile.read_bytes() == (PACKAGE / "conversion_profile.tsv").read_bytes()
-    assert hashlib.sha256(profile.read_bytes()).hexdigest() == (
+    # a question mark behind a word is the surveyor's doubt
+    assert keeps_reviewed_rules(profile, PACKAGE / "conversion_profile.tsv", {"?": "NULL"})
+    assert hashlib.sha256((PACKAGE / "conversion_profile.tsv").read_bytes()).hexdigest() == (
         "d99beda48288fc6e80e72d98f43fdd8f90de14098e4b1a4f9777ed19d7678894"
     )
 

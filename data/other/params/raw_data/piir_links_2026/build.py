@@ -42,9 +42,10 @@ PAGE_KEY = "wiktionary-20261201"
 FICK_KEY = "fick1890vwis"
 AUDIT = HERE / "audit.csv"
 
-#: CDIAL 1 ``a-`` is the pronoun ‘this’. Spelling alone had put it under the negative prefix *a-
-#: (rank 1) and the verbal augment *Há- (rank 2).
-WRONG = {("1", "wiir-5558423"), ("1", "wiir-5653536")}
+#: Links that equal spelling alone had made. CDIAL 1 ``a-`` is the pronoun ‘this’, not the negative
+#: prefix *a- or the verbal augment *Há-; 7030 ``nas²`` is the pronoun ‘us’, not ‘nose’; and 12341
+#: *śarva is a horned animal, not the god Śarva.
+WRONG = {("1", "wiir-5558423"), ("1", "wiir-5653536"), ("7030", "wiir-6146167"), ("12341", "wiir-6101335")}
 
 BASES = ("existing", "printed", "esija", "cheung", "related", "fick", "editorial")
 WORKS = {

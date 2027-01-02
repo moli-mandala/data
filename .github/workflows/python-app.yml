@@ -10,51 +10,11 @@ permissions:
   contents: read
 
 jobs:
-  # The largest tables are in Git LFS (.gitattributes), and GitHub's free plan has 10 GB of LFS
-  # downloads a month. This job downloads them only when one of them has changed, and before the tests
-  # start: otherwise every part of the tests would do it for itself.
-  large-files:
-    name: Large files
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: data
-
-      - name: Identify the Git LFS files
-        id: lfs
-        working-directory: data
-        run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-
-      - name: Look for them in the cache
-        id: lfs-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: data/.git/lfs
-          key: lfs-${{ steps.lfs.outputs.key }}
-          lookup-only: true
-
-      - name: Fetch the Git LFS files
-        if: steps.lfs-cache.outputs.cache-hit != 'true'
-        working-directory: data
-        run: git lfs pull
-
-      # Pull requests can read what a run on main has saved.
-      - name: Keep them for the tests and for later runs
-        if: steps.lfs-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: data/.git/lfs
-          key: lfs-${{ steps.lfs.outputs.key }}
-
   # One machine needs 30 to 45 minutes or more for the whole suite, and it has not enough memory for
   # several parts at once. So each part gets a machine of its own; `--part` in conftest.py divides the
   # test files.
   test:
     name: Tests, part ${{ matrix.part }}
-    needs: large-files
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -75,20 +35,6 @@ jobs:
 
       - name: Create the workspace scratch directory
         run: mkdir -p ../tmp
-
-      - name: Identify the Git LFS files
-        id: lfs
-        run: echo "key=$(git lfs ls-files --long | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-
-      - name: Take them from the cache
-        uses: actions/cache/restore@v4
-        with:
-          path: data/.git/lfs
-          key: lfs-${{ steps.lfs.outputs.key }}
-
-      # Without the files every test of the compiled data would read a pointer.
-      - name: Put the Git LFS files in place
-        run: git lfs pull
 
       - uses: astral-sh/setup-uv@v6
         with:

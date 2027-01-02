@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 import pytest
+from house_letters import rules
 ROOT=Path(__file__).resolve().parents[1]/'data/other/forms/raw_data/rebbavarapu_pattapu_2013'
 PDF=Path(__file__).resolve().parents[2]/'tmp/pdfs/pattapu-iso-2013/2013-020.pdf'
 
@@ -95,10 +96,9 @@ def test_installed_source_files_and_registered_locality():
     installed=list(csv.reader((ROOT.parent.parent/'20260922-pattapu-iso.csv').open()))
     assert installed==rows
     assert [json.loads(x) for x in (ROOT/'audit.jsonl').read_text().splitlines()]==audit
-    # The installed profile later gained a rule for one more affricate.
-    installed_rules,reviewed_rules=[(folder/'pattapu-iso.txt').read_text().splitlines() for folder in (data_root/'conversion',ROOT)]
-    assert installed_rules[0]==reviewed_rules[0]
-    assert sorted(installed_rules)==sorted([*reviewed_rules,'dʒ\tj'])
+    # The installed profile later got the house letters: plain t and d are the retroflexes beside dental t̪ and d̪.
+    assert rules(data_root/'conversion/pattapu-iso.txt')==rules(ROOT/'pattapu-iso.txt')|{
+        't':'ṭ','d':'ḍ','t̪':'t','d̪':'d','\u032a':'NULL','θ':'t','ɹ':'r','ç':'c','tʃ':'c','dʒ':'j','dʒ͡':'j','ɑ':'a','ɑː':'ā','ŋ':'ŋ','ʰ':'ʰ'}
     dialects={r['Tag']:r for r in csv.DictReader((data_root/'cldf/dialects.csv').open())}
     assert dialects[module.DIALECT]['Language_ID']=='Pattapu'
     assert not dialects[module.DIALECT]['Latitude'] and not dialects[module.DIALECT]['Longitude']
@@ -106,7 +106,8 @@ def test_installed_source_files_and_registered_locality():
 
 def test_installed_rows_use_global_metadata_and_preserve_source_fields():
     import csv,io
-    import make_cldf
+    import form_corrections,make_cldf
+    corrections=form_corrections.load()
     path=ROOT.parent.parent/'20260922-pattapu-iso.csv'
     errors=io.StringIO()
     parsed,stats=make_cldf.parse_file(str(path),errors,name='20260922-pattapu-iso')
@@ -115,6 +116,7 @@ def test_installed_rows_use_global_metadata_and_preserve_source_fields():
     raw={r[10]:r for r in csv.reader(path.open())}
     assert {r.entry_key for r in parsed}==set(raw)
     for row in parsed:
-        assert row.old_form==raw[row.entry_key][2]
+        # two words lack the dental sign
+        assert row.old_form==(corrections[row.entry_key].new_form if row.entry_key in corrections else raw[row.entry_key][2])
         assert row.gloss==raw[row.entry_key][3]
         assert 'dialect:Pattapu:pattapu_ethamukkala:Ethamukkala' in row.tags.split()

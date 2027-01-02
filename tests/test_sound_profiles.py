@@ -13,6 +13,7 @@ DATA_DIR = Path(__file__).parents[1]
 sys.path.insert(0, str(DATA_DIR))
 
 from utils import mapping
+import form_corrections
 import make_cldf
 import source_meta
 
@@ -324,11 +325,11 @@ def test_every_installed_source_has_an_explicit_sound_profile():
         elif source_key == "kondakov2011koch":
             # Tibeto-Burman survey IPA: same house conventions plus tone marks and ̚
             profile = "sil-koch"
-        elif source_key == "kim-kim-sangma-ahmad2011tripura":
-            profile = "sil-tripura"
         elif source_key == "kim-ahmad-kim-sangma2011kurux":
             profile = "sil-kurux"
-        elif source_key in {"kim-ahmad-kim-sangma2011kochbd", "kim-kim-sangma2012garo"}:
+        elif source_key in {
+            "kim-ahmad-kim-sangma2011kochbd", "kim-kim-sangma2012garo", "kim-kim-sangma-ahmad2011tripura",
+        }:
             profile = "sil-bangladesh"
         elif source_key == "abraham-sako-kinny-zeliang2018":
             # Same Western Arunachal survey-IPA convention as Abraham & Sako's
@@ -355,6 +356,8 @@ def test_preservation_profile_repairs_only_known_legacy_notation():
     assert convert("house", "ic̣ī") == "iʦ̣ī"
     # plain h after a stop is aspiration in the house-routed IAST sources (ASPIRATE_H)
     assert convert("house", "nat̪he") == "natʰe"
+    # Paranavitana's Sigiri glossary: a comma read for the dot below, and the letter read twice
+    assert convert("house", "abaranņa") == "abaraṇa" and convert("house", "kakuļayu") == "kakuḷayu"
     assert convert("house", "-abi (obl.)") == "-abi (obl.)"
 
 
@@ -374,7 +377,7 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("munda-proto-kherwarian", "*sɛ̀da(ɛ)") == "*sɛ̀da(ɛ)"
     assert convert("zide-sora-juray", "ʌb-ʌsin-") == "ʌb-ʌsin-"
     assert convert("zide-sora-juray", "R-lʌŋ") == "R-lʌŋ"
-    assert convert("bhattacharya-bonda", "a?a?") == "a?a?"
+    assert convert("bhattacharya-bonda", "a?a?") == "aʔaʔ"
     assert convert("bahl-korwa", "gũːgiaː-kin") == "gū̃giā-kin"
     assert convert("pinnow-juang", "ɔ[b]ɽɔg-") == "ɔ[b]ṛɔg-"
     assert convert("ghatage", "tã:ŋkɨ") == "tā̃ŋkɨ"
@@ -387,7 +390,7 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("southworth-marathi", "niṭ") == "nīṭ"
     assert convert("southworth-marathi", "bāḷant(iṇ)") == "bāḷant(īṇ)"
     assert convert("southworth-marathi", "ḍokə") == "ḍoka"
-    assert convert("southworth-marathi", "buṭṭ@") == "buṭṭ@"
+    assert convert("southworth-marathi", "buṭṭ@") == "buṭṭā"
     assert convert("emeneau-brahui", "bēg̲h̲-") == "bēɣ-"
     assert convert("emeneau-brahui", "hōg̲h̲-") == "hōɣ-"
     assert convert("emeneau-brahui", "taṛifing") == "taṛifing"
@@ -424,9 +427,10 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("kullui", "rɔng") == "rɔŋg"
     assert convert("toda", "aḏïyi ïḏ") == "aḏɨyi ɨḏ"
     assert convert("toda", "teːsts̱") == "tēsts̱"
-    assert convert("rabha", "kɑ́n") == "kā́n"
-    assert convert("rabha", "kɑnɡɑnd͡ʒi") == "kāngānji"
-    assert convert("rabha", "tʃɑ̑skɑm") == "cā̑skām"
+    # Kondakov writes ɑ for the only a-vowel of Koch and Rabha
+    assert convert("rabha", "kɑ́n") == convert("sil-koch", "kɑ́n") == "kán"
+    assert convert("rabha", "kɑnɡɑnd͡ʒi") == convert("sil-koch", "kɑnɡɑnd͡ʒi") == "kanganji"
+    assert convert("rabha", "tʃ̑ɑskɑm") == convert("sil-koch", "t͡ʃɑskɑm") == "caskam"
     assert convert("yamphu", "dʒʌɾa") == "jarā"
     assert convert("yamphu", "tsʌŋak̚") == "ʦaŋāk̚"
     assert convert("sampang", "tˢʰʌ̃wara") == "ʦʰãvārā"
@@ -499,41 +503,41 @@ def test_new_source_profiles_cover_source_specific_transcription():
     assert convert("sil-adi", "dʒadʒi") == "jaji"
     assert convert("sil-adi", "jaːɾi") == "yāri"
     assert convert("sil-adi", "d̪oːmɯɾ") == "dōmur"
-    assert convert("sil-adi", "huupe?") == "huupe?"
-    assert convert("sil-adi", "kapə?") == "kapə?"
+    assert convert("sil-adi", "huupe?") == "huupe"
+    assert convert("sil-adi", "kapə?") == "kapə"  # the question mark is a doubt
     assert convert("sil-amri-karbi", "kʌ̆tʃɾeŋ") == "kăcreŋ"
     assert convert("sil-amri-karbi", "dʒʌ̆ŋ") == "jăŋ"
     assert convert("sil-gadaba", "kʌɳɖu") == "kaṇḍu"
     assert convert("sil-gadaba", "t̪ʌlːu") == "tallu"
     assert convert("sil-gadaba", "mʌⁱgabulːu") == "maigabullu"
-    assert convert("sil-jaunsari", "çʌɾiɾ") == "çarir"
+    assert convert("sil-jaunsari", "çʌɾiɾ") == "śarir"
     assert convert("sil-jaunsari", "d̪ant̪") == "dant"
     assert convert("sil-jaunsari", "jɛ dʒɛ") == "yɛ jɛ"
     assert convert("sil-bareli-pauri", "bɦuklu tʃe, bɦuklu hʌtɔ̪") == "bʰūklū ce, bʰūklū hatɔ"
-    assert convert("sil-bareli-pauri", "pats̪[") == "pats["
-    assert convert("sil-bareli-pauri", "βid̪zʌ̪we") == "βīdzave"
+    assert convert("sil-bareli-pauri", "pats̪[") == "paʦ["
+    assert convert("sil-bareli-pauri", "βid̪zʌ̪we") == "βīʣave"
     assert convert("sil-nimadi", "bʱuklʌgi, bʱuklʌgti̪tʰ̪i") == "bʰūklagi, bʰūklagtitʰi"
-    assert convert("sil-nimadi", "sʌBhi") == "sabhi"
+    assert convert("sil-nimadi", "sʌBhi") == "sabʰi"
     assert convert("sil-nimadi", "sʌbⁱ") == "sabi"
     assert convert("sil-malvi", "kʰʌⁱlo, ɠʰajlijo") == "kʰailo, gʰaylīyo"
     assert convert("sil-malvi", "vʌdʒʌndɑ̻ɾ") == "vajandār"
     assert convert("sil-malvi", "mʌtʃːi") == "maccī"
-    assert convert("sil-dogri", "d͡ʒɪsɘm") == "jisɘm"
+    assert convert("sil-dogri", "d͡ʒɪsɘm") == "jisam"
     assert convert("sil-dogri", "t͡ʃɪʈːə") == "ciṭṭa"
     assert convert("sil-dogri", "teɾkman, indɾadʰənʊʃ") == "terkman, īndradʰanuś"
-    assert convert("sil-lahul", "ɾəɳdʒ.kɾiɳdʒ") == "rəṇj.kriṇj"
-    assert convert("sil-lahul", "ŋɐʒɐtshʌmtʃe") == "ŋaźaʦhamce"
+    assert convert("sil-lahul", "ɾəɳdʒ.kɾiɳdʒ") == "rəṇjkriṇj"
+    assert convert("sil-lahul", "ŋɐʒɐtshʌmtʃe") == "ŋaźaʦʰamce"
     assert convert("sil-lahul", "k̚ t̪ɐ") == "k̚ ta"
     assert convert("sil-bishnupriya", "dʰiɾɛ dʰiɾɛ") == "dʰīrɛ dʰīrɛ"
     assert convert("sil-bishnupriya", "tʃãd") == "cãd"
     assert convert("sil-bishnupriya", "mou̯") == "mou̯"
-    assert convert("sil-meitei", "nɔːŋthɐːŋkupːɐʔ") == "nɔ̄ŋthāŋkuppaʔ"
+    assert convert("sil-meitei", "nɔːŋthɐːŋkupːɐʔ") == "nɔ̄ŋtʰāŋkuppaʔ"
     assert convert("sil-meitei", "laŋʃoi̯") == "laŋśoi̯"
     assert convert("sil-meitei", "ʐʑ") == "źj"
     assert convert("sil-bangladesh", "tʃɨnoŋ") == "cɨnoŋ"
     assert convert("sil-bangladesh", "kʰɔɲ") == "kʰɔñ"
     assert convert("sil-bangladesh", "kiʃprĩ") == "kiśprĩ"
-    assert convert("sil-bangladesh", "əthɔu̯") == "əthɔu̯"
+    assert convert("sil-bangladesh", "əthɔu̯") == "ətʰɔu̯"
     assert convert("sil-western-tharu", "tʌɾʌi + ja") == "taraī + yā"
     assert convert("sil-western-tharu", "pʌtʰːʌɾ") == "pattʰar"
     assert convert("sil-western-tharu", "tʌĩ") == "taī̃"
@@ -547,7 +551,7 @@ def test_munda_profiles_give_each_source_its_own_letters():
         ("orissa-munda", "lag?", "lagʔ"),
         ("orissa-munda", "arjM`", "arjñ"),
         ("orissa-munda", "u?phe", "uʔpʰe"),
-        ("orissa-munda", "che:ne:", "chēnē"),  # its own chapter has /ceNe/: ch is not always an aspirate
+        ("orissa-munda", "che:ne:", "cēnē"),  # its own chapter has /ceNe/: ch is the plain c
         ("osada-turi", "jaṅ kaṭu", "jaŋ kaṭu"),
         ("odia-tribal-sounds", "malaṁ", "mɔlɔŋ"),  # Ho 'forehead', moloŋ in the other sources
         ("odia-tribal-sounds", "gulāṁbuï", "gulaṁbui"),  # the nasal before t, d, c, j, p, b stays open
@@ -621,6 +625,7 @@ def test_munda_profiles_give_each_source_its_own_letters():
 def test_new_profiles_cover_every_installed_source_form():
     root = Path("data/other/forms")
     settings = source_meta.load()
+    corrections = form_corrections.load()
     for profile, filenames in CHECKED_PROFILE_FILES.items():
         tokenizer = Tokenizer(f"conversion/{profile}.txt")
         for entry in filenames:
@@ -632,6 +637,10 @@ def test_new_profiles_cover_every_installed_source_form():
                     # Convert the column that the build converts.
                     rule = settings.transcription_rule(row[7].split(";")[0].split("[")[0], root / filename, row[0]) or {}
                     column = 5 if rule.get("input") == "phonemic" and row[5] else 2
+                    # A corrected word is converted in its corrected spelling.
+                    correction = corrections.get(row[10]) if len(row) > 10 else None
+                    if correction and correction.new_form and row[column] == correction.form:
+                        row[column] = correction.new_form
                     source = unicodedata.normalize("NFC", row[column])
                     # The build makes a row of each alternant between commas.
                     key = row[7].split(";")[0].split("[")[0]
@@ -801,6 +810,27 @@ def test_pahari_pothwari_long_aspirated_affricate():
     tokenizer = Tokenizer('conversion/sil-pahari-pothwari.txt')
     assert tokenizer('mʌčʰˑi', column='IPA').replace(' ', '') == 'maccʰī'
     assert tokenizer('ʌčʰˑa', column='IPA').replace(' ', '') == 'accʰā'
+
+
+def test_a_front_rounded_vowel_is_no_glide():
+    """These lists write [y] for the vowel of German "über"; the glide is j there."""
+    assert convert("liljegren-hindukush", "syri") == "süri"
+    assert convert("liljegren-hindukush", "dyː") == "dṻ"
+    assert convert("liljegren-hindukush", "jɛk") == "yɛk"
+    assert convert("tagin-puroik", "rygijo") == "rügiyo"
+    assert convert("sil-lahul", "jyl") == "yül"
+    assert convert("north-gorkha", "ʃy") == "śü"
+
+
+def test_a_plain_j_is_the_affricate_where_y_is_the_glide():
+    """The survey prints ǰ in "tongue" and y in "moon" (SSNP 3, pp. 212 and 260); the word lists type j for ǰ."""
+    assert convert("ssnp", "jib") == "jīb"
+    assert convert("ssnp", "yun") == "yūn"
+    assert convert("ssnp", "pʌnj") == "panj"
+    assert convert("torwali-student", "ji:b") == "jīb"
+    assert convert("torwali-student", "yun") == "yun"
+    assert convert("weinreich-domaaki", "jon") == "jon"
+    assert convert("sil-dhurwa-2021", "jaʈi") == convert("sil-dhurwa-2021", "dʒaʈi") == "jāṭī"
 
 
 def test_house_policy_examples():

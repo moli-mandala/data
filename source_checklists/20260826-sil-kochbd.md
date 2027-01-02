@@ -3,22 +3,22 @@
 - Installed input: `data/other/forms/20260826-sil-kochbd.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, OCR-heavy source
-- Installed rows: 1017
+- Installed rows: 1153
 - Compiled rows carrying this unit's citation keys: 1017
 - Input rows with checked grammatical evidence: 0
 - Compiled rows with canonical grammatical tags: 0
 - Source keys: kim-ahmad-kim-sangma2011kochbd
-- Full-source state: all 307 Appendix A.3 items manually reviewed and the 1,017 resolved Koch target attestations installed through shared source-specific integration; consolidated CLDF and browser gates remain deferred
+- Full-source state: all 307 Appendix A.3 items manually reviewed and the 1,017 resolved Koch target attestations installed through shared source-specific integration, with 136 more since January 2027 whose unreleased stop two other copies settle; consolidated CLDF and browser gates remain deferred
 
 ## Retrospective gate assessment
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: kim-ahmad-kim-sangma2011kochbd; 1017 installed records
+- [x] 1. Establish the source and scope — source keys: kim-ahmad-kim-sangma2011kochbd; 1153 installed records
 - [x] 2. Choose the extraction path — render-first manual transcription of every lexical cell on physical pages 43--62; OCR/PDF text and legacy data are locator or post-freeze comparison only
-- [x] 3. Plan the installed files and identifiers — 1017 unique immutable Entry_Key values
+- [x] 3. Plan the installed files and identifiers — 1153 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 1 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — 1,017 resolved target attestations use the 15-column schema and unique immutable silkochbd2011 source keys
+- [x] 5. Emit the rich import schema — 1,017 resolved target attestations and the 136 settled later use the 15-column schema and unique immutable silkochbd2011 source keys
 - [x] 6. Parse structured linguistic information — no source-supplied grammatical labels detected by the scoped parser
 - [x] 7. Build and verify the sound profile — conversion/sil-bangladesh.txt covers all 44 attested codepoints with zero additions, unresolved mappings or replacement characters
 - [x] 8. Parse references and provenance — unresolved keys: none
@@ -31,10 +31,10 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 1017 installed records; 1017 compiled citation attestations.
-- Exclusions: 772 resolved A'tong/Bangla control rows, 226 ambiguous expanded rows, 25 printed blanks and 119 not-used rows are audit-only.
-- Unresolved cases: 225 ambiguity-only conceptual cells plus the unresolved variant at mixed item 241/site r produce 226 coordinates and 226 expanded rows with unresolved modifiers; none is guessed or installed.
-- Transcription: every lexical cell was manually read from rendered physical pages 43--62; OCR, PDF text, raw legacy glyphs and installed forms were locator or post-freeze comparison only and supplied or verified no reading.
+- Counts: 1153 installed records; 1017 compiled citation attestations.
+- Exclusions: 772 resolved A'tong/Bangla control rows, 90 ambiguous expanded rows, 25 printed blanks and 119 not-used rows are audit-only.
+- Unresolved cases: 225 ambiguity-only conceptual cells plus the unresolved variant at mixed item 241/site r produced 226 coordinates and 226 expanded rows with unresolved modifiers; the text layer and the Garo survey settle 136 of the 138 Koch ones, while 'snake' at two villages and 88 control rows stay out.
+- Transcription: every lexical cell was manually read from rendered physical pages 43--62; OCR, PDF text, raw legacy glyphs and installed forms were locator or post-freeze comparison only and supplied or verified no letter; the sign of the unreleased stop, which the hand reading left open, has its name in the text layer.
 - Validation: frozen-ledger, exhaustive reconciliation, staging, registry, reference, profile routing and parser invariants are guarded by `tests/test_sil_kochbd_2011_manual.py` and `tests/test_sil_kochbd_2011_post_freeze.py`; consolidated build pending.
 - Representative app entries: recorded centrally in `source_checklists/VALIDATION.md`.
 

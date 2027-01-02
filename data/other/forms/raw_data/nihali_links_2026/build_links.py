@@ -109,11 +109,18 @@ def prepare():
         # A source that no release has yet: the ID that the build will give the row.
         return registered.get(key) or mint_id(fingerprint({}, key), f"{stem}-{number}", set())
 
+    first, repeats = {}, set()
     for stem in STEMS:
+        once = "dedupe_by_meaning: village" in (FORMS / f"{stem}.yaml").read_text(encoding="utf-8")
         for number, row in enumerate(read(FORMS / f"{stem}.csv")):
             if row[0] == "Ni":
                 rows[row[10]] = (stem, number, row)
                 ids[row[10]] = identity(row[10], stem, number)
+                # Where such a list gives a village the same word twice for one meaning, the build makes one
+                # entry of both, with the ID and the links of the first.
+                if once and (key := first.setdefault((stem, row[14], row[2], row[3]), row[10])) != row[10]:
+                    repeats.add(row[10])
+                    ids[row[10]] = ids[key]
     donor_keys = {word["Donor"] for word in words}
     for stem in DICTIONARIES:
         for number, row in enumerate(read(FORMS / f"{stem}.csv")):
@@ -132,6 +139,8 @@ def prepare():
     donors = {form_id: [form_id, *line] for form_id, (_, *line) in KEPT.items()}
 
     def link(key: str, target: str, kind: str, status: str = "accepted", notes: str = "") -> None:
+        if key in repeats or ids[key] == target:
+            return
         links[rows[key][0]].append(dict(zip(FIELDS, (ids[key], target, kind, "1", status, SOURCE, notes, ""))) | {"key": key})
 
     for word in words:

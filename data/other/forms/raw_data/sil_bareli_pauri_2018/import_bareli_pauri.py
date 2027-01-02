@@ -20,6 +20,7 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -27,6 +28,9 @@ from urllib.parse import quote
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent))
+from slipped_marks import restore_form  # noqa: E402
+
 DATA_ROOT = HERE.parents[4]
 WORKSPACE = DATA_ROOT.parent
 PDF = WORKSPACE / "tmp/pdfs/bareli/silesr2018_011.pdf"
@@ -412,6 +416,7 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
     audit: list[dict[str, str]] = []
     for row in records:
         lect = row["Lect"]
+        form = restore_form(OUTPUT.stem, row["Form"])   # the snapshot has the text layer's order of marks
         control = lect in CONTROLS
         disqualified = row["Source_Status"] == "disqualified"
         no_entry = row["Category"] == "0" or row["Form"] == "NO ENTRY"
@@ -453,10 +458,10 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
                 [
                     language,
                     "",
-                    row["Form"],
+                    form,
                     row["Gloss"],
                     "",
-                    row["Form"],
+                    form,
                     notes,
                     citation,
                     "",
@@ -484,7 +489,7 @@ def install(records: list[dict[str, str]]) -> tuple[list[list[str]], list[dict[s
                         row["Category"],
                         row["Response_Index"],
                         row["Raw_Fragments"],
-                        row["Form"],
+                        form,
                         row["Notes"],
                         status,
                         reason,

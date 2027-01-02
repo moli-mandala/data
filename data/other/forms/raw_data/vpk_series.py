@@ -4,13 +4,18 @@ Volume 1 (``vpk_agriculture_1974/import_source.py``) turns its tables into rows;
 of the same form and uses the same code.  This module loads that importer for another package and adds
 what volume 1 does not have:
 
-compounds.csv      main entries that are compounds, with their parts: the key of an entry of the volume, or
-                   ``id:`` and the number of an etymon for a part without an entry.  The parts go into
-                   Derivation_Parent_Keys; a compound has no etymon of its own.
+compounds.csv      main entries that are compounds, with their parts: the key of an entry of the volume; for a part
+                   without an entry ``id:`` and the number of its etymon; for a borrowed part its donor, in the
+                   lists of donors (``id:loan-munda-dana``) or in another dictionary (``platts1884:p0315:e015``).
+                   The parts go into Derivation_Parent_Keys; a compound has no etymon of its own.
 not_installed.csv  entries without a meaning in the source, and words that the scan or the print has lost
 guess              a flag: the source refers the word to itself, so the word that it means is a guess
 with …             a statement in loans.csv that names only a part of the word, as "with Engl. lace" for a
                    Telugu compound of lace: such a word is a compound and no loan
+Source             from the baskets volume on, a column of links.csv, loans.csv and compounds.csv: the works that support
+                   the link, and last the version of Claude that worked it out.  It goes into the sixteenth
+                   column of the row (Link_Source, see data/cognate-sets/README.md).  A spelling that its entry
+                   lists has none, for the book itself makes that link
 """
 
 from __future__ import annotations
@@ -23,9 +28,10 @@ from types import ModuleType
 
 FIRST = Path(__file__).resolve().parent / "vpk_agriculture_1974/import_source.py"
 PARENTS, TAGS, FORM, KEY = 13, 14, 2, 10  # columns of a row
+LINK_COLUMNS = {"links.csv": 1, "loans.csv": 12, "compounds.csv": PARENTS}  # the column that each table of links fills
 ARASUNNA, HALF_NASAL = "\u0c01", "\u0303"  # దాఁ is dā̃; volume 1 does not have the sign
 STOP_AND_H = re.compile("(?<=[కగచజటడతదపబ]\u0c4d)\u200c?(?=హ)")  # గ్‌హ is g-h; gh would be read as the aspirate ఘ
-ETYMON = re.compile(r"id:(d?\d+[a-zA-Z]?|(dbia|da)\d+[a-z]?|\d+-\d+)")
+ETYMON = re.compile(r"id:(d?\d+[a-zA-Z]?|(dbia|da)\d+[a-z]?|\d+-\d+|loan-[a-z0-9-]+)|(platts1884|mcgregor):p\d+:[\w:]+")
 
 
 def volume(package: Path, *, stem: str, source: str, seed: int) -> ModuleType:
@@ -41,7 +47,7 @@ def volume(package: Path, *, stem: str, source: str, seed: int) -> ModuleType:
     rows_of.INPUTS = ("entries.csv", "places.csv", "compounds.csv", "links.csv", "link_candidates.csv",
                       "loans.csv", "not_installed.csv")
     plain = rows_of.transcribe
-    rows_of.transcribe = lambda text: HALF_NASAL.join(map(plain, STOP_AND_H.sub("-", text).split(ARASUNNA)))
+    rows_of.transcribe = lambda text: rows_of.nfc(HALF_NASAL.join(map(plain, STOP_AND_H.sub("-", text).split(ARASUNNA))))
     rows_of.UNCERTAIN["edge"] = "part of the entry is cut off in the scan"
     rows_of.UNCERTAIN["guess"] = "the source refers the word to itself; the word that it means is a guess"
 
@@ -70,11 +76,15 @@ def volume(package: Path, *, stem: str, source: str, seed: int) -> ModuleType:
             row, item = by_key[key]
             if any(row[column] for column in (1, 11, 12, PARENTS)):
                 raise ValueError(f"{key}: a compound with another link")
-            row[PARENTS] = "|".join(part if part.startswith("id:") else f"{source}:{part}" for part in named)
+            row[PARENTS] = "|".join(part if ":" in part else f"{source}:{part}" for part in named)
             tags = [tag for tag in row[TAGS].split() if tag != "compound"]
             place = next((n for n, tag in enumerate(tags) if tag.startswith("dialect:")), len(tags))
             row[TAGS] = " ".join([*tags[:place], "compound", *tags[place:]])
             item["Relation"] = "compound of " + " + ".join(named)
+        sources = {(name, item["Entry_Key"]): item["Source"] for name in LINK_COLUMNS for item in read(name) if "Source" in item}
+        if sources:
+            for key, (row, _) in by_key.items():
+                row.append("".join(sources.get((name, key), "") for name, column in LINK_COLUMNS.items() if row[column]))
         return rows, audit
 
     def check(rows: list[list[str]], audit: list[dict]) -> None:
@@ -101,7 +111,10 @@ def volume(package: Path, *, stem: str, source: str, seed: int) -> ModuleType:
 
         for key in above:
             climb(key, ())
-        first_check([[*row[:PARENTS], "", row[TAGS]] if row[KEY] in compounds else row for row in rows], audit)
+        for row in rows:  # Link_Source stands on the rows with a link that the book does not make itself, and on no other
+            if len(row) > TAGS + 1 and bool(row[TAGS + 1]) != any(row[column] for column in LINK_COLUMNS.values()):
+                raise ValueError(f"a link without its source, or a source without a link: {row}")
+        first_check([[*row[:PARENTS], "", row[TAGS]] if row[KEY] in compounds else row[:TAGS + 1] for row in rows], audit)
 
     rows_of.read, rows_of.build, rows_of.check, rows_of.parts = read, build, check, parts
     return rows_of

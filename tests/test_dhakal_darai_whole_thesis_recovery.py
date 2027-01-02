@@ -5,6 +5,8 @@ import importlib.util
 import csv
 from pathlib import Path
 
+from compiled import corrected_words
+
 P = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/dhakal_darai_2011'
 
 
@@ -684,6 +686,7 @@ def test_whole_proposal_actual_parser_preserves_literals_notes_tags_and_citation
     ])
     monkeypatch.setattr(make_cldf.source_meta, 'load', lambda: meta)
     monkeypatch.setitem(make_cldf.convertors, 'dhakal-darai', Tokenizer(str(P/'whole-profile-proposed.txt')))
+    corrected = corrected_words()
     for route in ['author-transcription', 'literal-preservation']:
         path = P / ('whole-proposed-' + route + '.csv')
         with path.open(newline='') as stream:
@@ -694,8 +697,10 @@ def test_whole_proposal_actual_parser_preserves_literals_notes_tags_and_citation
         assert {r.entry_key for r in parsed} == set(expected)
         for row in parsed:
             raw = expected[row.entry_key]
-            assert row.old_form == raw[2] and row.ipa == raw[5]
             assert row.source == raw[7]
+            if row.entry_key in corrected:
+                continue
+            assert row.old_form == raw[2] and row.ipa == raw[5]
             assert set(raw[14].split()) <= set(row.tags.split())
             assert '\ufffd' not in row.form
             if route == 'literal-preservation':

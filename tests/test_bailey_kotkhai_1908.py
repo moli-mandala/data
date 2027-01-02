@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from segments import Tokenizer
+from house_letters import keeps_reviewed_rules
 
 DATA = Path(__file__).resolve().parents[1]
 PACKAGE = DATA / 'data/other/forms/raw_data/bailey_kotkhai_1908'
@@ -38,8 +39,10 @@ def test_independent_audit_and_same_print_provenance():
     verdict = json.loads((PACKAGE / 'independent-full-audit-final.json').read_text())
     assert verdict['status'] in {'passed', 'pass'} and verdict['material_errors'] == 0
     assert verdict['sample_size'] == 20
-    for name, actual in [('proposal.csv', CSV), ('proposal-audit.jsonl', PACKAGE / 'audit.jsonl'), ('proposal-profile.txt', PROFILE)]:
+    reviewed = PACKAGE / 'proposal-profile.txt'
+    for name, actual in [('proposal.csv', CSV), ('proposal-audit.jsonl', PACKAGE / 'audit.jsonl'), ('proposal-profile.txt', reviewed)]:
         assert hashlib.sha256(actual.read_bytes()).hexdigest() == verdict['hashes'][name]
+    assert keeps_reviewed_rules(PROFILE, reviewed)
     rows, audit = source.generate()
     rice = next(u for u in audit if u['source_unit_key'] == 'bailey1908kotkhai:p24:item:2')
     assert rice['same_print_overlap']['entry_key'] == 'zoller2023:18.1:p686:1223:span5:lect1:form1'

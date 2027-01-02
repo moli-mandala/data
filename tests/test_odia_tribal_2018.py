@@ -23,6 +23,10 @@ PKG = ROOT / "data/other/forms/raw_data/odia_tribal_2018"
 INDO_ARYAN = {"AdivasiOriya", "Bhunjia", "NDu", "Or", "Sadri"}
 DRAVIDIAN = {"Gondi", "Koya", "Kui", "Kurux", "Kuwi"}
 MUNDA = {"gt", "gu", "ho", "ju", "kh", "mu", "re", "so"}
+MUNDA_SETS = {"jambu2026munda", "munda1968proto", "pinnow1959versuch", "rau", "stampe1985etyma"}
+# Every note of the package begins in one of these ways. Links that came later with other work have notes of their own.
+OPENINGS = ("The source gives no origin; ", "A word of foreign origin ", "An Indo-Aryan word without an entry in Turner; ",
+            "An English word; ", "A Portuguese word ", "A Telugu word, ")
 NUMERALS = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
             "eighteen nineteen twenty").split()
 
@@ -42,8 +46,9 @@ def load_importer():
 importer = load_importer()
 ROWS = table(f"data/other/forms/{STEM}.csv", header=False)
 BY_KEY = {row[10]: row for row in ROWS}
-# The links of the package, which its README counts. Later ones name the version of Claude that worked them out.
-SIDECAR = [link for link in table(f"data/other/forms/etymologies/{STEM}.csv") if "claude-" not in link["Source"]]
+EVERY_LINK = table(f"data/other/forms/etymologies/{STEM}.csv")
+# The links of the package, which its README counts
+SIDECAR = [link for link in compiled.without_version(EVERY_LINK) if link["Notes"].startswith(OPENINGS)]
 DONORS = {row[0]: row for row in table(f"data/other/params/{STEM}-loan-donors.csv", header=False)}
 
 
@@ -187,13 +192,15 @@ def test_sentences_belong_to_an_entry():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 13282
-    kinds = Counter()
+    assert len(links()) == len(SIDECAR) == 21460
+    kinds, uncertain = Counter(), Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
+        family = "Indo-Aryan" if language in INDO_ARYAN else "Dravidian" if language in DRAVIDIAN else "Munda"
         source = re.match(r"(CDIAL|dedr|dbia)\[", link["Source"])
-        kinds["Indo-Aryan" if language in INDO_ARYAN else "Dravidian", kind, source[1] if source else "word"] += 1
-        assert language not in MUNDA  # linked together with the other Munda sources
+        native = re.split(r"[\[;]", link["Source"])[0] in MUNDA_SETS
+        kinds[family, kind, source[1] if source else "Munda set" if native else "word"] += 1
+        uncertain[family] += link["Status"] == "uncertain"
         assert link["Rank"] == "1" and link["Status"] in {"accepted", "uncertain"} and BY_KEY[key][2] in link["Notes"]
         if kind == "derived":  # as in the other dictionaries: the pronoun ká with the ending of yahā̃
             assert etymon == "2574" and BY_KEY[key][3].startswith("where"), link
@@ -203,6 +210,7 @@ def test_links_have_the_right_kind():
             assert kind == "borrowed" or language in INDO_ARYAN, link
         elif re.fullmatch(r"d\d+[a-z]?", etymon):
             assert link["Source"] == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
+            assert language not in MUNDA, link  # their loans lead to the word that was borrowed
     assert kinds == {
         ("Indo-Aryan", "reflex", "CDIAL"): 4414, ("Indo-Aryan", "borrowed", "CDIAL"): 1089,
         ("Indo-Aryan", "derived", "CDIAL"): 3,
@@ -211,18 +219,26 @@ def test_links_have_the_right_kind():
         ("Dravidian", "reflex", "dedr"): 3214, ("Dravidian", "borrowed", "dedr"): 7,
         # Words of the article on vēlā 'time, sun'. The build makes them loans of the word behind it.
         ("Dravidian", "reflex", "dbia"): 4, ("Dravidian", "borrowed", "dbia"): 8,
-        ("Dravidian", "borrowed", "CDIAL"): 2911, ("Dravidian", "borrowed", "word"): 724}
-    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 138
+        ("Dravidian", "borrowed", "CDIAL"): 2911, ("Dravidian", "borrowed", "word"): 724,
+        ("Munda", "reflex", "Munda set"): 2616, ("Munda", "borrowed", "CDIAL"): 3854, ("Munda", "borrowed", "dedr"): 12,
+        ("Munda", "borrowed", "dbia"): 4, ("Munda", "borrowed", "word"): 1692}
+    assert uncertain == {"Indo-Aryan": 42, "Dravidian": 96, "Munda": 218}
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 
 
+def test_links_of_munda_words_name_the_version_of_claude():
+    munda = [link for link in EVERY_LINK if BY_KEY[key_of()[link["Form_ID"]]][0] in MUNDA]
+    assert len(munda) == 8178 and all(re.search(r";claude-opus-5-6$", link["Source"]) for link in munda)
+
+
 def test_source_words_are_used_and_cite_a_page():
-    cited = {link["Etymon_ID"]: link for link in SIDECAR if link["Etymon_ID"] in DONORS}
+    cited = [link for link in SIDECAR if link["Etymon_ID"] in DONORS]
     if cited:  # until a rebuild of the tables puts the permanent IDs in their place
-        assert set(cited) == set(DONORS)
-        for name, link in cited.items():
-            assert link["Source"] == DONORS[name][4] and link["Notes"].endswith(f" < {DONORS[name][2]}")
-    assert len(DONORS) == 155 and Counter(row[1] for row in DONORS.values()) == {"Eng": 90, "H": 60, "Or": 3, "Port": 2}
+        assert {link["Etymon_ID"] for link in cited} == set(DONORS)
+        for link in cited:
+            donor = DONORS[link["Etymon_ID"]]
+            assert link["Source"] == donor[4] and re.search(rf" < {re.escape(donor[2])}(; not certain)?$", link["Notes"]), link
+    assert len(DONORS) == 160 and Counter(row[1] for row in DONORS.values()) == {"Eng": 95, "H": 60, "Or": 3, "Port": 2}
     for _, language, form, gloss, source in DONORS.values():
         assert form and gloss
         if language == "Eng":
@@ -244,6 +260,14 @@ def test_examples_of_origins():
     assert origin("gond2018gondi:p22:6") == ("f_oginieexnvedw", "borrowed")
     # Words that neither Turner nor DEDR has stay open: 'girl', 'fish', 'rain'
     for key in ("jagat2018bhunjia:p81:14", "kispatta2018oraon:p120:11", "kispatta2018oraon:p103:6"):
+        assert key in BY_KEY and key not in links()
+    # Munda words. One set for 'tiger': Kharia kiḍaḥ, Juang kiḷag. Remo ḍurkā came from Odia
+    assert origin("naik2018khadia:p77:6") == origin("juanga2018juang:p77:1") == ("f_kjqmns3ku2k5m", "reflex")
+    assert origin("majhi2018bonda:p46:23") == ("f_typephddly6cq", "borrowed")
+    assert origin("juanga2018juang:p53:8") == ("6943", "borrowed")  # nudi 'river'
+    assert origin("gamango2018saora:p47:2") == ("f_akwb23kazwis4", "borrowed")  # pagān 'smoke', Telugu poga
+    # Gutob buyāṁ and Gtaʔ bʰūyā̃ 'brother' only look like Sanskrit bʰrā́tr̥: Sora has buñaŋ
+    for key in ("muduli2018gadaba:p15:1", "muduli2018didayi:p45:12"):
         assert key in BY_KEY and key not in links()
 
 
@@ -268,7 +292,7 @@ def test_the_readme_has_the_present_numbers():
         line = next(line for line in readme.splitlines() if f"| `{volume}` |" in line)
         numbers = [f"{value:,}" if value else "" for value in (entries, rows[volume], linked[volume])]
         assert f"in.gov.tribals.{number})" in line and [cell.strip() for cell in line.split("|")[5:8]] == numbers
-    assert "**42,418** | **42,484** | **13,282**" in readme
+    assert "**42,418** | **42,484** | **21,460**" in readme
 
 
 def test_the_sample_was_compared_with_the_pages():

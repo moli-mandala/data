@@ -77,7 +77,7 @@ def test_scope_and_structured_metadata():
 def test_complete_profile_symbol_coverage_and_registered_tags():
     import tags
     rows, audit, expanded = source.generate()
-    tokenizer = Tokenizer(str(P / 'proposal-profile.txt'))
+    tokenizer = Tokenizer(str(DATA / 'conversion/grierson-malvi-rangri-1908.txt'))
     for row in rows:
         assert len(row) == 15 and row[0] == 'Malw'
         assert row[2] and row[2] == unicodedata.normalize('NFC', row[2])

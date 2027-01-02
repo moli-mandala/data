@@ -1,14 +1,14 @@
 file: 20260921-das-yerava.csv
 defaults:
   transcription:
-    convert: false
+    profile: das-yerava-1987
   identity:
     legacy_ids: stem
     append_order: 33
   importer:
     commands:
       - [data/other/forms/raw_data/das_yerava_1987/import_source.py, --install]
-    note: Popular source spelling preserved; no supported phonemic conversion.
+    note: The list is in popular English spelling; the table reads its double vowels, th, ch and t, and Original keeps the printed word.
 sources:
   das1987yerava:
     identity:

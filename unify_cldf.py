@@ -769,7 +769,7 @@ def main():
             # CDIAL's numbered head-forms (13574-2) become nodes only in the loop below; a number
             # that no entry has is caught with the edges.
             known = target in graph_node_ids or section_entry(target) in params_by_id
-            return target if known else ""
+            return merges.get(target, target) if known else ""
         return source_id_by_key.get(value, "")
 
     forms_by_param = defaultdict(list)
@@ -1109,7 +1109,7 @@ def main():
                 origin = borrowed_from
                 n_borrowed += 1
             elif marker:
-                origin = strip_marker(origin)
+                origin = merges.get(pid, pid)
                 relation = "borrowed"
                 borrowed_from = origin
                 vof = ""
@@ -1279,7 +1279,7 @@ def main():
         n_merged += 1
 
     n_curated_borrowings = apply_borrowings(etyma_rows, load_borrowings())
-    # Nuristani/CDIAL grouping runs after durable IDs and editorial overlays.
+    # Nuristani words get their origins after durable IDs and curated links (nuristani_origins.py).
     burushaski_catalog = load_burushaski_catalog()
     burushaski_rows, burushaski_source_keys = apply_burushaski_catalog(
         etyma_rows + reflex_rows + ext_entry_rows,

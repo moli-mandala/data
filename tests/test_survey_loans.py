@@ -18,7 +18,7 @@ def survey_loans(mark=MARK):
 
 def test_survey_loans_are_borrowed_from_one_entry():
     rows = survey_loans()
-    assert len({row["Form_ID"] for row in rows}) == len(rows) >= 916
+    assert len({row["Form_ID"] for row in rows}) == len(rows) >= 914  # two of 916 words stood twice in their list
     for row in rows:
         assert (row["Kind"], row["Rank"], row["Status"]) == ("borrowed", "1", "accepted"), row
 

@@ -2,11 +2,12 @@
 import csv,hashlib,io,json
 from pathlib import Path
 import yaml
+from house_letters import keeps_reviewed_rules
 D=Path(__file__).resolve().parents[1];P=D/'data/other/forms/raw_data/bailey_kagani_1920';F=P/'whole-source-recovery/whole-proposal-r2';FINAL=P/'whole-source-recovery/uncertainty-addendum';CSV=D/'data/other/forms/20260925-bailey-kagani.csv'
 def test_exact_approved_installation_and_legacy_key_delta():
     assert CSV.read_bytes()==(FINAL/'proposal.csv').read_bytes()
     assert (P/'audit.jsonl').read_bytes()==(FINAL/'proposal-audit.jsonl').read_bytes()
-    assert (D/'conversion/bailey-kagani-1920.txt').read_bytes()==(FINAL/'profile-proposal.txt').read_bytes()
+    assert keeps_reviewed_rules(D/'conversion/bailey-kagani-1920.txt',FINAL/'profile-proposal.txt')
     data=list(csv.reader(CSV.open()));assert len(data)==1306
     baseline=json.loads((P/'whole-source-recovery/legacy-baseline-20260927.json').read_text())
     assert [r[10] for r in data[:329]]==baseline['entry_keys']

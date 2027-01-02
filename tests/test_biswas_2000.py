@@ -18,7 +18,8 @@ import pytest
 from segments.tokenizer import Tokenizer
 
 import _package_modules
-from compiled import own_set_links, without_version
+from compiled import article, own_set_links, unsettled_links, without_version
+from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
 ROOT = Path(__file__).parents[1]
@@ -277,8 +278,8 @@ def test_usage_texts_belong_to_rows():
 
 
 def test_relations_point_to_rows_and_entries():
-    # the page of an Addenda number only redirects to the main entry
-    turner = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])} - {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
+    # a number of the Addenda is good too: the build leads its words to the main entry
+    turner = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
     donors = {line["ID"] for line in read(ROOT / "data/other/params/20261231-dravidian-loan-donors.csv", ["ID"])}
     source_words = {line["Entry_Key"] for line in read(ROOT / "data/other/forms/20261231-sen-bengali.csv", rows.FIELDS) if ":donor:" in line["Entry_Key"]}
     for line in ROWS:
@@ -727,12 +728,15 @@ AWAITING_REBUILD = {"biswas2000:p998:e4", "biswas2000:p940:e26", "biswas2000:p78
 
 def test_every_row_survives_the_build(compiled):
     nodes, _, _ = compiled
+    unsettled = unsettled_links(STEM)                             # a doubtful link, also one from Jambu's own sets, gives a tag
     assert set(nodes) == set(BY_KEY)
     for name, node in nodes.items():
         line = BY_KEY[name]
-        assert all(node[field] == line[field] for field in ("Language_ID", "Gloss", "Native", "Etymology", "Source")), name
+        assert all(node[field] == line[field] for field in ("Language_ID", "Native", "Etymology", "Source")), name
+        assert public_gloss(node["Gloss"], node["Source"]) == public_gloss(line["Gloss"], line["Source"]), name
         assert (node["Description"], node["Original"], node["Form"]) == (line["Notes"], line["Form"], house(line["Form"])), name
-        assert set(node["Tags"].split()) == set(line["Tags"].split()) or name in AWAITING_REBUILD, name
+        tags = set(line["Tags"].split()) | ({"uncertain"} if node["ID"] in unsettled else set())
+        assert set(node["Tags"].split()) == tags or name in AWAITING_REBUILD, name
 
 
 def test_every_link_survives_the_build(compiled):
@@ -745,7 +749,7 @@ def test_every_link_survives_the_build(compiled):
         if line["Parameter_ID"]:
             expected = {("reflex", line["Parameter_ID"])}
         elif lender:
-            expected = {("borrowed", ids.get(lender, lender) if lender.startswith(("loan-", "sen1971")) else lender)}
+            expected = {("borrowed", ids.get(lender, lender) if lender.startswith(("loan-", "sen1971")) else article(lender))}
         elif line["Variant_Of_Key"]:
             expected = {("variant", nodes[line["Variant_Of_Key"]]["ID"])}
         elif line["Derivation_Parent_Keys"]:

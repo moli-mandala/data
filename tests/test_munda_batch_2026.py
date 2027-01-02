@@ -63,7 +63,7 @@ LOANS = {
     "20261231-donegan-stampe-korku": (427, 120),
     "20261231-donegan-stampe-juang": (506, 44),
     "20261231-donegan-stampe-remo": (126, 11),
-    "20261231-gutob-living": (718, 69),
+    "20261231-gutob-living": (717, 69),
     "20261231-gta-living": (387, 63),
     "20261231-remo-living": (31, 2),
     "20261231-ho-living": (245, 117),

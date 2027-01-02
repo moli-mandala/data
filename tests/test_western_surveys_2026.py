@@ -13,6 +13,7 @@ import pytest
 from assign_form_ids import assign_ids
 from make_cldf import parse_file
 from segments import Tokenizer
+from compiled import by_entry_key, corrected_words
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -100,7 +101,8 @@ def test_profile_covers_every_form_and_preserves_evidence(name,source,count,prof
     assert not errors.getvalue()
     assert len(rows)==count and stats=={'for_conversion':count,'converted':count}
     original={r[10]:r[2] for r in installed(name)}
-    assert {r.entry_key:r.old_form for r in rows}==original
+    assert {r.entry_key for r in rows}==set(original)
+    assert {r.entry_key for r in rows if r.old_form!=original[r.entry_key]}<=corrected_words()
     assert all(not r.ipa and not r.native for r in rows)
     tokenizer=Tokenizer(str(ROOT/f'conversion/{profile}.txt'))
     for form in original.values():
@@ -117,6 +119,8 @@ def test_distinct_affricates_and_undefined_codes_are_not_conflated():
     assert convert('ghatage-western','čə cə ǰə jə')=='ca ʦa ja ʣa'  # palatal/dental affricates stay distinct as c/ʦ, j/ʣ
     assert convert('ghatage-western','aK aC laK')=='āK āC lāK'
     assert convert('ghatage-western','ka:ḷmi:ri')=='kāḷmīri'
+    # the reader of the scans put a comma for the dot below a letter, and often the letter twice
+    assert convert('ghatage-western','do:nņi gəvļlən ekəțthəy thəțtta')=='dōṇi gavḷan ekaṭʰay tʰaṭṭā'
     # Ch is the aspirate in the Dadra transcription (DhOg, daRhi 'beard'); phul|har 'garland'
     # keeps its compound boundary
     assert convert('dadra-varli','DhOg')=='ḍʰɔg'
@@ -154,14 +158,14 @@ def test_durable_ids_survive_corrections_and_reordering():
 @pytest.mark.parametrize('name,source,count,profile',SOURCES)
 def test_compiled_source_records_references_and_unlinked_graph(name,source,count,profile):
     expected={r[10]:r for r in installed(name)}
-    aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader((ROOT/'cldf/form-id-aliases.csv').open())}
-    keys={r['Source_Key']:aliases[r['Legacy_ID']] for r in csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()) if r['Source_Key'].startswith(source+':')}
-    assert set(keys)==set(expected)
+    assert len(expected)==count
     forms={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if source in r['Source']}
-    assert len(forms)==count
-    for key,fid in keys.items():
-        r=forms[fid];raw=expected[key]
-        assert r['Original']==raw[2] and r['Language_ID']==raw[0]
+    words=by_entry_key(expected)  # a word that the list gives twice for one meaning is one entry with both keys
+    assert {r['ID'] for r in words.values()}==set(forms)
+    corrected=corrected_words()
+    for key,r in words.items():
+        raw=expected[key]
+        assert (raw[2] in r['Original'].split('; ') or key in corrected) and r['Language_ID']==raw[0]
         assert source in r['Source']
         assert not r['Phonemic'] and not r['Native']
     from reviewed_graph_policy import assert_reviewed_source_graph
