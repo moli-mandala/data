@@ -1980,6 +1980,20 @@ Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
 [package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
 and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
+### Telugu dialect dictionary of basket-making (*Māṇḍalika Vṛttipadakōśam* 6, 1992)
+
+`data/other/forms/20270102-dakshinamurthi-vpk-baskets.csv` has 7,822 rows from the 5,956 entries of Poranki
+Dakshinamurthi's dialect dictionary of basket-making and related crafts, another volume of the same series: bamboo and
+how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge, palmyra
+leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each word is
+tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the only scan on
+archive.org and checked against the page images. Five headwords are too faded to read. 3,527 compounds lead to the words
+they are made of, 1,040 words are linked to DEDR and DBIA entries that were chosen by hand, and 246 loans to their donor,
+mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made its link. The Telugu definitions and the
+page images are not in this repository. Regenerate with `make ingest SOURCE=20270102-dakshinamurthi-vpk-baskets`. The
+[package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md) describe the reading, the compounds and the links,
+and the [review record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
