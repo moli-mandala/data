@@ -144,6 +144,11 @@ class Turner:
                 elif row["Source"].startswith("dedr"):  # "kuyil (kuyilv-, kuyiṉṟ-)": without the stems
                     form = re.sub(r" ?\(.*?\)", "", row["Original"] or row["Form"])
                     dravidian[row["ID"]] = (row["Language_ID"], form, plain(row["Gloss"]))
+        # A number that Jambu had by mistake (12642-2) keeps the place of the right one until the tables are built again
+        with (ROOT / "data/editorial-changes.csv").open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["ID"] in self.entries and row["Into"] and row["Into"] not in self.entries:
+                    self.entries[row["Into"]] = self.entries.pop(row["ID"])
         self.cited: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
         self.dravidian: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
         with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:

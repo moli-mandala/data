@@ -237,9 +237,21 @@ def test_what_jambu_moves_is_still_in_turners_dictionary(turner):
     assert list(claims.wrong(thread, True, "", jambu)) == []
     assert list(claims.wrong(thread | {"Cited": "Pk. pōaï 'sews'"}, True, "", jambu))
 
-    jambu, word = copy.copy(turner), ("Pk", "sōsa", "drying up")
-    jambu.entries = turner.entries | {"12642-2": turner.entries["12642-2"] | {"Redirect": "12643"}}
-    jambu.cited, jambu.own = (words | {"12642": words["12642"] - {word}, "12643": {word}} for words in (turner.cited, turner.own))
+    jambu = copy.copy(turner)  # as if one of his entries were joined with another one
+    jambu.entries = turner.entries | {"10674": turner.entries["10674"] | {"Redirect": "10673"}}
+    love = line(FIRST, "p710:e9", 1)
+    cited = next(word for word in turner.cited["10674"] if love["Cited"].startswith(f"{word[0]}. {word[1]}"))
+    jambu.cited, jambu.own = (words | {"10674": words["10674"] - {cited}, "10673": words["10673"] | {cited}}
+                              for words in (turner.cited, turner.own))
+    assert love["Etymon"] == "10674"
+    assert list(claims.wrong(love, False, "rāga", jambu)) == []
+    jambu.entries = turner.entries
+    assert list(claims.wrong(love, False, "rāga", jambu))
+
+
+def test_a_number_that_jambu_had_by_mistake_gives_way_to_the_one_in_the_book(turner):
+    """12642-2 in the tables until they are built again, 12643 in the book."""
     dryness = line(FIRST, "p936:e15", 1)
-    assert dryness["Etymon"] == "12642-2"
-    assert list(claims.wrong(dryness, False, "śōṣa", jambu)) == []
+    assert dryness["Etymon"] == dryness["Equivalent_Etymon"] == "12643"
+    assert "12643" in turner.entries and "12642-2" not in turner.entries
+    assert list(claims.wrong(dryness, False, "śōṣa", turner)) == []
