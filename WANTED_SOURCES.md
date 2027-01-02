@@ -251,16 +251,18 @@ Sheth's dictionary and the Gāndhārī dictionary of gandhari.org are in. These 
 ## Digital Dictionaries of South Asia (DSAL)
 
 We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), the University of Chicago's South
-Asia library. Twenty-three are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
-*Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
-Macdonell's Sanskrit, Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's
-Odia, Raverty's Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil
-Lexicon*, and Tulpule and Feldhaus's Old Marathi. The other 45 are below; one of them, Biswas's *Samsad Bengali–English
-Dictionary*, lacks only its appendices.
+Asia library. Twenty-eight are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
+five vocabularies of Balochi (Barker, Collett, Mumtaz Ahmad and two of Dames), *Candrakanta* (Assamese), Carter's Sinhalese,
+Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri, Macdonell's Sanskrit, Maniku's Dhivehi, McGregor's
+Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's Odia, Raverty's Pashto, Rhys Davids and Stede's Pali,
+Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil Lexicon*, and Tulpule and Feldhaus's Old Marathi. The other 40
+are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks only its appendices.
 
 **In progress** (2 January 2027): the text of Gundert (Malayalam) is saved and is being turned into entries, although the
-table still calls it wanted. Saved too are Fallon (Hindustani), Brown (Telugu), Fabricius (Tamil), Collett and Mumtaz Ahmad
-(Baluchi), Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai) and Sharma (Manipuri).
+table still calls it wanted. Saved too are Apte (Sanskrit), Bahri and Caturvedi (Hindi), Bashir (Panjabi), Berntsen, Date and
+Vaze (Marathi), Brown (Telugu), Bulkin (Dari), Fabricius, McAlpin and Winslow (Tamil), Fallon and Shakespear (Hindustani), Gwynn
+(Sylheti), Hayyim (Persian), *Hobson-Jobson*, Jørgensen, Malla and Manandhar (Newar), Lorrain (Lushai), Schmidt (Nepali) and
+Sharma (Manipuri).
 
 DSAL's `robots.txt` closes the entry pages to automated tools, and most title pages restrict reuse. Copy a title only
 with permission, one page at a time, and write that permission in the source's manifest. "Rights" gives what the DSAL
@@ -274,11 +276,6 @@ title page says:
 
 | Order | Language | Dictionary | Rights | Scan | Status |
 |---|---|---|---|---|---|
-| 2 | Baluchi | Barker, Muhammad Abd-al-Rahman. 1969. *A Course in Baluchi*. [DSAL](https://dsal.uchicago.edu/dictionaries/barker/) | CC BY-NC-ND | [1, loan only](https://archive.org/details/courseinbaluchi0001bark), [2, loan only](https://archive.org/details/courseinbaluchi0002bark) | wanted |
-| 2 | Baluchi | Collett, N. A. 1986. *A Grammar, Phrase Book and Vocabulary of Baluchi*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/collett/) | reserved | none found | wanted |
-| 2 | Baluchi | Dames, M. Longworth. 1881. *A Sketch of the Northern Balochi Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/dames-sketch/) | CC BY-NC-ND | [scan](https://archive.org/details/dli.csl.7738) | wanted |
-| 2 | Baluchi | Dames, M. Longworth. 1922. *A Text Book of the Balochi Language*. [DSAL](https://dsal.uchicago.edu/dictionaries/dames-textbook/) | CC BY-NC-ND | [scan](https://archive.org/details/textbookofbaloch00damerich) | wanted |
-| 3 | Baluchi | Mumtaz Ahmad. 1985. *Baluchi Glossary: Elementary Level*. [DSAL](https://dsal.uchicago.edu/dictionaries/mumtaz/) | reserved | none found | wanted |
 | 3 | Bengali | Bhattacarya, Subhasha. 2003. *Samsada Bangala uccarana abhidhana*. 2nd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/bhattacharya/) | reserved | none found | wanted |
 | 3 | Bengali | Biswas, Sailendra. 2004. *Samsada Bangala abhidhana*. 7th ed. [DSAL](https://dsal.uchicago.edu/dictionaries/biswas-bangala/) | reserved | none found | wanted |
 | 1 | Bengali | Biswas, Sailendra. 2000. *Samsad Bengali–English Dictionary*. 3rd ed. [DSAL](https://dsal.uchicago.edu/dictionaries/biswas-bengali/) | reserved | none found | scan needed for the appendices, pages 1065–1093 (birds, animals, plants, administrative terms), which DSAL's text lacks; the rest: [data PR 93](https://github.com/moli-mandala/data/pull/93) |
@@ -423,6 +420,13 @@ the Andamanese Languages* ([1887](https://archive.org/details/dli.ministry.04152
   and Hemchandra Gosain. Some 22,000 words, with their origins. [Scan](https://archive.org/details/in.ernet.dli.2015.351764), out of
   copyright; its machine-read text has the Assamese well enough to start from, but not the English. *Candrakanta*, which is in, is
   later.
+- **Balochi**, scans on archive.org, out of copyright but for the last: Bruce, R. I. 1874. *Manual and Vocabulary of the Biluchi
+  Dialect* ([scan](https://archive.org/details/dli.csl.4606)); Gilbertson, G. W. 1923. *The Balochi Language: A Grammar and Manual*
+  ([scan](https://archive.org/details/in.gov.ignca.5479)) and 1925. *English–Balochi Colloquial Dictionary*
+  ([scan](https://archive.org/details/englishbalochico0000majo)); Marri, Mitha Khan. 1970. *Balochi–Urdu Lughat*
+  ([scan](https://archive.org/details/balochi-urdu-lughat)). The *Haft Zabānī Lughat* (Lahore 1974, 806 pp.), a dictionary of seven languages
+  from which Mumtaz Ahmad took his Balochi words, can be read page by page at
+  [Rekhta](https://www.rekhta.org/ebooks/detail/haft-zabani-lughat-ebooks).
 - **Vaagri Boli**: [issue #4](https://github.com/moli-mandala/data/issues/4).
 - **Hodgson's vocabularies of 1857**, some 250 words each (*Journal of the Asiatic Society of Bengal* 26): Dahi, Denwar, Pahari, Chepang,
   Bhramu, Vayu, Kuswar, Pakhya, Thakali and Tharu (pp. 320–332, a table whose Kusunda column is in) and seventeen Kiranti languages
