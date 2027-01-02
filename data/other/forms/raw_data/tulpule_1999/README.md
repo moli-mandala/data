@@ -83,9 +83,9 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
 | `Kind` | in Jambu | articles | named by the book |
 |---|---|---:|---:|
 | `reflex` | inherited from an entry (`Parameter_ID`) | 6,169 | 2,296 |
-| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,955 | 3,304 |
+| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,954 | 3,303 |
 | `formed` | formed from one of them with a prefix or an ending (`Derivation_Parent_Keys`) | 3,226 | 1,137 |
-| `parts` | a compound of two or more of them | 3,137 | 1,981 |
+| `parts` | a compound of two or more of them | 3,138 | 1,981 |
 | `own` | formed from other headwords of this book | 663 | 64 |
 | `variant` | another spelling or an abbreviation of a headword of this book | 909 | 826 |
 | `word`, `words` | borrowed from a Kannada, Persian, Arabic, Telugu or other word that Jambu has (in the sidecars) | 286 | |
@@ -102,7 +102,7 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
   names, his entry counts: *jūjha* 'battle' comes from *yudhyatē* 'fights' and not from *yuddha*, *cāsa* 'furrow' from
   *\*carṣa* and not from *sītā*. The same goes for the numbered sections of an entry.
 - **Words that Turner lacks.** He has a Sanskrit word only where a later language has kept it. Where he has no entry
-  for the very word that the book names, the link leads to that word in another dictionary: 1,744 articles to
+  for the very word that the book names, the link leads to that word in another dictionary: 1,743 articles to
   Macdonell's Sanskrit dictionary, such as *yūpa* 'sacrificial post', *upādāna* 'material cause' (Turner has only the
   verb, *dádāti* 'gives') and *gurukuḷa* 'the disciples of a guru' (*gurukula* 'teacher's house', not its two parts);
   16 Persian and Arabic loans to Steingass's, and 12 Kannada ones to Kittel's. `links.csv` names these words by their
