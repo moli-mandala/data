@@ -970,7 +970,7 @@ def main():
             pid = strip_marker(row["Parameter_ID"])
             as_printed.setdefault((merges.get(pid, pid), heading_text(info)), info)
     sections = {}  # entry -> {Turner's number or heading: address of the form}, which the Addenda to the entry use as well
-    section_forms = {}  # entry -> the spellings of those forms
+    section_forms = {}  # entry -> {spelling of such a form: its address}
     described = {}  # address of a form in headings.csv -> 'sound-variant' or 'replaced', a tag that its words have too
     reflex_rows = []
     ext_entry_rows = []  # synthetic extension/caus/morphemic-derivative + shared morpheme entries
@@ -999,7 +999,7 @@ def main():
         # comma-alternate) in header order → form 2, 3, …. A promoted form is re-id'd `<etymon>-<n>`.
         promoted_id, ext_by_morph, variant_by_info = {}, {}, {}
         section_by_num = sections.setdefault(merges.get(pid, pid), {})
-        spelled = section_forms.setdefault(merges.get(pid, pid), set())
+        spelled = section_forms.setdefault(merges.get(pid, pid), {})
         section_tag = {}  # suffix of a heading -> the tag of its entry and its words
         variant_tag = {}  # info -> the tag for its generated entry ('sound-variant' | 'replaced')
         if cdial:
@@ -1040,7 +1040,7 @@ def main():
                 while f"{pid}-{num}" in reserved:  # headings.csv has the forms that the first line leaves out
                     num += 1
                 num += 1
-                spelled.add(strip_accent(r["Form"]).strip("*-"))
+                spelled.setdefault(strip_accent(r["Form"]).strip("*-"), promoted_id[r["ID"]])
 
             # Promote derived-form sections with an explicit morpheme (extension "ext. -kk-",
             # causative "caus", or "Deriv. ... with -X-") to entries — one node per distinct suffix,
@@ -1169,7 +1169,7 @@ def main():
                 section_by_num[heading] = address or pid
                 if row["Form"]:
                     all_ids.add(address)
-                    spelled.add(strip_accent(row["Form"]).strip("*-"))
+                    spelled.setdefault(strip_accent(row["Form"]).strip("*-"), address)
                     section_edges.append((address, pid))
                     n_section += 1
                     for tag in {"sound-variant", "replaced"} & set(row["Tags"].split()):
@@ -1192,6 +1192,11 @@ def main():
                 if suffix:
                     promote("ext", suffix, "ext:" + suffix.strip("-"), "", True)
 
+        # The headword of an addendum can be a form that stands inside the entry: 14327 upaviṣṭá under 2245 úpaviśati.
+        added_to = None
+        if pid in merges:
+            here, there = (strip_accent(etyma_by_id[entry][2]).strip("*-") for entry in (pid, merges[pid]))
+            added_to = spelled.get(here) if here != there else None
         last_num = 0  # form number of the heading above, 0 where it names none (1 is mostly the headword itself)
         for r in group:
             if r["ID"] in self_reflex_ids:
@@ -1334,9 +1339,9 @@ def main():
                         r["Tags"] = " ".join(rtags)
                     else:
                         last_num = form_number(info, last_num)
-                        if last_num in section_by_num:
+                        if last_num in section_by_num or last_num == 0 and added_to:
                             mk = origin[0] if origin and origin[0] in ">~" else ""
-                            origin = mk + section_by_num[last_num]
+                            origin = mk + section_by_num.get(last_num, added_to)
                         elif last_num <= 1:
                             # shape-inferred extension of a base reflex (infer_extensions.py)
                             inf = inferred_ext.get(r["ID"])

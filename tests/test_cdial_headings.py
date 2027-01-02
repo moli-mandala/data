@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from section_addresses import SectionAddresses  # noqa: E402
+from turner_sections import PLACE  # noqa: E402
 from unify_cldf import form_number, heading_text, load_headings  # noqa: E402
 
 
@@ -106,3 +107,78 @@ def test_each_printed_form_stands_in_turners_text(main_entry):
             assert row["Form"].startswith("*") and row["By"], row
         elif row["Form"]:  # his star stays
             assert row["Form"].startswith("*") or not row["Printed"].startswith("*"), row
+
+
+# ---------------------------------------------------------------- the build
+
+
+@pytest.fixture
+def small_build(tmp_path, monkeypatch):
+    """A function that builds some of Turner's entries alone and says where each of his words stands."""
+    import burushaski_comparisons
+    import link_refs
+    import make_cldf
+    import unify_cldf
+
+    def table(name, lines):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        with (tmp_path / name).open("w", encoding="utf-8", newline="") as handle:
+            csv.writer(handle).writerows(lines)
+
+    def read(name, folder=ROOT):
+        with (folder / name).open(encoding="utf-8", newline="") as handle:
+            return list(csv.reader(handle))
+
+    def build(*numbers):
+        cdial, params, (header, *inferred) = (read(f"data/cdial/{name}.csv") for name in ("cdial", "params", "inferred-extensions"))
+        kept = [place for place, line in enumerate(cdial) if line[1] in numbers]
+        moved = {str(old): new for new, old in enumerate(kept)}  # the third table names line numbers
+        table("data/cdial/cdial.csv", [cdial[place] for place in kept])
+        table("data/cdial/params.csv", [line for line in params if line[0] in numbers])
+        table("data/cdial/inferred-extensions.csv", [header, *([moved[line[0]], *line[1:]] for line in inferred if line[0] in moved)])
+        table("data/cdial/section-addresses.csv", read("data/cdial/section-addresses.csv"))
+        for name in ("munda/forms", "munda/params", "dedr/dedr_new", "dedr/pdr", "dedr/params", "dbia/forms", "dbia/params", "etymologies"):
+            table(f"data/{name}.csv", [])
+        table(make_cldf.MERRIAM_DRAVIDIAN_DB_FILE, [])
+        table("data/nuristani_cognates.csv", [["Ancestor_ID"]])
+        table("data/strand_oia_redirects.csv", [["Strand_ID", "CDIAL_ID"]])
+        for name in ("cross-family-comparisons", "manual-cross-family-comparisons", "dbia/comparisons"):
+            table(f"data/{name}.csv", [make_cldf.CROSS_FAMILY_COLUMNS])
+        for name in ("languages", "dialects"):
+            table(f"cldf/{name}.csv", read(f"cldf/{name}.csv"))
+        monkeypatch.chdir(tmp_path)
+        for name in ("lang_set", "param_set", "included_params"):
+            monkeypatch.setattr(make_cldf, name, set())
+        monkeypatch.setattr(make_cldf.cognate_sets, "entries", lambda: [])
+        monkeypatch.setattr(make_cldf.cognate_sets, "texts", lambda: [])
+        monkeypatch.setattr(unify_cldf, "load_burushaski_catalog", lambda: [])
+        monkeypatch.setattr(unify_cldf, "append_burushaski_comparisons", lambda rows: burushaski_comparisons.append_comparisons(
+            rows, tmp_path / "cldf/comparisons.csv"))
+        monkeypatch.setattr(unify_cldf, "write_burushaski_comparison_audit", lambda rows: burushaski_comparisons.write_audit(
+            rows, tmp_path / "data/burushaski-audit.csv"))
+        make_cldf.main()
+        with open("cldf/parameters.csv", encoding="utf-8", newline="") as handle:
+            merges = link_refs.compute_merges(list(csv.DictReader(handle)))
+        table("cldf/merges.csv", [["Addendum_ID", "Main_ID"], *merges.items()])
+        unify_cldf.main()
+        header, *rows = read("cldf/forms.csv", tmp_path)
+        forms = {row[0]: dict(zip(header, row)) for row in rows}
+        words = defaultdict(set)
+        header, *rows = read("cldf/edges.csv", tmp_path)
+        for edge in (dict(zip(header, row)) for row in rows):
+            if edge["Kind"] == "reflex":
+                words[edge["Parent_ID"]].add((forms[edge["Child_ID"]]["Language_ID"], forms[edge["Child_ID"]]["Original"]))
+        return {row["ID"]: row["Form"] for row in forms.values() if row["Status"] == "entry" or PLACE.fullmatch(row["ID"])}, words
+
+    return build
+
+
+def test_a_word_stands_under_the_form_that_turner_has_it_from(small_build):
+    forms, words = small_build("2245", "14327", "5401", "14532", "7150", "11048")
+    # the number before the words, and a form that only their heading names
+    assert forms["11048-2"] == "likʰyatē" and ("H", "likhnā") in words["11048-2"]
+    assert forms["7150-2"] == "*nikka" and ("H", "nīkā") in words["7150-2"]
+    # an addendum whose headword stands inside the entry: 14327 upaviṣṭa, and 14532 *jhūṭa, the fourth form of 5401
+    assert forms["2245-3"] == "upaviṣṭa" and ("Sv", "beṭho") in words["2245-3"]
+    assert forms["5401-4"] == "*jʰūṭa" and ("G", "jhūṛī") in words["5401-4"]
+    assert not {("H", "likhnā"), ("H", "nīkā"), ("Sv", "beṭho"), ("G", "jhūṛī")} & (words["11048"] | words["7150"] | words["2245"] | words["5401"])
