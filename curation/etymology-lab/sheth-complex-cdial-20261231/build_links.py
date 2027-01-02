@@ -9,7 +9,8 @@ The dictionary came in in two parts, and each has a table, ``decisions-20260914.
 ``decisions-20261231.tsv``.  One line covers the senses of one headword that share a decision (see
 REVIEW.md).  ``Etymon`` is Turner's number for the Prakrit rows of these senses, ``Equivalent_Etymon`` the
 one for their Sanskrit equivalents; ``-`` means that the row was read and stays without a link, and a
-question mark makes the link uncertain.
+question mark makes the link uncertain.  A word that Turner lacks and that came from Dravidian has the
+number of the Dravidian Etymological Dictionary (DEDR) with a d, such as d4307, and its link is a loan.
 
 The permanent ID of a word stands in ``data/form-identities.csv``.  For a row that no rebuild of the
 tables has seen yet it follows from the key and the row number, so the link files have to be written
@@ -36,7 +37,7 @@ from etymology_assignments import FIELDS, FORMS_SIDECAR_DIR, write_file  # noqa:
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 PARTS = ("20260914-sheth", "20261231-sheth-complex")
-# A link names the version of Claude that worked it out, except where Turner himself has the word there
+# A link names the version of Claude that worked it out, except where Turner or the DEDR has the word there
 VERSION = "claude-opus-5-6"
 TURNER_HAS = {"headword+word", "word", "reference+word"}
 TURNER_HAS_EQUIVALENT = {"headword", "printed", "note", "reference"}
@@ -107,8 +108,20 @@ def bracket(equivalent: str) -> str:
     return f" Sheth's bracket has {equivalent}." if equivalent else ""
 
 
+def with_remark(note: str, remark: str) -> str:
+    return f"{note} {remark[0].upper()}{remark[1:]}." if remark else note
+
+
 def prakrit_note(decision: dict[str, str]) -> str:
     basis, equivalent, cited = decision["Basis"], decision["Equivalent"], decision["Cited"]
+    if decision["Etymon"].startswith("d"):
+        entry = f"this entry, such as {decision['Headword']}"
+        note = {
+            "word": f"The DEDR compares {cited} with the words of {entry}.",
+            "form": f"The DEDR compares another form of the word, {cited}, with those of {entry}.",
+            "reading": f"Read by form and meaning, like the words of {entry}; the DEDR compares no such Prakrit word.",
+        }[basis] + bracket(equivalent)
+        return with_remark(note, decision["Remark"])
     head, cites = headword(decision["Headword"]), turner(cited, decision["Etymon"])
     other_form = f"{cites}, not this form." if cited else "Turner cites no such Prakrit word."
     compound = ":sub:" in decision["Entry"]
@@ -145,10 +158,13 @@ def prakrit_note(decision: dict[str, str]) -> str:
         note = f"{reference}; {cites}."
     else:
         raise ValueError(f"{decision['Entry']}: unknown basis {basis!r}")
-    return f"{note} {decision['Remark'][0].upper()}{decision['Remark'][1:]}." if decision["Remark"] else note
+    return with_remark(note, decision["Remark"])
 
 
 def sanskrit_note(decision: dict[str, str]) -> str:
+    if decision["Equivalent_Etymon"].startswith("d"):
+        return ("The DEDR compares Sheth's Sanskrit equivalent with the words of this entry, such as "
+                f"{decision['Equivalent_Headword']}.")
     head = decision["Equivalent_Headword"].split(" '")[0]
     return {
         "headword": f"Sheth's Sanskrit equivalent is {headword(head)} {head}.",
@@ -160,15 +176,17 @@ def sanskrit_note(decision: dict[str, str]) -> str:
     }[decision["Equivalent_Basis"]]
 
 
-def link(row: Row, etymon: str, note: str, turner_has_it: bool, old: dict[str, str] | None) -> dict[str, str]:
+def link(row: Row, etymon: str, note: str, named_there: bool, old: dict[str, str] | None) -> dict[str, str]:
     """A line of a link file.  A link that is there already keeps its source, and September's also its note."""
     number, status = etymon.rstrip("?"), "uncertain" if etymon.endswith("?") else "accepted"
-    source = [row.source.split(";")[0], f"CDIAL[{number}]"] + ([] if turner_has_it else [VERSION])
+    dravidian = number.startswith("d")
+    source = [row.source.split(";")[0], f"dedr[entry {number[1:]}]" if dravidian else f"CDIAL[{number}]"]
+    source += [] if named_there else [VERSION]
     if old and (old["Etymon_ID"], old["Status"]) == (number, status):
         if old["Notes"].endswith(SEPTEMBER):
             return old
         source = [old["Source"]]
-    return {"Form_ID": row.id, "Etymon_ID": number, "Kind": "reflex", "Rank": "1", "Status": status,
+    return {"Form_ID": row.id, "Etymon_ID": number, "Kind": "borrowed" if dravidian else "reflex", "Rank": "1", "Status": status,
             "Source": ";".join(source), "Notes": note, "Pos": ""}
 
 

@@ -1,4 +1,4 @@
-"""The links of Sheth's Prakrit dictionary to Turner's, and the two tables of decisions behind them."""
+"""The links of Sheth's Prakrit dictionary to Turner's and to the DEDR, and the two tables of decisions behind them."""
 import copy
 import csv
 import re
@@ -85,9 +85,12 @@ def test_second_spellings_and_verb_forms_have_no_links_of_their_own(part):
 
 
 @pytest.mark.parametrize("stem", STEMS)
-def test_links_lead_to_entries_of_turner(stem, turner):
-    linked = {row["Etymon_ID"] for row in B.installed(stem)}
+def test_links_lead_to_entries_of_turner_and_loans_to_the_dedr(stem, turner):
+    rows = B.installed(stem)
+    linked, loans = ({row["Etymon_ID"] for row in rows if row["Kind"] == kind} for kind in ("reflex", "borrowed"))
+    assert {row["Kind"] for row in rows} <= {"reflex", "borrowed"}
     assert linked <= set(turner.entries) and not linked & turner.merged
+    assert loans <= set(turner.dravidian)
 
 
 @pytest.mark.parametrize("part, entry, sense, prakrit, sanskrit", [
@@ -99,7 +102,13 @@ def test_links_lead_to_entries_of_turner(stem, turner):
     (FIRST, "p214:e14", 7, "-", "-"),            # कच्छ [कक्ष] 'harem'
     (FIRST, "p214:e14", 8, "2592", "2592"),      # कच्छ [कक्ष] 'girth': kakṣyā̀
     (FIRST, "p214:e14", 17, "2618", "-"),        # कच्छ [कक्ष] 'watery land': the word kaccha
-    (FIRST, "p263:e33", 1, "-", ""),             # कोड्ड: kuḍḍa 'wonder', not kuḍḍa 'wall', where Turner has it
+    (FIRST, "p47:e1", 3, "d58?", ""),            # अण्णी "father's sister": the DEDR has it in two entries
+    (FIRST, "p85:e14", 1, "754?", ""),           # अवहण्ण "mortar": Turner has only Marathi vāhaṇ there
+    (FIRST, "p108:e30", 1, "1127", "1127"),      # आडि "a kind of bird"
+    (FIRST, "p108:e30", 2, "-", "-"),            # आडि "a kind of fish": one of the sets of Jambu, j84
+    (FIRST, "p134:e27", 2, "1592", ""),          # इल्ल "sickle"
+    (FIRST, "p134:e27", 3, "d2559", ""),         # इल्ल "poor": Dravidian illa "is not"
+    (FIRST, "p263:e33", 1, "3562?", ""),         # कोड्ड: kuḍḍa "wonder", not kuḍḍa "wall", where Turner has it
     (FIRST, "p265:e36", 1, "3615", ""),          # कोल्हुअ 'jackal'
     (FIRST, "p265:e36", 2, "3536", ""),          # कोल्हुअ 'sugarcane press'
     (FIRST, "p377:e4", 1, "11006", ""),          # णंगल 'beak': Turner has it with 'plough'
@@ -125,6 +134,7 @@ def test_links_lead_to_entries_of_turner(stem, turner):
     (SECOND, "p227:e1", 2, "2780", "2780"),      # कर 'tax'
     (SECOND, "p227:e1", 5, "2782", "-"),         # कर 'hail'
     (SECOND, "p248:e24", 1, "3597", "3597-2"),   # कुंच [क्रौञ्च]: the word krúñca, the equivalent krauñcá
+    (SECOND, "p258:e28", 1, "d1911", "d1911"),   # कूर "boiled rice": the DEDR compares the Sanskrit word too
     (SECOND, "p461:e22", 1, "6316", "6316"),     # दास 'slave'
     (SECOND, "p461:e22", 2, "6314", "6314"),     # दास 'fisherman'
     (SECOND, "p667:e26", 1, "-", "-"),           # मज्जण 'bathing', not mārjana 'cleaning'
@@ -186,6 +196,25 @@ def test_a_false_statement_about_turner_is_found(turner, column, false):
     decision = line(FIRST, "p214:e14", 1)
     assert list(claims.wrong(decision, False, "kakṣa", turner)) == []
     assert list(claims.wrong(decision | {column: false}, False, "kakṣa", turner))
+
+
+@pytest.mark.parametrize("part, entry, word, column, false", [
+    (SECOND, "p610:e15", "pulli", "Etymon", "d4306"),
+    (SECOND, "p610:e15", "pulli", "Headword", "Kannada puli 'lion'"),
+    (SECOND, "p610:e15", "pulli", "Cited", "Pkt. puli 'tiger'"),
+    (SECOND, "p610:e15", "pulli", "Cited", "Pkt. pulli 'lion'"),
+    (SECOND, "p610:e15", "pulli", "Cited", ""),
+    (SECOND, "p610:e15", "pulli", "Basis", "form"),
+    (SECOND, "p610:e15", "pulli", "Basis", "reading"),
+    (FIRST, "p228:e30", "karalī", "Basis", "word"),      # the DEDR writes karālī
+    (FIRST, "p928:e21", "sūlā", "Basis", "word"),        # the DEDR names no Prakrit word there
+    (SECOND, "p258:e28", "kūra", "Equivalent_Headword", "Kannada puli 'tiger'"),
+])
+def test_a_false_statement_about_the_dedr_is_found(turner, part, entry, word, column, false):
+    decision = line(part, entry, 1)
+    assert decision["Word"] == word
+    assert list(claims.wrong(decision, False, word, turner)) == []
+    assert list(claims.wrong(decision | {column: false}, False, word, turner))
 
 
 def test_a_verb_rests_on_a_word_of_turner_only_if_that_is_a_verb(turner):

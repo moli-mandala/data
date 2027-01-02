@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Test what the two tables of decisions say about Turner's dictionary (``build_links.py --claims``).
+"""Test what the two tables of decisions say about Turner's dictionary and the DEDR (``build_links.py --claims``).
 
 The compiled tables in ``cldf/`` have Turner's entries and the words that he cites in them.  His text, in
 ``data/cdial/cdial.pickle``, also has the words that he only names: beside another word of the entry, in
 the note in square brackets, or where he refers from one word to another ("kārita- see karṓti").  A
 decision says where the word stands, so this reads the entry and looks there, and it also looks whether
 a word that Turner is said not to cite is there after all.
+
+Words that Turner lacks and that came from Dravidian are linked to the Dravidian Etymological Dictionary (DEDR).
+Its entries are in the same tables, and so is the line at their end where it compares words of other languages.
 """
 
 from __future__ import annotations
@@ -27,6 +30,9 @@ sys.path.insert(0, str(ROOT / "data/other/forms/raw_data"))
 from sheth_segment import romanize  # noqa: E402
 
 CITED = re.compile(r"(?P<word>(?P<language>Pk|Ap)\. (?P<form>\S+(?: [^\s'(]+)?)(?: '.*?')?)(?: \((?P<place>note|text|\d\S*)\))?")
+# A word of the DEDR, and a Prakrit word that it compares
+DRAVIDIAN = re.compile(r"(?P<language>\S+) (?P<form>.+?) '(?P<gloss>.+)'")
+COMPARED = re.compile(r"Pkt\. (?P<form>\S+)(?: '(?P<gloss>.+)')?")
 WORD = re.compile(r"(°?)([a-zāīūṛṝḷēōïüṁḥṅñṭḍṇśṣ]+)", re.I)
 # Turner's abbreviations of the later languages.  What stands before the first of them is Sanskrit.
 LATER = (
@@ -128,17 +134,30 @@ class Turner:
     def __init__(self) -> None:
         self.entries: dict[str, dict[str, str]] = {}
         words: dict[str, tuple[str, str, str]] = {}
+        dravidian: dict[str, tuple[str, str, str]] = {}
         with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 if row["Language_ID"] == "Indo-Aryan" and re.fullmatch(r"\d+[a-z]?(?:-\d+x?)?", row["ID"]):
                     self.entries[row["ID"]] = row
                 elif row["Language_ID"] in ("Pk", "Ap") and row["Source"].startswith("CDIAL"):
                     words[row["ID"]] = (row["Language_ID"], row["Original"] or row["Form"], row["Gloss"])
+                elif row["Source"].startswith("dedr"):  # "kuyil (kuyilv-, kuyiṉṟ-)": without the stems
+                    form = re.sub(r" ?\(.*?\)", "", row["Original"] or row["Form"])
+                    dravidian[row["ID"]] = (row["Language_ID"], form, plain(row["Gloss"]))
         self.cited: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
+        self.dravidian: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
         with (ROOT / "cldf/edges.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 if row["Rank"] == "1" and row["Child_ID"] in words:
                     self.cited[row["Parent_ID"]].add(words[row["Child_ID"]])
+                elif row["Child_ID"] in dravidian and re.fullmatch(r"d\d+[A-Z]?", row["Parent_ID"]):
+                    self.dravidian[row["Parent_ID"]].add(dravidian[row["Child_ID"]])
+        # What the DEDR compares with the words of an entry: "Cf. Pkt. ( DNM ) pulli- tiger."
+        self.compared: dict[str, str] = defaultdict(str)
+        with (ROOT / "cldf/entry-texts.csv").open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["Form_ID"] in self.dravidian:
+                    self.compared[row["Form_ID"]] += " " + row["Content"]
         # The same words in the table made from his text, which has them under the entry, not under its sections
         self.own: dict[str, set[tuple[str, str, str]]] = defaultdict(set)
         with (ROOT / "data/cdial/cdial.csv").open(encoding="utf-8", newline="") as handle:
@@ -244,10 +263,44 @@ def quoted(gloss: str) -> str:
     return f" '{plain(gloss)}'" if gloss else ""
 
 
+def wrong_dravidian(line: dict[str, str], verb: bool | None, equivalent: str, turner: Turner) -> Iterator[str]:
+    """What a line says of the DEDR and is not so there."""
+    number, basis = line["Etymon"].rstrip("?"), line["Basis"]
+    if number not in turner.dravidian:
+        yield f"{number} is no entry of the DEDR"
+        return
+    match = DRAVIDIAN.fullmatch(line["Headword"])
+    if not any((language, form) == (match["language"], match["form"]) and match["gloss"] in gloss
+               for language, form, gloss in turner.dravidian[number]):
+        yield f"{line['Headword']} is not in {number}"
+
+    def named(abbreviation: str) -> list[str]:
+        text = turner.compared[number].partition(abbreviation)[2]
+        return re.findall(r"[^\W\d_][^\s,;=]*(?=-(?:[\s,;.]|$))|[^\W\d_]\S*[aeē]ï", text)
+
+    there = [word for word in named("Pkt.") if same(line["Word"], re.sub("[()]", "", word), verb is not False)]
+    form = ""
+    if line["Cited"]:
+        match = COMPARED.fullmatch(line["Cited"])
+        form = match["form"]
+        if form not in named("Pkt.") or (match["gloss"] or "") not in turner.compared[number].partition("Pkt.")[2]:
+            yield f"{line['Cited']} is not compared in {number}"
+    if basis != ("word" if form in there else "form" if form else "reading") or there and form not in there:
+        yield f"{line['Word']} in {number}: {there or 'not compared'}, but the line rests on {basis}"
+    if line["Equivalent_Etymon"] not in ("", "-"):
+        if (line["Equivalent_Etymon"], line["Equivalent_Headword"], line["Equivalent_Basis"]) != (
+                line["Etymon"], line["Headword"], "printed") or not any(
+                same(equivalent, letters(word), False) for word in named("Skt.")):
+            yield f"Sanskrit {equivalent} is not compared in {number}"
+
+
 def wrong(line: dict[str, str], verb: bool | None, equivalent: str, turner: Turner) -> Iterator[str]:
-    """What one line of a table says of Turner's dictionary and is not so there.
+    """What one line of a table says of Turner's dictionary, or of the DEDR, and is not so there.
 
     ``verb`` is None where Sheth's article does not say whether its word is one."""
+    if line["Etymon"].startswith("d"):
+        yield from wrong_dravidian(line, verb, equivalent, turner)
+        return
     for number, text in ((line["Etymon"], line["Headword"]), (line["Equivalent_Etymon"], line["Equivalent_Headword"])):
         entry = number.rstrip("?")
         if entry in ("", "-"):
