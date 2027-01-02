@@ -16,9 +16,10 @@
 
     python3 data/other/forms/raw_data/persian_arabic_loans_2027/build_links.py [--install]
 
-The script stops when a word is missing from its file or no longer has the form that the table gives.  With
-``--install`` it writes the links into ``data/other/forms/etymologies/``: a word with a link here has its origin
-from this table alone, and the rows of other words stay.  Offline; nothing here touches ``cldf/``.
+The script stops when a word is missing from its file or no longer has the form that the table gives; only a word
+named by its permanent address can be respelled.  With ``--install`` it writes the links into
+``data/other/forms/etymologies/``: a word with a link here has its origin from this table alone, and the rows of other
+words stay.  Offline; nothing here touches ``cldf/``.
 """
 
 from __future__ import annotations
@@ -104,7 +105,8 @@ def links() -> dict[str, list[dict[str, str]]]:
             raise ValueError(f"links.tsv: {name} or a word that it comes from is missing, or it stands twice")
         seen.add(name)
         word, forms = known[name], " + ".join(target.form for target in targets)
-        if (word.form, forms) != (line["Form"], line["From_Form"]):
+        # A permanent address stays with its word. The registry has all spellings of such a word, which a build can change.
+        if forms != line["From_Form"] or word.form != line["Form"] and name != word.address:
             raise ValueError(f"links.tsv: {name} is {word.form}, and {line['From']} is {forms}")
         if {"none": not targets, "component": len(targets) > 1}.get(line["Kind"], len(targets) == 1) is False:
             raise ValueError(f"links.tsv: {name}: {len(targets)} words do not fit {line['Kind']}")
