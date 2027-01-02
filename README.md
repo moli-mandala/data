@@ -1407,8 +1407,8 @@ and the corrections are in tables beside the importer. The Devanagari is transcr
 the short *a* only where it is said and च and ज in the two sounds that Molesworth describes. The complete articles
 are entry texts, and `Gloss` has a short meaning. His letters C, R, W and N. D. are the dialects
 `molesworth-konkan`, `-rajapur`, `-wari` and `-north-desh`; S, (S), P, A, T and Port. give the loan tags, but H
-(Hindustani) does not. 9,258 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
-the Sanskrit headword; 3,398 of them are borrowed, because one of the two books says so. 10,909 name the Marathi words
+(Hindustani) does not. 9,263 rows are linked to CDIAL, where Turner has the same Marathi word or, for learned words,
+the Sanskrit headword; 3,399 of them are borrowed, because one of the two books says so. 10,907 name the Marathi words
 that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth-marathi`. See the
 [package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the
 [review](source_checklists/20261231-molesworth-marathi-review.md).
@@ -1597,7 +1597,8 @@ excerpts that `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's 
 Munda 1968. The importers link nothing else; the next package does.
 
 The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
-[a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026).
+[a source of their own](#the-odisha-governments-dictionaries-of-its-tribal-languages-31-december-2026), and so is
+[Lasa Majhi's Santali-Odia dictionary](#lasa-majhis-santali-odia-dictionary-2-january-2027) with 19,245 rows.
 
 `data/other/forms/raw_data/munda_etyma_1985/` links Munda words to etyma, whatever source they come
 from. It holds David Stampe's "Munda Etyma" (1985), a file that joins the cognate sets of Pinnow 1959
@@ -2417,7 +2418,7 @@ Kashmiri Language* (1916–1932) with its Addenda: 56,042 rows from 21,163 artic
 edition of the Digital South Asia Library, used with permission via the SARVA project. Besides the headwords
 the rows are the compounds and phrases of each article (20,900), the case forms, feminines and participles
 that the book prints (12,700), and other spellings (4,100). The romanisation and the Nāgarī of every word were
-compared by program, and `corrections.csv` lists 521 repairs of the text.
+compared by program, and `corrections.csv` lists 522 repairs of the text.
 
 Phrases and compounds are derived from their headword; spellings and forms are its variants. "The same as X"
 gives a link where the two are spellings of one word, and otherwise a note. Words that Grierson also writes
@@ -2446,10 +2447,10 @@ stop or the final consonants of Munda. Two profiles turn it into Jambu's letters
 headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
 of the Gondi sentences.
 
-The books name no origins. 13,282 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
-to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
-Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
-those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
+The books name no origins. 21,460 words, about half of them, have links of Jambu's own to Turner, DEDR, a Munda set or a source word.
+155 source words that Jambu lacked, most of them English, Persian or Arabic, are in
+`data/other/params/20261231-odia-tribal-loan-donors.csv`. The twenty-first book, a scanned Santali dictionary, is
+[a source of its own](#lasa-majhis-santali-odia-dictionary-2-january-2027).
 
 Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
 [source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
@@ -2462,13 +2463,32 @@ the Government of Odisha printed in 2018 for its field staff and for teachers: 8
 same 364 words into English, Odia and the language, so one line of the list can be compared across all of them. Santali, in Ol
 Chiki letters, and Bhatri are among them, which the twenty dictionaries of the same series (above) lack.
 
-The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 3,002 of the
-4,605 words in the Indo-Aryan and Dravidian courses have links of Jambu's own to Turner, DEDR or a source word; the Munda words are
-to be linked together with those of the other Munda sources. The package also keeps the 370 example sentences of each course.
+The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 4,996 words
+have links of Jambu's own to Turner, DEDR, a Munda set or a source word. The package also keeps the 370 example sentences of each course.
 
 Rebuild with `make ingest SOURCE=20270101-odia-tribal-courses`. See the
 [source package](data/other/forms/raw_data/odia_tribal_courses_2018/README.md) and
 [review](source_checklists/20270101-odia-tribal-courses-review.md).
+
+## Lasa Majhi's Santali-Odia dictionary (2 January 2027)
+
+`data/other/forms/20270102-majhi-santali.csv` has the largest book of the same series, and the only one that goes from the language to
+Odia: Lasa Majhi's *Santali Odia Abhidhan* of 1995, in the printing of 2018. It gives 19,245 rows from 18,391 entries, which are 18,409 words
+and 836 further spellings. The scan lacks page 307. The state has released the book under CC BY 4.0.
+
+The book explains its words in Odia only. The English meanings were made from that, and the Odia stands in the note of each word. Claude
+Opus 5.6 read the page images, and two reading programs and Campbell's dictionary of 1899 were the check. The form is the book's spelling
+letter by letter. What its own signs stand for, such as ∞ for the checked *k*, was settled by comparing 3,588 words with Campbell's, and
+`conversion/majhi-santali.txt` gives them Jambu's letters.
+
+7,488 words have links of Jambu's own: 1,146 to a Munda set, 4,226 as loans to an entry of Turner's, 59 as loans to one of Jambu's own
+cognate sets, and 2,057 as loans to another Odia, Hindi, Bengali, Persian, Arabic or English word. 125 of them are marked as uncertain.
+English words that Jambu lacked, also 114, are in `data/other/params/20270102-majhi-santali-loan-donors.csv`. The package also keeps the
+1,313 example sentences. 542 words of Campbell's dictionary that had no link have one now, most of them from the same word in this book.
+
+Rebuild with `make ingest SOURCE=20270102-majhi-santali`. See the
+[source package](data/other/forms/raw_data/majhi_santali_2018/README.md) and
+[review](source_checklists/20270102-majhi-santali-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
@@ -2750,17 +2770,44 @@ page images. About 2,700 repairs are listed in the package. The quotations from 
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,875 words stand under an entry of DEDR and 316 under a loan
-set of DBIA or DEDR's appendix. 11,735 are linked as loans: 10,242 to a headword of CDIAL, and 1,493 to a source word that CDIAL
-lacks, mostly a Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
+and Turner, so the links to their dictionaries are Jambu's own. 6,887 words stand under an entry of DEDR and 316 under a loan
+set of DBIA or DEDR's appendix. 13,307 are linked as loans: 10,339 to a headword of CDIAL, and 2,968 to a source word that CDIAL
+lacks, mostly a learned Sanskrit, Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
 came through Marathi or Hindustani goes to the source of that word if Jambu has it. Compounds are linked to their members, learned
-words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 89%
-of the others reach an older word in this way, and 4,722 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
+words to the words that they are made of, and other spellings to the word that has the origin. 86% of the native entries and 96%
+of the others reach an older word in this way, and 3,094 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
 Dharwar. The 28 source words that Jambu did not have are entries in `data/other/params/20270101-kannada-loan-donors.csv`.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the
 [package notes](data/other/forms/raw_data/kittel_kannada_1968/README.md) and the
 [review](source_checklists/20261231-kittel-kannada-review.md).
+
+## Srinivasa Varma's Vaagri Boli dictionary, read again (2 January 2027)
+
+G. Srinivasa Varma's *Vaagri boli, an Indo-Aryan language* (Annamalai University, 1970) has a dictionary of the language
+of the Narikkuravar in Tamil Nadu: 2,441 numbered entries on pp. 172–269 (PDF pages 186–283 of the open scan in the
+Tamil Digital Library). Jambu had it since 2022 from an OCR that had read almost no dot below a letter and lost many
+length marks, beside 155 rows typed by hand. Claude Opus 5.6 has now read the image of every page.
+`raw_data/vaagri_dictionary.csv` keeps the reading in the letters of the book, with the comparison that an entry prints,
+and `raw_data/vaagri_links.csv` holds the origins. Corrections go into these two; `make ingest
+SOURCE=20220913-vaagri` makes the source file from them. See the
+[review](source_checklists/20220913-vaagri-review.md).
+
+`conversion/vaagri.txt` follows the sound chapter of the book (pp. 1–13): `:` is length, *R* a uvular trill (*ʀ*), *ɨ* a
+central vowel, and *J* only another shape of the book's *j*. *ʀ* and *h* often stand for an older *s*: *dēʀ* 'country'
+(*dēśá*), *hāp* 'snake' (*sarpá*). In 49 entries two words stand side by side and the second is another form of the
+first (key with `:v2`); entries 836 and 2116 print two different words. A plural is in the notes, and so is every
+misprint that the reading set right.
+
+1,576 entries have an origin. The book prints a number of Turner's in 444 entries and one of Burrow and Emeneau's first
+edition (DED) in 76. 70 of Turner's numbers are missing or lead to another article than the one meant (*ḍar* 'fear' has
+186 for 6186), so such a link names Claude's version as its source. A link that rests on the printed number alone has
+only `CDIAL[…]` or `dedr[entry …]`. 303 words are loans from a word that Jambu has, among them 110 from Persian or
+Arabic (Steingass), 107 from the Dravidian words of DEDR and 40 from Tamil words that only the *Tamil Lexicon* has. 170
+doubtful origins have the tag `uncertain`, and 865 entries have no origin.
+
+The older rows without a key keep their addresses through `data/other/form-respellings.csv`. 14 of them had the number
+of a neighbouring entry and lead to the right one now (`data/other/form_aliases/20270102-vaagri.csv`).
 
 ## Yoshioka's Eastern Burushaski vocabulary (14 September 2026)
 

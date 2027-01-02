@@ -1710,16 +1710,20 @@
     },
     {
       "addenda": [
+        "Dictionary or glossary",
         "OCR-heavy source",
         "Etymological/comparative source"
       ],
       "audits": [
+        "data/other/forms/raw_data/vaagri_dictionary.csv",
+        "data/other/forms/raw_data/vaagri_links.csv",
+        "source_checklists/20220913-vaagri-review.md",
         "source_checklists/installed-record-audit.csv.gz"
       ],
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 2382,
       "compiled_rows": 2427,
-      "entry_key_count": 2301,
+      "entry_key_count": 2492,
       "id": "20220913-vaagri",
       "importers": [
         "data/other/forms/raw_data/vaagri.py"
@@ -1732,22 +1736,22 @@
         "conversion/vaagri.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 2456,
+      "row_count": 2492,
       "row_widths": {
-        "15": 2456
+        "16": 2492
       },
-      "source_grammar_evidence_rows": 2408,
+      "source_grammar_evidence_rows": 2483,
       "source_key_counts": {
-        "srinivasa": 2456
+        "srinivasa": 2492
       },
       "source_keys": [
         "srinivasa"
       ],
       "tests": [
         "tests/test_vaagri.py",
-        "tests/test_source_checklists.py"
+        "tests/test_sound_profiles.py"
       ],
-      "unique_entry_key_count": 2301,
+      "unique_entry_key_count": 2492,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -3093,7 +3097,7 @@
       "row_widths": {
         "15": 15005
       },
-      "source_grammar_evidence_rows": 14643,
+      "source_grammar_evidence_rows": 14636,
       "source_key_counts": {
         "bashir2023": 15005
       },
@@ -19251,7 +19255,7 @@
       "row_widths": {
         "16": 90225
       },
-      "source_grammar_evidence_rows": 81709,
+      "source_grammar_evidence_rows": 81764,
       "source_key_counts": {
         "kittel1968": 90225
       },

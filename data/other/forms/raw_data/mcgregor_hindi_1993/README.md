@@ -33,8 +33,8 @@ xx + 1083 pp.). Citation key `mcgregor`.
 | `slips.csv` | by hand: 988 typing slips, 813 of them in Hindi, 92 in Sanskrit and 83 in English words |
 | `headwords.csv` | by hand: 545 headwords whose Devanagari and transliteration disagree, with the evidence for the right one |
 | `phrases.csv` | by hand: 286 phrases that the rules would write out wrongly |
-| `bases.csv` | by hand: the Hindi word meant by the etymology of 679 words |
-| `etyma.csv` | by hand: the entry of Turner's meant by the etymology of 632 words, or none |
+| `bases.csv` | by hand: the Hindi word meant by the etymology of 680 words |
+| `etyma.csv` | by hand: the entry of Turner's meant by the etymology of 633 words, or none |
 | `audit.jsonl.gz` | every article: what became of it and of each word in it, and where its etymology leads or why it leads nowhere |
 | `sample.csv`, `sample-review.csv`, `manifest.json` | the seeded sample and the verdicts on it, counts and checksums |
 

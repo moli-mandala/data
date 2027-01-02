@@ -17,6 +17,7 @@ import _package_modules
 import source_meta
 import tags
 from assign_form_ids import assign_ids
+from compiled import turner_lists_it
 from make_cldf import parse_file, source_entry_dedupe_key
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,11 +57,13 @@ def audit():
 
 @cache
 def sidecar():
-    """The lines of the etymology file: those that the importer writes, and those that were added to other words afterwards."""
+    """The lines of the etymology file: those that the importer writes, and those that were added afterwards."""
     linked = {lexicon.long(line["entry"]) for line in package("links.csv") if line["parents"]}
     own = {importer.form_id(key, number) for number, key in enumerate(rows()) if key in linked}
-    lines = table(importer.LINKS.relative_to(ROOT))
-    return [line for line in lines if line["Form_ID"] in own], [line for line in lines if line["Form_ID"] not in own]
+    parts = [], []
+    for line in table(importer.LINKS.relative_to(ROOT)):
+        parts[line["Form_ID"] not in own or turner_lists_it(line)].append(line)
+    return parts
 
 
 def row(name):
@@ -310,12 +313,12 @@ def test_links_added_after_the_import():
     """They were found by comparing the words that CDIAL does not print with its entries and with each other (see README.md)."""
     own, later = sidecar()
     assert own + later == table(importer.LINKS.relative_to(ROOT))
-    assert Counter(line["Kind"] for line in later) == {"derived": 2581, "reflex": 1750, "borrowed": 826, "component": 203} and len({line["Form_ID"] for line in later}) == 5257
-    assert all(line["Rank"] == "1" and line["Notes"] and line["Source"] for line in later)
-    assert Counter(line["Status"] for line in later) == {"accepted": 5298, "uncertain": 62}
+    assert Counter(line["Kind"] for line in later) == {"derived": 2581, "reflex": 1763, "borrowed": 826, "component": 203} and len({line["Form_ID"] for line in later}) == 5268
+    assert all((line["Rank"] == "1" or turner_lists_it(line)) and line["Notes"] and line["Source"] for line in later)
+    assert Counter(line["Status"] for line in later) == {"accepted": 5310, "uncertain": 63}
     named = {importer.form_id(key, number): line for number, (key, line) in enumerate(rows().items())}
     for line in later:
-        assert not any(named[line["Form_ID"]][name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key")), line
+        assert turner_lists_it(line) or not any(named[line["Form_ID"]][name] for name in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key")), line
         # What Singh or Turner takes from Persian or Arabic has no Indo-Aryan origin.
         assert not {"loan:Persian", "loan:Arabic"} & set(named[line["Form_ID"]]["Tags"].split()) or line["Kind"] in ("derived", "component"), line
     merged = {line["Addendum_ID"] for line in table("cldf/merges.csv")}

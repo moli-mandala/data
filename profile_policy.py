@@ -355,6 +355,7 @@ SCHWA = {
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
     "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
+    "majhi-santali",  # the same vowel, written ଆ with a dot: ଆ.ଡ଼ି
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "ramamurti-sora",  # Ramamurti 1938 writes ə beside a in Sora: əl-, al-
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list
@@ -578,6 +579,9 @@ OVERRIDES["singh"] = {"á": "ā", "í": "ī", "ú": "ū"}
 # of the Dravidian volumes the letter ଅ answers to the o or ɔ of other sources and ଆ to their a, as in
 # Odia itself (figures in raw_data/odia_tribal_2018/README.md).
 OVERRIDES["odia-tribal-sounds"] = {"a": "ɔ", "ā": "a", "ã": "ɔ̃", "ā̃": "ã"}
+# So does Majhi's Santali dictionary in the same script; ଅ behind a consonant stands for one vowel, not two
+# (ଚାପଅ is Campbell's capo; figures in raw_data/majhi_santali_2018/README.md).
+OVERRIDES["majhi-santali"] = {**OVERRIDES["odia-tribal-sounds"], "aa": "ɔ", "aã": "ɔ̃", "ãa": "ɔ̃"}
 
 # The letters of Khumi and Mara after the vowel charts of VanBik 2009: 536 (Khumi e [ɛ]; Mara u [ɯ],
 # ao [u], o [au]). Mara marks a high tone with an acute, a low one with a grave and a mid one with a

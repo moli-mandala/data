@@ -114,8 +114,10 @@ def plain_rows(path):
 
 @cache
 def linked_later():
-    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py."""
-    return {row["Form_ID"] for row in table("data/other/forms/raw_data/shared_origins_2027/words.csv")}
+    """Words that got their link, or another one, from another dictionary in January 2027: test_shared_origins.py and,
+    for words of Campbell's that are in Majhi's Santali dictionary too, test_lasa_abhidhan_1995.py."""
+    return {row["Form_ID"] for path in ("shared_origins_2027/words.csv", "majhi_santali_2018/campbell-words.csv")
+            for row in table(f"data/other/forms/raw_data/{path}")}
 
 
 def links_of(stem):
