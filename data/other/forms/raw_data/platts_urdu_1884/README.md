@@ -59,12 +59,12 @@ compound in it. The importer stops if a table names a word or a text that it doe
 | `headword_corrections.csv` | 1,766 | spellings of headwords: 802 roman, 663 Devanagari, 301 Arabic script |
 | `letter_corrections.csv` | 145 | language letters: 83 that the book leaves out, and 62 that are wrong |
 | `meanings_by_hand.csv` | 282 | short meanings written by hand |
-| `homonyms_by_hand.csv` | 304 | which of several words of one spelling a reference means |
+| `homonyms_by_hand.csv` | 305 | which of several words of one spelling a reference means |
 | `same_word_by_hand.csv` | 472 | whether two words that the book calls equal are one word (`yes`) or two synonyms (`no`) |
-| `sources_by_hand.csv` | 1,964 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
-| `sources_by_form.csv` | 4,169 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
-| `links_by_hand.csv` | 4,261 | links to CDIAL, to DEDR, to Jambu's own sets (*kad* 'when', j40) and to Persian and Arabic words, each with its reason; `Source` names the works behind it. 694 lines name only the language that a loan comes from, and 99 say that a word has no link. Compounds and second forms get a link only here |
-| `link_notes.csv` | 7 | status, source and note of single links in the sidecar |
+| `sources_by_hand.csv` | 1,968 | the word of this dictionary that a word is formed from or a variant of, where the book says so in words that no rule reads |
+| `sources_by_form.csv` | 4,168 | the same where the book does not say it: the word is its base with a regular ending or prefix (*lambāʼī* from *lambā*) |
+| `links_by_hand.csv` | 4,255 | links to CDIAL, to DEDR, to Jambu's own sets (*kad* 'when', j40) and to Persian and Arabic words, each with its reason; `Source` names the works behind it. 694 lines name only the language that a loan comes from, and 99 say that a word has no link. Compounds and second forms get a link only here |
+| `link_notes.csv` | 28 | status, source and note of single links in the sidecar; 27 are uncertain, most of them because McGregor gives them with a "perhaps" |
 
 ## From articles to rows
 
@@ -132,7 +132,7 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
 - **H says little about loans.** The preface calls "innumerable" Hindi words recent corruptions of Sanskrit ones.
   For a word marked H the bracket gives the Sanskrit equivalent, whether the word is inherited or learned.
 - **A word is a loan if either book calls it one.** A word that CDIAL has as a loan is tagged even if Platts has no
-  letter for it; a word marked S is a loan even where CDIAL lists it without a remark. 35,803 rows are loans.
+  letter for it; a word marked S is a loan even where CDIAL lists it without a remark. 35,806 rows are loans.
 - **Foreign words beside inherited ones.** A word that the book marks as Sanskrit, Persian, Arabic, Turkish or English
   alone, and explains by an inherited Hindi word, stands apart from it with the note "= X", so that it keeps its own
   mark.
@@ -145,11 +145,11 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
 |---|---:|
 | inherited: CDIAL prints the same Hindi word with the same meaning | 5,087 |
 | inherited: the Sanskrit word that Platts cites is a headword of CDIAL, and the sounds are those of an inherited word | 329 |
-| inherited: decided by reading | 2,086 |
+| inherited: decided by reading | 2,078 |
 | borrowed: a word marked S that CDIAL has as a headword, or beside one | 3,512 |
 | borrowed: the Sanskrit word that Platts cites is a headword of CDIAL, and the sounds are those of a learned word | 652 |
 | borrowed: CDIAL prints the same word as a loan, or Platts marks it S | 57 |
-| borrowed: decided by reading | 975 |
+| borrowed: decided by reading | 977 |
 | borrowed from a Persian or Arabic word that Jambu has | 398 |
 | a main word that takes the link its variants agree on, or a second spelling that CDIAL prints under another entry | 148 |
 | a compound or a second form that CDIAL has in an entry of its own: decided by reading | 345 |
@@ -188,18 +188,18 @@ writes them. They were compared with the Devanagari of the 45,896 spellings that
   take offence' beside *risnā* (592/49, 10794). No rule makes such a link.
 - ***kairī* 'unripe mango'** (888/56) has two origins: first a word of the Munda languages, as a possibility, and
   second Platts's own *karīra* 'caper bush'.
-- **The sidecars** (`data/other/forms/etymologies/20261231-platts-urdu.csv`, 1,963 links, and `…-persoarabic.csv`, 457)
+- **The sidecars** (`data/other/forms/etymologies/20261231-platts-urdu.csv`, 1,983 links, and `…-persoarabic.csv`, 457)
   hold what the forms table cannot: numbered sections of a CDIAL entry, second origins, and words that are borrowed
   from a word of another modern language. Rows that are added there later for other words stay when the importer runs
   again. So a link that is taken out of `links_by_hand.csv` has to be deleted there by hand.
 
-15,891 headwords have no link of any kind: 4,136 Hindi words, 3,888 Sanskrit words, most of them learned words that
+15,894 headwords have no link of any kind: 4,139 Hindi words, 3,888 Sanskrit words, most of them learned words that
 CDIAL does not list, and 7,867 others, nearly all Persian or Arabic.
 
 ## Links between words of this dictionary
 
-42,596 rows name the word or words that they are formed from (`Derivation_Parent_Keys`). Most are compounds and
-phrases, which hang on their headword. The 13,517 headwords among them come from the brackets ("[*ćoṭ*, q.v.+…]",
+42,598 rows name the word or words that they are formed from (`Derivation_Parent_Keys`). Most are compounds and
+phrases, which hang on their headword. The 13,519 headwords among them come from the brackets ("[*ćoṭ*, q.v.+…]",
 "(caus. of X)", "fem. of X"), from Platts's explanation ("the wife of a *baqqāl*"), or from the two tables above. Where a bracket names the base
 of an Arabic plural or comparative in Urdu script only (*aḵẖbār* "pl. of خبر"), it was found by reading.
 A row has only one kind of relation: an older origin before a main word, and a main word before the words that it is

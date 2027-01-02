@@ -2305,9 +2305,9 @@ and Arabic spelling of every headword were compared with each other, and the dou
 meaning, and the complete articles are entry texts. The letters S, P, A, T, E and PORT. before a word give the loan
 tags.
 
-13,589 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
-borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,596 rows name the word of
-this dictionary that they are formed from, and 26,039 are other forms of another word. 15,988 have no link, among
+13,583 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
+borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,598 rows name the word of
+this dictionary that they are formed from, and 26,040 are other forms of another word. 15,991 have no link, among
 them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks. `Link_Source` says whether Turner or
 Claude made a link; it is empty where Platts says it himself.
 
