@@ -48,11 +48,20 @@
 %lang Sv = dardic phal
 %lang Kalk = dardic phal
 %lang Mai = dardic kohist
+%lang Pas = dardic pash
+%lang laur = dardic pash
+%lang dar = dardic pash
+%lang ar = dardic pash
+%lang deg = dardic pash
+%lang kur = dardic pash
+%lang weg = dardic pash
+%lang gul = dardic pash
 
 %sound ʦ̣ = stop retroflex voiceless
 %sound ɣ = fricative velar voiced
 %sound ẓ = sibilant retroflex voiced
 %sound ɬ = liquid dental voiceless
+%sound x = fricative velar voiceless
 %book Bahri = Hardev Bahri, Lahndi Phonology, with special reference to Awāṇkārī, Allahabad 1962 | https://archive.org/details/Lahndi_Phonology/page/{}/mode/1up | p9=n44 p10=n45 p17=n52 p35=n70 p36=n71 p38=n73 p39=n74 p47=n82 p57=n92 p140=n175 p142=n177
 %book Bailey 1924 = Thomas Grahame Bailey, Grammar of the Shina (Ṣiṇā) Language, London 1924 | https://archive.org/details/dli.pahar.2243/page/{}/mode/1up | p3=n22 p6=n25 p7=n26 p9=n28 p11=n30
 %book Beames = John Beames, A Comparative Grammar of the Modern Aryan Languages of India, volume 1, London 1872 | https://archive.org/details/in.ernet.dli.2015.70507/page/{}/mode/1up | 27=n97 40=n164 41=n169 43=n176 45=n187 46=n192 47=n201 52=n215 53=n217 58=n235 59=n236 61=n264 62=n265 63=n267 64=n268 65=n270 66=n274 68=n280 73=n298 78=n312 80=n321 81=n326 82=n330 83=n335 85=n342
@@ -62,7 +71,7 @@
 %book Geiger = Wilhelm Geiger, Pāli Literature and Language, second part, translated by Batakrishna Ghosh, Calcutta 1943 | https://archive.org/details/in.ernet.dli.2015.282559/page/{}/mode/1up | 4=n79 5=n80 6=n80 10=n82 11=n83 12=n83 15=n85 16=n86 19=n87 23=n89 24=n90 25=n90 26=n91 28=n93 29=n93 30=n94 31=n95 33=n96 35=n98 36=n98 37=n99 38=n100 39=n101 40=n102 42=n104 43=n105 44=n105 45=n106 46=n106 49=n109 50=n109 51=n110 52=n111 53=n112 54=n114 55=n115 56=n116 57=n117 58=n118 59=n119 62=n121 64=n122 66=n124 74=n131
 %book Geiger 1919 = Wilhelm Geiger, Maldivian Linguistic Studies, edited by H. C. P. Bell, Journal of the Ceylon Branch of the Royal Asiatic Society, volume 27, extra number, Colombo 1919 | https://archive.org/details/jornalofceylonbr27wilh/page/{}/mode/1up | p104=n119 p105=n120 p108=n123 p109=n124 p110=n125 p111=n126 p112=n127 p113=n128 p114=n129 p115=n130 p116=n131 p117=n132 p118=n133 p119=n134 p120=n135 p121=n136
 %book Geiger 1938 = Wilhelm Geiger, A Grammar of the Sinhalese Language, Colombo 1938 | https://archive.org/details/geiger-sinhala_grammar/page/{}/mode/1up | 8=n35 9=n36 10=n37 11=n38 12=n39 13=n41 15=n42 18=n43 19=n44 21=n46 23=n48 24=n49 25=n51 26=n51 29=n54 30=n54 31=n56 32=n58 35=n60 39=n64 42=n67 44=n70 46=n72 50=n74 51=n75 55=n79 56=n80 57=n81 61=n85 63=n86 64=n87 65=n88 71=n92 74=n95 80=n101 83=n105 138=n154
-%book Grierson 1906 = George A. Grierson, The Piśāca Languages of North-Western India, London 1906 | https://archive.org/details/pisacalanguageso00grie/page/{}/mode/1up | 7=n97 8=n97 21=n102 31=n103 32=n103 35=n104 42=n104 48=n105 56=n107 70=n110 78=n111 86=n113 87=n113 95=n114 100=n114 120=n117 124=n117 126=n118 128=n118 141=n120 152=n122 157=n123 161=n123 165=n124 170=n125 171=n125 180=n126 182=n126 184=n127 194=n129 200=n129 204=n130 208=n130 211=n131 215=n131 222=n132 225=n133 230=n135 244=n137 246=n137 250=n138 273=n141 281=n142 291=n144 299=n145 300=n146 307=n147 312=n147 324=n149 325=n149 327=n150 328=n150
+%book Grierson 1906 = George A. Grierson, The Piśāca Languages of North-Western India, London 1906 | https://archive.org/details/pisacalanguageso00grie/page/{}/mode/1up | 7=n97 8=n97 21=n102 31=n103 32=n103 35=n104 42=n104 48=n105 56=n107 70=n110 78=n111 86=n113 87=n113 95=n114 100=n114 117=n116 120=n117 124=n117 126=n118 128=n118 137=n119 141=n120 152=n122 153=n122 157=n123 161=n123 165=n124 170=n125 171=n125 180=n126 182=n126 184=n127 194=n129 200=n129 204=n130 208=n130 211=n131 215=n131 220=n132 222=n132 225=n133 230=n135 237=n136 244=n137 246=n137 250=n138 273=n141 281=n142 291=n144 299=n145 300=n146 307=n147 312=n147 316=n148 319=n148 320=n148 324=n149 325=n149 327=n150 328=n150
 %book Grierson 1909 = George A. Grierson, An Introduction to the Maithilī Dialect of the Bihārī Language, second edition, Calcutta 1909 | https://archive.org/details/introductiontoma00grierich/page/{}/mode/1up | 32=n38
 %book Grierson 1916 = George A. Grierson, Linguistic Survey of India, volume 9, part 4: Pahāṛī Languages and Gujurī, Calcutta 1916 | https://archive.org/details/in.ernet.dli.2015.32110/page/{}/mode/1up | p33=n51 p114=n134 p116=n136
 %book Grierson 1919 = George A. Grierson, Linguistic Survey of India, volume 8, part 1: Sindhī and Lahndā, Calcutta 1919 | https://archive.org/details/in.ernet.dli.2015.227024/page/{}/mode/1up | p22=n44 p238=n267
@@ -77,7 +86,7 @@
 
 %stage mia | Old to Middle Indo-Aryan | about 600 BCE to 1 CE
 
-## accent-loss | The word accent is lost | mia K shin chit | | Geiger § 4; Pischel § 46; Chatterji § 142
+## accent-loss | The word accent is lost | mia K shin chit pash | | Geiger § 4; Pischel § 46; Chatterji § 142
 ; The musical accent of Vedic leaves no trace in the writing of any Middle Indo-Aryan language. A law that needs the accent has to stand above this one.
 ? never
 V1 > V1[-acc]
@@ -106,7 +115,7 @@ r̩ > i
 ? dialect | ts became cʰ
 t s > ʦ ʦʰ / V _ V
 
-## r-dental-ph | Vocalic r̩ makes t and d after it retroflex | phal | |
+## r-dental-ph | Vocalic r̩ makes t and d after it retroflex | phal pash | |
 ; hr̩daya > hiṛu 'heart', mr̩taka > muṛu 'died', vŕ̩ddʰikā > buḍi 'bribe'
 ? dialect | The dental stays dental
 {t d dʰ} > {ṭ ḍ ḍʰ} / r̩ _ | r̩ {t d} _
@@ -236,7 +245,7 @@ d y > y y / # u _
 ? dialect | r did not move
 ∅ > r / # {t d} _ V r {k g gʰ}
 
-## r-forward-ph | r moves forward to the stop before it where a labial, a velar, j or ś follows | phal | |
+## r-forward-ph | r moves forward to the stop before it where a labial, a velar, j or ś follows | phal pash | |
 ; karman > krām 'work', marman > brām 'joint', parśaka > prāśu 'ribs'
 ? dialect | r did not move
 m V1 r m > m r V1 m / # _
@@ -274,7 +283,7 @@ s T1 > T1[plain] T1[asp]
 ? never
 r > ∅ / V _ C C
 
-## r-drop-ph | r is lost before another group of consonants | phal | |
+## r-drop-ph | r is lost before another group of consonants | phal pash | |
 ? never
 r > ∅ / # C r V _ C | V _ C C
 
@@ -299,7 +308,7 @@ t s tʰ > ṭ ṭʰ / u _
 ? dialect | addʰa and aḍḍʰa 'half' stand side by side in the same texts
 r dʰ > ḍ ḍʰ / a _
 
-## three-ph | Of three consonants the weakest is lost, but not r after a nasal and a stop | phal | |
+## three-ph | Of three consonants the weakest is lost, but not r after a nasal and a stop | phal pash | |
 ; niḣṣkattaka > nikʰātu 'came out', but yantra > yāndr 'mill'
 ? loan | All three consonants are kept
 s > ∅ / T _ T
@@ -522,12 +531,131 @@ bʰ r > ẓ / V _
 ś r > ṣ / # _
 r > l / _ V ẓ
 
-## rt-tt-k | r makes t, tʰ and dʰ after it retroflex | K shin phal kohist | |
+## r-vowel-pas | Vocalic r̩ becomes i, ri after t, d, ś, m and gʰ, and u, a or ru beside a few consonants | pash | | Grierson 1906 § 31
+; kr̩ṣí > kiṣ 'field' (other dialects), vr̩kká > vik 'kidney' (other dialects), svásr̩ > saï 'sister' (Darrai-i Nur), tŕ̩ṇa > trin 'grass' (Laurowani)
+? dialect | r̩ had another outcome
+r̩ > i / _ #
+r̩ > u / v _ {ś m}
+r̩ > u / m _ N
+r̩ > a / n _
+r̩ > r i / {t d ś m gʰ} _
+r̩ > r u / # k _ m
+r̩ > i
+
+## s-first-pas | s is lost before an aspirate at the beginning, and sk becomes kʰ | pash | |
+; stʰā́na > tʰān 'place' (Laurowani), stʰū́ṇā > tʰun 'pillar' (Areti), spʰiyá > pʰi 'shoulder' (Areti)
+? dialect | The sibilant is still heard
+s {k kʰ} > ∅ kʰ / # _ // _ a n
+s kʰ > x ∅ / # _
+s T1[asp] > ∅ T1 / # _
+
+## sv-pas | sv becomes p before ā, and ś before i and a | pash | | Grierson 1906 § 316
+; svásr̩ > saï 'sister' (Darrai-i Nur), svastʰikā > sasti 'healthy' (other dialects)
+? dialect | The sibilant stays
+s v > p ∅ / # _ ā
+{ś s} v > {ś s} ∅ / # _
+
+## tr-pas | t, k, p or str and r become ɬ | dar deg weg kur | | Grierson 1906 § 137, 153
+; putrá > puɬ 'son' (Darrai-i Nur), strī́ > ɬi 'woman' (Wegali), tráyōdaśa > ɬui 'thirteen' (Kurangali)
+? dialect | The stop and r are both heard
+t t r > ṭ ṭ
+s t r > ɬ / # _
+{t k p} r > ɬ / # _
+n t r > n ∅ ∅ / V _ V
+t r > ɬ / V _ V
+
+## tr-laur | k or p and r become l | laur | |
+; kárman > lām 'work', pattraka > paṭā 'leaf'
+? dialect | The stop is still heard
+t t r > ṭ ṭ
+{k p} r > l / # _
+
+## pr-ar | k or p and r become pl, and b or m and r bl | ar | |
+; kárman > plom 'work', prajvāra > plajor 'fever', yantrá > źãr 'watermill'
+? dialect | The stop is still heard
+t t r > ṭ ṭ
+s t r > t r / # _
+{k p} r > p l / # _
+{bʰ b m} r > b l / # _
+V1 n t r > V1[nasal] r
+
+## vy-pas | vy becomes j at the beginning | Pas | |
+; vyúṣ > ju 'dawn', vyàŋga > jaŋg 'hobbling'
+? dialect | vy became v or b
+v y > j ∅ / # _
+
+## vy-v-pas | vy becomes v at the beginning | laur dar weg | |
+; vyādʰaka > vā 'throw' (Darrai-i Nur)
+? dialect | vy became j or b
+v y > v ∅ / # _
+
+## dr-pas | dr, gr, gʰr, bʰr and mr become l | dar deg weg kur Pas | | Grierson 1906 § 152, 204
+; grā́ma > lām 'village' (Darrai-i Nur), driṣṭi > leṣṭ 'span' (Darrai-i Nur), mriyátē > le 'dies' (Wegali)
+? dialect | The stop and r are both heard
+{d dʰ g gʰ b bʰ m} r > l / # _
+{d dʰ g gʰ b bʰ} r > l / V _
+
+## gr-laur | gr, gʰr, bʰr and mr become l | laur | | Grierson 1906 § 204
+; bʰrā́tr̩ > lāi 'brother', mriyátē > le 'dies'
+? dialect | The stop and r are both heard
+{g gʰ b bʰ m} r > l / # _
+
+## gr-ar | gr and gʰr become l | ar | |
+; grā́ma > lom 'village'
+? dialect | The stop and r are both heard
+{g gʰ} r > l / # _
+
+## rt-tt-k | r makes t, tʰ and dʰ after it retroflex | K shin phal kohist pash | |
 ; kartati > kaṭi 'cuts', ardʰa > aḍ 'half', but pardatē > padi 'farts'
 ? dialect | The dental stays dental, as in Panjabi
 r t > ṭ ṭ
 r tʰ > ṭ ṭʰ
 r dʰ > ḍ ḍʰ
+
+## rd-pas | rd becomes ḍ | pash | | Grierson 1906 § 237
+; hā́rdi > āṛ 'heart' (Darrai-i Nur), kaparda > kavāṛ 'small piece' (other dialects)
+? dialect | The dental stays dental
+r d > ḍ ∅ / V _ V
+
+## sc-pas | śc becomes c | pash | |
+; ścandā > cand 'fall' (other dialects)
+? dialect | The sibilant is still heard
+ś c > c c / V _
+ś c > ∅ c / # _
+
+## assimilation-pas | Unlike consonants become one double consonant, but a sibilant and a stop and a stop and r stay | pash | |
+; buḍya > buḍ 'bury' (Laurowani), pacyā > pac 'cook' (Darrai-i Nur), vāśya > vāś 'bark' (Darrai-i Nur)
+? loan | The two consonants are kept
+ś r > ṣ ṣ / V _ V
+ś r > ṣ / # _
+ś v > ś ś / V _ V
+h v > b b
+h {n ṇ} > n n
+{v r} v > b b
+v y > b b
+{r h} y > r r
+r {ś ṣ} > ṣ ṣ
+{ś ṣ} y > ś ś
+T1 T2 {l y v N} > T2[plain] T2
+T1 T2 > T2[plain] T2
+{r l ḣ} T1 > T1[plain] T1
+T1 {y v N} > T1[plain] T1
+T1 l > T1[plain] T1 / V _
+ḣ s > s s
+ḣ ś > ś ś
+s n > n n
+h {v r l y} > h ∅ / # _
+s {l r y v m n ṇ} > s s
+ś {l v m n ṇ} > ś ś
+ṣ {ṇ n} > ṇ ṇ
+ṣ {l v m} > ṣ ṣ
+{r l} s > s s
+{r l} N1 > N1 N1
+{n ṇ ñ} {y v} > {n ṇ ñ} {n ṇ ñ}@1
+m {y r l} > m m
+{r l} l > l l
+l {y v r} > l l
+v {y r l} > v v
 
 ## assimilation-k | Unlike consonants become one double consonant, but not a stop and r | K | | Grierson 1906 § 194, 230
 ; rakta > ratʰ 'blood', karṇa > kan 'ear', karman > kam 'work'; but cakra > ʦakʰᵃr 'wheel'
@@ -1224,7 +1352,7 @@ a v a > u m / _ #
 {n ṇ m} {d dʰ ḍ ḍʰ b bʰ} > {n ṇ m} {n ṇ m}@1
 V1 ṁ > V1[nasal] ∅
 
-## nasal-voice-sh | A voiceless stop is voiced after a nasal | shin phal kohist | | Grierson 1906 § 182
+## nasal-voice-sh | A voiceless stop is voiced after a nasal | shin phal kohist pash | | Grierson 1906 § 182
 ; This is the step between danta and don 'tooth': danda, then danna
 ? never
 N1 {k t ṭ p c} > N1 {g d ḍ b j}@2
@@ -1804,6 +1932,327 @@ V1[acc] > V1[-acc]
 ? never
 {ā ī ū ē ō} > {a i u e o}
 {ã̄ ī̃ ū̃ ē̃ ō̃} > {ã ĩ ũ ẽ õ}
+
+%stage pash | Pashai | about 500 to 1800 CE
+
+## ks-pas | ʦ̣ʰ from kṣ becomes c within a word | Pas laur dar ar deg kur weg | | Grierson 1906 § 56
+; kukṣí > kuc 'belly' (Laurowani), kukṣí > kuʦ 'belly' (Kurangali), kákṣa > kāc 'tinder' (Wegali)
+? dialect | It became ṣ
+ʦ̣ ʦ̣ʰ > c c / V _ V
+
+## ks-gul | ʦ̣ʰ from kṣ becomes ṣ within a word | gul | | Grierson 1906 § 56
+; ukṣa > ux 'long'
+? dialect | It became c
+ʦ̣ ʦ̣ʰ > ṣ ∅ / V _ V
+
+## ks-first-deg | ʦ̣ʰ from kṣ becomes ṣ at the beginning | deg gul | | Grierson 1906 § 56
+; kṣīrá > śir 'milk' (Gorayk), kṣīrá > xir 'milk' (Gulbahari)
+? dialect | It stayed ʦ̣ or became c
+ʦ̣ʰ > ṣ / # _
+
+## ts-pas | ts becomes ʦ | ar kur | |
+; matsyā > māʦ 'fish' (Areti)
+? dialect | The word has c or s
+t s > ʦ ∅ / V _ V
+
+## ts-c-pas | ts becomes c | Pas dar deg weg | |
+; mátsya > māc 'fish' (Darrai-i Nur)
+? dialect | The word has ʦ or s
+t s > c c / V _ V
+
+## ts-s-pas | ts becomes s | laur gul | |
+; mátsya > mās 'fish' (Laurowani)
+? dialect | The word has c
+t s > s s / V _ V
+
+## upa-pas | upa- becomes va- | Pas | |
+; upakāra > vār 'for the sake of'
+? dialect | The first vowel stays
+u p a > v a ∅ / # _ {C - m} V
+u p ā > v ā ∅ / # _
+
+## odasa-pas | -ōdaśa in the numerals becomes -uī | laur dar kur weg gul Pas | |
+; tráyōdaśa > trui 'thirteen' (Laurowani), tráyōdaśa > ɬui 'thirteen' (Wegali), ṣōdaśa > xui 'sixteen' (Gulbahari)
+? analogy | The numerals influence each other
+(a y) ō d a ś a > ∅ ∅ u ī ∅ ∅ ∅ / C _ #
+
+## dasa-laur | -adaśa in the numerals becomes -ī | laur | |
+; páñcadaśa > pañji 'fifteen', návadaśa > navi 'nineteen'
+? analogy | The numerals influence each other
+a d a ś a > ī ∅ ∅ ∅ ∅ / C _ #
+
+## dasa-dar | -adaśa in the numerals becomes -ū | dar | |
+; páñcadaśa > pañju 'fifteen', návadaśa > naü 'nineteen'
+? analogy | The numerals influence each other
+a d a ś a > ū ∅ ∅ ∅ ∅ / C _ #
+
+## dasa-deg | -adaśa in the numerals becomes -īū | deg ar | |
+; saptádaśa > satiu 'seventeen', návadaśa > naviu 'nineteen' (Gorayk)
+? analogy | The numerals influence each other
+a d a ś a > ī ū ∅ ∅ ∅ / C _ #
+
+## stop-loss-pas | k g c j t d, their aspirates and y are lost between vowels, p and b become v, and kʰ x | pash | |
+; pā́da > pā 'foot' (Laurowani), śāka > śā 'greens' (Gorayk), vikāla > vel 'night' (Darrai-i Nur), kaparda > kavāṛ 'small piece' (other dialects)
+? loan | The single consonant is kept
+{p b} > v / V _ V
+kʰ > x / V _ V
+{k g gʰ c cʰ j jʰ t tʰ d dʰ bʰ y} > ∅ / V _ V
+
+## s-loss-pas | s, ś and h are lost between vowels | pash | | Grierson 1906 § 273, 320
+; bahú > bo 'many' (Darrai-i Nur), māsikā > māi 'moon' (Laurowani)
+? dialect | s or ś is still heard
+{h ś s} > ∅ / V _ V
+
+## flap-pas | ṭ and ḍ become ṛ between vowels | pash | | Grierson 1906 § 117, 120
+; kaṭuka > kaṛu 'bitter' (other dialects), jʰāṭa > jāṛ 'shake down' (other dialects)
+? dialect | The stop stays
+{ṭ ḍ ṭʰ ḍʰ} > ṛ / V _ V
+
+## dd-pas | ḍḍ becomes ṛ | dar deg weg kur ar | |
+; ardʰaka > aṛā 'half' (Darrai-i Nur), laḍḍa > lāṛ 'lie' (Wegali)
+? dialect | The double ḍ stayed a stop
+ḍ {ḍ ḍʰ} > ṛ ∅
+
+## single-pas | A double consonant is made single | pash | |
+; ucca > uc 'high' (other dialects), lajjā > laj 'is ashamed' (Laurowani), kuṭṭa > kuṭ 'beat' (other dialects)
+? never
+C1 C1 > C1
+{k ṭ t p c ʦ g ḍ d b j} {kʰ ṭʰ tʰ pʰ cʰ ʦʰ gʰ ḍʰ dʰ bʰ jʰ} > ∅ {kʰ ṭʰ tʰ pʰ cʰ ʦʰ gʰ ḍʰ dʰ bʰ jʰ}
+
+## breath-pas | Voiced aspirates lose their breath | pash | | Grierson 1906 § 78
+; gʰalā > gal 'valley' (Gorayk), dʰāra > dār 'hold' (other dialects), laŋgʰa > laŋg 'descend' (Laurowani)
+? dialect | The breath stays
+{gʰ ḍʰ dʰ bʰ jʰ} > {g ḍ d b j}
+
+## breath-sibilant-pas | A stop after a sibilant loses its breath | Pas | |
+; jyēṣṭʰataraka > jeṣṭarā 'elder brother', svastʰikā > sasti 'healthy'
+? dialect | The breath stays
+{ṭʰ tʰ} > {ṭ t} / {ṣ s} _
+
+## breath-voiceless-pas | Voiceless aspirates lose their breath | dar deg | |
+; pʰā́la > pāl 'plough point' (Gorayk), múkʰya > muk 'face' (Gorayk), kʰurikā > kuri 'heel' (Darrai-i Nur)
+? dialect | The breath stays
+{kʰ ṭʰ tʰ pʰ cʰ ʦʰ ʦ̣ʰ} > {k ṭ t p c ʦ ʦ̣}
+
+## kh-x-pas | kʰ becomes x | ar kur weg | |
+; kʰura > xur 'foot' (Kurangali), kakkʰaṭaka > kaxaṛā 'hard' (Wegali), kʰuṭṭaka > xuṭo 'lame' (Areti)
+? dialect | kʰ stays
+kʰ > x
+
+## h-pas | h is lost at the beginning | dar ar deg kur weg Pas | | Grierson 1906 § 320
+; himá > im 'snow' (Darrai-i Nur), halā > al 'ploughshare' (Wegali)
+? dialect | h is still heard
+h > ∅ / # _
+
+## y-pas | y becomes ź at the beginning | laur weg gul ar Pas | | Grierson 1906 § 220
+; yūkuka > źu 'louse' (Laurowani), yantrá > źãr 'watermill' (Areti), yáva > źu 'barley' (other dialects)
+? dialect | y stays
+y > ź / # _
+
+## r-first-laur | r becomes ẓ at the beginning | laur | |
+; rahaṇa > ẓān 'standing'
+? dialect | r stays
+r > ẓ / # _
+
+## r-first-pas | r becomes ź at the beginning | ar kur | |
+; rōta > źea 'entrails' (Areti)
+? dialect | r stays
+r > ź / # _
+
+## nasal-stop-pas | A voiced stop is lost after its nasal at the end | pash | | Grierson 1906 § 184
+; jantú > jān 'snake' (Areti), gundra > gun 'vine' (Darrai-i Nur), lambi > lam 'slow' (Darrai-i Nur)
+? dialect | The stop is still heard
+{d ḍ b dʰ ḍʰ bʰ} > ∅ / {n ṇ m} _ {a i u} #
+n d r > n ∅ ∅ / _ a # | _ ē t {i ē} # | _ ē {i ē} #
+
+## i-e-pas | i becomes e before ṭ, ṣ, ṛ and l | dar deg weg | |
+; kilāta > kelā 'boy' (Darrai-i Nur), vr̩ttá > veṭ 'cross, pass' (Darrai-i Nur), tilaka > telā 'pancreas' (Gorayk)
+? dialect | i stays
+i > ē / _ {ṭ ṣ ṛ l}
+
+## i-e-ar | i becomes e before ṣ | ar | |
+; mahiṣaka > maeṣo 'buffalo', driṣṭi > dreṣṭ 'span'
+? dialect | i stays
+i > ē / _ ṣ
+
+## iv-pas | v is lost after i and before another vowel, and a after ō and ē | Pas laur dar deg weg kur gul | |
+; gōdʰā́ > go 'lizard' (Darrai-i Nur), gḗya > ge 'song' (Wegali), ōdaná > on 'rice' (Gorayk)
+? dialect | The sound is still heard
+v > ∅ / {i ī} _ V
+{a ā} > ∅ / {ō ē} _ # | {ō ē} _ C
+
+## ou-pas | ō becomes ū before i in the next syllable | dar deg weg | |
+; ōṣṭʰi > uṣṭ 'bank of a river' (Darrai-i Nur), tōlikka > tulik 'weighing' (Gorayk)
+? dialect | ō stays
+ō > ū / _ C C* {i ī}
+
+## vi-pas | vi before a vowel becomes j at the beginning | Pas | |
+; vicarā > jar 'speak', vibʰaŋga > jaŋg 'fear'
+? dialect | vi stays
+v {i ī} > j ∅ / # _ a
+
+## ng-pas | g is lost after ŋ | dar kur | |
+; áŋgāra > aŋār 'fire' (Darrai-i Nur), śŕ̩ŋga > ṣiŋ 'horn' (Kurangali)
+? dialect | g is still heard
+ŋ g > ŋ ∅
+
+## nd-flap-pas | ṇḍ becomes ṛ after a vowel that becomes nasal | dar | |
+; piṇḍā > pĩṛ 'firestone', kāṇḍikā > kā̃ṛi 'torch'
+? dialect | The nasal and the stop stay
+V1 ṇ {ḍ ḍʰ} > V1[nasal] ṛ ∅
+
+## stth-pas | ṣ is lost before ṭʰ | laur | | Grierson 1906 § 299
+; ṓṣṭʰa > uṭʰ 'lip', aṣṭʰikā > aṭʰi 'bone'
+? dialect | The sibilant is still heard
+ṣ ṭʰ > ∅ ṭʰ
+
+## n-pas | ṇ becomes n | laur ar | |
+; tŕ̩ṇa > trin 'grass' (Laurowani), drōṇa > dren 'bow' (Areti), cáṇḍa > cān 'sour' (Laurowani)
+? dialect | ṇ stays
+ṇ > n // _ {ṭ ḍ}
+
+## a-long-pas | a becomes long before one consonant, or st, and a last a that is lost | pash | |
+; tala > tāl 'roof' (Laurowani), nasta > nāst 'nose' (Laurowani), kárman > lām 'work' (Laurowani)
+? dialect | a stays short
+a > ā / _ {C - v} a # | _ s t a #
+
+## akka-pas | -aka becomes -ek where the k had been double | dar deg weg kur ar | |
+; śōṇakka > śoṇek 'red' (Darrai-i Nur), māsakka > maek 'moon' (Gorayk), puṣyakka > puśek 'flower' (Kurangali)
+? dialect | The vowel is another
+{a ā} > ē / V C* _ k a #
+
+## ia-pas | i and a after it become ē | dar deg kur | |
+; vikāla > vel 'night' (Darrai-i Nur), pītalaka > pelā 'yellow' (Gorayk)
+? dialect | The vowels stay apart
+{i ī} {a ā} > ē ∅ / _ C V
+
+## au-pas | au at the end becomes ō | pash | |
+; bahú > bo 'many' (Darrai-i Nur), bahú > bu 'many' (Laurowani)
+? dialect | The vowels stay apart
+a u > ō ∅ / _ #
+
+## ami-pas | -āmi becomes -ēm | pash | |
+; gaḍāmi > gaṛem 'my belly' (Gulbahari), mātulāmi > moulem 'my mother’s brother' (Areti)
+? dialect | The vowel is another
+ā m i > ē m ∅ / _ #
+
+## ava-pas | ava becomes ō within a word and at the end, and avi and aya ē | pash | |
+; náva > no 'nine' (Darrai-i Nur), lavaṇā > loṇ 'salt' (Darrai-i Nur), lavítra > letr 'reap' (Laurowani)
+? dialect | The vowels stay apart
+a v a > ō / _ C | _ #
+a v i > ē / _ C
+a y a > ē / _ C
+
+## aka-pas | -avaka and -āvaka become -ā | pash | |
+; gāvaka > gā 'cow' (Darrai-i Nur), yavaka > yo 'barley' (Kurangali)
+? dialect | The vowels stay apart
+{a ā} v a a > ā / _ #
+{a ā} v ā > ā / _ #
+
+## final-pas | Short vowels at the end are lost | pash | |
+; śāli > śāl 'rice' (Laurowani), cāla > cāl 'hair' (Darrai-i Nur), jantú > jān 'snake' (Areti)
+? never
+{a ā i u ō} > ∅ / V C C* _ #
+
+## v-u-pas | v is lost before u | Pas dar | |
+; lāpuka > lāu 'word' (other dialects), dēvuka > deu 'wolf' (other dialects)
+? dialect | v is still heard
+v > ∅ / V _ {u ū}
+
+## verb-pas | The ending of the verb becomes e | pash | |
+; kōrati > kore 'digs' (Laurowani), karati > kare 'does' (Gorayk)
+? never
+{a ē i ō ā} {i ī ē} > e / V C* _ #
+
+## verb-e-pas | The ending of a verb takes in the vowel before it | dar deg weg | |
+; dádāti > de 'gives' (Darrai-i Nur), mriyátē > le 'dies' (Wegali)
+? dialect | Both vowels are heard
+{a i ī} e > e ∅ / _ #
+
+## verb-ay-pas | The ending of a verb is a y after a, and is the only vowel heard after i | Pas laur ar kur | |
+; dádāti > day 'gives' (Laurowani), lábʰatē > lay 'finds' (Kurangali)
+? dialect | Both vowels are heard
+{a ā} e > {a a} y / _ #
+{i ī} e > e ∅ / _ #
+
+## end-pas | The endings -aka and -ikā become -ā and -ī | pash | |
+; karaka > karā 'well' (other dialects), pītalaka > pelā 'yellow' (Darrai-i Nur), māsikā > māi 'moon' (Laurowani)
+? affix | The word has another ending
+{a i u} {a ā} > {ā ī ū} ∅ / _ #
+
+## contraction-pas | Two vowels become one | pash | |
+; pā́da > pā 'foot' (Laurowani), jāmātaka > jāmā 'son-in-law' (Wegali), yūkuka > yu 'louse' (Darrai-i Nur)
+? dialect | The two vowels stay apart
+repeat: {a ā} {a ā} > ā
+{i ī} {i ī} > ī
+{u ū} {u ū} > ū
+
+## st-pas | st becomes s at the end | dar deg kur | |
+; nasta > nās 'nose' (Darrai-i Nur), hásta > os 'hand' (Kurangali)
+? dialect | The t is still heard
+s t > s ∅ / _ #
+
+## aa-deg | ā becomes short before another vowel | deg | |
+; bʰrā́tr̩ > laï 'brother', māsakka > maek 'moon'
+? dialect | ā stays long
+ā > a / _ V
+
+## aa-pas | ā becomes short before another syllable | Pas | |
+; pāṣī́ > paṣi 'wall', kapālaka > kavalā 'corncob'
+? dialect | ā stays long
+ā > a / _ C V
+
+## o-e-pas | ō becomes ē | ar kur | |
+; drōṇa > dren 'bow' (Areti), lavaṇā > len 'salt' (Areti), gōdʰakka > gek 'lizard' (Kurangali)
+? dialect | The vowel stays
+ō > ē
+
+## o-u-pas | ō becomes ū | gul | |
+; lṓman > lum 'wool', kōra > kur 'dig'
+? dialect | The vowel stays
+ō > ū
+
+## o-u-laur | ō becomes ū in words of one syllable | laur Pas | |
+; cōrá > cur 'thief' (Laurowani), krṓśa > kru 'voice' (other dialects)
+? dialect | The vowel stays
+ō > ū / # C* _ C* #
+
+## a-o-pas | ā becomes ō | ar kur gul | |
+; kárman > plom 'work' (Areti), māra > mor 'kills' (Kurangali), yavaka > yo 'barley' (Kurangali)
+? dialect | The vowel stays
+ā > ō
+
+## a-long-ar | a becomes long in a word of one syllable before t, ʦ, n and c | ar | |
+; jantú > jān 'snake', matsyā > māʦ 'fish'
+? dialect | a stays short
+a > ā / # C* _ {t ʦ n c} #
+
+## c-kur | c becomes ʦ within a word and j z | kur | |
+; janā > zan 'person', kukṣí > kuʦ 'belly', jāmātaka > zomo 'son-in-law'
+? dialect | c or j stays
+{c cʰ} > {ʦ ʦʰ} / V N* _
+j > z
+
+## s-deg | ṣ becomes ś | deg | |
+; varṣá > vāś 'rain', túṣa > tuś 'straw'
+? never
+ṣ > ś
+
+## s-weg | ś becomes s | weg | |
+; śā́lā > sāl 'cattle shed', śyāmakka > sāmek 'black'
+? dialect | ś stays
+ś > s
+
+## s-gul | ṣ becomes x | gul | |
+; kṣīrá > xir 'milk', ṣōdaśa > xui 'sixteen'
+? dialect | ṣ stays
+ṣ > x
+
+## length-pas | Long and short vowels are not told apart but a and ā | pash | |
+; pūra > pur 'big fire' (Laurowani), sūra > sur 'sun' (other dialects), kōrati > kore 'digs' (Laurowani)
+? never
+{ī ū ē ō} > {i u e o}
+{ī̃ ū̃ ē̃ ō̃} > {ĩ ũ ẽ õ}
 
 %stage si | Sinhala and Dhivehi | about 200 BCE to 900 CE
 
@@ -3228,10 +3677,10 @@ s > ś / _ {i ī ĩ ī̃ e ẽ} | {i ī ĩ ī̃} _
 k s > c cʰ
 {t p c} s > c cʰ
 
-## r-a | r̩ became a | pkt -M -OM K shin chit -OG -Ko phal kohist | dialect | Pischel § 49; Bloch § 30–31; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-k, r-vowel-sh, r-vowel-kho, r-vowel-ph
+## r-a | r̩ became a | pkt -M -OM K shin chit -OG -Ko phal kohist pash | dialect | Pischel § 49; Bloch § 30–31; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-k, r-vowel-sh, r-vowel-kho, r-vowel-ph, r-vowel-pas
 r̩ > a
 
-## r-i | r̩ became i | pkt K shin chit phal kohist | dialect | Pischel § 50; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-m, r-vowel-k, r-vowel-sh, r-vowel-kho, r-vowel-ph
+## r-i | r̩ became i | pkt K shin chit phal kohist pash | dialect | Pischel § 50; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-m, r-vowel-k, r-vowel-sh, r-vowel-kho, r-vowel-ph, r-vowel-pas
 r̩ > i
 
 ## r-a-pa | r̩ became a | pali | dialect | Geiger § 12 | instead of r-vowel-pa
@@ -3243,13 +3692,13 @@ r̩ > i
 ## r-u-pa | r̩ became u | pali | dialect | Geiger § 12 | instead of r-vowel-pa
 r̩ > u
 
-## r-u | r̩ became u | pkt K shin chit phal kohist | dialect | Pischel § 51; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-m, r-vowel-k, r-vowel-sh, r-vowel-kho, r-vowel-ph
+## r-u | r̩ became u | pkt K shin chit phal kohist pash | dialect | Pischel § 51; Chatterji § 173; Turner § 18 | instead of r-vowel, r-vowel-m, r-vowel-k, r-vowel-sh, r-vowel-kho, r-vowel-ph, r-vowel-pas
 r̩ > u
 
 ## rt-tt | r made the dental after it retroflex | mia -B -MB K | dialect | Geiger § 64; Pischel § 289–291; Bloch § 113–116; Turner § 35, 43 | before assimilation, assimilation-s, assimilation-k
 r {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ}@2 {ṭ ṭʰ ḍ ḍʰ}@2
 
-## dental-retro | A dental became retroflex by itself | mia K shin chit phal kohist | sporadic | Geiger § 64; Pischel § 333; Beames § 59; Bloch § 117–118; Chatterji § 267; Turner § 44 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## dental-retro | A dental became retroflex by itself | mia K shin chit phal kohist pash | sporadic | Geiger § 64; Pischel § 333; Beames § 59; Bloch § 117–118; Chatterji § 267; Turner § 44 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {t tʰ d dʰ} {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ} {ṭ ṭʰ ḍ ḍʰ}
 n {t tʰ d dʰ} > ṇ {ṭ ṭʰ ḍ ḍʰ}
 
@@ -3263,7 +3712,7 @@ Long1 ṁ s {ṭ ṭʰ} r > Long1 ḍʰ
 ## initial-retro | An initial dental became retroflex | mia K | sporadic | Geiger § 42; Pischel § 218, 222; Trumpp § 6; Bloch § 119; Chatterji § 267; Turner § 44 | after initial-cluster
 {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ} / # _
 
-## medial-t-retro | A dental between vowels became retroflex | mia K shin chit phal kohist | sporadic | Geiger § 42; Pischel § 218–219; Bloch § 117–118; Chatterji § 267 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## medial-t-retro | A dental between vowels became retroflex | mia K shin chit phal kohist pash | sporadic | Geiger § 42; Pischel § 218–219; Bloch § 117–118; Chatterji § 267 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {t tʰ d dʰ} > {ṭ ṭʰ ḍ ḍʰ} / V _ V
 
 ## ss-long | A vowel was made long before a single s | Pk pali | dialect | Geiger § 6; Pischel § 62–65 | after assimilation, assimilation-s
@@ -3281,7 +3730,7 @@ s tʰ > ṭ ṭʰ
 ## rr-l | l for ṛ | nia | dialect | Hoernle § 105; Turner § 45 | after stress-gone, i-u
 {ṛ ṛʰ} > {l lʰ}
 
-## r-l | l for r | mia K shin chit phal kohist | dialect | Geiger § 44; Pischel § 256–257; Beames § 63; Bloch § 141; Chatterji § 295; Turner § 52 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## r-l | l for r | mia K shin chit phal kohist pash | dialect | Geiger § 44; Pischel § 256–257; Beames § 63; Bloch § 141; Chatterji § 295; Turner § 52 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 r > l
 
 ## d-l | ḍ became l | pkt | dialect | Pischel § 240; Hoernle § 105; Turner § 45 | after retroflex-voicing
@@ -3306,7 +3755,7 @@ Long1 > Long1[short] / # C* _
 ## lengthened | A short vowel was lengthened | nia | sporadic | Hoernle § 65; Bloch § 49 | before stress-gone, i-u
 Short1 > Short1[long] / # C* _
 
-## deasp | An aspirate lost its aspiration | mia K shin chit phal kohist | sporadic | Geiger § 40; Pischel § 213; Bloch § 87–89; Chatterji § 240–243; Turner § 40 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## deasp | An aspirate lost its aspiration | mia K shin chit phal kohist pash | sporadic | Geiger § 40; Pischel § 213; Bloch § 87–89; Chatterji § 240–243; Turner § 40 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 C1[asp] > C1[plain]
 
 ## h-lost | h was lost | nia | sporadic | Hoernle § 32; Chatterji § 302, 304; Turner § 40, 72 | after stress-gone, i-u
@@ -3322,10 +3771,10 @@ a i > e
 k > g / V _ V
 {g c j t d y} > ∅ / V _ V
 
-## voiced | A voiceless stop became voiced | mia K shin chit phal kohist | dialect | Geiger § 38; Pischel § 192, 202 | after stress-gone, i-u, assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## voiced | A voiceless stop became voiced | mia K shin chit phal kohist pash | dialect | Geiger § 38; Pischel § 192, 202 | after stress-gone, i-u, assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {k c ṭ t p kʰ cʰ ṭʰ tʰ pʰ} > {g j ḍ d b gʰ jʰ ḍʰ dʰ bʰ}
 
-## voiceless | A voiced stop became voiceless | mia K shin chit phal kohist | dialect | Geiger § 39; Pischel § 191, 202 | after stress-gone, i-u, assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## voiceless | A voiced stop became voiceless | mia K shin chit phal kohist pash | dialect | Geiger § 39; Pischel § 191, 202 | after stress-gone, i-u, assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {g j ḍ d b gʰ jʰ ḍʰ dʰ bʰ} > {k c ṭ t p kʰ cʰ ṭʰ tʰ pʰ}
 
 ## t-d | t became d between vowels, as in Śaurasenī | Pk | dialect | Pischel § 203; Beames § 52 | instead of stop-loss
@@ -3341,7 +3790,7 @@ t > d / V _ V
 ## v-lost | v was lost between vowels | pkt K | sporadic | Pischel § 186 | after p-v
 v > ∅ / V _ V
 
-## m-v-odd | m between vowels became v, and no vowel is nasal | pkt K shin chit phal kohist | dialect | Pischel § 251; Bloch § 137 | after assimilation, assimilation-s, assimilation-l, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## m-v-odd | m between vowels became v, and no vowel is nasal | pkt K shin chit phal kohist pash | dialect | Pischel § 251; Bloch § 137 | after assimilation, assimilation-s, assimilation-l, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 m > v / V _ V
 
 ## v-m | v became m | pkt -M -OM K -OG -Ko | sporadic | Pischel § 261 | after p-v
@@ -3350,7 +3799,7 @@ v > m
 ## s-h-odd | s became h | pkt -P -S -L -srk -awan -kcch | dialect | Pischel § 262–264 | after assimilation, assimilation-s, assimilation-l
 s > h / V _ V | # _
 
-## first-vowel | The first vowel was lost | mia K shin chit phal kohist | sporadic | Pischel § 141; Beames § 46; Turner § 23 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## first-vowel | The first vowel was lost | mia K shin chit phal kohist pash | sporadic | Pischel § 141; Beames § 46; Turner § 23 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {a ā i ī u ū} C1 C1 > C1 / # _ V
 {a ā i ī u ū e o ē ō} > ∅ / # _ C V
 
@@ -3366,7 +3815,7 @@ Long1 > Long1[short]
 ## lengthened-pk | A short vowel was lengthened | Pk pali K shin | sporadic | Geiger § 24, 33; Pischel § 77–78 | after assimilation, assimilation-s, assimilation-k, assimilation-sh
 Short1 > Short1[long] / _ C V | _ #
 
-## nasal-for-double | A nasal stands for the first of two consonants | mia K shin chit phal kohist | sporadic | Geiger § 6; Pischel § 74; Bloch § 69; Chatterji § 178; Turner § 16 | after assimilation, assimilation-s, assimilation-l, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## nasal-for-double | A nasal stands for the first of two consonants | mia K shin chit phal kohist pash | sporadic | Geiger § 6; Pischel § 74; Bloch § 69; Chatterji § 178; Turner § 16 | after assimilation, assimilation-s, assimilation-l, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 s s > ṁ s
 {k g c j ṭ ḍ t d p b} {k g c j ṭ ḍ t d p b} > {ŋ ŋ ñ ñ ṇ ṇ n n m m} {k g c j ṭ ḍ t d p b}
 {k g c j ṭ ḍ t d p b} {kʰ gʰ cʰ jʰ ṭʰ ḍʰ tʰ dʰ pʰ bʰ} > {ŋ ŋ ñ ñ ṇ ṇ n n m m} {kʰ gʰ cʰ jʰ ṭʰ ḍʰ tʰ dʰ pʰ bʰ}
@@ -3377,13 +3826,13 @@ T1[plain] > T1[asp]
 ## s-ch | An initial sibilant became cʰ | mia K | sporadic | Geiger § 40; Pischel § 211; Chatterji § 262 | after sibilants
 s > cʰ / # _
 
-## a-i-pk | a became i | Pk pali K shin chit phal kohist | sporadic | Geiger § 19; Pischel § 101–103 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## a-i-pk | a became i | Pk pali K shin chit phal kohist pash | sporadic | Geiger § 19; Pischel § 101–103 | after assimilation, assimilation-s, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 a > i / _ C
 
 ## a-u-pk | a became u | Pk pali K | sporadic | Geiger § 19; Pischel § 104 | after assimilation, assimilation-s, assimilation-k
 a > u / _ C
 
-## i-a-pk | i or u became a | Pk pali K shin chit phal kohist | sporadic | Geiger § 16–17; Pischel § 123 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## i-a-pk | i or u became a | Pk pali K shin chit phal kohist pash | sporadic | Geiger § 16–17; Pischel § 123 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {i u} > {a a}
 
 ## i-u-pk | i became u | Pk pali K | sporadic | Geiger § 16; Pischel § 117–118 | after assimilation, assimilation-k
@@ -3395,10 +3844,10 @@ u > i
 ## eo-iu-pk | ē or ō became i or u before a single consonant | Pk pali | sporadic | Pischel § 79, 82 | after assimilation
 {ē ō} > {i u}
 
-## single-pk | A double consonant was made single | Pk pali K shin chit phal kohist | sporadic | Geiger § 33; Pischel § 87 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## single-pk | A double consonant was made single | Pk pali K shin chit phal kohist pash | sporadic | Geiger § 33; Pischel § 87 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 C1 C1 > C1
 
-## l-r-pk | l became r | Pk pali K shin chit phal kohist | dialect | Geiger § 45; Pischel § 259 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## l-r-pk | l became r | Pk pali K shin chit phal kohist pash | dialect | Geiger § 45; Pischel § 259 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 l > r
 
 ## y-v-pk | y became v between vowels | Pk pali | sporadic | Geiger § 46; Pischel § 254 | before d-l-pa, stop-loss
@@ -3492,11 +3941,11 @@ t > c / # _
 ## v-glide | A v fills the gap between two vowels | pkt K | sporadic | Pischel § 231; Chatterji § 172 | after stop-loss
 ∅ > v / V _ V // {i u ī ū} C C* a _ a # | {i u ī ū} C C* a C a _ a #
 
-## doubled-pk | A single consonant was doubled | Pk pali K shin chit phal kohist | sporadic | Pischel § 194, 196; Geiger § 24, 33 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## doubled-pk | A single consonant was doubled | Pk pali K shin chit phal kohist pash | sporadic | Pischel § 194, 196; Geiger § 24, 33 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 T1[asp] > T1[plain] T1 / V _ V
 C1 > C1 C1 / V _ V
 
-## long-double | A long vowel was shortened and the consonant after it doubled | Pk pali K shin chit phal kohist | sporadic | Pischel § 90–91; Geiger § 6 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## long-double | A long vowel was shortened and the consonant after it doubled | Pk pali K shin chit phal kohist pash | sporadic | Pischel § 90–91; Geiger § 6 | after assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 {ā ī ū ē ō} C1 > {a i u e o} C1 C1 / _ V
 
 ## ai-two | ai and au stayed two vowels | Pk | dialect | Pischel § 61–61a | instead of ai-au
@@ -3860,7 +4309,7 @@ m {b bʰ} > m m
 C1 i > i C1 / V _ #
 C1 u > u C1 / V _ #
 
-## l-n | l became n | mia K shin chit phal kohist | dialect | Geiger § 45; Pischel § 260; Beames § 61; Hoernle § 31; Chatterji § 287, 295 | after stress-gone, i-u, assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph
+## l-n | l became n | mia K shin chit phal kohist pash | dialect | Geiger § 45; Pischel § 260; Beames § 61; Hoernle § 31; Chatterji § 287, 295 | after stress-gone, i-u, assimilation, assimilation-k, assimilation-sh, stop-stop-kho, assimilation-ph, assimilation-pas
 l > n
 
 ## n-l | Initial n became l | nia | sporadic | Beames § 61; Hoernle § 31; Chatterji § 287, 295 | after stress-gone, i-u
@@ -4341,7 +4790,7 @@ k v > p p / V _ V
 a {i ī} > e i
 e {i ī} > a i
 
-## vowels-sh | Short vowels are said for each other | shin kohist | spelling | Bailey 1924 p. 7 | after length-sh, length-koh
+## vowels-sh | Short vowels are said for each other | shin kohist pash | spelling | Bailey 1924 p. 7 | after length-sh, length-koh, length-pas
 {i e} > {e i}
 {u o} > {o u}
 
@@ -4354,13 +4803,13 @@ o > a / _ N
 ## a-e-sh | a became e | shin | sporadic | | after o-nasal-sh
 {a ā} > e
 
-## a-u-sh | a became u | shin kohist | sporadic | | after o-nasal-sh, length-koh
+## a-u-sh | a became u | shin kohist pash | sporadic | | after o-nasal-sh, length-koh, length-pas
 {a ā} > u
 
 ## u-i-sh | u became i, and i became u | shin | sporadic | | after o-nasal-sh
 {u ū i ī} > {i ī u ū}
 
-## u-a-sh | u or o became a | shin kohist | sporadic | | after length-sh, length-koh
+## u-a-sh | u or o became a | shin kohist pash | sporadic | | after length-sh, length-koh, length-pas
 {u o} > a
 
 ## o-e-sh | The word ends in -e for -o, as in the plural | shin | affix | Bailey 1924 p. 11 | after length-sh
@@ -4384,13 +4833,13 @@ n > ṇ
 ## h-final-sh | An h is heard after the vowel at the end | shin | spelling | Bailey 1924 p. 9 | after length-sh
 ∅ > h / V _ #
 
-## h-first-sh | An h came before the first vowel | shin kohist | dialect | Grierson 1906 § 324 | after length-sh, length-koh
+## h-first-sh | An h came before the first vowel | shin kohist pash | dialect | Grierson 1906 § 324 | after length-sh, length-koh, length-pas
 ∅ > h / # _ V
 
 ## breath-added-sh | A voiceless stop took a breath | shin | sporadic | | after end-breath-sh
 {k t ṭ p c ʦ ʦ̣} > {kʰ tʰ ṭʰ pʰ cʰ ʦʰ ʦ̣ʰ}
 
-## ts-c-sh | ʦ̣ became c | shin kohist | dialect | | after length-sh, length-koh
+## ts-c-sh | ʦ̣ became c | shin kohist pash | dialect | | after length-sh, length-koh, length-pas
 {ʦ̣ ʦ̣ʰ} > {c cʰ}
 
 ## ts-s-sh | ʦ̣ became ṣ | shin kohist | dialect | | after length-sh, length-koh
@@ -4405,7 +4854,7 @@ n > ṇ
 ## ss-sh | ṣ and ś are said for each other | shin | dialect | | after length-sh
 {ṣ ś} > {ś ṣ}
 
-## r-again-sh | r is heard after the first consonant | shin kohist | dialect | Grierson 1906 § 325 | after length-sh, length-koh
+## r-again-sh | r is heard after the first consonant | shin kohist pash | dialect | Grierson 1906 § 325 | after length-sh, length-koh, length-pas
 ∅ > r / # {k g p b t d ḍ m} _ V
 
 ## r-flap-sh | ṭ and ḍ became ṛ between vowels | shin | loan | | instead of y-sh
@@ -4449,20 +4898,20 @@ p r > t r / # _
 ś > s / # _ V ʦ̣
 c > ʦ̣ / # _ V ʦ̣
 
-## dental-sh | ṭ or ḍ became dental | shin kohist | dialect | | after end-breath-sh, length-koh
+## dental-sh | ṭ or ḍ became dental | shin kohist pash | dialect | | after end-breath-sh, length-koh, length-pas
 {ṭ ṭʰ ḍ} > {t tʰ d}
 
-## retro-sh | A dental became retroflex | shin kohist | dialect | | after end-breath-sh, length-koh
+## retro-sh | A dental became retroflex | shin kohist pash | dialect | | after end-breath-sh, length-koh, length-pas
 {t tʰ d} > {ṭ ṭʰ ḍ}
 
-## i-first-sh | i, u or o before another vowel is written y or v | shin kohist | spelling | | after length-sh, length-koh
+## i-first-sh | i, u or o before another vowel is written y or v | shin kohist pash | spelling | | after length-sh, length-koh, length-pas
 {i e} > y / _ V
 {u o} > v / _ V
 
 ## y-stem-sh | A y stands before the ending | shin | affix | | after final-sh
 ∅ > y / C _ {a o e} #
 
-## n-l-sh | n and l were said for each other | shin | sporadic | | after length-sh
+## n-l-sh | n and l were said for each other | shin pash | sporadic | | after length-sh, length-pas
 {n ṇ l} > {l l n}
 
 ## st-kept-sh | st is kept or came back, as in Urdu | shin | loan | | instead of s-stop-sh
@@ -4472,7 +4921,7 @@ s {t tʰ} > s t
 T1 V1 r > T1 r V1 / # _ C
 m V1 r > m r V1 / # _ C
 
-## ss-front-sh | s and ś became ṣ | shin kohist | dialect | | after length-sh, length-koh
+## ss-front-sh | s and ś became ṣ | shin kohist pash | dialect | | after length-sh, length-koh, length-pas
 s > ṣ
 
 ## a-u-ph | ā became ū in an open syllable, as in Biori | phal | dialect | Liljegren 2016 p. 29 | instead of raising-ph, raising-ph-sv
@@ -4488,14 +4937,14 @@ j > y / V _ V
 ## h-kept-ph | h still stands between the vowels | phal | older | Liljegren 2016 p. 71 | instead of h-forward-ph
 a > o / _ h {u ū o ō}
 
-## hiatus-ph | One of two vowels that had met was lost | phal kohist | sporadic | | before contraction-ph, vowel-koh
+## hiatus-ph | One of two vowels that had met was lost | phal kohist pash | sporadic | | before contraction-ph, vowel-koh, contraction-pas
 V > ∅ / _ V
 V > ∅ / V _
 
-## vowel-lost-ph | A short vowel was lost inside the word | phal kohist | sporadic | | before stress-ph, syncope-koh
+## vowel-lost-ph | A short vowel was lost inside the word | phal kohist pash | sporadic | | before stress-ph, syncope-koh, contraction-pas
 {a i u} > ∅ / V C _ C V
 
-## vowel-between-ph | A vowel came between two consonants | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## vowel-between-ph | A vowel came between two consonants | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 ∅ > u / C _ {r l} {u ū}
 ∅ > i / C _ {r l} {i ī}
 ∅ > a / C _ {r l} | {m v} _ {ṭ ḍ}
@@ -4504,16 +4953,16 @@ V > ∅ / V _
 ∅ > a / C _ #
 {i u} > a / _ #
 
-## end-lost-ph | The last vowel was lost | phal kohist | affix | | after accent-loss-ph, length-koh
+## end-lost-ph | The last vowel was lost | phal kohist pash | affix | | after accent-loss-ph, length-koh, length-pas
 {a i u} > ∅ / C _ #
 
-## short-ph | A long vowel was shortened | phal | sporadic | | after a-long-ph, a-long-ph-kalk
+## short-ph | A long vowel was shortened | phal pash | sporadic | | after a-long-ph, a-long-ph-kalk, length-pas
 {ā ī ū} > {a i u}
 
-## long-ph | A short vowel was lengthened | phal | sporadic | | after a-long-ph, a-long-ph-kalk
+## long-ph | A short vowel was lengthened | phal pash | sporadic | | after a-long-ph, a-long-ph-kalk, length-pas
 {a i u} > {ā ī ū}
 
-## breath-added-ph | The first consonant took a breath | phal kohist | sporadic | Liljegren 2016 p. 71 | after breath-ph, breath-ph-sv, breath-ph-kalk, length-koh
+## breath-added-ph | The first consonant took a breath | phal kohist pash | sporadic | Liljegren 2016 p. 71 | after breath-ph, breath-ph-sv, breath-ph-kalk, length-koh, length-pas
 {k ṭ t p c ʦ ʦ̣ g ḍ d b j} > {kʰ ṭʰ tʰ pʰ cʰ ʦʰ ʦ̣ʰ gʰ ḍʰ dʰ bʰ jʰ} / # _
 ∅ > h / # _ {V m n l r y v}
 ∅ > h / # {m n l r y v} _
@@ -4522,45 +4971,45 @@ V > ∅ / V _
 {kʰ ṭʰ tʰ pʰ cʰ ʦʰ ʦ̣ʰ gʰ ḍʰ dʰ bʰ jʰ} > {k ṭ t p c ʦ ʦ̣ g ḍ d b j}
 h > ∅
 
-## nasal-added-ph | A nasal came before the stop | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## nasal-added-ph | A nasal came before the stop | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 ∅ > ŋ / V _ {k kʰ g gʰ}
 ∅ > ñ / V _ {c cʰ j jʰ}
 ∅ > ṇ / V _ {ṭ ṭʰ ḍ ḍʰ ʦ̣ ʦ̣ʰ}
 ∅ > n / V _ {t tʰ d dʰ ʦ ʦʰ}
 ∅ > m / V _ {p pʰ b bʰ}
 
-## nasal-vowel-ph | A vowel became nasal by itself | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## nasal-vowel-ph | A vowel became nasal by itself | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 V1[oral] > V1[nasal]
 
-## ss-ph | ṣ and ś are said for each other | phal kohist | dialect | | after accent-loss-ph, length-koh
+## ss-ph | ṣ and ś are said for each other | phal kohist pash | dialect | | after accent-loss-ph, length-koh, length-pas
 {ṣ ś} > {ś ṣ}
 
-## n-odd-ph | n became ṇ | phal kohist | dialect | | after accent-loss-ph, length-koh
+## n-odd-ph | n became ṇ | phal kohist pash | dialect | | after accent-loss-ph, length-koh, length-pas
 n > ṇ
 
-## nn-odd-ph | ṇ became n | phal kohist | dialect | | after accent-loss-ph, length-koh
+## nn-odd-ph | ṇ became n | phal kohist pash | dialect | | after accent-loss-ph, length-koh, length-pas
 ṇ > n
 
-## r-lost-ph | r was lost after another consonant | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## r-lost-ph | r was lost after another consonant | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 r > ∅ / C _
 
 ## r-added-ph | r is heard after the first consonant | phal kohist | sporadic | | after accent-loss-ph, length-koh
 ∅ > r / # {k g p b t d kʰ gʰ pʰ bʰ tʰ dʰ m} _ V
 
-## u-o-ph | u and o are said for each other | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## u-o-ph | u and o are said for each other | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 {u ū} > {o o}
 {o ō} > {u u}
 
-## i-u-odd-ph | i became u, and u became i | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## i-u-odd-ph | i became u, and u became i | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 {i ī u ū} > {u ū i ī}
 
-## a-e-ph | a became e | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## a-e-ph | a became e | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 {a ā} > e
 
-## e-a-ph | e or o became a | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## e-a-ph | e or o became a | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 {e o ē ō} > {a a a a}
 
-## a-o-ph | a became o | phal kohist | sporadic | | after accent-loss-ph, length-koh
+## a-o-ph | a became o | phal kohist pash | sporadic | | after accent-loss-ph, length-koh, length-pas
 {a ā} > o
 
 ## l-suffix-ph | The word is longer by a suffix with l | phal kohist | affix | | after end-ph, length-koh
@@ -4571,6 +5020,148 @@ r > ∅ / C _
 
 ## r-flap-ph | ḍ became ṛ where it had been double | phal | sporadic | | after single-ph
 ḍ > ṛ / V _ V
+
+## ks-s-pas | kṣ became ṣ | pash | dialect | | instead of ks-pas
+ʦ̣ ʦ̣ʰ > ṣ ∅ / V _ V
+
+## a-end-pas | The word ends in -a, like the numerals | pash | affix | | after length-pas
+∅ > a / C _ #
+
+## m-ng-pas | m became ŋg at the end | pash | dialect | | after length-pas
+m > ŋ g / _ #
+
+## n-ng-pas | n became ŋ at the end | pash | dialect | | after length-pas
+n > ŋ / _ #
+
+## at-suffix-pas | The word is longer by the suffix -aṭ- | pash | affix | | after length-pas
+∅ > a ṭ / C _ V #
+∅ > a ṭ / C _ #
+∅ > a ṭ / C _ V C #
+
+## ar-suffix-pas | The word is longer by a suffix with ṛ | pash | affix | | after length-pas
+∅ > a ṛ / C _ V #
+∅ > a ṛ / C _ #
+∅ > a ṛ / C _ V C #
+
+## al-suffix-pas | The word is longer by a suffix with l | pash | affix | | after length-pas
+∅ > a l / C _ V #
+∅ > a l / C _ #
+∅ > a l / C _ V C #
+
+## k-suffix-pas | The word is longer by a suffix with k | pash | affix | | after length-pas
+∅ > k / V _ #
+∅ > i k / C _ #
+
+## ai-end-pas | The word ends in -ai for -i | pash | affix | | after length-pas
+∅ > a / _ i #
+
+## nc-odd-pas | The stop after a nasal is voiceless | pash | dialect | | after nasal-voice-sh
+N1 {g d ḍ b j} > N1 {k t ṭ p c}@2
+
+## n-gone-pas | A nasal was lost before a consonant | pash | sporadic | | before nasal-voice-sh
+N > ∅ / V _ C
+
+## sv-p-pas | śv or sv became p | pash | dialect | Grierson 1906 § 319 | instead of sv-pas
+{ś s} v > ∅ p / # _
+
+## sv-sp-pas | v became p after ś or s | pash | dialect | Grierson 1906 § 319 | instead of sv-pas
+{ś s} v > {ś ś} p / # _
+
+## ks-sh-pas | kṣ became ś | pash | dialect | | instead of ks-pas
+ʦ̣ ʦ̣ʰ > ś ś / V _ V
+
+## stop-kept-pas | A stop between vowels became voiced and stayed | pash | dialect | | before stop-loss-pas
+{k g t d p b c j} > {g g d d b b j j} {g g d d b b j j}@1 / V _ V
+
+## h-between-pas | An h is heard between two vowels | pash | dialect | Grierson 1906 § 320 | before contraction-pas
+∅ > h / V _ V
+
+## y-between-pas | A y is heard after the vowel | pash | dialect | | before contraction-pas
+{a ā} > a y / _ #
+∅ > y / V _ V
+
+## i-glide-pas | An i is heard before c, ʦ, ñ or k at the end | pash | dialect | | after length-pas
+∅ > i / {a ā o u} _ {c ʦ k} #
+∅ > i / {a ā o u} _ ñ
+
+## syllable-gone-pas | The first syllable was lost before tr or ɬ | pash | sporadic | | before contraction-pas
+C V > ∅ ∅ / # _ {t ṭ} r | # _ ɬ
+
+## v-b-pas | v became b | pash | dialect | | after length-pas
+v > b
+
+## sr-ir-pas | śr became ir after a vowel | laur Pas | dialect | | before assimilation-pas
+ś r > i r / V _ V
+
+## m-n-pas | m became n at the end | pash | dialect | | after length-pas
+m > n / _ #
+
+## flap-r-pas | r or l and ṛ are said for each other | pash | dialect | | after length-pas
+{r l ṛ} > {ṛ ṛ r}
+
+## s-sh-pas | s and ś are said for each other | pash | dialect | | after length-pas
+{s ś ṣ} > {ś s s}
+
+## i-a-odd-pas | i became a | pash | sporadic | | after length-pas
+i > a
+
+## o-e-odd-pas | ā became e, not ō | ar kur gul | dialect | | instead of a-o-pas
+ā > ē
+
+## vi-odd-pas | vi became j before a vowel at the beginning | laur ar dar deg kur weg gul | dialect | | before contraction-pas
+v {i ī} > j ∅ / # _ V
+
+## v-o-pas | v and the vowel beside it became o or u | pash | sporadic | | after length-pas
+a v > o ∅
+v a > u ∅
+a u > o ∅
+
+## y-e-pas | i and a became e | pash | sporadic | | after length-pas
+i {a ā} > e ∅
+{a ā} i > e ∅
+
+## s-z-pas | s became z and ṣ ẓ between vowels | pash | dialect | | instead of s-loss-pas
+s > z / V _ V
+ṣ > ẓ / V _ V
+
+## nd-flap-odd-pas | ṇḍ became ṛ, and the vowel before it nasal | pash | dialect | | instead of nasal-stop-pas
+V1 ṇ {ḍ ḍʰ} > V1[nasal] ṛ ∅
+
+## nd-n-pas | The stop was lost after the nasal within a word as well | pash | dialect | | instead of nasal-stop-pas
+n {d dʰ} > n ∅
+ṇ {ḍ ḍʰ} > ṇ ∅
+m {b bʰ} > m ∅
+ŋ {g gʰ} > ŋ ∅
+
+## tr-odd-pas | A stop and r became ɬ or l, as in the dialects around | Pas | dialect | | before assimilation-pas
+{t k p g b bʰ d} r > ɬ
+s t r > ɬ
+
+## tr-l-odd-pas | k or p and r became l, as in Laurowani | Pas | dialect | | before assimilation-pas
+{k p} r > l / # _
+
+## tr-s-odd-pas | k or p and r became ṣ, as in Uzbini | Pas | dialect | | before assimilation-pas
+{k p} r > ṣ / # _
+
+## s-x-odd-pas | ṣ or ś became x, as in Laghmani and Gulbahari | Pas | dialect | | after length-pas
+{ṣ ś} > {x x}
+
+## kh-x-odd-pas | k or kʰ became x | pash | dialect | | after length-pas
+{kʰ k} > {x x}
+
+## zz-odd-pas | ź became ẓ | pash | dialect | | after length-pas
+ź > ẓ
+
+## y-first-pas | A y came before the first vowel | pash | sporadic | | after length-pas
+∅ > y / # _ {a e i}
+∅ > y / # C _ e
+
+## vowel-first-pas | A vowel came before s and another consonant at the beginning | pash | sporadic | | after length-pas
+∅ > i / # _ {s ś ṣ} C
+∅ > a / # _ {s ś ṣ} C
+
+## flap-odd-pas | ṇ became ṛ | pash | dialect | | after length-pas
+{ṇ n} > {ṛ ṛ} / V _
 
 ## z-zh-koh | z became ź, and ʦ c | kohist | dialect | | after length-koh
 {ʦ ʦʰ z zʰ} > {c cʰ ź źʰ}
