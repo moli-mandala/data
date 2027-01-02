@@ -17,7 +17,7 @@ import _package_modules
 import source_meta
 import tags
 from assign_form_ids import assign_ids
-from compiled import turner_lists_it
+from compiled import turner_lists_it, without_persian_arabic_loans
 from make_cldf import parse_file, source_entry_dedupe_key
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +37,9 @@ def _package_modules_active():
 @cache
 def table(path):
     with (ROOT / path).open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+        lines = list(csv.DictReader(handle))
+    # The Persian and Arabic loans of all dictionaries stand in one table, which has a test of its own.
+    return without_persian_arabic_loans(lines) if path == importer.LINKS.relative_to(ROOT) else lines
 
 
 def package(name):

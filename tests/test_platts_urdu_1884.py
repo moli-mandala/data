@@ -17,7 +17,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, form_ids, home
+from compiled import as_built, form_ids, home, without_persian_arabic_loans
 from gloss_policy import public_gloss, spelt_as_meant
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -53,7 +53,7 @@ ROWS = [dict(zip(rows.FIELDS, line)) for stem in STEMS for line in FILES[stem]]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
 PROFILE = {line[10]: profile for profile, stem in rows.STEMS.items() for line in FILES[stem]}
 TEXTS = read(ROOT / f"data/other/entry_texts/{STEMS[0]}.csv")
-SIDECARS = {stem: read(ROOT / f"data/other/forms/etymologies/{stem}.csv") for stem in STEMS}
+SIDECARS = {stem: without_persian_arabic_loans(read(ROOT / f"data/other/forms/etymologies/{stem}.csv")) for stem in STEMS}
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
 PLACE = re.compile(r"platts1884:p(\d{4}):e(\d{3})(:.+)?")
 

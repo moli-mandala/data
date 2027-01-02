@@ -16,7 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, awaiting_rebuild, by_word, with_later_links, without_version
+from compiled import as_built, awaiting_rebuild, by_word, with_later_links, without_persian_arabic_loans, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -56,7 +56,7 @@ def is_pointer(path):
 RAW = read(FORMS, header=False)
 ROWS = [dict(zip(import_source.FORM_FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
-SIDECAR_ROWS = without_version(read(SIDECAR))
+SIDECAR_ROWS = without_version(without_persian_arabic_loans(read(SIDECAR)))
 # the links of Turner's own quotations from this dictionary, and those that were added to other words afterwards
 LINKS = [link for link in SIDECAR_ROWS if link["Notes"].startswith("Turner quotes the word from this dictionary: ")]
 LATER = [link for link in SIDECAR_ROWS if not link["Notes"].startswith("Turner quotes the word from this dictionary: ")]
