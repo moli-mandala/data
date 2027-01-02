@@ -870,13 +870,14 @@ def main() -> None:
         if not legacy_position(old) or new in entries
     )
     addresses.update(cognate_sets.merged())
-    addresses.update(section_addresses.leads())
 
     for row in forms:
         row["ID"] = mapping.get(row["ID"], row["ID"])
         row["Redirect"] = mapping.get(row.get("Redirect", ""), row.get("Redirect", ""))
 
     active_ids = {row["ID"] for row in forms}
+    # An address of a section that is gone leads to the entry that has its words, if this build has it.
+    addresses.update((old, new) for old, new in section_addresses.leads().items() if new in active_ids)
     # A policy migration may restore a source-owned dictionary ID that an earlier run aliased to
     # an opaque ID. Prefer the now-active dictionary ID and discard that obsolete redirect.
     restored_ids = {
