@@ -182,10 +182,10 @@ Hindi or Punjabi word that Turner or Sen names.
 | under an entry of CDIAL (`Parameter_ID`) | 2,470 |
 | borrowed from a Sanskrit word (`Borrowed_From_Key`) | 4,119 |
 | borrowed from a source word that Sen names (`Borrowed_From_Key`) | 427 |
-| in the etymology sidecar (679 links) | 628 |
+| in the etymology sidecar (687 links) | 636 |
 | other form of a word (`Variant_Of_Key`) | 6,226 |
 | formed from another word (`Derivation_Parent_Keys`) | 22,429 |
-| none | 15,019 |
+| none | 15,011 |
 
 The sidecar has what the forms table cannot hold: links that Sen or Jambu gave, with their citation; words under two or
 three entries (49); words formed from one that only Turner lists; Hindi and Punjabi source words; and loans from the

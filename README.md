@@ -2305,10 +2305,11 @@ and Arabic spelling of every headword were compared with each other, and the dou
 meaning, and the complete articles are entry texts. The letters S, P, A, T, E and PORT. before a word give the loan
 tags.
 
-12,333 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
-borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,316 rows name the word of
-this dictionary that they are formed from, and 25,959 are other forms of another word. 17,604 have no link, among
-them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks.
+12,992 rows have an older origin. They stand under the CDIAL entry where Turner prints the same Hindi word, or are
+borrowed from a Sanskrit headword of CDIAL or from a Persian or Arabic word in Jambu. 42,526 rows name the word of
+this dictionary that they are formed from, and 26,028 are other forms of another word. 16,666 have no link, among
+them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks. `Link_Source` says whether Turner or
+Claude made a link; it is empty where Platts says it himself.
 
 Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the
 [source package](data/other/forms/raw_data/platts_urdu_1884/README.md) and the
@@ -2388,7 +2389,7 @@ compared by program, and `corrections.csv` lists 521 repairs of the text.
 Phrases and compounds are derived from their headword; spellings and forms are its variants. "The same as X"
 gives a link where the two are spellings of one word, and otherwise a note. Words that Grierson also writes
 in Persian letters are loans from Persian (3,790 rows). Turner took most of his Kashmiri words from this book:
-2,488 entries are linked to the CDIAL entry in which he quotes them, and no other links were added. The package has
+2,488 entries are linked to the CDIAL entry in which he quotes them, and two more words were linked later. The package has
 the works that each word is quoted from (26,281 references), and an audit of every article.
 
 The profile for Turner's own Kashmiri words (`conversion/cdial.txt`) gained four letters and lost a mistyped
@@ -2428,7 +2429,7 @@ the Government of Odisha printed in 2018 for its field staff and for teachers: 8
 same 364 words into English, Odia and the language, so one line of the list can be compared across all of them. Santali, in Ol
 Chiki letters, and Bhatri are among them, which the twenty dictionaries of the same series (above) lack.
 
-The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 3,002 of the
+The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 3,003 of the
 4,605 words in the Indo-Aryan and Dravidian courses have links of Jambu's own to Turner, DEDR or a source word; the Munda words are
 to be linked together with those of the other Munda sources. The package also keeps the 370 example sentences of each course.
 

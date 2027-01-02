@@ -11,7 +11,7 @@ from dataclasses import dataclass, field, replace
 
 from describe import class_tags, markdown, remark_tags
 from entries import Dictionary, Entry, brackets, house, native
-from link import Link
+from link import CLAUDE, Link
 from lookup import kin
 from origins import evenly, in_roman, loan_tags, paired
 from parse import plain
@@ -21,7 +21,7 @@ STEMS = {INDIC: "20261231-platts-urdu", PERSO: "20261231-platts-urdu-persoarabic
 KEY = "platts1884"
 LANGUAGE = "H"
 FIELDS = ("Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags")
+          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source")
 TEXT_FIELDS = ("Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source")
 CDIAL = re.compile(r"\d+[a-z]?(?:-\d+x?)?")
 NUMBER = re.compile(r"\d+")
@@ -41,6 +41,7 @@ class Row:
     values: dict[str, str]
     links: list[tuple[str, str]] = field(default_factory=list)      # parents outside this dictionary, best first
     why: str = ""                                                   # the rule that found them
+    by: str = ""                                                    # who stands behind them, if not Platts himself
 
     @property
     def stem(self) -> str:
@@ -55,6 +56,12 @@ def locator(entry: Entry) -> str:
     return f"{KEY}[{pages}, entry {record.article.number}{record.part}]"
 
 
+def credit(by: str, parent: str, entry: Entry) -> str:
+    """Who made a link, as ``Link_Source`` has it: each work with the number of the parent, or Platts with the article."""
+    places = {"CDIAL": f"CDIAL[{parent.split('-')[0]}]", "dedr": f"dedr[entry {parent.removeprefix('d')}]", KEY: locator(entry)}
+    return ";".join(places.get(work, work) for work in by.split(";"))
+
+
 def foreign(entry: Entry) -> bool:
     """Whether the book marks a word as Persian, Arabic, Turkish, English or Sanskrit alone."""
     letters = set(entry.record.letters.split())
@@ -67,8 +74,9 @@ def installed(entry: Entry) -> bool:
 
 
 class Rows:
-    def __init__(self, dictionary: Dictionary, links: dict[Entry, Link], linker=None):
+    def __init__(self, dictionary: Dictionary, links: dict[Entry, Link], linker=None, noted=frozenset()):
         self.dictionary, self.links, self.linker = dictionary, links, linker
+        self.noted = noted                               # links with a status or a note of their own: (Entry_Key, parent)
         self.rows: list[Row] = []
         self.texts: list[dict[str, str]] = []
         self.log: Counter = Counter()
@@ -215,19 +223,25 @@ class Rows:
         return row
 
     def relate(self, row: Row, link: Link | None = None, variant_of: str = "", parts: list[Entry] = ()) -> None:
-        """Write one kind of relation into a row, or leave the links to the etymology sidecar."""
+        """Write one kind of relation into a row, or leave the links to the etymology sidecar.
+
+        ``Link_Source`` stays empty where the book itself says it.
+        """
         if link:
             row.links = [(link.parent, link.kind), *link.others]
-            row.why = link.rule
-            if len(row.links) == 1 and NUMBER.fullmatch(link.parent):
+            row.why, row.by = link.rule, link.by
+            if len(row.links) == 1 and NUMBER.fullmatch(link.parent) and (row.key, link.parent) not in self.noted:
                 if link.kind == "reflex":
                     row.values["Parameter_ID"] = link.parent
                 else:
                     row.values["Borrowed_From_Key"] = f"id:{link.parent}"
+                row.values["Link_Source"] = credit(link.by, link.parent, row.entry)
         elif variant_of:
             row.values["Variant_Of_Key"] = variant_of
         elif parts:
             row.values["Derivation_Parent_Keys"] = "|".join(p.key for p in parts)
+            if row.entry in self.dictionary.formed:         # the book does not say it
+                row.values["Link_Source"] = CLAUDE
 
     @staticmethod
     def said(remark: str) -> tuple[list[str], list[str]]:

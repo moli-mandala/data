@@ -27,7 +27,7 @@ import articles  # noqa: E402
 import outputs  # noqa: E402
 from entries import Dictionary  # noqa: E402
 from link import Linker  # noqa: E402
-from rows import FIELDS, STEMS, TEXT_FIELDS, Rows  # noqa: E402
+from rows import STEMS, TEXT_FIELDS, Rows  # noqa: E402
 
 TEXTS = min(STEMS.values(), key=len)                # one file of article texts for both files of rows
 OUTPUTS = {
@@ -43,7 +43,8 @@ def build(repository: Path = ROOT) -> Rows:
     dictionary = Dictionary(articles.load())
     dictionary.build()
     linker = Linker(repository)
-    return Rows(dictionary, {entry: linker.link(entry) for entry in dictionary.entries}, linker).build()
+    noted = {(line["Entry_Key"], line["Etymon_ID"]) for line in outputs.table("link_notes.csv")}
+    return Rows(dictionary, {entry: linker.link(entry) for entry in dictionary.entries}, linker, noted).build()
 
 
 def check(rows: Rows) -> None:
@@ -66,7 +67,7 @@ def main() -> None:
     counts = outputs.statistics(rows, sidecars)
     if args.install:
         for stem, mine in outputs.by_file(rows).items():
-            outputs.write_csv(OUTPUTS[f"forms: {stem}"], FIELDS, [row.values for row in mine], header=False)
+            outputs.write_source(OUTPUTS[f"forms: {stem}"], [row.values for row in mine])
             sidecar = OUTPUTS[f"etymologies: {stem}"]
             outputs.write_csv(sidecar, outputs.LINK_FIELDS, outputs.with_later_links(sidecars[stem], sidecar, mine, stem, ROOT))
         outputs.write_csv(OUTPUTS["entry_texts"], TEXT_FIELDS, rows.texts)

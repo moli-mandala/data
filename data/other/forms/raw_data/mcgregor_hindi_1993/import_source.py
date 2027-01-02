@@ -63,7 +63,7 @@ def write(path: Path, text: str) -> None:
     data = text.encode("utf-8")
     if path.suffix == ".gz":
         packed = io.BytesIO()
-        with gzip.GzipFile(filename="", mode="wb", fileobj=packed, mtime=0) as stream:
+        with gzip.GzipFile(filename="", mode="wb", compresslevel=0, fileobj=packed, mtime=0) as stream:      # Git compresses it
             stream.write(data)
         data = packed.getvalue()
     path.write_bytes(data)

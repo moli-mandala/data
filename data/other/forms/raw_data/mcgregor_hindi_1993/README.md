@@ -33,7 +33,7 @@ xx + 1083 pp.). Citation key `mcgregor`.
 | `slips.csv` | by hand: 988 typing slips, 813 of them in Hindi, 92 in Sanskrit and 83 in English words |
 | `headwords.csv` | by hand: 545 headwords whose Devanagari and transliteration disagree, with the evidence for the right one |
 | `phrases.csv` | by hand: 286 phrases that the rules would write out wrongly |
-| `bases.csv` | by hand: the Hindi word meant by the etymology of 679 words |
+| `bases.csv` | by hand: the Hindi word meant by the etymology of 680 words, or none |
 | `etyma.csv` | by hand: the entry of Turner's meant by the etymology of 632 words, or none |
 | `audit.jsonl.gz` | every article: what became of it and of each word in it, and where its etymology leads or why it leads nowhere |
 | `sample.csv`, `sample-review.csv`, `manifest.json` | the seeded sample and the verdicts on it, counts and checksums |
@@ -94,7 +94,7 @@ Turner" (p. xi), and the raised numbers after them are Turner's numbers for homo
 | `[cf. X-]`, `[conn. X-]` | the same, but only if Turner has the Hindi word there | 1,789 | 658 |
 | `[ad. X-]`: adapted from it | borrowed (`Borrowed_From_Key`), with `loan:Sanskrit` | 715 | 442 |
 | `[S.]`: a Sanskrit loan | the same | 10,474 | 3,524 |
-| `[cf. H. X]`, `[H. X + H. Y]` | formed from these headwords (`Derivation_Parent_Keys`) | 5,669 | 5,617 |
+| `[cf. H. X]`, `[H. X + H. Y]` | formed from these headwords (`Derivation_Parent_Keys`) | 5,669 | 5,616 |
 | `= X` without a bracket, if X is the same word in another spelling | `Variant_Of_Key`, tag `alternate` | | 3,034 |
 | `[P. X]`, `[A. X]`, `[Engl. X]` … | the tags `loanword loan:<language>`, no link | | |
 | `[conn. H. X]`, `[?? …]` | in the etymology only | | |

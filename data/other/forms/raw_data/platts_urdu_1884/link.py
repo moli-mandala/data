@@ -13,6 +13,11 @@ Three questions are asked in this order; ``links_by_hand.csv`` decides the cases
 A word is a loan if either book calls it one: a word marked S always is, and CDIAL's remarks ("H. {pakkā} (← P.)"),
 which its compiled tables mostly lose, are in ``links_by_hand.csv`` with the lender's name.  A line there with a
 lender and no etymon marks a loan whose source word Jambu does not have.
+
+Every link also says who stands behind it (``Link.by``): nobody but Platts where the word itself is the Sanskrit,
+Persian or Arabic one; CDIAL where it prints the Hindi word; otherwise the work that supports the link, and the
+version of Claude that worked it out, as where Platts names a Sanskrit word and ``regular.py`` takes the Hindi one
+for a loan.
 """
 from __future__ import annotations
 
@@ -31,6 +36,7 @@ from regular import Regular, learned
 
 HERE = Path(__file__).resolve().parent
 FAR = 0.34                          # a word further than this from both models is not linked without reading it
+CLAUDE = "claude-opus-5-6"          # who wrote these rules and read the words of links_by_hand.csv
 
 
 A_LETTER = re.compile(r"the \S+ (?:letter|vowel|consonant) of the\b")
@@ -46,6 +52,7 @@ class Link:
     rejected: list[str] = field(default_factory=list)
     measures: tuple[float, float] | None = None         # distance as an inherited word, as a loan
     lender: str = ""                                    # the language it was borrowed from, "?" if not known exactly
+    by: str = ""                                        # who made the link, if not Platts himself
 
     def __bool__(self) -> bool:
         return bool(self.parent)
@@ -146,7 +153,7 @@ class Linker:
                     second.rule += ", nasal written differently"
                     found = second
                     break
-        return Link(found.parent, found.kind, found.rule, found.others, found.rejected, lender=self.tongue.get(found.parent, ""))
+        return Link(found.parent, found.kind, found.rule, found.others, found.rejected, lender=self.tongue.get(found.parent, ""), by="CDIAL")
 
     # --------------------------------------------------------------------------- rule 2
 
@@ -246,7 +253,8 @@ class Linker:
             return Link(rule="several CDIAL headwords fit", rejected=self.show(heads), measures=measures)
         if not kind:
             return Link(rule=f"{reading}, but the sounds do not agree", rejected=self.show(heads), measures=measures)
-        return Link(head.ident, kind, reading, rejected=self.show([h for h in heads if h is not head]), measures=measures)
+        return Link(head.ident, kind, reading, rejected=self.show([h for h in heads if h is not head]), measures=measures,
+                    by=f"platts1884;{CLAUDE}")
 
     # --------------------------------------------------------------------------- rule 3
 
@@ -280,7 +288,8 @@ class Linker:
             parents, kinds = row["Etymon_ID"].split(), row["Kind"].split()
             pairs = list(zip(parents, kinds if len(kinds) == len(parents) else kinds * len(parents)))      # best first
             parent, kind = pairs[0] if pairs else ("", "")
-            return Link(parent, kind, "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""), pairs[1:], lender=row["Lender"])
+            return Link(parent, kind, "read by hand" + (f": {row['Reason']}" if row["Reason"] else ""), pairs[1:], lender=row["Lender"],
+                        by=row["Source"])
         answer = self.find(entry, entry.gloss)
         if not answer and "another meaning" in answer.rule and not entry.sub:
             second = self.find(entry, "; ".join([entry.gloss, *senses(entry.record.article.text)]))

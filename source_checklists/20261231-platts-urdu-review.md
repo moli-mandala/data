@@ -9,7 +9,7 @@ review.
 | Source | John T. Platts, *A Dictionary of Urdū, Classical Hindī, and English*, London 1884; the digital edition of the Digital South Asia Library (DSAL), 1,254 pages copied on 2026-12-31 |
 | Permission | via the SARVA project; the page copies are not redistributed |
 | Citation key | `platts1884`, which older files already cite for single source words of loans |
-| Installed | `data/other/forms/20261231-platts-urdu.csv` (70,247 rows) and `20261231-platts-urdu-persoarabic.csv` (27,965) with their `.yaml`, `append_order` 178 and 179; two etymology sidecars (1,771 and 457 links) and entry texts (44,827) |
+| Installed | `data/other/forms/20261231-platts-urdu.csv` (70,247 rows) and `20261231-platts-urdu-persoarabic.csv` (27,965) with their `.yaml`, `append_order` 178 and 179; two etymology sidecars (1,863 and 457 links) and entry texts (44,827) |
 | Package | `data/other/forms/raw_data/platts_urdu_1884/` |
 | Profiles | `conversion/platts-urdu.txt` and `conversion/platts-urdu-persoarabic.txt`, new |
 | Tests | `tests/test_platts_urdu_1884.py` |
@@ -23,19 +23,22 @@ text of their article, and 1,667 compounds that are printed twice, or are headwo
 
 | rows | |
 |---|---:|
-| inherited, under a CDIAL entry | 6,973 |
-| borrowed, linked to a CDIAL entry | 4,841 |
-| borrowed, linked to another source word, mostly a Persian or Arabic one | 519 |
-| other spellings and forms of another row | 25,959 |
-| formed from other words of the dictionary | 42,316 |
-| without a link, marked as a loan | 12,197 |
-| without a link or a loan mark | 5,407 |
+| inherited, under a CDIAL entry | 7,469 |
+| inherited, in one of Jambu's older sets of its own | 5 |
+| borrowed, linked to a CDIAL entry | 4,979 |
+| borrowed, linked to another source word, mostly a Persian or Arabic one | 539 |
+| other spellings and forms of another row | 26,028 |
+| formed from other words of the dictionary | 42,526 |
+| without a link, marked as a loan | 12,793 |
+| without a link or a loan mark | 3,873 |
+
+These are the numbers after the second reading, which is described below.
 
 ## Decisions to review
 
 - **Links are Jambu's.** Platts names a Sanskrit or Persian equivalent and no number. A word stands under a CDIAL
   entry if Turner prints the same Hindi word with the same meaning there, or if the cited Sanskrit word is his
-  headword. The meanings must share a word. 2,398 links, or the lack of one, were decided by reading;
+  headword. The meanings must share a word. 3,644 links, or the lack of one, were decided by reading;
   `links_by_hand.csv` has the reason for each.
 - **H is no sign of an inherited word.** Platts puts it before every word that Hindi has taken in. Whether a word
   came down from Sanskrit or is a learned loan was decided by its sounds, with the repository's own sound changes,
@@ -44,8 +47,8 @@ text of their article, and 1,667 compounds that are printed twice, or are headwo
 - **A word is a loan if either book calls it one.** Turner's text goes first for Indian words, and Platts's bracket
   for Persian and Arabic ones.
 - **One word or two.** "= X" in Platts can mean a second spelling or a synonym. Spellings that differ by a regular
-  change of sound are variants of X; others keep their own entry with the note "= X". 464 pairs were decided by hand.
-- **Words formed from others.** For 3,745 words the book does not name the word they come from: *lambāʼī* 'length'
+  change of sound are variants of X; others keep their own entry with the note "= X". 473 pairs were decided by hand.
+- **Words formed from others.** For 3,908 words the book does not name the word they come from: *lambāʼī* 'length'
   hangs on *lambā* 'long' by its form and meaning alone. Each pair was read.
 - **Sources without an origin.** A Persian or Arabic source word that has no origin in Jambu is a parent only for
   words that hang on no other word of the book.
@@ -91,6 +94,34 @@ Urdu words. Platts's remarks "dialec.", "prov." and "Braj" give the tag `dialect
 - `source_meta.py`, `form_corrections.py`, `etymology_assignments.py check` and `profile_policy.py check` report no
   error. The importer, run a second time, writes the same files; a test repeats this with the links that are recorded
   in the audit.
+
+## Second reading (2 January 2027)
+
+The Hindi words that the first import had left without a link were read again: with Turner's full text, with the origin
+that McGregor names, with the words of the same form and meaning in Jambu's other languages, and with Steingass's Persian
+dictionary. 1,519 new lines in the tables made by hand hold the decisions, each with its reason. 21 more were weighed
+and dropped as too weak, such as *pannā* 'emerald' under *parṇá* 'leaf'.
+
+- **Result.** 942 headwords have an origin that had none: 496 are inherited from an entry of CDIAL and five from a set
+  that Jambu has beside it, 158 are borrowed, 210 are formed from other words of the book, and 73 are other spellings of a
+  word. 593 more are marked as loans, though Jambu does not have their source word. No row was added or taken out, so no
+  word changes its address.
+- **Mistakes of the first import.** Setting the words of other languages beside Platts's showed six, mended now: *hūṅ*
+  'am' stood under the pronoun *ahám* 'I', *pohnā* 'to make bread' under another *pohnā*, 'to place in or on'
+  (8792), *khārwā* 'sailor' under the coarse cloth *khāruʼā*, and *pallā* 'edge of a cloth' under a measure of weight;
+  *mai* 'in; I' had no meaning; and *haṭh* 'violence' had been left without an origin, because Turner's 13947 is a water
+  plant of the same spelling.
+- **Who made a link** stands in the new column `Link_Source` and in `Source` of the sidecars: Turner where he prints the
+  Hindi word, nobody where Platts says it himself, and otherwise `claude-opus-5-6` after the work that supports the
+  link. 11,036 rows name somebody. The links of the first import were sorted in the same way.
+- **Words of other dictionaries.** Platts's open words make families with words of other languages, and most of these
+  families are sets of Jambu's own now (data PR 149). 22 belong to an older entry of Turner's. Their words in other
+  dictionaries got that link in the files of these dictionaries, with ten words *lor* 'tear' (11136): 175 rows in 45
+  files, each with its reason. Three links of other dictionaries were mended on the way: McGregor's *kheṛī* 'steel' hung
+  on *kheṛī* 'afterbirth', and Kachchhi *pickari* 'syringe' and Saraiki *bhūhaṛ* 'drizzle' had no origin.
+- **Left to other sets.** *loṛh* 'wish', *kat* 'where?' and *khuḍḍī* 'pit' have no link here, because the sets j478, j372
+  and j370, which are on their way, explain them better.
+@BUILD@
 
 ## Not done here
 

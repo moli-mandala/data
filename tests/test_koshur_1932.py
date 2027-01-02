@@ -16,7 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, without_version
+from compiled import as_built, awaiting_rebuild, without_version
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -56,7 +56,9 @@ def is_pointer(path):
 RAW = read(FORMS, header=False)
 ROWS = [dict(zip(import_source.FORM_FIELDS, line)) for line in RAW]
 BY_KEY = {line["Entry_Key"]: line for line in ROWS}
-LINKS = without_version(read(SIDECAR))
+BY_TURNER = "Turner quotes the word from this dictionary: "
+LINKS = [link for link in without_version(read(SIDECAR)) if link["Notes"].startswith(BY_TURNER)]
+LATER = [link for link in read(SIDECAR) if not link["Notes"].startswith(BY_TURNER)]         # added since the import
 QUOTED = read(PKG / "citations.csv.gz")
 REPORT = json.loads((PKG / "report.json").read_text(encoding="utf-8"))
 MANIFEST = json.loads((PKG / "manifest.json").read_text(encoding="utf-8"))
@@ -220,9 +222,18 @@ def test_links_name_the_row_that_the_build_makes():
     assert {of_id[link["Form_ID"]] for link in LINKS} == set(found)
     for link in LINKS:
         line, number = BY_KEY[of_id[link["Form_ID"]]], re.fullmatch(r"CDIAL\[(.+)\]", link["Source"])[1]
-        assert (link["Status"], link["Rank"]) == ("accepted", "1") and link["Notes"].startswith("Turner quotes the word from this dictionary: ")
+        assert (link["Status"], link["Rank"]) == ("accepted", "1") and link["Notes"].startswith(BY_TURNER)
         assert number in found[line["Entry_Key"]] or number.split("-")[0] in found[line["Entry_Key"]], link
         assert "loan:Persian" not in line["Tags"], line["Entry_Key"]                # Turner derives it from Old Indo-Aryan
+
+
+def test_links_added_after_the_import():
+    """They lead to an entry that does not quote this dictionary, so each says what it rests on."""
+    of_id = {mint_id(fingerprint({}, name), f"{STEM}-{number}", set()): name for number, name in enumerate(BY_KEY)}
+    assert [(BY_KEY[of_id[link["Form_ID"]]]["Form"], link["Etymon_ID"], link["Kind"]) for link in LATER] == [
+        ("damölⁱ", "6735", "reflex"), ("gazal", "4046", "reflex")]
+    assert all(link["Notes"] and link["Status"] == "accepted" for link in LATER)
+    assert not {link["Form_ID"] for link in LATER} & {link["Form_ID"] for link in LINKS}
 
 
 def test_rulings_on_turners_words_name_rows_and_reasons():
@@ -688,9 +699,10 @@ AWAITING_REBUILD = {"grierson-kashmiri:p81:e15", "grierson-kashmiri:p1045:e5"}
 
 def test_every_link_survives_the_build(compiled):
     _, idents, edges = compiled
-    linked = {link["Form_ID"]: (link["Kind"], link["Etymon_ID"]) for link in LINKS}
+    linked = {link["Form_ID"]: (link["Kind"], link["Etymon_ID"]) for link in LINKS + LATER}
+    waiting = {word for word, _, _ in awaiting_rebuild()}
     for name, line in BY_KEY.items():
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
         expected |= {linked[idents[name]]} if idents[name] in linked else set()
-        assert edges.get(idents[name], set()) == as_built(idents[name], expected) or name in AWAITING_REBUILD, name
+        assert edges.get(idents[name], set()) == as_built(idents[name], expected) or name in AWAITING_REBUILD or idents[name] in waiting, name
