@@ -15,7 +15,7 @@ words only.
 | links of Prakrit rows | 15,499 to 6,464 entries | 11,771 to 4,329 |
 | … of them uncertain | 385 | 133 |
 | links of Sanskrit equivalents | 8,465 to 3,816 entries | 6,779 to 2,037 |
-| Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | @FIRST@ of 42,605 | @SECOND@ of 42,207 |
+| Prakrit rows that lead to an entry of Turner, with compounds, forms and spellings | 16,835 of 42,605 (before 5,805) | 28,406 of 42,207 (before 26,707) |
 
 | Links, Prakrit and Sanskrit together | First part | Second part |
 |---|---:|---:|
@@ -180,7 +180,8 @@ and by Turner's Prakrit words gave. Then lists looked for what that misses. Each
   leads to a wrong word; seven led to the wrong section of the right entry, or to an entry beside it. None of 120
   links of Sanskrit equivalents is wrong. Of 355 lines without a link, four should have had one. Each of these finds
   led to one of the lists above.
-- **A full build** with these links was compared with one without them, row by row (@BUILD@).
+- **A full build** with these links was compared with one of the same state without them, row by row. All 42,514 links
+  arrive, 15,350 rows of the dictionary change, and none of any other source.
 
 ## September's links
 
