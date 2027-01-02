@@ -50,7 +50,7 @@ Reviews: [14 September](../../../../../source_checklists/20260914-sheth-review.m
 | `quotation-words.tsv` | 1,823 misread words in Prakrit quotations and forms |
 | `sanskrit-words.tsv` | 836 misread words in the Sanskrit brackets of the first part; those of the second are among the repairs in `../sheth_segment.py` |
 | `cited-works.tsv` | 810 odd spellings of cited works, for one article or (`*`) for all |
-| `cases.tsv` | 123 places that were once read wrongly, with the right value; the tests compare them |
+| `cases.tsv` | 125 places that were once read wrongly, with the right value; the tests compare them |
 | `print-review.tsv` | 1,515 odd readings that were looked up in the printed book; see below |
 
 ## How an article is read
