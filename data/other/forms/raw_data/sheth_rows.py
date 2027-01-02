@@ -91,6 +91,9 @@ NTH = re.compile(r"(?:देखो )?(\S+) (?:का|के) (\S+(?: और \S+)
 AFORESAID = re.compile(r"(?:.*, )?(?:उक्त|पूर्वोक्त|अनन्तर उक्त) (?!अर्थ)")
 ORDINALS = {"पहला": 1, "दूसरा": 2, "२रा": 2, "तीसरा": 3, "तिसरा": 3, "३रा": 3}
 BEFORE = {"ऊपर", "पूर्व"}
+# "ऊपर देखो" and "नीचे देखो" mean the article next to this one, except in these three places, where the word
+# that fits stands beyond it.
+BEYOND = {"p249:e14": "कुंडी", "p375:e49": "ढुक्क", "p490:e26": "धुअगाय"}
 # Sanskrit suffixes among the equivalents of °-forms: °त्तण [°त्व] is a derivative, not a compound
 SUFFIXES = set("क की त्व ता वत् मत् वती मती तर तम तन तस् शस् त्र मय मयी म मी मिका ल लु ीय विन् थ थी त्य कीय "
                "सात् कृत्वस्".split())
@@ -359,7 +362,7 @@ class Builder:
             return ""
         step, at = -1 if text.startswith("ऊपर") else 1, self.entries.index(entry)
         if entry.kind == "head":
-            native = self.around[self.key][step > 0]
+            native = BEYOND.get(self.key.partition(":")[2]) or self.around[self.key][step > 0]
         else:
             near = [other for other in self.entries[at + step::step] if entry.kind == "compound"
                     or other.kind != "compound"] if at + step >= 0 else []
@@ -527,7 +530,8 @@ def write(part, results, output, seed):
     write_csv(output / f"{part.stem}.csv", forms)
     write_csv(output / f"{part.stem}-sanskrit.csv", sanskrit)
     write_csv(output / f"{part.name}-comparisons.csv", comparisons, etyma.COLUMNS)
-    with gzip.GzipFile(output / f"{part.name}-audit.jsonl.gz", "wb", mtime=0) as stream:
+    # not compressed: git keeps only the changed lines of a new version then (tests/test_github_limits.py)
+    with gzip.GzipFile(output / f"{part.name}-audit.jsonl.gz", "wb", compresslevel=0, mtime=0) as stream:
         for audit in audits:
             stream.write((json.dumps(audit, ensure_ascii=False) + "\n").encode())
     report = {
