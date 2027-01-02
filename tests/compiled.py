@@ -93,7 +93,11 @@ def _with_own_origin():
 def _joined():
     """What Jambu joined with another entry or word (data/editorial-changes.csv), as far as the tables have no words under it any more."""
     parents = {link["Parent_ID"] for links in _links().values() for link in links}
-    return {row["ID"]: row["Into"] for row in _read("data/editorial-changes.csv") if row["ID"] not in parents}
+    rows = list(_read("data/editorial-changes.csv"))
+    names = {row["ID"] for row in rows}
+    # A number that no dictionary has is an entry with a permanent ID, and the build writes that one into the etymology files.
+    own = {row["Legacy_ID"]: row["Form_ID"] for row in _read("cldf/form-id-aliases.csv") if row["Legacy_ID"] in names}
+    return {name: row["Into"] for row in rows for name in (row["ID"], own.get(row["ID"], row["ID"])) if name not in parents}
 
 
 def home(entry):
