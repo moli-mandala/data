@@ -3,6 +3,7 @@ import csv,hashlib,importlib.util,io,json,unicodedata
 from pathlib import Path
 from collections import Counter
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/bailey_inner_siraji_1908'
 CSV=DATA/'data/other/forms/20260925-bailey-inner-siraji.csv'
@@ -78,7 +79,7 @@ def test_profile_tags_metadata_and_scoped_parse():
  for r in rows:
   assert len(r)==15 and r[0]=='insir' and all(not r[i] for i in (1,4,5,8,9,11,12,13))
   got=unicodedata.normalize('NFC',t(r[2],column='IPA').replace(' ','').replace('#',' '))
-  assert got==r[2].replace('w','v').replace('ṅ','ŋ').replace('.','').replace('?','')
+  assert got==bailey_display(r[2].replace('w','v').replace('ṅ','ŋ').replace('.','').replace('?',''))
  assert source_meta.SourceMeta().transcription('bailey1908innersiraji',CSV,'insir')[0]=='bailey-inner-siraji-1908'
  assert 'bailey-inner-siraji-1908' not in profile_policy.audit({})
  assert '@book{bailey1908innersiraji,' in (DATA/'cldf/sources.bib').read_text()

@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+from compiled import words_of
 
 ROOT = Path(__file__).parents[1]
 SOURCE_DIR = ROOT / "data/other/forms/raw_data/sil_war_jaintia_2007"
@@ -157,6 +158,6 @@ def test_every_installed_row_survives_the_full_build():
         ]
     if not compiled:
         pytest.skip("cldf/forms.csv predates the War-Jaintia ingest; enforced after make all")
-    assert len(compiled) == len(forms())
+    assert {row["ID"] for row in compiled} == words_of(row["Entry_Key"] for row in forms())
     assert {row["Language_ID"] for row in compiled} == {"WarJaintia"}
     assert all(row["Original"] for row in compiled)

@@ -81,8 +81,8 @@ def test_registered_dialect_bibliography_profile_and_scoped_parse():
     tokenizer = Tokenizer(str(PROFILE))
     for row in rows:
         assert "�" not in tokenizer(row[2], column="IPA")
-    assert tokenizer("gochang", column="IPA").replace(" ", "") == "gochang"
-    assert tokenizer("shenḍātāng", column="IPA").replace(" ", "") == "shenḍātāng"
+    assert tokenizer("gochang", column="IPA").replace(" ", "") == "gocang"
+    assert tokenizer("shenḍātāng", column="IPA").replace(" ", "") == "śenḍātāng"
     import sys
     sys.path.insert(0, str(DATA))
     import make_cldf

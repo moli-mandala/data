@@ -22,9 +22,9 @@ pages under `SOURCE_INGESTION_CHECKLIST.md`'s survey-wordlist and OCR/manual-rev
 
 | Report | Exact publisher snapshot | Printed wordlist pages | Existing audit state | Manual state |
 |---|---|---|---|---|
-| ESR 2011-023 *The Koch of Bangladesh* | exact PDF recovered from the 2017-08-09 historical publisher-URL capture; SHA-256 `d1b2d597c16fd0338ad47d2bf031566192c5ff4e26a6651de14a228df681fc10`; 91 physical pages; all 20 wordlist pages rendered at 300 dpi and the final pages rechecked at 600 dpi | printed pp. 42-61 / physical pp. 43-62 | frozen manual audit: 2,149 conceptual cells / 2,159 expanded rows = 1,780 attested, 25 printed blanks, 225 unresolved legacy-modifier cells, and 119 globally unused cells | **manual review and shared source integration complete; consolidated build pending**: all items 1-307 reviewed with zero pending cells; 1,017 unique target forms installed, while 772 controls, 226 ambiguous expanded rows, 25 blanks, and 119 not-used rows remain audit-only; seven sites, exact reference, and explicit 44-codepoint `sil-bangladesh` profile route registered; OCR/PDF text, legacy data, and installed forms supplied no reading |
+| ESR 2011-023 *The Koch of Bangladesh* | exact PDF recovered from the 2017-08-09 historical publisher-URL capture; SHA-256 `d1b2d597c16fd0338ad47d2bf031566192c5ff4e26a6651de14a228df681fc10`; 91 physical pages; all 20 wordlist pages rendered at 300 dpi and the final pages rechecked at 600 dpi | printed pp. 42-61 / physical pp. 43-62 | frozen manual audit: 2,149 conceptual cells / 2,159 expanded rows = 1,780 attested, 25 printed blanks, 225 unresolved legacy-modifier cells, and 119 globally unused cells | **manual review and shared source integration complete; consolidated build pending**: all items 1-307 reviewed with zero pending cells; 1,017 unique target forms installed, and 136 of the 138 ambiguous Koch answers since January 2027 (`sil_kochbd_unreleased.py`), while 772 controls, 90 ambiguous expanded rows, 25 blanks, and 119 not-used rows remain audit-only; seven sites, exact reference, and explicit 44-codepoint `sil-bangladesh` profile route registered; OCR/PDF text, legacy data, and installed forms supplied no reading |
 | ESR 2011-040 *The Kurux of Bangladesh* | exact PDF recovered from the 2017-08-09 historical publisher-URL capture; SHA-256 `f2f06c25ac55462d6a40843539d8417e24a647bd1eb0bbe3f24ea3e45f0b9e4b`; 90 physical pages; all 19 wordlist pages rendered at 300 dpi | printed pp. 38-56 / physical pp. 39-57 | exhaustive frozen audit: 1,869 rows from 1,842 conceptual cells = 1,661 attested, 136 blanks, 72 not-used, and 27 retained variants | **manual review and shared source integration complete; consolidated build pending**: 1,365 target attestations installed with immutable source keys; 296 Bangla control forms audit-only; exact profile, reference, and six site/control metadata rows registered; no unresolved, ambiguous, or illegible lexical coordinate |
-| ESR 2012-007 *The Garos of Bangladesh* | exact PDF recovered from the 2017-08-10 historical publisher-URL capture; SHA-256 `4248b409d816c153f95c09e50bf51f9e5ff90d456e3c8d9d13dc2eca6f8c4359`; 212 physical pages; all 42 wordlist pages rendered at 300 dpi | printed pp. 45-86 / physical pp. 52-93 | 5,264 audit records: 4,444 installed, 712 attested responses excluded for unverified glyphs, 91 per-site printed gaps, 17 globally unused items | **manual review active through item 155**: 2,635 conceptual cells = 2,556 ordinary attestations, one source-conflict cell with an attestation, 61 blank-only cells, and 17 not-used cells for whole-item 152; 2,728 attested response occurrences; item 12/site `p` remains the sole unresolved source conflict; items 156-307 pending |
+| ESR 2012-007 *The Garos of Bangladesh* | exact PDF recovered from the 2017-08-10 historical publisher-URL capture; SHA-256 `4248b409d816c153f95c09e50bf51f9e5ff90d456e3c8d9d13dc2eca6f8c4359`; 212 physical pages; all 42 wordlist pages rendered at 300 dpi | printed pp. 45-86 / physical pp. 52-93 | 5,265 audit records: 5,157 installed, 91 per-site printed gaps, 17 globally unused items | **closed in January 2027**: items 1-160 were read by eye, and the other lines through the same field lists in the Tripura and Koch surveys or by rule; see "The signs that the Garo text layer loses" in `sil_survey_sources.md` |
 
 The existing locator/reconciliation files are
 `20260826-sil-kochbd-audit.csv`, `20260826-sil-kurux-audit.csv`, and
@@ -42,7 +42,7 @@ canonical hashes exactly. Kurux is a 90-page PDF; physical pages 39-57 have been
 300-dpi PNGs in `tmp/pdfs/kurux_manual/`. Garo is a 212-page PDF; physical pages 52-93 have been
 rendered as 42 300-dpi PNGs in `tmp/pdfs/garo_manual/`. Direct visual checks of the first and last
 render in each set confirm that both spans contain items 1-307. Their acquisition blocker is closed;
-Kurux and Koch have completed exhaustive manual review, and Garo is complete through item 155.
+Kurux and Koch have completed exhaustive manual review, and Garo was read by eye through item 160.
 
 The same historical-series search recovered Koch from a 2017-08-09 capture whose digest matches
 the previously known but unreplayable current-URL capture. The exact 91-page PDF matches the pinned
@@ -65,6 +65,9 @@ its source-local manual review.
 
 ## Dispatch plan
 
-Koch and Kurux have completed manual review and shared integration. Garo resumes at item 156 in its separate
-page-bounded manual-transcription lane. Do not rebuild shared CLDF until the active survey packages
-finish their source-local and source-specific shared-integration gates.
+The queue is empty: Koch, Kurux and Garo are installed. Garo items 161-307 depart from the protocol
+above, because their page images were no longer at hand in January 2027: they are not read by eye. Their
+words had been installed from the text layer before, without glottal stops. Now the two sister reports, which
+print the same field lists, supply the lost signs of 588 lines, and rules that hold for items 1-160 those
+of 518 others. A reading of the page images would still show the final glottal stops of Megam and
+Lyngngam, which the text layer does not have.

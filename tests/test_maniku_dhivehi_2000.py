@@ -17,7 +17,7 @@ import _package_modules
 import burushaski_comparisons
 import make_cldf
 import unify_cldf
-from compiled import curated_links
+from compiled import article, curated_links
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/maniku_dhivehi_2000"
@@ -484,7 +484,8 @@ def test_relations_survive_the_build(compiled):
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(ids[key], [])
                  if edge["Kind"] == "component" or edge["Rank"] == "1"}
         if etymon(line)[1]:
-            own = {etymon(line)}
+            kind, number = etymon(line)
+            own = {(kind, article(number))}
         elif line["Derivation_Parent_Keys"]:
             own = {("component", ids[parent]) for parent in line["Derivation_Parent_Keys"].split("|")}
         elif line["Variant_Of_Key"] or line["Borrowed_From_Key"]:

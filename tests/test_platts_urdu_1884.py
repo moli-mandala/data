@@ -18,7 +18,7 @@ import pytest
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
 from compiled import form_ids, own_set_links
-from gloss_policy import public_gloss
+from gloss_policy import public_gloss, spelt_as_meant
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -234,7 +234,7 @@ def test_meanings_are_clean():
         assert not re.search(r"(?:\bor void of|\bviz\.|\bq\.v\.?|\S the)$|^(?:&c|q\.v|i\.e|= )", gloss), (name, gloss)
         assert gloss.count("(") == gloss.count(")"), (name, gloss)
         senses = [sense.strip().casefold() for sense in gloss.split(";")]
-        assert len(senses) == len(set(senses)) and public_gloss(gloss, line["Source"]) == gloss, (name, gloss)
+        assert len(senses) == len(set(senses)) and public_gloss(gloss, line["Source"]) == spelt_as_meant(gloss), (name, gloss)
 
 
 def test_words_without_a_meaning():

@@ -3,7 +3,7 @@
 - Installed input: `data/other/forms/20230517-chattisgarhi.csv`
 - Canonical checklist SHA-256: `21bc32df96e2c767011b690e39e840501bd6388eadc769e727bef489d100a346`
 - Source-type addenda: Survey wordlists or comparative tables, Etymological/comparative source
-- Installed rows: 2733
+- Installed rows: 2735
 - Compiled rows carrying this unit's citation keys: 2692
 - Input rows with checked grammatical evidence: 24
 - Compiled rows with canonical grammatical tags: 23
@@ -13,11 +13,11 @@
 
 Historical PASS markers below are retrospective evidence, not certification of the current release. Current release validation is recorded in [the release validation record](20260926-release-validation.md); pending browser checks remain pending until independently recorded.
 
-- [x] 1. Establish the source and scope — source keys: chattisgarhi; 2733 installed records
+- [x] 1. Establish the source and scope — source keys: chattisgarhi; 2735 installed records
 - [x] 2. Choose the extraction path — importer/raw route: data/other/forms/raw_data/chattisgarhi.py
 - [x] 3. Plan the installed files and identifiers — 0 unique immutable Entry_Key values
 - [x] 4. Model languages and dialects before emitting forms — 11 input language/lect IDs; registry gaps: none
-- [x] 5. Emit the rich import schema — row widths {'8': 2733}; blank forms 0
+- [x] 5. Emit the rich import schema — row widths {'8': 2735}; blank forms 0
 - [x] 6. Parse structured linguistic information — 24 input rows carry checked grammatical evidence; 23 compiled rows carry canonical grammatical tags
 - [x] 7. Build and verify the sound profile — profile route: conversion/chattisgarhi.txt; replacement characters in input forms: 0
 - [x] 8. Parse references and provenance — unresolved keys: none
@@ -30,7 +30,7 @@ Historical PASS markers below are retrospective evidence, not certification of t
 
 ## Review summary
 
-- Counts: 2733 installed records; 2692 compiled citation attestations.
+- Counts: 2735 installed records; 2692 compiled citation attestations.
 - Exclusions: none detected in the installed input; any source-side exclusions remain in the linked importer/audit.
 - Unresolved cases: none detected.
 - Transcription: `conversion/chattisgarhi.txt`.

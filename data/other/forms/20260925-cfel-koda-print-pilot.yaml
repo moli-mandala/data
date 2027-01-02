@@ -14,7 +14,7 @@ defaults:
 sources:
   pradhan-tripathi2022koda-native:
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
     forms:
       split_alternates: false
     reference:
@@ -23,7 +23,7 @@ sources:
       etymology_provenance: none
   pradhan-tripathi2022koda:
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
     forms:
       split_alternates: false
     reference:

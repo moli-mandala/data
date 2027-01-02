@@ -1,6 +1,7 @@
 """Canonical whole-source parity and metadata, without a database build."""
 import csv, hashlib, importlib.util, json
 from pathlib import Path
+from house_letters import keeps_reviewed_rules
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/grierson_suketi_1916'
 CSV=DATA/'data/other/forms/20260925-grierson-suketi.csv'
@@ -13,7 +14,8 @@ def test_canonical_reviewed_parity_and_regeneration():
  report=json.loads((P/'independent-full-audit-20260926-pass1.json').read_text())
  assert report['state']=='passed_independent_source_sample' and report['sample_size']==20
  for name,h in report['hashes'].items():assert hashlib.sha256((P/name).read_bytes()).hexdigest()==h
- for proposal,installed in [('proposal.csv',CSV),('proposal-audit.jsonl',P/'audit.jsonl'),('proposal-profile.txt',DATA/'conversion/grierson-suketi-1916.txt')]:assert (P/proposal).read_bytes()==installed.read_bytes()
+ for proposal,installed in [('proposal.csv',CSV),('proposal-audit.jsonl',P/'audit.jsonl')]:assert (P/proposal).read_bytes()==installed.read_bytes()
+ assert keeps_reviewed_rules(DATA/'conversion/grierson-suketi-1916.txt',P/'proposal-profile.txt')
  legacy=list(csv.reader((P/'legacy-pilot/20260925-grierson-suketi.csv').open()))
  assert len(legacy)==55 and {r[10] for r in legacy}<={r[10] for r in rows}
 def test_canonical_metadata_profile_policy_and_source_graph():

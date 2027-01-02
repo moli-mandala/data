@@ -1,8 +1,10 @@
-"""The importer of five books in Sindhi: on Jatki, on the speech of Sibi, on Lari and Kachchhi, on Sindhi in Balochistan,
-and on the words of Sindh's coast.
+"""The importer of six books in Sindhi: on Jatki, on the speech of Sibi, on Lari and Kachchhi, on Sindhi in Balochistan,
+on the words of Sindh's coast, and on those of Gadap near Karachi.
 
 Each package beside this folder has ``words.tsv``, one line for a word of one language with all its
-dialects, and ``links.csv`` with the origins; its ``import_source.py`` names the book and its dialects.
+dialects, and two tables of origins; its ``import_source.py`` names the book and its dialects. ``links.csv``
+can name only entries of Jambu, so ``loans.csv`` has the loans whose source word is a word of some source,
+such as Steingass's Persian ones: its key stands in Source_Word.
 
 Number, Page    place in the book; the number is the key of the word
 Variety         the dialects that have the word, separated by commas
@@ -29,7 +31,7 @@ from pathlib import Path
 RAW = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(RAW.parents[3]), str(RAW / "sindh_batch_2026")]
 
-from sindh_sources import FORMS, arguments, finish, row, sha256, tabbed  # noqa: E402
+from sindh_sources import FORMS, arguments, finish, row, sha256, tabbed, table  # noqa: E402
 from dialects import dialect_tag  # noqa: E402
 
 
@@ -87,12 +89,25 @@ def link_source(item: list[str]) -> str:
     return CLAUDE if entry or lender or parents else ""
 
 
-def install(text: str, here: Path, *, stem: str, source: str, author: str, varieties: dict, scan: str, seed: int) -> None:
+def install(text: str, here: Path, *, stem: str, source: str, author: str, varieties: dict, scan: str, seed: int,
+            link_source=link_source) -> list[list[str]]:
     args = arguments(text)
     rows, audit = prepare(here, source, author, varieties)
-    inputs = {"scan": scan, "words.tsv": sha256(here / "words.tsv"), "links.csv": sha256(here / "links.csv")}
+    words, loans = {item[10]: item for item in rows}, table(here / "loans.csv")
+    for loan in loans:
+        item, lender = words[loan["Entry_Key"]], loan["Borrowed_From"]
+        item[9] = "; ".join(filter(None, [item[9], loan["Why_Borrowed"]]))
+        item[14] += f" loanword loan:{lender.removesuffix('?')}" + " uncertain" * lender.endswith("?")
+    inputs = {"scan": scan, **{name: sha256(here / name) for name in ("words.tsv", "links.csv", "loans.csv")}}
     summary = finish(stem, here, stem.split("-", 1)[1], rows, audit, seed=seed, inputs=inputs, install=args.install)
-    if args.install:  # once more, with the 16th column
+    for loan in loans:  # only now, because finish() knows no keys of other sources
+        item = words[loan["Entry_Key"]]
+        if item[1] or any(item[11:14]):
+            raise ValueError(f"loans.csv: a second origin: {loan}")
+        item[12] = loan["Source_Word"]
+    rows = [[*item, link_source(item)] for item in rows]
+    if args.install:  # once more, with the source words and the 16th column
         with (FORMS / f"{stem}.csv").open("w", encoding="utf-8", newline="") as stream:
-            csv.writer(stream, lineterminator="\n").writerows([*item, link_source(item)] for item in rows)
-    print({key: value for key, value in summary.items() if key != "inputs"})
+            csv.writer(stream, lineterminator="\n").writerows(rows)
+    print({key: value for key, value in summary.items() if key != "inputs"}, "loans from words of a source:", len(loans))
+    return rows

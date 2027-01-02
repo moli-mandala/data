@@ -7,7 +7,7 @@ defaults:
   identity:
     legacy_ids: stem
     append_order: 127
-    dedupe_by_entry_key: true
+    dedupe_by_meaning: village
   importer:
     commands:
       - [data/other/forms/raw_data/munda_living_2026/import_source.py, --install]

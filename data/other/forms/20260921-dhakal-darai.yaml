@@ -11,13 +11,13 @@ defaults:
   identity:
     legacy_ids: stem
     append_order: 34
-    dedupe_by_entry_key: true
+    dedupe_by_meaning: village
   forms:
     split_alternates: false
 sources:
   dhakal2011darai:
     identity:
-      dedupe_by_entry_key: true
+      dedupe_by_meaning: village
     forms:
       split_alternates: false
     reference:

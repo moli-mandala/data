@@ -141,14 +141,42 @@ entries that no longer exist.
 `data/dedr/form-respellings.csv` is the list of respelled words for DEDR, whose words have no keys of their own. The
 ID of a row that was no word of its own, such as a repeated record or a piece of a meaning, leads on to the word that
 a file in `data/other/form_aliases/` names, by its source key or, in the column `Target_ID`, by its ID.
+`data/other/form-respellings.csv` does the same for surveys that give one word for many villages: its columns
+`Source` and `Answer` name the village and item where the corrected word stands, and its number within the cell. Equal
+words of several villages that did not change are told apart by the item that they cite. When two words become one,
+the links of both lead to it, and a link that both had is kept once.
 
 Some sources print a second stem or an inflected form behind the word: DEDR's Tamil *tin (tiṉp-,
 tiṉṟ-)* 'to eat'. With `forms: stems_in_notes: true` in its settings, such a bracket moves from the
 word to its notes (`second_stems.py`), so that Form is one word that can be compared and aligned.
-Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `identity:
-dedupe_by_meaning: true` folds a word that its source lists several times with one meaning, and
-`notes: munda_archive: true` spells out the coded remarks of the Munda Lexical Archive
-(`munda_archive_notes.py`).
+Optional sounds as in *vār(u)* stay. Eight Dravidian sources use this. `notes: munda_archive:
+true` spells out the coded remarks of the Munda Lexical Archive (`munda_archive_notes.py`).
+
+Rows of one language that are spelled alike become one word if they have the same etymon number.
+Most survey lists have no numbers, and there one village can answer two questions alike because one
+word has both senses (*kal* 'yesterday', 'tomorrow') or because two words sound alike (*ŋa* 'five',
+'I'). `one_word.py` tells them apart by the English: the groups of meanings that one word often has
+stand in `one_word_senses.txt`, one group a line, and all other answers are words of their own. A
+source can settle the matter in its settings: `identity: dedupe_by_entry_key: true` keeps each of
+its records, `dedupe_by_meaning: true` folds a word that it lists several times with one meaning,
+and `one_word_except:` says that a glossary by English words repeats one word under each of its
+senses, except the homonyms listed there. Word lists say `dedupe_by_meaning: village`: a word that
+one place gives several times with one meaning, as in the stories of a grammar or in a survey that
+prints it with each group of similar words, is one entry with all its references, while the cells of
+a paradigm ("he went", "they went") stay apart.
+
+A survey cell often holds two answers: two words for one thing ("sin / dɑryɑb" 'river') or the two forms of
+a verb that one prompt asks for ("khɑ, khɑjo" under "eat!, he ate"). With `forms: slash_alternates: true` or
+`comma_alternates: true` each answer is a word of its own, and with `gloss: parallel: true` the meanings in the
+prompt go to the answers in their order (also in a list without these settings, whose cells a comma divides
+by default). The first answer keeps the address of the cell, `Original` keeps the
+whole cell for all of them, and a later answer with the same meaning is a variant of the first only if the two
+can be spellings of one word (`alternates.py`), so that a synonym does not get the origin of its neighbour.
+`slash_alternates: whole` is for the principal parts of a verb, which belong together however different they are.
+
+Some surveys bracket the parts of a word that they left out when they compared the villages. With `forms:
+bracketed_parts: affixes` a hyphen joins such an ending or prefix to its word (Kokborok "kha (mɔ)" 'to tie' is
+*kʰa-mɔ*); with `words` a bracket that stands apart holds a word of its own (Koch "piʃa (tiri)" 'daughter').
 
 The meaning column keeps what the importer wrote. While the tables are written, `gloss_policy.py`
 takes joined letters apart (`ﬁre`), says a repeated sense once, drops quotation marks that enclose
@@ -327,8 +355,10 @@ scholarly Dravidian). `e ɛ o ɔ æ ɨ` keep their quality (no more `ɛ`→`e`, 
 consonant is doubled. Consonants use the Indological letters (`tʃ dʒ ʃ ʒ ʂ ʈ ɖ ɳ ɽ ɭ ɲ ŋ` →
 `c j ś ź ṣ ṭ ḍ ṇ ṛ ḷ ñ ŋ`, `ʱ`/`Ch` → `Cʰ`, IPA `j` → `y` where the source writes the affricate
 as `dʒ`, `w`/`ʋ` → `v`, `ṃ` → `ṁ`, `ṅ` → `ŋ`); the Marathi sources that contrast dental c/j with
-palatal č/ǰ (SDML, Ghatage) write the dental pair as the house `ʦ`/`ʣ`. Symbols with no house
-counterpart (`ɐ ɑ ɤ ɯ ø ʔ ʕ`, breathy `̤`, half-length `ˑ`, tone and stress marks) stay as the
+palatal č/ǰ (SDML, Ghatage) write the dental pair as the house `ʦ`/`ʣ`. `t d n` are the dental
+letters, so the dental sign of `t̪ d̪ n̪` is not written; where a source contrasts these with alveolar
+or retroflex consonants that it writes `t d n`, the profile gives those as `ṯ ḏ ṉ` or `ṭ ḍ ṇ`.
+Symbols with no house counterpart (`ɐ ɑ ɤ ɯ ø ʔ ʕ`, breathy `̤`, half-length `ˑ`, tone and stress marks) stay as the
 profile author chose; DEDR's `è`, Emeneau's Toda `ü` and the Chhattisgarhi/Magahi `ɔ`/`æ`
 (= Hindi au/ai) are explicit exemptions. `Original`/`Phonemic` always keep the source's own
 spelling, and form IDs are fingerprinted on `Original`, so a profile change never re-mints an ID.
@@ -1878,25 +1908,42 @@ sections above came in without that column. 89 of their origins were added or co
 to an entry have it, and `raw_data/sindh_batch_2026/later-links.csv` lists all of them with what stood there before. See the
 [review](source_checklists/20270101-sindhi-dialect-books.md).
 
+### Thalho's dictionary of Gadap near Karachi (2 January 2027)
+
+`thalho_gadap_2018` is *Gaḍāp jā Gul* (2018), a dictionary in Sindhi of what people say in Gadap, the hill country
+north-east of Karachi. Speakers of Jadgali, Balochi and several kinds of Sindhi live there side by side, and the book says
+who uses a word. It was added for the comparison with Kholosi, because little has been printed on Jadgali: 228 of its 992
+rows are Jadgali (Zadjali in Jambu), 395 Sindhi, 341 Balochi and 28 Lasi.
+
+Like the five books below it was typed from page images, read twice, and holds words and meanings only. The headwords of every
+page were counted in its image as well, which showed 15 pages that both readings had passed over.
+
+The book names an origin only for 21 words, which it calls Balochi. 374 words are inherited, 288 are loans, mostly from Persian
+and Arabic, and 236 have no origin yet. `links.csv` names the entry of Jambu that a word goes back to, and `loans.csv` the word
+of another source, such as Steingass's Persian dictionary, that it was borrowed from. A correction belongs there, not in a
+sidecar. See the [package notes](data/other/forms/raw_data/thalho_gadap_2018/README.md) and the
+[review](source_checklists/20270102-thalho-gadap-review.md).
+
 ### Five books in Sindhi on the speech of Sindh and Balochistan (1 January 2027)
 
 These books describe Jatki, the Sindhi of Sibi and ten neighbouring varieties, and the words of Sindh's coast, in
-Sindhi. They were added for the same comparison with Kholosi, 6,307 rows in all. Four were typed from page images and
+Sindhi. They were added for the same comparison with Kholosi, 6,651 rows in all. Four were typed from page images and
 read twice; the thesis of 2012 is typed text. Words and meanings only, because the books are in copyright. The importers
 share `sindhi_books_2027/sindhi_books.py`.
 
 | Package | Source | Languages | Rows |
 |---|---|---|---:|
 | `thalho_coast_2014` | Thalho 2014, *Akhar Paṭī* | Sindhi of the coast, Jatki, Kachchhi | 2,417 |
-| `brohi_sibi_1992` | Brohi 1992, *Sibī jī Bolī* | Sindhi (Firaki, Jaghdali and others), Dhatki, Lasi, Kachchhi, Khetrani, Zadjali (the Jadgali of Makran) | 1,477 |
-| `baloch_jatki_2003` | Baloch and Mirjat 2003, *Jatkī Bolī* | Jatki of Sindh | 1,391 |
-| `brohi_balochistan_2012` | Brohi 2012, *Study of Sindhi Language and Literature in Balochistan* | the same six languages as the book of 1992, in twelve varieties side by side | 708 |
+| `brohi_sibi_1992` | Brohi 1992, *Sibī jī Bolī* | Sindhi (Firaki, Jaghdali and others), Dhatki, Lasi, Kachchhi, Khetrani, Zadjali (the Jadgali of Makran), Memoni | 1,813 |
+| `baloch_jatki_2003` | Baloch and Mirjat 2003, *Jatkī Bolī* | Jatki of Sindh | 1,399 |
+| `brohi_balochistan_2012` | Brohi 2012, *Study of Sindhi Language and Literature in Balochistan* | Sindhi, Dhatki, Lasi, Kachchhi, Khetrani, Zadjali: twelve varieties side by side | 708 |
 | `junejo_lari_2008` | Junejo 2008, *Lāṛī aĩ Kachchhī* | Kachchhi, Sindhi (Lari, Utradi, Vicholi), Lasi, Dhatki | 314 |
 
 The books give no origins. `links.csv` in each package holds those assigned here, each with the word of Turner's
-*Comparative Dictionary* that shows it: 3,422 words are inherited, 764 are loans, mostly from Arabic, Persian and Balochi,
-and 1,741 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it.
-A correction belongs in `links.csv`, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
+*Comparative Dictionary* that shows it, and `loans.csv` the loans whose source word is a word of another source, mostly of
+Steingass's Persian dictionary. 3,659 words are inherited, 849 are loans, mostly from Arabic, Persian and Balochi, and 1,755
+have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it. A correction
+belongs in those two tables, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
 forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
@@ -2010,6 +2057,14 @@ audits, exclusions, provisional dialect mappings and transcription uncertainties
 are retained. The Census tables contain published gloss inconsistencies and some
 unresolved word-wrap boundaries; affected records are explicitly review-flagged.
 See `source_checklists/20260911-census-nepal-review.md` for scope and validation.
+
+Since 1 January 2027 `raw_data/census_displaced.csv` names 1,109 cells of eight volumes of this group and the next whose
+words stand on the line of another meaning, each with the meaning that it belongs to, read beside the other columns and
+the other words of its own column. The Himachal Pradesh lists of Bhateali, Bilaspuri and Gaddi run one to three lines late
+or early in their second half, and the Paniya words of Tamil Nadu follow the English alphabet where the table does not. The
+questionnaire exists in two versions: Awadhi, Khariboli, Pratapgarhi and Rathodi in Uttar Pradesh and Maliyad in Tamil Nadu
+answer the older one where the table prints the later ("to vomit" under "visit"). And single questions were misheard
+("weep" for "wipe"). These words keep a note of the meaning printed on their line.
 
 ### Additional Census and Nepal surveys (2026-09-11)
 
@@ -2331,6 +2386,12 @@ shared CLDF, with stable keys/IDs and 46 correct source-defined variant edges.
 Current source profiles reproduce every compiled display form; source transcription,
 locators and dialect tags survive unchanged. No database was rebuilt. Full-build,
 repository-wide suite and global retrospective audit gates remain unclaimed. See the [integration review](source_checklists/20260914-manual-surveys-review.md).
+
+Since 1 January 2027 the cells with two answers ("eat!, he ate") are two words each, 312 more in Ho and 164 more
+in Bhumij. In the Ho list the hand reading had typed a stroke for the printed letter l, and for the line between the
+two forms of 20 verbs: "dʒom|ida|dʒomʌme" is *jomlida* and *jomame*. The machine reading of the same cells in
+the package (`ocr_scaffold.tsv`) has the l. `data/other/form-corrections.csv` holds the 268 cells, and 25 others in
+which a nasal vowel was misread (*ũr* 'skin'). The survey underlines its dental stops, so its plain t is ṭ.
 
 ## Jukes's Saraiki dictionary and Grierson's *Bihar Peasant Life* (31 December 2026)
 

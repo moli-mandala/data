@@ -7,7 +7,7 @@ defaults:
   forms:
     split_alternates: false
   identity:
-    dedupe_by_entry_key: true
+    dedupe_by_meaning: village
     legacy_ids: stem
     append_order: 50
   importer:

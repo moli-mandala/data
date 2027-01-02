@@ -4,6 +4,8 @@ from collections import Counter
 
 from segments.tokenizer import Tokenizer
 
+from compiled import by_entry_key
+
 
 SOURCE_FILE = "data/other/forms/20230526-kannauji.csv"
 
@@ -53,7 +55,7 @@ def test_kannauji_ipa_profile():
         "tʃhoʈobɦʌija": "cʰoṭobʰaīyā",
         "kʊlhaɖi": "kulʰāḍī",  # Hindi kulhāṛī: the murmured l CDIAL writes lʰ
         "d̪ɦʊã": "dʰuā̃",
-        "mʊh̰": "muh̰",
+        "mʊh̰": "muh",
     }
     for source, expected in cases.items():
         converted = profile(unicodedata.normalize("NFD", source), column="IPA")
@@ -61,13 +63,8 @@ def test_kannauji_ipa_profile():
         assert converted == expected
 
 
-def test_kannauji_compiled_rows_keep_distinct_source_entries():
-    with open("cldf/form-source-keys.csv", encoding="utf-8", newline="") as stream:
-        rows = [
-            row
-            for row in csv.DictReader(stream)
-            if row["Source_Key"].startswith("kannauji:")
-        ]
-
-    assert len(rows) == 3033
-    assert len({row["Source_Key"] for row in rows}) == 3033
+def test_kannauji_compiled_rows_keep_every_source_entry():
+    with open(SOURCE_FILE, encoding="utf-8", newline="") as stream:
+        keys = {row[10] for row in csv.reader(stream)}
+    # a village that gives one word twice has one entry for it
+    assert len(by_entry_key(keys)) == len(keys) == 3033

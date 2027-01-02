@@ -5,13 +5,18 @@ beside ``form_note_policy``, once all identities are settled, so nothing here ca
 
 Every meaning gets its joined letters apart (``ﬁre``), a sense that it repeats word for word is
 said once, quotation marks around the whole of it and commas or semicolons with nothing on one side
-go, and ``N. of`` is written out. The files of the
-Munda Lexical Archive cite words in typing code; see ``munda_archive_notes``.
+go, and ``N. of`` is written out. English words that a source misspells (``rotton``) or that the end
+of a printed line has cut in two (``wor- ship``) are written as meant, so that they get their concept;
+``gloss_spellings.tsv`` lists them. The files of the Munda Lexical Archive cite words in typing code;
+see ``munda_archive_notes``.
 """
 
 from __future__ import annotations
 
+import csv
 import re
+from functools import cache
+from pathlib import Path
 
 from form_note_policy import citation_keys, munda_archive_style
 from munda_archive_notes import public_meaning
@@ -20,6 +25,8 @@ LIGATURES = str.maketrans({"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", 
 QUOTED = re.compile(r"“([^“”]+)”|‘([^‘]+)’|\"([^\"]+)\"|'([^']+)'")
 NAME_OF = re.compile(r"\bN\. of\b")
 NUMBERED = re.compile(r"(?:^|[\s(])\(?[1-9][0-9]?[.)]\s")
+LETTERS = re.compile(r"[^\W\d_]+")
+SPELLINGS = Path(__file__).resolve().parent / "gloss_spellings.tsv"
 _MARK = r"(?:(?<!&lt)(?<!&gt)(?<!&amp);|,)"  # not the end of an entity
 
 
@@ -60,10 +67,29 @@ def unquoted(gloss: str) -> str:
     return next(filter(None, whole.groups())) if whole else gloss
 
 
+@cache
+def spellings() -> dict[str, list[tuple[re.Pattern, str]]]:
+    """The entries of ``gloss_spellings.tsv`` by their first word."""
+    table: dict[str, list[tuple[re.Pattern, str]]] = {}
+    with SPELLINGS.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            printed = re.compile(rf"(?<![^\W\d_]){re.escape(row['Printed'])}(?![^\W\d_])", re.IGNORECASE)
+            table.setdefault(LETTERS.search(row["Printed"])[0], []).append((printed, row["Meant"]))
+    return table
+
+
+def spelt_as_meant(gloss: str) -> str:
+    """``Rotton areca nut`` is ``Rotten areca nut``."""
+    for word in {word.lower() for word in LETTERS.findall(gloss)} & spellings().keys():
+        for printed, meant in spellings()[word]:
+            gloss = printed.sub(lambda found: meant[0].upper() + meant[1:] if found[0][0].isupper() else meant, gloss)
+    return gloss
+
+
 def public_gloss(gloss: str, source: str) -> str:
     if not gloss:
         return gloss
     if style := munda_archive_style(citation_keys(source)):
         gloss = public_meaning(gloss, ho=style == "ho")
-    gloss = unquoted(without_stray_marks(gloss.translate(LIGATURES)))
+    gloss = spelt_as_meant(unquoted(without_stray_marks(gloss.translate(LIGATURES))))
     return say_once(NAME_OF.sub("name of", gloss))

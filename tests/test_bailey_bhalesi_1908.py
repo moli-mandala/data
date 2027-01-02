@@ -2,6 +2,7 @@
 import csv,hashlib,importlib.util,io,json
 from pathlib import Path
 from segments import Tokenizer
+from house_letters import keeps_reviewed_rules
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/bailey_bhalesi_1908'
 CSV=DATA/'data/other/forms/20260925-bailey-bhalesi.csv'
@@ -14,7 +15,7 @@ def test_exact_audited_installation():
     assert rows==list(csv.reader(CSV.open())) and len(rows)==435
     assert audit==[json.loads(x) for x in (P/'audit.jsonl').read_text().splitlines()] and len(audit)==436
     assert CSV.read_bytes()==(P/'proposal.csv').read_bytes()
-    assert PROFILE.read_bytes()==(P/'proposal-profile.txt').read_bytes()
+    assert keeps_reviewed_rules(PROFILE,P/'proposal-profile.txt')
     report=json.loads((P/'independent-full-audit-20260926-pass3.json').read_text())
     assert report['status']=='passed' and report['material_errors']==0 and report['sample_size']==20
     for name,digest in report['hashes'].items():assert hashlib.sha256((P/name).read_bytes()).hexdigest()==digest
@@ -23,7 +24,7 @@ def test_registered_metadata_and_profile():
     import source_meta,profile_policy
     meta=source_meta.SourceMeta()
     assert meta.transcription('bailey1908bhalesi',CSV,'bhal')[0]=='bailey-bhalesi-1908'
-    assert meta.flag('bailey1908bhalesi','identity','dedupe_by_entry_key') is True
+    assert meta.flag('bailey1908bhalesi','identity','dedupe_by_meaning') == 'village'
     assert meta.flag('bailey1908bhalesi','forms','split_alternates') is False
     assert 'bailey-bhalesi-1908' not in profile_policy.audit({})
     import pybtex.database

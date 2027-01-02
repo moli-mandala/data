@@ -683,6 +683,21 @@
   jambu_editor = {Aryaman Arora and Claude Opus 5.6}
 }
 
+@book{thalho2018,
+  author       = {Thalho, Mansoor},
+  title        = {Gaḍāp jā Gul [Flowers of Gadap]},
+  year         = {2018},
+  address      = {Hyderabad},
+  publisher    = {Sambara Publication},
+  url          = {https://archive.org/details/san_0156},
+  note         = {In Sindhi. Pp. 6--23 are an introduction by Gul Hasan Kalmati},
+  included     = {Yes: the words of the dictionary, pp. 38--149, and those that the introductions name as dialect words, pp. 13--35: 992 rows, among them 193 words of the Jadgals of Gadap near Karachi, 70 of the Wadhela Baloch, who speak Jadgali too, 28 of Lasi and 341 of Balochi. Names of places, clans and people, the example sentences and the verses are not included},
+  provenance   = {data/other/forms/20270102-thalho-gadap.csv; data/other/forms/raw_data/thalho_gadap_2018/README.md; data/other/forms/raw_data/thalho_gadap_2018/thalho-gadap-audit.jsonl},
+  ocr          = {No},
+  etymology_provenance = {jambu},
+  jambu_editor = {Aryaman Arora and Claude Opus 5.6}
+}
+
 @book{thalho2014,
   author       = {Thalho, Mansoor},
   title        = {Akhar Paṭī: Sāmūnḍī Paṭīa jā Lafẓa [Words of the Coastal Belt]},
@@ -5062,13 +5077,13 @@
   year         = {2011},
   month        = {March},
   url          = {https://www.silbangladesh.org/resources/archives/41580},
-  included     = {Appendix A.3, "Wordlists": resolved attestations for items 1--307 at the four Koch target sites b, c, q and r (Nokshi, Kholchanda and Chandabhoi for Tintekiya Koch; Uttor Nokshi for Chapra Koch). The A'tong comparison sites l and m, standard Bangla comparison site 0, printed no-entry and not-used rows, and every modifier-bearing ambiguous row remain audit-only},
+  included     = {Appendix A.3, "Wordlists": resolved attestations for items 1--307 at the four Koch target sites b, c, q and r (Nokshi, Kholchanda and Chandabhoi for Tintekiya Koch; Uttor Nokshi for Chapra Koch). The A'tong comparison sites l and m, standard Bangla comparison site 0, printed no-entry and not-used rows, and two words with a sign that nobody has read remain audit-only},
   provenance   = {Freely published SIL Electronic Survey Report; the publisher PDF is not redistributed. Canonical 91-page PDF SHA-256 d1b2d597c16fd0338ad47d2bf031566192c5ff4e26a6651de14a228df681fc10. Every lexical cell was independently transcribed and visually rechecked from rendered physical pages 43--62; frozen manual ledgers, source manifest, post-freeze reconciliation, staging audit and staged forms are under data/other/forms/raw_data/sil_kochbd_2011_manual/; installed rows are in data/other/forms/20260826-sil-kochbd.csv},
-  ocr          = {No. Every retained lexical reading was transcribed manually from rendered publisher pages. OCR, PDF text, the embedded legacy font and prior installed forms were used only to locate cells or for post-freeze comparison; none supplied or verified a reading},
+  ocr          = {No. Every retained lexical reading was transcribed manually from rendered publisher pages. OCR, PDF text, the embedded legacy font and prior installed forms were used only to locate cells or for post-freeze comparison; none supplied or verified a reading. In 136 words the hand reading left one sign open; the text layer and the Garo survey (2012-007) show that it is the unreleased stop},
   etymology_provenance = {none},
   jambu_editor = {Aryaman Arora and OpenAI Codex},
   license      = {Freely published by SIL International; only extracted linguistic facts are installed},
-  note         = {One printed line lists a form together with every site that gave it, so a line stands for as many attestations as it carries site codes. Lexical-similarity groups are preserved as notes but are not treated as etymological or cognacy claims. No unresolved modifier is inferred; 225 ambiguity-only conceptual cells plus the unresolved variant at mixed item 241/site r remain auditable but uninstalled}
+  note         = {One printed line lists a form together with every site that gave it, so a line stands for as many attestations as it carries site codes. Lexical-similarity groups are preserved as notes but are not treated as etymological or cognacy claims. The hand reading inferred no unresolved modifier and kept 225 ambiguity-only conceptual cells plus the unresolved variant at mixed item 241/site r out; 136 of the 138 Koch answers among them were added in January 2027}
 }
 
 @techreport{kim-kim-sangma2012garo,
@@ -5079,9 +5094,9 @@
   number       = {2012-007},
   year         = {2012},
   url          = {https://www.silbangladesh.org/resources/archives/47762},
-  included     = {Appendix C, "Wordlists": the 307-item list across seventeen sites -- eleven Garo villages covering the Abeng, Brak, Chibok, Dual and A'tong varieties, two Koch villages, two Megam villages, one Lyngngam list and the standard Bangla list. Excludes the per-site "no entry" gaps, forms whose glyphs have no established reading, and the questionnaire appendices},
-  provenance   = {Freely published SIL Electronic Survey Report; the publisher PDF is not redistributed. Downloaded from sil.org on 2026-08-26; PDF SHA-256 4248b409d816c153f95c09e50bf51f9e5ff90d456e3c8d9d13dc2eca6f8c4359; reproducible extraction in data/other/forms/raw_data/sil_bracket_wordlists.py with the checked-in per-record audit data/other/forms/raw_data/20260826-sil-garobd-audit.csv; installed rows in data/other/forms/20260826-sil-garobd.csv},
-  ocr          = {No, but the embedded phonetic font carries no ToUnicode map, so the text layer decodes to (cid:NN). The importer resolves each code through the font's /Differences glyph names against the glyph table verified word by word on the sibling report 2011-040; glyph 9086 is confirmed here by forms such as manat\u031a. Glyphs with no established reading, and characters from a font that carries no /Differences array at all, are held out of the installed rows and recorded in the audit},
+  included     = {Appendix C, "Wordlists": the 307-item list across seventeen sites -- eleven Garo villages covering the Abeng, Brak, Chibok, Dual and A'tong varieties, two Koch villages, two Megam villages, one Lyngngam list and the standard Bangla list. Excludes the per-site "no entry" gaps and the questionnaire appendices},
+  provenance   = {Freely published SIL Electronic Survey Report; the publisher PDF is not redistributed. Downloaded from sil.org on 2026-08-26; PDF SHA-256 4248b409d816c153f95c09e50bf51f9e5ff90d456e3c8d9d13dc2eca6f8c4359; reproducible extraction in data/other/forms/raw_data/sil_bracket_wordlists.py with the checked-in per-record audit data/other/forms/raw_data/20260826-sil-garobd-audit.csv and a reading of every printed line in data/other/forms/raw_data/20260826-sil-garobd-readings.csv; installed rows in data/other/forms/20260826-sil-garobd.csv},
+  ocr          = {No, but the embedded phonetic font carries no ToUnicode map, so the text layer decodes to (cid:NN). The importer resolves each code through the font's /Differences glyph names against the glyph table verified word by word on the sibling report 2011-040; glyph 9086 is confirmed here by forms such as manat\u031a. The text layer loses every glottal stop and the mark under a vowel. Items 1--160 have them from a reading of the page images, the other items from the surveys 2011-038 and 2011-023, which print the same field lists of seven of the villages, or by rule; there a glottal stop at the end of a Megam or Lyngngam word may still be missing},
   etymology_provenance = {none},
   jambu_editor = {Aryaman Arora and Claude (version not recorded)},
   license      = {Freely published by SIL International; only extracted linguistic facts are installed},

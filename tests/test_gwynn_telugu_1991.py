@@ -16,7 +16,8 @@ from pathlib import Path
 import pytest
 
 import _package_modules
-from compiled import own_set_links
+from compiled import article, own_set_links
+from gloss_policy import public_gloss
 from originals import NotCheckedHere
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -246,8 +247,8 @@ def test_usage_texts_belong_to_rows():
 
 def test_relations_point_to_rows_and_entries():
     dravidian = {line["ID"] for name in ("dedr", "dbia") for line in read(ROOT / f"data/{name}/params.csv", ["ID"])}
-    # the page of an Addenda number only redirects to the main entry
-    sanskrit = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])} - {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
+    # a number of the Addenda is good too: the build leads its words to the main entry
+    sanskrit = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
     donors = {line["ID"] for path in (ROOT / "data/other/params").glob("*.csv") for line in read(path, ["ID"])}
     for line in ROWS:
         name, parent, lender = line["Entry_Key"], line["Parameter_ID"], line["Borrowed_From_Key"]
@@ -753,7 +754,8 @@ def test_every_row_survives_the_build(compiled):
     assert set(nodes) - changed == set(BY_KEY) - changed
     for name in set(nodes) - changed:
         node, line = nodes[name], BY_KEY[name]
-        assert all(node[field] == line[field] for field in ("Language_ID", "Gloss", "Native", "Etymology", "Source")), name
+        assert all(node[field] == line[field] for field in ("Language_ID", "Native", "Etymology", "Source")), name
+        assert public_gloss(node["Gloss"], node["Source"]) == public_gloss(line["Gloss"], line["Source"]), name
         assert node["Description"] == line["Notes"], name
         assert (node["Original"], node["Form"]) == (line["Form"], spelling.house(line["Form"])), name
         assert set(node["Tags"].split()) - set(line["Tags"].split()) <= {"uncertain"} and set(line["Tags"].split()) <= set(node["Tags"].split()), name
@@ -777,7 +779,7 @@ def test_every_link_survives_the_build(compiled):
             continue
         expected = (
             {arrives("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
-            {("borrowed", lender if lender[0].isdigit() else ids.get(lender, lender))} if (lender := line["Borrowed_From_Key"].removeprefix("id:")) else
+            {("borrowed", article(lender) if lender[0].isdigit() else ids.get(lender, lender))} if (lender := line["Borrowed_From_Key"].removeprefix("id:")) else
             {("variant", nodes[line["Variant_Of_Key"]]["ID"])} if line["Variant_Of_Key"] else
             {("component" if "|" in line["Derivation_Parent_Keys"] else "derived", nodes[parent]["ID"])
              for parent in line["Derivation_Parent_Keys"].split("|") if parent}

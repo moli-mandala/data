@@ -2,3 +2,36 @@ file: 20260725-drasi.csv
 defaults:
   transcription:
   - profile: drasi
+sources:
+  rajapurohit2012:
+    identity:
+      # The glossary goes by its English words, so a Shina word stands under each of its meanings.
+      # These alone are different words that are spelled alike.
+      one_word_except:
+      - [Cloud, Wet]
+      - [Goose, Wasp]
+      - [Mongoose, Scorpion]
+      - [Flesh, Month]
+      - [Heat, Otherwise]
+      - [Heat, Then]
+      - [Heat, Thus]
+      - [Blanket, Ring]
+      - [Fur, Fortnight]
+      - [Wool, Fortnight]
+      - [Sleeve, Twelve]
+      - [Fan, Spiked millet]
+      - [Fountain, Plinth]
+      - [Hawk, Plant]
+      - [Herb, Roof]
+      - [Groom, Tailor]
+      - [Bus, Open, Evening]
+      - [Cold, Three]
+      - [Hard, Soft]
+      - [New, Village show]
+      - [Nine, Drama staging]
+      - [Winter, Charge]
+      - [Pencil, Retire]
+      - [Braid, Dwell, Get well]
+      - [Braid, Dwell, Heal]
+      - [Get angry, Yawn]
+      - [Season, Swell]
