@@ -390,8 +390,10 @@ OVERRIDES["jukes-jatki"] = {"á": "ā", "í": "ī", "ú": "ū", "ó": "ō"}
 # So does Hodgson in his vocabularies of 1857: Khas (Nepali) rāmro is his “Rámro”.
 OVERRIDES["kusunda-hodgson"] = {"á": "ā", "é": "ē", "í": "ī", "ó": "ō", "ú": "ū"}
 
-# Biddulph (1880) writes Burushaski "according to simple English pronunciation": u as in "gun", ù as in "full".
-OVERRIDES["biddulph-nager"] = {"u": "a"}
+# Biddulph (1880) writes Burushaski and nine other languages "according to simple English pronunciation": u as in
+# "gun", ù as in "full".
+for _name in ("biddulph-nager", "biddulph-khowar", "biddulph-torwali", "biddulph-shina"):
+    OVERRIDES[_name] = {"u": "a"}
 
 # Lorimer (1962) writes the five vowels of Burushaski narrowly: ɛ beside e, and æ for the a before i and y, where
 # Berger has e and a (bɛhˈɛšt 'heaven', Berger behéśt; čæi 'tea', Berger ćái).
