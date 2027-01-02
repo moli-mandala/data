@@ -2383,9 +2383,10 @@ Opus 5.6 read the page images, and two reading programs and Campbell's dictionar
 letter by letter. What its own signs stand for, such as ∞ for the checked *k*, was settled by comparing 3,588 words with Campbell's, and
 `conversion/majhi-santali.txt` gives them Jambu's letters.
 
-7,436 words have links of Jambu's own: 1,125 to a Munda set, 4,228 as loans to an entry of Turner's, and 2,083 as loans to another Odia,
-Hindi, Bengali, Persian, Arabic or English word. 106 of them are marked as uncertain. 114 English words that Jambu lacked are in
-`data/other/params/20270102-majhi-santali-loan-donors.csv`. The package also keeps the 1,313 example sentences.
+7,479 words have links of Jambu's own: 1,139 to a Munda set, 4,240 as loans to an entry of Turner's, 54 as loans to one of Jambu's own
+cognate sets, and 2,046 as loans to another Odia, Hindi, Bengali, Persian, Arabic or English word. 114 of them are marked as uncertain.
+English words that Jambu lacked, also 114, are in `data/other/params/20270102-majhi-santali-loan-donors.csv`. The package also keeps the
+1,313 example sentences. 542 words of Campbell's dictionary that had no link have one now, most of them from the same word in this book.
 
 Rebuild with `make ingest SOURCE=20270102-majhi-santali`. See the
 [source package](data/other/forms/raw_data/majhi_santali_2018/README.md) and

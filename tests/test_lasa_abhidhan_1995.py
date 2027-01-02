@@ -66,6 +66,12 @@ def links():
     return {key_of()[link["Form_ID"]]: link for link in SIDECAR}
 
 
+@cache
+def own_sets():
+    """Jambu's own cognate sets: most have a number such as j20, two stand under the address of a reconstructed form."""
+    return {row["Etymon_ID"] for path in (ROOT / "data/cognate-sets").glob("*-words.csv") for row in table(path)}
+
+
 def donor(link):
     """Name of the source word of this book that a link leads to. A rebuild writes its permanent ID in place of the name."""
     known = compiled.form_ids()
@@ -207,7 +213,7 @@ def test_english_words_are_marked():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 7436
+    assert len(links()) == len(SIDECAR) == 7479
     kinds = Counter()
     for name, link in links().items():
         works = link["Source"].split(";")
@@ -218,15 +224,15 @@ def test_links_have_the_right_kind():
             name in ENGLISH and not (link["Status"] == "uncertain" or link["Etymon_ID"] == "9310")), link
         native = re.split(r"[\[;]", works[0])[0] in MUNDA_SETS
         kinds[link["Kind"], "CDIAL" if works[0].startswith("CDIAL[") else "Munda set" if native else
-              "own" if donor(link) else "word"] += 1
+              "Jambu's set" if link["Etymon_ID"] in own_sets() else "own" if donor(link) else "word"] += 1
         assert link["Rank"] == "1" and link["Status"] in {"accepted", "uncertain"} and not BY_KEY[name][11], link
         assert BY_KEY[name][2] in link["Notes"] or "formed from" in link["Notes"], link
         if works[0].startswith("CDIAL["):
             number = works[0].removeprefix("CDIAL[").removesuffix("]")
             assert link["Etymon_ID"] == number or link["Etymon_ID"].startswith("f_"), link  # a word inside the entry
-    assert kinds == {("reflex", "Munda set"): 1125, ("borrowed", "CDIAL"): 4228, ("borrowed", "own"): 114,
-                     ("borrowed", "word"): 1969}
-    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 106
+    assert kinds == {("reflex", "Munda set"): 1139, ("borrowed", "CDIAL"): 4240, ("borrowed", "Jambu's set"): 54,
+                     ("borrowed", "own"): 114, ("borrowed", "word"): 1932}
+    assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 114
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 
 
@@ -251,6 +257,7 @@ def test_examples_of_origins():
     assert origin("p345:27") == ("7577", "borrowed")  # lupʰura 'little bells', nūpura
     assert origin("p47:15") == origin("p47:17") == ("3447", "borrowed")  # kisạṇ 'rich man' and 'master', the word for 'ploughman'
     assert donor(links()[key("p384:35")]) == "loan-majhi-en-herschel"  # harsel 'Uranus'
+    assert {link["Etymon_ID"] for name, link in links().items() if BY_KEY[name][2] in ("balam", "baralām")} == {"j92"}  # 'spear'
 
 
 def test_words_of_songs_have_the_origin_of_the_everyday_word():
@@ -294,3 +301,21 @@ def test_the_sample_was_compared_with_the_pages():
     review = table(PKG / "sample-review.csv")
     assert len(review) == 20 and {item["Unit_ID"] for item in review} == sample
     assert {item["Material_Error"] for item in review} == {"no"}
+
+
+def test_campbells_words_have_the_origin_of_the_same_word_here():
+    """Words of Campbell's Santali dictionary (1899) that had no link and got one from the comparison with this book."""
+    words, links_of_campbell, known = table(PKG / "campbell-words.csv"), defaultdict(list), compiled.form_ids()
+    for link in table("data/other/forms/etymologies/20261231-campbell-santali.csv"):
+        links_of_campbell[link["Form_ID"]].append(link)
+    assert len(words) == len({row["Form_ID"] for row in words}) == 542
+    for row in words:
+        link, = links_of_campbell[row["Form_ID"]]
+        assert link["Notes"].startswith("No origin in the dictionary; ") and f"; {row['Word']} < " in link["Notes"], link
+        assert link["Source"].split(";")[-1] == "claude-opus-5-6" and link["Rank"] == "1", link
+        assert ("not certain" in link["Notes"]) == (link["Status"] == "uncertain"), link
+        if row["Majhi_Key"]:  # a further spelling has the origin of the word above it
+            here = links().get(row["Majhi_Key"]) or links()[re.sub(r":v\d+$", "", row["Majhi_Key"])]
+            assert known.get(here["Etymon_ID"], here["Etymon_ID"]) == known.get(link["Etymon_ID"], link["Etymon_ID"]), row
+            assert BY_KEY[row["Majhi_Key"]][2:4] == [row["Majhi_Word"], row["Majhi_Gloss"]]
+    assert sum(not row["Majhi_Key"] for row in words) == 28  # they fit an older word, but not one of this book

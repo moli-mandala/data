@@ -16,7 +16,7 @@ words have no dialect in Jambu.
 | entries | 18,391 |
 | rows | 19,245 |
 | of these further spellings of the word above them | 836 |
-| words with an origin | 7,436 |
+| words with an origin | 7,479 |
 
 Citation key: `majhi2018santali`.
 
@@ -45,6 +45,7 @@ Citation key: `majhi2018santali`.
 | `majhi-santali-audit.jsonl` | every entry with its rows |
 | `majhi-santali-manifest.json`, `majhi-santali-sample.json` | counts and checksums; the sample that the seed draws |
 | `sample-review.csv` | what the comparison of that sample with the page images found |
+| `campbell-words.csv` | words of Campbell's dictionary that got an origin from this book, each with the word here |
 
 ```sh
 make ingest SOURCE=20270102-majhi-santali
@@ -121,26 +122,33 @@ everyday word.
 
 ## Links
 
-The 7,436 links are Jambu's own and stand in `data/other/forms/etymologies/20270102-majhi-santali.csv`. The note of
+The 7,479 links are Jambu's own and stand in `data/other/forms/etymologies/20270102-majhi-santali.csv`. The note of
 each says what it rests on. Its source names the work that supports it and then the version of Claude that made it,
 `claude-opus-5-6`. Where the book marks an English word, the source is the book alone.
 
 | | words |
 |---|---:|
-| inherited, a Munda set | 1,125 |
-| borrowed, an entry of Turner | 4,228 |
+| inherited, a Munda set | 1,139 |
+| borrowed, an entry of Turner | 4,240 |
+| borrowed, one of Jambu's own cognate sets | 54 |
 | borrowed, one of 114 English words recorded for this book | 114 |
-| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,969 |
-| **with an origin** | **7,436** |
-| of these uncertain | 106 |
+| borrowed, another word that Turner lacks (Odia, Hindi, Bengali, Persian, Arabic, English) | 1,932 |
+| **with an origin** | **7,479** |
+| of these uncertain | 114 |
 
 - **Which language gave a word** is mostly open, because Odia, Bengali and the Hindi of Bihar have it alike. The note
   names the word that is nearest.
 - **Persian, Arabic and English words** lead to the record to which Jambu's other Munda sources lead. English words
   that had none are in `data/other/params/20270102-majhi-santali-loan-donors.csv`, with their page in this book.
+- **Jambu's own cognate sets** of 1 and 2 January 2027 (`data/cognate-sets/`) join neighbours' words that Turner lacks,
+  such as *\*ṭaṭṭakka* 'fresh' and *\*gōdda* 'elephantiasis'. A loan leads to the set and not to one of its words.
 - **Inherited words** lead to the Proto-Kherwarian form where there is one, and else to the Proto-Munda one.
 - **Words formed from others** and echo words take the origin of their base, as do names of plants, animals and feasts
   that are made of a name and a general noun ('tree', 'fish', 'flower').
+- **Campbell's dictionary of 1899** has the same words, and 542 of them that had no link have one now, in
+  `data/other/forms/etymologies/20261231-campbell-santali.csv`. 514 follow the word of this book that stands beside
+  them in `campbell-words.csv`, and 28 fit an older word that only the comparison brought up. All were read: a word
+  that Campbell explains otherwise, such as *habka* 'young sal tree', took nothing over.
 - **Not linked:** other compounds and phrases, interjections, calls, plain sound words, and words that may as well be
   native.
 
