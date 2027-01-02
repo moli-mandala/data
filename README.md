@@ -104,7 +104,8 @@ GitHub refuses files above 100 MB. So the repository has its three largest table
 and `data/form-identities.csv`, cut into pieces in folders with the same names. After a clone or a pull, `uv run python
 large_tables.py unpack` joins them to the tables that everything here reads; builds and tests do it by themselves.
 `make all` cuts the new tables at its end. Or do that with `uv run python large_tables.py pack`, and
-`git diff cldf/forms` then shows which words have changed.
+`git diff cldf/forms` then shows which words have changed. Git ignores the joined tables, so after a build that has
+stopped `git checkout` does not bring back those of the commit, but `uv run python large_tables.py restore` does.
 
 GitHub also keeps every version of every file for good, and asks for less than 5 GB in a repository. Of a new version
 of a text Git stores only the lines that differ, but it stores a compressed file whole. So audits that importers write
