@@ -137,6 +137,7 @@ def build() -> tuple[list[list[str]], list[dict], list[dict]]:
                 etymon = link["Target"]
             elif link["Kind"] == "borrowed":
                 donor = target(link["Target"]) if link["Target"] else ""
+                source = source if donor else ""  # the word that it comes from is nowhere in Jambu: a tag, and no link
             else:
                 made_of = "|".join(map(target, link["Target"].split()))
             tags += ["loanword", *(f"loan:{name}" for name in link["Lender"].split())] * bool(link["Lender"])
@@ -166,7 +167,7 @@ def check(rows: list[list[str]], audit: list[dict], sidecar: list[dict]) -> None
     for row in rows:
         if len(row) != len(FIELDS) or not all(row[i] for i in (0, 2, 3, 7, 10)):
             raise ValueError(f"incomplete row {row}")
-        if bool(row[15]) != any((row[1], row[12], row[13], "loanword" in row[14].split() and row[10] not in aside)):
+        if bool(row[15]) != any((row[1], row[12], row[13])) or row[10] in aside and row[15]:
             raise ValueError(f"a link without its source, or a source without a link: {row}")
         if sum(map(bool, (row[1], row[11], row[12], row[13]))) > 1:
             raise ValueError(f"a word is inherited, borrowed, made of others or a stem (which takes the link of its main form): {row}")

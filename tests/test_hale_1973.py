@@ -135,6 +135,7 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         for target in filter(None, (row["Borrowed_From_Key"], *row["Derivation_Parent_Keys"].split("|"))):
             assert target in words or target.startswith("id:") and (target[3:] in donors or target[3:].split("-")[0] in turner), row
         # Turner's Nepali dictionary or another book that shows an origin comes before the version of Claude that found it
+        assert bool(row["Link_Source"]) == bool(set(kind) - {"Variant_Of_Key"}), row
         if row["Link_Source"]:
             assert row["Link_Source"].split(";")[-1] == CLAUDE, row
             assert all(re.match(r"(?:turner1931|CDIAL|platts1884|sen1971bengali|hale1973nepal)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
