@@ -1,8 +1,9 @@
 # Origins shared between the Munda dictionaries
 
-`words.csv` says for each of 2,154 Munda words what was decided about its origin in January 2027. 2,123 of
+`words.csv` says for each of 2,151 Munda words what was decided about its origin in January 2027. 2,120 of
 them had no origin in Jambu although another dictionary of the same language has the same word under one.
-The other 31 came up beside them.
+The other 31 came up beside them. The review counts three words more, which a list gave twice for one village
+and which are one word each now.
 
 | column | |
 |---|---|

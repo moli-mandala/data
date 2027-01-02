@@ -69,7 +69,7 @@ def routed_rows(stem: str, key: str):
     ("sil-jaunsari", "d̪ɦəgɐ", "dʰaga"),
     ("sil-jaunsari", "matʃɦi", "macʰi"),
     ("sil-jaunsari", "tshɐppɐɾ", "ʦʰappar"),
-    ("sil-jaunsari", "ɠhal", "ɠhal"),                   # unexplained font ɠ: left for review
+    ("sil-jaunsari", "ɠhal", "gʰal"),                   # the report types ɠ for g here and there
     ("sil-noira", "khum", "kʰūm"),
     ("sil-noira", "dɦukla", "dʰūklā"),
     ("sil-noira", "ijha", "iyhā"),                     # IPA j + h is y + h, not jʰ
@@ -95,9 +95,59 @@ def routed_rows(stem: str, key: str):
     ("sil-bangladesh-bengali", "bhuʈːa", "bʰuṭṭa"),
     ("zoller-2023", "buṛhī", "buṛʰī"),
     ("zoller-2023", "gɦɒrɔsiya", "gʰɒrɔsiya"),
+    # the tables that took two letters for two sounds until January 2027
+    ("sil-korwa-kodaku", "mʊrt̪han", "murtʰan"),
+    ("gondi-beine", "phʰəli", "pʰali"),
+    ("sil-nimadi", "sʌBhi", "sabʰi"),
+    ("pinnow-munda", "chik-chiki", "cʰik-cʰiki"),
+    ("bailey-kagani-1920", "k̲h̲ŭs̲h̲", "xŭś"),
+    # the Himachal census: Mandi and Kullu write c and ch, nine other lists only ch for plain c
+    ("more-himachal", "choTa", "cʰoṭa"),
+    ("more-himachal-ch", "chanda ma:", "canda mā"),
+    ("more-himachal-ch", "bachha", "bacʰa"),
 ])
 def test_difficult_mappings(profile, source, expected):
     assert convert(profile, source) == expected
+
+
+@pytest.mark.parametrize("profile, source, expected", [
+    ("more-ipa", "tsul", "ʦul"),                        # Kisan 'hair'
+    ("more-ipa", "tseɦəra", "ʦehara"),                  # Kisan 'face'
+    ("santali-cluster", "ʈʃando", "cando"),             # 'sun'
+    ("sil-lahul", "dzupho", "ʣupʰo"),                   # 'body'
+    ("gondi-beine", "tsʰi̯ati", "ʦʰi̯ati"),              # 'breast'
+    ("gondi-beine", "dzʰunal", "ʣʰunal"),               # 'old'
+    ("bailey-north-jubbal-1920", "pătshu", "păʦʰu"),    # 'behind'
+    ("bailey-north-jubbal-1920", "păts̲h̲i", "pătśi"),    # t before Bailey's underlined s̲h̲
+])
+def test_an_affricate_is_one_letter(profile, source, expected):
+    assert convert(profile, source) == expected
+
+
+@pytest.mark.parametrize("profile, source, expected", [
+    ("house", "pat̪a", "pata"),                         # the dental sign: t d n are dental in house letters
+    ("sil-korwa-additions", "tʃʰɔt̪a", "cʰɔta"),        # 'small'
+    ("lehr-pashai", "Lek", "ɬek"),                     # 'woman': L is typed for ɬ
+    ("census-ipa", "Ƞaːj", "ŋāy"),                     # a look-alike of ŋ
+    ("census-saurashtra", "bhaːt", "bʰāt"),
+    ("sil-survey", "patʃ.e", "pacce"),                 # the Idukki list writes a dot for length behind tʃ
+    ("pahari", "go.po", "gopo"),                       # a dot between two syllables
+    ("dravlex-tamil", "mul̪aŋkaːl", "muḻaŋkāl"),
+    ("dravlex-tamil", "on̪ru", "oṉru"),
+    ("pattapu-iso", "muːɖu", "mūḍu"),
+    ("pattapu-iso", "idi", "iḍi"),                     # plain d is the retroflex beside d̪
+    ("khowar-donors", "šahr", "śahr"),                 # Persian word in Bashir's Khowar dictionary
+    ("selected-orissa", "maCi", "maci"),               # 'fly'
+    ("nair-kerala", "aana", "āna"),                    # 'elephant'
+])
+def test_every_sign_of_a_list_has_a_house_letter(profile, source, expected):
+    assert convert(profile, source) == expected
+
+
+def test_checked_consonants_of_the_linguistic_survey_are_marked():
+    """Grierson prints the checked final consonants of Santali and Mundari raised: dāᵏ 'water', tetᵗ. They get
+    the mark ' of the other Santali and Mundari sources."""
+    assert convert("lsi", "ʌːpuː+t̪eːt̪̚+t̪ʌk̚") == "āpū tēt' tak'"
 
 
 def test_tulpule_every_digraph_is_a_devanagari_aspirate_or_murmured_sonorant():
@@ -131,10 +181,6 @@ def test_tulpule_every_digraph_is_a_devanagari_aspirate_or_murmured_sonorant():
 def test_no_ascii_stop_digraph_survives_conversion(stem, key):
     checked = 0
     for row, profile in routed_rows(stem, key):
-        if key.startswith("kim-kim") and row[0] != "B":
-            # Tibeto-Burman rows: C+h is not yet reviewed (Kuki-Chin əthɔu̯ is a sequence)
-            assert profile != "sil-bangladesh-bengali"
-            continue
         out = convert(profile, unicodedata.normalize("NFC", row[2]))
         assert "�" not in out, (row[2], out)
         assert not STOP_H.search(out), (row[2], out)

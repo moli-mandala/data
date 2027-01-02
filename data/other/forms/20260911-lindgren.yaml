@@ -8,6 +8,11 @@ defaults:
 sources:
   lindgren2023dravidian:
     transcription:
+    # plain t and d are retroflex in the Pattapu words (uːdu 'house') and t̪ d̪ dental, as in Rebbavarapu's Pattapu list
+    - profile: pattapu-iso
+      languages: [Pattapu]
+      input: phonemic
+      preserve_hyphens: true
     - profile: ia-dravidian-ipa
     identity:
       dedupe_by_entry_key: true

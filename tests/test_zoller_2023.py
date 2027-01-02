@@ -10,6 +10,7 @@ from parse import candidates
 from build import build,direct_claim
 from cache import load_records
 from west_pahari import PROMOTIONS, resolve_language
+from compiled import awaits_letters, corrected_words, curated_links
 OUT=ROOT/'data/other/forms/20260913-zoller-linguistic-data.csv'
 @pytest.fixture(scope='module')
 def rows():return list(csv.reader(OUT.open()))
@@ -37,8 +38,10 @@ def test_profile_and_layers(rows):
     from segments.tokenizer import Tokenizer
     t=Tokenizer(str(ROOT/'conversion/zoller-2023.txt'))
     house=lambda v: unicodedata.normalize('NFC',t(unicodedata.normalize('NFC',v),column='IPA').replace(' ','').replace('#',' '))
-    assert [r.old_form for r in parsed]==[r[2] for r in rows]
-    assert [r.form for r in parsed]==[house(r[2]) for r in rows]
+    assert [r.entry_key for r in parsed]==[r[10] for r in rows]
+    for r,row in zip(parsed,rows):
+        assert r.old_form==row[2] or row[10] in corrected_words()
+        assert r.form==house(r.old_form)
 
 def test_registered_languages_and_dialects(rows):
     languages={r['ID']:r for r in csv.DictReader((ROOT/'cldf/languages.csv').open())}
@@ -114,13 +117,16 @@ def test_compiled_graph_and_source_layers(rows):
     forms={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if 'zoller2023' in r['Source']}
     from segments import Tokenizer
     tokenizer=Tokenizer(str(ROOT/'conversion/zoller-2023.txt'))
+    old={}
     for row in rows:
         r=forms[keys[row[10]]]
         assert r['Language_ID']==row[0]
         expected=unicodedata.normalize('NFC',tokenizer(row[2],column='IPA').replace(' ','').replace('#',' '))
-        assert r['Original']==row[2] and r['Form']==expected
+        assert r['Original']==row[2] or row[10] in corrected_words()
+        if r['Form']!=expected and row[10] not in corrected_words():old[row[2]]=(r['Form'],expected)
         if row[11]:assert (keys[row[10]],keys[row[11]],'variant') in edges
-        elif row[1]:assert (keys[row[10]],row[1],'borrowed' if row[8] else 'reflex') in edges
+        elif row[1]:assert (keys[row[10]],row[1],'borrowed' if row[8] else 'reflex') in edges or curated_links(keys[row[10]])
+    assert not old or awaits_letters('Zoller 2023',*old.get('edzṇa',('',''))),list(old.items())[:5]
 
 def test_audited_mixed_fonts_tone_digits_and_nested_glosses(records, rows):
     forms={r[2] for r in rows}

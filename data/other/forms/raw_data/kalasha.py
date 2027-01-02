@@ -55,6 +55,17 @@ POS = {
 TURNER_REFERENCE = re.compile(r"\bT-\s*(\d+[a-z]?)(?=[^\w?]|$)")
 UNCERTAIN_TURNER_REFERENCE = re.compile(r"\bT-\s*(\d+[a-z]?)\s*\?(?=[^\w]|$)")
 
+# (headword, printed number): the right number, or "" where the entry is not the headword's origin.
+TURNER_CORRECTIONS = {
+    ("parík", "4008"): "",  # gatá- 'gone' is the origin of the past gáḷa, an article of its own
+    ("la", "3495"): "",  # kōṭáyatē 'breaks', under a word for 'dear'
+    ("tsak", "5856"): "",  # tudáti 'strikes' and pradadhāti 'places before', under 'lukewarm'
+    ("tsak", "8656"): "",
+}
+# Words whose numbers are the origins of their two parts, such as narkụ̃́ku 'cock' from nára- 'male'
+# and kukkuṭá- 'cock', batwáṣ 'hail' from *varta- 'round stone' and varṣá- 'rain'.
+COMPOUNDS = {"bumphalí", "khuṭawáṭi", "narkụ̃́ku", "šaḷakagók", "batwáṣ"}
+
 DIALECT_IDS = {
     "Bumburet": "bumb",
     "Rumbur": "rumb",
@@ -305,16 +316,14 @@ def _field(text: str, label: str) -> str:
 
 
 def _turner_ids(entry: Entry, valid_cdial: set[str]) -> tuple[list[str], list[str]]:
-    text = " ".join(entry.text)
-    secure = []
-    for number in TURNER_REFERENCE.findall(text):
-        if number in valid_cdial and number not in secure:
-            secure.append(number)
-    uncertain = [
-        number for number in dict.fromkeys(UNCERTAIN_TURNER_REFERENCE.findall(text))
-        if number in valid_cdial
-    ]
-    return secure, uncertain
+    def numbers(pattern: re.Pattern[str]) -> list[str]:
+        cited = (
+            TURNER_CORRECTIONS.get((entry.form, number), number)
+            for number in pattern.findall(" ".join(entry.text))
+        )
+        return [number for number in dict.fromkeys(cited) if number in valid_cdial]
+
+    return numbers(TURNER_REFERENCE), numbers(UNCERTAIN_TURNER_REFERENCE)
 
 
 def _row(
@@ -363,31 +372,32 @@ def _finish(
         return
     ids, uncertain_ids = _turner_ids(entry, valid_cdial)
     metadata = metadata or {}
-    def append_row(parameter_id: str, notes: str, *, uncertain: bool = False) -> None:
+    def append_row(parameter_id: str, origins: list[str], *, uncertain: bool) -> None:
         tags = list(metadata.get("tags", []))
+        if entry.form in COMPOUNDS and "compound" not in tags:
+            tags.append("compound")
         if uncertain:
             tags.append("uncertain")
         rows.append(_row(
             entry,
             parameter_id,
-            notes,
+            "",
             language_id=metadata.get("language_id", DEFAULT_DIALECT_ID),
             borrowed_from_key=metadata.get("borrowed_from_key", ""),
             etymology=metadata.get("etymology", ""),
-            derivation_parent_keys="|".join(metadata.get("parents", [])),
+            derivation_parent_keys="|".join(origins + metadata.get("parents", [])),
             tags=" ".join(tags),
         ))
 
-    for number in ids:
-        append_row(number, "")
-
-    # Preserve uncertain Turner citations as qualified Origin_ID edges. Each
-    # candidate gets its own row because Parameter_ID is scalar.
-    if uncertain_ids:
-        for number in uncertain_ids:
-            append_row(number, "", uncertain=True)
-    elif not ids:
-        append_row("", "")
+    # An article is one word. Its first number is the Parameter_ID, and the build gives the others,
+    # which stand among the parents, the ranks that follow. A compound has a parent for each part.
+    numbers = list(dict.fromkeys(ids + uncertain_ids))
+    compound = entry.form in COMPOUNDS
+    append_row(
+        "" if compound or not numbers else numbers[0],
+        [f"id:{number}" for number in (numbers if compound else numbers[1:])],
+        uncertain=bool(uncertain_ids) and not ids,
+    )
 
 
 def _head_forms(form: str) -> list[str]:
@@ -495,10 +505,9 @@ def _dialect_variants(
     variants = _field(" ".join(entry.text), "Variant")
     if not variants:
         return []
+    # A variant has the first origin of its headword, where the others stand.
     ids, uncertain = _turner_ids(entry, valid_cdial)
-    params = [(number, False) for number in ids] + [(number, True) for number in uncertain]
-    if not params:
-        params = [("", False)]
+    parameter_id = (ids + uncertain + [""])[0]
     output = []
     index = 0
     for segment in variants.split(";"):
@@ -519,19 +528,18 @@ def _dialect_variants(
             continue
         for dialect in dialects:
             index += 1
-            for parameter_id, is_uncertain in params:
-                output.append(_row(
-                    entry,
-                    parameter_id,
-                    "",
-                    language_id=DIALECT_IDS[dialect],
-                    form=form,
-                    key=f"{entry.key}-variant-{index}",
-                    variant_of_key=entry.key,
-                    borrowed_from_key=metadata.get("borrowed_from_key", ""),
-                    etymology=metadata.get("etymology", ""),
-                    tags="dialect-variant" + (" uncertain" if is_uncertain else ""),
-                ))
+            output.append(_row(
+                entry,
+                parameter_id,
+                "",
+                language_id=DIALECT_IDS[dialect],
+                form=form,
+                key=f"{entry.key}-variant-{index}",
+                variant_of_key=entry.key,
+                borrowed_from_key=metadata.get("borrowed_from_key", ""),
+                etymology=metadata.get("etymology", ""),
+                tags="dialect-variant" + (" uncertain" if uncertain and not ids else ""),
+            ))
     return output
 
 

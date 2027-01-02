@@ -4,6 +4,7 @@ A word is found by its entry key through the registry of permanent IDs, data/for
 """
 
 import csv
+import unicodedata
 import warnings
 from collections import defaultdict
 from functools import lru_cache
@@ -25,6 +26,44 @@ def form_ids():
     """Entry key -> permanent ID. An entry of data/other/params has no key and goes by its name (pkus-14)."""
     return {row["Source_Key"] or row["Legacy_ID"]: row["Form_ID"]
             for row in _read("data/form-identities.csv") if row["Status"] == "active"}
+
+
+@lru_cache(maxsize=1)
+def word_ids():
+    """Entry key -> permanent ID of the word that has the entry now: its own, or the one that it was joined with."""
+    now = {row["Legacy_ID"]: row["Form_ID"] for row in _read("cldf/old-addresses.csv")}
+    joined = {row["Source_Key"]: now[row["Form_ID"]] for row in _read("data/form-identities.csv")
+              if row["Status"] != "active" and row["Source_Key"] and row["Form_ID"] in now}
+    return joined | form_ids()
+
+
+@lru_cache(maxsize=1)
+def rows_without_a_word():
+    """Entry keys of the rows that data/other/form-corrections.csv leaves out of the tables, such as "no data"."""
+    return {row["Entry_Key"] for row in _read("data/other/form-corrections.csv") if row["Action"] == "drop"}
+
+
+def words_of(entry_keys):
+    """IDs of the words that the rows with these entry keys are now, in one set for all of them.
+
+    A row that the build joined with another one of its village is the word of both. A cell with two answers has a
+    word for each, and the key of a later one is that of the cell with ":variant:2" behind it.
+    """
+    keys, ids = set(entry_keys), word_ids()
+    missing = sorted(keys - ids.keys() - rows_without_a_word())
+    assert not missing, (len(missing), missing[:5])
+    return {word for key, word in ids.items() if key in keys or key.split(":variant:")[0] in keys}
+
+
+@lru_cache(maxsize=1)
+def _articles():
+    return {row["Addendum_ID"]: row["Main_ID"] for row in _read("cldf/merges.csv")}
+
+
+def article(entry):
+    """The entry that has the words of an entry in the tables. One of Turner's Addenda that is joined with its
+    article only redirects, and the build leads its words to the article."""
+    return _articles().get(entry, entry)
 
 
 def unsettled_links(source):
@@ -101,7 +140,9 @@ def _joined():
 
 
 def home(entry):
-    """The entry that has the words of this one in the tables. The build leads those of a joined entry to the other one."""
+    """The entry that has the words of this one in the tables. The build leads those of a joined entry to the other one,
+    and those of an addendum that Turner puts to an entry of his main part to that entry."""
+    entry = article(entry)
     return _joined().get(entry, entry)
 
 
@@ -167,6 +208,25 @@ def retired_words():
     return ids - {None}
 
 
+def joined_words(rows):
+    """IDs of the compiled rows that a rebuild joins with another one, whose links stand for both of them now.
+
+    A survey list may give the same word of one village for one meaning twice, which is one entry since
+    ``dedupe_by_meaning: village``. Tables from before that still hold each of them with its own link.
+    """
+    def letters(text):
+        return "".join(char for char in text if char.isalnum() or unicodedata.combining(char))
+
+    alike = defaultdict(list)
+    for row in rows:
+        language, tags, form, gloss = (row.get(key, "") for key in ("Language_ID", "Tags", "Form", "Gloss"))
+        village = tuple(tag for tag in tags.split() if tag.startswith("dialect:"))
+        alike[language, village, letters(form), letters(gloss)].append(row["ID"])
+    repeated = {word for words in alike.values() for word in words
+                if not curated_links(word) and any(map(curated_links, words))}
+    return repeated | retired_words()
+
+
 def awaits_rebuild(name, new_keys):
     """Whether the tables are still those from before a source was replaced by a new version.
 
@@ -183,9 +243,46 @@ def awaits_rebuild(name, new_keys):
     return True
 
 
+@lru_cache(maxsize=1)
+def _registered_spellings():
+    return {row["Source_Key"]: row["Original"] for row in _read("data/form-identities.csv") if row["Status"] == "active"}
+
+
+def awaits_respelling(name, entry_key, form):
+    """Whether the tables still have a word as it was spelled before its source file was corrected.
+
+    One corrected word stands for all those of the correction: they reach the tables together.
+    """
+    if unicodedata.normalize("NFC", _registered_spellings()[entry_key]) == unicodedata.normalize("NFC", form):
+        return False
+    warnings.warn(f"{name}: the tables wait for a rebuild, so its corrected words were not compared with them",
+                  NotCheckedHere, stacklevel=2)
+    return True
+
+
+def awaits_letters(name, compiled, now):
+    """Whether the tables still have a word in the letters that its letter table gave it before.
+
+    ``compiled`` is the form in the tables, ``now`` the one that the letter table gives today. One word stands for all
+    words of the table: they reach the tables together.
+    """
+    if compiled == now:
+        return False
+    warnings.warn(f"{name}: the tables wait for a rebuild, so its words were not compared with the new letter table",
+                  NotCheckedHere, stacklevel=2)
+    return True
+
+
+@lru_cache(maxsize=1)
+def corrected_words():
+    """Entry keys of the words that data/other/form-corrections.csv changes, separates or drops."""
+    return {row["Entry_Key"] for row in _read("data/other/form-corrections.csv")}
+
+
 def by_entry_key(entry_keys):
-    """Entry key -> compiled form, for keys that must all be registered and compiled."""
-    ids = {key: form_ids()[key] for key in entry_keys}
+    """Entry key -> compiled form, for keys that must all be registered. The key of a row that the build
+    joined with another one gives the word of both, and a row that holds no word is left out."""
+    ids = {key: word_ids()[key] for key in entry_keys if key in word_ids() or key not in rows_without_a_word()}
     wanted = set(ids.values())
     rows = {row["ID"]: row for row in _read("cldf/forms.csv") if row["ID"] in wanted}
     return {key: rows[form_id] for key, form_id in ids.items()}
@@ -199,6 +296,7 @@ def assert_linked_only_by_curation(forms, own=None):
     next rebuild of the tables. Returns the linked words' IDs.
     ``own`` is the source's whole list, where ``forms`` is only a part of it.
     """
+    joined = joined_words(own or forms)
     own = {row["ID"] for row in own or forms}
     assert forms
     linked = set()
@@ -206,6 +304,8 @@ def assert_linked_only_by_curation(forms, own=None):
         links = _links().get(row["ID"], [])
         kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
         curated = curated_links(row["ID"])
+        if row["ID"] in joined:                                         # its curated link is that of the other word now
+            continue
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
         for parent, kind in kinds - curated:                            # a corrected link stays there as long

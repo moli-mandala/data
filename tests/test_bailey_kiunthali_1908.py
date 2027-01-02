@@ -3,6 +3,7 @@ import csv, hashlib, importlib.util, io, json, unicodedata
 from collections import Counter
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/bailey_kiunthali_1908'
 CSV=DATA/'data/other/forms/20260925-bailey-kiunthali.csv'
@@ -79,7 +80,7 @@ def test_literal_profile_and_tags():
  t=Tokenizer(str(PROFILE))
  for r in installed():
   assert len(r)==15
-  expected=r[2].replace('w','v').replace('ṅ','ŋ').replace('.','').replace('?','')
+  expected=bailey_display(r[2].replace('w','v').replace('ṅ','ŋ').replace('.','').replace('?',''))
   assert unicodedata.normalize('NFC',t(r[2],column='IPA').replace(' ','').replace('#',' '))==expected
   assert set(r[14].split())<=tags.GRAMMATICAL_TAGS|tags.GENDER_TAGS
  assert 'bailey-kiunthali-1908' not in profile_policy.audit({})

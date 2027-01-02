@@ -343,19 +343,9 @@ def test_post_entry_reconciliation_with_existing_installation():
         if manual_occurrences[key] != installed_occurrences[key]
     }
     assert differences == {
-        (16, "RDG"): (["tʃ̑ɑskɑm", "tɑ́sikʰu"], ["tʃɑ̑skɑm", "tɑ́sikʰu"]),
-        (17, "RDG"): (["tʃ̑ɑskoɾ"], ["tʃɑ̑skoɾ"]),
-        (32, "RDG"): (["kɑŋkə", "tʃ̑ɑku"], ["kɑŋkə", "tʃɑ̑ku"]),
         (34, "RDG"): (["pɑgɑ"], ["pɑɡɑ"]),
-        (38, "RDG"): (["tʃ̑ətʃ̑əkɑm"], ["tʃə̑tʃ̑əkɑm"]),
-        (44, "RDG"): (["tʃ̑ɪ̃ kɑ"], ["tʃɪ̑ ̆kɑ"]),
-        (44, "MTR"): (["tʃ̑kɑ"], ["tʃk̑ɑ"]),
-        (45, "MTR"): (["tʃ̑kɑ d͡ʒoɾɑ"], ["tʃk̑ɑ d͡ʒoɾɑ"]),
-        (52, "RDG"): (["hɑ́ŋtʃ̑eŋ"], ["hɑ́ŋtʃȇŋ"]),
-        (60, "RDG"): (["tʃ̑ɑk̚"], ["tʃɑ̑k̚"]),
-        (60, "MTR"): (["tʃ̑ɑk̚"], ["tʃɑ̑k̚"]),
-        (61, "RDG"): (["tʃ̑itɾɑŋ"], ["tʃit̑ɾɑŋ"]),
-        (61, "MTR"): (["tʃ̑eɾtɑŋ"], ["tʃȇɪtɑŋ"]),
+        (44, "RDG"): (["tʃ̑ɪ̃ kɑ"], ["tʃ̑ɪ̆kɑ"]),
+        (61, "MTR"): (["tʃ̑eɾtɑŋ"], ["tʃ̑eɪtɑŋ"]),
         (67, "RDG"): (["gom"], ["ɡom"]),
         (67, "MTR"): (["gom"], ["ɡom"]),
         (68, "MTR"): (["mɑʲɾuŋ"], ["mɑʲɾun"]),
@@ -365,27 +355,15 @@ def test_post_entry_reconciliation_with_existing_installation():
         (77, "RDG"): (["bɑnd gobʰi"], ["bɑnd ɡobʰi"]),
         (77, "MTR"): (["bənd gobi"], ["bənd ɡobi"]),
         (78, "MTR"): (["teŋɑ bɑjgun"], ["teŋɑ bɑjɡun"]),
-        (96, "MTR"): (["tʃ̑oŋ sɑmɑɾɑ"], ["tʃȏŋ sɑmɑɾɑ"]),
         (121, "RDG"): (["gɑpʰuŋ"], ["ɡɑpʰuŋ"]),
         (125, "RDG"): (["mɑʲtʃ̑ɑm"], ["mɑjtʃ̑ɑm"]),
-        (134, "RDG"): (["tʃ̑ikɑj"], ["tʃik̑ɑj"]),
-        (136, "MTR"): (["tʃ̑ɑbɾɑ bɑtɑm"], ["tʃɑ̑bɾɑ bɑtɑm"]),
         (137, "MTR"): (["mukuŋgi", "mukʰɑm"], ["mukuŋɡi", "mukʰɑm"]),
-        (139, "RDG"): (["tʃ̑uŋɑ"], ["tʃȗŋɑ"]),
-        (139, "MTR"): (["tʃ̑euŋɑ"], ["tʃeȗŋɑ"]),
-        (142, "RDG"): (["tʃ̑éŋɑ"], ["tʃéŋ̑ɑ"]),
-        (142, "MTR"): (["tʃ̑eŋɑ"], ["tʃȇŋɑ"]),
         (148, "RDG"): (["gosɑ"], ["ɡosɑ"]),
-        (149, "RDG"): (["tʃ̑ɑŋ"], ["tʃɑ̑ŋ"]),
-        (149, "MTR"): (["tʃ̑ɑŋ"], ["tʃɑ̑ŋ"]),
         (156, "MTR"): (["howgo"], ["howɡo"]),
         (158, "MTR"): (["howgo"], ["howɡo"]),
         (159, "RDG"): (["gosɑn"], ["ɡosɑn"]),
         (160, "RDG"): (["beɾgɑ"], ["beɾɡɑ"]),
         (160, "MTR"): (["beɾgɑ"], ["beɾɡɑ"]),
-        (163, "RDG"): (["tʃ̑ɨpən"], ["tʃɨ̑pən"]),
-        (163, "MTR"): (["tʃ̑ipɑŋ"], ["tʃip̑ɑŋ"]),
-        (170, "RDG"): (["tʃ̑ikɑ́ŋqɑj"], ["tʃik̑ɑ́ŋqɑj"]),
         (171, "RDG"): (["guɾetɑ"], ["ɡuɾetɑ"]),
         (171, "MTR"): (["guɾitɑ"], ["ɡuɾitɑ"]),
         (172, "RDG"): (["guɾetojtɑ"], ["ɡuɾetojtɑ"]),
@@ -398,7 +376,7 @@ def test_post_entry_reconciliation_with_existing_installation():
             manual_occurrences[key], installed_occurrences[key], strict=True
         )
     )
-    assert exact_occurrences == 352
+    assert exact_occurrences == 374
 
 
 def test_census_records_sil_scope_topology_and_manual_checkpoint():

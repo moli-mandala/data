@@ -197,11 +197,9 @@ def test_nested_reference_after_target_does_not_attach_to_head():
 
 
 def test_compiled_source_survival():
-    import csv
+    from compiled import word_ids
     expected = {r[10] for r in proposal()[0]}
-    with (ROOT / 'cldf/form-source-keys.csv').open() as stream:
-        found = {r['Source_Key'] for r in csv.DictReader(stream) if r['Source_Key'] in expected}
-    assert found == expected, 'Full build pending: installed CUJ Asur source keys are missing from compiled CLDF'
+    assert expected <= word_ids().keys(), 'Full build pending: installed CUJ Asur source keys are missing from compiled CLDF'
 
 
 def test_installed_rows_and_actual_pipeline_layers():

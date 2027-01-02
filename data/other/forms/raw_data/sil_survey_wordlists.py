@@ -36,8 +36,10 @@ small-caps font run that decodes to ``ɴø ɛɴθɾʏ``, so gaps are detected by
 than by matching the string.  They are audited and not installed.
 
 Transcription is Unicode IPA in the publisher's text layer -- no OCR, no legacy font decoding, and
-no sound profile.  As with the SSNP survey appendices in ``ssnp.py``, survey IPA is installed
-unchanged in both ``Form`` and ``Phonemic`` rather than converted to house transcription.
+no sound profile.  As with the SSNP survey appendices in ``ssnp.py``, survey IPA is installed in both
+``Form`` and ``Phonemic`` rather than converted to house transcription.  The only change is that the
+marks which the PDF reader sets one letter too late go back to their letter (``slipped_marks.py``);
+``Raw_Form`` in the audit keeps the text as it was read.
 """
 
 from __future__ import annotations
@@ -46,12 +48,16 @@ import argparse
 import csv
 import hashlib
 import re
+import sys
 import unicodedata
 from collections import Counter, defaultdict
 from typing import NamedTuple
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from slipped_marks import restore_form  # noqa: E402
+
 REPO = HERE.parents[3]          # the data/ git root
 ROOT = HERE.parents[4]          # jambu-all, which holds tmp/pdfs
 PDF_DIR = ROOT / "tmp/pdfs/sil-surveys"
@@ -268,7 +274,9 @@ def build(report, records):
         # Two-part prompts ("drink, he drank") are answered with two forms printed "a, b".  The
         # compiler treats a comma as a form separator, so split here instead and give each part
         # its own record key: otherwise one Entry_Key would cover two compiled rows.
-        parts = [p.strip() for p in rec["form"].split(",") if p.strip()] or [rec["form"]]
+        # The text layer puts most dental signs one letter too late, also behind the comma.
+        form = restore_form(Path(report.installed).stem, rec["form"])
+        parts = [p.strip() for p in form.split(",") if p.strip()] or [form]
         keys = []
         for part in parts:
             seen[(rec["gloss_no"], sid)] += 1

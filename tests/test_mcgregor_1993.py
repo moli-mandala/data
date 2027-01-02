@@ -224,11 +224,10 @@ def test_examples_of_use():
 
 
 def test_a_row_has_one_kind_of_link():
-    """The build takes a second one for a rival origin."""
-    merged = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
+    """The build takes a second one for a rival origin. It leads the words of Turner's Addenda to their main entry."""
     numbers = {line["Parameter_ID"] or line["Borrowed_From_Key"].removeprefix("id:") for line in ROWS} - {""}
     entries = {line[0] for line in read(ROOT / "data/cdial/params.csv", header=False)}
-    assert numbers <= entries and not numbers & merged
+    assert numbers <= entries
     known = set(BY_KEY)
     for name, line in BY_KEY.items():
         kinds = [bool(line[column]) for column in ("Parameter_ID", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys")]

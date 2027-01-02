@@ -11,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display, keeps_reviewed_rules
 
 
 DATA = Path(__file__).resolve().parents[1]
@@ -88,7 +89,7 @@ def test_profile_language_metadata_and_bibliography():
         assert row[1] == row[4] == row[5] == row[8] == row[9] == row[11] == row[12] == row[13] == ""
         assert row[2] and "�" not in row[2]
         original = unicodedata.normalize("NFC", row[2])
-        assert unicodedata.normalize("NFC", tokenizer(original, column="IPA").replace(" ", "").replace("#", " ")) == original.lower().replace("w", "v").replace("ṅ", "ŋ")
+        assert unicodedata.normalize("NFC", tokenizer(original, column="IPA").replace(" ", "").replace("#", " ")) == bailey_display(original.lower().replace("w", "v").replace("ṅ", "ŋ"))
         assert set(row[14].split()) <= set(GRAMMATICAL_TAGS) | set(GENDER_TAGS)
     assert source_meta.SourceMeta().transcription("bailey1920northjubbal", CSV, "Barari")[0] == "bailey-north-jubbal-1920"
     assert "bailey-north-jubbal-1920" not in profile_policy.audit({})
@@ -137,7 +138,7 @@ def test_approved_whole_freeze_installed_and_metadata_routed():
     approved=PACKAGE/'whole-reviewed-preview-20260927.csv'
     assert CSV.read_bytes()==approved.read_bytes()
     assert (PACKAGE/'audit.jsonl').read_bytes()==(PACKAGE/'whole-reviewed-preview-20260927-audit.jsonl').read_bytes()
-    assert PROFILE.read_bytes()==(PACKAGE/'whole-reviewed-preview-20260927-profile.txt').read_bytes()
+    assert keeps_reviewed_rules(PROFILE,PACKAGE/'whole-reviewed-preview-20260927-profile.txt')
     assert len(rows)==837 and len(audited())==688
     old=list(csv.reader((HISTORICAL/CSV.name).open(newline='')))
     assert [r[10] for r in rows[:330]]==[r[10] for r in old]

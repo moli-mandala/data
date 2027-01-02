@@ -4,7 +4,7 @@ defaults:
     commands:
     - [data/other/forms/raw_data/nair_muduga_2013/import_source.py, --install]
   transcription:
-    convert: false
+    profile: nair-kerala
     preserve_hyphens: true
   identity:
     dedupe_by_entry_key: true

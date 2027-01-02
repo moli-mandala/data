@@ -53,8 +53,8 @@ def test_pahari_ipa_profile():
         "m̤ɔ": "m̤ɔ",
         "t͡sʰe": "ʦʰe",
         "d͡z̤i": "ʣ̤ī",
-        "ɪndɾɛni+pəɾe+du+d͡zu": "indrɛnī+pare+du+ʣu",
-        "t͡saĩ̯.ɦa": "ʦāī̯̃.hā",
+        "ɪndɾɛni+pəɾe+du+d͡zu": "indrɛnī-pare-du-ʣu",
+        "t͡saĩ̯.ɦa": "ʦāī̯̃hā",
     }
     for source, expected in cases.items():
         converted = profile(unicodedata.normalize("NFD", source), column="IPA")
