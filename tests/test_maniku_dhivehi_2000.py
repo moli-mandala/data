@@ -17,7 +17,7 @@ import _package_modules
 import burushaski_comparisons
 import make_cldf
 import unify_cldf
-from compiled import article, curated_links
+from compiled import as_built, curated_links
 
 ROOT = Path(__file__).parents[1]
 PKG = ROOT / "data/other/forms/raw_data/maniku_dhivehi_2000"
@@ -484,8 +484,7 @@ def test_relations_survive_the_build(compiled):
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(ids[key], [])
                  if edge["Kind"] == "component" or edge["Rank"] == "1"}
         if etymon(line)[1]:
-            kind, number = etymon(line)
-            own = {(kind, article(number))}
+            own = {etymon(line)}
         elif line["Derivation_Parent_Keys"]:
             own = {("component", ids[parent]) for parent in line["Derivation_Parent_Keys"].split("|")}
         elif line["Variant_Of_Key"] or line["Borrowed_From_Key"]:
@@ -493,7 +492,9 @@ def test_relations_survive_the_build(compiled):
             own = {("variant" if line["Variant_Of_Key"] else "borrowed", ids[parent])}
         else:
             own = set()
-        later = {(kind, parent) for parent, kind in curated_links(ids[key])}     # added after the import
+        # links that were added after the import
+        later = as_built(ids[key], {(kind, parent) for parent, kind in curated_links(ids[key])})
+        own = as_built(ids[key], own)
         assert found == own or found & later and found <= own | later or key in AWAITING_REBUILD, key
         assert found or nodes[ids[key]]["Status"] == "unlinked", key
         kinds.update(kind for kind, _ in found)

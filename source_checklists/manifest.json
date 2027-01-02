@@ -3389,7 +3389,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 8194,
       "compiled_rows": 11418,
-      "entry_key_count": 11431,
+      "entry_key_count": 14578,
       "id": "20260726-berger-auto",
       "importers": [
         "data/other/forms/raw_data/berger_reading_2026/import_source.py"
@@ -3402,13 +3402,13 @@
         "conversion/berger.txt"
       ],
       "replacement_character_count": 0,
-      "row_count": 11431,
+      "row_count": 14578,
       "row_widths": {
-        "15": 11431
+        "15": 14578
       },
-      "source_grammar_evidence_rows": 8197,
+      "source_grammar_evidence_rows": 11344,
       "source_key_counts": {
-        "berger-auto": 11431
+        "berger-auto": 14578
       },
       "source_keys": [
         "berger-auto"
@@ -3419,7 +3419,7 @@
         "tests/test_berger_cleanup.py",
         "tests/test_berger.py"
       ],
-      "unique_entry_key_count": 11431,
+      "unique_entry_key_count": 14578,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
@@ -19061,7 +19061,7 @@
       "blank_form_count": 0,
       "compiled_grammar_tagged_rows": 144,
       "compiled_rows": 144,
-      "entry_key_count": 140,
+      "entry_key_count": 142,
       "id": "20261231-jambu-dravidian",
       "importers": [
         "data/other/forms/raw_data/ia_dravidian.py",
@@ -19071,20 +19071,21 @@
       "languages": [
         "PDr",
         "PSD1",
+        "PSD2",
         "PSTDr"
       ],
       "profiles": [
         "data/other/forms/20261231-jambu-dravidian.yaml"
       ],
       "replacement_character_count": 0,
-      "row_count": 140,
+      "row_count": 142,
       "row_widths": {
-        "15": 140
+        "15": 142
       },
-      "source_grammar_evidence_rows": 140,
+      "source_grammar_evidence_rows": 142,
       "source_key_counts": {
-        "claude-opus-5-6": 140,
-        "jambu2026dravidian": 140
+        "claude-opus-5-6": 142,
+        "jambu2026dravidian": 142
       },
       "source_keys": [
         "claude-opus-5-6",
@@ -19097,7 +19098,7 @@
         "tests/test_neojambu_etymology_restoration.py",
         "tests/test_source_checklists.py"
       ],
-      "unique_entry_key_count": 140,
+      "unique_entry_key_count": 142,
       "unregistered_dialect_tags": [],
       "unregistered_languages": [],
       "unresolved_references": []
