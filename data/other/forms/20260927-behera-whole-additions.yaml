@@ -1,8 +1,12 @@
 file: 20260927-behera-whole-additions.csv
 defaults:
   transcription:
-    convert: false
+    profile: sil-korwa-additions
     preserve_hyphens: true
+  forms:
+    comma_alternates: true
+  gloss:
+    parallel: true
   importer:
     commands:
     - - data/other/forms/raw_data/sil_korwa_kodaku_2022/whole-recovery/installation/install_source.py

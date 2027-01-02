@@ -113,6 +113,7 @@ def extract(pdf_path: Path = PDF) -> list[tuple[int, str, str, str, int, str]]:
                 if not gloss:
                     raise ValueError(f"Missing English gloss for item {number}")
 
+                gloss = gloss.replace("ɑ", "a")  # "cɑbbage"
                 printed_page = page_index - 7
                 for site, (left, right) in FORM_BANDS.items():
                     cell = _join_words(

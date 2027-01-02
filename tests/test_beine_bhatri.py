@@ -233,7 +233,7 @@ def test_beine_halbi_is_kept_apart_from_the_woods_bhatpal_site(dialects):
         # the circumflex on a vowel is non-syllabicity, contrasting with its absence
         ("soîla", "soi̯la"), ("soila", "soila"), ("dʒ̩iû", "jiu̯"),
         # the sporadic juncture mark is not a segment
-        ("bol.̩a", "bol.a"), ("bola", "bola"),
+        ("bol.̩a", "bola"), ("bola", "bola"),
         # the dotless-i font failure is repaired before conversion
         ("si̽ɡ", "sĩg"), ("boi̽si", "boĩsi"),
         # multi-word responses keep their word boundary

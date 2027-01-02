@@ -140,16 +140,18 @@ def test_dialect_registration_and_precise_citations(assembly):
 
 
 def test_full_profile_coverage_and_consequential_mapping(assembly):
-    tok = Tokenizer(str(PACKAGE/'full-profile-proposed.txt'))
+    tok = Tokenizer(str(DATA/'conversion/grierson-haijong-1903.txt'))
     def convert(s):
         return unicodedata.normalize('NFC',tok(unicodedata.normalize('NFC',s), column='IPA').replace(' ','').replace('#',' '))
     for r in assembly[0]:
         assert not any(c in r[2][:-1] for c in '.?')
-        expected = hunterian_display(unicodedata.normalize('NFC',r[2].lower().replace('ṅ','ŋ').replace('w','v').rstrip('.?')))
+        expected = unicodedata.normalize('NFC',r[2].lower().replace('ṅ','ŋ').replace('w','v').rstrip('.?'))
+        expected = hunterian_display(expected.replace('t̲s̲','ʦ').replace('n̲g̲','ŋ').replace('s̲h̲','ś').replace('zh','zʰ'))
         assert convert(r[2]) == expected and '�' not in convert(r[2])
-    for s in ['sāikkhˢāt','shāikkhˢāt','khˢēttra-ni','thākkʸā','t̲s̲ārābāk','un̲g̲kāni','gaïnyai','uriyā-phĕlālē']:
+    for s in ['sāikkhˢāt','shāikkhˢāt','khˢēttra-ni','thākkʸā','gaïnyai','uriyā-phĕlālē']:
         assert convert(s) == hunterian_display(s)
-    assert convert('Īshᵛar-ṭhāi') == 'īshᵛar-ṭʰāi'
+    assert convert('t̲s̲ārābāk') == 'ʦārābāk' and convert('un̲g̲kāni') == 'uŋkāni'
+    assert convert('Īshᵛar-ṭhāi') == 'īśᵛar-ṭʰāi'
     assert convert('Hē̃') == 'hē̃'
     assert convert('Ăk') != convert('Āk')
     assert convert('jiṅgiyāsē') == 'jiŋgiyāsē'

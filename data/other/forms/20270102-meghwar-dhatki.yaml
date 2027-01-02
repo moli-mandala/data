@@ -1,0 +1,12 @@
+file: 20270102-meghwar-dhatki.csv
+defaults:
+  transcription: {profile: junejo-prem-thar, input: form, preserve_hyphens: true}
+  identity: {legacy_ids: stem, append_order: 218, dedupe_by_entry_key: true}
+  importer:
+    commands: [[data/other/forms/raw_data/meghwar_dhatki_2022/import_source.py, --install]]
+    note: Typed from the PDF of the article; offline, no download needed.
+sources:
+  meghwar2022dhatki:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

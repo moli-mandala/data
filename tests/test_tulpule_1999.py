@@ -20,7 +20,7 @@ import pytest
 
 import cognate_sets
 import link_refs
-from compiled import awaits_rebuild, by_entry_key, curated_links, form_ids, links_of
+from compiled import article, as_built, awaits_rebuild, by_entry_key, curated_links, form_ids, links_of
 from gloss_policy import public_gloss
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -275,7 +275,9 @@ def test_numbers_lead_to_the_entries_that_the_table_names():
             elif target.startswith("r"):
                 assert roots[target].strip("√") == name.strip("√"), link
             else:
-                assert target not in merged, link          # an addendum, whose page only leads to the main entry
+                # Not an addendum that repeats the word of its main entry, whose page it only leads to. Upaviṣṭa 14327
+                # is another word than úpaviśati 2245, and the build leads its words there.
+                assert target not in merged or plain(names[target]) != plain(names[merged[target]]), link
                 assert target in names or target.split("-")[0] in names, link
                 if target in names:
                     assert plain(name) in {plain(names[target]), plain(names[target].split(",")[0])}, (link, names[target])
@@ -380,7 +382,7 @@ def test_every_row_and_every_link_arrives_in_the_tables():
     if awaits_rebuild("Tulpule and Feldhaus, the words without an entry in Turner", [row["Entry_Key"] for row in installed(REST)]):
         return
     ids, nodes = form_ids(), by_entry_key(every_row())
-    name = lambda target: ids.get(target, target)       # an entry key, a donor's name or a root (r313); Turner's numbers stay
+    name = lambda target: ids.get(target, article(target))      # an entry key, a donor's name, a root (r313) or one of Turner's numbers
     for key, row in every_row().items():
         node = nodes[key]
         assert all(node[column] == row[column] for column in ("Language_ID", "Native", "Source")), (row, node)
@@ -392,6 +394,6 @@ def test_every_row_and_every_link_arrives_in_the_tables():
                     ("variant", name(row["Variant_Of_Key"]))}
         expected |= {("component" if p in words and len(words) > 1 else "derived", name(p)) for p in parents}
         found = {(link["Kind"], link["Parent_ID"]): link for link in links_of(node["ID"])}
-        expected = {(kind, parent) for kind, parent in expected if parent}
+        expected = as_built(node["ID"], {(kind, parent) for kind, parent in expected if parent})
         assert expected <= found.keys(), (row, found)
         assert found.keys() - expected <= {(kind, parent) for parent, kind in curated_links(node["ID"])}, (row, found)

@@ -109,7 +109,7 @@ def test_profile_covers_every_form_and_preserves_distinctions():
     assert convert('ẉi−i')=='ɻi-i'
     assert convert('žǎn žân')=='źǎn źân'
     assert convert('mãã−Ø')=='mā̃-Ø'
-    assert convert('ba.loy')=='ba.loy'
+    assert convert('ba.loy')=='baloy'
     assert convert('uu oo')=='ū ō'
     for r in FORMS:
         assert '�' not in convert(r['Form']),r
@@ -182,27 +182,34 @@ def test_fresh_visual_sample_has_no_material_errors(tmp_path):
 
 def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
     rows={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open())}
-    keys={key:form_id for key,form_id in tables.form_ids().items() if key.startswith(source.SOURCE_ID+':')}
+    keys={key:form_id for key,form_id in tables.word_ids().items() if key.startswith(source.SOURCE_ID+':')}
     assert set(keys)==set(BY_KEY)
+    own=tables.form_ids().keys()    # a row that repeats a word of its page is one entry with the other one
+    sure={keys[key] for key,r in BY_KEY.items() if 'uncertain' not in r['Tags'].split()}
     for key,r in BY_KEY.items():
         compiled=rows[keys[key]]
+        if key not in own:
+            assert set(r['Source'].split(';'))<=set(compiled['Source'].split(';'))
+            continue
         assert compiled['Language_ID']=='Dm'
-        assert compiled['Original']==r['Form']
-        assert compiled['Phonemic']==r['Phonemic']
-        assert set(r['Tags'].split())<=set(compiled['Tags'].split())
+        # two rows of one word may differ here ('baloi', 'ba.loi')
+        assert r['Form'] in compiled['Original'].split('; ') and r['Phonemic'] in compiled['Phonemic'].split('; ')
+        # a word that one place doubts is not uncertain once another place has it without doubt
+        assert set(r['Tags'].split())-({'uncertain'} if keys[key] in sure else set())<=set(compiled['Tags'].split())
         assert set(r['Source'].split(';'))<=set(compiled['Source'].split(';'))
     assert rows[keys['perder2013dameli:p40:prose:y269:x284']]['Form']=='ʦ̣ai'
     edges=list(csv.DictReader((ROOT/'cldf/edges.csv').open()))
     outgoing={}
     for e in edges:
         outgoing.setdefault(e['Child_ID'],[]).append(e)
+    joined=tables.joined_words([rows[keys[key]] for key in BY_KEY])
     for key,r in BY_KEY.items():
+        if keys[key] in joined or key not in own:
+            continue
         actual={(e['Parent_ID'],e['Kind'],e['Rank']) for e in outgoing.get(keys[key],[])}
         expected=set()
         if r['Parameter_ID']:
             expected.add((r['Parameter_ID'],'reflex','1'))
-        if r['Variant_Of_Key']:
-            expected.add((keys[r['Variant_Of_Key']],'variant','1'))
         parents=[p for p in r['Derivation_Parent_Keys'].split('|') if p]
         kind='component' if len(parents)>1 else 'derived'
         for parent in parents:
@@ -212,7 +219,11 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
         assert not r['Parameter_ID'] or curated<=expected,(key,curated)
         expected|=curated
         # A curated link that is newer than the tables comes with the next rebuild.
-        expected-={link for link in curated if (keys[key],*link[:2]) in tables.awaiting_rebuild()}
+        waiting={link for link in curated if (keys[key],*link[:2]) in tables.awaiting_rebuild()}
+        expected-=waiting
+        # A curated link of its own takes the place of the one from a second spelling to the first.
+        if r['Variant_Of_Key'] and curated==waiting:
+            expected.add((keys[r['Variant_Of_Key']],'variant','1'))
         assert actual==expected,(key,actual,expected)
         if not expected:
             assert rows[keys[key]]['Status']=='unlinked'

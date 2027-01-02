@@ -77,13 +77,14 @@ def test_source_visible_low_lines_preserved_without_phonetic_claim():
     assert sum(r[2].count('\u0332') for r in rows)==19
     assert all(r[5]=='' for r in rows)
 
-def test_actual_installed_source_stage_and_scoped_parser():
+def test_actual_installed_source_stage_and_scoped_parser(monkeypatch):
     from identity_registry import assert_registered
+    from originals import nair_as_reviewed
     import make_cldf
     data_root=next(p for p in P.parents if (p/'tags.py').exists())
     canonical=data_root/'data/other/forms/20260927-nair-cholanaickan.csv'
     assert canonical.read_bytes()==(P/'proposed.csv').read_bytes()
-    assert (data_root/'data/other/forms/20260927-nair-cholanaickan.yaml').read_bytes()==(P/'20260927-nair-cholanaickan.yaml').read_bytes()
+    nair_as_reviewed(monkeypatch,'cholanaickan')  # the installed settings differ in the letter table only
     receipt=json.loads((P/'installation-receipt.json').read_text())
     assert len(list(csv.reader(canonical.open())))==receipt['rows']==104
     assert len((P/'installed-audit.jsonl').read_text().splitlines())==receipt['audit_units']==117

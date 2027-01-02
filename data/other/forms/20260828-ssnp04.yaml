@@ -8,5 +8,8 @@ sources:
   hallberg1992pashto:
     transcription:
     - profile: ssnp
+    forms:
+      # "hɑftʌ / ɑwtʌ" 'week', "sin / dɑryɑb" 'river': two answers of one village
+      slash_alternates: true
     notes:
       audit_only: true

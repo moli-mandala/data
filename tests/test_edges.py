@@ -180,9 +180,8 @@ def test_component_groups_ordered_and_reviewables_marked(graph):
 
 
 def test_redirect_stubs_have_no_rank1_edge(graph):
-    """Redirect stubs are etyma (no rank-1 edge of their own). They MAY be edge parents — the
-    merges re-pointer deliberately leaves borrowed children on the addendum (23 such rows in the
-    2026-08 corpus, present in the shipped DB too) — so only the outgoing side is constrained."""
+    """Redirect stubs are etyma (no rank-1 edge of their own), and no parents: the words of an addendum
+    that is joined with its article belong to the article."""
     redirected = {r[_ID] for r in graph["rows"] if r[_RD] and not r[_REL]}
     attested_with_redirect = [r[_ID] for r in graph["rows"] if r[_RD] and r[_REL]]
     # attested rows with a stale Redirect lose it at serialization (v1/v2 builders already
@@ -190,10 +189,5 @@ def test_redirect_stubs_have_no_rank1_edge(graph):
     assert len(attested_with_redirect) == graph["stats"].get("redirect_dropped_on_attested", 0)
     for rid in redirected:
         assert rid not in graph["rank1"], f"redirect stub {rid} has a rank-1 edge"
-    into = sum(1 for e in graph["edges"] if e[1] in redirected and e[3] == 1)
-    legacy_into = sum(
-        1
-        for r in graph["rows"]
-        if r[_REL] in ("reflex", "variant", "borrowed") and _strip(r[_ORIGIN]) in redirected
-    )
-    assert into == legacy_into, f"stub-parent edges {into} != legacy references {legacy_into}"
+    into = [e[:3] for e in graph["edges"] if e[1] in redirected]
+    assert not into, f"links that lead to a redirect stub: {into[:5]}"

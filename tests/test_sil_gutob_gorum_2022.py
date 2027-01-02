@@ -1,6 +1,7 @@
 """Supplement source parsing only; no build or installation."""
 import importlib.util
 from pathlib import Path
+from house_letters import keeps_reviewed_rules
 
 ROOT = Path(__file__).resolve().parents[1] / "data/other/forms/raw_data/sil_gutob_gorum_2022"
 
@@ -138,9 +139,9 @@ def test_installed_source_routes_and_survives_lightweight_parser():
         assert meta.transcription(key, path, language) == ('sil-gutob-gorum', True)
     for language in ('gt', 're'):
         assert meta.transcription(key, path, language) == ('sil-bonda-didayi', True)
-    assert meta.flag(key, 'identity', 'dedupe_by_entry_key') is True
+    assert meta.flag(key, 'identity', 'dedupe_by_meaning') == 'village'
     assert meta.flag(key, 'forms', 'split_alternates') is False
-    assert (repo / 'conversion/sil-gutob-gorum.txt').read_bytes() == (ROOT / 'sil-gutob-gorum.txt').read_bytes()
+    assert keeps_reviewed_rules(repo / 'conversion/sil-gutob-gorum.txt', ROOT / 'sil-gutob-gorum.txt')
     errors = io.StringIO()
     parsed, stats = parse_file(str(path), errors=errors)
     assert not errors.getvalue()

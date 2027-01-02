@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from assign_form_ids import fingerprint, mint_id
+from compiled import article
 from dialects import load_dialect_aliases, normalize_dialect
 from utils import language_code
 
@@ -26,7 +27,8 @@ def test_turner_loans_borrow_from_the_entry_that_marks_them():
         if re.fullmatch(r"d\d+", row["Etymon_ID"]):  # the Dravidian word has an entry of its own, in DEDR
             assert re.search(r"← (Tam|Drav)\.", row["Notes"]), row
         else:
-            assert row["Etymon_ID"].split("-")[0] == entry, row
+            # the build leads the words of an addendum that is joined with its article to the article
+            assert row["Etymon_ID"].split("-")[0] in (entry, article(entry).split("-")[0]), row
 
 
 def test_loans_that_turner_questions_are_uncertain():

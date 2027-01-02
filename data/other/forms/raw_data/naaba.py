@@ -50,7 +50,7 @@ def extract(pdf_path: Path = PDF) -> list[tuple[int, str, str, str, int]]:
             gloss = _cell(words, 100, 170, top, bottom)
             if not gloss:
                 raise ValueError(f"Missing gloss for concept {concept}")
-            concepts[concept] = gloss
+            concepts[concept] = gloss.replace("ɡ", "g")  # the report types its English with the phonetic letter
 
             for lect, left, right in LECTS:
                 cell = _cell(words, left, right, top, bottom)

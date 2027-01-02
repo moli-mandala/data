@@ -1,3 +1,4 @@
+import concepts
 from concepts import _legacy_senses, _split_top_level, assign, map_glosses, sense_candidates
 from gloss_homonyms import read_senses
 
@@ -90,3 +91,13 @@ def test_other_forms_keep_their_links():
         ("a", "FLY (INSECT)"),
         ("b", "FLY (MOVE THROUGH AIR)"),
     ]
+
+
+def test_an_address_that_leads_on_to_another_word_has_no_meaning_of_its_own(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(concepts, "settled_meanings", lambda folder: {})
+    (tmp_path / "cldf").mkdir()
+    (tmp_path / "cldf/forms.csv").write_text("ID,Gloss,Redirect\nf_copy,water,f_word\nf_word,water,\n", encoding="utf-8")
+    concepts.main()
+    links = (tmp_path / "cldf/form_concepts.csv").read_text(encoding="utf-8").split()
+    assert [link.split(",")[0] for link in links] == ["Form_ID", "f_word"]

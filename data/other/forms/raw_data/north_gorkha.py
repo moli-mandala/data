@@ -69,6 +69,41 @@ def _alternatives(value):
             yield part
 
 
+# A word in brackets that says what the answer means: it is no part of the word.
+MEANINGS = {
+    ("lightning", "dɹuk (thunder)"): ("dɹuk", "thunder"),
+    ("thorn", "jaŋla (branch)"): ("jaŋla", "branch"),
+    ("monkey", "tɹiu (red)"): ("tɹiu", "red monkey"),
+    ("child", "ʈʰuˑgu (male/female)"): ("ʈʰuˑgu", "child (male or female)"),
+}
+# "(I)" and "(P)" name the verb form, "(Nep.)" the Nepali language, "( )" is left empty.
+LABEL = re.compile(r"\s*\(\s*(I|P|Nep\.)?\s*\)")
+
+
+def tidy(form, gloss):
+    """Form, meaning and remark of one answer.
+
+    The prompts for verbs ask for two forms, "eat; (he) ate.", and an answer such as
+    "sadziʔ (I); setʃasaŋ" gives both. They are written "sadziʔ / setʃasaŋ" and "eat / (he) ate",
+    so that the build makes two words of them. A prompt keeps its wording where only one form was
+    given. Brackets around a part of a word ("tsʰom(go)") mark what can be left out and stay."""
+    gloss = gloss.replace("(he )", "(he) ").replace("come: ", "come; ").rstrip(".")
+    printed = form
+    form, gloss = MEANINGS.get((gloss, form), (form, gloss))
+    labels = LABEL.findall(form)
+    form = LABEL.sub("", form)
+    if ";" in form:
+        form = " / ".join(part.strip() for part in form.split(";"))
+        if gloss.count(";") == form.count("/"):
+            gloss = gloss.replace("; ", " / ")
+    remark = ""
+    if "Nep." in labels:
+        remark = "Nepali word"
+    elif any(labels):
+        remark = f'printed as "{printed}"'
+    return form, gloss, remark
+
+
 def extract(pdf_path: Path = PDF):
     reader = PdfReader(pdf_path)
     records = []
@@ -123,6 +158,7 @@ def extract(pdf_path: Path = PDF):
 def main():
     rows = []
     for section, number, gloss, lect, form, page, variant in extract():
+        form, gloss, remark = tidy(form, gloss)
         rows.append(
             [
                 lect,
@@ -131,7 +167,7 @@ def main():
                 gloss,
                 "",
                 form,
-                "",
+                remark,
                 f"{SOURCE}[p. {page}]",
                 "",
                 "",

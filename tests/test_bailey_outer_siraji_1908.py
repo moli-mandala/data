@@ -3,6 +3,7 @@ import csv,importlib.util,io,json,unicodedata
 from pathlib import Path
 from collections import Counter
 from segments.tokenizer import Tokenizer
+from house_letters import bailey_display
 DATA=Path(__file__).resolve().parents[1]
 P=DATA/'data/other/forms/raw_data/bailey_outer_siraji_1908'
 s=importlib.util.spec_from_file_location('outer_full',P/'import_source.py')
@@ -63,7 +64,7 @@ def test_literal_profile_and_scoped_parser():
  for x in r:
   assert len(x)==15 and x[0]=='OuterSiraji'
   actual=unicodedata.normalize('NFC',t(x[2],column='IPA').replace(' ','').replace('#',' '))
-  assert actual==x[2].replace('w','v').replace('ṅ','ŋ').replace('.','').replace('?','')
+  assert actual==bailey_display(x[2].replace('w','v').replace('ṅ','ŋ').replace('.','').replace('?',''))
  old=make_cldf.convertors.get('bailey-outer-siraji-1908')
  try:
   make_cldf.convertors['bailey-outer-siraji-1908']=t

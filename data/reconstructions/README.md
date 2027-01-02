@@ -8,7 +8,7 @@ So far there are four families. Aryaman reads and decides on the proposals on a 
 |---|---|---|
 | Munda | 366 forms for Proto-Munda | 189: all 63 that differ from Rau's form, the 93 sets of grade A to C that had no reconstruction, and the 33 new sets of grade A and B. The others are not decided yet |
 | | 278 forms for single branches: 203 for Sora and Gorum, 49 for Gutob and Remo, 26 for Kharia and Juang | all 278 |
-| Dravidian | 140 forms, and for 110 entries another published form than the one that heads them now | all 250 |
+| Dravidian | 142 forms, and for 112 entries another published form than the one that heads them now | all 254 |
 | Burushaski | 1,221 forms: 886 of words that Yasin has too, 20 of old loans, and 315 of words that only Hunza and Nager have | all 1,221. Twelve of them changed by a letter after Aryaman had accepted them, and 28 after a comparison with Holst 2017, and all of these were accepted again |
 | Bodo-Garo | 154 forms: 49 that differ from Burling's, and 105 of words that Burling has no form for | all 154 |
 
@@ -133,9 +133,11 @@ These choices run through many sets. The list is built on the first answer of ea
 
 102 sound laws lead from Proto-Dravidian to 22 languages. Only the root is compared, that is the first consonant, the first vowel and the consonant or cluster after it, because the endings differ from word to word. In each entry of the Dravidian Etymological Dictionary (DEDR), the published forms and every other possible root ran through the laws, and the results were compared with the words. Then Claude read the entries where something else explained the words clearly better than the present headword.
 
-- **`published`, 119 entries:** no published form leads to the words as well as Jambu's own.
+- **`published`, 121 entries:** no published form leads to the words as well as Jambu's own.
 - **`none`, 21 entries:** they have had no Proto-Dravidian form. In 13 of them distant branches have the word. The other eight are known only from the south, or from the south and Telugu with its neighbours. Their forms have the language `PSD1` or `PSTDr`, because nothing shows that Proto-Dravidian had them. `branch_headwords.py` makes them the headwords, with the branch as the language of the entry.
-- **`chosen`, 110 entries:** nothing new, but another published form leads to more of the words than the one that has headed the entry. In 59 cases it has another author, in 51 the same one.
+- **`chosen`, 112 entries:** nothing new, but another published form leads to more of the words than the one that has headed the entry, or says more about them. In 61 cases it has another author, in 51 the same one.
+
+Four of these entries (d37, d276, d453 and d470) came later. Claude found them while it read a sample of 272 whole entries of Turner and DEDR, and Aryaman accepted the new forms on 2027-01-01.
 
 How far this carries:
 
@@ -284,9 +286,9 @@ The forms are spelled like Burling's, with a hyphen after a prefix, as in *\*bə
 
 ## `bodo-garo-words.csv`
 
-All 7,535 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
+All 6,505 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
 
-Each village counts here. 3,132 words are just what the laws give, 1,666 have something more, and 2,737 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
+Each village counts here, with each of its words once. 2,461 words are just what the laws give, 1,781 have something more, and 2,263 are irregular, many of them only because a village differs by a vowel from the others of its variety. What the Kokborok and Garo lists have in brackets stands behind or before a hyphen (kʰa-mɔ for kha (mɔ) ‘to tie’) and counts as something more. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
 
 ## Open questions
 

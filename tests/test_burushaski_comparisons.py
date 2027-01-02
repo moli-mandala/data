@@ -196,10 +196,12 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
     assert {item for row in audit for item in row["Comparison_IDs"].split("|")} == {
         row["ID"] for row in comparisons
     }
+    # A loan from Indo-Aryan that Jambu found itself, such as ganṭí 'pickaxe' in its set j145, is no claim of a source.
     assert not any(
         edge["Kind"] == "borrowed"
         and forms[edge["Child_ID"]]["Language_ID"] == "Bur"
         and forms[edge["Parent_ID"]]["Language_ID"] == "Indo-Aryan"
+        and not curated_links(edge["Child_ID"])
         for edge in edges
     )
     for row in comparisons:
