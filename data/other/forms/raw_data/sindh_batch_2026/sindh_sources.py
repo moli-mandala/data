@@ -35,7 +35,7 @@ from common import (  # noqa: E402, F401
 
 LINK_FIELDS = ["Entry_Key", "Parameter_ID", "Same_Word", "Borrowed_From", "Why_Borrowed"]
 # How the reasons in links.csv name a work before its page, and its key in cldf/sources.bib.
-WORKS = {"Platts": "platts1884", "McGregor": "mcgregor", "Jukes 1900,": "jukes1900jatki",
+WORKS = {"Platts": "platts1884", "McGregor": "mcgregor", "Steingass": "steingass1892", "Jukes 1900,": "jukes1900jatki",
          "Grierson 1928,": "grierson-lsi1928", "DBIA": "dbia"}
 
 

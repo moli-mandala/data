@@ -1942,8 +1942,8 @@ All three are by the Sindhi Language Authority, and explain in Sindhi what peopl
 | `raknai_river_2007` | Raknai 2007, the words of the boatmen and fishermen of the Indus: boats and their parts, nets, winds, crops, cattle, fish | 818 | 849 | 300 | 55 |
 | `junejo_lari_dictionary_2008` | the dictionary of Lari, the speech of the south, in Junejo's *Lāṛī aĩ Kachchhī* (2008) | 647 | 653 | 155 | 26 |
 
-The words of Raknai and of Lari come from the Authority's typed edition (library.sindhila.org), those of Lari and of Thar
-from page images. `words.tsv` in each package has the spelling, a reading in Latin letters and a short English meaning; the
+The words of Raknai come from the Authority's typed edition (library.sindhila.org), those of Thar from page images and
+those of Lari from both. `words.tsv` in each package has the spelling, a reading in Latin letters and a short English meaning; the
 Sindhi explanations stay out. Short vowels that neither the book nor a dictionary shows are a guess, and the note of the
 word says so. `left-out.tsv` lists the words that are not in, with the reason.
 
@@ -1990,6 +1990,41 @@ Steingass's Persian dictionary. 3,659 words are inherited, 849 are loans, mostly
 have no origin yet. The source files name `claude-opus-5-6` for each link, beside the work that supports it. A correction
 belongs in those two tables, not in a sidecar. Three of the packages have a `grammar.md` with the sounds and the
 forms. See the [review](source_checklists/20270101-sindhi-books.md) for the method, the checks and what is open.
+
+### Thalho's dictionary of Lari (2 January 2027)
+
+`thalho_lari_2019` holds Mansoor Thalho's *Lāṛī Lafẓan jī Motyan Mālhā* (2019), which explains in Sindhi what fishermen,
+herdsmen, peasants and women at home say in Lar, the south of Sindh: 1,068 rows, 434 inherited and 194 loans. 18 of them are
+words of the Jats of the coast (`jatki_sindh`). Their speech is the closest to Kholosi found so far, and the pronouns in
+the example sentences are in for that reason. The words were typed from page images, without the explanations; the files
+are like those of Junejo's dictionary of Lari. See the [review](source_checklists/20270101-thalho-lari-review.md).
+
+### Two books on northern Sindhi, and words of Dhatki, Marwari and Jadgali (2 January 2027)
+
+Two books of the Sindhi Language Authority, written in Sindhi, set the speech of the north against the standard, and four
+articles in Sindhi have words of its neighbours:
+
+| Package | Source | Rows |
+|---|---|---:|
+| `prem_utradi_1995` | Prem 1995, *Utrādī Bolī*, on the north from Khairpur to Jacobabad | 616 |
+| `memon_shikarpur_1993` | Memon Abdul Majid Sindhi 1993, *Śikārpur jī Bolī*, on the town of Shikarpur | 409 |
+| `meghwar_dhatki_2022` | Meghwar 2022, “Comparative Study of Sindhi, Dhatki …”, in *Sindhi Boli* 15 no. 2 | 262 |
+| `meghwar_dhatki_2008` | Meghwar 2008, on the Dhatki language, in *Sindhi Boli*, September 2008 | 77 |
+| `piyasi_thar_1995` | Piyasi 1995, 54 sentences in Dhatki, Marwari and Parkari, in *Sindhī Bolī* | 281 |
+| `allana_gujar_2001` | Allana 2001, nine sentences in Jatki, Kohistani of Sindh, Lasi and Jadgali, in *Mihrāṇ* | 115 |
+
+The books have a glossary and tables of pronouns, verb forms and sounds. They also name words of Lar, Kachchhi, Siraiki,
+Balochi and Brahui, which are in under those languages. The north says *puṭr* 'son' and *ḍrāhaṇ* 'to demolish' where
+standard Sindhi has lost the *r*, and *vīndum* 'I shall go' with *-m* for *-s*. 553 rows are inherited and 187 are loans.
+Both books were typed from page images; some 80 words stand in both glossaries, so each helped to read the other. Their
+importers and those of the four older books typed in the same way share `sindh_batch_2026/typed_book.py`.
+
+The article of 2022 repeats much of Junejo and Prem's book on Thar (`junejo_prem_thar_1994`) and corrects 80 Dhatki words
+of its list of two hundred meanings; the corrections and the new words are in, the repeated ones are not. The article of
+2008, which has verb forms and sentences, is in with what that of 2022 lacks. Piyasi's sentences and Allana's nine have one
+row for each word and variety, with the sentence in its note: *mẽ mānī kʰāī̃ so* 'I eat bread' in Jadgali, *tamī cevī pīṛ
+se* 'what illness do you have?' in Parkari. 590 of these 735 rows are inherited and 81 are loans. See the
+[review](source_checklists/20270102-northern-sindhi-books.md).
 
 ### Approved Malvi, Nimadi and Bagheli etymologies (2026-09-11)
 
