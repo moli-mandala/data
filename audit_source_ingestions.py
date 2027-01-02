@@ -1622,6 +1622,7 @@ CORE_REVIEW_FILES["20270101-ial-swadesh"] = {
 }
 CORE_REVIEW_FILES["20270101-junejo-lari-dictionary"] = {
     "importers": ["data/other/forms/raw_data/junejo_lari_dictionary_2008/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
     "audits": [f"data/other/forms/raw_data/junejo_lari_dictionary_2008/{file}" for file in (
         "junejo-lari-dictionary-audit.jsonl", "words.tsv", "links.csv", "junejo-lari-dictionary-manifest.json",
@@ -1632,6 +1633,7 @@ CORE_REVIEW_FILES["20270101-junejo-lari-dictionary"] = {
 }
 CORE_REVIEW_FILES["20270101-junejo-prem-thar"] = {
     "importers": ["data/other/forms/raw_data/junejo_prem_thar_1994/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
     "audits": [f"data/other/forms/raw_data/junejo_prem_thar_1994/{file}" for file in (
         "junejo-prem-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "junejo-prem-thar-manifest.json",
@@ -1643,6 +1645,7 @@ CORE_REVIEW_FILES["20270101-junejo-prem-thar"] = {
 }
 CORE_REVIEW_FILES["20270101-raknai-river"] = {
     "importers": ["data/other/forms/raw_data/raknai_river_2007/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
     "audits": [f"data/other/forms/raw_data/raknai_river_2007/{file}" for file in (
         "raknai-river-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "raknai-river-manifest.json",
@@ -1650,6 +1653,85 @@ CORE_REVIEW_FILES["20270101-raknai-river"] = {
     "tests": ["tests/test_sindh_batch_2026.py"],
     "profiles": ["conversion/raknai-river.txt"],
     "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-prem-utradi"] = {
+    "importers": ["data/other/forms/raw_data/prem_utradi_1995/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/prem_utradi_1995/{file}" for file in (
+        "prem-utradi-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "prem-utradi-manifest.json",
+        "prem-utradi-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/northern-sindhi.txt"],
+    "addenda": ["Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-memon-shikarpur"] = {
+    "importers": ["data/other/forms/raw_data/memon_shikarpur_1993/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/memon_shikarpur_1993/{file}" for file in (
+        "memon-shikarpur-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "memon-shikarpur-manifest.json",
+        "memon-shikarpur-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/northern-sindhi.txt"],
+    "addenda": ["Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-meghwar-dhatki"] = {
+    "importers": ["data/other/forms/raw_data/meghwar_dhatki_2022/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/meghwar_dhatki_2022/{file}" for file in (
+        "meghwar-dhatki-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "meghwar-dhatki-manifest.json",
+        "meghwar-dhatki-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-meghwar-dhatki-2008"] = {
+    "importers": ["data/other/forms/raw_data/meghwar_dhatki_2008/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/meghwar_dhatki_2008/{file}" for file in (
+        "meghwar-dhatki-2008-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv",
+        "meghwar-dhatki-2008-manifest.json", "meghwar-dhatki-2008-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-piyasi-thar"] = {
+    "importers": ["data/other/forms/raw_data/piyasi_thar_1995/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/piyasi_thar_1995/{file}" for file in (
+        "piyasi-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "piyasi-thar-manifest.json",
+        "piyasi-thar-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270102-allana-sentences"] = {
+    "importers": ["data/other/forms/raw_data/allana_gujar_2001/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/allana_gujar_2001/{file}" for file in (
+        "allana-sentences-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "allana-sentences-manifest.json",
+        "allana-sentences-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Survey wordlists or comparative tables", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-thalho-lari"] = {
+    "importers": ["data/other/forms/raw_data/thalho_lari_2019/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/typed_book.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/thalho_lari_2019/{file}" for file in (
+        "thalho-lari-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "thalho-lari-manifest.json",
+        "thalho-lari-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/thalho-lari.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
 }
 CORE_REVIEW_FILES["20230306-wadiyara"] = {
     "importers": ["data/other/forms/raw_data/wadiyara.py",
