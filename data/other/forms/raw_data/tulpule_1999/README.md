@@ -72,7 +72,7 @@ to the right rows.
 - Idioms hang on the headword of their article and have the tag `multiword-expression`.
 - `Etymology` is the printed bracket, with DSAL's slips put right.
 - `Tags`: word class, gender, case and person as the book prints them; `onomatopoeia` and `reduplicated` where the
-  bracket says so; `uncertain` where the origin is doubtful (606 rows, in the sidecars as `Status`).
+  bracket says so; `uncertain` where the origin is doubtful (612 rows, in the sidecars as `Status`).
 - The settings of the citation key stand in the YAML of the older file.
 
 ## Links
@@ -83,15 +83,15 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
 | `Kind` | in Jambu | articles | named by the book |
 |---|---|---:|---:|
 | `reflex` | inherited from an entry (`Parameter_ID`) | 6,169 | 2,296 |
-| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,996 | 3,343 |
-| `formed` | formed from one of them with a prefix or an ending (`Derivation_Parent_Keys`) | 3,196 | 1,146 |
+| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,994 | 3,341 |
+| `formed` | formed from one of them with a prefix or an ending (`Derivation_Parent_Keys`) | 3,197 | 1,146 |
 | `parts` | a compound of two or more of them | 3,130 | 1,974 |
 | `own` | formed from other headwords of this book | 663 | 64 |
 | `variant` | another spelling or an abbreviation of a headword of this book | 908 | 825 |
-| `word`, `words` | borrowed from a Kannada, Persian, Arabic, Telugu or other word that Jambu has (in the sidecars) | 285 | |
-| `set` | in one of Jambu's own cognate sets (`data/cognate-sets/`), since no entry has the word (in the sidecars) | 34 | 8 |
+| `word`, `words` | borrowed from a Kannada, Persian, Arabic, Telugu or other word that Jambu has (in the sidecars) | 279 | |
+| `set` | in one of Jambu's own cognate sets (`data/cognate-sets/`), since no entry has the word (in the sidecars) | 37 | 8 |
 | `none` | read and left without a link: the book's origin cannot be right, or no entry has it | 154 | |
-| empty | no origin is known | 1,344 | |
+| empty | no origin is known | 1,348 | |
 | `misreading` | no word | 28 | |
 
 - **Who made a link** stands in `Basis`: `book`, `spelling` (its list "cf.") and `see` ("See X") are the book's own
@@ -105,7 +105,7 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
   for the very word that the book names, the link leads to that word in another dictionary: 1,806 articles to
   Macdonell's Sanskrit dictionary, such as *yūpa* 'sacrificial post', *upādāna* 'material cause' (Turner has only the
   verb, *dádāti* 'gives') and *gurukuḷa* 'the disciples of a guru' (*gurukula* 'teacher's house', not its two parts);
-  16 Persian and Arabic loans to Steingass's, and 12 Kannada ones to Kittel's. `links.csv` names these words by their
+  16 Persian and Arabic loans to Steingass's, and 10 Kannada ones to Kittel's. `links.csv` names these words by their
   `Entry_Key`, and in Jambu they lead on to their own parts and to Turner. An inherited word whose Sanskrit form only
   Macdonell has, such as *maeṅka* 'the moon' (*mṛgāṅka*), is `formed` from it, because only an entry can have
   inherited words.
@@ -120,6 +120,10 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
 - **Loans without a link.** 26 learned words are in none of these dictionaries, such as *vaikharī* 'human speech' and
   *hṛṣīka* 'an organ of sense', and 28 loans come from Kannada, Telugu, Tamil, Arabic or Gujarati words that Jambu
   lacks. They have the loan mark only.
+- **Kannada words that come from Marathi.** The book takes seven words from Kannada whose Kannada counterpart is itself
+  a loan from Marathi in the other dictionaries, so that a link would lead in a circle. *ḍāṅgorā* 'proclamation',
+  *ḍāṅgurā* and *ḍagara* belong to Jambu's own set j134 instead. *gaḍada* 'dark', *begaḍa* 'tinsel', *biraḍī* 'knot' and
+  *huṇḍāraṇe* 'to butt' have only the loan mark, as doubtful.
 
 ## Repairs of DSAL's text
 

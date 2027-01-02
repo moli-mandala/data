@@ -301,11 +301,11 @@ def test_numbers_lead_to_the_entries_that_the_table_names():
 
 def test_links_to_other_languages_and_to_jambus_sets_stand_in_the_sidecars():
     wanted = {importer.main_key(article): link for article, link in links().items() if link["Kind"] in importer.IN_SIDECAR}
-    assert len(wanted) == 319
+    assert len(wanted) == 316
     words, sets = {row["Form_ID"] for row in table(ROOT / "data/form-identities.csv")}, {row["ID"] for row in cognate_sets.live()}
     for link in wanted.values():
         assert set(link["Target"].split()) <= (sets if link["Kind"] == "set" else words), link
-    for stem, count in ((FIRST, 3), (REST, 316)):
+    for stem, count in ((FIRST, 3), (REST, 313)):
         lines = table(FORMS / f"etymologies/{stem}.csv")
         made = Counter((line["Form_ID"], line["Etymon_ID"], line["Kind"], line["Status"], line["Pos"]) for line in lines)
         ids = importer.permanent_ids(stem, installed(stem), set(wanted))
