@@ -2015,6 +2015,20 @@ Regenerate with `make ingest SOURCE=20270101-radhakrishna-vpk-arts`. The
 [package notes](data/other/forms/raw_data/vpk_arts_1997/README.md) describe the reading, the compounds and the links,
 and the [review record](source_checklists/20270101-radhakrishna-vpk-arts-review.md) has the build and the checks.
 
+### Telugu dialect dictionary of basket-making (*Māṇḍalika Vṛttipadakōśam* 6, 1992)
+
+`data/other/forms/20270102-dakshinamurthi-vpk-baskets.csv` has 7,822 rows from the 5,956 entries of Poranki
+Dakshinamurthi's dialect dictionary of basket-making and related crafts, another volume of the same series: bamboo and
+how it is split, baskets, winnowing fans, sieves, screens, cots and mats, and work with date-palm leaves, sedge, palmyra
+leaves, coir and cane. The book prints no volume number; the Library of Congress counts it as the sixth. Each word is
+tagged with the places where it was heard; 34 of the 73 are new dialects. The text was read twice from the only scan on
+archive.org and checked against the page images. Five headwords are too faded to read. 3,527 compounds lead to the words
+they are made of, 1,040 words are linked to DEDR and DBIA entries that were chosen by hand, and 246 loans to their donor,
+mostly in Turner's and Platts's dictionaries. The sixteenth column of each row names who made its link. The Telugu definitions and the
+page images are not in this repository. Regenerate with `make ingest SOURCE=20270102-dakshinamurthi-vpk-baskets`. The
+[package notes](data/other/forms/raw_data/vpk_baskets_1992/README.md) describe the reading, the compounds and the links,
+and the [review record](source_checklists/20270102-dakshinamurthi-vpk-baskets-review.md) has the build and the checks.
+
 ### Census comparative lexicons, Danuwar and archived Tharu (2026-09-11)
 
 `data/other/forms/raw_data/census_nepal.py --output /tmp/census-proposal --install`
@@ -2050,9 +2064,9 @@ for source coverage, omissions, editorial decisions and validation status.
 `data/other/forms/raw_data/rai_kuegler_1975/import_source.py --install` writes SIL's vocabulary of
 Danuwar from Makwanpur (Kirtipur 1975): 2,805 rows from 1,959 numbered entries. The book gives each
 word twice, in Devanagari and in an English index in Roman letters; the two were compared entry by
-entry, and the 81 differences are in `spellings.csv`. `links.csv` holds the origins, 1,292 inherited
-words, 255 loans and 252 words made of other words of the book. The loans follow the remarks in
-Turner's Nepali dictionary. Eighteen Hindi and Urdu source words that neither Turner nor an older
+entry, and the 81 differences are in `spellings.csv`. `links.csv` holds the origins, 1,369 inherited
+words, 275 loans and 799 words and phrases made of others, each with the version of Claude that
+found it. The loans follow the remarks in Turner's Nepali dictionary. Eighteen Hindi and Urdu source words that neither Turner nor an older
 source of Jambu has are in `data/other/params/20270101-nepal-loan-donors.csv`. The book itself warns
 that many words came through the Nepali words of the questionnaire.
 
@@ -2063,9 +2077,9 @@ Oriya of Araku Valley (CIIL and SIL, Mysore 1989): 9,315 words and phrases. The 
 headword in Telugu script and in Roman letters, so the scan was read twice and the two readings were
 compared; the page image decided 942 differences. The 91 corrections that the book's own errata make
 are in `errata.csv`. Ten pages are missing from the only scan, and 170 words that belong there come
-from the English index. `links.csv` holds the origins: 1,320 inherited words, 1,549 loans, among them
-601 from Telugu by the words of Gwynn's dictionary, and 4,976 words and phrases made of other words of
-the book. 113 source words, nearly all English, are in
+from the English index. `links.csv` holds the origins: 1,386 inherited words, 1,632 loans, among them
+633 from Telugu by the words of Gwynn's dictionary, and 5,002 words and phrases made of others, each
+with the version of Claude that found it. 120 source words, nearly all English, are in
 `data/other/params/20270101-adivasi-odia-loan-donors.csv`.
 
 ### SIL's word lists of thirteen languages of Nepal, 1973 (1 January 2027)
@@ -2075,8 +2089,17 @@ edited for SIL (Norman 1973): 21,370 rows for 1,820 English headings in Nepali, 
 Magar, Kham, Kaike, Jirel, Sherpa, Sunwar, Khaling, Newari and Chepang. Kaike, Sunwar and Khaling are new to
 Jambu. `cells.csv` holds the lists as they were read from the page images, and `words.csv` the words made
 from them. Each language has a spelling of its own and so a sound profile of its own. `links.csv` holds the
-origins: 2,007 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
+origins: 2,013 of the 2,138 Nepali words have one, and 4,582 words of the other languages were borrowed, nearly
 all from Nepali, or made with such a word. The native words of the twelve languages have no old forms yet.
+
+### Keller's word lists of Ladakh, 1986 (2 January 2027)
+
+`data/other/forms/raw_data/keller_1986/import_source.py --install` writes the handwritten lists at the end of
+Barb Keller's survey report on Ladakh: 1,329 words for 210 English ones in Purik, Balti, Ladakhi (Leh, Nubra
+and Shamskat), Zanskari, Lhasa Tibetan and Amdo Tibetan. Zanskari and Amdo are new to Jambu. The pages were read
+twice and compared with the Balti and Purik lists of the survey of Northern Pakistan, which asks for the same
+words. `cells.csv` holds the lists as written, `notes.csv` the 25 words that stand in a wrong line, and
+`links.csv` 15 loans and 56 words made of others. The Tibetan words themselves have no old forms yet.
 
 ### Angika, Majhi, Koraga and Orissa (2026-09-11)
 
@@ -2572,19 +2595,19 @@ keep the rows that were added for other words, and an importer that does the sam
 ## Kittel's Kannada dictionary (31 December 2026)
 
 `data/other/forms/20261231-kittel-kannada.csv` has the whole of F. Kittel's *Kannada-English Dictionary* in the revised
-edition of M. Mariappa Bhat (1968–1971): 90,227 rows, from 63,439 entries and the compounds printed under them. The text is
+edition of M. Mariappa Bhat (1968–1971): 90,225 rows, from 63,439 entries and the compounds printed under them. The text is
 the digital edition of Digital Dictionaries of South Asia, used with permission via the SARVA project. The book prints native
 words in large type and loans in small type, which the digital text has lost, so the type of every entry was read from the
 page images. About 2,700 repairs are listed in the package. The quotations from literature are left out, but
 `citations.csv.gz` names the 70 texts and glossaries that the book cites, word by word.
 
 It is another book than the *Kannada-English Etymological Dictionary* of 2018 (KEED). Kittel wrote long before Burrow, Emeneau
-and Turner, so the links to their dictionaries are Jambu's own. 6,841 words stand under an entry of DEDR and 314 under a loan
-set of DBIA or DEDR's appendix. 11,603 are linked as loans: 10,147 to a headword of CDIAL, and 1,456 to a source word that CDIAL
+and Turner, so the links to their dictionaries are Jambu's own. 6,875 words stand under an entry of DEDR and 316 under a loan
+set of DBIA or DEDR's appendix. 11,735 are linked as loans: 10,242 to a headword of CDIAL, and 1,493 to a source word that CDIAL
 lacks, mostly a Marathi, Persian or Arabic one. A Tadbhava takes the link of the Sanskrit word that Kittel names, and a word that
 came through Marathi or Hindustani goes to the source of that word if Jambu has it. Compounds are linked to their members, learned
-words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 88%
-of the others reach an older word in this way, and 4,913 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
+words to the words that they are made of, and other spellings to the word that has the origin. 85% of the native entries and 89%
+of the others reach an older word in this way, and 4,722 rows have no link. Two dialects are new, Mangalore and the Bēḍas of
 Dharwar. The 28 source words that Jambu did not have are entries in `data/other/params/20270101-kannada-loan-donors.csv`.
 
 Regenerate with `make ingest SOURCE=20261231-kittel-kannada`. See the

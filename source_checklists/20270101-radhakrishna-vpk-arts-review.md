@@ -110,4 +110,4 @@ six are placed at the seat of their mandal or district (C).
 - The compiled tables in `cldf/` are left to the next release build. Only the hand-edited `dialects.csv` and
   `sources.bib` are changed.
 - The browser database was not refreshed (gate 13).
-- Four more volumes of the series have a scan (2, 4, 10 and 12). They follow as sources of their own.
+- Four more volumes of the series have a scan (2, 4, 6 and 12). They follow as sources of their own.

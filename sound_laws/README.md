@@ -16,7 +16,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 | `burushaski.laws` | Proto-Burushaski to the dialects of Hunza, Nager and Yasin, tested on the words of Berger's dictionary (1998) |
 | `exceptions.csv` | reasons for single words |
 | `old-forms.csv` | the old form that a single word continues, where the headword is another one |
-| `entries.csv` | another form of an old word on which several languages agree, or a reason for the exceptions among all its later words |
+| `entries.csv` | another form of an old word, Old or Middle Indo-Aryan, on which several languages agree, or a reason for the exceptions among all its later words |
 
 The old words are the headwords of the entries. All Proto-Burushaski ones, many of the Proto-Munda ones and some of the
 Proto-Dravidian ones are Jambu's own (`data/reconstructions/`), worked out with the same laws from the same words, so
@@ -167,9 +167,30 @@ the same entry by itself.
 | column | what |
 |---|---|
 | `Entry` | the entry, as in `cldf/forms.csv`: the number of Turner's dictionary |
-| `Old_Form` | the other form, without an asterisk, in the spelling of the headwords, with *e* and *o* short before two consonants. At least three languages have to agree on it. Empty if the row only gives a reason |
+| `Old_Form` | the other form, without an asterisk, in the spelling of the headwords, with *e* and *o* short before two consonants. Empty if the row only gives a reason |
+| `Stage` | `OIA` if the form can be Old Indo-Aryan: one that a text or a lexicon has, or one with another vowel or suffix. `MIA` if it has what only Middle Indo-Aryan has, such as a double consonant from two different ones, *cʰ* from *kṣ*, or two syllables drawn together |
+| `Change` | how the form differs from the headword, in a few words |
+| `Attested` | where a text or a dictionary has the form, if one does: *Prakrit paccʰuttāva (Sheth p. 511)*. It may have another ending there, a short vowel before two consonants, or what Prakrit leaves of a consonant between vowels. Sheth's pages are those of the second edition. Empty if the form is reconstructed, and only then does the site put an asterisk before it |
 | `Kind`, `Note` | a reason for all exceptions below this entry that have no other, as in `exceptions.csv`: the numbers from 11 to 99, which have influenced each other, or words that imitate a sound. Empty if the row only gives a form |
 | `By`, `Date` | as in `exceptions.csv` |
+
+On 2027-01-02 all of Turner's headwords that have words in three or more modern languages were tested, 6,308 of them (Lahnda and
+Saraiki count as one language). 3,295 hold: at most two modern languages have no word that comes from the headword by the laws. Of
+the others 332 are explained by a Pali or Prakrit word, and 659 have a form here. A form had to pass four tests, and so should a new one:
+
+1. At least three languages have words that only this form explains, neither the headword nor a Pali or Prakrit word. Two of them are
+   modern, and they belong to two regions, or else three are modern. Two languages are enough for a form that is attested, or that
+   Turner himself gives beside his headword.
+2. The change is known from other words.
+3. The meaning is the same.
+4. The form is Old Indo-Aryan where the words need that. Sindhi and Lahnda keep *tr* and *dr*, and Punjabi, like them, keeps a long
+   vowel before two consonants apart from a short one, so *-tt-* or a shortened vowel cannot be the source of such words.
+
+For the rest no single form was found. Where the reason is known, the row has it in place of a form. If a whole group of headwords
+fails in the same way, look at the law first.
+
+Kashmiri, Shina and Khowar had no part in this. Where only one of the two forms gives their word, it is the headword 93 times and the
+form here 32 times, which suggests that most of these changes belong to the languages of the plains alone.
 
 ## Trying a change
 
