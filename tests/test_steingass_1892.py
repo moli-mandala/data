@@ -129,7 +129,7 @@ EMPTY_PAGES = "2 41 486 520 665 666"
 
 def test_rows_cite_the_page_and_have_one_key():
     """An article that runs over a page break stands on DSAL's page where it ends, and cites both."""
-    assert len(ROWS) == len(BY_KEY) and {len(line) for line in LINES} == {15}
+    assert len(ROWS) == len(BY_KEY) and {len(line) for line in LINES} == {16}
     first = {int(page["Page"]): page["First_Entry_From"] for page in read(PKG / "pages.csv")}
     for line in ROWS:
         page, number, _ = PLACE.fullmatch(line["Entry_Key"]).groups()
@@ -306,6 +306,27 @@ WORDS = """
 690/25:homonym:1b       sigār           -                                   French English
 1076/35                 grāf            -                                   German
 1049/28                 kam-zār         -                                   -
+"""
+
+
+def test_a_link_names_claude_where_the_book_does_not_make_it():
+    """The parts of compounds were found by this import; every other link is a remark of the book."""
+    linked = [line for line in ROWS if line["Variant_Of_Key"] or line["Borrowed_From_Key"] or parents(line)]
+    assert Counter(line["Link_Source"] for line in linked) == {"": 14829, rows.CLAUDE: MANIFEST["counts"]["links_worked_out_by_claude"]}
+    assert all(parents(line) for line in ROWS if line["Link_Source"])
+    for name, form, by in table(MADE_BY, 3):
+        line = BY_KEY[key(name)]
+        assert (line["Form"], line["Link_Source"]) == (form, by), name
+
+
+MADE_BY = """
+269/28            pīl-pāya      claude-opus-5-6
+216/32            bī-chāra      claude-opus-5-6
+544/27            dost-kān      claude-opus-5-6
+945/5             fīl           -
+19/36             aḥādīs̤        -
+113/34            inkisārī      -
+530/6:variant:2   dukān         -
 """
 
 

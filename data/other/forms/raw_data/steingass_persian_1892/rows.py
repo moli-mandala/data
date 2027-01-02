@@ -18,7 +18,8 @@ from relate import Relator, same_word
 STEM = "20270101-steingass-persian"
 LANGUAGE = "Pers"
 FIELDS = ("Language_ID", "Parameter_ID", "Form", "Gloss", "Native", "Phonemic", "Notes", "Source", "Cognateset", "Etymology",
-          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags")
+          "Entry_Key", "Variant_Of_Key", "Borrowed_From_Key", "Derivation_Parent_Keys", "Tags", "Link_Source")
+CLAUDE = "claude-opus-5-6"                                                              # who found the parts of the compounds
 TEXT_FIELDS = ("Form_ID", "Entry_Key", "Position", "Kind", "Format", "Content", "Source")
 
 # the book's abbreviations in remarks on the origin, written out
@@ -233,12 +234,14 @@ class Rows:
                 values["Variant_Of_Key"] = self.root(entry)
             elif entry.derived_from:
                 values["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(self.key_of(parent, entry) for parent in entry.derived_from))
+                values["Link_Source"] = CLAUDE * entry.worked_out
         elif plan.kind == "variant":
             values["Variant_Of_Key"] = self.root(entry)
         elif plan.kind == "form":
             values["Derivation_Parent_Keys"] = entry.key
         elif parts := self.own_parts(entry, plan):
             values["Derivation_Parent_Keys"] = "|".join(dict.fromkeys(self.key_of(parent, entry) for parent in parts))
+            values["Link_Source"] = CLAUDE
 
     def own_parts(self, entry: Entry, plan: Plan) -> list[Entry]:
         """The members of a compound that an article names beside its headword: ḵẖāna-farosh, ḵẖāna-firosh."""

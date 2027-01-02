@@ -152,6 +152,7 @@ def statistics(rows: Rows) -> dict:
         "words": ordered(Counter(kinds[entry.word.kind] for entry in rows.d.entries)),
         "rows": len(rows.rows), "rows_by_kind": ordered(Counter(named[row.kind] for row in rows.rows)),
         "row_links": ordered(Counter(map(relation, rows.rows))),
+        "links_worked_out_by_claude": sum(bool(row.values["Link_Source"]) for row in rows.rows),
         "marked_as_foreign": ordered(Counter(tag[5:] for row in rows.rows for tag in row.values["Tags"].split() if tag.startswith("loan:"))),
         "phrases_in_the_article_texts": sum(len(entry.word.phrases) for entry in rows.d.entries),
         "entry_texts": ordered(Counter(text["Kind"] for text in rows.texts)),

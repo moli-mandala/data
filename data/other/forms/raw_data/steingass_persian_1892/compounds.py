@@ -204,7 +204,7 @@ class Compounds:
         ("members" in place of a printed word) where the rules find a wrong one."""
         for entry in self.r.d.entries:
             if (entry.place, "members") in self.r.settled:
-                entry.variant_of, entry.derived_from = None, self.r.settled[entry.place, "members"]
+                entry.variant_of, entry.derived_from, entry.worked_out = None, self.r.settled[entry.place, "members"], True
         for entry in self.compounds:
             if entry.variant_of or entry.borrowed_from or (entry.place, "members") in self.r.settled:
                 continue
@@ -213,6 +213,7 @@ class Compounds:
             found = [e for e in self.parts(entry) if not self.comes_from(e, entry)]
             if entry.word.kind == "formed" and entry.derived_from and not (found and entry.derived_from[0].at in {e.at for e in found}):
                 continue
+            entry.worked_out = found != entry.derived_from                                     # bī-adabī stands in the article of bī-adab
             entry.derived_from = found
 
     @staticmethod

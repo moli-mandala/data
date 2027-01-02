@@ -2134,7 +2134,7 @@ entry texts.
 All words are Persian rows (`Pers`), also the 38,021 that the book marks as Arabic; they have the tag `loan:Arabic`.
 24,255 rows name the words of this dictionary that they are formed from, 9,432 are other forms of another word, and 133
 are words that Arabic or Turkish took from Persian. The parts of compounds were looked up by rule and partly by
-reading; about one compound in 75 may lead to a wrong word that is spelled alike.
+reading (`Link_Source` `claude-opus-5-6`); about one compound in 75 may lead to a wrong word that is spelled alike.
 
 To give a loan its source, name the key of the row, `steingass1892:p0949:e012`, in `Borrowed_From_Key`, or its `f_` ID in
 an etymology sidecar.

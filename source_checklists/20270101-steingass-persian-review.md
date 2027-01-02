@@ -37,7 +37,8 @@ phrases of several words stay in the text of their article.
   because the book lists what Persian writers used. Arabic words that other sources bring as Arabic (`Ar`) stay there.
 - **Compounds are linked by this project.** The book does not say what *pīl-pāya* 'pillar' is made of. The parts are
   looked up by rule; 11,200 compounds with a part that several words spell alike were read, and 1,095 have their parts
-  by hand. About one compound in 75 may still lead to a wrong word.
+  by hand. About one compound in 75 may still lead to a wrong word. `Link_Source` is `claude-opus-5-6` in these 18,991
+  rows, and empty in the 14,829 whose link the book makes itself.
 - **"(S. *X*)" is no loan.** The book names a Sanskrit cognate with it. It stays as a remark on the origin.
 - **One word or two.** An article often holds several words that are spelled alike. They are rows of their own where
   the book marks them by a remark on their origin ("(pl. of *ḥadīs̤*)"), and 84 where it gives no sign: *bāshā* is
@@ -73,7 +74,7 @@ No new language or dialect.
   longer TRAIN. For the worse: Brahui *rāstīko* 'right' is CORRECT now, and two Parji words for 'bark' are BARKING.
 - **Size.** The tables grow by 3.8% in rows. The large files in Git LFS grow by 11.7 MB for each rebuild, from 331 to
   342 MB, and the largest plain table, `cldf/edges.csv`, from 77.9 to 80.3 MB.
-- **Tests.** `tests/test_steingass_1892.py` has 23 tests, which pass before and after a rebuild. On the trial build the
+- **Tests.** `tests/test_steingass_1892.py` has 24 tests, which pass before and after a rebuild. On the trial build the
   repository's whole suite passes: 7,180 passed, 30 skipped.
 - `source_meta.py` and `profile_policy.py check` report no error. The importer, run a second time, writes the same
   files; a test repeats this.

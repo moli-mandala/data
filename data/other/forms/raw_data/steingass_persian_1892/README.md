@@ -102,6 +102,8 @@ correction does not fit its article or a table names a word that is not there.
 - `Tags`: the loan tags; `compound`, `multiword-expression`; `pl`, `f`, `impv` and the like for forms of another
   word; `colloquial` for what the book calls a modern colloquialism; `verb` for infinitives; `uncertain`. The book gives
   no word classes.
+- `Link_Source` says who made the link of a row. It is empty where the book itself names the word (14,829 links), and
+  `claude-opus-5-6` where this import found it (18,991, the parts of compounds).
 
 ## Sounds
 
@@ -139,8 +141,9 @@ A row has at most one kind of relation.
 
 - **Remarks of the book** ("pl. of *ḥadīs̤*", "for *X*", "from *X*", "imp. of *X*") are links. Where a remark fits
   several like-spelled words, the meaning decides, and then the nearest article.
-- **Compounds are linked by this project.** The book does not say what *pīl-pāya* or *zard-chūl* are made of. The parts
-  are looked up by their roman and Persian spelling. Where a part can be several words, the one is taken whose meaning
+- **Compounds are linked by this project.** The book does not say what *pīl-pāya* or *zard-chūl* are made of, so
+  `Link_Source` names the version of Claude that wrote the rules and did the reading. The parts are looked up by their
+  roman and Persian spelling. Where a part can be several words, the one is taken whose meaning
   shares a telling word with the compound's, or else the usual one.
 
 ## DSAL's text against the print

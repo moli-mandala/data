@@ -87,6 +87,7 @@ class Entry:
     relations: list["Relation"] = field(default_factory=list)
     variant_of: "Entry | None" = None
     derived_from: list["Entry"] = field(default_factory=list)
+    worked_out: bool = False                                # its parts were found by this import; the book does not name them
     borrowed_from: "Entry | None" = None
     meaning_of: "Entry | None" = None                       # the word whose meaning it has, if the article gives none
 
