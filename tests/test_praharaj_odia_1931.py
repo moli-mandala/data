@@ -307,12 +307,11 @@ def test_forms_are_the_odia_words_in_roman_letters():
 
 def test_relations_point_to_rows_and_cdial_entries():
     numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
-    addenda = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
     for name, row in BY_KEY.items():
         assert sum(bool(row[field]) for field in LINKS) < 2, name
         number = row["Parameter_ID"] or row["Borrowed_From_Key"].removeprefix("id:")
-        # a word of Turner's addenda only leads to its main entry, and the build drops "id:113-3x" and "id:f_…" without an error
-        assert not number or re.fullmatch(r"\d+[a-z]?(?:-\d+)?", number) and (section_entry(number) or number) in numbers - addenda, name
+        # the build leads a word of Turner's addenda to its main entry, but it drops "id:113-3x" and "id:f_…" without an error
+        assert not number or re.fullmatch(r"\d+[a-z]?(?:-\d+)?", number) and (section_entry(number) or number) in numbers, name
         assert not row["Borrowed_From_Key"] or row["Borrowed_From_Key"].startswith("id:"), name
         parent = (row["Variant_Of_Key"] or row["Derivation_Parent_Keys"]).removeprefix(f"{KEY}:")
         assert not parent or parent in BY_KEY and parent != name and not BY_KEY[parent]["Variant_Of_Key"], name

@@ -57,12 +57,8 @@ def test_reproducible(tmp_path):
  m.build(tmp_path)
  for k in COUNTS:assert (tmp_path/f'20260911-census-{k}.csv').read_bytes()==(ROOT/f'data/other/forms/20260911-census-{k}.csv').read_bytes()
 def test_compiled_rows_and_graph():
- keys={r[10] for k in COUNTS for r in rows(k)}
- with (ROOT/'cldf/form-source-keys.csv').open() as f:links=list(csv.DictReader(f))
- found={r['Source_Key'] for r in links}
- with (ROOT/'cldf/form-id-aliases.csv').open() as f:aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader(f)}
- new_ids={aliases[r['Legacy_ID']] for r in links if r['Source_Key'] in keys}
- assert keys<=found
+ from compiled import joined_words,words_of
+ new_ids=words_of(r[10] for k in COUNTS for r in rows(k))
  ids=set();count=0;compiled=[]
  with (ROOT/'cldf/forms.csv').open() as f:
   for r in csv.DictReader(f):
@@ -70,7 +66,6 @@ def test_compiled_rows_and_graph():
     assert r['Form'] and r['Original'] and '�' not in r['Form'];ids.add(r['ID']);compiled.append(r)
     # Later reviewed etymology sidecars may link any census source.
     # Exact accepted-edge reconciliation below retains the no-unreviewed-link gate.
- from compiled import joined_words
  from reviewed_graph_policy import assert_reviewed_source_graph
  assert_reviewed_source_graph(compiled)
  # The census surveys assert no etymologies; edges on their forms may only come from the reviewed per-source sidecar (the 2026-09 joint SIL review linked Tharu cells).

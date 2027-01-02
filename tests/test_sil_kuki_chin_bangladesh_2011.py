@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from compiled import words_of
+
 ROOT = Path(__file__).parents[1]
 SOURCE_DIR = ROOT / "data/other/forms/raw_data/sil_kuki_chin_bangladesh_2011"
 EXTRACTOR = SOURCE_DIR / "extract_kuki_chin.py"
@@ -157,6 +159,6 @@ def test_every_installed_row_survives_the_full_build():
         ]
     if not compiled:
         pytest.skip("cldf/forms.csv predates the Kuki-Chin ingest; enforced after make all")
-    assert len(compiled) == len(forms())
+    assert {row["ID"] for row in compiled} == words_of(row["Entry_Key"] for row in forms())
     assert {row["Language_ID"] for row in compiled} == set(LANGUAGES)
     assert all(row["Original"] for row in compiled)

@@ -64,6 +64,11 @@ def verify():
     else:
         waiting |= expected.keys() & form_corrections.load().keys()
         expected = {key: value for key, value in expected.items() if key not in later}
+    # A row that repeats a word of its village is one entry with the other one.
+    now = {r["Legacy_ID"]: r["Form_ID"] for r in rows("cldf/old-addresses.csv")}
+    joined = {r["Source_Key"]: now[r["Form_ID"]] for r in rows("data/form-identities.csv")
+              if r["Source_Key"] in expected.keys() - registered and r["Form_ID"] in now}
+    expected = {key: value for key, value in expected.items() if key not in joined}
     legacy = {r["Legacy_ID"]: r["Source_Key"] for r in rows("cldf/form-source-keys.csv")
               if r["Source_Key"] in expected}
     assert set(legacy.values()) == set(expected), "Missing compiled source keys"
@@ -72,6 +77,8 @@ def verify():
     assert set(key_ids) == set(expected), "Missing persistent ID aliases"
     assert len(set(key_ids.values())) == len(expected), "Distinct survey records collapsed"
     ids = set(key_ids.values())
+    assert set(joined.values()) <= ids, "Joined rows without a word"
+    words = key_ids | joined
     citations = {s["source"] for s in adapter.SOURCES.values()}
     compiled = {}
     for row in rows("cldf/forms.csv"):
@@ -94,7 +101,7 @@ def verify():
     for key, (name, raw) in expected.items():
         row = compiled[key_ids[key]]
         if raw.variant_of_key:
-            expected_edges.add((row["ID"], key_ids[raw.variant_of_key], "variant", "1"))
+            expected_edges.add((row["ID"], words[raw.variant_of_key], "variant", "1"))
             source_variants += key not in later
         if key in waiting:
             continue
@@ -123,10 +130,10 @@ def verify():
     return {
         "scope": "Read-only verification of existing shared CLDF; no database rebuild",
         "sources": {name: {
-            "installed_rows": len(keys), "compiled_nodes": len(keys),
-            "statuses": dict(Counter(compiled[key_ids[k]]["Status"] for k in keys)),
-            "nodes_with_concepts": sum(key_ids[k] in concepts for k in keys),
-            "representative": {"entry_key": min(keys), "form_id": key_ids[min(keys)]},
+            "installed_rows": len(keys), "compiled_nodes": len({words[k] for k in keys}),
+            "statuses": dict(Counter(compiled[word]["Status"] for word in {words[k] for k in keys})),
+            "nodes_with_concepts": sum(word in concepts for word in {words[k] for k in keys}),
+            "representative": {"entry_key": min(keys), "form_id": words[min(keys)]},
         } for name, keys in source_keys.items()},
         "variant_edges": source_variants, "second_answers": len(later & registered), "reviewed_edges": len(edges) - len(expected_edges),
         "conversion_errors": 0,

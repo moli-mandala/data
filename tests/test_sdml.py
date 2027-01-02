@@ -1,6 +1,7 @@
 import csv, importlib.util, json, unicodedata
 from pathlib import Path
 from segments.tokenizer import Tokenizer
+from compiled import words_of
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('sdml',ROOT/'data/other/forms/raw_data/sdml.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -31,7 +32,7 @@ def test_gloss_and_exclusions():
  assert all(a['frequency'] is None for a in audit if 'frequency:missing-or-unmatched-list' in a['reasons'])
 def test_compiled_source():
  forms=[r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if r['Source'].startswith('sdml2026[')]
- assert len(forms)==47317
+ assert {r['ID'] for r in forms}==words_of(r[10] for r in rows())
  assert all(r['Status']=='unlinked' and r['Language_ID']=='M' for r in forms)
  assert all(r['Original'] and r['Phonemic'] for r in forms)
  ids={r['ID'] for r in forms}

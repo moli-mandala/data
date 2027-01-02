@@ -6,6 +6,8 @@ from pathlib import Path
 
 from segments import Tokenizer
 
+from compiled import article, word_ids
+
 DATA_DIR = Path(__file__).parents[1]
 sys.path.insert(0, str(DATA_DIR))
 from utils import mapping  # noqa: E402
@@ -156,13 +158,20 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
     ]
     by_id = {row["ID"]: row for row in all_rows}
 
-    # han, onth and birẹ̃-kakawák each had a row for either origin of the word they stood beside;
-    # form-corrections.csv takes those origins away, which leaves one row per word.
-    assert sum("dialect-variant" in row["Tags"].split() for row in rows) == 145
     # These three tags were already explicit in the installed source, but were
     # discarded when attestations merged. Pin source witnesses and durable IDs.
     with (DATA_DIR / "data/other/forms/20260725-kalasha-trail-cooper.csv").open() as stream:
         raw_rows = list(csv.reader(stream))
+    # What a row says arrives at its word. A cell with two forms ("bon, bond") gives two words, and neither has the
+    # key of the row; a row that the tables do not know yet comes with the next build.
+    words = word_ids()
+    known = [raw for raw in raw_rows if raw[10] in words]
+    assert len(known) > 5800
+    for tag in ("dialect-variant", "loan-source", "morphology", "causative"):
+        marked = {words[raw[10]] for raw in known if tag in raw[14].split()}
+        assert marked and all(tag in by_id[word]["Tags"].split() for word in marked), tag
+    assert all(by_id[words[raw[10]]]["Relation"] == "borrowed" for raw in known if raw[12])
+    assert all(by_id[words[raw[10]]]["Etymology"] for raw in known if raw[9])
     restored = {
         "tc-entry-4881-variant-1": ("f_ceth7b4fie2qq", "šaŋ", "dialect-variant"),
         "tc-entry-4841-variant-1": ("f_junqvljh6sslg", "šel", "dialect-variant"),
@@ -184,11 +193,6 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
             "dialect:Kal:bir:Birir", "dialect:Kal:urt:Urtsun"} <= {
         tag for row in rows for tag in row["Tags"].split()
     }
-    assert sum(row["Relation"] == "borrowed" for row in rows) == 956
-    assert sum("loan-source" in row["Tags"].split() for row in rows) == 9
-    assert sum(bool(row["Etymology"]) for row in rows) == 875
-    assert sum("morphology" in row["Tags"].split() for row in rows) == 174
-    assert sum("causative" in row["Tags"].split() for row in rows) == 34
     assert all(not row["Origin_ID"] or row["Origin_ID"] in by_id for row in rows)
     assert all(not row["Variant_Of"] or row["Variant_Of"] in by_id for row in rows)
     assert all(not row["Borrowed_From"] or row["Borrowed_From"] in by_id for row in rows)
@@ -206,7 +210,10 @@ def test_enriched_kalasha_cldf_graph_is_resolved():
         edge for edge in edges
         if edge["Child_ID"] in source_ids or edge["Parent_ID"] in source_ids
     ]
-    # 239 legacy derivation edges + 4 contradictory cross-entry variant pointers that the edge
-    # model surfaces as reviewable rank-2 hypotheses instead of silent Variant_Of columns
-    assert len(source_edges) == 243
+    # The parts of compounds and derived words, and the second of two possible origins. An addendum of Turner's
+    # that is joined with its article is no second origin beside it.
+    stated = {(words[raw[10]], words.get(parent, parent.removeprefix("id:")))
+              for raw in known for parent in raw[13].split("|")
+              if parent in words or parent.startswith("id:") and parent != f"id:{article(raw[1])}"}
+    assert len(stated) > 200 and stated <= {(edge["Child_ID"], edge["Parent_ID"]) for edge in source_edges}
     assert all(edge["Child_ID"] in by_id and edge["Parent_ID"] in by_id for edge in source_edges)

@@ -99,7 +99,7 @@ def test_every_installed_row_survives_the_full_build():
             row for row in csv.DictReader(stream)
             if SOURCE_KEY in {p.split("[", 1)[0].strip() for p in row["Source"].split(";")}
         ]
-    assert len(compiled) == len(INSTALLED_ROWS)
+    assert {row["ID"] for row in compiled} == tables.words_of(row["Entry_Key"] for row in INSTALLED_ROWS)
     assert {row["Language_ID"] for row in compiled} == set(SITES_PER_LANGUAGE)
     # The survey gives no origins. Those to Proto-Bodo-Garo come from Jambu's own list of its words.
     tables.assert_linked_only_by_curation(compiled)

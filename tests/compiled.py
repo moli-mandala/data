@@ -37,6 +37,29 @@ def word_ids():
     return joined | form_ids()
 
 
+def words_of(entry_keys):
+    """IDs of the words that the rows with these entry keys are now, in one set for all of them.
+
+    A row that the build joined with another one of its village is the word of both. A cell with two answers has a
+    word for each, and the key of a later one is that of the cell with ":variant:2" behind it.
+    """
+    keys, ids = set(entry_keys), word_ids()
+    missing = sorted(keys - ids.keys())
+    assert not missing, (len(missing), missing[:5])
+    return {word for key, word in ids.items() if key in keys or key.split(":variant:")[0] in keys}
+
+
+@lru_cache(maxsize=1)
+def _articles():
+    return {row["Addendum_ID"]: row["Main_ID"] for row in _read("cldf/merges.csv")}
+
+
+def article(entry):
+    """The entry that has the words of an entry in the tables. One of Turner's Addenda that is joined with its
+    article only redirects, and the build leads its words to the article."""
+    return _articles().get(entry, entry)
+
+
 def unsettled_links(source):
     """IDs of the words whose link a source's etymology file calls uncertain. The build tags them so."""
     path = Path("data/other/forms/etymologies") / f"{source}.csv"

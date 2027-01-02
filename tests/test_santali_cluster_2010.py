@@ -3,7 +3,7 @@ import unicodedata
 from collections import Counter
 
 from segments.tokenizer import Tokenizer
-from compiled import awaits_letters
+from compiled import awaits_letters, by_entry_key
 
 
 SOURCE_FILE = "data/other/forms/20260813-santali-cluster.csv"
@@ -93,26 +93,11 @@ def test_santali_cluster_lects_are_registered_by_language():
 
 
 def test_santali_cluster_compiled_rows_keep_raw_source_transcription():
-    with open("cldf/form-source-keys.csv", encoding="utf-8", newline="") as stream:
-        source_keys = [
-            row for row in csv.DictReader(stream)
-            if row["Source_Key"].startswith("santali-cluster:")
-        ]
-    assert len(source_keys) == 4882
-    assert len({row["Source_Key"] for row in source_keys}) == 4882
-
-    legacy_ids = {row["Legacy_ID"] for row in source_keys}
-    with open("cldf/form-id-aliases.csv", encoding="utf-8", newline="") as stream:
-        aliases = {
-            row["Legacy_ID"]: row["Form_ID"]
-            for row in csv.DictReader(stream)
-            if row["Legacy_ID"] in legacy_ids
-        }
-    assert aliases.keys() == legacy_ids
-    form_ids = set(aliases.values())
-    with open("cldf/forms.csv", encoding="utf-8", newline="") as stream:
-        forms = [row for row in csv.DictReader(stream) if row["ID"] in form_ids]
-    assert len(forms) == 4882
+    with open(SOURCE_FILE, encoding="utf-8", newline="") as stream:
+        keys = {row[10] for row in csv.reader(stream)}
+    assert len(keys) == 4882
+    # a village that gives one word twice has one entry for it
+    forms = by_entry_key(keys).values()
     assert all(row["Phonemic"] for row in forms)
     # Exact house conversion replaces the former arbitrary changed-form threshold.
     old = {row['Phonemic']: (row['Form'], _convert(row['Phonemic'])) for row in forms if row['Form'] != _convert(row['Phonemic'])}

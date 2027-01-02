@@ -15,6 +15,8 @@ from pathlib import Path
 import pytest
 
 import _package_modules
+from compiled import article
+from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 from unify_cldf import section_entry
 
@@ -556,7 +558,6 @@ def test_every_row_has_at_most_one_link():
 def test_targets_exist():
     sets = {line["ID"] for work in ("dedr", "dbia") for line in read(ROOT / f"data/{work}/params.csv", ["ID"])}
     numbers = {line["ID"] for line in read(ROOT / "data/cdial/params.csv", ["ID"])}
-    addenda = {line["Addendum_ID"] for line in read(ROOT / "cldf/merges.csv")}
     params = ("20261231-dravidian-loan-donors", "20261231-munda-loan-donors", "extensions_ia")
     donors = {line["ID"] for name in params for line in read(ROOT / f"data/other/params/{name}.csv", ["ID"])}
     under = {row["Parameter_ID"] for row in ROWS if row["Parameter_ID"]}
@@ -564,8 +565,8 @@ def test_targets_exist():
     borrowed = {row["Borrowed_From_Key"] for row in ROWS if row["Borrowed_From_Key"]}
     elsewhere = {key for key in borrowed if not key.startswith("id:")}
     records = {key.removeprefix("id:") for key in borrowed - elsewhere}
-    # not a word of Turner's addenda, which only leads to its main entry
-    unknown = {name for name in records if name[0].isdigit() and re.match(r"\d+[a-z]?", name)[0] not in numbers - addenda}
+    # a number of Turner's addenda is good too: the build leads its words to the main entry
+    unknown = {name for name in records if name[0].isdigit() and re.match(r"\d+[a-z]?", name)[0] not in numbers}
     assert not unknown and {name for name in records if not name[0].isdigit()} <= donors
     # the source words of other dictionaries have rows of their own there, under another language
     language = {row["Entry_Key"]: row["Language_ID"] for name in OTHER_DICTIONARIES
@@ -752,7 +753,8 @@ def test_every_row_survives_the_build(compiled):
     rules = profile()
     for name, form in forms.items():
         row = BY_KEY[name]
-        assert all(form[field] == row[field] for field in ("Language_ID", "Gloss", "Native", "Etymology", "Source")), name
+        assert all(form[field] == row[field] for field in ("Language_ID", "Native", "Etymology", "Source")), name
+        assert public_gloss(form["Gloss"], form["Source"]) == public_gloss(row["Gloss"], row["Source"]), name
         assert form["Description"] == row["Notes"] and (form["Original"], form["Form"]) == (row["Form"], convert(row["Form"], rules)), name
         assert set(form["Tags"].split()) - set(row["Tags"].split()) <= {"uncertain"} and set(row["Tags"].split()) <= set(form["Tags"].split()), name
 
@@ -767,7 +769,7 @@ def test_every_link_survives_the_build(compiled):
             # a build turns a word under a set of loans into a loan of the word behind the set
             expected = {("borrowed", ids.get(donors[entry], donors[entry])) if entry in donors else ("reflex", entry)}
         elif lender := row["Borrowed_From_Key"].removeprefix("id:"):
-            expected = {("borrowed", lender if lender[0].isdigit() else ids.get(lender, lender))}
+            expected = {("borrowed", article(lender) if lender[0].isdigit() else ids.get(lender, lender))}
         elif parent := row["Variant_Of_Key"].removeprefix("kittel1968:"):
             expected = {("variant", forms[parent]["ID"])}
         else:

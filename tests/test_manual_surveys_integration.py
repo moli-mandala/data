@@ -36,7 +36,7 @@ def test_existing_shared_cldf_preserves_every_survey_record_and_variant():
     from verify_manual_surveys import verify
 
     evidence = verify()
-    assert sum(s["compiled_nodes"] for s in evidence["sources"].values()) == 5809
+    assert sum(s["installed_rows"] for s in evidence["sources"].values()) == 5809
     assert evidence["variant_edges"] == 46
     respelled = evidence["respelled"]
     assert not respelled or awaits_letters(

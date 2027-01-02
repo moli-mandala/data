@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import awaits_rebuild, form_ids, joined_words
+from compiled import assert_linked_only_by_curation, awaits_rebuild, form_ids, words_of
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT = Path(__file__).parents[1]
@@ -357,13 +357,8 @@ def test_every_installed_row_survives_the_full_build(name):
     keys = {row["Entry_Key"] for row in installed(name)}
     if awaits_rebuild(f"SIL survey {name}", ADDED_SINCE[name]):
         keys &= form_ids().keys()
-    # a cell with two answers has a word for each of them, and both have the key of the cell
-    words = {word for key, word in form_ids().items() if key.split(":variant:")[0] in keys}
-    assert {row["ID"] for row in compiled} == words
+    assert {row["ID"] for row in compiled} == words_of(keys)
     assert {row["Language_ID"] for row in compiled} == set(REPORTS[name][3])
-    # The source itself asserts no etymologies; later etymology review may link some of these
-    # attestations through the per-source sidecar, so only check that the install carries none.
-    from etymology_assignments import read_assignments
-    reviewed = {row["Form_ID"] for row in read_assignments()}
-    joined = joined_words(compiled)
-    assert all(row["Status"] == "unlinked" or row["ID"] in reviewed or row["ID"] in joined for row in compiled)
+    # The source itself asserts no etymologies, but it gives a second word for some answers, and later
+    # etymology review may link a word through the per-source sidecar.
+    assert_linked_only_by_curation(compiled)

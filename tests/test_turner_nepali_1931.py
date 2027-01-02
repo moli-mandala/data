@@ -16,6 +16,7 @@ import pytest
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import article
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -542,8 +543,8 @@ def test_every_link_survives_the_build(compiled):
     for key, line in BY_KEY.items():
         parts = [idents.get(part, part.removeprefix("id:")) for part in line["Derivation_Parent_Keys"].split("|") if part]
         expected = (
-            {("reflex", line["Parameter_ID"])} if line["Parameter_ID"] else
-            {("borrowed", line["Borrowed_From_Key"][3:])} if line["Borrowed_From_Key"] else
+            {("reflex", article(line["Parameter_ID"]))} if line["Parameter_ID"] else
+            {("borrowed", article(line["Borrowed_From_Key"][3:]))} if line["Borrowed_From_Key"] else
             {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else
             {("derived" if len(parts) == 1 else "component", part) for part in parts} or sidecar.get(FORM_IDS[key], set()))
         found = {(edge["Kind"], edge["Parent_ID"]) for edge in edges.get(idents[key], [])}

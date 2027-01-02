@@ -7,7 +7,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from compiled import word_ids
+from compiled import words_of
 from segments import Tokenizer
 
 
@@ -192,7 +192,7 @@ def test_every_installed_row_survives_the_full_build():
     with forms_path.open(encoding="utf-8", newline="") as handle:
         compiled = [row for row in csv.DictReader(handle) if sauji.SOURCE_ID in row["Source"]
                     and row["Status"] != "entry"]  # two Gawar-Bati headwords cite the same words
-    assert {row["ID"] for row in compiled} == {word_ids()[row[10]] for row in installed_rows()}
+    assert {row["ID"] for row in compiled} == words_of(row[10] for row in installed_rows())
     assert {row["Language_ID"] for row in compiled} == {"Sv"}
     # The profile converts both printed notations into house transcription while
     # Original keeps the source spelling and Phonemic keeps the printed IPA.

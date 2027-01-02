@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
-from compiled import awaits_respelling
+from compiled import awaits_respelling, words_of
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 
@@ -194,7 +194,7 @@ def test_every_installed_row_survives_the_full_build_with_original_ipa():
         ]
     if not compiled:
         pytest.skip("cldf/forms.csv predates the Bareli/Pauri ingest; enforced after make all")
-    assert len(compiled) == len(forms())
+    assert {row["ID"] for row in compiled} == words_of(row["Entry_Key"] for row in forms())
     assert {row["Language_ID"] for row in compiled} == set(LANGUAGE_GLOTTOCODES)
     assert all(row["Original"] for row in compiled)
     assert not any("�" in row["Form"] for row in compiled)

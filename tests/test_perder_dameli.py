@@ -182,10 +182,14 @@ def test_fresh_visual_sample_has_no_material_errors(tmp_path):
 
 def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
     rows={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open())}
-    keys={key:form_id for key,form_id in tables.form_ids().items() if key.startswith(source.SOURCE_ID+':')}
+    keys={key:form_id for key,form_id in tables.word_ids().items() if key.startswith(source.SOURCE_ID+':')}
     assert set(keys)==set(BY_KEY)
+    own=tables.form_ids().keys()    # a row that repeats a word of its page is one entry with the other one
     for key,r in BY_KEY.items():
         compiled=rows[keys[key]]
+        if key not in own:
+            assert set(r['Source'].split(';'))<=set(compiled['Source'].split(';'))
+            continue
         assert compiled['Language_ID']=='Dm'
         assert compiled['Original']==r['Form']
         assert compiled['Phonemic']==r['Phonemic']
@@ -198,7 +202,7 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
         outgoing.setdefault(e['Child_ID'],[]).append(e)
     joined=tables.joined_words([rows[keys[key]] for key in BY_KEY])
     for key,r in BY_KEY.items():
-        if keys[key] in joined:
+        if keys[key] in joined or key not in own:
             continue
         actual={(e['Parent_ID'],e['Kind'],e['Rank']) for e in outgoing.get(keys[key],[])}
         expected=set()
