@@ -184,7 +184,8 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   describe the printed claim and may remain explicitly undetermined/low.
 - Words that no entry of CDIAL or the DEDR covers get a set of Jambu's own, `j1`, `j2` …, in `data/cognate-sets/`.
   Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
-  One of the words heads the set, tagged `not-reconstructed`, until Aryaman has accepted an old form.
+  An Indo-Aryan set gets an ancestor, Old or Middle Indo-Aryan, that the sound laws allow. Only where none fits,
+  one of the words heads the set, tagged `not-reconstructed`.
 - What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
   published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
 - `unify_cldf.py` still synthesizes the legacy columns internally; `edges_build.py` is the
