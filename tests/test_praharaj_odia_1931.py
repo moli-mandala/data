@@ -20,7 +20,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
-from compiled import as_built, by_word, identifiers, turner_lists_it, with_later_links, without_persian_arabic_loans
+from compiled import as_built, by_word, home, identifiers, turner_lists_it, with_later_links, without_persian_arabic_loans
 from dialects import load_dialect_aliases, normalize_dialect
 from gloss_policy import public_gloss
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -469,12 +469,12 @@ def test_a_note_that_names_another_word_of_the_book_is_true():
         return unicodedata.normalize("NFD", word.replace("ʰ", "h").replace("ŋ", "ṅ").replace("v", "w")).translate({0x308: None, 0x325: 0x329, 0x323: None, 0x307: None})
     origins = {}
     for name, line in DECIDED.items():
-        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["kind"], line["etymon"]))
+        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["kind"], home(line["etymon"])))
     for name, line in SINGLE.items():
-        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["Kind"], line["Etymon_ID"]))
+        origins.setdefault(plain(BY_KEY[name]["Form"]), set()).add((name, line["Kind"], home(line["Etymon_ID"])))
     named = {name: re.search(r"; the same word as ([^',]+?)(?: '|, |$)", line["Notes"]) for name, line in SINGLE.items()}
     false = {name for name, other in named.items() if other and not any(
-        (kind, etymon) == (SINGLE[name]["Kind"], SINGLE[name]["Etymon_ID"]) for word, kind, etymon in origins.get(plain(other[1]), ()) if word != name)}
+        (kind, etymon) == (SINGLE[name]["Kind"], home(SINGLE[name]["Etymon_ID"])) for word, kind, etymon in origins.get(plain(other[1]), ()) if word != name)}
     assert not false and sum(map(bool, named.values())) > 1900
 
 
