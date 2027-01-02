@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from compiled import awaits_respelling
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
+from gloss_policy import public_gloss
 
 
 ROOT = Path(__file__).parents[1]
@@ -176,7 +177,11 @@ def test_compiled_rows_preserve_every_source_locator_and_dialect():
     for raw in installed:
         alternatives = [value for value in raw['Form'].split(',') if value.strip()]
         assert alternatives, raw['Entry_Key']
-        for alternative in alternatives:
+        # "dʒɑo, gjo" answers the prompt "go!, he went", and after a rebuild each answer has its own meaning
+        prompt = public_gloss(raw['Gloss'], SOURCE_KEY)
+        prompts = [part.strip() for part in prompt.split(',')]
+        for place, alternative in enumerate(alternatives):
+            meanings = {raw['Gloss'], prompts[place] if len(prompts) == len(alternatives) else prompt}
             matches = [actual for actual in by_citation[raw['Source']]
                        if actual['Language_ID'] == raw['Language_ID']
                        and actual['Form'] == display(alternative)]
@@ -184,7 +189,7 @@ def test_compiled_rows_preserve_every_source_locator_and_dialect():
             # Merged attestations may carry multiple exact originals/glosses.
             assert any(unicodedata.normalize('NFC', alternative.strip()) in
                        {unicodedata.normalize('NFC', v.strip()) for v in actual['Original'].split(';')}
-                       and (not raw['Gloss'] or raw['Gloss'] in {v.strip() for v in actual['Gloss'].split(';')})
+                       and (not raw['Gloss'] or meanings & {v.strip() for v in actual['Gloss'].split(';')})
                        and set(raw['Tags'].split()) <= set(actual['Tags'].split())
                        for actual in matches), raw['Entry_Key']
             matched_ids.update(actual['ID'] for actual in matches)

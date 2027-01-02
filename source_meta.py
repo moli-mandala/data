@@ -45,8 +45,8 @@ Schema::
           keyed_duplicates_allowed: true      # a repeated Entry_Key still yields stable keys
         gloss:
           source_defined_tags: true     # verb labels printed in the source table
-          parallel: true                # with these two: "go / he went", "eat!, he ate" list the
-                                        #   meanings of the forms in their order
+          parallel: true                # "go / he went", "eat!, he ate" list the meanings of the
+                                        #   forms in their order
         notes:
           audit_only: true              # Notes are ingestion metadata, kept out of public notes
           sanskrit_attestations: true   # Sanskrit work loci in notes tag the OIA rows (CDIAL)

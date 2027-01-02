@@ -689,13 +689,17 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
         # legacy id unchanged.
         whole_forms = slash_alternates == "whole"
         division = {"commas": comma_alternates, "slashes": slash_alternates}
+        # "he is, he was hungry" stands for "he is hungry, he was hungry"
+        prompt = spelt_as_meant(row.gloss) if parallel_meanings else row.gloss
+        # Without `forms.comma_alternates` the comma has divided the cell already ("jɑo, gjo" 'go!, he went').
+        own_meanings = [part.strip() for part in _TOP_LEVEL_COMMA.split(prompt)] if parallel_meanings else []
+        if len(forms) == 1 or len(own_meanings) != len(forms):
+            own_meanings = [None] * len(forms)
         pieces = [
-            (fj, form, *answer, alt_k)
+            (fj, form, answer, own_meanings[fj] or meaning, group, alt_k)
             for fj, form in enumerate(forms)
-            for alt_k, answer in enumerate(answers_in_cell(
-                # "he is, he was hungry" stands for "he is hungry, he was hungry"
-                form, spelt_as_meant(row.gloss) if parallel_meanings else row.gloss,
-                **division, parallel=parallel_meanings and len(forms) == 1,
+            for alt_k, (answer, meaning, group) in enumerate(answers_in_cell(
+                form, prompt, **division, parallel=parallel_meanings and len(forms) == 1,
             ))
         ]
         alternate_count = Counter(piece[0] for piece in pieces)
@@ -784,9 +788,8 @@ def parse_file(file: str, errors, name=None, file_num=0, param_counter=None):
                 heads = {group: (form, row.id, row.entry_key)}
                 if fj == 0:
                     main_id = row.id
-                    row.variant_of = ""
-                else:
-                    row.variant_of = main_id
+                # 'he went' is no variant of 'go!'
+                row.variant_of = "" if fj == 0 or own_meanings[fj] else main_id
 
             # convert IPA
             if row.input_file == "20260910-dameli-donors.csv":

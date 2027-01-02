@@ -101,6 +101,15 @@ def test_an_order_and_what_was_done():
     assert source_meta.load().file_flag("20260927-behera-whole-additions", "forms", "comma_alternates") is True
 
 
+def test_a_cell_that_the_comma_divides_by_default_has_a_meaning_for_each_answer_too():
+    """The lists of Malvi and Rajasthani do not set `comma_alternates`, so a comma divides their cells as in most files."""
+    rows = [row for row in read("20260828-sil-malvi") if "item 197, Ujjaini-Malvi-Harsodan]" in row.source]
+    assert [(row.form, row.gloss, row.old_form, row.variant_of) for row in rows] == [
+        ("jāo", "go!", "dʒɑo", ""), ("gyo", "he went", " gjo", "")]
+    rows = [row for row in read("20230521-rajasthani") if "pjasa" in row.old_form and "," not in row.gloss]
+    assert [(row.form, row.gloss) for row in rows] == [("pyāsāhe", "he is thirsty"), ("pyāsātʰā", "he was thirsty")]
+
+
 def test_a_corrected_word_is_corrected_in_its_phonemic_spelling_too():
     correction = form_corrections.Correction("k", "a|ida", "edit", "alida", "", "why")
     cell = ["ho", "", "a|ida", "ate", "", "a|ida", "", "", "", "", "k"]

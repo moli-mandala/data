@@ -4,6 +4,8 @@ defaults:
   - profile: rajasthani
   gloss:
     grammar_tags: true
+    # "dʒɑʋo, gɐjo" answers the prompt "go!, he went": two words with a meaning each
+    parallel: true
 sources:
   bagri:
     reference:

@@ -161,7 +161,8 @@ a paradigm ("he went", "they went") stay apart.
 A survey cell often holds two answers: two words for one thing ("sin / dɑryɑb" 'river') or the two forms of
 a verb that one prompt asks for ("khɑ, khɑjo" under "eat!, he ate"). With `forms: slash_alternates: true` or
 `comma_alternates: true` each answer is a word of its own, and with `gloss: parallel: true` the meanings in the
-prompt go to the answers in their order. The first answer keeps the address of the cell, `Original` keeps the
+prompt go to the answers in their order (also in a list without these settings, whose cells a comma divides
+by default). The first answer keeps the address of the cell, `Original` keeps the
 whole cell for all of them, and a later answer with the same meaning is a variant of the first only if the two
 can be spellings of one word (`alternates.py`), so that a synonym does not get the origin of its neighbour.
 `slash_alternates: whole` is for the principal parts of a verb, which belong together however different they are.
