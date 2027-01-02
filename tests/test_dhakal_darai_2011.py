@@ -4,6 +4,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+from compiled import corrected_words
+
 RAW = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/dhakal_darai_2011'
 
 
@@ -224,7 +226,8 @@ def test_installed_whole_darai_exact_output_actual_parser_and_local_graph():
         parsed_all.extend(parsed)
         for row in parsed:
             original=rows[row.entry_key]
-            assert row.old_form==original[2] and row.ipa==original[5]
+            if row.entry_key not in corrected_words():
+                assert row.old_form==original[2] and row.ipa==original[5]
             assert row.source==original[7]
             assert set(original[14].split())<=set(row.tags.split())
             assert row.notes==original[6]

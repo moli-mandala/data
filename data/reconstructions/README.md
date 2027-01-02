@@ -268,9 +268,9 @@ The forms are spelled like Burling's, with a hyphen after a prefix, as in *\*bə
 
 ## `bodo-garo-words.csv`
 
-All 7,535 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
+All 6,505 words of the 192 sets, with the meaning of the list. The columns are those of `munda-words.csv`, and `Variety` names the variety where the language of the table is a wider one: A’tong under `Garo`, those of Koch, and Debbarma, Riang and Usoi under `Kokborok`. `sound_laws/bodo-garo.laws` says which villages each of them is taken from.
 
-Each village counts here. 3,132 words are just what the laws give, 1,666 have something more, and 2,737 are irregular, many of them only because a village differs by a vowel from the others of its variety. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
+Each village counts here, with each of its words once. 2,461 words are just what the laws give, 1,781 have something more, and 2,263 are irregular, many of them only because a village differs by a vowel from the others of its variety. What the Kokborok and Garo lists have in brackets stands behind or before a hyphen (kʰa-mɔ for kha (mɔ) ‘to tie’) and counts as something more. Every irregular word and every addition was read once, and 42 words were left out: loans from Bengali and words of another root.
 
 ## Open questions
 

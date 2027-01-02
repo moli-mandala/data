@@ -175,6 +175,7 @@ def assert_linked_only_by_curation(forms, own=None):
     next rebuild of the tables. Returns the linked words' IDs.
     ``own`` is the source's whole list, where ``forms`` is only a part of it.
     """
+    joined = joined_words(own or forms)
     own = {row["ID"] for row in own or forms}
     assert forms
     linked = set()
@@ -182,6 +183,8 @@ def assert_linked_only_by_curation(forms, own=None):
         links = _links().get(row["ID"], [])
         kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
         curated = curated_links(row["ID"])
+        if row["ID"] in joined:                                         # its curated link is that of the other word now
+            continue
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
         for parent, kind in kinds - curated:                            # a corrected link stays there as long
