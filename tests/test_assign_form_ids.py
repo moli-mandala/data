@@ -355,6 +355,7 @@ def whole_step(tmp_path, monkeypatch, forms, registry, aliases):
     monkeypatch.setattr("nuristani_grouping.apply_to_build", lambda *args: [])
     monkeypatch.setattr(
         "dravidian_loans.apply_to_build", lambda *args: {"loan set": 0, "direct link": 0})
+    monkeypatch.setattr("editorial_changes.apply_to_build", lambda *args: {"entry": 0, "word": 0, "meaning": 0})
     monkeypatch.setattr("source_key_aliases.apply_source_key_aliases", lambda *args: None)
 
     def run():
@@ -458,7 +459,7 @@ def test_the_dictionary_self_reference_assignments_all_point_at_live_sub_entries
         if row["Etymon_ID"]
         and re.fullmatch(re.escape(row["Etymon_ID"]) + r"-\d+[a-z]*", row["Form_ID"])
     ]
-    assert len(self_refs) == 2594
+    assert len(self_refs) == 2592
     assert all(row["Form_ID"] in live for row in self_refs)
 
 
@@ -835,6 +836,20 @@ def test_a_retired_id_can_lead_to_a_word_without_a_source_key(tmp_path):
     aliases = {"d1-9": "f_part"}
     apply_source_key_aliases(aliases, before, after, {"f_word", "f_seven"}, paths=[path])
     assert aliases == {"d1-9": "f_word", "f_part": "f_word", "f_other": "f_seven"}
+
+
+def test_an_entry_of_cdial_can_get_another_number(tmp_path):
+    path = tmp_path / "aliases.csv"
+    path.write_text("Retired_Form_ID,Target_ID,Reason\n5065-2,5565,its number in the book\n", encoding="utf-8")
+    words = [{"Form_ID": "f_word", "Source_Key": "", "Status": "active"}]
+    aliases = {}
+    apply_source_key_aliases(aliases, words, words, {"f_word", "5065", "5565"}, paths=[path])
+    assert aliases == {"5065-2": "5565"}
+    with pytest.raises(ValueError, match="would replace active ID"):
+        apply_source_key_aliases({}, words, words, {"f_word", "5065-2", "5565"}, paths=[path])
+    path.write_text("Retired_Form_ID,Target_ID,Reason\nf_wrod,5565,a slip\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown retired ID"):
+        apply_source_key_aliases({}, words, words, {"f_word", "5565"}, paths=[path])
 
 
 def test_a_respelled_word_can_also_change_its_language_and_meaning():

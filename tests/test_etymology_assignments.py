@@ -16,6 +16,11 @@ def test_the_source_word_of_a_loan_belongs_to_the_file_that_lists_it():
     assert file_of(legacy_id="cheung-ediv-bar", source="cheung2007") == "20261025-cheung-ediv.csv"
 
 
+def test_a_set_of_our_own_that_is_a_part_of_an_entry_of_turner_has_its_link_beside_his():
+    resolver = overlay.SidecarResolver([])
+    assert resolver.path_for("j479") == resolver.path_for("8785-2") == overlay.CDIAL_SIDECAR
+
+
 def test_only_a_file_that_changed_since_the_build_may_hold_links_that_the_tables_lack(tmp_path, monkeypatch):
     files = {name: tmp_path / f"{name}.csv" for name in ("old", "changed", "new", "removed")}
     for name in ("old", "changed", "removed"):

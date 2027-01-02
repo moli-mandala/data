@@ -67,7 +67,8 @@ by `make all`. The stages, for when you need to run one by hand:
    `Entry_Key` values reach this pass through generated `cldf/form-source-keys.csv`. After it,
    `form_source_keys.py` writes that table again and `cldf/form-id-aliases.csv` (position in this build →
    permanent ID) from the registry. GitHub refuses files over
-   100 MB, so neither is committed; `conftest.py` makes them for the tests.
+   100 MB, so neither is committed; `conftest.py` makes them for the tests. At its end the step calls
+   `dravidian_loans.py` and `editorial_changes.py`.
 5a. `reconstruction_spelling.py` — writes the reconstructions of each family (`Form` in `cldf/forms.csv` and the
    heads in `cldf/pdr-headword-audit.csv`) in one spelling; `Original` keeps the spelling of the book. The
    rules are Aryaman's decision of 2026-12-31 and stand in `FAMILIES` there, the standards in `README.md`.
@@ -188,6 +189,10 @@ guards with `is_html = header.lstrip().startswith("<")`, but don't rely on that;
   Read its `README.md` before you make one; `cognate_sets.py` checks the files. The number is permanent and public.
   An Indo-Aryan set gets an ancestor, Old or Middle Indo-Aryan, that the sound laws allow. Only where none fits,
   one of the words heads the set, tagged `not-reconstructed`.
+- Where Turner or the DEDR has one set in two entries, or prints a word under two, `data/editorial-changes.csv` leads one
+  address to the other, and `editorial_changes.py`, which `assign_form_ids.py` calls last, moves what hangs on it. Both
+  rows stay in `forms.csv`; the one that goes has a `Redirect` and no links. Aryaman decides which entries are one or are
+  split; the rules stand in `README.md` under "Where Jambu differs from Turner and the DEDR".
 - What Claude worked out itself (a set, an old form, an origin) names its exact version as the source, after any
   published work that it rests on: `CDIAL[13917];claude-opus-5-6`. Every version has its entry in `cldf/sources.bib`.
 - `unify_cldf.py` still synthesizes the legacy columns internally; `edges_build.py` is the

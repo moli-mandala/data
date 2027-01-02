@@ -155,6 +155,8 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
     printed, _notes = drop_replaced_comparisons([*extracted, *manual, *dbia], read_loan_sets(ROOT))
     forms = {row["ID"]: row for row in dict_rows(CLDF / "forms.csv")}
     references = {row["ID"] for row in dict_rows(CLDF / "references.csv")}
+    # A set of Jambu's own (j476) that is newer than the tables waits for the next build.
+    printed = [row for row in printed if not re.match(r"j\d", row["Entry_ID"]) or row["Entry_ID"] in forms]
 
     assert len(comparisons) > 604
     # Sheth's Sanskrit equivalents are compiled as comparisons too (data/other/comparisons/).
@@ -162,7 +164,7 @@ def test_compiled_comparison_sidecar_has_cross_family_entries_and_valid_referenc
     assert sum(not row["ID"].startswith("burushaski:") for row in comparisons) == (
         len(printed) + sheth
     )
-    assert (len(manual), len(dbia)) == (209, 7)
+    assert (len(manual), len(dbia)) == (211, 7)
     assert {row["ID"] for row in printed} <= {row["ID"] for row in comparisons}
     assert len({row["ID"] for row in comparisons}) == len(comparisons)
     for row in comparisons:

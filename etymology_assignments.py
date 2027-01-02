@@ -341,7 +341,8 @@ class SidecarResolver:
     def path_for(self, child_id: str) -> Path | None:
         """Sidecar for ``child_id``; ``None`` when the form cannot be attributed to a source."""
         if not child_id.startswith("f_"):
-            if re.match(r"\d", child_id):
+            # j479: a set of Jambu's own that is a part of one of Turner's
+            if re.match(r"j?\d", child_id):
                 return CDIAL_SIDECAR
             if re.match(r"d\d", child_id):
                 return DEDR_SIDECAR

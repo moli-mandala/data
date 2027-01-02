@@ -917,6 +917,9 @@ def main() -> None:
     import dravidian_loans
     loans = dravidian_loans.apply_to_build(forms, args.forms.parent / "edges.csv", aliases)
 
+    import editorial_changes
+    joined = editorial_changes.apply_to_build(forms, args.forms.parent, aliases)
+
     # Local source rows deliberately retain extraction and review prose for auditing. Apply the
     # public-note boundary only after identity reconciliation, so promoting citation locators or
     # hiding provenance cannot alter fingerprints, aliases, or durable form IDs.
@@ -961,7 +964,9 @@ def main() -> None:
         f"kept {len(addresses):,} old addresses; applied {changed:,} etymology assignments; "
         f"updated {len(grouped):,} Nuristani/CDIAL grouping records; "
         f"recorded {loans['loan set']:,} words of Dravidian loan sets and "
-        f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed"
+        f"{loans['direct link']:,} other Dravidian links to Indo-Aryan as borrowed; "
+        f"joined {joined['entry']:,} entries and {joined['word']:,} words with others, "
+        f"and gave {joined['meaning']:,} entries another meaning"
         + (f"; dropped {len(stale):,} assignments on retired dictionary sub-entries"
            if stale else "")
     )
