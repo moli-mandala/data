@@ -82,9 +82,9 @@ always had), two files in `data/other/form_aliases/`, and the 1,198 sets of
 
 ## Checks
 
-- Yoshioka's dictionary of Eastern Burushaski (2012) cites 1,444 of Berger's words in a clean
-  spelling. All of them agree with this reading, one after a correction (*raś* 'light').
-  That covers a tenth of the lines, and later checks found wrong forms among the others.
+- Yoshioka's dictionary of Eastern Burushaski (2012) cites 1,444 of Berger's words. The letters of
+  all of them agree with this reading, one after a correction (*raś* 'light'). Accents, length, nasal
+  vowels and dots were compared only later, see the last point.
 - The dictionary is in alphabetical order, with ġ after g, ś and ṣ after s, and ṭ after t. That shows
   the letter where both layers lost its mark, as they do with every ġ of a headword. The words that
   stood out of order were read again, and some 30 of them had a wrong g, ġ, t, ś or ċ.
@@ -115,6 +115,16 @@ always had), two files in `data/other/form_aliases/`, and the 1,198 sets of
   people have the capital letter of the book now (*Habíi j̣uú*).
 - The English meanings of the older lines were compared with the German ones by pairs of words. Two were wrong:
   *bismán -̇t-* is ‘to circumcise’ and *tráa-aśaáto* ‘very weak’.
+- All 14,615 forms were then compared once more with both layers at their place on the page, for letters that are
+  missing or too many, and the 620 that neither layer has letter for letter were read one by one. That corrected 16 older
+  forms and four of the added expressions: *ċhindíkuċ* ‘five days’, *baćpáanć* ‘childhood’, *aqhanaá ke*, *ċhináak man-́*,
+  *báaṣqar*, *dáċo* ‘daily ration’, *qháo-yuúỵum*, *ĩĩ-ĩĩ- ét-*, *duniáat*, *duináate*, *duniáat-qayamáte*, *gan-giánum*,
+  *iríganas*, *ṣamádal*, *ćimardóni*, *daġú-duġú ét-*; *turma-ċhindíkuċ* ‘fifteen days’, *bilíse kíli*, *míṭo wáśi-*,
+  *śurúu-śurúuċum*.
+- Yoshioka quotes the spelling of 567 of Berger's words where it differs from Yoshioka's own. Compared with every
+  mark, these quotations corrected twelve more: *aíina* ‘mirror’, *geéltin*, *gaítin*, *gaíltin*, *dusták*, *hípare*,
+  *maśúur*, *bulbũũlo*, *ćaqís -̇t-*, *ajíibu-ġaríip*, *thíãũ ét-* and *ċhir -̇t-*. Where both layers contradict a quotation,
+  the layers decide (*píis*, which Yoshioka quotes as *píiś*).
 
 ## What is still uncertain
 
