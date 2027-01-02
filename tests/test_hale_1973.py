@@ -137,26 +137,29 @@ def test_links_have_one_kind_and_lead_somewhere(rows):
         # Turner's Nepali dictionary or another book that shows an origin comes before the version of Claude that found it
         if row["Link_Source"]:
             assert row["Link_Source"].split(";")[-1] == CLAUDE, row
-            assert all(re.match(r"(?:turner1931|CDIAL|platts1884|hale1973nepal)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
-    assert kinds == {"Parameter_ID": 1018, "Derivation_Parent_Keys": 1565, "Borrowed_From_Key": 3882, "Variant_Of_Key": 44}
+            assert all(re.match(r"(?:turner1931|CDIAL|platts1884|sen1971bengali|hale1973nepal)\[", book) for book in row["Link_Source"].split(";")[:-1]), row
+    assert kinds == {"Parameter_ID": 1022, "Derivation_Parent_Keys": 1588, "Borrowed_From_Key": 3887, "Variant_Of_Key": 44}
 
 
 def test_loans_of_each_language(rows):
     borrowed = Counter(row["Language_ID"] for row in rows if "loanword" in row["Tags"].split())
     made_of = Counter(row["Language_ID"] for row in rows if row["Derivation_Parent_Keys"])
     assert {name: (borrowed[name], made_of[name]) for name in LOANS} == LOANS
-    assert borrowed["N"] == 353 and not any(row["Parameter_ID"] for row in rows if row["Language_ID"] != "N")
+    assert borrowed["N"] == 360 and not any(row["Parameter_ID"] for row in rows if row["Language_ID"] != "N")
 
 
-def test_loans_that_only_the_sidecar_links(importer, rows):
+def test_links_that_only_the_sidecar_has(importer, rows):
     sidecar = read(FORMS / f"etymologies/{STEM}.csv")
+    sets = column(ROOT / "data/cognate-sets/20270101-first.csv")
     address = {importer.mint_id(importer.fingerprint({}, row["Entry_Key"]), f"{STEM}-{line}", set()): row
                for line, row in enumerate(rows)}
-    assert len(sidecar) == len({link["Form_ID"] for link in sidecar}) == 42
+    assert len(sidecar) == len({link["Form_ID"] for link in sidecar}) == 47
     for link in sidecar:
         row = address[link["Form_ID"]]
-        assert "loanword" in row["Tags"].split() and not row["Borrowed_From_Key"] and not row["Link_Source"], row
-        assert link["Kind"] == "borrowed" and link["Etymon_ID"].startswith("f_") and link["Source"].endswith(CLAUDE), link
+        loan = "loanword" in row["Tags"].split()
+        assert not any(row[name] for name in ("Parameter_ID", "Borrowed_From_Key", "Derivation_Parent_Keys", "Link_Source")), row
+        assert link["Kind"] == ("borrowed" if loan else "reflex") and link["Source"].endswith(CLAUDE), link
+        assert link["Etymon_ID"].startswith("f_") if loan else link["Etymon_ID"] in sets, link
 
 
 def test_known_words(by_key):

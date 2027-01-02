@@ -11,7 +11,8 @@ words.csv     a line for each word of the lists: the page, the word as printed, 
               tags and remarks; whether it is the stem of another word, or was given already elsewhere
               in the book with the same meaning
 left_out.csv  words of the book that are not taken over, with the reason
-links.csv     the words' origins.  Kind: inherited (Target is an entry of CDIAL), borrowed (Target is
+links.csv     the words' origins.  Kind: inherited (Target is an entry of CDIAL or one of Jambu's own
+              cognate sets, such as j5), borrowed (Target is
               the source word, Lender the language, or the chain of languages) or made of (Target
               names the words that it is made of).  Word is the word of a dictionary that shows the
               origin, Source who says so: a dictionary's page, and the version of Claude that found
@@ -22,7 +23,7 @@ with an n is a word that only a footnote has, one with an s the stem of a Newari
 
 The Target of a link is such a key, the key of another source (turner1931:…, platts1884:…), id: with
 an entry of CDIAL or a record of data/other/params, or the address (f_…) of a word that CDIAL cites.
-Those last ones have no place in the source file, so they stand in the etymology sidecar.
+Those last ones and the sets have no place in the source file, so they stand in the etymology sidecar.
 """
 
 from __future__ import annotations
@@ -56,6 +57,7 @@ FIELDS = [
 ]
 SIDECAR = ["Form_ID", "Etymon_ID", "Kind", "Rank", "Status", "Source", "Notes", "Pos"]
 ELSEWHERE = ("id:", "f_", "turner1931:", "platts1884:")  # targets that are no words of this book
+ASIDE = re.compile(r"f_|j\d+$")  # targets whose links stand in the sidecar
 AUDIT = ["Entry_Key", "Page", "Printed", "Status", "Link"]
 # The book's name of each language: Jambu's language, and the village of the list (pp. 12-32).  The
 # book does not say whose Nepali it gives, nor which village of Dolpa the Kaike list comes from.
@@ -124,11 +126,11 @@ def build() -> tuple[list[list[str]], list[dict], list[dict]]:
         etymon = donor = made_of = source = ""
         if link:
             source = link["Source"]
-            if link["Target"].startswith("f_"):
+            if ASIDE.match(link["Target"]):
                 place = f"{STEM}-{len(rows)}"  # the address that a build gives to a new word in this line
                 sidecar.append({
                     "Form_ID": mint_id(fingerprint({}, address(item["Key"])), place, set()), "Etymon_ID": link["Target"],
-                    "Kind": "borrowed", "Rank": "1", "Status": "uncertain" if link["Uncertain"] else "accepted",
+                    "Kind": "reflex" if link["Kind"] == "inherited" else "borrowed", "Rank": "1", "Status": "uncertain" if link["Uncertain"] else "accepted",
                     "Source": source, "Notes": f"the same word as {link['Word']}" if link["Word"] else "", "Pos": ""})
                 source = ""
             elif link["Kind"] == "inherited":
@@ -193,16 +195,18 @@ def main() -> None:
     arguments = parser.parse_args()
     rows, audit, sidecar = build()
     check(rows, audit, sidecar)
+    aside = Counter(link["Kind"] for link in sidecar)
     summary = {
         "source": SOURCE, "stem": STEM,
         "inputs": {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in INPUTS},
         "headings": len(read("cells.csv")), "footnotes": len(read("notes.csv")),
         "words_by_status": dict(Counter(item["Status"].split(":")[0] for item in audit)),
         "installed_rows": len(rows), "rows_by_language": dict(Counter(row[0] for row in rows)),
-        "stem_rows": sum(bool(row[11]) for row in rows), "inherited_rows": sum(bool(row[1]) for row in rows),
+        "stem_rows": sum(bool(row[11]) for row in rows),
+        "inherited_rows": sum(bool(row[1]) for row in rows) + aside["reflex"], "in_own_sets": aside["reflex"],
         "made_of_others": sum(bool(row[13]) for row in rows),
         "loans": sum("loanword" in row[14].split() for row in rows),
-        "linked_loans": sum(bool(row[12]) for row in rows) + len(sidecar), "links_in_the_sidecar": len(sidecar),
+        "linked_loans": sum(bool(row[12]) for row in rows) + aside["borrowed"], "links_in_the_sidecar": len(sidecar),
         "uncertain_rows": sum("uncertain" in row[14].split() for row in rows), "sample_seed": SEED,
     }
     if arguments.install:
