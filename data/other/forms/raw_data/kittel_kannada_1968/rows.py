@@ -29,8 +29,9 @@ from references import REFERENCE
 LANGUAGE = "Kannada"
 COLUMNS = (
     "Language_ID Parameter_ID Form Gloss Native Phonemic Notes Source Cognateset Etymology Entry_Key Variant_Of_Key"
-    " Borrowed_From_Key Derivation_Parent_Keys Tags"
+    " Borrowed_From_Key Derivation_Parent_Keys Tags Link_Source"
 ).split()
+CLAUDE = "claude-opus-5-6"                                       # the version that made links.tsv, formed.tsv and anchors.tsv
 AUDIT_COLUMNS = "Entry Page Column Type Kind Native Outcome Rule Evidence".split()
 LONGEST_COMPOUND = 4                                             # words; what is longer is a sentence or a proverb
 LETTERS = {"p346:e2", "p346:e3", "p619:e28"}                     # the signs ೱ and ೲ, and "ಙ್. ಂ": no sound can be given
@@ -64,8 +65,10 @@ DOUBTED = {                                                      # rule of a lin
 PARTICIPLES = {"relative": ("relative participle", "relative participle"), "": ("past participle", "pp")}
 # Evidence of a link that leads to no Sanskrit word: Turner's reconstructions, and words of a language of today
 NOT_SANSKRIT = re.compile(
-    r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Turkish|Portuguese|English|Latin)\b"
+    r"\*|(?:(?:Old )?Marathi|Hindi|Hindustani|Panjabi|Prakrit|Persian|Arabic|Syriac|Turkish|Portuguese|English|Latin|Tamil)\b"
 )
+
+OWN_SET = re.compile(r"(?:id:)?j\d+")                             # a set of Jambu's own (data/cognate-sets)
 
 # How the second member of a compound can differ from the word alone: ಗಲ್ಲು stands for ಕಲ್ಲು, ಯೆಣ್ಣೆ for ಎಣ್ಣೆ.
 SANDHI = {"ಗ": "ಕ", "ಜ": "ಚಸ", "ಡ": "ಟ", "ದ": "ತ", "ಬ": "ಪ", "ವ": "ಪಬಮ"}
@@ -76,6 +79,17 @@ _EVENT = re.compile(                                             # "surprise to 
     r"(?<!near )(?<!close )(?<!equal )(?<!similar )(?<!respect )(?<!regard )to\s+"
     r"(?!(?:th\w+|an?|one|any|it|its|wh\w+|h\w\w?)\b)[a-z]"
 )  # fmt: skip
+
+
+def cited(target: str) -> str:
+    """An entry of Turner (CDIAL), of the Dravidian dictionary (DEDR), of its appendix or of Emeneau and Burrow's list of loans
+    (DBIA), as the tables cite it. Empty for the word of another dictionary."""
+    named = re.fullmatch(r"(da|dbia|d|)(\d+)([A-Za-z]?(?:\([a-z]\))?(?:-\d+)?)", target)
+    if not named:
+        return ""
+    work, number, rest = named.groups()
+    form = {"": "CDIAL[{}]", "d": "dedr[entry {}]", "da": "dedr[appendix entry {}]", "dbia": "dbia[no. {}]"}[work]
+    return form.format(number if work == "dbia" else number + rest)          # a letter after a number of DBIA is Jambu's
 
 
 def before_sandhi(member: str) -> list[str]:
@@ -105,9 +119,14 @@ def bare_label(label: str) -> str:
 
 
 class Rows:
-    def __init__(self, words: Dictionary, members: list[dict], formation: Formation):
+    def __init__(self, words: Dictionary, members: list[dict], formation: Formation, places: list[dict]):
         self.words = words
         self.formation = formation
+        self.places = {row["Target"]: row["Source"] for row in places}   # {word of another dictionary: its page there}
+        targets = {row["Target"] for row in words.links.values() if row["Target"]}
+        elsewhere = {target for target in targets if not cited(target) and not OWN_SET.fullmatch(target)}
+        if elsewhere != set(self.places):
+            raise SystemExit(f"cited.tsv lacks words of links.tsv, or has others: {sorted(elsewhere ^ set(self.places))}")
         self.usual = {(row["Compound"], row["Member"], row["Class"]): row["Entry"] for row in members}
         self.rows: list[dict] = []
         self.audit: list[list[str]] = []
@@ -168,12 +187,12 @@ class Rows:
 
     # ------------------------------------------------------------------ rows
 
-    def _add(self, word: Word, key: str, form: str, native: str, gloss: str, tags: list[str], *, link=None, notes=(), etymology=()):
+    def _add(self, word: Word, key: str, form: str, native: str, gloss: str, tags: list[str], *, link=None, notes=(), etymology=(), made_by=""):
         row = dict.fromkeys(COLUMNS, "")
         row |= {
             "Language_ID": LANGUAGE, "Form": form, "Gloss": gloss, "Native": native, "Source": word.source,
             "Entry_Key": f"{SOURCE}:{key}", "Notes": "; ".join(notes), "Etymology": "; ".join(filter(None, etymology)),
-            "Tags": " ".join(dict.fromkeys(" ".join(tags).split())),
+            "Tags": " ".join(dict.fromkeys(" ".join(tags).split())), "Link_Source": made_by,
         }  # fmt: skip
         if link:
             kind, targets = link
@@ -199,7 +218,10 @@ class Rows:
             return
         gloss = definition(self.words.meaning_of_family(word))
         notes, tags = self._notes(word), self._tags(word)
-        self._add(word, word.key, word.form, word.native, gloss, tags, link=word.link, notes=notes, etymology=self._etymology(word))
+        self._add(
+            word, word.key, word.form, word.native, gloss, tags,
+            link=word.link, notes=notes, etymology=self._etymology(word), made_by=self._made_by(word),
+        )  # fmt: skip
         refused = self.words.links.get(word.key, {"Rule": "", "Evidence": ""})
         rule, evidence = word.reasons[-1] if word.link else (refused["Rule"], refused["Evidence"])
         outcome = f"{word.link[0]} {'|'.join(word.link[1])}" if word.link else "no link"
@@ -210,6 +232,16 @@ class Rows:
                 self._report(word, "compound", native, "no row", "corrected by hand", why, key)
         for compound in self.words.compounds[word.key]:
             self._compound(compound)
+
+    def _made_by(self, word: Word) -> str:
+        """Who made a link that the book does not state: the entry or word of another work that it leads to, and Claude. Claude
+        alone for a set of Jambu's own, and nothing for what the book says itself ("=", "Tbh. of", "fr.", the parts of a word)."""
+        if not word.link:
+            return ""
+        kind, targets = word.link
+        if kind in ("dedr", "borrowed") and not OWN_SET.fullmatch(targets[0]):
+            return f"{cited(targets[0]) or self.places[targets[0]]};{CLAUDE}"
+        return CLAUDE if kind in ("dedr", "borrowed") or word.reasons[-1][0] in ("formed from", "by hand") else ""
 
     def _tags(self, word: Word) -> list[str]:
         out = []
@@ -240,7 +272,7 @@ class Rows:
         """Whether the word, or the one that it is a spelling of, is linked to a set of the Dravidian dictionary. Kittel prints
         a few hundred of these as loans; what he says about them stays in Etymology."""
         link = self.words.by_id[self.words.root(word)].link
-        return bool(link and link[0] == "dedr" and re.match(r"d\d", link[1][0]))
+        return bool(link and link[0] == "dedr" and re.match(r"[dj]\d", link[1][0]))
 
     @staticmethod
     def _names_sanskrit(word: Word) -> bool:

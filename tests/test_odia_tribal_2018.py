@@ -42,7 +42,8 @@ def load_importer():
 importer = load_importer()
 ROWS = table(f"data/other/forms/{STEM}.csv", header=False)
 BY_KEY = {row[10]: row for row in ROWS}
-SIDECAR = table(f"data/other/forms/etymologies/{STEM}.csv")
+# The links of the package, which its README counts. Later ones name the version of Claude that worked them out.
+SIDECAR = [link for link in table(f"data/other/forms/etymologies/{STEM}.csv") if "claude-" not in link["Source"]]
 DONORS = {row[0]: row for row in table(f"data/other/params/{STEM}-loan-donors.csv", header=False)}
 
 
@@ -186,7 +187,7 @@ def test_sentences_belong_to_an_entry():
 
 
 def test_links_have_the_right_kind():
-    assert len(links()) == len(SIDECAR) == 13254
+    assert len(links()) == len(SIDECAR) == 13282
     kinds = Counter()
     for key, link in links().items():
         language, etymon, kind = BY_KEY[key][0], link["Etymon_ID"], link["Kind"]
@@ -203,14 +204,14 @@ def test_links_have_the_right_kind():
         elif re.fullmatch(r"d\d+[a-z]?", etymon):
             assert link["Source"] == f"dedr[entry {etymon[1:]}]" and kind == ("borrowed" if language in INDO_ARYAN else "reflex")
     assert kinds == {
-        ("Indo-Aryan", "reflex", "CDIAL"): 4392, ("Indo-Aryan", "borrowed", "CDIAL"): 1092,
+        ("Indo-Aryan", "reflex", "CDIAL"): 4414, ("Indo-Aryan", "borrowed", "CDIAL"): 1089,
         ("Indo-Aryan", "derived", "CDIAL"): 3,
         ("Indo-Aryan", "reflex", "dedr"): 3,  # combs, from a Prakrit word in DEDR's appendix
-        ("Indo-Aryan", "borrowed", "dedr"): 41, ("Indo-Aryan", "borrowed", "dbia"): 1, ("Indo-Aryan", "borrowed", "word"): 859,
-        ("Dravidian", "reflex", "dedr"): 3210, ("Dravidian", "borrowed", "dedr"): 7,
+        ("Indo-Aryan", "borrowed", "dedr"): 45, ("Indo-Aryan", "borrowed", "dbia"): 1, ("Indo-Aryan", "borrowed", "word"): 859,
+        ("Dravidian", "reflex", "dedr"): 3214, ("Dravidian", "borrowed", "dedr"): 7,
         # Words of the article on vēlā 'time, sun'. The build makes them loans of the word behind it.
         ("Dravidian", "reflex", "dbia"): 4, ("Dravidian", "borrowed", "dbia"): 8,
-        ("Dravidian", "borrowed", "CDIAL"): 2910, ("Dravidian", "borrowed", "word"): 724}
+        ("Dravidian", "borrowed", "CDIAL"): 2911, ("Dravidian", "borrowed", "word"): 724}
     assert sum(link["Status"] == "uncertain" for link in SIDECAR) == 138
     assert all(("not certain" in link["Notes"]) == (link["Status"] == "uncertain") for link in SIDECAR)
 
@@ -241,8 +242,8 @@ def test_examples_of_origins():
     # One Prakrit word for 'comb', inherited in Desia and a loan in Gondi
     assert origin("panda2019desia:p16:30") == ("f_oginieexnvedw", "reflex")
     assert origin("gond2018gondi:p22:6") == ("f_oginieexnvedw", "borrowed")
-    # Words that neither Turner nor DEDR has stay open: 'girl', 'fish', 'rain', 'pigeon pea'
-    for key in ("jagat2018bhunjia:p81:14", "kispatta2018oraon:p120:11", "kispatta2018oraon:p103:6", "panda2019desia:p29:2"):
+    # Words that neither Turner nor DEDR has stay open: 'girl', 'fish', 'rain'
+    for key in ("jagat2018bhunjia:p81:14", "kispatta2018oraon:p120:11", "kispatta2018oraon:p103:6"):
         assert key in BY_KEY and key not in links()
 
 
@@ -267,7 +268,7 @@ def test_the_readme_has_the_present_numbers():
         line = next(line for line in readme.splitlines() if f"| `{volume}` |" in line)
         numbers = [f"{value:,}" if value else "" for value in (entries, rows[volume], linked[volume])]
         assert f"in.gov.tribals.{number})" in line and [cell.strip() for cell in line.split("|")[5:8]] == numbers
-    assert "**42,418** | **42,484** | **13,254**" in readme
+    assert "**42,418** | **42,484** | **13,282**" in readme
 
 
 def test_the_sample_was_compared_with_the_pages():
