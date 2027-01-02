@@ -35,7 +35,7 @@ No usable copy of these was found online (checked December 2026).
 2. Deeney, John J. 1978. *Ho–English Dictionary*. Chaibasa: Xavier Ho Publications.
    **Needed:** all, or at least D–Z. Only A–C has been typed in.
 3. Bodding, Paul Olaf. 1929–1936. *A Santal Dictionary*. 5 vols. Oslo: Det Norske Videnskaps-Akademi / Jacob Dybwad.
-   **Needed:** volumes 1–4. [Volume 5](https://archive.org/details/in.ernet.dli.2015.31960) is online.
+   **Needed:** volumes 1–4 (A–P). [Volume 5](https://archive.org/details/in.ernet.dli.2015.31960) (R–Y) is in Jambu.
 4. Hoffmann, Johann, and Arthur Van Emelen. 1930–1950 and later. *Encyclopaedia Mundarica*. Patna: Superintendent,
    Government Printing, Bihar. **Needed:** volumes 9 and 11, and any after 13. The others are online:
    [1](https://archive.org/details/dli.ernet.14919), [2](https://archive.org/details/in.ernet.dli.2015.14920), [3](https://archive.org/details/in.ernet.dli.2015.14921),

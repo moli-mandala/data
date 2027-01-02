@@ -101,6 +101,8 @@ ASPIRATE_H = {
     "munda-living", "santali-living",
     # Campbell's preface: kh gh ch jh ṭh ḍh th dh ph bh are single aspirated letters.
     "campbell-santali",
+    # So they are in Bodding's Santal dictionary, where "ch" is the aspirate of c.
+    "bodding-santali",
     # sil-noira and sil-northern-dhule-bhils also write aspirates as Ch (and breathy stops as
     # Cɦ). They carry hand-added rules for exactly the sequences their lists attest, because
     # their frozen source packages require every profile rule to occur in the staged forms.
@@ -224,6 +226,7 @@ SCHWA = {
     "kobayashi-kherwarian",  # narrow IPA of 12 Ho, Mundari and Santali speakers
     "minegishi-santali",  # Singhbhum Santali ə is a phoneme
     "campbell-santali",  # his ạ, a separate vowel beside a: ạḍi 'much', aḍi
+    "bodding-santali",  # Bodding's ạ, the same vowel as Campbell's: rạṅgiạ 'red'
     "mla-sora", "mla-remo",  # archive A = mid central vowel, contrasting with a
     "ramamurti-sora",  # Ramamurti 1938 writes ə beside a in Sora: əl-, al-
     "mahapatra-gta",  # Gtaʔ ə contrasts with a in Mahapatra's list

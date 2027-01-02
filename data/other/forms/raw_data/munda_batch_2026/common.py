@@ -210,11 +210,12 @@ def link(rows: list[list[str]]) -> int:
     return linked
 
 
-def check_rows(rows: list[list[str]], audit: list[dict]) -> None:
+def check_rows(rows: list[list[str]], audit: list[dict], elsewhere=frozenset()) -> None:
+    """``elsewhere``: keys of another source whose words these rows may name."""
     keys = [item[10] for item in rows]
     if len(keys) != len(set(keys)):
         raise ValueError(f"repeated Entry_Key: {[k for k, n in Counter(keys).items() if n > 1][:5]}")
-    known = set(keys)
+    known = set(keys) | elsewhere
     for item in rows:
         if len(item) != WIDTH:
             raise ValueError(f"expected {WIDTH} columns: {item}")
@@ -262,11 +263,11 @@ def read_rows(path: Path) -> list[list[str]]:
 
 
 def finish(stem: str, here: Path, name: str, rows: list[list[str]], audit: list[dict], *,
-           seed: int, inputs: dict, install: bool) -> dict:
+           seed: int, inputs: dict, install: bool, elsewhere=frozenset()) -> dict:
     """Validate, then write ``<stem>.csv`` plus ``<name>-{audit.jsonl,manifest.json,sample.json}``."""
     repeats = fold(rows, audit)
     linked = link(rows)
-    check_rows(rows, audit)
+    check_rows(rows, audit, elsewhere)
     summary = {
         "stem": stem,
         "inputs": inputs,

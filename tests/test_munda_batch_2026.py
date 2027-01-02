@@ -52,11 +52,15 @@ PACKAGES = {
     "burrows_ho_1915": {"20261231-burrows-ho": (1860, 1904)},
     "ramamurti_sora_1938": {"20270101-ramamurti-sora": (10686, 12809)},  # test_ramamurti_sora_1938.py has more
     "tickell_ho_1840": {"20270101-tickell-ho": (1140, 1119)},  # test_tickell_ho_1840.py has more
+    "bodding_santal_5_1936": {"20270102-bodding-santal-5": (8036, 8359)},  # test_bodding_santal_5_1936.py has more
 }
 STEMS = [stem for stems in PACKAGES.values() for stem in stems]
+# A source whose rows also name words of another one: Jambu has only the last of Bodding's five volumes, so the parts
+# of a phrase that stand in the other four are Campbell's words.
+NEIGHBOUR = {"20270102-bodding-santal-5": "20261231-campbell-santali"}
 
-# Loans in the 19 lists other than the books of Campbell, Bhaduri, Burrows, Ramamurti and Tickell: (words with an
-# entry in Turner, words without one).
+# Loans in the 19 lists other than the books of Campbell, Bhaduri, Burrows, Ramamurti, Tickell and Bodding: (words
+# with an entry in Turner, words without one).
 LOANS = {
     "20261231-donegan-stampe-sora": (186, 32),
     "20261231-donegan-stampe-gutob": (341, 17),
@@ -165,6 +169,7 @@ def test_rows_use_registered_languages_dialects_tags_and_references(stem):
     allowed = tags.GRAMMATICAL_TAGS | tags.GENDER_TAGS | {"loanword", "uncertain"}
     installed = rows(stem)
     keys = {row[10] for row in installed}
+    neighbours = {row[10] for row in rows(NEIGHBOUR[stem])} if stem in NEIGHBOUR else set()
     assert len(keys) == len(installed)
     assert {len(row) for row in installed} == {15}
     assert {row[7].split("[")[0] for row in installed} == declared
@@ -172,7 +177,8 @@ def test_rows_use_registered_languages_dialects_tags_and_references(stem):
     for row in installed:
         assert row[0] in languages
         assert all(re.fullmatch(r"[\w-]+\[[^\[\]]+\]", citation) for citation in row[7].split(";")), row[7]
-        assert {parent for parent in [row[11], *row[13].split("|")] if parent} <= keys
+        assert not row[11] or row[11] in keys
+        assert {parent for parent in row[13].split("|") if parent} <= keys | neighbours
         for tag in row[14].split():
             assert dialects[tag] == row[0] if tag.startswith("dialect:") else tag in allowed, tag
 
@@ -209,7 +215,7 @@ def test_a_repeated_word_cites_both_places():
 
 def test_links_rest_on_what_the_sources_say():
     links = table(BATCH / "links.tsv", delimiter="\t")
-    assert Counter(item["Route"] for item in links) == {"rau": 354, "munda1968": 89, "pinnow": 37}
+    assert Counter(item["Route"] for item in links) == {"rau": 356, "munda1968": 89, "pinnow": 37}
     installed = {row[10]: row for stem in STEMS for row in rows(stem)}
     linked = {item["Entry_Key"]: item["Parameter_ID"] for item in links}
     assert len(linked) == len(links)
@@ -218,7 +224,7 @@ def test_links_rest_on_what_the_sources_say():
         key for key, row in installed.items() if key in linked or row[11] in linked}
 
     # Rau's table: one line for each etymon, in the order of data/munda/params.csv.
-    sigla = {"kh": "PKED", "gu": "DSGU", "ko": "DSKO", "ju": "DSJU", "re": "DSRE", "sa": ("CSED", "CDSE"),
+    sigla = {"kh": "PKED", "gu": "DSGU", "ko": "DSKO", "ju": "DSJU", "re": "DSRE", "sa": ("CSED", "CDSE", "BSDV5"),
              "mu": "BMED", "so": "RSED"}
     rau = {f"m{int(item['ID'][2:])}": item for item in table("data/munda/rau_2019.csv")}
     pinnow = {(item["Pinnow_Set"].replace(" ", ""), item["Parameter_ID"])
@@ -243,7 +249,7 @@ def test_links_rest_on_what_the_sources_say():
 
 def test_a_linked_word_replaces_the_excerpt_that_jambu_had():
     excerpts = {(row[0], row[1]) for row in plain_rows("data/munda/forms.csv")
-                if row[7].split("[")[0] in {"PKED", "DSGU", "DSKO", "DSJU", "DSRE", "CSED", "CDSE", "BMED"}
+                if row[7].split("[")[0] in {"PKED", "DSGU", "DSKO", "DSJU", "DSRE", "CSED", "CDSE", "BMED", "BSDV5"}
                 or row[0] == "so" and row[7].startswith("RSED[")}
     linked = {(row[0], row[1]) for stem in STEMS for row in rows(stem) if row[1] and row[0] != "Turi"}
     assert not excerpts & linked
@@ -261,13 +267,13 @@ def test_a_replaced_excerpt_sends_its_old_address_to_the_full_entry():
     path = ROOT / "data/other/form_aliases/20261231-munda.csv"
     with path.open(encoding="utf-8", newline="") as handle:
         redirects = list(csv.DictReader(handle))
-    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 320
+    assert len({row["Retired_Form_ID"] for row in redirects}) == len(redirects) == 322
     previous = [{"Form_ID": row["Retired_Form_ID"], "Source_Key": ""} for row in redirects]
     # ``entry`` finds every target among the installed rows.
     current = [{"Form_ID": f"new {key}", "Source_Key": entry(key)[10], "Status": "active"}
                for key in {row["Target_Source_Key"] for row in redirects}]
     aliases = {"m1-6": "f_nl2t3fdcwfkls"}
-    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 320
+    assert apply_source_key_aliases(aliases, previous, current, set(), [path]) == 322
     assert aliases["f_nl2t3fdcwfkls"] == aliases["m1-6"] == "new peterson2009-kharia:p041.05"
     # The broken pieces of "jhelo(g, b, m)" all lead to the one entry.
     assert Counter(aliases.values())["new peterson2009-kharia:p092.16"] == 3
