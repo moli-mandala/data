@@ -209,6 +209,11 @@ tables compared row by row.
   DEDR's appendix, and 204 under the newer address of their word. So do all 23,473 names in `Link_Source`. No word, link or address
   of another source changes. One word of another source gets another concept: Braj `nibahatu` 'to practise; bear (the hardship of
   yoga)' goes from CARRY to ENDURE.
+- **The fourth round** went through all ten steps that make the tables, on main at `75aef947`, once with and once without it.
+  357 rows change and two are gone, all of them this source's. `edges.csv` has 248 links that are new and lacks 60 old ones. Of the
+  124,920 links in the source file 124,408 arrive as they stand, 304 as loans through their set of DBIA or of DEDR's appendix, and
+  208 under the newer address of their word. So do all 23,721 names in `Link_Source`. No word, link, address or concept of another
+  source changes.
 
 The first version passed the whole test suite: 4,773 tests on the committed tables and 4,780 on the rebuilt ones with main at
 `8731951d`, and 5,135 on the committed tables with main at `0b157cf3`. Some 30 to 40 tests are skipped, because they need a book
@@ -218,7 +223,10 @@ checklist, because its documents had changed after the build; the copy is made. 
 `profile_policy.py check` reports no violation. With the links of 2027-01-02, the tests of this source and those on links, sets,
 checklists and tables pass on the committed tables. On the tables of the trial build two of these fail, neither through this source:
 the note of a Prakrit word in Jambu's own sets names an older spelling, which data PR 140 corrects, and the trial did not run
-`make_refs.py`.
+`make_refs.py`. The fourth round was tested with the whole suite on rebuilt tables, with main at `75aef947`: 7,453 tests
+pass, 30 are skipped and five fail. The same five fail on tables that were rebuilt from main without this round. They are
+about 88 checklists that a build makes stale, the counts of Burushaski and of Kalasha links, one cell of the alternates with
+a slash, and the size of `cldf/edges.csv`, which data PR 154 stores in pieces.
 
 ## Not done here
 
