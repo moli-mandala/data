@@ -38,6 +38,7 @@ The words of the other varieties are in `words.tsv` (pp. 10–26).
 - Firaki loses the breath of aspirates (mačī ‘fish’, hat ‘hand’, goṛo ‘horse’), and h between vowels (ɗī̃ ‘day’, mī̃ ‘rain’, ɓā̃ ‘arm’). Jaghdali keeps the aspirates and weakens h (ɗīã, mīã, ɓā̃ã).
 - ñ > n: manaṇ ‘to agree’, anā̃ ‘still’, vanā̃ ‘I go’.
 - The short vowel at the end of a word is silent in all varieties but standard Sindhi and Lari (p. 20).
+- Speakers of Brahui, Balochi and Pashto have nṛ for ṇ (p. 66); Firaki has it too: manṛ for maṇ, and manj or mun for mañ (p. 109).
 - v for y between vowels: kʰāvā̃ ‘I eat’, milāvā̃ ‘I join’ (pp. 35, 45–48).
 - In loanwords f > pʰ, q and k > x, q > ɣ, and b or f > o before a consonant: naoz ‘pulse’, laoz ‘word’ (pp. 50–53, 58). čʰ > š: šanšar ‘Saturday’, mašī ‘fish’, šokro ‘boy’ (p. 54).
 - ž is heard in Firaki and around Karachi and Las Bela (p. 18), the voiceless l of Brahui in Khetrani and in Thar and Kachchh (p. 19).
@@ -47,8 +48,10 @@ The words of the other varieties are in `words.tsv` (pp. 10–26).
 ## Nouns
 
 - Plural of feminine nouns in -ā̃: kitābā̃ ‘books’ (standard kitābū̃); of those in -i: -ū̃ (bʰitū̃ ‘walls’).
-- Ablative in -aū̃: šahraū̃ ‘from the town’ (standard šahrā̃).
+- Ablative in -aū̃: šahraū̃ ‘from the town’ (standard šahrā̃); in Firaki the ending is -ū̃ (p. 104).
 - Firaki has ṇ in the oblique pronouns: uṇ, huṇ ‘him’, hiṇ ‘this one’, uṇan, hiṇan ‘them’ (p. 52).
+- The Jatki of the Sibi plain, a smaller dialect of Jaghdali with much Siraiki, has a dative in -k: māk ‘to me’, tok ‘to you’, sā̃k ‘to us’, tā̃k ‘to you (pl.)’, hūk, ū̃k ‘to them’ (p. 27).
+- Demonstratives with a long vowel: Jaghdali ūhe, Firaki ūe ‘those very’; Jaghdali īhe, Firaki īe ‘these very’ (pp. 101, 111).
 - Hasniki has pronouns and a dative of its own: mẽkʰ ‘to me’, sā̃kʰ ‘to us’, tā̃kʰ ‘to you’, ū̃kʰ ‘to him’; genitive tā (p. 32).
 
 ## Verbs (pp. 48–50, 59–62, 117–126)
@@ -56,7 +59,7 @@ The words of the other varieties are in `words.tsv` (pp. 10–26).
 | | Standard Sindhi | Jaghdali | Firaki |
 |---|---|---|---|
 | present participle | halandō, kandō | haladō, kandō | halanō, kanō |
-| ‘I shall go’ (m.) | halandus | haladam | haladm (vowel not printed) |
+| ‘I shall go’ (m.) | halandus | haladam | haladam |
 | ‘I shall go’ (f.) | halandias | haladm (vowel not printed) | haladm (vowel not printed) |
 | ‘you (sg.) will go’ | halandẽ | haladẽ | halanẽ |
 | ‘we shall go’ | halandāsī̃ | haladāsī | halanāsī |
@@ -65,3 +68,8 @@ The words of the other varieties are in `words.tsv` (pp. 10–26).
 | past participle | paṛʰyal, likʰyo | paṛʰal, likʰo | paṛal, likʰo |
 
 The first person singular of the past and future ends in -m, where standard Sindhi has -s. The present has -ā̃ for ‘I’ and -ū̃ for ‘we’ where the standard has -iyā̃ and -iyū̃ (pp. 45–48). ‘I make’ as a habit takes the participle: Jaghdali ṭʰāhdo hā̃, Firaki ṭʰāhno ā̃ (p. 61).
+
+- Neither dialect has tʰo in the present. They say ‘he writes’ and ‘he is writing’ with the participle and payo: Jaghdali likʰado payo ā, Firaki likʰano pao ā (pp. 152–153).
+- ‘Are’ is hin in Jaghdali and in in Firaki (p. 155). ‘Is not’ is kone, feminine kāne, and ‘are not’ konan, kenan: the standard forms without their h (p. 133).
+- Where the object has kʰe, ‘have’ after a past participle shows the person: tʰam ‘I have’, tʰasī ‘we have’ (p. 155). Standard Sindhi has āhe for all.
+- A past can have the ending of its subject also where the subject is named: pītaĩ ‘he drank’ (p. 160).
