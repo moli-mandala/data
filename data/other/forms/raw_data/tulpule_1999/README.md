@@ -72,7 +72,7 @@ to the right rows.
 - Idioms hang on the headword of their article and have the tag `multiword-expression`.
 - `Etymology` is the printed bracket, with DSAL's slips put right.
 - `Tags`: word class, gender, case and person as the book prints them; `onomatopoeia` and `reduplicated` where the
-  bracket says so; `uncertain` where the origin is doubtful (566 rows, in the sidecars as `Status`).
+  bracket says so; `uncertain` where the origin is doubtful (607 rows, in the sidecars as `Status`).
 - The settings of the citation key stand in the YAML of the older file.
 
 ## Links
@@ -82,36 +82,44 @@ So each word had to be found in Turner's entries. `links.csv` holds the result f
 
 | `Kind` | in Jambu | articles | named by the book |
 |---|---|---:|---:|
-| `reflex` | inherited from an entry (`Parameter_ID`) | 6,165 | 2,296 |
-| `loan` | borrowed from it (`Borrowed_From_Key`), with `loan:Sanskrit` | 2,659 | 2,009 |
-| `formed` | formed from an entry with a prefix or an ending (`Derivation_Parent_Keys`) | 3,961 | 1,072 |
-| `parts` | a compound of two or more entries | 3,357 | 2,128 |
-| `own` | formed from other headwords of this book | 652 | 63 |
+| `reflex` | inherited from an entry (`Parameter_ID`) | 6,169 | 2,296 |
+| `loan` | borrowed from an entry or from a word of another dictionary (`Borrowed_From_Key`), with its language, such as `loan:Sanskrit` | 3,955 | 3,304 |
+| `formed` | formed from one of them with a prefix or an ending (`Derivation_Parent_Keys`) | 3,226 | 1,137 |
+| `parts` | a compound of two or more of them | 3,137 | 1,981 |
+| `own` | formed from other headwords of this book | 663 | 64 |
 | `variant` | another spelling or an abbreviation of a headword of this book | 909 | 826 |
 | `word`, `words` | borrowed from a Kannada, Persian, Arabic, Telugu or other word that Jambu has (in the sidecars) | 286 | |
 | `set` | in one of Jambu's own cognate sets (`data/cognate-sets/`), since no entry has the word (in the sidecars) | 20 | 6 |
-| `none` | read and left without a link: the book's origin cannot be right, or no entry has it | 190 | |
-| empty | no origin is known | 1,680 | |
+| `none` | read and left without a link: the book's origin cannot be right, or no entry has it | 154 | |
+| empty | no origin is known | 1,360 | |
 | `misreading` | no word | 28 | |
 
 - **Who made a link** stands in `Basis`: `book`, `spelling` (its list "cf.") and `see` ("See X") are the book's own
   statement. `Turner` (he lists the Marathi word there), `read` and `like` (as another word of the book) are the work
   of Claude Opus 5.6. In the source files `Link_Source` says the same: `tulpule1999[p. 502, entry 13]`, or
-  `CDIAL[9450];claude-opus-5-6`.
+  `CDIAL[9450];claude-opus-5-6`, or `steingass1892[p. 291];claude-opus-5-6`.
 - **Turner goes first.** Where he lists the Marathi or Old Marathi word in another entry than the one that the book
   names, his entry counts: *jūjha* 'battle' comes from *yudhyatē* 'fights' and not from *yuddha*, *cāsa* 'furrow' from
   *\*carṣa* and not from *sītā*. The same goes for the numbered sections of an entry.
+- **Words that Turner lacks.** He has a Sanskrit word only where a later language has kept it. Where he has no entry
+  for the very word that the book names, the link leads to that word in another dictionary: 1,744 articles to
+  Macdonell's Sanskrit dictionary, such as *yūpa* 'sacrificial post', *upādāna* 'material cause' (Turner has only the
+  verb, *dádāti* 'gives') and *gurukuḷa* 'the disciples of a guru' (*gurukula* 'teacher's house', not its two parts);
+  16 Persian and Arabic loans to Steingass's, and 12 Kannada ones to Kittel's. `links.csv` names these words by their
+  `Entry_Key`, and in Jambu they lead on to their own parts and to Turner. An inherited word whose Sanskrit form only
+  Macdonell has, such as *maeṅka* 'the moon' (*mṛgāṅka*), is `formed` from it, because only an entry can have
+  inherited words.
 - **Loans.** A word is a loan from Sanskrit if it has sounds that Marathi would have changed (a single *k*, *t* or *p*
   between vowels, *kṣ*, *ṛ*, *ś* before *a*). Some 90 words like *deva* 'god', whose sounds are the same either way,
-  have no mark. A learned word with a Sanskrit ending of its own (-*ka*, -*tā*, -*in*) is `formed` and a loan; one
-  with a Marathi ending (*vīrāvẽ* 'bravery') is `formed` and no loan.
+  have no mark. A learned word with a Sanskrit ending of its own (-*ka*, -*tā*, -*in*) that no dictionary has is
+  `formed` and a loan; one with a Marathi ending (*vīrāvẽ* 'bravery') is `formed` and no loan.
 - **Doubtful origins.** Where the origin that the book gives fits neither the sounds nor the meaning, or is in no
-  entry, the word was read once more with the words around it and with Turner's text. 118 of 308 such words have a
+  entry, the word was read once more with the words around it and with Turner's text. 154 of 308 such words have a
   link now, for example *kaṭaka* 'army' and *bhāṅgāra* 'gold', whose Sanskrit words Turner lacks and Jambu has from
   the loans of Dravidian languages.
-- **Words without an entry.** Turner leaves out most learned words. 304 words without a link are learned Sanskrit
-  ones, such as *yūpa* 'sacrificial post' and *samādhi*, and 64 come from Kannada, Arabic, Persian, Telugu, Tamil or
-  Gujarati words that Jambu lacks. They have the loan mark only.
+- **Loans without a link.** 26 learned words are in none of these dictionaries, such as *vaikharī* 'human speech' and
+  *hṛṣīka* 'an organ of sense', and 28 loans come from Kannada, Telugu, Tamil, Arabic or Gujarati words that Jambu
+  lacks. They have the loan mark only.
 
 ## Repairs of DSAL's text
 

@@ -22,15 +22,16 @@ text and have no row. The audit has every article with its headword, label, orig
 
 | rows | |
 |---|---:|
-| inherited, under a CDIAL entry | 6,165 |
-| borrowed from a CDIAL headword | 2,659 |
-| formed from one entry or another word of the book (with the idioms) | 4,606 |
-| compounds | 3,574 |
+| inherited, under a CDIAL entry | 6,169 |
+| borrowed from a CDIAL headword | 2,635 |
+| borrowed from a word of Macdonell's, Steingass's or Kittel's dictionary | 1,320 |
+| formed from one entry or another word (with the idioms) | 3,880 |
+| compounds | 3,356 |
 | other spellings of another row | 1,786 |
 | linked in the sidecar to a word of another language | 286 |
 | linked in the sidecar to one of Jambu's own cognate sets | 20 |
-| marked as loanwords, without a link | 368 |
-| without a link or a loan mark | 1,502 |
+| marked as loanwords, without a link | 54 |
+| without a link or a loan mark | 1,460 |
 
 ## Decisions to review
 
@@ -39,11 +40,13 @@ text and have no row. The audit has every article with its headword, label, orig
   another entry than before, and 723 are formed from a word and no longer reflexes of it.
 - **Turner's placing decides** where he has the same Marathi word with the same meaning, also against the book.
 - **The book's word is often a homonym or a synonym.** Its bracket says "Sk. yaṣṭi" for *lāṭhī* 'stick'; Turner has
-  *\*laṣṭi*. About 3,900 of the 6,165 inherited words lead to an entry that Claude chose.
+  *\*laṣṭi*. About 3,900 of the 6,169 inherited words lead to an entry that Claude chose.
 - **Learned words with an ending.** *vīrāvẽ* 'bravery' is formed in Marathi, so it is no loan, although *vīra* 'hero'
   is a learned word. A word with a Sanskrit ending of its own is formed from the entry and a loan.
-- **Words that Turner lacks.** Loans whose Sanskrit word has no entry keep only the loan mark (304). Macdonell's
-  Sanskrit dictionary, which is being prepared, can take most of them.
+- **Words that Turner lacks** lead to Macdonell's Sanskrit dictionary where it has the very word that the book names
+  (1,744 articles), also if Turner has a shorter one: *upādāna* 'material cause' and not *dádāti* 'gives', *gurukula*
+  and not its two parts. Turner comes first wherever he has the word itself. 16 Persian and Arabic loans lead to
+  Steingass and 12 Kannada ones to Kittel. Loans that none of them has keep only the loan mark (54).
 - **Kannada, Persian and Arabic.** 286 words are borrowed from a word that Jambu has from another source. The book
   names the language for most, and Claude found the word. Where the book names Sanskrit for a Persian word
   (*gaja* 'a measure of length', Persian *gaz*), the link says otherwise.
