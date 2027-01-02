@@ -1457,6 +1457,37 @@ CORE_REVIEW_FILES["20270101-ial-swadesh"] = {
     "addenda": ["Survey wordlists or comparative tables", "Website/API or external CLDF",
                 "Etymological/comparative source"],
 }
+CORE_REVIEW_FILES["20270101-junejo-lari-dictionary"] = {
+    "importers": ["data/other/forms/raw_data/junejo_lari_dictionary_2008/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/junejo_lari_dictionary_2008/{file}" for file in (
+        "junejo-lari-dictionary-audit.jsonl", "words.tsv", "links.csv", "junejo-lari-dictionary-manifest.json",
+        "junejo-lari-dictionary-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-lari-dictionary.txt"],
+    "addenda": ["Dictionary or glossary", "OCR-heavy source", "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-junejo-prem-thar"] = {
+    "importers": ["data/other/forms/raw_data/junejo_prem_thar_1994/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/junejo_prem_thar_1994/{file}" for file in (
+        "junejo-prem-thar-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "junejo-prem-thar-manifest.json",
+        "junejo-prem-thar-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/junejo-prem-thar.txt"],
+    "addenda": ["Dictionary or glossary", "Survey wordlists or comparative tables", "OCR-heavy source",
+                "Etymological/comparative source"],
+}
+CORE_REVIEW_FILES["20270101-raknai-river"] = {
+    "importers": ["data/other/forms/raw_data/raknai_river_2007/import_source.py",
+                  "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],
+    "audits": [f"data/other/forms/raw_data/raknai_river_2007/{file}" for file in (
+        "raknai-river-audit.jsonl", "words.tsv", "left-out.tsv", "links.csv", "raknai-river-manifest.json",
+        "raknai-river-sample.json")],
+    "tests": ["tests/test_sindh_batch_2026.py"],
+    "profiles": ["conversion/raknai-river.txt"],
+    "addenda": ["Dictionary or glossary", "Website/API or external CLDF", "Etymological/comparative source"],
+}
 CORE_REVIEW_FILES["20230306-wadiyara"] = {
     "importers": ["data/other/forms/raw_data/wadiyara.py",
                   "data/other/forms/raw_data/sindh_batch_2026/sindh_sources.py"],

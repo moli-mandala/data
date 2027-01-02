@@ -1,0 +1,12 @@
+file: 20270101-junejo-lari-dictionary.csv
+defaults:
+  transcription: {profile: junejo-lari-dictionary, input: form, preserve_hyphens: true}
+  identity: {legacy_ids: stem, append_order: 206, dedupe_by_entry_key: true}
+  importer:
+    commands: [[data/other/forms/raw_data/junejo_lari_dictionary_2008/import_source.py, --install]]
+    note: Typed from the page images of the book and compared with its text on the publisher's site; offline, no download needed.
+sources:
+  junejo2008dictionary:
+    identity: {legacy_ids: file-order}  # some rows hang on numbered sections of CDIAL
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
