@@ -214,7 +214,7 @@ def link_rows(words, registry, compiled) -> list[list[str]]:
             etymon, kind, status = link.split(":")
             if statuses.get(etymon, "unlinked") == "unlinked":
                 raise ValueError(f"{word['Form']}: {etymon} is missing or has no origin, so the build refuses the link")
-            source, note = "", "Origin proposed for Jambu; the source names none."
+            source, note = "claude-opus-5-6", "Origin proposed for Jambu; the source names none."
             if word["Origin_By"] == "kholosi":
                 source, note = places[word["Key"]][0], ""
             rows.append([ids[word["Key"]], etymon, kind, "1", status, source, note, ""])

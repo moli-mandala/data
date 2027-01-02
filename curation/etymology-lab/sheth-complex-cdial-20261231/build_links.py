@@ -32,7 +32,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
 
 from assign_form_ids import fingerprint, mint_id  # noqa: E402
-from etymology_assignments import FIELDS, FORMS_SIDECAR_DIR, write_file  # noqa: E402
+from etymology_assignments import FIELDS, FORMS_SIDECAR_DIR, with_versions, write_file  # noqa: E402
 
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
@@ -157,7 +157,8 @@ def links(table: list[dict[str, str]]) -> dict[str, list[dict[str, str]]]:
                 assert row.key not in out[SANSKRIT], row.key
                 out[SANSKRIT][row.key] = link(row, decision["Equivalent_Etymon"], sanskrit_note(decision))
     order = {PRAKRIT: prakrit, SANSKRIT: sanskrit}
-    return {stem: [rows[key] for key in order[stem] if key in rows] for stem, rows in out.items()}
+    return {stem: with_versions([rows[key] for key in order[stem] if key in rows], installed(stem))
+            for stem, rows in out.items()}
 
 
 def installed(stem: str) -> list[dict[str, str]]:

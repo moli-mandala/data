@@ -43,8 +43,8 @@ PAIRS = ("spelling", "synonym")                          # in editorial.csv: wha
 LETTER = re.compile("আখৰ|আকৰ|আথৰ|অক্ষৰ|খব")
 QUANTITIES = {"কত", "যত", "তত", "এত", "ইমান"}
 UNDECIDED = "DSAL's text does not show whether the book has ব (<i>b</i>) or ৱ (<i>w</i>) in this word"
-TRANSLATED = "English translated from the Assamese definition by Claude"
-ADAPTED = "English adapted by Claude from that of the {}"
+TRANSLATED = "English translated from the Assamese definition by Claude Opus 5.6"
+ADAPTED = "English adapted by Claude Opus 5.6 from that of the {}"
 OTHER = {"feminine": "masculine", "masculine": "feminine"}
 
 
@@ -104,7 +104,7 @@ def translated(meanings: list[Meaning]) -> list[str]:
     ours, doubt = [m for m in meanings if m.ours and m.text], ", who is not sure of it"
     if len(ours) == len([m for m in meanings if m.text]):
         return [TRANSLATED + (doubt if any(m.unsure for m in ours) else "")] if ours else []
-    return ["; ".join(f"‘{m.text}’ translated from the Assamese definition by Claude" + (doubt if m.unsure else "") for m in ours)]
+    return ["; ".join(f"‘{m.text}’ translated from the Assamese definition by Claude Opus 5.6" + (doubt if m.unsure else "") for m in ours)]
 
 
 @dataclass(eq=False)

@@ -1474,7 +1474,7 @@ OCR from two scans, and its package has the whole reading as a table beside the 
 origin: these links are Jambu's own, each was read by eye, and the note of each says so.
 
 Bhaduri's *Mundari-English Dictionary* of 1931 (`bhaduri_mundari_1931`) followed, also with the same
-code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude read from the page images.
+code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude Opus 5.6 read from the page images.
 2,162 of its words are linked as borrowed, 1,523 of them to a word of Turner's. Bhaduri compares many
 words with Hindi, Bengali or Sanskrit without calling them loans, and again the links are Jambu's own.
 
@@ -2228,7 +2228,7 @@ the packages for [Jukes](data/other/forms/raw_data/jukes_jatki_1900/README.md) a
 `data/other/forms/20261231-candrakanta-assamese.csv` has the whole of the *Candrakānta Abhidhāna*
 (3rd edition, 1987), read from the digital edition of Digital Dictionaries of South Asia: 36,873 rows
 from 26,659 articles, with the printed Assamese script. The dictionary explains its words in Assamese
-and only some of them in English too. 6,632 meanings were translated by Claude, the note on the word
+and only some of them in English too. 6,632 meanings were translated by Claude Opus 5.6, the note on the word
 says so, and the Assamese stands in the entry text. DSAL's text types ব for ৱ and has many slips; the
 repairs are listed in the package. No scan of the book is online, so they rest on the text itself and
 on other Assamese dictionaries.

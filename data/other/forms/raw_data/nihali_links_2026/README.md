@@ -4,7 +4,7 @@
 2014, Bhattacharya 1957, Konow 1906, Varghese Kumar 2015 and Mohan 2018) with all its 5,196 records
 and one origin. It was made on 2026-12-31 from what the sources and the editors of *The Nihali
 database* say about a word, looked up in Jambu, Platts's Urdu and Molesworth's Marathi dictionary, and
-read line by line by Claude. To correct an origin, change its line and run
+read line by line by Claude Opus 5.6. To correct an origin, change its line and run
 
     python3 data/other/forms/raw_data/nihali_links_2026/build_links.py --install
 
