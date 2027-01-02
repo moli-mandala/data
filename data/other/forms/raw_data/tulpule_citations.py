@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Read which texts each entry of the Old Marathi dictionary is cited from.
 
-``tulpule.py`` kept the headword, meaning and etymology of an entry and left its quotations
-out. The dictionary prints the sign of the text after every quotation (``Jñā. 9.40;``), and its
-front matter gives a date for nearly all of these texts, so the signs say from when a word is
-attested. This script reads them from the same Digital Dictionaries of South Asia pages and
-writes ``tulpule_1999/citations.csv.gz`` (Entry_Key, Siglum, Locator), which ``attestations.py``
-joins with ``data/texts/``.
+The importer in ``tulpule_1999/`` keeps the headword, meaning and etymology of an entry and leaves
+its quotations out. The dictionary prints the sign of the text after every quotation
+(``Jñā. 9.40;``), and its front matter gives a date for nearly all of these texts, so the signs say
+from when a word is attested. This script reads them from the same Digital Dictionaries of South
+Asia pages and writes ``tulpule_1999/citations.csv.gz`` (Entry_Key, Siglum, Locator), which
+``attestations.py`` joins with ``data/texts/``. The citations of an idiom stand there twice: with
+the entry that the idiom is printed in, and under the idiom's own key (``tulpule:p11:e18:i1``).
 
 A sign counts only where the dictionary prints it right after a quotation, after the previous
 citation of the same quotation, or after the bracketed remark that follows a quotation. The
@@ -14,8 +15,7 @@ pages spell some signs in several ways; ``SPELLINGS`` and ``PLACES`` list them.
 
 Run from the repository, with the folder or the ``pages.tar.xz`` that holds 001.html to 807.html::
 
-    uv run --with beautifulsoup4 --with lxml python \
-        data/other/forms/raw_data/tulpule_citations.py PAGES
+    python data/other/forms/raw_data/tulpule_citations.py PAGES
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ import csv
 import gzip
 import io
 import re
-import tarfile
+import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
@@ -114,7 +114,7 @@ def read(text: str, signs: Signs) -> tuple[list[tuple[str, str]], list[str]]:
     for number, piece in enumerate(re.split(r";", text)):
         piece = piece.strip(" ,.)]")
         if number == 0:
-            piece = re.sub(r"^(?:\([^()]*\)|\[[^\]]*\])\s*[.,]?\s*", "", piece)
+            piece = re.sub(r"^(?:etc\.|\([^()]*\)|\[[^\]]*\])\s*[.,]?\s*", "", piece)
         if not piece or re.match(r"\(?cf\b", piece):
             continue
         sign, end = "", 0
@@ -140,45 +140,17 @@ def read(text: str, signs: Signs) -> tuple[list[tuple[str, str]], list[str]]:
     return found, unknown
 
 
-def pages(path: Path):
-    """(page number, HTML) for a folder of pages or for the stored archive."""
-    if path.is_dir():
-        for file in sorted(path.glob("[0-9]*.html")):
-            yield int(file.stem), file.read_text(encoding="utf-8")
-        return
-    with tarfile.open(path) as archive:
-        members = {Path(m.name).stem: m for m in archive.getmembers() if m.name.endswith(".html")}
-        for stem in sorted(members):
-            if stem.isdigit():
-                yield int(stem), archive.extractfile(members[stem]).read().decode("utf-8")
+def quotations(path: Path):
+    """(the key of an entry, and of the idiom in it that is quoted; the words after the quotation), read as the importer does."""
+    sys.path.insert(0, str(OUTPUT.parent))
+    import book
 
-
-def quotations(html: str):
-    """(entry number on the page, the words after each quotation up to the next one)."""
-    from bs4 import BeautifulSoup, NavigableString, Tag
-
-    def walk(node, out):
-        for child in node.children:
-            if isinstance(child, Tag):
-                if child.name == "hw":
-                    continue
-                if child.name == "d":
-                    out.append([""])
-                elif child.name == "b" and child.get_text(strip=True).isdigit():
-                    out.append(None)  # the number of a sense ends the words after a quotation
-                else:
-                    walk(child, out)
-            elif isinstance(child, NavigableString) and out and out[-1] is not None:
-                out[-1].append(str(child))
-
-    soup = BeautifulSoup(html, "lxml")
-    # tulpule.py numbers the entries of a page the same way
-    for ordinal, hw in enumerate(soup.find_all("hw"), 1):
-        out: list = []
-        walk(hw.parent, out)
-        for words in out:
-            if words is not None:
-                yield ordinal, "".join(words)
+    repairs = book.corrections()
+    for page, html in book.pages(path):
+        for entry in book.articles(page, html.decode("utf-8"), repairs):
+            yield from (((entry.key,), words) for words in entry.cited)
+            for at, idiom in enumerate(entry.idioms, 1):
+                yield from (((entry.key, f"{entry.key}:i{at}"), words) for words in idiom.cited)
 
 
 def main() -> None:
@@ -189,20 +161,17 @@ def main() -> None:
     args = parser.parse_args()
     signs = Signs()
     rows, unknown, number = {}, Counter(), 0
-    for page, html in pages(args.pages):
-        for ordinal, words in quotations(html):
-            number += 1
-            found, strange = read(words, signs)
-            unknown.update(strange)
-            for sign, locator in found:
-                rows[f"tulpule:p{page}:e{ordinal}", sign, locator] = None
+    for number, (keys, words) in enumerate(quotations(args.pages), 1):
+        found, strange = read(words, signs)
+        unknown.update(strange)
+        rows |= dict.fromkeys((key, sign, locator) for key in keys for sign, locator in found)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     text = io.StringIO()
     writer = csv.writer(text, lineterminator="\n")
     writer.writerow(["Entry_Key", "Siglum", "Locator"])
     writer.writerows(rows)
     args.output.write_bytes(gzip.compress(text.getvalue().encode("utf-8"), 9, mtime=0))
-    print(f"{number} quotations, {len(rows)} citations of {len({k for k, *_ in rows})} entries, "
+    print(f"{number} Devanagari texts, {len(rows)} citations of {len({key for key, *_ in rows})} entries and idioms, "
           f"{sum(unknown.values())} signs not read")
     for sign, count in unknown.most_common(args.unknown):
         print(count, sign)

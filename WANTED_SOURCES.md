@@ -236,9 +236,9 @@ We want all 68 dictionaries on [DSAL](https://dsal.uchicago.edu/dictionaries/), 
 Asia library. Twenty-two are in Jambu: Turner's Indo-Aryan and Nepali dictionaries, Burrow and Emeneau's Dravidian one,
 *Candrakanta* (Assamese), Carter's Sinhalese, Grierson's Kashmiri, Gwynn's Telugu, Kittel's Kannada, Macalister's Jaipuri,
 Maniku's Dhivehi, McGregor's Hindi, Mewaram's Sindhi, Molesworth's Marathi, Platts's Urdu, Praharaj's Odia, Raverty's
-Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian and the *Tamil Lexicon*, plus
-part of Tulpule's *Dictionary of Old Marathi* (only the 4,718 rows tied to an etymology). The other 46 are below; one of
-them, Biswas's *Samsad Bengali–English Dictionary*, lacks only its appendices.
+Pashto, Rhys Davids and Stede's Pali, Sheth's Prakrit, Singh's Panjabi, Steingass's Persian, the *Tamil Lexicon*, and
+Tulpule and Feldhaus's Old Marathi. The other 46 are below; one of them, Biswas's *Samsad Bengali–English Dictionary*, lacks
+only its appendices.
 
 **In progress** (2 January 2027): the text of two titles is saved and is being turned into entries, although the table
 still calls them wanted: Gundert (Malayalam) and Macdonell (Sanskrit, from Cologne). Saved too are Fallon (Hindustani), Brown
