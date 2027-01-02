@@ -220,14 +220,13 @@ def apply_to_build(forms, edges_path, aliases, root=ROOT):
 
 
 def main():
-    """Apply the policy to an existing build, streaming the corpus and realigning changed nodes."""
+    """Apply the policy to an existing build, streaming the corpus."""
     import argparse
     import json
     import os
     import shutil
     from edges_build import EDGES_HEADER, validate_edge_dicts
-    from edges_util import aligned_parent, rank1_map
-    import align as phonetic
+    from edges_util import rank1_map
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--install', action='store_true')
@@ -238,7 +237,7 @@ def main():
     cldf = ROOT/'cldf'
     if args.out.resolve() == cldf.resolve():
         raise ValueError('--out must be a staging directory, not cldf itself')
-    source_stat={name:(cldf/name).stat().st_mtime_ns for name in ('forms.csv','edges.csv','alignments.csv')}
+    source_stat={name:(cldf/name).stat().st_mtime_ns for name in ('forms.csv','edges.csv')}
     with (cldf/'form-id-aliases.csv').open() as f:
         aliases = {r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader(f)}
     wanted = {aliases.get(i,i) for i in groups.keys() | redirects.keys()}
@@ -265,16 +264,10 @@ def main():
             statuses[r['ID']]=r['Status']
             if r['Language_ID'] in langs|{'Indo-Aryan'} or r['ID'] in wanted:
                 selected.append(r)
-    before = rank1_map(edges)
-    metadata = {r['ID']:(r['Form'],r['Language_ID']) for r in selected}
-    language_of = {i:meta[1] for i,meta in metadata.items()}
-    old_align = {i:aligned_parent(before,language_of,i,phonetic.PROTO_LANGS) for i in metadata}
     audit = group_graph(selected,edges,groups,redirects,aliases,langs)
     statuses.update({r['ID']:r['Status'] for r in selected})
     validate_edge_dicts(edges,statuses)
     after=rank1_map(edges)
-    new_align={i:aligned_parent(after,language_of,i,phonetic.PROTO_LANGS) for i in metadata}
-    changed={i for i in metadata if old_align[i]!=new_align[i]}
     # Check the complete accepted graph for cycles, not just variant chains.
     done=set()
     for start in after:
@@ -295,33 +288,7 @@ def main():
         for r in csv.DictReader(inp):w.writerow(by_id.get(r['ID'],r))
     with (args.out/'edges.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=EDGES_HEADER,lineterminator='\n');w.writeheader();w.writerows(edges)
-    tok=phonetic.segmenter(phonetic.load_graphemes(str(ROOT/phonetic.PROFILE)))
-    new_cells=0
-    with (cldf/'alignments.csv').open() as inp, (args.out/'alignments.csv').open('w',newline='') as out:
-        reader=csv.DictReader(inp)
-        w=csv.DictWriter(out,fieldnames=reader.fieldnames,lineterminator='\n');w.writeheader()
-        for r in reader:
-            if r['Form_ID'] not in changed:w.writerow(r)
-        es_cache={}
-        for i in sorted(changed):
-            parent=new_align[i]
-            if not parent or parent not in metadata:continue
-            word,lang=metadata[parent]
-            if lang not in phonetic.PROTO_LANGS or not word or not metadata[i][0]:continue
-            if parent not in es_cache:
-                es=phonetic.segments(tok,word)
-                for k,s in enumerate(es):s.idx=k
-                es_cache[parent]=es
-            es=es_cache[parent];rs=phonetic.segments(tok,metadata[i][0])
-            if not es or not rs:continue
-            for pos,(a,b) in enumerate(phonetic.align(es,rs)):
-                w.writerow(dict(Form_ID=i,Origin_ID=parent,Pos=pos,Etymon_Idx=a.idx if a else -1,
-                    Etymon_Seg=a.raw if a else '',Reflex_Seg=b.raw if b else '',Change=phonetic.describe(a,b),
-                    Prev_Seg=es[a.idx-1].raw if a and a.idx>0 else '#' if a else '',
-                    Next_Seg=es[a.idx+1].raw if a and a.idx+1<len(es) else '#' if a else ''))
-                new_cells+=1
-    report=dict(actions=dict(Counter(r['Action'] for r in audit)),changed_alignment_targets=len(changed),
-                new_alignment_cells=new_cells,total_nodes=len(statuses),total_edges=len(edges),
+    report=dict(actions=dict(Counter(r['Action'] for r in audit)),total_nodes=len(statuses),total_edges=len(edges),
                 grouped_nodes=sum(GROUP_TAG in r['Tags'].split() for r in selected),
                 validation='all edge endpoints/statuses, accepted-graph acyclicity, idempotence passed')
     with (args.out/'audit.csv').open('w',newline='') as f:

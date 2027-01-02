@@ -11,7 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "sound_laws"
 NUMBERS = r"\d+(\.\d+)*[a-z]?(–\d+[a-z]?)?"
-KINDS = {"loan", "analogy", "affix", "dialect", "sporadic", "etymology", "spelling", "data"}
+KINDS = {"loan", "analogy", "affix", "dialect", "sporadic", "older", "expressive", "etymology", "spelling", "data"}
 
 
 def read(path):
@@ -72,17 +72,17 @@ def test_every_reference_names_a_book_and_every_page_is_one_that_is_cited(path):
 
 
 def rows_about_words(name, columns):
-    """A file in which every row is about one word of the tables, by its ID."""
+    """A file in which every row is about one word of the tables, by its ID, which stands in the first column."""
     with (FOLDER / name).open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         rows = list(reader)
     assert reader.fieldnames == columns
-    assert len(rows) == len({row["Form_ID"] for row in rows})
+    assert len(rows) == len({row[columns[0]] for row in rows})
     for row in rows:
         assert row["By"] and re.fullmatch(r"\d{4}-\d\d-\d\d", row["Date"]), row
     if rows:
         with (ROOT / "cldf/forms.csv").open(encoding="utf-8", newline="") as stream:
-            missing = {row["Form_ID"] for row in rows}.difference(row["ID"] for row in csv.DictReader(stream))
+            missing = {row[columns[0]] for row in rows}.difference(row["ID"] for row in csv.DictReader(stream))
         assert not missing
     return rows
 
@@ -97,3 +97,10 @@ def test_every_reason_names_a_word_and_a_kind():
 def test_every_old_form_names_a_word_and_says_what_it_is():
     for row in rows_about_words("old-forms.csv", ["Form_ID", "Old_Form", "Name", "By", "Date"]):
         assert row["Name"] and re.fullmatch(r"\*?[^\s*]+", row["Old_Form"]), row
+
+
+def test_every_row_about_an_entry_gives_another_old_form_or_a_reason():
+    for row in rows_about_words("entries.csv", ["Entry", "Old_Form", "Kind", "Note", "By", "Date"]):
+        assert row["Old_Form"] or row["Kind"], row
+        assert re.fullmatch(r"[^\s*-]*", row["Old_Form"]), row
+        assert (row["Kind"] in KINDS and row["Note"]) if row["Kind"] else not row["Note"], row
