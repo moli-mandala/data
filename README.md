@@ -508,7 +508,9 @@ build cannot tell by itself:
   numbered headwords does, such as Old Hindi *bedhi* 'pierced' under 11739-2 \**vēddhati*. Tried on Turner's own words,
   the test named the headword under which he has them in 4,558 of 4,781 cases, not counting headwords that
   `infer_extensions.py` found, which the table leaves out; and each word was read. The table also has some 60 of his own
-  words that have no number in his text, with the reason. The link of a word that the table moves names who decided it.
+  words that have no number in his text, with the reason, and some 190 loans from Sanskrit that are spelled like a
+  numbered headword and not like the entry's first, such as Hindi *sakhī* 'female friend' under 13074-2 *sakhī́*. The link
+  of a word that the table moves names who decided it.
 
 Turner marks a loan with an arrow ("Md. *īṭ* 'tile' ← Ind."). The parser keeps the arrow in the word's note
 but links the word as inherited, because the arrow often belongs to another word in the same bracket. The
