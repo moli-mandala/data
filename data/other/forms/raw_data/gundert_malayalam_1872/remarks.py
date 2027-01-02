@@ -11,7 +11,7 @@ from pathlib import Path
 
 from labels import AUTHORITIES, LANGUAGES, WORKS, alternatives
 from malayalam import LETTER, VOWELS
-from words import aksharas, begin, complete, joined, translit
+from words import aksharas, begin, complete, joined, middle, translit
 
 NAMES = {name: full for name, full in LANGUAGES.items() if name != "Tdbh"} | {
     "Gond": "Gondi", "Ger": "German", "To": "Toda", "Uriya": "Odia", "Drav": "Dravidian", "Mah": "Marathi", "Tn": "Tamil",
@@ -102,7 +102,7 @@ def closed(form: str, known) -> str:
 
 
 def shown(form: str, before: bool, after: bool, word: str, known, final: str, language: str = "") -> str:
-    """The transcription of a form; ``⟨ഗ⟩ —`` beside കറുപ്പു is the beginning of a word, — ⟨രി⟩ the end of one.
+    """The transcription of a form; ``⟨ഗ⟩ —`` beside കറുപ്പു is the beginning of a word, — ⟨രി⟩ the end of one, — ⟨രി⟩ — a syllable inside it.
 
     A beginning is written out for Tamil and Sanskrit. Kannada, Telugu and Tulu words end otherwise than the Malayalam word
     (sūḍu, not *sūṭuka*), so it stays as it is printed: *sū-*.
@@ -115,7 +115,7 @@ def shown(form: str, before: bool, after: bool, word: str, known, final: str, la
     if after and language in OTHERWISE:
         return translit(form, "") + "-"
     if after and word and len(aksharas(form)) < 3 and " " not in form + word:
-        form = begin(word, form)
+        form = before and middle(word, form) or begin(word, form)      # — രി —: a syllable inside the word
     elif before and word and " " not in form + word:
         form = complete(word, form, known) or form
     return translit(form, final)

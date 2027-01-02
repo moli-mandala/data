@@ -155,7 +155,10 @@ class Notes:
 
     def classes(self, word: Word) -> list[str]:
         """The tags of the label before a paragraph: CV., denV., VN."""
-        return [tag for text in sorted(self.book.classes(word)) for tag in class_tags(text)] if not word.run else []
+        if word.run:
+            return []
+        elsewhere = (self.book.decision(word, "without") or "").split("|")
+        return [tag for text in sorted(self.book.classes(word)) if text.rstrip(".") not in elsewhere for tag in class_tags(text)]
 
     def grammar(self, word: Word) -> list[str]:
         """What the book calls a word, as tags: a causative verb, a verbal noun, a participle."""

@@ -259,7 +259,7 @@ class Book:
         full = out[0].native if out else printed[0]
         stem = word.group or (word.up.native if word.up else "")
         for how, text in [("", form) for form in printed] + ([] if chosen else par.more):
-            dash = text.startswith("—") or "—" in how
+            dash = inside = text.startswith("—") or "—" in how
             starts = text.endswith("—") and out
             text = joined(text.strip("— "))
             if out and not text.startswith(full[0]):
@@ -267,7 +267,7 @@ class Book:
             if out and text in parse.PAST and full.endswith("ക"):                         # the past in common speech
                 continue
             if starts and ("—" in how or not UNLIKELY.match(text)):
-                text = "—" in how and middle(full, text) or begin(full, text)
+                text = inside and middle(full, text) or begin(full, text)
             elif dash and out:
                 text = complete(full, text, self.known - {full}, stem) if WORD.fullmatch(text) and WORD.fullmatch(full) else ""
             if out and " " in text and not (text.endswith("ക") and len(text.split()) < 4):
@@ -296,7 +296,9 @@ class Book:
         senses = [("", par.also)] + [(sense.number if len(par.senses) > 1 else "", sense.also) for sense in par.senses]
         for number, forms in senses:
             for how, text in forms:
-                form = begin(out[0].native, text[:-1]) if text.endswith("—") else text
+                form = text
+                if text.endswith("—"):
+                    form = "—" in how and middle(out[0].native, text[:-1]) or begin(out[0].native, text[:-1])
                 if form in parse.PAST or not WORD.fullmatch(form) or any(form == f.native for f in out):
                     continue
                 if not number and variant(out[0].native, form) and form not in apart:              # ``(vu. ⟨തമി⟩ —)``: another spelling of the word
