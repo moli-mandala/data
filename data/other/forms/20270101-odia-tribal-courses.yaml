@@ -1,0 +1,84 @@
+file: 20270101-odia-tribal-courses.csv
+defaults:
+  # The Form is the Odia spelling letter by letter, as in the dictionaries of the same series
+  # (20261231-odia-tribal.yaml), and for Santali the Ol Chiki spelling.
+  transcription:
+    - profile: olchiki-santali
+      languages: [sa]
+      input: form
+      preserve_hyphens: true
+    - profile: odia-tribal
+      languages: [Bhatri, Bhunjia, Gondi, NDu, Or, Sadri]
+      input: form
+      preserve_hyphens: true
+    - profile: odia-tribal-sounds
+      input: form
+      preserve_hyphens: true
+  identity: {legacy_ids: stem, append_order: 230, dedupe_by_entry_key: true}
+  importer:
+    commands: [[data/other/forms/raw_data/odia_tribal_courses_2018/import_source.py, --install]]
+    note: The words of every course are in raw_data/odia_tribal_courses_2018/words/, read from the PDFs of in.gov.tribals.74099-74121 on archive.org.
+sources:
+  amanatya2018bhatricourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  gamango2018saoracourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  murmu2018santalicourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  oram2018sadricourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  oram2018oraoncourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  munda2018mundacourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  wadaka2018kuvicourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  digal2018kuicourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  madakami2018koyacourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  tappo2018kisancourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  naik2018khadiacourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  juanga2018juangcourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  bandia2018hocourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  gond2018gondicourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  muduli2018gadabacourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  muduli2018didayicourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  kirsani2018bondacourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  jagat2018bhunjiacourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  sardar2018bhumijcourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: none}
+  bariha2018binjhalcourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}
+  naik2018bhuyancourse:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: false, etymology_provenance: jambu}

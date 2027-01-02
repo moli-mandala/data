@@ -2212,7 +2212,7 @@ stop or the final consonants of Munda. Two profiles turn it into Jambu's letters
 headwords, which stand in the note of each word. The Gondi volume prints no Gondi headword, so its words were picked out
 of the Gondi sentences.
 
-The books name no origins. 13,254 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
+The books name no origins. 13,282 words of the Dravidian and Indo-Aryan volumes, more than half of them, have links of Jambu's own
 to Turner, DEDR or a source word, and 138 of these are marked as uncertain. 155 source words that Jambu lacked, most of them English,
 Persian or Arabic, are in `data/other/params/20261231-odia-tribal-loan-donors.csv`. The Munda words are to be linked together with
 those of the other Munda sources. The twenty-first book, a scanned Santali dictionary, is not in yet.
@@ -2220,6 +2220,21 @@ those of the other Munda sources. The twenty-first book, a scanned Santali dicti
 Rebuild with `make ingest SOURCE=20261231-odia-tribal`. See the
 [source package](data/other/forms/raw_data/odia_tribal_2018/README.md) and
 [review](source_checklists/20261231-odia-tribal-review.md).
+
+## The Odisha government's language courses (1 January 2027)
+
+`data/other/forms/20270101-odia-tribal-courses.csv` has the word lists of twenty-one small courses in tribal languages, which
+the Government of Odisha printed in 2018 for its field staff and for teachers: 8,929 rows in 19 languages. All of them translate the
+same 364 words into English, Odia and the language, so one line of the list can be compared across all of them. Santali, in Ol
+Chiki letters, and Bhatri are among them, which the twenty dictionaries of the same series (above) lack.
+
+The form is the book's spelling letter by letter, as in the dictionaries, and the English meanings follow the book's own. 3,002 of the
+4,605 words in the Indo-Aryan and Dravidian courses have links of Jambu's own to Turner, DEDR or a source word; the Munda words are
+to be linked together with those of the other Munda sources. The package also keeps the 370 example sentences of each course.
+
+Rebuild with `make ingest SOURCE=20270101-odia-tribal-courses`. See the
+[source package](data/other/forms/raw_data/odia_tribal_courses_2018/README.md) and
+[review](source_checklists/20270101-odia-tribal-courses-review.md).
 
 ## Ho, Bhumij and Dhurwa survey integration (14 September 2026)
 
@@ -2525,6 +2540,12 @@ modern languages are new: Hakha Lai, Falam Lai, Mara, Tedim, Thado Kuki, Paite, 
 
 The links are VanBik's, and his reconstructions keep their spelling. The tones of 497 sets stand as remarks on the entry,
 because he writes them in another chapter. Comparisons with Burmese and other languages outside Kuki-Chin are not taken in.
+
+SIL's survey of the Kuki-Chin languages of Bangladesh (`20260828-sil-kuki-chin-bangladesh.csv`: Mizo, Bawm, Pangkhua, Asho
+and Khumi) gives no etymology itself. Since 2 January 2027, 2,132 of its 3,235 words are linked to VanBik's sets, 256 of them
+as compounds. Claude made these links, and each cites the number and page of the set. Where only a part of a word belongs to
+the set, the note of the link names it: `cognate part: ni` for Khumi *kɨnni* 'sky'.
+
 Regenerate with `make ingest SOURCE=20270101-vanbik-kuki-chin`. See the
 [package notes](data/other/forms/raw_data/vanbik_2009/README.md) and the
 [review](source_checklists/20270101-vanbik-kuki-chin-review.md).
