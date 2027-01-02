@@ -411,8 +411,10 @@ def test_ocr_provenance_is_explicit_on_references():
     references.pop("tickell1840ho", None)
 
     # Until 2026 only DEDR cited VPK-Telugu, and only Rau cited CSED (Campbell's Santali dictionary). Their
-    # rows say "Yes" from the first rebuild with the books themselves, and VPK3-Telugu and VPK15-Telugu have a row from then on.
-    assert {key for key, row in references.items() if row["OCR"] == "Yes"} - {"VPK-Telugu", "VPK3-Telugu", "VPK15-Telugu", "CSED"} == {
+    # rows say "Yes" from the first rebuild with the books themselves, and the later volumes of the VPK series have a row from
+    # then on.
+    later = {"VPK-Telugu", "VPK3-Telugu", "VPK6-Telugu", "VPK15-Telugu", "CSED"}
+    assert {key for key, row in references.items() if row["OCR"] == "Yes"} - later == {
         "adimathara2019mudhili",
         "andersen1990",
         "bailey1920baghi",
