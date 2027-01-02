@@ -1,13 +1,27 @@
 file: 20260810-tulpule-old-marathi.csv
 defaults:
   transcription:
-  # The house preservation profile restricted to Tulpule's IAST, plus the Marathi aspirated
-  # sonorants (म्ह न्ह ल्ह व्ह ळ्ह → mʰ nʰ lʰ vʰ ḷʰ, as conversion/cdial.txt writes them) and
-  # vocalic ṛ (ऋ) → r̩. Every C+h is checked against the Devanagari Native column.
+  # The book's own transliteration: e and o, a tilde for the nasal vowels and ṃ for the anusvara of
+  # Sanskrit words. Marathi's aspirated sonorants (म्ह न्ह ल्ह व्ह ळ्ह) become mʰ nʰ lʰ vʰ ḷʰ, as
+  # conversion/cdial.txt writes them, and ऋ becomes r̩.
   - profile: tulpule-old-marathi
+    preserve_hyphens: true
+  importer:
+    commands:
+    - [data/other/forms/raw_data/tulpule_1999/import_tulpule.py, --install]
+    note: >-
+      Needs DSAL's 807 pages (pages.tar.xz, not redistributed; $TULPULE_PAGES or --pages) and the real
+      data/form-identities.csv. Writes this file and 20270101-tulpule-old-marathi-rest.csv.
 sources:
   tulpule1999:
     identity:
       dedupe_by_entry_key: true
+      # A row on a numbered headword of CDIAL (13574-2) would otherwise be called 13574-2-1, an address
+      # that an older word may have.
+      legacy_ids: file-order
+    forms:
+      split_alternates: false
     reference:
-      etymology_provenance: source-mapped
+      editor: Aryaman Arora and Claude Opus 5.6
+      ocr: false
+      etymology_provenance: mixed

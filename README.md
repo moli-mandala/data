@@ -1330,6 +1330,21 @@ that they are made from. Regenerate with `make ingest SOURCE=20261231-molesworth
 [package notes](data/other/forms/raw_data/molesworth_marathi_1857/README.md) and the
 [review](source_checklists/20261231-molesworth-marathi-review.md).
 
+#### Tulpule and Feldhaus's Old Marathi dictionary (1999)
+
+`data/other/forms/20260810-tulpule-old-marathi.csv` and `20270101-tulpule-old-marathi-rest.csv` have 20,966 rows from
+the 19,907 articles of S. G. Tulpule and Anne Feldhaus's *A Dictionary of Old Marathi*: headwords, other spellings and
+210 idioms. The first file held the words that an earlier importer could link to Turner; one importer writes both now.
+The text is the digital edition of the Digital South Asia Library. Its rights are Anne Feldhaus's, and it is used with
+permission via the SARVA project; the quotations are not in the repository. `Form` is the transliteration of the printed
+book. The book names a Sanskrit, Prakrit or Kannada word for most headwords, and each was looked up in Turner: 6,165
+words are inherited from an entry, 2,659 borrowed from Sanskrit, 7,318 formed from one entry or several, 652 formed from
+other words of the book, 909 other spellings of a word, 286 borrowed from other languages, and 20 belong to one of
+Jambu's own cognate sets; 1,870 have no link. `Link_Source` says whether the book or Claude made a link. The texts that
+the book cites give the words their dates. Regenerate with `make ingest SOURCE=20270101-tulpule-old-marathi-rest`. See
+the [package notes](data/other/forms/raw_data/tulpule_1999/README.md) and the
+[review](source_checklists/20270101-tulpule-old-marathi-rest-review.md).
+
 #### DBIA
 
 `data/dbia/citations.csv` holds every Dravidian citation of Emeneau and Burrow's *Dravidian
@@ -2134,6 +2149,28 @@ them many Persian and Arabic words and learned Sanskrit words that CDIAL lacks.
 Rebuild with `make ingest SOURCE=20261231-platts-urdu`. See the
 [source package](data/other/forms/raw_data/platts_urdu_1884/README.md) and the
 [review](source_checklists/20261231-platts-urdu-review.md).
+
+## Steingass's Persian dictionary (1 January 2027)
+
+`data/other/forms/20270101-steingass-persian.csv` has the whole of F. Steingass's *Comprehensive Persian-English
+Dictionary* (1892): 91,844 rows from 69,888 articles. It is here as the source of Persian and Arabic loans in the
+languages of South Asia, which mostly came through Persian. The text is the digital edition of the Digital South Asia
+Library, used with permission via the SARVA project. The Persian and the roman spelling of every headword were compared
+with each other, and all words with the machine-read text of four scans; 1,887 spellings and 706 places of the text are
+corrected in tables beside the importer. `Gloss` has a short meaning; the complete articles, with 21,529 phrases, are
+entry texts.
+
+All words are Persian rows (`Pers`), also the 38,021 that the book marks as Arabic; they have the tag `loan:Arabic`.
+24,255 rows name the words of this dictionary that they are formed from, 9,432 are other forms of another word, and 133
+are words that Arabic or Turkish took from Persian. The parts of compounds were looked up by rule and partly by
+reading (`Link_Source` `claude-opus-5-6`); about one compound in 75 may lead to a wrong word that is spelled alike.
+
+To give a loan its source, name the key of the row, `steingass1892:p0949:e012`, in `Borrowed_From_Key`, or its `f_` ID in
+an etymology sidecar.
+
+Rebuild with `make ingest SOURCE=20270101-steingass-persian`. See the
+[source package](data/other/forms/raw_data/steingass_persian_1892/README.md) and the
+[review](source_checklists/20270101-steingass-persian-review.md).
 
 ## Singh's *Panjabi Dictionary* (31 December 2026)
 
