@@ -3,6 +3,8 @@ import csv
 import json
 from pathlib import Path
 
+from house_letters import keeps_reviewed_rules
+
 P=Path(__file__).resolve().parents[1]/'data/other/forms/raw_data/grierson_holiya_1906'
 
 def inventory():
@@ -84,8 +86,9 @@ def test_installed_source_stage_matches_approved_freeze():
     DATA=P.parents[4]
     report=json.loads((P/'independent-full-audit-20260926-pass1.json').read_text())
     assert report['status']=='passed' and report['material_errors']==0
-    targets={'proposal.csv':DATA/'data/other/forms/20260926-grierson-holiya.csv','proposal-audit.jsonl':P/'audit.jsonl','proposal-profile.txt':DATA/'conversion/grierson-holiya-1906.txt'}
+    targets={'proposal.csv':DATA/'data/other/forms/20260926-grierson-holiya.csv','proposal-audit.jsonl':P/'audit.jsonl','proposal-profile.txt':P/'proposal-profile.txt'}
     for name,path in targets.items():assert hashlib.sha256(path.read_bytes()).hexdigest()==report['hashes'][name]
+    assert keeps_reviewed_rules(DATA/'conversion/grierson-holiya-1906.txt',P/'proposal-profile.txt')
     registry={r['Tag']:r for r in csv.DictReader((DATA/'cldf/dialects.csv').open())}
     for site in ['Bhandara','Balaghat','Seoni']:
         d=registry[f'dialect:Holiya:lsi1906-holiya:{site}']

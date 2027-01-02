@@ -68,9 +68,15 @@ sentence), 2 `not_a_form` (italic words cited inside prose).
   `*baǰ` headwords are `cheung-ediv-baj-p1`/`-p3`. Alternative reconstructions and `?` on the
   root go to an `etymology` entry text.
 * Forms: base language + dialect tag through `lects.csv`; `Entry_Key` =
-  `cheung2007ediv:<root id>:<printed label>:<printed form>[:n]`. `Original` keeps the printed
-  form; principal parts stay together (`bastan/band-`); comma-listed alternates inside one
-  italic run become build-time variants. Grammar labels → canonical tags (`m f caus pass intr
+  `cheung2007ediv:<root id>:<printed label>:<printed form>[:n]`. `Original` keeps the cell of
+  the source file; comma-listed alternates inside one italic run become build-time variants. The
+  principal parts of a verb (`bastan/band-`, infinitive or past and present) stay in one cell, and
+  `slash_alternates: whole` in the YAML makes each a word of its own, the later ones a variant of
+  the first (4,059 more words). `stems()` in `import_source.py` first writes out the cells whose
+  slash stands for something else: letters that alternate (`b/pcy-` is `bcy-/pcy-`), a Pahlavi
+  word with its transcription (`glt-/gard`, which goes to `Phonemic`), a third stem in brackets.
+  It also moves Samadi's sign for Choresmian verbs whose imperfect takes *m-* (`m|βr-`, 200
+  verbs) to the notes. The printed cell stays in the key and in the audit. Grammar labels → canonical tags (`m f caus pass intr
   tr denom ppp pret stem impv subjunctive inchoative loanword proper-noun …`; queried labels
   `(denomin. ?)` add `uncertain`). Cheung's formation and derivation analysis goes to
   `Etymology`: the preverb group (`preverb *fra-`), `< *…` derivations, cf./rather/orig./

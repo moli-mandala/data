@@ -8,6 +8,11 @@ defaults:
 sources:
   kolipakam2018dravlex:
     transcription:
+    # the Tamil words have n̪ for the alveolar ṉ (cantiran̪, beside cantiraṉ in the Form column)
+    - profile: dravlex-tamil
+      languages: [Tamil]
+      input: phonemic
+      preserve_hyphens: true
     - profile: ia-dravidian-ipa
     identity:
       dedupe_by_entry_key: true

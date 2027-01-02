@@ -4,6 +4,8 @@ from collections import Counter
 
 from segments.tokenizer import Tokenizer
 
+from compiled import by_entry_key
+
 
 SOURCE_FILE = "data/other/forms/20260813-hajong.csv"
 
@@ -72,25 +74,10 @@ def test_hajong_lects_are_registered_under_hajong():
 
 
 def test_hajong_compiled_rows_keep_raw_source_transcription():
-    with open("cldf/form-source-keys.csv", encoding="utf-8", newline="") as stream:
-        source_keys = [
-            row for row in csv.DictReader(stream)
-            if row["Source_Key"].startswith("hajong:")
-        ]
-    assert len(source_keys) == 3311
-    assert len({row["Source_Key"] for row in source_keys}) == 3311
-
-    legacy_ids = {row["Legacy_ID"] for row in source_keys}
-    with open("cldf/form-id-aliases.csv", encoding="utf-8", newline="") as stream:
-        aliases = {
-            row["Legacy_ID"]: row["Form_ID"]
-            for row in csv.DictReader(stream)
-            if row["Legacy_ID"] in legacy_ids
-        }
-    assert aliases.keys() == legacy_ids
-    form_ids = set(aliases.values())
-    with open("cldf/forms.csv", encoding="utf-8", newline="") as stream:
-        forms = [row for row in csv.DictReader(stream) if row["ID"] in form_ids]
-    assert len(forms) == 3311
+    with open(SOURCE_FILE, encoding="utf-8", newline="") as stream:
+        keys = {row[10] for row in csv.reader(stream)}
+    assert len(keys) == 3311
+    # a village that gives one word twice has one entry for it
+    forms = by_entry_key(keys).values()
     assert all(row["Language_ID"] == "Hajong" and row["Phonemic"] for row in forms)
     assert sum(row["Form"] != row["Phonemic"] for row in forms) > 1000

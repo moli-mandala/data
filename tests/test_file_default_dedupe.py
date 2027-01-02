@@ -17,8 +17,8 @@ def test_installed_file_defaults_prevent_cross_source_identity_and_tag_loss():
                     '20260925-cust-norton-korku.csv', 'cust1884korku[p. 165]')
     survey = record('older:hair', 'older.csv', 'older[p. 1]', 'dialect:ko:older noun')
     survey.gloss = 'hair'
-    # This is the immutable-key component consumed by main's cleanup tuple.
-    assert source_entry_dedupe_key(norton, meta) == norton.entry_key
+    # This is the component of main's cleanup tuple that tells two words with one spelling apart.
+    assert source_entry_dedupe_key(norton, meta) == 'meaning:cust1884korku dialect:ko:norton:ashes'
     assert source_entry_dedupe_key(survey, meta) == ''
     assert (norton.lang, norton.param, norton.form, source_entry_dedupe_key(norton, meta)) != (
         survey.lang, survey.param, survey.form, source_entry_dedupe_key(survey, meta))

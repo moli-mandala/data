@@ -121,7 +121,8 @@ def test_compiled_source_survival_and_only_curated_edges():
     for key, row in expected.items():
         assert built[key]['Language_ID'] == 'Turi'
         assert built[key]['Form'] == convert(row[2])
-        assert built[key]['Original'] == row[2] and built[key]['Phonemic'] == row[5]
+        # one word of a village that two of the records spell differently keeps both spellings
+        assert row[2] in built[key]['Original'].split('; ') and row[5] in built[key]['Phonemic'].split('; ')
         assert row[7] in built[key]['Source']
     compiled.assert_linked_only_by_curation(built.values())
     with (ROOT / 'cldf/references.csv').open() as stream:

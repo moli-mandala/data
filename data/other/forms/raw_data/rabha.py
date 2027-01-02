@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -20,6 +21,9 @@ import fitz
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from slipped_marks import restore_form  # noqa: E402
+
 PDF = HERE.parents[3] / "tmp" / "pdfs" / "rabha" / "silesr2013_016.pdf"
 OUTPUT = HERE.parent / "20260813-rabha.csv"
 SOURCE = "kondakov2013rabha"
@@ -144,6 +148,7 @@ def main() -> None:
     rows = []
     for concept, gloss, lect, form, printed_page in extracted:
         occurrence[(concept, lect)] += 1
+        form = restore_form(OUTPUT.stem, form)
         rows.append(
             [
                 LECTS[lect],

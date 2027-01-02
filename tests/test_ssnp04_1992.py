@@ -8,6 +8,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from compiled import corrected_words
+
 
 ROOT = Path(__file__).parents[1]
 SOURCE_DIR = ROOT / "data/other/forms/raw_data/ssnp04_1992"
@@ -96,9 +98,11 @@ def test_ssnp_profile_covers_all_new_forms_and_preserves_phonemic():
 
     errors = io.StringIO()
     rows, stats = parse_file(str(INSTALLED), errors)
-    assert stats == {"converted": 7131, "for_conversion": 7131}
+    # 637 cells hold two or three answers, "ɣʌ̃ɳye / ɣʌ̃ɽye": a row for each. One cell of dashes holds no word
+    assert stats == {"converted": 7802, "for_conversion": 7802}
     assert errors.getvalue() == ""
-    assert all(row.ipa == row.old_form for row in rows)
+    assert all(row.ipa in row.old_form.split(" / ") for row in rows if " / " in row.old_form)
+    assert all(row.ipa == row.old_form for row in rows if "/" not in row.old_form)
     assert not any("�" in row.form for row in rows)
 
 
@@ -149,7 +153,9 @@ def test_compiled_rows_preserve_every_source_locator_and_dialect():
         for citation in row["Source"].split(";")
         if citation.startswith(f"{SOURCE_KEY}[")
     }
-    assert compiled_citations == {row["Source"] for row in installed}
+    # data/other/form-corrections.csv drops a cell that says "no word here"; tables from before still have it.
+    unchanged = {row["Source"] for row in installed if row["Entry_Key"] not in corrected_words()}
+    assert unchanged <= compiled_citations <= {row["Source"] for row in installed}
     compiled_dialects = {
         tag.split(":", 3)[2]
         for row in compiled for tag in row["Tags"].split()

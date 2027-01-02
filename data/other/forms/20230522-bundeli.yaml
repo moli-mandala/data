@@ -2,8 +2,12 @@ file: 20230522-bundeli.csv
 defaults:
   transcription:
   - profile: chattisgarhi
+  forms:
+    # "sunɾəo / sunləʋ" answers the prompt "he hears / he heard": two words with a meaning each
+    slash_alternates: true
   gloss:
     grammar_tags: true
+    parallel: true
 sources:
   bundeli:
     reference:

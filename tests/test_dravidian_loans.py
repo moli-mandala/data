@@ -182,12 +182,13 @@ def test_words_without_a_stated_origin_lead_to_the_entry_that_they_match():
             assert row["Kind"] == "borrowed" and row["Rank"] == "1", row
             assert entry in donors or entry.split("-")[0] in headwords, row
             assert entry.split("-")[0] not in merged, row
-            assert entry in donors or row["Source"].endswith(f"CDIAL[{entry}]"), row
+            assert entry in donors or f"CDIAL[{entry}]" in row["Source"].split(";"), row
             # DEDR (4316) calls Kannada būdi 'ashes' only probably a loan.
             assert row["Status"] == "uncertain" if entry == "9553" else row["Status"], row
             word = re.search(r"; ([^;]+?) < ", row["Notes"])[1]
             links.setdefault((path.stem[9:], word), set()).add(donors.get(entry, entry))
-    assert count == 7085
+    # Four of them are the second answer of a cell, Kurukh śui 'needle' beside śuc.
+    assert count == 6966
     for source, word, etymon in (
         ("gondi-beine", "abar", "549"),
         ("gondi-beine", "juno", "5260"),  # 'old', Hindi jūnā
@@ -233,7 +234,7 @@ def test_words_that_turner_does_not_list_lead_to_another_word_of_the_tables():
         assert re.fullmatch(r"f_[a-z2-7]{13}", row["Etymon_ID"]) and row["Source"], row
         donors.setdefault(through[1], set()).add(row["Etymon_ID"])
         headwords.setdefault(row["Etymon_ID"], set()).add(through[2])
-    assert count == [498, 14]
+    assert count == [489, 14]
     assert all(len(words) == 1 for words in headwords.values())
     for word, hindi, donor in (
         ("hapta", "hafta", "f_s4nms4eshmvdm"),

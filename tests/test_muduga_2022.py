@@ -7,7 +7,7 @@ from pathlib import Path
 from make_cldf import parse_file
 from segments import Tokenizer
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
-from compiled import form_ids
+from compiled import word_ids
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('muduga_import',ROOT/'data/other/forms/raw_data/muduga_2022.py')
@@ -54,15 +54,15 @@ def test_profile_and_registry():
     assert_reviewed_point(dialects[m.DIALECT])
 
 def test_compiled_source():
-    keys={r['Source_Key']:r for r in csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()) if r['Source_Key'].startswith('muduga2022:')}
-    assert set(keys)=={r[10] for r in source_rows()[0]}
+    assert {r[10] for r in source_rows()[0]}<=word_ids().keys()
     refs={r['ID'] for r in csv.DictReader((ROOT/'cldf/references.csv').open())}
     assert m.SOURCE in refs
 
 
 def test_compiled_typed_derivations_and_variants():
-    keys=form_ids()
+    keys=word_ids()
     edges={(r['Child_ID'],r['Parent_ID'],r['Kind'],r['Rank']) for r in csv.DictReader((ROOT/'cldf/edges.csv').open())}
     for r in source_rows()[0]:
         for col,kind in [(11,'variant'),(13,'derived')]:
-            if r[col]:assert (keys[r[10]],keys[r[col]],kind,'1') in edges
+            # two rows of one place that are spelled alike are one word, and no variant of each other
+            if r[col] and keys[r[10]]!=keys[r[col]]:assert (keys[r[10]],keys[r[col]],kind,'1') in edges

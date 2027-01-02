@@ -199,3 +199,14 @@ def test_installed_gadaba_words_are_munda():
     assert [words["go", n] for n in ("One", "Six", "Seven", "Ten")] == [
         "bōyi", "turigi", "guligi", "galigi"]
     assert [words["gu", n] for n in ("One", "Six", "Eye", "Water")] == ["mui-rō", "tir", "mōō", "ḍā̃"]
+
+
+def test_shina_has_two_affricates():
+    """Grierson's c̣ḥ is ch in the phonemic column of the digital edition, and his ch is tʃ there."""
+    import make_cldf
+
+    def shown(phonemic):
+        return make_cldf.convertors["lsi"](phonemic, column="IPA").replace(" ", "")
+
+    assert [shown(word) for word in ("cheːi", "puːch", "achi")] == ["ʦ̣ēi", "pūʦ̣", "aʦ̣i"]  # 'three', 'son', 'eye'
+    assert shown("tʃʌːr") == "cār" == shown("chʌːr")  # 'four' in Gilgiti and in Chilasi, misprinted ̱chār there
