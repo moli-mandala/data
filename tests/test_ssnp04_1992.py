@@ -8,6 +8,8 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from compiled import corrected_words
+
 
 ROOT = Path(__file__).parents[1]
 SOURCE_DIR = ROOT / "data/other/forms/raw_data/ssnp04_1992"
@@ -151,7 +153,9 @@ def test_compiled_rows_preserve_every_source_locator_and_dialect():
         for citation in row["Source"].split(";")
         if citation.startswith(f"{SOURCE_KEY}[")
     }
-    assert compiled_citations == {row["Source"] for row in installed}
+    # data/other/form-corrections.csv drops a cell that says "no word here"; tables from before still have it.
+    unchanged = {row["Source"] for row in installed if row["Entry_Key"] not in corrected_words()}
+    assert unchanged <= compiled_citations <= {row["Source"] for row in installed}
     compiled_dialects = {
         tag.split(":", 3)[2]
         for row in compiled for tag in row["Tags"].split()

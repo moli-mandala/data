@@ -15,10 +15,14 @@ import csv
 import hashlib
 import io
 import os
+import sys
 import tempfile
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent))
+from slipped_marks import LISTS as MOVED_MARKS, restore_form  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -111,6 +115,13 @@ def entry_key(spec: Spec, row_number: int) -> str:
     return f"legacy:{spec.unit_id}:row:{row_number}"
 
 
+def marks_in_place(spec: Spec, row: list[str]) -> list[str]:
+    """The row with each tilde on its own vowel. The Kvari snapshot has it one letter too late (rāg̃ for rā̃g)."""
+    if spec.unit_id not in MOVED_MARKS:
+        return row
+    return [restore_form(spec.unit_id, cell) if cell and column in (2, 5) else cell for column, cell in enumerate(row)]
+
+
 def rich_rows(spec: Spec) -> list[list[str]]:
     corrections = TURNER_CORRECTIONS.get(spec.unit_id, {})
     return [
@@ -118,7 +129,7 @@ def rich_rows(spec: Spec) -> list[list[str]]:
             row[0], corrections.get((unicodedata.normalize("NFC", row[2]), row[1]), row[1]), *row[2:],
             "", "", entry_key(spec, row_number), "", "", "", "",
         ]
-        for row_number, row in enumerate(snapshot_rows(spec), 1)
+        for row_number, row in enumerate((marks_in_place(spec, row) for row in snapshot_rows(spec)), 1)
     ]
 
 

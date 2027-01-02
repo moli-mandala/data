@@ -83,7 +83,9 @@ def test_graph_endpoints_and_source_free_variation():
 
 
 def test_proposed_metadata_and_actual_generic_parser(monkeypatch):
+    import form_corrections
     import make_cldf
+    monkeypatch.setattr(form_corrections,'load',lambda *args:{})  # the words as the package has them
     meta=SourceMeta([HERE/'20260927-nair-irula.yaml'])
     assert set(meta.sources)=={'nair2013irula','zvelebil1982irulapart3','perialwar1978irula'}
     assert set(parse_file(str(HERE/'proposed-reference.bib')).entries)==set(meta.sources)

@@ -13,7 +13,7 @@ import pytest
 from assign_form_ids import assign_ids
 from make_cldf import parse_file
 from segments import Tokenizer
-from compiled import corrected_words
+from compiled import by_entry_key, corrected_words
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -158,13 +158,12 @@ def test_durable_ids_survive_corrections_and_reordering():
 @pytest.mark.parametrize('name,source,count,profile',SOURCES)
 def test_compiled_source_records_references_and_unlinked_graph(name,source,count,profile):
     expected={r[10]:r for r in installed(name)}
-    aliases={r['Legacy_ID']:r['Form_ID'] for r in csv.DictReader((ROOT/'cldf/form-id-aliases.csv').open())}
-    keys={r['Source_Key']:aliases[r['Legacy_ID']] for r in csv.DictReader((ROOT/'cldf/form-source-keys.csv').open()) if r['Source_Key'].startswith(source+':')}
-    assert set(keys)==set(expected)
+    assert len(expected)==count
     forms={r['ID']:r for r in csv.DictReader((ROOT/'cldf/forms.csv').open()) if source in r['Source']}
-    assert len(forms)==count
-    for key,fid in keys.items():
-        r=forms[fid];raw=expected[key]
+    words=by_entry_key(expected)  # a word that the list gives twice for one meaning is one entry with both keys
+    assert {r['ID'] for r in words.values()}==set(forms)
+    for key,r in words.items():
+        raw=expected[key]
         assert r['Original']==raw[2] and r['Language_ID']==raw[0]
         assert source in r['Source']
         assert not r['Phonemic'] and not r['Native']

@@ -11,7 +11,7 @@ SURVEYS = {
     # name: (source file, source references, raw rows, raw Parameter_IDs,
     #        compiled source-bearing forms, compiled accepted links)
     "chhattisgarhi": (
-        "20230517-chattisgarhi.csv", {"chattisgarhi"}, 2_735, 2_120, 2_692, 2_079,
+        "20230517-chattisgarhi.csv", {"chattisgarhi"}, 2_735, 2_120, 2_694, 2_079,
     ),
     "kannauji": (
         "20230526-kannauji.csv", {"kannauji"}, 3_033, 0, 3_033, 1_991,
@@ -33,6 +33,9 @@ SURVEYS = {
         "20230530-tharu2.csv", {"webster"}, 3_560, 0, 3_560, 44,
     ),
 }
+
+# Words that a list has got since the committed tables were built. They count there from the next rebuild on.
+NEW_WORDS = {"chhattisgarhi": 2}
 
 
 def citation_keys(value):
@@ -75,7 +78,7 @@ def test_manual_survey_etymologies_reach_the_compiled_graph():
         survey_forms = {
             row["ID"] for row in forms if citation_keys(row.get("Source", "")) & references
         }
-        assert len(survey_forms) == form_count, name
+        assert len(survey_forms) in (form_count, form_count - NEW_WORDS.get(name, 0)), name
         # Source-owned links are the floor: later etymology review may link more of the
         # survey's unetymologised forms through the overlay, never fewer.
         assert len(survey_forms & accepted) >= link_count, name

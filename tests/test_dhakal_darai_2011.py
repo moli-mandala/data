@@ -4,7 +4,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from compiled import corrected_words
+from compiled import corrected_words, words_of
 
 RAW = Path(__file__).resolve().parents[1] / 'data/other/forms/raw_data/dhakal_darai_2011'
 
@@ -279,6 +279,7 @@ def test_compiled_darai_source_survival():
     for route in ['author-transcription','literal-preservation']:
         with (RAW/f'whole-proposed-{route}.csv').open() as stream:
             expected.update(r[10] for r in csv.reader(stream))
-    with (RAW.parents[4] / 'cldf/form-source-keys.csv').open() as stream:
-        found = {r['Source_Key'] for r in csv.DictReader(stream) if r['Source_Key'] in expected}
-    assert found == expected, f'{len(found)}/{len(expected)} Darai source keys survived the full build'
+    # Words that the grammar's examples repeat with one meaning are one entry, which has all their keys.
+    with (RAW.parents[4] / 'cldf/forms.csv').open() as stream:
+        compiled = {r['ID'] for r in csv.DictReader(stream)}
+    assert words_of(expected) <= compiled

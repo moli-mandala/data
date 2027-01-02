@@ -161,8 +161,9 @@ def test_compiled_rows_preserve_every_source_locator_and_dialect():
         (raw['Language_ID'], display(alternative))
         for raw in installed for alternative in raw['Form'].split(',') if alternative.strip()
     }
-    assert len(compiled) == len(expected)
     assert {(r['Language_ID'], r['Form']) for r in compiled} == expected
+    # Words that sound alike but mean different things are entries of their own.
+    assert len(compiled) == len({(r['Language_ID'], r['Form'], r['Gloss']) for r in compiled})
     by_citation = defaultdict(list)
     for row in compiled:
         for citation in row['Source'].split(';'):

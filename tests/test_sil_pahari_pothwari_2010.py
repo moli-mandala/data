@@ -7,6 +7,7 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
+from compiled import words_of
 from coordinate_policy import assert_reviewed_or_blank, assert_reviewed_point
 
 
@@ -152,11 +153,13 @@ def test_compiled_rows_preserve_every_source_locator_and_dialect():
         for row in compiled for tag in row["Tags"].split()
         if tag.startswith("dialect:") and "sil-pahari-pothwari-2010-" in tag
     }
-    assert len(compiled) == len(installed) == 3038
+    # A word that a village gives twice for one meaning is one entry, which has the keys of both rows.
+    assert len(installed) == 3038
+    assert {row["ID"] for row in compiled} == words_of(row["Entry_Key"] for row in installed)
     assert len(compiled_dialects) == 14
     assert Counter(
         tag.split(":", 3)[2]
-        for row in compiled for tag in row["Tags"].split()
+        for row in installed for tag in row["Tags"].split()
         if tag.startswith("dialect:") and "sil-pahari-pothwari-2010-" in tag
     ) == Counter({f"sil-pahari-pothwari-2010-{code}": 217 for code in (
         "mos", "gho", "dew", "ayu", "koh", "nil", "tha", "lor", "osi",
