@@ -275,7 +275,9 @@ def test_numbers_lead_to_the_entries_that_the_table_names():
             elif target.startswith("r"):
                 assert roots[target].strip("√") == name.strip("√"), link
             else:
-                assert target not in merged, link          # an addendum, whose page only leads to the main entry
+                # Not an addendum that repeats the word of its main entry, whose page it only leads to. Upaviṣṭa 14327
+                # is another word than úpaviśati 2245, and the build leads its words there.
+                assert target not in merged or plain(names[target]) != plain(names[merged[target]]), link
                 assert target in names or target.split("-")[0] in names, link
                 if target in names:
                     assert plain(name) in {plain(names[target]), plain(names[target].split(",")[0])}, (link, names[target])
