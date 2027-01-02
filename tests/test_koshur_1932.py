@@ -16,6 +16,7 @@ from segments.tokenizer import Tokenizer
 
 import _package_modules
 from assign_form_ids import fingerprint, mint_id
+from compiled import own_set_links
 from gloss_policy import public_gloss
 from make_cldf import parse_file
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
@@ -657,7 +658,7 @@ def compiled():
     if is_pointer(ROOT / "cldf/forms.csv") or is_pointer(REGISTRY):
         pytest.skip("the Git LFS files are not downloaded")
     with opened(ROOT / "cldf/forms.csv") as handle:
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith("grierson1932kashmiri[")}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Source"].startswith("grierson1932kashmiri[") and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     with opened(REGISTRY) as handle:
@@ -691,5 +692,5 @@ def test_every_link_survives_the_build(compiled):
     for name, line in BY_KEY.items():
         expected = {("variant", idents[line["Variant_Of_Key"]])} if line["Variant_Of_Key"] else set()
         expected |= {("derived" if len(parents(line)) == 1 else "component", idents[part]) for part in parents(line)}
-        expected |= {linked[idents[name]]} if idents[name] in linked else set()
+        expected |= {linked[idents[name]]} if idents[name] in linked else own_set_links(idents[name])
         assert edges.get(idents[name], set()) == expected or name in AWAITING_REBUILD, name

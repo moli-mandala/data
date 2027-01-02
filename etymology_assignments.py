@@ -12,11 +12,13 @@ annotate*, one CSV per source file, all sharing the overlay schema
 * ``data/cdial/etymologies.csv`` and ``data/dedr/etymologies.csv`` — decisions whose child is a
   dictionary entry (CDIAL numbers and ``√`` roots, DEDR ``d…`` ids), e.g. the Proto-Indo-Iranian
   layer and restored CDIAL section-form derivations.
+* ``data/cognate-sets/<batch>-words.csv`` — the words of Jambu's own cognate sets, whatever source they come
+  from (``cognate_sets.py``).
 * ``data/other/forms/etymologies/_pending.csv`` — an inbox for tools that cannot resolve a form's
   source (the browser dev tool).  ``assign_form_ids.py`` files these rows into the right sidecar
   on every build; ``uv run python etymology_assignments.py sort`` does the same offline.
 
-A row belongs to the sidecar of the source that owns its *child* (``Form_ID``).  The build reads
+Any other row belongs to the sidecar of the source that owns its *child* (``Form_ID``).  The build reads
 every sidecar and applies them together, so the split is purely organisational: the graph is
 identical to the former single ``data/etymology-assignments.csv`` overlay.
 
@@ -39,6 +41,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterable, Iterator
 
+import cognate_sets
 from source_files import FORMS_DIR, legacy_prefix_files
 
 ROOT = Path(__file__).resolve().parent
@@ -94,10 +97,11 @@ def source_for_sidecar(path: Path) -> Path | None:
 
 
 def assignment_files() -> list[Path]:
-    """Every existing sidecar, in a deterministic order (forms sidecars, pending, dictionaries)."""
+    """Every existing sidecar, in a deterministic order (forms sidecars, pending, dictionaries, Jambu's own sets)."""
     files = sorted(FORMS_SIDECAR_DIR.glob("*.csv")) if FORMS_SIDECAR_DIR.is_dir() else []
     files = [p for p in files if p != PENDING] + ([PENDING] if PENDING.exists() else [])
     files.extend(p for p in DICTIONARY_SIDECARS if p.exists())
+    files.extend(cognate_sets.word_files())
     return files
 
 
@@ -368,6 +372,8 @@ class SidecarResolver:
 def _misfiled(rows: list[AssignmentRow], resolver: SidecarResolver) -> list[tuple[AssignmentRow, Path | None]]:
     out = []
     for row in rows:
+        if row.path and row.path.parent == cognate_sets.FOLDER:
+            continue
         target = resolver.path_for(row["Form_ID"].strip())
         if row.path == PENDING or (target is not None and target != row.path):
             out.append((row, target))

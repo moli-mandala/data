@@ -88,19 +88,22 @@ it. `attestations.py` writes both files. The dates and the dictionaries' abbrevi
 **Raw data is organised under `data/`**. The script `make_cldf.py` builds the CLDF database in `cldf/` from the raw data. Raw data is all stored in CSV in order to be easy to edit and parse.
 
 Run the complete data build with `make all`. It executes `make_cldf.py`, `link_refs.py`,
-`unify_cldf.py`, `assign_form_ids.py`, `attestations.py`, and finally `align.py` and `sound_changes/derive.py`; alignment must use the final
-unified `Origin_ID` graph so borrowings and redirected entries are aligned to the same ancestors displayed by the
-application. Indo-Aryan forms are not aligned by `align.py`: `derive.py` runs each lect's ordered sound-change chain
-(`sound_changes/`) on the CDIAL headword and writes the resulting rule-labelled alignment and derivation trace.
+`unify_cldf.py`, `assign_form_ids.py`, `attestations.py`, `concepts.py`, `make_refs.py` and some smaller steps.
 
-[`sound_laws/`](sound_laws/README.md) is something else and not part of this build: ordered sound laws without
+Two folders are not part of this build. [`sound_laws/`](sound_laws/README.md) holds ordered sound laws without
 exceptions, which the site runs on every old word, with the reasons for the words that do not follow them.
+[`sound_changes/`](sound_changes/README.md) is research: chains of sound changes for 151 lects, with the scripts that
+score them and align words with their ancestors sound by sound.
 
 The same build can be started on GitHub, without a checkout: *Run workflow* on the page of
 [Rebuild the tables](https://github.com/moli-mandala/data/actions/workflows/rebuild-tables.yml). It offers the
-rebuilt tables as a pull request that says what changed. Each rebuild keeps its three large tables (750 MB with
-1.6 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan includes, so merge all sources
-that belong together first.
+rebuilt tables as a pull request that says what changed. Each rebuild keeps its large tables (0.3 GB for the
+two packed ones, with 2.4 million words) for good in the 10 GB of Git LFS storage that GitHub's free plan
+includes, so merge all sources that belong together first.
+
+The two largest, `cldf/forms.csv` and `data/form-identities.csv`, are 0.9 GB long, and the repository holds them
+packed, as `cldf/forms.csv.gz` and `data/form-identities.csv.gz`. After a clone or a pull, `uv run python
+large_tables.py unpack` writes the plain tables, which everything here reads; builds and tests do it by themselves.
 
 Attested forms receive persistent opaque IDs in `assign_form_ids.py`. The committed
 `data/form-identities.csv` registry keeps those IDs stable across input reordering, etymological
@@ -116,6 +119,10 @@ stays. Manual etymology links are stored next to the source they annotate,
 one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-entry children go
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
+
+Words that belong together and have no entry in Turner's dictionary or in the DEDR get a set of Jambu's own, such
+as `j17` *dagaḍ* 'stone'. [`data/cognate-sets/`](data/cognate-sets/README.md) has the sets with their permanent
+numbers, and says when words get one and how the version of Claude that worked something out is named as its source.
 
 Corrections to single words of the lexical sources are in `data/other/form-corrections.csv`, which
 `make_cldf.py` applies while it reads them (`form_corrections.py`), so the source files stay as
@@ -275,10 +282,9 @@ reconstructions retain their text and source attribution as grouped siblings. Th
 ancestry. Heads without a resolved CDIAL correspondence keep their existing groups.
 
 For an existing built checkout, `python nuristani_grouping.py --install` applies the same pass with
-bounded form loading, validates all graph endpoints and accepted ancestry cycles, checks
-idempotence, and regenerates only alignments whose targets changed. It keeps pre-migration files
-and a change audit in `tmp/nuristani-cdial-grouping/`. This is a graph migration, not a re-ingestion
-or automatic merger of independent source records.
+bounded form loading, and validates all graph endpoints, accepted ancestry cycles and idempotence.
+It keeps pre-migration files and a change audit in `tmp/nuristani-cdial-grouping/`. This is a graph
+migration, not a re-ingestion or automatic merger of independent source records.
 
 Finally, some sources have unusual orthographies that we need to convert to the Sāmapriya-n system. The profiles used by the `segments` library to do so are stored as `conversions/*.txt`; these give substitution rules for orthographic normalisation.
 

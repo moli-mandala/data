@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 import _package_modules
+from compiled import own_set_links
 from originals import NotCheckedHere
 from tags import GENDER_TAGS, GRAMMATICAL_TAGS
 
@@ -689,7 +690,7 @@ def compiled():
         if handle.readline().startswith("version https://git-lfs"):
             pytest.skip("cldf/forms.csv is not downloaded")
         handle.seek(0)
-        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Language_ID"] == "Telugu" and "gwynn1991[" in line["Source"]}
+        nodes = {line["ID"]: line for line in csv.DictReader(handle) if line["Language_ID"] == "Telugu" and "gwynn1991[" in line["Source"] and line["Status"] != "entry"}
     if not nodes:
         pytest.skip("cldf/ was built before this source was added")
     keys = {line["Form_ID"]: line["Source_Key"] for line in link.read(ROOT / "data/form-identities.csv") if line["Form_ID"] in nodes}
@@ -738,6 +739,6 @@ def test_every_link_survives_the_build(compiled):
             {("variant", nodes[line["Variant_Of_Key"]]["ID"])} if line["Variant_Of_Key"] else
             {("component" if "|" in line["Derivation_Parent_Keys"] else "derived", nodes[parent]["ID"])
              for parent in line["Derivation_Parent_Keys"].split("|") if parent}
-            or sidecar.get(nodes[name]["ID"], set()))
+            or sidecar.get(nodes[name]["ID"], set()) | own_set_links(nodes[name]["ID"]))
         found = links.get(name, set())
         assert found == expected or waiting and found < expected, name
