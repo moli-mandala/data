@@ -38,12 +38,14 @@ PACKAGES = {
     "junejo_lari_dictionary_2008": ("20270101-junejo-lari-dictionary", 647, 653, 155, 26),
     "raknai_river_2007": ("20270101-raknai-river", 818, 849, 300, 55),
     "junejo_prem_thar_1994": ("20270101-junejo-prem-thar", 1425, 1404, 979, 142),
+    "prem_utradi_1995": ("20270102-prem-utradi", 610, 616, 290, 118),
+    "memon_shikarpur_1993": ("20270102-memon-shikarpur", 406, 409, 263, 69),
     "thalho_lari_2019": ("20270101-thalho-lari", 1047, 1068, 434, 194),
 }
 STEMS = [stem for stem, *_ in PACKAGES.values()]
 # These have a 16th column, Link_Source.
 CITED = {"20270101-junejo-lari-dictionary", "20270101-raknai-river", "20270101-junejo-prem-thar",
-         "20270101-thalho-lari"}
+         "20270102-prem-utradi", "20270102-memon-shikarpur", "20270101-thalho-lari"}
 # Some links in these are newer than the source, and only those rows have it.
 LATER = {"20261231-grainger-sind", "20261231-grierson-sindhi", "20261231-grierson-odki", "20261231-amin-lasi",
          "20261231-memoni-living", "20261231-neela-halai", "20261231-rohra-kachi", "20261231-baloch-jatki",
@@ -201,6 +203,8 @@ def test_readings_in_jambus_letters():
     assert read("raknai_river_2007", "raknai2007:1327:148") == "aŋgor"
     assert read("raknai_river_2007", "raknai2007:1314:1") == "daryāh jo peṭ"
     assert read("thalho_lari_2019", "thalho2019:39:9") == "ɓumbʰā"
+    assert read("prem_utradi_1995", "prem1995utradi:85:1") == "pañji"
+    assert read("memon_shikarpur_1993", "memon1993shikarpur:93:4") == "ḍramb"
     # Marwari and Gujarati have an ḷ, for which the Sindhi letters of the book on Thar use l, lh, r or ṛ.
     assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:14:marwari") == "kāḷo"
     assert read("junejo_prem_thar_1994", "junejoprem1994thar:basic:88:marwari") == "ṭɔŋg"
@@ -234,7 +238,7 @@ def test_origins_are_entries_or_lenders():
                 else:  # e54 and the like are Indo-Aryan words that Turner lacks and Jambu has as entries
                     assert number.split("-")[0] in turner or re.fullmatch(r"e\d+", number) and number in known
     assert set(lenders) == {"Arabic", "Balochi", "English", "Gujarati", "Hindi", "Indo-Aryan", "Marathi", "Marwari",
-                            "Munda", "Panjabi", "Persian", "Portuguese", "Sanskrit", "Sindhi"}
+                            "Munda", "Panjabi", "Persian", "Portuguese", "Sanskrit", "Sindhi", "Siraiki"}
 
 
 def test_the_newer_links_say_who_made_them():
@@ -255,12 +259,13 @@ def test_the_newer_links_say_who_made_them():
             elif address:
                 *works, version = row[15].split(";")
                 assert version == "claude-opus-5-6"
-                assert ("platts1884" in row[15], "mcgregor" in row[15]) == ("Platts p." in reasons[row[10]], "McGregor p." in reasons[row[10]])
+                assert ["platts1884" in row[15], "mcgregor" in row[15]] == [
+                    bool(re.search(rf"{work} pp?\.", reasons[row[10]])) for work in ("Platts", "McGregor")]
                 assert (f"CDIAL[{address.split('-')[0]}]" in works) == address[:1].isdigit()
                 cited |= {work.split("[")[0] for work in row[15].split(";")}
             else:
                 assert not row[15]
-    assert cited == {"CDIAL", "claude-opus-5-6", "grierson-lsi1928", "jukes1900jatki", "mcgregor", "platts1884"}
+    assert cited == {"CDIAL", "claude-opus-5-6", "dedr", "grierson-lsi1928", "jukes1900jatki", "mcgregor", "platts1884"}
     assert all(re.search(rf"^@\w+\{{{re.escape(key)},$", bibliography, re.M) for key in cited)
     # bādal 'cloud' is a loan from Hindi: Turner says so (11567), and Platts has the Hindi word.
     assert entry("junejoprem1994thar:basic:21:sindhi:2")[15] == "CDIAL[11567];platts1884[p. 119];claude-opus-5-6"
@@ -506,6 +511,43 @@ def test_thalhos_dictionary_of_lari():
     # Names of clans, rivers, places and people are not in.
     left = sys.modules["sindh_sources"].tabbed(package / "left-out.tsv")
     assert len(left) == 422 and all(item["What_It_Is"] for item in left)
+
+
+@pytest.mark.parametrize("package, source, guesses, left_out, languages, places", [
+    ("prem_utradi_1995", "prem1995utradi", 59, 3,
+     {"S": 535, "Bal": 32, "Brahui": 31, "kcch": 12, "srk": 6},
+     {"mewaram1910-upper-sind": 501, "la": 23, "memon-s-shikarpur": 13}),
+    ("memon_shikarpur_1993", "memon1993shikarpur", 14, 13,
+     {"S": 396, "thar": 8, "kcch": 5},
+     {"memon-s-shikarpur": 354, "la": 24, "mewaram1910-upper-sind": 20, "brohi-thar-thari": 8, "brohi-s-machki": 4,
+      "brohi-s-jaghdali": 4, "baloch-s-kohistan": 4, "brohi-s-firaki": 4}),
+])
+def test_the_books_on_northern_sindhi(package, source, guesses, left_out, languages, places):
+    words = rows(PACKAGES[package][0])
+    typed = {f"{source}:{item['Number']}": item for item in sys.modules["sindh_sources"].tabbed(RAW / package / "words.tsv")}
+    assert [row[10] for row in words] == list(typed)
+    # Whom the book names decides the language and the dialect.
+    assert Counter(row[0] for row in words) == languages
+    assert Counter(tag.split(":")[2] for row in words for tag in row[14].split() if tag.startswith("dialect:")) == places
+    guessed = {row[10] for row in words if "so they are a guess" in row[6]}
+    assert guessed == {key for key, item in typed.items() if item["Vowels"] == "guessed"} and len(guessed) == guesses
+    left = sys.modules["sindh_sources"].tabbed(RAW / package / "left-out.tsv")
+    assert len(left) == left_out and all(item["What_It_Is"] for item in left)
+
+
+def test_what_sets_northern_sindhi_apart():
+    def word(key):
+        return entry(key)[1:4]
+
+    # It keeps the r of old tr and dr, and says 'I shall …' with -m.
+    assert word("prem1995utradi:31:1") == ["8265", "puṭr", "son"]
+    assert word("memon1993shikarpur:39:1") == ["8265", "puṭru", "son"]
+    assert word("memon1993shikarpur:39:16") == ["11387", "vāḍʰr", "leather rope"]
+    assert word("memon1993shikarpur:53:1") == ["2534", "īndum", "I shall come"]
+    # Balochi and Brahui have such words from their neighbours. Three words of Brahui are its own, from Dravidian.
+    others = [row for row in rows("20270102-prem-utradi") if row[0] in ("Bal", "Brahui")]
+    assert {row[2]: row[1] for row in others if row[1]} == {"bare": "d5270", "kaniŋg": "d1957", "der": "d5151"}
+    assert Counter("loanword" in row[14].split() for row in others if not row[1]) == {True: 46, False: 14}
 
 
 def test_new_languages_are_placed():
