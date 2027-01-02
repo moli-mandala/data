@@ -15,6 +15,7 @@ from entries import Meaning
 from labels import Relation
 
 KEY = "gwynn1991"
+CLAUDE = "claude-opus-5-6"                                         # worked out every link that Gwynn does not state himself
 
 
 @dataclass
@@ -46,7 +47,7 @@ class Word:
     keys: list[str] = field(default_factory=list)                    # rows made from the article
     link: object = None                                              # link.Link: entries of DEDR and DBIA
     loan: object = None                                              # loans.Loan: entries of CDIAL
-    parts: list[Word] = field(default_factory=list)                  # the two words that a compound is made of
+    parts: list[Word] = field(default_factory=list)                  # the words that a compound is made of
     remarks: list[str] = field(default_factory=list)
     first: Word | None = None                                        # of another word in a heading: the one that the article is about
     others: list[Word] = field(default_factory=list)                 # of that one: the others, which have the same meaning

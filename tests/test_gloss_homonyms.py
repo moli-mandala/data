@@ -93,6 +93,11 @@ def test_a_noun_may_come_from_a_verb(settled):
     assert settled(words, [("a", "old")])["a"] == ("BOW", "tags")
 
 
+def test_a_kuki_chin_verb_may_be_an_english_adjective(settled):
+    words = [("a", "hi", "xyz", "light", "verb", "s"), ("b", "ta", "zaŋ", "light", "verb Kuki-Chin-form-I", "s")]
+    assert settled(words) == {"a": None, "b": ("LIGHT (WEIGHT)", "tags")}
+
+
 def test_relatives_get_a_second_look_after_the_tags(settled):
     words = [
         ("old", "sa", "mákṣā", "", "", "s"),

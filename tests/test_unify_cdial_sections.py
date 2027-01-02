@@ -8,6 +8,7 @@ from unify_cldf import (
     _REPLACED_BY,
     _ref_form,
     derivation_morpheme,
+    derived_headword,
     ext_morpheme,
     is_derivation_section,
     section_flags,
@@ -40,6 +41,22 @@ def test_derivation_sections_with_explicit_morphemes_remain_branches():
     historical = "Deriv. with -<i>er</i>- &lt; -<i>a-tara</i>-"
     assert derivation_morpheme(historical) == "-er-"
     assert section_kind(historical) == ("deriv-morph", "-er-", "ext:er")
+
+
+def test_a_derived_word_keeps_the_ending_of_its_verb_and_the_sounds_of_its_base():
+    def derived(base, suffix):
+        return derived_headword(base, suffix, "Indo-Aryan")
+
+    assert derived("drávati", "-ḍ-") == "*dravaḍati"
+    assert derived("lipyátē", "-ṭṭ-") == "*lipyaṭṭatē"
+    assert derived("pacyátē", "-aya-") == "*pacyayatē"
+    assert derived("śr̩ṇṓti", "-aya-") == "*śr̩ṇayati"
+    assert derived("jā́ti", "-kk-") == "*jātikk-"
+    assert derived("káṭu", "-kk-") == "*kaṭukk-"
+    assert derived("kṓśa", "-ṭṭ-") == "*kōśaṭṭ-"
+    assert derived("uccá", "-akka-") == "*uccakka-"
+    assert derived("hástin", "-l-") == "*hastil-"
+    assert derived("*laṭṭʰ", "-ḍ-") == "*laṭṭʰaḍ-"
 
 
 def test_a_group_whose_origin_turner_doubts_is_uncertain():

@@ -1,9 +1,10 @@
 # Origins of the Kusunda words
 
-`links.csv` leads the Kusunda words of Watters (2006), Aaley (2021) and Aaley & Bodt (2020) to where they
-come from: 304 lines to the reconstructed ground forms of Aaley & Bodt, 59 for the parts of compounds and
-phrases, 40 to Nepali and other Indo-Aryan words, and one to another Kusunda word. `build_links.py` writes
-them into the etymology files of the three sources (`data/other/forms/etymologies/20260901-…kusunda….csv`)
+`links.csv` leads the Kusunda words of Watters (2006), Aaley (2021), Aaley & Bodt (2020) and two older lists
+(Hodgson 1857 and the Rosetta Project's, [`../kusunda_lists_2027`](../kusunda_lists_2027/README.md)) to where they
+come from: 541 lines to the reconstructed ground forms of Aaley & Bodt, 119 for the parts of compounds and
+phrases, 59 to Nepali and other Indo-Aryan words, and 97 to another Kusunda word, mostly one of Watters's. `build_links.py`
+writes them into the etymology files of the sources (`data/other/forms/etymologies/…kusunda….csv`)
 and stops when a word or an origin no longer has the form that the table gives.
 
 ## What was compared
@@ -11,6 +12,7 @@ and stops when a word or an origin no longer has the form that the table gives.
 All 877 headwords of Watters and all 161 words of Aaley's *Kusunda Gipan* were compared twice: with the
 203 entries of Proto-Kusunda and with the words of Turner's Nepali dictionary, first by a program that
 listed the nearest words in form and meaning, then by reading the lists. The lists themselves are not kept.
+The 574 words of the two older lists were compared in the same way with the entries, with Watters and with Turner.
 
 - **accepted**: form and meaning agree, or differ in ways that the sources show elsewhere (Nepali ā is
   often ə in Kusunda: *ghāu* > *gəi* ‘wound’, *ṭhāũ* > *tʰəwə* ‘place’).

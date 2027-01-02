@@ -39,6 +39,12 @@ CHECKED_PROFILE_FILES = {
     "osada-turi": ["20261231-osada-turi.csv"],
     "mohan-nihali": ["20261231-mohan-nihali.csv"],
     "desilva-vedda": ["20261231-desilva-vedda.csv"],
+    "parker-ceylon": ["20270101-parker-ceylon.csv"],
+    "sunny-yasin": ["20270101-sunny-yasin.csv"],
+    "munshi-srinagar": ["20270101-munshi-srinagar.csv"],
+    "biddulph-nager": ["20270101-biddulph-nager.csv"],
+    "lorimer-yasin": ["20270101-lorimer-yasin.csv"],
+    "zarubin-yasin": ["20270101-zarubin-yasin.csv"],
     "kobayashi-kherwarian": ["20261231-kobayashi-kherwarian.csv"],
     "nagaraja-korku": ["20261231-nagaraja-korku.csv"],
     "mahapatra-gta": ["20261231-mahapatra-gta.csv"],
@@ -164,6 +170,12 @@ CHECKED_PROFILE_FILES = {
 }
 # The second part of Sheth's dictionary: its compounds, verb forms and articles of many senses.
 CHECKED_PROFILE_FILES["sheth-ddsa"] += ["20261231-sheth-complex.csv", "20261231-sheth-complex-sanskrit.csv"]
+# VanBik 2009 keeps the spelling of each language, so one file goes through nine profiles.
+CHECKED_PROFILE_FILES.update({profile: [("20270101-vanbik-kuki-chin.csv", languages)] for profile, languages in {
+    "vanbik-lai": {"HakhaChin", "FalamChin", "ThadoChin"}, "vanbik-mizo": {"Mizo", "PaiteChin"},
+    "vanbik-tedim": {"TedimChin"}, "vanbik-mara": {"MaraChin"}, "vanbik-sizang": {"SizangChin"},
+    "vanbik-mindat-cho": {"MindatCho"}, "vanbik-asho": {"AshoChin"}, "vanbik-khumi": {"KhumiChin"},
+    "vanbik-ipa": {"DaaiChin", "KaangChin", "MatuChin", "Pangkhua"}}.items()})
 
 
 def convert(profile: str, value: str) -> str:
