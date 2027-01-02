@@ -6,7 +6,7 @@ lists each word that does not come out right, with its reason or as unexplained.
 
 | file | what |
 |---|---|
-| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Bihari, Punjabi, Lahnda, Saraiki, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese, Odia, Sinhala and Dhivehi, and to the Hindi, Awadhi, Braj, Punjabi, Marathi and Bengali of older texts: the laws in their order, then the recurring exceptions |
+| `indo-aryan.laws` | Old Indo-Aryan to Pali and Prakrit, and on to Hindi, Bihari, Punjabi, Lahnda, Saraiki, Sindhi, Kholosi, Gujarati, Marathi, Kumaoni, Nepali, Maithili, Bengali, Assamese, Odia, Kashmiri, Sinhala and Dhivehi, and to the Hindi, Awadhi, Braj, Punjabi, Marathi and Bengali of older texts: the laws in their order, then the recurring exceptions |
 | `indo-iranian.laws` | Proto-Indo-Iranian to Old Indo-Aryan and to Proto-Iranian. A noun is compared in the nominative, and a root in the form that the books have chosen |
 | `dravidian.laws` | Proto-Dravidian to 22 languages, from Tamil to Brahui, tested on the words that have a number of the Dravidian Etymological Dictionary. Only the root of a word is compared |
 | `dravidian-roots.csv` | how the Proto-Dravidian forms are read as roots |
