@@ -5,7 +5,9 @@
 grammatical label, the meaning, and Bodding's remarks on use and on origin in a few words.  README.md says how
 the table was made from the scan.  Bodding explains many words by another one ("the same as rabać ribić"); the
 table names the entry whose meaning is meant, and the entries that a phrase or a formed word is made of.  Where
-that word stands in one of his other four volumes, Campbell's dictionary of 1899 supplies it.
+that word stands in one of his other four volumes, Campbell's dictionary of 1899 supplies it.  The column
+``Unnamed_Parts`` has the words of a phrase to which Bodding himself does not refer; such a row says in its
+``Link_Source`` that Claude Opus 5.6 found them.
 
     python3 data/other/forms/raw_data/bodding_santal_5_1936/import_source.py --install
 """
@@ -27,6 +29,7 @@ SOURCE = "BSDV5"  # the siglum under which Rau 2019 cites it
 PREFIX = "bodding1936santali"
 LANGUAGE = "sa"
 SEED = 1936
+VERSION = "claude-opus-5-6"
 CAMPBELL = "20261231-campbell-santali"
 
 
@@ -54,11 +57,13 @@ def build(records: list[dict]) -> tuple[list[list[str]], list[dict]]:
         parents = [own.get(name, name) for name in record["Parents"].split("|") if name]
         for place, word in enumerate(record["Headwords"].split(" | ")):
             word_key = f"{key}:v{place + 1}" if place else key
+            page = f"{SOURCE}[p. {record['Page']}]"
             rows.append(row(
-                LANGUAGE, word.lower(), record["Meaning"], f"{SOURCE}[p. {record['Page']}]", word_key,
+                LANGUAGE, word.lower(), record["Meaning"], page, word_key,
                 notes=record["Note"], etymology=record["Origin"],
                 variant_of=variant_of or (key if place else ""), parents=[] if place else parents,
-                tags=record["Tags"].split()))
+                tags=record["Tags"].split(),
+                link_source=f"{page};{VERSION}" if record["Unnamed_Parts"] and not place else ""))
             item["keys"].append(word_key)
     return rows, audit
 

@@ -60,12 +60,15 @@ def sha256(path: Path) -> str:
 
 def row(language: str, form: str, gloss: str, source: str, key: str, *, native: str = "",
         phonemic: str = "", notes: str = "", etymology: str = "", variant_of: str = "",
-        borrowed_from: str = "", parents=(), tags=()) -> list[str]:
-    """One line of the 15-column rich import schema; only :func:`link` fills Parameter_ID."""
+        borrowed_from: str = "", parents=(), tags=(), link_source: str | None = None) -> list[str]:
+    """One line of the rich import schema; only :func:`link` fills Parameter_ID.
+
+    A source whose ``link_source`` is not None has the 16th column, which says who made a link."""
     return [
         language, "", close_up(squeeze(form)), spaced(squeeze(gloss)), nfc(native), nfc(phonemic), spaced(squeeze(notes)),
         source, "", spaced(squeeze(etymology)), key, variant_of, borrowed_from, "|".join(parents),
         " ".join(dict.fromkeys(tag for tag in tags if tag)),
+        *([] if link_source is None else [link_source]),
     ]
 
 
@@ -216,9 +219,9 @@ def check_rows(rows: list[list[str]], audit: list[dict], elsewhere=frozenset()) 
     if len(keys) != len(set(keys)):
         raise ValueError(f"repeated Entry_Key: {[k for k, n in Counter(keys).items() if n > 1][:5]}")
     known = set(keys) | elsewhere
+    if {len(item) for item in rows} not in ({WIDTH}, {WIDTH + 1}):  # with or without Link_Source
+        raise ValueError(f"expected {WIDTH} or {WIDTH + 1} columns in every row")
     for item in rows:
-        if len(item) != WIDTH:
-            raise ValueError(f"expected {WIDTH} columns: {item}")
         if not item[0] or not item[2] or not item[7] or not item[10]:
             raise ValueError(f"missing language, form, source or key: {item}")
         for column in (2, 3, 4, 5, 6, 9):
