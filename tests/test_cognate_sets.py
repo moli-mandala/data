@@ -240,7 +240,7 @@ def test_a_word_without_a_key_may_get_another_spelling(folder, monkeypatch, note
     import assign_form_ids
 
     respellings = C.ROOT / "data/form-respellings.csv"
-    write(respellings, ["Form_ID", "Original", "Language_ID"], [{"Form_ID": "f_k", "Original": "totā"}])
+    write(respellings, ["Form_ID", "Original"], [{"Form_ID": "f_k", "Original": "totā"}])
     monkeypatch.setattr(assign_form_ids, "RESPELLINGS", [respellings])
     write_registry([{"Form_ID": "f_k", "Language_ID": "K"}])
     folder(words=[link("f_m"), link("f_g"), link("f_k", Notes=note)])

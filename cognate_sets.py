@@ -138,7 +138,7 @@ def in_the_sources(ids: set[str]) -> dict[str, dict]:
         with path.open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle):
                 if row["Original"]:
-                    add(row["Form_ID"], row["Language_ID"] or language_of.get(row["Form_ID"], ""), row["Original"])
+                    add(row["Form_ID"], row.get("Language_ID") or language_of.get(row["Form_ID"], ""), row["Original"])
     for path in sorted((ROOT / "data/other/params").glob("*-donors.csv")):
         with path.open(encoding="utf-8", newline="") as handle:
             for name, language, original, gloss, source in (row[:5] for row in csv.reader(handle) if len(row) > 4):
