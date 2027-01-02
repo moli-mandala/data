@@ -120,6 +120,10 @@ one `data/other/forms/etymologies/<source>.csv` per lexical source (dictionary-e
 to `data/<dictionary>/etymologies.csv`), and applied against persistent form IDs. See
 `etymology_assignments.py`.
 
+Words that belong together and have no entry in Turner's dictionary or in the DEDR get a set of Jambu's own, such
+as `j17` *dagaḍ* 'stone'. [`data/cognate-sets/`](data/cognate-sets/README.md) has the sets with their permanent
+numbers, and says when words get one and how the version of Claude that worked something out is named as its source.
+
 Corrections to single words of the lexical sources are in `data/other/form-corrections.csv`, which
 `make_cldf.py` applies while it reads them (`form_corrections.py`), so the source files stay as
 their importers write them. Most rows undo a link between two synonyms that a source prints side by
@@ -206,8 +210,10 @@ through Persian, Arabic, Balochi or English, or are compounds.
 
 The Munda lists of December 2026 have their loans in the same place. The note of each says whether the
 list marks the word itself. Source words that CDIAL lacks, most of them Persian, Arabic or English, are
-entries in `data/other/params/20261231-munda-loan-donors.csv`, and for Bhaduri's Mundari dictionary in
-`data/other/params/20261231-bhaduri-loan-donors.csv`, unless Jambu had them already.
+entries in `data/other/params/20261231-munda-loan-donors.csv`, and for the books of Bhaduri (Mundari),
+Burrows (Ho), Ramamurti (Sora) and Tickell (Ho) in `20261231-bhaduri-loan-donors.csv`,
+`20261231-burrows-loan-donors.csv`, `20270101-ramamurti-loan-donors.csv` and `20270101-tickell-loan-donors.csv`
+beside it, unless Jambu had them already. Telugu loans in Sora lead to the Telugu word.
 
 Most lists of Dravidian words name no origins at all: SIL's surveys, the census reports, Grierson's
 survey, the dictionaries of Badaga, Toda and Kota. Their words without an etymon were compared with
@@ -1472,10 +1478,23 @@ code: 6,691 Mundari rows from the 6,140 entries on its 229 pages, which Claude r
 2,162 of its words are linked as borrowed, 1,523 of them to a word of Turner's. Bhaduri compares many
 words with Hindi, Bengali or Sanskrit without calling them loans, and again the links are Jambu's own.
 
+The Ho vocabulary in Burrows's *Ho Grammar* of 1915 (`burrows_ho_1915`) is the third book read in this way:
+1,904 rows from 1,860 entries on 35 pages. 324 of its words are linked as borrowed, 255 of them to a word of
+Turner's. Burrows marks no loans, so these links are Jambu's own too.
+
+Ramamurti's *Sora-English Dictionary* of 1938 (`ramamurti_sora_1938`) is the fourth: 12,378 Sora rows from its
+308 pages, and 431 words of Gutob, Gorum and Remo that the author's son had collected and the book compares.
+4,118 rows name the words that they are made of. 792 of the others stand under a Munda etymon, and 614 are
+linked as borrowed, 353 of them to a word of Turner's and 133 to a Telugu word.
+
+Tickell's *Vocabulary of the Ho language* of 1840 (`tickell_ho_1840`) is the fifth and the oldest: 1,119 rows from
+1,140 entries, in an English spelling that `conversion/tickell-ho.txt` turns into Jambu's. 373 of its words stand
+under a Munda etymon, and 117 are linked as borrowed, 107 of them to a word of Turner's.
+
 Apart from these loans, a word is linked to an etymon only where a source names the connection, and
-`munda_batch_2026/links.tsv` lists every such link with its evidence. 245 records are the very
-words that Rau 2019 cites from Peterson, the archive, Campbell and Bhaduri; they replace the excerpts that
-`data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
+`munda_batch_2026/links.tsv` lists every such link with its evidence. 354 records are the very
+words that Rau 2019 cites from Peterson, the archive, Campbell, Bhaduri and Ramamurti; they replace the
+excerpts that `data/munda/forms.csv` had for them. 126 Turi rows follow Osada's references to Pinnow 1959 and
 Munda 1968. The importers link nothing else; the next package does.
 
 The Odisha government's dictionaries of 2018 add 19,767 words of eight Munda languages. They are
@@ -1488,10 +1507,11 @@ Proto-Munda form of Rau 2019, a Proto-Kherwarian form of Munda 1968, or an entry
 `data/other/params/20261231-munda-etyma.csv`. The file's own words are not installed. `link.py` links
 a word when a set cites it: the same language, the same word apart from spelling, and a meaning in
 common. A word of a Kherwarian language may also match the word that a set cites from another one.
-Similar sound alone never links a word. 14,912 words have their etymon from this, and 232
-Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary that the program
-passed over were linked by hand to the same etyma, because the set's word differs more in spelling or
-meaning; the note of each names that word.
+Similar sound alone never links a word. 15,282 words have their etymon from this, and 232
+Proto-Kherwarian entries an older one above them. 157 words of Bhaduri's dictionary and 174 of Burrows's
+vocabulary that the program passed over were linked by hand to the same etyma, because the set's word
+differs more in spelling or meaning; the note of each names that word. In the books of Ramamurti and Tickell
+Claude read every match, so all their links name `claude-opus-5-6` as their source, after the set.
 
 260 of the entries stand for sets without a reconstruction. As in DEDR, a cited word heads such an
 entry (from Kharia, where the set has one) and the tag `not-reconstructed` says that it is not a
@@ -2005,15 +2025,16 @@ from 27,673 articles, with the printed Telugu script. Examples, phrases and prov
 texts. 925 repairs of the digital text, each read from the images of the printed pages, are listed in
 the package.
 
-The book has hardly any etymologies, so the links are Jambu's own. 6,217 words stand under the entries of DEDR
-and DBIA that have the word or the word from which it is formed, and 4,418 are linked as loans to an
+The book has hardly any etymologies, so the links are Jambu's own, worked out by Claude Opus 5.6, which each link
+names as its source (`claude-opus-5-6`). 6,486 words stand under the entries of DEDR
+and DBIA that have the word or the word from which it is formed, and 4,556 are linked as loans to an
 Indo-Aryan headword of CDIAL. Verbs in *-incu* go to the Sanskrit verb or, where Turner has only the noun, to
-the noun. 697 more are loans whose source Turner lacks, such as *kurcī* 'chair' (Arabic *kursī*) and *sipāyi*
+the noun. 849 more are loans whose source Turner lacks, such as *kurcī* 'chair' (Arabic *kursī*) and *sipāyi*
 'soldier' (Hindi-Urdu *sipāhī*). They go to the place where Jambu has the source word, most often a word that
-KEED names for the same Kannada loan. `donors.csv` in the package lists them, and the 42 source words that
-Jambu did not have are entries in `data/other/params/20270101-telugu-loan-donors.csv`. 3,029 words, such as
-*kaṣṭapaḍu* 'to toil', are derived from another word of the dictionary, and 7,311 compounds, such as
-*cintapaṇḍu* 'ripe tamarind', have their two words as parts. 5,685 rows are left without a link. Where a
+KEED names for the same Kannada loan. `donors.csv` in the package lists them, and the 26 English source words that
+Jambu did not have are entries in `data/other/params/20270101-telugu-loan-donors.csv`. 3,910 words, such as
+*kaṣṭapaḍu* 'to toil', are derived from another word of the dictionary, and 7,916 compounds, such as
+*cintapaṇḍu* 'ripe tamarind', have their words as parts. 3,641 rows are left without a link. Where a
 heading has two words with one meaning (*garbʰavati, garbʰiṇi* 'pregnant woman'), each has its own row and
 origin. The audit names the entries that were considered and left out.
 

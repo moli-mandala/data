@@ -80,8 +80,11 @@ def rules_path(stem):
 def load_inputs(forms_path, edges_path):
     """Forms whose rank-1 chain reaches an Indo-Aryan headword through a reflex edge."""
     info, lang_of = {}, {}
+    cited_heads = set()  # sets without an old form, headed by one of their words
     with open(forms_path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
+            if "not-reconstructed" in row["Tags"].split():
+                cited_heads.add(row["ID"])
             lang_of[row["ID"]] = row["Language_ID"]
             info[row["ID"]] = (row["Form"], row["Gloss"], row["Source"].split(";")[0].split("[")[0])
     rank1 = {}
@@ -111,7 +114,7 @@ def load_inputs(forms_path, edges_path):
         if lang == PARENT or not form.strip() or "°" in form:
             continue
         eid = etymon_of(fid)
-        if eid and info[eid][0].strip():
+        if eid and eid not in cited_heads and info[eid][0].strip():
             out.append((fid, lang, eid, info[eid][0], gloss or info[eid][1], form, src))
     return out, lang_of
 

@@ -12,11 +12,13 @@ annotate*, one CSV per source file, all sharing the overlay schema
 * ``data/cdial/etymologies.csv`` and ``data/dedr/etymologies.csv`` — decisions whose child is a
   dictionary entry (CDIAL numbers and ``√`` roots, DEDR ``d…`` ids), e.g. the Proto-Indo-Iranian
   layer and restored CDIAL section-form derivations.
+* ``data/cognate-sets/<batch>-words.csv`` — the words of Jambu's own cognate sets, whatever source they come
+  from (``cognate_sets.py``).
 * ``data/other/forms/etymologies/_pending.csv`` — an inbox for tools that cannot resolve a form's
   source (the browser dev tool).  ``assign_form_ids.py`` files these rows into the right sidecar
   on every build; ``uv run python etymology_assignments.py sort`` does the same offline.
 
-A row belongs to the sidecar of the source that owns its *child* (``Form_ID``).  The build reads
+Any other row belongs to the sidecar of the source that owns its *child* (``Form_ID``).  The build reads
 every sidecar and applies them together, so the split is purely organisational: the graph is
 identical to the former single ``data/etymology-assignments.csv`` overlay.
 
@@ -39,6 +41,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Iterable, Iterator
 
+import cognate_sets
 from source_files import FORMS_DIR, legacy_prefix_files
 
 ROOT = Path(__file__).resolve().parent
@@ -94,10 +97,11 @@ def source_for_sidecar(path: Path) -> Path | None:
 
 
 def assignment_files() -> list[Path]:
-    """Every existing sidecar, in a deterministic order (forms sidecars, pending, dictionaries)."""
+    """Every existing sidecar, in a deterministic order (forms sidecars, pending, dictionaries, Jambu's own sets)."""
     files = sorted(FORMS_SIDECAR_DIR.glob("*.csv")) if FORMS_SIDECAR_DIR.is_dir() else []
     files = [p for p in files if p != PENDING] + ([PENDING] if PENDING.exists() else [])
     files.extend(p for p in DICTIONARY_SIDECARS if p.exists())
+    files.extend(cognate_sets.word_files())
     return files
 
 
@@ -212,8 +216,9 @@ class SidecarResolver:
     2. ``Source_Key`` — a ``legacy:<stem>:row:n`` key or a rich importer's immutable
        ``Entry_Key``, looked up in column 11 of the source CSVs;
     3. the citation key of ``Source`` — rows namespaced under a non-numeric etymon
-       (``d1-2``, ``m1-1``, ``1907-2-1``) carry no file in their id, so find the source CSVs whose
-       ``Source`` column cites that key, disambiguating several by the row's own form and gloss;
+       (``d1-2``, ``m1-1``, ``1907-2-1``) carry no file in their id, so find the source CSVs (Rau's
+       table ``data/munda/forms.csv`` among them) whose ``Source`` column cites that key,
+       disambiguating several by the row's own form and gloss;
        a key cited by no survey CSV but by a dictionary input (``dedr``) resolves to that
        dictionary's sidecar.
     """
@@ -227,7 +232,7 @@ class SidecarResolver:
             self._index(registry)
         self._prefix_files: dict[str, str] | None = None
         self._param_stems: dict[str, str] | None = None
-        self._csv_index: tuple[dict[str, str], dict[str, set[str]], set[tuple[str, str, str]]] | None = None
+        self._csv_index: tuple[dict[str, Path], dict[str, set[Path]], set[tuple[Path, str, str]]] | None = None
 
     _KEEP = ("Legacy_ID", "Source_Key", "Source", "Original", "Gloss")
 
@@ -270,29 +275,31 @@ class SidecarResolver:
                             self._param_stems.setdefault(row[0], path.stem)
         return self._param_stems
 
-    def _scan_sources(self) -> tuple[dict[str, str], dict[str, set[str]], set[tuple[str, str, str]]]:
-        """One pass over the survey CSVs: Entry_Key → stem, citation key → stems, (stem, form, gloss)."""
+    def _scan_sources(self) -> tuple[dict[str, Path], dict[str, set[Path]], set[tuple[Path, str, str]]]:
+        """One pass over the source CSVs: Entry_Key → sidecar, citation key → sidecars, (sidecar, form, gloss)."""
         if self._csv_index is None:
-            entry_keys: dict[str, str] = {}
-            cited: dict[str, set[str]] = defaultdict(set)
-            content: set[tuple[str, str, str]] = set()
-            for path in sorted((ROOT / FORMS_DIR).glob("*.csv")):
+            entry_keys: dict[str, Path] = {}
+            cited: dict[str, set[Path]] = defaultdict(set)
+            content: set[tuple[Path, str, str]] = set()
+            sources = {path: sidecar_for_source(path) for path in sorted((ROOT / FORMS_DIR).glob("*.csv"))}
+            sources[ROOT / "data/munda/forms.csv"] = MUNDA_SIDECAR
+            for path, sidecar in sources.items():
                 with path.open(encoding="utf-8", newline="") as handle:
                     for row in csv.reader(handle):
                         if len(row) > 3:
-                            content.add((path.stem, row[2].strip(), row[3].strip()))
+                            content.add((sidecar, row[2].strip(), row[3].strip()))
                         if len(row) > 7:
                             for key in row[7].split(";"):
                                 key = key.split("[", 1)[0].strip()
                                 if key:
-                                    cited[key].add(path.stem)
+                                    cited[key].add(sidecar)
                         if len(row) > 10 and row[10].strip():
-                            entry_keys[row[10].strip()] = path.stem
+                            entry_keys[row[10].strip()] = sidecar
             self._csv_index = (entry_keys, dict(cited), content)
         return self._csv_index
 
     @property
-    def entry_keys(self) -> dict[str, str]:
+    def entry_keys(self) -> dict[str, Path]:
         return self._scan_sources()[0]
 
     @staticmethod
@@ -342,20 +349,18 @@ class SidecarResolver:
         # 2. immutable source record key
         if source_key.startswith("legacy:"):
             return sidecar_for_source(source_key.split(":")[1])
-        if source_key:
-            stem = self.entry_keys.get(source_key)
-            if stem:
-                return sidecar_for_source(stem)
+        if source_key in self.entry_keys:
+            return self.entry_keys[source_key]
         # 3. citation key of the form's Source, disambiguated by content
         keys = [k.split("[", 1)[0].strip() for k in record["Source"].split(";")]
         keys = [k for k in keys if k]
         _, cited, content = self._scan_sources()
         for key in keys:
-            stems = cited.get(key, set())
-            if len(stems) > 1:
-                stems = {s for s in stems if (s, record["Original"], record["Gloss"]) in content}
-            if len(stems) == 1:
-                return sidecar_for_source(next(iter(stems)))
+            sidecars = cited.get(key, set())
+            if len(sidecars) > 1:
+                sidecars = {s for s in sidecars if (s, record["Original"], record["Gloss"]) in content}
+            if len(sidecars) == 1:
+                return next(iter(sidecars))
         for key in keys:
             if key in self._DICTIONARY_KEYS:
                 return self._DICTIONARY_KEYS[key]
@@ -368,6 +373,8 @@ class SidecarResolver:
 def _misfiled(rows: list[AssignmentRow], resolver: SidecarResolver) -> list[tuple[AssignmentRow, Path | None]]:
     out = []
     for row in rows:
+        if row.path and row.path.parent == cognate_sets.FOLDER:
+            continue
         target = resolver.path_for(row["Form_ID"].strip())
         if row.path == PENDING or (target is not None and target != row.path):
             out.append((row, target))

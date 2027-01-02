@@ -162,8 +162,10 @@ class Dravidian:
                 entry = above[entry]
             if ident in appendix or heads.get(entry) in PROTO:
                 self.add(Known(ident, row["Form"], row["Gloss"], appendix.get(ident) or names.get(entry, entry), row["Source"]))
+        self.sets: dict[str, str] = {}                              # where DBIA prints each of its sets
         with (repository / "data/dbia/forms.csv").open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader(handle, COLUMNS):
+                self.sets.setdefault(row["Parameter_ID"], row["Source"])
                 if row["Language_ID"] == "Telugu":
                     self.entries.setdefault(row["Parameter_ID"], "")        # a set that no build has seen yet
                     self.add(Known(row["Entry_Key"], convert(row["Form"], "dedr"), row["Gloss"], row["Parameter_ID"], row["Source"]))
@@ -171,6 +173,10 @@ class Dravidian:
     def add(self, word: Known) -> None:
         self.words[key(word.form)].append(word)
         self.under[word.parent].append(word)
+
+    def cited(self, parent: str) -> str:
+        """Where DEDR or DBIA prints an entry."""
+        return self.sets.get(parent) or f"dedr[{'appendix ' * parent.startswith('da')}entry {parent.lstrip('da')}]"
 
     def decided(self, value: str, forms: list[str], meaning: str) -> Link:
         """The entries that ``editorial.csv`` names; ``words`` holds the word that comes closest in each."""

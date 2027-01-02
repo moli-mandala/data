@@ -399,6 +399,7 @@ def test_table_of_readings_names_articles_and_known_kinds(articles):
 
 def test_source_only_build_preserves_homographs_variants_and_stable_ids(tmp_path, monkeypatch):
     import burushaski_comparisons
+    import cognate_sets
     import make_cldf
     import unify_cldf
     from assign_form_ids import assign_ids
@@ -423,6 +424,7 @@ def test_source_only_build_preserves_homographs_variants_and_stable_ids(tmp_path
                  "data/dbia/comparisons.csv"]:
         (tmp_path / name).write_text(",".join(make_cldf.CROSS_FAMILY_COLUMNS) + "\n")
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cognate_sets, "FOLDER", tmp_path / "data/cognate-sets")
     for name in ["lang_set", "param_set", "included_params"]:
         monkeypatch.setattr(make_cldf, name, set())
     make_cldf.main()

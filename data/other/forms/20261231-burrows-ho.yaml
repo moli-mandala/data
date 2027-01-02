@@ -1,0 +1,18 @@
+file: 20261231-burrows-ho.csv
+defaults:
+  transcription:
+    profile: burrows-ho
+    input: form
+    preserve_hyphens: true
+  identity:
+    legacy_ids: stem
+    append_order: 177
+    dedupe_by_entry_key: true
+  importer:
+    commands:
+      - [data/other/forms/raw_data/burrows_ho_1915/import_source.py, --install]
+    note: Reads records.csv and the three small tables beside it; the scan is not needed.
+sources:
+  burrows1915ho:
+    forms: {split_alternates: false}
+    reference: {editor: Aryaman Arora and Claude Opus 5.6, ocr: true, etymology_provenance: jambu}
