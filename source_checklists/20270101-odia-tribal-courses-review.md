@@ -89,6 +89,11 @@ beforehand, with the meaning, language and native spelling of the source files, 
 have here; the two sources have no other links. On those tables the whole test suite passes (7,034 tests passed, 30 were skipped, none
 failed).
 
+With the 1,994 links of the courses' Munda words a third complete build, of main at `75aef947` (2 January 2027), ended in the same way. All
+4,996 lines of the sidecar arrived, and no word has two first links. In the whole suite on those tables 7,443 tests passed, 30 were skipped
+and four failed; none of the four comes from this source (the review of the dictionaries, `20261231-odia-tribal-review.md`, says what
+they are).
+
 ## Not done here
 
 - The compiled tables in `cldf/` are left to the next full build, and so are the generated checklist, `source_checklists/manifest.json` and

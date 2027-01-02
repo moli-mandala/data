@@ -138,6 +138,12 @@ the plainest cases. The Gondi words may have kept an ending.
   ("fell" to the felling of trees, "pulse" to lentils). 242 rows got a clearer wording after the build; no word, link or
   address changed with them.
 - **Tests.** The source's own 26 tests pass on main's committed tables and on the built ones. The whole suite (5,725 tests) ran on the built tables: one test failed, which wants a point on the map for every language that has a dialect with one. Koya and Sadri had none, so they now have that of their dialect of 2018, marked as approximate (`Quality` C); all others passed or were skipped because a scan is not at hand.
+- **Origins of the Munda words.** With their 8,178 links a complete trial build of main at `75aef947` (2 January 2027, 2,539,836 forms)
+  ended without an error and with an empty `errors.txt`. All 22,605 lines of the sidecar arrived with the etymon, kind and rank that they
+  have here, and no word has two first links. The source's tests pass on the committed tables and on the built ones. In the whole suite on
+  the built tables 7,443 tests passed, 30 were skipped and four failed, none of them because of this source: three notice links of data
+  pull request 141 (`test_burushaski_comparisons.py`, `test_slash_alternates.py`, `test_kalasha.py`; repaired in the open pull requests 151
+  and 146), and the fourth says that `cldf/edges.csv` with its 1,731,575 links is above 90 MB (pull request 154 stores it in pieces).
 
 ## Not done here
 
