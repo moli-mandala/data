@@ -89,16 +89,16 @@ checks found, and what stays open. The 39,693 loans from Sanskrit that are left 
 
 While Jambu's own word families were collected (`data/cognate-sets/`), 371 words of many languages turned up that looked as if no entry of
 CDIAL or DEDR had them, although another dictionary names an origin or the same word stands in an entry in another form. All of them
-were judged. 263 have a link now, 54 of these as uncertain. Sixteen more follow, in five dictionaries whose link files another change
-creates at the same time. Three got a link in their own dictionary in the meantime; for the others the origin did not convince, or a word
-family has them. The largest groups:
+were judged. 275 have a link now, 59 of these as uncertain. One more waits for a pull request that creates its link file at the same time.
+Six got a link in their own dictionary in the meantime; for the others the origin did not convince, or a word family has them. The
+largest groups:
 
 | entry | words | |
 |---|---:|---|
 | 3197-2 *\*kīdr̥śaḍ-* | 27 | Gojri *kiṛo*, *kehṛā* 'who?, which?' |
 | 12583 *śŕ̥ṅga* | 25 | Bhilali *siṅgaḍā* 'horns' |
 | 8289 *púruṣa* | 16 | *purkhā* 'ancestor', a loan, as McGregor and Turner's Nepali dictionary say |
-| 13337 *sādhú* | 13 | *sāhūkār* 'money-lender', formed from *sāhū* 'merchant' |
+| 13337 *sādhú* | 14 | *sāhūkār* 'money-lender', formed from *sāhū* 'merchant' |
 | 10191 *muṇḍa* | 14 | Bhili *munnī* 'girl' |
 | 5949-2 *\*tīmana* | 11 | *tīan*, *tiunā* 'vegetables' |
 | 10749a *rīḍhaka* | 10 | *rīṛh* 'spine' |
