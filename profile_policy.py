@@ -317,6 +317,7 @@ LONG_A = {
     "neela-halai", "rohra-kachi",
     # The lists of the IAL Trust: ə ɪ ʊ short, ɑ i u long
     "ial-swadesh",
+    "pike-gurung", "pike-tamang", "pike-sunwar",  # Hale and Pike 1970: a is the low vowel; the Sunwar list has a: for the mid one
 }
 LONG_I = {
     "chattisgarhi", "rajasthani", "kannauji", "nirmaan-mewari", "wadiyara", "sil-pahari-pothwari",
@@ -439,6 +440,8 @@ KEEP = {("uesugi-oad", "š"), ("uesugi-oad", "š́"), ("uesugi-oad", "ž"),  # A
             "newari", "chepang")),
         # The same after an h, which these two profiles read together with the vowel before it
         *(("hale-gurung", vowels) for vowels in ("aha:", "āhā:", "ahā̩:")), ("hale-kham", "aha:"),
+        # Hale and Pike 1970: Newari aa: is the long low vowel and ay: the long æ; Sunwar a: is the mid vowel
+        *(("pike-newari", letters) for letters in ("aa:", "waa:", "yaa:", "ay:")), ("pike-sunwar", "a:"),
         # The dotted c of the Northern Pakistan survey is a retroflex affricate, though ssnp.py
         # writes it t͡ɕ: Khowar t͡ɕhɑɳ 'leaf' (c̣han), t͡ɕhoi 'six' (c̣hoi), but xɛch 'eye'.
         ("ssnp", "t͡ɕ"), ("ssnp", "t͡ɕh"),
@@ -691,7 +694,9 @@ def length_marks(profile: str) -> str:
     marks = set(LENGTH_MARKS)
     # Hahn p172 song uses colons as clause punctuation, not vowel length.
     # Its profile removes punctuation in display while Original remains exact.
-    if profile == "hahn-asur-1900":
+    # In the Tamang list of Hale and Pike 1970 the colon is a part of the tone mark at the end of a word;
+    # in the Newari one it makes another vowel (a: is ā, and the long a is written aa).
+    if profile in ("hahn-asur-1900", "pike-tamang", "pike-newari"):
         marks.discard(":")
     path = PROFILE_DIR / f"{profile}.txt"
     if path.exists():
