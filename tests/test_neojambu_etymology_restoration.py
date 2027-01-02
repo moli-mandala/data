@@ -55,6 +55,7 @@ def test_legacy_etymology_restoration_is_installed_and_audited():
 
 
 def test_restored_assignments_survive_in_the_compiled_edge_graph():
+    from compiled import place
     from etymology_assignments import read_assignments
 
     note = "Restored from legacy NeoJambu origin_lemma_id"
@@ -90,7 +91,9 @@ def test_restored_assignments_survive_in_the_compiled_edge_graph():
             for row in csv.DictReader(handle)
             if row["Rank"] == "1"
         }
-    assert restored <= accepted.keys()
+    # A word that the legacy table had under a whole entry of Turner's can stand in the section in which he prints it.
+    built = {(row["Form_ID"], place(row["Form_ID"], row["Kind"], row["Etymon_ID"])) for row in rows}
+    assert built <= accepted.keys()
     assert {accepted[link] for link in loans} == {"borrowed"}
     assert ("f_4y2f5moveah5a", "12335") in restored  # Kannauji sarir ‘body’
 

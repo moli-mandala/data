@@ -134,15 +134,17 @@ def _with_own_origin():
 def _moved():
     """What has its words elsewhere now, as far as the tables have none under it any more.
 
-    Those are the entries and words that Jambu joined with another one (data/editorial-changes.csv), and the sections of
-    Turner's entries that the build no longer makes (data/cdial/section-addresses.csv)."""
+    Those are the entries and words that Jambu joined with another one (data/editorial-changes.csv), the forms of Strand's
+    that another entry has already (data/strand_piir.csv), and the sections of Turner's entries that the build no longer
+    makes (data/cdial/section-addresses.csv)."""
     parents = {link["Parent_ID"] for links in _links().values() for link in links}
-    rows = list(_read("data/editorial-changes.csv"))
-    names = {row["ID"] for row in rows}
-    # A number that no dictionary has is an entry with a permanent ID, and the build writes that one into the etymology files.
+    joined = {row["ID"]: row["Into"] for row in _read("data/editorial-changes.csv")}
+    joined |= {row["Strand_ID"]: row["Etymon_ID"] for row in _read("data/strand_piir.csv") if row["Etymon_ID"]}
+    # An entry that no dictionary numbers has a permanent ID, and the build writes that one into the etymology files.
+    names = {*joined, *joined.values()}
     own = {row["Legacy_ID"]: row["Form_ID"] for row in _read("cldf/form-id-aliases.csv") if row["Legacy_ID"] in names}
-    moved = section_addresses.leads() | {name: row["Into"] for row in rows for name in (row["ID"], own.get(row["ID"], row["ID"]))}
-    return {name: entry for name, entry in moved.items() if name not in parents}
+    moved = {address: own.get(into, into) for name, into in joined.items() for address in (name, own.get(name, name))}
+    return {name: entry for name, entry in (section_addresses.leads() | moved).items() if name not in parents}
 
 
 def home(entry):
@@ -154,11 +156,13 @@ def home(entry):
     return entry
 
 
-def _section(form_id, kind, entry):
-    """Where the tables have a word that its source links to a whole entry of Turner's: in the section that turner_sections.py found, or there."""
-    places = [link["Parent_ID"] for link in links_of(form_id) if link["Kind"] == kind and link["Rank"] == "1"]
-    sections = [place for place in places if (found := PLACE.fullmatch(place)) and found[1] == entry and found[2]]
-    return sections[0] if kind in KINDS and sections and entry not in places else entry
+def place(form_id, kind, entry):
+    """The parent that a word has in the tables, where its source links it to this entry: the one that has the words of the
+    entry now, or if that is a whole entry of Turner's, perhaps the section in it that turner_sections.py found."""
+    entry = home(entry)
+    parents = [link["Parent_ID"] for link in links_of(form_id) if link["Kind"] == kind and link["Rank"] == "1"]
+    sections = [parent for parent in parents if (found := PLACE.fullmatch(parent)) and found[1] == entry and found[2]]
+    return sections[0] if kind in KINDS and sections and entry not in parents else entry
 
 
 def as_built(form_id, links):
@@ -168,7 +172,7 @@ def as_built(form_id, links):
     elsewhere now, and a word that is linked to a whole entry of Turner's may stand in one of its sections."""
     if form_id in _with_own_origin():
         links = {link for link in links if link[0] not in ORIGIN}
-    return {(kind, _section(form_id, kind, home(parent))) for kind, parent in {*links, *own_set_links(form_id)}}
+    return {(kind, place(form_id, kind, parent)) for kind, parent in {*links, *own_set_links(form_id)}}
 
 
 @lru_cache(maxsize=1)
@@ -322,7 +326,7 @@ def assert_linked_only_by_curation(forms, own=None):
         kinds = {(link["Parent_ID"], link["Kind"]) for link in links}
         if row["ID"] in joined:                                         # its curated link is that of the other word now
             continue
-        curated = {(_section(row["ID"], kind, home(parent)), kind) for parent, kind in curated_links(row["ID"])}
+        curated = {(place(row["ID"], kind, parent), kind) for parent, kind in curated_links(row["ID"])}
         missing = {(row["ID"], *link) for link in curated - kinds}
         assert not missing or missing <= awaiting_rebuild(), missing
         for parent, kind in kinds - curated:                            # a corrected link stays there as long

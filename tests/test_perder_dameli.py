@@ -209,13 +209,13 @@ def test_compiled_source_keeps_original_phonemic_and_resolved_graph():
         actual={(e['Parent_ID'],e['Kind'],e['Rank']) for e in outgoing.get(keys[key],[])}
         expected=set()
         if r['Parameter_ID']:
-            expected.add((r['Parameter_ID'],'reflex','1'))
+            expected.add((tables.place(keys[key],'reflex',r['Parameter_ID']),'reflex','1'))
         parents=[p for p in r['Derivation_Parent_Keys'].split('|') if p]
         kind='component' if len(parents)>1 else 'derived'
         for parent in parents:
             expected.add((keys[parent],kind,'1'))
         # Links that later curation added to a word that the source leaves without an etymon.
-        curated={(parent,kind,'1') for parent,kind in tables.curated_links(keys[key])}
+        curated={(tables.place(keys[key],kind,parent),kind,'1') for parent,kind in tables.curated_links(keys[key])}
         assert not r['Parameter_ID'] or curated<=expected,(key,curated)
         expected|=curated
         # A curated link that is newer than the tables comes with the next rebuild.
