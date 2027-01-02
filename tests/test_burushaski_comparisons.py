@@ -12,7 +12,7 @@ from burushaski_comparisons import (
     review_anchor,
     reviewed_sample_candidates,
 )
-from compiled import awaits_rebuild, curated_links
+from compiled import awaits_rebuild, curated_links, form_ids
 
 
 ROOT = Path(__file__).parents[1]
@@ -198,6 +198,12 @@ def test_the_table_of_quoted_words_fits_the_comparisons(lines, message):
         project_claims(list(quoted_words().values()), CLADES, QUOTED_KEYS, {"OIA"}, same_words=lines)
 
 
+def test_a_build_without_bergers_words_leaves_the_quoted_ones_where_they_are():
+    words = {key: row for key, row in quoted_words().items() if key not in {"pbsk-berger-7", "gur", "gur-yasin", "ayas"}}
+    proto, _, comparisons, _ = project_claims(list(words.values()), CLADES, {}, {"OIA"}, same_words=QUOTED)
+    assert len(proto) == 2 and {row["Compared_Entry_ID"] for row in comparisons} == {"4287", "1008"}
+
+
 def test_a_quoted_word_needs_an_entry_to_join():
     words = quoted_words()
     words["gur"][11] = words["gur"][13] = ""
@@ -297,8 +303,11 @@ def test_compiled_burushaski_cdial_claims_are_comparisons_not_borrowings():
     # An entry with an accepted form also has the other words that the form rests on.
     direct = {child for child, parent in rank1.items() if parent in projected}
     assert all(forms[child]["Language_ID"] == "Bur" for child in direct)
-    # A word that was linked later because it is the same one (Berger's bras 'rice') is no claim of its source.
-    claimed = {child for child in direct if not forms[rank1[child]]["Form"] and not curated_links(child)}
+    # A word that was linked later because it is the same one (Berger's bras 'rice') is no claim of its source,
+    # nor is Berger's word in an entry that took in the same word of Turner's or of the survey.
+    joined = {rank1.get(form_ids().get(line["Berger_Key"])) for line in load_same_words()}
+    claimed = {child for child in direct if not forms[rank1[child]]["Form"] and not curated_links(child)
+               and not (rank1[child] in joined and forms[child]["Source"].startswith("berger"))}
     assert len(claimed) <= len(audit) <= compiled_descendants
     assert {item for row in audit for item in row["Comparison_IDs"].split("|")} == {
         row["ID"] for row in comparisons
@@ -327,7 +336,8 @@ def test_relationship_audit_and_review_sample_are_complete():
     # The build writes this audit. It grows with every Burushaski word that CDIAL or Berger gains.
     # The new reading of Berger took 61 rows out, words that stood there twice, and added 44 sets.
     # The new reading of CDIAL takes one more out: yom 'pair', which Turner names at 10493 only to reject it.
-    assert len(audit) >= 610
+    # The survey of 1992 makes no claim any more with 66 rows that are plain loans from Urdu or other words.
+    assert len(audit) >= 540
     assert len({row["Proto_Burushaski_ID"] for row in audit}) >= 414
     assert len({item for row in audit for item in row["Comparison_IDs"].split("|")}) >= 424
     assert sum(row["Claim_Source_Entry_ID"] != row["CDIAL_ID"] for row in audit) >= 13

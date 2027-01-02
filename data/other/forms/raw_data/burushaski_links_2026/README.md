@@ -91,7 +91,8 @@ A loan leads to the foreign word itself: for Urdu to the row in Platts's diction
 Steingass's (1892), for Khowar mostly to Bashir's (2023). No release has those two dictionaries yet, nor McGregor's Hindi one and
 Biddulph's and Hayward's lists of the neighbours. For their words `Donor` is the key of the row, and `build_links.py`
 works out its address, which holds as long as no row is put in or taken out above it before the next rebuild. Where no
-source has the word, it has a record in `data/other/params/20270101-burushaski-loan-donors.csv`, 239 in all.
+source has the word, it has a record in `data/other/params/20270101-burushaski-loan-donors.csv`, 239 in all. The file has
+eight more, to which only words of other languages lead (`KEPT` in the script).
 `Donor_Source` cites the foreign word where it does not stand on the page of the loanword. 294 links are `uncertain`, with
 the reason in `Note`. All of them name the version of Claude in their `Source`.
 

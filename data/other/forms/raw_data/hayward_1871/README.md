@@ -81,13 +81,13 @@ are `hayward-burushaski`, `hayward-shina` and `hayward-khowar` (also for Wakhi a
 
 | | Turner | old Iranian form | loan | same word in a newer dictionary | formed from a word elsewhere | another word of the list | none |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Shina | 215 | | 38 | 53 | 6 | 15 | 10 |
+| Shina | 215 | | 39 | 53 | 6 | 15 | 9 |
 | Hunza and Nager | | | 18 | 260 | 17 | 13 | 16 |
 | Yasin | | | 13 | 245 | 19 | 2 | 8 |
 | Khowar | 130 | | 43 | 54 | 16 | 15 | 16 |
-| Wakhi | | 40 | 20 | 14 | 2 | | 13 |
-| Shughni | | 23 | 32 | 9 | 2 | | 23 |
-| **together** | 345 | 63 | 164 | 635 | 62 | 45 | 86 |
+| Wakhi | | 40 | 24 | 14 | 2 | | 9 |
+| Shughni | | 23 | 33 | 9 | 2 | | 22 |
+| **together** | 345 | 63 | 170 | 635 | 62 | 45 | 80 |
 
 The book gives no origins. Claude Opus 5.6 worked them out, and every link names it after the work that it rests on. A
 program listed for each word the words of newer dictionaries that are near it in form and meaning; Claude chose among
@@ -100,5 +100,5 @@ them and read each link once more beside its entry.
 - **Wakhi** and **Shughni** are Iranian. Their words lead to the Proto-Indo-Iranian entries, or to the Proto-Iranian
   forms of Cheung (2007) and of Rastorgueva and Ėdel'man (2000–).
 - **Loans**, 131 of them Persian or, through it, Arabic, lead to the word in Steingass's dictionary (1892).
-- A link is `uncertain` (62 words) where a sound, an ending or the meaning is not explained, or where a neighbour can
+- A link is `uncertain` (66 words) where a sound, an ending or the meaning is not explained, or where a neighbour can
   have the word from the other side, and `Note` says what.

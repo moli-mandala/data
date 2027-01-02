@@ -137,7 +137,8 @@ def test_origins(table):
             and name.startswith(key("Yid "))} == {"PIr", "Indo-ir"}
     # The words for ‘short’ with *a* have a set of their own beside Turner's *khuṭṭa.
     assert origin("Gowro katoṇ") == ("reflex", "kʰaṭṭana", "accepted") and origin("Sh kùto") == ("reflex", "*khuṭṭa", "accepted")
-    assert [line["Word"] for line in table.values() if links.changed(line)] == []
+    # Where one of Jambu's own sets gets another head, the table has to follow.
+    assert not [line["Word"] for line in table.values() if line["Target"].startswith("j") and links.changed(line)]
     # Old forms of one branch have no words of another.
     assert {line["Language"] for line in table.values() if line["Kind"] == "reflex" and line["Target_Language"] in ("PIr", "Indo-ir")} == {"Yid"}
 

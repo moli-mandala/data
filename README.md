@@ -1786,17 +1786,17 @@ another word of the list and 23 to Shina, Urdu or Persian. The [package notes](d
 explain the English spelling (*u* is *a*, *oo* is *ū*) and the genders.
 
 `data/other/forms/raw_data/biddulph_hindukush_1880/` installs the book's nine other vocabularies, 3,944 words of Shina (Gilgit),
-Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,415 have an origin or belong to another word of
-their list: 1,888 lead to Turner's entries, 5 to Jambu's own sets, 186 to old Iranian or Nuristani forms and 521 to the
+Chilisso, Torwali, Kalami, Gowro, Gawar-Bati, Khowar, Kati and Yidgha. 3,437 have an origin or belong to another word of
+their list: 1,893 lead to Turner's entries, 5 to Jambu's own sets, 189 to old Iranian or Nuristani forms and 533 to the
 Persian, Arabic, Pashto or other word that they were borrowed from. The [package notes](data/other/forms/raw_data/biddulph_hindukush_1880/README.md) say what
 *kh*, *gh* and *lh* stand for in each language.
 
 ## Hayward's words of Hunza–Nager, Yasin, Gilgit, Chitral, Wakhan and Shughnan (1871)
 
 `data/other/forms/raw_data/hayward_1871/import_source.py` installs the word table in George W. Hayward's letters from Gilgit
-and Yasin: 611 words of Burushaski in two columns, 337 of Shina, 274 of Khowar, and 89 each of Wakhi and Shughni. 1,314 of
+and Yasin: 611 words of Burushaski in two columns, 337 of Shina, 274 of Khowar, and 89 each of Wakhi and Shughni. 1,320 of
 the 1,400 have an origin or belong to another word: 541 of the Burushaski ones lead to words of Berger's and other newer
-dictionaries, 345 words to Turner's entries, 63 to old Iranian forms and 164 to the Persian, Shina or other word that they
+dictionaries, 345 words to Turner's entries, 63 to old Iranian forms and 170 to the Persian, Shina or other word that they
 were borrowed from. The [package notes](data/other/forms/raw_data/hayward_1871/README.md) explain the spelling and say why
 the two Burushaski columns do not tell the dialects apart.
 

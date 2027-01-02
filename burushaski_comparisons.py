@@ -363,7 +363,11 @@ def _join_same_words(
     Berger's word may be compared with another CDIAL entry, or belong to a set of the catalog, which
     joins its Hunza and Yasin forms.  Returns the words whose comparison Turner takes back.
     """
-    lines = {(line["CDIAL_ID"], line["Source"], line["Form"]): line for line in same_words}
+    lines = {
+        (line["CDIAL_ID"], line["Source"], line["Form"]): line
+        for line in same_words
+        if line["Berger_Key"] in source_id_by_key  # a build of a few sources may be one without Berger's
+    }
     set_of = {row[ID]: set_id for set_id, component in sets.items() for row in component}
     used: set[tuple[str, str, str]] = set()
     withdrawn: set[str] = set()

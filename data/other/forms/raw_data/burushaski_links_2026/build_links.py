@@ -55,6 +55,19 @@ NEIGHBOURS = (("20261231-platts-urdu", "H"), ("20261231-platts-urdu-persoarabic"
 # The survey of 1992, whose words have no keys.
 SURVEY = ("20230416-northern", "backstrom1992")
 DONORS = ROOT / "data/other/params/20270101-burushaski-loan-donors.csv"
+# Records there to which only words of other languages lead.  Burushaski loans led to the Persian ones before Jambu had
+# Steingass's dictionary, and words of Kittel's Kannada dictionary, the Telugu basket makers' vocabulary and Thalho's Balochi
+# and Sindhi list from Gadap do so still.  The Turki word is the source of a Wakhi and a Shughni word of Hayward's.
+KEPT = (
+    ("loan-bur-pers-haivan", "Pers", "haivān", "animal, brute", "steingass1892[p. 436]"),
+    ("loan-bur-pers-kaman", "Pers", "kamān", "bow", "steingass1892[p. 1047]"),
+    ("loan-bur-pers-mihr", "Pers", "mihr", "love, affection", "steingass1892[p. 1353]"),
+    ("loan-bur-pers-pos", "Pers", "pōś", "covering, mantle, garment", "steingass1892[p. 260]"),
+    ("loan-bur-pers-surnay", "Pers", "surnāy", "", "berger-auto[p. 386]"),
+    ("loan-bur-pers-tas", "Pers", "tās", "cup, goblet", "steingass1892[p. 806]"),
+    ("loan-bur-pers-xanjar", "Pers", "xanjar", "dagger", "steingass1892[p. 476]"),
+    ("loan-bur-turkic-milteq", "TurkicUnspec", "milteq", "gun, musket", "shaw1880[p. 182]"),
+)
 SOURCE = "jambu2026burushaski-words"
 # The version of Claude that worked the links out (data/cognate-sets/README.md).  Those of the first round,
 # which lead the words of the older sources to Berger's, were made before versions were named.
@@ -197,7 +210,7 @@ def loans() -> tuple[dict[str, list[dict]], list[list[str]]]:
         if line["Status"] == "uncertain" and not line["Note"]:
             raise ValueError(f"loans.tsv: {line['Word']}: a doubt needs its reason")
         result.setdefault(stem, []).append(assignment(address, donor, "borrowed", line, credit(page, named=True)))
-    return result, sorted(donors.values())
+    return result, sorted([*donors.values(), *map(list, KEPT)])
 
 
 def in_place(before: list[dict], lines: list[dict]) -> list[dict]:

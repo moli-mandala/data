@@ -55,7 +55,8 @@ def test_foreign_words_are_installed_and_used(loans):
     with source.DONORS.open(encoding="utf-8", newline="") as stream:
         donors = list(csv.reader(stream))
     assert donors == source.loans()[1]
-    assert {row[0] for row in donors} == {line["Donor"] for line in loans if line["Donor"].startswith("loan-bur-")}
+    used = [line["Donor"] for line in loans if line["Donor"].startswith("loan-bur-")]
+    assert sorted(row[0] for row in donors) == sorted({*used, *(row[0] for row in source.KEPT)})
     with (ROOT / "cldf/languages.csv").open(encoding="utf-8", newline="") as stream:
         languages = {row["ID"] for row in csv.DictReader(stream)}
     assert {line["Donor_Language"] for line in loans if line["Donor"]} <= languages
